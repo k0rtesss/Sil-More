@@ -137,16 +137,16 @@ static void story_intro_prompt_text(enum story_intro_prompt prompt,
     char* buf, size_t buflen)
 {
     cptr action = prompt == STORY_INTRO_PROMPT_WRITING
-        ? "finish passage" : "turn the page";
+        ? "Reveal" : "Next";
 
     if (!buf || buflen == 0)
         return;
     if (sdl_touch_only_device_active())
     {
         if (prompt == STORY_INTRO_PROMPT_FINISH)
-            SDL_strlcpy(buf, "[Tap to close the chronicle]", buflen);
+            SDL_strlcpy(buf, "Continue", buflen);
         else
-            strnfmt(buf, buflen, "[Tap to %s]  *  [Skip intro]", action);
+            strnfmt(buf, buflen, "%s  *  Skip", action);
         return;
     }
     if (steamdeck_controls_active())
@@ -158,23 +158,23 @@ static void story_intro_prompt_text(enum story_intro_prompt prompt,
             confirm_label, sizeof(confirm_label));
         if (prompt == STORY_INTRO_PROMPT_FINISH)
         {
-            strnfmt(buf, buflen, "[%s] close the chronicle",
+            strnfmt(buf, buflen, "[%s] Continue",
                 confirm_label);
         }
         else
         {
             story_intro_prompt_label(steamdeck_back_key(), "B", back_label,
                 sizeof(back_label));
-            strnfmt(buf, buflen, "[%s] %s  *  [%s] skip intro",
+            strnfmt(buf, buflen, "[%s] %s  *  [%s] Skip",
                 confirm_label, action, back_label);
         }
         return;
     }
 
     if (prompt == STORY_INTRO_PROMPT_FINISH)
-        SDL_strlcpy(buf, "[Press any key to close the chronicle]", buflen);
+        SDL_strlcpy(buf, "[Any key] Continue", buflen);
     else
-        strnfmt(buf, buflen, "[Enter] %s  *  [Esc] skip intro", action);
+        strnfmt(buf, buflen, "[Enter] %s  *  [Esc] Skip", action);
 }
 
 static int story_intro_wait_for_key(void)
@@ -235,7 +235,7 @@ void print_story_intro(void)
     bool panes_hidden = false;
 
     sdl_music_play_main_full();
-    if (!sdl_tale_screen_begin("THE NAMELESS CHRONICLE"))
+    if (!sdl_tale_screen_begin("Prologue"))
     {
         log_error("Unable to open the SDL story-intro manuscript");
         return;

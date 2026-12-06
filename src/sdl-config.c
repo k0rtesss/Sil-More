@@ -1762,6 +1762,7 @@ static char* read_file_contents(const char* filename)
 }
 
 static bool g_app_intro_seen = false;
+static bool g_app_welcome_complete = false;
 static tutorial_mode g_app_gameplay_tutorial_mode = TUTORIAL_MODE_EXTENDED;
 static bool g_app_touch_tutorial_seen = false;
 static bool g_app_mouse_tutorial_seen = false;
@@ -2138,6 +2139,9 @@ void sdl_config_load_app_options(const char* filename)
         config_exists = SDL_GetPathInfo(filename, NULL);
 
     g_app_intro_seen = config_exists;
+    /* Existing installations keep their preferences without another setup.
+     * An explicit false survives an interrupted first launch. */
+    g_app_welcome_complete = config_exists;
     g_app_gameplay_tutorial_mode = TUTORIAL_MODE_EXTENDED;
     tutorial_set_language(sdl_default_tutorial_language());
     ui_set_language("en");
@@ -2180,6 +2184,10 @@ void sdl_config_load_app_options(const char* filename)
     item = cJSON_GetObjectItemCaseSensitive(app_options, "introSeen");
     if (cJSON_IsBool(item))
         g_app_intro_seen = cJSON_IsTrue(item);
+
+    item = cJSON_GetObjectItemCaseSensitive(app_options, "welcomeComplete");
+    if (cJSON_IsBool(item))
+        g_app_welcome_complete = cJSON_IsTrue(item);
 
     g_app_gameplay_tutorial_mode = sdl_config_gameplay_tutorial_mode_from_json(app_options);
     {
@@ -2311,6 +2319,16 @@ void sdl_config_load_app_options(const char* filename)
 bool sdl_config_should_force_intro_flame(void)
 {
     return !g_app_intro_seen;
+}
+
+bool sdl_config_welcome_complete(void)
+{
+    return g_app_welcome_complete;
+}
+
+void sdl_config_mark_welcome_complete(void)
+{
+    g_app_welcome_complete = true;
 }
 
 void sdl_config_mark_intro_seen(void)
@@ -6029,6 +6047,7 @@ bool sdl_config_save(const char* filename, const struct sdl_config* config,
 
         if (app_options && op_ptr) {
             cJSON_AddBoolToObject(app_options, "introSeen", g_app_intro_seen);
+            cJSON_AddBoolToObject(app_options, "welcomeComplete", g_app_welcome_complete);
             cJSON_AddStringToObject(app_options, "gameplayTutorialMode",
                 tutorial_mode_name(g_app_gameplay_tutorial_mode));
             cJSON_AddStringToObject(app_options, "tutorialLanguage", tutorial_language());

@@ -249,7 +249,7 @@ static void quantity_title(void)
 '''
 
 
-def main():
+def main(sizes=None, timeout=60):
     OUT.mkdir(parents=True,exist_ok=True)
     source=OUT/"check.c"; source.write_text(HARNESS,encoding="utf-8")
     objects=shlex.split((BUILD/"CMakeFiles/sil-more.dir/objects1.rsp").read_text())
@@ -272,11 +272,13 @@ def main():
         "@CMakeFiles/sil-more.dir/includes_C.rsp",str(source),"@"+str(response),
         "@CMakeFiles/sil-more.dir/linkLibs.rsp","-Wl,"+",".join("--wrap="+w for w in wraps),
         "-o",str(exe)],cwd=BUILD,env=env,check=True)
-    for width,height,density in [(582,1280,2),(720,1600,2),(1080,2340,2.75),(1080,2400,2.625)]:
+    if sizes is None:
+        sizes = [(582,1280,2),(720,1600,2),(1080,2340,2.75),(1080,2400,2.625)]
+    for width,height,density in sizes:
         for w,h in [(width,height),(height,width)]:
             subprocess.run([str(exe),str(w),str(h),str(density),
                 str(ROOT/"lib/xtra/font/EBGaramond-Regular.ttf"),str(ROOT/"lib/xtra/font/Cinzel-Medium.ttf"),
-                str(ROOT/"lib/xtra/font/VictorMono-Medium.ttf")],cwd=OUT,env=env,check=True,timeout=60)
+                str(ROOT/"lib/xtra/font/VictorMono-Medium.ttf")],cwd=OUT,env=env,check=True,timeout=timeout)
 
 
 if __name__=="__main__": main()

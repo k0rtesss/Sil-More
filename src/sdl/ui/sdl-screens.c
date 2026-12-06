@@ -6568,78 +6568,6 @@ bool sdl_tale_screen_is_last_page(void)
     return g_sdl_tale_screen.page + 1 >= g_sdl_tale_screen.page_count;
 }
 
-/* Keep the manuscript's inked frame and ornament, but leave its interior
- * transparent so the normal black story canvas remains the only background. */
-static void sdl_tale_screen_draw_manuscript_frame(
-    const sdl_tale_layout_metrics* metrics)
-{
-    SDL_Color outer_color;
-    SDL_Color inner_color;
-    SDL_FRect leaf;
-    SDL_FRect inner;
-    SDL_FRect rule;
-    float pad;
-    float bottom;
-    float rule_y;
-    float rule_half_w;
-
-    if (!metrics)
-        return;
-
-    pad = metrics->body_line_h * 1.05f;
-    bottom = metrics->prompt_y + metrics->prompt_h
-        + metrics->body_line_h * 0.42f;
-    leaf = (SDL_FRect){
-        .x = MAX(metrics->content.x, metrics->column_x - pad),
-        .y = MAX((float)metrics->canvas.y + 6.0f,
-            metrics->title_y - metrics->body_line_h * 0.48f),
-        .w = MIN(metrics->content.w, metrics->column_w + pad * 2.0f),
-        .h = 0.0f,
-    };
-    if (leaf.x + leaf.w > metrics->content.x + metrics->content.w)
-        leaf.w = metrics->content.x + metrics->content.w - leaf.x;
-    leaf.h = MIN(bottom - leaf.y,
-        (float)metrics->canvas.y + (float)metrics->canvas.h - 6.0f
-            - leaf.y);
-
-    outer_color = sdl_welcome_color(TERM_SLATE, 210);
-    SDL_SetRenderDrawColor(g_state.renderer, outer_color.r, outer_color.g,
-        outer_color.b, outer_color.a);
-    (void)SDL_RenderRect(g_state.renderer, &leaf);
-
-    inner = leaf;
-    inner.x += 5.0f;
-    inner.y += 5.0f;
-    inner.w -= 10.0f;
-    inner.h -= 10.0f;
-    inner_color = sdl_welcome_color(TERM_L_DARK, 220);
-    SDL_SetRenderDrawColor(g_state.renderer, inner_color.r, inner_color.g,
-        inner_color.b, inner_color.a);
-    (void)SDL_RenderRect(g_state.renderer, &inner);
-
-    rule_y = metrics->title_y + metrics->title_h
-        + metrics->body_line_h * 0.25f;
-    rule_half_w = metrics->column_w * 0.17f;
-    SDL_SetRenderDrawColor(g_state.renderer, 111, 81, 38, 190);
-    rule = (SDL_FRect){
-        .x = metrics->column_x + metrics->column_w * 0.5f
-            - rule_half_w - 7.0f,
-        .y = rule_y,
-        .w = rule_half_w,
-        .h = 1.0f,
-    };
-    (void)SDL_RenderFillRect(g_state.renderer, &rule);
-    rule.x = metrics->column_x + metrics->column_w * 0.5f + 7.0f;
-    (void)SDL_RenderFillRect(g_state.renderer, &rule);
-    rule = (SDL_FRect){
-        .x = metrics->column_x + metrics->column_w * 0.5f - 2.0f,
-        .y = rule_y - 2.0f,
-        .w = 4.0f,
-        .h = 4.0f,
-    };
-    (void)SDL_RenderFillRect(g_state.renderer, &rule);
-}
-
 static void sdl_tale_screen_draw_typewriter_cursor(
     const sdl_tale_layout_metrics* metrics, const SDL_FRect* text_rect,
     float y, float line_h)
@@ -6656,7 +6584,8 @@ static void sdl_tale_screen_draw_typewriter_cursor(
         .w = MAX(1.0f, (float)metrics->body_px * 0.055f),
         .h = line_h * 0.70f,
     };
-    SDL_SetRenderDrawColor(g_state.renderer, 224, 185, 92, 235);
+    SDL_Color silver = sdl_welcome_color(TERM_L_WHITE, 255);
+    SDL_SetRenderDrawColor(g_state.renderer, silver.r, silver.g, silver.b, silver.a);
     (void)SDL_RenderFillRect(g_state.renderer, &cursor);
 }
 
@@ -6680,36 +6609,26 @@ static void sdl_tale_screen_render_canvas(const SDL_Rect* canvas)
     SDL_SetRenderDrawColor(g_state.renderer, 0, 0, 0, 255);
     SDL_RenderClear(g_state.renderer);
 
-    if (screen->manuscript)
-        sdl_tale_screen_draw_manuscript_frame(&metrics);
     /* Match the wrapped title height reserved by the layout in both font
      * modes. The single-line sheet helper crops long normal-font titles. */
     (void)sdl_welcome_draw_text_box(metrics.title_font, screen->title,
-        TERM_YELLOW, (SDL_FRect){ metrics.column_x, metrics.title_y,
+        screen->manuscript ? TERM_WHITE : TERM_YELLOW,
+        (SDL_FRect){ metrics.column_x, metrics.title_y,
             metrics.column_w, metrics.title_h }, screen->manuscript);
 
     if (screen->manuscript)
     {
-        char folio[48];
-        int folio_w;
-        int title_w;
         int remaining = screen->active_visible_characters;
         int previous_entry = -1;
         bool cursor_drawn = false;
 
-        strnfmt(folio, sizeof(folio), "Page %d of %d", screen->page + 1,
-            MAX(1, screen->page_count));
-        folio_w = sdl_char_sheet_text_width(metrics.prompt_font, folio);
-        title_w = sdl_char_sheet_text_width(metrics.title_font,
-            screen->title);
-        if ((float)(folio_w + title_w) + metrics.body_line_h * 1.5f
-            < metrics.column_w)
-        {
-            (void)sdl_char_sheet_draw_text(metrics.prompt_font, folio,
-                TERM_L_WHITE,
-                metrics.column_x + metrics.column_w - (float)folio_w,
-                metrics.title_y, (float)folio_w, metrics.title_h, false);
-        }
+        float center = metrics.column_x + metrics.column_w * 0.5f;
+        float half_width = metrics.body_line_h;
+        float rule_y = metrics.title_y + metrics.title_h + metrics.body_line_h * 0.25f;
+        SDL_Color silver = sdl_welcome_color(TERM_L_WHITE, 160);
+        SDL_SetRenderDrawColor(g_state.renderer, silver.r, silver.g, silver.b, silver.a);
+        SDL_RenderLine(g_state.renderer, center - half_width, rule_y,
+            center + half_width, rule_y);
 
         for (int i = start; i < end; i++)
         {

@@ -512,6 +512,8 @@ void sdl_config_load_app_options(const char* filename);
 void sdl_config_reset_app_options_to_defaults(void);
 bool sdl_config_should_force_intro_flame(void);
 void sdl_config_mark_intro_seen(void);
+bool sdl_config_welcome_complete(void);
+void sdl_config_mark_welcome_complete(void);
 bool sdl_config_touch_tutorial_seen(void);
 bool get_sdl_gameplay_tutorial_enabled(void);
 void set_sdl_gameplay_tutorial_enabled(bool enabled);

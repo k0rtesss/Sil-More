@@ -345,6 +345,7 @@ set(SIL_MORE_SOURCES
     src/init/init-flags.c
     src/init/init-info.c
     src/init/init-lifecycle.c
+    src/init/init-welcome.c
     src/init/init-object-bonuses.c
     src/init/init-parse-ability.c
     src/init/init-parse-artefact.c

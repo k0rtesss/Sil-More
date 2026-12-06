@@ -244,6 +244,13 @@ PlayResult play_game(void)
             if (autoload_result == STARTUP_AUTOLOAD_LOADED) {
                 new_game = false;
             }
+            else {
+                /* The preference also applies to a fresh installation or
+                 * after the last living character has died. Keep the existing
+                 * Story resume fallback above, without creating a new Tale run. */
+                run_mode_set_pending(RUN_MODE_BLITZ);
+                run_mode_set_current(RUN_MODE_BLITZ);
+            }
         }
     }
     else

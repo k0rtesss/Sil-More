@@ -6,14 +6,15 @@ import check_big_text_creation as fixture
 CHECK = r'''
 static void creation_intro_skip(void)
 {
-    static cptr prompts[]={"[Tap to finish passage]  *  [Skip intro]",
-        "[Tap to turn the page]  *  [Skip intro]",
+    static cptr prompts[]={"Reveal  *  Skip",
+        "Next  *  Skip",
         "[Tap to continue]  *  [Back] fast forward"};
     SDL_Rect canvas={0,0,fixture_width,fixture_height};
     for(int big=0;big<2;big++) for(int manuscript=0;manuscript<2;manuscript++) {
         config.bigger_font=big;
         for(int menu=0;menu<SDL_MENU_FONT_COUNT;menu++) config.menu_bigger_font[menu]=big;
-        fixture_assert(sdl_tale_screen_begin("THE NAMELESS CHRONICLE"));
+        cptr caption=manuscript ? "Prologue" : "THE NAMELESS CHRONICLE";
+        fixture_assert(sdl_tale_screen_begin(caption));
         sdl_tale_screen_set_manuscript(manuscript);
         sdl_tale_screen_add_entry("","You awaken in darkness. No name. No memory.");
         sdl_tale_screen_set_active_entry(0,255);
@@ -21,16 +22,16 @@ static void creation_intro_skip(void)
             sdl_tale_screen_set_prompt(prompts[i],true,false);
             creation_begin("intro-skip-target"); sdl_tale_screen_render_canvas(&canvas); stop_capture();
             sdl_tale_layout_metrics metrics; fixture_assert(sdl_tale_screen_metrics(&metrics,&canvas));
-            SDL_FRect title=creation_find("THE NAMELESS CHRONICLE");
+            SDL_FRect title=creation_find(caption);
             int title_w=0,title_h=0;
             fixture_assert(TTF_GetStringSizeWrapped(metrics.title_font,
-                "THE NAMELESS CHRONICLE",0,0,&title_w,&title_h));
+                caption,0,0,&title_w,&title_h));
             if(big || title_w>metrics.column_w) {
                 TTF_HorizontalAlignment previous=TTF_GetFontWrapAlignment(metrics.title_font);
                 TTF_SetFontWrapAlignment(metrics.title_font,manuscript
                     ?TTF_HORIZONTAL_ALIGN_CENTER:TTF_HORIZONTAL_ALIGN_LEFT);
                 fixture_assert(TTF_GetStringSizeWrapped(metrics.title_font,
-                    "THE NAMELESS CHRONICLE",0,(int)metrics.column_w,&title_w,&title_h));
+                    caption,0,(int)metrics.column_w,&title_w,&title_h));
                 TTF_SetFontWrapAlignment(metrics.title_font,previous);
             }
             capture(manuscript?"intro-caption":"tale-caption");

@@ -986,8 +986,8 @@ static cptr option_menu_label(int opt)
     case OPT_narrative_banner_turns:
         return compact ? "Banner turns" : "Narrative banner turns";
     case OPT_load_blitz_by_default:
-        return compact ? (narrow ? "Load Blitz" : "Load Blitz first")
-                       : "Load Blitz by default";
+        return compact ? (narrow ? "Blitz default" : "Prefer Blitz")
+                       : "Make Blitz default";
     case OPT_ignore_monster_alarms:
         return narrow ? "Ignore alarms" : "Ignore monster alarms";
     case OPT_minimum_text_mode:

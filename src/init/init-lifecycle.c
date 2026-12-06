@@ -442,6 +442,14 @@ extern NavResult initial_menu(bool *start_new)
     else
         sdl_music_play_main_full();
 
+    if (!sdl_config_welcome_complete()) {
+        sdl_welcome_screen_hide();
+        if (!first_start_welcome()) {
+            result = NAV_QUIT;
+            goto menu_done;
+        }
+    }
+
     intro_story_font = true;
     screen_set_startup_touch_pane_hidden(true);
     sdl_story_font_enable();

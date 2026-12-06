@@ -499,7 +499,7 @@ cptr option_desc[OPT_MAX] = {
     "Generate illusory passages: light reveals them and entering dissolves them", /* OPT_illusory_walls */
     "Use random representative icons for supply groups", /* OPT_supply_menu_random_icons */
     "Hide flavor words in the compact supply list", /* OPT_supply_menu_hide_flavor_compact */
-    "Load a living Blitz character by default when one exists", /* OPT_load_blitz_by_default */
+    "Prefer Blitz when resuming; start Blitz if no living character exists", /* OPT_load_blitz_by_default */
     "Directional character animation", /* OPT_mirror_player_tile_facing */
     "Use handcrafted right-facing player tiles", /* OPT_handcrafted_player_tile_facing */
     "Render object description overlays with the story font", /* OPT_story_object_desc */

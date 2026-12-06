@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import unicodedata
+from check_first_start_welcome import welcome_translation_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 FORMATS = re.compile(
@@ -46,6 +47,9 @@ def check(code, catalogue, reference):
     if code != "de":
         assert catalogue["language"] == code, (code, "language metadata")
     assert catalogue["strings"].keys().isdisjoint(catalogue["messages"]), code
+    for key in welcome_translation_keys():
+        assert key in catalogue["strings"], (code, "missing welcome translation", key)
+        assert catalogue["strings"][key] != key, (code, "untranslated welcome text", key)
     # These ordinary UI labels are not names, abbreviations or shared
     # vocabulary in any supported locale. Key coverage alone must not let an
     # English copy-through catalogue pass as translated.
