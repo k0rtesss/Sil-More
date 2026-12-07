@@ -52,7 +52,7 @@
     "combat.surrounded": {
       "title": "Von mehreren Gegnern bedrängt",
       "steps": [
-        "Mehrere Gegner stehen neben dir und erhalten einen Angriffsbonus für die Umzingelung. In einer Tür oder einem engen Gang können dich weniger Gegner zugleich erreichen. „Crowd Fighting“ halbiert ihren Bonus fürs Umzingeln."
+        "Mehrere Gegner stehen neben dir und erhalten einen Angriffsbonus für die Umzingelung. In einer Tür oder einem engen Gang können dich weniger Gegner zugleich erreichen. „Kampf gegen Gruppen“ halbiert ihren Bonus fürs Umzingeln."
       ],
       "source_sha256": "c3f14764b74a8ed09db31b7acc094e111e88869d43a24fccb3e82d6d121e85ab"
     },
@@ -207,7 +207,7 @@
     "item.bow": {
       "title": "Bögen",
       "steps": [
-        "Halte Bogen und Pfeile bereit und wähle den Bogen unter „Aktive Waffe wechseln“. Die Fertigkeit Fernkampf bestimmt deine Treffergenauigkeit. Deine Stärke und das Gewicht des Bogens beeinflussen den Schaden. Benachbarte alarmierte Gegner können beim Schuss Gelegenheitsangriffe ausführen. „Point Blank Archery“ schützt dich nur vor dem Gelegenheitsangriff des benachbarten Ziels."
+        "Halte Bogen und Pfeile bereit und wähle den Bogen unter „Aktive Waffe wechseln“. Die Fertigkeit Fernkampf bestimmt deine Treffergenauigkeit. Deine Stärke und das Gewicht des Bogens beeinflussen den Schaden. Benachbarte alarmierte Gegner können beim Schuss Gelegenheitsangriffe ausführen. „Schuss aus nächster Nähe“ schützt dich nur vor dem Gelegenheitsangriff des benachbarten Ziels."
       ],
       "source_sha256": "d806c42d2237f2c5f4cf8e8976ac41421596ffcddce842758f2cb4416e258acc"
     },
@@ -228,7 +228,7 @@
     "item.shield": {
       "title": "Schilde",
       "steps": [
-        "Ein Schild hilft nur, wenn deine aktive Waffe eine Hand dafür frei lässt. Zweihandwaffen verhindern die Schildnutzung normalerweise. Mit Blocking verdoppelt der Schild seinen Schutz, wenn du dich im vorigen Zug nicht bewegt hast."
+        "Ein Schild hilft nur, wenn deine aktive Waffe eine Hand dafür frei lässt. Zweihandwaffen verhindern die Schildnutzung normalerweise. Mit Blocken verdoppelt der Schild seinen Schutz, wenn du dich im vorigen Zug nicht bewegt hast."
       ],
       "source_sha256": "d33ba72c09fb77c5ac5465870489d3ae5df60fb5a540fd89fd3f5e53cccd3931"
     },
@@ -1106,7 +1106,7 @@
     "ability.22.preview": {
       "title": "Schuss aus nächster Nähe (Point Blank Archery)",
       "steps": [
-        "Schießt du auf ein benachbartes Monster, erhält das Ziel keinen Gelegenheitsangriff. Andere alarmierte Gegner neben dir können weiterhin einen erhalten. Mit Point Blank Archery kannst du einen Rundschild zusammen mit einem Kurzbogen aktiv führen."
+        "Schießt du auf ein benachbartes Monster, erhält das Ziel keinen Gelegenheitsangriff. Andere alarmierte Gegner neben dir können weiterhin einen erhalten. Mit Schuss aus nächster Nähe kannst du einen Rundschild zusammen mit einem Kurzbogen aktiv führen."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
@@ -1933,56 +1933,56 @@
     "terrain.40": {
       "title": "Verklemmte Türen",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Bash“ oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "acde484c18dfe6bc62b220294d221a97ab17c8ed338022d7a695bb493787e196"
     },
     "terrain.41": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Bash“ oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.42": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Bash“ oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.43": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Bash“ oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.44": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Bash“ oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.45": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Bash“ oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.46": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Bash“ oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.47": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Bash“ oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
@@ -2193,7 +2193,7 @@
     "effect.195": {
       "title": "Heiligkeit – bekannte Wirkung",
       "steps": [
-        "Entfernt Flüche von einem dafür geeigneten Gegenstand am Körper, im Rucksack oder am Boden. Mit „Curse Breaking“ kannst du auch bestimmte verfluchte Eigenschaften aufheben. Wähle vor dem Bestätigen einen geeigneten Gegenstand."
+        "Entfernt Flüche von einem dafür geeigneten Gegenstand am Körper, im Rucksack oder am Boden. Mit „Flüche brechen“ kannst du auch bestimmte verfluchte Eigenschaften aufheben. Wähle vor dem Bestätigen einen geeigneten Gegenstand."
       ],
       "source_sha256": "82e3896ecc5380406dcb901f685290b3fcea005d594053720688e7b7cd6afc86"
     },
@@ -2263,7 +2263,7 @@
     "effect.206": {
       "title": "Aufladung – bekannte Wirkung",
       "steps": [
-        "Gibt dem gewählten Stab Ladungen zurück. Mit Channeling stellt ein Edelstein der Aufladung doppelt so viele Ladungen wieder her. Prüfe Stab und Ladungen vor dem Bestätigen. Beim Abbrechen der Auswahl verbrauchst du die Anwendung nicht."
+        "Gibt dem gewählten Stab Ladungen zurück. Mit Kanalisierung stellt ein Edelstein der Aufladung doppelt so viele Ladungen wieder her. Prüfe Stab und Ladungen vor dem Bestätigen. Beim Abbrechen der Auswahl verbrauchst du die Anwendung nicht."
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
@@ -3131,7 +3131,7 @@
     "monster.rf2_elfbane": {
       "title": "Verderben der Elben",
       "steps": [
-        "Diese Kreatur hat einen Bane-Bonus gegen Elben. Ist dein Held ein Elb, kann sie bei den entsprechenden Vergleichswürfen im Vorteil sein."
+        "Diese Kreatur hat einen Verderben-Bonus gegen Elben. Ist dein Held ein Elb, kann sie bei den entsprechenden Vergleichswürfen im Vorteil sein."
       ],
       "source_sha256": "f8109b715c280249d98667f282110843f22a4de849f79e93162b7d65af7a2f11"
     },
@@ -3194,14 +3194,14 @@
     "monster.rf3_has_weapon": {
       "title": "Eine bewaffnete Kreatur",
       "steps": [
-        "Diese Kreatur trägt geschmiedete Waffen. „Song of Shattering“ kann bei Erfolg ihre Waffenangriffe schwächen."
+        "Diese Kreatur trägt geschmiedete Waffen. „Lied des Zersplitterns“ kann bei Erfolg ihre Waffenangriffe schwächen."
       ],
       "source_sha256": "a60423d00cdf172d040ae330948892d03a38d4fe632d674db84c2a98fd173595"
     },
     "monster.rf3_has_armour": {
       "title": "Eine gepanzerte Kreatur",
       "steps": [
-        "Diese Kreatur trägt eine starke Rüstung. Möglicherweise brauchst du hohen Schaden oder kritische Treffer, um sie zu durchdringen. „Song of Shattering“ kann ihre Rüstung bei Erfolg schwächen."
+        "Diese Kreatur trägt eine starke Rüstung. Möglicherweise brauchst du hohen Schaden oder kritische Treffer, um sie zu durchdringen. „Lied des Zersplitterns“ kann ihre Rüstung bei Erfolg schwächen."
       ],
       "source_sha256": "909fd5e47fcc0df798ed208e0525a9f4b857d8219b5d26d66a01a0ca1b1387f4"
     },
@@ -3418,14 +3418,14 @@
     "monster.rf4_dwarfbane": {
       "title": "Verderben der Zwerge",
       "steps": [
-        "Diese Kreatur hat einen Bane-Bonus gegen Zwerge. Für einen Zwergenhelden können die entsprechenden Vergleichswürfe schwerer sein."
+        "Diese Kreatur hat einen Verderben-Bonus gegen Zwerge. Für einen Zwergenhelden können die entsprechenden Vergleichswürfe schwerer sein."
       ],
       "source_sha256": "98f42f2bc954bbe56c84daf061799201c776d492edb20c72f397c641da10a9a2"
     },
     "monster.rf4_edainbane": {
       "title": "Verderben der Menschen",
       "steps": [
-        "Diese Kreatur hat einen Bane-Bonus gegen Menschen. Für einen menschlichen Helden können die entsprechenden Vergleichswürfe schwerer sein."
+        "Diese Kreatur hat einen Verderben-Bonus gegen Menschen. Für einen menschlichen Helden können die entsprechenden Vergleichswürfe schwerer sein."
       ],
       "source_sha256": "e2080315ea3904304183d019602aeed701d5361fba1d41efb83dbd7d45ae0945"
     },
@@ -3446,112 +3446,112 @@
     "monster.rf4_noldorbane": {
       "title": "Verderben der Noldor",
       "steps": [
-        "Diese Kreatur hat einen Bane-Bonus gegen Noldor. Ist dein Held ein Noldo, kann sie bei den entsprechenden Vergleichswürfen im Vorteil sein."
+        "Diese Kreatur hat einen Verderben-Bonus gegen Noldor. Ist dein Held ein Noldo, kann sie bei den entsprechenden Vergleichswürfen im Vorteil sein."
       ],
       "source_sha256": "cb2be9440af4cac1e0bb9ef562f200a96b06a189b8926d3daa10789adc58b200"
     },
     "monster.rf4_sindarbane": {
       "title": "Verderben der Sindar",
       "steps": [
-        "Diese Kreatur hat einen Bane-Bonus gegen Sindar. Ist dein Held ein Sinda, kann sie bei den entsprechenden Vergleichswürfen im Vorteil sein."
+        "Diese Kreatur hat einen Verderben-Bonus gegen Sindar. Ist dein Held ein Sinda, kann sie bei den entsprechenden Vergleichswürfen im Vorteil sein."
       ],
       "source_sha256": "edd9c491f0fdf05784e9491c5b3b6f36a78f7402f0a42c98056b86f0feea26d4"
     },
     "monster.rf3_orc": {
       "title": "Orkkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Orc“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Orc“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
     "monster.rf3_troll": {
       "title": "Trollkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Troll“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Troll“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "bb4f5e7e8c6d985ce34076876ff37496bae6e2e3501a92db5bb13411d4adfc9c"
     },
     "monster.rf3_serpent": {
       "title": "Schlangenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Serpent“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Serpent“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "59e1937d197421e2e0a991f662d7f2e919efbddeee7d57a766a2d80115694d32"
     },
     "monster.rf3_dragon": {
       "title": "Drachenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Dragon“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Dragon“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "62a62f36848c19625aefd68454174097637ead7cf688fbb9e661efbdeefd5584"
     },
     "monster.rf3_rauko": {
       "title": "Rauko-Kunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Rauko“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Rauko“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "c2e1cfb9b22dbcd2cf0282e230d258037b02d8a45a92bf903a831255cb72cc8e"
     },
     "monster.rf3_undead": {
       "title": "Untotenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Undead“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Undead“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "Spinnenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Spider“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Spider“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
     "monster.rf3_wolf": {
       "title": "Wolfskunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Wolf“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Wolf“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "2e143df4acfbf23db8b83fbc6063a1af2a94992d3611f360e81f35d0c99d2739"
     },
     "monster.rf3_man": {
       "title": "Menschenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Man“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Man“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Elbenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Elf“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Elf“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "Riesenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Giant“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Giant“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "Katzenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Cat“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Cat“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
     "monster.rf3_horror": {
       "title": "Schreckenskreaturen",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Horror“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Horror“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "989f9abe4857c60c9e33955655053c081580d90f27e24dce374fa793bf5abf22"
     },
     "monster.rf3_vampire": {
       "title": "Vampirkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Vampire“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Bane, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Vampire“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "9acdbdf034fb6f517ac6777e0d382f4aa0f7c321b9bb88e781dd71fb002f1df5"
     },
@@ -3614,7 +3614,7 @@
     "status.skip_next_turn": {
       "title": "Ein Zug zur Erholung",
       "steps": [
-        "Deine letzte Aktion oder ein Effekt erfordert eine Erholungsrunde. \"Smite\" ist ein Beispiel dafür. Du musst diese Erholungsrunde abwarten, bevor du eine weitere normale Aktion auswählst."
+        "Deine letzte Aktion oder ein Effekt erfordert eine Erholungsrunde. „Zerschmettern“ ist ein Beispiel dafür. Du musst diese Erholungsrunde abwarten, bevor du eine weitere normale Aktion auswählst."
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },

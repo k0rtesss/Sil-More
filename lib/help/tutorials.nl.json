@@ -59,7 +59,7 @@
     "combat.critical": {
       "title": "Kritieke treffers",
       "steps": [
-        "{detail} Een kritieke treffer voegt schadedobbelstenen toe. Lichte wapens hebben daarvoor een kleinere trefmarge nodig. In het gevecht van dichtbij verlaagt Finesse het kritieke interval met 2 en verhoogt Power het met 1. Subtlety verlaagt het nog eens met 2 bij een geschikt wapen en een vrije tweede hand."
+        "{detail} Een kritieke treffer voegt schadedobbelstenen toe. Lichte wapens hebben daarvoor een kleinere trefmarge nodig. In het gevecht van dichtbij verlaagt Finesse het kritieke interval met 2 en verhoogt Kracht het met 1. Verfijning verlaagt het nog eens met 2 bij een geschikt wapen en een vrije tweede hand."
       ],
       "source_sha256": "d11087fa085415de42d17ff51d890f23bcfb20017281a7c8d37678bd02884f41"
     },

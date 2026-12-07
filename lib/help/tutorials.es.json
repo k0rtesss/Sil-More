@@ -52,7 +52,7 @@
     "combat.surrounded": {
       "title": "Varios enemigos adyacentes",
       "steps": [
-        "Varios enemigos están a tu lado y ganan una bonificación al ataque por rodearte. Una puerta o un paso estrecho limita cuántos pueden alcanzarte a la vez. «Crowd Fighting» reduce a la mitad la bonificación por rodearte."
+        "Varios enemigos están a tu lado y ganan una bonificación al ataque por rodearte. Una puerta o un paso estrecho limita cuántos pueden alcanzarte a la vez. «Combate contra grupos» reduce a la mitad la bonificación por rodearte."
       ],
       "source_sha256": "c3f14764b74a8ed09db31b7acc094e111e88869d43a24fccb3e82d6d121e85ab"
     },
@@ -228,7 +228,7 @@
     "item.shield": {
       "title": "Escudos",
       "steps": [
-        "Un escudo solo sirve si tu arma activa deja una mano libre. Las armas de dos manos normalmente impiden usarlo. Con Blocking, el escudo duplica su protección si no te moviste en el turno anterior."
+        "Un escudo solo sirve si tu arma activa deja una mano libre. Las armas de dos manos normalmente impiden usarlo. Con Bloqueo, el escudo duplica su protección si no te moviste en el turno anterior."
       ],
       "source_sha256": "d33ba72c09fb77c5ac5465870489d3ae5df60fb5a540fd89fd3f5e53cccd3931"
     },
@@ -326,7 +326,7 @@
     "item.horn": {
       "title": "Cuernos",
       "steps": [
-        "Tocar un cuerno gasta voz y hace mucho ruido. Lee el efecto conocido y apunta en la dirección deseada. Normalmente cuesta 20 de voz, o 10 con Channeling. El sonido puede alertar a otras criaturas."
+        "Tocar un cuerno gasta voz y hace mucho ruido. Lee el efecto conocido y apunta en la dirección deseada. Normalmente cuesta 20 de voz, o 10 con Canalización. El sonido puede alertar a otras criaturas."
       ],
       "source_sha256": "5899033d90b74d6290c29c056115381c88d9529a0742bc2df2e81ba709276725"
     },
@@ -475,7 +475,7 @@
     "status.darkened": {
       "title": "Tu luz se atenúa",
       "steps": [
-        "Tu luz ha sido atenuada por un efecto. Esto reduce la iluminación, incluso si tu lámpara tiene combustible. Verifica el estado \"Oscurecido\" y la visibilidad en las proximidades; reabastecer el combustible no elimina este efecto."
+        "Tu luz ha sido atenuada por un efecto. Esto reduce la iluminación, incluso si tu lámpara tiene combustible. Verifica el estado «Oscurecido» y la visibilidad en las proximidades; reabastecer el combustible no elimina este efecto."
       ],
       "source_sha256": "6d2b01c076d77e9092e837f67a0755600238cf63fb9059b5aeaa3db309b2e54f"
     },
@@ -1035,7 +1035,7 @@
     "ability.9.preview": {
       "title": "Ataque en torbellino (Whirlwind Attack)",
       "steps": [
-        "También puedes atacar a un enemigo y, al mismo tiempo, atacar a todos los demás enemigos adyacentes, siempre y cuando haya al menos cinco casillas adyacentes libres. Esto también funciona con los ataques de \"Flanqueo\" y \"Retirada Controlada\". Más enemigos adyacentes pueden ocupar el espacio necesario."
+        "También puedes atacar a un enemigo y, al mismo tiempo, atacar a todos los demás enemigos adyacentes, siempre y cuando haya al menos cinco casillas adyacentes libres. Esto también funciona con los ataques de «Flanqueo» y «Retirada Controlada». Más enemigos adyacentes pueden ocupar el espacio necesario."
       ],
       "source_sha256": "2d2c591ef4896393dcb7606ecc70c25fefce48ce51043ba37e90970672a756d7"
     },
@@ -1106,7 +1106,7 @@
     "ability.22.preview": {
       "title": "Tiro a quemarropa (Point Blank Archery)",
       "steps": [
-        "Si disparas a un monstruo adyacente, ese objetivo no realiza un ataque de oportunidad. Los demás enemigos adyacentes que estén alerta aún pueden hacerlo. Point Blank Archery permite activar un escudo redondo con un arco corto."
+        "Si disparas a un monstruo adyacente, ese objetivo no realiza un ataque de oportunidad. Los demás enemigos adyacentes que estén alerta aún pueden hacerlo. Tiro a quemarropa permite activar un escudo redondo con un arco corto."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
@@ -1933,56 +1933,56 @@
     "terrain.40": {
       "title": "Puertas atascadas",
       "steps": [
-        "Una puerta atascada no se abre normalmente. Consulta «Bash» u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
+        "Una puerta atascada no se abre normalmente. Consulta «Derribar» (Bash) u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
       ],
       "source_sha256": "acde484c18dfe6bc62b220294d221a97ab17c8ed338022d7a695bb493787e196"
     },
     "terrain.41": {
       "title": "Puerta atascada",
       "steps": [
-        "Una puerta atascada no se abre normalmente. Consulta «Bash» u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
+        "Una puerta atascada no se abre normalmente. Consulta «Derribar» (Bash) u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.42": {
       "title": "Puerta atascada",
       "steps": [
-        "Una puerta atascada no se abre normalmente. Consulta «Bash» u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
+        "Una puerta atascada no se abre normalmente. Consulta «Derribar» (Bash) u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.43": {
       "title": "Puerta atascada",
       "steps": [
-        "Una puerta atascada no se abre normalmente. Consulta «Bash» u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
+        "Una puerta atascada no se abre normalmente. Consulta «Derribar» (Bash) u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.44": {
       "title": "Puerta atascada",
       "steps": [
-        "Una puerta atascada no se abre normalmente. Consulta «Bash» u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
+        "Una puerta atascada no se abre normalmente. Consulta «Derribar» (Bash) u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.45": {
       "title": "Puerta atascada",
       "steps": [
-        "Una puerta atascada no se abre normalmente. Consulta «Bash» u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
+        "Una puerta atascada no se abre normalmente. Consulta «Derribar» (Bash) u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.46": {
       "title": "Puerta atascada",
       "steps": [
-        "Una puerta atascada no se abre normalmente. Consulta «Bash» u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
+        "Una puerta atascada no se abre normalmente. Consulta «Derribar» (Bash) u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.47": {
       "title": "Puerta atascada",
       "steps": [
-        "Una puerta atascada no se abre normalmente. Consulta «Bash» u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
+        "Una puerta atascada no se abre normalmente. Consulta «Derribar» (Bash) u otra forma disponible de pasar. Derribar la puerta lleva tiempo y hace ruido. Un desvío puede ser más seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
@@ -2263,7 +2263,7 @@
     "effect.206": {
       "title": "Recarga — efecto conocido",
       "steps": [
-        "Devuelve cargas al bastón elegido. Con Channeling, una gema de recarga restaura el doble de cargas. Comprueba el bastón y sus cargas antes de confirmar. Cancelar la selección conserva el uso."
+        "Devuelve cargas al bastón elegido. Con Canalización, una gema de recarga restaura el doble de cargas. Comprueba el bastón y sus cargas antes de confirmar. Cancelar la selección conserva el uso."
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
@@ -2711,21 +2711,21 @@
     "quest.progress": {
       "title": "Progreso de la misión",
       "steps": [
-        "{detail} Consulta «Quests» para ver el objetivo pendiente y las restricciones. Incluso tras alcanzar el objetivo, quizá tengas que volver a recoger la recompensa."
+        "{detail} Consulta «Misiones» para ver el objetivo pendiente y las restricciones. Incluso tras alcanzar el objetivo, quizá tengas que volver a recoger la recompensa."
       ],
       "source_sha256": "f01b40c27b5554bae219cbd79a200bc253080620dbd7c9973fcb8c36919bcf5e"
     },
     "quest.completed": {
       "title": "Misión cumplida",
       "steps": [
-        "{detail} Consulta el resultado y la recompensa en «Quests». Si el objetivo está cumplido pero falta reclamar la recompensa, sigue las instrucciones para volver. Un juramento desbloqueado debe elegirse por separado."
+        "{detail} Consulta el resultado y la recompensa en «Misiones». Si el objetivo está cumplido pero falta reclamar la recompensa, sigue las instrucciones para volver. Un juramento desbloqueado debe elegirse por separado."
       ],
       "source_sha256": "ac6492c18cde994e71777533bbdf446168133b8a8ed94777929f8ab06298d450"
     },
     "quest.failed": {
       "title": "Misión fallida",
       "steps": [
-        "{detail} Consulta la causa y las consecuencias en «Quests». La acción que provocó el fracaso ya ocurrió. Otro héroe de esta saga podría encontrar oportunidades distintas."
+        "{detail} Consulta la causa y las consecuencias en «Misiones». La acción que provocó el fracaso ya ocurrió. Otro héroe de esta saga podría encontrar oportunidades distintas."
       ],
       "source_sha256": "ac468e0ab024628f128752a3715951099090cfd39d3a4223ee639136a4d5b935"
     },
@@ -2844,7 +2844,7 @@
     "quest.1": {
       "title": "Tulkas el Fuerte",
       "steps": [
-        "{detail} Caza a la criatura indicada en «Quests» y vuelve con Tulkas para recibir la recompensa. Consulta los ataques conocidos de la criatura antes de enfrentarte a ella."
+        "{detail} Caza a la criatura indicada en «Misiones» y vuelve con Tulkas para recibir la recompensa. Consulta los ataques conocidos de la criatura antes de enfrentarte a ella."
       ],
       "source_sha256": "122273fe7ed2b38312b361b2f5607c8b838595b2cc4905172a1b8532c3d6f2ad"
     },
@@ -2858,7 +2858,7 @@
     "quest.3": {
       "title": "Mandos el Juez",
       "steps": [
-        "{detail} Cumple el encargo de Mandos relacionado con el espíritu atado y recoge la recompensa. Consulta el objetivo exacto en «Quests». Si sales del nivel antes de recibir la recompensa, abandonas la misión."
+        "{detail} Cumple el encargo de Mandos relacionado con el espíritu atado y recoge la recompensa. Consulta el objetivo exacto en «Misiones». Si sales del nivel antes de recibir la recompensa, abandonas la misión."
       ],
       "source_sha256": "a5e15e78f02946cbd295ae422bad111088902f615f8033c7085d13be31677443"
     },
@@ -2872,14 +2872,14 @@
     "quest.5": {
       "title": "Oromë, el Gran Cazador",
       "steps": [
-        "{detail} La caza cuenta por separado lobos, arañas, serpientes y vampiros. Consulta cada contador en «Quests». Las presas que sobran de un grupo no cuentan para la cuota de otro."
+        "{detail} La caza cuenta por separado lobos, arañas, serpientes y vampiros. Consulta cada contador en «Misiones». Las presas que sobran de un grupo no cuentan para la cuota de otro."
       ],
       "source_sha256": "fa30aed71e692886518c943a0091fe1a01f7a3b8d3f5a37a03037c447a10c3e5"
     },
     "quest.6": {
       "title": "Varda, señora de las estrellas",
       "steps": [
-        "{detail} Consulta el destino revelado en «Quests». La prueba de Varda se encuentra en el primer nivel que alcances más allá de 500 pies. Mata a Duruin antes de salir de ese nivel o perderás la misión. Planifica el descenso antes de entrar. Los lugares sin explorar siguen siendo desconocidos."
+        "{detail} Consulta el destino revelado en «Misiones». La prueba de Varda se encuentra en el primer nivel que alcances más allá de 500 pies. Mata a Duruin antes de salir de ese nivel o perderás la misión. Planifica el descenso antes de entrar. Los lugares sin explorar siguen siendo desconocidos."
       ],
       "source_sha256": "9dc0677bf69588ffd86ce8f9bdc9305838915f2e0d6f341e01b209c27f575bc2"
     },
@@ -3460,98 +3460,98 @@
     "monster.rf3_orc": {
       "title": "Los orcos",
       "steps": [
-        "Esta criatura pertenece al grupo «Orc». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Orc». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
     "monster.rf3_troll": {
       "title": "Los troles",
       "steps": [
-        "Esta criatura pertenece al grupo «Troll». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Troll». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "bb4f5e7e8c6d985ce34076876ff37496bae6e2e3501a92db5bb13411d4adfc9c"
     },
     "monster.rf3_serpent": {
       "title": "Las serpientes",
       "steps": [
-        "Esta criatura pertenece al grupo «Serpent». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Serpent». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "59e1937d197421e2e0a991f662d7f2e919efbddeee7d57a766a2d80115694d32"
     },
     "monster.rf3_dragon": {
       "title": "Los dragones",
       "steps": [
-        "Esta criatura pertenece al grupo «Dragon». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Dragon». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "62a62f36848c19625aefd68454174097637ead7cf688fbb9e661efbdeefd5584"
     },
     "monster.rf3_rauko": {
       "title": "Los raukar",
       "steps": [
-        "Esta criatura pertenece al grupo «Rauko». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Rauko». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "c2e1cfb9b22dbcd2cf0282e230d258037b02d8a45a92bf903a831255cb72cc8e"
     },
     "monster.rf3_undead": {
       "title": "Los muertos vivientes",
       "steps": [
-        "Esta criatura pertenece al grupo «Undead». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Undead». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "Las arañas",
       "steps": [
-        "Esta criatura pertenece al grupo «Spider». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Spider». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
     "monster.rf3_wolf": {
       "title": "Los lobos",
       "steps": [
-        "Esta criatura pertenece al grupo «Wolf». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Wolf». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "2e143df4acfbf23db8b83fbc6063a1af2a94992d3611f360e81f35d0c99d2739"
     },
     "monster.rf3_man": {
       "title": "Los humanos",
       "steps": [
-        "Esta criatura pertenece al grupo «Man». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Man». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Los elfos",
       "steps": [
-        "Esta criatura pertenece al grupo «Elf». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Elf». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "Los gigantes",
       "steps": [
-        "Esta criatura pertenece al grupo «Giant». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Giant». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "Los felinos",
       "steps": [
-        "Esta criatura pertenece al grupo «Cat». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Cat». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
     "monster.rf3_horror": {
       "title": "Los horrores",
       "steps": [
-        "Esta criatura pertenece al grupo «Horror». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Horror». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "989f9abe4857c60c9e33955655053c081580d90f27e24dce374fa793bf5abf22"
     },
     "monster.rf3_vampire": {
       "title": "Los vampiros",
       "steps": [
-        "Esta criatura pertenece al grupo «Vampire». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Bane, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo «Vampire». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "9acdbdf034fb6f517ac6777e0d382f4aa0f7c321b9bb88e781dd71fb002f1df5"
     },
@@ -3614,7 +3614,7 @@
     "status.skip_next_turn": {
       "title": "Un turno para recuperarse",
       "steps": [
-        "Tu última acción o un efecto requiere un turno de recuperación. \"Smite\" es un ejemplo. Debes esperar a que se complete ese turno de recuperación antes de elegir otra acción normal."
+        "Tu última acción o un efecto requiere un turno de recuperación. «Golpe devastador» es un ejemplo. Debes esperar a que se complete ese turno de recuperación antes de elegir otra acción normal."
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },

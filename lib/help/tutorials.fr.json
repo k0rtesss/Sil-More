@@ -52,7 +52,7 @@
     "combat.surrounded": {
       "title": "Plusieurs ennemis au contact",
       "steps": [
-        "Plusieurs ennemis vous entourent et bénéficient d’un bonus d’attaque. Une porte ou un passage étroit limite le nombre d’adversaires pouvant vous atteindre à la fois. L’aptitude « Crowd Fighting » réduit de moitié leur bonus d’encerclement."
+        "Plusieurs ennemis vous entourent et bénéficient d’un bonus d’attaque. Une porte ou un passage étroit limite le nombre d’adversaires pouvant vous atteindre à la fois. L’aptitude « Combat en infériorité numérique » réduit de moitié leur bonus d’encerclement."
       ],
       "source_sha256": "c3f14764b74a8ed09db31b7acc094e111e88869d43a24fccb3e82d6d121e85ab"
     },
@@ -228,7 +228,7 @@
     "item.shield": {
       "title": "Boucliers",
       "steps": [
-        "Un bouclier ne sert que si votre arme active laisse une main libre. Une arme à deux mains empêche normalement de l’utiliser. Avec Blocking, le bouclier double sa protection si vous n’avez pas bougé au tour précédent."
+        "Un bouclier ne sert que si votre arme active laisse une main libre. Une arme à deux mains empêche normalement de l’utiliser. Avec Blocage, le bouclier double sa protection si vous n’avez pas bougé au tour précédent."
       ],
       "source_sha256": "d33ba72c09fb77c5ac5465870489d3ae5df60fb5a540fd89fd3f5e53cccd3931"
     },
@@ -242,7 +242,7 @@
     "item.amulet": {
       "title": "Amulettes",
       "steps": [
-        "Les amulettes peuvent conférer des bonus, des résistances ou des aptitudes spéciales. Vérifiez aussi leurs inconvénients. Le menu des bijoux (« Jewelry ») permet d’équiper une amulette et de gérer vos parures d’anneaux et d’amulettes enregistrées."
+        "Les amulettes peuvent conférer des bonus, des résistances ou des aptitudes spéciales. Vérifiez aussi leurs inconvénients. Le menu des bijoux (« Bijoux ») permet d’équiper une amulette et de gérer vos parures d’anneaux et d’amulettes enregistrées."
       ],
       "source_sha256": "97c5c4ffecf8221f8c3c822a7a59478e152a57018e0da48231ef0748f4ead8ba"
     },
@@ -326,7 +326,7 @@
     "item.horn": {
       "title": "Cors",
       "steps": [
-        "Un cor consomme de la voix et fait beaucoup de bruit. Lisez l’effet connu et visez dans la direction voulue. Le coût habituel est de 20 points de voix, ou 10 avec Channeling. Sonner du cor peut alerter d’autres créatures."
+        "Un cor consomme de la voix et fait beaucoup de bruit. Lisez l’effet connu et visez dans la direction voulue. Le coût habituel est de 20 points de voix, ou 10 avec Canalisation. Sonner du cor peut alerter d’autres créatures."
       ],
       "source_sha256": "5899033d90b74d6290c29c056115381c88d9529a0742bc2df2e81ba709276725"
     },
@@ -391,7 +391,7 @@
     "status.diseased": {
       "title": "Maladie",
       "steps": [
-        "{detail} En cas d’exposition, l’une des huit maladies est tirée au sort. Une fois guérie, elle ne peut plus vous infecter pendant cette tentative. Une herbe de guérison soigne toutes les maladies, même avant le diagnostic. C’est la seule herbe efficace contre la peste d’Angband. Pour chacune des autres maladies, une autre herbe curative est tirée au sort. Une potion de guérison ou du Miruvor soigne également toutes les maladies. La maladie ôte immédiatement 1 point de constitution, puis 1 point d’un attribut aléatoire tous les 150 tours de jeu, repos compris (300 tours avec Hardiness). Hardiness divise aussi par deux le risque d’infection. Avec Alchemy, une gemme de connaissance de soi révèle le nom de la maladie et l’herbe qui la soigne. Sans Alchemy, chaque utilisation a 50 % de chances de révéler le nom. Une fois le nom connu, chaque utilisation a 50 % de chances de révéler l’herbe. En récompense de quête, un captif humain ou elfe peut poser un diagnostic complet. Pour toute maladie autre que la peste d’Angband, il peut à la place poser le diagnostic et vous donner une herbe adaptée à manger. Vos découvertes et votre immunité sont sauvegardées. La guérison annule les malus de la maladie et vous immunise contre elle. Lorsqu’une herbe guérit votre maladie, la guérison remplace ses effets et son apport nutritif habituels. Les autres herbes agissent normalement."
+        "{detail} En cas d’exposition, l’une des huit maladies est tirée au sort. Une fois guérie, elle ne peut plus vous infecter pendant cette tentative. Une herbe de guérison soigne toutes les maladies, même avant le diagnostic. C’est la seule herbe efficace contre la peste d’Angband. Pour chacune des autres maladies, une autre herbe curative est tirée au sort. Une potion de guérison ou du Miruvor soigne également toutes les maladies. La maladie ôte immédiatement 1 point de constitution, puis 1 point d’un attribut aléatoire tous les 150 tours de jeu, repos compris (300 tours avec Hardiness). Robustesse divise aussi par deux le risque d’infection. Avec Alchimie, une gemme de connaissance de soi révèle le nom de la maladie et l’herbe qui la soigne. Sans Alchimie, chaque utilisation a 50 % de chances de révéler le nom. Une fois le nom connu, chaque utilisation a 50 % de chances de révéler l’herbe. En récompense de quête, un captif humain ou elfe peut poser un diagnostic complet. Pour toute maladie autre que la peste d’Angband, il peut à la place poser le diagnostic et vous donner une herbe adaptée à manger. Vos découvertes et votre immunité sont sauvegardées. La guérison annule les malus de la maladie et vous immunise contre elle. Lorsqu’une herbe guérit votre maladie, la guérison remplace ses effets et son apport nutritif habituels. Les autres herbes agissent normalement."
       ],
       "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494"
     },
@@ -405,35 +405,35 @@
     "status.cut": {
       "title": "Saignement",
       "steps": [
-        "{detail} Le saignement inflige des dégâts au fil du temps et bloque la régénération normale des points de vie. Au prochain déclenchement, vous perdrez autant de points de vie qu’un cinquième de la gravité actuelle du saignement, arrondi à l’entier supérieur. Une herbe de guérison, une potion de guérison ou du Miruvor divise le saignement par deux. Le chant d’hémostase (« Song of Staunching ») l’arrête quand son effet se déclenche."
+        "{detail} Le saignement inflige des dégâts au fil du temps et bloque la régénération normale des points de vie. Au prochain déclenchement, vous perdrez autant de points de vie qu’un cinquième de la gravité actuelle du saignement, arrondi à l’entier supérieur. Une herbe de guérison, une potion de guérison ou du Miruvor divise le saignement par deux. Le chant d’hémostase (« Chant d’hémostase ») l’arrête quand son effet se déclenche."
       ],
       "source_sha256": "8d58c7eb4486bb4e5e87df5c41298c08dd3dce15f08ecb42fd5e3f2d4c2985ab"
     },
     "status.stun": {
       "title": "Étourdissement",
       "steps": [
-        "{detail} L’étourdissement réduit toutes vos compétences de 2 points, ou de 4 points à partir d’une gravité de 50. Si la gravité dépasse 100, vous perdez connaissance et ne pouvez plus agir. Buvez une potion de clarté (« Clarity ») ou du Miruvor pour dissiper l’étourdissement tant que vous pouvez encore agir."
+        "{detail} L’étourdissement réduit toutes vos compétences de 2 points, ou de 4 points à partir d’une gravité de 50. Si la gravité dépasse 100, vous perdez connaissance et ne pouvez plus agir. Buvez une potion de clarté (« Clarté ») ou du Miruvor pour dissiper l’étourdissement tant que vous pouvez encore agir."
       ],
       "source_sha256": "3e8b128e72352e22428e57ba9475c2566409c7796684a4e1c19e379bd193140f"
     },
     "status.afraid": {
       "title": "Peur",
       "steps": [
-        "La peur empêche les attaques normales au corps à corps et vous empêche de viser correctement à distance. Si possible, repliez-vous ou utilisez un remède connu. Le Miruvor ou la liqueur d’Orque (« Orcish Liquor ») dissipe la peur. La liqueur d’Orque peut aussi vous étourdir."
+        "La peur empêche les attaques normales au corps à corps et vous empêche de viser correctement à distance. Si possible, repliez-vous ou utilisez un remède connu. Le Miruvor ou la liqueur d’Orque (« Liqueur orque ») dissipe la peur. La liqueur d’Orque peut aussi vous étourdir."
       ],
       "source_sha256": "e843801085e0bbe0b55dd5c47c3c7ed165e3fa81c40b1ca468f19d7ae5f1537a"
     },
     "status.confused": {
       "title": "Confusion",
       "steps": [
-        "La confusion perturbe les déplacements et la visée. Une potion de clarté (« Clarity ») ou du Miruvor la dissipe. Soyez prudent : quand votre personnage est confus, l’action effectivement réalisée peut différer de celle que vous avez indiquée."
+        "La confusion perturbe les déplacements et la visée. Une potion de clarté (« Clarté ») ou du Miruvor la dissipe. Soyez prudent : quand votre personnage est confus, l’action effectivement réalisée peut différer de celle que vous avez indiquée."
       ],
       "source_sha256": "03a63156cd7a570b94fb83b8f75df6d441b1ebf8aceb7b044c6aaf1dbcf53bf3"
     },
     "status.blind": {
       "title": "Cécité",
       "steps": [
-        "Vous êtes aveugle. Les cases de la carte dont vous vous souvenez ne montrent pas la position actuelle des créatures. Une potion de vision véritable (« True Sight ») ou du Miruvor rend la vue. Remplir votre lanterne ne vous rendra pas la vue."
+        "Vous êtes aveugle. Les cases de la carte dont vous vous souvenez ne montrent pas la position actuelle des créatures. Une potion de vision véritable (« Vision véritable ») ou du Miruvor rend la vue. Remplir votre lanterne ne vous rendra pas la vue."
       ],
       "source_sha256": "b7eb71f15bd956da8ebecb215425fdf65e62ee70b6a6aaa66a241e1502c48f37"
     },
@@ -454,7 +454,7 @@
     "status.slow": {
       "title": "Ralentissement",
       "steps": [
-        "Vous êtes ralenti et agissez moins souvent que vos ennemis. L’effet de rapidité (« Quickness ») peut compenser la perte de vitesse tant qu’il dure. L’état de ralentissement reste actif. Réévaluez les menaces proches avant de consacrer un tour à une action."
+        "Vous êtes ralenti et agissez moins souvent que vos ennemis. L’effet de rapidité (« Rapidité ») peut compenser la perte de vitesse tant qu’il dure. L’état de ralentissement reste actif. Réévaluez les menaces proches avant de consacrer un tour à une action."
       ],
       "source_sha256": "aab0747c121d1eb6e6743bce0b3657711c3e331ed1f089e033539038d0cc44d0"
     },
@@ -468,7 +468,7 @@
     "status.rage": {
       "title": "Rage",
       "steps": [
-        "La rage confère +1 en force et en constitution, −1 en dextérité et en grâce, une résistance à la peur et une attaque spéciale au corps à corps. Enragé, vous êtes moins attentif à ce qui vous entoure et vous ne pouvez pas passer en mode furtif. Une potion de clarté (« Clarity ») met fin à la rage."
+        "La rage confère +1 en force et en constitution, −1 en dextérité et en grâce, une résistance à la peur et une attaque spéciale au corps à corps. Enragé, vous êtes moins attentif à ce qui vous entoure et vous ne pouvez pas passer en mode furtif. Une potion de clarté (« Clarté ») met fin à la rage."
       ],
       "source_sha256": "b71354e1749cf204ec194a78b4db5cb5e32e79b2bcbe0b2a874b3070a28d3483"
     },
@@ -517,7 +517,7 @@
     "status.tim_invis": {
       "title": "Vision véritable",
       "steps": [
-        "La vision véritable (« True Sight ») aide à repérer les créatures invisibles et confère une résistance à la cécité et aux hallucinations. La détection des ennemis invisibles reste soumise aux tests de détection, à la portée et à la ligne de vue."
+        "La vision véritable (« Vision véritable ») aide à repérer les créatures invisibles et confère une résistance à la cécité et aux hallucinations. La détection des ennemis invisibles reste soumise aux tests de détection, à la portée et à la ligne de vue."
       ],
       "source_sha256": "f97de24e619e45788f3482c7fbcb9e085f9f9534d04629026c2befb968955705"
     },
@@ -566,7 +566,7 @@
     "status.voice": {
       "title": "Peu de points de voix",
       "steps": [
-        "{detail} Vous dépensez des points de voix pour chanter et sonner du cor. Vous les récupérez quand vous ne chantez pas. Une potion de voix (« Voice ») ou du Miruvor rend tous les points de voix. L’Esgalduin rend un quart du maximum."
+        "{detail} Vous dépensez des points de voix pour chanter et sonner du cor. Vous les récupérez quand vous ne chantez pas. Une potion de voix (« Voix ») ou du Miruvor rend tous les points de voix. L’Esgalduin rend un quart du maximum."
       ],
       "source_sha256": "567b6e2a6c12ddae043e149fefda01e56b903b9138acdb2078cc363ec7c2126c"
     },
@@ -690,7 +690,7 @@
     "status.drain.remedy": {
       "title": "Restaurer les attributs",
       "steps": [
-        "Une herbe de restauration (« Restoration ») rend jusqu’à 3 points perdus dans chaque attribut. La récupération offerte par les potions d’attribut dépend de certaines conditions. Lisez la description avant de choisir. Un remède connu est disponible. Vous pouvez passer la leçon pour agir autrement.",
+        "Une herbe de restauration (« Restauration ») rend jusqu’à 3 points perdus dans chaque attribut. La récupération offerte par les potions d’attribut dépend de certaines conditions. Lisez la description avant de choisir. Un remède connu est disponible. Vous pouvez passer la leçon pour agir autrement.",
         "Choisissez puis utilisez un remède connu contre la perte d’attributs. Utiliser un objet adapté termine l’exercice. Pour le conserver, annulez la sélection ou choisissez « Passer la leçon »."
       ],
       "source_sha256": "5aea5434829a72ca53d3170d1bd31eebb55aaa5c375da9b135e151a5b51c4b67"
@@ -992,8 +992,8 @@
     "ability.3.preview": {
       "title": "Lancer (Throwing)",
       "steps": [
-        "Donne +1 en attaque avec les armes de jet, divise par deux les malus de distance et facilite les critiques au lancer. Si vous apprenez vous-même « Throwing », les armes de jet occupent 20 % de volume en moins au baudrier. Vous pouvez aussi lancer rapidement les dagues du baudrier si vous n’avez aucune arme de mêlée équipée ou si votre arme active est une arme de mêlée à une main ou à une main et demie, une arme de jet ou un arc court.",
-        "Avant votre prochaine action, vous pouvez changer une fois d’arme sans y consacrer de tour en passant d’une arme de jet à une autre. « Warden » étend cette possibilité aux changements entre armes de mêlée et armes de jet ou entre deux armes de mêlée. « Versatility » l’étend aux changements entre arcs et armes de jet ou entre deux arcs. Avec les deux aptitudes, vous pouvez effectuer ce changement quelle que soit l’arme active."
+        "Donne +1 en attaque avec les armes de jet, divise par deux les malus de distance et facilite les critiques au lancer. Si vous apprenez vous-même « Lancer », les armes de jet occupent 20 % de volume en moins au baudrier. Vous pouvez aussi lancer rapidement les dagues du baudrier si vous n’avez aucune arme de mêlée équipée ou si votre arme active est une arme de mêlée à une main ou à une main et demie, une arme de jet ou un arc court.",
+        "Avant votre prochaine action, vous pouvez changer une fois d’arme sans y consacrer de tour en passant d’une arme de jet à une autre. « Gardien » étend cette possibilité aux changements entre armes de mêlée et armes de jet ou entre deux armes de mêlée. « Polyvalence » l’étend aux changements entre arcs et armes de jet ou entre deux arcs. Avec les deux aptitudes, vous pouvez effectuer ce changement quelle que soit l’arme active."
       ],
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
@@ -1035,7 +1035,7 @@
     "ability.9.preview": {
       "title": "Attaque tourbillonnante (Whirlwind Attack)",
       "steps": [
-        "Après avoir attaqué un ennemi, vous pouvez également attaquer tous les autres ennemis adjacents si au moins cinq cases adjacentes sont libres. L’aptitude fonctionne aussi avec les attaques de « Flanking » et de « Controlled Retreat ». Si trop d’ennemis vous entourent, elle risque de manquer de place."
+        "Après avoir attaqué un ennemi, vous pouvez également attaquer tous les autres ennemis adjacents si au moins cinq cases adjacentes sont libres. L’aptitude fonctionne aussi avec les attaques de « Attaque de flanc » et de « Repli maîtrisé ». Si trop d’ennemis vous entourent, elle risque de manquer de place."
       ],
       "source_sha256": "2d2c591ef4896393dcb7606ecc70c25fefce48ce51043ba37e90970672a756d7"
     },
@@ -1077,8 +1077,8 @@
     "ability.15.preview": {
       "title": "Gardien (Warden)",
       "steps": [
-        "Si vous avez investi plus de points en mêlée qu’en tir à l’arc, « Warden » ajoute au tir à l’arc la moitié de l’écart, arrondie à l’entier inférieur. Si « Versatility » est aussi active, le bonus est alors égal au tiers des points investis en mêlée, arrondi à l’entier supérieur. Les bonus d’attributs et d’équipement n’entrent pas dans ce calcul.",
-        "Avant votre prochaine action, vous pouvez changer une fois d’arme sans y consacrer de tour en passant d’une arme de mêlée à un arc. « Throwing » permet aussi de passer d’une arme de mêlée à une arme de jet, dans les deux sens, ou entre deux armes de mêlée. « Versatility » permet aussi de passer entre deux armes de mêlée ou entre deux arcs."
+        "Si vous avez investi plus de points en mêlée qu’en tir à l’arc, « Gardien » ajoute au tir à l’arc la moitié de l’écart, arrondie à l’entier inférieur. Si « Polyvalence » est aussi active, le bonus est alors égal au tiers des points investis en mêlée, arrondi à l’entier supérieur. Les bonus d’attributs et d’équipement n’entrent pas dans ce calcul.",
+        "Avant votre prochaine action, vous pouvez changer une fois d’arme sans y consacrer de tour en passant d’une arme de mêlée à un arc. « Lancer » permet aussi de passer d’une arme de mêlée à une arme de jet, dans les deux sens, ou entre deux armes de mêlée. « Polyvalence » permet aussi de passer entre deux armes de mêlée ou entre deux arcs."
       ],
       "source_sha256": "5dd794eb47016cb523d154c563c53e7a00e660970b2d27e97bff8dc4ab882fc9"
     },
@@ -1092,7 +1092,7 @@
     "ability.20.preview": {
       "title": "Déroute (Rout)",
       "steps": [
-        "Gagnez +5 en dextérité quand vous tirez sur un ennemi en fuite. Vérifiez d’abord votre serment. Le serment de vaillance (« Oath of Valour ») interdit de blesser ces ennemis."
+        "Gagnez +5 en dextérité quand vous tirez sur un ennemi en fuite. Vérifiez d’abord votre serment. Le serment de vaillance (« Serment du cœur vaillant ») interdit de blesser ces ennemis."
       ],
       "source_sha256": "438830917961ee81cae51b71f3e97927999d2715d2f4c6272fe08d72313c482f"
     },
@@ -1106,7 +1106,7 @@
     "ability.22.preview": {
       "title": "Tir à bout portant (Point Blank Archery)",
       "steps": [
-        "Quand vous tirez sur un monstre adjacent, la cible ne peut pas porter d’attaque d’opportunité. Les autres ennemis adjacents en alerte le peuvent encore. Point Blank Archery permet d’activer un bouclier rond avec un arc court."
+        "Quand vous tirez sur un monstre adjacent, la cible ne peut pas porter d’attaque d’opportunité. Les autres ennemis adjacents en alerte le peuvent encore. Tir à bout portant permet d’activer un bouclier rond avec un arc court."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
@@ -1127,8 +1127,8 @@
     "ability.25.preview": {
       "title": "Polyvalence (Versatility)",
       "steps": [
-        "Si vous avez investi plus de points en tir à l’arc qu’en mêlée, « Versatility » ajoute à la mêlée la moitié de l’écart, arrondie à l’entier inférieur. Si « Warden » est aussi active, le bonus est alors égal au tiers des points investis en tir à l’arc, arrondi à l’entier supérieur. Les bonus d’attributs et d’équipement n’entrent pas dans ce calcul.",
-        "Avant votre prochaine action, vous pouvez changer une fois d’arme sans y consacrer de tour en passant d’un arc à une arme de mêlée. « Throwing » permet aussi de passer d’un arc à une arme de jet, dans les deux sens, ou entre deux arcs. « Warden » permet aussi de passer entre deux armes de mêlée ou entre deux arcs."
+        "Si vous avez investi plus de points en tir à l’arc qu’en mêlée, « Polyvalence » ajoute à la mêlée la moitié de l’écart, arrondie à l’entier inférieur. Si « Gardien » est aussi active, le bonus est alors égal au tiers des points investis en tir à l’arc, arrondi à l’entier supérieur. Les bonus d’attributs et d’équipement n’entrent pas dans ce calcul.",
+        "Avant votre prochaine action, vous pouvez changer une fois d’arme sans y consacrer de tour en passant d’un arc à une arme de mêlée. « Lancer » permet aussi de passer d’un arc à une arme de jet, dans les deux sens, ou entre deux arcs. « Gardien » permet aussi de passer entre deux armes de mêlée ou entre deux arcs."
       ],
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
     },
@@ -1247,7 +1247,7 @@
     "ability.61.preview": {
       "title": "Assassinat (Assassination)",
       "steps": [
-        "Votre bonus d’attaque en mêlée est égal à votre discrétion contre les ennemis qui ne sont pas en alerte ou que le chant du déguisement (« Song of Disguise ») trompe actuellement."
+        "Votre bonus d’attaque en mêlée est égal à votre discrétion contre les ennemis qui ne sont pas en alerte ou que le chant du déguisement (« Chant du déguisement ») trompe actuellement."
       ],
       "source_sha256": "97a8096a910f3f931fae48805e3388002a738b711f875ef0bebeaf9cd719bf68"
     },
@@ -1366,7 +1366,7 @@
     "ability.100.preview": {
       "title": "Briser les malédictions (Curse Breaking)",
       "steps": [
-        "Les malédictions ordinaires d’un objet se brisent quand vous le retirez. Vous bénéficiez d’un bonus important à l’identification, surtout pour les objets maudits. Les gemmes de sainteté (« Gems of Sanctity ») peuvent aussi supprimer certaines propriétés spéciales maudites."
+        "Les malédictions ordinaires d’un objet se brisent quand vous le retirez. Vous bénéficiez d’un bonus important à l’identification, surtout pour les objets maudits. Les gemmes de sainteté (« Gems of Sainteté ») peuvent aussi supprimer certaines propriétés spéciales maudites."
       ],
       "source_sha256": "344ae6b5aa841ef6d9138e785ec0722b46710f0cbb5a244360a2952bb8c496c3"
     },
@@ -1604,7 +1604,7 @@
     "ability.153.preview": {
       "title": "Chant du déguisement (Song of Disguise)",
       "steps": [
-        "Vous ne pouvez pas commencer le chant du déguisement (« Song of Disguise ») si une créature non pacifique et en alerte vous observe. Si vous attaquez, le déguisement prend fin. À chaque round, la valeur effective de votre compétence de chant, augmentée de 5 et de votre volonté, s’oppose à la somme de la volonté et de la perception de l’ennemi. Vous subissez des malus contre les observateurs, les créatures qui ont déjà percé le déguisement et les assaillants récents. La distance vous avantage. En cas de réussite, la créature se laisse tromper pour le round en cours."
+        "Vous ne pouvez pas commencer le chant du déguisement (« Chant du déguisement ») si une créature non pacifique et en alerte vous observe. Si vous attaquez, le déguisement prend fin. À chaque round, la valeur effective de votre compétence de chant, augmentée de 5 et de votre volonté, s’oppose à la somme de la volonté et de la perception de l’ennemi. Vous subissez des malus contre les observateurs, les créatures qui ont déjà percé le déguisement et les assaillants récents. La distance vous avantage. En cas de réussite, la créature se laisse tromper pour le round en cours."
       ],
       "source_sha256": "ffcb20e82e8fd8719af2c62af53acf01f8b545a4221d2ddbd1ecb317ccd0502f"
     },
@@ -1702,7 +1702,7 @@
     "ability.167.preview": {
       "title": "Serment du cœur vaillant (Oath of the Valorous Heart)",
       "steps": [
-        "Le serment de vaillance (« Oath of Valour ») confère +1 en force. Nuire à un ennemi en fuite, même indirectement, rompt le serment. Un ennemi en fuite a perdu courage. Les créatures endormies ou qui ne se doutent de rien ne sont pas pour autant en fuite."
+        "Le serment de vaillance (« Serment du cœur vaillant ») confère +1 en force. Nuire à un ennemi en fuite, même indirectement, rompt le serment. Un ennemi en fuite a perdu courage. Les créatures endormies ou qui ne se doutent de rien ne sont pas pour autant en fuite."
       ],
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
@@ -1933,56 +1933,56 @@
     "terrain.40": {
       "title": "Portes coincées",
       "steps": [
-        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Bash » ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
+        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Enfoncer » (Bash) ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
       ],
       "source_sha256": "acde484c18dfe6bc62b220294d221a97ab17c8ed338022d7a695bb493787e196"
     },
     "terrain.41": {
       "title": "Porte coincée",
       "steps": [
-        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Bash » ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
+        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Enfoncer » (Bash) ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.42": {
       "title": "Porte coincée",
       "steps": [
-        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Bash » ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
+        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Enfoncer » (Bash) ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.43": {
       "title": "Porte coincée",
       "steps": [
-        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Bash » ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
+        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Enfoncer » (Bash) ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.44": {
       "title": "Porte coincée",
       "steps": [
-        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Bash » ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
+        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Enfoncer » (Bash) ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.45": {
       "title": "Porte coincée",
       "steps": [
-        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Bash » ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
+        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Enfoncer » (Bash) ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.46": {
       "title": "Porte coincée",
       "steps": [
-        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Bash » ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
+        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Enfoncer » (Bash) ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.47": {
       "title": "Porte coincée",
       "steps": [
-        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Bash » ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
+        "Une porte coincée ne s’ouvre pas normalement. Vérifiez si vous pouvez l’enfoncer avec « Enfoncer » (Bash) ou passer ailleurs. Enfoncer une porte prend du temps et fait du bruit. Un détour peut être plus sûr."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
@@ -2165,7 +2165,7 @@
       "title": "Eau peu profonde",
       "steps": [
         "Entrer dans l’eau peu profonde, s’y déplacer ou en sortir demande 50 % de temps de déplacement en plus. Les éclaboussures imposent un malus de -3 en discrétion. Rester immobile ne coûte pas de temps supplémentaire. L’eau interrompt votre piste olfactive, mais les ennemis peuvent encore vous suivre à la vue ou au bruit.",
-        "Si vous êtes en bonne santé, chaque entrée à pied sur une case d’eau présente un risque d’infection de base de 0,5 %, avant application de l’immunité ou de Hardiness. Rester immobile ne déclenche pas de nouveau jet d’infection. Un saut réussi évite le contact et les éclaboussures, mais l’atterrissage fait du bruit. La maladie progresse même au repos. Prenez une herbe de guérison, une potion de guérison ou du Miruvor pour guérir n’importe quelle maladie. Les autres herbes adaptées fonctionnent sauf contre la peste d’Angband."
+        "Si vous êtes en bonne santé, chaque entrée à pied sur une case d’eau présente un risque d’infection de base de 0,5 %, avant application de l’immunité ou de Robustesse. Rester immobile ne déclenche pas de nouveau jet d’infection. Un saut réussi évite le contact et les éclaboussures, mais l’atterrissage fait du bruit. La maladie progresse même au repos. Prenez une herbe de guérison, une potion de guérison ou du Miruvor pour guérir n’importe quelle maladie. Les autres herbes adaptées fonctionnent sauf contre la peste d’Angband."
       ],
       "source_sha256": "2db23b5559af8e90b15007a978cd514300ea076fe79efbe2e2467d404d8349cd"
     },
@@ -2193,7 +2193,7 @@
     "effect.195": {
       "title": "Sainteté — effet connu",
       "steps": [
-        "Retire les malédictions d’un objet admissible choisi dans l’équipement, dans le sac ou au sol. Avec Curse Breaking, certains affixes maudits peuvent aussi être supprimés. Choisissez un objet admissible avant de confirmer."
+        "Retire les malédictions d’un objet admissible choisi dans l’équipement, dans le sac ou au sol. Avec Briser les malédictions, certains affixes maudits peuvent aussi être supprimés. Choisissez un objet admissible avant de confirmer."
       ],
       "source_sha256": "82e3896ecc5380406dcb901f685290b3fcea005d594053720688e7b7cd6afc86"
     },
@@ -2263,7 +2263,7 @@
     "effect.206": {
       "title": "Recharge — effet connu",
       "steps": [
-        "Rend des charges au bâton choisi. Avec Channeling, une gemme de recharge rend deux fois plus de charges. Vérifiez le bâton et ses charges avant de confirmer. Si vous annulez la sélection, vous conservez votre utilisation."
+        "Rend des charges au bâton choisi. Avec Canalisation, une gemme de recharge rend deux fois plus de charges. Vérifiez le bâton et ses charges avant de confirmer. Si vous annulez la sélection, vous conservez votre utilisation."
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
@@ -2711,21 +2711,21 @@
     "quest.progress": {
       "title": "Progression d’une quête",
       "steps": [
-        "{detail} Consultez « Quests » pour connaître l’objectif restant et les contraintes. Même après avoir atteint la cible, vous devrez peut-être revenir chercher la récompense."
+        "{detail} Consultez « Quêtes » pour connaître l’objectif restant et les contraintes. Même après avoir atteint la cible, vous devrez peut-être revenir chercher la récompense."
       ],
       "source_sha256": "f01b40c27b5554bae219cbd79a200bc253080620dbd7c9973fcb8c36919bcf5e"
     },
     "quest.completed": {
       "title": "Quête accomplie",
       "steps": [
-        "{detail} Consultez le résultat et la récompense dans « Quests ». Si l’objectif est atteint mais que la récompense reste à réclamer, suivez les indications pour revenir. Débloquer un serment ne vous engage pas encore : vous devez le choisir séparément."
+        "{detail} Consultez le résultat et la récompense dans « Quêtes ». Si l’objectif est atteint mais que la récompense reste à réclamer, suivez les indications pour revenir. Débloquer un serment ne vous engage pas encore : vous devez le choisir séparément."
       ],
       "source_sha256": "ac6492c18cde994e71777533bbdf446168133b8a8ed94777929f8ab06298d450"
     },
     "quest.failed": {
       "title": "Échec de la quête",
       "steps": [
-        "{detail} Consultez la cause et les conséquences dans « Quests ». L’action qui a provoqué l’échec a déjà eu lieu. Un autre héros de ce récit pourra rencontrer d’autres possibilités."
+        "{detail} Consultez la cause et les conséquences dans « Quêtes ». L’action qui a provoqué l’échec a déjà eu lieu. Un autre héros de ce récit pourra rencontrer d’autres possibilités."
       ],
       "source_sha256": "ac468e0ab024628f128752a3715951099090cfd39d3a4223ee639136a4d5b935"
     },
@@ -2844,7 +2844,7 @@
     "quest.1": {
       "title": "Tulkas le Fort",
       "steps": [
-        "{detail} Chassez la créature désignée dans « Quests », puis retournez auprès de Tulkas pour la récompense. Consultez les attaques déjà connues de cette créature avant de l’affronter."
+        "{detail} Chassez la créature désignée dans « Quêtes », puis retournez auprès de Tulkas pour la récompense. Consultez les attaques déjà connues de cette créature avant de l’affronter."
       ],
       "source_sha256": "122273fe7ed2b38312b361b2f5607c8b838595b2cc4905172a1b8532c3d6f2ad"
     },
@@ -2858,7 +2858,7 @@
     "quest.3": {
       "title": "Mandos le Juge",
       "steps": [
-        "{detail} Accomplissez la mission de Mandos concernant l’esprit enchaîné, puis réclamez la récompense. La cible exacte figure dans « Quests ». La quête est abandonnée si vous quittez l’étage avant de recevoir la récompense."
+        "{detail} Accomplissez la mission de Mandos concernant l’esprit enchaîné, puis réclamez la récompense. La cible exacte figure dans « Quêtes ». La quête est abandonnée si vous quittez l’étage avant de recevoir la récompense."
       ],
       "source_sha256": "a5e15e78f02946cbd295ae422bad111088902f615f8033c7085d13be31677443"
     },
@@ -2872,14 +2872,14 @@
     "quest.5": {
       "title": "Oromë le Grand Chasseur",
       "steps": [
-        "{detail} La chasse décompte séparément les loups, araignées, serpents et vampires. Consultez chaque total dans « Quests ». Dépasser le quota d’un groupe ne remplit pas celui d’un autre."
+        "{detail} La chasse décompte séparément les loups, araignées, serpents et vampires. Consultez chaque total dans « Quêtes ». Dépasser le quota d’un groupe ne remplit pas celui d’un autre."
       ],
       "source_sha256": "fa30aed71e692886518c943a0091fe1a01f7a3b8d3f5a37a03037c447a10c3e5"
     },
     "quest.6": {
       "title": "Varda, dame des étoiles",
       "steps": [
-        "{detail} Consultez la destination révélée dans « Quests ». L’épreuve de Varda a lieu au premier étage atteint au-delà de 500 pieds. Tuez Duruin avant de quitter cet étage ou la quête sera perdue. Préparez votre descente avant d’y entrer. Les lieux inexplorés restent inconnus."
+        "{detail} Consultez la destination révélée dans « Quêtes ». L’épreuve de Varda a lieu au premier étage atteint au-delà de 500 pieds. Tuez Duruin avant de quitter cet étage ou la quête sera perdue. Préparez votre descente avant d’y entrer. Les lieux inexplorés restent inconnus."
       ],
       "source_sha256": "9dc0677bf69588ffd86ce8f9bdc9305838915f2e0d6f341e01b209c27f575bc2"
     },
@@ -3460,98 +3460,98 @@
     "monster.rf3_orc": {
       "title": "Les Orques",
       "steps": [
-        "Cette créature appartient au groupe « Orc ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Orc ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
     "monster.rf3_troll": {
       "title": "Les trolls",
       "steps": [
-        "Cette créature appartient au groupe « Troll ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Troll ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "bb4f5e7e8c6d985ce34076876ff37496bae6e2e3501a92db5bb13411d4adfc9c"
     },
     "monster.rf3_serpent": {
       "title": "Les serpents",
       "steps": [
-        "Cette créature appartient au groupe « Serpent ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Serpent ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "59e1937d197421e2e0a991f662d7f2e919efbddeee7d57a766a2d80115694d32"
     },
     "monster.rf3_dragon": {
       "title": "Les dragons",
       "steps": [
-        "Cette créature appartient au groupe « Dragon ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Dragon ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "62a62f36848c19625aefd68454174097637ead7cf688fbb9e661efbdeefd5584"
     },
     "monster.rf3_rauko": {
       "title": "Les Raukar",
       "steps": [
-        "Cette créature appartient au groupe « Rauko ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Rauko ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "c2e1cfb9b22dbcd2cf0282e230d258037b02d8a45a92bf903a831255cb72cc8e"
     },
     "monster.rf3_undead": {
       "title": "Les morts-vivants",
       "steps": [
-        "Cette créature appartient au groupe « Undead ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Undead ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "Les araignées",
       "steps": [
-        "Cette créature appartient au groupe « Spider ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Spider ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
     "monster.rf3_wolf": {
       "title": "Les loups",
       "steps": [
-        "Cette créature appartient au groupe « Wolf ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Wolf ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "2e143df4acfbf23db8b83fbc6063a1af2a94992d3611f360e81f35d0c99d2739"
     },
     "monster.rf3_man": {
       "title": "Les humains",
       "steps": [
-        "Cette créature appartient au groupe « Man ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Man ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Les Elfes",
       "steps": [
-        "Cette créature appartient au groupe « Elf ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Elf ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "Les géants",
       "steps": [
-        "Cette créature appartient au groupe « Giant ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Giant ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "Les félins",
       "steps": [
-        "Cette créature appartient au groupe « Cat ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Cat ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
     "monster.rf3_horror": {
       "title": "Les horreurs",
       "steps": [
-        "Cette créature appartient au groupe « Horror ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Horror ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "989f9abe4857c60c9e33955655053c081580d90f27e24dce374fa793bf5abf22"
     },
     "monster.rf3_vampire": {
       "title": "Les vampires",
       "steps": [
-        "Cette créature appartient au groupe « Vampire ». Les bonus de votre arme contre certains ennemis, l’aptitude Bane, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe « Vampire ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "9acdbdf034fb6f517ac6777e0d382f4aa0f7c321b9bb88e781dd71fb002f1df5"
     },
@@ -3614,7 +3614,7 @@
     "status.skip_next_turn": {
       "title": "Un tour pour récupérer",
       "steps": [
-        "Votre dernière action ou un effet vous impose un tour de récupération. C’est le cas, par exemple, après Smite. Attendez la fin de ce tour avant de choisir une autre action ordinaire."
+        "Votre dernière action ou un effet vous impose un tour de récupération. C’est le cas, par exemple, après Frappe dévastatrice. Attendez la fin de ce tour avant de choisir une autre action ordinaire."
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },
@@ -3907,7 +3907,7 @@
       "title": "Eau profonde",
       "steps": [
         "Entrer dans l’eau profonde, y nager ou en sortir coûte quatre fois l’énergie d’un déplacement ordinaire. Vous ne pouvez pas attaquer tant que vous êtes immergé. Repérez un chemin vers la terre ferme avant d’entrer. Un pont permet de traverser à pied sec.",
-        "Les éclaboussures de la nage imposent un malus de -3 en discrétion. Si vous êtes en bonne santé, chaque entrée sur une case d’eau présente un risque d’infection de base de 0,5 %, avant application de l’immunité ou de Hardiness. Rester immobile ne déclenche ni malus de déplacement ni nouveau jet d’infection. Vous ne pouvez pas attaquer avant d’avoir retrouvé un appui sûr."
+        "Les éclaboussures de la nage imposent un malus de -3 en discrétion. Si vous êtes en bonne santé, chaque entrée sur une case d’eau présente un risque d’infection de base de 0,5 %, avant application de l’immunité ou de Robustesse. Rester immobile ne déclenche ni malus de déplacement ni nouveau jet d’infection. Vous ne pouvez pas attaquer avant d’avoir retrouvé un appui sûr."
       ],
       "source_sha256": "c331749fe6aedf1c8db6da3ec67ee1d26b863d86956dfb50b1178d8198b45612"
     },
@@ -4027,12 +4027,12 @@
     "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "Votre réserve de nourriture diminue au fil des tours. La faiblesse due à la faim réduit la Force. L’inanition inflige des dégâts et empêche la récupération des points de vie.",
     "This is the region you have entered. Read its effects before choosing your route.": "Vous venez d’entrer dans cette région. Consultez ses effets avant de choisir votre chemin.",
     "You have entered this cave's environmental region. Check its terrain and your relevant resistances.": "Vous entrez dans une zone particulière de cette caverne. Examinez le terrain et vérifiez vos résistances aux dangers locaux.",
-    "Your quest state has changed. Read its current objective and restrictions in Quests.": "L’état de votre quête a changé. Consultez son objectif et ses contraintes dans « Quests ».",
-    "This quest has failed. Review the recorded consequences in Quests.": "Cette quête a échoué. Consultez les conséquences dans « Quests ».",
+    "Your quest state has changed. Read its current objective and restrictions in Quests.": "L’état de votre quête a changé. Consultez son objectif et ses contraintes dans « Quêtes ».",
+    "This quest has failed. Review the recorded consequences in Quests.": "Cette quête a échoué. Consultez les conséquences dans « Quêtes ».",
     "The quest objective is complete. Check whether a reward still needs to be claimed.": "L’objectif est atteint. Vérifiez s’il reste une récompense à réclamer.",
     "The quest is active. Its restrictions now apply.": "La quête est en cours. Ses contraintes s’appliquent désormais.",
-    "An active quest's recorded progress has changed. Review the current objective in Quests.": "Une quête en cours a progressé. Consultez son objectif actuel dans « Quests ».",
-    "The target has been defeated. Review the reward state in Quests.": "La cible a été vaincue. Consultez l’état de la récompense dans « Quests ».",
+    "An active quest's recorded progress has changed. Review the current objective in Quests.": "Une quête en cours a progressé. Consultez son objectif actuel dans « Quêtes ».",
+    "The target has been defeated. Review the reward state in Quests.": "La cible a été vaincue. Consultez l’état de la récompense dans « Quêtes ».",
     "A revealed Tale curse has been added or strengthened. Read its current effect in your character details.": "Une malédiction connue du récit a été ajoutée ou renforcée. Consultez son effet sur la fiche du personnage.",
     "A known blessing has been added or strengthened. Read its effect before planning around it.": "Une bénédiction connue a été ajoutée ou renforcée. Lisez son effet avant de compter dessus.",
     "Your recorded oath state changed. Review the consequence before acting again.": "L’état de votre serment a changé. Consultez les conséquences avant d’agir.",

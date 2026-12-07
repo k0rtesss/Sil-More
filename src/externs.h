@@ -731,6 +731,7 @@ extern bool prepare_brass_lamp_flask_replacement(
 extern bool commit_brass_lamp_flask_replacement(
     int flasks_to_replace, int flask_oil);
 extern bool player_channel_floor_staff(object_type* donor, int floor_o_idx);
+extern bool player_can_channel_floor_staff(const object_type* donor, int floor_o_idx);
 extern bool smith_oath_forbids_object(const object_type* o_ptr);
 extern bool smith_oath_confirm_break(void);
 extern void hit_trap(int y, int x);

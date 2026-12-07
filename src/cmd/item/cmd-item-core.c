@@ -388,6 +388,8 @@ cptr item_use_action_name(const object_type* o_ptr, int item)
     case TV_NOTE:
         return "Read";
     case TV_STAFF:
+        if (item < 0 && player_can_channel_floor_staff(o_ptr, 0 - item))
+            return "Channel";
         return (item < 0) ? "Pick up" : "Activate";
     case TV_HORN:
         return (item < 0) ? "Pick up" : "Play";
@@ -2954,7 +2956,12 @@ void do_cmd_use_item_by_index(int item)
     case TV_STAFF:
     {
         if (item < 0)
-            py_pickup_aux(0 - item);
+        {
+            if (player_can_channel_floor_staff(o_ptr, 0 - item))
+                (void)player_channel_floor_staff(o_ptr, 0 - item);
+            else
+                py_pickup_aux(0 - item);
+        }
         else
             do_cmd_activate_staff(o_ptr, item);
         break;
@@ -6214,6 +6221,15 @@ bool floor_context_perform_action(int floor_item,
     {
         extern char current_menu_command;
         extern int current_menu_state;
+
+        /* Channel is a separate floor action. Declining it must never fall
+         * through to picking up the donor staff. Recheck eligibility here. */
+        if (o_ptr->tval == TV_STAFF)
+        {
+            if (!tutorial_game_action_allowed("use-item", o_ptr))
+                return false;
+            return player_channel_floor_staff(o_ptr, o_idx);
+        }
 
         if (object_is_belt_weapon(o_ptr))
             return floor_context_equip_belt_weapon(o_ptr, floor_item);

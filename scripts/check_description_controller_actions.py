@@ -56,8 +56,12 @@ static void checks(void)
     g_description_overlay=(description_overlay_state){.active=true,.interactive=true,
         .attrs=attrs,.chars=chars,.width=80,.height=100,.target_cols=80};
     long old_turn=turn;long old_player_turn=playerturn;
-    const object_info_screen_action all[]={{'x',"x Equip..."},{' ',"Space Pick Up..."},{ESCAPE,"Esc Close"}};
+    object_info_screen_action all[]={{'x',"x Equip..."},{' ',"Space Pick Up..."},{ESCAPE,"Esc Close"}};
     const int remaps[]={GAMEPAD_BIND_NONE,GAMEPAD_BIND_SHIFT,GAMEPAD_BIND_CTRL,GAMEPAD_BIND_ALT,'z'};
+    for(int primary=0;primary<2;primary++) {
+    all[0].token=primary?"x Channel":"x Equip...";
+    cptr primary_label=primary?"Channel":"Equip...";
+    cptr primary_token=primary?"<X> Channel":"<X> Equip...";
     for(int mask=0;mask<4;mask++) {
         object_info_screen_action actions[3];int count=0;char footer[160]="";
         for(int i=0;i<2;i++)if(mask&(1<<i)) {actions[count++]=all[i];SDL_strlcat(footer,all[i].token,sizeof(footer));SDL_strlcat(footer,"  ",sizeof(footer));}
@@ -65,7 +69,7 @@ static void checks(void)
         fixture_footer(footer,actions,count);
         cptr displayed=sdl_description_overlay_footer_text(&g_description_overlay);
         assert(strstr(displayed,"<B> Close")&&!strstr(displayed,"Esc")&&!strstr(displayed,"Space"));
-        assert((strstr(displayed,"<X> Equip...")!=NULL)==!!(mask&1));
+        assert((strstr(displayed,primary_token)!=NULL)==!!(mask&1));
         assert((strstr(displayed,"<A> Pick Up...")!=NULL)==!!(mask&2));
         for(unsigned r=0;r<N_ELEMENTS(remaps);r++)for(int mod=0;mod<4;mod++) {
             config.gamepad_button_bindings[SDL_GAMEPAD_BUTTON_SOUTH]=remaps[r];
@@ -80,7 +84,7 @@ static void checks(void)
             if(mod)sdl_gamepad_apply_modifier(mods[mod],false);
         }
         char label[64];
-        if(mask&1){assert(sdl_description_overlay_footer_action_label('x',label,sizeof(label))&&!strcmp(label,"Equip..."));pointer_action("<X> Equip...",'x');}
+        if(mask&1){assert(sdl_description_overlay_footer_action_label('x',label,sizeof(label))&&!strcmp(label,primary_label));pointer_action(primary_token,'x');}
         if(mask&2){assert(sdl_description_overlay_footer_action_label(' ',label,sizeof(label))&&!strcmp(label,"Pick Up..."));pointer_action("<A> Pick Up...",' ');}
         assert(sdl_description_overlay_footer_action_label(ESCAPE,label,sizeof(label))&&!strcmp(label,"Close"));pointer_action("<B> Close",ESCAPE);
         /* Keyboard Return retains scrolling even with explicit pickup. */
@@ -91,6 +95,7 @@ static void checks(void)
         assert(!strcmp(sdl_description_overlay_footer_text(&g_description_overlay),footer));
         for(int i=0;i<count;i++)pointer_action(actions[i].token,actions[i].key);
         config.input_ui_mode=SDL_INPUT_UI_MODE_CONTROLLER;
+    }
     }
     fixture_footer(NULL,NULL,0);button(SDL_GAMEPAD_BUTTON_SOUTH);expect('\r');expect(0);
     assert(strstr(sdl_description_overlay_footer_text(&g_description_overlay),"<B> Close"));

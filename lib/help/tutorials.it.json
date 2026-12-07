@@ -52,7 +52,7 @@
     "combat.surrounded": {
       "title": "Più nemici adiacenti",
       "steps": [
-        "Più nemici ti sono accanto e ricevono un bonus all’attacco perché ti circondano. Una porta o un passaggio stretto limita quanti possono raggiungerti insieme. «Crowd Fighting» dimezza il loro bonus di accerchiamento."
+        "Più nemici ti sono accanto e ricevono un bonus all’attacco perché ti circondano. Una porta o un passaggio stretto limita quanti possono raggiungerti insieme. «Combattere in inferiorità» dimezza il loro bonus di accerchiamento."
       ],
       "source_sha256": "c3f14764b74a8ed09db31b7acc094e111e88869d43a24fccb3e82d6d121e85ab"
     },
@@ -228,7 +228,7 @@
     "item.shield": {
       "title": "Scudi",
       "steps": [
-        "Lo scudo aiuta solo se l’arma attiva lascia libera una mano. Le armi a due mani normalmente impediscono di usarlo. Con Blocking lo scudo raddoppia la protezione se non ti sei mosso nel turno precedente."
+        "Lo scudo aiuta solo se l’arma attiva lascia libera una mano. Le armi a due mani normalmente impediscono di usarlo. Con Blocco lo scudo raddoppia la protezione se non ti sei mosso nel turno precedente."
       ],
       "source_sha256": "d33ba72c09fb77c5ac5465870489d3ae5df60fb5a540fd89fd3f5e53cccd3931"
     },
@@ -326,7 +326,7 @@
     "item.horn": {
       "title": "Corni",
       "steps": [
-        "Suonare un corno consuma voce e fa molto rumore. Leggi l’effetto noto e mira nella direzione desiderata. Il costo normale è di 20 punti voce, o 10 con Channeling. Il suono può allertare altre creature."
+        "Suonare un corno consuma voce e fa molto rumore. Leggi l’effetto noto e mira nella direzione desiderata. Il costo normale è di 20 punti voce, o 10 con Canalizzazione. Il suono può allertare altre creature."
       ],
       "source_sha256": "5899033d90b74d6290c29c056115381c88d9529a0742bc2df2e81ba709276725"
     },
@@ -475,7 +475,7 @@
     "status.darkened": {
       "title": "La tua luce si affievolisce",
       "steps": [
-        "La tua luce è stata ridotta a causa di un effetto. Questo diminuisce l'illuminazione, anche se la tua lampada ha ancora carburante. Controlla lo stato \"Oscurato\" e la visibilità circostante; il solo rifornimento non rimuove questo effetto."
+        "La tua luce è stata ridotta a causa di un effetto. Questo diminuisce l'illuminazione, anche se la tua lampada ha ancora carburante. Controlla lo stato «Oscurato» e la visibilità circostante; il solo rifornimento non rimuove questo effetto."
       ],
       "source_sha256": "6d2b01c076d77e9092e837f67a0755600238cf63fb9059b5aeaa3db309b2e54f"
     },
@@ -1106,7 +1106,7 @@
     "ability.22.preview": {
       "title": "Tiro a bruciapelo (Point Blank Archery)",
       "steps": [
-        "Quando tiri a un mostro adiacente, il bersaglio non può sferrare un attacco di opportunità. Gli altri nemici adiacenti all’erta possono ancora farlo. Point Blank Archery permette di attivare uno scudo rotondo insieme a un arco corto."
+        "Quando tiri a un mostro adiacente, il bersaglio non può sferrare un attacco di opportunità. Gli altri nemici adiacenti all’erta possono ancora farlo. Tiro a bruciapelo permette di attivare uno scudo rotondo insieme a un arco corto."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
@@ -1933,56 +1933,56 @@
     "terrain.40": {
       "title": "Porte bloccate",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Bash» o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "acde484c18dfe6bc62b220294d221a97ab17c8ed338022d7a695bb493787e196"
     },
     "terrain.41": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Bash» o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.42": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Bash» o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.43": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Bash» o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.44": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Bash» o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.45": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Bash» o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.46": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Bash» o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.47": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Bash» o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
@@ -2263,7 +2263,7 @@
     "effect.206": {
       "title": "Ricarica — effetto noto",
       "steps": [
-        "Restituisce cariche al bastone scelto. Con Channeling una gemma di ricarica ripristina il doppio delle cariche. Controlla il bastone e le cariche prima di confermare. Annullare la scelta conserva l’uso."
+        "Restituisce cariche al bastone scelto. Con Canalizzazione una gemma di ricarica ripristina il doppio delle cariche. Controlla il bastone e le cariche prima di confermare. Annullare la scelta conserva l’uso."
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
@@ -2711,21 +2711,21 @@
     "quest.progress": {
       "title": "Progressi della missione",
       "steps": [
-        "{detail} Consulta «Quests» per vedere l’obiettivo rimasto e le restrizioni. Anche dopo aver raggiunto il bersaglio potresti dover tornare per ricevere la ricompensa."
+        "{detail} Consulta «Missioni» per vedere l’obiettivo rimasto e le restrizioni. Anche dopo aver raggiunto il bersaglio potresti dover tornare per ricevere la ricompensa."
       ],
       "source_sha256": "f01b40c27b5554bae219cbd79a200bc253080620dbd7c9973fcb8c36919bcf5e"
     },
     "quest.completed": {
       "title": "Missione compiuta",
       "steps": [
-        "{detail} Consulta risultato e ricompensa in «Quests». Se l’obiettivo è completo ma devi ancora ritirare la ricompensa, segui le indicazioni per tornare. Un giuramento sbloccato va scelto separatamente."
+        "{detail} Consulta risultato e ricompensa in «Missioni». Se l’obiettivo è completo ma devi ancora ritirare la ricompensa, segui le indicazioni per tornare. Un giuramento sbloccato va scelto separatamente."
       ],
       "source_sha256": "ac6492c18cde994e71777533bbdf446168133b8a8ed94777929f8ab06298d450"
     },
     "quest.failed": {
       "title": "Missione fallita",
       "steps": [
-        "{detail} Consulta motivo e conseguenze in «Quests». L’azione che ha causato il fallimento è già avvenuta. Un altro eroe della saga potrebbe avere opportunità diverse."
+        "{detail} Consulta motivo e conseguenze in «Missioni». L’azione che ha causato il fallimento è già avvenuta. Un altro eroe della saga potrebbe avere opportunità diverse."
       ],
       "source_sha256": "ac468e0ab024628f128752a3715951099090cfd39d3a4223ee639136a4d5b935"
     },
@@ -2844,7 +2844,7 @@
     "quest.1": {
       "title": "Tulkas il Forte",
       "steps": [
-        "{detail} Caccia la creatura indicata in «Quests», poi torna da Tulkas per la ricompensa. Controlla gli attacchi noti della creatura prima di affrontarla."
+        "{detail} Caccia la creatura indicata in «Missioni», poi torna da Tulkas per la ricompensa. Controlla gli attacchi noti della creatura prima di affrontarla."
       ],
       "source_sha256": "122273fe7ed2b38312b361b2f5607c8b838595b2cc4905172a1b8532c3d6f2ad"
     },
@@ -2858,7 +2858,7 @@
     "quest.3": {
       "title": "Mandos il Giudice",
       "steps": [
-        "{detail} Porta a termine l’incarico di Mandos relativo allo spirito incatenato e ritira la ricompensa. Controlla l’obiettivo esatto in «Quests». Se lasci il livello prima di ricevere la ricompensa, abbandoni la missione."
+        "{detail} Porta a termine l’incarico di Mandos relativo allo spirito incatenato e ritira la ricompensa. Controlla l’obiettivo esatto in «Missioni». Se lasci il livello prima di ricevere la ricompensa, abbandoni la missione."
       ],
       "source_sha256": "a5e15e78f02946cbd295ae422bad111088902f615f8033c7085d13be31677443"
     },
@@ -2872,14 +2872,14 @@
     "quest.5": {
       "title": "Oromë, il Grande Cacciatore",
       "steps": [
-        "{detail} La caccia conta separatamente lupi, ragni, serpenti e vampiri. Controlla ciascun totale in «Quests». Abbattere più creature di un gruppo non soddisfa la quota di un altro."
+        "{detail} La caccia conta separatamente lupi, ragni, serpenti e vampiri. Controlla ciascun totale in «Missioni». Abbattere più creature di un gruppo non soddisfa la quota di un altro."
       ],
       "source_sha256": "fa30aed71e692886518c943a0091fe1a01f7a3b8d3f5a37a03037c447a10c3e5"
     },
     "quest.6": {
       "title": "Varda, signora delle stelle",
       "steps": [
-        "{detail} Consulta la destinazione rivelata in «Quests». La prova di Varda si svolge nel primo livello che raggiungi oltre i 500 piedi. Uccidi Duruin prima di lasciare il livello o perderai la missione. Pianifica la discesa prima di entrare. I luoghi inesplorati restano ignoti."
+        "{detail} Consulta la destinazione rivelata in «Missioni». La prova di Varda si svolge nel primo livello che raggiungi oltre i 500 piedi. Uccidi Duruin prima di lasciare il livello o perderai la missione. Pianifica la discesa prima di entrare. I luoghi inesplorati restano ignoti."
       ],
       "source_sha256": "9dc0677bf69588ffd86ce8f9bdc9305838915f2e0d6f341e01b209c27f575bc2"
     },
@@ -3460,98 +3460,98 @@
     "monster.rf3_orc": {
       "title": "Gli orchi",
       "steps": [
-        "Questa creatura appartiene al gruppo «Orc». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Orc». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
     "monster.rf3_troll": {
       "title": "I troll",
       "steps": [
-        "Questa creatura appartiene al gruppo «Troll». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Troll». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "bb4f5e7e8c6d985ce34076876ff37496bae6e2e3501a92db5bb13411d4adfc9c"
     },
     "monster.rf3_serpent": {
       "title": "I serpenti",
       "steps": [
-        "Questa creatura appartiene al gruppo «Serpent». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Serpent». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "59e1937d197421e2e0a991f662d7f2e919efbddeee7d57a766a2d80115694d32"
     },
     "monster.rf3_dragon": {
       "title": "I draghi",
       "steps": [
-        "Questa creatura appartiene al gruppo «Dragon». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Dragon». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "62a62f36848c19625aefd68454174097637ead7cf688fbb9e661efbdeefd5584"
     },
     "monster.rf3_rauko": {
       "title": "I raukar",
       "steps": [
-        "Questa creatura appartiene al gruppo «Rauko». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Rauko». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "c2e1cfb9b22dbcd2cf0282e230d258037b02d8a45a92bf903a831255cb72cc8e"
     },
     "monster.rf3_undead": {
       "title": "I non morti",
       "steps": [
-        "Questa creatura appartiene al gruppo «Undead». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Undead». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "I ragni",
       "steps": [
-        "Questa creatura appartiene al gruppo «Spider». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Spider». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
     "monster.rf3_wolf": {
       "title": "I lupi",
       "steps": [
-        "Questa creatura appartiene al gruppo «Wolf». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Wolf». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "2e143df4acfbf23db8b83fbc6063a1af2a94992d3611f360e81f35d0c99d2739"
     },
     "monster.rf3_man": {
       "title": "Gli uomini",
       "steps": [
-        "Questa creatura appartiene al gruppo «Man». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Man». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Gli elfi",
       "steps": [
-        "Questa creatura appartiene al gruppo «Elf». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Elf». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "I giganti",
       "steps": [
-        "Questa creatura appartiene al gruppo «Giant». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Giant». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "I felini",
       "steps": [
-        "Questa creatura appartiene al gruppo «Cat». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Cat». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
     "monster.rf3_horror": {
       "title": "Gli orrori",
       "steps": [
-        "Questa creatura appartiene al gruppo «Horror». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Horror». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "989f9abe4857c60c9e33955655053c081580d90f27e24dce374fa793bf5abf22"
     },
     "monster.rf3_vampire": {
       "title": "I vampiri",
       "steps": [
-        "Questa creatura appartiene al gruppo «Vampire». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Bane, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo «Vampire». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "9acdbdf034fb6f517ac6777e0d382f4aa0f7c321b9bb88e781dd71fb002f1df5"
     },
@@ -3614,7 +3614,7 @@
     "status.skip_next_turn": {
       "title": "Un turno per riprendersi",
       "steps": [
-        "L'ultima azione che hai compiuto o un effetto richiede un turno di recupero. \"Smite\" è un esempio. Devi aspettare quel turno di recupero prima di scegliere un'altra azione normale."
+        "L'ultima azione che hai compiuto o un effetto richiede un turno di recupero. «Colpo devastante» è un esempio. Devi aspettare quel turno di recupero prima di scegliere un'altra azione normale."
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },

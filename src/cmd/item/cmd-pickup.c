@@ -398,6 +398,23 @@ static object_type* find_staff_channel_target(const object_type* donor,
     return NULL;
 }
 
+bool player_can_channel_floor_staff(const object_type* donor, int floor_o_idx)
+{
+    const object_type* target;
+    int mult = CHANNELING_CHARGE_MULTIPLIER;
+
+    if (!p_ptr || !donor || !donor->k_idx
+        || floor_o_idx <= 0 || floor_o_idx >= o_max
+        || donor != &o_list[floor_o_idx]
+        || donor->iy != p_ptr->py || donor->ix != p_ptr->px
+        || !p_ptr->active_ability[S_WIL][WIL_CHANNELING]
+        || donor->tval != TV_STAFF || donor->pval < mult)
+        return false;
+
+    target = find_staff_channel_target(donor, NULL);
+    return target && target->pval < (32767 / mult) * mult;
+}
+
 bool player_channel_floor_staff(object_type* donor, int floor_o_idx)
 {
     int target_slot;
@@ -419,16 +436,7 @@ bool player_channel_floor_staff(object_type* donor, int floor_o_idx)
     char donor_name[80];
     char prompt[120];
 
-    if (!donor || !donor->k_idx || floor_o_idx <= 0 || floor_o_idx >= o_max
-        || donor != &o_list[floor_o_idx])
-    {
-        return false;
-    }
-
-    if (!p_ptr->active_ability[S_WIL][WIL_CHANNELING])
-        return false;
-
-    if (donor->tval != TV_STAFF || donor->pval <= 0)
+    if (!player_can_channel_floor_staff(donor, floor_o_idx))
         return false;
 
     target = find_staff_channel_target(donor, &target_slot);

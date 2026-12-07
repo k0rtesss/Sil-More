@@ -14,7 +14,7 @@
     "combat.first_monster": {
       "title": "Olento näkyvissä",
       "steps": [
-        "{subject} on näkyvissä. Nukkuva tai pahaa aavistamaton olento ei ole vielä huomannut sinua. Valpastunut olento on havainnut uhan. Taistelutahto ratkaisee erikseen, taisteleeko olento vai pakeneeko se. Tarkista sen tila ja tunnetut hyökkäykset Look-komennolla ennen lähestymistä."
+        "{subject} on näkyvissä. Nukkuva tai pahaa aavistamaton olento ei ole vielä huomannut sinua. Valpastunut olento on havainnut uhan. Taistelutahto ratkaisee erikseen, taisteleeko olento vai pakeneeko se. Tarkista sen tila ja tunnetut hyökkäykset ”Katso ympärillesi” -komennolla ennen lähestymistä."
       ],
       "source_sha256": "2c52093a90aafde32f508100593ecfd3c75d374828c4cc49565024325e7b9a28"
     },
@@ -31,7 +31,7 @@
       "steps": [
         "{detail} Kumpikin osapuoli heittää kaksikymmensivuista noppaa. Hyökkäyksesi ja heittosi summan on ylitettävä kohteen väistön ja sen heiton summa. Tasatuloksella hyökkäys menee ohi. Yhtä suurilla arvoilla osut hieman alle puolessa yrityksistä.",
         "Kun osut, heitä vahinko ja vähennä siitä kohteen suojaheitto. Haarniska voi estää kaiken vahingon. Esimerkiksi 8 vahinkoa ja 3 suojaa vievät kohteelta 5 terveyspistettä. Heitot näkyvät taistelulokissa.",
-        "Jos ylität väistön suurella erolla, voit saada kriittisiä lisävahinkonoppia. Kevyemmille aseille riittää pienempi ero. 3 lb:n lähitaisteluase saa tavallisesti yhden lisänopan erolla 10 ja kaksi erolla 20. Finesse laskee rajat arvoihin 8 ja 16."
+        "Jos ylität väistön suurella erolla, voit saada kriittisiä lisävahinkonoppia. Kevyemmille aseille riittää pienempi ero. 3 lb:n lähitaisteluase saa tavallisesti yhden lisänopan erolla 10 ja kaksi erolla 20. Taituruus laskee rajat arvoihin 8 ja 16."
       ],
       "source_sha256": "3ddcbbdc1e71dca2e3e61992b6ae4ef1221633525d5d566eb4064343e9e90e12"
     },
@@ -45,7 +45,7 @@
     "combat.fleeing": {
       "title": "Pakeneva vihollinen",
       "steps": [
-        "{subject} pakenee. Saat aikaa toipua tai poistua. Takaa-ajo voi viedä sinut muiden vihollisten luo, ja pakeneva olento voi saada rohkeutensa takaisin. Urheudenvala (Oath of Valour) kieltää vahingoittamasta pakenevia vihollisia."
+        "{subject} pakenee. Saat aikaa toipua tai poistua. Takaa-ajo voi viedä sinut muiden vihollisten luo, ja pakeneva olento voi saada rohkeutensa takaisin. Urheudenvala (Urhean sydämen vala) kieltää vahingoittamasta pakenevia vihollisia."
       ],
       "source_sha256": "ecafd5cbcc2652396f39cde70f7d57eaa9467bc4d758cd51559a4d714f6c778a"
     },
@@ -59,7 +59,7 @@
     "combat.critical": {
       "title": "Kriittiset osumat",
       "steps": [
-        "{detail} Kriittinen osuma lisää vahinkonoppia. Kevyt ase tarvitsee pienemmän osumamarginaalin. Lähitaistelussa Finesse pienentää kriittisten osumien väliä 2 pisteellä ja Power kasvattaa sitä 1 pisteellä. Subtlety pienentää väliä vielä 2 pisteellä, jos ase soveltuu ja toinen käsi on tyhjä."
+        "{detail} Kriittinen osuma lisää vahinkonoppia. Kevyt ase tarvitsee pienemmän osumamarginaalin. Lähitaistelussa Taituruus pienentää kriittisten osumien väliä 2 pisteellä ja Power kasvattaa sitä 1 pisteellä. Subtlety pienentää väliä vielä 2 pisteellä, jos ase soveltuu ja toinen käsi on tyhjä."
       ],
       "source_sha256": "d11087fa085415de42d17ff51d890f23bcfb20017281a7c8d37678bd02884f41"
     },
@@ -81,7 +81,7 @@
       "title": "Tutki esinettä ennen käyttöä",
       "steps": [
         "{subject} on jalkojesi juuressa tai tavaroissasi. Avaa kuvaus nähdäksesi, mitä hahmosi siitä tietää, ennen kuin päätät mitä teet. Paino ilmoitetaan paunoina (lb) ja tilavuus kvartteina (qt). {detail}",
-        "Valitse Examine item tutkiaksesi jalkojesi juuressa olevaa esinettä. Mukanasi olevan esineen voit valita tavaraluettelosta ja avata sen esikatselun. Lukeminen ei vie vuoroa. Voit poistua nostamatta, pukematta tai käyttämättä mitään."
+        "Valitse ”Tutki esinettä” tutkiaksesi jalkojesi juuressa olevaa esinettä. Mukana kantamasi esineen valitset tavaraluettelosta ja avaat sen kuvauksen. Lukeminen on ilmaista; voit poistua poimimatta, pukematta tai käyttämättä mitään."
       ],
       "source_sha256": "e75416b4dd055df7b2216f438469a640482aa936ee963cbc8c5aeff7fb1bbb70"
     },
@@ -172,7 +172,7 @@
     "item.description.oil": {
       "title": "Esineen kuvaus: öljyastia",
       "steps": [
-        "{subject}. {detail} Öljy on lyhdyn polttoainetta. Tarkista määrä ja paino ennen kuin päätät, pidätkö sen. Sopivan lyhdyn voit täyttää Refuel-toiminnolla. Esikatselu ei siirrä polttoainetta."
+        "{subject}. {detail} Öljy on lyhdyn polttoainetta. Tarkista määrä ja paino ennen kuin päätät, pidätkö sen. Sopivan lyhdyn voit täyttää Täytä-toiminnolla. Esikatselu ei siirrä polttoainetta."
       ],
       "source_sha256": "569c54c60acab0974b0a7b3f5699f740198e610fbe2d267200f0d4a43c486974"
     },
@@ -193,28 +193,28 @@
     "item.weapon": {
       "title": "Lähitaisteluaseet",
       "steps": [
-        "Vertaa vahinkoa, hyökkäysarvoa, väistöä ja painoa. Voima voi lisätä vahinkoa aseen painon asettamaan rajaan asti. Kevyellä aseella saa helpommin kriittisiä lisänoppia. Siirrä ase valmiiksi varustevyölle ja valitse se Change Active -valikosta lähitaisteluun."
+        "Vertaa vahinkoa, hyökkäysarvoa, väistöä ja painoa. Voima voi lisätä vahinkoa aseen painon asettamaan rajaan asti. Kevyellä aseella saa helpommin kriittisiä lisänoppia. Siirrä ase valmiiksi varustevyölle ja valitse se ”Vaihda aktiivista asetta” -valikosta lähitaisteluun."
       ],
       "source_sha256": "21a25c092cca72a7531d827e28ae35068c3d2a82633d68362223524cc3608397"
     },
     "item.throwing": {
       "title": "Heittoaseet",
       "steps": [
-        "Heittoaseiden osumatarkkuus perustuu lähitaisteluun ja heikkenee etäisyyden kasvaessa. Siirrä ase varustevyölle ja valitse se Change Active -valikosta ennen tavallista heittoa. Eräät kyvyt sallivat pikaheitot vaihtamatta aktiivista asetta."
+        "Heittoaseiden osumatarkkuus perustuu lähitaisteluun ja heikkenee etäisyyden kasvaessa. Siirrä ase varustevyölle ja valitse se ”Vaihda aktiivista asetta” -valikosta ennen tavallista heittoa. Eräät kyvyt sallivat pikaheitot vaihtamatta aktiivista asetta."
       ],
       "source_sha256": "002c3234ef47e8dbf5c525122cc0a7a3cdea763d1805d88b99329f37369bfaac"
     },
     "item.bow": {
       "title": "Jouset",
       "steps": [
-        "Siirrä jousi varustevyölle ja nuolet viineen. Valitse jousi Change Active -valikosta. Jousiammunta määrää osumatarkkuuden, voima ja jousen paino vaikuttavat vahinkoon. Valppaiden vihollisten vieressä ampuminen voi antaa niille ilmaisen hyökkäyksen. Point Blank Archery suojaa vain viereisen kohteen hyökkäykseltä."
+        "Siirrä jousi varustevyölle ja nuolet viineen. Valitse jousi ”Vaihda aktiivista asetta” -valikosta. Jousiammunta määrää osumatarkkuuden, voima ja jousen paino vaikuttavat vahinkoon. Valppaiden vihollisten vieressä ampuminen voi antaa niille ilmaisen hyökkäyksen. Point Blank Archery suojaa vain viereisen kohteen hyökkäykseltä."
       ],
       "source_sha256": "d806c42d2237f2c5f4cf8e8976ac41421596ffcddce842758f2cb4416e258acc"
     },
     "item.arrows": {
       "title": "Nuolet ja nuoliviini",
       "steps": [
-        "Siirrä nuolet nuoliviineen, jotta voit ampua niitä jousella. Varanuolet voi säilyttää repussa. Jos viinessä on useita pinoja, valitse käytettävä pino Change Active -valikosta. Pelkän nuolipinon vaihtaminen ei vie aikaa."
+        "Siirrä nuolet nuoliviineen, jotta voit ampua niitä jousella. Varanuolet voi säilyttää repussa. Jos viinessä on useita pinoja, valitse käytettävä pino ”Vaihda aktiivista asetta” -valikosta. Pelkän nuolipinon vaihtaminen ei vie aikaa."
       ],
       "source_sha256": "461b1e4123678a3bcc9eae5689619741a221aa5b3f788e09e06930ea3aa4909e"
     },
@@ -242,7 +242,7 @@
     "item.amulet": {
       "title": "Amuletit",
       "steps": [
-        "Amuletit voivat antaa bonuksia, vastustuskykyjä tai erikoiskykyjä. Tarkista myös haitat. Jewelry-valikossa voit pukea amuletin ja järjestää tallennettuja sormus- ja amulettiyhdistelmiä."
+        "Amuletit voivat antaa bonuksia, vastustuskykyjä tai erikoiskykyjä. Tarkista myös haitat. Korut-valikossa voit pukea amuletin ja järjestää tallennettuja sormus- ja amulettiyhdistelmiä."
       ],
       "source_sha256": "97c5c4ffecf8221f8c3c822a7a59478e152a57018e0da48231ef0748f4ead8ba"
     },
@@ -305,7 +305,7 @@
     "world.skeleton": {
       "title": "Luurankojen tutkiminen",
       "steps": [
-        "Valitse lattialla olevan luurangon Search-toiminto. Kunkin luurangon voi tutkia kerran. Löytönä voi olla tarvikkeita, vaurioitunut varuste, viesti tai ei mitään. Örkin jäännöksiä tutkiessa perusriski altistua taudille on 3 % ennen immuniteetin ja Hardiness-kyvyn huomioimista. Luurankojen vihjeillä on oma asetuksensa, ja ne voi lukea myöhemmin uudelleen."
+        "Valitse lattialla olevan luurangon Etsi-toiminto. Kunkin luurangon voi tutkia kerran. Löytönä voi olla tarvikkeita, vaurioitunut varuste, viesti tai ei mitään. Örkin jäännöksiä tutkiessa perusriski altistua taudille on 3 % ennen immuniteetin ja Sitkeys-kyvyn huomioimista. Luurankojen vihjeillä on oma asetuksensa, ja ne voi lukea myöhemmin uudelleen."
       ],
       "source_sha256": "cd91bc8349d0901ead97ef461e55d44cdcef7b4602a0b20c881f764936ed7c18"
     },
@@ -326,7 +326,7 @@
     "item.horn": {
       "title": "Torvet",
       "steps": [
-        "Torveen puhaltaminen kuluttaa ääntä ja synnyttää kovan melun. Lue tunnettu vaikutus ja suuntaa sitten haluamaasi suuntaan. Tavallinen hinta on 20 ääntä tai Channeling-kyvyllä 10. Melu voi hälyttää muita olentoja."
+        "Torveen puhaltaminen kuluttaa ääntä ja synnyttää kovan melun. Lue tunnettu vaikutus ja suuntaa sitten haluamaasi suuntaan. Tavallinen hinta on 20 ääntä tai Voiman kanavointi -kyvyllä 10. Melu voi hälyttää muita olentoja."
       ],
       "source_sha256": "5899033d90b74d6290c29c056115381c88d9529a0742bc2df2e81ba709276725"
     },
@@ -391,7 +391,7 @@
     "status.diseased": {
       "title": "Sairaus",
       "steps": [
-        "{detail} Altistuessa arvotaan yksi kahdeksasta taudista. Parannettu tauti ei tartu sinuun uudelleen tällä retkellä. Parannusyrtti, parannusjuoma ja Miruvor parantavat jokaisen taudin jo ennen diagnoosia. Angbandin ruttoon ei tehoa mikään muu yrtti. Muilla taudeilla on lisäksi satunnaisesti määräytyvä parantava yrtti. Tartunta vie heti 1 kuntopisteen ja sitten 1 pisteen satunnaisesta ominaisuudesta 150 pelaajan vuoron välein, myös levossa. Hardiness pidentää välin 300 vuoroon ja puolittaa tartuntariskin. Alchemy-kyvyn kanssa itsetuntemuksen jalokivi paljastaa taudin nimen ja parantavan yrtin. Ilman kykyä jokainen käyttö paljastaa nimen 50% todennäköisyydellä ja nimen selvittyä yrtin 50% todennäköisyydellä. Ihmis- ja haltiavangit voivat antaa täydellisen diagnoosin tehtäväpalkintona. Ruttoa lukuun ottamatta he voivat myös tunnistaa taudin ja antaa yhden sopivan yrtin syötäväksi. Parantuminen poistaa taudin ominaisuushaitat ja antaa immuniteetin. Löydökset ja immuniteetti tallentuvat. Parantava yrtti korvaa silloin tavallisen vaikutuksensa ja ravintonsa taudin parannuksella. Muut yrtit toimivat normaalisti."
+        "{detail} Altistuessa arvotaan yksi kahdeksasta taudista. Parannettu tauti ei tartu sinuun uudelleen tällä retkellä. Parannusyrtti, parannusjuoma ja Miruvor parantavat jokaisen taudin jo ennen diagnoosia. Angbandin ruttoon ei tehoa mikään muu yrtti. Muilla taudeilla on lisäksi satunnaisesti määräytyvä parantava yrtti. Tartunta vie heti 1 kuntopisteen ja sitten 1 pisteen satunnaisesta ominaisuudesta 150 pelaajan vuoron välein, myös levossa. Sitkeys pidentää välin 300 vuoroon ja puolittaa tartuntariskin. Alkemia-kyvyn kanssa itsetuntemuksen jalokivi paljastaa taudin nimen ja parantavan yrtin. Ilman kykyä jokainen käyttö paljastaa nimen 50% todennäköisyydellä ja nimen selvittyä yrtin 50% todennäköisyydellä. Ihmis- ja haltiavangit voivat antaa täydellisen diagnoosin tehtäväpalkintona. Ruttoa lukuun ottamatta he voivat myös tunnistaa taudin ja antaa yhden sopivan yrtin syötäväksi. Parantuminen poistaa taudin ominaisuushaitat ja antaa immuniteetin. Löydökset ja immuniteetti tallentuvat. Parantava yrtti korvaa silloin tavallisen vaikutuksensa ja ravintonsa taudin parannuksella. Muut yrtit toimivat normaalisti."
       ],
       "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494"
     },
@@ -405,14 +405,14 @@
     "status.cut": {
       "title": "Verenvuoto",
       "steps": [
-        "{detail} Verenvuoto vahingoittaa ajan mittaan ja estää terveyden tavallisen palautumisen. Seuraava vahinko on viidesosa vuodon nykyisestä voimakkuudesta ylöspäin pyöristettynä. Parannusyrtit, parannusjuomat ja Miruvor puolittavat vuodon. Song of Staunching pysäyttää sen laulun vaikutuksen toteutuessa."
+        "{detail} Verenvuoto vahingoittaa ajan mittaan ja estää terveyden tavallisen palautumisen. Seuraava vahinko on viidesosa vuodon nykyisestä voimakkuudesta ylöspäin pyöristettynä. Parannusyrtit, parannusjuomat ja Miruvor puolittavat vuodon. Verenseisautuksen laulu pysäyttää sen laulun vaikutuksen toteutuessa."
       ],
       "source_sha256": "8d58c7eb4486bb4e5e87df5c41298c08dd3dce15f08ecb42fd5e3f2d4c2985ab"
     },
     "status.stun": {
       "title": "Pökerrys",
       "steps": [
-        "{detail} Pökerrys alentaa jokaista taitoa 2 pistettä tai 4 pistettä, kun vakavuus on vähintään 50. Kun arvo ylittää 100, menetät tajuntasi etkä voi toimia. Clarity tai Miruvor poistaa pökerryksen. Käytä sitä ajoissa."
+        "{detail} Pökerrys alentaa jokaista taitoa 2 pistettä tai 4 pistettä, kun vakavuus on vähintään 50. Kun arvo ylittää 100, menetät tajuntasi etkä voi toimia. Selkeys (Clarity) tai Miruvor poistaa pökerryksen. Käytä sitä ajoissa."
       ],
       "source_sha256": "3e8b128e72352e22428e57ba9475c2566409c7796684a4e1c19e379bd193140f"
     },
@@ -426,21 +426,21 @@
     "status.confused": {
       "title": "Sekavuus",
       "steps": [
-        "Hämmennys häiritsee liikkumista ja tähtäystä. Clarity tai Miruvor parantaa sen. Valitse varoen, sillä hämmennyksissä antamasi suunta voi johtaa eri toimintaan kuin tarkoitit."
+        "Hämmennys häiritsee liikkumista ja tähtäystä. Selkeys (Clarity) tai Miruvor parantaa sen. Valitse varoen, sillä hämmennyksissä antamasi suunta voi johtaa eri toimintaan kuin tarkoitit."
       ],
       "source_sha256": "03a63156cd7a570b94fb83b8f75df6d441b1ebf8aceb7b044c6aaf1dbcf53bf3"
     },
     "status.blind": {
       "title": "Sokeus",
       "steps": [
-        "Olet sokea. Kartan muistiin jääneet ruudut eivät näytä olentojen nykyisiä sijainteja. True Sight -juoma tai Miruvor parantaa sokeuden. Lampun täyttäminen ei palauta näköä."
+        "Olet sokea. Kartan muistiin jääneet ruudut eivät näytä olentojen nykyisiä sijainteja. Tosinäkö-juoma tai Miruvor parantaa sokeuden. Lampun täyttäminen ei palauta näköä."
       ],
       "source_sha256": "b7eb71f15bd956da8ebecb215425fdf65e62ee70b6a6aaa66a241e1502c48f37"
     },
     "status.image": {
       "title": "Harhat",
       "steps": [
-        "Harhojen aikana olentojen ja esineiden näytetyt nimet ja ulkomuodot voivat johtaa harhaan. Clarity, True Sight tai Miruvor poistaa harhat. Suhtaudu havaintoihisi varoen, kunnes vaikutus lakkaa."
+        "Harhojen aikana olentojen ja esineiden näytetyt nimet ja ulkomuodot voivat johtaa harhaan. Selkeys (Clarity), Tosinäkö (True Sight) tai Miruvor poistaa harhat. Suhtaudu havaintoihisi varoen, kunnes vaikutus lakkaa."
       ],
       "source_sha256": "5c87a12214d30b2b8854cc45697cd6b7a0ae37fe8419f0c42deb32b6340aad6f"
     },
@@ -468,7 +468,7 @@
     "status.rage": {
       "title": "Raivo",
       "steps": [
-        "Raivo antaa +1 voimaa ja kestävyyttä, -1 ketteryyttä ja armoa, pelonvastustusta sekä erityisen lähitaisteluhyökkäyksen. Se rajoittaa havainnointia ja estää hiivintätilan. Clarity lopettaa raivon."
+        "Raivo antaa +1 voimaa ja kestävyyttä, -1 ketteryyttä ja armoa, pelonvastustusta sekä erityisen lähitaisteluhyökkäyksen. Se rajoittaa havainnointia ja estää hiivintätilan. Selkeys (Clarity) lopettaa raivon."
       ],
       "source_sha256": "b71354e1749cf204ec194a78b4db5cb5e32e79b2bcbe0b2a874b3070a28d3483"
     },
@@ -496,14 +496,14 @@
     "status.tmp_con": {
       "title": "Väliaikainen bonus: kunto",
       "steps": [
-        "Tilapäinen kestävyys kasvattaa enimmäisterveyttä ja suojaa kestävyyttä tavalliselta heikennykseltä. Tarkista nykyinen ja enimmäisterveytesi etenkin ennen vaikutuksen päättymistä."
+        "Tilapäinen kunto kasvattaa enimmäisterveyttä ja suojaa kuntoa tavalliselta heikennykseltä. Tarkista nykyinen ja enimmäisterveytesi etenkin ennen vaikutuksen päättymistä."
       ],
       "source_sha256": "4550d35e2c333e03cf132b1093dfa8464616e8a3ed0513b226d9a149ce89ba9b"
     },
     "status.tmp_gra": {
       "title": "Väliaikainen bonus: sulo",
       "steps": [
-        "Tilapäinen armo parantaa armoon perustuvia taitoja ja kasvattaa äänen enimmäismäärää. Se myös suojaa armoa tavalliselta heikennykseltä. Äänen lisäkapasiteetti katoaa bonuksen päättyessä."
+        "Tilapäinen sulo parantaa suloon perustuvia taitoja ja kasvattaa äänen enimmäismäärää. Se myös suojaa suloa tavalliselta heikennykseltä. Äänen lisäkapasiteetti katoaa bonuksen päättyessä."
       ],
       "source_sha256": "ddf3c5c9474e1297f41131bd1bbc6db1afd5e7a4c24f88c0a41c30894c25a7c1"
     },
@@ -517,7 +517,7 @@
     "status.tim_invis": {
       "title": "Tosinäkö",
       "steps": [
-        "Totuusnäkö parantaa näkymättömien olentojen havaitsemista ja antaa vastustusta sokeudelle ja harhoille. Näkymättömienkin vihollisten havaitsemiseen vaikuttavat edelleen havaintoheitot, etäisyys ja näköyhteys."
+        "Tosinäkö parantaa näkymättömien olentojen havaitsemista ja antaa vastustusta sokeudelle ja harhoille. Näkymättömienkin vihollisten havaitsemiseen vaikuttavat edelleen havaintoheitot, etäisyys ja näköyhteys."
       ],
       "source_sha256": "f97de24e619e45788f3482c7fbcb9e085f9f9534d04629026c2befb968955705"
     },
@@ -618,8 +618,8 @@
     "status.stun.remedy": {
       "title": "Hoito: tainnutus",
       "steps": [
-        "Clarity tai Miruvor poistaa pökerryksen. Toimi ennen kuin vakavuus ylittää 100 ja menetät tilaisuuden käyttää lääkettä. Sinulla on tunnettu lääke. Ohita oppitunti, jos haluat toimia toisin.",
-        "Hoidettava tila: tainnutus. Valitse ja käytä siihen tunnistettua hoitokeinoa. Sopivan esineen käyttö päättää harjoituksen. Voit säästää esineen peruuttamalla valinnan tai ohittamalla oppitunnin."
+        "Selkeys (Clarity) tai Miruvor poistaa pökerryksen. Kun toimit ennen kuin vakavuus nousee yli 100:n, et menetä mahdollisuutta käyttää hoitokeinoa. Tunnettu hoitokeino on nyt käytettävissä. Ohita, jos haluat tehdä jotain muuta.",
+        "Hoidettava tila: pökerrys. Valitse ja käytä siihen tunnistettua hoitokeinoa. Sopivan esineen käyttö päättää harjoituksen. Voit säästää esineen peruuttamalla valinnan tai ohittamalla oppitunnin."
       ],
       "source_sha256": "18181847a5e8a867708062895c09a3a1844f3c9172f5a94521ff50341d9ea350"
     },
@@ -634,7 +634,7 @@
     "status.confused.remedy": {
       "title": "Hoito: sekavuus",
       "steps": [
-        "Clarity tai Miruvor poistaa hämmennyksen, jolloin liikkuminen ja tähtäys toimivat taas luotettavasti. Sinulla on tunnettu lääke. Ohita oppitunti, jos haluat toimia toisin.",
+        "Selkeys (Clarity) tai Miruvor poistaa sekavuuden, jolloin liikkuminen ja tähtääminen ovat taas luotettavia. Tunnettu hoitokeino on nyt käytettävissä. Ohita, jos haluat tehdä jotain muuta.",
         "Hoidettava tila: sekavuus. Valitse ja käytä siihen tunnistettua hoitokeinoa. Sopivan esineen käyttö päättää harjoituksen. Voit säästää esineen peruuttamalla valinnan tai ohittamalla oppitunnin."
       ],
       "source_sha256": "198f65748a79b6afd4c2477c4db8d6dda16d2d24a56fa37f15b691ca1c4ddce3"
@@ -642,7 +642,7 @@
     "status.blind.remedy": {
       "title": "Hoito: sokeus",
       "steps": [
-        "True Sight tai Miruvor parantaa sokeuden. True Sight antaa myös tilapäistä suojaa näköä haittaavia vaikutuksia vastaan. Sinulla on tunnettu lääke. Ohita oppitunti, jos haluat toimia toisin.",
+        "Tosinäkö (True Sight) tai Miruvor parantaa sokeuden. Tosinäkö antaa lisäksi tilapäisen suojan näölle. Tunnettu hoitokeino on nyt käytettävissä. Ohita, jos haluat tehdä jotain muuta.",
         "Hoidettava tila: sokeus. Valitse ja käytä siihen tunnistettua hoitokeinoa. Sopivan esineen käyttö päättää harjoituksen. Voit säästää esineen peruuttamalla valinnan tai ohittamalla oppitunnin."
       ],
       "source_sha256": "8cf220b7233b2a4118a814483cf2a74306a7fc5cf517a2a71988563b1f04ec66"
@@ -650,7 +650,7 @@
     "status.image.remedy": {
       "title": "Hoito: harhat",
       "steps": [
-        "Clarity, True Sight tai Miruvor poistaa harhat. Olentojen ja esineiden nimet näkyvät jälleen luotettavasti. Sinulla on tunnettu lääke. Ohita oppitunti, jos haluat toimia toisin.",
+        "Selkeys (Clarity), Tosinäkö (True Sight) tai Miruvor poistaa harhat, jolloin näkemääsi voi taas luottaa. Tunnettu hoitokeino on nyt käytettävissä. Ohita, jos haluat tehdä jotain muuta.",
         "Hoidettava tila: harhat. Valitse ja käytä siihen tunnistettua hoitokeinoa. Sopivan esineen käyttö päättää harjoituksen. Voit säästää esineen peruuttamalla valinnan tai ohittamalla oppitunnin."
       ],
       "source_sha256": "65e247ee63349edd0ff42da8cd1252fee2bcca192a2a78ef13eb7de09e5ef32b"
@@ -658,7 +658,7 @@
     "status.rage.remedy": {
       "title": "Hoito: raivo",
       "steps": [
-        "Clarity lopettaa raivon. Menetät sekä raivon ominaisuusbonukset että sen rajoitukset. Sinulla on tunnettu lääke. Ohita oppitunti, jos haluat toimia toisin.",
+        "Selkeys (Clarity) lopettaa raivon. Menetät sekä sen ominaisuusbonukset että sen rajoitukset. Tunnettu hoitokeino on nyt käytettävissä. Ohita, jos haluat tehdä jotain muuta.",
         "Hoidettava tila: raivo. Valitse ja käytä siihen tunnistettua hoitokeinoa. Sopivan esineen käyttö päättää harjoituksen. Voit säästää esineen peruuttamalla valinnan tai ohittamalla oppitunnin."
       ],
       "source_sha256": "b4bc96d6829d21c3cf76637627a43b9cf5d7190ed42fe0a3dd07baa8c0ddd948"
@@ -768,7 +768,7 @@
     "menu.harness": {
       "title": "Varustevyö (Harness)",
       "steps": [
-        "Varustevyön tila on rajallinen. Siellä olevat varusteet ovat heti käsillä. Valitse repusta sopiva esine ja sitten ”Siirrä varustevyöhön” (Move to Harness). Esineen saat takaisin reppuun valitsemalla ”Pane reppuun” (Store in Pack). Valitse ase ennen tavallista hyökkäystä ”Vaihda aktiivista asetta” (Change Active) -valikosta."
+        "Varustevyön tila on rajallinen. Siellä olevat varusteet ovat heti käsillä. Valitse repusta sopiva esine ja sitten ”Siirrä varustevyöhön” (Move to Harness). Esineen saat takaisin reppuun valitsemalla ”Pane reppuun” (Store in Pack). Valitse ase ennen tavallista hyökkäystä ”Vaihda aktiivista asetta” (”Vaihda aktiivista asetta”) -valikosta."
       ],
       "source_sha256": "23cb4a9a0a6d5812faf908f8c385549e6e1636fbf5a3f609129d3a751eb9ae3f"
     },
@@ -901,7 +901,7 @@
     "menu.look": {
       "title": "Katso ympärillesi",
       "steps": [
-        "Look-toiminnolla voit tutkia ruutuja, esineitä ja olentoja kuluttamatta vuoroa. Käytä sitä ennen vieraan maastonkohdan tai vihollisen lähestymistä. Näkemäsi maasto voi säilyä kartalla näkyvistä kadottuaankin."
+        "”Katso ympärillesi” -toiminnolla voit tutkia ruutuja, esineitä ja olentoja kuluttamatta vuoroa. Käytä sitä ennen vieraan maastonkohdan tai vihollisen lähestymistä. Näkemäsi maasto voi säilyä kartalla näkyvistä kadottuaankin."
       ],
       "source_sha256": "248cb97b6ea771a24a91219170babfa391757a487ad2b3cf4cef50f067a13bf4"
     },
@@ -943,7 +943,7 @@
     "menu.thralls": {
       "title": "Vangit",
       "steps": [
-        "Valitse orja lukeaksesi hänen tilanteensa ja toimintavaihtoehdot. Tarkista ehdot ja seuraukset ennen pelastamista, uhraamista tai palkinnon vastaanottamista."
+        "Valitse vanki lukeaksesi hänen tilanteensa ja toimintavaihtoehdot. Tarkista ehdot ja seuraukset ennen pelastamista, uhraamista tai palkinnon vastaanottamista."
       ],
       "source_sha256": "0683ab1f36e2e24505cda29af62570385ab6ef8a4bab0e762b9e4f78bb75937b"
     },
@@ -1028,14 +1028,14 @@
     "ability.8.preview": {
       "title": "Hienovaraisuus (Subtlety)",
       "steps": [
-        "Sopivalla yhden käden lähitaisteluaseella kriittisen osuman perusväli pienenee 2, jos toinen käsi on tyhjä. Kilpi estää edun. Yhdessä Finesse-kyvyn kanssa 3 lb painava ase tarvitsee osumamarginaalin 6 yhteen ja 12 kahteen lisänoppaan. Eräät piirteet ja esineet laajentavat sopivien aseiden joukkoa."
+        "Sopivalla yhden käden lähitaisteluaseella kriittisen osuman perusväli pienenee 2, jos toinen käsi on tyhjä. Kilpi estää edun. Yhdessä Taituruus-kyvyn kanssa 3 lb painava ase tarvitsee osumamarginaalin 6 yhteen ja 12 kahteen lisänoppaan. Eräät piirteet ja esineet laajentavat sopivien aseiden joukkoa."
       ],
       "source_sha256": "a14a80aae03b0767f34724fc757eca0aab60405bcfcc13f965c164c76864e0a8"
     },
     "ability.9.preview": {
       "title": "Pyörrehyökkäys (Whirlwind Attack)",
       "steps": [
-        "Kun ympärilläsi on vähintään viisi vapaata naapuriruutua, hyökkäys yhtä vihollista vastaan voi osua myös kaikkiin muihin viereisiin vihollisiin. Tämä toimii myös Flanking- ja Controlled Retreat -hyökkäyksissä. Lisäviholliset voivat viedä tarvittavan vapaan tilan."
+        "Kun ympärilläsi on vähintään viisi vapaata naapuriruutua, hyökkäys yhtä vihollista vastaan voi osua myös kaikkiin muihin viereisiin vihollisiin. Tämä toimii myös Sivustahyökkäyksen ja Hallitun vetäytymisen hyökkäyksissä. Lisäviholliset voivat viedä tarvittavan vapaan tilan."
       ],
       "source_sha256": "2d2c591ef4896393dcb7606ecc70c25fefce48ce51043ba37e90970672a756d7"
     },
@@ -1092,14 +1092,14 @@
     "ability.20.preview": {
       "title": "Hajalle ajo (Rout)",
       "steps": [
-        "Saat +5 ketteryyttä ampuessasi pakenevaa vihollista. Tarkista valasi ensin. Oath of Valour kieltää vahingoittamasta pakenevia."
+        "Saat +5 ketteryyttä ampuessasi pakenevaa vihollista. Tarkista valasi ensin. Urhean sydämen vala kieltää vahingoittamasta pakenevia."
       ],
       "source_sha256": "438830917961ee81cae51b71f3e97927999d2715d2f4c6272fe08d72313c482f"
     },
     "ability.21.preview": {
       "title": "Nuolten valmistus (Fletchery)",
       "steps": [
-        "Fletchery voi parantaa nuolia arvoon +3 säilyttäen niiden erikoisominaisuudet. Se vie yhden vuoron nuolta kohti. Voit myös veistää soihdusta 3 nuolta tai sauvasta 6, jolloin aihio kuluu. Itse opittuna kyky pienentää repussa olevien irtonuolten tilavuutta 20 %."
+        "Nuolten valmistus voi parantaa nuolia arvoon +3 säilyttäen niiden erikoisominaisuudet. Se vie yhden vuoron nuolta kohti. Voit myös veistää soihdusta 3 nuolta tai sauvasta 6, jolloin aihio kuluu. Itse opittuna kyky pienentää repussa olevien irtonuolten tilavuutta 20 %."
       ],
       "source_sha256": "3a4a3f0d5bc5b732e9ca454c67b14183bffc2dc05af2c53f624c4c59ad818ce5"
     },
@@ -1177,7 +1177,7 @@
     "ability.42.preview": {
       "title": "Torjunta aseella (Parry)",
       "steps": [
-        "Ensisijaisen lähitaisteluaseesi väistöbonus kaksinkertaistuu. Mitä suurempi aseen väistöbonus on, sitä enemmän se hyötyy Parry-kyvystä."
+        "Ensisijaisen lähitaisteluaseesi väistöbonus kaksinkertaistuu. Mitä suurempi aseen väistöbonus on, sitä enemmän se hyötyy Torjunta aseella -kyvystä."
       ],
       "source_sha256": "3bb3d1d66190297060f752cd40dfe3a92e452d8a6dec7967e29544dd7eb7e97d"
     },
@@ -1247,21 +1247,21 @@
     "ability.61.preview": {
       "title": "Salamurha (Assassination)",
       "steps": [
-        "Saat hiivintäsi suuruisen lähitaistelun hyökkäysbonuksen vihollisia vastaan, jotka eivät ole valppaina tai joita Song of Disguise parhaillaan huijaa."
+        "Saat hiivintäsi suuruisen lähitaistelun hyökkäysbonuksen vihollisia vastaan, jotka eivät ole valppaina tai joita Naamioitumisen laulu parhaillaan huijaa."
       ],
       "source_sha256": "97a8096a910f3f931fae48805e3388002a738b711f875ef0bebeaf9cd719bf68"
     },
     "ability.62.preview": {
       "title": "Julma isku (Cruel Blow)",
       "steps": [
-        "Kriittinen lähitaisteluosuma voi hämmentää vihollisen, jos se ei onnistu vastustamaan tahdollaan. Jos varuste antaa Cruel Blow -kyvyn, varusteen käyttäminen nopeuttaa vähimmäissyvyyskelloa yhtä paljon kuin Deep Call, vaikka kyky olisi pois käytöstä."
+        "Kriittinen lähitaisteluosuma voi hämmentää vihollisen, jos se ei onnistu vastustamaan tahdollaan. Jos varuste antaa Julma isku -kyvyn, varusteen käyttäminen nopeuttaa vähimmäissyvyyskelloa yhtä paljon kuin Deep Call, vaikka kyky olisi pois käytöstä."
       ],
       "source_sha256": "01ac507301606cf32743ae9655433f85a5e5f6a887069a17147cedf1c5c109c9"
     },
     "ability.63.preview": {
       "title": "Paikanvaihto (Exchange Places)",
       "steps": [
-        "Vaihda paikkoja viereisen vihollisen kanssa Exchange Places -toiminnolla. Ohittaessasi sen se saa ilmaisen hyökkäyksen. Tarkista kohderuutu ja muut lähiviholliset ennen vahvistamista."
+        "Vaihda paikkoja viereisen vihollisen kanssa Paikanvaihto-toiminnolla. Ohittaessasi sen se saa ilmaisen hyökkäyksen. Tarkista kohderuutu ja muut lähiviholliset ennen vahvistamista."
       ],
       "source_sha256": "2eca0dfe349508df46e564e5cf31b854962f69510e5bceb68895d2b06b0f9ebb"
     },
@@ -1317,7 +1317,7 @@
     "ability.84.preview": {
       "title": "Alkemia (Alchemy)",
       "steps": [
-        "Tunnistat automaattisesti yrtit, juomat, sauvat ja torvet. Sairaana itsetuntemuksen jalokivi paljastaa taudin nimen ja hoitoyrtin. Heitettäviä juomia voi pikaheittää, jolloin ne roiskuvat osumaruutuun ja kaikkiin viereisiin ruutuihin. Revelation-, Foes- ja Treasures-jalokivien kantama kasvaa 50 %."
+        "Tunnistat automaattisesti yrtit, juomat, sauvat ja torvet. Sairaana itsetuntemuksen jalokivi paljastaa taudin nimen ja hoitoyrtin. Heitettäviä juomia voi pikaheittää, jolloin ne roiskuvat osumaruutuun ja kaikkiin viereisiin ruutuihin. Ilmestysten, Vihollisten ja Aarteiden jalokivien kantama kasvaa 50 %."
       ],
       "source_sha256": "6233a61c84c16220f39efc944a19cb897281e867d7f155ce3c90437d55f3b235"
     },
@@ -1366,7 +1366,7 @@
     "ability.100.preview": {
       "title": "Kirousten murtaminen (Curse Breaking)",
       "steps": [
-        "Voit murtaa esineen tavalliset kiroukset sitä riisuessasi. Saat huomattavan tunnistusbonuksen, erityisesti kirotuille esineille. Sanctity-jalokivet voivat myös poistaa soveltuvia kirottuja erikoisominaisuuksia."
+        "Voit murtaa esineen tavalliset kiroukset sitä riisuessasi. Saat huomattavan tunnistusbonuksen, erityisesti kirotuille esineille. Pyhyyden jalokivet voivat myös poistaa soveltuvia kirottuja erikoisominaisuuksia."
       ],
       "source_sha256": "344ae6b5aa841ef6d9138e785ec0722b46710f0cbb5a244360a2952bb8c496c3"
     },
@@ -1401,7 +1401,7 @@
     "ability.105.preview": {
       "title": "Lannistumaton (Indomitable)",
       "steps": [
-        "Antaa vastustuskyvyn pelkoa, sekavuutta, tainnutusta ja harhoja vastaan. Nälkä kasvaa kolmasosalla tavallisesta nopeudestaan."
+        "Antaa vastustuskyvyn pelkoa, sekavuutta, pökerrysta ja harhoja vastaan. Nälkä kasvaa kolmasosalla tavallisesta nopeudestaan."
       ],
       "source_sha256": "bdeb1b85c3b630cfe5d58b581baf68df051db7a5ceedb04ee345230b99bbe2e5"
     },
@@ -1513,35 +1513,35 @@
     "ability.140.preview": {
       "title": "Elberethin laulu (Song of Elbereth)",
       "steps": [
-        "Pakota lähellä olevat viholliset pakenemaan ja vähennä heidän henkistä voimaansa 1/5:llä, joka perustuu teidän tehokkaaseen lauloon. Viholliset voivat vastustaa pelon vaikutusta."
+        "Painostaa lähellä olevia vihollisia pakenemaan ja alentaa niiden tahtoa viidenneksellä tehollisesta laulustasi. Kohteet voivat vastustaa pelkoa."
       ],
       "source_sha256": "0752acd975e21aded48c27e11b1f22c29d027df99459419db23d4311c4336f59"
     },
     "ability.141.preview": {
       "title": "Haasteen laulu (Song of Challenge)",
       "steps": [
-        "Haasta lähellä olevat viholliset, vähentäen niiden tahdonvoimaa ja salakäymiskykyä yhdeksänteentossa, ja kannusta niitä tekemään harkitsemattomia hyökkäyksiä. Ole valmis herättämään huomiota."
+        "Haastaa lähellä olevat viholliset, alentaa niiden tahtoa ja hiivintää viidenneksellä tehollisesta laulustasi ja yllyttää ne harkitsemattomiin hyökkäyksiin. Varaudu herättämään huomiota."
       ],
       "source_sha256": "e319b4ef45f8ac7f25a6b307d187e675bce4157f35c3aa1309d705bc7f20c3eb"
     },
     "ability.142.preview": {
       "title": "Syvyyksien laulu (Song of Delvings)",
       "steps": [
-        "Paljasta vähitellen lähellä olevat käytävät ja huoneet, laajentaen kartoitettua aluetta ulospäin tutkitun alueen ympärille. Jatka laulamista tutkiessasi, jotta kartoitettava alue laajenee."
+        "Paljastaa vähitellen lähellä olevia käytäviä ja huoneita tutkitusta maastosta ulospäin. Jatka laulamista tutkiessasi, niin kartoitettu alue laajenee."
       ],
       "source_sha256": "59d4972273d56bf11b940be349b3c2dc96df5a485973215224e94ee0a56822f6"
     },
     "ability.143.preview": {
       "title": "Vapauden laulu (Song of Freedom)",
       "steps": [
-        "Avaa piilotetut ovet, neutralisoi ansoja ja poista roskat laulun avulla. Se auttaa myös vapauttamaan sinut hidastavien vaikutusten alaisesta. Tarkista todelliset maaston muutokset ennen ylitystä."
+        "Paljastaa piilo-ovia, purkaa ansoja ja raivaa kivikasoja lauluheittojen avulla. Se auttaa myös vapautumaan hidastavista vaikutuksista. Tarkista ennen ylitystä, mikä maastossa todella muuttui."
       ],
       "source_sha256": "a024c85ce921796cab29375361515262d3db9d4ac0c3e1e185aef716b3ff921c"
     },
     "ability.144.preview": {
       "title": "Hiljaisuuden laulu (Song of Silence)",
       "steps": [
-        "Vähennä ääniä, mikä vaikeuttaa vihollisten kuulemista tai liittolaisten kutsumista. Vihollisten on edelleen mahdollista nähdä sinut, joten suoja ja etäisyys ovat edelleen tärkeitä."
+        "Vaimentaa ääniä, jolloin vihollisten on vaikeampi kuulla sinua tai kutsua apua. Viholliset voivat silti nähdä sinut, joten suojasta ja etäisyydestä on yhä hyötyä."
       ],
       "source_sha256": "e37eabba77d6dc589f817bdaea7f0af341b3f299b08c86a0aac7d0699086a3b0"
     },
@@ -1555,21 +1555,21 @@
     "ability.146.preview": {
       "title": "Kynnysten laulu (Song of Thresholds)",
       "steps": [
-        "Ward sulkee ovet, jotta vihollisilla olisi vaikeampi päästä läpi. \"Stronger Song\" vahvistaa esteitä; ne eivät ole pysyviä seiniä."
+        "Suojaa suljetut ovet niin, että vihollisten on vaikeampi päästä niistä läpi. Vahvempi laulu vahvistaa esteitä; ne eivät ole pysyviä seiniä."
       ],
       "source_sha256": "fc55af1b8d0fac8f7fbc2fb1c8937eef9e979600fbef1542b6b51968cd3033f9"
     },
     "ability.147.preview": {
       "title": "Puiden laulu (Song of the Trees)",
       "steps": [
-        "Lisää valon säteen kokoa 1, kun laulu on 0-5, 2, kun laulu on 6-11, 3, kun laulu on 12-18, ja suuremmilla askelilla sen jälkeen. Valo voi lamauttaa tai vahingoittaa valolle herkkiä olentoja, kun ne ovat olleet vastassa."
+        "Kasvattaa valon sädettä 1:llä, kun tehollinen laulu on 0–5, 2:lla arvoilla 6–11, 3:lla arvoilla 12–18 ja sen jälkeen harvemmin portain. Valo voi pökerryttää tai haavoittaa valolle herkkiä olentoja, jos se voittaa kamppailun niiden tahtoa vastaan."
       ],
       "source_sha256": "ddae576d8996a86036480e3564f10128dc10d9f89e7419f876e23dd147867cc9"
     },
     "ability.148.preview": {
       "title": "Punotut sävelaiheet (Woven Themes)",
       "steps": [
-        "Laula toinen kappale, joka toimii toisena teemana, käyttäen puolet laulun pistemäärästäsi. Molemmat teemat kuluttavat äänen. Valitse teemoja, jotka toimivat hyvin yhdessä, ja seuraa jäljellä olevaa äänen määrää."
+        "Laula toista laulua sivuteemana puolella lauluarvostasi. Kumpikin teema kuluttaa ääntä. Valitse vaikutukset, jotka sopivat hyvin yhteen, ja seuraa jäljellä olevaa ääntä."
       ],
       "source_sha256": "07aa3e0eabb45fc92feb403b012ee549e01ed3e38e5ce10d2a9ab6b900fbba3f"
     },
@@ -1583,7 +1583,7 @@
     "ability.150.preview": {
       "title": "Paljastamisen laulu (Song of Revealing)",
       "steps": [
-        "Suorita Song-testi jokaisella kierroksella, jotta voit havaita lähellä olevia olentoja ja esineitä. Havaitut esineet, mukaan lukien kantamiset ja varustetut esineet, saavat ylimääräisen 1d5-tarkistuksen."
+        "Tekee joka vuoro lauluheittoja paljastaakseen lähellä olevia olentoja ja esineitä. Paljastuneet esineet, myös kantamasi ja varustamasi, saavat ylimääräisen 1d5:n tunnistusheiton."
       ],
       "source_sha256": "6668546bdb7ce3dadeb4a3764caa78fc83df083a863947a5227acfa1bfb51965"
     },
@@ -1597,35 +1597,35 @@
     "ability.152.preview": {
       "title": "Kestävyyden laulu (Song of Staying)",
       "steps": [
-        "Hankki voittoa, joka on yhtä suuri kuin puolet tehokkaasta laulustasi, sekä 2d2 suojaa kaikelta vahingolta. Erityiset hahmolle ominaisuudet voivat edelleen parantaa laulua."
+        "Saat tahtoa puolet tehollisesta laulustasi ja 2d2 suojaa kaikkea vahinkoa vastaan. Sankarin erityispiirteet voivat vahvistaa laulua entisestään."
       ],
       "source_sha256": "7618dcf4b45dcfc843da99564e65429305f7190034c3556789467f1757a7d06a"
     },
     "ability.153.preview": {
       "title": "Naamioitumisen laulu (Song of Disguise)",
       "steps": [
-        "Et voi aloittaa \"Song of Disguise\" -taitoa, jos sinua tarkkailee varovainen, rauhotonta olento. Hyökkäyksesi päättää naamion. Jokaisella kierroksella, \"Song of Disguise\" + 5 + sinun tahdosi haastaa vihollisen tahdon ja havainnot, ja siihen lisätään rangaistuksia, jos olentoa tarkkailee, jos se on jo tunnistanut sinut tai jos hyökkäsi äsken. Etäisyys auttaa; onnistunut hyökkäys huijaa olentoa kyseisellä kierroksella."
+        "Et voi aloittaa Naamioitumisen laulua, kun valpas, ei-rauhanomainen olento näkee sinut. Hyökkäyksesi päättää naamion. Joka kierroksella tehollinen laulu + 5 + tahtosi kamppailee vihollisen tahtoa + havaintokykyä vastaan; haittaa tulee katsojista, olennoista, jotka ovat jo nähneet naamiosi läpi, ja äskettäin hyökänneistä. Etäisyys auttaa; onnistuminen hämää kyseistä olentoa kuluvan kierroksen ajan."
       ],
       "source_sha256": "ffcb20e82e8fd8719af2c62af53acf01f8b545a4221d2ddbd1ecb317ccd0502f"
     },
     "ability.154.preview": {
       "title": "Lórienin laulu (Song of Lórien)",
       "steps": [
-        "Yritä hitaasti saada lähellä olevat viholliset uneliaiksi vastakkaisen laulun avulla. He voivat vastustaa, ja vihollinen voi edelleen toimia ennen kuin se nukkuu."
+        "Tekee lähellä olevat viholliset vähitellen unisiksi vastakkaisilla lauluheitoilla. Ne voivat vastustaa, ja vihollinen voi vielä toimia ennen nukahtamistaan."
       ],
       "source_sha256": "28a01cf7a4340c3587086be7ced7f65cd0ba75d220be74356f19d86dbf2748ad"
     },
     "ability.155.preview": {
       "title": "Särkymisen laulu (Song of Shattering)",
       "steps": [
-        "Yritä tuhota vihollisen aseet ja panssarit, mikä heikentää heidän hyökkäyksiään ja puolustustaan. Tämä vaikutus toimii myös kivisten hahmojen kohdalla, mutta Will-kyky (henkinen vahvuus) voi estää sen."
+        "Yrittää särkeä vihollisten aseet ja haarniskat, mikä heikentää niiden hyökkäyksiä ja puolustusta. Vaikutus tehoaa myös kivisiin ruumiisiin, ja sitä vastustetaan tahdolla."
       ],
       "source_sha256": "27f013bced07ae7f1ff00c81850cf406d334c233431235583d425a7b7a912c72"
     },
     "ability.156.preview": {
       "title": "Hallinnan laulu (Song of Mastery)",
       "steps": [
-        "Voita lähellä olevat viholliset taisteluissa, joissa pyritään estämään liikettä tai toimintaa. Jos yritys epäonnistuu, vihollinen voi edelleen toimia."
+        "Nujertaa lähellä olevat viholliset tahtojen kamppailussa ja estää niitä liikkumasta tai toimimasta. Jos vihollinen vastustaa heiton, se pystyy yhä toimimaan."
       ],
       "source_sha256": "2cbe24dd8b765a65dea4cf5818635e508e144faee7a43a30c922b9b6a0d75a1d"
     },
@@ -1639,14 +1639,14 @@
     "ability.158.preview": {
       "title": "Kaksintaistelun laulu (Song of Contest)",
       "steps": [
-        "Taistelu haastaa yhden valitun vastustajan toistuviin vastakkaisiin heittoihin. Voiton jälkeen vastustajan Will, Stealth, Evasion ja panssarin heittojen arvo vähenee pysyvästi. Häviön seurauksena yksi satunnaisesti valittu ominaisuus pienenee 1:llä. Valmis taistelu keskeyttää laulun ja estää laulamisen 10 kierroksen ajan; sama valmis taistelu ei voi toistua samaa vastustajaa vastaan."
+        "Kaksintaistelun laulu haastaa yhden kelvollisen vihollisen toistuviin vastakkaisiin heittoihin. Voitto alentaa pysyvästi sen tahtoa, hiivintää, väistöä ja panssarinoppia. Häviö heikentää yhtä satunnaista ominaisuuttasi 1:llä. Loppuun viety kaksintaistelu päättää laulun ja estää laulamisen 10 vuoroksi; samaa loppuun vietyä kaksintaistelua ei voi toistaa samaa vihollista vastaan."
       ],
       "source_sha256": "9730351df8c4f42feec466ff1f50102621aed2a145802f88f4cc38d24cb784ac"
     },
     "ability.159.preview": {
       "title": "Valituslaulu (Song of Lament)",
       "steps": [
-        "Lament pyrkii vähentämään valitun kohteen pysyvästi, Will-arvoa, maksimielämää ja vahingonheittojen arvoa. Efektin toteuttaminen kuluttaa 1 Grace-pisteen, vaikka onnistuisi. Sen jälkeen laulu loppuu ja laulaminen on lukittu 10 kierroksen ajaksi; et voi toistaa samaa taistelua kyseistä vihollista vastaan. Lue kohde ja äänenkulutuksen kustannukset ennen päätöksen tekemistä."
+        "Valituslaulu pyrkii alentamaan pysyvästi kelvollisen kohteen tahtoa, enimmäisterveyttä ja vahinkonoppia. Vaikutuksen valmistuminen heikentää suloasi 1:llä, vaikka onnistuisit. Laulu loppuu sen jälkeen, ja laulaminen on estetty 10 vuoroa; loppuun vietyä kaksintaistelua ei voi toistaa samaa vihollista vastaan. Tarkista nykyinen kohde ja äänen hinta ennen kuin sitoudut."
       ],
       "source_sha256": "3d0ee17313e137b1f742a3204deec90180913f2a679ab71f63e27d73d8291989"
     },
@@ -1660,14 +1660,14 @@
     "ability.161.preview": {
       "title": "Aulën paja (Aulë's Forge)",
       "steps": [
-        "Aulë'n valssi parantaa Masterpiece-tehtävää. Yli normaalin taidontason, käytä 1 perus-taidotasoa jokaista 2 ylimääräistä vaikeustasoa kohti, pyöristä kustannus ylöspäin. Voit saavuttaa jopa kaksi kertaa normaalin tason ylitse. Tämä tehtävän palkinto korvaa vähemmän tehokkaan Masterpiece-säännön."
+        "Aulën paja parantaa Mestariteosta. Tavallisen taontarajasi yläpuolella maksat 1 pisteen Taonnan perusarvosta jokaista 2:ta ylittävää vaikeuspistettä kohti, ja hinta pyöristetään ylöspäin. Voit yltää enintään kaksi kertaa Taonnan perusarvosi verran tavallisen rajan yli. Tämä tehtäväpalkinto korvaa Mestariteoksen epäedullisemman säännön."
       ],
       "source_sha256": "73e041c63c309b895644d6db95b2b25a9023c9653a4b62f00e2410f0900dcef0"
     },
     "ability.162.preview": {
       "title": "Armonvala (Oath of Mercy)",
       "steps": [
-        "\"Rakkauden vala\" antaa +1 sulo-bonuksen ja kieltää hyökkäämisen tai vahingoittamisen ihmisiä tai haltioita kohtaan. Tähän sisältyy myös epäsuora vahingoittaminen. Lue valan tarkat ehdot ennen sen vannomista."
+        "Armonvala antaa +1 suloa ja kieltää hyökkäämästä ihmisten tai haltioiden kimppuun tai vahingoittamasta heitä. Kielto koskee myös epäsuoraa vahinkoa. Lue valan tarkat ehdot ennen kuin vannot sen."
       ],
       "source_sha256": "c0b72e2afd5cf5ff8115e9aa6304f046ba49e8e39260bd5aa76e394314d22d3d"
     },
@@ -1681,42 +1681,42 @@
     "ability.164.preview": {
       "title": "Raudanvala (Oath of Iron)",
       "steps": [
-        "\"Rauta-valan\" avulla lisätään +1 terveyteen. Ennen kuin sinulla on Silmaril, se estää sinua menemästä yläkerroille tai poistumasta syviin osiin. Valmistaudu matkalle, jossa ei ole mahdollisuutta vetäytyä helpompiin kerroihin."
+        "Raudanvala antaa +1 kuntoa. Kunnes sinulla on Silmaril, se kieltää nousemasta portaita ylös tai poistumasta syvyyksistä. Valmistaudu matkaan, jolta ei voi perääntyä matalammille tasoille."
       ],
       "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
     },
     "ability.165.preview": {
       "title": "Niennan armonlahja (Nienna's Gift of Mercy)",
       "steps": [
-        "Nienna's Gift antaa jopa +10 salakäyntipisteitä riippuen siitä, kuinka monta ainutonta olentoa olet pelastanut. Esimerkiksi, jos pelastat puolet, saat +5. Tulos pyöristetään ylöspäin; ennen kuin näet mitään, bonus on 0. Tarkista nykyinen määrä ja bonus hahmonäkymästä."
+        "Niennan lahja antaa enintään +10 hiivintää sen mukaan, kuinka suuren osan näkemistäsi ei-ainutlaatuisista olennoista olet säästänyt. Jos olet säästänyt esimerkiksi puolet, saat +5. Tulos pyöristetään ylöspäin; ennen kuin olet nähnyt yhtään, bonus on 0. Nykyisen määrän ja bonuksen näet hahmolomakkeelta."
       ],
       "source_sha256": "e0dc7fc90a3c85cfd31ec40b61562f4e8df03dc976710860c6af30bb6ef7d337"
     },
     "ability.166.preview": {
       "title": "Sepänvala (Oath of the Smith)",
       "steps": [
-        "\"Smithin vala\" antaa +5 Smithing-bonuksen. Se kieltää muiden tekemien aseiden tai haarniskoiden keräämisen, käyttämisen tai kantamisen. Valmista oma varusteesi ja lue esineiden toiminnot huolellisesti ennen niiden hyväksymistä."
+        "Sepänvala antaa +5 Taontaa. Se kieltää poimimasta, käyttämästä tai pukemasta muiden tekemiä aseita ja haarniskoita. Valmista omat varusteesi ja lue esineiden toiminnot huolellisesti ennen kuin hyväksyt valan."
       ],
       "source_sha256": "853a73a76f31b6e5127e9cdd6c34487eab0a50e903aec587237c356a6f8a36e2"
     },
     "ability.167.preview": {
       "title": "Urhean sydämen vala (Oath of the Valorous Heart)",
       "steps": [
-        "\"Valion sinetti\" antaa +1 voimaa. Vihollisten, jotka yrittävät paeta, vahingoittaminen rikkoo sinetin, myös epäsuorien vaikutusten kautta. Paonyrittävä olento on menettänyt rohkeutensa; se on erilainen kuin nukkuva tai huolimaton olento."
+        "Urhean sydämen vala antaa +1 voimaa. Pakenevien vihollisten vahingoittaminen rikkoo sen, myös epäsuorien vaikutusten kautta. Pakeneva olento on menettänyt rohkeutensa; se on eri asia kuin nukkuva tai pahaa aavistamaton olento."
       ],
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
       "title": "Ainutlaatuisten vihollisten turmio (Unique Bane)",
       "steps": [
-        "Unique Bane on tehtävän suorittamisen palkinto, joka antaa +3 hyökkäys- ja väistökykyä ainutlaatuisia hirviöitä vastaan."
+        "Ainutlaatuisten vihollisten turmio on tehtäväpalkinto, joka antaa +3 hyökkäystä ja väistöä ainutlaatuisia hirviöitä vastaan."
       ],
       "source_sha256": "7728322adef949cf30432a1132b80af92924a9dcfcd601c61292c4cd2740979a"
     },
     "ability.169.preview": {
       "title": "Valonvala (Oath of Light)",
       "steps": [
-        "\"Valon vala\" antaa +1 valon kantaman, kun se on voimassa. Esineiden käyttö, joissa on pimeyttä tai valon puutetta, rikkoo sen. Tarkista esineiden ominaisuudet ennen varusteiden vaihtamista."
+        "Valonvala antaa +1 valon säteeseen niin kauan kuin se on voimassa. Pimeyttä tai Valottomuutta sisältävien esineiden varustaminen rikkoo sen. Tarkista esineiden tunnetut ominaisuudet ennen kuin vaihdat varusteita."
       ],
       "source_sha256": "c9a4d7d659127b2dff89039fbc41d6eda2359b1ca81d90ef52667d679cecae3b"
     },
@@ -1800,7 +1800,7 @@
     "terrain.19": {
       "title": "Nuoliansa",
       "steps": [
-        "Nuoliansa tekee hyökkäyksen. Jos nuoli läpäisee panssarisi, se voi vahingoittaa sinua ja heikentää voimaasi. Kierrä ruutu tai tarkista Disarm-toiminto ja epäonnistumisen riski."
+        "Nuoliansa tekee hyökkäyksen. Jos nuoli läpäisee panssarisi, se voi vahingoittaa sinua ja heikentää voimaasi. Kierrä ruutu tai tarkista purkutoiminto ja epäonnistumisen riski."
       ],
       "source_sha256": "0f9be8a5883b21ee4f8a20d2fed6af0c9265c0b5c262dea553b5baca747bd4d0"
     },
@@ -1828,7 +1828,7 @@
     "terrain.23": {
       "title": "Välähdysansa",
       "steps": [
-        "Välähdysansa voi sokaista sinut. Paljastunut ansa on yhä toimintakykyinen. Kierrä se tai tarkista purkumahdollisuus. True Sight tai Miruvor voi parantaa sokeuden."
+        "Välähdysansa voi sokaista sinut. Paljastunut ansa on yhä toimintakykyinen. Kierrä se tai tarkista purkumahdollisuus. Tosinäkö (True Sight) tai Miruvor voi parantaa sokeuden."
       ],
       "source_sha256": "dd163498cb739969a99298ad8f769d35e93955193e2c43e4f9cca5f74827332f"
     },
@@ -1856,7 +1856,7 @@
     "terrain.27": {
       "title": "Sortuma-ansa",
       "steps": [
-        "Sortuma-ansa pudottaa raskasta kivimurskaa ja voi muuttaa ympäröivää maastoa. Kierrä ansa tai tarkista Disarm ennen ylitystä. Epäonnistuminen voi laukaista ansan."
+        "Sortuma-ansa pudottaa raskasta kivimurskaa ja voi muuttaa ympäröivää maastoa. Kierrä ansa tai tarkista purkumahdollisuus ennen ylitystä. Epäonnistuminen voi laukaista ansan."
       ],
       "source_sha256": "5c91438a9cf16100faa4084e03b6da49eb8cd869c018c577321abf481b7ff518"
     },
@@ -1933,56 +1933,56 @@
     "terrain.40": {
       "title": "Kiinni juuttuneet ovet",
       "steps": [
-        "Juuttunut ovi ei aukea tavallisesti. Tarkista Bash tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
+        "Juuttunut ovi ei aukea tavallisesti. Tarkista murtamismahdollisuus tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
       ],
       "source_sha256": "acde484c18dfe6bc62b220294d221a97ab17c8ed338022d7a695bb493787e196"
     },
     "terrain.41": {
       "title": "Kiinni juuttunut ovi",
       "steps": [
-        "Juuttunut ovi ei aukea tavallisesti. Tarkista Bash tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
+        "Juuttunut ovi ei aukea tavallisesti. Tarkista murtamismahdollisuus tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.42": {
       "title": "Kiinni juuttunut ovi",
       "steps": [
-        "Juuttunut ovi ei aukea tavallisesti. Tarkista Bash tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
+        "Juuttunut ovi ei aukea tavallisesti. Tarkista murtamismahdollisuus tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.43": {
       "title": "Kiinni juuttunut ovi",
       "steps": [
-        "Juuttunut ovi ei aukea tavallisesti. Tarkista Bash tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
+        "Juuttunut ovi ei aukea tavallisesti. Tarkista murtamismahdollisuus tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.44": {
       "title": "Kiinni juuttunut ovi",
       "steps": [
-        "Juuttunut ovi ei aukea tavallisesti. Tarkista Bash tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
+        "Juuttunut ovi ei aukea tavallisesti. Tarkista murtamismahdollisuus tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.45": {
       "title": "Kiinni juuttunut ovi",
       "steps": [
-        "Juuttunut ovi ei aukea tavallisesti. Tarkista Bash tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
+        "Juuttunut ovi ei aukea tavallisesti. Tarkista murtamismahdollisuus tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.46": {
       "title": "Kiinni juuttunut ovi",
       "steps": [
-        "Juuttunut ovi ei aukea tavallisesti. Tarkista Bash tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
+        "Juuttunut ovi ei aukea tavallisesti. Tarkista murtamismahdollisuus tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.47": {
       "title": "Kiinni juuttunut ovi",
       "steps": [
-        "Juuttunut ovi ei aukea tavallisesti. Tarkista Bash tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
+        "Juuttunut ovi ei aukea tavallisesti. Tarkista murtamismahdollisuus tai muut kulkumahdollisuudet. Oven murtaminen vie aikaa ja pitää ääntä. Toinen reitti voi olla turvallisempi."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
@@ -2136,36 +2136,36 @@
     "terrain.80": {
       "title": "Portaat ylös",
       "steps": [
-        "Porta ylöspäin normaalisti vie yhden kerroksen alemmalle. Jos minimisyvyys estää sen, se voi palauttaa sinut samalle syvyydelle tai vielä syvemmälle. Vakuutukset voivat kieltää sen käytön. Lue vahvistus; aina, kun käytät sitä, luodaan uusi kartta."
+        "Ylös vievät portaat johtavat tavallisesti yhden tason ylemmäs. Jos vähimmäissyvyys estää sen, ne voivat viedä sinut samalle syvyydelle tai syvemmälle. Valat voivat kieltää niiden käytön. Lue vahvistus; lähtiessäsi luodaan aina uusi kartta."
       ],
       "source_sha256": "bb1dd21406c31fa6bf9d016ec8031f259fdf904c3d44a1dbf2074bdcc1d1df10"
     },
     "terrain.81": {
       "title": "Portaat alas",
       "steps": [
-        "Laskeportti vie yhden kerroksen alas ja luo uuden kartan. Kerää kaikki, mitä haluat pitää, ja tarkista vielä paikalliset, vielä saavuttamattomat tehtävät ennen laskeutumista."
+        "Alas vievät portaat johtavat yhden tason syvemmälle ja luovat uuden kartan. Kerää kaikki, minkä haluat pitää, ja tarkista tason keskeneräiset tavoitteet ennen laskeutumista."
       ],
       "source_sha256": "6a4408864c172f57692d96eba6cb0682d42c7774c9a603d3438f89389997859b"
     },
     "terrain.82": {
       "title": "Kuilu ylöspäin",
       "steps": [
-        "Ylöspäin johtava kuilu voi viedä tavallisia portaita ylemmäs, mutta vähimmäissyvyys voi pitää sinut samalla syvyydellä tai viedä sinut syvemmälle. Valan rajoitukset ovat edelleen voimassa. Tarkista määränpää ennen lähtöä. Uudella tasolla luodaan uusi kartta."
+        "Ylöspäin johtava kuilu voi nousta tavallisia portaita ylemmäs, mutta vähimmäissyvyys voi jättää sinut samalle syvyydelle tai viedä syvemmälle. Valojen rajoitukset ovat yhä voimassa. Lue määränpää ennen lähtöä; kartta luodaan uudelleen."
       ],
       "source_sha256": "611a70f61c0926db1e59742dbcf4019915ec55ee23de71386f11bc936ae20033"
     },
     "terrain.83": {
       "title": "Kuilu alaspäin",
       "steps": [
-        "Syvä käytävä laskee syvemmälle kuin tavallinen portaikko. Lue kohde ennen vahvistamista ja varaudu uuteen tasoon, joka on syvemmällä."
+        "Alaspäin johtava kuilu laskeutuu tavallisia portaita syvemmälle. Lue määränpää ennen kuin vahvistat, ja varaudu vasta luotuun tasoon suuremmassa syvyydessä."
       ],
       "source_sha256": "ef585d0af3c225abc49b27f3ccf6b7eef2911086e6c7179846eaa047e998c13d"
     },
     "terrain.84": {
       "title": "Matala vesi",
       "steps": [
-        "Liikkuminen, läpi tai ulos matalassa vedessä maksaa 50 % enemmän, ja se antaa -3 salakäynnin bonuksen, koska vesi aiheuttaa aaltoilua. Pysyminen paikallaan ei aiheuta ylimääräisiä liikkumiskustannuksia. Vesi peittää hajun, mutta viholliset voivat edelleen seurata sinua näkö- tai äänen avulla.",
-        "Jos olet terve, jokaisessa vesiruudussa, johon astut, on 0,5 %:n perusriski altistua taudille ennen immuniteetin ja Hardiness-kyvyn huomioimista. Paikallaan pysyminen ei aiheuta uutta tartuntariskiä. Onnistunut hyppy välttää kosketuksen ja loiskeen, vaikka laskeutumisesta syntyy ääntä. Tauti etenee levossakin. Parantava yrtti, parannusjuoma tai Miruvor parantaa minkä tahansa taudin. Muut hoitoyrtit eivät tehoa Angbandin ruttoon."
+        "Matalaan veteen, sen läpi tai siitä pois liikkuminen vie 50 % enemmän liikkumisaikaa, ja loiske antaa -3 hiivintään. Paikallaan seisominen ei maksa ylimääräistä. Vesi katkaisee hajujälkesi, mutta viholliset voivat yhä seurata sinua näön tai kuulon avulla.",
+        "Jos olet terve, jokaisessa vesiruudussa, johon astut, on 0,5 %:n perusriski altistua taudille ennen immuniteetin ja Sitkeys-kyvyn huomioimista. Paikallaan pysyminen ei aiheuta uutta tartuntariskiä. Onnistunut hyppy välttää kosketuksen ja loiskeen, vaikka laskeutumisesta syntyy ääntä. Tauti etenee levossakin. Parantava yrtti, parannusjuoma tai Miruvor parantaa minkä tahansa taudin. Muut hoitoyrtit eivät tehoa Angbandin ruttoon."
       ],
       "source_sha256": "2db23b5559af8e90b15007a978cd514300ea076fe79efbe2e2467d404d8349cd"
     },
@@ -2179,21 +2179,21 @@
     "effect.192": {
       "title": "Vapaus — tunnettu vaikutus",
       "steps": [
-        "Paljastaa lähellä olevat ovet ja ansoja, yrittää avata ovia ja tuhota ansoja, ja voi sulkea kuiluja. Tarkista, mitkä ominaisuudet ovat todella muuttuneet, ennen kuin liikut alueella."
+        "Paljastaa lähellä olevat ovet ja ansat, yrittää avata ovia ja tuhota ansoja ja voi sulkea kuiluja. Tarkista ennen alueelle menoa, mitkä kohteet todella muuttuivat."
       ],
       "source_sha256": "72bd3c57b101d567332dd108af0c589bcb3eed535fe9fe8f98c5eefa826fee6f"
     },
     "effect.193": {
       "title": "Valo — tunnettu vaikutus",
       "steps": [
-        "Sytyttää 7 neliön säteen sekä nykyisen huoneen ja lamppujen herkille olentoille alueella aiheuttaa stun-vaikutuksen."
+        "Valaisee 7 ruudun säteen ja nykyisen huoneen sekä pökerryttää vaikutusalueella olevat valolle herkät olennot."
       ],
       "source_sha256": "8974729290a30ea7a5409814e1c97c18d890900ca0a0fa268c8d6c3ef4103ac4"
     },
     "effect.195": {
       "title": "Pyhyys — tunnettu vaikutus",
       "steps": [
-        "Poistaa valitun esineen varustuksesta, repusta tai lattialta, ja poistaa kirouksia, jos säännöt sen sallivat. Kirousten poistaminen mahdollistaa myös valittujen kiroutuneiden ominaisuuksien poistamisen. Valitse ensin kelvollinen kohde ennen toimenpiteen aloittamista."
+        "Puhdistaa valitun esineen varusteista, repusta tai lattialta ja poistaa kiroukset, kun säännöt sen sallivat. Kirousten murtaminen mahdollistaa myös tiettyjen huonoa onnea tuovien liitteiden murtamisen. Valitse todellinen, kelvollinen kohde ennen kuin sitoudut."
       ],
       "source_sha256": "82e3896ecc5380406dcb901f685290b3fcea005d594053720688e7b7cd6afc86"
     },
@@ -2207,35 +2207,35 @@
     "effect.197": {
       "title": "Ilmestykset — tunnettu vaikutus",
       "steps": [
-        "Paljastaa alueen, jonka säde on 10 plus sinun tahdosi. \"Alkemia\" lisää \"Paljastuksen\" -esineen kantaman 50 %. Kartat eivät paljasta kaikkia alueella olevia olentoja."
+        "Paljastaa maaston säteellä, joka on 10 plus tahtosi. Alkemia kasvattaa Ilmestysten jalokiven kantamaa 50 %. Kartoitettu maasto ei paljasta kaikkia siellä olevia olentoja."
       ],
       "source_sha256": "18d5b32c15e3d38d689fdc1cb7bafc3b77474f5dac2b28cefe42ec5e5403d97e"
     },
     "effect.198": {
       "title": "Aarteet — tunnettu vaikutus",
       "steps": [
-        "Havaitsee esineet 10 metrin säteellä sekä \"Will\"-statuksellasi. \"Alkemisti\" lisää \"Gem of Treasures\" -esineen havaintomatkan 50 %. Tarkista niiden sijainnit kartalta; esineet pysyvät samoissa paikoissa."
+        "Havaitsee esineet säteellä, joka on 10 plus tahtosi. Alkemia kasvattaa Aarteiden jalokiven kantamaa 50 %. Katso niiden sijainnit kartalta; esineet pysyvät paikoillaan."
       ],
       "source_sha256": "4afd5ccb316b8b125631863a2bcfe4a8c7f73381f41d4bd3eea207bee76887b3"
     },
     "effect.199": {
       "title": "Viholliset — tunnettu vaikutus",
       "steps": [
-        "Havaitsee olentoja 10 metrin säteellä plus \"Vahvuutesi\". \"Alkemia\" lisää vihollisen hyökkäysalueen 50 %. Havaitseminen paljastaa olemassaolon, ei kaikkia vihollisen hyökkäyksiä tai ominaisuuksia."
+        "Havaitsee olennot säteellä, joka on 10 plus tahtosi. Alkemia kasvattaa Vihollisten jalokiven kantamaa 50 %. Havaitseminen paljastaa olennon läsnäolon, ei sen kaikkia hyökkäyksiä tai piirteitä."
       ],
       "source_sha256": "9572b0f07e58ba2cf7c28f8098eb64fb19e89632770d16eb66af249c55c2ff0c"
     },
     "effect.200": {
       "title": "Uni — tunnettu vaikutus",
       "steps": [
-        "Yritetään saada hirviöt, jotka ovat näkyvällä alueella, uneliaiksi. Tämä yritys epäonnistuu; se ei takaa, että kaikki viholliset lopettavat toimintansa."
+        "Yrittää tehdä näkölinjalla olevat hirviöt unisiksi. Vaikutusta voi vastustaa; se ei takaa, että jokainen vihollinen lakkaa toimimasta."
       ],
       "source_sha256": "b014570b8f87f5ab9dd1e20334fcfe5444871ee9386c167dd530771d2661924f"
     },
     "effect.201": {
       "title": "Majesteettius — tunnettu vaikutus",
       "steps": [
-        "Yritetään pelottaa hirviöitä, jotka ovat näkyvällä alueella. Pelko vaikuttaa moraaliin; vaikutus riippuu kohteesta ja vaikutuksen tarkistuksesta."
+        "Yrittää pelästyttää näkölinjalla olevat hirviöt. Pelko vaikuttaa taistelutahtoon; sen tehoaminen riippuu kohteesta ja vaikutusheitosta."
       ],
       "source_sha256": "3ef738469c6bfd10402ddd20039eb02a3ec9d5dbb677594841fe4e947bb52556"
     },
@@ -2249,56 +2249,56 @@
     "effect.203": {
       "title": "Suojaus — tunnettu vaikutus",
       "steps": [
-        "Luo suojamuodon, kun sijoitusolosuhteet sen sallivat. Muoto vaikeuttaa vastustajan etenemistä, mutta se ei ole täysin läpäisemätön."
+        "Luo suojariimun paikkaan, johon sijoitussäännöt sen sallivat. Riimu vaikeuttaa vastustajien kulkua; se ei ole läpäisemätön seinä."
       ],
       "source_sha256": "2f758a07b2b4ce2cfd82bc811244fd4730053ff1563ecc372e78d1264e4fbed8"
     },
     "effect.204": {
       "title": "Kauhistus — tunnettu vaikutus",
       "steps": [
-        "Yritetään hämätä vihollisia, jotka ovat näkyvällä alueella. Tarkista ensin, mitä todella tapahtui, ennen kuin luotat siihen, että vihollinen on hämmennyt."
+        "Yrittää hämmentää näkölinjalla olevat hirviöt. Tarkista, mitä todella tapahtui, ennen kuin luotat kohteen olevan sekaisin."
       ],
       "source_sha256": "51ef948ff806b98b2cee450da69cdd1808799efd53c0ac336e9834fa57d2a9ce"
     },
     "effect.206": {
       "title": "Lataaminen — tunnettu vaikutus",
       "steps": [
-        "Palauttaa ladattavuuden valitun velhoon käytettävään keppiin. \"Kanavointi\" tuplaa ladattavuuden, jonka Gem of Recharging palauttaa. Tarkista velhon keppi ja sen ladattavuus ennen vahvistamista; valinnan peruuttaminen säilyttää käytön."
+        "Palauttaa latauksia valittuun sauvaan. Kanavointi kaksinkertaistaa Lataamisen jalokiven palauttaman määrän. Tarkista sauva ja sen lataukset ennen vahvistamista; valinnan peruuttaminen säästää käyttökerran."
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
     "effect.210": {
       "title": "Kutsuminen — tunnettu vaikutus",
       "steps": [
-        "Kutsu 1–4 olentoa, jotka ovat portaiden lähellä, missä ne voidaan sijoittaa. Tämä voi lisätä vaarallisia vihollisia pakoreitillesi. Käytä vain, kun haluat kutsua olentoja."
+        "Kutsuu 1–4 olentoa tason portaille, jos niille on tilaa. Tämä voi tuoda vaarallisia vihollisia pakoreitillesi. Käytä vain, kun haluat kutsua ne."
       ],
       "source_sha256": "409e753677df0d5dce05668613d09497752b43596030f8b05539731a51a11f83"
     },
     "effect.211": {
       "title": "Varjot — tunnettu vaikutus",
       "steps": [
-        "Varjostaa 7 ruutua sekä nykyisen huoneen. Tämän kierroksen piiloutumisyrityksissä se lisää Will-statuksestasi piiloutumiseen liittyvän bonuksen. Pimeys myös vaikuttaa siihen, mitä näet."
+        "Pimentää 7 ruudun säteen ja nykyisen huoneen. Kyseisen kierroksen hiivintäheitoissa tahtosi lisätään hiivintääsi. Pimeys muuttaa myös sitä, mitä itse näet."
       ],
       "source_sha256": "5556e036093c4c86a10a9401e1edccdb906d0c81021e7efbe53098c03d4fa3e6"
     },
     "effect.240": {
       "title": "Kauhu — tunnettu vaikutus",
       "steps": [
-        "Yritä pelästyttää hornin vaikutuksen alla olevia olentoja. Valitse suunta ja tarkista äänenkulutuksesi. Äänelläsi voi varoittaa muita olentoja."
+        "Yrittää pelästyttää torven vaikutuspiirissä olevat olennot. Valitse suunta ja tarkista äänen hinta. Torven ääni voi hälyttää muita olentoja."
       ],
       "source_sha256": "c5a7ad98668a9653b3864f897c77b20cc4344b226e9ded5b4200fe86013447ee"
     },
     "effect.241": {
       "title": "Ukkonen — tunnettu vaikutus",
       "steps": [
-        "Yritetään lamottaa kohdetta. Lamotustyrke ei välttämättä onnistu lamauttamaan jokaista vihollista; tarkista tulos ennen etenemistä."
+        "Yrittää pökerryttää vaikutuspiirissä olevat olennot. Pökerrysyritys ei varmasti pysäytä jokaista vihollista; tarkista todellinen tulos ennen kuin etenet."
       ],
       "source_sha256": "385f438915e5e82f78c12c25618464aaa315573859c92dbb0a4bab83b7fc24db"
     },
     "effect.242": {
       "title": "Voima — tunnettu vaikutus",
       "steps": [
-        "Yritetään työntää viholliset taaksepäin ja lamauttaa heitä. Jos työntö epäonnistuu, se voi silti lamauttaa kohteen. Kohdista tarkasti: hyökkäys kuluttaa ääntä, aiheuttaa voimakkaan äänen ja voi työntää viholliset vaarallisiin paikkoihin."
+        "Yrittää työntää vihollisia taaksepäin ja pökerryttää ne. Estynytkin työntö voi horjuttaa ja pökerryttää kohteen. Tähtää huolella: puhallus kuluttaa ääntä, on äänekäs ja voi työntää vihollisia vaaralliseen maastoon."
       ],
       "source_sha256": "1faf5ef561a9c7eddf63e4a0a16e19da5aa3fd82398f2bdde7f2b44c586357d6"
     },
@@ -2312,21 +2312,21 @@
     "effect.250": {
       "title": "Varoitus — tunnettu vaikutus",
       "steps": [
-        "Luo voimakas varoitus ja haasta lähellä olevat viholliset. Se herättää huomiota; älä käytä sitä vain siksi, että toinen huuto olisi ollut hyödyllinen."
+        "Antaa kovan varoitusäänen ja haastaa lähellä olevat viholliset. Se herättää huomiota; älä käytä sitä vain siksi, että jostain toisesta torvesta olisi ollut apua."
       ],
       "source_sha256": "09312e0b004da28833632d383e0a8a344c3ade5029977b3c1c06091b11ca9612"
     },
     "effect.313": {
       "title": "Miruvor — tunnettu vaikutus",
       "steps": [
-        "Miruvor parantaa tainnutuksen, sekavuuden, harhat, myrkytyksen, sokeuden ja pelon. Se puolittaa verenvuodon, palauttaa kaiken äänen ja parantaa 20 terveyspistettä sekä 20% enimmäisterveydestä alaspäin pyöristettynä. Lääkintävarusteet voivat lisätä parannusta. Se parantaa taudin ja palauttaa kaikki sen viemät ominaisuuspisteet. Muusta syystä menetetyt pisteet eivät palaudu."
+        "Miruvor parantaa pökerryksen, sekavuuden, harhat, myrkytyksen, sokeuden ja pelon. Se puolittaa verenvuodon, palauttaa kaiken äänen ja parantaa 20 terveyspistettä sekä 20% enimmäisterveydestä alaspäin pyöristettynä. Lääkintävarusteet voivat lisätä parannusta. Se parantaa taudin ja palauttaa kaikki sen viemät ominaisuuspisteet. Muusta syystä menetetyt pisteet eivät palaudu."
       ],
       "source_sha256": "bec68ce42cf64555ac77518fc192aa6bf1c9749192e762c3b52be0019701fb95"
     },
     "effect.315": {
       "title": "Örkkiviina — tunnettu vaikutus",
       "steps": [
-        "Poistaa pelon ja parantaa 6 terveyspistettä sekä 8% enimmäisterveydestä alaspäin pyöristettynä. Suojasta riippuen juoma voi lisätä 2d4 tainnutuspistettä. Lääkintävarusteet voivat lisätä parannusta. Muista haitta, vaikka tarvitsisit parannusta."
+        "Poistaa pelon ja parantaa 6 terveyspistettä sekä 8% enimmäisterveydestä alaspäin pyöristettynä. Suojasta riippuen juoma voi lisätä 2d4 pökerryspistettä. Lääkintävarusteet voivat lisätä parannusta. Muista haitta, vaikka tarvitsisit parannusta."
       ],
       "source_sha256": "9aee6e2cc935abc8f891d1c1b9305ebe47398296845d5606b225b5b2a3f94e50"
     },
@@ -2340,7 +2340,7 @@
     "effect.317": {
       "title": "Selkeys — tunnettu vaikutus",
       "steps": [
-        "Parantaa stun-tilanteen, hämmennyksen ja harhan, sekä lopettaa raivon. Se on parannus, ei yleinen terveysjuoma."
+        "Parantaa pökerryksen, sekavuuden ja harhat sekä lopettaa raivon."
       ],
       "source_sha256": "b0770b07c8bd1f93e1edd18a8237dcf2f2c24d0b0bd1773476a00809f0e1bfd5"
     },
@@ -2359,7 +2359,7 @@
       "source_sha256": "6d943cd4adcc3508197cf6be4cc845905901c01f3990f2d532dd65b8b6fa1672"
     },
     "effect.320": {
-      "title": "Totuusnäkö — tunnettu vaikutus",
+      "title": "Tosinäkö — tunnettu vaikutus",
       "steps": [
         "Parantaa sokeuden ja harhat. Saat 10d4 vuoroksi vastustuskyvyn molempia vastaan ja havaitset näkymättömät olennot helpommin."
       ],
@@ -2445,21 +2445,21 @@
     "effect.348": {
       "title": "Kömpelyys — tunnettu vaikutus",
       "steps": [
-        "Vähentää ketteryyttä 1. Tämä on attribuutin vähentäminen, eikä väliaikaisen edun loppuminen."
+        "Heikentää ketteryyttä 1:llä. Tämä on ominaisuuden heikkenemistä, ei lyhytaikaisen bonuksen päättymistä."
       ],
       "source_sha256": "c93dd419d6ff793212ec70420ed3f3e20ddb600f9ab1afe142ccc5e4f9692568"
     },
     "effect.350": {
       "title": "Yhteyden katkeaminen — tunnettu vaikutus",
       "steps": [
-        "Vähentää suloa 1. Palautus tai vastaava palauttava vaikutus korjaa vähennyksen."
+        "Heikentää suloa 1:llä. Palautus tai vastaava palauttava vaikutus korjaa heikkenemisen."
       ],
       "source_sha256": "52f2fbb538b3346caf3603db555eedc54a2175ca1168b419873694660af67467"
     },
     "effect.380": {
       "title": "Raivo — tunnettu vaikutus",
       "steps": [
-        "Antaa raivon 10d4 kierroksen ajan: +1 voima/kunto, -1 ketteryys/sulo, erityinen lähitaisteluhyökkäys ja pelon vastustuskyky. Raivo rajoittaa havainto- ja piiloutumista. Se myös tarjoaa tavallista yrttiruokaa. Jos tämä on nykyisen sairauden parannus, se parantaa sairauden ja palauttaa sen haitat sen sijaan, että aiheuttaisi raivoa tai ruokaa; muuten, se toimii normaalisti."
+        "Antaa raivon 10d4 vuoroksi: +1 voimaa ja kuntoa, -1 ketteryyttä ja suloa, erityinen lähitaisteluhyökkäys ja pelonvastustus. Raivo rajoittaa tarkkaavaisuutta ja hiivintää. Yrtti antaa myös tavallisen yrttiravinnon. Jos tämä on nykyisen sairautesi parannusyrtti, se parantaa sairauden ja palauttaa sen haitat raivon ja ravinnon sijasta; muuten vaikutus on tavallinen."
       ],
       "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
     },
@@ -2522,7 +2522,7 @@
     "effect.389": {
       "title": "Sairaus — tunnettu vaikutus",
       "steps": [
-        "Sen normaali vaikutus on yrittää tartuttaa terveellisen henkilön sairauteen: -1 terveys, jonka jälkeen -1 satunnaiseen ominaisuuteen 150 pelaajan kierroksen välein (300 kierrosta, jos \"Kestävyys\" on käytössä), kunnes se on parantunut. Lepo ei paranna sitä. \"Herb of Healing\" (Parannusruoho) tai \"Healing potion\" (Parannusjuoma) tai \"Miruvor\" parantaa kaiken sairauden. Parannukset palauttavat sairauden aiheuttamat haitat. Se tarjoaa tavallista yrteillä saatavaa ravintoa. Jos tämä on nykyisen sairauden parannus, se parantaa sairauden ja palauttaa sen aiheuttamat haitat sen sijaan, että se tartuttaisi sinut tai tarjoaisi ravintoa; muuten, se toimii normaalisti."
+        "Yrtin tavallinen vaikutus on yrittää tartuttaa terveeseen syöjään sairaus: tartunnassa -1 kuntoa ja sen jälkeen -1 satunnaiseen ominaisuuteen 150 pelaajan vuoron välein (Sitkeydellä 300), kunnes sairaus paranee. Lepo ei paranna sitä. Parannusyrtti, parannusjuoma tai Miruvor parantaa kaikki sairaudet. Parantuminen palauttaa sairauden aiheuttamat haitat. Yrtti antaa tavallisen yrttiravinnon. Jos tämä on nykyisen sairautesi hoitoyrtti, se parantaa sairauden ja palauttaa sen haitat tartuttamisen ja ravinnon sijasta; muuten vaikutus on tavallinen."
       ],
       "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
     },
@@ -2536,7 +2536,7 @@
     "effect.400": {
       "title": "Suikale kuivattua lihaa — tunnettu vaikutus",
       "steps": [
-        "Antaa ravintoa noin 2 000 tavalliseksi vuoroksi. Taudille altistumisen perusriski on 20 %. Tartunta vähentää kuntoa heti 1 pisteellä ja sen jälkeen satunnaista ominaisuutta 1 pisteellä joka 150. pelaajan vuoro (Hardiness-kyvyllä joka 300. vuoro). Lepo ei paranna tautia. Parantava yrtti, parannusjuoma tai Miruvor parantaa minkä tahansa taudin."
+        "Antaa ravintoa noin 2 000 tavalliseksi vuoroksi. Taudille altistumisen perusriski on 20 %. Tartunta vähentää kuntoa heti 1 pisteellä ja sen jälkeen satunnaista ominaisuutta 1 pisteellä joka 150. pelaajan vuoro (Sitkeys-kyvyllä joka 300. vuoro). Lepo ei paranna tautia. Parantava yrtti, parannusjuoma tai Miruvor parantaa minkä tahansa taudin."
       ],
       "source_sha256": "60fb6ef370957c5bc80e489c5fc13dd8ee188e68604c3b1f8dd221f43c9335c1"
     },
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Heittoaseen valinta aktiiviseksi",
       "steps": [
-        "Avaa Change Active ja valitse valmistellun aseen Throwing-rivi. Keihäällä voi olla myös erillinen Melee-rivi. Valitse tässä harjoituksessa Throwing. Tarkista aktiiviseksi tuleva ase ja kilpi ja vahvista vaihto. Ohita oppitunti pitääksesi nykyiset varusteet."
+        "Avaa ”Vaihda aktiivista asetta” ja valitse valmistellulle aseelle rivi, jossa lukee Throwing. Keihäällä voi olla myös erillinen Melee-rivi; valitse tässä harjoituksessa Throwing. Tarkista, mikä ase ja kilpi tulevat aktiivisiksi, ja vahvista. Ohita, jos haluat pitää nykyiset varusteesi."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -2578,7 +2578,7 @@
     "item.bow.active": {
       "title": "Jousen valinta aktiiviseksi",
       "steps": [
-        "Valitse Change Active -valikosta valmisteltu jousi. Tarkista aktiiviseksi tuleva ase ja kilpi. Vahvista vaihto päättääksesi harjoituksen tai ohita oppitunti pitääksesi nykyiset varusteet."
+        "Avaa ”Vaihda aktiivista asetta” ja valitse valmisteltu jousi. Tarkista, mikä ase ja kilpi tulevat aktiivisiksi. Vahvista vaihto päättääksesi harjoituksen tai ohita se pitääksesi nykyiset varusteesi."
       ],
       "source_sha256": "2d8fa1bb9295b295f10c11bee1f9d9664ea80d3f8da2f3e27a6accc8b64a4642"
     },
@@ -2592,14 +2592,14 @@
     "item.arrows.active": {
       "title": "Käytettävien nuolten valinta",
       "steps": [
-        "Valitse toinen saatavilla oleva nuoliviini aktiiviselle jousellesi. Vain nuolien vaihtaminen on ilmaista; muiden aktiivisten varusteiden vaihtaminen noudattaa omia kustannusohjeitaan."
+        "Valitse aktiiviselle jousellesi toinen käytettävissä oleva nuolipino. Pelkkien nuolten vaihtaminen on ilmaista; muiden aktiivisten varusteiden vaihtaminen noudattaa omia hintasääntöjään."
       ],
       "source_sha256": "22889891699c1d952545458640026303a6bffca6515e5da6d8970746030a2498"
     },
     "item.armour.equip": {
       "title": "Panssarin pukeminen",
       "steps": [
-        "Valitse varusteiksi tunnettu, parannon vapaa panssari, joka sopii tyhjään paikkaan. Tarkista suoja, väistö, rangaistukset ja valitsemasi loitsu ennen vahvistamista. Ohita, jos haluat säilyttää nykyisen varustuksesi. Valikossa: Equip."
+        "Valitse ”Varusta” tunnetulle, kiroamattomalle haarniskalle, joka sopii tyhjään paikkaan. Tarkista suoja, väistö, haitat ja valasi ennen vahvistamista. Ohita, jos pidät nykyisestä kokoonpanostasi."
       ],
       "source_sha256": "dda38dd3b88e9b72cea092ddf630c98ca9b8d9bddf7c817f7c2a519808f8088f"
     },
@@ -2627,14 +2627,14 @@
     "storage.weight": {
       "title": "Kantamusten paino",
       "steps": [
-        "Kantaman paino on erillinen säilytystilasta. Raskaat lastit voivat hidastaa sinua, vaikka säilytystilassa olisi tila enemmän tavaroille. Tarkista näytettävä kuorma ja harkitse, että jätät ylimääräiset painavat varusteet taakse."
+        "Kantamasi paino on eri asia kuin säilytystilavuus. Raskas kuorma voi hidastaa sinua, vaikka tilaa olisi vielä esineille. Tarkista näytetty kuorma ja harkitse ylimääräisten raskaiden varusteiden jättämistä."
       ],
       "source_sha256": "13beba1f2d1595f6ba75a4ba3519f791ed15c82ba0f795552a90818a63c498eb"
     },
     "storage.pack_access": {
       "title": "Reppuun kurottaminen",
       "steps": [
-        "Tämä \"Pack\"-toiminto kestää kolme kierrosta. Vastustajat voivat toimia näinä kierroksina, ja hyökkäys tai oma peruutus voi keskeyttää sen. Valmistele välittömästi tarvittavat varusteet ennen taistelua, jos mahdollista."
+        "Tämä repputoiminto kestää kolme vuoroa. Viholliset voivat toimia niiden aikana, ja hyökkäys tai oma peruutuksesi voi keskeyttää sen. Ota kiireellisesti tarvittavat varusteet esille ennen taistelua, jos mahdollista."
       ],
       "source_sha256": "68ce9a0651f5cd3b3f6f0cfa00a4a9173c9b2b10234538843f40c2b11cad2386"
     },
@@ -2655,7 +2655,7 @@
     "world.rest": {
       "title": "Lepääminen kuluttaa vuoroja",
       "steps": [
-        "Pelaaja toistaa vuoroja, kunnes tavoite on saavutettu tai jokin keskeyttää sen. Vastustajat ja minimisyvyystimeri jatkavat. Myrkky, verenvuoto ja nälkä estävät normaalin terveyden palautumisen; laulaminen estää äänen palautumisen. Hoida sairaudet ennen pitkää lepoa."
+        "Lepo toistaa vuoroja, kunnes tavoite täyttyy tai jokin keskeyttää sen. Viholliset ja vähimmäissyvyyden kello jatkavat kulkuaan. Myrkytys, verenvuoto ja nääntyminen estävät terveyden tavallisen palautumisen; laulaminen estää äänen palautumisen. Hoida sairaus ennen pitkää lepoa."
       ],
       "source_sha256": "f8ec297cf2113dd15776f2fd692a10a16c15f5f5eb3374fad40e162c8eb8740d"
     },
@@ -2683,14 +2683,14 @@
     "world.light_low": {
       "title": "Polttoaine käy vähiin",
       "steps": [
-        "Varustamasi valo on lähellä loppumista. Etsi yhteensopiva täyttö tai varaa uusi ennen kuin se loppuu. Valon täyttäminen tai varustuksen vaihtaminen vie aikaa, joten valmistele itsesi ennen kohtaamisia vihollisten kanssa."
+        "Varustamasi valonlähteen polttoaine on vähissä. Etsi sopiva täyttö tai valmistele korvaava valo ennen kuin se palaa loppuun. Täyttäminen ja varusteiden vaihto vievät aikaa, joten valmistaudu ennen vihollisten kohtaamista."
       ],
       "source_sha256": "8786e11b6583b0e43678408501a1fee7bba9d4b250417c993581f86c9ac20971"
     },
     "world.light_out": {
       "title": "Valosi on sammunut",
       "steps": [
-        "Varustamasi valo on loppu. \"Tankkaa\" se uudelleen tai käytä vararengas, jos mahdollista. Muistettu kartta on edelleen näkyvissä, mutta se ei näytä kaikkia vaaroja pimeässä. Valikossa: Refuel."
+        "Varustamasi valonlähteen polttoaine on loppu. Täytä se tai varusta korvaava valo, jos voit. Muistamasi kartta näkyy yhä, mutta se ei näytä kaikkia pimeässä olevia uhkia."
       ],
       "source_sha256": "ca62ba96b924fd9ee4d3009ee950bb3039637fba1c89c180f84d34b99a19ec94"
     },
@@ -2704,7 +2704,7 @@
     "advancement.song": {
       "title": "Laulu on käytettävissä",
       "steps": [
-        "Sinulla on laulu, jota voit käyttää. Lue sen vaikutus ja äänenkulutus, ja valitse, milloin aloittaa laulamisen. Laulamisen aikana kuluu aikaa ja äänen palautuminen pysähtyy, kunnes lopetat. Tarkista, onko laulamisen käytöllä jokin kielletty ehto."
+        "Sinulla on laulu harkittavana. Lue sen vaikutus ja äänen hinta Laulut-valikosta ja valitse sitten, milloin aloitat. Laulaminen vie aikaa ja estää äänen palautumisen, kunnes lopetat. Tarkista, kieltääkö jokin vala laulamisen."
       ],
       "source_sha256": "2b4161dcbbd69c5bd45ee2c74afed130b628a8d85a4ad4b9dd5031559f78ea79"
     },
@@ -2718,21 +2718,21 @@
     "quest.completed": {
       "title": "Tehtävä suoritettu",
       "steps": [
-        "{detail} Tarkista \"Tehtävät\" saadaksesi tuloksen ja palkinnon. Jos tehtävä on suoritettu, mutta palkinto on jäänyt saamatta, noudata ohjeita palkinnon hakemiseksi. Uusi, avattu lupa vaatii edelleen oman valintansa. Valikossa: Quests."
+        "{detail} Katso tulos ja palkinto Tehtävät-valikosta. Jos tavoite on saavutettu mutta palkinto noutamatta, noudata paluuohjetta. Vasta avautunut vala vaatii yhä oman valintansa."
       ],
       "source_sha256": "ac6492c18cde994e71777533bbdf446168133b8a8ed94777929f8ab06298d450"
     },
     "quest.failed": {
       "title": "Tehtävä epäonnistui",
       "steps": [
-        "{detail} Tarkista \"Tehtävät\" saadaksesi tiedon syyn ja seuraukset. Toiminto, joka johti epäonnistumiseen, on jo tapahtunut. Tässä tarinassa voi olla toinen sankari, jolla on erilaisia mahdollisuuksia. Valikossa: Quests."
+        "{detail} Katso syy ja seuraukset Tehtävät-valikosta. Epäonnistumisen aiheuttanut teko on jo tapahtunut. Tämän tarinan toisella sankarilla voi olla toisenlaiset mahdollisuudet."
       ],
       "source_sha256": "ac468e0ab024628f128752a3715951099090cfd39d3a4223ee639136a4d5b935"
     },
     "tale.curse": {
       "title": "Kirous paljastuu",
       "steps": [
-        "{detail} \"A Tale\" -tauteen vaikutus on paljastettu. Lue sen vaikutus ja nykyinen esiintymistila \"Known Curses\" -osiossa. Se voi vaikuttaa useampaan kuin tähän hahmoon, toisin kuin tavallinen kirouksella varustettu esine."
+        "{detail} Tarinan kirous on paljastunut. Lue sen vaikutus ja nykyinen voimakkuus Tunnetut kiroukset -valikosta. Toisin kuin tavallinen kirottu varuste, se voi vaikuttaa muihinkin kuin tähän sankariin."
       ],
       "source_sha256": "643c4cbab6770e7477f7c02610dba41bb45d22e064014e86effdc4c084978e56"
     },
@@ -2760,7 +2760,7 @@
     "tale.escape": {
       "title": "Lähtö Angbandista",
       "steps": [
-        "{detail} Olit onnistunut pakenemaan. Tarkista löydetyt Silmarilit, laske pisteet ja jäljellä olevat tehtävät. Pakeneminen päättää tämän sankarin seikkailun, kun taas tarina voi jatkua toisen sankarin kanssa."
+        "{detail} Pääsit pakoon. Käy läpi talteen saadut Silmarilit, pisteet ja tarinan jäljellä oleva tavoite. Pako päättää tämän sankarin retken, mutta tarina voi jatkua toisella sankarilla."
       ],
       "source_sha256": "6cba4415ef3e1ea47b38cf3486a4704b6f1b144baf0f43c95122ee658cce1f8b"
     },
@@ -2774,7 +2774,7 @@
     "tale.truce": {
       "title": "Aselepo",
       "steps": [
-        "{detail} Sota on ohi. Lue sen ehdot ennen kuin hyökkäät tai häiritset sopimusta. Tietyt toimet voivat päättää sodan ja altistaa sinut välittömälle vaaralle."
+        "{detail} Aselepo on voimassa. Lue sen ehdot ennen kuin hyökkäät tai rikot sopimusta. Jotkin teot voivat päättää aselevon ja saattaa sinut välittömään vaaraan."
       ],
       "source_sha256": "8e41d388ec62a117db5136d35c880ab988cc5ca97f50a8df132ffad0e4d5ee6a"
     },
@@ -2788,21 +2788,21 @@
     "world.partition.2": {
       "title": "Luolat",
       "steps": [
-        "{detail} Luonnolliset luolat sisältävät epäsäännöllisiä reittejä ja pitkiä näkölinjoja. Tarkista uloskäynnit ja suoja ennen vihollisten lähestymistä. Lattialta löytyvät esineet ovat yleensä tarvikkeita; voit myös löytää jalokiviä ja, sopivilla syvyyksillä, mithriliä."
+        "{detail} Luonnonluolissa on epäsäännöllisiä reittejä ja pitkiä näkölinjoja. Tarkista uloskäynnit ja suojapaikat ennen kuin lähestyt vihollisia. Lattialta löytyy enimmäkseen tarvikkeita; voit löytää myös jalokiviä ja sopivissa syvyyksissä mithriliä."
       ],
       "source_sha256": "ad27e2bd211eda12cf2dfa3b81404546eecba3cffff9325ade79f32477586c72"
     },
     "world.partition.3": {
       "title": "Raunioituneet salit",
       "steps": [
-        "{detail} Jäänteet koostuvat hajoavista rakenteista ja epäsäännöllisistä käytävistä. Tarkista, mitkä ovet ovat edelleen suljettavissa. Löytöjä ovat aseet, haarniskat ja tarvikkeet; vaurioitunut varuste voi myös löytyä."
+        "{detail} Raunioissa on rikkoutuneita rakenteita ja epäsäännöllisiä käytäviä. Tarkista, mitkä ovet menevät vielä kiinni. Saaliissa painottuvat aseet, haarniskat ja tarvikkeet; vaurioituneita varusteita voi tulla vastaan."
       ],
       "source_sha256": "119b6f8d05cc31b2ae4594220e9c253cca3800dccf7dd381e09439d173409c2b"
     },
     "world.partition.4": {
       "title": "Labyrintti",
       "steps": [
-        "{detail} Labyrinteissa on kapeita, mutkittelevia käytäviä. Pidä kirjaa risteyksistä ja paluureitistä kartan avulla. Saaliiksi löytyy etenkin koruja ja tarvikkeita, kuten sormuksia, juomia ja sauvoja. Aseet ja haarniskat ovat harvinaisia."
+        "{detail} Labyrinteissa on kapeita, mutkittelevia käytäviä. Pidä kartan avulla kirjaa risteyksistä ja paluureitistä. Saaliissa painottuvat korut ja tarvikkeet, kuten sormukset, juomat ja sauvat; aseita ja haarniskoita on vähän."
       ],
       "source_sha256": "6a8e92396417cc8516de5c98afb86fa631b33d6090abdb369bfbb9ccbd64eaee"
     },
@@ -2816,28 +2816,28 @@
     "world.partition.6": {
       "title": "Suuri luola",
       "steps": [
-        "{detail} Upea luola tarjoaa pitkiä näkölinjoja ja monia lähestymistapoja; kaukaiset viholliset voivat myös nähdä sinut. Käytä suojaa ja pidä tila vetäytyä. Varastossa on sekamelskeä, mutta tarvikkeita ja jalokiviä on yleisemmin kuin tavallisissa saleissa; mithril voi löytyä sopivilla syvyyksillä."
+        "{detail} Suuri luola tarjoaa pitkiä näkölinjoja ja monta lähestymisreittiä; kaukaisetkin viholliset voivat nähdä sinut. Käytä suojaa ja jätä tilaa perääntymiseen. Saalis on sekalaista, mutta tarvikkeita ja jalokiviä on täällä enemmän kuin tavallisissa saleissa; sopivissa syvyyksissä voi olla mithriliä."
       ],
       "source_sha256": "7e56c95f05dc717d5ba40cdee0312ff99634545c177353681d8c6280bcb3d7c6"
     },
     "world.partition.fire": {
       "title": "Tuliluola",
       "steps": [
-        "{detail} Tässä luolassa menetät yhden kerroksen vastustuskykyä kutakin seuraavista vastaan: tuli, pelko ja tainnutus. Tarkista arvosi ennen taistelua tai vaaran ylitystä. Luolan tyyppi kuvaa ympäristöä paljastamatta piilossa olevia olentoja. Täältä voi löytyä tarvikkeita; harkitse kiertotien riskiä."
+        "{detail} Tässä luolassa menetät yhden kerroksen vastustuskykyä kutakin seuraavista vastaan: tuli, pelko ja pökerrys. Tarkista arvosi ennen taistelua tai vaaran ylitystä. Luolan tyyppi kuvaa ympäristöä paljastamatta piilossa olevia olentoja. Täältä voi löytyä tarvikkeita; harkitse kiertotien riskiä."
       ],
       "source_sha256": "d4707aa2ec29c9da07c7c4bb3c6c1e17e7d40a580f1003be7d105ddc49ba5f2d"
     },
     "world.partition.cold": {
       "title": "Jääluola",
       "steps": [
-        "{detail} Tässä luolassa menetät yhden kerroksen vastustuskykyä kutakin seuraavista vastaan: kylmä, pelko ja tainnutus. Tarkista arvosi ennen taistelua tai vaaran ylitystä. Luolan tyyppi kuvaa ympäristöä paljastamatta piilossa olevia olentoja. Täältä voi löytyä tarvikkeita; harkitse kiertotien riskiä."
+        "{detail} Tässä luolassa menetät yhden kerroksen vastustuskykyä kutakin seuraavista vastaan: kylmä, pelko ja pökerrys. Tarkista arvosi ennen taistelua tai vaaran ylitystä. Luolan tyyppi kuvaa ympäristöä paljastamatta piilossa olevia olentoja. Täältä voi löytyä tarvikkeita; harkitse kiertotien riskiä."
       ],
       "source_sha256": "e17b3a0c15157cdc6a551f038f509d13c965063d5eb9ac1d5610264dac5706fe"
     },
     "world.partition.poison": {
       "title": "Myrkkyluola",
       "steps": [
-        "{detail} Tässä luolassa menetät yhden kerroksen vastustuskykyä kutakin seuraavista vastaan: myrkky, pelko ja tainnutus. Tarkista arvosi ennen taistelua tai vaaran ylitystä. Luolan tyyppi kuvaa ympäristöä paljastamatta piilossa olevia olentoja. Täältä voi löytyä tarvikkeita; harkitse kiertotien riskiä."
+        "{detail} Tässä luolassa menetät yhden kerroksen vastustuskykyä kutakin seuraavista vastaan: myrkky, pelko ja pökerrys. Tarkista arvosi ennen taistelua tai vaaran ylitystä. Luolan tyyppi kuvaa ympäristöä paljastamatta piilossa olevia olentoja. Täältä voi löytyä tarvikkeita; harkitse kiertotien riskiä."
       ],
       "source_sha256": "0b6e1d31b20ee4e615bf7824a0ae2839d0ebad99ca4e4a04afccaeb834544a12"
     },
@@ -2886,294 +2886,294 @@
     "monster.rf1_rand_25": {
       "title": "Arvaamaton liike",
       "steps": [
-        "Tämä olento voi joskus tehdä satunnaisen liikkeen. Seuraava siirto voi poiketa odottamastasi reitistä, joten tarkista sen sijainti jokaisen kierroksen jälkeen."
+        "Tämä olento tekee joskus satunnaisen siirron. Sen seuraava askel voi poiketa odottamastasi reitistä, joten tarkista sen sijainti joka vuoron jälkeen."
       ],
       "source_sha256": "149c1e774b7d03020a62a13af0f684912a39f3187033cea1a9a4bfa1ce038c0b"
     },
     "monster.rf1_rand_50": {
       "title": "Poukkoileva liike",
       "steps": [
-        "Tämä olento tekee usein satunnaisia liikkeitä. Se voi edelleen hyökätä ja käyttää kykyjään; jätä tila yllättävälle toimille."
+        "Tämä olento liikkuu usein satunnaisesti. Se voi silti hyökätä ja käyttää kykyjään; jätä tilaa odottamattomalle askeleelle."
       ],
       "source_sha256": "5c8ad37e505821eda4aacd4d822188e12d88caa713f590716130d5584545bd5f"
     },
     "monster.rf1_unique": {
       "title": "Ainutlaatuinen olento",
       "steps": [
-        "Tämä olento on ainutlaatuinen ja sillä on omat hyökkäys- ja puolustuskykynsä. Lue sen kuvaus ennen kuin kohtaat sen; samanlaisesta ryhmästä peräisin olevat muut yksilöt voivat käyttäytyä eri tavalla."
+        "Tämä olento on ainutlaatuinen, ja sillä on omat hyökkäyksensä ja puolustuksensa. Lue siitä oppimasi tiedot ennen kuin käyt sitä vastaan; samankaltaisen ryhmän tavalliset jäsenet voivat käyttäytyä toisin."
       ],
       "source_sha256": "f7cce25a77783854b9527ada1ba068b7e13fc512a7a5daa1cca19d6f15cb89df"
     },
     "monster.rf1_peaceful": {
       "title": "Rauhanomainen olento",
       "steps": [
-        "Tämä olento on rauhallinen. Liiku sen suuntaan ja käytä saatavilla olevia vuorovaikutusvaihtoehtoja sen sijaan, että kohtelisit sitä tavallisena vihollisena."
+        "Tämä olento on rauhanomainen. Liiku sitä kohti käyttääksesi tarjolla olevaa toimintoa sen sijaan, että kohtelisit sitä tavallisena vihollisena."
       ],
       "source_sha256": "939f4bd6484c3b0cdbc9faf18d84a6c80da55110009739a86b458fec933e8795"
     },
     "monster.rf1_never_blow": {
       "title": "Ei tavallisia lähitaisteluiskuja",
       "steps": [
-        "Tämä olento ei käytä tavallisia fyysisiä hyökkäyksiä. Tarkista sen muut opitut kyvyt: kaukohyökkäykset tai ympäristöön vaikuttavat efektit voivat silti tehdä siitä vaarallisen."
+        "Tämä olento ei tee tavallisia fyysisiä iskuja. Tarkista sen muut tunnetut kyvyt: etähyökkäykset tai sitä ympäröivät vaikutukset voivat silti tehdä siitä vaarallisen."
       ],
       "source_sha256": "ed3d21e32400aef45ae06cbbf5090f11914f7b5e9a6d4bf917c9504e98df5eed"
     },
     "monster.rf1_never_move": {
       "title": "Liikkumaton olento",
       "steps": [
-        "Tämä olento ei liiku normaalisti. Tarkista sen hyökkäysalue ennen lähestymistä; se voi edelleen uhata lähellä olevia ruutuja."
+        "Tämä olento ei tavallisesti liiku. Tarkista sen hyökkäysten kantama ennen kuin lähestyt; se uhkaa silti ulottuvillaan olevia ruutuja."
       ],
       "source_sha256": "9f8cd2a93917c7b1fb28611d6efdbfc0d3863ec8225936fa9581f3829c1efc0e"
     },
     "monster.rf1_hidden_move": {
       "title": "Liikkuminen näkymättömissä",
       "steps": [
-        "Tämä olento liikkuu, kun et sitä näe. Sen katoaminen voi antaa sille mahdollisuuden siirtyä uuteen paikkaan, joten älä oleta, että se on pysynyt edellisessä näkemässäsi paikassa."
+        "Tämä olento liikkuu, kun et näe sitä. Jos kadotat sen näkyvistä, se voi vaihtaa paikkaa, joten älä oleta sen pysyneen ruudussa, jossa näit sen viimeksi."
       ],
       "source_sha256": "cdaf43d824c63f49b626d4af478fdd89568e4d9483f2552dafe9f68f91baeb54"
     },
     "monster.rf1_no_crit": {
       "title": "Täysi suoja kriittisiltä osumilta",
       "steps": [
-        "Tämä olento ei ole haavoittuvalla paikalla kriittisten osumien kannalta. Korkeampi hyökkäys edelleen auttaa, mutta kriittisten osumien bonus-noppia ei käytetä. Vertaile normaalia vahinkoa ja muita tunnettuja bonuksia."
+        "Tällä olennolla ei ole kriittisille osumille alttiita kohtia. Suurempi hyökkäys auttaa yhä osumaan, mutta kriittisiä bonusnoppia ei tule. Vertaa tavallista vahinkoa ja muita tunnettuja bonuksia."
       ],
       "source_sha256": "2bd9c2eabb87c958b325b82f200232295d1da0c19b06f841d8ef184fea7e9445"
     },
     "monster.rf1_res_crit": {
       "title": "Kriittisten osumien vastustus",
       "steps": [
-        "Tämä olento puolittaa kriittisen bonuksen noppien määrän, pyöndellen alaspäin. Esimerkiksi yksi kriittinen noppa muuttuu nollaksi ja kaksi muuttuvat yhdeksi. Tavallinen vahinko ja muut bonusnopat ovat erillisiä."
+        "Tämä olento puolittaa kriittiset bonusnopat alaspäin pyöristäen. Esimerkiksi yhdestä kriittisestä nopasta tulee nolla ja kahdesta yksi. Tavallinen vahinko ja muut bonusnopat lasketaan erikseen."
       ],
       "source_sha256": "a75b24075ae241edd86110d7b3e3c6a35571e022ecc4819e99c8ebffe947f35a"
     },
     "monster.rf2_mindless": {
       "title": "Mieletön olento",
       "steps": [
-        "Tämä olento käyttää yksinkertaisia, aggressiivisia taktiikoita. Älä luota tavalliseen moraalin painamiseen, jotta se vetäytyisi. Tarkista sen erilliset puolustukset ennen tilanteen vaikutuksen valitsemista."
+        "Tämä olento noudattaa yksinkertaista, hyökkäävää taktiikkaa. Älä luota siihen, että tavallinen taistelutahdon horjuttaminen saa sen perääntymään. Tarkista sen eri vastustuskyvyt ennen kuin valitset tilavaikutuksen."
       ],
       "source_sha256": "6aff19f6a7013fa458bd665de2d2dccc331c6008fc4dbb1b428810ec5691c1b1"
     },
     "monster.rf2_smart": {
       "title": "Älykäs vihollinen",
       "steps": [
-        "Tämä vihollinen voi valita taktiset asennot ja reagoida taisteluun. Odotettavissa on, että se käyttää oppimiaan hyökkäyksiä ja käytettävissä olevaa maastoa, sen sijaan että se hyökkäisi aina suoraan kohti sinua."
+        "Tämä vihollinen osaa valita taktisia asemia ja reagoida taistelun kulkuun. Varaudu siihen, että se käyttää tunnettuja hyökkäyksiään ja maastoa eikä aina ryntää suoraan kohti."
       ],
       "source_sha256": "7dd06bbdb6add8cb5a446f7d1d5367ae09d0b5d06751afc3dd1ec1e0ee820f2a"
     },
     "monster.rf2_territorial": {
       "title": "Reviiriään puolustava vihollinen",
       "steps": [
-        "Useimmat alueelliset olimet lopettavat seuraamisen, kun ne eivät enää näe sinua. Dragit voivat seurata hajojasi nurkista niiden pesässä. Tarkkaile, missä olento todella lopettaa seuraamisen."
+        "Useimmat reviiriään puolustavat olennot lopettavat takaa-ajon, kun ne kadottavat sinut näkyvistä. Lohikäärmeet voivat pesänsä sisällä seurata hajuasi kulmien taakse. Katso, mihin olento todella pysähtyy."
       ],
       "source_sha256": "d5e0fc4032294056dc20e06ff4acfe3bfbabcd9e4fb865ec15c73c6226364d56"
     },
     "monster.rf2_short_sighted": {
       "title": "Likinäköinen olento",
       "steps": [
-        "Tämä olento havaitsee sinut vain lähietäisyydeltä normaalien havaintotarkastusten avulla. Pidä etäisyyttä, kun haluat välttää huomiota."
+        "Tämä olento havaitsee sinut tavallisilla havaintoheitoillaan vain läheltä. Pysy etäällä, kun haluat ohittaa sen huomaamatta."
       ],
       "source_sha256": "623267627f93d4215e2ffa603adeca25bce9bd49726b680c146ff8e4e785c730"
     },
     "monster.rf2_invisible": {
       "title": "Näkymätön olento",
       "steps": [
-        "Tämä olento on normaalisti vaikea havaita. Todellinen näkö tai havainnointi voi auttaa sinua löytämään sen. Tarkista, voitko todella kohdistaa sen ennen hyökkäyksen aloittamista."
+        "Tätä olentoa on tavallisesti vaikea nähdä. Tosinäkö (True Sight) tai havaitseminen voi auttaa löytämään sen. Tarkista, voitko todella tähdätä siihen, ennen kuin sitoudut hyökkäykseen."
       ],
       "source_sha256": "9ef9a4e436b599b672d43a9a54700866298d9d820702d2d3501c33c2036bb6de"
     },
     "monster.rf2_glow": {
       "title": "Valoa hohtava olento",
       "steps": [
-        "Tämä olento hohtaa omalla ruudollaan. Tämä voi paljastaa sen sijainnin, vaikka ympäristö pysyy pimeänä. Se voi myös vaikuttaa lähellä oleviin valoihin."
+        "Tämä olento hohtaa omassa ruudussaan. Se voi paljastaa olennon sijainnin, vaikka ympäristö pysyy pimeänä. Sillä voi olla erillisiä vaikutuksia lähellä olevaan valoon."
       ],
       "source_sha256": "1aa3bb563ecb08a4e45413ecc401d2825f5644eb6dc4ac27e93e9b7db1dab7d0"
     },
     "monster.rf2_cruel_blow": {
       "title": "Vihollisen kyky: Julma isku",
       "steps": [
-        "Tämän olennon voimakas kriittinen osuma voi hämmentää sinua. Tarkista tilanteesi osuman jälkeen; Selkeys tai Miruvor voivat parantaa hämmennyksen."
+        "Tämän olennon voimakas kriittinen osuma voi saada sinut sekaisin. Tarkista tilasi osuman jälkeen; Selkeys (Clarity) tai Miruvor parantaa sekavuuden."
       ],
       "source_sha256": "523e83275f65565b987b2c7458caeb84b9932a3bd474e3c18cd8a24bde1bad3a"
     },
     "monster.rf2_exchange_places": {
       "title": "Vihollisen kyky: Paikanvaihto",
       "steps": [
-        "Tämä olento voi vaihtaa paikkaansa taistelussa. Reitti voi yhtäkkiä avautua tai sulkeutua, joten tarkista olennon liikkeen jälkeen sen uudet sijainnit."
+        "Tämä olento voi vaihtaa paikkaa taistelussa. Tukittu reitti voi äkkiä avautua tai sulkeutua, joten tarkista asemat uudelleen sen liikuttua."
       ],
       "source_sha256": "de6cfb2d84f59adf87c53eef47d9d7aa1bf4f9b02b7ce94ca245ccb2e1e9c0b4"
     },
     "monster.rf2_multiply": {
       "title": "Lisääntyvä olento",
       "steps": [
-        "Tämä olento voi lisääntyy. Lisää voi ilmaantua, kun olet lähellä ja pelaat vuorosi. Harkitse, että hävität lähteen tai poistut ennen kuin ryhmä kasvaa."
+        "Tämä olento voi lisääntyä. Niitä voi ilmaantua lisää, kun kulutat vuoroja lähistöllä. Harkitse lähteen hoitelemista tai poistumista ennen kuin joukko kasvaa."
       ],
       "source_sha256": "3e96abe4b3d90f6cd38e329ca454e6bc3bce4a7b31e97a6a8d04de95f5f4a8b1"
     },
     "monster.rf2_regenerate": {
       "title": "Vihollisen elpyminen",
       "steps": [
-        "Tämä olento palauttaa terveyttään erityisen nopeasti. Pitkät tauot voivat kumota tekemäsi vahingon, joten tarkkaile sen kuntoa, kun otat sen uudelleen kohteeksi."
+        "Tämän olennon terveys palautuu erityisen nopeasti. Pitkät tauot voivat mitätöidä tekemäsi vahingon, joten seuraa sen kuntoa, kun palaat taisteluun."
       ],
       "source_sha256": "0bc8ca6f49fc57329ad6750bd34c712ae549e2396cbf0e04d6d384e779700838"
     },
     "monster.rf2_riposte": {
       "title": "Vihollisen kyky: Vastaisku",
       "steps": [
-        "Lähihyökkäys, joka epäonnistuu pahasti, voi antaa tälle viholliselle mahdollisuuden tehdä ilmaisen vastahyökkäyksen. Paranna tarkkuuttasi tai harkitse toista lähestymistapaa ennen kuin hyökkäät toistuvasti."
+        "Pahasti ohi menevä lähitaisteluhyökkäys voi antaa tälle viholliselle ilmaisen vastaiskun. Paranna osumatarkkuuttasi tai harkitse muuta lähestymistapaa ennen kuin hyökkäät toistuvasti."
       ],
       "source_sha256": "42195097f73446a03e26dc7c69eece2159b74a321c0528eb6a918cb014128d21"
     },
     "monster.rf2_flanking": {
       "title": "Vihollisen kyky: Sivustahyökkäys",
       "steps": [
-        "Tämä vihollinen voi hyökätä samalla, kun se liikkuu ruudukon sisällä, lähelläsi. Siksi lähelläsi toteutettava liike voi sisältää lähitaisteluhyökkäyksen."
+        "Tämä vihollinen voi hyökätä astuessaan vieressäsi olevien ruutujen välillä. Sen liike lähelläsi voi siis sisältää lähitaisteluosuman."
       ],
       "source_sha256": "68b35176bff65c6949ee4cffb3e04165a317c1da2e9e51a178b1f31ea6ed7808"
     },
     "monster.rf2_cloud_surround": {
       "title": "Ympäröivä pilvi",
       "steps": [
-        "Tämä olento tuottaa vaikutuksen ympärillään. Tarkista oppimasi vaikutus ja pidä riittävä etäisyys, jotta et joudu seisomaan sen sisällä tarpeettomasti."
+        "Tämä olento luo ympärilleen vaikutuksen. Tarkista tunnettu vaikutus ja pysy niin kaukana, ettet seiso siinä tarpeettomasti."
       ],
       "source_sha256": "ec3532872a01747c2ea894e1bdcf235c19d810e154cbec08b83bb5368839b2b6"
     },
     "monster.rf2_flying": {
       "title": "Lentävä olento",
       "steps": [
-        "Tämä olento voi lentää syvissä kuiluihin ja välttää kosketusta veteen, jäähän ja myrkylliseen happoon. Se ei välttämättä ole este matkallesi. Tulen aiheuttama lämpö voi silti vahingoittaa lentäviä olentoja, vaikka niillä ei olisi tulenkestävyyttä."
+        "Tämä olento voi lentää kuilujen yli ja välttää kosketuksen veteen, jäähän ja myrkylliseen happoon. Aukko, joka pysäyttää sinut, ei välttämättä pysäytä sitä. Laavan kuumuus voi silti vahingoittaa lentäjiä, joilla ei ole tulenkestävyyttä."
       ],
       "source_sha256": "17ac5e2cf9488195da351473991fc38df233df65831c2300c5b2fc0b712b15a8"
     },
     "monster.rf2_pass_door": {
       "title": "Ovien läpi kulkeminen",
       "steps": [
-        "Tämä olento voi kulkea ovien alta. Oven sulkeminen ei estä sen liikkumista."
+        "Tämä olento voi kulkea ovien alta. Oven sulkeminen ei pidä sitä ulkona."
       ],
       "source_sha256": "cde80f53e94b843afc32f79e4ab127aaae7fbca35c4bb8b20f6262d0fe376696"
     },
     "monster.rf2_unlock_door": {
       "title": "Ovien lukkojen avaaminen",
       "steps": [
-        "Tämä olento voi avata ovia. Lukko voi viivästyttää sitä, mutta sinun on suunniteltava toinen vaihtoehto, jos se jatkaa lähestymistä."
+        "Tämä olento osaa avata lukkoja. Lukko voi viivyttää sitä, mutta tarvitset toisen suunnitelman, jos se jatkaa lähestymistä."
       ],
       "source_sha256": "60f6a3ad3aa53e1b64563080721e4d48ddf137cd3d2510c50cfcffb1381f4a3d"
     },
     "monster.rf2_open_door": {
       "title": "Ovien avaaminen",
       "steps": [
-        "Tämä olento voi avata ovia. Oven sulkeminen voi estää näkölinjan tai antaa hetken aikaa, mutta se ei ole pysyvä este."
+        "Tämä olento osaa avata ovia. Oven sulkeminen voi katkaista näköyhteyden tai antaa aikaa, mutta se ei ole pysyvä este."
       ],
       "source_sha256": "73797a20fd74a0c803f36446d724edf1299b88cc23aa57593ce830b3865359a9"
     },
     "monster.rf2_bash_door": {
       "title": "Ovien murtaminen",
       "steps": [
-        "Tämä olento voi murtaa ovia. Seuraa, kun este pettää, ja pidä toinen turvapaikka valmiina."
+        "Tämä olento voi murtaa ovia. Varaudu esteen pettämiseen ja pidä toinen perääntymisreitti valmiina."
       ],
       "source_sha256": "4d9d9e0b4b575fcec619bbae714cf59bd13fbb46560d6bfb2801d929f2567ee3"
     },
     "monster.rf2_pass_wall": {
       "title": "Seinien läpi kulkeminen",
       "steps": [
-        "Tämä olento voi liikkua seinien läpi. Tavallinen kivi ei pidä sitä, tarkista lähellä olevat ruudut, vaikka seinä estäisi oman reittisi."
+        "Tämä olento voi kulkea seinien läpi. Tavallinen kallio ei pidättele sitä; tarkista lähiruudut silloinkin, kun seinä tukkii oman reittisi."
       ],
       "source_sha256": "aa285af8c55cb493575952f8d7259ed0a4ce4a592bfbd0ed5bc13b5943d51f7a"
     },
     "monster.rf2_kill_wall": {
       "title": "Seinien hajottaminen",
       "steps": [
-        "Tämä olento voi tuhota seiniä. Tukitut reitit voivat avautua, kun se lähestyy, mikä muuttaa näkyvyyttä ja pakoreittejä."
+        "Tämä olento voi tuhota seiniä. Tukittu reitti voi avautua sen lähestyessä, mikä muuttaa näkölinjoja ja pakoreittejä."
       ],
       "source_sha256": "73e88ad5e1a3bf664ce19d19d1dc33f159aa5c1f087c4a41c0a197f24f7d2587"
     },
     "monster.rf2_tunnel_wall": {
       "title": "Tunnelin kaivaminen seinään",
       "steps": [
-        "Tämä olento voi kaivaa itsensä seinien läpi. Kuuntele kaivamisääntä ja tarkista reitit uudelleen, kun maasto muuttuu."
+        "Tämä olento voi kaivautua seinien läpi. Kuuntele kaivamisen ääniä ja tarkista reitit uudelleen maaston muuttuessa."
       ],
       "source_sha256": "4637874a51a7a52de65981b158f9e0d22faeebf6d3f7df58462a331cdbbec8ee"
     },
     "monster.rf2_kill_body": {
       "title": "Muiden olentojen murskaaminen",
       "steps": [
-        "Tämä olento voi tappaa heikompia hirviöitä, jotka estävät sen etenemisen. Toinen vihollinen ei välttämättä pidä sitä loitolla pitkään."
+        "Tämä olento voi tappaa tiellään olevia heikompia hirviöitä. Toinen vihollinen ei välttämättä pidä sitä kauan loitolla sinusta."
       ],
       "source_sha256": "dea611d177af981d058bbfba1ace0467a3db800a8de581fca8e4160c0276631c"
     },
     "monster.rf2_take_item": {
       "title": "Esineiden nostaminen lattialta",
       "steps": [
-        "Tämä olento voi kerätä lattialta olevia esineitä. Harkitse esineen keräämistä, jos se on turvallista, ennen kuin olento saavuttaa sen."
+        "Tämä olento voi poimia esineitä lattialta. Harkitse hyödyllisen esineen keräämistä ennen kuin olento ehtii sen luo, jos se on turvallista."
       ],
       "source_sha256": "217cd8d5a875d079d6f2488ae7be98c66e1d39515c20d20983bcf916b257e8a1"
     },
     "monster.rf2_kill_item": {
       "title": "Esineiden tuhoaminen lattialta",
       "steps": [
-        "Tämä olento voi tuhota esineitä, jotka ovat sen polulla. Jos jätät esineen olennon polulle, se voi menettää sen."
+        "Tämä olento tuhoaa tielleen osuvat esineet. Lattialla oleva esine voi tuhoutua, jos jätät sen lähestyvän olennon reitille."
       ],
       "source_sha256": "75f8656a4ad606ccaad3beeb30bc123eaf70988e9db277dddb925d7674a5271d"
     },
     "monster.rf2_low_mana_run": {
       "title": "Vetäytyminen voimien ehtyessä",
       "steps": [
-        "Tämä olento voi vetäytyä, kun sen voimat ovat loppumassa. Seuraa sen sijaintia: vetäytyminen ei tarkoita, että se on voitettu."
+        "Tämä olento voi vetäytyä, kun sen voimat ehtyvät. Seuraa sen sijaintia: vetäytyminen ei tarkoita, että se on voitettu."
       ],
       "source_sha256": "67150c2203c4aac02d6a286b8d6fa15ab3cea8f2003fe5ab3623f549967d2e0e"
     },
     "monster.rf2_charge": {
       "title": "Vihollisen kyky: Rynnäkkö",
       "steps": [
-        "Tämä olento voi tehdä voimakkaamman hyökkäyksen, kun se on liikuttunut kohti sinua. Suora lähestyminen antaa sille mahdollisuuden hyökätä."
+        "Tämä olento voi tehdä voimakkaamman hyökkäyksen liikuttuaan sinua kohti. Suora lähestyminen antaa sille tilaisuuden rynnäkköön."
       ],
       "source_sha256": "f877e3382e7367fc4f529658091cf19c6d78b5974b99386374424faf475f0c0e"
     },
     "monster.rf2_elfbane": {
       "title": "Turma haltioille",
       "steps": [
-        "Tämä olento on haavoittuvainen elvesien kaltaisia olentoja vastaan. Sen olennaiset taistelut voivat olla tehokkaampia, jos vastassa on vastaava sankari."
+        "Tämä olento on turma haltioille. Sen asiaankuuluvat taitokamppailut voivat olla vahvempia sellaista sankaria vastaan."
       ],
       "source_sha256": "f8109b715c280249d98667f282110843f22a4de849f79e93162b7d65af7a2f11"
     },
     "monster.rf2_knock_back": {
       "title": "Vihollisen kyky: Takaisintyöntö",
       "steps": [
-        "Tämä vihollinen voi työntää sinut taaksepäin. Jos olet jäisellä alustalla, työntö voi viedä sinut jopa kaksi ruutua taaksepäin. Vältä kuiluja, laavaa, ansoja ja muita vaaroja, jotka ovat ruudun takana."
+        "Tämä vihollinen voi työntää sinua taaksepäin. Jos seisot jäällä, työntö voi viedä sinut jopa kahden ruudun päähän. Pysy erossa kuiluista, laavasta, ansoista ja muista vaaroista ruutusi takana."
       ],
       "source_sha256": "e51362d918f50a7e4a807c90430045f01e8e0e145bf563d6d6d6d96f21638ac8"
     },
     "monster.rf2_crippling": {
       "title": "Vihollisen kyky: Rampauttava laukaus",
       "steps": [
-        "Tämän olennon kriittinen etähyökkäys voi hidastaa sinua. Tarkista sekä vahinko että \"Hidastettu\" -tila hyökkäyksen jälkeen."
+        "Tämän olennon kriittinen etäosuma voi hidastaa sinua. Tarkista osuman jälkeen sekä vahinko että Hidastunut-tila."
       ],
       "source_sha256": "ad08ad694b88f3b7d0c3088965a30e84710c1c072a50b5d27124fdda735707a3"
     },
     "monster.rf2_opportunist": {
       "title": "Vihollisen kyky: Tilaisuuden käyttäjä",
       "steps": [
-        "Liikkuminen tämän vihollisen viereen voi antaa sille mahdollisuuden hyökätä ilmaiseksi. Vetäytyminen voi silti olla hyödyllistä; vertaa tavoitetta ja sen aiheuttamaa riskiä."
+        "Jos siirryt pois tämän viereisen vihollisen luota, se voi saada ilmaisen hyökkäyksen. Vetäytyminen voi silti kannattaa; vertaa määränpäätä osuman riskiin."
       ],
       "source_sha256": "a86da6a16b45afccd395c3e7edc7754cd6d777505aa64a9b7e6176e87ea718dd"
     },
     "monster.rf2_zone_of_control": {
       "title": "Vihollisen kyky: Hallinta-alue",
       "steps": [
-        "Siirtyminen yhdestä tällä vihollisella olevalle ruudulle toiselle voi antaa sille ilmaisen hyökkäyksen. Tarkista koko liikkumisreitti, kun liikut vihollisen ympärillä."
+        "Jos siirryt tämän vihollisen viereisestä ruudusta toiseen, se voi saada ilmaisen hyökkäyksen. Harkitse koko askel, kun kierrät sitä."
       ],
       "source_sha256": "49b50d3172e3cb4c0aa8bd4acbdce86c26775d8d9e70dc34c6916b4ba1926583"
     },
     "monster.rf3_hurt_lite": {
       "title": "Valolle herkkä olento",
       "steps": [
-        "Kirkas valo heikentää tätä olentoa. Tietyt valoihin liittyvät efektit voivat myös lamauttaa tai vahingoittaa sitä. Tarkista olennon todellinen ruutu, ei vain oman lamppusi polttoaineen määrä."
+        "Kirkas valo haittaa tätä olentoa. Jotkin valovaikutukset voivat myös pökerryttää tai vahingoittaa sitä. Tarkista valaistus ruudussa, jossa olento todella on, älä pelkästään lamppusi polttoainetta."
       ],
       "source_sha256": "02ff28d12360f9fe23a322cb3fbe97e490cdb4beb4d7d33132d7177c4b09cf57"
     },
     "monster.rf3_stone": {
       "title": "Kivinen olento",
       "steps": [
-        "Tämä olento on kivimateriaalia. Tuhoavat vaikutukset voivat vahingoittaa tai heikentää sitä tavallisten olentojen kestämistä enemmän."
+        "Tällä olennolla on kivinen ruumis. Särkevät vaikutukset voivat vahingoittaa tai heikentää sitä tavoilla, joita tavalliset olennot vastustavat."
       ],
       "source_sha256": "a7a08b1260ef8ff57c2e91ed792ff02b251d5b4d81680141cdacadccbe9029fe"
     },
@@ -3194,14 +3194,14 @@
     "monster.rf3_has_weapon": {
       "title": "Aseistautunut olento",
       "steps": [
-        "Tämä olento käyttää valettuja aseita. \"Song of Shattering\" -taiko voi heikentää sen aseiden hyökkäyksiä, jos taika onnistuu."
+        "Tämä olento käyttää taottuja aseita. Särkymisen laulu voi heikentää sen asehyökkäyksiä, jos vaikutus onnistuu."
       ],
       "source_sha256": "a60423d00cdf172d040ae330948892d03a38d4fe632d674db84c2a98fd173595"
     },
     "monster.rf3_has_armour": {
       "title": "Panssaroitu olento",
       "steps": [
-        "Tämä olento käyttää merkittävää panssaria. Vahva vahinko tai kriittiset osumat voivat olla tarpeen, jotta se voitaisiin voittaa. \"Song of Shattering\" -taika voi heikentää sen panssaria, jos taika onnistuu."
+        "Tällä olennolla on vahva panssari. Sen läpäisemiseen voidaan tarvita suurta vahinkoa tai kriittisiä osumia. Särkymisen laulu voi heikentää sen panssaria, jos vaikutus onnistuu."
       ],
       "source_sha256": "909fd5e47fcc0df798ed208e0525a9f4b857d8219b5d26d66a01a0ca1b1387f4"
     },
@@ -3229,7 +3229,7 @@
     "monster.rf3_res_pois": {
       "title": "Myrkynkestävyys",
       "steps": [
-        "Tämä olento on immu väitteille ja myrkkyjen aiheuttamalle lisävaikutukselle. Tavalliset aseiden aiheuttamat vahingot voivat silti vaikuttaa siihen."
+        "Tämä olento on immuuni myrkytykselle ja myrkkylumouksen ylimääräiselle myrkkyvaikutukselle. Aseen tavallinen vahinko voi silti tehota siihen."
       ],
       "source_sha256": "1fa776a1c4db945874e616de9abf73700bc9d58c26abe5e92795c4790299039d"
     },
@@ -3243,14 +3243,14 @@
     "monster.rf3_no_fear": {
       "title": "Vastustaa pelkoa",
       "steps": [
-        "Tämä olento on vastustuskykyinen tavallisille moraalisille paineille ja saa +100 vastustuskykyä maagiseen pelkoon. Sen pelottaminen on yleensä epäkäytännöllistä; suunnittele toinen tapa paeta tai voittaa se."
+        "Tämä olento vastustaa tavallista taistelutahdon horjuttamista ja saa +100 vastustusta taianomaista pelkoa vastaan. Sen pelästyttäminen ei yleensä kannata; suunnittele muu tapa paeta tai voittaa se."
       ],
       "source_sha256": "a7f6b9de5946961634b9c33cd2e6fb80bd7ebb788ddff047db5050e6d3f38890"
     },
     "monster.rf3_no_stun": {
       "title": "Ei voi pökertyä",
       "steps": [
-        "Tämä olentoa ei voi lamauttaa. Lamauttava vaikutus voi kuitenkin olla hyödyllinen muissa tilanteissa, mutta tämän kohteen lamauttaminen ei auta."
+        "Tätä olentoa ei voi pökerryttää. Pökerryttävällä vaikutuksella voi olla muuta käyttöä, mutta tämän kohteen pökerryttäminen ei auta."
       ],
       "source_sha256": "da894f00665c2d28a4545849a9eeedaf6b539c5bb702a5d63dc57db82914055f"
     },
@@ -3271,140 +3271,140 @@
     "monster.rf4_arrow1": {
       "title": "Vihollisen jousiammunta",
       "steps": [
-        "Tämä olento käyttää lyhyen jousen ampumiskeinoa. Tulen linjat ja lähellä oleva suoja ovat tärkeitä, vaikka olento ei olekaan viereisessä paikassa."
+        "Tämä olento ampuu nuolia lyhytjousella. Ampumalinjoilla ja lähellä olevalla suojalla on merkitystä, vaikka se ei olisi vieressäsi."
       ],
       "source_sha256": "1693e9ae6290442f88bf766ab45731c81fa8f7d18eefaf879a7060f11b42d67c"
     },
     "monster.rf4_arrow2": {
       "title": "Vihollisen pitkäjousi",
       "steps": [
-        "Tämä olento käyttää pitkän nuolen hyökkäystä. Etäisyys ei yksin estä etäisyydellä toteutettavaa vahinkoa; tarkista ampumalinja."
+        "Tämä olento ampuu nuolia pitkäjousella. Pelkkä etäisyys ei estä etävahinkoa; tarkista ampumalinja."
       ],
       "source_sha256": "48d995801960d3617a0dcd7c1c389e5e70300cace8b2662d10c0147398078135"
     },
     "monster.rf4_boulder": {
       "title": "Heitetyt kivenlohkareet",
       "steps": [
-        "Tämä olento voi heittää kiviä. Tarkista suojat ja todellinen hyökkäys, ja muista, että et ole turvassa, jos olet hyökkäyksen ulottuvalla etäisyydellä."
+        "Tämä olento voi heittää kivenlohkareita. Tarkista suoja ja hyökkäyksen todellinen tulos; et ole turvassa, vaikka olet lähitaisteluetäisyyden ulkopuolella."
       ],
       "source_sha256": "a9524ac661ad121c79d2012317c790a401c0f181a34c8c11b226f784ed9221fa"
     },
     "monster.rf4_brth_fire": {
       "title": "Tulihenkäys",
       "steps": [
-        "Tämä olento voi hengittää tulta. Tarkista tulenkestävyys, asiaankuuluvat suojat, peitto ja havaittu alue ennen reitin valintaa."
+        "Tämä olento voi syöstä tulta. Tarkista tulenkestävyys, asiaankuuluva suoja, suojapaikat ja havaittu alue ennen reitin valintaa."
       ],
       "source_sha256": "c0ba6981522be2e3aea56f88eb74ed97ad809cb3cd98ef0cd12f0feadf932277"
     },
     "monster.rf4_brth_cold": {
       "title": "Jäähenkäys",
       "steps": [
-        "Tämä olento voi hengittää kylmää ilmaa. Tarkista sen kylmää vastustuskyky, sovellettavat suojat ja hyökkäyslinja."
+        "Tämä olento voi puhaltaa kylmää. Tarkista kylmänkestävyys, asiaankuuluva suoja ja hyökkäyslinja."
       ],
       "source_sha256": "d0b4d014b48a77cef375c4fb10fdabbef1b7b6358cdbb3ad4c40fac6dcb761d5"
     },
     "monster.rf4_brth_pois": {
       "title": "Myrkkyhenkäys",
       "steps": [
-        "Tämä olento voi hengittää myrkkyä. Vastustuskyky vähentää vahinkoa eri tavalla kuin antidooti, joka neutraloi jo olemassa olevaa myrkkyä."
+        "Tämä olento voi puhaltaa myrkkyä. Vastustuskyky vähentää vahinkoa; vastamyrkky puolestaan parantaa jo saadun myrkytyksen."
       ],
       "source_sha256": "65c41fb650d02e5d41eabaf066cc641da2057dedd1335698caaeb0b95faf05e7"
     },
     "monster.rf4_brth_dark": {
       "title": "Pimeyden henkäys",
       "steps": [
-        "Tämä olento voi hengittää pimeyttä. Valon ja pimeyden vastustuskyvylle on omat sääntönsä; tavallinen fyysinen suoja ei ole automaattisesti voimassa."
+        "Tämä olento voi puhaltaa pimeyttä. Valon ja pimeyden vastustuksella on omat sääntönsä; tavallinen fyysinen suoja ei päde automaattisesti."
       ],
       "source_sha256": "d9cbb359572af86582014691a5e42815d3156edab9b326b4132b594e227c4c50"
     },
     "monster.rf4_earthquake": {
       "title": "Maanjäristykset",
       "steps": [
-        "Tämä olento voi aiheuttaa maanjäristyksen. Maasto ja käytettävät reitit voivat muuttua; tarkista kartta uudelleen tapahtuman jälkeen."
+        "Tämä olento voi aiheuttaa maanjäristyksen. Maasto ja kulkukelpoiset reitit voivat muuttua; tarkista kartta uudelleen tapahtuman jälkeen."
       ],
       "source_sha256": "b5cb23fbeed95adf1c5896b42227cb7bc98f5b33bf5962cfba856f53dc730461"
     },
     "monster.rf4_shriek": {
       "title": "Avun kutsuminen",
       "steps": [
-        "Tämä olento voi huutaa apua. Ääni voi varoittaa muita vihollisia. Yksin oleva olento voi pian saada apua."
+        "Tämä olento voi kirkua apua. Melu voi hälyttää muita vihollisia. Nyt yksin näkyvä olento voi pian saada tukea."
       ],
       "source_sha256": "58f95fce11ee9b4d96df9d20cef518d88fb55f83db9bebc8b9045f0da30fa667"
     },
     "monster.rf4_screech": {
       "title": "Pökerryttävä kirkaisu",
       "steps": [
-        "Tämä olento voi tuottaa kovaa huutoa ja lamauttaa sinut. Ääni ja sen aiheuttama vaikutus ovat erillisiä seurauksia."
+        "Tämä olento voi päästää kovan kirkaisun ja pökerryttää sinut. Melu ja siitä seuraava tila ovat kaksi eri seurausta."
       ],
       "source_sha256": "a8f9b2d8dd7b961108e2d1bfa8350c2d668c6ba10753bff69ce7dabb11278ed2"
     },
     "monster.rf4_darkness": {
       "title": "Pimeyden luominen",
       "steps": [
-        "Tämä olento voi tummentaa ympärilläsi olevaa aluetta. Tarkista uudelleen, mitä tällä hetkellä näet; muistettu maasto ei ole todiste siitä, että viholliset ovat pysyneet paikallaan."
+        "Tämä olento voi pimentää ympäristösi. Tarkista uudelleen, mitä näet juuri nyt; muistamasi maasto ei todista, että viholliset ovat pysyneet paikoillaan."
       ],
       "source_sha256": "797fced2443dc1bf66a5f104dca9cfb06be850d19a56798fc204be83245b97c1"
     },
     "monster.rf4_forget": {
       "title": "Kartan unohtaminen",
       "steps": [
-        "Tämä olento voi saada sinut unohtamaan kartoitettua maastoa. Tämä vaikuttaa muistettuihin tietoihin, jotka ovat erillisiä nykyisestä näköalasta."
+        "Tämä olento voi saada sinut unohtamaan kartoitetun maaston. Se vaikuttaa muistamaasi tietoon, ei siihen, mitä näet nyt."
       ],
       "source_sha256": "8d94c125347ed16c9c7b4dbfebf3b3165582f1cf6832fff4d4474dba407aec0d"
     },
     "monster.rf4_scare": {
       "title": "Pelon aiheuttaminen",
       "steps": [
-        "Tämä olento voi pelottaa sinua. Pelko häiritsee lähitaistelua ja kaukoammuntaa. Tarkista tunnettu parannuskeino, kun oire todella ilmenee."
+        "Tämä olento voi pelästyttää sinut. Pelko häiritsee lähitaistelua ja etätähtäystä. Etsi tunnettu hoitokeino, kun tila todella ilmaantuu."
       ],
       "source_sha256": "1446cd7e7e2614daf965ffb39aa53e14c26379caf310c4a5f1bbd72095e694ed"
     },
     "monster.rf4_conf": {
       "title": "Hämmennyksen aiheuttaminen",
       "steps": [
-        "Tämä olento voi hämmentää sinua. Ohjaus ja tähtäys muuttuvat epäluotettaviksi, kun olet hämmentynyt; tarkista tilanne ennen toiminnan aloittamista."
+        "Tämä olento voi saada sinut sekaisin. Suunnan ja tähtäyksen valinnat ovat sekavana epäluotettavia; tarkista nykyiset tilasi ennen kuin sitoudut."
       ],
       "source_sha256": "05d860d4fde4c72a7170bd7f29b04a7176dcc28ee5565f0c99e5018b106058e5"
     },
     "monster.rf4_hold": {
       "title": "Horrokseen vaivuttaminen",
       "steps": [
-        "Tämä olento voi lumota sinut. Onnistunut lumo estää normaalin toiminnan, kunnes se päättyy. Älä oleta, että voit ottaa lääkkeen, vaikka et enää pysty toimimaan."
+        "Tämä olento voi vaivuttaa sinut transsiin. Onnistunut transsi estää tavalliset toiminnot, kunnes se päättyy. Älä oleta, että ehdit juoda hoitokeinon sen jälkeen, kun et enää pysty toimimaan."
       ],
       "source_sha256": "419f9d5d6e421ee5030767bb868350b0e5f0be77fc5000f96c0feb39790f4598"
     },
     "monster.rf4_slow": {
       "title": "Hidastaminen",
       "steps": [
-        "Tämä olento voi hidastaa sinua. Vertaa nykyistä nopeutta ja pakoreittiä; väliaikainen nopeuden lisäys voi kompensoida haitan ilman, että se poistetaan."
+        "Tämä olento voi hidastaa sinua. Vertaa nykyistä nopeuttasi ja pakoreittiäsi; tilapäinen nopeusbonus voi kumota haitan poistamatta sitä."
       ],
       "source_sha256": "1553c161a5285811bcf76d5df6e83d7d68d31383833850e8b169ff1f0a872d21"
     },
     "monster.rf4_hatch_spider": {
       "title": "Hämähäkkien kuoriutuminen",
       "steps": [
-        "Tämä olento voi tuottaa hämähäkkejä. Lisäviholliset voivat muuttaa ympäristön painetta ja estää reittejä."
+        "Tämä olento voi kuoriuttaa hämähäkkejä. Lisäviholliset voivat lisätä painetta ympärilläsi ja tukkia reittejä."
       ],
       "source_sha256": "2fcdceda8bd44faefd33f0d4033178cc9c518d7239705752450e3f00245aa41e"
     },
     "monster.rf4_dim": {
       "title": "Valon himmentäminen",
       "steps": [
-        "Tämä olento voi himmentää valoa. Tarkista himmennysefekti erikseen polttoaineen ja sokeutumisen vaikutuksista."
+        "Tämä olento voi himmentää valoasi. Arvioi himmennys erillään polttoaineesta ja sokeudesta."
       ],
       "source_sha256": "b12fbadd52b9abb41b6dbaec5e7be9318027efda0e13cb558697dc70cd7c033a"
     },
     "monster.rf4_sng_binding": {
       "title": "Vihollisen sitomislaulu",
       "steps": [
-        "Tämän vihollisen \"Sitoutumisen laulu\" voi hidastaa sinua ja sulkea tai lukita ovia. Tarkista pakoreittisi ja \"hidastunut\" -tila. \"Hiljaisuuden laulu\" heikentää vastustajan laulua."
+        "Tämän vihollisen sitomislaulu voi hidastaa sinua ja sulkea tai lukita ovia. Tarkista pakoreittisi ja Hidastunut-tila. Hiljaisuuden laulu heikentää vihollisen laulua."
       ],
       "source_sha256": "0c7ec48342eb26d5972c9a6f448b67bfb4a732c9de42bf1230cce8384fcf94a9"
     },
     "monster.rf4_sng_piercing": {
       "title": "Vihollisen lävistävä laulu",
       "steps": [
-        "Tämän vihollisen \"Piercing Song\" -taito voi paljastaa sijaintisi, jos teet vastakkaisen \"Will\" -testin. Etäisyys ja \"Song of Silence\" -taito auttavat sinua vastustamaan etsintää."
+        "Tämän vihollisen lävistävä laulu voi paljastaa sille sijaintisi vastakkaisella tahtoheitolla. Etäisyys ja Hiljaisuuden laulu auttavat vastustamaan etsintää."
       ],
       "source_sha256": "57af736e8eb03e757e1a419757bda24e52507dd08915b0eb029696b0ea45b0cc"
     },
@@ -3418,280 +3418,280 @@
     "monster.rf4_dwarfbane": {
       "title": "Turma kääpiöille",
       "steps": [
-        "Tälle olennolle on ominaista erityinen heikkous, joka kohdistuu kääpiöihin. Vastaavissa taisteluissa vastaava sankari voi kuitenkin kohdata vaikeuksia."
+        "Tämä olento on turma kääpiöille. Asiaankuuluvat kamppailut voivat olla vaikeampia sellaiselle sankarille."
       ],
       "source_sha256": "98f42f2bc954bbe56c84daf061799201c776d492edb20c72f397c641da10a9a2"
     },
     "monster.rf4_edainbane": {
       "title": "Turma ihmisille",
       "steps": [
-        "Tälle olennolle on ominaista erityinen heikkous ihmisiä kohtaan. Vastaavissa taisteluissa vastaava sankari voi kuitenkin kohdata vaikeuksia."
+        "Tämä olento on turma ihmisille. Asiaankuuluvat kamppailut voivat olla vaikeampia sellaiselle sankarille."
       ],
       "source_sha256": "e2080315ea3904304183d019602aeed701d5361fba1d41efb83dbd7d45ae0945"
     },
     "monster.rf4_throw_web": {
       "title": "Heitetyt seitit",
       "steps": [
-        "Tämä olento voi heittää sinulle verkon. Pakoon voi mennä aikaa; tarkista nykyinen maasto ennen kuin yrität useita kertoja liikkua."
+        "Tämä olento voi heittää seitin ruutuusi. Irti pääseminen voi viedä aikaa; tarkista maasto, jossa seisot, ennen kuin yrität liikkua yhä uudelleen."
       ],
       "source_sha256": "489f6287b462ce484bd68e76e43d2c732afafa58acebfe7b4756274a9c72c4e0"
     },
     "monster.rf4_rally": {
       "title": "Liittolaisten rohkaisu",
       "steps": [
-        "Tämä olento voi palauttaa rohkeuden paenneille liittolaisille. Ole valppaana, sillä viholliset voivat palata taisteluun vetäydyttyään."
+        "Tämä olento voi palauttaa pakenevien liittolaistensa rohkeuden. Varo vihollisia, jotka palaavat taisteluun vetäydyttyään."
       ],
       "source_sha256": "7d9c2c729d1756dc6eb7258238e482273674f80dfd2e4365768d386d463ff913"
     },
     "monster.rf4_noldorbane": {
       "title": "Turma noldorille",
       "steps": [
-        "Tämä olento on heikossa asemassa Noldor-ihannoita vastaan. Sen asiaan liittyvät taistelut voivat olla tehokkaampia, jos vastassa on vastaava sankari."
+        "Tämä olento on turma noldorille. Sen asiaankuuluvat taitokamppailut voivat olla vahvempia sellaista sankaria vastaan."
       ],
       "source_sha256": "cb2be9440af4cac1e0bb9ef562f200a96b06a189b8926d3daa10789adc58b200"
     },
     "monster.rf4_sindarbane": {
       "title": "Turma sindarille",
       "steps": [
-        "Tämä olento on heikossa asemassa Sindarin kaltaisia vastustajia vastaan. Sen olennaiset taidot voivat olla tehokkaampia, kun se kohtaa vastaavanlaisen hahmon."
+        "Tämä olento on turma sindarille. Sen asiaankuuluvat taitokamppailut voivat olla vahvempia sellaista sankaria vastaan."
       ],
       "source_sha256": "edd9c491f0fdf05784e9491c5b3b6f36a78f7402f0a42c98056b86f0feea26d4"
     },
     "monster.rf3_orc": {
       "title": "Olentotuntemus: örkit",
       "steps": [
-        "Olennon ryhmä on Orc. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on örkit. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
     "monster.rf3_troll": {
       "title": "Olentotuntemus: peikot",
       "steps": [
-        "Olennon ryhmä on Troll. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on peikot. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "bb4f5e7e8c6d985ce34076876ff37496bae6e2e3501a92db5bb13411d4adfc9c"
     },
     "monster.rf3_serpent": {
       "title": "Olentotuntemus: käärmeet",
       "steps": [
-        "Olennon ryhmä on Serpent. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on käärmeet. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "59e1937d197421e2e0a991f662d7f2e919efbddeee7d57a766a2d80115694d32"
     },
     "monster.rf3_dragon": {
       "title": "Olentotuntemus: lohikäärmeet",
       "steps": [
-        "Olennon ryhmä on Dragon. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on lohikäärmeet. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "62a62f36848c19625aefd68454174097637ead7cf688fbb9e661efbdeefd5584"
     },
     "monster.rf3_rauko": {
       "title": "Olentotuntemus: raukarit",
       "steps": [
-        "Olennon ryhmä on Rauko. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on raukarit. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "c2e1cfb9b22dbcd2cf0282e230d258037b02d8a45a92bf903a831255cb72cc8e"
     },
     "monster.rf3_undead": {
       "title": "Olentotuntemus: epäkuolleet",
       "steps": [
-        "Olennon ryhmä on Undead. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on epäkuolleet. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "Olentotuntemus: hämähäkit",
       "steps": [
-        "Olennon ryhmä on Spider. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on hämähäkit. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
     "monster.rf3_wolf": {
       "title": "Olentotuntemus: sudet",
       "steps": [
-        "Olennon ryhmä on Wolf. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on sudet. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "2e143df4acfbf23db8b83fbc6063a1af2a94992d3611f360e81f35d0c99d2739"
     },
     "monster.rf3_man": {
       "title": "Olentotuntemus: ihmiset",
       "steps": [
-        "Olennon ryhmä on Man. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on ihmiset. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Olentotuntemus: haltiat",
       "steps": [
-        "Olennon ryhmä on Elf. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on haltiat. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "Olentotuntemus: jättiläiset",
       "steps": [
-        "Olennon ryhmä on Giant. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on jättiläiset. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "Olentotuntemus: kissaeläimet",
       "steps": [
-        "Olennon ryhmä on Cat. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on kissaeläimet. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
     "monster.rf3_horror": {
       "title": "Olentotuntemus: kauhuolennot",
       "steps": [
-        "Olennon ryhmä on Horror. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on kauhuolennot. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "989f9abe4857c60c9e33955655053c081580d90f27e24dce374fa793bf5abf22"
     },
     "monster.rf3_vampire": {
       "title": "Olentotuntemus: vampyyrit",
       "steps": [
-        "Olennon ryhmä on Vampire. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Bane-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
+        "Olennon ryhmä on vampyyrit. Tarkista, mihin vihollisiin aseesi erikoisbonukset, Turmio-kyky, tehtävät ja valasi vaikuttavat. Niiden vaikutus voi riippua olennon tyypistä. Muut ominaisuudet on selvitettävä erikseen."
       ],
       "source_sha256": "9acdbdf034fb6f517ac6777e0d382f4aa0f7c321b9bb88e781dd71fb002f1df5"
     },
     "status.heavy_stun": {
       "title": "Voimakas pökerrys",
       "steps": [
-        "Stunnin vakavuus on vähintään 50, joten jokainen taito vähenee 4:llä. Jos vakavuus on yli 100, menetät kyvyn toimia. Clarity tai Miruvor voi poistaa stunin, mutta voit edelleen käyttää esineitä."
+        "Pökerryksen vakavuus on vähintään 50, joten jokainen taito laskee 4:llä. Yli 100:n et pysty enää toimimaan. Selkeys (Clarity) tai Miruvor poistaa pökerryksen, kun pystyt vielä käyttämään esinettä."
       ],
       "source_sha256": "d2041d74ca364183b6ff7819e6677204dd809860e3c181ad8a93fff4c4ed47c5"
     },
     "status.knocked_out": {
       "title": "Tajuttomana",
       "steps": [
-        "Hyökkäyksen vakavuus on yli 100. Et voi toimia, kunnes se on laskenut riittävän alhaiseksi, jotta voit palautua. \"Continue\" -komento lopettaa selityksen; toimenpiteet tulevat saataville, kun voit jälleen toimia."
+        "Pökerryksen vakavuus on yli 100. Et voi toimia, ennen kuin se laskee tarpeeksi ja toivut. ”Jatka” sulkee selityksen; hoitokeinot ovat käytettävissä, kun pystyt taas toimimaan."
       ],
       "source_sha256": "9cbfc77d25d5d1d3e250b9f1eb3fdd3dc9204907e52edad5d2e51accfbfc74cd"
     },
     "status.full": {
       "title": "Kylläinen",
       "steps": [
-        "Sinulla on riittävästi ruokaa tällä hetkellä. Säästä ruokaa myöhempää käyttöä varten, ellei ruoalla ole muuta hyötyä. \"Full\" tarkoittaa ruokavarastosi määrää, ei terveyttäsi tai ääntäsi."
+        "Sinulla on toistaiseksi tarpeeksi ravintoa. Säästä ruoka myöhemmäksi, ellet tarvitse yrtin muuta vaikutusta. Kylläinen kuvaa ravintovarastoasi, ei terveyttäsi tai ääntäsi."
       ],
       "source_sha256": "932c011b434c5fab5d60bc0d874351686bc760fa5397656e4afe7db36996066c"
     },
     "status.song_lockout_timer": {
       "title": "Laulaminen on tilapäisesti estynyt",
       "steps": [
-        "Laulun taistelu on väliaikaisesti estänyt toisen laulun aloittamisen. Odota, että näytetyssä lukitusajan päättyminen tapahtuu normaalin pelin kulun mukaisesti. Äänipotion palauttaa äänen, mutta se ei poista tätä lukitusta."
+        "Laulukaksintaistelu estää tilapäisesti uuden laulun aloittamisen. Odota, että näytetty esto päättyy tavallisen peliajan kuluessa. Äänijuoma palauttaa äänen mutta ei poista estoa."
       ],
       "source_sha256": "914e736cdde4294f11a83bfd27074380cf9cb55259d99ec79d8a94b79c06f2f5"
     },
     "status.song_contest_player_stacks": {
       "title": "Tappiolla laulukaksintaistelussa",
       "steps": [
-        "Vastustajasi onsaavassa laulussa. Häviäminen voi heikentää ominaisuutta ja lyhyesti estää laulamisen. Tarkista nykyinen taistelun tila ja harkitse laulun lopettamista ennen kuin menetät."
+        "Vastustajasi on saamassa yliotteen laulukaksintaistelussa. Häviö voi heikentää jotakin ominaisuuttasi ja estää laulamisen hetkeksi. Tarkista kaksintaistelun tilanne ja harkitse laulun lopettamista ennen kuin kamppailu on hävitty."
       ],
       "source_sha256": "cef995d8d3750ed09fc43df8e33afe375cad47541ea686f1578ac30b93857955"
     },
     "status.climbing": {
       "title": "Kiipeäminen",
       "steps": [
-        "Olet kiipeämässä. Kiipeämisen suorittaminen vie aikaa, ja viholliset voivat toimia. Tarkista kohde ja lähellä olevat vaarat, kun saat taas hallinnan."
+        "Kiipeät. Kiipeämisen loppuun vieminen kuluttaa aikaa, ja viholliset voivat toimia. Tarkista määränpää ja lähellä olevat uhat, kun saat taas ohjat käsiisi."
       ],
       "source_sha256": "987229d5fa284a78d888c884ff5839e30b56c4b318d04fc2eca7037baddbf06f"
     },
     "status.leaping": {
       "title": "Hyppy",
       "steps": [
-        "Olet keskellä hyppyä. Laskeutuminen on osa suoritettua toimintoa. Esteellinen laskeutuminen voi jättää sinut ristikköön, joten tarkista maasto ja viholliset hyppyn jälkeen."
+        "Olet kesken hypyn. Laskeutuminen kuuluu aloitettuun toimintoon. Jos laskeutumispaikka on tukossa, voit jäädä ylitettävään ruutuun, joten tarkista maasto ja viholliset hypyn jälkeen."
       ],
       "source_sha256": "66912b94ed346a3d5bf7b8d2bfba0b0ad2d2c697b57f4bf5937601b70754ef94"
     },
     "status.knocked_back": {
       "title": "Iskun tönäisemänä",
       "steps": [
-        "Olet siirtynyt toiselle ruudulle. Tarkista välittömästi jalkojen alla oleva maasto ja lähellä olevat viholliset; siirtyminen voi saada sinut loukkuun tai muuhun vaaraan."
+        "Sinut on työnnetty toiseen ruutuun. Tarkista heti maasto jalkojesi alla ja lähellä olevat viholliset; siirtyminen voi viedä sinut ansaan tai muuhun vaaraan."
       ],
       "source_sha256": "9958e811d72ddf7496540381799cc368816fc4d5f772cb4c7d0890035309a886"
     },
     "status.skip_next_turn": {
       "title": "Vuoro palautumiseen",
       "steps": [
-        "Viimeinen toimintosi tai jonkin vaikutuksen vaatii palautusturnin. \"Smite\" on yksi esimerkki. Sinun on odotettava, että palautusturnin päättyy, ennen kuin voit valita toisen tavallisen toiminnon."
+        "Viimeisin toimintosi tai jokin vaikutus vaatii palautumisvuoron. Murskaisku on yksi esimerkki. Sinun on odotettava palautuminen ennen kuin valitset uuden tavallisen toiminnon."
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },
     "status.was_entranced": {
       "title": "Horroksesta toipuminen",
       "steps": [
-        "Trance on juuri päättynyt. Olet hetkellisesti suojattu uudelta trance-tilalta, mikä antaa sinulle mahdollisuuden toimia. Valitse turvallinen seuraava askel ennen kuin suoja päättyy."
+        "Transsi on juuri päättynyt. Olet hetken suojassa uudelta transsilta, mikä antaa tilaisuuden toimia. Valitse turvallinen seuraava askel ennen kuin suoja päättyy."
       ],
       "source_sha256": "f67b9a968b32e63a7bf99225ecee3cd841686a3ef85ef578a60e6e4d898f9988"
     },
     "status.vengeance": {
       "title": "Kosto on valmiina",
       "steps": [
-        "Läheisimpien hyökkäysten aiheuttama vahinko on valmistanut \"Vengeance\": seuraava lähihyökkäys saa yhden ylimääräisen vahinkonappulan. Lisävahinko ei lisää tätä bonusta."
+        "Lähitaistelussa kärsimäsi vahinko on valmistellut Koston: seuraava lähitaisteluosumasi saa yhden ylimääräisen vahinkonopan. Lisävahinko ei tuo tähän bonukseen enempää noppia."
       ],
       "source_sha256": "d8474aff99a4f3f8238e5c0e39e85824df5ddee1234d9e40ebe5e25c1bf8098b"
     },
     "status.focused": {
       "title": "Keskitetty hyökkäys on valmis",
       "steps": [
-        "Odotus on valmis \"Keskittynyt hyökkäys\". Seuraava hyökkäyksesi voi saada bonuksen, joka on yhtä suuri kuin puolestasi. Liikkuminen tai toisen toiminnon suorittaminen voi menettää tämän mahdollisuuden."
+        "Odottaminen on valmistellut Keskitetyn hyökkäyksen. Seuraava hyökkäyksesi voi saada bonuksen, joka on puolet havaintokyvystäsi. Liikkuminen tai muu toiminto voi hukata tilaisuuden."
       ],
       "source_sha256": "4170119f50fd0350684ee363c5da1e5993094d4f0de7d47e2debced0b7adfd7a"
     },
     "status.concentration": {
       "title": "Keskittyminen vahvistuu",
       "steps": [
-        "Toistuvat hyökkäykset samaa vihollista vastaan rakentavat keskittymistä, mikä lisää hyökkäysvoimaa noin puoleen havaintotasostasi. Uuden kohteen valinta nollaa sarjan."
+        "Toistuvat hyökkäykset samaa vihollista vastaan kasvattavat Keskittymistä, joka lisää hyökkäykseen enintään puolet havaintokyvystäsi. Kohteen vaihtaminen nollaa sarjan."
       ],
       "source_sha256": "69656654fecd87c4e7122da2d797ad7084e523fb0b58b40f39b803f286214e09"
     },
     "status.power_throw": {
       "title": "Voimaheitto on valmis",
       "steps": [
-        "\"Power Throw\" on valmis. Heitä varustevyöstä tai käsi-kirveestä vihollista kohti, joka on lähellä, samalla kun hyökkäät lähitaistelussa. Molemmat hyökkäykset tehdään erikseen; onnistuneet vahingot lasketaan yhteen ennen kuin yksi puolustusheitto tehdään. Lähitaisteluase pysyy käytössä."
+        "Voimaheitto on valmis. Heitä varustevyöltä keihäs tai käsikirves viereiseen viholliseen samalla, kun isket lähitaistelussa. Hyökkäykset heitetään erikseen; onnistuneiden vahinko lasketaan yhteen ennen yhtä suojaheittoa. Lähitaisteluaseesi pysyy aktiivisena."
       ],
       "source_sha256": "17ce483ef21345b672af7ad50d9eb16456d8ba4e308ac4ec00c4ab084b3c0689"
     },
     "status.singing": {
       "title": "Laulat",
       "steps": [
-        "Laulat esillä olevaa kappaletta ja, jos näytetään, myös pienempää teemaa. Laulut kuluttavat äänen, ja ääni ei palaudu, kun laulat. Poista kappale valikosta, kun sen vaikutus ei ole enää hyödyllinen."
+        "Laulat näytettyä laulua ja mahdollisesti sivuteemaa. Laulut kuluttavat ääntä ajan mittaan, eikä ääni palaudu laulaessasi. Lopeta Laulut-valikosta, kun vaikutuksesta ei ole enää hyötyä."
       ],
       "source_sha256": "65e95be5e4d1f22df220ef758c5d490f52c09559966ed87323f7d95df80e0590"
     },
     "status.in_pit": {
       "title": "Kuopassa",
       "steps": [
-        "Olet kuopan sisällä, jossa hyökkäys- ja väistökykysi ovat puolet pienemmät. Yrittäessäsi poistua kuopasta, yrität kiipeillä, mikä voi epäonnistua ja kuluttaa yhden kierroksen. Tarkista ensin lähellä olevat viholliset ja oma terveyttäsi ennen kuin yrität."
+        "Olet kuopassa, jossa hyökkäyksesi ja väistösi puolittuvat. Pois liikkuminen on kiipeämisyritys, joka voi epäonnistua ja kuluttaa vuoron. Tarkista lähellä olevat viholliset ja terveytesi ennen kuin yrität."
       ],
       "source_sha256": "67cc68c91d08c99218e67462dde72d884d15f082eff377fa7319791149b17125"
     },
     "status.in_web": {
       "title": "Seitin vangitsemana",
       "steps": [
-        "Olet loukussa, jossa hyökkäys- ja väistökykysi ovat puolet pienemmät. Yrittäminen liikkua loukusta voi viedä useita vuoroja. Hyppääminen ei auta sinua pääsemään siitä pois."
+        "Olet takertunut seittiin, jossa hyökkäyksesi ja väistösi puolittuvat. Liikkumisyritys on rimpuilua seittiä vastaan ja voi viedä useita vuoroja. Hyppy ei vapauta sinua."
       ],
       "source_sha256": "5b65f78dbfb6506f585e4120482886592597cecbed32c5e2139445ad01664129"
     },
     "status.sunlight": {
       "title": "Auringonvalossa",
       "steps": [
-        "Olet auringonvalossa. Se valaisee aukion riippumatta omasta valostasi ja voi vaikeuttaa valolle herkille vihollisia."
+        "Seisot auringonvalossa. Se valaisee ruudun omasta valostasi riippumatta ja voi haitata valolle herkkiä vihollisia."
       ],
       "source_sha256": "5ffc3956bbc655df8de3691d58339630a3d1a18cc1e29eb9d37edf2383957211"
     },
     "status.cursed": {
       "title": "Kirotut heitot",
       "steps": [
-        "Tämä kirous pakottaa sinut käyttämään huonoimman kahdesta heittoarvosta hyökkäyksissä, väistöissä ja taidoissa, jotka ovat kirouksen kohteena. Tarkista lähde ja mahdolliset parannuskeinot. Kirouksen kohde, joka on vaikea poistaa, on erillinen kirous."
+        "Tämä kirous pakottaa sinut käyttämään kahdesta heitosta huonompaa sen piiriin kuuluvissa hyökkäys-, väistö- ja taitokamppailuissa. Tarkista kirouksen lähde ja mahdollinen hoitokeino. Kirottu esine, jota ei saa riisuttua, on eri kirouslaji."
       ],
       "source_sha256": "10c9427a49e6d849929bb503854d86da1adb7c0d3b45d6c32218d840da210551"
     },
     "status.running": {
       "title": "Juokseminen",
       "steps": [
-        "Liikkuminen toistetaan, kunnes se keskeytetään. Jokainen askel vie aikaa, ja viholliset voivat toimia askeleiden välillä. Tarkista reittisi ennen uuden kierroksen aloittamista."
+        "Juokseminen toistaa liikettä, kunnes jokin keskeyttää sen. Jokainen askel kuluttaa aikaa, ja viholliset voivat toimia askelten välissä. Tarkista reittisi ennen kuin lähdet uudelleen juoksemaan."
       ],
       "source_sha256": "dbd6d44e9cb1a518e534903baadd27af7e30dea5d5b52b483196532c7252e7a0"
     },
@@ -3705,35 +3705,35 @@
     "status.fletching": {
       "title": "Nuolten valmistus käynnissä",
       "steps": [
-        "Nuolien valmistus on käynnissä. Jokainen valmis nuoli käyttää normaalia valmistusaikaa ja materiaaleja. Jos valmistus keskeytyy, tarkista, kuinka monta nuolta on valmiiksi tehty, ennen kuin aloitat uudelleen."
+        "Nuolten valmistus on käynnissä. Jokainen valmis nuoli vie tavallisen aikansa ja materiaalinsa. Jos työ keskeytyy, tarkista valmistuneiden nuolten määrä ennen kuin aloitat uudelleen."
       ],
       "source_sha256": "32022799cacdb22a8b253a032c0efcf49d4f7d15cf07f28ef9d922134c897ce8"
     },
     "status.resting": {
       "title": "Lepo",
       "steps": [
-        "Lepoa viettäminen palauttaa terveyttä. Myrkky, verenvuoto ja nälkä estävät normaalin terveyden palautumisen; laulaminen estää äänen palautumisen. Sairaudet jatkuvat levon aikana. Hoitava yrtti, hoitavan juoman tai Miruvorin parantaa kaiken sairauden. Muut parantavat yrttit toimivat, paitsi Angbandin tuhon aiheuttamaa."
+        "Lepo kuluttaa vuoroja toipumiseen. Myrkytys, verenvuoto ja nääntyminen estävät terveyden tavallisen palautumisen; laulaminen estää äänen palautumisen. Sairaus etenee levossakin. Parannusyrtti, parannusjuoma tai Miruvor parantaa kaikki sairaudet. Muutkin hoitoyrtit tehoavat, paitsi Angbandin ruttoon."
       ],
       "source_sha256": "2e05a83e26def8abcc657381564d7cacd226d6a587f91268150abd1510644a01"
     },
     "status.repeat": {
       "title": "Komennon toistaminen",
       "steps": [
-        "Viimeinen komento on asetettu toistumaan. Jokainen toisto kestää normaalin ajan, jolloin viholliset voivat toimia. Peruuta se, kun tilanne muuttuu."
+        "Viimeisin komentosi on asetettu toistumaan. Jokainen toisto vie tavallisen aikansa, joten viholliset voivat toimia. Peruuta se, kun tilanne muuttuu."
       ],
       "source_sha256": "4d793090f7ad5525a734b7c1ab863a629e2a431bb6615d98e53c064659d7d1a4"
     },
     "status.mortal_wound": {
       "title": "Kuolettava haava",
       "steps": [
-        "Verenvuodon vakavuus on yli 100. Seuraava vahingon aiheuttama terveysvaara on yli 20, ja normaali terveyden palautuminen on estetty. Parannusjuuret tai -juomat sekä Miruvor vähentävät verenvuotoa; yhden käytön jälkeen verenvuoto voi olla merkittävä. \"Song of Staunching\" voi pysäyttää sen."
+        "Verenvuodon vakavuus on yli 100. Seuraava vahinkokerta vie yli 20 terveyttä, ja terveyden tavallinen palautuminen on estynyt. Parannusyrtit, parannusjuomat ja Miruvor puolittavat verenvuodon; yhden käytön jälkeen sitä voi olla yhä paljon. Verenseisautuksen laulu voi pysäyttää sen."
       ],
       "source_sha256": "370482ddbd5cbf9d9f8399bc06251a5fab7aa37101b2af66c277c9548e8ab654"
     },
     "status.on_the_run": {
       "title": "Pakomatkalla",
       "steps": [
-        "Pakenet Silmaril mukanasi. Tarkista päätavoite ja reitti maan pinnalle. Nyt on retken pakovaihe. Automaattinen juoksu on erillinen liikkumiskomento."
+        "Pakenet Silmaril mukanasi. Tarkista päätavoite ja reittisi pinnalle. Tämä on retken pakovaihe; automaattinen juoksu on erillinen liikkumiskomento."
       ],
       "source_sha256": "8d255d5e83981dccf22808e24c16ca108c0fe9669b1f0949ba498715a335ce9b"
     },
@@ -3907,7 +3907,7 @@
       "title": "Syvä vesi",
       "steps": [
         "Syvään veteen, sen läpi tai sieltä pois liikkuminen kuluttaa nelinkertaisen liikkumisenergian. Veden varassa et voi hyökätä. Suunnittele reitti kuivalle maalle ennen veteen menoa. Sillalla jalansija on kuiva.",
-        "Uinnin loiske antaa -3 hiivintään. Terveenä jokaiseen uuteen vesiruutuun siirtyminen aiheuttaa 0,5 %:n perusriskin altistua taudille ennen vastustuskyvyn ja Hardiness-kyvyn huomioimista. Paikallaan pysyminen ei aiheuta uutta liikkumishaittaa eikä tautiheittoa, mutta voit hyökätä jälleen vasta päästyäsi kantavalle alustalle."
+        "Uinnin loiske antaa -3 hiivintään. Terveenä jokaiseen uuteen vesiruutuun siirtyminen aiheuttaa 0,5 %:n perusriskin altistua taudille ennen vastustuskyvyn ja Sitkeys-kyvyn huomioimista. Paikallaan pysyminen ei aiheuta uutta liikkumishaittaa eikä tautiheittoa, mutta voit hyökätä jälleen vasta päästyäsi kantavalle alustalle."
       ],
       "source_sha256": "c331749fe6aedf1c8db6da3ec67ee1d26b863d86956dfb50b1178d8198b45612"
     },
@@ -3915,7 +3915,7 @@
       "title": "Tulva-ansa",
       "steps": [
         "Ansa täyttää ensin alla olevan ruudun matalalla vedellä. Kummankin kahden seuraavan loppuun suoritetun toimintosi jälkeen vesi leviää yhden renkaan verran avoimia reittejä pitkin, ensin enintään kahdeksaan ja sitten kuuteentoista ruutuun. Seinät estävät leviämisen, mutta ovet tuhoutuvat ja niiden tilalle tulee vettä. Happoversio tulvii hapolla. Toisen toiminnon jälkeen vesitulvan keskus muuttuu syväksi vedeksi, jossa liikkuminen kuluttaa nelinkertaisen energian etkä voi hyökätä.",
-        "Tutki paljastunut ansa ennen ruutuun astumista. Kierrä se tai tarkista Disarm-toiminto ja sen riskit. Jos tulva on jo alkanut, suuntaa kuivalle maalle. Valikkojen lukeminen ei levitä tulvaa, mutta odottaminen tai muu toiminto levittää."
+        "Tutki paljastunut ansa ennen ruutuun astumista. Kierrä se tai tarkista purkutoiminto ja sen riskit. Jos tulva on jo alkanut, suuntaa kuivalle maalle. Valikkojen lukeminen ei levitä tulvaa, mutta odottaminen tai muu toiminto levittää."
       ],
       "source_sha256": "41409581ae9e8d74d038b1711f8dd9dafa5e7afb23e44f7e00cc8c7c982a0be6"
     },
@@ -4027,12 +4027,12 @@
     "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "Ruokavarat kuluvat pelin edetessä. Heikotus vähentää voimaa. Nälkiintyminen vahingoittaa sinua ja estää terveyden palautumisen.",
     "This is the region you have entered. Read its effects before choosing your route.": "Olet saapunut tähän ympäristöön. Lue sen vaikutuksista ennen reitin valintaa.",
     "You have entered this cave's environmental region. Check its terrain and your relevant resistances.": "Olet saapunut tämän luolan vaikutusalueelle. Tarkista maasto ja siihen liittyvät vastustuskykysi.",
-    "Your quest state has changed. Read its current objective and restrictions in Quests.": "Tehtäväsi tila on muuttunut. Tarkista nykyinen tavoite ja rajoitukset tehtäväluettelosta (Quests).",
-    "This quest has failed. Review the recorded consequences in Quests.": "Tehtävä epäonnistui. Lue kirjatut seuraukset tehtäväluettelosta (Quests).",
+    "Your quest state has changed. Read its current objective and restrictions in Quests.": "Tehtäväsi tila on muuttunut. Tarkista nykyinen tavoite ja rajoitukset Tehtävät-valikosta.",
+    "This quest has failed. Review the recorded consequences in Quests.": "Tehtävä epäonnistui. Lue kirjatut seuraukset Tehtävät-valikosta.",
     "The quest objective is complete. Check whether a reward still needs to be claimed.": "Tehtävän tavoite on saavutettu. Tarkista, täytyykö palkinto vielä noutaa.",
     "The quest is active. Its restrictions now apply.": "Tehtävä on käynnissä. Sen rajoitukset ovat nyt voimassa.",
-    "An active quest's recorded progress has changed. Review the current objective in Quests.": "Käynnissä olevan tehtävän kirjattu edistyminen on muuttunut. Tarkista nykyinen tavoite tehtäväluettelosta (Quests).",
-    "The target has been defeated. Review the reward state in Quests.": "Kohde on kukistettu. Tarkista palkinnon tila tehtäväluettelosta (Quests).",
+    "An active quest's recorded progress has changed. Review the current objective in Quests.": "Käynnissä olevan tehtävän kirjattu edistyminen on muuttunut. Tarkista nykyinen tavoite Tehtävät-valikosta.",
+    "The target has been defeated. Review the reward state in Quests.": "Kohde on kukistettu. Tarkista palkinnon tila Tehtävät-valikosta.",
     "A revealed Tale curse has been added or strengthened. Read its current effect in your character details.": "Tarinassa paljastunut kirous on lisätty tai vahvistunut. Lue sen nykyinen vaikutus sankarisi tiedoista.",
     "A known blessing has been added or strengthened. Read its effect before planning around it.": "Tunnettu siunaus on lisätty tai vahvistunut. Tarkista sen vaikutus ennen seuraavaa siirtoasi.",
     "Your recorded oath state changed. Review the consequence before acting again.": "Valasi kirjattu tila on muuttunut. Tarkista seuraus ennen kuin toimit uudelleen.",

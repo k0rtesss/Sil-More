@@ -31,7 +31,7 @@
       "steps": [
         "{detail} İki taraf da yirmi yüzlü bir zar atar. İsabet için saldırı değerin ve zarının toplamı, hedefin sıyrılma değeri ile zarının toplamını aşmalıdır. Beraberlikte ıskalarsın. Değerler eşitse isabet şansın yarıdan biraz düşüktür.",
         "İsabet edersen hasar zarlarını at, ardından hedefin koruma zarı sonucunu hasardan çıkar. Zırh bütün hasarı engelleyebilir. Örneğin 8 hasara karşı 3 koruma, hedefe 5 can kaybettirir. Zarları dövüş geçmişinde görebilirsin.",
-        "Sıyrılmayı büyük farkla aşmak ek kritik hasar zarları kazandırabilir. Hafif silahlar için daha küçük bir fark yeterlidir. 3 lb ağırlığında bir yakın dövüş silahı normalde 10 farkla bir, 20 farkla iki ek zar kazanır. Finesse bu eşikleri 8 ve 16’ya indirir."
+        "Sıyrılmayı büyük farkla aşmak ek kritik hasar zarları kazandırabilir. Hafif silahlar için daha küçük bir fark yeterlidir. 3 lb ağırlığında bir yakın dövüş silahı normalde 10 farkla bir, 20 farkla iki ek zar kazanır. İncelik bu eşikleri 8 ve 16’ya indirir."
       ],
       "source_sha256": "3ddcbbdc1e71dca2e3e61992b6ae4ef1221633525d5d566eb4064343e9e90e12"
     },
@@ -59,7 +59,7 @@
     "combat.critical": {
       "title": "Kritik isabetler",
       "steps": [
-        "{detail} Kritik isabet hasar zarı ekler. Hafif silahlar için daha küçük bir isabet farkı yeterlidir. Yakın dövüşte Finesse kritik aralığını 2 azaltır, Power ise 1 artırır. Uygun silahı kullanıyor ve diğer elini boş tutuyorsan Subtlety aralığı 2 daha azaltır."
+        "{detail} Kritik isabet hasar zarı ekler. Hafif silahlar için daha küçük bir isabet farkı yeterlidir. Yakın dövüşte İncelik kritik aralığını 2 azaltır, Kuvvet ise 1 artırır. Uygun silahı kullanıyor ve diğer elini boş tutuyorsan Ustalıklı hamle aralığı 2 daha azaltır."
       ],
       "source_sha256": "d11087fa085415de42d17ff51d890f23bcfb20017281a7c8d37678bd02884f41"
     },

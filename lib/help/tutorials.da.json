@@ -52,14 +52,14 @@
     "combat.surrounded": {
       "title": "Flere fjender ved siden af dig",
       "steps": [
-        "Flere fjender står ved siden af dig. De får en angrebsbonus for at omringe dig. I en døråbning eller smal gang kan færre nå dig på én gang. Evnen Crowd Fighting halverer deres omringningsbonus."
+        "Flere fjender står ved siden af dig. De får en angrebsbonus for at omringe dig. I en døråbning eller smal gang kan færre nå dig på én gang. Evnen Kamp mod flere halverer deres omringningsbonus."
       ],
       "source_sha256": "c3f14764b74a8ed09db31b7acc094e111e88869d43a24fccb3e82d6d121e85ab"
     },
     "combat.critical": {
       "title": "Kritiske træffere",
       "steps": [
-        "{detail} Et kritisk træf giver ekstra skadeterninger. Lette våben kræver mindre træfmargen. I nærkamp mindsker Finesse det kritiske interval med 2, og Power øger det med 1. Subtlety mindsker det med yderligere 2 med et egnet våben og fri hånd."
+        "{detail} Et kritisk træf giver ekstra skadeterninger. Lette våben kræver mindre træfmargen. I nærkamp mindsker Finesse det kritiske interval med 2, og Slagkraft øger det med 1. Raffinement mindsker det med yderligere 2 med et egnet våben og fri hånd."
       ],
       "source_sha256": "d11087fa085415de42d17ff51d890f23bcfb20017281a7c8d37678bd02884f41"
     },
@@ -81,7 +81,7 @@
       "title": "Undersøg en genstand før brug",
       "steps": [
         "{subject} ligger ved dine fødder eller blandt dine ejendele. Åbn beskrivelsen for at se, hvad helten ved, før du beslutter, hvad du vil gøre. Vægten vises i pund (lb), rumfanget i quart (qt). {detail}",
-        "Vælg Examine item for at undersøge genstanden ved dine fødder. For en genstand, du bærer, vælger du den i inventaret og åbner dens beskrivelse. Læsning koster ingen ture. Du kan lukke siden uden at samle noget op, tage udstyr på eller bruge en genstand."
+        "Vælg »Undersøg genstand« for at undersøge genstanden ved dine fødder. For en genstand, du bærer, vælger du den i inventaret og åbner dens beskrivelse. Læsning koster ingen ture. Du kan lukke siden uden at samle noget op, tage udstyr på eller bruge en genstand."
       ],
       "source_sha256": "e75416b4dd055df7b2216f438469a640482aa936ee963cbc8c5aeff7fb1bbb70"
     },
@@ -172,7 +172,7 @@
     "item.description.oil": {
       "title": "Beskrivelse: oliebeholder",
       "steps": [
-        "{subject}. {detail} Olie er brændsel til lanterner. Tjek mængden og vægten, før du beslutter, om du vil beholde den. Brug Refuel på en passende lanterne. At læse beskrivelsen overfører ingen olie."
+        "{subject}. {detail} Olie er brændsel til lanterner. Tjek mængden og vægten, før du beslutter, om du vil beholde den. Brug »Påfyld« på en passende lanterne. At læse beskrivelsen overfører ingen olie."
       ],
       "source_sha256": "569c54c60acab0974b0a7b3f5699f740198e610fbe2d267200f0d4a43c486974"
     },
@@ -193,28 +193,28 @@
     "item.weapon": {
       "title": "Nærkampsvåben",
       "steps": [
-        "Sammenlign skade, angreb, undvigelse og vægt. Styrke kan øge skaden op til våbnets vægtgrænse. Lette våben får lettere ekstra kritiske terninger. Gør våbnet klar, og vælg det under Change Active for at bruge det i nærkamp."
+        "Sammenlign skade, angreb, undvigelse og vægt. Styrke kan øge skaden op til våbnets vægtgrænse. Lette våben får lettere ekstra kritiske terninger. Gør våbnet klar, og vælg det under »Skift aktivt våben« for at bruge det i nærkamp."
       ],
       "source_sha256": "21a25c092cca72a7531d827e28ae35068c3d2a82633d68362223524cc3608397"
     },
     "item.throwing": {
       "title": "Kastevåben",
       "steps": [
-        "Præcision med kastevåben afhænger af nærkamp og falder med afstanden. Gør våbnet klar på bæreselen, og vælg det under Change Active før et normalt kast. Visse evner giver mulighed for hurtige kast uden at skifte aktivt våben."
+        "Præcision med kastevåben afhænger af nærkamp og falder med afstanden. Gør våbnet klar på bæreselen, og vælg det under »Skift aktivt våben« før et normalt kast. Visse evner giver mulighed for hurtige kast uden at skifte aktivt våben."
       ],
       "source_sha256": "002c3234ef47e8dbf5c525122cc0a7a3cdea763d1805d88b99329f37369bfaac"
     },
     "item.bow": {
       "title": "Buer",
       "steps": [
-        "Gør bue og pile klar, og vælg buen under Change Active. Bueskydning afgør træfsikkerheden. Styrke og buens vægt påvirker skaden. Skyder du ved siden af årvågne fjender, kan de få gratis angreb. Point Blank Archery beskytter dig kun mod det tilstødende mål."
+        "Gør bue og pile klar, og vælg buen under »Skift aktivt våben«. Bueskydning afgør træfsikkerheden. Styrke og buens vægt påvirker skaden. Skyder du ved siden af årvågne fjender, kan de få gratis angreb. Bueskydning på klos hold beskytter dig kun mod det tilstødende mål."
       ],
       "source_sha256": "d806c42d2237f2c5f4cf8e8976ac41421596ffcddce842758f2cb4416e258acc"
     },
     "item.arrows": {
       "title": "Pile og kogger",
       "steps": [
-        "Gør pile klar i koggeret for at skyde med en bue. Reservepile kan ligge i rygsækken. Har du flere bundter klar, vælger du under Change Active, hvilket bundt du vil skyde fra. At skifte pile alene er gratis."
+        "Gør pile klar i koggeret for at skyde med en bue. Reservepile kan ligge i rygsækken. Har du flere bundter klar, vælger du under »Skift aktivt våben«, hvilket bundt du vil skyde fra. At skifte pile alene er gratis."
       ],
       "source_sha256": "461b1e4123678a3bcc9eae5689619741a221aa5b3f788e09e06930ea3aa4909e"
     },
@@ -228,7 +228,7 @@
     "item.shield": {
       "title": "Skjolde",
       "steps": [
-        "Et skjold hjælper kun, hvis det aktive våben efterlader en fri hånd. Tohåndsvåben udelukker normalt skjold. Med Blocking giver skjoldet dobbelt beskyttelse, hvis du ikke flyttede dig på din foregående tur."
+        "Et skjold hjælper kun, hvis det aktive våben efterlader en fri hånd. Tohåndsvåben udelukker normalt skjold. Med Blokering giver skjoldet dobbelt beskyttelse, hvis du ikke flyttede dig på din foregående tur."
       ],
       "source_sha256": "d33ba72c09fb77c5ac5465870489d3ae5df60fb5a540fd89fd3f5e53cccd3931"
     },
@@ -242,7 +242,7 @@
     "item.amulet": {
       "title": "Amuletter",
       "steps": [
-        "Amuletter kan give bonusser, modstand eller særlige evner. Læs også ulemperne. I Jewelry kan du tage en amulet på og organisere gemte sæt af ringe og amuletter."
+        "Amuletter kan give bonusser, modstand eller særlige evner. Læs også ulemperne. I Smykker kan du tage en amulet på og organisere gemte sæt af ringe og amuletter."
       ],
       "source_sha256": "97c5c4ffecf8221f8c3c822a7a59478e152a57018e0da48231ef0748f4ead8ba"
     },
@@ -305,7 +305,7 @@
     "world.skeleton": {
       "title": "Gennemsøgning af skeletter",
       "steps": [
-        "Vælg Search i skelettets handlingsmenu på gulvet. Du kan gennemsøge hvert skelet én gang og kan finde forsyninger, beskadiget udstyr, en seddel eller ingenting. At gennemsøge orkrester har 3% grundrisiko for sygdomseksponering før immunitet og Hardiness. Skeletråd har en særskilt indstilling og kan læses igen."
+        "Vælg »Søg« i skelettets handlingsmenu på gulvet. Du kan gennemsøge hvert skelet én gang og kan finde forsyninger, beskadiget udstyr, en seddel eller ingenting. At gennemsøge orkrester har 3% grundrisiko for sygdomseksponering før immunitet og Hårdførhed. Skeletråd har en særskilt indstilling og kan læses igen."
       ],
       "source_sha256": "cd91bc8349d0901ead97ef461e55d44cdcef7b4602a0b20c881f764936ed7c18"
     },
@@ -326,7 +326,7 @@
     "item.horn": {
       "title": "Horn",
       "steps": [
-        "Horn koster stemme og larmer kraftigt. Læs den kendte virkning, og sigt i den ønskede retning. Det koster normalt 20 stemme eller 10 med Channeling. Lyden kan alarmere andre væsner."
+        "Horn koster stemme og larmer kraftigt. Læs den kendte virkning, og sigt i den ønskede retning. Det koster normalt 20 stemme eller 10 med Kanalisering. Lyden kan alarmere andre væsner."
       ],
       "source_sha256": "5899033d90b74d6290c29c056115381c88d9529a0742bc2df2e81ba709276725"
     },
@@ -391,7 +391,7 @@
     "status.diseased": {
       "title": "Sygdom",
       "steps": [
-        "{detail} Ved smittefare udtrækkes én af otte sygdomme. En helbredt sygdom kan ikke smitte dig igen på dette togt. En lægeurt, en helbredende drik eller Miruvor kurerer enhver sygdom, også før diagnosen. Mod Angbands pest er lægeurten den eneste virksomme urt. Andre sygdomme har også en tilfældigt udpeget helbredende urt. Smitte koster straks 1 udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur, også under hvile. Hardiness øger intervallet til 300 ture og halverer smitterisikoen. Med Alchemy afslører en selvindsigtens ædelsten sygdommens navn og urten. Uden Alchemy giver hver brug 50% chance for navnet og, når navnet kendes, 50% chance for urten. Fanger blandt mennesker og elvere kan stille en fuld diagnose som belønning. Undtagen ved pesten kan de også stille diagnosen og give dig en passende urt at spise. Helbredelse ophæver sygdommens egenskabsfradrag og giver immunitet. Opdagelser og immunitet gemmes. Når en urt kurerer sygdommen, erstatter kuren dens normale virkning og næring. Andre urter virker normalt."
+        "{detail} Ved smittefare udtrækkes én af otte sygdomme. En helbredt sygdom kan ikke smitte dig igen på dette togt. En lægeurt, en helbredende drik eller Miruvor kurerer enhver sygdom, også før diagnosen. Mod Angbands pest er lægeurten den eneste virksomme urt. Andre sygdomme har også en tilfældigt udpeget helbredende urt. Smitte koster straks 1 udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur, også under hvile. Hårdførhed øger intervallet til 300 ture og halverer smitterisikoen. Med Alkymi afslører en selvindsigtens ædelsten sygdommens navn og urten. Uden Alkymi giver hver brug 50% chance for navnet og, når navnet kendes, 50% chance for urten. Fanger blandt mennesker og elvere kan stille en fuld diagnose som belønning. Undtagen ved pesten kan de også stille diagnosen og give dig en passende urt at spise. Helbredelse ophæver sygdommens egenskabsfradrag og giver immunitet. Opdagelser og immunitet gemmes. Når en urt kurerer sygdommen, erstatter kuren dens normale virkning og næring. Andre urter virker normalt."
       ],
       "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494"
     },
@@ -405,7 +405,7 @@
     "status.cut": {
       "title": "Blødning",
       "steps": [
-        "{detail} Blødning gør skade over tid og standser den normale heling. Næste gang mister du helbred svarende til en femtedel af blødningens nuværende styrke, rundet op. Lægeurter, helbredende drikke og Miruvor halverer blødningen. Song of Staunching standser den, når sangens virkning udløses."
+        "{detail} Blødning gør skade over tid og standser den normale heling. Næste gang mister du helbred svarende til en femtedel af blødningens nuværende styrke, rundet op. Lægeurter, helbredende drikke og Miruvor halverer blødningen. Blodstandsningens sang standser den, når sangens virkning udløses."
       ],
       "source_sha256": "8d58c7eb4486bb4e5e87df5c41298c08dd3dce15f08ecb42fd5e3f2d4c2985ab"
     },
@@ -901,7 +901,7 @@
     "menu.look": {
       "title": "Se dig omkring",
       "steps": [
-        "Med Look kan du undersøge felter, genstande og væsner uden at bruge en tur. Brug det, før du nærmer dig en ukendt del af terrænet eller en fjende. Kendt terræn kan blive på kortet, efter det er ude af syne."
+        "Med »Se dig omkring« kan du undersøge felter, genstande og væsner uden at bruge en tur. Brug det, før du nærmer dig en ukendt del af terrænet eller en fjende. Kendt terræn kan blive på kortet, efter det er ude af syne."
       ],
       "source_sha256": "248cb97b6ea771a24a91219170babfa391757a487ad2b3cf4cef50f067a13bf4"
     },
@@ -992,8 +992,8 @@
     "ability.3.preview": {
       "title": "Kast (Throwing)",
       "steps": [
-        "Giver +1 til angreb med kastevåben, halverer afstandsfradrag og gør kritiske kast lettere. Lærer du selv Throwing, fylder kastevåben 20% mindre på bæreselen. Du kan også hurtigt kaste dolke fra remmen uden et udstyret nærkampsvåben, eller når du aktivt bruger et en- eller halvandenhåndsvåben, et kastevåben eller en kortbue.",
-        "Det første skift af aktivt våben inden din næste handling er gratis mellem kastevåben. Warden udvider dette til nærkamp/kast og nærkamp/nærkamp; Versatility til bue/kast og bue/bue. Har du begge evner, kan du skifte gratis mellem alle aktive våbentyper."
+        "Giver +1 til angreb med kastevåben, halverer afstandsfradrag og gør kritiske kast lettere. Lærer du selv Kast, fylder kastevåben 20% mindre på bæreselen. Du kan også hurtigt kaste dolke fra remmen uden et udstyret nærkampsvåben, eller når du aktivt bruger et en- eller halvandenhåndsvåben, et kastevåben eller en kortbue.",
+        "Det første skift af aktivt våben inden din næste handling er gratis mellem kastevåben. Vogter udvider dette til nærkamp/kast og nærkamp/nærkamp; Alsidighed til bue/kast og bue/bue. Har du begge evner, kan du skifte gratis mellem alle aktive våbentyper."
       ],
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
@@ -1035,7 +1035,7 @@
     "ability.9.preview": {
       "title": "Hvirvelangreb (Whirlwind Attack)",
       "steps": [
-        "Når mindst fem tilstødende felter er åbne, kan et angreb på én fjende også ramme alle andre fjender omkring dig. Det virker også med angreb fra Flanking og Controlled Retreat. Flere omringende fjender kan optage den nødvendige friplads."
+        "Når mindst fem tilstødende felter er åbne, kan et angreb på én fjende også ramme alle andre fjender omkring dig. Det virker også med angreb fra Flankeangreb og Kontrolleret tilbagetog. Flere omringende fjender kan optage den nødvendige friplads."
       ],
       "source_sha256": "2d2c591ef4896393dcb7606ecc70c25fefce48ce51043ba37e90970672a756d7"
     },
@@ -1077,8 +1077,8 @@
     "ability.15.preview": {
       "title": "Vogter (Warden)",
       "steps": [
-        "Har du investeret mere i nærkamp end i bueskydning, lægger Warden halvdelen af forskellen til bueskydning, rundet ned. Med Versatility også aktiv tilføjes i stedet en tredjedel af din investerede nærkamp, rundet op. Bonusser fra egenskaber og udstyr tæller ikke i beregningen.",
-        "Før din næste handling er det første skift fra nærkampsvåben til bue gratis. Med Throwing kan du også skifte mellem nærkamp og kast eller mellem nærkampsvåben. Med Versatility kan du også skifte mellem nærkampsvåben eller mellem buer."
+        "Har du investeret mere i nærkamp end i bueskydning, lægger Vogter halvdelen af forskellen til bueskydning, rundet ned. Med Alsidighed også aktiv tilføjes i stedet en tredjedel af din investerede nærkamp, rundet op. Bonusser fra egenskaber og udstyr tæller ikke i beregningen.",
+        "Før din næste handling er det første skift fra nærkampsvåben til bue gratis. Med Kast kan du også skifte mellem nærkamp og kast eller mellem nærkampsvåben. Med Alsidighed kan du også skifte mellem nærkampsvåben eller mellem buer."
       ],
       "source_sha256": "5dd794eb47016cb523d154c563c53e7a00e660970b2d27e97bff8dc4ab882fc9"
     },
@@ -1092,21 +1092,21 @@
     "ability.20.preview": {
       "title": "Fordrivelse (Rout)",
       "steps": [
-        "Giver +5 til behændighed, når du skyder på flygtende fjender. Tjek din ed: Oath of Valour forbyder at skade dem."
+        "Giver +5 til behændighed, når du skyder på flygtende fjender. Tjek din ed: Det tapre hjertes ed forbyder at skade dem."
       ],
       "source_sha256": "438830917961ee81cae51b71f3e97927999d2715d2f4c6272fe08d72313c482f"
     },
     "ability.21.preview": {
       "title": "Pilemageri (Fletchery)",
       "steps": [
-        "Forbedr pile til +3 uden at miste deres særlige egenskaber. Det tager en tur per pil. Du kan også snitte 3 pile af en fakkel eller 6 af en stav og derved opbruge genstanden. Lærer du selv Fletchery, fylder løse pile i rygsækken 20% mindre."
+        "Forbedr pile til +3 uden at miste deres særlige egenskaber. Det tager en tur per pil. Du kan også snitte 3 pile af en fakkel eller 6 af en stav og derved opbruge genstanden. Lærer du selv Pilemageri, fylder løse pile i rygsækken 20% mindre."
       ],
       "source_sha256": "3a4a3f0d5bc5b732e9ca454c67b14183bffc2dc05af2c53f624c4c59ad818ce5"
     },
     "ability.22.preview": {
       "title": "Bueskydning på klos hold (Point Blank Archery)",
       "steps": [
-        "Når du skyder på et tilstødende monster, får netop målet ikke et gratis lejlighedsangreb. Andre årvågne fjender ved siden af dig kan stadig angribe. Med Point Blank Archery kan du bruge et rundt skjold sammen med en kortbue."
+        "Når du skyder på et tilstødende monster, får netop målet ikke et gratis lejlighedsangreb. Andre årvågne fjender ved siden af dig kan stadig angribe. Med Bueskydning på klos hold kan du bruge et rundt skjold sammen med en kortbue."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
@@ -1127,8 +1127,8 @@
     "ability.25.preview": {
       "title": "Alsidighed (Versatility)",
       "steps": [
-        "Har du investeret mere i bueskydning end i nærkamp, lægger Versatility halvdelen af forskellen til nærkamp, rundet ned. Med Warden også aktiv tilføjes i stedet en tredjedel af din investerede bueskydning, rundet op. Bonusser fra egenskaber og udstyr tæller ikke med.",
-        "Før næste handling er det første skift fra bue til nærkampsvåben gratis. Med Throwing kan du også skifte mellem bue og kastevåben eller mellem buer. Med Warden kan du også skifte mellem nærkampsvåben eller mellem buer."
+        "Har du investeret mere i bueskydning end i nærkamp, lægger Alsidighed halvdelen af forskellen til nærkamp, rundet ned. Med Vogter også aktiv tilføjes i stedet en tredjedel af din investerede bueskydning, rundet op. Bonusser fra egenskaber og udstyr tæller ikke med.",
+        "Før næste handling er det første skift fra bue til nærkampsvåben gratis. Med Kast kan du også skifte mellem bue og kastevåben eller mellem buer. Med Vogter kan du også skifte mellem nærkampsvåben eller mellem buer."
       ],
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
     },
@@ -1177,7 +1177,7 @@
     "ability.42.preview": {
       "title": "Parade (Parry)",
       "steps": [
-        "Fordobler undvigelsesbonussen fra dit primære nærkampsvåben. Jo større våbnets undvigelsesbonus er, desto mere får du ud af Parry."
+        "Fordobler undvigelsesbonussen fra dit primære nærkampsvåben. Jo større våbnets undvigelsesbonus er, desto mere får du ud af Parade."
       ],
       "source_sha256": "3bb3d1d66190297060f752cd40dfe3a92e452d8a6dec7967e29544dd7eb7e97d"
     },
@@ -1247,21 +1247,21 @@
     "ability.61.preview": {
       "title": "Snigmord (Assassination)",
       "steps": [
-        "Mod fjender, der endnu ikke er alarmeret, eller som stadig narres af Song of Disguise, får du en nærkampsbonus til angreb svarende til din snigefærdighed."
+        "Mod fjender, der endnu ikke er alarmeret, eller som stadig narres af Forklædningens sang, får du en nærkampsbonus til angreb svarende til din snigefærdighed."
       ],
       "source_sha256": "97a8096a910f3f931fae48805e3388002a738b711f875ef0bebeaf9cd719bf68"
     },
     "ability.62.preview": {
       "title": "Grusomt hug (Cruel Blow)",
       "steps": [
-        "Kritiske nærkampstræffere kan forvirre fjender efter en prøve mod deres vilje. Får du Cruel Blow fra udstyr, får det også tiden for mindste dybde til at gå hurtigere i samme grad som Deep Call, selv når evnen er slået fra."
+        "Kritiske nærkampstræffere kan forvirre fjender efter en prøve mod deres vilje. Får du Grusomt hug fra udstyr, får det også tiden for mindste dybde til at gå hurtigere i samme grad som Deep Call, selv når evnen er slået fra."
       ],
       "source_sha256": "01ac507301606cf32743ae9655433f85a5e5f6a887069a17147cedf1c5c109c9"
     },
     "ability.63.preview": {
       "title": "Pladsbytte (Exchange Places)",
       "steps": [
-        "Brug Exchange Places til at bytte felt med en tilstødende fjende. Fjenden får et gratis angreb, mens du passerer. Tjek målfeltet og andre fjender, før du bekræfter."
+        "Brug Pladsbytte til at bytte felt med en tilstødende fjende. Fjenden får et gratis angreb, mens du passerer. Tjek målfeltet og andre fjender, før du bekræfter."
       ],
       "source_sha256": "2eca0dfe349508df46e564e5cf31b854962f69510e5bceb68895d2b06b0f9ebb"
     },
@@ -1317,7 +1317,7 @@
     "ability.84.preview": {
       "title": "Alkymi (Alchemy)",
       "steps": [
-        "Identificerer automatisk urter, drikke, tryllestave og horn. Under sygdom viser en selvindsigtens ædelsten sygdommens navn og kururt. Drikke med kastevirkning kan hurtigkastes og rammer nedslagsfeltet og alle nabofelter. Ædelstenene Revelation, Foes og Treasures får +50% rækkevidde."
+        "Identificerer automatisk urter, drikke, tryllestave og horn. Under sygdom viser en selvindsigtens ædelsten sygdommens navn og kururt. Drikke med kastevirkning kan hurtigkastes og rammer nedslagsfeltet og alle nabofelter. Ædelstenene Revelation, Fjender og Skatte får +50% rækkevidde."
       ],
       "source_sha256": "6233a61c84c16220f39efc944a19cb897281e867d7f155ce3c90437d55f3b235"
     },
@@ -1366,7 +1366,7 @@
     "ability.100.preview": {
       "title": "Bryde forbandelser (Curse Breaking)",
       "steps": [
-        "Bryd almindelige genstandsforbandelser, når du tager genstanden af. Du får en betydelig bonus til identifikation, især af forbandede genstande. Ædelsten med Sanctity kan også fjerne egnede forheksede særegenskaber."
+        "Bryd almindelige genstandsforbandelser, når du tager genstanden af. Du får en betydelig bonus til identifikation, især af forbandede genstande. Ædelsten med Hellighed kan også fjerne egnede forheksede særegenskaber."
       ],
       "source_sha256": "344ae6b5aa841ef6d9138e785ec0722b46710f0cbb5a244360a2952bb8c496c3"
     },
@@ -1422,7 +1422,7 @@
     "ability.108.preview": {
       "title": "Hævn (Vengeance)",
       "steps": [
-        "Efter at du har taget nærkampsskade, får dit næste nærkampstræf én ekstra skadeterning. Yderligere træffere mod dig tilføjer ikke flere Vengeance-terninger."
+        "Efter at du har taget nærkampsskade, får dit næste nærkampstræf én ekstra skadeterning. Yderligere træffere mod dig tilføjer ikke flere Hævn-terninger."
       ],
       "source_sha256": "56fc491ab42f8bdb442fa41b37f702b60af2562e7fc3424aff65311bf15a9960"
     },
@@ -1604,7 +1604,7 @@
     "ability.153.preview": {
       "title": "Forklædningens sang (Song of Disguise)",
       "steps": [
-        "Du kan ikke begynde Song of Disguise, mens et årvågent, ikke-fredeligt væsen ser dig. Dit eget angreb afslutter forklædningen. Hver runde prøves effektiv sang + 5 + din vilje mod fjendens vilje + opfattelse. Der er fradrag for vidner, væsner der allerede har gennemskuet dig, og nylige angribere. Afstand hjælper. En succes narrer væsnet i den aktuelle runde."
+        "Du kan ikke begynde Forklædningens sang, mens et årvågent, ikke-fredeligt væsen ser dig. Dit eget angreb afslutter forklædningen. Hver runde prøves effektiv sang + 5 + din vilje mod fjendens vilje + opfattelse. Der er fradrag for vidner, væsner der allerede har gennemskuet dig, og nylige angribere. Afstand hjælper. En succes narrer væsnet i den aktuelle runde."
       ],
       "source_sha256": "ffcb20e82e8fd8719af2c62af53acf01f8b545a4221d2ddbd1ecb317ccd0502f"
     },
@@ -1660,7 +1660,7 @@
     "ability.161.preview": {
       "title": "Aulës smedje (Aulë's Forge)",
       "steps": [
-        "Aulës smedje forbedrer Masterpiece. Over din normale smedegrænse koster hver påbegyndt gruppe af 2 ekstra sværhedspoint 1 point grundsmedning. Du kan overskride grænsen med op til det dobbelte af din grundsmedning. Denne belønning erstatter den dyrere regel fra Masterpiece."
+        "Aulës smedje forbedrer Mesterværk. Over din normale smedegrænse koster hver påbegyndt gruppe af 2 ekstra sværhedspoint 1 point grundsmedning. Du kan overskride grænsen med op til det dobbelte af din grundsmedning. Denne belønning erstatter den dyrere regel fra Mesterværk."
       ],
       "source_sha256": "73e041c63c309b895644d6db95b2b25a9023c9653a4b62f00e2410f0900dcef0"
     },
@@ -1800,7 +1800,7 @@
     "terrain.19": {
       "title": "Pilefælde",
       "steps": [
-        "En dartfælde foretager et angreb. Trænger det gennem rustningen, kan det såre dig og dræne styrke. Undgå feltet, eller se på Disarm og risikoen ved at fejle."
+        "En dartfælde foretager et angreb. Trænger det gennem rustningen, kan det såre dig og dræne styrke. Undgå feltet, eller se på »Uskadeliggør« og risikoen ved at fejle."
       ],
       "source_sha256": "0f9be8a5883b21ee4f8a20d2fed6af0c9265c0b5c262dea553b5baca747bd4d0"
     },
@@ -1856,7 +1856,7 @@
     "terrain.27": {
       "title": "Stenfaldsfælde",
       "steps": [
-        "Denne fælde lader tunge brokker falde og kan ændre terrænet omkring dig. Undgå den, eller tjek Disarm før passage. Et mislykket forsøg kan udløse fælden."
+        "Denne fælde lader tunge brokker falde og kan ændre terrænet omkring dig. Undgå den, eller tjek »Uskadeliggør« før passage. Et mislykket forsøg kan udløse fælden."
       ],
       "source_sha256": "5c91438a9cf16100faa4084e03b6da49eb8cd869c018c577321abf481b7ff518"
     },
@@ -1933,56 +1933,56 @@
     "terrain.40": {
       "title": "Fastkilede døre",
       "steps": [
-        "En fastkilet dør kan ikke åbnes normalt. Undersøg Bash eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
+        "En fastkilet dør kan ikke åbnes normalt. Undersøg »Slå ind« eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
       ],
       "source_sha256": "acde484c18dfe6bc62b220294d221a97ab17c8ed338022d7a695bb493787e196"
     },
     "terrain.41": {
       "title": "Fastkilet dør",
       "steps": [
-        "En fastkilet dør kan ikke åbnes normalt. Undersøg Bash eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
+        "En fastkilet dør kan ikke åbnes normalt. Undersøg »Slå ind« eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.42": {
       "title": "Fastkilet dør",
       "steps": [
-        "En fastkilet dør kan ikke åbnes normalt. Undersøg Bash eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
+        "En fastkilet dør kan ikke åbnes normalt. Undersøg »Slå ind« eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.43": {
       "title": "Fastkilet dør",
       "steps": [
-        "En fastkilet dør kan ikke åbnes normalt. Undersøg Bash eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
+        "En fastkilet dør kan ikke åbnes normalt. Undersøg »Slå ind« eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.44": {
       "title": "Fastkilet dør",
       "steps": [
-        "En fastkilet dør kan ikke åbnes normalt. Undersøg Bash eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
+        "En fastkilet dør kan ikke åbnes normalt. Undersøg »Slå ind« eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.45": {
       "title": "Fastkilet dør",
       "steps": [
-        "En fastkilet dør kan ikke åbnes normalt. Undersøg Bash eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
+        "En fastkilet dør kan ikke åbnes normalt. Undersøg »Slå ind« eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.46": {
       "title": "Fastkilet dør",
       "steps": [
-        "En fastkilet dør kan ikke åbnes normalt. Undersøg Bash eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
+        "En fastkilet dør kan ikke åbnes normalt. Undersøg »Slå ind« eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.47": {
       "title": "Fastkilet dør",
       "steps": [
-        "En fastkilet dør kan ikke åbnes normalt. Undersøg Bash eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
+        "En fastkilet dør kan ikke åbnes normalt. Undersøg »Slå ind« eller en anden vej igennem. At bryde en dør op koster tid og larmer. En omvej kan være sikrere."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
@@ -2165,7 +2165,7 @@
       "title": "Lavt vand",
       "steps": [
         "At gå ind i, gennem eller ud af lavt vand koster 50% mere bevægelsestid og giver -3 til snigen på grund af plasken. Når du står stille, kommer der ingen ekstra bevægelsesomkostning. Vand bryder dit duftspor, men fjender kan stadig følge dig med syn og hørelse.",
-        "Er du rask, giver hvert vandfelt, du betræder til fods, 0,5% grundrisiko for sygdomseksponering før immunitet og Hardiness. At stå stille udløser ikke et nyt smittekast. Et vellykket spring undgår vandkontakt og plask, men landingen larmer. Sygdom udvikler sig også i hvile. Lægeurt, helbredende drik og Miruvor kurerer enhver sygdom. Andre passende kururter virker undtagen mod Angbands pest."
+        "Er du rask, giver hvert vandfelt, du betræder til fods, 0,5% grundrisiko for sygdomseksponering før immunitet og Hårdførhed. At stå stille udløser ikke et nyt smittekast. Et vellykket spring undgår vandkontakt og plask, men landingen larmer. Sygdom udvikler sig også i hvile. Lægeurt, helbredende drik og Miruvor kurerer enhver sygdom. Andre passende kururter virker undtagen mod Angbands pest."
       ],
       "source_sha256": "2db23b5559af8e90b15007a978cd514300ea076fe79efbe2e2467d404d8349cd"
     },
@@ -2193,7 +2193,7 @@
     "effect.195": {
       "title": "Hellighed — kendt virkning",
       "steps": [
-        "Renser en valgt genstand fra udstyret, rygsækken eller gulvet og fjerner forbandelser, hvor reglerne tillader det. Curse Breaking kan desuden fjerne visse forheksede egenskaber. Vælg et gyldigt mål, før du bekræfter."
+        "Renser en valgt genstand fra udstyret, rygsækken eller gulvet og fjerner forbandelser, hvor reglerne tillader det. Bryde forbandelser kan desuden fjerne visse forheksede egenskaber. Vælg et gyldigt mål, før du bekræfter."
       ],
       "source_sha256": "82e3896ecc5380406dcb901f685290b3fcea005d594053720688e7b7cd6afc86"
     },
@@ -2207,21 +2207,21 @@
     "effect.197": {
       "title": "Åbenbaringer — kendt virkning",
       "steps": [
-        "Afslører terræn i en radius på 10 plus din vilje. Alchemy øger rækkevidden af en Revelation-ædelsten med 50%. Kortlagt terræn afslører ikke nødvendigvis de væsner, der står der."
+        "Afslører terræn i en radius på 10 plus din vilje. Alkymi øger rækkevidden af en Revelation-ædelsten med 50%. Kortlagt terræn afslører ikke nødvendigvis de væsner, der står der."
       ],
       "source_sha256": "18d5b32c15e3d38d689fdc1cb7bafc3b77474f5dac2b28cefe42ec5e5403d97e"
     },
     "effect.198": {
       "title": "Skatte — kendt virkning",
       "steps": [
-        "Opdager genstande i en radius på 10 plus din vilje. Alchemy øger rækkevidden af en Treasures-ædelsten med 50%. Se placeringerne på kortet; genstandene forbliver på deres felter."
+        "Opdager genstande i en radius på 10 plus din vilje. Alkymi øger rækkevidden af en Skatte-ædelsten med 50%. Se placeringerne på kortet; genstandene forbliver på deres felter."
       ],
       "source_sha256": "4afd5ccb316b8b125631863a2bcfe4a8c7f73381f41d4bd3eea207bee76887b3"
     },
     "effect.199": {
       "title": "Fjender — kendt virkning",
       "steps": [
-        "Opdager væsner i en radius på 10 plus din vilje. Alchemy øger rækkevidden af en Foes-ædelsten med 50%. Opdagelsen viser, at et væsen er der, men afslører ikke alle dets angreb og træk."
+        "Opdager væsner i en radius på 10 plus din vilje. Alkymi øger rækkevidden af en Fjender-ædelsten med 50%. Opdagelsen viser, at et væsen er der, men afslører ikke alle dets angreb og træk."
       ],
       "source_sha256": "9572b0f07e58ba2cf7c28f8098eb64fb19e89632770d16eb66af249c55c2ff0c"
     },
@@ -2242,7 +2242,7 @@
     "effect.202": {
       "title": "Selvindsigt — kendt virkning",
       "steps": [
-        "Viser dine nuværende tilstande og karaktertræk. Har du en sygdom og Alchemy, vises navn og kururt. Uden Alchemy giver hver brug 50% chance for at lære navnet og, når det er kendt, 50% for at lære kururten. Opdagelserne gælder denne infektion og gemmes. Hver brug kan også afsløre én aktiv forbandelse, men den fjerner den ikke."
+        "Viser dine nuværende tilstande og karaktertræk. Har du en sygdom og Alkymi, vises navn og kururt. Uden Alkymi giver hver brug 50% chance for at lære navnet og, når det er kendt, 50% for at lære kururten. Opdagelserne gælder denne infektion og gemmes. Hver brug kan også afsløre én aktiv forbandelse, men den fjerner den ikke."
       ],
       "source_sha256": "adec9e4419373baff8729413fe7595c008d82b5605b5264000412888a248a1b5"
     },
@@ -2263,7 +2263,7 @@
     "effect.206": {
       "title": "Genopladning — kendt virkning",
       "steps": [
-        "Genoplader en valgt tryllestav. Channeling fordobler ladningerne fra en Gem of Recharging. Tjek staven og dens ladninger, før du bekræfter. Annullerer du valget, bevarer du anvendelsen."
+        "Genoplader en valgt tryllestav. Kanalisering fordobler ladningerne fra en Gem of Genopladning. Tjek staven og dens ladninger, før du bekræfter. Annullerer du valget, bevarer du anvendelsen."
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
@@ -2690,7 +2690,7 @@
     "world.light_out": {
       "title": "Dit lys er gået ud",
       "steps": [
-        "Din udstyrede lyskilde er løbet tør for brændsel. Fyld den op eller tag en ny i brug, hvis du kan. Det kort, du husker, er stadig synligt, men viser ikke alle trusler i mørket. I menuen: Refuel."
+        "Din udstyrede lyskilde er løbet tør for brændsel. Fyld den op eller tag en ny i brug, hvis du kan. Det kort, du husker, er stadig synligt, men viser ikke alle trusler i mørket."
       ],
       "source_sha256": "ca62ba96b924fd9ee4d3009ee950bb3039637fba1c89c180f84d34b99a19ec94"
     },
@@ -2718,14 +2718,14 @@
     "quest.completed": {
       "title": "Opgavens mål er nået",
       "steps": [
-        "{detail} Se resultat og belønning under Quests. Er målet nået, men belønningen ikke hentet, så følg anvisningen for at vende tilbage. En nyoplåst ed skal stadig vælges særskilt."
+        "{detail} Se resultat og belønning under Opgaver. Er målet nået, men belønningen ikke hentet, så følg anvisningen for at vende tilbage. En nyoplåst ed skal stadig vælges særskilt."
       ],
       "source_sha256": "ac6492c18cde994e71777533bbdf446168133b8a8ed94777929f8ab06298d450"
     },
     "quest.failed": {
       "title": "Opgaven mislykkedes",
       "steps": [
-        "{detail} Se årsag og følger under Quests. Handlingen, som fik opgaven til at mislykkes, er allerede sket. En anden helt i fortællingen kan få andre muligheder."
+        "{detail} Se årsag og følger under Opgaver. Handlingen, som fik opgaven til at mislykkes, er allerede sket. En anden helt i fortællingen kan få andre muligheder."
       ],
       "source_sha256": "ac468e0ab024628f128752a3715951099090cfd39d3a4223ee639136a4d5b935"
     },
@@ -3194,14 +3194,14 @@
     "monster.rf3_has_weapon": {
       "title": "Et væbnet væsen",
       "steps": [
-        "Væsnet bruger smedede våben. Song of Shattering kan svække dets våbenangreb, hvis virkningen lykkes."
+        "Væsnet bruger smedede våben. Knusningens sang kan svække dets våbenangreb, hvis virkningen lykkes."
       ],
       "source_sha256": "a60423d00cdf172d040ae330948892d03a38d4fe632d674db84c2a98fd173595"
     },
     "monster.rf3_has_armour": {
       "title": "Et pansret væsen",
       "steps": [
-        "Væsnet bærer kraftig rustning. Det kan kræve stor skade eller kritiske træffere at trænge igennem. En vellykket Song of Shattering kan svække rustningen."
+        "Væsnet bærer kraftig rustning. Det kan kræve stor skade eller kritiske træffere at trænge igennem. En vellykket Knusningens sang kan svække rustningen."
       ],
       "source_sha256": "909fd5e47fcc0df798ed208e0525a9f4b857d8219b5d26d66a01a0ca1b1387f4"
     },
@@ -3614,7 +3614,7 @@
     "status.skip_next_turn": {
       "title": "En tur til at komme sig",
       "steps": [
-        "Din seneste handling kræver en tur til at komme dig. Smite er et eksempel. Vent på, at du kommer dig, før du kan vælge en ny almindelig handling."
+        "Din seneste handling kræver en tur til at komme dig. Knusende slag er et eksempel. Vent på, at du kommer dig, før du kan vælge en ny almindelig handling."
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },
@@ -3628,7 +3628,7 @@
     "status.vengeance": {
       "title": "Hævn er klar",
       "steps": [
-        "Nærkampsskade har gjort Vengeance klar. Dit næste nærkampstræf får én ekstra skadeterning. Yderligere skade mod dig giver ikke flere bonusterninger."
+        "Nærkampsskade har gjort Hævn klar. Dit næste nærkampstræf får én ekstra skadeterning. Yderligere skade mod dig giver ikke flere bonusterninger."
       ],
       "source_sha256": "d8474aff99a4f3f8238e5c0e39e85824df5ddee1234d9e40ebe5e25c1bf8098b"
     },
@@ -3642,14 +3642,14 @@
     "status.concentration": {
       "title": "Koncentrationen vokser",
       "steps": [
-        "På hinanden følgende angreb mod samme fjende opbygger Concentration. Det giver en angrebsbonus på op til halvdelen af din opfattelse. Skifter du mål, starter rækken forfra."
+        "På hinanden følgende angreb mod samme fjende opbygger Koncentration. Det giver en angrebsbonus på op til halvdelen af din opfattelse. Skifter du mål, starter rækken forfra."
       ],
       "source_sha256": "69656654fecd87c4e7122da2d797ad7084e523fb0b58b40f39b803f286214e09"
     },
     "status.power_throw": {
       "title": "Kraftkast er klar",
       "steps": [
-        "Power Throw er klar. Kast et spyd eller en håndøkse fra bæreselen mod en fjende ved siden af dig, mens du angriber i nærkamp. Slå for hvert angreb særskilt, læg skaden fra træffere sammen, og slå én gang for beskyttelse. Nærkampsvåbnet forbliver aktivt."
+        "Kraftkast er klar. Kast et spyd eller en håndøkse fra bæreselen mod en fjende ved siden af dig, mens du angriber i nærkamp. Slå for hvert angreb særskilt, læg skaden fra træffere sammen, og slå én gang for beskyttelse. Nærkampsvåbnet forbliver aktivt."
       ],
       "source_sha256": "17ce483ef21345b672af7ad50d9eb16456d8ba4e308ac4ec00c4ab084b3c0689"
     },
@@ -3726,7 +3726,7 @@
     "status.mortal_wound": {
       "title": "Et dødeligt sår",
       "steps": [
-        "Blødningens sværhedsgrad er over 100. Næste skade koster mere end 20 helbred, og normal heling er blokeret. Lægeurter, helbredende drikke og Miruvor halverer blødningen. Efter én brug kan der stadig være en betydelig blødning. Song of Staunching kan standse den."
+        "Blødningens sværhedsgrad er over 100. Næste skade koster mere end 20 helbred, og normal heling er blokeret. Lægeurter, helbredende drikke og Miruvor halverer blødningen. Efter én brug kan der stadig være en betydelig blødning. Blodstandsningens sang kan standse den."
       ],
       "source_sha256": "370482ddbd5cbf9d9f8399bc06251a5fab7aa37101b2af66c277c9548e8ab654"
     },
@@ -3907,7 +3907,7 @@
       "title": "Dybt vand",
       "steps": [
         "At bevæge sig ind i, gennem eller ud af dybt vand koster fire gange normal bevægelsesenergi. Du kan ikke angribe, mens du er nedsænket. Planlæg vejen til tørt land, før du går i vandet. En bro giver tørt fodfæste ovenfor.",
-        "Svømning plasker og giver -3 til snigen. Er du rask, giver hvert vandfelt, du træder ind i, 0,5% grundrisiko for sygdomseksponering før immunitet og Hardiness. At blive stående koster hverken ekstra bevægelse eller et smittekast, men du kan først angribe igen på sikkert underlag."
+        "Svømning plasker og giver -3 til snigen. Er du rask, giver hvert vandfelt, du træder ind i, 0,5% grundrisiko for sygdomseksponering før immunitet og Hårdførhed. At blive stående koster hverken ekstra bevægelse eller et smittekast, men du kan først angribe igen på sikkert underlag."
       ],
       "source_sha256": "c331749fe6aedf1c8db6da3ec67ee1d26b863d86956dfb50b1178d8198b45612"
     },
@@ -3915,7 +3915,7 @@
       "title": "Oversvømmelsesfælde",
       "steps": [
         "Fælden skaber ét lavvandet felt under dig. Efter hver af dine næste to fuldførte handlinger fyldes den næste ring af felter, vandet kan nå: op til otte felter og derpå op til seksten. Det går ikke gennem vægge, men døre i vejen ødelægges og erstattes af vand. Syrevarianter bruger syre i stedet. Ved anden handling bliver vandoversvømmelsens midte dyb. Her koster bevægelse fire gange normal energi, og du kan ikke angribe.",
-        "Undersøg en afsløret fælde, før du træder på den. Gå udenom eller tjek Disarm og risikoen. Er oversvømmelsen i gang, så søg mod tør grund. At læse menuer får den ikke til at vokse, men at vente eller udføre en anden handling gør."
+        "Undersøg en afsløret fælde, før du træder på den. Gå udenom eller tjek »Uskadeliggør« og risikoen. Er oversvømmelsen i gang, så søg mod tør grund. At læse menuer får den ikke til at vokse, men at vente eller udføre en anden handling gør."
       ],
       "source_sha256": "41409581ae9e8d74d038b1711f8dd9dafa5e7afb23e44f7e00cc8c7c982a0be6"
     },
@@ -4027,12 +4027,12 @@
     "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "Du bruger næring, mens tiden går. Sultsvaghed sænker styrke. Udsultning gør skade og hindrer normal heling.",
     "This is the region you have entered. Read its effects before choosing your route.": "Dette er det område, du netop er kommet til. Læs om virkningerne, før du vælger rute.",
     "You have entered this cave's environmental region. Check its terrain and your relevant resistances.": "Du er trådt ind i et særligt område af hulen. Tjek terrænet og de modstande, der er relevante her.",
-    "Your quest state has changed. Read its current objective and restrictions in Quests.": "Din opgaves tilstand har ændret sig. Se det aktuelle mål og begrænsningerne under Quests.",
-    "This quest has failed. Review the recorded consequences in Quests.": "Opgaven mislykkedes. Se de registrerede følger under Quests.",
+    "Your quest state has changed. Read its current objective and restrictions in Quests.": "Din opgaves tilstand har ændret sig. Se det aktuelle mål og begrænsningerne under Opgaver.",
+    "This quest has failed. Review the recorded consequences in Quests.": "Opgaven mislykkedes. Se de registrerede følger under Opgaver.",
     "The quest objective is complete. Check whether a reward still needs to be claimed.": "Målet er nået. Tjek om belønningen stadig skal hentes.",
     "The quest is active. Its restrictions now apply.": "Opgaven er aktiv. Dens begrænsninger gælder nu.",
-    "An active quest's recorded progress has changed. Review the current objective in Quests.": "Fremskridtet i en aktiv opgave har ændret sig. Se det aktuelle mål under Quests.",
-    "The target has been defeated. Review the reward state in Quests.": "Målet er besejret. Se belønningens status under Quests.",
+    "An active quest's recorded progress has changed. Review the current objective in Quests.": "Fremskridtet i en aktiv opgave har ændret sig. Se det aktuelle mål under Opgaver.",
+    "The target has been defeated. Review the reward state in Quests.": "Målet er besejret. Se belønningens status under Opgaver.",
     "A revealed Tale curse has been added or strengthened. Read its current effect in your character details.": "En kendt forbandelse i fortællingen er tilføjet eller blevet stærkere. Se dens aktuelle virkning i figurarket.",
     "A known blessing has been added or strengthened. Read its effect before planning around it.": "En kendt velsignelse er tilføjet eller blevet stærkere. Læs virkningen, før du lægger en plan.",
     "Your recorded oath state changed. Review the consequence before acting again.": "Din ed har ændret tilstand. Tjek følgerne, før du handler igen.",

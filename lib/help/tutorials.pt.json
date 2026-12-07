@@ -31,7 +31,7 @@
       "steps": [
         "{detail} Cada lado rola um dado de vinte faces. Seu ataque mais a sua rolagem precisa superar a esquiva do alvo mais a rolagem dele. Em caso de empate, você erra. Com valores iguais, você acerta um pouco menos da metade das vezes.",
         "Ao acertar, role o dano e subtraia a rolagem de proteção do alvo. A armadura pode absorver todo o dano. Por exemplo, 8 de dano contra 3 de proteção tiram 5 pontos de vida. O histórico de combate mostra as rolagens.",
-        "Superar a esquiva por uma margem alta pode acrescentar dados de dano crítico. Armas leves exigem margens menores. Uma arma corpo a corpo de 3 lb normalmente ganha um dado extra com margem de 10 e dois com 20. Finesse reduz os limites para 8 e 16."
+        "Superar a esquiva por uma margem alta pode acrescentar dados de dano crítico. Armas leves exigem margens menores. Uma arma corpo a corpo de 3 lb normalmente ganha um dado extra com margem de 10 e dois com 20. Precisão reduz os limites para 8 e 16."
       ],
       "source_sha256": "3ddcbbdc1e71dca2e3e61992b6ae4ef1221633525d5d566eb4064343e9e90e12"
     },
@@ -52,7 +52,7 @@
     "combat.surrounded": {
       "title": "Vários inimigos adjacentes",
       "steps": [
-        "Vários inimigos estão ao seu lado e recebem um bônus de ataque por cercar você. Uma porta ou passagem estreita limita quantos podem alcançá-lo ao mesmo tempo. “Crowd Fighting” reduz pela metade o bônus de cerco."
+        "Vários inimigos estão ao seu lado e recebem um bônus de ataque por cercar você. Uma porta ou passagem estreita limita quantos podem alcançá-lo ao mesmo tempo. “Combate contra grupos” reduz pela metade o bônus de cerco."
       ],
       "source_sha256": "c3f14764b74a8ed09db31b7acc094e111e88869d43a24fccb3e82d6d121e85ab"
     },
@@ -228,7 +228,7 @@
     "item.shield": {
       "title": "Escudos",
       "steps": [
-        "O escudo só ajuda se a arma ativa deixar uma mão livre. Armas de duas mãos normalmente impedem seu uso. Com Blocking, o escudo dobra a proteção se você não se moveu no turno anterior."
+        "O escudo só ajuda se a arma ativa deixar uma mão livre. Armas de duas mãos normalmente impedem seu uso. Com Bloqueio, o escudo dobra a proteção se você não se moveu no turno anterior."
       ],
       "source_sha256": "d33ba72c09fb77c5ac5465870489d3ae5df60fb5a540fd89fd3f5e53cccd3931"
     },
@@ -326,7 +326,7 @@
     "item.horn": {
       "title": "Trompas",
       "steps": [
-        "Tocar uma trompa gasta voz e faz muito barulho. Leia o efeito conhecido e mire na direção desejada. O custo normal é de 20 de voz, ou 10 com Channeling. O som pode alertar outras criaturas."
+        "Tocar uma trompa gasta voz e faz muito barulho. Leia o efeito conhecido e mire na direção desejada. O custo normal é de 20 de voz, ou 10 com Canalização. O som pode alertar outras criaturas."
       ],
       "source_sha256": "5899033d90b74d6290c29c056115381c88d9529a0742bc2df2e81ba709276725"
     },
@@ -475,7 +475,7 @@
     "status.darkened": {
       "title": "Sua luz está mais fraca",
       "steps": [
-        "A sua luz foi reduzida por um efeito. Isso diminui a iluminação, mesmo que sua lâmpada tenha combustível. Verifique a condição \"Escurecido\" e a visibilidade na área; reabastecer sozinho não remove esse efeito."
+        "A sua luz foi reduzida por um efeito. Isso diminui a iluminação, mesmo que sua lâmpada tenha combustível. Verifique a condição “Escurecido” e a visibilidade na área; reabastecer sozinho não remove esse efeito."
       ],
       "source_sha256": "6d2b01c076d77e9092e837f67a0755600238cf63fb9059b5aeaa3db309b2e54f"
     },
@@ -1028,7 +1028,7 @@
     "ability.8.preview": {
       "title": "Sutileza (Subtlety)",
       "steps": [
-        "Reduz em 2 a base do intervalo de críticos com uma arma corpo a corpo válida de uma mão e a mão secundária vazia. Um escudo impede o benefício. Com Finesse, uma arma de 3 lb exige margens de 6 e 12 para ganhar um e dois dados extras. Certas características e itens ampliam os tipos de arma válidos."
+        "Reduz em 2 a base do intervalo de críticos com uma arma corpo a corpo válida de uma mão e a mão secundária vazia. Um escudo impede o benefício. Com Precisão, uma arma de 3 lb exige margens de 6 e 12 para ganhar um e dois dados extras. Certas características e itens ampliam os tipos de arma válidos."
       ],
       "source_sha256": "a14a80aae03b0767f34724fc757eca0aab60405bcfcc13f965c164c76864e0a8"
     },
@@ -1106,7 +1106,7 @@
     "ability.22.preview": {
       "title": "Tiro à queima-roupa (Point Blank Archery)",
       "steps": [
-        "Ao atirar em um monstro adjacente, esse alvo não faz um ataque de oportunidade. Outros inimigos adjacentes e alertas ainda podem fazê-lo. Point Blank Archery permite manter um escudo redondo ativo com um arco curto."
+        "Ao atirar em um monstro adjacente, esse alvo não faz um ataque de oportunidade. Outros inimigos adjacentes e alertas ainda podem fazê-lo. Tiro à queima-roupa permite manter um escudo redondo ativo com um arco curto."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
@@ -1933,56 +1933,56 @@
     "terrain.40": {
       "title": "Portas emperradas",
       "steps": [
-        "Uma porta emperrada não abre normalmente. Confira “Bash” ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
+        "Uma porta emperrada não abre normalmente. Confira “Arrombar” (Bash) ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
       ],
       "source_sha256": "acde484c18dfe6bc62b220294d221a97ab17c8ed338022d7a695bb493787e196"
     },
     "terrain.41": {
       "title": "Porta emperrada",
       "steps": [
-        "Uma porta emperrada não abre normalmente. Confira “Bash” ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
+        "Uma porta emperrada não abre normalmente. Confira “Arrombar” (Bash) ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.42": {
       "title": "Porta emperrada",
       "steps": [
-        "Uma porta emperrada não abre normalmente. Confira “Bash” ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
+        "Uma porta emperrada não abre normalmente. Confira “Arrombar” (Bash) ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.43": {
       "title": "Porta emperrada",
       "steps": [
-        "Uma porta emperrada não abre normalmente. Confira “Bash” ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
+        "Uma porta emperrada não abre normalmente. Confira “Arrombar” (Bash) ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.44": {
       "title": "Porta emperrada",
       "steps": [
-        "Uma porta emperrada não abre normalmente. Confira “Bash” ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
+        "Uma porta emperrada não abre normalmente. Confira “Arrombar” (Bash) ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.45": {
       "title": "Porta emperrada",
       "steps": [
-        "Uma porta emperrada não abre normalmente. Confira “Bash” ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
+        "Uma porta emperrada não abre normalmente. Confira “Arrombar” (Bash) ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.46": {
       "title": "Porta emperrada",
       "steps": [
-        "Uma porta emperrada não abre normalmente. Confira “Bash” ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
+        "Uma porta emperrada não abre normalmente. Confira “Arrombar” (Bash) ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.47": {
       "title": "Porta emperrada",
       "steps": [
-        "Uma porta emperrada não abre normalmente. Confira “Bash” ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
+        "Uma porta emperrada não abre normalmente. Confira “Arrombar” (Bash) ou outra forma disponível de passar. Arrombar a porta leva tempo e faz barulho. Um desvio pode ser mais seguro."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
@@ -2263,7 +2263,7 @@
     "effect.206": {
       "title": "Recarga — efeito conhecido",
       "steps": [
-        "Devolve cargas ao cajado escolhido. Com Channeling, uma gema de recarga restaura o dobro de cargas. Confira o cajado e suas cargas antes de confirmar. Cancelar a seleção preserva o uso."
+        "Devolve cargas ao cajado escolhido. Com Canalização, uma gema de recarga restaura o dobro de cargas. Confira o cajado e suas cargas antes de confirmar. Cancelar a seleção preserva o uso."
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
@@ -2711,21 +2711,21 @@
     "quest.progress": {
       "title": "Progresso da missão",
       "steps": [
-        "{detail} Consulte “Quests” para ver o objetivo restante e as restrições. Mesmo após atingir o objetivo, talvez seja preciso voltar para receber a recompensa."
+        "{detail} Consulte “Missões” para ver o objetivo restante e as restrições. Mesmo após atingir o objetivo, talvez seja preciso voltar para receber a recompensa."
       ],
       "source_sha256": "f01b40c27b5554bae219cbd79a200bc253080620dbd7c9973fcb8c36919bcf5e"
     },
     "quest.completed": {
       "title": "Missão concluída",
       "steps": [
-        "{detail} Consulte o resultado e a recompensa em “Quests”. Se o objetivo foi cumprido mas a recompensa ainda não foi resgatada, siga as instruções para voltar. Um juramento desbloqueado precisa ser escolhido separadamente."
+        "{detail} Consulte o resultado e a recompensa em “Missões”. Se o objetivo foi cumprido mas a recompensa ainda não foi resgatada, siga as instruções para voltar. Um juramento desbloqueado precisa ser escolhido separadamente."
       ],
       "source_sha256": "ac6492c18cde994e71777533bbdf446168133b8a8ed94777929f8ab06298d450"
     },
     "quest.failed": {
       "title": "Missão fracassada",
       "steps": [
-        "{detail} Consulte a causa e as consequências em “Quests”. A ação que causou o fracasso já aconteceu. Outro herói da saga pode encontrar oportunidades diferentes."
+        "{detail} Consulte a causa e as consequências em “Missões”. A ação que causou o fracasso já aconteceu. Outro herói da saga pode encontrar oportunidades diferentes."
       ],
       "source_sha256": "ac468e0ab024628f128752a3715951099090cfd39d3a4223ee639136a4d5b935"
     },
@@ -2844,7 +2844,7 @@
     "quest.1": {
       "title": "Tulkas, o Forte",
       "steps": [
-        "{detail} Cace a criatura indicada em “Quests” e volte a Tulkas para receber a recompensa. Confira os ataques conhecidos da criatura antes de enfrentá-la."
+        "{detail} Cace a criatura indicada em “Missões” e volte a Tulkas para receber a recompensa. Confira os ataques conhecidos da criatura antes de enfrentá-la."
       ],
       "source_sha256": "122273fe7ed2b38312b361b2f5607c8b838595b2cc4905172a1b8532c3d6f2ad"
     },
@@ -2858,7 +2858,7 @@
     "quest.3": {
       "title": "Mandos, o Juiz",
       "steps": [
-        "{detail} Cumpra o objetivo de Mandos sobre o espírito aprisionado e resgate a recompensa. Confira o alvo exato em “Quests”. Se sair do nível antes de receber a recompensa, você abandona a missão."
+        "{detail} Cumpra o objetivo de Mandos sobre o espírito aprisionado e resgate a recompensa. Confira o alvo exato em “Missões”. Se sair do nível antes de receber a recompensa, você abandona a missão."
       ],
       "source_sha256": "a5e15e78f02946cbd295ae422bad111088902f615f8033c7085d13be31677443"
     },
@@ -2872,14 +2872,14 @@
     "quest.5": {
       "title": "Oromë, o Grande Caçador",
       "steps": [
-        "{detail} A caçada conta lobos, aranhas, serpentes e vampiros separadamente. Confira cada total em “Quests”. Abater mais criaturas de um grupo não preenche a cota de outro."
+        "{detail} A caçada conta lobos, aranhas, serpentes e vampiros separadamente. Confira cada total em “Missões”. Abater mais criaturas de um grupo não preenche a cota de outro."
       ],
       "source_sha256": "fa30aed71e692886518c943a0091fe1a01f7a3b8d3f5a37a03037c447a10c3e5"
     },
     "quest.6": {
       "title": "Varda, Senhora das Estrelas",
       "steps": [
-        "{detail} Confira o destino revelado em “Quests”. A prova de Varda acontece no primeiro nível que você alcançar além de 500 pés. Mate Duruin antes de sair desse nível ou perderá a missão. Planeje a descida antes de entrar. Locais inexplorados continuam desconhecidos."
+        "{detail} Confira o destino revelado em “Missões”. A prova de Varda acontece no primeiro nível que você alcançar além de 500 pés. Mate Duruin antes de sair desse nível ou perderá a missão. Planeje a descida antes de entrar. Locais inexplorados continuam desconhecidos."
       ],
       "source_sha256": "9dc0677bf69588ffd86ce8f9bdc9305838915f2e0d6f341e01b209c27f575bc2"
     },
@@ -3460,98 +3460,98 @@
     "monster.rf3_orc": {
       "title": "Os orcs",
       "steps": [
-        "Esta criatura pertence ao grupo “Orc”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Orc”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
     "monster.rf3_troll": {
       "title": "Os trolls",
       "steps": [
-        "Esta criatura pertence ao grupo “Troll”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Troll”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "bb4f5e7e8c6d985ce34076876ff37496bae6e2e3501a92db5bb13411d4adfc9c"
     },
     "monster.rf3_serpent": {
       "title": "As serpentes",
       "steps": [
-        "Esta criatura pertence ao grupo “Serpent”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Serpent”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "59e1937d197421e2e0a991f662d7f2e919efbddeee7d57a766a2d80115694d32"
     },
     "monster.rf3_dragon": {
       "title": "Os dragões",
       "steps": [
-        "Esta criatura pertence ao grupo “Dragon”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Dragon”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "62a62f36848c19625aefd68454174097637ead7cf688fbb9e661efbdeefd5584"
     },
     "monster.rf3_rauko": {
       "title": "Os raukar",
       "steps": [
-        "Esta criatura pertence ao grupo “Rauko”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Rauko”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "c2e1cfb9b22dbcd2cf0282e230d258037b02d8a45a92bf903a831255cb72cc8e"
     },
     "monster.rf3_undead": {
       "title": "Os mortos-vivos",
       "steps": [
-        "Esta criatura pertence ao grupo “Undead”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Undead”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "As aranhas",
       "steps": [
-        "Esta criatura pertence ao grupo “Spider”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Spider”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
     "monster.rf3_wolf": {
       "title": "Os lobos",
       "steps": [
-        "Esta criatura pertence ao grupo “Wolf”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Wolf”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "2e143df4acfbf23db8b83fbc6063a1af2a94992d3611f360e81f35d0c99d2739"
     },
     "monster.rf3_man": {
       "title": "Os humanos",
       "steps": [
-        "Esta criatura pertence ao grupo “Man”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Man”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Os elfos",
       "steps": [
-        "Esta criatura pertence ao grupo “Elf”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Elf”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "Os gigantes",
       "steps": [
-        "Esta criatura pertence ao grupo “Giant”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Giant”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "Os felinos",
       "steps": [
-        "Esta criatura pertence ao grupo “Cat”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Cat”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
     "monster.rf3_horror": {
       "title": "Os horrores",
       "steps": [
-        "Esta criatura pertence ao grupo “Horror”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Horror”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "989f9abe4857c60c9e33955655053c081580d90f27e24dce374fa793bf5abf22"
     },
     "monster.rf3_vampire": {
       "title": "Os vampiros",
       "steps": [
-        "Esta criatura pertence ao grupo “Vampire”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Bane, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
+        "Esta criatura pertence ao grupo “Vampire”. Confira contra quais inimigos se aplicam os bônus da arma, a aptidão Flagelo, as missões e o juramento. Esses efeitos podem depender do tipo de criatura. As outras características precisam ser descobertas separadamente."
       ],
       "source_sha256": "9acdbdf034fb6f517ac6777e0d382f4aa0f7c321b9bb88e781dd71fb002f1df5"
     },
@@ -3614,7 +3614,7 @@
     "status.skip_next_turn": {
       "title": "Um turno para se recuperar",
       "steps": [
-        "Sua última ação ou algum efeito exige um turno de recuperação. \"Smite\" é um exemplo. Você deve esperar por esse turno de recuperação antes de escolher outra ação comum."
+        "Sua última ação ou algum efeito exige um turno de recuperação. “Golpe devastador” é um exemplo. Você deve esperar por esse turno de recuperação antes de escolher outra ação comum."
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },
