@@ -82,10 +82,12 @@ void terminal_prompt_trim(char* prompt, int max_width, bool use_story_font)
         return;
     }
 
-    len = strlen(prompt);
+    len = (size_t)utf8_safe_prefix_len(prompt, (int)strlen(prompt));
+    prompt[len] = '\0';
     while (len > 0 && !terminal_prompt_fits(prompt, max_width, use_story_font))
     {
-        prompt[--len] = '\0';
+        len = (size_t)utf8_safe_prefix_len(prompt, (int)len - 1);
+        prompt[len] = '\0';
         while (len > 0 && isspace((unsigned char)prompt[len - 1]))
             prompt[--len] = '\0';
     }
@@ -112,7 +114,8 @@ void terminal_prompt_pick_variant(char* out, size_t out_size, int max_width,
             continue;
 
         fallback = variant;
-        if (terminal_prompt_fits(variant, max_width, use_story_font))
+        if (strlen(variant) < out_size
+            && terminal_prompt_fits(variant, max_width, use_story_font))
         {
             SDL_strlcpy(out, variant, out_size);
             return;

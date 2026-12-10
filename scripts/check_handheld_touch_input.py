@@ -378,6 +378,61 @@ static void legacy_finger(float y, float end_y)
     check_legacy_choice(111, UI_MENU_CLICK_PRIMARY);
 }
 
+static void check_look_sidebar_touch(void)
+{
+    SDL_FRect panel;
+    SDL_FPoint point;
+    int choice = 0;
+
+    sdl_unified_look_set_active(true);
+    sdl_unified_look_set_map_hover_enabled(true);
+    ui_menu_click_begin();
+    sdl_unified_look_sidebar_begin(true, true, 111);
+    sdl_unified_look_sidebar_add_header("OBJECTS: ALL");
+    sdl_unified_look_sidebar_add_entry(111, 2, 1, 1, TERM_WHITE,
+        TERM_WHITE, "|", "Shortsword");
+    sdl_unified_look_sidebar_add_entry(222, 2, 1, 2, TERM_WHITE,
+        TERM_WHITE, "|", "Longsword");
+    sdl_unified_look_sidebar_finish();
+    assert(sdl_unified_look_sidebar_current_rect(&panel));
+    point = (SDL_FPoint){panel.x + panel.w / 2, panel.y + panel.h / 2};
+    for (; point.y < panel.y + panel.h; point.y += 1.0f) {
+        if (sdl_unified_look_sidebar_choice_at(point.x, point.y, &choice, NULL)
+            && choice == 222)
+            break;
+    }
+    assert(choice == 222);
+
+    /* A press on a different row waits for either a tap or an examine action. */
+    finger_event(point, SDL_EVENT_FINGER_DOWN);
+    check_legacy_choice(0, 0);
+    assert(g_menu_touch_press.active);
+    Uint64 deadline = g_menu_touch_press.start_time
+        + SDL_MS_TO_NS(TOUCH_PANE_LONG_PRESS_MS);
+    assert(!sdl_menu_touch_flush_pending_press(deadline - 1));
+    assert(sdl_menu_touch_flush_pending_press(deadline));
+    check_legacy_choice(222, UI_MENU_CLICK_SECONDARY);
+    assert(!sdl_menu_touch_flush_pending_press(deadline + 1));
+    finger_event(point, SDL_EVENT_FINGER_UP);
+    check_legacy_choice(0, 0);
+
+    finger_event(point, SDL_EVENT_FINGER_DOWN);
+    finger_event(point, SDL_EVENT_FINGER_UP);
+    check_legacy_choice(222, UI_MENU_CLICK_PRIMARY);
+
+    finger_event(point, SDL_EVENT_FINGER_DOWN);
+    assert(g_menu_touch_press.active);
+    SDL_Event unfocused = { .type = SDL_EVENT_WINDOW_FOCUS_LOST };
+    sdl_handle_event(&g_state, &unfocused);
+    assert(!g_menu_touch_press.active);
+    finger_event(point, SDL_EVENT_FINGER_UP);
+    check_legacy_choice(0, 0);
+
+    sdl_unified_look_set_active(false);
+    ui_menu_click_clear();
+    puts("Look sidebar: hold examines the pressed row once, tap selects, focus loss cancels PASS");
+}
+
 static void check_wrapped_menu(void)
 {
     sdl_view* view = &g_views[PANE_MAIN];
@@ -458,6 +513,7 @@ static void check_wrapped_menu(void)
     check_legacy_choice(0, 0);
 
     ui_scroll_area_clear(); ui_menu_click_clear();
+    check_look_sidebar_touch();
     SDL_DestroyTexture(view->canvas); view->canvas = NULL; view->term_ready = false;
     puts("Wrapped menu: full rows, cell-boundary taps, scrolling, long press and cancellation PASS");
 }

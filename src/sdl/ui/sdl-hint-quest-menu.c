@@ -6,6 +6,7 @@
 
 #include "angband.h"
 #include "sdl/main-sdl-private.h"
+#include "ui/ui-language.h"
 
 enum {
     SDL_HINT_QUEST_MAX_BLOCKS = 384,
@@ -15,7 +16,7 @@ enum {
     SDL_HINT_QUEST_CONTEXT_CACHE_MAX = 96,
     SDL_HINT_QUEST_CONTEXT_CACHE_PIXEL_BUDGET = 8 * 1024 * 1024,
     SDL_HINT_QUEST_TEXT_LEN = 768,
-    SDL_HINT_QUEST_LABEL_LEN = 48,
+    SDL_HINT_QUEST_LABEL_LEN = 128,
     SDL_HINT_QUEST_PAGE_TURN_MS = 850
 };
 
@@ -124,12 +125,13 @@ static sdl_hint_quest_state g_hint_quest;
 
 static cptr sdl_hint_quest_tab_label(int index, char* label, size_t size)
 {
-    static const cptr names[] = { "I. Hints", "II. Quests", "III. Thralls" };
-    if (!steamdeck_controls_active()) return names[index];
+    static const cptr names[] = { "Hints", "Quests", "Thralls" };
+    cptr name = ui_text(names[index]);
+    if (!steamdeck_controls_active()) return name;
     int current = (int)g_hint_quest.page - 1;
     cptr button = index == (current + 2) % 3 ? "<LB> "
         : index == (current + 1) % 3 ? "<RB> " : "";
-    strnfmt(label, size, "%s%s", button, names[index]);
+    strnfmt(label, size, "%s%s", button, name);
     return label;
 }
 
@@ -244,33 +246,42 @@ static void sdl_hint_quest_draw_text(TTF_Font* font, cptr text,
         return;
     }
 
-    if (sdl_handheld_ui_active() && get_sdl_menu_bigger_font())
-    {
-        if (!wrapped && sdl_touch_pane_story_text_width(font, text) > rect->w)
-            wrapped = true;
-    }
     texture = wrapped
         ? sdl_ui_wrapped_text_texture(font, text,
-              MAX(1, (int)(rect->w + 0.5f)), color, &text_w, &text_h)
+              MAX(1, (int)rect->w), color, &text_w, &text_h)
         : sdl_ui_text_texture(font, text, color, &text_w, &text_h);
     if (!texture || text_w <= 0 || text_h <= 0)
         return;
 
+    float draw_h = MIN((float)text_h, rect->h);
     dst = (SDL_FRect){
         .x = rect->x,
-        .y = rect->y + (rect->h - (float)text_h) * 0.5f,
-        .w = (float)text_w,
-        .h = (float)text_h
+        .y = rect->y + (wrapped && !center ? 0.0f : (rect->h - draw_h) * 0.5f),
+        .w = MIN((float)text_w, rect->w),
+        .h = draw_h
     };
-    if (dst.w > rect->w)
-        dst.w = rect->w;
-    if (wrapped)
-        dst.y = rect->y;
     if (center && dst.w < rect->w)
         dst.x += (rect->w - dst.w) * 0.5f;
 
     SDL_FRect src = { 0, 0, dst.w, dst.h };
     sdl_ui_render_text_texture(texture, &src, &dst);
+}
+
+static void sdl_hint_quest_draw_control(cptr label, SDL_Color color,
+    const SDL_FRect* rect, int preferred_px, bool centered)
+{
+    /* Leave room for the underline and focus decoration inside each hitbox. */
+    float inset_x = MIN(8.0f, rect->w * 0.04f);
+    float inset_y = MIN(6.0f, rect->h * 0.10f);
+    SDL_FRect ink = { rect->x + inset_x, rect->y + inset_y,
+        rect->w - inset_x * 2.0f, rect->h - inset_y * 2.0f };
+    if (ink.w <= 1.0f || ink.h <= 1.0f || !label || !label[0])
+        return;
+
+    int px = sdl_ui_fitted_font_px(label, SDL_STORY_FONT_SLOT_MENU,
+        preferred_px, ink.w - 1.0f, ink.h - 1.0f, true);
+    TTF_Font* font = sdl_story_font_for_height_slot(px, SDL_STORY_FONT_SLOT_MENU);
+    sdl_hint_quest_draw_text(font, label, color, &ink, centered, true);
 }
 
 typedef struct sdl_hint_quest_context_rule {
@@ -1010,7 +1021,7 @@ static bool sdl_hint_quest_layout_compute(sdl_hint_quest_layout* out)
         if (g_hint_quest.show_tabs)
             for (int i = 0; i < 3; i++)
             {
-                char label[64];
+                char label[SDL_HINT_QUEST_LABEL_LEN];
                 TTF_GetStringSizeWrapped(font, sdl_hint_quest_tab_label(i, label, sizeof(label)),
                     0, MAX(1, (int)((width - gap * 2) / 3)), &w, &h);
                 tabs_h = MAX(tabs_h, h + 8.0f);
@@ -1306,8 +1317,7 @@ static void sdl_hint_quest_draw_center_ornament(float center_x, float y,
     SDL_RenderFillRect(g_state.renderer, &line);
 }
 
-static void sdl_hint_quest_draw_chrome(const sdl_hint_quest_layout* layout,
-    TTF_Font* title_font, TTF_Font* body_font)
+static void sdl_hint_quest_draw_chrome(const sdl_hint_quest_layout* layout)
 {
     static const int tab_choices[] = {
         HINT_QUEST_CLICK_HINTS_TAB,
@@ -1324,8 +1334,8 @@ static void sdl_hint_quest_draw_chrome(const sdl_hint_quest_layout* layout,
     ornament_t = MAX(1.0f, (float)layout->body_px * 0.035f);
     if (layout->title.h > 0.0f)
     {
-        sdl_hint_quest_draw_text(title_font, g_hint_quest.title, gold,
-            &layout->title, true, false);
+        sdl_hint_quest_draw_control(g_hint_quest.title, gold,
+            &layout->title, layout->title_px, true);
         ornament_y = layout->title.y + layout->title.h - ornament_t;
         ornament_w = layout->title.w * 0.15f;
         sdl_hint_quest_draw_center_ornament(
@@ -1361,10 +1371,10 @@ static void sdl_hint_quest_draw_chrome(const sdl_hint_quest_layout* layout,
                 sdl_char_sheet_draw_focus_rect(focus, false);
                 text = sdl_color_from_attr(TERM_DARK);
             }
-            char label[64];
-            sdl_hint_quest_draw_text(body_font,
+            char label[SDL_HINT_QUEST_LABEL_LEN];
+            sdl_hint_quest_draw_control(
                 sdl_hint_quest_tab_label(i, label, sizeof(label)), text,
-                &layout->tabs[i], true, steamdeck_controls_active());
+                &layout->tabs[i], layout->body_px, true);
             if (active)
             {
                 SDL_FRect underline = {
@@ -1384,8 +1394,8 @@ static void sdl_hint_quest_draw_chrome(const sdl_hint_quest_layout* layout,
 
     if (g_hint_quest.section[0] && layout->section.h > 0.0f)
     {
-        sdl_hint_quest_draw_text(body_font, g_hint_quest.section, gold,
-            &layout->section, false, false);
+        sdl_hint_quest_draw_control(g_hint_quest.section, gold,
+            &layout->section, layout->body_px, false);
         SDL_SetRenderDrawColor(g_state.renderer, 150, 140, 120, 85);
         {
             SDL_FRect rule = {
@@ -1495,8 +1505,8 @@ static void sdl_hint_quest_draw_footer(const sdl_hint_quest_layout* layout,
             sdl_char_sheet_draw_focus_rect(focus, false);
             text = sdl_color_from_attr(TERM_DARK);
         }
-        sdl_hint_quest_draw_text(font, button->label, text, &rect, true,
-            steamdeck_controls_active());
+        sdl_hint_quest_draw_control(button->label, text, &rect, layout->body_px,
+            true);
         if (!hover)
         {
             SDL_FRect underline = {
@@ -1519,7 +1529,6 @@ void sdl_hint_quest_menu_render(void)
 {
     sdl_hint_quest_layout layout;
     TTF_Font* body_font;
-    TTF_Font* title_font;
     float block_y[SDL_HINT_QUEST_MAX_BLOCKS];
     float block_h[SDL_HINT_QUEST_MAX_BLOCKS];
     float total_h = 0.0f;
@@ -1534,9 +1543,7 @@ void sdl_hint_quest_menu_render(void)
         return;
     body_font = sdl_story_font_for_height_slot(layout.body_px,
         SDL_STORY_FONT_SLOT_NARRATIVE);
-    title_font = sdl_story_font_for_height_slot(layout.title_px,
-        SDL_STORY_FONT_SLOT_MENU);
-    if (!body_font || !title_font)
+    if (!body_font)
         return;
 
     SDL_SetRenderTarget(g_state.renderer, NULL);
@@ -1544,7 +1551,7 @@ void sdl_hint_quest_menu_render(void)
     SDL_SetRenderDrawColor(g_state.renderer, 0, 0, 0, 255);
     SDL_RenderClear(g_state.renderer);
     g_hint_quest.hit_count = 0;
-    sdl_hint_quest_draw_chrome(&layout, title_font, body_font);
+    sdl_hint_quest_draw_chrome(&layout);
 
     for (int i = 0; i < g_hint_quest.block_count; ++i)
     {
@@ -1695,7 +1702,7 @@ void sdl_hint_quest_menu_render(void)
 void sdl_hint_quest_menu_begin(hint_quest_page page, cptr title,
     cptr section, bool show_tabs, bool center_body, int selected_choice)
 {
-    title = lore_text(title);
+    title = ui_text(lore_text(title));
     bool preserve = g_hint_quest.active && g_hint_quest.page == page
         && g_hint_quest.show_tabs == show_tabs
         && g_hint_quest.center_body == center_body;
@@ -1713,9 +1720,9 @@ void sdl_hint_quest_menu_begin(hint_quest_page page, cptr title,
     g_hint_quest.last_selected_choice = old_last_selected;
     g_hint_quest.scroll_y = old_scroll;
     g_hint_quest.hover_choice = old_hover;
-    SDL_strlcpy(g_hint_quest.title, title ? title : "Hints & Quests",
+    SDL_utf8strlcpy(g_hint_quest.title, title ? title : ui_text("Hints & Quests"),
         sizeof(g_hint_quest.title));
-    SDL_strlcpy(g_hint_quest.section, section ? section : "",
+    SDL_utf8strlcpy(g_hint_quest.section, section ? section : "",
         sizeof(g_hint_quest.section));
     sdl_hint_quest_mark_dirty();
 }
@@ -1732,7 +1739,7 @@ static void sdl_hint_quest_menu_add_block_internal(cptr text, byte attr,
     }
     block = &g_hint_quest.blocks[g_hint_quest.block_count++];
     memset(block, 0, sizeof(*block));
-    SDL_strlcpy(block->text, text ? text : "", sizeof(block->text));
+    SDL_utf8strlcpy(block->text, text ? text : "", sizeof(block->text));
     block->attr = attr;
     block->indent = MAX(0, indent);
     block->choice = choice;
@@ -1755,7 +1762,7 @@ void sdl_hint_quest_menu_add_contextual_block(cptr text, byte attr, int indent,
 
 void sdl_hint_quest_menu_add_button(int choice, cptr label, byte attr)
 {
-    label = lore_text(label);
+    label = ui_text(lore_text(label));
     sdl_hint_quest_button* button;
 
     if (!g_hint_quest.active || !label || !label[0]
@@ -1765,7 +1772,7 @@ void sdl_hint_quest_menu_add_button(int choice, cptr label, byte attr)
     }
     button = &g_hint_quest.buttons[g_hint_quest.button_count++];
     memset(button, 0, sizeof(*button));
-    SDL_strlcpy(button->label, label, sizeof(button->label));
+    SDL_utf8strlcpy(button->label, label, sizeof(button->label));
     button->attr = attr;
     button->choice = choice;
 }

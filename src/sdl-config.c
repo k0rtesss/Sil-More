@@ -6051,7 +6051,7 @@ bool sdl_config_save(const char* filename, const struct sdl_config* config,
             cJSON_AddStringToObject(app_options, "gameplayTutorialMode",
                 tutorial_mode_name(g_app_gameplay_tutorial_mode));
             cJSON_AddStringToObject(app_options, "tutorialLanguage", tutorial_language());
-            cJSON_AddStringToObject(app_options, "uiLanguage", ui_language());
+            cJSON_AddStringToObject(app_options, "uiLanguage", ui_preferred_language());
             cJSON_AddBoolToObject(app_options, "touchTutorialSeen",
                 g_app_touch_tutorial_seen);
             cJSON_AddBoolToObject(app_options, "mouseTutorialSeen",

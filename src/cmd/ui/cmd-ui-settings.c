@@ -22,6 +22,7 @@ extern void sdl_log_pane_set_rows(enum pane_type pane, int rows);
 #include "ui/question.h"
 #include "ui/ui-language.h"
 #include "game/progress-reset.h"
+#include "init/init-lifecycle.h"
 #include "ui/command-reference.h"
 #include "tutorial/tutorial-game.h"
 #include <SDL3/SDL_keyboard.h>
@@ -610,7 +611,10 @@ void settings_ui_fit_text(char* buf, size_t buflen, cptr text,
 
     if (utf8_display_width_n(text, (int)strlen(text)) <= max_chars)
     {
-        SDL_strlcpy(buf, text, buflen);
+        int copy_len = utf8_safe_prefix_len(text,
+            (int)MIN(strlen(text), buflen - 1));
+        SDL_memcpy(buf, text, (size_t)copy_len);
+        buf[copy_len] = '\0';
     }
     else if (max_chars <= 3)
     {
@@ -790,7 +794,8 @@ static void settings_ui_format_auto_value(char* buf, size_t buflen, int value,
 
 static bool option_menu_use_compact_layout(void)
 {
-    if (sdl_character_sheet_screen_active() && get_sdl_menu_bigger_font())
+    if (sdl_character_sheet_screen_active()
+        && (sdl_handheld_ui_active() || get_sdl_menu_bigger_font()))
         return false;
     return Term && (Term->wid > 0) && (Term->wid <= 60);
 }
@@ -1089,7 +1094,8 @@ static void option_menu_format_line(char* buf, size_t buflen, cptr label,
     value = ui_text(value);
     if (!option_menu_use_compact_layout())
     {
-        strnfmt(buf, buflen, "%-48s: %s", label, value);
+        strnfmt(buf, buflen, "%s\t%s", label, value);
+        buf[utf8_safe_prefix_len(buf, (int)strlen(buf))] = '\0';
     }
     else
     {
@@ -1100,7 +1106,7 @@ static void option_menu_format_line(char* buf, size_t buflen, cptr label,
         int label_budget;
 
         option_menu_fit_text(value_buf, sizeof(value_buf), value, max_chars);
-        value_len = (int)strlen(value_buf);
+        value_len = utf8_display_width_n(value_buf, (int)strlen(value_buf));
 
         if (value_len <= 0)
         {
@@ -1116,7 +1122,7 @@ static void option_menu_format_line(char* buf, size_t buflen, cptr label,
         }
 
         option_menu_fit_text(label_buf, sizeof(label_buf), label, label_budget);
-        strnfmt(buf, buflen, "%s: %s", label_buf, value_buf);
+        strnfmt(buf, buflen, "%s\t%s", label_buf, value_buf);
     }
 }
 
@@ -2545,11 +2551,7 @@ extern void do_cmd_options_aux(int page, cptr info)
             }
 
             {
-                char semantic_buf[160];
-
-                settings_semantic_line_from_menu_line(semantic_buf,
-                    sizeof(semantic_buf), buf);
-                settings_semantic_add_row(i, semantic_buf, a);
+                settings_semantic_add_row(i, buf, a);
                 if (settings_extra_row_for_id(opt[i]))
                 {
                     if (opt[i] == SETTINGS_EXTRA_COMPACT_INVENTORY)
@@ -10109,6 +10111,7 @@ static void do_cmd_about_actions(void)
 enum {
     OPTIONS_TUTORIAL_LANGUAGE = 10,
     OPTIONS_UI_LANGUAGE,
+    OPTIONS_GAME_SETUP,
     OPTIONS_RETURN
 };
 
@@ -10175,6 +10178,7 @@ int options_menu(int* highlight)
         { 'p', "Developer Settings", "Generation, item and dungeon diagnostics, and raw configuration access." },
         { 't', "Tutorial and help language", "Choose the language for tutorials and help pages." },
         { 'l', "Interface language", "Choose the language for menus, controls, status text, and messages." },
+        { 's', "Game Setup", "Choose your language, tutorial, reading preferences, and default game mode." },
         { 'o', "Return to Game", "Close the menu and return to play." },
     };
     tutorial_game_menu("settings", "Input, presentation and gameplay options are separate. Gameplay tutorial mode and Tale tutorial history are managed from Tutorial cards; controls tutorials and skeleton tips retain their separate settings.");
@@ -10827,6 +10831,10 @@ void do_cmd_options(void)
             break;
         case OPTIONS_UI_LANGUAGE:
             settings_choose_ui_language();
+            break;
+        case OPTIONS_GAME_SETUP:
+            (void)show_welcome_setup();
+            Term_clear();
             break;
         case OPTIONS_RETURN:
         {

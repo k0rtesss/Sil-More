@@ -60,8 +60,13 @@ void cave_quartz_release(int y, int x)
     }
     gem.number = 1;
     if (player_can_see_bold(y, x)) object_aware(&gem);
-    drop_near(&gem, -1, y, x);
-    if (player_can_see_bold(y, x)) msg_print("A gem glitters in the broken quartz!");
+    s16b gem_idx = drop_near(&gem, -1, y, x);
+    if (gem_idx && player_can_see_bold(y, x))
+    {
+        char name[80];
+        object_desc_spoil(name, sizeof(name), &gem, false, 0);
+        msg_format("A %s glitters in the broken quartz!", name);
+    }
 
     int metal = cave_quartz_metal_kind(y, x, depth);
     /* Preserve the old deep-cave mithril rate; metals now supplement the gem.

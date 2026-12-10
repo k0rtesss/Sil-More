@@ -247,14 +247,22 @@ static u32b stat_flag_for_bonus(int stat, bool negative)
     }
 }
 
+static void describe_stat_modifier(int stat, int bonus)
+{
+    const char* sentence = bonus > 0
+        ? ui_text("It increases your %s by %d.  ")
+        : ui_text("It decreases your %s by %d.  ");
+
+    p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
+        format(sentence, ui_text(stat_names_full[stat]), ABS(bonus)));
+}
+
 /*
  * Describe stat modifications.
  */
 static bool describe_stats(const object_type* o_ptr, u32b f1)
 {
     bool found = false;
-
-    (void)f1;
 
     for (int stat = 0; stat < A_MAX; stat++)
     {
@@ -264,13 +272,7 @@ static bool describe_stats(const object_type* o_ptr, u32b f1)
         if (!(f1 & stat_flag_for_bonus(stat, false)))
             continue;
 
-        p_text_out(ui_text("It "));
-        p_text_out_c(TERM_GREEN, ui_text("increases"));
-        p_text_out(ui_text(" your "));
-        p_text_out(ui_text(stat_names_full[stat]));
-        p_text_out(ui_text(" by "));
-        p_text_out_c(TERM_UMBER, format("%i", bonus));
-        p_text_out(".  ");
+        describe_stat_modifier(stat, bonus);
         found = true;
     }
 
@@ -284,8 +286,6 @@ static bool describe_neg_stats(const object_type* o_ptr, u32b f1)
 {
     bool found = false;
 
-    (void)f1;
-
     for (int stat = 0; stat < A_MAX; stat++)
     {
         const int bonus = o_ptr->stat_bonus[stat];
@@ -294,13 +294,7 @@ static bool describe_neg_stats(const object_type* o_ptr, u32b f1)
         if (!(f1 & stat_flag_for_bonus(stat, true)))
             continue;
 
-        p_text_out(ui_text("It "));
-        p_text_out_c(TERM_L_RED, ui_text("decreases"));
-        p_text_out(ui_text(" your "));
-        p_text_out(ui_text(stat_names_full[stat]));
-        p_text_out(ui_text(" by "));
-        p_text_out_c(TERM_UMBER, format("%i", -bonus));
-        p_text_out(".  ");
+        describe_stat_modifier(stat, bonus);
         found = true;
     }
 

@@ -22,7 +22,7 @@ bool fixture_reforge(void) { return smith_reforge_item(); }
 bool fixture_begin(int slot,int prefix) { return smith_begin_reforge(slot,prefix); }
 int fixture_menu_mask(void)
 {
-    bool valid[SMT_MENU_MAX];byte attr[SMT_MENU_MAX];char labels[SMT_MENU_MAX][32];
+    bool valid[SMT_MENU_MAX];byte attr[SMT_MENU_MAX];cptr labels[SMT_MENU_MAX];
     smith_root_build_entries(valid,attr,labels);int result=0;
     for(int i=0;i<SMT_MENU_MAX;i++)if(valid[i])result|=1<<i;
     return result;

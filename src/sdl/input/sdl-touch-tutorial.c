@@ -903,10 +903,8 @@ static void sdl_touch_tutorial_footer_text(bool mouse, bool single_page,
             single_page ? tutorial_device_text("<a>Tap</a> to <a>close</a>")
                         : tutorial_device_text("<a>Tap</a> for <a>next page</a>"),
             advance_size);
-        SDL_strlcpy(page_text,
-            single_page ? tutorial_device_text("<t>Touch guide</t>")
-                        : tutorial_device_text("<t>Last page: tap to close.</t>"),
-            page_size);
+        if (page_size > 0)
+            page_text[0] = '\0';
     }
     else
     {
@@ -943,6 +941,31 @@ static float sdl_touch_tutorial_footer_text_height(cptr text, int font_px,
     return height;
 }
 
+static float sdl_touch_tutorial_footer_reserved_text_height(float width,
+    int font_px, bool mouse)
+{
+    char advance[160], page[192];
+    int parts = MAX(tutorial_panel_parts, 1);
+    float height = 0.0f;
+
+    /* A callout can discover it needs paging after it has reserved the
+     * footer. Leave room for the continuation indicator in either case. */
+    strnfmt(page, sizeof(page), tutorial_device_text("Text %d/%d"), parts, parts);
+    float progress_h = sdl_touch_tutorial_footer_text_height(page, font_px,
+        width);
+    for (int last = 0; last < 2; ++last)
+    {
+        sdl_touch_tutorial_footer_text(mouse, last != 0, advance,
+            sizeof(advance), page, sizeof(page));
+        float advance_h = sdl_touch_tutorial_footer_text_height(advance,
+            font_px, width);
+        float page_h = sdl_touch_tutorial_footer_text_height(page, font_px,
+            width);
+        height = MAX(height, advance_h + MAX(page_h, progress_h));
+    }
+    return height;
+}
+
 /*
  * Reserve enough room for both footer lines plus a real bottom margin.  The
  * old percentage clamp topped out at exactly two line advances, so the second
@@ -968,15 +991,8 @@ static float sdl_touch_tutorial_footer_height_normal(const SDL_Rect* screen)
         54.0f, 78.0f);
 
     if (sdl_touch_only_mobile_device_active()) {
-        char advance[160], page[192];
-        float width = screen->w * 0.90f;
-        float height = 0.0f;
-        for (int last = 0; last < 2; ++last) {
-            sdl_touch_tutorial_footer_text(false, last != 0, advance, sizeof(advance), page, sizeof(page));
-            float measured = sdl_touch_tutorial_footer_text_height(advance, font_px, width)
-                + sdl_touch_tutorial_footer_text_height(page, font_px, width);
-            height = MAX(height, measured);
-        }
+        float height = sdl_touch_tutorial_footer_reserved_text_height(
+            screen->w * 0.90f, font_px, false);
         return MAX(legacy_h, height + bottom_pad);
     }
     return MAX(legacy_h, line_h * 2.0f + bottom_pad);
@@ -990,12 +1006,8 @@ static float sdl_touch_tutorial_footer_height(const SDL_Rect* screen)
     if (!screen) return 0;
     int font_px = sdl_touch_tutorial_readable_body_px(
         sdl_touch_tutorial_text_px(screen->h * 0.030f, 22.0f, 30.0f));
-    char advance[160], page[192];
-    sdl_touch_tutorial_footer_text(!sdl_touch_tutorial_device_available(), false,
-        advance, sizeof(advance), page, sizeof(page));
-    float height = sdl_touch_tutorial_footer_text_height(advance,
-        font_px, screen->w * 0.90f)
-        + sdl_touch_tutorial_footer_text_height(page, font_px, screen->w * 0.90f);
+    float height = sdl_touch_tutorial_footer_reserved_text_height(
+        screen->w * 0.90f, font_px, !sdl_touch_tutorial_device_available());
     return height + MAX(8.0f * sdl_ui_density_scale(), 8.0f);
 }
 
@@ -3155,12 +3167,14 @@ static bool birth_coach_step_zone(const birth_coach_step* step, SDL_FRect* out)
     return birth_coach_zone_from_hits(step->hit_lo, step->hit_hi, out);
 }
 
-/*
- * The coach's own callout box: wider than the shared zone-prompt, left-aligned
- * body text, a font fitted to available height and no 14-line cap, so detailed
- * explanations fit without truncation.  Positioned beside the highlighted
- * block when one is given, otherwise centred under the title.
- */
+static float birth_coach_title_height(cptr title, int font_px, float width)
+{
+    return (float)MAX(1, sdl_touch_tutorial_line_count(title, font_px, width))
+        * tutorial_line_height(font_px, 1.30f);
+}
+
+/* Position the callout near the highlighted control and paginate the body
+ * when there is insufficient room for the whole explanation. */
 static void birth_coach_draw_callout(const SDL_Rect* screen,
     const SDL_FRect* zone, cptr title, cptr body, float min_y)
 {
@@ -3175,8 +3189,8 @@ static void birth_coach_draw_callout(const SDL_Rect* screen,
     float natural_box_w;
     float box_w;
     float text_w;
-    float box_h = 0.0f;
-    float line_h = 1.0f;
+    float box_h;
+    float line_h;
     float title_h;
     float avail_h;
     float y;
@@ -3185,8 +3199,6 @@ static void birth_coach_draw_callout(const SDL_Rect* screen,
     int detail_px = sdl_touch_tutorial_text_px((float)screen->h * 0.038f,
         22.0f, 36.0f);
     bool mobile = sdl_touch_only_mobile_device_active();
-    int n = 0;
-    int page_lines = 0;
 
     max_box_w = (float)screen->w - pad * 2.0f;
     if (max_box_w <= 40.0f)
@@ -3224,7 +3236,9 @@ static void birth_coach_draw_callout(const SDL_Rect* screen,
         float above_bottom = MIN(footer_top, zone->y - pad);
         float below_h = footer_top - below_y;
         float above_h = above_bottom - min_y;
-        float one_line_h = pad * 2.0f + tutorial_line_height(title_px, 1.30f) + 6.0f
+        float one_line_h = pad * 2.0f
+            + birth_coach_title_height(title, title_px, box_w - pad * 2.0f)
+            + 6.0f
             + tutorial_line_height(detail_px, 1.30f);
         if (MAX(above_h, below_h) >= one_line_h)
         {
@@ -3240,9 +3254,13 @@ static void birth_coach_draw_callout(const SDL_Rect* screen,
             float left_w = zone->x - screen->x - pad * 2.0f;
             float right_x = zone->x + zone->w + pad;
             float right_w = screen->x + screen->w - pad - right_x;
-            if (MAX(left_w, right_w) >= MAX(200.0f, detail_px * 5.0f))
+            float side_w = MAX(left_w, right_w);
+            if (side_w >= MAX(200.0f, detail_px * 5.0f)
+                && pad * 2.0f + 6.0f + tutorial_line_height(detail_px, 1.30f)
+                    + birth_coach_title_height(title, title_px,
+                        side_w - pad * 2.0f) <= avail_h)
             {
-                box_w = MAX(left_w, right_w);
+                box_w = side_w;
                 box.x = right_w >= left_w ? right_x : screen->x + pad;
             }
         }
@@ -3251,9 +3269,6 @@ static void birth_coach_draw_callout(const SDL_Rect* screen,
     text_w = box_w - pad * 2.0f;
     if (text_w < 40.0f)
         return;
-
-    if (!config.bigger_font && avail_h < (float)screen->h * 0.40f)
-        avail_h = (float)screen->h * 0.82f;
 
     /* Fit the complete wrapped explanation without shrinking it to the old
      * tiny mobile floor.  A wider box leaves room for the larger type. */
@@ -3271,12 +3286,9 @@ static void birth_coach_draw_callout(const SDL_Rect* screen,
                 candidate_px + title_gap);
             int candidate_lines = sdl_touch_tutorial_rich_line_count(body,
                 candidate_px, text_w);
-            int candidate_title_lines = mobile
-                ? MAX(1, sdl_touch_tutorial_line_count(title,
-                    candidate_title_px, text_w)) : 1;
             float candidate_line_h = tutorial_line_height(candidate_px, 1.30f);
-            float candidate_title_h = (float)candidate_title_lines
-                * tutorial_line_height(candidate_title_px, 1.30f);
+            float candidate_title_h = birth_coach_title_height(title,
+                candidate_title_px, text_w);
             float candidate_h = pad * 2.0f + candidate_title_h + 6.0f
                 + (float)candidate_lines * candidate_line_h;
 
@@ -3290,27 +3302,15 @@ static void birth_coach_draw_callout(const SDL_Rect* screen,
         detail_px = chosen_px;
         title_px = MIN(initial_title_px, detail_px + title_gap);
     }
-    n = sdl_touch_tutorial_rich_line_count(body, detail_px, text_w);
+    int body_lines = sdl_touch_tutorial_rich_line_count(body, detail_px, text_w);
     line_h = tutorial_line_height(detail_px, 1.30f);
-    title_h = mobile
-        ? (float)MAX(1, sdl_touch_tutorial_line_count(title, title_px,
-            text_w)) * tutorial_line_height(title_px, 1.30f)
-        : tutorial_line_height(title_px, 1.25f);
-    box_h = pad * 2.0f + title_h + 6.0f + (float)n * line_h;
-    if (config.bigger_font)
-    {
-        float fixed_h = pad * 2.0f + title_h + 6.0f;
-        page_lines = MAX(1, (int)((avail_h - fixed_h) / line_h));
-        tutorial_panel_parts = MAX(1, (n + page_lines - 1) / page_lines);
-        tutorial_panel_part = MIN(tutorial_panel_part, tutorial_panel_parts - 1);
-        box_h = fixed_h + MIN(page_lines,
-            n - tutorial_panel_part * page_lines) * line_h;
-    }
-    else
-    {
-        tutorial_panel_part = 0;
-        tutorial_panel_parts = 1;
-    }
+    title_h = birth_coach_title_height(title, title_px, text_w);
+    float fixed_h = pad * 2.0f + title_h + 6.0f;
+    int page_lines = MAX(1, (int)((avail_h - fixed_h) / line_h));
+    tutorial_panel_parts = MAX(1, (body_lines + page_lines - 1) / page_lines);
+    tutorial_panel_part = MIN(tutorial_panel_part, tutorial_panel_parts - 1);
+    box_h = fixed_h + MIN(page_lines,
+        body_lines - tutorial_panel_part * page_lines) * line_h;
 
     /* Place beside the block: below it if there is room, else above, else at the
      * top of the free area; centred when no block is supplied. */
@@ -3346,20 +3346,12 @@ static void birth_coach_draw_callout(const SDL_Rect* screen,
     SDL_RenderRect(g_state.renderer, &box);
 
     y = box.y + pad;
-    if (mobile)
-        (void)sdl_touch_tutorial_draw_wrapped_centered(title,
-            box.x + box.w * 0.5f, y, text_w, title_px, title_color);
-    else
-        (void)sdl_touch_tutorial_draw_text_line(title,
-            box.x + box.w * 0.5f, y, text_w, title_px, title_color, true);
+    (void)sdl_touch_tutorial_draw_wrapped_centered(title,
+        box.x + box.w * 0.5f, y, text_w, title_px, title_color);
     y += title_h + 6.0f;
-    if (config.bigger_font)
-        (void)sdl_touch_tutorial_rich_draw_lines(body, box.x + pad, y, text_w,
-            detail_px, text_color, false, true,
-            tutorial_panel_part * page_lines, page_lines);
-    else
-        (void)sdl_touch_tutorial_draw_rich(body, box.x + pad, y, text_w,
-            detail_px, text_color);
+    (void)sdl_touch_tutorial_rich_draw_lines(body, box.x + pad, y, text_w,
+        detail_px, text_color, false, true,
+        tutorial_panel_part * page_lines, page_lines);
 }
 
 /* Draw one step: dim the screen, frame the target block, and pin a detailed

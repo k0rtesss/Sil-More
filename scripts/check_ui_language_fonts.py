@@ -77,6 +77,77 @@ static Uint64 cell_pixels(sdl_view *view, cptr glyph, bool expect_ink)
     return hash;
 }
 
+static SDL_Surface *snapshot(sdl_view *view, int row)
+{
+    SDL_Rect rect = {0, row * view->cell_h, view->canvas->w, view->cell_h};
+    assert(SDL_SetRenderTarget(g_state.renderer, view->canvas));
+    SDL_Surface *result = SDL_RenderReadPixels(g_state.renderer, &rect);
+    assert(result);
+    return result;
+}
+
+static void check_incremental(sdl_view *view, const char *before, const char *after)
+{
+    const int row = 1;
+    Term_clear();
+    Term_putstr(2, row, -1, TERM_WHITE, before);
+    Term_fresh();
+    Term_putstr(2, row, -1, TERM_WHITE, after);
+    Term_fresh();
+    SDL_Surface *incremental = snapshot(view, row);
+    Term_redraw();
+    SDL_Surface *complete = snapshot(view, row);
+    assert(incremental->pitch == complete->pitch && incremental->format == complete->format);
+    assert(!memcmp(incremental->pixels, complete->pixels, complete->h * complete->pitch));
+    /* The software cursor can cover a UTF-8 continuation byte. Restoring it
+     * must also restore the glyph at its packed display position. */
+    Term_gotoxy(3, row);
+    Term_set_cursor(true);
+    Term_fresh();
+    Term_set_cursor(false);
+    Term_fresh();
+    SDL_Surface *restored = snapshot(view, row);
+    assert(restored->pitch == complete->pitch && restored->format == complete->format);
+    assert(!memcmp(restored->pixels, complete->pixels, complete->h * complete->pitch));
+    SDL_DestroySurface(restored);
+    SDL_DestroySurface(incremental);
+    SDL_DestroySurface(complete);
+}
+
+static int glowing_tiles;
+static errr record_tile(int x, int y, int count, const byte *attrs,
+    const char *chars, const byte *terrain_attrs, const char *terrain_chars)
+{
+    assert(x == 4 && y == 1 && count == 1);
+    assert(*attrs == 0xC1 && (byte)*chars == 0xA1);
+    glowing_tiles++;
+    return 0;
+}
+
+static void check_selected(sdl_view *view, const char *label)
+{
+    Term_clear();
+    Term->story_font_active = true;
+    byte attr = TERM_UI_SELECTED + TERM_WHITE;
+    Term_putstr(2, 1, -1, attr, label);
+    Term_fresh();
+    SDL_Surface *pixels = snapshot(view, 1);
+    /* Selected glyphs use dark ink and a white background. Both must be
+     * present within the first glyph cell, away from other text or tiles. */
+    int ink = 0, paper = 0;
+    for (int y = 0; y < pixels->h; y++) {
+        for (int x = 2 * view->cell_w; x < 3 * view->cell_w; x++) {
+            Uint8 r, g, b, a;
+            assert(SDL_ReadSurfacePixel(pixels, x, y, &r, &g, &b, &a));
+            if (r > 225 && g > 225 && b > 225) paper++;
+            if (a == 255 && r < 100 && g < 100 && b < 100) ink++;
+        }
+    }
+    assert(ink > 0 && paper > 0);
+    SDL_DestroySurface(pixels);
+    Term->story_font_active = false;
+}
+
 static void check_sample(sdl_view *view, cptr code, cptr label, cptr glyph)
 {
     const int size = 28, width = 90, height = 28;
@@ -290,6 +361,28 @@ int main(int argc, char **argv)
     check_sample(view, "ja", "持ち物と装備", "持");
     check_sample(view, "ko", "소지품과 장비", "품");
     check_sample(view, "zh", "物品和装备", "装");
+    for (int tiles = 0; tiles <= 1; tiles++) {
+        Term->higher_pict = tiles;
+        ui_set_language("ru");
+        check_incremental(view, "Меч 1", "Мир 1");
+        check_incremental(view, "Меч 1", "Меч 2");
+        check_selected(view, "Жук");
+        ui_set_language("fr");
+        check_incremental(view, "épée 1", "épée 2");
+        ui_set_language("zh");
+        check_incremental(view, "一丁 x", "一七 x");
+        check_selected(view, "装备");
+    }
+    /* A glowing tile beside selected text shares its attribute. The lone
+     * high byte remains pict, and the 0xff bigtile continuation is skipped. */
+    Term_clear();
+    Term->pict_hook = record_tile;
+    Term_putstr(2, 1, -1, 0xC1, "Ж");
+    Term_queue_char(4, 1, 0xC1, (char)0xA1, 0, 0);
+    Term_queue_char(5, 1, 0xFF, (char)0xFF, 0, 0);
+    Term_fresh();
+    assert(glowing_tiles == 1);
+    Term->higher_pict = false;
     check_picker();
     int count = check_catalogues(argv[1]);
     if (argc == 3)
@@ -321,7 +414,10 @@ def main():
     source.write_text(HARNESS, encoding="utf-8")
     objects = shlex.split((BUILD / "CMakeFiles/sil-more.dir/objects1.rsp").read_text())
     response = OUT / "objects.rsp"
-    excluded = ("/src/main.c.obj", "/src/sdl/ui/sdl-question-menu.c.obj")
+    sources = ("src/z-term.c", "src/sdl/render/sdl-text.c", "src/sdl/render/sdl-present.c",
+               "src/sdl/render/sdl-fonts.c")
+    excluded = ("/src/main.c.obj", "/src/sdl/ui/sdl-question-menu.c.obj",
+                *(f"/{unit}.obj" for unit in sources))
     response.write_text("\n".join(f'"{obj}"' for obj in objects
                                   if not obj.endswith(excluded)), encoding="utf-8")
     env = os.environ.copy()
@@ -331,7 +427,8 @@ def main():
     ])
     exe = OUT / "check.exe"
     subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0",
-                    "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source), "@" + str(response),
+                    "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source),
+                    *(str(ROOT / unit) for unit in sources), "@" + str(response),
                     "@CMakeFiles/sil-more.dir/linkLibs.rsp", "-Wl,--wrap=sdl_touch_only_device_active",
                     "-o", str(exe)],
                    cwd=BUILD, env=env, check=True)

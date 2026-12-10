@@ -487,8 +487,7 @@ static void story_book_sdl_update(bool startup_scene,
     sdl_character_sheet_screen_set_book_quit_button(true);
     u64b run_blessings = startup_scene ? state->run_blessings : metarun_run_blessings(p_ptr);
     if (startup_scene) {
-        sdl_character_sheet_screen_set_book_close_label(
-            ui_text("Proceed to character creation"));
+        sdl_character_sheet_screen_set_book_close_label("Create character");
     }
 
     sdl_character_sheet_screen_add_book_contents(ui_text("I. Statistics"),

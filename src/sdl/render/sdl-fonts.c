@@ -1050,14 +1050,13 @@ static story_font_entry* sdl_story_font_lookup(int pixel_height, int slot,
 
     bool regional = slot >= SDL_STORY_FONT_SLOT_TUTORIAL_JA
         && slot <= SDL_STORY_FONT_SLOT_TUTORIAL_ZH;
-    if (regional)
+    /* The bundled Garamond covers the European interface repertoire, including
+     * the Cyrillic numero sign used in run history. */
+    if (regional || !TTF_FontHasGlyph(font, 0x416) || !TTF_FontHasGlyph(font, 0x451)
+        || !TTF_FontHasGlyph(font, 0x010c) || !TTF_FontHasGlyph(font, 0x0218)
+        || !TTF_FontHasGlyph(font, 0x0457) || !TTF_FontHasGlyph(font, 0x2116))
         entry.fallbacks[0] = sdl_add_story_fallback(font,
             "font/EBGaramond-Regular.ttf", pixel_height, slot);
-    else if (!TTF_FontHasGlyph(font, 0x416) || !TTF_FontHasGlyph(font, 0x451)
-        || !TTF_FontHasGlyph(font, 0x010c) || !TTF_FontHasGlyph(font, 0x0218)
-        || !TTF_FontHasGlyph(font, 0x0457))
-        entry.fallbacks[0] = sdl_add_story_fallback(font,
-            "font/VictorMono-Regular.ttf", pixel_height, slot);
 
     /* The regular UI uses its selected region's face for missing glyphs.
      * An explicitly selected tutorial face keeps priority for its own text. */

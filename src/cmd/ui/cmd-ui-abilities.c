@@ -182,7 +182,7 @@ static void ability_menu_append_text(char* out, size_t outsz, size_t* cur,
 
 static cptr ability_menu_controller_text(cptr src, char* out, size_t outsz)
 {
-    src = lore_text(src);
+    src = ui_text(lore_text(src));
     char wait_label[32];
     char fletch_label[32];
     char exchange_label[32];
@@ -288,19 +288,16 @@ static void ability_menu_render_prerequisites_block(int skilltype,
         {
             if (j == 0)
             {
-                strnfmt(buf, sizeof(buf), "%s",
-                    b_name
-                        + (&b_info[ability_index(b_ptr->prereq_skilltype[j],
-                               b_ptr->prereq_abilitynum[j])])
-                              ->name);
+                SDL_strlcpy(buf, ui_text(lore_text(b_name
+                    + b_info[ability_index(b_ptr->prereq_skilltype[j],
+                        b_ptr->prereq_abilitynum[j])].name)), sizeof(buf));
             }
             else
             {
                 strnfmt(buf, sizeof(buf), ui_text("or %s"),
-                    b_name
-                        + (&b_info[ability_index(b_ptr->prereq_skilltype[j],
-                               b_ptr->prereq_abilitynum[j])])
-                              ->name);
+                    ui_text(lore_text(b_name
+                        + b_info[ability_index(b_ptr->prereq_skilltype[j],
+                            b_ptr->prereq_abilitynum[j])].name)));
             }
 
             Term_putstr(j == 0 ? desc_col + 2 : desc_col + 5, row + j, -1,
@@ -645,9 +642,9 @@ static void ability_menu_append_song_cost(char* text, size_t text_size,
     if (!cost_desc || !cost_desc[0])
         return;
 
-    SDL_strlcat(text, " Cost: ", text_size);
-    SDL_strlcat(text, cost_desc, text_size);
-    SDL_strlcat(text, ".", text_size);
+    size_t used = strlen(text);
+    strnfcat(text, text_size, &used, " %s",
+        format(ui_text("Cost: %s."), ui_text(cost_desc)));
 }
 
 static void ability_menu_render_song_bonus_block(const ability_type* b_ptr)
@@ -1116,19 +1113,19 @@ static void song_menu_show_overlay(const int songs[], int song_count,
     char letter[4];
     int line = 0;
 
-    sdl_song_menu_begin("Songs");
+    sdl_song_menu_begin(ui_text("Songs"));
 
-    sdl_song_menu_add_entry(line, steamdeck ? "" : "s)", "Stop Singing",
+    sdl_song_menu_add_entry(line, steamdeck ? "" : "s)", ui_text("Stop Singing"),
         TERM_L_WHITE);
     line++;
 
     for (int j = 0; j < song_count; j++)
     {
         int i = songs[j];
-        cptr desc = b_name + (&b_info[ability_index(S_SNG, i)])->name;
+        cptr name = b_name + b_info[ability_index(S_SNG, i)].name;
 
         sprintf(letter, "%c)", song_menu_letter(i));
-        sdl_song_menu_add_entry(line, steamdeck ? "" : letter, desc,
+        sdl_song_menu_add_entry(line, steamdeck ? "" : letter, ui_text(lore_text(name)),
             TERM_L_WHITE);
         line++;
     }
@@ -1136,7 +1133,7 @@ static void song_menu_show_overlay(const int songs[], int song_count,
     if (p_ptr->song2 != SNG_NOTHING)
     {
         sdl_song_menu_add_entry(line, steamdeck ? "" : "x)",
-            "Exchange themes", TERM_L_WHITE);
+            ui_text("Exchange themes"), TERM_L_WHITE);
         line++;
     }
 
@@ -1158,7 +1155,7 @@ static void song_menu_show_message(cptr text)
     handle_stuff();
     Term_fresh();
 
-    sdl_song_menu_begin("Songs");
+    sdl_song_menu_begin(ui_text("Songs"));
     sdl_song_menu_add_text(text, TERM_L_WHITE);
     sdl_song_menu_finish();
 
@@ -1190,7 +1187,7 @@ void do_cmd_change_song()
     // Check for song lockout timer first
     if (p_ptr->song_lockout_timer > 0)
     {
-        char buf[80];
+        char buf[256];
 
         strnfmt(buf, sizeof(buf), ui_text("You cannot sing for %d more %s."),
             p_ptr->song_lockout_timer,
@@ -1205,7 +1202,7 @@ void do_cmd_change_song()
     if (song_count == 0)
     {
         log_trace("No songs available - player knows no songs of power");
-        song_menu_show_message("You do not know any songs of power.");
+        song_menu_show_message(ui_text("You do not know any songs of power."));
         return;
     }
 
@@ -2475,6 +2472,8 @@ typedef struct ability_browser_layout
     int ability_row;
     int ability_rows;
     int ability_entry_rows;
+    int ability_state_w;
+    int ability_name_rows;
     int desc_header_row;
     int desc_row;
     int desc_rows;
@@ -2569,7 +2568,7 @@ static void ability_browser_fit_text(char* buf, size_t buflen, cptr text,
 
     len = strlen(text);
     display_width = utf8_display_width_n(text, (int)len);
-    if (display_width <= width)
+    if (len <= (size_t)width && display_width <= width)
     {
         if (len < buflen)
         {
@@ -2599,11 +2598,8 @@ static void ability_browser_fit_text(char* buf, size_t buflen, cptr text,
 
     {
         int copy_len = ability_browser_utf8_prefix_len(text, width - 1);
-
-        if (copy_len >= (int)buflen)
-            copy_len = utf8_safe_prefix_len(text, (int)buflen - 2);
-        if (copy_len < 0)
-            copy_len = 0;
+        copy_len = utf8_safe_prefix_len(text,
+            MIN(copy_len, MIN(width - 1, (int)buflen - 2)));
 
         SDL_memcpy(buf, text, (size_t)copy_len);
         buf[copy_len] = '\0';
@@ -2667,6 +2663,37 @@ static byte ability_browser_selected_attr(byte source_attr)
 
 static bool ability_browser_wrap_next(cptr* cursor, int width, char* line,
     size_t line_len);
+
+static int ability_browser_summary_width(const ability_browser_layout* layout,
+    int row)
+{
+#ifdef USE_SDL
+    int end = sdl_menu_font_button_available_columns(row,
+        layout->visible_col + layout->visible_w);
+    return MAX(1, end - layout->visible_col);
+#else
+    (void)row;
+    return layout->visible_w;
+#endif
+}
+
+static int ability_browser_summary_rows(const ability_browser_layout* layout,
+    cptr summary)
+{
+    int limit = layout->term_hgt > 18
+        ? MAX(1, MIN(4, layout->term_hgt - sdl_touch_menu_button_reserved_rows() - 8))
+        : 1;
+    int used = 0;
+    char line[180];
+
+    while (used < limit && ability_browser_wrap_next(&summary,
+        ability_browser_summary_width(layout, layout->summary_row + used),
+        line, sizeof(line)))
+    {
+        ++used;
+    }
+    return MAX(1, used);
+}
 
 static int ability_browser_wrapped_rows(cptr text, int width)
 {
@@ -2801,7 +2828,6 @@ static void ability_browser_init_layout_normal(ability_browser_layout* layout,
     int ability_w;
     int visible_col;
     int visible_w;
-    int max_summary_rows;
     bool portrait;
 
     Term_get_size(&layout->term_wid, &layout->term_hgt);
@@ -2828,11 +2854,7 @@ static void ability_browser_init_layout_normal(ability_browser_layout* layout,
     portrait = sdl_mobile_portrait_layout_active();
     layout->title_row = 0;
     layout->summary_row = (layout->term_hgt > 1) ? 1 : 0;
-    max_summary_rows = MAX(1, layout->term_hgt - 8);
-    layout->summary_rows = portrait
-        ? MIN(ability_browser_wrapped_rows(summary, layout->visible_w),
-            max_summary_rows)
-        : 1;
+    layout->summary_rows = ability_browser_summary_rows(layout, summary);
     layout->skill_row = layout->summary_row + layout->summary_rows;
     if (layout->skill_row >= layout->term_hgt)
     {
@@ -2843,6 +2865,8 @@ static void ability_browser_init_layout_normal(ability_browser_layout* layout,
     }
     layout->prompt_row = layout->term_hgt - 1
         - sdl_touch_menu_button_reserved_rows();
+    if (sdl_touch_only_device_active())
+        layout->prompt_row++;
     ability_browser_layout_skill_tabs(layout, skill_options, skill_cur,
         portrait);
     layout->header_row = (layout->term_hgt
@@ -2891,7 +2915,7 @@ static void ability_browser_init_layout_normal(ability_browser_layout* layout,
     layout->desc_row = layout->list_row;
     layout->desc_rows = layout->list_rows;
 
-    if (portrait && layout->list_rows >= 3)
+    if ((portrait || layout->visible_w < 60) && layout->list_rows >= 3)
     {
         int ability_rows = MAX(ability_count, 1);
         int desc_rows;
@@ -2936,7 +2960,6 @@ static void ability_browser_init_layout(ability_browser_layout* layout,
     int ability_w;
     int visible_col;
     int visible_w;
-    int max_summary_rows;
     bool portrait;
 
     Term_get_size(&layout->term_wid, &layout->term_hgt);
@@ -2963,11 +2986,7 @@ static void ability_browser_init_layout(ability_browser_layout* layout,
     portrait = sdl_mobile_portrait_layout_active();
     layout->title_row = 0;
     layout->summary_row = (layout->term_hgt > 1) ? 1 : 0;
-    max_summary_rows = MAX(1, layout->term_hgt - 8);
-    layout->summary_rows = portrait && layout->term_hgt > 18
-        ? MIN(ability_browser_wrapped_rows(summary, layout->visible_w),
-            max_summary_rows)
-        : 1;
+    layout->summary_rows = ability_browser_summary_rows(layout, summary);
     layout->skill_row = layout->summary_row + layout->summary_rows;
     if (layout->skill_row >= layout->term_hgt)
     {
@@ -2978,6 +2997,8 @@ static void ability_browser_init_layout(ability_browser_layout* layout,
     }
     layout->prompt_row = layout->term_hgt - 1
         - sdl_touch_menu_button_reserved_rows();
+    if (sdl_touch_only_device_active())
+        layout->prompt_row++;
     ability_browser_layout_skill_tabs(layout, skill_options, skill_cur,
         portrait);
     layout->header_row = (layout->term_hgt
@@ -3080,20 +3101,6 @@ static void ability_desc_add_line(ability_browser_desc_line lines[],
     (*line_count)++;
 }
 
-static void ability_desc_add_heading(ability_browser_desc_line lines[],
-    int* line_count, byte attr, cptr text)
-{
-    int heading_index;
-
-    if (!line_count)
-        return;
-
-    heading_index = *line_count;
-    ability_desc_add_line(lines, line_count, attr, text);
-    if (*line_count > heading_index)
-        lines[heading_index].keep_with_next = true;
-}
-
 static void ability_desc_add_blank(ability_browser_desc_line lines[],
     int* line_count)
 {
@@ -3116,7 +3123,8 @@ static int ability_browser_wrap_take(cptr text, int max_bytes, int max_cols)
         int char_len = utf8_sequence_len_n(text + bytes, remaining);
         int char_width;
 
-        if (char_len <= 0 || char_len > remaining)
+        /* Term_putstr also needs a grid cell for each byte. */
+        if (char_len <= 0 || char_len > remaining || bytes + char_len > max_cols)
             break;
 
         char_width = ability_browser_cell_width_n(text + bytes, char_len);
@@ -3133,7 +3141,8 @@ static int ability_browser_wrap_take(cptr text, int max_bytes, int max_cols)
             break;
     }
 
-    if (bytes >= max_bytes || text[bytes] == '\0' || text[bytes] == '\n')
+    if (bytes >= max_bytes || text[bytes] == '\0' || text[bytes] == '\n'
+        || text[bytes] == ' ' || text[bytes] == '\t')
         return bytes;
     if (last_space > 0)
         return last_space;
@@ -3162,7 +3171,8 @@ static bool ability_browser_wrap_next(cptr* cursor, int width, char* line,
         return false;
     }
 
-    take = ability_browser_wrap_take(p, (int)strlen(p), width);
+    take = ability_browser_wrap_take(p, (int)strlen(p),
+        MIN(width, (int)line_len - 1));
     if (take <= 0)
         return false;
     copy_len = take;
@@ -3284,6 +3294,16 @@ static void ability_desc_add_wrapped(ability_browser_desc_line lines[],
     ability_desc_add_wrapped_segment(lines, line_count, attr, text, width);
 }
 
+static void ability_desc_add_heading(ability_browser_desc_line lines[],
+    int* line_count, byte attr, cptr text, int width)
+{
+    int first = *line_count;
+
+    ability_desc_add_wrapped(lines, line_count, attr, text, width);
+    if (*line_count > first)
+        lines[*line_count - 1].keep_with_next = true;
+}
+
 static bool ability_menu_show_special_skill(void)
 {
     int i;
@@ -3338,10 +3358,11 @@ static void ability_browser_build_summary(int skilltype, char* summary,
     if (!summary || summary_len == 0)
         return;
 
-    if (get_sdl_menu_bigger_font() && Term && (Term->wid < 60 || Term->hgt <= 18)
+    if ((sdl_touch_only_device_active()
+            || (Term && (Term->wid < 60 || Term->hgt <= 18)))
         && skilltype >= 0 && skilltype < S_MAX)
     {
-        strnfmt(summary, summary_len, "XP %ld | %s %d (%d)",
+        strnfmt(summary, summary_len, ui_text("XP %ld | %s %d (%d)"),
             (long)p_ptr->new_exp, ui_text(skill_names_full[skilltype]),
             p_ptr->skill_base[skilltype], p_ptr->skill_use[skilltype]);
         return;
@@ -3363,8 +3384,8 @@ static void ability_browser_build_summary(int skilltype, char* summary,
     strnfmt(summary, summary_len,
         ui_text("XP %ld | %s base %d, current %d | next skill +1: %s | ability price %s"),
         (long)p_ptr->new_exp,
-        (skilltype >= 0 && skilltype < S_MAX) ? skill_names_full[skilltype]
-                                              : "Skill",
+        (skilltype >= 0 && skilltype < S_MAX) ? ui_text(skill_names_full[skilltype])
+                                              : ui_text("Skill"),
         (skilltype >= 0 && skilltype < S_MAX) ? p_ptr->skill_base[skilltype] : 0,
         (skilltype >= 0 && skilltype < S_MAX) ? p_ptr->skill_use[skilltype] : 0,
         next_skill, ability_price);
@@ -3732,19 +3753,16 @@ static int ability_browser_collect_entries(int skilltype,
             && (p_ptr->bane_type > 0))
         {
             strnfmt(entry->name, sizeof(entry->name), "%s-%s",
-                bane_name[p_ptr->bane_type], b_name + b_ptr->name);
-        }
-        else if ((skilltype == S_WIL) && (b_ptr->abilitynum == WIL_OATH)
-            && (p_ptr->oath_type > 0))
-        {
-            strnfmt(entry->name, sizeof(entry->name), "%s: %s",
-                b_name + b_ptr->name, oath_name_short(p_ptr->oath_type));
+                ui_text(bane_name[p_ptr->bane_type]),
+                ui_text(lore_text(b_name + b_ptr->name)));
         }
         else
         {
-            SDL_strlcpy(entry->name, b_name + b_ptr->name,
+            SDL_strlcpy(entry->name, ui_text(lore_text(b_name + b_ptr->name)),
                 sizeof(entry->name));
         }
+        entry->name[utf8_safe_prefix_len(entry->name,
+            (int)strlen(entry->name))] = '\0';
     }
 
     if (skilltype == S_SMT || skilltype == S_ARC || skilltype == S_MEL
@@ -3841,24 +3859,66 @@ static int ability_browser_entry_from_letter(char letter)
     return -1;
 }
 
-/* Narrow lists use full-name cards. Use one shared measured stride for this
- * entry set so rendering, touch hit rows, scroll limits and cursor placement
- * agree, including multi-line names and their separate metadata row. */
+static cptr ability_browser_state_heading(cptr heading)
+{
+    cptr separator = strstr(heading, "  ");
+    return separator ? separator + strspn(separator, " ")
+                     : heading + strlen(heading);
+}
+
+/* Use one measured stride for wrapping and input, including names in the
+ * column layout and the separate metadata rows of narrow cards. */
 static void ability_browser_size_entry_cards(ability_browser_layout* layout,
-    const ability_browser_entry entries[], int count)
+    int skilltype, const ability_browser_entry entries[], int count)
 {
     int prefix_w = indexed_menu_letters_enabled() ? 3 : 2;
-    int name_w = MAX(1, layout->ability_w - prefix_w);
+    int card_w = MAX(1, layout->ability_w - prefix_w);
+    int max_rows = layout->stacked
+        ? layout->status_row - layout->ability_row - 2 : layout->ability_rows;
     int name_rows = 1;
-    if (!get_sdl_menu_bigger_font() || layout->visible_w >= 55)
+    int metadata_rows = 1;
+    cptr heading = ui_text("Lvl Ability                       State");
+    layout->ability_state_w = MAX(8, (int)strlen(ability_browser_state_heading(heading)));
+    layout->ability_name_rows = 0;
+    for (int i = 0; i < count; ++i)
+    {
+        char state[32];
+        ability_browser_entry_state(state, sizeof(state), skilltype, &entries[i]);
+        layout->ability_state_w = MAX(layout->ability_state_w, (int)strlen(state));
+    }
+
+    if (max_rows < 2)
         return;
+
+    int column_name_w = MAX(1, card_w - 5 - layout->ability_state_w);
+    bool cards = column_name_w < 12
+        || (get_sdl_menu_bigger_font() && layout->visible_w < 55);
+    int name_w = cards ? card_w : column_name_w;
     for (int i = 0; i < count; ++i)
     {
         name_rows = MAX(name_rows,
             ability_browser_wrapped_rows(entries[i].name, name_w));
+        if (cards)
+        {
+            char state[32], level[8], metadata[96];
+            ability_browser_entry_state(state, sizeof(state), skilltype, &entries[i]);
+            strnfmt(level, sizeof(level), "%d", entries[i].b_ptr->level);
+            strnfmt(metadata, sizeof(metadata), ui_text("Level %s | %s"), level, state);
+            metadata_rows = MAX(metadata_rows,
+                ability_browser_wrapped_rows(metadata, card_w));
+        }
     }
-    layout->ability_entry_rows = name_rows + 1;
-    if (layout->stacked)
+    if (cards)
+    {
+        metadata_rows = MIN(metadata_rows, max_rows - 1);
+        layout->ability_name_rows = MIN(name_rows, max_rows - metadata_rows);
+        layout->ability_entry_rows = layout->ability_name_rows + metadata_rows;
+    }
+    else
+    {
+        layout->ability_entry_rows = MIN(name_rows, max_rows);
+    }
+    if (layout->stacked && layout->ability_entry_rows > 1)
     {
         int rows = MAX(layout->ability_entry_rows,
             (layout->ability_rows / layout->ability_entry_rows)
@@ -3878,19 +3938,36 @@ static void ability_browser_draw_ability_list(
     int prefix_w = indexed_menu_letters_enabled() ? 3 : 2;
     int level_col = layout->ability_col + prefix_w;
     int name_col = level_col + 4;
-    int state_col = layout->ability_col + layout->ability_w - 8;
+    int end_col = layout->ability_col + layout->ability_w;
+    int state_col = MAX(name_col + 2, end_col - layout->ability_state_w);
     int name_w = state_col - name_col - 1;
     int entry_rows = MAX(layout->ability_entry_rows, 1);
     int visible_entries = MAX(layout->ability_rows / entry_rows, 1);
+    bool cards = layout->ability_name_rows > 0;
 
-    if (name_w < 1)
-        name_w = 1;
-    if (state_col <= name_col)
-        state_col = layout->ability_col + layout->ability_w;
+    if (cards)
+    {
+        ability_browser_put_fitted(layout->ability_col, layout->header_row,
+            layout->ability_w, TERM_SLATE, ui_text("Abilities"));
+    }
+    else
+    {
+        cptr heading = ui_text("Lvl Ability                       State");
+        cptr state_heading = ability_browser_state_heading(heading);
+        int heading_bytes = (int)(state_heading - heading);
+        int heading_w = state_col - layout->ability_col - 1;
 
-    ability_browser_put_fitted(layout->ability_col, layout->header_row,
-        layout->ability_w, TERM_SLATE, get_sdl_menu_bigger_font() && layout->visible_w < 55
-            ? ui_text("Abilities (scroll)") : ui_text("Lvl Ability                       State"));
+        while (heading_bytes > 0 && heading[heading_bytes - 1] == ' ')
+            --heading_bytes;
+        if (heading_bytes <= heading_w)
+            Term_putstr(layout->ability_col, layout->header_row, heading_bytes,
+                TERM_SLATE, heading);
+        else
+            ability_browser_put_fitted(layout->ability_col, layout->header_row,
+                heading_w, TERM_SLATE, ui_text("Abilities"));
+        ability_browser_put_fitted(state_col, layout->header_row,
+            end_col - state_col, TERM_SLATE, state_heading);
+    }
 
     for (int i = 0; i < visible_entries; i++)
     {
@@ -3942,50 +4019,44 @@ static void ability_browser_draw_ability_list(
             indexed_menu_normal_prefix(prefix, sizeof(prefix), idx);
         Term_putstr(layout->ability_col, y, prefix_w, prefix_attr, prefix);
 
-        strnfmt(level, sizeof(level), "%2d", entry->b_ptr->level);
-        if (get_sdl_menu_bigger_font() && layout->visible_w < 55)
+        ability_browser_entry_state(state, sizeof(state), skilltype, entry);
+        if (cards)
         {
             int card_col = layout->ability_col + prefix_w;
             int card_w = MAX(1, layout->ability_w - prefix_w);
-            char metadata[64];
-            cptr level_text = level;
-            while (*level_text == ' ')
-                ++level_text;
+            char metadata[96];
+            cptr metadata_cursor = metadata;
+
+            strnfmt(level, sizeof(level), "%d", entry->b_ptr->level);
+            strnfmt(metadata, sizeof(metadata), ui_text("Level %s | %s"), level, state);
             name_cursor = entry->name;
-            for (int line_idx = 0; line_idx < entry_rows - 1; ++line_idx)
+            for (int line_idx = 0; line_idx < entry_rows; ++line_idx)
             {
                 char line[96];
-                if (!ability_browser_wrap_next(&name_cursor, card_w,
+                bool name_line = line_idx < layout->ability_name_rows;
+                cptr* cursor = name_line ? &name_cursor : &metadata_cursor;
+                if (!ability_browser_wrap_next(cursor, card_w,
                         line, sizeof(line)))
                     line[0] = '\0';
                 ability_browser_put_fitted(card_col, y + line_idx,
-                    card_w, row_attr, line);
+                    card_w, name_line ? row_attr : state_attr, line);
             }
-            ability_browser_entry_state(state, sizeof(state), skilltype, entry);
-            strnfmt(metadata, sizeof(metadata), ui_text("Level %s | %s"), level_text, state);
-            ability_browser_put_fitted(card_col, y + entry_rows - 1,
-                card_w, state_attr, metadata);
             continue;
         }
+        strnfmt(level, sizeof(level), "%2d", entry->b_ptr->level);
         ability_browser_put_fitted(level_col, y, 2, level_attr, level);
         name_cursor = entry->name;
-        for (int line_idx = 0; line_idx < entry_rows; line_idx++) {
+        for (int line_idx = 0; line_idx < entry_rows; ++line_idx)
+        {
             char name_line[96];
-
-            if (!ability_browser_wrap_next(&name_cursor, name_w, name_line,
-                    sizeof(name_line)))
-            {
-                name_line[0] = '\0';
-            }
+            if (!ability_browser_wrap_next(&name_cursor, name_w,
+                    name_line, sizeof(name_line)))
+                break;
             ability_browser_put_fitted(name_col, y + line_idx, name_w,
                 row_attr, name_line);
         }
-
-        ability_browser_entry_state(state, sizeof(state), skilltype, entry);
-        ability_browser_put_fitted(state_col, y,
-            layout->ability_col + layout->ability_w - state_col,
+        ability_browser_put_fitted(state_col, y, end_col - state_col,
             state_attr, state);
-
     }
 }
 
@@ -4207,7 +4278,8 @@ static void ability_browser_add_prerequisites(
         return;
 
     ability_desc_add_blank(lines, line_count);
-    ability_desc_add_heading(lines, line_count, TERM_YELLOW, "Requirements");
+    ability_desc_add_heading(lines, line_count, TERM_YELLOW,
+        ui_text("Requirements"), width);
 
     strnfmt(buf, sizeof(buf), ui_text("Skill: %d %s base (%d now)"),
         b_ptr->level, ui_text(skill_names_full[skilltype]),
@@ -4238,16 +4310,16 @@ static void ability_browser_add_prerequisites(
                 ? TERM_L_GREEN
                 : TERM_L_DARK;
 
-            strnfmt(buf, sizeof(buf), "%s%s",
-                (j == 0) ? "Ability: " : "or ",
-                b_name + prereq->name);
+            strnfmt(buf, sizeof(buf), j == 0 ? ui_text("Ability: %s")
+                                             : ui_text("or %s"),
+                ui_text(lore_text(b_name + prereq->name)));
             ability_desc_add_wrapped(lines, line_count, attr, buf, width);
         }
     }
     else if (b_ptr->prereqs > 0)
     {
-        ability_desc_add_line(lines, line_count, TERM_GREEN,
-            "Ability: Quick Study bypasses prerequisites");
+        ability_desc_add_wrapped(lines, line_count, TERM_GREEN,
+            ui_text("Ability: Quick Study bypasses prerequisites"), width);
     }
 
     if (skilltype != S_SPC
@@ -4339,7 +4411,7 @@ static void ability_browser_add_current_blocks(
         else
         {
             SDL_strlcpy(buf,
-                "Current bonus: +0 stealth (no monsters encountered yet)",
+                ui_text("Current bonus: +0 stealth (no monsters encountered yet)"),
                 sizeof(buf));
         }
 
@@ -4357,7 +4429,7 @@ static void ability_browser_add_current_blocks(
         strnfmt(buf, sizeof(buf),
             learned
                 ? ui_text("Current bonus: +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)")
-                : "With current equipment: +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)",
+                : ui_text("With current equipment: +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)"),
             protection_bonus, evasion_bonus, armour_weight / 10,
             armour_weight % 10);
         ability_desc_add_blank(lines, line_count);
@@ -4450,13 +4522,14 @@ static int ability_browser_build_description(int skilltype,
 
     if (!entry || !entry->b_ptr)
     {
-        ability_desc_add_line(lines, &line_count, TERM_L_DARK,
-            ui_text("No abilities available for this skill."));
+        ability_desc_add_wrapped(lines, &line_count, TERM_L_DARK,
+            ui_text("No abilities available for this skill."), width);
         return line_count;
     }
 
     b_ptr = entry->b_ptr;
-    ability_desc_add_line(lines, &line_count, TERM_YELLOW, entry->name);
+    ability_desc_add_wrapped(lines, &line_count, TERM_YELLOW, entry->name,
+        width);
 
     cptr restriction = player_ability_restriction(skilltype, b_ptr->abilitynum);
     if (restriction)
@@ -4516,14 +4589,14 @@ static int ability_browser_build_description(int skilltype,
         if (broken_message && broken_message[0])
         {
             ability_desc_add_heading(lines, &line_count, TERM_RED,
-                ui_text("Broken oath"));
+                ui_text("Broken oath"), width);
             ability_desc_add_wrapped(lines, &line_count, TERM_RED,
                 broken_message, width);
         }
         else
         {
-            ability_desc_add_line(lines, &line_count, TERM_RED,
-                ui_text("Broken oath"));
+            ability_desc_add_wrapped(lines, &line_count, TERM_RED,
+                ui_text("Broken oath"), width);
         }
     }
     else
@@ -4541,7 +4614,7 @@ static int ability_browser_build_description(int skilltype,
         {
             ability_desc_add_blank(lines, &line_count);
             ability_desc_add_heading(lines, &line_count, TERM_YELLOW,
-                ui_text("Effect"));
+                ui_text("Effect"), width);
             ability_desc_add_wrapped(lines, &line_count, TERM_L_WHITE,
                 effect_text, width);
         }
@@ -4553,7 +4626,7 @@ static int ability_browser_build_description(int skilltype,
         {
             ability_desc_add_blank(lines, &line_count);
             ability_desc_add_heading(lines, &line_count, TERM_YELLOW,
-                ui_text("Lore"));
+                ui_text("Lore"), width);
             ability_desc_add_wrapped(lines, &line_count, TERM_SLATE,
                 desc_text, width);
         }
@@ -4729,9 +4802,17 @@ static void ability_browser_draw_colored_text_line_ex(int col, int row,
 
     ability_browser_fit_text(fitted, sizeof(fitted), text, width);
 
+    /* Colored fragments start at their byte positions in the terminal.
+     * Keep multibyte prose together so the renderer can space its glyphs. */
+    fitted_len = (int)strlen(fitted);
+    if (utf8_has_non_ascii_n(fitted, fitted_len))
+    {
+        Term_putstr(col, row, fitted_len, base_attr, fitted);
+        return;
+    }
+
     display_limit = col + width;
     display_cursor = col;
-    fitted_len = (int)strlen(fitted);
     while (fitted[offset] && display_cursor < display_limit)
     {
         byte attr = base_attr;
@@ -4787,7 +4868,7 @@ static void ability_browser_draw_description(
     const ability_browser_desc_line lines[], int line_count, int desc_top,
     bool focused)
 {
-    char label[64];
+    cptr heading = ui_text("Information");
     int visible_rows = layout->desc_rows;
     int content_rows = visible_rows;
     int header_row = layout->stacked ? layout->desc_header_row
@@ -4803,15 +4884,23 @@ static void ability_browser_draw_description(
     }
 
     ability_browser_put_fitted(layout->desc_col, header_row,
-        layout->desc_w, focused ? TERM_L_BLUE : TERM_SLATE, "Information");
+        layout->desc_w, focused ? TERM_L_BLUE : TERM_SLATE, heading);
 
     if (desc_top > 0 || line_count > content_rows)
     {
-        strnfmt(label, sizeof(label), "[%d-%d/%d]", desc_top + 1,
+        char counter[32];
+
+        strnfmt(counter, sizeof(counter), "[%d-%d/%d]", desc_top + 1,
             MIN(desc_top + content_rows, line_count), line_count);
-        ability_browser_put_fitted(
-            layout->desc_col + MAX(0, layout->desc_w - (int)strlen(label)),
-            header_row, (int)strlen(label), TERM_L_BLUE, label);
+        int heading_bytes = (int)strlen(heading);
+        int counter_bytes = (int)strlen(counter);
+        int heading_w = MAX(heading_bytes,
+            ability_browser_cell_width_n(heading, heading_bytes));
+
+        if (heading_w + counter_bytes < layout->desc_w)
+            ability_browser_put_fitted(
+                layout->desc_col + layout->desc_w - counter_bytes,
+                header_row, counter_bytes, TERM_L_BLUE, counter);
     }
 
     for (int i = 0; i < visible_rows; i++)
@@ -4842,12 +4931,22 @@ static void ability_browser_draw_summary(const ability_browser_layout* layout,
 
     if (skilltype >= 0 && skilltype < S_MAX && skilltype != S_SPC)
     {
-        train_start = strstr(summary, " | ");
-        if (train_start)
+        /* Localized summaries retain the pipe-delimited groups. The two
+         * final separators enclose the training price in the full summary. */
+        const char* at = summary;
+        int separators = 0;
+
+        while ((at = strstr(at, " | ")) != NULL)
         {
-            train_start += 3;
-            train_end = strstr(train_start, ui_text(" | ability price"));
+            train_start = train_end;
+            train_end = at;
+            separators++;
+            at += 3;
         }
+        if (separators >= 3)
+            train_start += 3;
+        else
+            train_start = NULL;
     }
 
     for (int row_offset = 0; row_offset < layout->summary_rows; row_offset++)
@@ -4855,19 +4954,20 @@ static void ability_browser_draw_summary(const ability_browser_layout* layout,
         const char* line_start;
         const char* line_end;
         int row = layout->summary_row + row_offset;
+        int width = ability_browser_summary_width(layout, row);
 
         Term_erase(layout->visible_col, row, layout->visible_w);
         while (*cursor == ' ' || *cursor == '\t' || *cursor == '\n')
             cursor++;
         line_start = cursor;
-        if (!ability_browser_wrap_next(&cursor, layout->visible_w, line,
+        if (!ability_browser_wrap_next(&cursor, width, line,
                 sizeof(line)))
         {
             continue;
         }
         line_end = line_start + strlen(line);
         ability_browser_draw_colored_text_line_ex(layout->visible_col, row,
-            layout->visible_w, TERM_WHITE, line, false);
+            width, TERM_WHITE, line, false);
 
         if (train_start && train_end && line_end > train_start
             && line_start < train_end)
@@ -4880,11 +4980,9 @@ static void ability_browser_draw_summary(const ability_browser_layout* layout,
                 : train_end;
             int prefix_bytes = (int)(segment_start - line_start);
             int segment_bytes = (int)(segment_end - segment_start);
-            int prefix_w = ability_browser_cell_width_n(line_start,
-                prefix_bytes);
-            int segment_w = ability_browser_cell_width_n(segment_start,
-                segment_bytes);
-            int segment_col = layout->visible_col + prefix_w;
+            int segment_w = MAX(segment_bytes,
+                ability_browser_cell_width_n(segment_start, segment_bytes));
+            int segment_col = layout->visible_col + prefix_bytes;
             byte train_attr = train_hovered
                 ? ability_browser_selected_attr(TERM_L_BLUE)
                 : TERM_L_BLUE;
@@ -4907,14 +5005,17 @@ static void ability_browser_draw_frame(const ability_browser_layout* layout,
     int skilltype, cptr summary, bool train_hovered)
 {
     char title[96];
+    int title_w = ability_browser_summary_width(layout, layout->title_row);
 
     Term_clear();
 
     strnfmt(title, sizeof(title), ui_text("Abilities - %s"),
-        (skilltype >= 0 && skilltype < S_MAX) ? skill_names_full[skilltype]
+        (skilltype >= 0 && skilltype < S_MAX) ? ui_text(skill_names_full[skilltype])
                                               : ui_text("Skills"));
-    ability_browser_put_fitted(layout->visible_col, layout->title_row,
-        layout->visible_w, TERM_L_WHITE + TERM_SHADE, title);
+    if (!terminal_prompt_fits(title, title_w, true))
+        SDL_strlcpy(title, ui_text("Abilities"), sizeof(title));
+    ability_browser_put_fitted(layout->visible_col, layout->title_row, title_w,
+        TERM_L_WHITE + TERM_SHADE, title);
     ability_browser_draw_summary(layout, skilltype, summary, train_hovered);
 
     for (int i = layout->visible_col;
@@ -4982,6 +5083,9 @@ static void ability_browser_draw_prompt(const ability_browser_layout* layout)
 {
     char prompt[180];
 
+    if (sdl_touch_only_device_active())
+        return;
+
     Term_erase(layout->visible_col, layout->prompt_row, layout->visible_w);
 
     if (steamdeck_controls_active())
@@ -5017,23 +5121,6 @@ static void ability_browser_draw_prompt(const ability_browser_layout* layout)
         ability_browser_put_fitted(layout->visible_col, layout->prompt_row,
             layout->visible_w, TERM_L_DARK, prompt);
     }
-    else if (sdl_touch_only_device_active())
-    {
-        /* Keep the tappable action words (buy/toggle, train, prev skill,
-         * scroll, i skills) present: ability_browser_register_prompt_clicks()
-         * below scans this string for them, so dropping them would remove
-         * those tap targets on touch. */
-        const char* variants[] = {
-            ui_text("Tap row to select; selected row buy/toggle, train, prev skill, scroll, i skills"),
-            ui_text("Selected row: buy/toggle, train, scroll, i skills"),
-            ui_text("Selected row buy/toggle")
-        };
-
-        terminal_prompt_pick_variant(prompt, sizeof(prompt), layout->visible_w,
-            false, variants, N_ELEMENTS(variants));
-        ability_browser_put_fitted(layout->visible_col, layout->prompt_row,
-            layout->visible_w, TERM_SLATE, prompt);
-    }
     else
     {
         const char* variants[] = {
@@ -5049,6 +5136,27 @@ static void ability_browser_draw_prompt(const ability_browser_layout* layout)
     }
 
     ability_browser_register_prompt_clicks(layout, prompt);
+}
+
+static void ability_browser_register_touch_buttons(int skilltype,
+    const ability_browser_entry* selected)
+{
+    if (!sdl_touch_only_device_active())
+        return;
+
+    if (selected)
+    {
+        bool known = p_ptr->have_ability[skilltype][selected->abilitynum];
+
+        ui_menu_click_add_touch_button(ABILITY_MENU_CLICK_ACTION,
+            known ? "Toggle" : "Learn", TERM_L_BLUE);
+    }
+
+    if (skilltype != S_SPC)
+        ui_menu_click_add_touch_button(ABILITY_MENU_CLICK_TRAIN, "Train",
+            TERM_WHITE);
+    ui_menu_click_add_touch_button(ABILITY_MENU_CLICK_SKILL_ALLOCATE, "Skills",
+        TERM_WHITE);
 }
 
 static bool ability_browser_activate_choice(int skilltype, int abilitynum)
@@ -5193,7 +5301,8 @@ static bool ability_browser_activate_choice(int skilltype, int abilitynum)
             if (banechoice > 0)
             {
                 strnfmt(gain_name, sizeof(gain_name), "%s-%s",
-                    bane_name[banechoice], b_name + b_ptr->name);
+                    ui_text(bane_name[banechoice]),
+                    ui_text(lore_text(b_name + b_ptr->name)));
             }
             else if (oathchoice > 0)
             {
@@ -5202,7 +5311,7 @@ static bool ability_browser_activate_choice(int skilltype, int abilitynum)
             }
             else
             {
-                SDL_strlcpy(gain_name, b_name + b_ptr->name,
+                SDL_strlcpy(gain_name, ui_text(lore_text(b_name + b_ptr->name)),
                     sizeof(gain_name));
             }
 
@@ -6203,7 +6312,7 @@ void do_cmd_ability_screen(void)
         ability_browser_layout layout;
         ability_browser_entry entries[ABILITIES_MAX];
         ability_browser_desc_line desc_lines[ABILITY_BROWSER_DESC_MAX_LINES];
-        char summary[160];
+        char summary[256];
         int skill_options;
         int skilltype;
         int entry_count;
@@ -6230,13 +6339,6 @@ void do_cmd_ability_screen(void)
         skilltype = skill_cur;
         entry_count = ability_browser_collect_entries(skilltype, entries,
             ABILITIES_MAX);
-        ability_browser_build_summary(skilltype, summary, sizeof(summary));
-        ability_browser_init_layout(&layout, entry_count, summary,
-            skill_options, skill_cur);
-        ability_browser_size_entry_cards(&layout, entries, entry_count);
-        ability_visible_entries = MAX(1, layout.ability_rows
-            / MAX(layout.ability_entry_rows, 1));
-
         if (entry_count <= 0)
         {
             entry_cur = 0;
@@ -6249,6 +6351,22 @@ void do_cmd_ability_screen(void)
             if (entry_cur < 0)
                 entry_cur = 0;
         }
+
+        (void)Term_set_extra_cursor(false, 0, 0, false);
+        ui_menu_click_begin();
+        ui_menu_click_set_hover_enabled(true);
+        ui_menu_click_set_outside_cancel_enabled(true);
+        ui_menu_click_set_touch_exit_button(true);
+        ui_menu_click_set_touch_category(SDL_TOUCH_MENU_CATEGORY_OTHER);
+        ability_browser_register_touch_buttons(skilltype,
+            (entry_count > 0) ? &entries[entry_cur] : NULL);
+
+        ability_browser_build_summary(skilltype, summary, sizeof(summary));
+        ability_browser_init_layout(&layout, entry_count, summary,
+            skill_options, skill_cur);
+        ability_browser_size_entry_cards(&layout, skilltype, entries, entry_count);
+        ability_visible_entries = MAX(1, layout.ability_rows
+            / MAX(layout.ability_entry_rows, 1));
 
         viewport_scrolled = ui_scroll_area_take_touch_scrolled();
         if (sdl_touch_only_device_active() || viewport_scrolled)
@@ -6285,12 +6403,6 @@ void do_cmd_ability_screen(void)
         if (desc_top < 0)
             desc_top = 0;
 
-        (void)Term_set_extra_cursor(false, 0, 0, false);
-        ui_menu_click_begin();
-        ui_menu_click_set_hover_enabled(true);
-        ui_menu_click_set_outside_cancel_enabled(true);
-        ui_menu_click_set_touch_exit_button(true);
-        ui_menu_click_set_touch_category(SDL_TOUCH_MENU_CATEGORY_OTHER);
         ui_scroll_area_begin_cols(layout.ability_col,
             layout.ability_col + layout.ability_w - 1, layout.ability_row,
             layout.ability_row + layout.ability_rows - 1,
@@ -6426,7 +6538,7 @@ void do_cmd_ability_screen(void)
                         desc_top = 0;
                         if (click_action == UI_MENU_CLICK_HOVER)
                             continue;
-                        if (!same)
+                        if (!same || sdl_touch_only_device_active())
                             continue;
                         ch = ' ';
                     }

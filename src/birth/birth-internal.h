@@ -118,7 +118,7 @@ int birth_wrap_col(int indent);
 cptr birth_wrap_line(cptr text, int width, char* buf, size_t buflen);
 int birth_utf8_prefix_len(cptr text, int max_cols);
 int birth_wrapped_line_count(cptr text, int indent);
-void birth_put_wrapped_text(byte attr, cptr text, int row, int col);
+int birth_put_wrapped_text(byte attr, cptr text, int row, int col);
 void birth_put_str_fit(byte attr, cptr text, int row, int col);
 void birth_invalidate_cells(int col, int row, int width);
 int birth_wrapped_entry_lines(cptr entries[], int entry_n, int width,

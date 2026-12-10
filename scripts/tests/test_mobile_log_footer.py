@@ -19,7 +19,15 @@ harness=harness.replace('static void text_out_to_screen(byte a,cptr t){}','stati
 harness=harness.replace('bool playing,is_dead,quit_to_menu,leaving;','bool playing,is_dead,quit_to_menu,leaving;unsigned redraw;')
 fixtures=r'''
 #define USE_SDL
-static cptr ui_text(cptr text){return text;}
+static bool cyrillic_filters;
+static cptr ui_text(cptr text){
+ if(cyrillic_filters){
+  if(!strcmp(text,"All"))return "Все";
+  if(!strcmp(text,"Combat"))return "Бой";
+  if(!strcmp(text,"Notes"))return "Заметки";
+ }
+ return text;
+}
 #define SDL_strlcpy(d,s,n) snprintf(d,n,"%s",s)
 #define KTRL(c) ((c)&31)
 #define SDL_MENU_FONT_MESSAGES SDL_MENU_FONT_HELP
@@ -56,7 +64,11 @@ static int cursor_y,cursor_x,body_bottom_seen,prompt_seen;static char reached[81
 static void Term_gotoxy(int x,int y){cursor_x=x;cursor_y=y;}
 static void text_out_to_screen(byte a,cptr t){assert(cursor_y>=0&&cursor_y<=body_bottom_seen);assert(cursor_x+(int)strlen(t)<=test_w);strncat(reached,t,sizeof(reached)-strlen(reached)-1);cursor_x+=strlen(t);}
 static int utf8_sequence_len(cptr s){return *s?1:0;}
-static int utf8_display_width_n(cptr s,int n){return n;}
+static int utf8_display_width_n(cptr s,int n){
+ int width=0;
+ for(int i=0;i<n;++i)if(((unsigned char)s[i]&0xc0)!=0x80)++width;
+ return width;
+}
 static int utf8_safe_prefix_len(cptr s,int n){return n;}
 static int sdl_touch_menu_button_reserved_rows(void){assert(!measuring_menu||exit_registered);return touch_only?reserved:0;}
 static int sdl_menu_font_button_available_columns(int row,int columns){return row==1?MIN(columns,18):columns;}
@@ -148,12 +160,22 @@ int main(void){
   assert(strstr(reached,"FIRST")&&strstr(reached,"LASTTAIL")&&strstr(reached,"COMBATTAIL")&&strstr(reached,"OLDESTTAIL"));
   assert(prompt_seen==prompt&&!restores&&!scale_depth&&!pane_depth);
  }
+ cyrillic_filters=true;
+ test_w=80;test_h=24;touch_only=false;
+ log_history_filter_control translated[4];
+ log_history_filter_layout(test_w,translated);
+ int same_row_pairs=0;
+ for(int i=1;i<4;i++)if(translated[i].row==translated[i-1].row){
+  assert(translated[i].col>translated[i-1].col+(int)strlen(translated[i-1].label)+2);
+  ++same_row_pairs;
+ }
+ assert(same_row_pairs>0);
  puts("Actual Log/Combat/Notes caller: populated wrapping, oversized tails, reserved hint/body and Exit passed");
 }
 '''
 msys=Path(r'C:\msys64\mingw64\bin');cc=os.environ.get('CC') or shutil.which('gcc') or str(msys/'gcc.exe')
 env=os.environ.copy();env['PATH']=str(msys)+os.pathsep+str(msys.parent/'usr/bin')+os.pathsep+env.get('PATH','')
 with tempfile.TemporaryDirectory(prefix='sil-log-footer-') as tmp:
- src=Path(tmp)/'test.c';exe=Path(tmp)/'check.exe';src.write_text(harness+combat_line_type+fixtures+'\n'.join(parts)+main)
+ src=Path(tmp)/'test.c';exe=Path(tmp)/'check.exe';src.write_text(harness+combat_line_type+fixtures+'\n'.join(parts)+main,encoding='utf-8')
  subprocess.run([cc,'-std=c17',str(src),'-o',str(exe)],check=True,env=env)
  subprocess.run([str(exe)],check=True,env=env)

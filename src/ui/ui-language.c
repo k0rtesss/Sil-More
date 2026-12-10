@@ -22,6 +22,8 @@ typedef struct ui_catalogue {
  * Menus may retain translated labels across a switch, so keep loaded catalogues
  * until shutdown. */
 static size_t language_index;
+/* A preview may be open while another preference is saved. */
+static size_t preferred_language_index;
 static ui_catalogue *catalogues;
 
 static int compare_entries(const void *a, const void *b)
@@ -72,8 +74,18 @@ static bool matching_format(const char *source, const char *translation)
     }
 }
 
+static bool uses_literal_percent(const char *source)
+{
+    /* Keep this list in sync with check_ui_translation.py. These descriptions
+     * are displayed as text, so translations may spell the percentage out. */
+    return streq(source, "Enlarge gameplay UI text by 50%. Each menu keeps its own font choice.")
+        || streq(source, "Enlarge this menu's text by 50%. You can also tap B in its corner.")
+        || streq(source, "More stairs (50% more; double max)")
+        || streq(source, "Rings cost 30 percent less to create and ring slots are treated as major slots.");
+}
+
 static bool index_catalogue(ui_catalogue_index *index, const cJSON *group,
-    const char *code)
+    const char *code, bool allow_literal_percent)
 {
     if (!cJSON_IsObject(group)) return false;
     size_t capacity = (size_t)cJSON_GetArraySize(group);
@@ -92,7 +104,8 @@ static bool index_catalogue(ui_catalogue_index *index, const cJSON *group,
         if (previous && streq(previous->string, entry->string)) return false;
         previous = entry;
         if (cJSON_IsString(entry) && entry->string[0] && entry->valuestring[0]
-            && matching_format(entry->string, entry->valuestring))
+            && (matching_format(entry->string, entry->valuestring)
+                || (allow_literal_percent && uses_literal_percent(entry->string))))
             index->entries[index->count++] = entry;
         else
             log_warn("Ignoring invalid UI translation for '%s' in locale '%s'",
@@ -144,9 +157,9 @@ static const ui_catalogue *load_catalogue(void)
     if (!cJSON_IsNumber(version) || version->valuedouble != 1
         || (language && (!cJSON_IsString(language) || !streq(language->valuestring, code)))
         || !index_catalogue(&catalogue->strings,
-            cJSON_GetObjectItemCaseSensitive(document, "strings"), code)
+            cJSON_GetObjectItemCaseSensitive(document, "strings"), code, true)
         || !index_catalogue(&catalogue->messages,
-            cJSON_GetObjectItemCaseSensitive(document, "messages"), code)) {
+            cJSON_GetObjectItemCaseSensitive(document, "messages"), code, false)) {
         clear_catalogue(catalogue);
         log_warn("Could not load UI translations for locale '%s' from '%s'", code, path);
     }
@@ -173,22 +186,40 @@ const char *ui_language(void)
     return tutorial_available_locales(&count)[language_index].code;
 }
 
-void ui_set_language(const char *code)
+const char *ui_preferred_language(void)
+{
+    size_t count;
+    return tutorial_available_locales(&count)[preferred_language_index].code;
+}
+
+static size_t find_language_index(const char *code)
 {
     size_t count;
     const tutorial_locale *locales = tutorial_available_locales(&count);
-    size_t next = 0;
     for (size_t i = 1; code && i < count; ++i) {
-        if (streq(code, locales[i].code)) {
-            next = i;
-            break;
-        }
+        if (streq(code, locales[i].code)) return i;
     }
+    return 0;
+}
+
+static void show_language(size_t next)
+{
     if (next == language_index) return;
     language_index = next;
 #ifdef USE_SDL
     sdl_ui_language_changed();
 #endif
+}
+
+void ui_set_language(const char *code)
+{
+    preferred_language_index = find_language_index(code);
+    show_language(preferred_language_index);
+}
+
+void ui_preview_language(const char *code)
+{
+    show_language(find_language_index(code));
 }
 
 const char *ui_text(const char *english)

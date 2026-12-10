@@ -302,6 +302,7 @@ extern errr Term_user(int n);
 extern errr Term_xtra(int n, int v);
 
 extern void Term_queue_char(int x, int y, byte a, char c, byte ta, char tc);
+extern bool term_row_cell_is_tile(const byte* attrs, const char* chars, int width, int x);
 extern void Term_queue_chars(int x, int y, int n, byte a, cptr s);
 
 extern errr Term_fresh(void);

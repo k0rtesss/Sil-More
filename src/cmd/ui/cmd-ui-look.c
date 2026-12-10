@@ -404,7 +404,7 @@ static bool unified_look_prompt_choice_key(int choice, int* key);
 
 static bool unified_look_apply_sidebar_pointer_action(unified_look_state* state,
     bool compact_look_layout, bool* need_redraw, bool* selection_redraw,
-    bool* prompt_hover_redraw)
+    bool* prompt_hover_redraw, bool* examine_sidebar)
 {
     int clicked_entity = -1;
     int click_action = UI_MENU_CLICK_PRIMARY;
@@ -429,23 +429,14 @@ static bool unified_look_apply_sidebar_pointer_action(unified_look_state* state,
         return true;
     }
 
-    if (state && state->in_sidebar_mode
-        && state->selected_entity == clicked_entity)
+    if (!state->in_sidebar_mode || state->selected_entity != clicked_entity)
     {
-        if (click_action == UI_MENU_CLICK_SECONDARY)
-            Term_keypress(' ');
-        return true;
+        unified_look_select_sidebar_entity(state, clicked_entity);
+        *need_redraw = true;
+        *selection_redraw = !compact_look_layout;
     }
 
-    unified_look_select_sidebar_entity(state, clicked_entity);
-    if (need_redraw)
-        *need_redraw = true;
-    if (selection_redraw)
-        *selection_redraw = !compact_look_layout;
-
-    if (click_action == UI_MENU_CLICK_SECONDARY)
-        Term_keypress(' ');
-
+    *examine_sidebar = click_action == UI_MENU_CLICK_SECONDARY;
     return true;
 }
 
@@ -1177,6 +1168,7 @@ void do_cmd_unified_look(void)
     bool need_redraw = true;
     bool overlay_saved = false;
     bool selection_redraw = false;
+    bool examine_sidebar = false;
     bool compact_look_layout = false;
     bool original_hide_left_panel = g_hide_left_panel;
     bool original_suppress_hidden_left_panel_overlay
@@ -1317,21 +1309,27 @@ void do_cmd_unified_look(void)
             need_redraw = false;
         }
         
-        /* Unified look keeps a saved-screen overlay active, but its terminal
-         * cursor intentionally marks the selected map cell. */
-        inkey_request_text_cursor();
-
-        /* Get input */
-        query = inkey();
-        bool pointer_click_pending = ui_menu_click_has_pending();
-
-        if (!pointer_click_pending)
+        bool pointer_click_pending = false;
+        if (examine_sidebar)
         {
-            query = steamdeck_menu_key(query, 'e', 'i');
-            if (controller_controls && query == steamdeck_alt_action_key())
-                query = 't';
-            else if (controller_controls && query == steamdeck_info_key())
-                query = 'u';
+            /* The redraw above resolved the clicked row's map coordinates. */
+            examine_sidebar = false;
+            query = ' ';
+        }
+        else
+        {
+            /* The cursor intentionally marks the selected map cell. */
+            inkey_request_text_cursor();
+            query = inkey();
+            pointer_click_pending = ui_menu_click_has_pending();
+            if (!pointer_click_pending)
+            {
+                query = steamdeck_menu_key(query, 'e', 'i');
+                if (controller_controls && query == steamdeck_alt_action_key())
+                    query = 't';
+                else if (controller_controls && query == steamdeck_info_key())
+                    query = 'u';
+            }
         }
         log_trace("Unified look key input: '%c' (%d) [char: %c, isupper: %d]", 
                  query, (int)query, (query >= 32 && query <= 126) ? query : '?', 
@@ -1467,7 +1465,7 @@ void do_cmd_unified_look(void)
                 }
                 if (unified_look_apply_sidebar_pointer_action(&state,
                         compact_look_layout, &need_redraw, &selection_redraw,
-                        &prompt_hover_redraw))
+                        &prompt_hover_redraw, &examine_sidebar))
                 {
                     if (prompt_hover_redraw)
                     {
@@ -2049,7 +2047,7 @@ command_key:
             {
                 if (unified_look_apply_sidebar_pointer_action(&state,
                         compact_look_layout, &need_redraw, &selection_redraw,
-                        NULL))
+                        NULL, &examine_sidebar))
                     break;
 
                 log_trace("EXAMINATION: Enter/Space key pressed for examination");

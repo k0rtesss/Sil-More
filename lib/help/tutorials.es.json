@@ -319,7 +319,7 @@
     "item.staff": {
       "title": "Bastones mágicos",
       "steps": [
-        "Los bastones gastan cargas para producir su efecto. Prepáralo en el tahalí para tenerlo a mano. Usarlo desde la mochila lleva más tiempo. Comprueba el efecto conocido y las cargas restantes antes de usarlo. Leer la ficha no gasta cargas."
+        "Los bastones gastan cargas para producir su efecto. Prepara uno en el tahalí para tenerlo a mano. Usarlo desde la mochila lleva más tiempo. Comprueba el efecto conocido y las cargas restantes antes de usarlo. Leer la ficha no gasta cargas."
       ],
       "source_sha256": "ffb0c70961d3a24aa91d7337dbff9a29ece2bb3afe3e879659651c9a794bc266"
     },
@@ -384,7 +384,7 @@
     "identification.brand": {
       "title": "Propiedad de arma descubierta",
       "steps": [
-        "Tu ataque ha revelado una propiedad del arma. Una marca («brand») añade un efecto elemental. Un atributo exterminador («slay») es eficaz contra ciertos tipos de criaturas. La ficha actualizada indica a qué objetivos afecta."
+        "Tu ataque ha revelado una propiedad del arma. Una marca («brand») añade un efecto elemental. Un azote («slay») es eficaz contra ciertos tipos de criaturas. La ficha actualizada indica a qué objetivos afecta."
       ],
       "source_sha256": "dea2448e0d1523614f68c3e912467dcbe6ec381a2fdc50f41e2e0703d8fba42f"
     },
@@ -475,7 +475,7 @@
     "status.darkened": {
       "title": "Tu luz se atenúa",
       "steps": [
-        "Tu luz ha sido atenuada por un efecto. Esto reduce la iluminación, incluso si tu lámpara tiene combustible. Verifica el estado «Oscurecido» y la visibilidad en las proximidades; reabastecer el combustible no elimina este efecto."
+        "Tu luz ha sido atenuada por un efecto. Esto reduce la iluminación, incluso si tu lámpara tiene combustible. Verifica el estado «Luz atenuada» y la visibilidad en las proximidades; reabastecer el combustible no elimina este efecto."
       ],
       "source_sha256": "6d2b01c076d77e9092e837f67a0755600238cf63fb9059b5aeaa3db309b2e54f"
     },
@@ -489,7 +489,7 @@
     "status.tmp_dex": {
       "title": "Destreza temporal",
       "steps": [
-        "La destreza temporal mejora las habilidades basadas en la destreza y protege la destreza de la reducción normal mientras esté activa. El efecto finaliza cuando expira."
+        "La destreza temporal mejora las habilidades basadas en la destreza y protege la destreza de la reducción normal mientras esté activa. La bonificación desaparece cuando termina el efecto."
       ],
       "source_sha256": "a683798cc3f109bdf83461bb175b81b14ae999278f8869318765239d3c05f2cf"
     },
@@ -587,7 +587,7 @@
     "status.starving": {
       "title": "Inanición",
       "steps": [
-        "{detail} La inanición causa daño y evita la regeneración de la vida. Consume alimentos nutritivos conocidos lo antes posible. Un solo objeto curativo no elimina la causa del daño."
+        "{detail} La inanición causa daño y evita la regeneración de la vida. Consume alimentos nutritivos conocidos lo antes posible. La curación por sí sola no elimina la causa del daño."
       ],
       "source_sha256": "5c9f10f645ee2a7b36c612a33886c0e42a5689469701626ecb228f43c533bf25"
     },
@@ -747,7 +747,7 @@
     "menu.settings": {
       "title": "Ajustes",
       "steps": [
-        "El tutorial tiene tres modos: Desactivado, Normal y Ampliado. Normal enseña las acciones básicas y la supervivencia. Ampliado añade lecciones detalladas. Puedes releer las lecciones descubiertas o reiniciar el progreso de esta saga. La guía de controles del dispositivo y las pistas de esqueletos tienen sus propios ajustes."
+        "El tutorial tiene tres modos: Desactivado, Normal y Ampliado. Normal enseña las acciones básicas y la supervivencia. Ampliado añade lecciones detalladas. Puedes releer las lecciones descubiertas o reiniciar el progreso del tutorial de esta saga. La guía de controles del dispositivo y las pistas de esqueletos tienen sus propios ajustes."
       ],
       "source_sha256": "ae082ca4977bc56d6c9f5214cc4bc9148d569956d1ea60eb551b36a444b69a2d"
     },
@@ -775,7 +775,7 @@
     "menu.quiver": {
       "title": "El carcaj (Quiver)",
       "steps": [
-        "El carcaj guarda grupos de flechas preparadas y tiene su propia capacidad. Selecciona un grupo para ver cantidad y acciones. Cambiar solo el grupo activo es gratis. Los demás cambios de arma conservan su coste habitual."
+        "El carcaj guarda grupos de flechas preparadas y tiene su propia capacidad. Selecciona un grupo para ver cantidad y acciones. Cambiar solo el grupo activo no consume tiempo. Los demás cambios de arma tardan lo habitual."
       ],
       "source_sha256": "92eedf94b49276036594749960f2d51ead3307dd7018dcaff403683a3f2fdf80"
     },
@@ -838,7 +838,7 @@
     "menu.main-menu": {
       "title": "El menú del juego",
       "steps": [
-        "Este menú abre las páginas de personaje, equipo, conocimientos, configuración y gestión del juego. Leer las páginas es gratuito. Acciones como equipar un objeto o iniciar un descanso consumen el tiempo normal del juego."
+        "Este menú abre las páginas de personaje, equipo, conocimientos, configuración y gestión del juego. Leer las páginas no consume turnos. Acciones como equipar un objeto o iniciar un descanso consumen el tiempo normal del juego."
       ],
       "source_sha256": "7abbf187bc4c5dcfe302dfed92a94c08980d31b3171010dee6eb825575f7903b"
     },
@@ -934,7 +934,7 @@
       "source_sha256": "0749ed53ec7d78f1d889da0db9c2ac5176771207df4e0a83eaf962859c0bff3d"
     },
     "menu.hints": {
-      "title": "Consejos",
+      "title": "Pistas",
       "steps": [
         "Aquí puedes releer pistas que hayas descubierto. Se refieren a situaciones concretas. Comprueba tu equipo y tus estados actuales antes de actuar. Las pistas de los esqueletos tienen un ajuste distinto del tutorial de juego."
       ],
@@ -1063,7 +1063,7 @@
     "ability.13.preview": {
       "title": "Ataque rápido (Rapid Attack)",
       "steps": [
-        "Otorga un ataque cuerpo a cuerpo adicional. Los ataques rápidos reciben -3 a fuerza y destreza. Antes de tu próxima acción, el primer cambio de arma activa es gratis si cambias entre armas cuerpo a cuerpo."
+        "Otorga un ataque cuerpo a cuerpo adicional. Los ataques rápidos reciben -3 a fuerza y destreza. Antes de tu próxima acción, el primer cambio de arma activa no consume tiempo si cambias entre armas cuerpo a cuerpo."
       ],
       "source_sha256": "6a4a5157790559cad0ec050f83af802663337e3108cf9de7dd87fdc199841184"
     },
@@ -1156,7 +1156,7 @@
     "ability.29.preview": {
       "title": "Tiro en movimiento (Skirmishing)",
       "steps": [
-        "Después de moverte en tu turno anterior, disparar con el arco cuesta medio turno, siempre y cuando uses solo armadura ligera. Cambiar tu arma activa por primera vez antes de tu siguiente acción es gratuito cuando cambias entre arcos."
+        "Después de moverte en tu turno anterior, disparar con el arco cuesta medio turno, siempre y cuando uses solo armadura ligera. Cambiar tu arma activa por primera vez antes de tu siguiente acción no consume tiempo cuando cambias entre arcos."
       ],
       "source_sha256": "b083273628ee1987646855972f460e37eb1db2037ccb75eecd939f45cfd8f1b4"
     },
@@ -1324,7 +1324,7 @@
     "ability.85.preview": {
       "title": "Azote (Bane)",
       "steps": [
-        "Elige un tipo de criatura para obtener bonificaciones en pruebas de habilidad enfrentadas contra ese tipo. La bonificación aumenta con cada criatura de ese tipo que mates. Consulta los tipos disponibles antes de elegir."
+        "Elige un tipo de criatura para obtener bonificaciones en pruebas de habilidad enfrentadas contra ese tipo. La bonificación aumenta a medida que matas más criaturas de ese tipo. Consulta los tipos disponibles antes de elegir."
       ],
       "source_sha256": "efb56126b165acadc0dc7ab0af6a246a6de8fb400f8469b79de6b3fe8ae3d37d"
     },
@@ -1359,7 +1359,7 @@
     "ability.90.preview": {
       "title": "Modificar trampas (Rewire Traps)",
       "steps": [
-        "Cuando desactives una trampa adecuada, en lugar de desactivarla, la reconfigurarás: dejará de ser peligrosa para ti, y los monstruos que la atraviesen podrían activar su funcionamiento modificado. Cuanto mayor sea tu margen de éxito, más difícil será para los enemigos notar o revertir el cambio."
+        "Al intentar desactivar una trampa adecuada, reconfiguras su mecanismo: dejará de ser peligrosa para ti, y los monstruos que la atraviesen podrían activar su funcionamiento modificado. Cuanto mayor sea tu margen de éxito, más difícil será para los enemigos notar o revertir el cambio."
       ],
       "source_sha256": "d2d212c13d156a22748cc1a0969615835c449d76e813b9e5431d88dce0073c28"
     },
@@ -1548,7 +1548,7 @@
     "ability.145.preview": {
       "title": "Canto de hemostasia (Song of Staunching)",
       "steps": [
-        "Cada aplicación del canto detiene la hemorragia. Por turno recuperas de media tu valor efectivo de canto dividido entre 12. Con canto 12, cada aplicación cura 1 de vida. Esta curación directa es independiente de la regeneración normal y gasta voz."
+        "Cada aplicación del canto detiene la hemorragia. Cada turno recuperas, de media, tantos puntos de vida como tu valor efectivo de canto dividido entre 12. Con canto 12, cada aplicación cura 1 de vida. Esta curación directa es independiente de la regeneración normal y gasta voz."
       ],
       "source_sha256": "f2d8986953959e8890facf66536279c32e6ec546416bf7c1c01d06562861c6c5"
     },
@@ -1667,7 +1667,7 @@
     "ability.162.preview": {
       "title": "Juramento de piedad (Oath of Mercy)",
       "steps": [
-        "Concede +1 a gracia y prohíbe atacar o dañar a hombres o elfos. También cuenta el daño indirecto. Lee los términos exactos antes de jurar."
+        "Concede +1 a gracia y prohíbe atacar o dañar a humanos o elfos. También cuenta el daño indirecto. Lee los términos exactos antes de jurar."
       ],
       "source_sha256": "c0b72e2afd5cf5ff8115e9aa6304f046ba49e8e39260bd5aa76e394314d22d3d"
     },
@@ -2073,63 +2073,63 @@
     "terrain.71": {
       "title": "Forja encantada",
       "steps": [
-        "Esta forja encantada tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +3 a tu Herrería efectiva y puedes fabricar objetos más difíciles."
+        "Esta forja encantada tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +3 a tu valor efectivo de Forja y puedes fabricar objetos más difíciles."
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.72": {
       "title": "Forja encantada",
       "steps": [
-        "Esta forja encantada tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +3 a tu Herrería efectiva y puedes fabricar objetos más difíciles."
+        "Esta forja encantada tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +3 a tu valor efectivo de Forja y puedes fabricar objetos más difíciles."
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.73": {
       "title": "Forja encantada",
       "steps": [
-        "Esta forja encantada tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +3 a tu Herrería efectiva y puedes fabricar objetos más difíciles."
+        "Esta forja encantada tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +3 a tu valor efectivo de Forja y puedes fabricar objetos más difíciles."
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.74": {
       "title": "Forja encantada",
       "steps": [
-        "Esta forja encantada tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +3 a tu Herrería efectiva y puedes fabricar objetos más difíciles."
+        "Esta forja encantada tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +3 a tu valor efectivo de Forja y puedes fabricar objetos más difíciles."
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.75": {
       "title": "Forja encantada",
       "steps": [
-        "Esta forja encantada tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +3 a tu Herrería efectiva y puedes fabricar objetos más difíciles."
+        "Esta forja encantada tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +3 a tu valor efectivo de Forja y puedes fabricar objetos más difíciles."
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.76": {
-      "title": "Forja de Orodruth agotada",
+      "title": "Forja Orodruth agotada",
       "steps": [
         "Esta forja, Orodruth, ya no tiene usos disponibles y no puede fabricar otro objeto. Si quieres seguir forjando, busca otra forja que puedas utilizar."
       ],
       "source_sha256": "edbc7e92425bff67d1112063f045831df5fd4c45ed44b2826575c0ae82933a0a"
     },
     "terrain.77": {
-      "title": "Forja de Orodruth",
+      "title": "Forja Orodruth",
       "steps": [
-        "La forja de Orodruth tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +7 a tu Herrería efectiva y puedes fabricar objetos más difíciles."
+        "La forja Orodruth tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +7 a tu valor efectivo de Forja y puedes fabricar objetos más difíciles."
       ],
       "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
     },
     "terrain.78": {
-      "title": "Forja de Orodruth",
+      "title": "Forja Orodruth",
       "steps": [
-        "La forja de Orodruth tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +7 a tu Herrería efectiva y puedes fabricar objetos más difíciles."
+        "La forja Orodruth tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +7 a tu valor efectivo de Forja y puedes fabricar objetos más difíciles."
       ],
       "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
     },
     "terrain.79": {
-      "title": "Forja de Orodruth",
+      "title": "Forja Orodruth",
       "steps": [
-        "La forja de Orodruth tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +7 a tu Herrería efectiva y puedes fabricar objetos más difíciles."
+        "La forja Orodruth tiene usos limitados. Antes de gastarlos, consulta cuántos quedan y revisa el proyecto de forja. Mientras trabajas aquí, obtienes +7 a tu valor efectivo de Forja y puedes fabricar objetos más difíciles."
       ],
       "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
     },
@@ -2676,7 +2676,7 @@
     "world.forge": {
       "title": "En una forja",
       "steps": [
-        "La forja tiene usos limitados. Cuando estés junto a ella, abre el menú de herrería (Smithing) para consultar qué objetos puedes fabricar y cuánto cuestan. Antes de confirmar, la vista previa indica la dificultad, los materiales, el tiempo y los usos de forja necesarios. Una forja agotada no permite fabricar más objetos."
+        "La forja tiene usos limitados. Cuando estés en la casilla de la forja, abre el menú de Forja (Smithing) para consultar qué objetos puedes fabricar y cuánto cuestan. Antes de confirmar, la vista previa indica la dificultad, los materiales, el tiempo y los usos de forja necesarios. Una forja agotada no permite fabricar más objetos."
       ],
       "source_sha256": "bfad51b7c10cba58b6c689df417a9a2593120603b70bcb227b89f338f4f25828"
     },
@@ -2732,7 +2732,7 @@
     "tale.curse": {
       "title": "Una maldición revelada",
       "steps": [
-        "{detail} Se ha revelado una maldición de la saga. Consulta su efecto y cuántos niveles tiene en «Known Curses». A diferencia de un objeto maldito normal, la maldición de la saga puede afectar a más de un héroe."
+        "{detail} Se ha revelado una maldición de la saga. Consulta su efecto y cuántos niveles tiene en «Maldiciones conocidas». A diferencia de un objeto maldito normal, la maldición de la saga puede afectar a más de un héroe."
       ],
       "source_sha256": "643c4cbab6770e7477f7c02610dba41bb45d22e064014e86effdc4c084978e56"
     },
@@ -2809,7 +2809,7 @@
     "world.partition.5": {
       "title": "Región de abismos",
       "steps": [
-        "{detail} Abismos dividen esta zona. Una caída puede lastimarte y hacerte caer más profundo. Revisa cada cruce y los requisitos de salto antes de moverte. Busca equipo caído cerca de los bordes, pero evita luchar en puentes estrechos. El hierro estelar puede aparecer a profundidades adecuadas."
+        "{detail} Los abismos dividen esta zona. Si caes, puedes sufrir heridas y acabar en un nivel más profundo. Revisa cada cruce y los requisitos de salto antes de moverte. Busca equipo caído cerca de los bordes, pero evita luchar en puentes estrechos. El hierro estelar puede aparecer a profundidades adecuadas."
       ],
       "source_sha256": "1ac7b78069c279252a1a8b8e273296b94accf2744fda7cc7e91304bd5deb03a2"
     },
@@ -3012,7 +3012,7 @@
     "monster.rf2_regenerate": {
       "title": "Regeneración enemiga",
       "steps": [
-        "Esta criatura recupera vida con especial rapidez. En una pausa larga puede regenerar el daño que le infligiste. Comprueba su estado antes de volver al combate."
+        "Esta criatura recupera vida con especial rapidez. En una pausa larga puede recuperar la vida que le quitaste. Comprueba su estado antes de volver al combate."
       ],
       "source_sha256": "0bc8ca6f49fc57329ad6750bd34c712ae549e2396cbf0e04d6d384e779700838"
     },
@@ -3117,7 +3117,7 @@
     "monster.rf2_low_mana_run": {
       "title": "Retirada por falta de poder",
       "steps": [
-        "Esta criatura puede retirarse cuando se quede sin energía. Observa su posición: una retirada no significa que haya sido derrotada."
+        "Esta criatura puede retirarse cuando le quede poca energía. Observa su posición: una retirada no significa que haya sido derrotada."
       ],
       "source_sha256": "67150c2203c4aac02d6a286b8d6fa15ab3cea8f2003fe5ab3623f549967d2e0e"
     },
@@ -3460,7 +3460,7 @@
     "monster.rf3_orc": {
       "title": "Los orcos",
       "steps": [
-        "Esta criatura pertenece al grupo «Orc». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de los orcos. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
@@ -3474,14 +3474,14 @@
     "monster.rf3_serpent": {
       "title": "Las serpientes",
       "steps": [
-        "Esta criatura pertenece al grupo «Serpent». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de las serpientes. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "59e1937d197421e2e0a991f662d7f2e919efbddeee7d57a766a2d80115694d32"
     },
     "monster.rf3_dragon": {
       "title": "Los dragones",
       "steps": [
-        "Esta criatura pertenece al grupo «Dragon». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de los dragones. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "62a62f36848c19625aefd68454174097637ead7cf688fbb9e661efbdeefd5584"
     },
@@ -3495,49 +3495,49 @@
     "monster.rf3_undead": {
       "title": "Los muertos vivientes",
       "steps": [
-        "Esta criatura pertenece al grupo «Undead». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de los muertos vivientes. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "Las arañas",
       "steps": [
-        "Esta criatura pertenece al grupo «Spider». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de las arañas. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
     "monster.rf3_wolf": {
       "title": "Los lobos",
       "steps": [
-        "Esta criatura pertenece al grupo «Wolf». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de los lobos. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "2e143df4acfbf23db8b83fbc6063a1af2a94992d3611f360e81f35d0c99d2739"
     },
     "monster.rf3_man": {
       "title": "Los humanos",
       "steps": [
-        "Esta criatura pertenece al grupo «Man». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de los humanos. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Los elfos",
       "steps": [
-        "Esta criatura pertenece al grupo «Elf». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de los elfos. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "Los gigantes",
       "steps": [
-        "Esta criatura pertenece al grupo «Giant». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de los gigantes. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "Los felinos",
       "steps": [
-        "Esta criatura pertenece al grupo «Cat». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de los felinos. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
@@ -3551,7 +3551,7 @@
     "monster.rf3_vampire": {
       "title": "Los vampiros",
       "steps": [
-        "Esta criatura pertenece al grupo «Vampire». Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
+        "Esta criatura pertenece al grupo de los vampiros. Comprueba a qué enemigos se aplican los bonos de tu arma, la aptitud Azote, tus misiones y tu juramento. Sus efectos pueden depender del tipo de criatura. Sus demás rasgos se descubren por separado."
       ],
       "source_sha256": "9acdbdf034fb6f517ac6777e0d382f4aa0f7c321b9bb88e781dd71fb002f1df5"
     },
@@ -3572,7 +3572,7 @@
     "status.full": {
       "title": "Saciedad",
       "steps": [
-        "Estás saciado por ahora. Guarda comida para más adelante, salvo que necesites otro efecto de una hierba. La saciedad indica tus reservas de alimento. La vida y la Voz tienen sus propios indicadores."
+        "Estás saciado por ahora. Guarda comida para más adelante, salvo que necesites otro efecto de una hierba. El estado «Saciado» indica que has comido suficiente. La vida y la Voz tienen sus propios indicadores."
       ],
       "source_sha256": "932c011b434c5fab5d60bc0d874351686bc760fa5397656e4afe7db36996066c"
     },
@@ -3815,7 +3815,7 @@
       "title": "Ácido venenoso",
       "steps": [
         "El contacto con el ácido venenoso añade 8 puntos de envenenamiento antes de aplicar la resistencia y la Protección que corresponda. Las cuevas venenosas pueden agravar la exposición al reducir la resistencia. Recibes una dosis al entrar y en cada turno que pases en el ácido, incluso si descansas o usas un objeto.",
-        "El veneno causa daño con el tiempo e impide recuperar vida con normalidad. Ponte a salvo antes de usar un Antídoto o el Miruvor, porque podrías envenenarte de nuevo. Si consigues cruzar por el aire, evitas el contacto."
+        "El veneno causa daño con el tiempo e impide recuperar vida con normalidad. Sal del ácido antes de usar un Antídoto o el Miruvor, porque podrías envenenarte de nuevo. Si consigues cruzar por el aire, evitas el contacto."
       ],
       "source_sha256": "813aef6738ff3a354f8a1e2ffcda2e83c54df32ab705f872d75c3476e4015e7c"
     },
@@ -4019,7 +4019,7 @@
     "Only tutorial history for the current Tale will be cleared. The game and device controls do not reset.": "Solo se borrará el historial de lecciones de la saga actual. Se conservarán la partida y los controles.",
     "This item is identified. Read its known properties and any drawbacks.": "Este objeto está identificado. Consulta sus propiedades conocidas y posibles desventajas.",
     "Its effect is still unknown. Examining does not identify it, and an unknown effect is not necessarily safe.": "Su efecto sigue siendo desconocido. Examinarlo no lo identifica y usarlo puede ser peligroso.",
-    "This item is not fully identified. The preview shows only what your hero has learned; undiscovered properties remain hidden.": "El objeto está identificado en parte. Su ficha solo muestra lo que tu personaje ha descubierto. Las demás propiedades siguen ocultas.",
+    "This item is not fully identified. The preview shows only what your hero has learned; undiscovered properties remain hidden.": "El objeto aún no está identificado por completo. Su ficha solo muestra lo que tu personaje ha descubierto. Las demás propiedades siguen ocultas.",
     "The game has revealed new information about this item.": "Has descubierto algo nuevo sobre este objeto.",
     "Stairs generate a new level. Your current and minimum depth govern the available routes.": "Al usar las escaleras se genera un nivel nuevo. Tu profundidad actual y la mínima determinan las rutas disponibles.",
     "Your Health is at or below your warning threshold. Inspect known healing options and the escape route.": "Tus puntos de vida están en el umbral de alerta o por debajo. Revisa los medios de curación conocidos y la ruta de escape.",
@@ -4055,7 +4055,7 @@
     "Use this known staff from the Harness once. It spends a charge; effects on enemies may be resisted.": "Usa una vez este bastón identificado desde el tahalí. Gasta una carga. Los enemigos pueden resistir sus efectos.",
     "Use item": "Usar objeto",
     "Examine item": "Examinar objeto",
-    "Sing / change song": "Cantar / cambiar de canción",
+    "Sing / change song": "Cantar / cambiar de canto",
     "Toggle stealth": "Alternar sigilo",
     "Change active weapon": "Cambiar arma activa",
     "Ranged attack (active weapon)": "Ataque a distancia (arma activa)",

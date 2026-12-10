@@ -109,10 +109,16 @@ static void test_digging(void)
     p_ptr->stat_use[A_STR]=3;result=-5;test_tunnel(10,10);
     CHECK(cave_feat[10][10]==FEAT_DAMAGED_WALL && rolls==1);
     test_tunnel(10,10);CHECK(cave_feat[10][10]==FEAT_RUBBLE);
-    stone(FEAT_QUARTZ);result=5;test_tunnel(10,10);
+    stone(FEAT_QUARTZ);result=5;
+    p_ptr->update = 0;
+    cave_info[10][10] |= CAVE_SEEN;
+    character_generated = true;
+    test_tunnel(10,10);
     CHECK(cave_feat[10][10]==FEAT_RUBBLE && gems==1);
+    CHECK(streq(message_str(1), "A Gem of Light glitters in the broken quartz!"));
     test_tunnel(10,10);CHECK(cave_feat[10][10]==FEAT_FLOOR && gems==1);
-    puts("Digging: tool/Strength gates, guaranteed progress, strong collapse PASS");
+    character_generated = false;
+    puts("Digging: tool/Strength gates, guaranteed progress, strong collapse, named gem message PASS");
 }
 static void test_minerals(void)
 {

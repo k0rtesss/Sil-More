@@ -737,73 +737,49 @@ void log_inventory_selector_state(cptr stage, cptr pmt,
 
 void format_supply_summary(char* buf, size_t len)
 {
-    int herbs = 0;
-    int food = 0;
-    int potions = 0;
-    int gems = 0;
-    int lights = 0;
-    bool first = true;
-    char segment[32];
+    static const char* const labels[] = {
+        "Herbs", "Food", "Potions", "Gems", "Oil slots"
+    };
+    int counts[N_ELEMENTS(labels)];
+    bool has_counts = false;
 
     if (!buf || len == 0)
         return;
 
-    supplies_count_totals(&herbs, &food, &potions, &gems, &lights);
-
-    SDL_strlcpy(buf, "Supplies", len);
-
-    if (herbs <= 0 && food <= 0 && potions <= 0 && gems <= 0 && lights <= 0)
+    size_t used = SDL_strlcpy(buf, ui_text("Supplies"), len);
+    if (used >= len)
+    {
+        buf[utf8_safe_prefix_len(buf, (int)len - 1)] = '\0';
         return;
-
-    SDL_strlcat(buf, " (", len);
-
-    if (herbs > 0)
-    {
-        strnfmt(segment, sizeof(segment), "%d herb%s", herbs,
-            (herbs == 1) ? "" : "s");
-        SDL_strlcat(buf, segment, len);
-        first = false;
     }
 
-    if (food > 0)
+    supplies_count_totals(&counts[0], &counts[1], &counts[2], &counts[3], &counts[4]);
+    const char* number_format = ui_text("%s: %d");
+    for (size_t i = 0; i < N_ELEMENTS(labels); i++)
     {
-        if (!first)
-            SDL_strlcat(buf, ", ", len);
-        strnfmt(segment, sizeof(segment), "%d food", food);
-        SDL_strlcat(buf, segment, len);
-        first = false;
+        if (counts[i] <= 0)
+            continue;
+
+        char entry[128];
+        int entry_len = SDL_snprintf(entry, sizeof(entry), number_format,
+            ui_text(labels[i]), counts[i]);
+        const char* separator = has_counts ? ", " : " (";
+
+        /* Reserve room for the closing parenthesis and append only whole counts. */
+        if (entry_len < 0 || (size_t)entry_len >= sizeof(entry)
+            || strlen(separator) + (size_t)entry_len + sizeof(")") > len - used)
+        {
+            if (has_counts && len - used >= sizeof(", ...)"))
+                SDL_strlcat(buf, ", ...", len);
+            break;
+        }
+
+        strnfcat(buf, len, &used, "%s%s", separator, entry);
+        has_counts = true;
     }
 
-    if (potions > 0)
-    {
-        if (!first)
-            SDL_strlcat(buf, ", ", len);
-        strnfmt(segment, sizeof(segment), "%d potion%s", potions,
-            (potions == 1) ? "" : "s");
-        SDL_strlcat(buf, segment, len);
-        first = false;
-    }
-
-    if (gems > 0)
-    {
-        if (!first)
-            SDL_strlcat(buf, ", ", len);
-        strnfmt(segment, sizeof(segment), "%d gem%s", gems,
-            (gems == 1) ? "" : "s");
-        SDL_strlcat(buf, segment, len);
-        first = false;
-    }
-
-    if (lights > 0)
-    {
-        if (!first)
-            SDL_strlcat(buf, ", ", len);
-        strnfmt(segment, sizeof(segment), "%d oil slot%s", lights,
-            (lights == 1) ? "" : "s");
-        SDL_strlcat(buf, segment, len);
-    }
-
-    SDL_strlcat(buf, ")", len);
+    if (has_counts)
+        SDL_strlcat(buf, ")", len);
 }
 
 

@@ -31,7 +31,7 @@
       "steps": [
         "{detail} Beide Seiten würfeln mit einem zwanzigseitigen Würfel. Dein Angriffswert plus Wurf muss höher sein als der Ausweichwert des Ziels plus dessen Wurf. Bei Gleichstand verfehlst du. Bei gleichen Werten triffst du etwas seltener als jedes zweite Mal.",
         "Bei einem Treffer würfelst du den Schaden aus und ziehst den Schutzwurf des Ziels ab. Rüstung kann den gesamten Schaden abfangen. Bei 8 Schaden und 3 Schutz verliert das Ziel 5 Lebenspunkte. Die Würfe stehen im Kampfverlauf.",
-        "Übertrifft dein Angriffswurf den Ausweichwurf deutlich, kommen kritische Schadenswürfel hinzu. Leichtere Waffen brauchen weniger Vorsprung. Eine Nahkampfwaffe von 3 lb erhält normalerweise bei 10 Punkten Vorsprung einen Zusatzwürfel und bei 20 zwei. Finesse senkt die Schwellen auf 8 und 16."
+        "Übertrifft dein Angriffswurf den Ausweichwurf deutlich, können kritische Schadenswürfel hinzukommen. Leichtere Waffen brauchen weniger Vorsprung. Eine Nahkampfwaffe von 3 lb erhält normalerweise bei 10 Punkten Vorsprung einen Zusatzwürfel und bei 20 zwei. Finesse senkt die Schwellen auf 8 und 16."
       ],
       "source_sha256": "3ddcbbdc1e71dca2e3e61992b6ae4ef1221633525d5d566eb4064343e9e90e12"
     },
@@ -207,7 +207,7 @@
     "item.bow": {
       "title": "Bögen",
       "steps": [
-        "Halte Bogen und Pfeile bereit und wähle den Bogen unter „Aktive Waffe wechseln“. Die Fertigkeit Fernkampf bestimmt deine Treffergenauigkeit. Deine Stärke und das Gewicht des Bogens beeinflussen den Schaden. Benachbarte alarmierte Gegner können beim Schuss Gelegenheitsangriffe ausführen. „Schuss aus nächster Nähe“ schützt dich nur vor dem Gelegenheitsangriff des benachbarten Ziels."
+        "Halte Bogen und Pfeile bereit und wähle den Bogen unter „Aktive Waffe wechseln“. Die Fertigkeit Bogenschießen bestimmt deine Treffergenauigkeit. Deine Stärke und das Gewicht des Bogens beeinflussen den Schaden. Benachbarte alarmierte Gegner können beim Schuss Gelegenheitsangriffe ausführen. „Schuss aus nächster Nähe“ schützt dich nur vor dem Gelegenheitsangriff des benachbarten Ziels."
       ],
       "source_sha256": "d806c42d2237f2c5f4cf8e8976ac41421596ffcddce842758f2cb4416e258acc"
     },
@@ -298,7 +298,7 @@
     "world.chest": {
       "title": "Truhen öffnen",
       "steps": [
-        "Du öffnest Truhen auf dem Boden des Gewölbes. Über das Kontextmenü kannst du eine Truhe untersuchen, eine entdeckte Falle entschärfen oder die Truhe öffnen. Diese Aktionen kosten Züge, und gescheiterte Versuche können gefährlich sein. Beim Öffnen landet der Inhalt auf dem Boden. In einer leeren Truhe kannst du nichts verstauen."
+        "Du öffnest Truhen auf dem Boden des Verlieses. Über das Kontextmenü kannst du eine Truhe untersuchen, eine entdeckte Falle entschärfen oder die Truhe öffnen. Diese Aktionen kosten Züge, und gescheiterte Versuche können gefährlich sein. Beim Öffnen landet der Inhalt auf dem Boden. In einer leeren Truhe kannst du nichts verstauen."
       ],
       "source_sha256": "8ed3e774088a0dd92cc8922dd96aefb2530a26dede0b2516923fc1e760978326"
     },
@@ -419,7 +419,7 @@
     "status.afraid": {
       "title": "Furcht",
       "steps": [
-        "Furcht verhindert gewöhnliche Nahkampfangriffe und erschwert sicheres Zielen im Fernkampf. Zieh dich zurück oder benutze ein bekanntes Mittel gegen Furcht, wenn du kannst. Miruvor oder Orkschnaps (Orcish Liquor) vertreibt die Furcht. Orkschnaps kann dich aber auch benommen machen."
+        "Furcht verhindert gewöhnliche Nahkampfangriffe und verhindert sicheres Zielen im Fernkampf. Zieh dich zurück oder benutze ein bekanntes Mittel gegen Furcht, wenn du kannst. Miruvor oder Orkschnaps (Orcish Liquor) vertreibt die Furcht. Orkschnaps kann dich aber auch benommen machen."
       ],
       "source_sha256": "e843801085e0bbe0b55dd5c47c3c7ed165e3fa81c40b1ca468f19d7ae5f1537a"
     },
@@ -1077,7 +1077,7 @@
     "ability.15.preview": {
       "title": "Wächter (Warden)",
       "steps": [
-        "Hast du mehr Punkte in Nahkampf als in Fernkampf investiert, bekommst du durch Wächter (Warden) die halbe Differenz als Bonus auf Fernkampf, abgerundet. Ist auch Vielseitigkeit (Versatility) aktiv, beträgt der Bonus stattdessen ein Drittel der in Nahkampf investierten Punkte, aufgerundet. Attributs- und Ausrüstungsboni zählen nicht mit.",
+        "Hast du mehr Punkte in Nahkampf als in Bogenschießen investiert, bekommst du durch Wächter (Warden) die halbe Differenz als Bonus auf Bogenschießen, abgerundet. Ist auch Vielseitigkeit (Versatility) aktiv, beträgt der Bonus stattdessen ein Drittel der in Nahkampf investierten Punkte, aufgerundet. Attributs- und Ausrüstungsboni zählen nicht mit.",
         "Vor deiner nächsten Aktion kannst du einmal ohne Zeitaufwand von einer Nahkampfwaffe zu einem Bogen wechseln. Werfen (Throwing) erlaubt auch den Wechsel zwischen Nahkampf- und Wurfwaffen oder zwischen zwei Nahkampfwaffen. Vielseitigkeit (Versatility) erlaubt auch den Wechsel zwischen zwei Nahkampfwaffen oder zwei Bögen."
       ],
       "source_sha256": "5dd794eb47016cb523d154c563c53e7a00e660970b2d27e97bff8dc4ab882fc9"
@@ -1127,7 +1127,7 @@
     "ability.25.preview": {
       "title": "Vielseitigkeit (Versatility)",
       "steps": [
-        "Hast du mehr Punkte in Fernkampf als in Nahkampf investiert, bekommst du durch Vielseitigkeit (Versatility) die halbe Differenz als Bonus auf Nahkampf, abgerundet. Ist auch Wächter (Warden) aktiv, beträgt der Bonus stattdessen ein Drittel der in Fernkampf investierten Punkte, aufgerundet. Attributs- und Ausrüstungsboni zählen nicht mit.",
+        "Hast du mehr Punkte in Bogenschießen als in Nahkampf investiert, bekommst du durch Vielseitigkeit (Versatility) die halbe Differenz als Bonus auf Nahkampf, abgerundet. Ist auch Wächter (Warden) aktiv, beträgt der Bonus stattdessen ein Drittel der in Bogenschießen investierten Punkte, aufgerundet. Attributs- und Ausrüstungsboni zählen nicht mit.",
         "Vor deiner nächsten Aktion kannst du einmal ohne Zeitaufwand von einem Bogen zu einer Nahkampfwaffe wechseln. Werfen (Throwing) erlaubt auch den Wechsel zwischen Bogen und Wurfwaffe oder zwischen zwei Bögen. Wächter (Warden) erlaubt auch den Wechsel zwischen zwei Nahkampfwaffen oder zwei Bögen."
       ],
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
@@ -1212,7 +1212,7 @@
     "ability.47.preview": {
       "title": "Schwere Rüstung (Heavy Armour Use)",
       "steps": [
-        "Für je volle 15 lb getragene Rüstung erhältst du 1 festen Punkt körperlichen Schutz. 30 lb geben also 2 Schutz. Xd1 ist ein fester Wert, während 1dX zufällig wäre. Der Bonus gilt nicht gegen Elementarschaden. Kettenhemden (Mail Corslets) und Hauberks erhalten außerdem +1 Ausweichen."
+        "Für je volle 15 lb getragene Rüstung erhältst du 1 festen Punkt Schutz vor körperlichem Schaden. 30 lb geben also 2 Schutz. Xd1 ist ein fester Wert, während 1dX zufällig wäre. Der Bonus gilt nicht gegen Elementarschaden. Kettenhemden (Mail Corslets) und Hauberks erhalten außerdem +1 Ausweichen."
       ],
       "source_sha256": "11057b387f5b19e255f07c668019df843b6537cd0c4b165d2d04342a8047d334"
     },
@@ -1254,7 +1254,7 @@
     "ability.62.preview": {
       "title": "Grausamer Hieb (Cruel Blow)",
       "steps": [
-        "Kritische Nahkampftreffer können einen Gegner verwirren, wenn er die Vergleichsprobe gegen seinen Willen verliert. Ausrüstung, die Grausamer Hieb (Cruel Blow) verleiht, lässt die Mindesttiefe genauso schnell steigen wie Deep Call. Das gilt auch, wenn die Fähigkeit deaktiviert ist."
+        "Kritische Nahkampftreffer können einen Gegner verwirren, wenn er die Vergleichsprobe gegen seinen Willen verliert. Ausrüstung, die dir die Fähigkeit „Grausamer Hieb“ (Cruel Blow) verleiht, lässt die Mindesttiefe genauso schnell steigen wie Deep Call. Das gilt auch, wenn die Fähigkeit deaktiviert ist."
       ],
       "source_sha256": "01ac507301606cf32743ae9655433f85a5e5f6a887069a17147cedf1c5c109c9"
     },
@@ -1373,7 +1373,7 @@
     "ability.101.preview": {
       "title": "Kanalisierung (Channeling)",
       "steps": [
-        "Identifiziert Stäbe und Hörner automatisch. Mit „Channel“ überträgst du Ladungen aus einem passenden Stab am Boden auf einen mitgeführten Stab. Hörner kosten 10 statt 20 Stimme. Edelsteine der Aufladung stellen doppelt so viele Ladungen wieder her."
+        "Identifiziert Stäbe und Hörner automatisch. Mit „Channel“ überträgst du Ladungen aus einem passenden Stab am Boden auf einen mitgeführten Stab. Hörner kosten 10 statt 20 Stimmpunkte. Edelsteine der Aufladung stellen doppelt so viele Ladungen wieder her."
       ],
       "source_sha256": "3fe56db31f7d409661d9818766e2f8cbbd944fec43f1830031c11ad5b8a3cf7c"
     },
@@ -1597,7 +1597,7 @@
     "ability.152.preview": {
       "title": "Lied des Ausharrens (Song of Staying)",
       "steps": [
-        "Du erhältst einen Bonus auf Wille in Höhe deines halben effektiven Gesangswerts und 2d2 Schutz gegen alle Schadensarten. Besondere Charaktereigenschaften können das Lied zusätzlich verstärken."
+        "Du erhältst einen Bonus auf den Willen in Höhe deines halben effektiven Gesangswerts und 2d2 Schutz gegen alle Schadensarten. Besondere Charaktereigenschaften können das Lied zusätzlich verstärken."
       ],
       "source_sha256": "7618dcf4b45dcfc843da99564e65429305f7190034c3556789467f1757a7d06a"
     },
@@ -1933,56 +1933,56 @@
     "terrain.40": {
       "title": "Verklemmte Türen",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Aufbrechen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "acde484c18dfe6bc62b220294d221a97ab17c8ed338022d7a695bb493787e196"
     },
     "terrain.41": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Aufbrechen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.42": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Aufbrechen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.43": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Aufbrechen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.44": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Aufbrechen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.45": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Aufbrechen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.46": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Aufbrechen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.47": {
       "title": "Verklemmte Tür",
       "steps": [
-        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Einschlagen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
+        "Eine verklemmte Tür lässt sich nicht normal öffnen. Prüfe „Aufbrechen“ (Bash) oder eine andere Möglichkeit, durchzukommen. Das Aufbrechen kostet Zeit und macht Lärm. Ein Umweg kann sicherer sein."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
@@ -2319,14 +2319,14 @@
     "effect.313": {
       "title": "Miruvor – bekannte Wirkung",
       "steps": [
-        "Miruvor heilt Benommenheit, Verwirrung, Halluzinationen, Vergiftung, Blindheit und Furcht. Es halbiert die Blutung, füllt die Stimme ganz auf und heilt 20 Lebenspunkte plus abgerundet 20 % der maximalen Lebenspunkte. Ausrüstung mit der Eigenschaft Medicine kann die Heilung erhöhen. Es heilt Krankheiten und stellt die dadurch verlorenen Attributspunkte wieder her. Andere Attributsverluste bleiben bestehen."
+        "Miruvor heilt Benommenheit, Verwirrung, Halluzinationen, Vergiftung, Blindheit und Furcht. Es halbiert die Blutung, füllt die Stimme ganz auf und heilt 20 Lebenspunkte plus abgerundet 20 % der maximalen Lebenspunkte. Ausrüstung mit der Eigenschaft Heilkunde (Medicine) kann die Heilung erhöhen. Es heilt Krankheiten und stellt die dadurch verlorenen Attributspunkte wieder her. Andere Attributsverluste bleiben bestehen."
       ],
       "source_sha256": "bec68ce42cf64555ac77518fc192aa6bf1c9749192e762c3b52be0019701fb95"
     },
     "effect.315": {
       "title": "Orkschnaps – bekannte Wirkung",
       "steps": [
-        "Beseitigt Furcht und heilt 6 Lebenspunkte plus abgerundet 8 % der maximalen Lebenspunkte. Ohne ausreichenden Schutz können 2d4 Punkte Benommenheit hinzukommen. Ausrüstung mit der Eigenschaft Medicine kann die Heilung erhöhen. Bedenke das Risiko auch dann, wenn du Heilung brauchst."
+        "Beseitigt Furcht und heilt 6 Lebenspunkte plus abgerundet 8 % der maximalen Lebenspunkte. Ohne ausreichenden Schutz können 2d4 Punkte Benommenheit hinzukommen. Ausrüstung mit der Eigenschaft Heilkunde (Medicine) kann die Heilung erhöhen. Bedenke das Risiko auch dann, wenn du Heilung brauchst."
       ],
       "source_sha256": "9aee6e2cc935abc8f891d1c1b9305ebe47398296845d5606b225b5b2a3f94e50"
     },
@@ -2347,7 +2347,7 @@
     "effect.318": {
       "title": "Heilung – bekannte Wirkung",
       "steps": [
-        "Halbiert die Blutung und heilt 15 Lebenspunkte plus abgerundet 16 % der maximalen Lebenspunkte. Ausrüstung mit der Eigenschaft Medicine kann die Heilung erhöhen. Die restliche Blutung kann weiterhin Schaden anrichten. Heilt Krankheiten und stellt dadurch verlorene Attributspunkte wieder her. Andere Verluste bleiben bestehen."
+        "Halbiert die Blutung und heilt 15 Lebenspunkte plus abgerundet 16 % der maximalen Lebenspunkte. Ausrüstung mit der Eigenschaft Heilkunde (Medicine) kann die Heilung erhöhen. Die restliche Blutung kann weiterhin Schaden anrichten. Heilt Krankheiten und stellt dadurch verlorene Attributspunkte wieder her. Andere Verluste bleiben bestehen."
       ],
       "source_sha256": "61d8ad7c00bdfd2d5fd96842621a6a0c5c4ddee55aebd5d9df84ca6935af3d8f"
     },
@@ -2480,7 +2480,7 @@
     "effect.383": {
       "title": "Heilung – bekannte Wirkung",
       "steps": [
-        "Bist du gesund, heilt das Kraut 11 Lebenspunkte plus abgerundet 12 % deiner maximalen Lebenspunkte. Ausrüstung mit der Eigenschaft Medicine erhöht die Heilung. Es halbiert außerdem Blutungen und nährt dich. Bist du krank, heilt es stattdessen jede Krankheit und hebt deren Attributsabzüge auf, auch vor der Diagnose. Dann heilt es keine Wunden, halbiert keine Blutung und nährt dich nicht. Gegen die Angband-Pest hilft unter den Kräutern nur dieses. Heiltränke und Miruvor heilen sie ebenfalls."
+        "Bist du gesund, heilt das Kraut 11 Lebenspunkte plus abgerundet 12 % deiner maximalen Lebenspunkte. Ausrüstung mit der Eigenschaft Heilkunde (Medicine) erhöht die Heilung. Es halbiert außerdem Blutungen und nährt dich. Bist du krank, heilt es stattdessen jede Krankheit und hebt deren Attributsabzüge auf, auch vor der Diagnose. Dann heilt es keine Wunden, halbiert keine Blutung und nährt dich nicht. Gegen die Angband-Pest hilft unter den Kräutern nur dieses. Heiltränke und Miruvor heilen sie ebenfalls."
       ],
       "source_sha256": "c842f0dcca620c50b19116bae3aff1bfebd980e2cda284a7fb6a75a3f15f3142"
     },
@@ -2494,7 +2494,7 @@
     "effect.385": {
       "title": "Leere – bekannte Wirkung",
       "steps": [
-        "Die normale Wirkung verringert deinen Nahrungsvorrat um etwa 1.000 gewöhnliche Züge und kann deinen Hunger verschlimmern. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
+        "Die normale Wirkung verringert deine Sättigung um etwa 1.000 gewöhnliche Züge und kann deinen Hunger verschlimmern. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
       ],
       "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
     },
@@ -2606,7 +2606,7 @@
     "storage.pack": {
       "title": "Im Rucksack verstauen",
       "steps": [
-        "{detail} Der Rucksack (Pack) hat eine eigene Volumengrenze. Das Gewicht der Gegenstände zählt zu deiner Gesamtlast. Achte beim Packen auf beide Grenzen. Ein kleiner, schwerer Gegenstand erhöht vor allem die Traglast, ein sperriger, leichter braucht viel Platz."
+        "{detail} Der Rucksack (Pack) hat eine eigene Volumengrenze. Das Gewicht der Gegenstände zählt zu deiner Gesamtlast. Achte beim Packen auf beide Grenzen. Ein kleiner, schwerer Gegenstand belastet dich vor allem durch sein Gewicht, ein sperriger, leichter braucht viel Platz."
       ],
       "source_sha256": "c7daf084bb6dbb295be7eef3e91b4bbe40fb8ff5c0d7512e277325ee2849a66d"
     },
@@ -2697,7 +2697,7 @@
     "advancement.skills": {
       "title": "Eine Fertigkeit steigern",
       "steps": [
-        "Der nächste Grundrang einer Fertigkeit kostet 100 Erfahrungspunkte (EP) mal dem neuen Rang. Rang 1 kostet 100 EP, Rang 2 weitere 200 EP und so weiter. Boni aus Attributen und Ausrüstung zählen getrennt. Prüfe Rang und Kosten, bevor du EP ausgibst."
+        "Der nächste Grundrang einer Fertigkeit kostet das Hundertfache des neuen Rangs in Erfahrungspunkten (EP). Rang 1 kostet 100 EP, Rang 2 weitere 200 EP und so weiter. Boni aus Attributen und Ausrüstung zählen getrennt. Prüfe Rang und Kosten, bevor du EP ausgibst."
       ],
       "source_sha256": "aad3b2e1595f0bdb05457b636d1422afc57efae94d5e5ce045afd295a6dcaa8e"
     },
@@ -2732,7 +2732,7 @@
     "tale.curse": {
       "title": "Ein Fluch wird offenbar",
       "steps": [
-        "{detail} Ein Fluch der Sage wurde enthüllt. Unter „Known Curses“ siehst du seine Wirkung und die aktuelle Stufe. Anders als ein gewöhnlicher verfluchter Gegenstand kann er mehrere Helden treffen."
+        "{detail} Ein Fluch der Sage wurde enthüllt. Unter „Bekannte Flüche“ siehst du seine Wirkung und die aktuelle Stufe. Anders als ein gewöhnlicher verfluchter Gegenstand kann er mehrere Helden treffen."
       ],
       "source_sha256": "643c4cbab6770e7477f7c02610dba41bb45d22e064014e86effdc4c084978e56"
     },
@@ -2907,7 +2907,7 @@
     "monster.rf1_peaceful": {
       "title": "Eine friedliche Kreatur",
       "steps": [
-        "Dieses Geschöpf ist friedlich. Bewege dich in seine Nähe, um die verfügbaren Interaktionsmöglichkeiten zu nutzen, anstatt es wie einen normalen Gegner zu behandeln."
+        "Dieses Geschöpf ist friedlich. Gehe auf sein Feld zu, um die verfügbaren Interaktionsmöglichkeiten zu nutzen, anstatt es wie einen normalen Gegner zu behandeln."
       ],
       "source_sha256": "939f4bd6484c3b0cdbc9faf18d84a6c80da55110009739a86b458fec933e8795"
     },
@@ -2998,7 +2998,7 @@
     "monster.rf2_exchange_places": {
       "title": "Platztausch durch einen Gegner",
       "steps": [
-        "Dieses Geschöpf kann im Kampf seine Position mit anderen Kreaturen austauschen. Ein zuvor blockierter Weg kann plötzlich wieder frei werden oder sich wieder verschließen, daher solltest du die Positionen nach seiner Bewegung noch einmal überprüfen."
+        "Dieses Geschöpf kann im Kampf mit dir den Platz tauschen. Ein zuvor blockierter Weg kann plötzlich wieder frei werden oder sich wieder verschließen, daher solltest du die Positionen nach seiner Bewegung noch einmal überprüfen."
       ],
       "source_sha256": "de6cfb2d84f59adf87c53eef47d9d7aa1bf4f9b02b7ce94ca245ccb2e1e9c0b4"
     },
@@ -3460,7 +3460,7 @@
     "monster.rf3_orc": {
       "title": "Orkkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Orc“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Orks“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
@@ -3474,14 +3474,14 @@
     "monster.rf3_serpent": {
       "title": "Schlangenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Serpent“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Schlangen“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "59e1937d197421e2e0a991f662d7f2e919efbddeee7d57a766a2d80115694d32"
     },
     "monster.rf3_dragon": {
       "title": "Drachenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Dragon“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Drachen“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "62a62f36848c19625aefd68454174097637ead7cf688fbb9e661efbdeefd5584"
     },
@@ -3495,14 +3495,14 @@
     "monster.rf3_undead": {
       "title": "Untotenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Undead“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Untote“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "Spinnenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Spider“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Spinnen“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
@@ -3516,35 +3516,35 @@
     "monster.rf3_man": {
       "title": "Menschenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Man“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Menschen“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Elbenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Elf“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Elben“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "Riesenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Giant“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Riesen“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "Katzenkunde",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Cat“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Katzenartige“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
     "monster.rf3_horror": {
       "title": "Schreckenskreaturen",
       "steps": [
-        "Diese Kreatur gehört zur Gruppe „Horror“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
+        "Diese Kreatur gehört zur Gruppe „Schreckenswesen“. Prüfe, für welche Gegner die besonderen Schadensboni deiner Waffe, die Fähigkeit Verderben, deine Quests und dein Eid gelten. Ihre Wirkung kann von der Kreaturenart abhängen. Weitere Eigenschaften musst du einzeln entdecken."
       ],
       "source_sha256": "989f9abe4857c60c9e33955655053c081580d90f27e24dce374fa793bf5abf22"
     },
@@ -3572,7 +3572,7 @@
     "status.full": {
       "title": "Satt",
       "steps": [
-        "Du bist vorerst satt. Heb Nahrung für später auf, außer du brauchst die andere Wirkung eines Krauts. „Satt“ beschreibt deinen Nahrungsvorrat. Lebenspunkte und Stimme haben eigene Anzeigen."
+        "Du bist vorerst satt. Heb Nahrung für später auf, außer du brauchst die andere Wirkung eines Krauts. „Satt“ beschreibt deine Sättigung. Lebenspunkte und Stimme haben eigene Anzeigen."
       ],
       "source_sha256": "932c011b434c5fab5d60bc0d874351686bc760fa5397656e4afe7db36996066c"
     },
@@ -3642,7 +3642,7 @@
     "status.concentration": {
       "title": "Die Konzentration steigt",
       "steps": [
-        "Wiederholte Angriffe auf denselben Gegner erhöhen deine Konzentration (Concentration). Dein Angriffswert steigt dadurch um bis zu die Hälfte deiner Wahrnehmung. Wenn du das Ziel wechselst, beginnt der Aufbau von vorn."
+        "Wiederholte Angriffe auf denselben Gegner erhöhen deine Konzentration (Concentration). Der Angriffsbonus beträgt höchstens die Hälfte deiner Wahrnehmung. Wenn du das Ziel wechselst, beginnt der Aufbau von vorn."
       ],
       "source_sha256": "69656654fecd87c4e7122da2d797ad7084e523fb0b58b40f39b803f286214e09"
     },
@@ -3822,84 +3822,84 @@
     "terrain.88": {
       "title": "Brücken",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "78c0a2d14b7aacaf8551069ed113f50fa38949e9b703b46b9e765d69835b637c"
     },
     "terrain.89": {
       "title": "Brücke über Wasser (vertikal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "d0b494450f4449488622240da432edb3fff37deb02d33d11330ecfd676df4f17"
     },
     "terrain.90": {
       "title": "Brücke über den Abgrund (horizontal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "b7d7bd3eee38000eb6c4bbeeec64c099c0debdb7448a2283fed41d5f97f3621d"
     },
     "terrain.91": {
       "title": "Brücke über den Abgrund (vertikal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "d56e73945a0a37c47fdd12dd876602e32b3417994216ab3b3b887587a0b60dd9"
     },
     "terrain.92": {
       "title": "Brücke über Lava (horizontal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "09b1d5c2fb66ae3bdbd49152caba4eecae1803fcbcabe2f485187eb8c93473ba"
     },
     "terrain.93": {
       "title": "Brücke über Lava (vertikal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "cafecf5195a716539b079ac3c1e5bdd4b06baed67cd0ea6b0172c43beedfa4da"
     },
     "terrain.94": {
       "title": "Brücke über giftige Säure (horizontal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "02ff4fc020bedfcd6c4a808bad85fd3840b0369baf21cc1879f438f61407d0b7"
     },
     "terrain.95": {
       "title": "Brücke über giftige Säure (vertikal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "c479e5963bebe92b3c0b9089165654c95ae4a6cbb7003676e6bea44fbc379eb2"
     },
     "terrain.96": {
       "title": "Brücke über Eis (horizontal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "c015cd4021d247f2f53c38884aef30b1afee597905b8301e772035dc0ed46a88"
     },
     "terrain.97": {
       "title": "Brücke über Eis (vertikal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "0528ddcc5c71eec33633186faa8722e6300b3ee07155c319c8c0e6f05958aff6"
     },
     "terrain.98": {
       "title": "Brücke über tiefes Wasser (horizontal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "ce750d4c5e79670ac1136653919f33307b627da985329ef38535a9820c4491a7"
     },
     "terrain.99": {
       "title": "Brücke über tiefes Wasser (vertikal)",
       "steps": [
-        "Eine Brücke führt trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
+        "Auf einer Brücke gelangst du trockenen Fußes über Wasser, Abgründe, Lava, giftige Säure oder Eis. Folge der sichtbaren Brücke bis zur anderen Seite. Auf dem Brückendeck treffen dich die Kontaktwirkungen des Geländes nicht. Verlässt du das Deck, trittst du auf das unter oder neben der Brücke sichtbare Gelände."
       ],
       "source_sha256": "eaf6c04b63cdb723c2a63c004443da487e369484c4a43853acbd20b90762bb9e"
     },
@@ -4019,7 +4019,7 @@
     "Only tutorial history for the current Tale will be cleared. The game and device controls do not reset.": "Nur der Lektionsverlauf der aktuellen Sage wird gelöscht. Spielstand und Steuerung bleiben erhalten.",
     "This item is identified. Read its known properties and any drawbacks.": "Dieser Gegenstand ist identifiziert. Prüfe seine bekannten Eigenschaften und mögliche Nachteile.",
     "Its effect is still unknown. Examining does not identify it, and an unknown effect is not necessarily safe.": "Seine Wirkung ist noch unbekannt. Durch bloßes Ansehen wird der Gegenstand nicht identifiziert. Seine Anwendung kann gefährlich sein.",
-    "This item is not fully identified. The preview shows only what your hero has learned; undiscovered properties remain hidden.": "Dieser Gegenstand ist teilweise identifiziert. Die Beschreibung zeigt nur, was dein Charakter bereits weiß. Unentdeckte Eigenschaften bleiben verborgen.",
+    "This item is not fully identified. The preview shows only what your hero has learned; undiscovered properties remain hidden.": "Dieser Gegenstand ist noch nicht vollständig identifiziert. Die Beschreibung zeigt nur, was dein Charakter bereits weiß. Unentdeckte Eigenschaften bleiben verborgen.",
     "The game has revealed new information about this item.": "Du hast etwas Neues über diesen Gegenstand erfahren.",
     "Stairs generate a new level. Your current and minimum depth govern the available routes.": "Treppen erzeugen eine neue Ebene. Welche Wege offenstehen, hängt von deiner aktuellen Tiefe und der Mindesttiefe ab.",
     "Your Health is at or below your warning threshold. Inspect known healing options and the escape route.": "Deine Lebenspunkte liegen auf oder unter der Warnschwelle. Prüfe deine bekannten Heilmittel und deinen Fluchtweg.",
@@ -4069,7 +4069,7 @@
     "Attack %d + roll %d = %d; Evasion %d + roll %d = %d. No damage roll followed this contest.": "Angriff %d + Wurf %d = %d. Ausweichen %d + Wurf %d = %d. Es folgte kein Schadenswurf.",
     "Attack total %d; Evasion total %d. Damage rolled %d; Protection rolled %d (%d%% applies). The combat history keeps the complete result.": "Angriff gesamt: %d. Ausweichen gesamt: %d. Schadenswurf: %d. Schutzwurf: %d (davon zählen %d%%). Das vollständige Ergebnis steht im Kampfverlauf.",
     "Your hit margin was %d with a %.1f lb weapon, adding %d critical dice. Damage now rolls %dd%d before Protection.": "Dein Treffervorsprung von %d mit einer Waffe von %.1f lb bringt %d zusätzliche kritische Würfel. Der Schaden beträgt %dd%d vor Schutz.",
-    "Sound this known horn toward a hostile target. It costs %d Voice and makes a loud noise.": "Blase dieses identifizierte Horn in Richtung eines Feindes. Das kostet %d Stimme und ist weithin hörbar.",
+    "Sound this known horn toward a hostile target. It costs %d Voice and makes a loud noise.": "Blase dieses identifizierte Horn in Richtung eines Feindes. Das kostet %d Stimmpunkte und ist weithin hörbar.",
     "Severity %d; at this value the next damage tick is %d Health.": "Schweregrad: %d. Beim nächsten Schadensschub verlierst du %d Lebenspunkte.",
     "Disease penalties: Strength %+d, Dexterity %+d, Constitution %+d, Grace %+d.": "Krankheitsabzüge: Stärke %+d, Geschicklichkeit %+d, Konstitution %+d, Anmut %+d.",
     "Stun %d: %+d to every skill.": "Benommenheit %d: %+d auf jede Fertigkeit.",

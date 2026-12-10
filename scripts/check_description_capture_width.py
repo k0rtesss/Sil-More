@@ -65,6 +65,68 @@ static void check_capture(bool interactive) {
     character_icky=0;
     Term_activate(previous);term_nuke(&scratch);free(attrs);free(chars);
 }
+static SDL_Surface *recall_row_pixels(const description_overlay_layout *layout,
+    SDL_Texture *atlas, int atlas_w, int atlas_h, bool colored)
+{
+    Term_clear();
+    Term_gotoxy(2, 0);
+    text_out_to_screen(TERM_WHITE, "глубине ");
+    text_out_to_screen(colored ? TERM_YELLOW : TERM_WHITE, "1000 футов");
+    text_out_to_screen(TERM_WHITE, ".  Об атаках");
+    /* An explicit column after an unwritten gap must still line up. */
+    Term_putstr(54, 0, -1, TERM_WHITE, "X");
+    description_overlay_state overlay = {
+        .width = Term->wid, .height = 1,
+        .attrs = Term->scr->a[0], .chars = Term->scr->c[0],
+    };
+    SDL_SetRenderDrawColor(g_state.renderer, 0, 0, 0, 255);
+    assert(SDL_RenderClear(g_state.renderer));
+    sdl_description_overlay_render_row(&overlay, layout, atlas, atlas_w, atlas_h, 0, 0);
+    SDL_Surface *image = SDL_RenderReadPixels(g_state.renderer, NULL);
+    assert(image);
+    return image;
+}
+
+static void check_recall_color_spacing(void)
+{
+    const int cell = 12, height = 24;
+    SDL_Surface *target = SDL_CreateSurface(60 * cell, height, SDL_PIXELFORMAT_RGBA32);
+    assert(target);
+    g_state.renderer = SDL_CreateSoftwareRenderer(target);
+    assert(g_state.renderer);
+    SDL_strlcpy(config.monospace_font, "MONO_FIXTURE_PATH", sizeof(config.monospace_font));
+    SDL_Texture *atlas = sdl_load_ttf_font_cells(config.monospace_font, cell, height, NULL);
+    assert(atlas);
+    description_overlay_layout layout = {.cell_w = cell, .cell_h = height};
+    SDL_Surface *plain = recall_row_pixels(&layout, atlas, cell, height, false);
+    SDL_Surface *colored = recall_row_pixels(&layout, atlas, cell, height, true);
+    int yellow_ink = 0, fixed_ink = 0;
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < target->w; x++) {
+            Uint8 r1, g1, b1, a1, r2, g2, b2, a2;
+            assert(SDL_ReadSurfacePixel(plain, x, y, &r1, &g1, &b1, &a1));
+            assert(SDL_ReadSurfacePixel(colored, x, y, &r2, &g2, &b2, &a2));
+            assert((r1 > 32) == (r2 > 32));
+            if (r2 > 64 && g2 > 64 && b2 < 16) {
+                /* After indentation and "глубине ", spanning "1000 футов". */
+                assert(x >= 10 * cell && x < 20 * cell);
+                yellow_ink++;
+            }
+            if (x >= 54 * cell && x < 55 * cell && r2 > 32)
+                fixed_ink++;
+        }
+    }
+    assert(yellow_ink > 0 && fixed_ink > 0);
+    SDL_DestroySurface(plain);
+    SDL_DestroySurface(colored);
+    SDL_DestroyTexture(atlas);
+    sdl_ui_text_cache_clear();
+    SDL_DestroyRenderer(g_state.renderer);
+    g_state.renderer = NULL;
+    SDL_DestroySurface(target);
+    puts("Colored Cyrillic recall preserves monochrome glyph positions, intentional spaces and fixed columns PASS");
+}
+
 int main(int argc,char **argv){
     assert(argc==6);setbuf(stdout,NULL);log_set_quiet(true);
     width=atoi(argv[1]);height=atoi(argv[2]);density=atof(argv[3]);
@@ -81,6 +143,7 @@ int main(int argc,char **argv){
         config.bigger_font=big;
         check_capture(true);check_capture(false);
     }
+    check_recall_color_spacing();
     Term_activate(NULL);term_nuke(&base);
     printf("Description %dx%d @%.3f: normal/big modal/inline wrapping and restored state PASS\n",
         width,height,density);
@@ -91,14 +154,15 @@ int main(int argc,char **argv){
 
 def main():
     driver = overlays.runner
-    driver.HARNESS = HARNESS
+    driver.HARNESS = HARNESS.replace('MONO_FIXTURE_PATH',
+        (driver.ROOT / 'lib/xtra/font/VictorMono-Medium.ttf').as_posix())
     driver.OUT = driver.ROOT / 'scripts/output/description-capture-check'
     code = inspect.getsource(driver.main)
     code = code.replace('"/src/sdl/ui/sdl-halls-screen.c.obj",',
         '"/src/sdl/ui/sdl-menus.c.obj", "/src/sdl/input/sdl-tooltips.c.obj", '
         '"/src/sdl/ui/sdl-hint-quest-menu.c.obj", "/src/sdl/ui/sdl-pane-menus.c.obj",')
     code = code.replace('--wrap=Term_keypress",',
-        '--wrap=Term_keypress,--wrap=sdl_overlay_pane_anchor_rect,--wrap=sdl_touch_thumb_current_bounds,--wrap=sdl_mobile_portrait_layout_active,--wrap=sdl_apply_config,--wrap=save_pane_config_to_json,--wrap=sdl_touch_only_device_active,--wrap=player_active_weapon_is_ranged,--wrap=player_quick_throw_available,--wrap=sdl_gamepad_send_key,--wrap=do_cmd_queue_floor_context_action,--wrap=floor_context_collect_square_actions,--wrap=touch_shortcut_context_action",')
+        '--wrap=Term_keypress,--wrap=SDL_GetTicksNS,--wrap=sdl_overlay_pane_anchor_rect,--wrap=sdl_touch_thumb_current_bounds,--wrap=sdl_mobile_portrait_layout_active,--wrap=sdl_apply_config,--wrap=save_pane_config_to_json,--wrap=sdl_touch_only_device_active,--wrap=player_active_weapon_is_ranged,--wrap=player_quick_throw_available,--wrap=sdl_gamepad_send_key,--wrap=do_cmd_queue_floor_context_action,--wrap=floor_context_collect_square_actions,--wrap=touch_shortcut_context_action",')
     scope = driver.__dict__.copy()
     exec(code, scope)
     scope['main']()

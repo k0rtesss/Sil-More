@@ -935,7 +935,8 @@ void sdl_render_left_panel_source_row_cells(const sdl_view* view,
             continue;
         }
 
-        if (sdl_left_panel_cell_is_tile(a, c)) {
+        if (g_state.use_tiles && g_state.tileset && term_row_cell_is_tile(
+                scr->a[source_row], scr->c[source_row], t->wid, col)) {
             int tile_cols = use_bigtile ? 2 : 1;
             if (col + tile_cols > end_col)
                 tile_cols = end_col - col;
@@ -967,7 +968,8 @@ void sdl_render_left_panel_source_row_cells(const sdl_view* view,
 
                 if ((run_a == 255) && ((byte)run_c == 0xFF))
                     break;
-                if (sdl_left_panel_cell_is_tile(run_a, run_c))
+                if (g_state.use_tiles && g_state.tileset && term_row_cell_is_tile(
+                        scr->a[source_row], scr->c[source_row], t->wid, col))
                     break;
                 run_a = sdl_left_panel_pane_render_attr_for_cell(col,
                     source_row, run_a);

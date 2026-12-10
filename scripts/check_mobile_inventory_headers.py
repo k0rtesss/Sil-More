@@ -35,9 +35,12 @@ markers = [
     "static int supply_browser_page_token_width(",
     "static byte supply_browser_page_tab_attr(",
     "static bool supply_page_header_uses_wrapped_title(",
+    "static int supply_page_header_width(",
     "static bool supply_page_tabs_need_paging(",
+    "static int supply_paged_next_tab_col(",
     "static int supply_page_summary_row(",
-    "static bool supply_page_summary_fits(",
+    "static bool supply_page_summary_lines(",
+    "static void supply_reserve_page_summary(",
     "static void supply_draw_page_summary(",
     "static void supply_draw_page_header(",
     "static int supply_browser_page_click_choice(",
@@ -56,9 +59,15 @@ typedef const char* cptr;
 typedef unsigned char byte;
 typedef enum { SUPPLY_MENU_PAGE_EQUIPPED, SUPPLY_MENU_PAGE_INVENTORY,
     SUPPLY_MENU_PAGE_JEWELRY, SUPPLY_MENU_PAGE_SUPPLIES } supply_menu_page;
-typedef struct {int title_row,tabs_row,header_row,term_wid;} knowledge_browser_layout;
+typedef struct {
+ int title_row,tabs_row,header_row,divider_row,list_row,list_rows,term_wid;
+ int group_row,group_rows,entry_header_row,entry_row,entry_rows;
+ bool stacked;
+} knowledge_browser_layout;
 static struct {int wid,hgt;} state={77,24},*Term=&state;
 static bool handheld,touch_only,bigger,portrait;
+#define USE_SDL
+#define MIN(a,b) ((a)<(b)?(a):(b))
 #define TERM_L_BLUE 14
 #define TERM_SLATE 2
 #define TERM_L_DARK 8
@@ -76,6 +85,10 @@ static bool sdl_handheld_ui_active(void){return handheld;}
 static bool sdl_touch_only_device_active(void){return touch_only;}
 static bool get_sdl_menu_bigger_font(void){return bigger;}
 static bool sdl_mobile_portrait_layout_active(void){return portrait;}
+static int font_controls_start, font_controls_rows;
+static int sdl_menu_font_button_available_columns(int row,int columns){
+ return row<font_controls_rows?MIN(columns,font_controls_start):columns;
+}
 static cptr ui_text(cptr text){return text;}
 static int utf8_sequence_len_n(cptr s,int n){return n&&*s?1:0;}
 static int utf8_display_width_n(cptr s,int n){return n;}
@@ -141,17 +154,33 @@ int main(void){
    }
   }
  }
- /* Desktop retains the original title and summary, even if they do not fit. */
+ /* Desktop leaves the full tabs visible and only prints a title that fits. */
  handheld=false;touch_only=false;bigger=false;portrait=false;Term->wid=77;
- knowledge_browser_layout l={.title_row=0,.tabs_row=1,.header_row=2,.term_wid=77};
+ knowledge_browser_layout l={.title_row=0,.tabs_row=1,.header_row=2,
+  .divider_row=3,.list_row=4,.list_rows=18,.group_row=4,.group_rows=18,
+  .entry_header_row=2,.entry_row=4,.entry_rows=18,.term_wid=77};
  clear();supply_draw_page_header(&l,SUPPLY_MENU_PAGE_SUPPLIES,-1,title);
- assert(strstr(screen[0],"Supplies - Supply, Herbs")&&strstr(screen[0],"..."));
+ assert(strstr(screen[0],"[Supplies]")&&!strstr(screen[0],"..."));
  clear();supply_draw_page_summary(&l,TERM_SLATE,inventory);
  assert(strstr(screen[1],inventory)&&!strstr(screen[1],"..."));
- Term->wid=l.term_wid=60;clear();
+
+ font_controls_start=60;font_controls_rows=3;
+ supply_reserve_page_summary(&l,inventory);
+ assert(l.header_row==3&&l.list_row==5&&l.entry_row==5&&l.entry_rows==17);
+ clear();supply_draw_page_header(&l,SUPPLY_MENU_PAGE_INVENTORY,-1,"Inventory");
+ supply_register_page_tabs(&l,SUPPLY_MENU_PAGE_INVENTORY);
  supply_draw_page_summary(&l,TERM_SLATE,inventory);
- assert(strstr(screen[1],"Jewelry Pouch items")&&strstr(screen[1],"..."));
- puts("Mobile browser headers fit, category names and tab navigation preserved PASS");
+ assert(strstr(screen[1],"Jewelry Pouch items")&&strstr(screen[2],"floor finds"));
+ assert(!strstr(screen[1],"...")&&!strstr(screen[2],"...")&&click_count==4);
+ for(int y=0;y<font_controls_rows;y++)
+  for(int x=font_controls_start;x<Term->wid;x++)assert(screen[y][x]==' ');
+
+ font_controls_start=10;
+ clear();supply_draw_page_header(&l,SUPPLY_MENU_PAGE_SUPPLIES,-1,title);
+ supply_register_page_tabs(&l,SUPPLY_MENU_PAGE_SUPPLIES);
+ assert(screen[0][9]=='>'&&screen[0][10]==' '&&click_count==2);
+ assert(click_col[1]==9&&click_width[1]==1);
+ puts("Inventory header wrapping, font-control clearance, and tab navigation PASS");
 }
 """
 

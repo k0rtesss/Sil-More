@@ -212,7 +212,8 @@ static SDL_FRect sdl_menu_font_control_blocked_rect(void)
     return (SDL_FRect){0};
 }
 
-static SDL_FRect sdl_menu_control_rail_rect_avoiding(SDL_FRect blocked)
+static SDL_FRect sdl_menu_control_rail_rect_avoiding(SDL_FRect blocked,
+    bool allow_footer)
 {
     SDL_Rect screen = sdl_get_layout_screen_rect();
     float pad = MAX(2.0f, 4.0f * sdl_ui_density_scale());
@@ -226,7 +227,7 @@ static SDL_FRect sdl_menu_control_rail_rect_avoiding(SDL_FRect blocked)
     if (count <= 0 || size <= 0.0f || screen.w <= 0 || screen.h <= 0)
         return (SDL_FRect){0};
 
-    if (sdl_menu_scale_controls_active()
+    if (allow_footer && sdl_menu_scale_controls_active()
         && sdl_touch_menu_font_control_rail(count, size, gap, &rail))
         return rail;
 
@@ -333,7 +334,7 @@ static int sdl_menu_scale_control_first_index(void)
 
 static SDL_FRect sdl_menu_font_button_rect_avoiding(SDL_FRect blocked)
 {
-    SDL_FRect rail = sdl_menu_control_rail_rect_avoiding(blocked);
+    SDL_FRect rail = sdl_menu_control_rail_rect_avoiding(blocked, true);
 
     if (!sdl_menu_big_control_active())
         return (SDL_FRect){0};
@@ -351,7 +352,7 @@ SDL_FRect sdl_menu_font_button_bounds_avoiding(SDL_FRect blocked)
     if (sdl_menu_font_current() == SDL_MENU_FONT_NONE
         && !sdl_menu_scale_controls_active())
         return (SDL_FRect){0};
-    return sdl_menu_control_rail_rect_avoiding(blocked);
+    return sdl_menu_control_rail_rect_avoiding(blocked, true);
 }
 
 SDL_Rect sdl_menu_content_rect(SDL_Rect rect)
@@ -368,25 +369,37 @@ SDL_FRect sdl_menu_font_button_bounds(void)
     if (!sdl_menu_scale_controls_active() && sdl_menu_big_control_active())
         return sdl_menu_font_button_rect();
     return sdl_menu_control_rail_rect_avoiding(
-        sdl_menu_font_control_blocked_rect());
+        sdl_menu_font_control_blocked_rect(), true);
 }
 
 int sdl_menu_font_button_available_columns(int row, int columns)
 {
     SDL_FRect cell;
-    SDL_FRect button = sdl_menu_font_button_bounds();
     SDL_Rect screen = sdl_get_layout_screen_rect();
     SDL_FRect visible = {screen.x, screen.y, screen.w, screen.h};
 
     if (columns < 1)
         return 1;
-    if (button.w <= 0 || !SDL_HasRectIntersectionFloat(&button, &visible)
-        || !sdl_main_cell_rect(0, row, 1, 1, &cell) || cell.w <= 0)
+    if (!sdl_main_cell_rect(0, row, 1, 1, &cell) || cell.w <= 0)
         return columns;
     SDL_FRect line = {cell.x, cell.y, cell.w * columns, cell.h};
-    if (!SDL_HasRectIntersectionFloat(&button, &line))
-        return columns;
-    return MAX(1, MIN(columns, (int)SDL_floorf((button.x - cell.x) / cell.w)));
+    SDL_FRect bounds[] = {
+        sdl_menu_font_button_bounds(),
+        /* More footer actions can send the controls to the corner after the
+         * terminal header and its click targets have already been laid out. */
+        sdl_menu_scale_controls_active()
+            ? sdl_menu_control_rail_rect_avoiding(
+                sdl_menu_font_control_blocked_rect(), false)
+            : (SDL_FRect){0},
+    };
+    for (size_t i = 0; i < N_ELEMENTS(bounds); ++i)
+    {
+        if (SDL_HasRectIntersectionFloat(&bounds[i], &visible)
+            && SDL_HasRectIntersectionFloat(&bounds[i], &line))
+            columns = MIN(columns,
+                (int)SDL_floorf((bounds[i].x - cell.x) / cell.w));
+    }
+    return MAX(1, columns);
 }
 
 void sdl_menu_font_button_render(void)
@@ -394,7 +407,7 @@ void sdl_menu_font_button_render(void)
     if (sdl_menu_corner_control_count() <= 0 || !g_state.renderer)
         return;
     SDL_FRect rail = sdl_menu_control_rail_rect_avoiding(
-        sdl_menu_font_control_blocked_rect());
+        sdl_menu_font_control_blocked_rect(), true);
     SDL_Color ink = {255, 255, 255, 192};
     SDL_SetRenderTarget(g_state.renderer, NULL);
     SDL_SetRenderClipRect(g_state.renderer, NULL);
@@ -475,7 +488,7 @@ bool sdl_menu_font_button_handle_event(const SDL_Event* ev)
     if (!pointer)
         return false;
     SDL_FRect rail = sdl_menu_control_rail_rect_avoiding(
-        sdl_menu_font_control_blocked_rect());
+        sdl_menu_font_control_blocked_rect(), true);
     int control = sdl_menu_corner_control_at(rail, x, y);
     int scale_first = sdl_menu_scale_control_first_index();
     int released_control = pressed_control;

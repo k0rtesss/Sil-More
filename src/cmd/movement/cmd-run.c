@@ -966,8 +966,8 @@ void move_player(int dir)
             hit_trap(y, x);
         }
 
-        // read any notes the player stumbles upon
-        if ((cave_o_idx[p_ptr->py][p_ptr->px] != 0))
+        /* Read notes on foot or when discovering one ends a run. */
+        if (!p_ptr->running && cave_o_idx[p_ptr->py][p_ptr->px])
         {
             object_type* o_ptr = &o_list[cave_o_idx[p_ptr->py][p_ptr->px]];
             if (o_ptr->tval == TV_NOTE)
@@ -1103,8 +1103,9 @@ static bool see_wall(int dir, int y, int x)
  *   ...!  (east)      ..@!  (south east)
  *                      !!!
  *
- * If any of the newly adjacent grids are "interesting" (monsters,
- * objects, some terrain features) then running stops.
+ * If any of the newly adjacent grids are "interesting" (monsters or
+ * some terrain features) then running stops. Floor items interrupt the run
+ * when they are first discovered.
  *
  * If any of the newly adjacent grids seem to be open, and you are
  * looking for a break on that side, then running stops.
@@ -1313,8 +1314,6 @@ static bool run_test(void)
     /* Look at every newly adjacent square. */
     for (i = -max; i <= max; i++)
     {
-        object_type* o_ptr;
-
         /* New direction */
         new_dir = cycle[chome[prev_dir] + i];
 
@@ -1331,15 +1330,6 @@ static bool run_test(void)
 
             /* Visible monster */
             if (m_ptr->ml)
-                return (true);
-        }
-
-        /* Visible objects abort running */
-        for (o_ptr = get_first_object(row, col); o_ptr;
-             o_ptr = get_next_object(o_ptr))
-        {
-            /* Visible object */
-            if (object_is_visible(o_ptr) && !object_is_searched_skeleton(o_ptr))
                 return (true);
         }
 

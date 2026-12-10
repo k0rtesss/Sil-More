@@ -27,6 +27,7 @@ static const unsigned char* inputs;
 static int input_index, pending_choice = -9999, next_click;
 static int app_saves, meta_saves, url_opens, lore_changes;
 static int language_picker_calls;
+static bool save_during_preview;
 static bool lore_failure;
 static bool force_semantic_active;
 static bool force_handheld;
@@ -40,6 +41,14 @@ int __real_ui_question_ask_language(cptr, cptr, const ui_question_option*,
 int __wrap_ui_question_ask_language(cptr heading, cptr description,
     const ui_question_option* answers, int count, int initial)
 {
+    if (streq(heading, ui_text("A word from the developer"))) {
+        /* Preferences such as the menu font can save while setup is open. */
+        if (save_during_preview && !streq(ui_language(), ui_preferred_language())) {
+            assert(sdl_config_save(config_file, &config, NULL, 0));
+            save_during_preview = false;
+        }
+        return __real_ui_question_ask_language(heading, description, answers, count, initial);
+    }
     ++language_picker_calls;
     size_t locale_count;
     const tutorial_locale *locales = tutorial_available_locales(&locale_count);
@@ -253,6 +262,47 @@ static void check_languages(void)
     printf("All %zu interface locales are selectable through Options; keyboard, click, cancel and separate tutorial preference: PASS\n", count);
 }
 
+static void check_welcome_setup(void)
+{
+    sdl_config_mark_welcome_complete();
+    ui_set_language("en");
+    tutorial_set_language("fr");
+    set_sdl_gameplay_tutorial_mode(TUTORIAL_MODE_NORMAL);
+    op_ptr->opt[OPT_minimum_text_mode] = true;
+    op_ptr->opt[OPT_load_blitz_by_default] = true;
+    app_saves = 0;
+
+    int depth = character_icky;
+    next_click = OPTIONS_GAME_SETUP;
+    save_during_preview = true;
+    keys("\1772\rcnnbbb\033o"); do_cmd_options(); consumed();
+    assert(!save_during_preview && !app_saves && character_icky == depth);
+    assert(streq(title, "Options") && find_row("Game Setup") >= 0);
+    assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
+    assert(get_sdl_gameplay_tutorial_mode() == TUTORIAL_MODE_NORMAL);
+    assert(minimum_text_mode && load_blitz_by_default);
+
+    sdl_config_load_app_options(config_file);
+    assert(sdl_config_welcome_complete());
+    assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
+
+    /* Accept the current selections without changing the separate Help locale. */
+    keys("sc\r\r\ro"); do_cmd_options(); consumed();
+    assert(app_saves == 1 && character_icky == depth);
+    assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
+    assert(get_sdl_gameplay_tutorial_mode() == TUTORIAL_MODE_NORMAL);
+    assert(minimum_text_mode && load_blitz_by_default);
+
+    keys("s2\rcnnso"); do_cmd_options(); consumed();
+    assert(app_saves == 2 && character_icky == depth);
+    assert(streq(ui_language(), "bg") && streq(tutorial_language(), "bg"));
+    assert(get_sdl_gameplay_tutorial_mode() == TUTORIAL_MODE_DISABLED);
+    assert(!minimum_text_mode && !load_blitz_by_default);
+    assert(!streq(ui_text("Game Setup"), "Game Setup"));
+    assert(find_row(ui_text("Game Setup")) >= 0);
+    puts("Game Setup: Options shortcut and tap, defaults, cancellation, preview isolation and applying changes PASS");
+}
+
 static void check_handheld_settings_labels(void)
 {
     bool old_big=config.bigger_font;
@@ -270,11 +320,28 @@ static void check_handheld_settings_labels(void)
     assert(find_row("Portrait Button Wheel Position")>=0);
     assert(find_row("Use Unsafe Area (notch/cutout area)")>=0);
 #endif
+    int width, height;
+    Term_get_size(&width, &height);
+    assert(Term_resize(50, height) >= 0);
+    bool animate = op_ptr->opt[OPT_torch_animation_always];
+    op_ptr->opt[OPT_torch_animation_always] = false;
+    const char* locales[] = { "ru", "bg" };
+    for (size_t i = 0; i < N_ELEMENTS(locales); i++) {
+        char expected[160];
+        ui_set_language(locales[i]);
+        inspect(VISUAL_PAGE);
+        strnfmt(expected, sizeof(expected), "%s\t%s",
+            ui_text("Torch and brazier animation"), ui_text("Freeze outside sight"));
+        assert(find_row(expected) >= 0);
+    }
+    ui_set_language("en");
+    op_ptr->opt[OPT_torch_animation_always] = animate;
+    assert(Term_resize(width, height) >= 0);
     force_semantic_active=false;
     force_handheld=false;
     config.bigger_font=old_big;
     memcpy(config.menu_bigger_font,old_menus,sizeof(old_menus));
-    puts("Handheld normal-font settings preserve complete semantic labels: PASS");
+    puts("Handheld normal-font settings preserve complete semantic labels and Russian/Bulgarian animation values at 50 columns: PASS");
 }
 
 static void check_diagnostics(void)
@@ -579,6 +646,7 @@ def main():
     check_progress_reset_warnings(); check_extra_controls();
     check_alarm_option(); check_minimum_text_option(); check_persistence(); check_ui_messages();
     check_catalogue_fallbacks(argv[2]);
+    check_welcome_setup();
     SDL_Quit(); return 0;
 }
 '''

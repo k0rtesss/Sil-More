@@ -82,7 +82,8 @@ static void blitz_setup_draw_mobile(const blitz_setup* setup, int selected)
     sdl_character_sheet_screen_begin_select(selected, ui_text("Blitz Setup"));
     sdl_character_sheet_screen_set_select_menu_style(true);
     sdl_character_sheet_screen_set_select_confirm_label("Begin");
-    sdl_character_sheet_screen_add_select_heading(
+    sdl_character_sheet_screen_set_select_dynamic_description(true);
+    sdl_character_sheet_screen_set_select_description(
         ui_text("Story progress stays untouched. Left/right changes a value; "
         "tap a selected value again to change it. Begin starts this Blitz run."));
     for (int i = 0; i < 5; ++i)
@@ -103,7 +104,7 @@ static void blitz_setup_draw(const blitz_setup* setup, int selected)
     ui_menu_click_begin();
     ui_menu_click_set_hover_enabled(true);
 
-    if (get_sdl_menu_bigger_font() && sdl_touch_only_device_active())
+    if (sdl_touch_only_device_active())
     {
         blitz_setup_draw_mobile(setup, selected);
         return;
@@ -112,29 +113,32 @@ static void blitz_setup_draw(const blitz_setup* setup, int selected)
     cptr title = ui_text("Blitz Setup");
     int title_w = utf8_display_width_n(title, (int)strlen(title));
     c_put_str(TERM_YELLOW, title, 1, MAX((wid - title_w) / 2, 0));
-    birth_put_wrapped_text(TERM_SLATE,
+    int next_row = birth_put_wrapped_text(TERM_SLATE,
         ui_text("Configure a self-contained Blitz run. Story progress stays untouched."),
         3, 2);
+    int row = MAX(next_row + 1, MIN(6, hgt - 6));
 
     strnfmt(buf, sizeof(buf), ui_text("Character: %s"), blitz_character_mode_name(setup->character_mode));
-    birth_put_str_fit(selected == 0 ? TERM_L_BLUE : TERM_WHITE, buf, 6, 4);
-    ui_menu_click_add(0, 4, 6, wid - 8);
+    birth_put_str_fit(selected == 0 ? TERM_L_BLUE : TERM_WHITE, buf, row, 4);
+    ui_menu_click_add(0, 4, row++, wid - 8);
 
     strnfmt(buf, sizeof(buf), ui_text("Oaths: %s"), setup->oaths_enabled ? ui_text("Yes") : ui_text("No"));
-    birth_put_str_fit(selected == 1 ? TERM_L_BLUE : TERM_WHITE, buf, 7, 4);
-    ui_menu_click_add(1, 4, 7, wid - 8);
+    birth_put_str_fit(selected == 1 ? TERM_L_BLUE : TERM_WHITE, buf, row, 4);
+    ui_menu_click_add(1, 4, row++, wid - 8);
 
     strnfmt(buf, sizeof(buf), ui_text("Blessings: %d"), setup->blessing_count);
-    birth_put_str_fit(selected == 2 ? TERM_L_BLUE : TERM_WHITE, buf, 8, 4);
-    ui_menu_click_add(2, 4, 8, wid - 8);
+    birth_put_str_fit(selected == 2 ? TERM_L_BLUE : TERM_WHITE, buf, row, 4);
+    ui_menu_click_add(2, 4, row++, wid - 8);
 
     strnfmt(buf, sizeof(buf), ui_text("Curses: %d"), setup->curse_count);
-    birth_put_str_fit(selected == 3 ? TERM_L_BLUE : TERM_WHITE, buf, 9, 4);
-    ui_menu_click_add(3, 4, 9, wid - 8);
+    birth_put_str_fit(selected == 3 ? TERM_L_BLUE : TERM_WHITE, buf, row, 4);
+    ui_menu_click_add(3, 4, row++, wid - 8);
 
     strnfmt(buf, sizeof(buf), ui_text("Effect picks: %s"), blitz_effect_mode_name(setup->effect_mode));
-    birth_put_str_fit(selected == 4 ? TERM_L_BLUE : TERM_WHITE, buf, 10, 4);
-    ui_menu_click_add(4, 4, 10, wid - 8);
+    birth_put_str_fit(selected == 4 ? TERM_L_BLUE : TERM_WHITE, buf, row, 4);
+    ui_menu_click_add(4, 4, row++, wid - 8);
+
+    int prompt_row = MIN(row + 2, hgt - 1);
 
     if (steamdeck)
     {
@@ -161,9 +165,9 @@ static void blitz_setup_draw(const blitz_setup* setup, int selected)
             terminal_prompt_pick_variant(prompt_buf, sizeof(prompt_buf),
                 wid - 4, false, variants, N_ELEMENTS(variants));
         }
-        birth_put_str_fit(TERM_L_DARK, prompt_buf, 13, 2);
-        ui_menu_click_add_text_token(-2, 2, 13, prompt_buf, ui_text("begin"));
-        ui_menu_click_add_text_token(-1, 2, 13, prompt_buf, ui_text("back"));
+        birth_put_str_fit(TERM_L_DARK, prompt_buf, prompt_row, 2);
+        ui_menu_click_add_text_token(-2, 2, prompt_row, prompt_buf, ui_text("begin"));
+        ui_menu_click_add_text_token(-1, 2, prompt_row, prompt_buf, ui_text("back"));
     }
     else
     {
@@ -175,9 +179,9 @@ static void blitz_setup_draw(const blitz_setup* setup, int selected)
         };
         terminal_prompt_pick_variant(prompt_text, sizeof(prompt_text),
             wid - 4, false, variants, N_ELEMENTS(variants));
-        birth_put_str_fit(TERM_L_DARK, prompt_text, 13, 2);
-        ui_menu_click_add_text_token(-2, 2, 13, prompt_text, ui_text("begin"));
-        ui_menu_click_add_text_token(-1, 2, 13, prompt_text, ui_text("back"));
+        birth_put_str_fit(TERM_L_DARK, prompt_text, prompt_row, 2);
+        ui_menu_click_add_text_token(-2, 2, prompt_row, prompt_text, ui_text("begin"));
+        ui_menu_click_add_text_token(-1, 2, prompt_row, prompt_text, ui_text("back"));
     }
 }
 
@@ -311,7 +315,7 @@ static NavResult blitz_setup_menu(void)
         blitz_setup_clamp(setup);
     }
 
-    if (get_sdl_menu_bigger_font() && sdl_touch_only_device_active())
+    if (sdl_touch_only_device_active())
         sdl_character_sheet_screen_hide();
     sdl_pop_terminal_menu_scale();
     screen_pop_touch_pane_hidden();

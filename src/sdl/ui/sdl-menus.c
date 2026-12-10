@@ -3287,6 +3287,8 @@ static bool sdl_unified_look_sidebar_layout(
 
 void sdl_unified_look_sidebar_clear(void)
 {
+    if (g_menu_touch_press.look_sidebar)
+        sdl_menu_touch_cancel();
     if (g_unified_look_sidebar.active || g_unified_look_sidebar.count > 0)
         g_state.need_present = true;
 
@@ -3297,6 +3299,8 @@ void sdl_unified_look_sidebar_clear(void)
 void sdl_unified_look_sidebar_begin(bool compact, bool has_selection,
     int selected_choice)
 {
+    if (g_menu_touch_press.look_sidebar)
+        sdl_menu_touch_cancel();
     memset(&g_unified_look_sidebar, 0, sizeof(g_unified_look_sidebar));
     g_unified_look_sidebar.active = true;
     g_unified_look_sidebar.compact = compact;
@@ -3574,7 +3578,7 @@ void sdl_unified_look_sidebar_render(void)
     }
 }
 
-static bool sdl_unified_look_sidebar_choice_at(float x, float y,
+bool sdl_unified_look_sidebar_choice_at(float x, float y,
     int* out_choice, bool* out_in_panel)
 {
     sdl_unified_look_sidebar_layout_info layout;
@@ -3584,7 +3588,8 @@ static bool sdl_unified_look_sidebar_choice_at(float x, float y,
     if (out_in_panel)
         *out_in_panel = false;
 
-    if (!sdl_unified_look_sidebar_layout(&layout))
+    if (!sdl_unified_look_pointer_input_active()
+        || !sdl_unified_look_sidebar_layout(&layout))
         return false;
     if (!sdl_point_in_frect(&layout.panel, x, y))
         return false;
@@ -3611,11 +3616,55 @@ static bool sdl_unified_look_sidebar_choice_at(float x, float y,
     return false;
 }
 
+bool sdl_unified_look_sidebar_handle_touch_down(float x, float y,
+    SDL_FingerID finger_id, Uint64 event_time)
+{
+    int choice;
+    bool in_panel;
+
+    if (!sdl_unified_look_sidebar_choice_at(x, y, &choice, &in_panel))
+    {
+        if (in_panel)
+        {
+            sdl_unified_look_prompt_clear_hover_if_needed();
+            sdl_unified_look_clear_map_hover();
+            sdl_object_tooltip_clear();
+        }
+        return in_panel;
+    }
+
+    if (!g_menu_touch_press.active)
+    {
+        g_menu_touch_press = (menu_touch_press_state){
+            .active = true,
+            .look_sidebar = true,
+            .finger_id = finger_id,
+            .choice = choice,
+            .start_x = x,
+            .start_y = y,
+            .start_time = SDL_GetTicksNS(),
+            .event_start_time = event_time,
+        };
+    }
+    return true;
+}
+
+bool sdl_unified_look_sidebar_activate_choice(int choice, int action)
+{
+    if (!ui_menu_click_handle_choice_action(choice, action, NULL))
+        return false;
+
+    sdl_unified_look_clear_map_hover();
+    g_state.need_present = true;
+    Term_keypress((action == UI_MENU_CLICK_SECONDARY)
+        ? UI_MENU_CLICK_WAKE_KEY : '\r');
+    return true;
+}
+
 bool sdl_unified_look_sidebar_handle_pointer(float x, float y, int action)
 {
     int choice = 0;
     bool in_panel = false;
-    bool wake = false;
 
     if (!g_unified_look_sidebar.active)
         return false;
@@ -3631,15 +3680,7 @@ bool sdl_unified_look_sidebar_handle_pointer(float x, float y, int action)
         return false;
     }
 
-    if (!ui_menu_click_handle_choice_action(choice, action, &wake))
-        return true;
-
-    sdl_unified_look_clear_map_hover();
-    g_state.need_present = true;
-    Term_keypress((action == UI_MENU_CLICK_SECONDARY)
-        ? UI_MENU_CLICK_WAKE_KEY
-        : '\r');
-    (void)wake;
+    (void)sdl_unified_look_sidebar_activate_choice(choice, action);
     return true;
 }
 

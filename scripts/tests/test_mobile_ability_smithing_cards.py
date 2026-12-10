@@ -17,22 +17,28 @@ def typedef(source,name):
  return re.search(r'typedef struct '+name+r'\s*\{.*?\} '+name+r';',source,re.S).group(0)
 types=typedef(A,'ability_browser_skill_tab')+typedef(A,'ability_browser_layout')+typedef(A,'ability_browser_entry')
 types+=typedef(S,'smithing_cost_type')+typedef(S,'smith_bill_line')
-for name in ('smith_sheet_layout','smith_picker_grid','smith_sheet_action'):
+for name in ('smith_sheet_layout','smith_picker_grid','smith_choice_layout','smith_sheet_action'):
  types+=re.search(r'typedef struct \{[^{}]*\} '+name+r';', S).group(0)
 parts=[function(A,m) for m in ['static int ability_browser_wrap_take(',
- 'static bool ability_browser_wrap_next(', 'static int ability_browser_wrapped_rows(',
+ 'static bool ability_browser_wrap_next(', 'static int ability_browser_summary_width(',
+ 'static int ability_browser_summary_rows(', 'static int ability_browser_wrapped_rows(',
  'static cptr ability_browser_skill_trait_suffix(', 'static int ability_browser_build_skill_tokens(',
  'static void ability_browser_layout_skill_tabs(',
  'static void ability_browser_init_layout_normal(',
  'static void ability_browser_init_layout(', 'static char ability_browser_entry_letter(',
- 'static void ability_browser_size_entry_cards(', 'static void ability_browser_draw_ability_list(']]
+ 'static cptr ability_browser_state_heading(', 'static void ability_browser_size_entry_cards(',
+ 'static void ability_browser_draw_ability_list(']]
 parts += [function(S,m) for m in ['static int smith_bill_extras(',
  'static int smith_complete_bill(', 'static void smith_ui_fit_text(',
  'static void smith_ui_draw_fitted(', 'static void smith_ui_put_fitted(',
- 'static void smith_sheet_field(', 'static void smith_sheet_choice(', 'static void smith_sheet_actions(']]
+ 'static bool smith_ui_wrap_next(', 'static smith_choice_layout smith_sheet_choice_layout(',
+ 'static void smith_sheet_field(', 'static void smith_sheet_choice(',
+ 'static int smith_sheet_control_width(', 'static int smith_sheet_actions_in_row(',
+ 'static void smith_sheet_draw_action_row(', 'static void smith_sheet_actions(']]
 harness=r'''
 #include <assert.h>
 #include <stdbool.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -82,7 +88,7 @@ static byte ink[40][30];
 static int strnfmt(char*s,size_t n,cptr f,...) {va_list a;va_start(a,f);int r=vsnprintf(s,n,f,a);va_end(a);return r;}
 static cptr format(cptr f,...) {static char s[1024];va_list a;va_start(a,f);vsnprintf(s,sizeof(s),f,a);va_end(a);return s;}
 static int utf8_sequence_len_n(cptr s,int n){return n&&*s?1:0;}
-static int utf8_safe_prefix_len(cptr s,int n){return n;}
+static int utf8_safe_prefix_len(cptr s,int n){return MIN(n,(int)strlen(s));}
 static int utf8_display_width_n(cptr s,int n){return n;}
 static int ability_browser_cell_width_n(cptr s,int n){return n;}
 static int smith_ui_utf8_prefix_len(cptr s,int n){return MIN(n,(int)strlen(s));}
@@ -127,7 +133,7 @@ int main(void){
  for(int h=12;h<=30;h+=18) for(int p=0;p<2;p++){
   height=h;portrait=p;ability_browser_layout l;
   ability_browser_init_layout(&l,3,"Choose an ability",S_MAX,0);
-  ability_browser_size_entry_cards(&l,entries,3);
+  ability_browser_size_entry_cards(&l,0,entries,3);
   assert(l.ability_entry_rows==3);assert(l.ability_rows%3==0);
   assert(l.desc_header_row>=l.ability_row+l.ability_rows);
   assert(l.desc_row+l.desc_rows<=l.status_row);
@@ -156,7 +162,16 @@ int main(void){
   assert(!strcmp(bill[i].label,expected[i][0])&&!strcmp(bill[i].value,expected[i][1]));
   assert(bill[i].requirement==!strcmp(bill[i].label,"Requires"));
  }
- smith_sheet_layout sheet={.width=30,.margin=1,.list_width=28};
+ clear();height=30;
+ ability_browser_layout columns={.visible_w=80,.ability_w=30,.header_row=0,
+  .ability_row=2,.ability_rows=10,.ability_entry_rows=1};
+ ability_browser_size_entry_cards(&columns,0,entries,3);
+ assert(columns.ability_entry_rows>1&&columns.ability_name_rows==0);
+ ability_browser_draw_ability_list(&columns,0,entries,3,0,0,true);
+ assert(strstr(screen[2],"Strength in")&&strstr(screen[2],"500 XP"));
+ assert(strstr(screen[3],"Adversity")&&click_id[0]==1000&&click_id[1]==1000);
+
+ smith_sheet_layout sheet={.width=30,.margin=1,.list_width=28,.action_rows=1};
  smith_sheet_action actions[]={{SMITH_CLICK_BACK,"Back",TERM_WHITE},{SMITH_CLICK_CALC,"Costs",TERM_WHITE},{2,"Apply",TERM_WHITE}};
  for(int h=12;h<=30;h+=18){
   height=h;clear();sheet.footer=smith_ui_content_bottom_row();smith_sheet_actions(&sheet,actions,3,0);
@@ -171,9 +186,17 @@ int main(void){
  /* Touch has no letter prefix. The icon-free property name occupies its whole row. */
  const char*labels[]={"Oath of the Valorous Heart","Resistance to Stunning","Cycle alloy metal"};
  smith_picker_grid grid={.columns=1,.step=28,.first=4,.stride=1,.visible=1};
- for(int i=0;i<3;i++){clear();smith_sheet_choice(&sheet,&grid,0,i+1,i,labels[i],"",NULL,true,TERM_WHITE);
+ for(int i=0;i<3;i++){clear();smith_sheet_choice(&sheet,&grid,0,i+1,i,labels[i],"",NULL,TERM_L_BLUE,TERM_WHITE);
   assert(strstr(screen[4],labels[i]));assert(ink[4][2]==TERM_UI_SELECTED+TERM_L_BLUE);
   assert(click_count==1&&click_id[0]==i+1);}
+
+ grid.stride=2;
+ clear();
+ smith_sheet_choice(&sheet,&grid,0,1,0,"Resistance to Poison and Fire","Added",NULL,TERM_L_BLUE,TERM_WHITE);
+ assert(strstr(screen[4],"Resistance to Poison and"));
+ assert(strstr(screen[5],"Fire")&&strstr(screen[5],"Added"));
+ assert(ink[5][2]==TERM_UI_SELECTED+TERM_L_BLUE);
+ assert(click_count==2&&click_id[0]==1&&click_id[1]==1&&click_rows[1]==5);
  puts("Populated 30x12/30x30 ability names, metadata, touch rows and full Smithing costs passed");
 }
 '''

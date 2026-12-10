@@ -2,6 +2,7 @@
 
 #include "angband.h"
 #include "dungeon-internal.h"
+#include "ui/ui-language.h"
 
 int g_banner_force_redraw_remaining = 0;
 char g_active_partition_banner_text[1024] = "";
@@ -31,7 +32,6 @@ static int last_narrated_style_idx = -1;
 /* Forward declarations for partition kind helpers (defined later in file). */
 static bool is_big_partition_kind(level_partition_kind kind);
 static bool is_small_cave_partition_kind(level_partition_kind kind);
-static cptr partition_display_name(level_partition_kind kind);
 
 char greater_vault_xp_name[80] = "";
 bool greater_vault_xp_awarded = false;
@@ -367,22 +367,22 @@ static bool is_small_cave_partition_kind(level_partition_kind kind)
     return (kind == LEVEL_PART_CAVEY);
 }
 
-static cptr partition_display_name(level_partition_kind kind)
+static cptr partition_entry_message(level_partition_kind kind)
 {
     switch (kind)
     {
     case LEVEL_PART_ROOMY:
-        return "Roomy";
+        return "You have entered a Roomy partition.";
     case LEVEL_PART_CAVEY:
-        return "Cavey";
+        return "You have entered a Cavey partition.";
     case LEVEL_PART_RUINED:
-        return "Ruined";
+        return "You have entered a Ruined partition.";
     case LEVEL_PART_LABYRINTH:
-        return "Labyrinth";
+        return "You have entered a Labyrinth partition.";
     case LEVEL_PART_CHASM:
-        return "Chasm";
+        return "You have entered a Chasm partition.";
     case LEVEL_PART_BIG_CAVE:
-        return "Big Cave";
+        return "You have entered a Big Cave partition.";
     default:
         return NULL;
     }
@@ -595,15 +595,9 @@ void handle_partition_entry(bool force_message, int narrative_mode)
 
     if ((pi >= 0) && (pi != last_partition_pi) && !p_ptr->restoring)
     {
-        cptr name = partition_display_name(kind);
+        cptr message = partition_entry_message(kind);
         cptr popup_name = partition_popup_name(kind);
-        if (name)
-        {
-            char entry_message[80];
-            strnfmt(entry_message, sizeof(entry_message),
-                "You have entered a %s partition.", name);
-            queue_message_recall_only(entry_message);
-        }
+        queue_message_recall_only(ui_message_text(message));
         if (popup_name)
             sdl_popup_notification_show(popup_name);
     }

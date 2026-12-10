@@ -8,6 +8,7 @@ import os,re,shutil,subprocess,tempfile
 ROOT=Path(__file__).resolve().parents[2]
 M=(ROOT/'src/cmd/ui/cmd-ui-main-menu.c').read_text()
 B=(ROOT/'src/birth/birth-blitz.c').read_text()
+T=(ROOT/'src/birth/birth-ui-text.c').read_text(encoding="utf-8")
 def function(source,marker):
  start=source.rindex(marker);end=source.index('{',start)+1;depth=1
  while depth:
@@ -23,6 +24,7 @@ parts=[function(B,x) for x in ['static cptr blitz_character_mode_name(',
 parts += [function(M,x) for x in ['static void main_menu_about_semantic_attrs(', 'static void main_menu_about_semantic_build(', 'static bool main_menu_mobile_book_wait(', 'static bool main_menu_about_semantic(',
  'static void main_menu_blitz_intro_mobile_build(',
  'static bool main_menu_blitz_confirm_mobile(', 'static void do_cmd_start_blitz(']]
+parts += [function(T, 'cptr birth_wrap_line(')]
 harness=r'''
 #include <assert.h>
 #include <stdbool.h>
@@ -104,7 +106,8 @@ static bool sdl_character_sheet_screen_scroll_book(int d){return true;}
 static void sdl_character_sheet_screen_begin_select(int selected,cptr title){assert(!strcmp(title,"Blitz Setup"));selected_seen=selected;row_count=0;}
 static void sdl_character_sheet_screen_set_select_menu_style(bool b){assert(b);}
 static void sdl_character_sheet_screen_set_select_confirm_label(cptr label){strnfmt(confirm,40,"%s",label);}
-static void sdl_character_sheet_screen_add_select_heading(cptr intro){assert(strstr(intro,"Left/right")&&strstr(intro,"Begin"));}
+static void sdl_character_sheet_screen_set_select_dynamic_description(bool enabled){assert(enabled);}
+static void sdl_character_sheet_screen_set_select_description(cptr intro){assert(strstr(intro,"Left/right")&&strstr(intro,"Begin"));}
 static void sdl_character_sheet_screen_add_select_row(int choice,cptr label,int attr,cptr desc){assert(choice==row_count);strnfmt(rows[row_count++],160,"%s",label);}
 static bool sdl_character_sheet_screen_commit_select(int i){assert(i==selected_seen&&row_count==5);return true;}
 static void Term_clear(void){}
@@ -124,6 +127,15 @@ static void blitz_request_launch(void){assert(saves);launches++;}
 static int Term_flush(void){return 0;}
 '''
 glue=r'''
+static cptr ui_text(cptr text){return text;}
+static int utf8_sequence_len(cptr text)
+{
+    unsigned char first = (unsigned char)*text;
+    if (!first) return 0;
+    if (first < 0x80) return 1;
+    if (first < 0xe0) return 2;
+    return first < 0xf0 ? 3 : 4;
+}
 static blitz_setup setup;
 static blitz_setup*blitz_current_setup_mutable(void){return &setup;}
 static void blitz_setup_draw_mobile(const blitz_setup*s,int selected);
@@ -137,6 +149,17 @@ static void reset(void){event_count=event_pos=0;}
 '''
 main=r'''
 int main(void){
+ cptr intro="物語の進行には影響しない。";
+ cptr rest=intro;
+ char line[64], joined[64]="";
+ int lines=0;
+ while(*rest){
+  cptr next=birth_wrap_line(rest,14,line,sizeof(line));
+  assert(next>rest&&strlen(line)<=14);
+  strcat(joined,line);rest=next;++lines;
+ }
+ assert(lines>1&&!strcmp(joined,intro));
+
  reset();queue('6',-999,1);queue('6',-999,1);queue(0,SDL_SELECT_CLICK_CLOSE,1);
  assert(main_menu_about_semantic(about_lines));assert(page==2&&book_count==21);
  assert(strstr(book[0],"evolution of SilQ"));assert(strstr(book[19],"Tolkien and his timeless creations."));assert(colors[19]==TERM_L_RED);
@@ -172,6 +195,6 @@ env=os.environ.copy()
 if msys.exists():env['PATH']=str(msys)+os.pathsep+str(msys.parent/'usr/bin')+os.pathsep+env.get('PATH','')
 with tempfile.TemporaryDirectory(prefix='sil-about-blitz-') as directory:
  directory=Path(directory);source=directory/'test.c';exe=directory/'check.exe'
- source.write_text(harness+types+credits+glue+'\n'.join(parts)+main)
+ source.write_text(harness+types+credits+glue+'\n'.join(parts)+main,encoding='utf-8')
  subprocess.run([cc,'-std=c17',str(source),'-o',str(exe)],check=True,env=env)
  subprocess.run([str(exe)],check=True,env=env)

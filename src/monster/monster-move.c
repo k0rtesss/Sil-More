@@ -5,6 +5,7 @@
 #include "log/perf.h"
 #include "cave/cave.h"
 #include "cave/cave-events.h"
+#include "object/object-knowledge.h"
 
 static void monster_link_carried_object(int m_idx, int o_idx)
 {
@@ -394,7 +395,7 @@ void describe_floor_object(void)
     object_type* o_ptr;
     char o_name[80];
     char smith_buf[20];
-    bool disturb_for_underfoot_notice = !p_ptr->resting;
+    bool disturb_for_underfoot_notice = !p_ptr->resting && !p_ptr->running;
 
     o_ptr = &o_list[cave_o_idx[p_ptr->py][p_ptr->px]];
 
@@ -404,8 +405,17 @@ void describe_floor_object(void)
         return;
     }
 
+    /* A run pauses for new discoveries. Reminders can wait until walking. */
+    if (p_ptr->running)
+    {
+        if (o_ptr->marked)
+            return;
+
+        object_mark_floor_seen(o_ptr);
+    }
+
     // skip notes
-    else if (o_ptr->tval == TV_NOTE)
+    if (o_ptr->tval == TV_NOTE)
     {
         return;
     }
@@ -458,10 +468,6 @@ void describe_floor_object(void)
                 smith_buf);
         else
             msg_format("Your feet strike against %s.", o_name);
-
-        /* Underfoot reminders should not cancel an active rest. */
-        if (disturb_for_underfoot_notice)
-            disturb(0, 0);
     }
 
     // other things just show description
@@ -471,11 +477,10 @@ void describe_floor_object(void)
             msg_format("You see %s%s.", o_name, smith_buf);
         else
             msg_format("Your feet strike against %s.", o_name);
-
-        /* Underfoot reminders should not cancel an active rest. */
-        if (disturb_for_underfoot_notice)
-            disturb(0, 0);
     }
+
+    if (disturb_for_underfoot_notice)
+        disturb(0, 0);
 
     // special explanation the first time you step over the crown
     if ((o_ptr->name1 == ART_MORGOTH_3) && !(p_ptr->crown_hint))

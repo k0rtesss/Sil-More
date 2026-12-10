@@ -172,15 +172,15 @@
     "stunning": "étourdissement"
   },
   "ru": {
-    "<A> Continue to Stats": "<A> К статистике",
-    "<A> Load selected tale": "<A> Загрузить выбранное сказание",
+    "<A> Continue to Stats": "<A> К характеристикам",
+    "<A> Load selected tale": "<A> Загрузить выбранную повесть",
     "<A> Open Hero": "<A> Открыть лист героя",
     "<A> Type   <B> Cancel   <X> Delete": "<A> Ввести   <B> Отмена   <X> Стереть",
     "<A> Type   <B> Cancel   <X> Delete   <Y> Case\n<Menu> Done   <LB>/<RB> Letters / symbols": "<A> Ввести   <B> Отмена   <X> Стереть   <Y> Регистр\n<Menu> Готово   <LB>/<RB> Буквы / символы",
     "<A> bind  <X> reset  <View> preset  <Y> save  <B> back": "<A> Назначить  <X> Сбросить  <View> Профиль  <Y> Сохранить  <B> Назад",
     "<A> increase": "<A> Повысить",
     "<A> recall   <LB>/<RB> previous/next   <B> back": "<A> Описание   <LB>/<RB> Назад/вперёд   <B> Выход",
-    "<A> recall   <X> sort kills   <Y> sort level   <B> back": "<A> Описание   <X> По числу побед   <Y> По уровню   <B> Назад",
+    "<A> recall   <X> sort kills   <Y> sort level   <B> back": "<A> Описание   <X> По числу убийств   <Y> По уровню   <B> Назад",
     "A difficulty increase is permanent for this tale. You cannot return to the current difficulty after confirming.": "Сложность этого сказания повысится навсегда. После подтверждения вернуться к текущей сложности не получится.",
     "Are you sure you wish to abandon the forge and ascend? ": "Точно покинуть кузницу и подняться? ",
     "Are you sure you wish to abandon the forge and descend? ": "Точно покинуть кузницу и спуститься? ",

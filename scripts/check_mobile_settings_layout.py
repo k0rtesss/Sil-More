@@ -17,13 +17,20 @@ BUILD = ROOT / "build-standard"
 OUT = ROOT / "scripts/output/mobile-settings-layout"
 
 TRACE = r'''
+#include "ui/ui-language.h"
+
 static bool fixture_inside_settings_row;
 static bool fixture_inside_selected_row;
+static bool fixture_record_nonrow_text;
 static int fixture_recorded_resets;
 static char fixture_recorded_text[8192];
+static char fixture_recorded_nonrow_text[8192];
 static void fixture_record_settings_text(cptr text, int tw, int th,
     const SDL_FRect *src, const SDL_FRect *dst)
 {
+    if (!fixture_inside_settings_row && fixture_record_nonrow_text)
+        SDL_strlcat(fixture_recorded_nonrow_text, text,
+            sizeof(fixture_recorded_nonrow_text));
     if (!fixture_inside_settings_row) return;
     if (src->w + 1 < tw || src->h + 1 < th) {
         fprintf(stderr,"Cropped settings text '%s': %dx%d -> %.1fx%.1f\n",
@@ -40,7 +47,7 @@ static void fixture_record_settings_text(cptr text, int tw, int th,
         }
     }
     if (fixture_inside_selected_row) {
-        if (!strcmp(text,"Reset")) fixture_recorded_resets++;
+        if (!strcmp(text,ui_text("Reset"))) fixture_recorded_resets++;
         else SDL_strlcat(fixture_recorded_text,text,sizeof(fixture_recorded_text));
     }
 }
@@ -50,11 +57,54 @@ CHECK = r'''
 static void fixture_normalize(cptr src, char *dst, size_t size)
 {
     size_t j=0;
-    for(size_t i=0;src[i] && j+1<size;i++)
-        if(isalnum((unsigned char)src[i]))
-            dst[j++]=(char)tolower((unsigned char)src[i]);
+    for(size_t i=0;src[i] && j+1<size;i++) {
+        unsigned char c=(unsigned char)src[i];
+        if(c>=0x80) dst[j++]=(char)c;
+        else if(isalnum(c)) dst[j++]=(char)tolower(c);
+    }
     dst[j]='\0';
 }
+
+static void check_japanese_settings_no_crop(void)
+{
+    char row[256], expected[256], actual[8192];
+    ANGBAND_DIR_HELP=SDL_getenv("SIL_SETTINGS_HELP");
+    ANGBAND_DIR_XTRA=SDL_getenv("SIL_SETTINGS_XTRA");
+    ui_set_language("ja");
+    const char* label=ui_text("Sort look (L) objects by difficulty only");
+    const char* value=ui_text("no");
+    const char* description=ui_text(
+        "Keyboard, controller, and mouse input settings and tutorials.");
+    fixture_assert(!streq(label,"Sort look (L) objects by difficulty only"));
+    strnfmt(row,sizeof(row),"%s\t%s",label,value);
+    fixture_set_all_fonts(true);
+    ui_menu_click_begin();
+    sdl_character_sheet_screen_begin_select(1,ui_text("Interface Options"));
+    sdl_character_sheet_screen_set_font_menu(SDL_MENU_FONT_SETTINGS);
+    sdl_character_sheet_screen_set_select_menu_style(true);
+    sdl_character_sheet_screen_add_select_row(1,row,TERM_WHITE,"");
+    sdl_character_sheet_screen_set_last_select_row_reset(1001);
+    sdl_character_sheet_screen_set_select_description(description);
+    fixture_recorded_text[0]='\0';
+    fixture_recorded_nonrow_text[0]='\0';
+    fixture_recorded_resets=0;
+    fixture_record_nonrow_text=true;
+    fixture_assert(sdl_character_sheet_screen_commit_select(1));
+    fixture_assert(sdl_render_current_window_frame());
+    fixture_record_nonrow_text=false;
+    fixture_normalize(row,expected,sizeof(expected));
+    fixture_normalize(fixture_recorded_text,actual,sizeof(actual));
+    fixture_assert(strstr(actual,expected)!=NULL);
+    fixture_assert(fixture_recorded_resets>0);
+    fixture_normalize(description,expected,sizeof(expected));
+    fixture_normalize(fixture_recorded_nonrow_text,actual,sizeof(actual));
+    fixture_assert(strstr(actual,expected)!=NULL);
+    capture("settings-japanese-large");
+    sdl_character_sheet_screen_hide();
+    ui_menu_click_clear();
+    ui_set_language("en");
+}
+
 static void check_mobile_settings_no_crop(void)
 {
     static cptr rows[]={
@@ -110,6 +160,8 @@ static void check_mobile_settings_no_crop(void)
     }
     if(fixture_width==2400 && fixture_height==1080)
         fixture_assert(normal_single_line_row_h<sdl_ui_min_tap_px());
+    if(fixture_width==1080 && fixture_height==2400)
+        check_japanese_settings_no_crop();
     printf("Mobile settings %dx%d @%.3f: full labels, values and Reset text in both font modes; compact normal rows: PASS\n",
         fixture_width,fixture_height,fixture_density);
 }
@@ -168,6 +220,8 @@ def main():
         [str(BUILD / "_deps" / dep) for dep in ("SDL", "SDL_ttf", "SDL_image", "SDL_mixer")]
         + ["C:/msys64/mingw64/bin", "C:/msys64/usr/bin", env["PATH"]])
     env["SIL_SETTINGS_TEST_ONLY"] = "1"
+    env["SIL_SETTINGS_HELP"] = str(ROOT / "lib/help")
+    env["SIL_SETTINGS_XTRA"] = str(ROOT / "lib/xtra")
     wraps = list(dict.fromkeys(re.findall(r"\b__wrap_(\w+)\s*\(", harness)))
     exe = OUT / "check.exe"
     subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0", "-g",

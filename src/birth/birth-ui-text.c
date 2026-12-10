@@ -404,7 +404,7 @@ int birth_wrapped_line_count(cptr text, int indent)
     return count_wrapped_lines(text, birth_wrap_col(indent), indent);
 }
 
-void birth_put_wrapped_text(byte attr, cptr text, int row, int col)
+int birth_put_wrapped_text(byte attr, cptr text, int row, int col)
 {
     int wid = 80;
     int hgt = 24;
@@ -413,7 +413,7 @@ void birth_put_wrapped_text(byte attr, cptr text, int row, int col)
     cptr rest;
 
     if (!text || !text[0])
-        return;
+        return row;
 
     Term_get_size(&wid, &hgt);
     if (wid < 1)
@@ -423,7 +423,7 @@ void birth_put_wrapped_text(byte attr, cptr text, int row, int col)
     if (col < 0)
         col = 0;
     if (col >= wid || row >= hgt)
-        return;
+        return row;
 
     width = birth_wrap_col(col) - col;
     if (width < 1)
@@ -434,10 +434,11 @@ void birth_put_wrapped_text(byte attr, cptr text, int row, int col)
     {
         rest = birth_wrap_line(rest, width, line_buf, sizeof(line_buf));
         Term_erase(col, row, width);
-        Term_putstr(col, row, -1, attr, line_buf);
+        Term_putstr(col, row, width, attr, line_buf);
         birth_invalidate_cells(col, row, width);
         row++;
     }
+    return row;
 }
 
 void birth_put_str_fit(byte attr, cptr text, int row, int col)
@@ -493,7 +494,7 @@ cptr birth_wrap_line(cptr text, int width, char *buf, size_t buflen)
     cptr end;
     cptr last_space = NULL;
     cptr next;
-    int cols = 0;
+    size_t max_bytes;
     size_t copy_len;
 
     if (!buf || buflen == 0)
@@ -510,31 +511,23 @@ cptr birth_wrap_line(cptr text, int width, char *buf, size_t buflen)
     if (!text[0])
         return text;
 
-    if (width < 1)
-        width = 1;
-
     start = text;
     end = start;
+    /* Each UTF-8 byte occupies a terminal storage cell. */
+    max_bytes = MIN((size_t)MAX(0, width), buflen - 1);
 
     while (*end && *end != '\n')
     {
         int char_len = utf8_sequence_len(end);
-        int char_width;
-
-        if (char_len <= 0)
-            break;
-
-        char_width = utf8_display_width_n(end, char_len);
-        if (char_width > 0 && cols + char_width > width)
+        if (char_len <= 0 || (size_t)(end - start + char_len) > max_bytes)
             break;
 
         if (*end == ' ')
             last_space = end;
-        cols += char_width;
         end += char_len;
     }
 
-    if (*end == '\n' || !*end)
+    if (*end == '\n' || *end == ' ' || !*end)
     {
         next = end;
     }
@@ -547,15 +540,13 @@ cptr birth_wrap_line(cptr text, int width, char *buf, size_t buflen)
     {
         next = end;
     }
+    if (next == start && *next && *next != '\n')
+        next += MAX(1, utf8_sequence_len(next));
 
     while (end > start && end[-1] == ' ')
         end--;
 
     copy_len = (size_t)(end - start);
-    if (copy_len >= buflen)
-        copy_len = buflen - 1;
-    copy_len = (size_t)utf8_safe_prefix_len(start, (int)copy_len);
-
     memcpy(buf, start, copy_len);
     buf[copy_len] = '\0';
 

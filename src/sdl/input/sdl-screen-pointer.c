@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "sdl/main-sdl-private.h"
+#include "ui/ui-language.h"
 
 static void sdl_controller_focus_union_rect(SDL_FRect* bounds, bool* found,
     const SDL_FRect* rect);
@@ -445,7 +446,7 @@ bool sdl_status_line_song_label_at_col(int row, int col)
 
 bool sdl_status_line_depth_label_at_col(int row, int col)
 {
-    char depth_long[16] = "";
+    char depth_value[32] = "";
     char depth_short[16] = "";
 
     if (!Term || !p_ptr)
@@ -453,17 +454,17 @@ bool sdl_status_line_depth_label_at_col(int row, int col)
 
     if (!p_ptr->depth)
     {
-        SDL_strlcpy(depth_long, "Surface", sizeof(depth_long));
         SDL_strlcpy(depth_short, "0'", sizeof(depth_short));
     }
     else
     {
         int feet = p_ptr->depth * 50;
 
-        strnfmt(depth_long, sizeof(depth_long), "%d ft", feet);
+        strnfmt(depth_value, sizeof(depth_value), ui_text("%d ft"), feet);
         strnfmt(depth_short, sizeof(depth_short), "%d'", feet);
     }
 
+    cptr depth_long = p_ptr->depth ? depth_value : ui_text("Surface");
     return sdl_screen_segment_col_hits_ci(Term, row, 0, Term->wid, col,
             depth_long)
         || sdl_screen_segment_col_hits_ci(Term, row, 0, Term->wid, col,
@@ -1183,15 +1184,45 @@ bool sdl_pointer_dismiss_any_key_prompt(void)
 
 void sdl_menu_touch_cancel(void)
 {
-    g_menu_touch_press.active = false;
-    g_menu_touch_press.mouse = false;
-    g_menu_touch_press.finger_id = 0;
-    g_menu_touch_press.col = 0;
-    g_menu_touch_press.row = 0;
-    g_menu_touch_press.choice = 0;
-    g_menu_touch_press.start_x = 0.0f;
-    g_menu_touch_press.start_y = 0.0f;
-    g_menu_touch_press.start_time = 0;
+    SDL_zero(g_menu_touch_press);
+}
+
+static bool sdl_menu_touch_look_sidebar_matches(float x, float y)
+{
+    int choice;
+    float threshold = sdl_touch_swipe_threshold_px();
+
+    return SDL_fabsf(x - g_menu_touch_press.start_x) <= threshold
+        && SDL_fabsf(y - g_menu_touch_press.start_y) <= threshold
+        && sdl_unified_look_sidebar_choice_at(x, y, &choice, NULL)
+        && choice == g_menu_touch_press.choice;
+}
+
+static bool sdl_menu_touch_finish_look_sidebar(float x, float y, int action)
+{
+    bool matches = sdl_menu_touch_look_sidebar_matches(x, y);
+    int choice = g_menu_touch_press.choice;
+
+    sdl_menu_touch_cancel();
+    return matches && sdl_unified_look_sidebar_activate_choice(choice, action);
+}
+
+bool sdl_menu_touch_handle_look_sidebar_up(float x, float y,
+    SDL_FingerID finger_id, Uint64 event_time)
+{
+    if (!g_menu_touch_press.look_sidebar
+        || g_menu_touch_press.finger_id != finger_id)
+        return false;
+
+    /* A delayed event pump can dispatch both touch events in one frame. */
+    Uint64 event_start = g_menu_touch_press.event_start_time;
+    Uint64 elapsed = (event_start && event_time >= event_start)
+        ? event_time - event_start
+        : SDL_GetTicksNS() - g_menu_touch_press.start_time;
+    int action = elapsed >= SDL_MS_TO_NS(TOUCH_PANE_LONG_PRESS_MS)
+        ? UI_MENU_CLICK_SECONDARY : UI_MENU_CLICK_PRIMARY;
+    (void)sdl_menu_touch_finish_look_sidebar(x, y, action);
+    return true;
 }
 
 bool sdl_menu_touch_handle_pointer_down(float x, float y,
@@ -1235,6 +1266,13 @@ bool sdl_menu_touch_handle_pointer_motion(float x, float y,
     if (!g_menu_touch_press.active || g_menu_touch_press.mouse != mouse
         || g_menu_touch_press.finger_id != finger_id)
         return false;
+
+    if (g_menu_touch_press.look_sidebar)
+    {
+        if (!sdl_menu_touch_look_sidebar_matches(x, y))
+            sdl_menu_touch_cancel();
+        return true;
+    }
 
     if (!sdl_menu_touch_point_to_click_cell(x, y, !mouse, &col, &row)
         || !ui_menu_click_get_cell_choice(col, row, &choice))
@@ -1335,6 +1373,17 @@ bool sdl_menu_touch_flush_pending_press(Uint64 now_ns)
         < (Uint64)TOUCH_PANE_LONG_PRESS_MS * 1000000ULL)
     {
         return false;
+    }
+
+    if (g_menu_touch_press.look_sidebar)
+    {
+        SDL_FingerID finger_id = g_menu_touch_press.finger_id;
+
+        if (!sdl_menu_touch_finish_look_sidebar(g_menu_touch_press.start_x,
+                g_menu_touch_press.start_y, UI_MENU_CLICK_SECONDARY))
+            return false;
+        sdl_description_overlay_claim_finger_release(finger_id);
+        return true;
     }
 
     col = g_menu_touch_press.col;
@@ -3074,13 +3123,26 @@ bool sdl_minimap_handle_gamepad_axis(const SDL_GamepadAxisEvent* ev)
     return true;
 }
 
-static const char* sdl_minimap_large_prompt(void)
+static cptr sdl_minimap_wrapped_prompt(void)
 {
     if (steamdeck_controls_active())
         return "D-pad: pan   L1/R1: zoom\nY: hints   A/B: close";
     if (sdl_touch_only_device_active())
-        return "Drag to pan. Pinch or +/- to zoom.\nEye: hints   X: close";
+        return format("+/- %s   ◇ %s   × %s", ui_text("Map Zoom"),
+            ui_text("Hints"), ui_text("Close"));
     return "Drag/arrows: pan   +/-/wheel: zoom\nH: hints   Esc: close";
+}
+
+static TTF_Font* sdl_minimap_prompt_font(const sdl_view* d)
+{
+    return sdl_main_menu_mono_font_for_height(get_sdl_menu_bigger_font()
+        ? sdl_menu_role_font_px(SDL_UI_FONT_META) : MAX(13, d->cell_h - 6));
+}
+
+static float sdl_minimap_prompt_padding(void)
+{
+    return MAX(1.0f, SDL_ceilf(sdl_ui_density_scale()
+        * (get_sdl_menu_bigger_font() ? 8.0f : 4.0f)));
 }
 
 void sdl_minimap_layout_controls(const sdl_view* d, int canvas_w,
@@ -3104,10 +3166,21 @@ void sdl_minimap_layout_controls(const sdl_view* d, int canvas_w,
     if (!g_minimap.active || !d || canvas_w <= 0 || canvas_h <= 0)
         return;
 
-    if (get_sdl_menu_bigger_font()) {
-        TTF_Font* font = sdl_main_menu_mono_font_for_height(
-            sdl_menu_role_font_px(SDL_UI_FONT_META));
+    if (get_sdl_menu_bigger_font() || sdl_touch_only_device_active()) {
+        TTF_Font* font = sdl_minimap_prompt_font(d);
+        float pad = sdl_minimap_prompt_padding();
         int text_h = 0;
+
+        if (font)
+            TTF_GetStringSizeWrapped(font, sdl_minimap_wrapped_prompt(), 0,
+                MAX(1, canvas_w - (int)(pad * 2.0f)), NULL, &text_h);
+        g_minimap.prompt_rect = (SDL_FRect){0,
+            (float)canvas_h - (float)text_h - pad * 2.0f,
+            (float)canvas_w, (float)text_h + pad * 2.0f};
+        g_minimap.viewport_rect.h = MAX(1.0f, g_minimap.prompt_rect.y);
+    }
+
+    if (get_sdl_menu_bigger_font()) {
         int columns;
         int rows;
         SDL_FRect* buttons[] = {&g_minimap.close_rect,
@@ -3128,12 +3201,6 @@ void sdl_minimap_layout_controls(const sdl_view* d, int canvas_w,
                     - (float)(i % columns) * (size + gap),
                 margin + (float)(i / columns) * (size + gap), size, size};
         }
-        if (font)
-            TTF_GetStringSizeWrapped(font, sdl_minimap_large_prompt(), 0,
-                MAX(1, canvas_w - (int)(margin * 2.0f)), NULL, &text_h);
-        g_minimap.prompt_rect = (SDL_FRect){0,
-            (float)canvas_h - (float)text_h - margin * 2.0f,
-            (float)canvas_w, (float)text_h + margin * 2.0f};
         g_minimap.viewport_rect.y = margin + (float)rows * (size + gap);
         g_minimap.viewport_rect.h = MAX(1.0f,
             g_minimap.prompt_rect.y - g_minimap.viewport_rect.y);
@@ -3345,14 +3412,13 @@ void sdl_minimap_draw_prompt(sdl_view* d, int canvas_w, int canvas_h)
     if (!g_minimap.active || !d || d->rows <= 0 || d->cols <= 0)
         return;
 
-    if (get_sdl_menu_bigger_font()) {
-        TTF_Font* font = sdl_main_menu_mono_font_for_height(
-            sdl_menu_role_font_px(SDL_UI_FONT_META));
+    if (g_minimap.prompt_rect.h > 0) {
+        TTF_Font* font = sdl_minimap_prompt_font(d);
         int text_w = 0;
         int text_h = 0;
-        float pad = SDL_ceilf(sdl_ui_density_scale() * 8.0f);
+        float pad = sdl_minimap_prompt_padding();
         SDL_Texture* texture = sdl_ui_wrapped_text_texture(font,
-            sdl_minimap_large_prompt(), MAX(1, canvas_w - (int)(pad * 2.0f)),
+            sdl_minimap_wrapped_prompt(), MAX(1, canvas_w - (int)(pad * 2.0f)),
             text, &text_w, &text_h);
         SDL_FRect dst = {((float)canvas_w - (float)text_w) * 0.5f,
             g_minimap.prompt_rect.y + pad, (float)text_w, (float)text_h};

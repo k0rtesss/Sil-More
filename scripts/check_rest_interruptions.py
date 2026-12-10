@@ -20,8 +20,10 @@ CHECKS = r'''
 #include "cave/cave.h"
 #include "melee/melee-attack.h"
 #include "melee/melee-movement.h"
+#include "player/player-song-internal.h"
 
 static int notices;
+static int notes_read;
 void __real_run_step(int dir);
 void __wrap_run_step(int dir)
 {
@@ -32,6 +34,11 @@ void __wrap_msg_print(cptr text) { if (text) ++notices; }
 void __wrap_msg_format(cptr format, ...) { if (format) ++notices; }
 void __wrap_message_flush(void) {}
 void __wrap_handle_stuff(void) {}
+void __wrap_note_info_screen(const object_type* note)
+{
+    assert(note->tval == TV_NOTE);
+    notes_read++;
+}
 
 static void arm_actions(void)
 {
@@ -265,6 +272,92 @@ static void check_run_past_illusion(void)
     }
     puts("Running passes an opaque illusory wall and notices one revealed by light: PASS");
 }
+
+static void run_item_corridor(void)
+{
+    forget_view();
+    run_map(6, 5);
+    for (int x = 4; x <= 13; x++)
+        cave_set_feat(6, x, FEAT_FLOOR);
+    p_ptr->cur_light = 3;
+    update_view();
+}
+
+static int place_run_item(int x, int tval, int sval)
+{
+    object_type item;
+    int kind = lookup_kind(tval, sval);
+    assert(kind > 0);
+    object_prep(&item, kind);
+    int item_idx = floor_carry(6, x, &item);
+    assert(item_idx > 0);
+    return item_idx;
+}
+
+static void check_run_item_discovery(void)
+{
+    run_item_corridor();
+    int note = place_run_item(6, TV_NOTE, SV_NOTE_TALE_BEGINNING);
+    int known = place_run_item(7, TV_SWORD, SV_DAGGER);
+    int unseen = place_run_item(11, TV_SWORD, SV_DAGGER);
+    assert(o_list[note].marked && o_list[known].marked && !o_list[unseen].marked);
+
+    p_ptr->command_dir = 6;
+    do_cmd_run();
+    update_view();
+    assert(p_ptr->px == 6 && p_ptr->running && !o_list[unseen].marked);
+    assert(notes_read == 0);
+
+    int before = notices;
+    run_step(0);
+    update_view();
+    assert(p_ptr->px == 7 && p_ptr->running && cave_o_idx[6][7] == known);
+    assert(!o_list[unseen].marked && notices == before);
+
+    run_step(0);
+    update_view();
+    assert(p_ptr->px == 8 && !p_ptr->running && o_list[unseen].marked);
+
+    /* A fresh run can cross the same item now that its location is known. */
+    p_ptr->command_dir = 6;
+    do_cmd_run();
+    update_view();
+    for (int x = 10; x <= 12; x++) {
+        assert(p_ptr->running);
+        run_step(0);
+        update_view();
+        assert(p_ptr->px == x && p_ptr->running);
+    }
+    puts("Running crosses known items and stops on the turn a new item enters view: PASS");
+}
+
+static void check_run_underfoot_discovery(void)
+{
+    run_item_corridor();
+    p_ptr->blind = 10;
+    update_view();
+    int item_idx = place_run_item(6, TV_SWORD, SV_DAGGER);
+    assert(!o_list[item_idx].marked);
+    p_ptr->command_dir = 6;
+    do_cmd_run();
+    assert(p_ptr->px == 6 && !p_ptr->running && o_list[item_idx].marked);
+    puts("Running stops when the player feels a previously unknown item underfoot: PASS");
+}
+
+static void check_run_song_discovery(void)
+{
+    run_item_corridor();
+    int item_idx = place_run_item(11, TV_SWORD, SV_DAGGER);
+    p_ptr->command_dir = 6;
+    do_cmd_run();
+    update_view();
+    assert(p_ptr->px == 6 && p_ptr->running && !o_list[item_idx].marked);
+    update_flow(p_ptr->py, p_ptr->px, FLOW_PLAYER_NOISE);
+    sing_song_of_revealing(100);
+    assert(!p_ptr->running && object_is_visible(&o_list[item_idx]));
+    forget_view();
+    puts("Running stops when the Song of Revealing discovers an item: PASS");
+}
 '''
 
 
@@ -278,6 +371,7 @@ def main():
     source = OUT / "check.c"
     source.write_text(prefix + CHECKS + init + """
     check_edge_run(); check_run_in_place(); check_run_past_illusion();
+    check_run_item_discovery(); check_run_underfoot_discovery(); check_run_song_discovery();
     check_food(); check_alarms(); check_resonance(); check_danger();
     SDL_Quit(); return 0;
 }
@@ -291,7 +385,8 @@ def main():
         *(str(BUILD / "_deps" / name) for name in ("SDL", "SDL_ttf", "SDL_image", "SDL_mixer")),
         "C:/msys64/mingw64/bin", "C:/msys64/usr/bin", env["PATH"]])
     exe = OUT / "check.exe"
-    wrappers = ("msg_print", "msg_format", "message_flush", "handle_stuff", "run_step")
+    wrappers = ("msg_print", "msg_format", "message_flush", "handle_stuff",
+                "note_info_screen", "run_step")
     subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0", "-g",
                     "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source),
                     "@" + str(response), "@CMakeFiles/sil-more.dir/linkLibs.rsp",

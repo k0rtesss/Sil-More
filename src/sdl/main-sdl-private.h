@@ -743,6 +743,7 @@ typedef struct touch_round_press_state {
 typedef struct menu_touch_press_state {
     bool active;
     bool mouse;
+    bool look_sidebar;
     SDL_FingerID finger_id;
     int col;
     int row;
@@ -750,6 +751,7 @@ typedef struct menu_touch_press_state {
     float start_x;
     float start_y;
     Uint64 start_time;
+    Uint64 event_start_time;
 } menu_touch_press_state;
 
 typedef struct character_panel_press_state {
@@ -1047,8 +1049,8 @@ typedef struct sdl_unified_look_sidebar_state {
 enum {
     SDL_SONG_MENU_MAX_ENTRIES = 24,
     SDL_SONG_MENU_LETTER_LEN = 4,
-    SDL_SONG_MENU_TEXT_LEN = 64,
-    SDL_SONG_MENU_TITLE_LEN = 32
+    SDL_SONG_MENU_TEXT_LEN = 256,
+    SDL_SONG_MENU_TITLE_LEN = 96
 };
 
 typedef struct sdl_song_menu_entry_state {
@@ -2432,8 +2434,13 @@ bool sdl_unified_look_sidebar_current_rect(SDL_FRect* out);
 bool sdl_unified_look_prompt_contains_point(float x, float y);
 bool sdl_unified_look_prompt_handle_pointer(float x, float y, int action);
 bool sdl_unified_look_prompt_handle_hover_pointer(float x, float y);
+bool sdl_unified_look_sidebar_choice_at(float x, float y, int* choice,
+    bool* in_panel);
+bool sdl_unified_look_sidebar_activate_choice(int choice, int action);
 bool sdl_unified_look_sidebar_handle_pointer(float x, float y, int action);
 bool sdl_unified_look_sidebar_handle_hover_pointer(float x, float y);
+bool sdl_unified_look_sidebar_handle_touch_down(float x, float y,
+    SDL_FingerID finger_id, Uint64 event_time);
 int sdl_main_view_visual_cols(const sdl_view* view);
 int sdl_main_view_visual_rows(const sdl_view* view);
 bool sdl_term_get_size_hook(term* t, int* w, int* h);
@@ -2685,6 +2692,7 @@ bool sdl_description_overlay_scroll_by(int rows);
 bool sdl_description_overlay_scroll_page(int direction);
 bool sdl_description_overlay_handle_mouse_wheel( const SDL_MouseWheelEvent* wheel);
 bool sdl_description_overlay_contains_point(float x, float y);
+void sdl_description_overlay_claim_finger_release(SDL_FingerID finger_id);
 void sdl_description_overlay_touch_scroll_cancel(void);
 bool sdl_description_overlay_touch_scroll_handle_pointer_down(float x,
     float y, SDL_FingerID finger_id);
@@ -2833,6 +2841,8 @@ void sdl_menu_touch_cancel(void);
 bool sdl_menu_touch_handle_pointer_down(float x, float y, SDL_FingerID finger_id, bool mouse);
 bool sdl_menu_touch_handle_pointer_motion(float x, float y, SDL_FingerID finger_id, bool mouse);
 bool sdl_menu_touch_handle_pointer_up(float x, float y, SDL_FingerID finger_id, bool mouse);
+bool sdl_menu_touch_handle_look_sidebar_up(float x, float y,
+    SDL_FingerID finger_id, Uint64 event_time);
 int sdl_menu_touch_pending_timeout_ms(Uint64 now_ns);
 bool sdl_menu_touch_flush_pending_press(Uint64 now_ns);
 bool sdl_screen_back_gesture_active(void);
@@ -3814,7 +3824,6 @@ void sdl_render_mono_utf8_text_cells(SDL_Texture* atlas, int atlas_cell_w, int a
 void sdl_render_mono_utf8_text_cells_at(SDL_Texture* atlas, int atlas_cell_w, int atlas_cell_h, TTF_Font* font, float cell_w, float cell_h, float origin_x, float origin_y, int x, int y, int n, const char* s, SDL_Color col);
 void sdl_render_story_text_free(sdl_view* d, TTF_Font* font, int x, int y, int n, const char* s, SDL_Color col);
 int sdl_render_story_text_free_px(sdl_view* d, TTF_Font* font, float x_px, int y, const char* s, int n, SDL_Color col, float max_w_px);
-bool sdl_story_cell_is_text(byte a, char c);
 byte sdl_ui_text_fg_attr(byte attr);
 byte sdl_ui_text_bg_attr(byte attr);
 SDL_Color sdl_color_from_attr(byte attr);

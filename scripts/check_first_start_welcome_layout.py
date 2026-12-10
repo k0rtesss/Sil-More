@@ -62,6 +62,7 @@ static int welcome_language(cptr t,cptr d,const ui_question_option* o,int n,int 
 static int welcome_question(cptr t,cptr d,const ui_question_option* o,int n,int y,int x,int s)
 {return welcome_render(t,d,o,n,false);}
 #define first_start_welcome fixture_first_start_welcome
+#define show_welcome_setup fixture_show_welcome_setup
 #define ui_question_ask_language welcome_language
 #define ui_question_ask_overlay welcome_question
 #define sdl_config_welcome_complete() false
@@ -75,6 +76,7 @@ static int welcome_question(cptr t,cptr d,const ui_question_option* o,int n,int 
 #define screen_pop_touch_pane_hidden() ((void)0)
 #include "init/init-welcome.c"
 #undef first_start_welcome
+#undef show_welcome_setup
 #undef ui_question_ask_language
 #undef ui_question_ask_overlay
 #undef sdl_config_welcome_complete

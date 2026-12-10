@@ -668,104 +668,102 @@ void Term_queue_chars(int x, int y, int n, byte a, cptr s)
 
 /*** Refresh routines ***/
 
-static int term_utf8_lead_length(byte c)
+/* Text selection and glowing tiles both set the upper two attribute bits.
+ * A selected UTF-8 byte belongs to a complete sequence of matching attributes.
+ * A lone high-bit tile and the bigtile continuation keep their pict handling. */
+bool term_row_cell_is_tile(const byte* attrs, const char* chars, int width, int x)
 {
-    if ((c >= 0xC2) && (c <= 0xDF))
-        return 2;
-    if ((c >= 0xE0) && (c <= 0xEF))
-        return 3;
-    if ((c >= 0xF0) && (c <= 0xF4))
-        return 4;
-    return 0;
-}
-
-static bool term_utf8_sequence_valid(const term_win* win, int y, int x,
-    int len)
-{
-    byte attr = win->a[y][x];
-    byte lead = (byte)win->c[y][x];
-    byte second;
-
-    if ((len < 2) || (x + len > Term->wid))
+    byte attr = attrs[x];
+    if (!((byte)chars[x] & 0x80) || !(attr & 0x80))
         return false;
+    if (attr == 255 || !(attr & 0x40))
+        return true;
 
-    for (int i = 1; i < len; i++)
-    {
-        byte c = (byte)win->c[y][x + i];
-
-        if ((win->a[y][x + i] != attr) || ((c & 0xC0) != 0x80))
-            return false;
-    }
-
-    second = (byte)win->c[y][x + 1];
-    if ((lead == 0xE0) && (second < 0xA0))
-        return false;
-    if ((lead == 0xED) && (second > 0x9F))
-        return false;
-    if ((lead == 0xF0) && (second < 0x90))
-        return false;
-    if ((lead == 0xF4) && (second > 0x8F))
-        return false;
-
-    return true;
-}
-
-/*
- * Selected text and glowing tiles both use attributes in the 11xxxxxx range:
- * selected text adds a background color to 0xC0, while a tile sets 0x80 and
- * may add the 0x40 glow flag.  Distinguish selected UTF-8 by validating the
- * complete byte sequence around this cell.  A lone high-bit tile character
- * (such as a glowing thrown weapon) is not valid UTF-8 and remains a tile.
- */
-static bool term_cell_is_selected_utf8(const term_win* win, int y, int x)
-{
-    byte attr;
-    int first;
-
-    if (!win || (y < 0) || (y >= Term->hgt) || (x < 0) || (x >= Term->wid))
-        return false;
-
-    attr = win->a[y][x];
-    if ((attr & 0xC0) != 0xC0)
-        return false;
-
-    first = (x >= 3) ? x - 3 : 0;
-    for (int start = x; start >= first; start--)
-    {
-        int len;
-
-        if (win->a[y][start] != attr)
-            break;
-
-        len = term_utf8_lead_length((byte)win->c[y][start]);
-        if (!len || (x >= start + len))
-            continue;
-        if (term_utf8_sequence_valid(win, y, start, len))
+    int start = x;
+    while (start > 0 && x - start < 3 && ((byte)chars[start] & 0xC0) == 0x80)
+        start--;
+    int len = utf8_sequence_len_n(chars + start, width - start);
+    if (len <= 1 || start + len <= x)
+        return true;
+    for (int i = start; i < start + len; i++)
+        if (attrs[i] != attr)
             return true;
-    }
-
     return false;
 }
 
-/*
- * Mixed text/tile terminals identify tiles with the high bit in both the
- * attribute and character.  Keep valid selected UTF-8 text on the text path,
- * but accept 11xxxxxx tile attributes carrying the graphical glow flag.
- * Attribute 255 remains the bigtile continuation sentinel.
- */
 static bool term_cell_is_tile(const term_win* win, int y, int x)
 {
-    byte a = win->a[y][x];
-    byte c = (byte)win->c[y][x];
+    return term_row_cell_is_tile(win->a[y], win->c[y], Term->wid, x);
+}
 
-    if (!(c & 0x80))
-        return false;
-    if (a == 255)
-        return true;
-    if ((a & 0xC0) == 0x80)
-        return true;
-    return ((a & 0xC0) == 0xC0)
-        && !term_cell_is_selected_utf8(win, y, x);
+static bool term_same_text_run(const term_win* win, int y, int x, int next)
+{
+    return win->a[y][x] == win->a[y][next]
+        && win->story[y][x] == win->story[y][next]
+        && win->health[y][x] == win->health[y][next]
+        && win->c[y][next] && !term_cell_is_tile(win, y, next);
+}
+
+/* Most gameplay rows contain only ASCII or ordinary map tiles. Keep their
+ * single-cell redraw path cheap before looking for neighboring UTF-8 bytes. */
+static bool term_row_may_have_utf8(const term_win* win, int y, int width)
+{
+    byte high = 0;
+    for (int x = 0; x < width; x++) {
+        byte attr = win->a[y][x];
+        /* The high bit of this mask is clear only for 10xxxxxx tiles. */
+        byte text_mask = (byte)(~attr | (attr << 1));
+        high |= (byte)win->c[y][x] & text_mask;
+    }
+    return (high & 0x80) != 0;
+}
+
+static void term_restore_text_cursor(const term_win* win, int y, int x)
+{
+    int start = x, end = x + 1;
+    if (!term_row_may_have_utf8(win, y, Term->wid)) {
+        (void)(*Term->text_hook)(x, y, 1, win->a[y][x], win->c[y] + x);
+        return;
+    }
+    while (start > 0 && term_same_text_run(win, y, x, start - 1))
+        start--;
+    while (end < Term->wid && term_same_text_run(win, y, x, end))
+        end++;
+    if (!utf8_has_non_ascii_n(win->c[y] + start, end - start)) {
+        start = x;
+        end = x + 1;
+    }
+    (void)(*Term->text_hook)(start, y, end - start, win->a[y][x], win->c[y] + start);
+}
+
+/* A frontend renders a UTF-8 run in fewer columns than its byte storage.
+ * Resubmit the full run when any byte changes, including an ASCII suffix.
+ * Invalidating old runs also clears pixels when a label shrinks or recolors. */
+static void term_dirty_utf8_runs(const term_win* win, int y, int limit,
+    int* x1, int* x2)
+{
+    int start = *x1;
+    int last = *x2;
+    if (win->c[y][start] && !term_cell_is_tile(win, y, start)) {
+        while (start > 0 && term_same_text_run(win, y, start, start - 1))
+            start--;
+    }
+
+    while (start <= last) {
+        if (!win->c[y][start] || term_cell_is_tile(win, y, start)) {
+            start++;
+            continue;
+        }
+        int end = start + 1;
+        while (end < limit && term_same_text_run(win, y, start, end))
+            end++;
+        if (utf8_has_non_ascii_n(win->c[y] + start, end - start)) {
+            memset(Term->old->c[y] + start, 0, end - start);
+            *x1 = MIN(*x1, start);
+            *x2 = MAX(*x2, end - 1);
+        }
+        start = end;
+    }
 }
 
 /*
@@ -1480,7 +1478,7 @@ errr Term_fresh(void)
             /* Hack -- restore the actual character */
             else if (oa || Term->always_text)
             {
-                (void)((*Term->text_hook)(tx, ty, 1, oa, &oc));
+                term_restore_text_cursor(old, ty, tx);
             }
 
             /* Hack -- erase the grid */
@@ -1497,10 +1495,9 @@ errr Term_fresh(void)
             {
                 tx++;
                 oa = old_aa[tx];
-                oc = old_cc[tx];
 
                 if (oa || Term->always_text)
-                    (void)((*Term->text_hook)(tx, ty, 1, oa, &oc));
+                    term_restore_text_cursor(old, ty, tx);
                 else
                     (void)((*Term->wipe_hook)(tx, ty, 1));
             }
@@ -1553,25 +1550,23 @@ errr Term_fresh(void)
                 {
                     term_win_copy_row(old, scr, y, w);
                 }
-                /* Always use "Term_pict()" */
                 else if (Term->always_pict)
                 {
                     /* Flush the row */
                     Term_fresh_row_pict(y, x1, x2);
                 }
 
-                /* Sometimes use "Term_pict()" */
-                else if (Term->higher_pict)
-                {
-                    /* Flush the row */
-                    Term_fresh_row_both(y, x1, x2);
-                }
-
-                /* Never use "Term_pict()" */
                 else
                 {
-                    /* Flush the row */
-                    Term_fresh_row_text(y, x1, x2);
+                    int limit = (Term->icky_corner && y == h - 1) ? w - 1 : w;
+                    if (term_row_may_have_utf8(old, y, limit))
+                        term_dirty_utf8_runs(old, y, limit, &x1, &x2);
+                    if (term_row_may_have_utf8(scr, y, limit))
+                        term_dirty_utf8_runs(scr, y, limit, &x1, &x2);
+                    if (Term->higher_pict)
+                        Term_fresh_row_both(y, x1, x2);
+                    else
+                        Term_fresh_row_text(y, x1, x2);
                 }
 
                 /* This row is all done */

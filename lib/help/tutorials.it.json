@@ -14,7 +14,7 @@
     "combat.first_monster": {
       "title": "Una creatura in vista",
       "steps": [
-        "{subject} è in vista. Una creatura addormentata o ignara non si è ancora accorta di te. Una creatura all’erta ha percepito una minaccia. Il morale determina se combatte o fugge. Prima di avvicinarti, usa «Osserva» (Look) per controllare il suo stato e gli attacchi che conosci."
+        "{subject} è in vista. Una creatura addormentata o ignara non si è ancora accorta di te. Una creatura all’erta ha percepito una minaccia. Il morale determina se combatte o fugge. Prima di avvicinarti, usa «Osserva» (Look) per controllare il suo stato e ciò che sai dei suoi attacchi."
       ],
       "source_sha256": "2c52093a90aafde32f508100593ecfd3c75d374828c4cc49565024325e7b9a28"
     },
@@ -384,7 +384,7 @@
     "identification.brand": {
       "title": "Una proprietà dell’arma scoperta",
       "steps": [
-        "Il tuo attacco ha rivelato una proprietà dell’arma. Un marchio («brand») aggiunge un effetto elementale. Un bonus contro una stirpe («slay») è efficace su certi tipi di creatura. Leggi la scheda aggiornata per conoscere i bersagli interessati."
+        "Il tuo attacco ha rivelato una proprietà dell’arma. Un marchio («brand») aggiunge un effetto elementale. Un flagello («slay») è efficace su certi tipi di creatura. Leggi la scheda aggiornata per conoscere i bersagli interessati."
       ],
       "source_sha256": "dea2448e0d1523614f68c3e912467dcbe6ec381a2fdc50f41e2e0703d8fba42f"
     },
@@ -475,7 +475,7 @@
     "status.darkened": {
       "title": "La tua luce si affievolisce",
       "steps": [
-        "La tua luce è stata ridotta a causa di un effetto. Questo diminuisce l'illuminazione, anche se la tua lampada ha ancora carburante. Controlla lo stato «Oscurato» e la visibilità circostante; il solo rifornimento non rimuove questo effetto."
+        "La tua luce è stata ridotta a causa di un effetto. Questo diminuisce l'illuminazione, anche se la tua lampada ha ancora carburante. Controlla lo stato «Luce affievolita» e la visibilità circostante; il solo rifornimento non rimuove questo effetto."
       ],
       "source_sha256": "6d2b01c076d77e9092e837f67a0755600238cf63fb9059b5aeaa3db309b2e54f"
     },
@@ -594,7 +594,7 @@
     "status.diseased.remedy": {
       "title": "Un rimedio per la malattia",
       "steps": [
-        "L’erba di guarigione cura ogni malattia, restituisce i punti attributo persi e ti rende immune per questa avventura. È l’unica erba efficace contro la peste di Angband. Le altre malattie hanno anche un’erba specifica. Le pozioni di guarigione e il Miruvor curano ogni malattia. L’erba che guarisce sostituisce i suoi normali effetti e il nutrimento con la cura. Hai a disposizione un rimedio noto. Puoi saltare la lezione se preferisci agire diversamente.",
+        "L’erba di guarigione cura ogni malattia, restituisce i punti attributo persi e ti rende immune alla malattia curata per questa avventura. È l’unica erba efficace contro la peste di Angband. Le altre malattie hanno anche un’erba specifica. Le pozioni di guarigione e il Miruvor curano ogni malattia. L’erba che guarisce sostituisce i suoi normali effetti e il nutrimento con la cura. Hai a disposizione un rimedio noto. Puoi saltare la lezione se preferisci agire diversamente.",
         "Scegli e usa un rimedio noto per la malattia. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
       "source_sha256": "5363c28a60e34d7e05c72c43ac547e21f45e088c3807bf6a5804c16f44ed2878"
@@ -775,7 +775,7 @@
     "menu.quiver": {
       "title": "La faretra (Quiver)",
       "steps": [
-        "La faretra contiene gruppi di frecce pronte e ha una capacità propria. Seleziona un gruppo per vedere quantità e azioni. Cambiare solo il gruppo attivo è gratuito. Gli altri cambi di arma mantengono il costo abituale."
+        "La faretra contiene gruppi di frecce pronte e ha una capacità propria. Seleziona un gruppo per vedere quantità e azioni. Cambiare solo il gruppo attivo non consuma tempo. Gli altri cambi d’arma richiedono il tempo abituale."
       ],
       "source_sha256": "92eedf94b49276036594749960f2d51ead3307dd7018dcaff403683a3f2fdf80"
     },
@@ -838,7 +838,7 @@
     "menu.main-menu": {
       "title": "Il menu di gioco",
       "steps": [
-        "Questo menu apre le pagine relative al personaggio, all'equipaggiamento, alle conoscenze, alle impostazioni e alla gestione del gioco. La consultazione delle pagine è gratuita. Azioni come equipaggiare un oggetto o iniziare un periodo di riposo consumano il tempo di gioco normale."
+        "Questo menu apre le pagine relative al personaggio, all'equipaggiamento, alle conoscenze, alle impostazioni e alla gestione del gioco. Consultare le pagine non consuma turni. Azioni come equipaggiare un oggetto o iniziare un periodo di riposo consumano il tempo di gioco normale."
       ],
       "source_sha256": "7abbf187bc4c5dcfe302dfed92a94c08980d31b3171010dee6eb825575f7903b"
     },
@@ -1035,7 +1035,7 @@
     "ability.9.preview": {
       "title": "Attacco turbinante (Whirlwind Attack)",
       "steps": [
-        "Attaccare un nemico può colpire anche tutti gli altri nemici adiacenti se almeno cinque caselle adiacenti sono libere. Funziona anche con gli attacchi di «Attacco sul fianco» (Flanking) e «Ritirata controllata» (Controlled Retreat). Troppi nemici attorno a te possono occupare lo spazio necessario."
+        "Quando attacchi un nemico, puoi colpire anche tutti gli altri nemici adiacenti se almeno cinque caselle adiacenti sono libere. Funziona anche con gli attacchi di «Attacco sul fianco» (Flanking) e «Ritirata controllata» (Controlled Retreat). Troppi nemici attorno a te possono occupare lo spazio necessario."
       ],
       "source_sha256": "2d2c591ef4896393dcb7606ecc70c25fefce48ce51043ba37e90970672a756d7"
     },
@@ -1063,7 +1063,7 @@
     "ability.13.preview": {
       "title": "Attacco rapido (Rapid Attack)",
       "steps": [
-        "Concede un attacco in mischia in più. Agli attacchi rapidi si applica -3 a forza e destrezza. Prima della prossima azione, il primo cambio di arma attiva è gratuito se passi da un’arma da mischia a un’altra."
+        "Concede un attacco in mischia in più. Agli attacchi rapidi si applica -3 a forza e destrezza. Prima della prossima azione, il primo cambio di arma attiva non consuma tempo se passi da un’arma da mischia a un’altra."
       ],
       "source_sha256": "6a4a5157790559cad0ec050f83af802663337e3108cf9de7dd87fdc199841184"
     },
@@ -1135,7 +1135,7 @@
     "ability.26.preview": {
       "title": "Tiro menomante (Crippling Shot)",
       "steps": [
-        "Un colpo critico può rallentare il bersaglio, e il livello critico viene confrontato con la sua Volontà. Un colpo critico non garantisce l'effetto di rallentamento."
+        "Un colpo critico con una freccia può rallentare il bersaglio, e il livello critico viene confrontato con la sua Volontà. Un colpo critico non garantisce l'effetto di rallentamento."
       ],
       "source_sha256": "49d949257e1818b8b6ecc363d44a12c23ee0cc9b90036880fc1baad80a4aab6f"
     },
@@ -1149,7 +1149,7 @@
     "ability.28.preview": {
       "title": "Destrezza (Dexterity)",
       "steps": [
-        "+1 a destrezza, migliorando le abilità che dipendono da essa."
+        "+1 a destrezza, migliorando le competenze che dipendono da essa."
       ],
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
@@ -1226,7 +1226,7 @@
     "ability.49.preview": {
       "title": "Ritirata controllata (Controlled Retreat)",
       "steps": [
-        "Se non hai mosso durante il tuo turno precedente, allontanarti da un nemico adiacente ti permette di effettuare un attacco corpo a corpo gratuito. Controlla la casella di ritirata prima di utilizzarla."
+        "Se non ti sei mosso durante il tuo turno precedente, allontanarti da un nemico adiacente ti permette di effettuare un attacco corpo a corpo gratuito. Controlla la casella di ritirata prima di utilizzarla."
       ],
       "source_sha256": "01467a22b9eb27232b7a184982c863f0389113de8861465cd76a32fb21e8e86c"
     },
@@ -1359,7 +1359,7 @@
     "ability.90.preview": {
       "title": "Modificare le trappole (Rewire Traps)",
       "steps": [
-        "Quando disarmi una trappola adatta, invece, la riprogrammi: smette di danneggiare te, e i mostri che la attraversano potrebbero innescare il suo funzionamento modificato. Maggiore è il margine che ottieni nel tentativo, più difficile sarà per i nemici notare o annullare la modifica."
+        "Quando tenti di disinnescare una trappola adatta, ne modifichi il meccanismo: smette di danneggiare te, e i mostri che la attraversano potrebbero innescare il suo funzionamento modificato. Maggiore è il margine che ottieni nel tentativo, più difficile sarà per i nemici notare o annullare la modifica."
       ],
       "source_sha256": "d2d212c13d156a22748cc1a0969615835c449d76e813b9e5431d88dce0073c28"
     },
@@ -1625,7 +1625,7 @@
     "ability.156.preview": {
       "title": "Canto del dominio (Song of Mastery)",
       "steps": [
-        "Sconfiggi i nemici nelle sfide di volontà per impedirgli di muoversi o compiere azioni. Un tentativo fallito permette al nemico di agire."
+        "Sconfiggi i nemici vicini nelle prove di volontà per impedire loro di muoversi o compiere azioni. Un tentativo fallito permette al nemico di agire."
       ],
       "source_sha256": "2cbe24dd8b765a65dea4cf5818635e508e144faee7a43a30c922b9b6a0d75a1d"
     },
@@ -1695,7 +1695,7 @@
     "ability.166.preview": {
       "title": "Giuramento del fabbro (Oath of the Smith)",
       "steps": [
-        "Conferisce +5 alla forgiatura. Vieta di raccogliere, impugnare o indossare armi o armature create da altri. Prepara il tuo equipaggiamento e leggi bene le azioni degli oggetti prima di giurare."
+        "Conferisce +5 ad Arte della forgia. Vieta di raccogliere, impugnare o indossare armi o armature create da altri. Prepara il tuo equipaggiamento e leggi bene le azioni degli oggetti prima di giurare."
       ],
       "source_sha256": "853a73a76f31b6e5127e9cdd6c34487eab0a50e903aec587237c356a6f8a36e2"
     },
@@ -1933,56 +1933,56 @@
     "terrain.40": {
       "title": "Porte bloccate",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfonda» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "acde484c18dfe6bc62b220294d221a97ab17c8ed338022d7a695bb493787e196"
     },
     "terrain.41": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfonda» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.42": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfonda» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.43": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfonda» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.44": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfonda» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.45": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfonda» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.46": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfonda» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
     "terrain.47": {
       "title": "Porta bloccata",
       "steps": [
-        "Una porta bloccata non si apre normalmente. Controlla «Sfondare» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
+        "Una porta bloccata non si apre normalmente. Controlla «Sfonda» (Bash) o un altro modo per passare. Sfondarla costa tempo e fa rumore. Una deviazione può essere più sicura."
       ],
       "source_sha256": "7823fa31884c3907a5cf1f51eeca003a4f60a4f1e37c5e96dbac580bbd23796b"
     },
@@ -2073,63 +2073,63 @@
     "terrain.71": {
       "title": "Forgia incantata",
       "steps": [
-        "Questa forgia incantata ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +3 al valore effettivo di Forgiatura e puoi creare oggetti più difficili."
+        "Questa forgia incantata ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +3 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.72": {
       "title": "Forgia incantata",
       "steps": [
-        "Questa forgia incantata ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +3 al valore effettivo di Forgiatura e puoi creare oggetti più difficili."
+        "Questa forgia incantata ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +3 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.73": {
       "title": "Forgia incantata",
       "steps": [
-        "Questa forgia incantata ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +3 al valore effettivo di Forgiatura e puoi creare oggetti più difficili."
+        "Questa forgia incantata ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +3 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.74": {
       "title": "Forgia incantata",
       "steps": [
-        "Questa forgia incantata ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +3 al valore effettivo di Forgiatura e puoi creare oggetti più difficili."
+        "Questa forgia incantata ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +3 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.75": {
       "title": "Forgia incantata",
       "steps": [
-        "Questa forgia incantata ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +3 al valore effettivo di Forgiatura e puoi creare oggetti più difficili."
+        "Questa forgia incantata ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +3 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.76": {
-      "title": "Forgia di Orodruth esaurita",
+      "title": "Forgia Orodruth esaurita",
       "steps": [
-        "La forgia di Orodruth ha esaurito gli utilizzi disponibili. Per fabbricare un altro oggetto, cerca una forgia ancora utilizzabile."
+        "La forgia Orodruth ha esaurito gli utilizzi disponibili. Per fabbricare un altro oggetto, cerca una forgia ancora utilizzabile."
       ],
       "source_sha256": "edbc7e92425bff67d1112063f045831df5fd4c45ed44b2826575c0ae82933a0a"
     },
     "terrain.77": {
-      "title": "Forgia di Orodruth",
+      "title": "Forgia Orodruth",
       "steps": [
-        "La forgia di Orodruth ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Forgiatura e puoi creare oggetti più difficili."
+        "La forgia Orodruth ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
       "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
     },
     "terrain.78": {
-      "title": "Forgia di Orodruth",
+      "title": "Forgia Orodruth",
       "steps": [
-        "La forgia di Orodruth ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Forgiatura e puoi creare oggetti più difficili."
+        "La forgia Orodruth ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
       "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
     },
     "terrain.79": {
-      "title": "Forgia di Orodruth",
+      "title": "Forgia Orodruth",
       "steps": [
-        "La forgia di Orodruth ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Forgiatura e puoi creare oggetti più difficili."
+        "La forgia Orodruth ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
       "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
     },
@@ -2494,7 +2494,7 @@
     "effect.385": {
       "title": "Vuoto — effetto noto",
       "steps": [
-        "L’effetto normale riduce le tue riserve di cibo di circa 1000 turni e può aggravare la fame. Se l’erba è il rimedio per la tua malattia, la cura e restituisce i punti attributo persi. In quel caso non si applicano l’effetto normale e il nutrimento."
+        "L’effetto normale riduce la tua sazietà dell’equivalente di circa 1000 turni e può aggravare la fame. Se l’erba è il rimedio per la tua malattia, la cura e restituisce i punti attributo persi. In quel caso non si applicano l’effetto normale e il nutrimento."
       ],
       "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
     },
@@ -2627,7 +2627,7 @@
     "storage.weight": {
       "title": "Peso trasportato",
       "steps": [
-        "Il peso trasportato è distinto dal volume. Un carico pesante può rallentarti anche se hai ancora spazio. Controlla il carico indicato e valuta se lasciare l’equipaggiamento pesante che puoi risparmiare."
+        "Il peso trasportato è distinto dal volume. Un carico pesante può rallentarti anche se hai ancora spazio. Controlla il carico indicato e valuta se lasciare l’equipaggiamento pesante di cui puoi fare a meno."
       ],
       "source_sha256": "13beba1f2d1595f6ba75a4ba3519f791ed15c82ba0f795552a90818a63c498eb"
     },
@@ -2732,7 +2732,7 @@
     "tale.curse": {
       "title": "Una maledizione rivelata",
       "steps": [
-        "{detail} È stata rivelata una maledizione della saga. Controlla il suo effetto e il livello attuale in «Known Curses». A differenza di un comune oggetto maledetto, può colpire più eroi."
+        "{detail} È stata rivelata una maledizione della saga. Controlla il suo effetto e il livello attuale in «Maledizioni note». A differenza di un comune oggetto maledetto, può colpire più eroi."
       ],
       "source_sha256": "643c4cbab6770e7477f7c02610dba41bb45d22e064014e86effdc4c084978e56"
     },
@@ -2914,7 +2914,7 @@
     "monster.rf1_never_blow": {
       "title": "Nessun normale colpo in mischia",
       "steps": [
-        "Questa creatura non sferra colpi fisici normali. Controlla le altre abilità che le conosci. Può comunque essere pericolosa per gli attacchi a distanza o gli effetti intorno a sé."
+        "Questa creatura non sferra colpi fisici normali. Controlla quali altre abilità della creatura hai già scoperto. Può comunque essere pericolosa per gli attacchi a distanza o gli effetti intorno a sé."
       ],
       "source_sha256": "ed3d21e32400aef45ae06cbbf5090f11914f7b5e9a6d4bf917c9504e98df5eed"
     },
@@ -3082,7 +3082,7 @@
     "monster.rf2_kill_wall": {
       "title": "Distruggere i muri",
       "steps": [
-        "Questa creatura è in grado di distruggere le mura. Un percorso bloccato può riaprirsi man mano che si avvicina, modificando i punti di vista e le vie di fuga."
+        "Questa creatura è in grado di distruggere le mura. Un percorso bloccato può riaprirsi man mano che si avvicina, modificando le linee di vista e le vie di fuga."
       ],
       "source_sha256": "73e88ad5e1a3bf664ce19d19d1dc33f159aa5c1f087c4a41c0a197f24f7d2587"
     },
@@ -3117,7 +3117,7 @@
     "monster.rf2_low_mana_run": {
       "title": "Ritirata quando il potere scarseggia",
       "steps": [
-        "Questa creatura potrebbe ritirarsi quando le sue energie si esauriscono. Osserva attentamente la sua posizione: un ritiro non significa che è stata sconfitta."
+        "Questa creatura potrebbe ritirarsi quando le restano poche energie. Osserva attentamente la sua posizione: un ritiro non significa che è stata sconfitta."
       ],
       "source_sha256": "67150c2203c4aac02d6a286b8d6fa15ab3cea8f2003fe5ab3623f549967d2e0e"
     },
@@ -3166,7 +3166,7 @@
     "monster.rf3_hurt_lite": {
       "title": "Una creatura sensibile alla luce",
       "steps": [
-        "Una forte luce danneggia questa creatura. Alcuni effetti luminosi possono anche stordirla o ferirla. Controlla l'illuminazione nel suo spazio specifico, non solo il livello di carburante della tua torcia."
+        "La luce intensa penalizza questa creatura. Alcuni effetti luminosi possono anche stordirla o ferirla. Controlla l’illuminazione della sua casella oltre al combustibile della tua lampada."
       ],
       "source_sha256": "02ff28d12360f9fe23a322cb3fbe97e490cdb4beb4d7d33132d7177c4b09cf57"
     },
@@ -3269,7 +3269,7 @@
       "source_sha256": "6aa1a3b6a7f6231b7525cb6d83f1c458fddcbda90b2634270c2664e20519d2e7"
     },
     "monster.rf4_arrow1": {
-      "title": "Tiro con l’arco nemico",
+      "title": "Tiro con l’arco del nemico",
       "steps": [
         "Questa creatura scocca frecce con un arco corto. Controlla la linea di tiro e i ripari anche se non ti è accanto."
       ],
@@ -3383,7 +3383,7 @@
     "monster.rf4_hatch_spider": {
       "title": "Schiusa dei ragni",
       "steps": [
-        "Questa creatura può far schiudere dei ragni. I nuovi nemici possono rendere più difficile il combattimento e bloccare i percorsi."
+        "Questa creatura può far schiudere uova di ragno. I nuovi nemici possono rendere più difficile il combattimento e bloccare i percorsi."
       ],
       "source_sha256": "2fcdceda8bd44faefd33f0d4033178cc9c518d7239705752450e3f00245aa41e"
     },
@@ -3432,7 +3432,7 @@
     "monster.rf4_throw_web": {
       "title": "Lancio di ragnatele",
       "steps": [
-        "Questa creatura può lanciare una ragnatela sulla tua casella. Fuggire potrebbe richiedere tempo; controlla il terreno circostante prima di tentare ripetutamente di muoverti."
+        "Questa creatura può lanciare una ragnatela sulla tua casella. Fuggire potrebbe richiedere tempo; controlla il terreno della tua casella prima di tentare ripetutamente di muoverti."
       ],
       "source_sha256": "489f6287b462ce484bd68e76e43d2c732afafa58acebfe7b4756274a9c72c4e0"
     },
@@ -3460,7 +3460,7 @@
     "monster.rf3_orc": {
       "title": "Gli orchi",
       "steps": [
-        "Questa creatura appartiene al gruppo «Orc». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo degli orchi. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
@@ -3474,14 +3474,14 @@
     "monster.rf3_serpent": {
       "title": "I serpenti",
       "steps": [
-        "Questa creatura appartiene al gruppo «Serpent». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo dei serpenti. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "59e1937d197421e2e0a991f662d7f2e919efbddeee7d57a766a2d80115694d32"
     },
     "monster.rf3_dragon": {
       "title": "I draghi",
       "steps": [
-        "Questa creatura appartiene al gruppo «Dragon». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo dei draghi. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "62a62f36848c19625aefd68454174097637ead7cf688fbb9e661efbdeefd5584"
     },
@@ -3495,63 +3495,63 @@
     "monster.rf3_undead": {
       "title": "I non morti",
       "steps": [
-        "Questa creatura appartiene al gruppo «Undead». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo dei non morti. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "I ragni",
       "steps": [
-        "Questa creatura appartiene al gruppo «Spider». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo dei ragni. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
     "monster.rf3_wolf": {
       "title": "I lupi",
       "steps": [
-        "Questa creatura appartiene al gruppo «Wolf». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo dei lupi. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "2e143df4acfbf23db8b83fbc6063a1af2a94992d3611f360e81f35d0c99d2739"
     },
     "monster.rf3_man": {
       "title": "Gli uomini",
       "steps": [
-        "Questa creatura appartiene al gruppo «Man». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo degli umani. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Gli elfi",
       "steps": [
-        "Questa creatura appartiene al gruppo «Elf». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo degli elfi. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "I giganti",
       "steps": [
-        "Questa creatura appartiene al gruppo «Giant». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo dei giganti. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "I felini",
       "steps": [
-        "Questa creatura appartiene al gruppo «Cat». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo dei felini. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
     "monster.rf3_horror": {
       "title": "Gli orrori",
       "steps": [
-        "Questa creatura appartiene al gruppo «Horror». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo degli orrori. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "989f9abe4857c60c9e33955655053c081580d90f27e24dce374fa793bf5abf22"
     },
     "monster.rf3_vampire": {
       "title": "I vampiri",
       "steps": [
-        "Questa creatura appartiene al gruppo «Vampire». Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
+        "Questa creatura appartiene al gruppo dei vampiri. Controlla a quali nemici si applicano i bonus della tua arma, l’abilità Flagello, le missioni e il giuramento. Gli effetti possono dipendere dal tipo di creatura. Gli altri tratti vanno scoperti separatamente."
       ],
       "source_sha256": "9acdbdf034fb6f517ac6777e0d382f4aa0f7c321b9bb88e781dd71fb002f1df5"
     },
@@ -3563,7 +3563,7 @@
       "source_sha256": "d2041d74ca364183b6ff7819e6677204dd809860e3c181ad8a93fff4c4ed47c5"
     },
     "status.knocked_out": {
-      "title": "Perdita di conoscenza",
+      "title": "Perdita dei sensi",
       "steps": [
         "La gravità dello stordimento supera 100. Non puoi agire finché non scende abbastanza da permetterti di riprenderti. «Continua» chiude la spiegazione. Potrai usare un rimedio quando tornerai in grado di agire."
       ],
@@ -3572,7 +3572,7 @@
     "status.full": {
       "title": "Sazietà",
       "steps": [
-        "Sei sazio per il momento. Conserva il cibo per dopo, a meno che ti serva un altro effetto di un’erba. La sazietà indica la riserva di cibo. Vita e Voce hanno indicatori propri."
+        "Sei sazio per il momento. Conserva il cibo per dopo, a meno che ti serva un altro effetto di un’erba. Lo stato «Sazio» indica che hai mangiato a sufficienza. Vita e Voce hanno indicatori propri."
       ],
       "source_sha256": "932c011b434c5fab5d60bc0d874351686bc760fa5397656e4afe7db36996066c"
     },
@@ -3762,7 +3762,7 @@
     "world.meltingice": {
       "title": "Ghiaccio che si scioglie",
       "steps": [
-        "Il ghiaccio che si scioglie impone le normali penalità del ghiaccio. Ogni ingresso a terra e ogni turno successivo sul posto ha il 20 % di probabilità di romperlo e trasformarlo in acqua. Vicino alla riva l’acqua è bassa. Più lontano può essere profonda e impedirti di attaccare. Le creature in volo e i salti riusciti non rompono il ghiaccio."
+        "Il ghiaccio che si scioglie impone le normali penalità del ghiaccio. Quando una creatura ci mette piede e a ogni turno che vi trascorre, c’è il 20 % di probabilità che il ghiaccio si rompa e diventi acqua. Vicino alla riva l’acqua è bassa. Più lontano può essere profonda e impedirti di attaccare. Le creature in volo e i salti riusciti non rompono il ghiaccio."
       ],
       "source_sha256": "1e82c6980fb476a480e1525ea208c81fbd32dfffc12cc51c9ff8a4520695082f"
     },
@@ -3806,7 +3806,7 @@
     "terrain.86": {
       "title": "Ghiaccio solido",
       "steps": [
-        "Sul ghiaccio, gli eroi a contatto con il suolo subiscono -2 alla Mischia, -2 al Tiro con l’arco e -2 alla Schivata. I mostri a terra perdono a loro volta 2 punti di Attacco e di Schivata. Il movimento ha il costo normale. Un bersaglio a terra respinto dal ghiaccio può scivolare fino a due caselle. Le creature in volo evitano la penalità dovuta al terreno.",
+        "Sul ghiaccio, gli eroi a contatto con il suolo subiscono -2 alla Mischia, -2 al Tiro con l’arco e -2 alla Schivata. I mostri a terra perdono a loro volta 2 punti di Attacco e di Schivata. Il movimento ha il costo normale. Un bersaglio a terra respinto mentre si trova sul ghiaccio può scivolare fino a due caselle. Le creature in volo evitano la penalità dovuta al terreno.",
         "Il fuoco trasforma il ghiaccio in acqua bassa e il freddo gela l’acqua. Vale per gli effetti elementali e per i colpi di armi con il marchio elementale corrispondente. Controlla il terreno dopo un attacco elementale: l’acqua rallenta i movimenti e comporta un rischio d’infezione."
       ],
       "source_sha256": "3dea2f75e58ef608be8fa64fb8bc948f9e3a33bb100ef5cd18b592df5f4d698d"
@@ -3815,7 +3815,7 @@
       "title": "Acido velenoso",
       "steps": [
         "Il contatto con l’acido velenoso aggiunge 8 punti di avvelenamento prima di applicare la resistenza e la Protezione pertinente. Le caverne velenose possono aggravare l’esposizione riducendo la resistenza. Ricevi una dose quando entri e a ogni turno trascorso nell’acido, anche se riposi o usi un oggetto.",
-        "Il veleno infligge danni nel tempo e impedisce il normale recupero dei punti vita. Mettiti al sicuro prima di usare un Antidoto o il Miruvor, altrimenti una nuova dose potrebbe avvelenarti di nuovo. Un attraversamento riuscito in volo evita il contatto."
+        "Il veleno infligge danni nel tempo e impedisce il normale recupero dei punti vita. Esci dall’acido prima di usare un Antidoto o il Miruvor, altrimenti una nuova dose potrebbe avvelenarti di nuovo. Un attraversamento riuscito in volo evita il contatto."
       ],
       "source_sha256": "813aef6738ff3a354f8a1e2ffcda2e83c54df32ab705f872d75c3476e4015e7c"
     },
@@ -4024,7 +4024,7 @@
     "Stairs generate a new level. Your current and minimum depth govern the available routes.": "Le scale generano un nuovo livello. I percorsi disponibili dipendono dalla profondità attuale e da quella minima.",
     "Your Health is at or below your warning threshold. Inspect known healing options and the escape route.": "I tuoi punti vita sono pari o inferiori alla soglia di allarme. Controlla le cure note e la via di fuga.",
     "Voice fuels songs and horns. It does not regenerate while singing; stop singing to recover it.": "Canti e corni consumano voce. Smetti di cantare per rigenerarla.",
-    "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "Il cibo si consuma con il passare dei turni. La debolezza riduce la forza. L’inedia infligge danni e impedisce la rigenerazione della vita.",
+    "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "La sazietà diminuisce con il passare dei turni. La debolezza riduce la forza. L’inedia infligge danni e impedisce la rigenerazione della vita.",
     "This is the region you have entered. Read its effects before choosing your route.": "Sei entrato in questa regione. Leggi i suoi effetti prima di scegliere il percorso.",
     "You have entered this cave's environmental region. Check its terrain and your relevant resistances.": "Hai raggiunto una zona particolare della caverna. Esamina il terreno e controlla le tue resistenze ai pericoli del luogo.",
     "Your quest state has changed. Read its current objective and restrictions in Quests.": "Lo stato della missione è cambiato. Consulta l’obiettivo e i vincoli in Missioni.",
@@ -4052,7 +4052,7 @@
     "Your saved tutorial setting is Disabled. They will stay off until you choose Normal or Extended in Options.": "La modalità salvata è Disattivato. I tutorial resteranno spenti finché non scegli Normale o Esteso nelle opzioni.",
     "Extended is the default. You can choose Disabled, Normal or Extended in Options; changing this setting will not enable tutorials for an older character.": "Esteso è la modalità predefinita. Nelle opzioni puoi scegliere Disattivato, Normale o Esteso. Il cambio non attiva i tutorial per un personaggio di una partita precedente.",
     "Updated to 0.9.8": "Aggiornato alla versione 0.9.8",
-    "Use this known staff from the Harness once. It spends a charge; effects on enemies may be resisted.": "Usa una volta questo bastone identificato dal cinturone. Consuma una carica. I nemici possono resistere ai suoi effetti.",
+    "Use this known staff from the Harness once. It spends a charge; effects on enemies may be resisted.": "Usa una volta il bastone identificato che hai nel cinturone. Consuma una carica. I nemici possono resistere ai suoi effetti.",
     "Use item": "Usa oggetto",
     "Examine item": "Esamina oggetto",
     "Sing / change song": "Canta / cambia canto",

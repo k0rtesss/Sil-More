@@ -224,33 +224,8 @@ static int smith_ui_safe_width(int col, int width)
     return (width > 0) ? width : 0;
 }
 
-static int smith_ui_utf8_prefix_len(cptr text, int max_cols)
-{
-    int bytes = 0;
-    int cols = 0;
-
-    if (!text || max_cols <= 0)
-        return 0;
-
-    while (text[bytes])
-    {
-        int char_len = utf8_sequence_len(text + bytes);
-        int char_width;
-
-        if (char_len <= 0)
-            break;
-
-        char_width = utf8_display_width_n(text + bytes, char_len);
-        if (char_width > 0 && cols + char_width > max_cols)
-            break;
-
-        cols += char_width;
-        bytes += char_len;
-    }
-
-    return bytes;
-}
-
+/* Term_putstr budgets one grid cell per UTF-8 byte. Keep the written
+ * prefix and its ellipsis within that budget, without splitting any glyph. */
 static void smith_ui_fit_text(char* buf, size_t buflen, cptr text, int width)
 {
     if (!buf || buflen == 0)
@@ -259,40 +234,13 @@ static void smith_ui_fit_text(char* buf, size_t buflen, cptr text, int width)
     if (!text)
         text = "";
 
-    if (width <= 0)
-    {
-        buf[0] = '\0';
-        return;
-    }
-
-    if (utf8_display_width_n(text, (int)strlen(text)) <= width)
-    {
-        SDL_strlcpy(buf, text, buflen);
-        return;
-    }
-
-    if (width <= 3)
-    {
-        int copy_len = smith_ui_utf8_prefix_len(text, width);
-        if (copy_len >= (int)buflen)
-            copy_len = utf8_safe_prefix_len(text, (int)buflen - 1);
-        if (copy_len < 0)
-            copy_len = 0;
-        SDL_memcpy(buf, text, (size_t)copy_len);
-        buf[copy_len] = '\0';
-        return;
-    }
-
-    {
-        int copy_len = smith_ui_utf8_prefix_len(text, width - 3);
-        if (copy_len >= (int)buflen)
-            copy_len = utf8_safe_prefix_len(text, (int)buflen - 1);
-        if (copy_len < 0)
-            copy_len = 0;
-        SDL_memcpy(buf, text, (size_t)copy_len);
-        buf[copy_len] = '\0';
+    int capacity = MIN(width, (int)buflen - 1);
+    bool ellipsis = capacity > 3 && strlen(text) > (size_t)capacity;
+    int copy_len = utf8_safe_prefix_len(text, capacity - (ellipsis ? 3 : 0));
+    SDL_memcpy(buf, text, (size_t)copy_len);
+    buf[copy_len] = '\0';
+    if (ellipsis)
         SDL_strlcat(buf, "...", buflen);
-    }
 }
 
 static void smith_ui_draw_fitted(int col, int row, int width, byte attr,
@@ -366,9 +314,8 @@ static bool smith_ui_wrap_next(cptr* cursor, int width, char* line, size_t size)
     while (isspace((unsigned char)*text)) text++;
     if (!*text || width <= 0) return false;
 
-    int take = smith_ui_utf8_prefix_len(text, width);
-    take = MIN(take, utf8_safe_prefix_len(text, (int)size - 1));
-    take = MIN(take, (int)strcspn(text, "\r\n"));
+    int limit = MIN(MIN(width, (int)size - 1), (int)strcspn(text, "\r\n"));
+    int take = utf8_safe_prefix_len(text, limit);
     if (!take) return false;
     if (text[take] && !isspace((unsigned char)text[take]))
     {
@@ -404,7 +351,7 @@ static int smith_ui_put_wrapped(int col, int row, int width, int max_lines,
 
 typedef struct smith_bill_line {
     cptr label;
-    char value[32];
+    char value[96];
     bool requirement;
 } smith_bill_line;
 
@@ -430,7 +377,7 @@ static int smith_bill_extras(const smithing_cost_type* cost, bool reforge,
     }
     const struct { cptr name; int amount; bool weight; } charges[] = {
         { ui_text("Smithing ranks"), cost->drain, false },
-        { "Mithril", cost->mithril, true }, { ui_text("Star iron"), cost->star_iron, true },
+        { ui_text("Mithril"), cost->mithril, true }, { ui_text("Star iron"), cost->star_iron, true },
         { ui_text("Strength"), cost->str, false }, { ui_text("Dexterity"), cost->dex, false },
         { ui_text("Constitution"), cost->con, false }, { ui_text("Grace"), cost->gra, false },
         { ui_text("Experience"), cost->exp, false }
@@ -1879,22 +1826,22 @@ static int smith_measure_design(void)
     return dif;
 }
 
-/*
- * Checks whether you can pay the costs in terms of ability points and
- * experience needed to make the object.
- */
-bool affordable(object_type* o_ptr)
+typedef enum {
+    SMITH_AFFORDABLE, SMITH_TOO_DIFFICULT, SMITH_UNAFFORDABLE
+} smith_affordability;
+
+/* Assess the design and calculate its costs for the work order. */
+static smith_affordability smith_assess_affordability(object_type* o_ptr)
 {
     bool can_afford = true;
 
     // can't afford non-existant items
     if (o_ptr->tval == 0)
-        return (false);
+        return SMITH_UNAFFORDABLE;
     if (object_has_evil_alignment(o_ptr))
-        return (false);
+        return SMITH_UNAFFORDABLE;
 
-    if (too_difficult(o_ptr))
-        can_afford = false;
+    bool difficulty_blocked = too_difficult(o_ptr);
     if ((smithing_cost.str > 0)
         && (p_ptr->stat_base[A_STR] + p_ptr->stat_drain[A_STR]
                 - smithing_cost.str
@@ -1931,7 +1878,23 @@ bool affordable(object_type* o_ptr)
         || smithing_cost.artifice || smithing_cost.alloy_mastery)
         can_afford = false;
 
-    return (can_afford);
+    if (difficulty_blocked) return SMITH_TOO_DIFFICULT;
+    return can_afford ? SMITH_AFFORDABLE : SMITH_UNAFFORDABLE;
+}
+
+bool affordable(object_type* o_ptr)
+{
+    return smith_assess_affordability(o_ptr) == SMITH_AFFORDABLE;
+}
+
+static byte smith_artifice_option_color(object_type* item)
+{
+    switch (smith_assess_affordability(item))
+    {
+    case SMITH_AFFORDABLE: return TERM_WHITE;
+    case SMITH_TOO_DIFFICULT: return TERM_ORANGE;
+    default: return TERM_SLATE;
+    }
 }
 
 /*
@@ -2545,7 +2508,8 @@ typedef struct smith_picker_entry {
 /* All views use the same piece of the terminal for the editable list,
  * the work order, and the action strip. Bounds are half-open. */
 typedef struct {
-    int width, margin, tabs, body, footer;
+    int width, margin, tabs, body, footer, action_rows;
+    int tab_rows, heading_rows;
     int divider, summary;
     int list_width, list_end;
 } smith_sheet_layout;
@@ -2553,6 +2517,10 @@ typedef struct {
 typedef struct {
     int columns, step, first, stride, visible, top;
 } smith_picker_grid;
+
+typedef struct {
+    int width, inset, shortcut_width, icon_width, text_width;
+} smith_choice_layout;
 
 typedef struct {
     int id;
@@ -2575,7 +2543,8 @@ static smith_sheet_layout smith_sheet_geometry(void)
         : footer - MIN(MAX(1, space - 3), MAX(3, (space * 2) / 5));
     return (smith_sheet_layout){
         .width = width, .margin = margin, .tabs = tabs, .body = body,
-        .footer = footer, .divider = divider, .summary = summary,
+        .footer = footer, .action_rows = 1, .divider = divider, .summary = summary,
+        .tab_rows = 1, .heading_rows = 1,
         .list_width = MAX(1, (divider >= 0 ? divider : width) - 2 * margin),
         .list_end = divider >= 0 ? footer : summary,
     };
@@ -2587,10 +2556,10 @@ static void smith_sheet_fit_list(smith_sheet_layout* sheet, int count, int colum
 {
     if (sheet->divider >= 0) return;
     int rows = MAX(1, (count + columns - 1) / columns);
-    int space = sheet->summary - sheet->body - 1 - details;
+    int space = sheet->summary - sheet->body - sheet->heading_rows - details;
     int stride = sdl_touch_only_device_active() && space >= 2 * rows ? 2 : 1;
     sheet->summary = sheet->list_end = MIN(sheet->summary,
-        sheet->body + 1 + rows * stride + details);
+        sheet->body + sheet->heading_rows + rows * stride + details);
 }
 
 static void smith_sheet_begin(const smith_sheet_layout* sheet, bool root)
@@ -2599,7 +2568,11 @@ static void smith_sheet_begin(const smith_sheet_layout* sheet, bool root)
     int y = sheet->tabs == 1 ? 0 : 1;
     bool forge = cave_forge_bold(p_ptr->py, p_ptr->px);
     cptr location = forge ? ui_text("At the forge") : ui_text("Away from forge");
-    int status_x = sheet->divider >= 0 ? sheet->divider + sheet->margin : x + 19;
+    cptr title = ui_text("Smithing");
+    int end = sdl_menu_font_button_available_columns(y, sheet->width - sheet->margin);
+    int status_x = sheet->divider >= 0 ? sheet->divider + sheet->margin
+        : MAX(x + 19, x + (int)strlen(title) + 2);
+    bool show_status = status_x + (int)strlen(location) + 17 <= end;
 
     smith_description.active = false;
     sdl_smithing_artwork_clear();
@@ -2609,36 +2582,197 @@ static void smith_sheet_begin(const smith_sheet_layout* sheet, bool root)
     ui_scroll_area_clear();
     if (root)
         ui_menu_click_set_touch_exit_button(true);
-    sdl_smithing_sheet_set(sheet->tabs, sheet->body, sheet->divider,
+    sdl_smithing_sheet_set(sheet->tabs + sheet->tab_rows - 1, sheet->body, sheet->divider,
         sheet->divider >= 0 ? -1 : sheet->summary, sheet->footer);
-    smith_ui_put_fitted(x, y, status_x - x - 1, TERM_L_WHITE,
-        ui_text("Smithing"));
-    if (status_x + (int)strlen(location) + 17 <= sheet->width)
+    int title_width = (show_status ? status_x - 1 : end) - x;
+    if (sheet->tabs > y + 1 && (int)strlen(title) > title_width)
+        smith_ui_put_wrapped(x, y, title_width, 2, TERM_L_WHITE, title);
+    else
+        smith_ui_put_fitted(x, y, title_width, TERM_L_WHITE, title);
+    if (show_status)
         smith_ui_put_fitted(status_x, y, (int)strlen(location),
             forge ? TERM_L_GREEN : TERM_L_WHITE, location);
+}
+
+static int smith_sheet_control_width(int text_width, int labels_width, int pad,
+    int columns, int remaining)
+{
+    int available = columns - (remaining - 1);
+    if (available < remaining || remaining <= 0)
+        return 0;
+    int width = labels_width > available ? available / remaining : available;
+    return MIN(width, text_width + 2 * pad);
+}
+
+/* Term_putstr stores UTF-8 bytes in the backing grid. Wrap before their byte
+ * spans can overrun the action row or overlap the next click target. */
+static int smith_sheet_actions_in_row(const smith_sheet_action* actions,
+    int count, int columns)
+{
+    int used = 0;
+    for (int i = 0; i < count; i++)
+    {
+        int width = (int)strlen(actions[i].label);
+        if (i > 0) used++;
+        if (used + width > columns) return MAX(1, i);
+        used += width;
+    }
+    return count;
+}
+
+static void smith_sheet_reserve_action_rows(smith_sheet_layout* sheet,
+    const smith_sheet_action* actions, int count)
+{
+    if (sdl_touch_only_device_active()) return;
+
+    int columns = sheet->width - 2 * sheet->margin;
+    int rows = 0;
+    for (int i = 0; i < count; rows++)
+        i += smith_sheet_actions_in_row(actions + i, count - i, columns);
+
+    int extra = MIN(MAX(0, rows - 1), MAX(0, sheet->footer - sheet->body - 4));
+    sheet->footer -= extra;
+    sheet->action_rows += extra;
+    if (sheet->divider >= 0)
+        sheet->list_end = sheet->footer;
+    else if (extra > 0)
+    {
+        int space = sheet->footer - sheet->body;
+        sheet->summary = sheet->list_end =
+            sheet->footer - MIN(MAX(1, space - 3), MAX(3, (space * 2) / 5));
+    }
+}
+
+/* Flow whole tabs onto another row first. A tab wider than its own row
+ * wraps as needed, with each line selecting the same tab. */
+static int smith_sheet_flow_tabs(const smith_sheet_layout* sheet, const cptr* names,
+    int count, int last, int selected, int first_id)
+{
+    int row = sheet->tabs;
+    int x = sheet->margin;
+    for (int i = 0; i < count; i++)
+    {
+        cptr rest = ui_text(names[i]);
+        while (*rest)
+        {
+            if (row > last)
+                return 0;
+            int end = sdl_menu_font_button_available_columns(row, sheet->width - sheet->margin);
+            char line[180];
+            if ((x > sheet->margin && (int)strlen(rest) > end - x)
+                || !smith_ui_wrap_next(&rest, end - x, line, sizeof(line)))
+            {
+                row++;
+                x = sheet->margin;
+                continue;
+            }
+            int length = (int)strlen(line);
+            if (first_id > 0)
+            {
+                smith_ui_draw_fitted(x, row, length,
+                    i == selected ? TERM_L_BLUE : TERM_L_WHITE, line, false);
+                ui_menu_click_add(first_id + i, x, row, length);
+            }
+            while (isspace((unsigned char)*rest)) rest++;
+            if (*rest)
+            {
+                row++;
+                x = sheet->margin;
+            }
+            else
+                x += length + 1;
+        }
+    }
+    return row - sheet->tabs + 1;
+}
+
+static void smith_sheet_reserve_tab_rows(smith_sheet_layout* sheet, const cptr* names, int count)
+{
+    int rows = smith_sheet_flow_tabs(sheet, names, count,
+        MAX(sheet->tabs, sheet->footer - 5), -1, 0);
+    if (rows <= 1)
+        return;
+
+    sheet->tab_rows = rows;
+    sheet->body = MAX(sheet->body, sheet->tabs + rows);
+    if (sheet->divider < 0)
+    {
+        int space = sheet->footer - sheet->body;
+        sheet->summary = sheet->list_end =
+            sheet->footer - MIN(MAX(1, space - 3), MAX(3, (space * 2) / 5));
+    }
+    else
+        sheet->summary = sheet->body;
 }
 
 static void smith_sheet_tabs(const smith_sheet_layout* sheet, const cptr* names,
     int count, int selected, int first_id)
 {
     int letters = 0;
-    for (int i = 0; i < count; i++) letters += (int)strlen(ui_text(names[i]));
-    int available = sheet->width - 2 * sheet->margin;
+    if (count <= 0)
+        return;
+    if (sheet->tab_rows > 1)
+    {
+        smith_sheet_flow_tabs(sheet, names, count,
+            sheet->tabs + sheet->tab_rows - 1, selected, first_id);
+        return;
+    }
+    for (int i = 0; i < count; i++)
+        letters += (int)strlen(ui_text(names[i]));
+    int end = sdl_menu_font_button_available_columns(sheet->tabs,
+        sheet->width - sheet->margin);
+    int available = end - sheet->margin;
     bool brackets = available >= letters + count + 1;
-    int pad = MAX(0, MIN(2, (available - letters - count - 1) / (2 * count)));
+    letters += brackets ? 2 : 0;
+    int pad = MAX(0, MIN(2, (available - letters - count + 1) / (2 * count)));
     int x = sheet->margin;
     for (int i = 0; i < count; i++)
     {
-        char label[32];
+        char label[180];
         if (i == selected && brackets)
             strnfmt(label, sizeof(label), "[%s]", ui_text(names[i]));
         else
             SDL_strlcpy(label, ui_text(names[i]), sizeof(label));
-        int w = (int)strlen(label) + 2 * pad;
+        int text_width = (int)strlen(label);
+        int w = smith_sheet_control_width(text_width, letters, pad,
+            end - x, count - i);
+        if (w <= 0)
+            break;
         smith_ui_draw_fitted(x + pad, sheet->tabs, w - pad,
             i == selected ? TERM_L_BLUE : TERM_L_WHITE, label, false);
         if (first_id > 0) ui_menu_click_add(first_id + i, x, sheet->tabs, w);
         x += w + 1;
+        letters -= text_width;
+    }
+}
+
+static void smith_sheet_draw_action_row(const smith_sheet_layout* sheet,
+    const smith_sheet_action* actions, int count, int focus, int row)
+{
+    int x = sheet->margin;
+    int end = sheet->width - sheet->margin;
+    int letters = 0;
+    if (count <= 0)
+        return;
+    for (int i = 0; i < count; i++)
+        letters += (int)strlen(actions[i].label);
+    int pad = MAX(0, MIN(2, (end - x - letters - count + 1) / (2 * count)));
+    for (int i = 0; i < count; i++)
+    {
+        int text_width = (int)strlen(actions[i].label);
+        int w = smith_sheet_control_width(text_width, letters, pad,
+            end - x, count - i);
+        if (w <= 0)
+            break;
+        if (i == count - 1) x = MAX(x, end - w);
+        byte attr = actions[i].id == focus ? TERM_UI_SELECTED + TERM_L_BLUE
+            : actions[i].attr;
+        if (attr >= TERM_UI_SELECTED) smith_ui_fill_row(x, row, w, attr);
+        smith_ui_draw_fitted(x + pad, row, w - pad, attr,
+            actions[i].label, false);
+        ui_menu_click_add(actions[i].id, x, row, w);
+        x += w + 1;
+        letters -= text_width;
     }
 }
 
@@ -2658,22 +2792,14 @@ static void smith_sheet_actions(const smith_sheet_layout* sheet,
         return;
     }
 
-    int x = sheet->margin;
-    int end = sheet->width - sheet->margin;
-    int letters = 0;
-    for (int i = 0; i < count; i++) letters += (int)strlen(actions[i].label);
-    int pad = MAX(0, MIN(2, (end - x - letters - count + 1) / (2 * count)));
-    for (int i = 0; i < count; i++)
+    int columns = sheet->width - 2 * sheet->margin;
+    for (int row = 0, first = 0; row < sheet->action_rows && first < count; row++)
     {
-        int w = (int)strlen(actions[i].label) + 2 * pad;
-        if (i == count - 1) x = MAX(x, end - w);
-        byte attr = actions[i].id == focus ? TERM_UI_SELECTED + TERM_L_BLUE
-            : actions[i].attr;
-        if (attr >= TERM_UI_SELECTED) smith_ui_fill_row(x, sheet->footer, w, attr);
-        smith_ui_draw_fitted(x + pad, sheet->footer, w - pad, attr,
-            actions[i].label, false);
-        ui_menu_click_add(actions[i].id, x, sheet->footer, w);
-        x += w + 1;
+        int entries = row + 1 == sheet->action_rows ? count - first
+            : smith_sheet_actions_in_row(actions + first, count - first, columns);
+        smith_sheet_draw_action_row(sheet, actions + first, entries, focus,
+            sheet->footer + row);
+        first += entries;
     }
 }
 
@@ -2720,9 +2846,9 @@ static void smith_sheet_list_scroll(const smith_sheet_layout* sheet,
 static void smith_sheet_field(int x, int row, int width, cptr label, cptr value,
     byte label_attr, byte value_attr)
 {
-    int label_min = MIN(menu_text_display_width(label), MAX(3, width / 2));
-    int value_width = MIN(MAX(0, width - label_min - 1), menu_text_display_width(value));
-    int label_width = MAX(0, width - value_width - (value_width != 0));
+    int label_min = MIN(label ? (int)strlen(label) : 0, MAX(3, width / 2));
+    int value_width = MIN(MAX(0, width - label_min - (label_min > 0)), value ? (int)strlen(value) : 0);
+    int label_width = MAX(0, width - value_width - (label_min > 0 && value_width > 0));
     smith_ui_draw_fitted(x, row, label_width, label_attr, label, false);
     smith_ui_draw_fitted(x + width - value_width, row, value_width, value_attr,
         value, false);
@@ -2797,7 +2923,22 @@ static void smith_sheet_open_list(const smith_sheet_layout* sheet,
 
 static int smith_sheet_list_first(const smith_sheet_layout* sheet)
 {
-    return sheet->body + 1;
+    return sheet->body + sheet->heading_rows;
+}
+
+static void smith_sheet_reserve_heading(smith_sheet_layout* sheet, cptr title, int count)
+{
+    int capacity = sheet->list_end - sheet->body - 1;
+    int range_width = count > capacity
+        ? (int)strlen(format(" %d-%d/%d", count, count, count)) : 0;
+    while (sheet->heading_rows < capacity && (int)strlen(title) + range_width > sheet->list_width)
+    {
+        char line[180];
+        if (!smith_ui_wrap_next(&title, sheet->list_width, line, sizeof(line)))
+            break;
+        while (isspace((unsigned char)*title)) title++;
+        sheet->heading_rows++;
+    }
 }
 
 static void smith_sheet_heading(const smith_sheet_layout* sheet, cptr title,
@@ -2807,40 +2948,95 @@ static void smith_sheet_heading(const smith_sheet_layout* sheet, cptr title,
     if (grid && grid->visible * grid->columns < count)
         strnfmt(range, sizeof(range), "%d-%d/%d", grid->top * grid->columns + 1,
             MIN(count, (grid->top + grid->visible) * grid->columns), count);
-    smith_sheet_field(sheet->margin, sheet->body, sheet->list_width, title,
+    int row = sheet->body;
+    while (row + 1 < sheet->body + sheet->heading_rows
+        && (int)strlen(title) + (int)strlen(range)
+        + (*range != '\0') > sheet->list_width)
+    {
+        char line[180];
+        if (!smith_ui_wrap_next(&title, sheet->list_width, line, sizeof(line)))
+            break;
+        smith_ui_draw_fitted(sheet->margin, row++, sheet->list_width,
+            TERM_WHITE + TERM_SHADE, line, false);
+        while (isspace((unsigned char)*title)) title++;
+    }
+    smith_sheet_field(sheet->margin, row, sheet->list_width, title,
         range, TERM_WHITE + TERM_SHADE, TERM_SLATE);
+}
+
+static smith_choice_layout smith_sheet_choice_layout(const smith_picker_grid* grid,
+    int shortcut, bool icon)
+{
+    int width = grid->step - (grid->columns > 1);
+    int inset = width >= 16 ? 1 : 0;
+    int key_width = shortcut >= 0 && shortcut < 26 && sdl_menu_letters_enabled() ? 3 : 0;
+    int icon_width = icon ? (use_bigtile ? 3 : 2) : 0;
+    return (smith_choice_layout){ width, inset, key_width, icon_width,
+        MAX(1, width - 2 * inset - key_width - icon_width) };
 }
 
 static void smith_sheet_choice(const smith_sheet_layout* sheet,
     const smith_picker_grid* grid, int index, int id, int shortcut, cptr label,
-    cptr value, const object_type* icon, bool selected, byte normal)
+    cptr value, const object_type* icon, byte highlight, byte normal)
 {
     int x = sheet->margin + (index % grid->columns) * grid->step;
     int row = grid->first + (index / grid->columns - grid->top) * grid->stride;
-    int w = grid->step - (grid->columns > 1);
-    byte attr = selected ? TERM_UI_SELECTED + TERM_L_BLUE
+    smith_choice_layout layout = smith_sheet_choice_layout(grid, shortcut, icon != NULL);
+    bool selected = highlight != TERM_DARK;
+    byte attr = selected ? TERM_UI_SELECTED + highlight
         : normal == TERM_L_DARK ? TERM_SLATE : normal;
-    int inset = w >= 16 ? 1 : 0;
-    int col = x + inset;
+    byte value_attr = selected ? attr : (normal == TERM_L_DARK || normal == TERM_SLATE
+        ? TERM_L_WHITE : TERM_L_BLUE);
+    int col = x + layout.inset;
 
-    /* A single uninterrupted hit area includes the sprite, label and value. */
+    /* Both lines of a wrapped label belong to the same entry. */
     for (int dy = 0; dy < grid->stride; dy++)
-        ui_menu_click_add(id, x, row + dy, w);
-    if (selected) smith_ui_fill_row(x, row, w, attr);
-    if (sdl_menu_letters_enabled() && shortcut >= 0 && shortcut < 26)
+        ui_menu_click_add(id, x, row + dy, layout.width);
+    if (selected) smith_ui_fill_row(x, row, layout.width, attr);
+    if (layout.shortcut_width)
     {
         char key[4] = { (char)('a' + shortcut), ')', 0 };
         smith_ui_draw_fitted(col, row, 2, selected ? attr : TERM_SLATE, key, false);
-        col += 3;
+        col += layout.shortcut_width;
     }
     if (icon)
     {
         draw_supply_icon(col, row, icon);
-        col += use_bigtile ? 3 : 2;
+        col += layout.icon_width;
     }
-    smith_sheet_field(col, row, MAX(1, x + w - inset - col), label, value,
-        attr, selected ? attr : (normal == TERM_L_DARK || normal == TERM_SLATE
-            ? TERM_L_WHITE : TERM_L_BLUE));
+    int label_width = label ? (int)strlen(label) : 0;
+    int value_width = value ? (int)strlen(value) : 0;
+    if (grid->stride >= 2 && label_width
+        + value_width + (value_width > 0) > layout.text_width)
+    {
+        char first[180];
+        int value_room = layout.text_width - label_width - (label_width > 0);
+        cptr rest = label;
+        if (value_width >= layout.text_width && value_room > 0
+            && smith_ui_wrap_next(&value, value_room, first, sizeof(first)))
+        {
+            smith_sheet_field(col, row++, layout.text_width, label, first, attr, value_attr);
+            while (isspace((unsigned char)*value)) value++;
+            if (selected) smith_ui_fill_row(x, row, layout.width, attr);
+            label = "";
+        }
+        else if (rest && smith_ui_wrap_next(&rest, layout.text_width, first, sizeof(first)))
+        {
+            smith_ui_draw_fitted(col, row++, layout.text_width, attr, first, false);
+            while (isspace((unsigned char)*rest)) rest++;
+            if (selected) smith_ui_fill_row(x, row, layout.width, attr);
+            label = rest;
+        }
+    }
+    smith_sheet_field(col, row, layout.text_width, label, value, attr, value_attr);
+}
+
+static byte smith_artifice_highlight(bool selected, byte color)
+{
+    if (!selected) return TERM_DARK;
+    if (color == TERM_ORANGE) return TERM_ORANGE;
+    if (color == TERM_L_DARK || color == TERM_SLATE) return TERM_SLATE;
+    return TERM_L_BLUE;
 }
 
 /* Wrap the full paragraph for both the work order and the reading view. */
@@ -3043,16 +3239,29 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
     smith_bill_line extra[SMITH_BILL_EXTRAS_MAX];
     int n = smith_bill_extras(cost, smith_ui_detail_reforge && !smith_ui_detail_paid
         && !p_ptr->active_ability[S_SMT][SMT_REPAIR], extra);
-    for (int i = 0; i < n && y < extra_end; i++, y++)
+    for (int i = 0; i < n && y < extra_end; i++)
     {
-        if (y == extra_end - 1 && i + 1 < n)
+        const smith_bill_line* line = &extra[i];
+        int label_width = (int)strlen(line->label);
+        int value_width = (int)strlen(line->value);
+        int rows = label_width + value_width + 1 <= measure ? 1 : 2;
+        if (label_width > measure || value_width > measure
+            || y + rows + (i + 1 < n) > extra_end)
         {
             smith_ui_put_fitted(x, y, measure, TERM_L_BLUE, ui_text("See full bill"));
             ui_menu_click_add(SMITH_CLICK_CALC, x, y++, measure);
             break;
         }
-        smith_sheet_field(x, y, measure, extra[i].label, extra[i].value,
-            TERM_WHITE, extra[i].requirement ? TERM_L_RED : TERM_YELLOW);
+        byte attr = line->requirement ? TERM_L_RED : TERM_YELLOW;
+        if (rows == 1)
+            smith_sheet_field(x, y++, measure, line->label, line->value,
+                TERM_WHITE, attr);
+        else
+        {
+            smith_ui_put_fitted(x, y++, measure, TERM_WHITE, line->label);
+            smith_ui_put_fitted(x + measure - value_width, y++, value_width,
+                attr, line->value);
+        }
     }
     if (smith_description.active && y < sheet->footer)
     {
@@ -3087,7 +3296,7 @@ static void smith_sheet_stock(int x, int row, int width, int end)
     smith_ui_put_fitted(x, row++, width, TERM_WHITE + TERM_SHADE, ui_text("On hand"));
     if (row + 4 < end) row++;
     int mithril = mithril_carried(), iron = star_iron_carried();
-    smith_sheet_field(x, row++, width, "Mithril", format(ui_text("%d.%d lb"), mithril / 10,
+    smith_sheet_field(x, row++, width, ui_text("Mithril"), format(ui_text("%d.%d lb"), mithril / 10,
         mithril % 10), TERM_WHITE, TERM_L_BLUE);
     smith_sheet_field(x, row++, width, ui_text("Star iron"), format(ui_text("%d.%d lb"), iron / 10,
         iron % 10), TERM_WHITE, TERM_VIOLET);
@@ -3106,6 +3315,47 @@ static int smith_complete_bill(const smithing_cost_type* cost, bool reforge,
     return n + 1;
 }
 
+/* Count and draw the same wrapped rows so scroll never skips a continuation. */
+static int smith_bill_report_rows(const smith_bill_line* bill, int count, int width,
+    int x, int first_row, int top, int visible, int stride)
+{
+    int rows = 0;
+    for (int i = 0; i < count; i++)
+    {
+        cptr label = bill[i].label;
+        cptr value = bill[i].value;
+        do
+        {
+            char wrapped[180];
+            cptr line_label = label, line_value = value;
+            if ((int)strlen(label) + (int)strlen(value) + (*label && *value) <= width)
+            {
+                label = value = "";
+            }
+            else if (*label && smith_ui_wrap_next(&label, width, wrapped, sizeof(wrapped)))
+            {
+                line_label = wrapped;
+                line_value = "";
+            }
+            else if (!*label && smith_ui_wrap_next(&value, width, wrapped, sizeof(wrapped)))
+            {
+                line_value = wrapped;
+            }
+            else
+            {
+                label = value = "";
+            }
+            while (isspace((unsigned char)*label)) label++;
+            while (isspace((unsigned char)*value)) value++;
+            if (rows >= top && rows < top + visible)
+                smith_sheet_field(x, first_row + (rows - top) * stride, width, line_label,
+                    line_value, TERM_WHITE, bill[i].requirement ? TERM_L_BLUE : TERM_WHITE);
+            rows++;
+        } while (*label || *value);
+    }
+    return rows;
+}
+
 /* Browsing a base or a provisional value may already have restored the live
  * object. This read-only sheet uses the item name and bill of that preview. */
 static void smith_show_cost_details(void)
@@ -3120,6 +3370,10 @@ static void smith_show_cost_details(void)
     {
         smith_sheet_layout sheet = smith_sheet_geometry();
         if (sheet.divider < 0) sheet.summary = sheet.list_end = sheet.footer;
+        int width = MIN(sheet.list_width, 48);
+        int rows = smith_bill_report_rows(bill, count, width, 0, 0, 0, 0, 1);
+        cptr heading = ui_text("COMPLETE COSTS");
+        smith_sheet_reserve_heading(&sheet, heading, rows);
         smith_sheet_begin(&sheet, false);
         cptr name = count && smith_ui_detail_name[0] ? smith_ui_detail_name : ui_text("Work order");
         smith_ui_put_fitted(sheet.margin, sheet.tabs, sheet.width - 2 * sheet.margin,
@@ -3128,24 +3382,19 @@ static void smith_show_cost_details(void)
         if (count && smith_ui_detail_paid && first + 1 < sheet.list_end)
             smith_ui_put_fitted(sheet.margin, first++, sheet.list_width, TERM_L_BLUE,
                 ui_text("Costs already paid."));
-        smith_picker_grid grid = smith_sheet_grid(&sheet, count, 1, first, sheet.list_end);
-        int max_top = MAX(0, count - grid.visible);
+        smith_picker_grid grid = smith_sheet_grid(&sheet, rows, 1, first, sheet.list_end);
+        int max_top = MAX(0, rows - grid.visible);
         top = MAX(0, MIN(top, max_top));
         grid.top = top;
         smith_sheet_list_scroll(&sheet, first, sheet.list_end);
         ui_scroll_area_set_offset_target(&top, max_top);
         ui_scroll_area_set_indicator(top, max_top);
-        smith_sheet_heading(&sheet, ui_text("COMPLETE COSTS"), &grid, count);
+        smith_sheet_heading(&sheet, heading, &grid, rows);
         if (!count)
             smith_ui_put_wrapped(sheet.margin, first, sheet.list_width,
                 sheet.list_end - first, TERM_WHITE, ui_text("Choose an item to see its complete costs."));
-        for (int i = top; i < count && i < top + grid.visible; i++)
-        {
-            int row = first + (i - top) * grid.stride;
-            smith_sheet_field(sheet.margin, row, MIN(sheet.list_width, 48),
-                bill[i].label, bill[i].value, TERM_WHITE,
-                bill[i].requirement ? TERM_L_BLUE : TERM_WHITE);
-        }
+        smith_bill_report_rows(bill, count, width, sheet.margin, first,
+            top, grid.visible, grid.stride);
         if (sheet.divider >= 0)
         {
             int x = sheet.divider + sheet.margin;
@@ -3186,6 +3435,64 @@ static void smith_show_cost_details(void)
     screen_load();
 }
 
+static cptr smith_browser_label(cptr name, int width)
+{
+    /* Keep the item and material names when dropping a quantity phrase. */
+    if ((int)strlen(name) > width)
+    {
+        if (strncmp(name, "Set of ", 7) == 0) return name + 7;
+        if (strncmp(name, "Pair of ", 8) == 0) return name + 8;
+    }
+    return name;
+}
+
+static cptr smith_browser_draft_label(const smith_picker_grid* grid, int kind,
+    int draft_kind)
+{
+    return kind == draft_kind && grid->step >= 25 ? ui_text("Draft") : "";
+}
+
+static int smith_browser_label_rows(const smith_picker_grid* grid,
+    const smith_picker_entry* entries, int count, int draft_kind)
+{
+    /* Measure with a shortcut if an entry can have one while scrolling. */
+    int width = smith_sheet_choice_layout(grid, 0, true).text_width;
+    int rows = 1;
+    for (int i = 0; i < count; i++)
+    {
+        cptr value = smith_browser_draft_label(grid, entries[i].kind, draft_kind);
+        int value_width = (int)strlen(value);
+        int label_width = width - value_width - (value_width > 0);
+        cptr name = smith_browser_label(entries[i].name, label_width);
+        if ((int)strlen(name) <= label_width) continue;
+
+        char line[180];
+        smith_ui_wrap_next(&name, width, line, sizeof(line));
+        while (isspace((unsigned char)*name)) name++;
+        if ((int)strlen(name) > label_width) return 3;
+        rows = 2;
+    }
+    return rows;
+}
+
+static smith_picker_grid smith_browser_grid(const smith_sheet_layout* sheet,
+    const smith_picker_entry* entries, int count, int columns, int draft_kind)
+{
+    int first = smith_sheet_list_first(sheet);
+    int max_stride = MIN(2, MAX(1, sheet->list_end - first));
+    smith_picker_grid grid = smith_sheet_grid(sheet, count, columns, first, sheet->list_end);
+    int rows = smith_browser_label_rows(&grid, entries, count, draft_kind);
+    /* Use the full list width when two columns can't show the names. */
+    if (columns > 1 && rows > max_stride)
+    {
+        grid = smith_sheet_grid(sheet, count, 1, first, sheet->list_end);
+        rows = smith_browser_label_rows(&grid, entries, count, draft_kind);
+    }
+    grid.stride = MAX(grid.stride, MIN(max_stride, rows));
+    grid.visible = MAX(1, (sheet->list_end - first) / grid.stride);
+    return grid;
+}
+
 static void smith_picker_draw(const smith_sheet_layout* sheet,
     const smith_picker_grid* grid, const smith_picker_entry* entries,
     int count, int highlight, int draft_kind)
@@ -3200,9 +3507,12 @@ static void smith_picker_draw(const smith_sheet_layout* sheet,
         object_type icon;
         smith_prepare_base_object(&icon, entries[i].kind);
         byte attr = affordable(&icon) ? object_display_color(&icon, TERM_WHITE) : TERM_L_WHITE;
-        smith_sheet_choice(sheet, grid, i, i + 1, i - first, entries[i].name,
-            entries[i].kind == draft_kind && grid->step >= 25 ? ui_text("Draft") : "",
-            &icon, i + 1 == highlight, attr);
+        int width = smith_sheet_choice_layout(grid, i - first, true).text_width;
+        cptr value = smith_browser_draft_label(grid, entries[i].kind, draft_kind);
+        int value_width = (int)strlen(value);
+        cptr name = smith_browser_label(entries[i].name, width - value_width - (value_width > 0));
+        smith_sheet_choice(sheet, grid, i, i + 1, i - first, name, value,
+            &icon, i + 1 == highlight ? TERM_L_BLUE : TERM_DARK, attr);
     }
     smith_alloy = saved_alloy;
     smithing_cost = saved_cost;
@@ -3258,6 +3568,7 @@ static void smith_browser_inspect(int kind, int draft_kind)
 
 static int smith_item_browser(int* group, int* highlight, bool replace, int* kind)
 {
+    static const cptr groups[] = { "Weapons", "Armour", "Jewellery" };
     smith_picker_entry* entries = mem_alloc_array(z_info->k_max, smith_picker_entry);
     int draft_kind = *kind;
     smith_sheet_layout sheet = smith_sheet_geometry();
@@ -3274,48 +3585,11 @@ static int smith_item_browser(int* group, int* highlight, bool replace, int* kin
     *group = MAX(0, MIN(*group, SMITH_BROWSER_GROUP_COUNT - 1));
     int next_group = *group;
     int count = smith_browser_entries(*group, entries);
-    int columns = sheet.list_width >= (*group == CAT_JEWELRY ? 56 : 40) ? 2 : 1;
-    smith_sheet_fit_list(&sheet, count, columns, 0);
-    smith_picker_grid grid = smith_sheet_grid(&sheet, count, columns,
-        smith_sheet_list_first(&sheet), sheet.list_end);
-    if (*highlight == 0)
-    {
-        *highlight = 1;
-        for (int i = 0; i < count; i++)
-            if (entries[i].kind == draft_kind)
-            {
-                *highlight = i + 1;
-                break;
-            }
-        smith_ui_scroll_top[SMITH_SCROLL_SVAL] = (*highlight - 1) / grid.columns;
-    }
-    int item = MAX(1, MIN(ABS(*highlight), count));
-    *highlight = cost_focus ? -item : item;
-
-    smith_sheet_begin(&sheet, !replace);
-    static const cptr groups[] = { "Weapons", "Armour", "Jewellery" };
-    smith_sheet_tabs(&sheet, groups, SMITH_BROWSER_GROUP_COUNT, *group,
-        SMITH_BROWSER_GROUP_CLICK);
-    smith_sheet_open_list(&sheet, &grid, SMITH_SCROLL_SVAL, count, item - 1);
-    smith_sheet_heading(&sheet, replace ? ui_text("Change base item") : ui_text("Choose base item"),
-        &grid, count);
-    if (count)
-    {
-        smith_picker_draw(&sheet, &grid, entries, count, item, draft_kind);
-        smith_browser_preview(&sheet, entries[item - 1].kind, draft_kind);
-    }
-    else
-    {
-        smith_ui_detail_valid = false;
-        sdl_smithing_artwork_clear();
-        smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width,
-            TERM_SLATE, ui_text("No items in this category."));
-    }
     smith_sheet_action actions[5];
     int num_actions = 0;
     bool keys = sheet.width >= 76 && !sdl_touch_only_device_active() && !controller;
-    char melt[32];
-    char reforge[32];
+    char melt[96];
+    char reforge[96];
     SDL_strlcpy(melt, ui_text("Melt"), sizeof(melt));
     SDL_strlcpy(reforge, ui_text("Reforge"), sizeof(reforge));
     if (!replace)
@@ -3340,6 +3614,44 @@ static int smith_item_browser(int* group, int* highlight, bool replace, int* kin
         keys ? ui_text("[?] Costs") : ui_text("Costs"), TERM_WHITE};
     actions[num_actions++] = (smith_sheet_action){SMITH_BROWSER_DESIGN_CLICK, ui_text("Design"),
         count ? TERM_L_GREEN : TERM_SLATE};
+    smith_sheet_reserve_action_rows(&sheet, actions, num_actions);
+    smith_sheet_reserve_tab_rows(&sheet, groups, SMITH_BROWSER_GROUP_COUNT);
+    int columns = sheet.list_width >= (*group == CAT_JEWELRY ? 56 : 40) ? 2 : 1;
+    cptr heading = replace ? ui_text("Change base item") : ui_text("Choose base item");
+    smith_sheet_reserve_heading(&sheet, heading, count);
+    smith_sheet_fit_list(&sheet, count, columns, 0);
+    smith_picker_grid grid = smith_browser_grid(&sheet, entries, count, columns, draft_kind);
+    if (*highlight == 0)
+    {
+        *highlight = 1;
+        for (int i = 0; i < count; i++)
+            if (entries[i].kind == draft_kind)
+            {
+                *highlight = i + 1;
+                break;
+            }
+        smith_ui_scroll_top[SMITH_SCROLL_SVAL] = (*highlight - 1) / grid.columns;
+    }
+    int item = MAX(1, MIN(ABS(*highlight), count));
+    *highlight = cost_focus ? -item : item;
+
+    smith_sheet_begin(&sheet, !replace);
+    smith_sheet_tabs(&sheet, groups, SMITH_BROWSER_GROUP_COUNT, *group,
+        SMITH_BROWSER_GROUP_CLICK);
+    smith_sheet_open_list(&sheet, &grid, SMITH_SCROLL_SVAL, count, item - 1);
+    smith_sheet_heading(&sheet, heading, &grid, count);
+    if (count)
+    {
+        smith_picker_draw(&sheet, &grid, entries, count, item, draft_kind);
+        smith_browser_preview(&sheet, entries[item - 1].kind, draft_kind);
+    }
+    else
+    {
+        smith_ui_detail_valid = false;
+        sdl_smithing_artwork_clear();
+        smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width,
+            TERM_SLATE, ui_text("No items in this category."));
+    }
     smith_sheet_actions(&sheet, actions, num_actions, cost_focus ? SMITH_CLICK_CALC : 0);
     smith_sheet_navigation(&sheet, !replace, ui_text("Design"), true);
     Term_fresh();
@@ -3718,7 +4030,7 @@ static int smith_collect_simple_numbers(smith_number_card* cards)
         smith_set_tunneling_card(&cards[count++]);
 
     bool can_weigh = wgt_valid();
-    smith_set_number_card(&cards[count++], "Weight", SMITH_NUMBER_WEIGHT, 0,
+    smith_set_number_card(&cards[count++], ui_text("Weight"), SMITH_NUMBER_WEIGHT, 0,
         item->weight, can_weigh ? wgt_min() : item->weight,
         can_weigh ? wgt_max() : item->weight, 5);
 
@@ -3726,7 +4038,7 @@ static int smith_collect_simple_numbers(smith_number_card* cards)
     if (can_alloy || smith_alloy.type != SMITH_ALLOY_NONE)
     {
         const bool mastery = p_ptr->active_ability[S_SMT][SMT_ALLOY_MASTERY];
-        smith_set_number_card(&cards[count++], "Alloy", SMITH_NUMBER_ALLOY, 0,
+        smith_set_number_card(&cards[count++], ui_text("Alloy"), SMITH_NUMBER_ALLOY, 0,
             smith_alloy.type, SMITH_ALLOY_NONE,
             can_alloy && mastery ? SMITH_ALLOY_STAR_IRON : SMITH_ALLOY_NONE, 1);
     }
@@ -3850,13 +4162,7 @@ typedef enum {
     SMITH_SIMPLE, SMITH_ENHANCEMENTS, SMITH_ARTIFICE, SMITH_PAGE_COUNT
 } smith_page;
 
-static void smith_editor_tabs(const smith_sheet_layout* sheet, smith_page page,
-    bool interactive)
-{
-    static const cptr names[] = { "Simple", "Enhancements", "Artifice" };
-    smith_sheet_tabs(sheet, names, SMITH_PAGE_COUNT, page,
-        interactive ? SMITH_EDITOR_TAB : 0);
-}
+static const cptr smith_editor_tabs[] = { "Simple", "Enhancements", "Artifice" };
 
 static void smith_flag_effect_text(const object_type* item, int flagset,
     u32b flag, char* text, size_t size)
@@ -3888,11 +4194,16 @@ static bool smith_number_card_menu(const smith_number_card* card, smith_page pag
     for (;;)
     {
         smith_sheet_layout sheet = smith_sheet_geometry();
+        if (page_out)
+            smith_sheet_reserve_tab_rows(&sheet, smith_editor_tabs, SMITH_PAGE_COUNT);
         int cols = MAX(1, MIN(count, MIN(4, sheet.list_width / 15)));
+        char heading[180];
+        strnfmt(heading, sizeof(heading), ui_text("Choose %s"), card->label);
+        smith_sheet_reserve_heading(&sheet, heading, count);
         smith_sheet_fit_list(&sheet, count, cols, 0);
         smith_sheet_begin(&sheet, false);
         if (page_out)
-            smith_editor_tabs(&sheet, page, true);
+            smith_sheet_tabs(&sheet, smith_editor_tabs, SMITH_PAGE_COUNT, page, SMITH_EDITOR_TAB);
         else
             smith_ui_put_fitted(sheet.margin, sheet.tabs, sheet.list_width, TERM_L_BLUE, ui_text("Artifice"));
         smith_picker_grid grid = smith_sheet_grid(&sheet, count, cols,
@@ -3903,7 +4214,7 @@ static bool smith_number_card_menu(const smith_number_card* card, smith_page pag
             initial = false;
         }
         smith_sheet_open_list(&sheet, &grid, SMITH_SCROLL_VALUES, count, focus);
-        smith_sheet_heading(&sheet, format(ui_text("Choose %s"), card->label), &grid, count);
+        smith_sheet_heading(&sheet, heading, &grid, count);
         int start = grid.top * cols;
         int limit = MIN(count, start + grid.visible * cols);
         for (int i = start; i < limit; i++)
@@ -3912,12 +4223,15 @@ static bool smith_number_card_menu(const smith_number_card* card, smith_page pag
             char label[32];
             smith_format_number(card, value, label, sizeof(label));
             smith_apply_number(card, value);
-            byte attr = affordable(smith_o_ptr) ? TERM_WHITE : TERM_SLATE;
+            byte attr = page == SMITH_ARTIFICE ? smith_artifice_option_color(smith_o_ptr)
+                : affordable(smith_o_ptr) ? TERM_WHITE : TERM_SLATE;
+            byte highlight = page == SMITH_ARTIFICE ? smith_artifice_highlight(i == focus, attr)
+                : i == focus ? TERM_L_BLUE : TERM_DARK;
             *smith_o_ptr = *smith3_o_ptr;
             smith_alloy = smith3_alloy;
             smith_sheet_choice(&sheet, &grid, i, i - start + 1, i - start,
                 label, i == current ? (grid.step >= 22 ? ui_text("Current") : "*") : "",
-                NULL, i == focus, attr);
+                NULL, highlight, attr);
         }
         int value = focus == current ? card->current : card->first + focus * card->step;
         smith_apply_number(card, value);
@@ -4043,6 +4357,7 @@ static smith_picker_grid smith_sheet_sublist(smith_sheet_layout* sheet,
     smith_ui_scroll_id id, int count, int focus, cptr section, cptr heading,
     cptr verb, cptr remove)
 {
+    smith_sheet_reserve_heading(sheet, heading, count);
     if (id != SMITH_SCROLL_MELT)
         smith_sheet_fit_list(sheet, count, 1, 0);
     smith_sheet_begin(sheet, false);
@@ -4055,7 +4370,7 @@ static smith_picker_grid smith_sheet_sublist(smith_sheet_layout* sheet,
     smith_sheet_action actions[4];
     int n = 0;
     actions[n++] = (smith_sheet_action){ SMITH_CLICK_BACK, ui_text("Back"), TERM_WHITE };
-    if (id != SMITH_SCROLL_MELT)
+    if (count && id != SMITH_SCROLL_MELT)
         actions[n++] = (smith_sheet_action){ SMITH_CLICK_CALC, ui_text("Costs"), TERM_WHITE };
     if (remove)
         actions[n++] = (smith_sheet_action){ SMITH_EDITOR_REMOVE, remove, TERM_L_RED };
@@ -4212,13 +4527,12 @@ static int reforge_prefix_menu(const object_type* source)
             entry_count ? ui_text("Reforge") : NULL, NULL);
         if (!entry_count)
         {
+            smith_ui_detail_valid = false;
             smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width,
                 TERM_SLATE, ui_text("No legal prefixes available."));
-            (void)smith_sheet_read_choice(&highlight, 0);
-            sdl_smithing_sheet_clear();
-            ui_menu_click_clear();
-            screen_load();
-            return 0;
+            ch = smith_sheet_read_choice(&highlight, 0);
+            if (ch == ESCAPE || ch == '4') break;
+            continue;
         }
 
         for (i = grid.top; i < entry_count && i < grid.top + grid.visible; i++)
@@ -4228,7 +4542,7 @@ static int reforge_prefix_menu(const object_type* source)
             byte attr = valid[i] ? TERM_WHITE :
                 (reforge_preview_primary_blocker(&previews[i]) ? TERM_L_RED : TERM_SLATE);
             smith_sheet_choice(&sheet, &grid, i, i + 1, i, label, "",
-                NULL, highlight == i + 1, attr);
+                NULL, highlight == i + 1 ? TERM_L_BLUE : TERM_DARK, attr);
         }
         (void)reforge_preview_build(source, choice[highlight - 1],
             &previews[highlight - 1]);
@@ -4270,12 +4584,7 @@ static int reforge_prefix_menu(const object_type* source)
             || (ch == ARROW_LEFT)
 #endif
             )
-        {
-            sdl_smithing_sheet_clear();
-            ui_menu_click_clear();
-            screen_load();
-            return 0;
-        }
+            break;
         else if (ch == '8'
 #ifdef ARROW_UP
             || ch == ARROW_UP
@@ -4299,6 +4608,10 @@ static int reforge_prefix_menu(const object_type* source)
                 highlight = 1;
         }
     }
+    sdl_smithing_sheet_clear();
+    ui_menu_click_clear();
+    screen_load();
+    return 0;
 }
 
 static void create_special(int ego_prefix, int ego_suffix)
@@ -4422,7 +4735,8 @@ static int enchant_menu_aux(int* highlight, int fixed_prefix, int fixed_suffix,
         else ego_name_for_enchant_menu(choice[i], label, sizeof(label));
         smith_sheet_choice(&sheet, &grid, i, i + 1, i, label,
             choice[i] == selected_affix ? ui_text("Current") : "",
-            NULL, i + 1 == *highlight, valid[i] ? TERM_WHITE : TERM_SLATE);
+            NULL, i + 1 == *highlight ? TERM_L_BLUE : TERM_DARK,
+            valid[i] ? TERM_WHITE : TERM_SLATE);
     }
 
     create_special(selecting_prefix ? affix : fixed_prefix,
@@ -4780,7 +5094,7 @@ int artefact_flag_menu_aux(int category, int* highlight)
         if (!inherent && !added)
         {
             add_artefact_flag(property->flag, property->flagset);
-            row->attr = affordable(smith_o_ptr) ? TERM_WHITE : TERM_SLATE;
+            row->attr = smith_artifice_option_color(smith_o_ptr);
             prepare_artefact();
         }
     }
@@ -4811,6 +5125,7 @@ int artefact_flag_menu_aux(int category, int* highlight)
         num, *highlight - 1, section, ui_text("Property"), verb, remove);
     if (!selected)
     {
+        smith_ui_detail_valid = false;
         smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width, TERM_SLATE,
             ui_text("No properties can be added."));
         int key = smith_sheet_read_choice(highlight, 0);
@@ -4822,7 +5137,7 @@ int artefact_flag_menu_aux(int category, int* highlight)
         cptr value = row->number ? row->number->value : row->inherent ? ui_text("Built in")
             : row->added ? ui_text("Added") : "";
         smith_sheet_choice(&sheet, &grid, i, i + 1, i, ui_text(row->property->desc),
-            value, NULL, *highlight == i + 1, row->attr);
+            value, NULL, smith_artifice_highlight(*highlight == i + 1, row->attr), row->attr);
     }
 
     const smithing_flag_desc* property = selected->property;
@@ -5105,13 +5420,12 @@ int artefact_ability_menu_aux(int skill, int* highlight)
     /* Allocate arrays dynamically based on actual max abilities */
     bool* ability_present = mem_alloc_array(z_info->b_max, bool);
     bool* ability_valid = mem_alloc_array(z_info->b_max, bool);
-    bool* ability_affordable = mem_alloc_array(z_info->b_max, bool);
+    byte* ability_color = mem_alloc_array(z_info->b_max, byte);
     int* ability_nums = mem_alloc_array(z_info->b_max, int);
 
     /* Initialize arrays to zero/false */
     memset(ability_present, 0, z_info->b_max * sizeof(bool));
     memset(ability_valid, 0, z_info->b_max * sizeof(bool));
-    memset(ability_affordable, 0, z_info->b_max * sizeof(bool));
 
     // list the abilities
     for (i = 0; i < z_info->b_max; i++)
@@ -5134,16 +5448,18 @@ int artefact_ability_menu_aux(int skill, int* highlight)
         ability_nums[num] = b_ptr->abilitynum;
 
         // Determine the appropriate colour
+        ability_color[num] = TERM_L_DARK;
         if (smith_artefact_has_ability(smith2_a_ptr, b_ptr))
         {
             ability_present[num] = true;
             ability_valid[num] = true;
+            ability_color[num] = TERM_L_BLUE;
         }
         else if (smith_ability_can_add(b_ptr, smith_o_ptr, smith2_a_ptr->abilities))
         {
             add_artefact_ability(skill, b_ptr->abilitynum);
             ability_valid[num] = true;
-            ability_affordable[num] = affordable(smith_o_ptr);
+            ability_color[num] = smith_artifice_option_color(smith_o_ptr);
         }
 
         num++;
@@ -5159,23 +5475,20 @@ int artefact_ability_menu_aux(int skill, int* highlight)
         num, selected, section, ui_text("Ability"), verb, NULL);
     if (!num)
     {
+        smith_ui_detail_valid = false;
         smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width, TERM_SLATE,
             ui_text("No abilities can be added."));
-        (void)smith_sheet_read_choice(highlight, 0);
+        int key = smith_sheet_read_choice(highlight, 0);
         mem_free(ability_present);
         mem_free(ability_valid);
-        mem_free(ability_affordable);
+        mem_free(ability_color);
         mem_free(ability_nums);
-        return (-1);
+        return key == ESCAPE || key == '4' ? -1 : 0;
     }
 
     for (i = grid.top; i < num && i < grid.top + grid.visible; i++)
     {
-        byte attr = ability_present[i]
-            ? TERM_BLUE
-            : (ability_valid[i]
-                    ? (ability_affordable[i] ? TERM_WHITE : TERM_SLATE)
-                    : TERM_L_DARK);
+        byte attr = ability_color[i];
         cptr name = ui_text("Ability");
 
 
@@ -5190,8 +5503,8 @@ int artefact_ability_menu_aux(int skill, int* highlight)
             }
         }
         smith_sheet_choice(&sheet, &grid, i, i + 1, i, name,
-            ability_present[i] ? ui_text("Added") : "", NULL, *highlight == i + 1,
-            ability_present[i] ? TERM_L_BLUE : attr);
+            ability_present[i] ? ui_text("Added") : "", NULL,
+            smith_artifice_highlight(*highlight == i + 1, attr), attr);
     }
 
     if (ability_valid[selected] && !ability_present[selected])
@@ -5228,7 +5541,7 @@ int artefact_ability_menu_aux(int skill, int* highlight)
 
             mem_free(ability_present);
             mem_free(ability_valid);
-            mem_free(ability_affordable);
+            mem_free(ability_color);
             mem_free(ability_nums);
             return (*highlight);
         }
@@ -5252,7 +5565,7 @@ int artefact_ability_menu_aux(int skill, int* highlight)
 
         mem_free(ability_present);
         mem_free(ability_valid);
-        mem_free(ability_affordable);
+        mem_free(ability_color);
         mem_free(ability_nums);
         return (*highlight);
     }
@@ -5277,7 +5590,7 @@ int artefact_ability_menu_aux(int skill, int* highlight)
 
     mem_free(ability_present);
     mem_free(ability_valid);
-    mem_free(ability_affordable);
+    mem_free(ability_color);
     mem_free(ability_nums);
     return (0);
 }
@@ -5398,8 +5711,8 @@ int melt_menu_aux(int* highlight)
     {
         smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width, TERM_SLATE,
             ui_text("No carried metal items can be melted."));
-        (void)smith_sheet_read_choice(highlight, 0);
-        return -1;
+        int key = smith_sheet_read_choice(highlight, 0);
+        return key == ESCAPE || key == '4' ? -1 : 0;
     }
     for (i = grid.top; i < num && i < grid.top + grid.visible; i++)
     {
@@ -5408,7 +5721,7 @@ int melt_menu_aux(int* highlight)
         object_desc(desc, sizeof(desc), o_ptr, false, 0);
         smith_sheet_choice(&sheet, &grid, i, i + 1, i, desc,
             format(ui_text("%d.%d lb"), o_ptr->weight / 10, o_ptr->weight % 10), o_ptr,
-            i + 1 == *highlight, TERM_WHITE);
+            i + 1 == *highlight ? TERM_L_BLUE : TERM_DARK, TERM_WHITE);
     }
     o_ptr = player_inventory_object(smith_melt_item_handle_for_choice(*highlight));
     int x = (sheet.divider >= 0 ? sheet.divider : 0) + sheet.margin;
@@ -5424,7 +5737,7 @@ int melt_menu_aux(int* highlight)
         smith_ui_put_fitted(x + 3, y++, w - 3, TERM_L_WHITE, desc);
         y++;
     }
-    smith_sheet_field(x, y++, w, iron ? ui_text("Star iron") : "Mithril",
+    smith_sheet_field(x, y++, w, iron ? ui_text("Star iron") : ui_text("Mithril"),
         format(ui_text("%d.%d lb"), o_ptr->weight / 10, o_ptr->weight % 10), TERM_WHITE, TERM_L_WHITE);
     if (y < sheet.footer)
     {
@@ -5587,7 +5900,7 @@ static bool smith_design_allows(int action)
 }
 
 static void smith_root_build_entries(bool valid[SMT_MENU_MAX],
-    byte menu_attr[SMT_MENU_MAX], char labels[SMT_MENU_MAX][32])
+    byte menu_attr[SMT_MENU_MAX], cptr labels[SMT_MENU_MAX])
 {
     bool at_forge = cave_forge_bold(p_ptr->py, p_ptr->px);
     int uses = at_forge ? forge_uses(p_ptr->py, p_ptr->px) : 0;
@@ -5595,14 +5908,13 @@ static void smith_root_build_entries(bool valid[SMT_MENU_MAX],
     int reforge_target = find_reforge_target_item();
     byte valid_attr;
 
-    SDL_strlcpy(labels[SMT_MENU_CREATE - 1], ui_text("Change base item"), 32);
-    SDL_strlcpy(labels[SMT_MENU_ENCHANT - 1], ui_text("Enhancements"), 32);
-    SDL_strlcpy(labels[SMT_MENU_ARTEFACT - 1], ui_text("Artifice"), 32);
-    SDL_strlcpy(labels[SMT_MENU_NUMBERS - 1], ui_text("Edit item"), 32);
-    SDL_strlcpy(labels[SMT_MENU_MELT - 1], ui_text("Melt"), 32);
-    SDL_strlcpy(labels[SMT_MENU_REPAIR - 1], ui_text("Reforge"), 32);
-    SDL_strlcpy(labels[SMT_MENU_ACCEPT - 1],
-        (p_ptr->smithing_leftover == 0) ? ui_text("Craft") : ui_text("Resume"), 32);
+    labels[SMT_MENU_CREATE - 1] = ui_text("Change base item");
+    labels[SMT_MENU_ENCHANT - 1] = ui_text("Enhancements");
+    labels[SMT_MENU_ARTEFACT - 1] = ui_text("Artifice");
+    labels[SMT_MENU_NUMBERS - 1] = ui_text("Edit item");
+    labels[SMT_MENU_MELT - 1] = ui_text("Melt");
+    labels[SMT_MENU_REPAIR - 1] = ui_text("Reforge");
+    labels[SMT_MENU_ACCEPT - 1] = p_ptr->smithing_leftover ? ui_text("Resume") : ui_text("Craft");
 
     valid[SMT_MENU_CREATE - 1] = true;
     valid[SMT_MENU_ENCHANT - 1] = smith_design_allows(SMT_MENU_ENCHANT);
@@ -6000,7 +6312,7 @@ static void smith_editor_number(smith_editor_card* card,
 {
     *card = (smith_editor_card){ .label = number->label, .enabled = number->editable,
         .indented = indented, .number = number };
-    if (number->flags == TR1_TUNNEL && !number->editable)
+    if (!number->editable)
         strnfmt(card->value, sizeof(card->value), "%s (%s)", number->value, ui_text("Fixed"));
     else
         SDL_strlcpy(card->value, number->value, sizeof(card->value));
@@ -6197,27 +6509,41 @@ static bool smith_editor(smith_page page, bool death_view)
         focus = MIN(focus, last);
         const smith_editor_card* card = focus < count ? &cards[focus] : NULL;
         int notes = note[0] ? 1 : 0;
+        static const cptr headings[] = { "Item attributes", "Affix slots", "Artefact design" };
+        cptr heading = page == SMITH_ENHANCEMENTS && count > 2 ? ui_text("Affixes and bonuses") : ui_text(headings[page]);
+        smith_sheet_reserve_tab_rows(&sheet, smith_editor_tabs, SMITH_PAGE_COUNT);
+        smith_sheet_reserve_heading(&sheet, heading, count);
         /* Keep the split stable while moving among this page's fields. */
         smith_sheet_fit_list(&sheet, count, cols, notes + (page != SMITH_ARTIFICE));
 
         smith_sheet_begin(&sheet, false);
-        smith_editor_tabs(&sheet, page, true);
+        smith_sheet_tabs(&sheet, smith_editor_tabs, SMITH_PAGE_COUNT, page, SMITH_EDITOR_TAB);
         int first = smith_sheet_list_first(&sheet);
         int list_end = sheet.list_end;
         if (notes && list_end - first >= 4) list_end--;
         if (page != SMITH_ARTIFICE && list_end - first > (count + cols - 1) / cols)
             list_end--;
         smith_picker_grid grid = smith_sheet_grid(&sheet, count, cols, first, list_end);
+        int label_width = smith_sheet_choice_layout(&grid, 0, false).text_width;
+        for (int i = 0; grid.stride == 1 && list_end - first >= 2 && i < count; i++)
+        {
+            int width = (int)strlen(cards[i].label) + 2 * cards[i].indented;
+            if (*cards[i].value) width += 1 + (int)strlen(cards[i].value);
+            if (width > label_width)
+            {
+                grid.stride = 2;
+                grid.visible = (list_end - first) / grid.stride;
+            }
+        }
         int current = focus < count ? focus : smith_ui_scroll_top[SMITH_SCROLL_EDITOR] * cols;
         smith_sheet_open_list(&sheet, &grid, SMITH_SCROLL_EDITOR, count, current);
-        static const cptr headings[] = { "Item attributes", "Affix slots", "Artefact design" };
-        cptr heading = page == SMITH_ENHANCEMENTS && count > 2 ? ui_text("Affixes and bonuses") : ui_text(headings[page]);
         smith_sheet_heading(&sheet, heading, &grid, count);
         for (int i = grid.top * cols; i < count && i < (grid.top + grid.visible) * cols; i++)
         {
             cptr label = cards[i].indented ? format("  %s", cards[i].label) : cards[i].label;
             smith_sheet_choice(&sheet, &grid, i, i + 1, i, label,
-                cards[i].value, NULL, i == focus, cards[i].enabled ? TERM_WHITE : TERM_L_DARK);
+                cards[i].value, NULL, i == focus ? TERM_L_BLUE : TERM_DARK,
+                cards[i].enabled ? TERM_WHITE : TERM_L_DARK);
         }
 
         int used = MIN(grid.visible, (count + cols - 1) / cols) * grid.stride;
@@ -6314,7 +6640,20 @@ static bool smith_editor(smith_page page, bool death_view)
             activate = true;
         }
         if (!activate && key != '\r' && key != '\n' && key != ' ') continue;
-        bool edit_number = focus < count && cards[focus].number && cards[focus].enabled;
+        /* bell() presents the current frame. Keep the sheet intact for rejected actions. */
+        if (focus < count && !cards[focus].enabled)
+        {
+            cptr hint = smith_fixed_number_note(cards[focus].number);
+            bell(hint ? hint : note[0] ? note : ui_text("This choice is unavailable for this item."));
+            continue;
+        }
+        if (focus == last && !craftable)
+        {
+            smith_root_note_for_choice(SMT_MENU_ACCEPT, false, note, sizeof(note));
+            bell(death_view ? ui_text("You cannot craft during this final look.") : note);
+            continue;
+        }
+        bool edit_number = focus < count && cards[focus].number;
         if (!edit_number) sdl_smithing_sheet_clear();
         if (focus == first_action)
             describe_object_with_comparisons(smith_o_ptr, true);
@@ -6322,18 +6661,8 @@ static bool smith_editor(smith_page page, bool death_view)
             smith_show_cost_details();
         else if (focus == last)
         {
-            if (craftable)
-            {
-                craft = true;
-                break;
-            }
-            smith_root_note_for_choice(SMT_MENU_ACCEPT, false, note, sizeof(note));
-            bell(death_view ? ui_text("You cannot craft during this final look.") : note);
-        }
-        else if (focus < count && !cards[focus].enabled)
-        {
-            cptr hint = smith_fixed_number_note(cards[focus].number);
-            bell(hint ? hint : note[0] ? note : ui_text("This choice is unavailable for this item."));
+            craft = true;
+            break;
         }
         else
         {
@@ -6370,7 +6699,7 @@ int smithing_menu_aux(int* highlight)
 {
     bool valid[SMT_MENU_MAX];
     byte menu_attr[SMT_MENU_MAX];
-    char labels[SMT_MENU_MAX][32];
+    cptr labels[SMT_MENU_MAX];
 
     smith_sheet_layout sheet = smith_sheet_geometry();
     smith_root_build_entries(valid, menu_attr, labels);
@@ -6392,7 +6721,7 @@ int smithing_menu_aux(int* highlight)
     {
         int id = actions[i];
         smith_sheet_choice(&sheet, &grid, i, id, id - 1, labels[id - 1],
-            "", NULL, id == *highlight, menu_attr[id - 1]);
+            "", NULL, id == *highlight ? TERM_L_BLUE : TERM_DARK, menu_attr[id - 1]);
     }
     int detail = MAX(grid.first + count * grid.stride + 1,
         sheet.body + (sheet.list_end - sheet.body) / 2);

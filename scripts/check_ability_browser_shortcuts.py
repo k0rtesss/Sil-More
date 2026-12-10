@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the classic ability browser's real hotkeys with isolated templates."""
+"""Check desktop shortcuts and localized touch Abilities with real templates."""
 from pathlib import Path
 import os
 import shlex
@@ -14,25 +14,143 @@ OUT = ROOT / "scripts/output/ability-browser-shortcuts"
 
 CHECKS = r'''
 #include "sdl-config.h"
+#include "tutorial/tutorial.h"
+#include "ui/ui-language.h"
+#include "ui/menu-click.h"
 #undef assert
 #define assert(expr) do { if (!(expr)) { fprintf(stderr, "%s (%d)\n", #expr, __LINE__); exit(1); } } while (0)
-static const char *input_sequence, *expected_name;
-static bool saw_expected;
+static const char *input_sequence, *expected_name, *expected_status;
+static bool saw_expected, saw_status;
+static bool touch, portrait;
+static cptr active_locale;
+static int toggle_count;
+
+bool fixture_touch_only(void) { return touch; }
+bool fixture_portrait(void) { return portrait; }
+int fixture_reserved_rows(void) { return touch ? 3 : 0; }
+
+static bool screen_contains(cptr expected)
+{
+    char row[256];
+
+    for (int y = 0; y < Term->hgt; y++) {
+        memcpy(row, Term->scr->c[y], Term->wid);
+        row[Term->wid] = '\0';
+        if (strstr(row, expected)) return true;
+    }
+    return false;
+}
+
+static int touch_button(cptr expected)
+{
+    for (int index = 0; index < ui_menu_click_touch_button_count(); index++) {
+        int choice;
+        cptr label;
+        assert(ui_menu_click_touch_button_get(index, &choice, &label, NULL));
+        if (streq(label, expected)) return choice;
+    }
+    fprintf(stderr, "%s missing touch button %s\n", active_locale, expected);
+    exit(1);
+}
+
+static void check_utf8_rows(void)
+{
+    char row[256];
+
+    for (int y = 0; y < Term->hgt; y++) {
+        memcpy(row, Term->scr->c[y], Term->wid);
+        row[Term->wid] = '\0';
+        for (int i = 0; i < Term->wid; ) {
+            int bytes = utf8_sequence_len_n(row + i, Term->wid - i);
+            assert((unsigned char)row[i] < 128 || bytes > 1);
+            i += MAX(1, bytes);
+        }
+    }
+}
+
+static int handle_fixture_touch(int operation)
+{
+    assert(ui_menu_click_touch_exit_button_active());
+    assert(touch_button("Train") != touch_button("Skills"));
+
+    if (operation == 't') {
+        /* Open the real Train confirmation, then cancel from the hook. */
+        assert(ui_menu_click_handle_choice_action(touch_button("Train"),
+            UI_MENU_CLICK_PRIMARY, NULL));
+    } else if (operation == 'o') {
+        /* Verify that the previous touch really changed the ability state. */
+        assert(p_ptr->active_ability[S_MEL][MEL_POWER] == (toggle_count == 0));
+        toggle_count++;
+        assert(ui_menu_click_handle_choice_action(touch_button("Toggle"),
+            UI_MENU_CLICK_PRIMARY, NULL));
+    } else if (operation == 'a') {
+        assert(touch_button("Learn") != touch_button("Train"));
+        /* Tapping the already selected ability should keep browsing. */
+        for (int y = 0; y < Term->hgt; y++) {
+            char row[256];
+            memcpy(row, Term->scr->c[y], Term->wid);
+            row[Term->wid] = '\0';
+            if (strstr(row, ui_text("Power")) && ui_menu_click_handle_cell(0, y))
+                return UI_MENU_CLICK_WAKE_KEY;
+        }
+        assert(false);
+    } else if (operation == 'g') {
+        int left, right, top, bottom, offset, maximum;
+        if (ui_scroll_area_get_indicator(1, &left, &right, &top, &bottom,
+                &offset, &maximum)) {
+            assert(ui_scroll_area_select_index(1));
+            assert(ui_scroll_area_offset_scroll(maximum));
+        } else {
+            assert(Term->hgt > 20);
+        }
+    } else {
+        assert(false);
+    }
+    return UI_MENU_CLICK_WAKE_KEY;
+}
 
 static errr terminal_extra(int action, int value)
 {
     (void)value;
     if (action != TERM_XTRA_EVENT) return 0;
     assert(input_sequence && *input_sequence);
-    if (*input_sequence == ESCAPE && expected_name) {
+    if (touch && *input_sequence != 'n') {
+        int operation = *input_sequence++;
+
+        if (operation != ESCAPE)
+            Term_keypress(handle_fixture_touch(operation));
+        else {
+            char title[128];
+            strnfmt(title, sizeof(title), ui_text("Abilities - %s"),
+                ui_text("Melee"));
+            assert(!strncmp(Term->scr->c[0], title, strlen(title))
+                || !strncmp(Term->scr->c[0], ui_text("Abilities"),
+                    strlen(ui_text("Abilities"))));
+            if (!screen_contains(ui_text("Information")))
+                fprintf(stderr, "%s missing heading %s\n", active_locale,
+                    ui_text("Information"));
+            assert(screen_contains(ui_text("Information")));
+            if (Term->hgt > 20)
+                assert(screen_contains(ui_text("Requirements")));
+            check_utf8_rows();
+            Term_keypress(ESCAPE);
+        }
+        return 0;
+    }
+    if (*input_sequence == ESCAPE && (expected_name || expected_status)) {
         char row[256], heading[160];
-        strnfmt(heading, sizeof(heading), "%s:", expected_name);
+        if (expected_name) strnfmt(heading, sizeof(heading), "%s:", expected_name);
         for (int y = 0; y < Term->hgt; y++) {
             assert(Term->wid < sizeof(row));
             memcpy(row, Term->scr->c[y], Term->wid);
             row[Term->wid] = '\0';
-            if (strstr(row, heading)) saw_expected = true;
-            assert(!strstr(row, "i) ") && !strstr(row, "q) "));
+            if (expected_name && strstr(row, heading)) saw_expected = true;
+            if (expected_status && strstr(row, "Follow-Through")) {
+                cptr status = strstr(row, expected_status);
+                if (status && status + strlen(expected_status) <= row + 43)
+                    saw_status = true;
+            }
+            assert(strncmp(row, "i) ", 3) && strncmp(row, "q) ", 3));
         }
     }
     Term_keypress(*input_sequence++);
@@ -45,6 +163,7 @@ static void browse(cptr keys, cptr name)
     input_sequence = keys;
     expected_name = name;
     saw_expected = false;
+    saw_status = false;
     Term_flush();
     do_cmd_ability_screen();
     assert(!*input_sequence && (!name || saw_expected));
@@ -68,6 +187,55 @@ static void check_shortcuts(void)
     browse("q", NULL);
     puts("Classic ability shortcuts: j/s dispatch, i Skills, q exit, reserved labels and unchanged XP/abilities PASS.");
 }
+
+static void check_localized_status(void)
+{
+    const char* locales[] = {"ja", "ru", "it"};
+    p_ptr->skill_base[S_MEL] = 0;
+    for (size_t i = 0; i < N_ELEMENTS(locales); ++i) {
+        ui_set_language(locales[i]);
+        expected_status = ui_text("locked");
+        assert(strlen(expected_status) > 8);
+        browse("\033", NULL);
+        assert(saw_status);
+    }
+    puts("Japanese, Russian, and Italian locked labels fit in their ability rows PASS.");
+}
+
+static void check_touch_localization(void)
+{
+    size_t locale_count;
+    const tutorial_locale* locales = tutorial_available_locales(&locale_count);
+
+    touch = true;
+    p_ptr->skill_base[S_MEL] = 20;
+    for (size_t i = 0; i < locale_count; ++i) {
+        active_locale = locales[i].code;
+        ui_set_language(active_locale);
+
+        for (int big = 0; big < 2; big++) {
+            config.menu_bigger_font[SDL_MENU_FONT_ABILITIES] = big;
+            portrait = true;
+            assert(Term_resize(45, 50) == 0);
+            browse("atng\033", NULL);
+
+            portrait = false;
+            assert(Term_resize(30, 16) == 0);
+            browse("g\033", NULL);
+        }
+    }
+    ui_set_language("en");
+    p_ptr->have_ability[S_MEL][MEL_POWER] = true;
+    p_ptr->innate_ability[S_MEL][MEL_POWER] = true;
+    p_ptr->active_ability[S_MEL][MEL_POWER] = true;
+    toggle_count = 0;
+    browse("oo\033", NULL);
+    assert(toggle_count == 2);
+    puts("Touch Toggle changes the selected ability without spending XP PASS.");
+    ui_language_cleanup();
+    printf("Touch Abilities: %zu locales, 45x50 and 30x16, both font modes PASS.\n",
+        locale_count);
+}
 '''
 
 
@@ -75,27 +243,36 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     prefix = ENGINE_FIXTURE[:ENGINE_FIXTURE.index("static const char* guids[]")]
     setup = ENGINE_FIXTURE[ENGINE_FIXTURE.index("int main(int argc,char** argv)"):]
-    setup = setup[:setup.index("    check_templates();")]
+    setup = setup[:setup.index("    check_templates();")].replace(
+        "assert(argc==3);", "assert(argc==4); ANGBAND_DIR_HELP=argv[3];")
     source = OUT / "check.c"
     source.write_text(prefix + CHECKS + setup +
-                      "    check_shortcuts(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
+                      "    check_shortcuts(); check_localized_status(); check_touch_localization(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
     cmake = BUILD / "CMakeFiles/sil-more.dir"
     objects = shlex.split((cmake / "objects1.rsp").read_text())
     response = OUT / "objects.rsp"
     response.write_text("\n".join('"' + obj + '"' for obj in objects
-                                  if not obj.endswith("/src/main.c.obj")),
+                                  if not obj.endswith(("/src/main.c.obj",
+                                                       "/cmd-ui-abilities.c.obj"))),
                         encoding="utf-8")
     env = os.environ.copy()
     env["PATH"] = os.pathsep.join([
         *(str(BUILD / "_deps" / dep) for dep in ("SDL", "SDL_ttf", "SDL_image", "SDL_mixer")),
         "C:/msys64/mingw64/bin", "C:/msys64/usr/bin", env["PATH"]])
     exe = OUT / "check.exe"
-    subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0",
-                    "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source), "@" + str(response),
+    compiler = ["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0",
+                "@CMakeFiles/sil-more.dir/includes_C.rsp"]
+    abilities = OUT / "abilities.obj"
+    subprocess.run([*compiler, "-Dsdl_touch_only_device_active=fixture_touch_only",
+                    "-Dsdl_mobile_portrait_layout_active=fixture_portrait",
+                    "-Dsdl_touch_menu_button_reserved_rows=fixture_reserved_rows", "-c",
+                    str(ROOT / "src/cmd/ui/cmd-ui-abilities.c"), "-o", str(abilities)],
+                   cwd=BUILD, env=env, check=True)
+    subprocess.run([*compiler, str(source), str(abilities), "@" + str(response),
                     "@CMakeFiles/sil-more.dir/linkLibs.rsp", "-o", str(exe)],
                    cwd=BUILD, env=env, check=True)
     with tempfile.TemporaryDirectory(prefix="fixture-", dir=OUT) as state:
-        subprocess.run([str(exe), str(ROOT / "lib/edit"), state], cwd=state,
+        subprocess.run([str(exe), str(ROOT / "lib/edit"), state, str(ROOT / "lib/help")], cwd=state,
                        env=env, check=True, timeout=15)
 
 

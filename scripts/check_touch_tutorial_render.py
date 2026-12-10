@@ -38,6 +38,8 @@ static int card_count, active_card = -1, texture_count;
 static char drawn_words[8192];
 static bool fixture_render_ok = true;
 static float fixture_density=1;
+static bool checking_coach, coach_title_texture;
+static float coach_title_bottom;
 float __wrap_SDL_GetDisplayContentScale(SDL_DisplayID display) { return fixture_density; }
 static int direction_count, direction_sent;
 static bool direction_ctrl, direction_run;
@@ -102,6 +104,13 @@ bool __wrap_SDL_RenderTexture(SDL_Renderer *renderer, SDL_Texture *texture,
                 cards[active_card].w, cards[active_card].h,
                 dst->x, dst->y, dst->w, dst->h);
         check(contains(cards[active_card], *dst), "text outside explanation card");
+        if (checking_coach) {
+            if (coach_title_texture)
+                coach_title_bottom = MAX(coach_title_bottom, dst->y + dst->h);
+            else
+                check(dst->y >= coach_title_bottom && coach_title_bottom > 0,
+                    "coach title overlaps its explanation");
+        }
     }
     if (dst && active_card == -2)
         check(contains(footer, *dst), "footer text outside reserved area");
@@ -111,6 +120,7 @@ SDL_Texture *__real_sdl_ui_text_texture(TTF_Font *, cptr, SDL_Color, int *, int 
 SDL_Texture *__wrap_sdl_ui_text_texture(TTF_Font *font, cptr text,
     SDL_Color color, int *w, int *h)
 {
+    coach_title_texture = false;
     SDL_strlcat(drawn_words, text, sizeof(drawn_words));
     SDL_strlcat(drawn_words, " ", sizeof(drawn_words));
     return __real_sdl_ui_text_texture(font, text, color, w, h);
@@ -119,6 +129,7 @@ SDL_Texture *__real_sdl_ui_wrapped_text_texture(TTF_Font *,cptr,int,SDL_Color,in
 SDL_Texture *__wrap_sdl_ui_wrapped_text_texture(TTF_Font *font,cptr text,int width,
     SDL_Color color,int *w,int *h)
 {
+    coach_title_texture = true;
     SDL_strlcat(drawn_words,text,sizeof(drawn_words));
     SDL_strlcat(drawn_words," ",sizeof(drawn_words));
     return __real_sdl_ui_wrapped_text_texture(font,text,width,color,w,h);
@@ -441,18 +452,20 @@ static void wheel_gestures(void)
     puts("Wheel step, long press, inner drag, outer-rim run, and center repeat: PASS");
 }
 
-static void large_coach(int width, int height, float density, bool wheel)
+static void large_coach(int width, int height, float density, bool wheel,
+    bool mobile)
 {
     fixture_screen=(SDL_Rect){0,0,width,height};
-    fixture_mobile=true; fixture_font=48; fixture_page=0;
+    fixture_mobile=mobile; fixture_font=48; fixture_page=0;
     g_state.system_scale=density; fixture_density=density; config.bigger_font=true;
     g_state.window=SDL_CreateWindow("Large coach fixture",width,height,SDL_WINDOW_HIDDEN);
     check(g_state.window!=NULL,"coach window");
     g_state.renderer=SDL_CreateRenderer(g_state.window,"software");
     check(g_state.renderer!=NULL,"coach renderer");
-    SDL_FRect zone=width<height
-        ? (SDL_FRect){100,14,width-140,height*.45f}
-        : (SDL_FRect){width*.40f,20,height-40,height-40};
+    SDL_FRect zone= !mobile
+        ? (SDL_FRect){width*.5f-134,height*.5f-118,260,260}
+        : width<height ? (SDL_FRect){100,14,width-140,height*.45f}
+                       : (SDL_FRect){width*.40f,20,height-40,height-40};
     char body[2048], all_words[32768]="";
     cptr text=wheel?sdl_character_wheel_coach_body(fixture_wheel_input,body,sizeof(body))
         :birth_coach_body_for_step(&birth_coach_stats_step,body,sizeof(body));
@@ -461,8 +474,12 @@ static void large_coach(int width, int height, float density, bool wheel)
     for(;;) {
         card_count=0; active_card=-1; drawn_words[0]=0;
         footer=(SDL_FRect){0};
+        checking_coach=true; coach_title_bottom=0;
+        float min_y = mobile ? MIN(120,width<height?height*.12f:40)
+            : height*.12f;
         birth_coach_draw_callout(&fixture_screen,&zone,
-            tutorial_device_text(wheel?"Action wheel":"Assign attributes"),text,MIN(120,width<height?height*.12f:40));
+            tutorial_device_text(wheel?"Action wheel":"Assign attributes"),text,min_y);
+        checking_coach=false;
         if (fixture_localized) SDL_strlcat(all_words, drawn_words, sizeof(all_words));
         sdl_touch_tutorial_draw_footer(&fixture_screen,false,true);
         check(card_count==1,"coach card missing");
@@ -544,13 +561,14 @@ int main(int argc, char **argv)
             paint(800,360,true,24,0,profile);
         }
         paint(1024,576,false,24,0,SDL_TOUCH_PROFILE_ROUND_WHEEL);
-        large_coach(720,1280,2,false);
+        large_coach(720,1280,2,false,true);
         for (int i=0;i<3;++i) {
             const int inputs[]={SDL_WHEEL_COACH_INPUT_TOUCH,SDL_WHEEL_COACH_INPUT_CONTROLLER,
                 SDL_WHEEL_COACH_INPUT_MOUSE};
             fixture_wheel_input=inputs[i];
-            large_coach(720,1280,2,true);
+            large_coach(720,1280,2,true,true);
         }
+        large_coach(1280,720,1,true,false);
         tutorial_shutdown();
         TTF_Quit(); SDL_Quit();
         return 0;
@@ -570,15 +588,15 @@ int main(int argc, char **argv)
         }
     }
     wheel_gestures();
-    large_coach(720,1280,2,false);
-    large_coach(720,1280,2,true);
-    large_coach(1280,720,2,true);
-    large_coach(360,640,1,false);
-    large_coach(1080,2400,2.75f,false);
-    large_coach(1080,2400,2.75f,true);
-    large_coach(2400,1080,2.75f,true);
-    large_coach(720,1600,2,false);
-    large_coach(720,1600,2,true);
+    large_coach(720,1280,2,false,true);
+    large_coach(720,1280,2,true,true);
+    large_coach(1280,720,2,true,true);
+    large_coach(360,640,1,false,true);
+    large_coach(1080,2400,2.75f,false,true);
+    large_coach(1080,2400,2.75f,true,true);
+    large_coach(2400,1080,2.75f,true,true);
+    large_coach(720,1600,2,false,true);
+    large_coach(720,1600,2,true,true);
     TTF_Quit(); SDL_Quit();
     return 0;
 }

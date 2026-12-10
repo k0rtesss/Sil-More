@@ -1119,7 +1119,8 @@ static int log_history_filter_layout(int term_wid,
         {ui_text("Notes"), LOG_HISTORY_FILTER_NOTES, 0, 0}
     };
     int row = 1;
-    int col = 8;
+    int prefix_width = (int)strlen(ui_text("Filter: "));
+    int col;
     int ignored_wid, hgt;
     Term_get_size(&ignored_wid, &hgt);
     int prompt_row = hgt - 1 - sdl_touch_menu_button_reserved_rows();
@@ -1129,10 +1130,11 @@ static int log_history_filter_layout(int term_wid,
     for (int compact = 0; compact < 2; compact++)
     {
         row = compact ? 0 : 1;
-        col = compact ? 0 : 8;
+        col = compact ? 0 : prefix_width;
         for (int i = 0; i < 4; i++)
         {
-            int width = utf8_display_width_n(defaults[i].label, (int)strlen(defaults[i].label)) + (compact ? 0 : 2);
+            /* The grid and click spans advance by the bytes Term_putstr stores. */
+            int width = (int)strlen(defaults[i].label) + (compact ? 0 : 2);
             int available = term_wid;
 #ifdef USE_SDL
             available = sdl_menu_font_button_available_columns(row, term_wid);
@@ -2074,7 +2076,8 @@ static void hint_message_add_button(int choice, cptr label, byte attr)
         case HINT_MESSAGE_CLICK_STORY: button = "<Y> "; break;
         default: break;
         }
-    sdl_hint_quest_menu_add_button(choice, format("%s%s", button, label), attr);
+    sdl_hint_quest_menu_add_button(choice,
+        format("%s%s", button, ui_text(label)), attr);
 }
 
 static hint_quest_page hint_message_action_page(hint_message_action action)
@@ -2260,7 +2263,7 @@ static hint_message_action skeleton_tip_show(int index)
         ui_menu_click_set_hover_enabled(true);
         ui_menu_click_set_touch_category(SDL_TOUCH_MENU_CATEGORY_OTHER);
         sdl_hint_quest_menu_begin(HINT_QUEST_PAGE_HINTS, "Hints & Quests",
-            "Survival Tip", true, true, 0);
+            ui_text("Survival Tip"), true, true, 0);
         sdl_hint_quest_menu_add_contextual_block(tip_text, TERM_WHITE, 0, 0);
         hint_message_add_button(HINT_MESSAGE_CLICK_CONTINUE,
             "Continue", TERM_L_WHITE);
@@ -2335,7 +2338,7 @@ static hint_message_action hint_message_show_internal(int index, int* source_y, 
         ui_menu_click_set_hover_enabled(true);
         ui_menu_click_set_touch_category(SDL_TOUCH_MENU_CATEGORY_OTHER);
         sdl_hint_quest_menu_begin(HINT_QUEST_PAGE_HINTS, "Hints & Quests",
-            "Hint Message", true, true, 0);
+            ui_text("Hint Message"), true, true, 0);
         sdl_hint_quest_menu_add_block(
             hint_message_title(index), TERM_L_WHITE, 0, 0);
         if (tutorial)
@@ -2572,7 +2575,7 @@ static hint_quest_page do_cmd_hint_messages(bool* out_pending_look,
     while (1)
     {
         int n = show_all_tips ? tip_n : level_n;
-        char section[64];
+        char section[128];
 
         ui_menu_click_begin();
         ui_menu_click_set_hover_enabled(true);
@@ -2590,11 +2593,8 @@ static hint_quest_page do_cmd_hint_messages(bool* out_pending_look,
             sel = 0;
         }
 
-        if (show_all_tips)
-            strnfmt(section, sizeof(section), "All Tutorial Hints (%d)",
-                tip_n);
-        else
-            strnfmt(section, sizeof(section), "Hint Messages (%d)", level_n);
+        strnfmt(section, sizeof(section), ui_text(show_all_tips
+                ? "All Tutorial Hints (%d)" : "Hint Messages (%d)"), n);
 
         sdl_hint_quest_menu_begin(HINT_QUEST_PAGE_HINTS, "Hints & Quests",
             section, true, false,
@@ -2603,8 +2603,8 @@ static hint_quest_page do_cmd_hint_messages(bool* out_pending_look,
         if (n <= 0)
         {
             sdl_hint_quest_menu_add_block(
-                show_all_tips ? "No tutorial hints are available."
-                    : "You recall no hint messages on this level.",
+                ui_text(show_all_tips ? "No tutorial hints are available."
+                    : "You recall no hint messages on this level."),
                 TERM_SLATE, 0, 0);
         }
         for (int idx = 0; idx < n; ++idx)
@@ -3180,7 +3180,7 @@ static hint_quest_page do_cmd_thrall_quests(bool* out_pending_look,
 
     while (true)
     {
-        char section[64];
+        char section[128];
         char ch;
 
         ui_menu_click_begin();
@@ -3196,7 +3196,7 @@ static hint_quest_page do_cmd_thrall_quests(bool* out_pending_look,
             sel = 0;
         }
 
-        strnfmt(section, sizeof(section), "Thrall Quests (%d)", count);
+        strnfmt(section, sizeof(section), ui_text("Thrall Quests (%d)"), count);
         sdl_hint_quest_menu_begin(HINT_QUEST_PAGE_THRALLS,
             "Hints & Quests", section, true, false,
             count > 0 ? HINT_MESSAGE_CLICK_ENTRY_BASE + sel : 0);
@@ -3204,7 +3204,7 @@ static hint_quest_page do_cmd_thrall_quests(bool* out_pending_look,
         if (count <= 0)
         {
             sdl_hint_quest_menu_add_block(
-                "No active thrall requests on this level.", TERM_SLATE,
+                ui_text("No active thrall requests on this level."), TERM_SLATE,
                 0, 0);
         }
         for (int idx = 0; idx < count; ++idx)
@@ -3588,10 +3588,17 @@ void do_cmd_messages_with_filter(int initial_filter)
 
         log_history_draw_filters(filter, hover_filter, wid);
 
-        /* Display header XXX XXX XXX */
-        prt(format(ui_text("Log (%s, %d-%d of %d)"),
-                log_history_filter_label(filter), range_first, range_last, n),
-            (body_top > 0) ? body_top - 1 : 0, 0);
+        {
+            char full[128], compact[48];
+            cptr label = log_history_filter_label(filter);
+            strnfmt(full, sizeof(full), ui_text("Log (%s, %d-%d of %d)"),
+                label, range_first, range_last, n);
+            strnfmt(compact, sizeof(compact), "%d-%d / %d", range_first,
+                range_last, n);
+            const char* const variants[] = { full, compact };
+            terminal_prompt_put_variant(0, MAX(0, body_top - 1), wid,
+                TERM_WHITE, false, variants, N_ELEMENTS(variants));
+        }
 
         /* Display prompt */
         {
@@ -3634,7 +3641,8 @@ void do_cmd_messages_with_filter(int initial_filter)
                 const char* variants[] = {
                     ui_text("Swipe left/right tabs, drag up/down to scroll"),
                     ui_text("Swipe tabs, drag to scroll"),
-                    ui_text("Tap a tab to filter")
+                    ui_text("Tap a tab to filter"),
+                    ""
                 };
                 terminal_prompt_pick_variant(prompt, sizeof(prompt), wid, false,
                     variants, N_ELEMENTS(variants));

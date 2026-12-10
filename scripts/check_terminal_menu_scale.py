@@ -251,12 +251,15 @@ static void check_corner_input(void)
         scale_drain_wakes(false);
         set_sdl_terminal_menu_scale_offset_for(SDL_MENU_FONT_INVENTORY, -1);
     }
-    /* A full action row must keep every command and move zoom back upstairs. */
+    /* A full action row can move zoom after the header is already drawn. */
+    int title_columns = sdl_menu_font_button_available_columns(0, Term->wid);
     for (int i = 0; i < 8; i++)
         ui_menu_click_add_touch_button(100 + i, "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW", TERM_DARK);
     sdl_touch_menu_button_layout_entry crowded[SDL_TOUCH_MENU_BUTTON_MAX];
     fixture_assert(sdl_touch_menu_button_layout(crowded, N_ELEMENTS(crowded)) == 9);
     fixture_assert(scale_control(false).y < fixture_height * .5f);
+    fixture_assert(sdl_menu_font_button_available_columns(0, Term->wid)
+        == title_columns);
     for (int i = 0; i < 9; i++)
         fixture_assert(crowded[i].rect.w > 0);
     ui_menu_click_begin();

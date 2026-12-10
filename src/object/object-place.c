@@ -148,7 +148,7 @@ s16b floor_carry(int y, int x, object_type* j_ptr)
 
             if (under_player && object_can_see_floor(y, x))
             {
-                o_ptr->marked = true;
+                object_mark_floor_seen(o_ptr);
                 lite_spot(y, x);
             }
 
@@ -204,7 +204,7 @@ s16b floor_carry(int y, int x, object_type* j_ptr)
         if (!object_can_see_floor(y, x))
             o_ptr->marked = false;
         if (under_player && object_can_see_floor(y, x))
-            o_ptr->marked = true;
+            object_mark_floor_seen(o_ptr);
 
         /* Notice */
         note_spot(y, x);

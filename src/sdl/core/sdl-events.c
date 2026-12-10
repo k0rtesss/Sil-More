@@ -18,7 +18,7 @@ static void sdl_description_overlay_claim_mouse_release(void)
     g_description_overlay_mouse_release_claimed = true;
 }
 
-static void sdl_description_overlay_claim_finger_release(SDL_FingerID finger_id)
+void sdl_description_overlay_claim_finger_release(SDL_FingerID finger_id)
 {
     g_description_overlay_finger_release_claimed = true;
     g_description_overlay_release_finger_id = finger_id;
@@ -1543,6 +1543,11 @@ static bool sdl_poetry_screen_consume_pointer(const SDL_Event* ev)
 
 void sdl_handle_event(sdl_state* st, SDL_Event* ev)
 {
+    if (g_menu_touch_press.look_sidebar
+        && (ev->type == SDL_EVENT_WINDOW_FOCUS_LOST
+            || ev->type == SDL_EVENT_WILL_ENTER_BACKGROUND))
+        sdl_menu_touch_cancel();
+
 #if defined(SDL_PLATFORM_ANDROID)
     Uint32 thumb_confirmation = (Uint32)SDL_GetAtomicInt(&android_thumb_confirmation_event);
     if (thumb_confirmation && ev->type == thumb_confirmation) {
@@ -2496,8 +2501,8 @@ void sdl_handle_event(sdl_state* st, SDL_Event* ev)
         {
             return;
         }
-        if (sdl_unified_look_sidebar_handle_pointer(x, y,
-            UI_MENU_CLICK_PRIMARY))
+        if (sdl_unified_look_sidebar_handle_touch_down(x, y,
+                ev->tfinger.fingerID, ev->tfinger.timestamp))
         {
             return;
         }
@@ -2631,6 +2636,12 @@ void sdl_handle_event(sdl_state* st, SDL_Event* ev)
         sdl_note_touch_event_device(ev->tfinger.touchID);
         if (!sdl_finger_event_to_render_coords(&ev->tfinger, &x, &y))
             return;
+        if (g_menu_touch_press.look_sidebar
+            && sdl_menu_touch_handle_pointer_motion(x, y,
+                ev->tfinger.fingerID, false))
+        {
+            return;
+        }
         if (sdl_description_overlay_touch_scroll_handle_pointer_motion(x, y,
                 ev->tfinger.fingerID))
         {
@@ -2789,6 +2800,11 @@ void sdl_handle_event(sdl_state* st, SDL_Event* ev)
         }
         if (description_release)
             return;
+        if (sdl_menu_touch_handle_look_sidebar_up(x, y,
+                ev->tfinger.fingerID, ev->tfinger.timestamp))
+        {
+            return;
+        }
         if (sdl_main_menu_button_handle_long_press_up(x, y,
                 ev->tfinger.fingerID))
         {

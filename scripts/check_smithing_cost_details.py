@@ -17,6 +17,120 @@ BUILD = ROOT / "build-standard"
 OUT = ROOT / "scripts/output/smithing-cost-details"
 EXTRA = r'''
 #include <assert.h>
+#include "tutorial/tutorial.h"
+#include "ui/ui-language.h"
+
+static void fixture_expect_smith_text(cptr expected, int first, int end,
+    int start_col, int end_col, int target)
+{
+    cptr full = expected;
+    for (int row = first; row < end; row++)
+    {
+        for (int col = start_col; col < end_col; col++)
+        {
+            byte attr;
+            char cell;
+            int choice;
+            if (target && (!ui_menu_click_get_cell_choice(col, row, &choice) || choice != target))
+                continue;
+            assert(!Term_what(col, row, &attr, &cell));
+            if (isspace((unsigned char)cell)) continue;
+            while (isspace((unsigned char)*expected)) expected++;
+            if (cell != *expected)
+                fprintf(stderr, "%s at %dx%d, expected '%s' at %d,%d, got byte %02x\n",
+                    ui_language(), Term->wid, Term->hgt, expected, col, row, (unsigned char)cell);
+            assert(cell == *expected);
+            expected++;
+        }
+    }
+    if (*expected)
+        fprintf(stderr, "%s at %dx%d omitted '%s' from '%s'\n",
+            ui_language(), Term->wid, Term->hgt, expected, full);
+    assert(!*expected);
+}
+
+void fixture_localized_layout(void)
+{
+    assert(!Term_resize(30, 20));
+    ui_set_language("bg");
+    cptr label = ui_text("Change base item");
+    assert(strcmp(label, "Change base item"));
+    assert(strlen(label) > 24 && menu_text_display_width(label) < 24);
+
+    Term_clear();
+    smith_ui_put_fitted(1, 1, 24, TERM_WHITE, label);
+    char row_text[31];
+    for (int col = 0; col < 30; col++)
+    {
+        byte attr;
+        assert(!Term_what(col, 1, &attr, &row_text[col]));
+    }
+    row_text[30] = '\0';
+    assert(strstr(row_text, "..."));
+
+    cptr effect = ui_text("Use this item without a suffix.");
+    assert(strcmp(effect, "Use this item without a suffix."));
+    int rows = smith_ui_put_wrapped(1, 2, 24, 10, TERM_WHITE, effect);
+    assert(rows > 1);
+    fixture_expect_smith_text(effect, 2, 2 + rows, 1, 25, 0);
+
+    size_t locale_count;
+    const tutorial_locale* locales = tutorial_available_locales(&locale_count);
+    static const cptr categories[] = { "Weapons", "Armour", "Jewellery" };
+    for (size_t i = 0; i < locale_count; i++)
+    {
+        ui_set_language(locales[i].code);
+        for (int cols = 30; cols <= 44; cols += 14)
+        {
+            assert(!Term_resize(cols, 45));
+            for (int editor = 0; editor <= 1; editor++)
+            {
+                const cptr* tabs = editor ? smith_editor_tabs : categories;
+                cptr heading = ui_text(editor ? "Item attributes" : "Choose base item");
+                smith_sheet_layout sheet = smith_sheet_geometry();
+                smith_sheet_reserve_tab_rows(&sheet, tabs, 3);
+                smith_sheet_reserve_heading(&sheet, heading, 20);
+                smith_sheet_begin(&sheet, false);
+                smith_sheet_tabs(&sheet, tabs, 3, -1, 1000);
+                smith_sheet_heading(&sheet, heading, NULL, 0);
+                fixture_expect_smith_text(ui_text("Smithing"), 1, sheet.tabs, 0, cols, 0);
+                for (int tab = 0; tab < 3; tab++)
+                    fixture_expect_smith_text(ui_text(tabs[tab]), sheet.tabs,
+                        sheet.tabs + sheet.tab_rows, 0, cols, 1000 + tab);
+                fixture_expect_smith_text(heading, sheet.body,
+                    smith_sheet_list_first(&sheet), 0, cols, 0);
+
+                if (cols == 44 && editor && !strcmp(locales[i].code, "ru"))
+                {
+                    int row = smith_sheet_list_first(&sheet);
+                    smith_picker_grid grid = { .columns = 1, .first = row,
+                        .step = sheet.list_width, .stride = 2 };
+                    cptr weight = ui_text("Weight");
+                    char value[96], expected[120];
+                    strnfmt(value, sizeof(value), "%s (%s)",
+                        format(ui_text("%d.%d lb"), 0, 5), ui_text("Fixed"));
+                    strnfmt(expected, sizeof(expected), "%s %s", weight, value);
+                    smith_sheet_choice(&sheet, &grid, 0, 1010, -1, weight, value,
+                        NULL, TERM_DARK, TERM_L_DARK);
+                    fixture_expect_smith_text(expected, row, row + 2, 0, cols, 1010);
+                }
+            }
+        }
+
+        assert(!Term_resize(30, 20));
+        Term_clear();
+        smith_bill_line bill = { .label = ui_text("Forge uses"), .value = "3" };
+        int bill_rows = smith_bill_report_rows(&bill, 1, 28, 1, 2, 0, 10, 1);
+        char expected[96];
+        strnfmt(expected, sizeof(expected), "%s 3", bill.label);
+        fixture_expect_smith_text(expected, 2, 2 + bill_rows, 1, 29, 0);
+    }
+    ui_set_language("en");
+    assert(!Term_resize(80, 24));
+    printf("Smithing portrait headings, tab targets, UTF-8 wrapping and costs in %zu locales PASS\n",
+        locale_count);
+}
+
 void fixture_detail_bill(int* uses, int* turns)
 {
     assert(smith_ui_detail_valid);
@@ -129,6 +243,7 @@ CHECKS = r'''
 extern void fixture_details(int,int,int);
 extern void fixture_detail_bill(int*,int*);
 extern void fixture_long_costs(void);
+extern void fixture_localized_layout(void);
 extern cptr fixture_effects(void);
 typedef enum { DRAFT_UNCHECKED, DRAFT_PLAIN, DRAFT_PREFIX, DRAFT_ARTEFACT } draft_check;
 typedef enum { NEW_WORK, INTERRUPTED_WORK, PAID_REFORGE } work_check;
@@ -157,6 +272,12 @@ typedef struct editor_step {
     cptr effect;
     int tunneling, suffix;
     bool no_tunneling;
+    cptr continuation;
+    bool full_catalogue;
+    bool keep_sheet;
+    bool disable_jeweller;
+    byte row_color;
+    int smithing_capacity;
 } editor_step;
 static const editor_step* editor_steps;
 static int editor_step_index;
@@ -165,14 +286,29 @@ static draft_check previous_draft;
 static object_type editor_blueprint;
 static bool editor_wide;
 static bool editor_touch;
+static bool editor_touch_labels;
 static int browser_footer_row, design_footer_row;
 static int direct_report_mode = -1;
 static int direct_report_frames;
+static bool keep_smithing_sheet;
+
+void __real_sdl_smithing_sheet_clear(void);
+void __wrap_sdl_smithing_sheet_clear(void)
+{
+    assert(!keep_smithing_sheet);
+    __real_sdl_smithing_sheet_clear();
+}
 
 bool __real_sdl_touch_only_device_active(void);
 bool __wrap_sdl_touch_only_device_active(void)
 {
     return editor_touch || __real_sdl_touch_only_device_active();
+}
+
+bool __real_sdl_menu_letters_enabled(void);
+bool __wrap_sdl_menu_letters_enabled(void)
+{
+    return !editor_touch_labels && __real_sdl_menu_letters_enabled();
 }
 
 int __real_sdl_touch_menu_button_reserved_rows(void);
@@ -421,6 +557,7 @@ static void editor_check_geometry(void)
 
 static char editor_step_key(void)
 {
+    keep_smithing_sheet = false;
     if (editor_name_input && *editor_name_input) return *editor_name_input++;
     const editor_step* step = editor_steps++;
     int col = 0, row = 0, touch_choice;
@@ -438,9 +575,39 @@ static char editor_step_key(void)
     else
         row = editor_require(step->label,
             step->click || step->base_sval || step->row_value
-                || step->current_attack || step->check_target, &col);
+                || step->current_attack || step->check_target || step->row_color, &col);
+    if (step->row_color)
+    {
+        byte attr;
+        char glyph;
+        assert(!Term_what(col, row, &attr, &glyph));
+        if (attr != step->row_color)
+            fprintf(stderr, "%s: expected color %d, got %d\n", step->label, step->row_color, attr);
+        assert(attr == step->row_color);
+    }
     editor_check_geometry();
     if (step->report_bill) check_report_bill();
+    if (step->full_catalogue)
+    {
+        int heading = editor_require("Choose base item", false, NULL);
+        int order = editor_require("Work order", false, NULL);
+        for (int y = heading; y < order; y++)
+        {
+            char line[256];
+            editor_frame_line(y, line);
+            assert(!strstr(line, "..."));
+            if (y == heading) assert(!strchr(line, '/'));
+        }
+    }
+    if (step->continuation)
+    {
+        char line[256];
+        int choice;
+        assert(ui_menu_click_get_cell_choice(col, row, &choice));
+        editor_frame_line(++row, line);
+        assert(!strncmp(line + col, step->continuation, strlen(step->continuation)));
+        assert(editor_cell_is_choice(col, row, choice));
+    }
     if (step->full_description)
     {
         int description_col;
@@ -535,6 +702,14 @@ static char editor_step_key(void)
                 editor_step_index - 1, step->label, expected.att, smith_o_ptr->att);
         assert(!memcmp(smith_o_ptr, &expected, sizeof(expected)));
     }
+    keep_smithing_sheet = step->keep_sheet;
+    if (step->disable_jeweller)
+        p_ptr->active_ability[S_SMT][SMT_JEWELLER] = false;
+    if (step->smithing_capacity)
+    {
+        p_ptr->skill_use[S_SMT] = step->smithing_capacity;
+        p_ptr->active_ability[S_SMT][SMT_MASTERPIECE] = false;
+    }
     if (step->click)
     {
         if (touch_action)
@@ -605,6 +780,20 @@ static void run_editor_steps(cptr name, int width, int height,
 
 static void editor_checks(void)
 {
+    const editor_step fixed_weight_steps[] = {
+        { "Jewellery", 0, true },
+        { "Brass Lantern", 0, true, .disable_jeweller = true },
+        { "Weight", '\r', .row_value = "3.0 lb (Fixed)", .keep_sheet = true },
+        { "Weight", 0, true, .row_value = "3.0 lb (Fixed)", .keep_sheet = true },
+        { "Craft", 0, true, .also = "Weight", .keep_sheet = true },
+        { "Artifice", 0, true, .also = "Weight" },
+        { "Slays", 0, true, .row_value = "0 / 0" },
+        { "No properties can be added.", '\r', .missing = "Costs", .keep_sheet = true },
+        { "No properties can be added.", ESCAPE, .missing = "Costs" },
+        { "Slays", ESCAPE },
+        { "Brass Lantern", ESCAPE },
+        { 0 },
+    };
     const editor_step steps[] = {
         { "Choose base item", 'b', .also = "Dagger" },
         { "Attack", 'a', false, DRAFT_PLAIN, .current_attack = true },
@@ -692,6 +881,28 @@ static void editor_checks(void)
         { "Str bonus", ESCAPE, .missing_choice = "Remove" },
         { "Stat bonuses", ']', .row_value = "0 / 8 properties" },
         { "Attack", ESCAPE, .missing_choice = "Strength" },
+        { "Shortsword", ESCAPE },
+        { 0 },
+    };
+    const editor_step artifice_color_steps[] = {
+        { "Shortsword", 'b' },
+        { "Attack", '[' },
+        { "h) Melee", 'h' },
+        { "Finesse", '2', .row_color = TERM_WHITE, .smithing_capacity = 1 },
+        { "Finesse", '2', .row_color = TERM_UI_SELECTED + TERM_ORANGE },
+        { "Finesse", '2', .row_color = TERM_ORANGE },
+        { "Polearm Mastery", '2', .row_color = TERM_SLATE },
+        { "Polearm Mastery", '8', .row_color = TERM_UI_SELECTED + TERM_SLATE,
+            .smithing_capacity = 30 },
+        { "Finesse", ESCAPE, .row_color = TERM_WHITE },
+        { "h) Melee", 'e', .smithing_capacity = 1 },
+        { "Slay Orc", ESCAPE, .row_color = TERM_UI_SELECTED + TERM_ORANGE },
+        { "Stat bonuses", 'a' },
+        { "Str bonus", 'a' },
+        { "Str bonus", '\r', .row_value = "+0" },
+        { "+1", ESCAPE, .row_color = TERM_ORANGE },
+        { "Str bonus", ESCAPE },
+        { "Stat bonuses", ESCAPE },
         { "Shortsword", ESCAPE },
         { 0 },
     };
@@ -788,9 +999,9 @@ static void editor_checks(void)
             .drag_rows = 100, .description_scroll = true },
         { "weapon.", '9', .also = "Choose base item" },
         { "Description", '9' },
-        { "A belt-knife", '2', .missing = "weapon." },
+        { "A belt-knife", '6', .missing = "weapon." },
         { "Description", 0, true },
-        { "Back", ESCAPE, .also = "warrior." },
+        { "Back", ESCAPE, .also = "A short sword" },
         { "Choose base item", ESCAPE },
         { 0 },
     };
@@ -798,6 +1009,20 @@ static void editor_checks(void)
         { "Dagger", 0, true, .also = "weapon.", .full_description = true },
         { "Attack", ESCAPE, .also = "weapon.", .full_description = true },
         { "Choose base item", ESCAPE },
+        { 0 },
+    };
+    const editor_step portrait_armour_steps[] = {
+        { "Armour", 0, true },
+        { "Studded", 0, true, .also = "Gauntlets", .missing = "Set of Mith",
+            .continuation = "Leather", .full_catalogue = true },
+        { "Simple", ESCAPE, .also = "Studded Leather" },
+        { "Choose base item", ESCAPE },
+        { 0 },
+    };
+    const editor_step wide_armour_steps[] = {
+        { "Armour", 0, true },
+        { "Set of Mithril Gauntlets", ESCAPE, .also = "Studded Leather",
+            .full_catalogue = true },
         { 0 },
     };
     const editor_step interrupted_steps[] = {
@@ -882,6 +1107,7 @@ static void editor_checks(void)
     run_editor_steps("Smithing browser, editor, Costs and draft recovery", 80, 24, steps, NEW_WORK);
     run_editor_steps("Smithing prefix commit survives page changes and blocks Artifice", 80, 24, prefix_steps, NEW_WORK);
     run_editor_steps("Smithing Artifice edits values in the property list and preserves the draft", 80, 24, property_steps, NEW_WORK);
+    run_editor_steps("Artifice distinguishes difficulty from incompatibility", 80, 40, artifice_color_steps, NEW_WORK);
     run_editor_steps("Smithing Work Order renames the artefact and preserves a cancelled draft", 80, 24, artifice_name_steps, NEW_WORK);
     run_editor_steps("Smithing affix values are editable beside their affix", 80, 24, affix_bonus_steps, NEW_WORK);
     run_editor_steps("Smithing intrinsic values have independent editors in Enhancements", 80, 70, intrinsic_bonus_steps, NEW_WORK);
@@ -892,7 +1118,9 @@ static void editor_checks(void)
     run_editor_steps("Smithing cancelled replacement preserves interrupted work", 80, 24, interrupted_steps, INTERRUPTED_WORK);
     run_editor_steps("Smithing prepaid reforge can resume at an exhausted forge", 30, 12, prepaid_steps, PAID_REFORGE);
     run_editor_steps("Smithing full description opens and pages on a short screen", 30, 12, description_reader_steps, NEW_WORK);
+    run_editor_steps("Fixed Lantern weight and unavailable Craft keep the sheet", 80, 70, fixed_weight_steps, NEW_WORK);
     editor_touch = true;
+    run_editor_steps("Touching fixed Lantern weight and unavailable Craft keeps the sheet", 58, 70, fixed_weight_steps, NEW_WORK);
     run_editor_steps("Smithing touch suffix previews show real effects and preserve the applied affix", 44, 45, affix_effect_steps, NEW_WORK);
     run_editor_steps("Smithing touch Mattock edits inherent tunneling through Artifice and Simple", 44, 45, mattock_steps, NEW_WORK);
     run_editor_steps("Smithing added tunneling has an immediate effect and can be removed", 44, 45, added_tunneling_steps, NEW_WORK);
@@ -903,6 +1131,10 @@ static void editor_checks(void)
     run_editor_steps("Smithing description drags independently and opens by tapping", 44, 29, description_scroll_steps, NEW_WORK);
     run_editor_steps("Smithing portrait recovers unused catalogue rows", 44, 36, portrait_description_steps, NEW_WORK);
     run_editor_steps("Smithing portrait shows the full description without scrolling", 44, 45, portrait_description_steps, NEW_WORK);
+    editor_touch_labels = use_bigtile = true;
+    run_editor_steps("Smithing portrait armour wraps and continuation taps select the item", 44, 49, portrait_armour_steps, NEW_WORK);
+    run_editor_steps("Smithing keeps full armour names when they fit", 64, 49, wide_armour_steps, NEW_WORK);
+    editor_touch_labels = use_bigtile = false;
     assert(!Term_resize(30, 15));
     scenario = "Smithing report drag scroll, paging and Back";
     prepare(3);
@@ -919,6 +1151,8 @@ static void editor_checks(void)
 
 static void details_checks(void)
 {
+    ANGBAND_DIR_HELP = SDL_getenv("SIL_SMITHING_HELP");
+    fixture_localized_layout();
     scenario = "read-only Smithing Details";
     prepare(3);
     config.menu_bigger_font[SDL_MENU_FONT_SMITHING] = true;
@@ -979,14 +1213,15 @@ def main():
     response.write_text("\n".join('"' + path + '"' for path in objects
                                  if not path.endswith(excluded)), encoding="utf-8")
     env = os.environ.copy()
+    env["SIL_SMITHING_HELP"] = str(ROOT / "lib/help")
     env["PATH"] = os.pathsep.join([*(str(BUILD / "_deps" / name) for name in
         ("SDL", "SDL_ttf", "SDL_image", "SDL_mixer")),
         "C:/msys64/mingw64/bin", "C:/msys64/usr/bin", env["PATH"]])
     exe = OUT / "check.exe"
     wraps = ("inkey", "open_inventory_item_select_menu", "handle_stuff", "msg_print",
              "request_command", "process_command", "get_sdl_config_path",
-             "tutorial_game_action_allowed", "sdl_touch_only_device_active",
-             "sdl_touch_menu_button_reserved_rows")
+             "tutorial_game_action_allowed", "sdl_touch_only_device_active", "sdl_menu_letters_enabled",
+             "sdl_touch_menu_button_reserved_rows", "sdl_smithing_sheet_clear")
     subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0",
         "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source), str(smith), "@" + str(response),
         "@CMakeFiles/sil-more.dir/linkLibs.rsp", *("-Wl,--wrap=" + name for name in wraps),

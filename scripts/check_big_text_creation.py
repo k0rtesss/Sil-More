@@ -29,6 +29,17 @@ SCREENS = SCREENS[:start] + SCREENS[start:end].replace(
     "sdl_ui_render_text_texture(texture, NULL, &dst);",
     "creation_record(text, dst);\n        sdl_ui_render_text_texture(texture, NULL, &dst);",
 ) + SCREENS[end:]
+start = SCREENS.index("static void sdl_char_sheet_draw_wrapped_skill_value(")
+end = SCREENS.index("static void sdl_char_sheet_render_big_birth(", start)
+SCREENS = SCREENS[:start] + SCREENS[start:end].replace(
+    "sdl_char_sheet_draw_text(font, part, run->attr,",
+    "SDL_FRect drawn = sdl_char_sheet_draw_text(font, part, run->attr,",
+).replace(
+    "line_h, false);",
+    'line_h, false);\n'
+    '        if (i == 0 && drawn.w > 0) creation_record(\n'
+    '            cost ? "[skill value]" : "[skill calculation]", drawn);',
+) + SCREENS[end:]
 PREFIX = PREFIX.replace('#include "sdl/ui/sdl-screens.c"',
     "static void creation_record(cptr text, SDL_FRect rect);\n" + SCREENS)
 
@@ -111,14 +122,16 @@ static void creation_skills(void)
     sdl_character_sheet_screen_show_birth_skills(base,gain,costs,S_MEL,800);
     creation_begin("skills"); sdl_character_sheet_screen_render_canvas(&canvas); stop_capture();
     float value_x=-1, formula_x=-1;
-    int labels=0,values=0,formulas=0;
+    int labels=0,values=0,costs_visible=0,formulas=0;
     for(int i=0;i<creation_count;i++) {
         cptr text=creation_text[i].text; SDL_FRect r=creation_text[i].rect;
-        if(strstr(text,"Cost:")) {
+        /* Cost follows the number. Align the first painted span of each value. */
+        if(strstr(text,"Cost:")) costs_visible++;
+        if(streq(text,"[skill value]")) {
             if(value_x<0) value_x=r.x;
             fixture_assert(SDL_fabsf(r.x-value_x)<1); values++;
         }
-        if(strstr(text," = ") && !strstr(text,"Cost:")) {
+        if(streq(text,"[skill calculation]")) {
             if(formula_x<0) formula_x=r.x;
             fixture_assert(SDL_fabsf(r.x-formula_x)<1); formulas++;
         }
@@ -126,7 +139,7 @@ static void creation_skills(void)
             labels++;
         }
     }
-    fixture_assert(labels>=1 && values==labels);
+    fixture_assert(labels>=1 && values==labels && costs_visible==labels);
     fixture_assert(formulas==0 || formulas==labels);
     if(formulas) fixture_assert(formula_x==value_x);
     capture("skills");

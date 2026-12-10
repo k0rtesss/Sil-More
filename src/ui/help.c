@@ -994,11 +994,11 @@ typedef struct {
 
 #define HELP_DOC_MAX_OPS 8192
 #define HELP_DOC_MAX_ROWS 1024
-#define HELP_DOC_MAX_PAGES 256
 #define HELP_DOC_MAX_COLS 1024
 #define HELP_TRANSLATED_ROW_BYTES 2048
 #define HELP_DOC_STRING_POOL_SIZE 65536
 #define HELP_DOC_DISPLAY_MAX_ROWS 4096
+#define HELP_DOC_MAX_PAGES HELP_DOC_DISPLAY_MAX_ROWS
 #define HELP_DOC_DISPLAY_MAX_SPANS 16384
 #define HELP_DOC_DISPLAY_STRING_POOL_SIZE 131072
 
@@ -1021,6 +1021,8 @@ typedef struct {
     bool is_heading;
     int span_start;
     int span_count;
+    int source_row;
+    int source_offset;
 } help_display_row_t;
 
 typedef struct {
@@ -1190,7 +1192,7 @@ static void help_display_add_blank_row(void)
 }
 
 static void help_display_add_wrapped_row(const help_row_cell_t* cells, int len,
-    int indent, bool is_heading)
+    int indent, bool is_heading, int source_row, int source_offset)
 {
     int row_index;
     int start = 0;
@@ -1209,6 +1211,8 @@ static void help_display_add_wrapped_row(const help_row_cell_t* cells, int len,
     g_help_display_rows[row_index].is_heading = is_heading;
     g_help_display_rows[row_index].span_start = g_help_display_spans_n;
     g_help_display_rows[row_index].span_count = 0;
+    g_help_display_rows[row_index].source_row = source_row;
+    g_help_display_rows[row_index].source_offset = source_offset;
 
     while (start < len)
     {
@@ -1401,58 +1405,53 @@ static int help_localize_row(help_row_cell_t *cells, int length, int capacity)
     return used;
 }
 
-static int help_build_compact_display_rows(int term_wid, int doc_hgt)
+static int help_build_localized_source_row(int y,
+    help_row_cell_t compact_cells[HELP_TRANSLATED_ROW_BYTES], int* indent,
+    bool* is_heading)
 {
     help_row_cell_t source_cells[HELP_DOC_MAX_COLS];
+    int first_used, last_used;
+    int compact_len = 0;
+    bool has_content;
 
+    help_build_compact_source_row(y, source_cells, &first_used, &last_used,
+        &has_content, is_heading);
+    if (!has_content)
+        return 0;
+
+    if (indent)
+        *indent = help_compact_row_indent(first_used);
+    for (int x = first_used; x <= last_used; x++)
+    {
+        if (source_cells[x].used)
+            compact_cells[compact_len] = source_cells[x];
+        else
+        {
+            compact_cells[compact_len] = compact_cells[compact_len - 1];
+            compact_cells[compact_len].ch = ' ';
+        }
+        compact_len++;
+    }
+
+    while (compact_len > 0 && compact_cells[compact_len - 1].ch == ' ')
+        compact_len--;
+    return help_localize_row(compact_cells, compact_len, HELP_TRANSLATED_ROW_BYTES);
+}
+
+static int help_build_compact_display_rows(int term_wid, int doc_hgt)
+{
     help_display_reset();
 
     for (int y = 0; y < doc_hgt; y++)
     {
         help_row_cell_t compact_cells[HELP_TRANSLATED_ROW_BYTES];
-        help_row_cell_t fill_style;
-        int first_used = 0;
-        int last_used = -1;
-        int compact_len = 0;
         int indent;
         int wrap_width;
         int pos = 0;
-        bool has_content = false;
-        bool is_heading = false;
-        bool have_fill = false;
+        bool is_heading;
         bool first_line = true;
-
-        help_build_compact_source_row(y, source_cells, &first_used, &last_used,
-            &has_content, &is_heading);
-
-        if (!has_content)
-        {
-            help_display_add_blank_row();
-            continue;
-        }
-
-        for (int x = first_used; x <= last_used && compact_len < HELP_DOC_MAX_COLS; x++)
-        {
-            if (source_cells[x].used)
-            {
-                compact_cells[compact_len++] = source_cells[x];
-                fill_style = source_cells[x];
-                have_fill = true;
-            }
-            else
-            {
-                compact_cells[compact_len].used = true;
-                compact_cells[compact_len].use_role = have_fill ? fill_style.use_role : true;
-                compact_cells[compact_len].role = have_fill ? fill_style.role : ROLE_BODY;
-                compact_cells[compact_len].attr = have_fill ? fill_style.attr : TERM_WHITE;
-                compact_cells[compact_len].ch = ' ';
-                compact_len++;
-            }
-        }
-
-        while (compact_len > 0 && compact_cells[compact_len - 1].ch == ' ')
-            compact_len--;
-        compact_len = help_localize_row(compact_cells, compact_len, N_ELEMENTS(compact_cells));
+        int compact_len = help_build_localized_source_row(y, compact_cells,
+            &indent, &is_heading);
 
         if (compact_len <= 0)
         {
@@ -1460,7 +1459,6 @@ static int help_build_compact_display_rows(int term_wid, int doc_hgt)
             continue;
         }
 
-        indent = help_compact_row_indent(first_used);
         wrap_width = term_wid - indent - 2;
         if (wrap_width < 1)
             wrap_width = 1;
@@ -1522,7 +1520,8 @@ static int help_build_compact_display_rows(int term_wid, int doc_hgt)
             if (line_end > line_start)
             {
                 help_display_add_wrapped_row(compact_cells + line_start,
-                    line_end - line_start, indent, is_heading && first_line);
+                    line_end - line_start, indent, is_heading && first_line,
+                    y, line_start);
             }
 
             pos = next_pos;
@@ -1536,12 +1535,9 @@ static int help_build_compact_display_rows(int term_wid, int doc_hgt)
 static int help_dynamic_build_display_pages(int term_hgt, int display_hgt,
     int page_starts[HELP_DOC_MAX_PAGES], int page_ends[HELP_DOC_MAX_PAGES])
 {
-    int capacity = term_hgt - 3;
+    int capacity = MAX(1, term_hgt - 3);
     int start_row = 0;
     int page_count = 0;
-
-    if (capacity < 4)
-        capacity = 4;
 
     while ((start_row < display_hgt) && (page_count < HELP_DOC_MAX_PAGES))
     {
@@ -1738,6 +1734,57 @@ static int help_dynamic_build_document_pages(
     return page_count;
 }
 
+static void help_draw_document_header(int page, int total_pages)
+{
+    char header[512];
+    char counter[32];
+    int columns;
+
+    Term_get_size(&columns, NULL);
+    int width = MAX(0, sdl_menu_font_button_available_columns(0, columns) - 1);
+    strnfmt(header, sizeof(header),
+        lore_text(tutorial_help_text("SIL-MORE: SHINING DARKNESS - HELP [%d/%d]")),
+        page, total_pages);
+    if ((int)strlen(header) <= width)
+    {
+        put_role(ROLE_HEADER, header, 0, 1);
+        return;
+    }
+
+    cptr title = tutorial_help_text("Gameplay Reference");
+    strnfmt(counter, sizeof(counter), "[%d/%d]", page, total_pages);
+    strnfmt(header, sizeof(header), "%s %s", title, counter);
+    if ((int)strlen(header) <= width)
+    {
+        put_role(ROLE_HEADER, header, 0, 1);
+        return;
+    }
+
+    /* Both header rows are reserved even on a narrow portrait terminal. A
+     * Cyrillic title can exceed the first row's byte storage while fitting
+     * comfortably when its final word shares the page-counter row. */
+    int second_width = MAX(0, sdl_menu_font_button_available_columns(1, columns) - 1);
+    int split = utf8_safe_prefix_len(title, width);
+    if (title[split]) {
+        int word = split;
+        while (word > 0 && title[word] != ' ')
+            word--;
+        if (word > 0 && (int)strlen(title + word + 1) + 1
+                + (int)strlen(counter) <= second_width)
+            split = word;
+    }
+    strnfmt(header, sizeof(header), "%.*s", split, title);
+    put_role(ROLE_HEADER, header, 0, 1);
+    cptr rest = title + split;
+    while (*rest == ' ')
+        rest++;
+    if (*rest && (int)strlen(rest) + 1 + (int)strlen(counter) <= second_width)
+        strnfmt(header, sizeof(header), "%s %s", rest, counter);
+    else
+        SDL_strlcpy(header, counter, sizeof(header));
+    put_role(ROLE_HEADER, header, 1, 1);
+}
+
 static void show_help_screen_dynamic_document(
     int page,
     int total_pages,
@@ -1745,14 +1792,9 @@ static void show_help_screen_dynamic_document(
     int doc_start_y,
     int doc_end_y)
 {
-    char header[512];
-    const int col = 1;
     const int top = 2;
 
-    strnfmt(header, sizeof(header),
-        lore_text(tutorial_help_text("SIL-MORE: SHINING DARKNESS - HELP [%d/%d]")),
-        page, total_pages);
-    put_role(ROLE_HEADER, header, 0, col);
+    help_draw_document_header(page, total_pages);
 
     for (int op = 0; op < g_help_doc_ops_n; op++)
     {
@@ -1781,14 +1823,9 @@ static void show_help_screen_compact_document(
     int row_start,
     int row_end)
 {
-    char header[512];
-    const int col = 1;
     const int top = 2;
 
-    strnfmt(header, sizeof(header),
-        lore_text(tutorial_help_text("SIL-MORE: SHINING DARKNESS - HELP [%d/%d]")),
-        page, total_pages);
-    put_role(ROLE_HEADER, header, 0, col);
+    help_draw_document_header(page, total_pages);
 
     for (int row = row_start; row <= row_end; row++)
     {
@@ -3721,8 +3758,105 @@ enum {
     HELP_CLICK_PREV = 1,
     HELP_CLICK_NEXT,
     HELP_CLICK_QUIT,
-    HELP_CLICK_SEARCH
+    HELP_CLICK_SEARCH,
+    HELP_CLICK_NUMBER
 };
+
+#define HELP_NAV_MAX_ENTRIES 5
+
+typedef struct help_nav_entry {
+    char text[96];
+    int choice;
+    int row;
+} help_nav_entry;
+
+typedef struct help_nav_layout {
+    help_nav_entry entries[HELP_NAV_MAX_ENTRIES];
+    char rows[HELP_NAV_MAX_ENTRIES][512];
+    int entry_count;
+    int row_count;
+} help_nav_layout;
+
+static void help_nav_add(help_nav_layout* nav, int choice, cptr key, cptr label,
+    int width)
+{
+    help_nav_entry* entry = &nav->entries[nav->entry_count++];
+    /* Mobile text hit regions extend two cells beyond each end. */
+#ifdef SIL_MOBILE
+    const char* gap = "    ";
+#else
+    const char* gap = "  ";
+#endif
+    char* row = nav->rows[nav->row_count - 1];
+    int len;
+
+    entry->choice = choice;
+    if (key)
+        strnfmt(entry->text, sizeof(entry->text), "[%s] %s", key, label);
+    if (!key || (int)strlen(entry->text) > width)
+        SDL_strlcpy(entry->text, label, sizeof(entry->text));
+
+    /* The terminal stores UTF-8 bytes before SDL draws the glyphs. */
+    len = utf8_safe_prefix_len(entry->text, MIN((int)strlen(entry->text), width));
+    entry->text[len] = '\0';
+    if (*row && (int)(strlen(row) + strlen(gap)) + len > width)
+        row = nav->rows[nav->row_count++];
+    if (*row)
+        SDL_strlcat(row, gap, sizeof(nav->rows[0]));
+    SDL_strlcat(row, entry->text, sizeof(nav->rows[0]));
+    entry->row = nav->row_count - 1;
+}
+
+static void help_build_navigation(help_nav_layout* nav, int width)
+{
+    bool touch = sdl_touch_only_device_active();
+    bool controller = !touch && help_controller_available()
+        && steamdeck_controls_active();
+    bool english = streq(tutorial_language(), "en");
+    bool keyboard = !touch && !controller && help_keyboard_available();
+    cptr prev_key = NULL, next_key = NULL, search_key = NULL, quit_key = NULL;
+    char back[32], forward[32], info[32], close[32];
+
+    memset(nav, 0, sizeof(*nav));
+    nav->row_count = 1;
+    if (controller)
+    {
+        help_prompt_label(steamdeck_prev_page_key(), "L1", back, sizeof(back));
+        help_prompt_label(steamdeck_next_page_key(), "R1", forward, sizeof(forward));
+        help_prompt_label(steamdeck_info_key(), "View", info, sizeof(info));
+        help_prompt_label(steamdeck_back_key(), "B", close, sizeof(close));
+        prev_key = back;
+        next_key = forward;
+        search_key = info;
+        quit_key = close;
+    }
+    else if (!touch && (keyboard || !english))
+    {
+        prev_key = "←";
+        next_key = "→";
+        search_key = "/";
+        quit_key = english ? "Q/Esc" : "Esc";
+    }
+
+    help_nav_add(nav, HELP_CLICK_PREV, prev_key, tutorial_help_text("Prev"), width);
+    help_nav_add(nav, HELP_CLICK_NEXT, next_key, tutorial_help_text("Next"), width);
+    help_nav_add(nav, HELP_CLICK_SEARCH, search_key, tutorial_help_text("Search"), width);
+    help_nav_add(nav, HELP_CLICK_QUIT, quit_key, tutorial_help_text("Quit"), width);
+    if (english && keyboard)
+        help_nav_add(nav, HELP_CLICK_NUMBER, "X", "Number", width);
+}
+
+static void help_draw_navigation(const help_nav_layout* nav, int first_row)
+{
+    for (int row = 0; row < nav->row_count; row++)
+        c_put_str(TERM_WHITE, nav->rows[row], first_row + row, 1);
+    for (int entry = 0; entry < nav->entry_count; entry++)
+    {
+        const help_nav_entry* button = &nav->entries[entry];
+        ui_menu_click_add_text_token(button->choice, 1,
+            first_row + button->row, nav->rows[button->row], button->text);
+    }
+}
 
 typedef enum help_menu_action {
     HELP_MENU_NONE = 0,
@@ -3922,16 +4056,13 @@ static int help_search_page_for_position(int position, const int* page_starts,
     return 0;
 }
 
-static void help_search_add_result(cptr query, int page, cptr line,
+static void help_search_add_result(int page, cptr line,
     int* stored_count, int* total_count)
 {
     help_search_result* result;
 
-    if (!query || !query[0] || page < 1 || !line || !line[0]
-        || !SDL_strcasestr(line, query))
-    {
+    if (page < 1)
         return;
-    }
 
     (*total_count)++;
     if (*stored_count >= HELP_SEARCH_MAX_RESULTS)
@@ -3941,6 +4072,8 @@ static void help_search_add_result(cptr query, int page, cptr line,
     result->page = page;
     strnfmt(result->label, sizeof(result->label), tutorial_help_text("Page %d | %s"), page,
         line);
+    result->label[utf8_safe_prefix_len(result->label,
+        (int)strlen(result->label))] = '\0';
     (*stored_count)++;
 }
 
@@ -3967,12 +4100,67 @@ static int help_search_collect_legacy(cptr query, const int* source_pages,
             continue;
         for (int row = 0; row <= g_help_record_page_max_y; row++)
         {
-            if (help_search_document_row_text(row, line, sizeof(line)))
+            if (help_search_document_row_text(row, line, sizeof(line))
+                && SDL_strcasestr(line, query))
             {
-                help_search_add_result(query, page + 1, line, &stored_count,
+                help_search_add_result(page + 1, line, &stored_count,
                     total_count);
             }
         }
+    }
+    return stored_count;
+}
+
+static int help_search_collect_compact(cptr query, const int* page_starts,
+    const int* page_ends, int total_pages, int* total_count)
+{
+    int stored_count = 0;
+    int source_row = -1;
+    char source[HELP_TRANSLATED_ROW_BYTES + 1];
+
+    *total_count = 0;
+    for (int row = 0; row < g_help_display_rows_n; row++)
+    {
+        const help_display_row_t* display = &g_help_display_rows[row];
+        if (!display->has_content)
+            continue;
+
+        if (source_row != display->source_row)
+        {
+            help_row_cell_t cells[HELP_TRANSLATED_ROW_BYTES];
+            source_row = display->source_row;
+            int len = help_build_localized_source_row(source_row, cells,
+                NULL, NULL);
+            for (int i = 0; i < len; i++)
+                source[i] = cells[i].ch;
+            source[len] = '\0';
+        }
+
+        cptr tail = source + display->source_offset;
+        cptr match = SDL_strcasestr(tail, query);
+        if (!match)
+            continue;
+
+        /* One result per display row, on the page where the match starts.
+         * Its end may be on a continuation row or on the next page. */
+        const help_display_row_t* next = display + 1;
+        if (row + 1 < g_help_display_rows_n && next->has_content
+            && next->source_row == source_row
+            && match - source >= next->source_offset)
+        {
+            continue;
+        }
+
+        char preview[HELP_DOC_MAX_COLS + 1];
+        cptr label = tail;
+        if (help_search_display_row_text(row, preview, sizeof(preview))
+            && SDL_strcasestr(preview, query))
+        {
+            label = preview;
+        }
+        int page = help_search_page_for_position(row, page_starts, page_ends,
+            total_pages);
+        help_search_add_result(page, label, &stored_count, total_count);
     }
     return stored_count;
 }
@@ -3982,21 +4170,21 @@ static int help_search_collect_dynamic(cptr query, bool compact, int doc_hgt,
     int* total_count)
 {
     int stored_count = 0;
-    int row_count = compact ? g_help_display_rows_n : doc_hgt;
     char line[HELP_DOC_MAX_COLS + 1];
 
+    if (compact)
+        return help_search_collect_compact(query, page_starts, page_ends,
+            total_pages, total_count);
+
     *total_count = 0;
-    for (int row = 0; row < row_count; row++)
+    for (int row = 0; row < doc_hgt; row++)
     {
         int page = help_search_page_for_position(row, page_starts, page_ends,
             total_pages);
-        bool has_text = compact
-            ? help_search_display_row_text(row, line, sizeof(line))
-            : help_search_document_row_text(row, line, sizeof(line));
-
-        if (has_text)
+        if (help_search_document_row_text(row, line, sizeof(line))
+            && SDL_strcasestr(line, query))
         {
-            help_search_add_result(query, page, line, &stored_count,
+            help_search_add_result(page, line, &stored_count,
                 total_count);
         }
     }
@@ -4245,7 +4433,9 @@ void do_cmd_help(void)
         int source_page_count;
         int wid, hgt;
         int layout_hgt;
+        help_nav_layout nav;
         int nav_row;
+        int page_hgt;
         int total_pages;
         int compact_doc_hgt = 0;
         bool compact_dynamic = false;
@@ -4254,13 +4444,14 @@ void do_cmd_help(void)
         /* Get current terminal size before deciding layout */
         Term_get_size(&wid, &hgt);
         source_page_count = help_collect_source_pages(source_pages);
+        help_build_navigation(&nav, MAX(1, wid - 1));
         layout_hgt = hgt - sdl_touch_menu_button_reserved_rows();
-        if (layout_hgt < 4)
-            layout_hgt = MIN(hgt, 4);
+        layout_hgt = MAX(layout_hgt, MIN(hgt, nav.row_count + 3));
         if (layout_hgt < 1)
             layout_hgt = 1;
-        nav_row = layout_hgt - 1;
-        legacy = help_use_legacy_layout(wid, layout_hgt);
+        nav_row = layout_hgt - nav.row_count;
+        page_hgt = nav_row + 1;
+        legacy = help_use_legacy_layout(wid, page_hgt);
         /* Source rows exceed 80 columns too.  Wrap before paginating at every
          * width so the ends of formulas and controller descriptions survive. */
         compact_dynamic = !legacy;
@@ -4277,7 +4468,7 @@ void do_cmd_help(void)
             {
                 compact_doc_hgt = help_build_compact_display_rows(wid, doc_hgt);
                 total_pages = help_dynamic_build_display_pages(
-                    layout_hgt,
+                    page_hgt,
                     compact_doc_hgt,
                     page_starts,
                     page_ends);
@@ -4285,7 +4476,7 @@ void do_cmd_help(void)
             else
             {
                 total_pages = help_dynamic_build_document_pages(
-                    layout_hgt,
+                    page_hgt,
                     doc_hgt,
                     row_has_content,
                     row_has_heading,
@@ -4313,98 +4504,25 @@ void do_cmd_help(void)
         {
             int start_row = page_starts[i - 1];
             int end_row = page_ends[i - 1];
-            show_help_screen_compact_document(i, total_pages, layout_hgt,
+            show_help_screen_compact_document(i, total_pages, page_hgt,
                 start_row, end_row);
         }
         else
         {
             int start_y = page_starts[i - 1];
             int end_y = page_ends[i - 1];
-            show_help_screen_dynamic_document(i, total_pages, layout_hgt,
+            show_help_screen_dynamic_document(i, total_pages, page_hgt,
                 start_y, end_y);
         }
 
-        /* Navigation prompt + pointer / touch hit regions */
+        /* Footer controls and page-turn regions share the same row boundary. */
         {
-            char nav[512];
             int mid_col = wid / 2;
 
-            if (!streq(tutorial_language(), "en")) {
-                const char *prev = tutorial_help_text("Prev");
-                const char *next = tutorial_help_text("Next");
-                const char *search = tutorial_help_text("Search");
-                const char *quit = tutorial_help_text("Quit");
-                if (sdl_touch_only_device_active()) {
-                    strnfmt(nav, sizeof(nav), "%s   %s   %s   %s", prev, next, search, quit);
-                } else if (help_controller_available() && steamdeck_controls_active()) {
-                    char back[32], forward[32], info[32], close[32];
-                    help_prompt_label(steamdeck_prev_page_key(), "L1", back, sizeof(back));
-                    help_prompt_label(steamdeck_next_page_key(), "R1", forward, sizeof(forward));
-                    help_prompt_label(steamdeck_info_key(), "View", info, sizeof(info));
-                    help_prompt_label(steamdeck_back_key(), "B", close, sizeof(close));
-                    strnfmt(nav, sizeof(nav), "[%s] %s  [%s] %s  [%s] %s  [%s] %s",
-                        back, prev, forward, next, info, search, close, quit);
-                } else {
-                    strnfmt(nav, sizeof(nav), "[←] %s  [→] %s  [/] %s  [Esc] %s",
-                        prev, next, search, quit);
-                }
-            } else if (sdl_touch_only_device_active()) {
-                SDL_strlcpy(nav,
-                    get_sdl_menu_bigger_font()
-                        ? "Search finds topics; swipe pages; Exit closes"
-                        : "Tap Search to find a topic   swipe or tap left/right   "
-                          "tap Exit to close",
-                    sizeof(nav));
-            } else if (help_controller_available()
-                && steamdeck_controls_active()) {
-                char prev_label[16];
-                char next_page_label[16];
-                char next_label[16];
-                char back_label[16];
-                help_prompt_label(steamdeck_prev_page_key(), "L1",
-                    prev_label, sizeof(prev_label));
-                help_prompt_label(steamdeck_next_page_key(), "R1",
-                    next_page_label, sizeof(next_page_label));
-                help_prompt_label(steamdeck_confirm_key(), "A", next_label,
-                    sizeof(next_label));
-                help_prompt_label(steamdeck_back_key(), "B", back_label,
-                    sizeof(back_label));
-                strnfmt(nav, sizeof(nav),
-                    "[%s/%s] Prev/Next  [%s] Next  [%s] Back  [View] Search",
-                    prev_label, next_page_label, next_label, back_label);
-            } else if (help_keyboard_available()) {
-                strnfmt(nav, sizeof(nav),
-                    "Prev  Next  Quit   [Left/Right] Page  [/] Search  "
-                    "[X] Number  [Q/Esc] Quit");
-            } else if (SDL_HasMouse()) {
-                SDL_strlcpy(nav,
-                    "Click Prev or Next to turn pages   Search   Quit",
-                    sizeof(nav));
-            } else {
-                SDL_strlcpy(nav, "Turn pages with the available controls",
-                    sizeof(nav));
-            }
-            c_put_str(TERM_WHITE, nav, nav_row, 1);
-
-            /*
-             * Pointer / touch navigation.  The footer words are clickable
-             * (mouse), a floating Exit button covers touch quit, and the page
-             * body is split into a left ("previous") and right ("next") tap
-             * zone that also accept page-turning swipes and the mouse wheel.
-             * The scroll areas inject the same '4'/'6' keys the keyboard path
-             * uses, so they flow through the navigation switch below.
-             */
             ui_menu_click_begin();
             ui_menu_click_set_touch_category(SDL_TOUCH_MENU_CATEGORY_OTHER);
             ui_menu_click_set_touch_exit_button(true);
-            ui_menu_click_add_text_token(HELP_CLICK_PREV, 1, nav_row, nav,
-                tutorial_help_text("Prev"));
-            ui_menu_click_add_text_token(HELP_CLICK_NEXT, 1, nav_row, nav,
-                tutorial_help_text("Next"));
-            ui_menu_click_add_text_token(HELP_CLICK_QUIT, 1, nav_row, nav,
-                tutorial_help_text("Quit"));
-            ui_menu_click_add_text_token(HELP_CLICK_SEARCH, 1, nav_row, nav,
-                tutorial_help_text("Search"));
+            help_draw_navigation(&nav, nav_row);
 
             if (mid_col < 1)
                 mid_col = 1;
@@ -4435,6 +4553,7 @@ void do_cmd_help(void)
                     case HELP_CLICK_NEXT: ch = '6'; break;
                     case HELP_CLICK_QUIT: ch = ESCAPE; break;
                     case HELP_CLICK_SEARCH: ch = '/'; break;
+                    case HELP_CLICK_NUMBER: ch = 'x'; break;
                     default: break;
                     }
                 }
@@ -4483,7 +4602,7 @@ void do_cmd_help(void)
                     i = target;
             }
         }
-        /* Search every rendered row, then let the player choose a result. */
+        /* Search the reference and let the player choose a result. */
         else if (ch == '/' || (steamdeck_controls_active()
                 && ch == steamdeck_info_key()))
         {

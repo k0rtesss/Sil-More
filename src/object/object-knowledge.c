@@ -36,6 +36,18 @@ bool object_is_visible(const object_type* o_ptr)
         && object_can_see_floor(o_ptr->iy, o_ptr->ix);
 }
 
+/* Seeing or encountering a floor item for the first time interrupts a run. */
+void object_mark_floor_seen(object_type* o_ptr)
+{
+    if (o_ptr->marked)
+        return;
+
+    o_ptr->marked = true;
+    if (p_ptr->running && !object_is_searched_skeleton(o_ptr)
+        && ((o_ptr->iy == p_ptr->py && o_ptr->ix == p_ptr->px)
+            || object_is_visible(o_ptr)))
+        disturb(0, 0);
+}
 
 void object_known(object_type* o_ptr)
 {

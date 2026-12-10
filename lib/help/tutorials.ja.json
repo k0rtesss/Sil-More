@@ -207,14 +207,14 @@
     "item.bow": {
       "title": "弓",
       "steps": [
-        "弓と矢を準備し、「武器切替」 で弓を選びます。命中は弓術、ダメージは筋力と弓の重さに左右されます。警戒中の敵の隣で射ると無料の一撃を許します。至近射撃 で防げるのは隣の標的からの一撃だけです。"
+        "弓と矢を準備し、「武器切替」 で弓を選びます。命中は弓術、ダメージは筋力と弓の重さに左右されます。警戒中の敵の隣で射ると相手に機会攻撃を許すことがあります。至近射撃 で防げるのは隣の標的からの一撃だけです。"
       ],
       "source_sha256": "d806c42d2237f2c5f4cf8e8976ac41421596ffcddce842758f2cb4416e258acc"
     },
     "item.arrows": {
       "title": "矢と矢筒",
       "steps": [
-        "射る矢は矢筒に準備し、予備は背負い袋にしまえます。矢筒に複数の束があれば 「武器切替」 で使う矢を選べます。矢束だけの切替は無料です。"
+        "射る矢は矢筒に準備し、予備は背負い袋にしまえます。矢筒に複数の束があれば 「武器切替」 で使う矢を選べます。矢束だけの切替はターンを消費しません。"
       ],
       "source_sha256": "461b1e4123678a3bcc9eae5689619741a221aa5b3f788e09e06930ea3aa4909e"
     },
@@ -333,7 +333,7 @@
     "item.staff.ready": {
       "title": "杖を準備する",
       "steps": [
-        "「持ち物」で杖を選び、「装備帯に移す」を選びます。背負い袋から取り出すには 3 ターンかかり、攻撃で中断されることがあります。今の配置を保つならスキップしてください。"
+        "「持ち物」で杖を選び、「用意する」で装備帯に移します。背負い袋から取り出すには 3 ターンかかり、攻撃で中断されることがあります。今の配置を保つならスキップしてください。"
       ],
       "source_sha256": "6d9ae83430825c2768a4ecb135e730cda5c495dafd875172e486ff4ec59317db"
     },
@@ -348,7 +348,7 @@
     "item.horn.ready": {
       "title": "角笛を準備する",
       "steps": [
-        "「持ち物」で角笛を選び、「装備帯に移す」を選びます。背負い袋から取り出すには 3 ターンかかり、攻撃で中断されることがあります。今の配置を保つならスキップしてください。"
+        "「持ち物」で角笛を選び、「用意する」で装備帯に移します。背負い袋から取り出すには 3 ターンかかり、攻撃で中断されることがあります。今の配置を保つならスキップしてください。"
       ],
       "source_sha256": "69939b5719d6b60428c241c381ab39de389314983d498a6e4c2afbaad51cf6ab"
     },
@@ -475,7 +475,7 @@
     "status.darkened": {
       "title": "明かりが弱まった",
       "steps": [
-        "燃料があっても、効果で灯りが弱まっています。Darkened の状態と周囲の視界を確認しましょう。燃料補給だけでは解除できません。"
+        "燃料があっても、効果で灯りが弱まっています。「暗い」の状態と周囲の視界を確認しましょう。燃料補給だけでは解除できません。"
       ],
       "source_sha256": "6d2b01c076d77e9092e837f67a0755600238cf63fb9059b5aeaa3db309b2e54f"
     },
@@ -754,7 +754,7 @@
     "menu.inventory": {
       "title": "持ち物",
       "steps": [
-        "持ち物は背負い袋・装備帯・矢筒・物資・着用装備に分かれます。品を選ぶと場所・重さ・体積・操作が分かります。閲覧は無料。背負い袋の操作は3ターンかかり、攻撃で中断しえます。"
+        "持ち物は背負い袋・装備帯・矢筒・物資・着用装備に分かれます。品を選ぶと場所・重さ・体積・操作が分かります。閲覧ではターンを消費しません。背負い袋の操作は3ターンかかり、攻撃で中断しえます。"
       ],
       "source_sha256": "bec25bdb79057f7ee3c2aa19e6a83c190e7cc179d6f3636bfbbcef8bd30717b5"
     },
@@ -796,7 +796,7 @@
     "menu.active-weapon": {
       "title": "選択中の武器",
       "steps": [
-        "準備済みの武器から攻撃に使うものを選びます。盾が有効かも変わります。切替は通常時間を使いますが、能力によって次の行動前の条件に合う初回切替は無料になります。矢だけなら無料です。"
+        "準備済みの武器から攻撃に使うものを選びます。盾が有効かも変わります。切替は通常時間を使いますが、能力によって次の行動前の条件に合う初回切替には時間がかかりません。矢だけの切り替えにも時間はかかりません。"
       ],
       "source_sha256": "ff66b490f231c6fafcdc6dbeac9abf6b7920ca9fcff798517e172890b255952a"
     },
@@ -838,7 +838,7 @@
     "menu.main-menu": {
       "title": "ゲームメニュー",
       "steps": [
-        "人物・装備・知識・設定・ゲーム管理の画面を開けます。ページを読むのは無料ですが、装備や休息開始などの行動には通常どおり時間がかかります。"
+        "人物・装備・知識・設定・ゲーム管理の画面を開けます。ページを読む間は時間が止まりますが、装備や休息開始などの行動には通常どおり時間がかかります。"
       ],
       "source_sha256": "7abbf187bc4c5dcfe302dfed92a94c08980d31b3171010dee6eb825575f7903b"
     },
@@ -915,7 +915,7 @@
     "menu.messages": {
       "title": "メッセージ",
       "steps": [
-        "メッセージ履歴で直前の結果や発見を無料で読み返せます。古い効果はすでに終わっていることもあるので、現在の状態も確認しましょう。"
+        "メッセージ履歴で直前の結果や発見をターンを使わずに読み返せます。古い効果はすでに終わっていることもあるので、現在の状態も確認しましょう。"
       ],
       "source_sha256": "db3959d8128e9d02bccac6b91ad0523c1dd1b08992d47ad41d6c9e4b0aed0ca5"
     },
@@ -993,14 +993,14 @@
       "title": "投擲 (Throwing)",
       "steps": [
         "投擲武器の攻撃+1、距離ペナルティ半減、会心が出やすくなります。自ら習得すると投擲武器が装備帯で占める体積が20%減ります。近接武器が未装備か、片手・片手半の近接武器、投擲武器、短弓のいずれかが選択中なら、装備帯の短剣を素早く投げられます。",
-        "次の行動までの最初の切替は投擲武器同士なら無料です。守り手 があれば近接と投擲、近接同士も対象。多芸 があれば弓と投擲、弓同士も対象です。両方あれば最初はどの武器間でも無料です。"
+        "次の行動までの最初の切替は投擲武器同士ならターンを使いません。守り手 があれば近接と投擲、近接同士も対象。多芸 があれば弓と投擲、弓同士も対象です。両方あれば最初はどの武器間でもターンを使いません。"
       ],
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
     "ability.4.preview": {
       "title": "長柄武器の達人 (Polearm Mastery)",
       "steps": [
-        "近接を選択中は長柄武器の攻撃+2。待機するか遠距離から近接に切り替えると武器を構え、間合いに踏み込んだ敵を無料で攻撃できます。"
+        "近接を選択中は長柄武器の攻撃+2。待機するか遠距離から近接に切り替えると武器を構え、間合いに踏み込んだ敵を追加のターンを使わずに攻撃できます。"
       ],
       "source_sha256": "0d2e48e1c8d0275541ff206ec2588da7866f7d82cd9e7187c51eb94b16bd6ebb"
     },
@@ -1042,7 +1042,7 @@
     "ability.10.preview": {
       "title": "間合いの支配 (Zone of Control)",
       "steps": [
-        "前のターンに移動していなければ、隣から別の隣接マスへ動く敵に無料の一撃を加えられます。位置を保つことで回り込みを牽制できます。"
+        "前のターンに移動していなければ、隣から別の隣接マスへ動く敵に追加のターンを使わずに一撃を加えられます。位置を保つことで回り込みを牽制できます。"
       ],
       "source_sha256": "dff48e40ac60e1150f25692f736130ee93b6665017d121159c5e75960f7cc22f"
     },
@@ -1063,7 +1063,7 @@
     "ability.13.preview": {
       "title": "連撃 (Rapid Attack)",
       "steps": [
-        "近接攻撃が1回増え、連撃時の筋力・器用さは各-3。次の行動前の最初の近接武器同士の切替は無料です。"
+        "近接攻撃が1回増え、連撃時の筋力・器用さは各-3。次の行動前の最初の近接武器同士の切替はターンを使いません。"
       ],
       "source_sha256": "6a4a5157790559cad0ec050f83af802663337e3108cf9de7dd87fdc199841184"
     },
@@ -1078,7 +1078,7 @@
       "title": "守り手 (Warden)",
       "steps": [
         "近接に振った点が弓術より高ければ、差の半分（切り捨て）を弓術に加えます。多芸 も有効なら、代わりに近接に振った点の3分の1（切り上げ）を加えます。装備や能力値による補正は計算に含みません。",
-        "次の行動前の初回は近接から弓へ無料で切り替えられます。投擲 があれば近接と投擲、近接同士も対象です。多芸 があれば近接同士や弓同士も対象になります。"
+        "次の行動前の初回は近接から弓へターンを使わずに切り替えられます。投擲 があれば近接と投擲、近接同士も対象です。多芸 があれば近接同士や弓同士も対象になります。"
       ],
       "source_sha256": "5dd794eb47016cb523d154c563c53e7a00e660970b2d27e97bff8dc4ab882fc9"
     },
@@ -1128,7 +1128,7 @@
       "title": "多芸 (Versatility)",
       "steps": [
         "弓術に振った点が近接より高ければ、差の半分（切り捨て）を近接に加えます。守り手 も有効なら、代わりに弓術に振った点の3分の1（切り上げ）を加えます。装備・能力値の補正は除きます。",
-        "次の行動前の初回は弓から近接へ無料で切り替えられます。投擲 があれば弓と投擲、弓同士も対象です。守り手 があれば近接同士や弓同士も対象になります。"
+        "次の行動前の初回は弓から近接へターンを使わずに切り替えられます。投擲 があれば弓と投擲、弓同士も対象です。守り手 があれば近接同士や弓同士も対象になります。"
       ],
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
     },
@@ -1156,7 +1156,7 @@
     "ability.29.preview": {
       "title": "遊撃 (Skirmishing)",
       "steps": [
-        "軽装で前のターンに移動していれば射撃は半ターンです。次の行動前の最初の弓同士の切替は無料です。"
+        "軽装で前のターンに移動していれば射撃は半ターンです。次の行動前の最初の弓同士の切替はターンを使いません。"
       ],
       "source_sha256": "b083273628ee1987646855972f460e37eb1db2037ccb75eecd939f45cfd8f1b4"
     },
@@ -1205,7 +1205,7 @@
     "ability.46.preview": {
       "title": "側面攻撃 (Flanking)",
       "steps": [
-        "軽装で敵の隣から別の隣接マスへ移ると、その敵に無料の近接攻撃を加えます。移動前後とも同じ敵に隣接する必要があります。"
+        "軽装で敵の隣から別の隣接マスへ移ると、その敵に追加のターンを使わずに近接攻撃を加えます。移動前後とも同じ敵に隣接する必要があります。"
       ],
       "source_sha256": "94e82e5b60c86c3622886e8a94ddfeacc803b33c055a32ab2997c53e672a63b8"
     },
@@ -1226,7 +1226,7 @@
     "ability.49.preview": {
       "title": "統制された後退 (Controlled Retreat)",
       "steps": [
-        "前のターンに移動していなければ、隣の敵から離れる一歩で無料の近接攻撃ができます。退くマスを先に確認しましょう。"
+        "前のターンに移動していなければ、隣の敵から離れる一歩で追加のターンを使わずに近接攻撃ができます。退くマスを先に確認しましょう。"
       ],
       "source_sha256": "01467a22b9eb27232b7a184982c863f0389113de8861465cd76a32fb21e8e86c"
     },
@@ -1261,14 +1261,14 @@
     "ability.63.preview": {
       "title": "位置交換 (Exchange Places)",
       "steps": [
-        "位置交換 で隣の敵と位置を交換します。すれ違いざまに敵が無料で攻撃します。確定前に行き先と周囲の敵を確かめましょう。"
+        "位置交換 で隣の敵と位置を交換します。すれ違いざまに敵が機会攻撃を行います。確定前に行き先と周囲の敵を確かめましょう。"
       ],
       "source_sha256": "2eca0dfe349508df46e564e5cf31b854962f69510e5bceb68895d2b06b0f9ebb"
     },
     "ability.64.preview": {
       "title": "隙を突く (Opportunist)",
       "steps": [
-        "隣の敵が離れると無料の近接攻撃を行えます。退く敵を打つ場合も通常の攻撃制限に従います。"
+        "隣の敵が離れると追加のターンを使わずに近接攻撃を行えます。退く敵を打つ場合も通常の攻撃制限に従います。"
       ],
       "source_sha256": "8da287cf9ee71a0869c8fcddad6ebcfb6d3c0bc63f264d872ed90089ab9d3b3e"
     },
@@ -1331,7 +1331,7 @@
     "ability.86.preview": {
       "title": "裏をかく (Outwit)",
       "steps": [
-        "敵が会心を出すと互いの知覚で対抗します。成功すれば会心の追加ダイスを除きますが、通常の命中ダメージは受けます。"
+        "敵が会心を出すと互いの知覚で対抗します。成功すれば会心の追加ダイスを除きますが、通常の命中ダメージは受けることがあります。"
       ],
       "source_sha256": "cdf4f855418fdee55b18b0092c035a0502a8d3464f700362c1a0a32e8cd8a803"
     },
@@ -1707,16 +1707,16 @@
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "唯一の怪物の天敵 (Unique Bane)",
+      "title": "固有の敵の天敵 (Unique Bane)",
       "steps": [
-        "このクエスト報酬で、唯一の怪物に対する攻撃と回避が各+3になります。"
+        "このクエスト報酬で、固有のモンスターに対する攻撃と回避が各+3になります。"
       ],
       "source_sha256": "7728322adef949cf30432a1132b80af92924a9dcfcd601c61292c4cd2740979a"
     },
     "ability.169.preview": {
       "title": "光の誓い (Oath of Light)",
       "steps": [
-        "光の誓いを守る間は光の半径+1。「ダークネス」 または 「闇の光」 の付いた品を装備すると破ります。装備変更前に既知の特性を確認しましょう。"
+        "光の誓いを守る間は光の半径+1。「暗闇」または「暗黒」 の付いた品を装備すると破ります。装備変更前に既知の特性を確認しましょう。"
       ],
       "source_sha256": "c9a4d7d659127b2dff89039fbc41d6eda2359b1ca81d90ef52667d679cecae3b"
     },
@@ -1996,7 +1996,7 @@
     "terrain.51": {
       "title": "石英の鉱脈",
       "steps": [
-        "結晶が見える石英は傷んだ壁ではなく鉱脈です。砕くと宝石が出て、深層ではミスリルも、隕石の裂け目だけでは星鉄も出ることがあります。道具の性能と筋力がともに2以上必要。普通の一撃はひびを入れ、強打なら砕けます。瓦礫の除去は別の行動です。"
+        "結晶が見える石英は傷んだ壁ではなく鉱脈です。砕くと宝石が出て、深層の鉱脈からはミスリルも出ることがあります。星鉄が出るのは隕石の裂け目だけです。道具の性能と筋力がともに2以上必要。普通の一撃はひびを入れ、強打なら砕けます。瓦礫の除去は別の行動です。"
       ],
       "source_sha256": "10026f3472c861b2bcd48dc84d0544cc5cfc716bd0493bf8f9975b3157b4aee8"
     },
@@ -2073,35 +2073,35 @@
     "terrain.71": {
       "title": "魔法の炉",
       "steps": [
-        "魔法の炉を使う前に限られた残り回数と計画を確認しましょう。ここでの有効鍛冶は+3となり、より難しい品を作れます。"
+        "魔法の炉を使う前に限られた残り回数と計画を確認しましょう。ここでの鍛冶技能値に3が加わり、より難しい品を作れます。"
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.72": {
       "title": "魔法の炉",
       "steps": [
-        "魔法の炉を使う前に限られた残り回数と計画を確認しましょう。ここでの有効鍛冶は+3となり、より難しい品を作れます。"
+        "魔法の炉を使う前に限られた残り回数と計画を確認しましょう。ここでの鍛冶技能値に3が加わり、より難しい品を作れます。"
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.73": {
       "title": "魔法の炉",
       "steps": [
-        "魔法の炉を使う前に限られた残り回数と計画を確認しましょう。ここでの有効鍛冶は+3となり、より難しい品を作れます。"
+        "魔法の炉を使う前に限られた残り回数と計画を確認しましょう。ここでの鍛冶技能値に3が加わり、より難しい品を作れます。"
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.74": {
       "title": "魔法の炉",
       "steps": [
-        "魔法の炉を使う前に限られた残り回数と計画を確認しましょう。ここでの有効鍛冶は+3となり、より難しい品を作れます。"
+        "魔法の炉を使う前に限られた残り回数と計画を確認しましょう。ここでの鍛冶技能値に3が加わり、より難しい品を作れます。"
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
     "terrain.75": {
       "title": "魔法の炉",
       "steps": [
-        "魔法の炉を使う前に限られた残り回数と計画を確認しましょう。ここでの有効鍛冶は+3となり、より難しい品を作れます。"
+        "魔法の炉を使う前に限られた残り回数と計画を確認しましょう。ここでの鍛冶技能値に3が加わり、より難しい品を作れます。"
       ],
       "source_sha256": "44c943d5550f5df27cbd83c7dcd705346a7a51186af6945537171191c4975278"
     },
@@ -2115,21 +2115,21 @@
     "terrain.77": {
       "title": "オロドゥルスの炉",
       "steps": [
-        "オロドゥルスの炉を使う前に限られた残り回数と計画を確認しましょう。ここでの有効鍛冶は+7となり、より難しい品を作れます。"
+        "オロドゥルスの炉を使う前に限られた残り回数と計画を確認しましょう。ここでの鍛冶技能値に7が加わり、より難しい品を作れます。"
       ],
       "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
     },
     "terrain.78": {
       "title": "オロドゥルスの炉",
       "steps": [
-        "オロドゥルスの炉を使う前に限られた残り回数と計画を確認しましょう。ここでの有効鍛冶は+7となり、より難しい品を作れます。"
+        "オロドゥルスの炉を使う前に限られた残り回数と計画を確認しましょう。ここでの鍛冶技能値に7が加わり、より難しい品を作れます。"
       ],
       "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
     },
     "terrain.79": {
       "title": "オロドゥルスの炉",
       "steps": [
-        "オロドゥルスの炉を使う前に限られた残り回数と計画を確認しましょう。ここでの有効鍛冶は+7となり、より難しい品を作れます。"
+        "オロドゥルスの炉を使う前に限られた残り回数と計画を確認しましょう。ここでの鍛冶技能値に7が加わり、より難しい品を作れます。"
       ],
       "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
     },
@@ -2550,7 +2550,7 @@
     "item.throwing.ready": {
       "title": "投擲武器を準備する",
       "steps": [
-        "「持ち物」で投擲武器を選び、「装備帯に移す」を選びます。背負い袋から取り出すには 3 ターンかかり、攻撃で中断されることがあります。今の配置を保つならスキップしてください。"
+        "「持ち物」で投擲武器を選び、「用意する」で装備帯に移します。背負い袋から取り出すには 3 ターンかかり、攻撃で中断されることがあります。今の配置を保つならスキップしてください。"
       ],
       "source_sha256": "cf3c627074fa43b9156e7d81f269029871f96de54eaa12d6893d5e5b85324ae4"
     },
@@ -2571,7 +2571,7 @@
     "item.bow.ready": {
       "title": "弓を準備する",
       "steps": [
-        "「持ち物」で弓を選び、「装備帯に移す」を選びます。背負い袋から取り出すには 3 ターンかかり、攻撃で中断されることがあります。今の配置を保つならスキップしてください。"
+        "「持ち物」で弓を選び、「用意する」で装備帯に移します。背負い袋から取り出すには 3 ターンかかり、攻撃で中断されることがあります。今の配置を保つならスキップしてください。"
       ],
       "source_sha256": "feb12c8654451c767dba1e16c5f5e5c1fe28c572a6bd249b9546b019e8bf3369"
     },
@@ -2592,7 +2592,7 @@
     "item.arrows.active": {
       "title": "使う矢を選ぶ",
       "steps": [
-        "選択中の弓に使う矢を、別の使える束に替えます。矢だけの変更は無料で、ほかの装備の切替にはそれぞれの費用がかかります。"
+        "選択中の弓に使う矢を、別の使える束に替えます。矢だけの変更ではターンを消費しません。ほかの装備の切り替えにかかる時間は通常どおりです。"
       ],
       "source_sha256": "22889891699c1d952545458640026303a6bffca6515e5da6d8970746030a2498"
     },
@@ -2704,7 +2704,7 @@
     "advancement.song": {
       "title": "歌える歌",
       "steps": [
-        "Songs で曲の効果と歌声の費用を読み、歌い始める時機を選びましょう。歌うと時間を使い、止めるまで歌声は回復しません。歌を禁じる誓いも確認してください。"
+        "「歌」で曲の効果と歌声の費用を読み、歌い始める時機を選びましょう。歌うと時間を使い、止めるまで歌声は回復しません。歌を禁じる誓いも確認してください。"
       ],
       "source_sha256": "2b4161dcbbd69c5bd45ee2c74afed130b628a8d85a4ad4b9dd5031559f78ea79"
     },
@@ -2732,7 +2732,7 @@
     "tale.curse": {
       "title": "呪いの発覚",
       "steps": [
-        "{detail} 物語の呪いが明らかになりました。Known Curses で効果と現在の重なりを確認しましょう。通常の呪われた装備と違い、ほかの英雄にも影響しえます。"
+        "{detail} 物語の呪いが明らかになりました。「判明した呪い」で効果と現在の重なりを確認しましょう。通常の呪われた装備と違い、ほかの英雄にも影響しえます。"
       ],
       "source_sha256": "643c4cbab6770e7477f7c02610dba41bb45d22e064014e86effdc4c084978e56"
     },
@@ -2898,9 +2898,9 @@
       "source_sha256": "5c8ad37e505821eda4aacd4d822188e12d88caa713f590716130d5584545bd5f"
     },
     "monster.rf1_unique": {
-      "title": "唯一の生き物",
+      "title": "固有の生き物",
       "steps": [
-        "固有の攻撃と防御を持つ唯一の生き物です。戦う前に判明済みの説明を読みましょう。同類の普通の敵とは行動が異なることがあります。"
+        "この生き物は一体しか出現せず、独自の攻撃と防御を持ちます。戦う前に判明済みの説明を読みましょう。同類の普通の敵とは行動が異なることがあります。"
       ],
       "source_sha256": "f7cce25a77783854b9527ada1ba068b7e13fc512a7a5daa1cca19d6f15cb89df"
     },
@@ -3019,7 +3019,7 @@
     "monster.rf2_riposte": {
       "title": "敵の切り返し",
       "steps": [
-        "近接攻撃を大差で外すと、敵に無料の反撃を許すことがあります。続けて攻撃する前に命中や別の戦い方を検討しましょう。"
+        "近接攻撃を大差で外すと、敵に即座の反撃を許すことがあります。続けて攻撃する前に命中や別の戦い方を検討しましょう。"
       ],
       "source_sha256": "42195097f73446a03e26dc7c69eece2159b74a321c0528eb6a918cb014128d21"
     },
@@ -3115,7 +3115,7 @@
       "source_sha256": "75f8656a4ad606ccaad3beeb30bc123eaf70988e9db277dddb925d7674a5271d"
     },
     "monster.rf2_low_mana_run": {
-      "title": "力が尽きると退く敵",
+      "title": "力が弱まると退く敵",
       "steps": [
         "力が減ると退くことがあります。倒したわけではないので、位置を見失わないようにしましょう。"
       ],
@@ -3152,14 +3152,14 @@
     "monster.rf2_opportunist": {
       "title": "隙を突く敵",
       "steps": [
-        "隣接した状態から離れると、無料の一撃を受けることがあります。それでも退く価値があるか、行き先と危険を比べましょう。"
+        "隣接した状態から離れると、機会攻撃を受けることがあります。それでも退く価値があるか、行き先と危険を比べましょう。"
       ],
       "source_sha256": "a86da6a16b45afccd395c3e7edc7754cd6d777505aa64a9b7e6176e87ea718dd"
     },
     "monster.rf2_zone_of_control": {
       "title": "敵の間合い",
       "steps": [
-        "敵の隣から別の隣接マスへ移ると、無料の一撃を許すことがあります。回り込むときは移動前後の位置を確かめましょう。"
+        "敵の隣から別の隣接マスへ移ると、機会攻撃を許すことがあります。回り込むときは移動前後の位置を確かめましょう。"
       ],
       "source_sha256": "49b50d3172e3cb4c0aa8bd4acbdce86c26775d8d9e70dc34c6916b4ba1926583"
     },
@@ -3430,9 +3430,9 @@
       "source_sha256": "e2080315ea3904304183d019602aeed701d5361fba1d41efb83dbd7d45ae0945"
     },
     "monster.rf4_throw_web": {
-      "title": "投げ網を放つ敵",
+      "title": "蜘蛛の糸を投げる敵",
       "steps": [
-        "足元に網を投げられます。脱出に時間がかかるので、移動を繰り返す前に今の地形を確認しましょう。"
+        "この敵はあなたの足元に蜘蛛の糸を投げつけます。脱出に時間がかかるので、移動を繰り返す前に今の地形を確認しましょう。"
       ],
       "source_sha256": "489f6287b462ce484bd68e76e43d2c732afafa58acebfe7b4756274a9c72c4e0"
     },
@@ -3656,7 +3656,7 @@
     "status.singing": {
       "title": "歌唱中",
       "steps": [
-        "表示中の歌を歌っています。副旋律があればそれも表示されます。歌っている間は歌声を消費し、自然回復しません。効果が不要になったら Songs で歌を止めましょう。"
+        "表示中の歌を歌っています。副旋律があればそれも表示されます。歌っている間は歌声を消費し、自然回復しません。効果が不要になったら「歌」で歌を止めましょう。"
       ],
       "source_sha256": "65e95be5e4d1f22df220ef758c5d490f52c09559966ed87323f7d95df80e0590"
     },
@@ -3932,7 +3932,7 @@
     "Open inventory": "持ち物を開く",
     "Open equipment": "装備を開く",
     "Open supplies": "物資を開く",
-    "Open abilities": "特殊能力を開く",
+    "Open abilities": "能力を開く",
     "Open skills": "技能を開く",
     "Open character": "人物情報を開く",
     "Open main menu": "メインメニュー",
@@ -3946,7 +3946,7 @@
     "Preview item": "品物を調べる",
     "Preview the selected item%s%s": "選んだ品の詳細を表示%s%s",
     "The selected item's preview is open.": "選んだ品の詳細を表示しています。",
-    "Select the item, then choose Ready.": "品物を選び、「装備帯に移す」を選びます。",
+    "Select the item, then choose Ready.": "品物を選び、「用意する」で装備帯に移します。",
     "Select the equipment you want to wear or wield.": "身につける防具や手に持つ武器を選びます。",
     "Select an item to preview.": "調べたい品物を選びます。",
     "Select the required item and choose Use.": "必要な品物を選び、Use（使う）を選びます。",
@@ -4033,7 +4033,7 @@
     "The quest is active. Its restrictions now apply.": "クエストが始まり、制約が有効になりました。",
     "An active quest's recorded progress has changed. Review the current objective in Quests.": "進行中のクエストの記録が更新されました。「クエスト」で現在の目標を確認しましょう。",
     "The target has been defeated. Review the reward state in Quests.": "標的を倒しました。「クエスト」で報酬の状態を確認しましょう。",
-    "A revealed Tale curse has been added or strengthened. Read its current effect in your character details.": "物語の呪いが新たに判明したか、既知の呪いが強まりました。人物情報で現在の効果を確認しましょう。",
+    "A revealed Tale curse has been added or strengthened. Read its current effect in your character details.": "すでに判明している物語の呪いが加わったか、強まりました。人物情報で現在の効果を確認しましょう。",
     "A known blessing has been added or strengthened. Read its effect before planning around it.": "既知の祝福が加わったか、強まりました。計画を立てる前に効果を確認しましょう。",
     "Your recorded oath state changed. Review the consequence before acting again.": "誓いの状態が変わりました。次に行動する前に、その結果を確認してください。",
     "You now carry an additional Silmaril. Read the current escape objective and consequences.": "シルマリルがもう一つ手に入りました。現在の脱出目標とその影響を確認しましょう。",
@@ -4058,7 +4058,7 @@
     "Sing / change song": "歌う・歌を変える",
     "Toggle stealth": "隠密切替",
     "Change active weapon": "武器切替",
-    "Ranged attack (active weapon)": "選択中の武器で射撃",
+    "Ranged attack (active weapon)": "選択中の武器で遠隔攻撃",
     "Look around": "周囲を見る",
     "Pick up items": "品物を拾う",
     "Rest": "休む",
@@ -4143,14 +4143,14 @@
     "<a>Click rows:</a> character, skills, abilities, song, supplies, inventory, and attack-mode shortcuts.\n<n>Use when:</n> you want the relevant screen without opening the full menu.": "各行を<a>クリック</a>すると、人物・技能・特殊能力・歌・物資・持ち物・攻撃方法の画面に直接移れます。メインメニューを開く手間が省けます。",
     "<a>Tap rows:</a> character, skills, abilities, song, supplies, inventory, and attack-mode shortcuts.\n<n>Use when:</n> you want the relevant screen without opening the full menu.": "各行を<a>タップ</a>すると、人物・技能・特殊能力・歌・物資・持ち物・攻撃方法の画面に直接移れます。メインメニューを開く手間が省けます。",
     "Map / player": "地図／自分",
-    "<a>Left-click:</a> path to an explored or open square, or select a <t>target</t>.\n<a>Hold</a> on an adjacent floor square. Release when the arrow appears to <t>run</t>. Move off the square or press Esc to cancel.\n<a>Right-click:</a> open <t>contextual actions</t>, look, or special movement choices.\n<t>Mouse Movement:</t> choose On, Off, or Right click only in <t>Mouse Input</t>.": "探索済みか空いているマスを<a>左クリック</a>して移動先や標的を指定します。隣の床を<a>押し続け</a>、矢印が出たら離すと走ります。マスの外へ動かすか Esc で中止。<a>右クリック</a>で行動・観察・特殊移動へ。Mouse Input の Mouse Movement でオン・オフ・右クリックのみを選べます。",
-    "<a>Tap:</a> path to an explored or open square, or select a <t>target</t>.\n<a>Hold:</a> open <t>contextual actions</t>, look, or special movement choices.\n<t>Player square:</t> <a>hold</a> for the action wheel; <a>tap</a> to use the square. <a>Use/Desc</a> act on the floor item, <a>hold</a> them for full item menus.": "探索済みか空いているマスを<a>タップ</a>して移動先や標的を指定。<a>長押し</a>で行動・観察・特殊移動を選びます。自分のマスは長押しで行動ホイール、タップでその場を使用。Use/Desc は足元の品が対象で、長押しすると詳しい品物メニューが開きます。",
+    "<a>Left-click:</a> path to an explored or open square, or select a <t>target</t>.\n<a>Hold</a> on an adjacent floor square. Release when the arrow appears to <t>run</t>. Move off the square or press Esc to cancel.\n<a>Right-click:</a> open <t>contextual actions</t>, look, or special movement choices.\n<t>Mouse Movement:</t> choose On, Off, or Right click only in <t>Mouse Input</t>.": "探索済みか空いているマスを<a>左クリック</a>して移動先や標的を指定します。隣の床を<a>押し続け</a>、矢印が出たら離すと走ります。マスの外へ動かすか Esc で中止。<a>右クリック</a>で行動・観察・特殊移動へ。「マウス入力」の「マウスでの移動」 でオン・オフ・右クリックのみを選べます。",
+    "<a>Tap:</a> path to an explored or open square, or select a <t>target</t>.\n<a>Hold:</a> open <t>contextual actions</t>, look, or special movement choices.\n<t>Player square:</t> <a>hold</a> for the action wheel; <a>tap</a> to use the square. <a>Use/Desc</a> act on the floor item, <a>hold</a> them for full item menus.": "探索済みか空いているマスを<a>タップ</a>して移動先や標的を指定。<a>長押し</a>で行動・観察・特殊移動を選びます。自分のマスは長押しで行動ホイール、タップでその場を使用。「使う／説明」 は足元の品が対象で、長押しすると詳しい品物メニューが開きます。",
     "Combat overlay": "戦闘表示",
     "<a>Click</a> an attack row to choose the matching <t>attack mode</t>.\n<n>Default placement: lower-left corner.</n>": "攻撃の行を<a>クリック</a>すると対応する<t>攻撃方法</t>に切り替わります。<n>初期位置は左下です。</n>",
     "<a>Tap</a> an attack row to choose the matching <t>attack mode</t>.\n<n>Default placement: lower-left corner.</n>": "攻撃の行を<a>タップ</a>すると対応する<t>攻撃方法</t>に切り替わります。<n>初期位置は左下です。</n>",
     "Quick access": "ショートカット",
-    "<a>Click</a> an icon for its command; <a>right-click</a> to edit it.\n<n>Default placement: bottom center.</n> Item descriptions open above this anchor. Edit buttons in <t>Touch Settings</t>.": "アイコンを<a>クリック</a>で実行、右クリックで編集。<n>初期位置は下中央</n>で、品物の説明はその上に表示されます。ボタンは Touch Settings で編集できます。",
-    "<a>Tap</a> an icon for its command; <a>hold</a> for its description. The square changes it; the cross closes the description.\n<n>Default placement: bottom center.</n> Item descriptions open above this anchor. Edit buttons in <t>Touch Settings</t>.": "アイコンを<a>タップ</a>で実行、長押しで説明。四角でコマンドを変更、×で説明を閉じます。<n>初期位置は下中央</n>で、品物の説明はその上に表示されます。ボタンは Touch Settings で編集できます。",
+    "<a>Click</a> an icon for its command; <a>right-click</a> to edit it.\n<n>Default placement: bottom center.</n> Item descriptions open above this anchor. Edit buttons in <t>Touch Settings</t>.": "アイコンを<a>クリック</a>で実行、右クリックで編集。<n>初期位置は下中央</n>で、品物の説明はその上に表示されます。ボタンは タッチ設定 で編集できます。",
+    "<a>Tap</a> an icon for its command; <a>hold</a> for its description. The square changes it; the cross closes the description.\n<n>Default placement: bottom center.</n> Item descriptions open above this anchor. Edit buttons in <t>Touch Settings</t>.": "アイコンを<a>タップ</a>で実行、長押しで説明。四角でコマンドを変更、×で説明を閉じます。<n>初期位置は下中央</n>で、品物の説明はその上に表示されます。ボタンは タッチ設定 で編集できます。",
     "Status overlay": "状態表示",
     "Shows <t>temporary conditions</t> and remaining durations.\n<n>Default placement: lower-right corner.</n>": "<t>一時的な状態</t>と残り時間を表示します。<n>初期位置は右下です。</n>",
     "Roll log overlay": "出目の履歴表示",
@@ -4173,51 +4173,51 @@
     "<a>Tap</a> highlighted regions to open views. The fixed overlays use the placements shown here.": "強調された領域を<a>タップ</a>して画面を開きます。固定パネルの配置は図のとおりです。",
     "Touch Pane": "タッチパネル",
     "Preset: Touch pane + touch screen": "プリセット：タッチパネル＋タッチ画面",
-    "Visible command pad. <a>Tap</a> buttons for actions; <a>hold</a> for alternates. Change presets any time in <t>Touch Settings</t>.": "画面に操作パネルを表示します。ボタンを<a>タップ</a>で通常操作、<a>長押し</a>で別の操作。Touch Settings でいつでも変更できます。",
-    "<a>Tap:</a> use the command printed on the button. <a>Tap</a> <t>2nd Panel</t> to swap panes, then <a>tap</a> it again to return.\n<t>Second panel adds:</t> <y>interaction</y>, <y>Exchange</y>, <y>Equip</y>, <y>Fletch</y>, <y>Map</y>, <y>Smith</y>, <y>Ability</y>, and <y>Quaff</y>.\n<t>Char</t> opens character details. <t>Supply</t> opens supplies. <t>Shoot</t> fires your selected arrows.\n<t>Confirm (pick):</t> confirms prompts, picks up, enters, or waits depending on context.\n<t>Direction buttons:</t> step in one of eight directions; <a>long-touch</a> movement uses the active profile's <n>alternate movement</n> behavior.\n<n>Presets:</n> change this layout any time in Options > Input Options > <t>Touch Settings</t>.": "ボタンを<a>タップ</a>して表示されたコマンドを使います。<t>2nd Panel</t> で次のパネルに切り替え、もう一度で戻ります。追加の操作は交渉・位置交換・装備・矢作り・地図・鍛冶・特殊能力・薬を飲む、です。Char は人物情報、Supply は物資、Shoot は選択中の矢を放ちます。Confirm (pick) は場面に応じて決定・拾う・入る・待機。方向ボタンで8方向に進み、長押しでプリセットの別の移動を使います。変更は Options > Input Options > Touch Settings から。",
+    "Visible command pad. <a>Tap</a> buttons for actions; <a>hold</a> for alternates. Change presets any time in <t>Touch Settings</t>.": "画面に操作パネルを表示します。ボタンを<a>タップ</a>で通常操作、<a>長押し</a>で別の操作。タッチ設定 でいつでも変更できます。",
+    "<a>Tap:</a> use the command printed on the button. <a>Tap</a> <t>2nd Panel</t> to swap panes, then <a>tap</a> it again to return.\n<t>Second panel adds:</t> <y>interaction</y>, <y>Exchange</y>, <y>Equip</y>, <y>Fletch</y>, <y>Map</y>, <y>Smith</y>, <y>Ability</y>, and <y>Quaff</y>.\n<t>Char</t> opens character details. <t>Supply</t> opens supplies. <t>Shoot</t> fires your selected arrows.\n<t>Confirm (pick):</t> confirms prompts, picks up, enters, or waits depending on context.\n<t>Direction buttons:</t> step in one of eight directions; <a>long-touch</a> movement uses the active profile's <n>alternate movement</n> behavior.\n<n>Presets:</n> change this layout any time in Options > Input Options > <t>Touch Settings</t>.": "ボタンを<a>タップ</a>して表示されたコマンドを使います。<t>第2パネル</t> で次のパネルに切り替え、もう一度で戻ります。追加の操作は状況に応じた行動・位置交換・装備・矢作り・地図・鍛冶・特殊能力・薬を飲む、です。「人物」は人物情報、「物資」は物資を開き、「射る」は選択中の矢を放ちます。「決定 (拾う)」 は場面に応じて決定・拾う・入る・待機。方向ボタンで8方向に進み、長押しでプリセットの別の移動を使います。変更は 設定 > 操作設定 > タッチ設定 から。",
     "Touch pane buttons": "タッチパネルのボタン",
-    "Touch pane unavailable": "タッチパネルは非表示です",
+    "Touch pane unavailable": "タッチパネルは使用できません",
     "The <t>touch pane</t> is currently <n>hidden or disabled</n>. Choose the <t>Touch pane + touch screen</t> profile to show it by default.": "<t>タッチパネル</t>は非表示か無効です。「タッチパネル＋タッチ画面」を選ぶと最初から表示されます。",
     "Corners": "コーナー操作",
     "Preset: Corners + quick access": "プリセット：コーナー操作＋ショートカット",
-    "Pane hidden. <t>Side corner zones</t> handle movement and fast commands. Change presets any time in <t>Touch Settings</t>.": "パネルを隠し、<t>画面端のコーナー</t>で移動とショートカットを使います。Touch Settings で変更できます。",
+    "Pane hidden. <t>Side corner zones</t> handle movement and fast commands. Change presets any time in <t>Touch Settings</t>.": "パネルを隠し、<t>画面端のコーナー</t>で移動とショートカットを使います。タッチ設定 で変更できます。",
     "Corners preset": "コーナー操作のプリセット",
-    "<a>Tap arrows:</a> step in the shown direction.\nThe top and bottom non-arrow buttons use <t>configurable commands</t>.\n<a>Hold</a> center blocks or command buttons for <n>alternate bindings</n>.\n<a>Swipe edge:</a> reveal or hide touch controls.\nChange <t>preset</t> and corner side in <t>Touch Settings</t>.": "<a>矢印をタップ</a>するとその方向へ1歩。上下の矢印のないボタンは割り当てを変更できます。中央やコマンドボタンの長押しで別の操作。画面端をスワイプして操作部を表示・非表示にします。Touch Settings でプリセットや左右の配置を選べます。",
+    "<a>Tap arrows:</a> step in the shown direction.\nThe top and bottom non-arrow buttons use <t>configurable commands</t>.\n<a>Hold</a> center blocks or command buttons for <n>alternate bindings</n>.\n<a>Swipe edge:</a> reveal or hide touch controls.\nChange <t>preset</t> and corner side in <t>Touch Settings</t>.": "<a>矢印をタップ</a>するとその方向へ1歩。上下の矢印のないボタンは割り当てを変更できます。中央やコマンドボタンの長押しで別の操作。画面端をスワイプして操作部を表示・非表示にします。タッチ設定 でプリセットや左右の配置を選べます。",
     "Corners preset unavailable": "コーナー操作は無効です",
     "<a>Tap</a> the <t>side corner arrows</t> to move. The non-arrow top and bottom buttons are <t>configurable commands</t>.": "<a>画面端のコーナーにある矢印をタップ</a>して移動します。上下の矢印のないボタンはコマンドを変更できます。",
     "Button Wheel": "方向ホイール",
-    "<a>Release</a> to act after tapping, holding, or dragging. Adjust the wheel in <t>Touch Settings</t>.": "タップ・長押し・ドラッグの後、<a>指を離す</a>と行動します。ホイールは Touch Settings で調整できます。",
-    "<t>Arrows:</t> <a>tap</a> to step. <a>Long press an arrow:</a> preview an action; <a>release</a> to attack, tunnel, or disarm.\n<t>Inner wheel:</t> <a>press and drag</a> toward a direction; <a>release</a> to step.\n<t>Run:</t> start <a>inside</a>; <a>drag to the outer rim</a> until <g>Run</g> appears, then <a>release</a> to run.\n<t>Center:</t> <a>tap</a> to repeat the last direction.\n<t>Wait / Rest:</t> <a>tap</a> to wait; <a>hold</a> to rest. <a>Swipe edge:</a> show or hide the touch pane.": "<t>矢印：</t>タップで1歩。長押しで行動を確認し、離すと攻撃・掘削・罠解除を行います。<t>内側：</t>行きたい方向へドラッグし、離して1歩。<t>走る：</t>内側から外縁までドラッグし、Run が出たら離します。中央をタップすると直前の方向を繰り返します。Wait / Rest はタップで待機、長押しで休息。画面端のスワイプでパネルの表示を切り替えます。",
+    "<a>Release</a> to act after tapping, holding, or dragging. Adjust the wheel in <t>Touch Settings</t>.": "タップ・長押し・ドラッグの後、<a>指を離す</a>と行動します。ホイールは タッチ設定 で調整できます。",
+    "<t>Arrows:</t> <a>tap</a> to step. <a>Long press an arrow:</a> preview an action; <a>release</a> to attack, tunnel, or disarm.\n<t>Inner wheel:</t> <a>press and drag</a> toward a direction; <a>release</a> to step.\n<t>Run:</t> start <a>inside</a>; <a>drag to the outer rim</a> until <g>Run</g> appears, then <a>release</a> to run.\n<t>Center:</t> <a>tap</a> to repeat the last direction.\n<t>Wait / Rest:</t> <a>tap</a> to wait; <a>hold</a> to rest. <a>Swipe edge:</a> show or hide the touch pane.": "<t>矢印：</t>タップで1歩。長押しで行動を確認し、離すと攻撃・掘削・罠解除を行います。<t>内側：</t>行きたい方向へドラッグし、離して1歩。<t>走る：</t>内側から外縁までドラッグし、「走る」が出たら離します。中央をタップすると直前の方向を繰り返します。「待機／休息」はタップで待機、長押しで休息。画面端のスワイプでパネルの表示を切り替えます。",
     "Vitals": "現在の状態",
-    "Your live status at a glance.\n<t>Exp:</t> unspent / earned - the pool you spend on skills and abilities.\n<t>Burden:</t> weight carried / the most you can bear before slowing.\n<t>Depth c/m:</t> current depth / the shallowest you may climb back to.\n<t>Health and Voice:</t> your hit points and song points.\n<t>Melee & Bows</t> show <y>(to-hit, damage)</y>; <t>Armor</t> shows <y>[evasion, protection]</y>.": "<t>Exp：</t>未使用／獲得した経験値。技能と特殊能力に使います。<t>Burden：</t>荷重／減速せずに運べる上限。<t>Depth c/m：</t>現在の深度／戻れる最も浅い深度。Health は体力、Voice は歌声。Melee・Bows は（命中、ダメージ）、Armor は［回避、防護］です。",
+    "Your live status at a glance.\n<t>Exp:</t> unspent / earned - the pool you spend on skills and abilities.\n<t>Burden:</t> weight carried / the most you can bear before slowing.\n<t>Depth c/m:</t> current depth / the shallowest you may climb back to.\n<t>Health and Voice:</t> your hit points and song points.\n<t>Melee & Bows</t> show <y>(to-hit, damage)</y>; <t>Armor</t> shows <y>[evasion, protection]</y>.": "<t>経験：</t>未使用／獲得した経験値。技能と能力に使います。<t>荷重：</t>荷重／減速せずに運べる上限。<t>深度 現/最：</t>現在の深度／戻れる最も浅い深度。体力はヒットポイント、歌声は歌に使うポイントです。近接戦闘・弓は（命中、ダメージ）、防具は［回避、防護］です。",
     "Combat numbers": "戦闘の数値",
-    "Your offence and defence, pulled out on wide screens.\n<t>Melee / Bows:</t> <y>(to-hit bonus, damage dice)</y>.\n<t>Armor:</t> <y>[evasion, protection]</y> - dodge first, then soak.\nSee the two Combat steps at the end for how these are used.": "横長の画面では攻防の値が独立します。<t>Melee / Bows</t> は（命中補正、ダメージダイス）、<t>Armor</t> は［回避、防護］。まずかわし、受けたら防ぎます。最後の2項目で使い方を説明します。",
+    "Your offence and defence, pulled out on wide screens.\n<t>Melee / Bows:</t> <y>(to-hit bonus, damage dice)</y>.\n<t>Armor:</t> <y>[evasion, protection]</y> - dodge first, then soak.\nSee the two Combat steps at the end for how these are used.": "横長の画面では攻防の値が独立します。<t>近接戦闘／弓</t> は（命中補正、ダメージダイス）、<t>防具</t> は［回避、防護］。まずかわし、受けたら防ぎます。最後の2項目で使い方を説明します。",
     "Traits": "特性",
-    "Innate strengths and flaws from your hero and house.\n<a>++ mastery</a> and <g>+ affinity</g> raise current skill and lower its ability costs.\n<r>- and --</r> are penalties; <v>UNIQUE</v> marks a special power.\nChoose abilities that suit the skills you want to train.": "英雄と家系には生来の強みと弱みがあります。<a>++ 熟達</a>と<g>+ 適性</g>は現在の技能を上げ、その特殊能力の費用を減らします。<r>- と --</r> は不利な補正、<v>UNIQUE</v> は固有の力です。鍛えたい技能に合う能力を選びましょう。",
+    "Innate strengths and flaws from your hero and house.\n<a>++ mastery</a> and <g>+ affinity</g> raise current skill and lower its ability costs.\n<r>- and --</r> are penalties; <v>UNIQUE</v> marks a special power.\nChoose abilities that suit the skills you want to train.": "英雄と家系には生来の強みと弱みがあります。<a>++ 熟達</a>と<g>+ 適性</g>は現在の技能を上げ、その技能の能力の習得費用を減らします。<r>- と --</r> は不利な補正、<v>UNIQUE</v> は固有の力です。鍛えたい技能に合う能力を選びましょう。",
     "Attributes": "能力値",
-    "<t>Str, Dex, Con, Gra</t> - the roots every skill grows from.\n<t>Str:</t> weapon damage die sides and carried-weight limit.\n<t>Dex:</t> feeds Melee, Evasion, Archery and Stealth.\n<t>Con:</t> sets maximum Health.\n<t>Gra:</t> feeds will, perception, song, smithing and voice.\nRead each as <y>Current = Base +equip +misc -drain</y>.": "<t>Str</t>（筋力）は武器のダイスの面数と荷重上限、<t>Dex</t>（器用さ）は近接・回避・弓術・隠密、<t>Con</t>（耐久力）は最大体力、<t>Gra</t>（恩寵）は意志・知覚・歌・鍛冶・歌声に影響します。<y>現在値＝基礎＋装備＋その他－減耗。</y>",
+    "<t>Str, Dex, Con, Gra</t> - the roots every skill grows from.\n<t>Str:</t> weapon damage die sides and carried-weight limit.\n<t>Dex:</t> feeds Melee, Evasion, Archery and Stealth.\n<t>Con:</t> sets maximum Health.\n<t>Gra:</t> feeds will, perception, song, smithing and voice.\nRead each as <y>Current = Base +equip +misc -drain</y>.": "<t>Str</t>（腕力）は武器のダイスの面数と荷重上限、<t>Dex</t>（器用さ）は近接・回避・弓術・隠密、<t>Con</t>（耐久力）は最大体力、<t>Gra</t>（恩寵）は意志・知覚・歌・鍛冶・歌声に影響します。<y>現在値＝基礎＋装備＋その他－減耗。</y>",
     "Skills": "技能",
     "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>Click</a> a skill, or press <a>i</a>, to raise it.": "経験値で技能を鍛えます。<y>合計＝基礎＋能力値＋装備＋その他。</y>近接は接近戦と投擲、弓術は弓、回避は攻撃をかわす技能。隠密で気づかれにくくなり、知覚で隠れたものを発見します。意志は抵抗、鍛冶は製作、歌は歌唱に使います。\n技能をクリックするか <a>i</a> で上げます。",
     "Combat: attack & evasion": "戦闘：攻撃と回避",
     "Whether a blow lands is one <y>opposed roll</y>:\n  you: <y>1d20 + Melee</y>   vs   them: <y>1d20 + Evasion</y>.\nThe higher total wins; a tie misses.\nSurrounding foes gain <n>attack bonuses</n>, especially from behind -\nfight in doorways and corridors to limit their advantage.\nArchery uses the same roll, your <t>Archery</t> vs their <t>Evasion</t>.\nBeat their roll by a wide margin to land a <r>critical hit</r>,\nwhich rolls extra damage dice.": "命中は<y>対抗判定</y>です。自分の 1d20＋近接と相手の 1d20＋回避を比べ、上回れば命中、同点なら外れ。囲まれると敵の攻撃が強まり、特に背後は危険です。戸口や通路で包囲を避けましょう。射撃は弓術対回避で同じ判定です。大差で勝つと<r>会心</r>となりダメージダイスが増えます。",
     "Combat: damage & armour": "戦闘：ダメージと防具",
-    "Damage is rolled only after a hit connects:\n  <y>damage die sides = weapon sides + Strength</y> (capped by weapon weight).\nA foe's armour is shown as <y>[Evasion, Protection]</y>.\n<t>Protection</t> rolls a value within that range each blow and is\nsubtracted from your damage - <n>only the excess wounds them</n>.\nSo heavy armour can shrug off small hits entirely;\n<r>criticals</r> (extra dice) are how you punch through it.\nYour own <t>Armor</t> line works the same way against their attacks.": "命中して初めてダメージを振ります。<y>面数＝武器の面数＋筋力</y>で、重さによる上限があります。敵の防具は［回避、防護］。命中ごとに防護を振り、ダメージから引いた残りだけが傷になります。重装は軽い一撃を全て防ぐこともあり、<r>会心</r>の追加ダイスが役立ちます。自分の Armor も同じように働きます。",
+    "Damage is rolled only after a hit connects:\n  <y>damage die sides = weapon sides + Strength</y> (capped by weapon weight).\nA foe's armour is shown as <y>[Evasion, Protection]</y>.\n<t>Protection</t> rolls a value within that range each blow and is\nsubtracted from your damage - <n>only the excess wounds them</n>.\nSo heavy armour can shrug off small hits entirely;\n<r>criticals</r> (extra dice) are how you punch through it.\nYour own <t>Armor</t> line works the same way against their attacks.": "命中して初めてダメージを振ります。<y>面数＝武器の面数＋腕力</y>で、重さによる上限があります。敵の防具は［回避、防護］。命中ごとに防護を振り、ダメージから引いた残りだけが傷になります。重装は軽い一撃を全て防ぐこともあり、<r>会心</r>の追加ダイスが役立ちます。自分の防具 も同じように働きます。",
     "Choose your hero": "英雄を選ぶ",
     "The screen shows description, traits and a <t>power rating</t>.\nA higher <t>power rating</t> means an easier start - <n>ideal when you are new</n>.\n<a>Pick</a> the hero whose strengths match the run you want.": "英雄の説明、特性、<t>強さの評価</t>を表示します。評価が高いほど序盤が楽で、初めての人に向きます。今回の冒険に合った強みを持つ英雄を選びましょう。",
     "Assign attributes": "能力値を割り振る",
-    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.\nEvery point ripples into the skills shown alongside.": "4つの能力値にポイントを配ります。Str は武器のダイスの面数と荷重上限、Dex は近接・回避・弓術・隠密、Con は最大体力、Gra は意志・知覚・歌・鍛冶・最大歌声に影響します。<y>Cost</y> は次の1点の費用、<y>Points Left</y> は残りです。隣の技能値にも反映されます。",
+    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.\nEvery point ripples into the skills shown alongside.": "4つの能力値にポイントを配ります。腕力は武器のダイスの面数と荷重上限、器用さは近接・回避・弓術・隠密、耐久力は最大体力、恩寵は意志・知覚・歌・鍛冶・最大歌声に影響します。<y>費用</y> は次の1点の費用、<y>残りポイント</y> は残りです。隣の技能値にも反映されます。",
     "Buy skills": "技能を鍛える",
-    "Spend experience on the <t>eight skills</t>.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "経験値を<t>8つの技能</t>に使います。<y>合計＝基礎＋能力値＋装備＋その他。</y>鍛えた基礎値で後に習得できる特殊能力の段階が決まります。高い技能ほど次の費用が増え、Points Left は残りの経験値です。",
-    "<a>Swipe</a> or <a>tap</a> the side arrows to browse heroes.\n<a>Tap</a> the hero name or <a>Choose</a> to confirm; <a>Back</a> returns to peoples.\nThe screen shows description, traits and a <t>power rating</t>.\nA higher <t>power rating</t> means an easier start - <n>ideal when you are new</n>.\n<a>Pick</a> the hero whose strengths match the run you want.": "スワイプか左右の矢印をタップして英雄を選びます。名前または Choose で決定、Back で民の選択に戻ります。\n英雄の説明、特性、<t>強さの評価</t>を表示します。評価が高いほど序盤が楽で、初めての人に向きます。今回の冒険に合った強みを持つ英雄を選びましょう。",
+    "Spend experience on the <t>eight skills</t>.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "経験値を<t>8つの技能</t>に使います。<y>合計＝基礎＋能力値＋装備＋その他。</y>鍛えた基礎値で後に習得できる能力の段階が決まります。高い技能ほど次の費用が増え、「残りポイント」 は残りの経験値です。",
+    "<a>Swipe</a> or <a>tap</a> the side arrows to browse heroes.\n<a>Tap</a> the hero name or <a>Choose</a> to confirm; <a>Back</a> returns to peoples.\nThe screen shows description, traits and a <t>power rating</t>.\nA higher <t>power rating</t> means an easier start - <n>ideal when you are new</n>.\n<a>Pick</a> the hero whose strengths match the run you want.": "スワイプか左右の矢印をタップして英雄を選びます。名前または 「選択」で決定、「戻る」 で民の選択に戻ります。\n英雄の説明、特性、<t>強さの評価</t>を表示します。評価が高いほど序盤が楽で、初めての人に向きます。今回の冒険に合った強みを持つ英雄を選びましょう。",
     "<a>D-pad/left stick Up/Down</a> moves the highlight.\nRight or <a>%s</a> confirms; Left or <a>%s</a> returns to peoples.\nThe screen shows description, traits and a <t>power rating</t>.\nA higher <t>power rating</t> means an easier start - <n>ideal when you are new</n>.\n<a>Pick</a> the hero whose strengths match the run you want.": "十字キーか左スティックの上下で選びます。右または<a>%s</a>で決定、左または<a>%s</a>で民の選択に戻ります。\n英雄の説明、特性、<t>強さの評価</t>を表示します。評価が高いほど序盤が楽で、初めての人に向きます。今回の冒険に合った強みを持つ英雄を選びましょう。",
     "Use <a>Up/Down</a> to move the highlight, or <a>click</a> a hero to highlight it.\n<a>Enter</a> confirms; <a>Esc</a> returns to peoples.\n<a>Click</a> the highlighted hero again to confirm.\nThe screen shows description, traits and a <t>power rating</t>.\nA higher <t>power rating</t> means an easier start - <n>ideal when you are new</n>.\n<a>Pick</a> the hero whose strengths match the run you want.": "上下キーかクリックで英雄を選びます。Enter か再クリックで決定、Esc で民の選択に戻ります。\n英雄の説明、特性、<t>強さの評価</t>を表示します。評価が高いほど序盤が楽で、初めての人に向きます。今回の冒険に合った強みを持つ英雄を選びましょう。",
-    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>Tap</a> a stat to select it; <a>tap it again</a> to raise it.\n<a>Long-tap</a> a stat to lower it. <a>Confirm</a> accepts; <a>Back</a> returns to heroes.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "能力値をタップして選び、再タップで上げ、長押しで下げます。Confirm で決定、Back で英雄選択へ。\n4つの能力値にポイントを配ります。Str は武器のダイスの面数と荷重上限、Dex は近接・回避・弓術・隠密、Con は最大体力、Gra は意志・知覚・歌・鍛冶・最大歌声に影響します。<y>Cost</y> は次の1点の費用、<y>Points Left</y> は残りです。隣の技能値にも反映されます。",
-    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>D-pad Up/Down</a> picks a stat; <a>Left/Right</a> lowers or raises it.\n<a>%s</a> accepts; <a>%s</a> returns to heroes.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "十字キーの上下で能力値を選び、左右で下げる・上げる。<a>%s</a>で決定、<a>%s</a>で英雄選択へ。\n4つの能力値にポイントを配ります。Str は武器のダイスの面数と荷重上限、Dex は近接・回避・弓術・隠密、Con は最大体力、Gra は意志・知覚・歌・鍛冶・最大歌声に影響します。<y>Cost</y> は次の1点の費用、<y>Points Left</y> は残りです。隣の技能値にも反映されます。",
-    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>Up/Down</a> picks a stat; <a>Left/Right</a> lowers or raises it.\n<a>Enter</a> accepts; <a>Esc</a> returns to heroes.\n<a>Click</a> a stat to select it; <a>click again</a> to raise; <a>right-click</a> lowers.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "上下で能力値を選び、左右で下げる・上げる。クリックで選択、再クリックで上げ、右クリックで下げます。Enter で決定、Esc で英雄選択へ。\n4つの能力値にポイントを配ります。Str は武器のダイスの面数と荷重上限、Dex は近接・回避・弓術・隠密、Con は最大体力、Gra は意志・知覚・歌・鍛冶・最大歌声に影響します。<y>Cost</y> は次の1点の費用、<y>Points Left</y> は残りです。隣の技能値にも反映されます。",
-    "Spend experience on the <t>eight skills</t>.\n<a>Tap</a> a skill to select it; <a>tap it again</a> to raise it.\n<a>Long-tap</a> a skill to lower it. <a>Confirm</a> accepts; <a>Back</a> returns to attributes.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "技能をタップして選び、再タップで上げ、長押しで下げます。Confirm で決定、Back で能力値へ。\n経験値を<t>8つの技能</t>に使います。<y>合計＝基礎＋能力値＋装備＋その他。</y>鍛えた基礎値で後に習得できる特殊能力の段階が決まります。高い技能ほど次の費用が増え、Points Left は残りの経験値です。",
-    "Spend experience on the <t>eight skills</t>.\n<a>D-pad Up/Down</a> picks a skill; <a>Left/Right</a> lowers or raises it.\n<a>%s</a> accepts; <a>%s</a> returns to attributes.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "十字キーの上下で技能を選び、左右で下げる・上げる。<a>%s</a>で決定、<a>%s</a>で能力値へ。\n経験値を<t>8つの技能</t>に使います。<y>合計＝基礎＋能力値＋装備＋その他。</y>鍛えた基礎値で後に習得できる特殊能力の段階が決まります。高い技能ほど次の費用が増え、Points Left は残りの経験値です。",
-    "Spend experience on the <t>eight skills</t>.\n<a>Up/Down</a> picks a skill; <a>Left/Right</a> lowers or raises it.\n<a>Enter</a> accepts; <a>Esc</a> returns to attributes.\n<a>Click</a> a skill to select it; <a>click again</a> to raise; <a>right-click</a> lowers.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "上下で技能を選び、左右で下げる・上げる。クリックで選択、再クリックで上げ、右クリックで下げます。Enter で決定、Esc で能力値へ。\n経験値を<t>8つの技能</t>に使います。<y>合計＝基礎＋能力値＋装備＋その他。</y>鍛えた基礎値で後に習得できる特殊能力の段階が決まります。高い技能ほど次の費用が増え、Points Left は残りの経験値です。",
-    "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>Tap</a> a skill once to focus it, then <a>tap again</a> or <a>tap Increase</a> to raise it.": "経験値で技能を鍛えます。<y>合計＝基礎＋能力値＋装備＋その他。</y>近接は接近戦と投擲、弓術は弓、回避は攻撃をかわす技能。隠密で気づかれにくくなり、知覚で隠れたものを発見します。意志は抵抗、鍛冶は製作、歌は歌唱に使います。\n技能をタップして選び、再タップか Increase で上げます。",
+    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>Tap</a> a stat to select it; <a>tap it again</a> to raise it.\n<a>Long-tap</a> a stat to lower it. <a>Confirm</a> accepts; <a>Back</a> returns to heroes.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "能力値をタップして選び、再タップで上げ、長押しで下げます。「決定」で確定、「戻る」 で英雄選択へ。\n4つの能力値にポイントを配ります。腕力は武器のダイスの面数と荷重上限、器用さは近接・回避・弓術・隠密、耐久力は最大体力、恩寵は意志・知覚・歌・鍛冶・最大歌声に影響します。<y>費用</y> は次の1点の費用、<y>残りポイント</y> は残りです。隣の技能値にも反映されます。",
+    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>D-pad Up/Down</a> picks a stat; <a>Left/Right</a> lowers or raises it.\n<a>%s</a> accepts; <a>%s</a> returns to heroes.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "十字キーの上下で能力値を選び、左右で下げる・上げる。<a>%s</a>で決定、<a>%s</a>で英雄選択へ。\n4つの能力値にポイントを配ります。腕力は武器のダイスの面数と荷重上限、器用さは近接・回避・弓術・隠密、耐久力は最大体力、恩寵は意志・知覚・歌・鍛冶・最大歌声に影響します。<y>費用</y> は次の1点の費用、<y>残りポイント</y> は残りです。隣の技能値にも反映されます。",
+    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>Up/Down</a> picks a stat; <a>Left/Right</a> lowers or raises it.\n<a>Enter</a> accepts; <a>Esc</a> returns to heroes.\n<a>Click</a> a stat to select it; <a>click again</a> to raise; <a>right-click</a> lowers.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "上下で能力値を選び、左右で下げる・上げる。クリックで選択、再クリックで上げ、右クリックで下げます。Enter で決定、Esc で英雄選択へ。\n4つの能力値にポイントを配ります。腕力は武器のダイスの面数と荷重上限、器用さは近接・回避・弓術・隠密、耐久力は最大体力、恩寵は意志・知覚・歌・鍛冶・最大歌声に影響します。<y>費用</y> は次の1点の費用、<y>残りポイント</y> は残りです。隣の技能値にも反映されます。",
+    "Spend experience on the <t>eight skills</t>.\n<a>Tap</a> a skill to select it; <a>tap it again</a> to raise it.\n<a>Long-tap</a> a skill to lower it. <a>Confirm</a> accepts; <a>Back</a> returns to attributes.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "技能をタップして選び、再タップで上げ、長押しで下げます。「決定」で確定、「戻る」 で能力値へ。\n経験値を<t>8つの技能</t>に使います。<y>合計＝基礎＋能力値＋装備＋その他。</y>鍛えた基礎値で後に習得できる能力の段階が決まります。高い技能ほど次の費用が増え、「残りポイント」 は残りの経験値です。",
+    "Spend experience on the <t>eight skills</t>.\n<a>D-pad Up/Down</a> picks a skill; <a>Left/Right</a> lowers or raises it.\n<a>%s</a> accepts; <a>%s</a> returns to attributes.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "十字キーの上下で技能を選び、左右で下げる・上げる。<a>%s</a>で決定、<a>%s</a>で能力値へ。\n経験値を<t>8つの技能</t>に使います。<y>合計＝基礎＋能力値＋装備＋その他。</y>鍛えた基礎値で後に習得できる能力の段階が決まります。高い技能ほど次の費用が増え、「残りポイント」 は残りの経験値です。",
+    "Spend experience on the <t>eight skills</t>.\n<a>Up/Down</a> picks a skill; <a>Left/Right</a> lowers or raises it.\n<a>Enter</a> accepts; <a>Esc</a> returns to attributes.\n<a>Click</a> a skill to select it; <a>click again</a> to raise; <a>right-click</a> lowers.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "上下で技能を選び、左右で下げる・上げる。クリックで選択、再クリックで上げ、右クリックで下げます。Enter で決定、Esc で能力値へ。\n経験値を<t>8つの技能</t>に使います。<y>合計＝基礎＋能力値＋装備＋その他。</y>鍛えた基礎値で後に習得できる能力の段階が決まります。高い技能ほど次の費用が増え、「残りポイント」 は残りの経験値です。",
+    "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>Tap</a> a skill once to focus it, then <a>tap again</a> or <a>tap Increase</a> to raise it.": "経験値で技能を鍛えます。<y>合計＝基礎＋能力値＋装備＋その他。</y>近接は接近戦と投擲、弓術は弓、回避は攻撃をかわす技能。隠密で気づかれにくくなり、知覚で隠れたものを発見します。意志は抵抗、鍛冶は製作、歌は歌唱に使います。\n技能をタップして選び、再タップか 「上げる」 で上げます。",
     "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>D-pad or left stick</a> moves focus; <a>%s</a> raises the focused skill.": "経験値で技能を鍛えます。<y>合計＝基礎＋能力値＋装備＋その他。</y>近接は接近戦と投擲、弓術は弓、回避は攻撃をかわす技能。隠密で気づかれにくくなり、知覚で隠れたものを発見します。意志は抵抗、鍛冶は製作、歌は歌唱に使います。\n十字キーか左スティックで選び、<a>%s</a>でその技能を上げます。",
     "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>Click</a> a skill twice, or press <a>i/Space</a>, to raise skills.": "経験値で技能を鍛えます。<y>合計＝基礎＋能力値＋装備＋その他。</y>近接は接近戦と投擲、弓術は弓、回避は攻撃をかわす技能。隠密で気づかれにくくなり、知覚で隠れたものを発見します。意志は抵抗、鍛冶は製作、歌は歌唱に使います。\n技能を2回クリックするか <a>i/Space</a> で上げます。",
     "Touch pane + touch screen": "タッチパネル＋タッチ画面",

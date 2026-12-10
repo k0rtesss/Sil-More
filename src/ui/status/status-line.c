@@ -1128,57 +1128,57 @@ void prt_status_line_compact(void)
     bool fold_song = ui_compact_status_line_handles_song();
     bool fold_wounds = ui_compact_status_line_handles_wounds();
 
-    char hunger_long[16] = "";
-    char hunger_short[8] = "";
+    cptr hunger_long = "";
+    cptr hunger_short = "";
     byte hunger_attr = TERM_WHITE;
     bool hunger_required = false;
 
     if (p_ptr->food < PY_FOOD_STARVE) {
-        SDL_strlcpy(hunger_long, ui_text("Starving"), sizeof(hunger_long));
-        SDL_strlcpy(hunger_short, ui_text("St"), sizeof(hunger_short));
+        hunger_long = ui_text("Starving");
+        hunger_short = ui_text("St");
         hunger_attr = TERM_RED;
         hunger_required = true;
     } else if (p_ptr->food < PY_FOOD_WEAK) {
-        SDL_strlcpy(hunger_long, ui_text("Weak"), sizeof(hunger_long));
-        SDL_strlcpy(hunger_short, "Wk", sizeof(hunger_short));
+        hunger_long = ui_text("Weak");
+        hunger_short = "Wk";
         hunger_attr = TERM_ORANGE;
         hunger_required = true;
     } else if (p_ptr->food < PY_FOOD_ALERT) {
-        SDL_strlcpy(hunger_long, ui_text("Hungry"), sizeof(hunger_long));
-        SDL_strlcpy(hunger_short, "Hu", sizeof(hunger_short));
+        hunger_long = ui_text("Hungry");
+        hunger_short = "Hu";
         hunger_attr = TERM_YELLOW;
         hunger_required = true;
     } else if (p_ptr->food >= PY_FOOD_FULL) {
-        SDL_strlcpy(hunger_long, ui_text("Full"), sizeof(hunger_long));
-        SDL_strlcpy(hunger_short, ui_text("Fu"), sizeof(hunger_short));
+        hunger_long = ui_text("Full");
+        hunger_short = ui_text("Fu");
         hunger_attr = TERM_L_GREEN;
     }
 
-    char stun_long[16] = "";
-    char stun_short[8] = "";
+    cptr stun_long = "";
+    cptr stun_short = "";
     byte stun_attr = TERM_WHITE;
     if (p_ptr->stun > 100) {
-        SDL_strlcpy(stun_long, ui_text("Knocked out"), sizeof(stun_long));
-        SDL_strlcpy(stun_short, "KO", sizeof(stun_short));
+        stun_long = ui_text("Knocked out");
+        stun_short = "KO";
         stun_attr = TERM_RED;
     } else if (p_ptr->stun > 50) {
-        SDL_strlcpy(stun_long, ui_text("Heavy stun"), sizeof(stun_long));
-        SDL_strlcpy(stun_short, "HS", sizeof(stun_short));
+        stun_long = ui_text("Heavy stun");
+        stun_short = "HS";
         stun_attr = TERM_ORANGE;
     } else if (p_ptr->stun) {
-        SDL_strlcpy(stun_long, ui_text("Stun"), sizeof(stun_long));
-        SDL_strlcpy(stun_short, ui_text("St"), sizeof(stun_short));
+        stun_long = ui_text("Stun");
+        stun_short = ui_text("St");
         stun_attr = TERM_ORANGE;
     }
 
-    char state_long[24] = "";
-    char state_short[12] = "";
+    char state_long[64] = "";
+    char state_short[32] = "";
     byte state_attr = TERM_WHITE;
     (void)status_state_text(state_long, sizeof(state_long), state_short,
         sizeof(state_short), &state_attr);
     bool state_required = status_state_is_critical(state_long);
 
-    char cut_long[16] = "";
+    char cut_long[64] = "";
     char cut_short[8] = "";
     byte cut_attr = TERM_WHITE;
     if (fold_wounds)
@@ -1198,7 +1198,7 @@ void prt_status_line_compact(void)
         }
     }
 
-    char pois_long[16] = "";
+    char pois_long[64] = "";
     char pois_short[8] = "";
     byte pois_attr = TERM_WHITE;
     if (fold_wounds)
@@ -1214,52 +1214,52 @@ void prt_status_line_compact(void)
         }
     }
 
-    char speed_long[16] = "";
-    char speed_short[8] = "";
+    cptr speed_long = "";
+    cptr speed_short = "";
     byte speed_attr = TERM_WHITE;
     int movement_speed = player_current_movement_speed();
     if (movement_speed > 2) {
-        SDL_strlcpy(speed_long, ui_text("Fast"), sizeof(speed_long));
-        SDL_strlcpy(speed_short, ui_text("Fa"), sizeof(speed_short));
+        speed_long = ui_text("Fast");
+        speed_short = ui_text("Fa");
         speed_attr = TERM_L_GREEN;
     } else if (movement_speed < 1) {
-        SDL_strlcpy(speed_long, ui_text("Very slow"), sizeof(speed_long));
-        SDL_strlcpy(speed_short, "VS", sizeof(speed_short));
+        speed_long = ui_text("Very slow");
+        speed_short = "VS";
         speed_attr = TERM_ORANGE;
     } else if (movement_speed < 2) {
-        SDL_strlcpy(speed_long, ui_text("Slow"), sizeof(speed_long));
-        SDL_strlcpy(speed_short, "Sl", sizeof(speed_short));
+        speed_long = ui_text("Slow");
+        speed_short = "Sl";
         speed_attr = TERM_ORANGE;
     }
 
-    char terrain_long[8] = "";
-    char terrain_short[4] = "";
+    cptr terrain_long = "";
+    cptr terrain_short = "";
     byte terrain_attr = TERM_ORANGE;
     if (cave_pit_bold(p_ptr->py, p_ptr->px)) {
-        SDL_strlcpy(terrain_long, ui_text("Pit"), sizeof(terrain_long));
-        SDL_strlcpy(terrain_short, "Pt", sizeof(terrain_short));
+        terrain_long = ui_text("Pit");
+        terrain_short = "Pt";
     } else if (cave_feat[p_ptr->py][p_ptr->px] == FEAT_TRAP_WEB) {
-        SDL_strlcpy(terrain_long, ui_text("Web"), sizeof(terrain_long));
-        SDL_strlcpy(terrain_short, "Wb", sizeof(terrain_short));
+        terrain_long = ui_text("Web");
+        terrain_short = "Wb";
     } else if (cave_feat[p_ptr->py][p_ptr->px] == FEAT_SUNLIGHT) {
-        SDL_strlcpy(terrain_long, ui_text("Sun"), sizeof(terrain_long));
-        SDL_strlcpy(terrain_short, "Sn", sizeof(terrain_short));
+        terrain_long = ui_text("Sun");
+        terrain_short = "Sn";
         terrain_attr = TERM_YELLOW;
     }
 
     const char* part_long = partition_abbrev_for_point(p_ptr->py, p_ptr->px);
     const char* part_short = status_partition_short(part_long);
 
-    char depth_long[16] = "";
+    char depth_value[32] = "";
     char depth_short[16] = "";
     int feet = p_ptr->depth * 50;
     if (!p_ptr->depth) {
-        SDL_strlcpy(depth_long, ui_text("Surface"), sizeof(depth_long));
         SDL_strlcpy(depth_short, "0'", sizeof(depth_short));
     } else {
-        strnfmt(depth_long, sizeof(depth_long), ui_text("%d ft"), feet);
+        strnfmt(depth_value, sizeof(depth_value), ui_text("%d ft"), feet);
         strnfmt(depth_short, sizeof(depth_short), "%d'", feet);
     }
+    cptr depth_long = p_ptr->depth ? depth_value : ui_text("Surface");
     byte depth_attr = status_depth_attr();
 
     char song_long[32] = "";
@@ -1297,7 +1297,7 @@ void prt_status_line_compact(void)
 
     ADD_SEG(hunger_long, hunger_short, hunger_attr, hunger_required,
         SDL_STATUS_CLICK_MAIN_MENU);
-    ADD_SEG(p_ptr->blind ? "Blind" : "", "Bl", TERM_ORANGE, true,
+    ADD_SEG(p_ptr->blind ? ui_text("Blind") : "", "Bl", TERM_ORANGE, true,
         SDL_STATUS_CLICK_MAIN_MENU);
     ADD_SEG(p_ptr->confused ? ui_text("Confused") : "", ui_text("Cn"), TERM_ORANGE, true,
         SDL_STATUS_CLICK_MAIN_MENU);
@@ -1372,7 +1372,7 @@ void prt_status_line_compact(void)
             break;
         int n = (int)strlen(t);
         if (n > remaining)
-            n = remaining;
+            n = utf8_safe_prefix_len(t, remaining);
         if (n > 0)
             Term_putstr(x, row, n,
                 status_touch_zone_attr(segs[i].click_action, x, n,

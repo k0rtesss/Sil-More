@@ -3,6 +3,7 @@
 #include "angband.h"
 #include "externs.h"
 #include "player/player-song-internal.h"
+#include "object/object-knowledge.h"
 #include "log/log.h"
 #include "player/killer.h"
 #include "metarun.h"
@@ -114,7 +115,7 @@ static void song_reveal_items(int score, int range)
             if (skill_check(PLAYER, score, dist, NULL) <= 0)
                 continue;
 
-            o_ptr->marked = true;
+            object_mark_floor_seen(o_ptr);
             marked_anything = true;
 
             if (o_ptr->name1)

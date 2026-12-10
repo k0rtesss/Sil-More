@@ -375,9 +375,12 @@ int get_player_choice(birth_menu* choices, int num, int def,
                     sdl_character_sheet_screen_begin_page_turn(+1);
                     continue;
                 }
-                /* No list on story pages; swallow vertical movement. */
+                /* Read overflow inside the leaf without changing pages. */
                 if (c == '8' || c == '2')
+                {
+                    (void)sdl_character_sheet_screen_scroll_book(c == '8' ? -1 : 1);
                     continue;
+                }
             }
             else
             {

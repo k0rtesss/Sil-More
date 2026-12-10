@@ -733,21 +733,6 @@ int sdl_render_story_text_free_px(sdl_view* d, TTF_Font* font, float x_px, int y
     return (int)(max_w_px > 0 ? MIN(advance, max_w_px) : advance);
 }
 
-bool sdl_story_cell_is_text(byte a, char c)
-{
-    unsigned char uc = (unsigned char)c;
-
-    /* High-bit attr/char pairs are tiles and are handled by pict hook. */
-    if ((a & 0x80) && (uc & 0x80))
-        return false;
-
-    /* Bigtile second cell. */
-    if (a == 255 && uc == 0xFF)
-        return false;
-
-    return true;
-}
-
 byte sdl_ui_text_fg_attr(byte attr)
 {
     return (attr >= TERM_UI_SELECTED) ? TERM_DARK : attr;
@@ -1052,7 +1037,7 @@ void sdl_render_story_row_packed(sdl_view* d, TTF_Font* font, int y, const byte*
     while (x < wid)
     {
         /* Skip non-text cells (tiles) entirely to avoid clearing/overdrawing them. */
-        if (!sdl_story_cell_is_text(row_attr[x], row_chars[x]))
+        if (term_row_cell_is_tile(row_attr, row_chars, wid, x))
         {
             x++;
             continue;
@@ -1075,7 +1060,7 @@ void sdl_render_story_row_packed(sdl_view* d, TTF_Font* font, int y, const byte*
         {
             while (x < wid)
             {
-                if (!sdl_story_cell_is_text(row_attr[x], row_chars[x]))
+                if (term_row_cell_is_tile(row_attr, row_chars, wid, x))
                     break;
                 byte f = story_row[x];
                 if ((f & STORY_FLAG_USE) != 0)
@@ -1116,7 +1101,7 @@ void sdl_render_story_row_packed(sdl_view* d, TTF_Font* font, int y, const byte*
         {
             while (x < wid)
             {
-                if (!sdl_story_cell_is_text(row_attr[x], row_chars[x]))
+                if (term_row_cell_is_tile(row_attr, row_chars, wid, x))
                     break;
                 byte f = story_row[x];
                 if ((f & STORY_FLAG_USE) == 0)
@@ -1140,7 +1125,7 @@ void sdl_render_story_row_packed(sdl_view* d, TTF_Font* font, int y, const byte*
         /* Free story region: pack segments by measured pixel width (including spaces). */
         while (x < wid)
         {
-            if (!sdl_story_cell_is_text(row_attr[x], row_chars[x]))
+            if (term_row_cell_is_tile(row_attr, row_chars, wid, x))
                 break;
             byte f = story_row[x];
             if ((f & STORY_FLAG_USE) == 0)
@@ -1176,7 +1161,7 @@ void sdl_render_story_row_packed(sdl_view* d, TTF_Font* font, int y, const byte*
         int seg = region_start;
         while (seg < region_end)
         {
-            if (!sdl_story_cell_is_text(row_attr[seg], row_chars[seg]))
+            if (term_row_cell_is_tile(row_attr, row_chars, wid, seg))
             {
                 seg++;
                 continue;
@@ -1184,7 +1169,7 @@ void sdl_render_story_row_packed(sdl_view* d, TTF_Font* font, int y, const byte*
 
             byte seg_attr = row_attr[seg];
             int seg_end = seg + 1;
-            while (seg_end < region_end && sdl_story_cell_is_text(row_attr[seg_end], row_chars[seg_end])
+            while (seg_end < region_end && !term_row_cell_is_tile(row_attr, row_chars, wid, seg_end)
                 && row_attr[seg_end] == seg_attr)
             {
                 seg_end++;

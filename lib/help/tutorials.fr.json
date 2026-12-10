@@ -45,7 +45,7 @@
     "combat.fleeing": {
       "title": "Un ennemi en fuite",
       "steps": [
-        "{subject} prend la fuite. Profitez-en pour récupérer ou partir. Une poursuite peut vous mener vers d’autres ennemis, et le fuyard peut reprendre courage. Le serment de vaillance (Oath of Valour) interdit de blesser les ennemis en fuite."
+        "{subject} prend la fuite. Profitez-en pour récupérer ou partir. Une poursuite peut vous mener vers d’autres ennemis, et le fuyard peut reprendre courage. Le serment du cœur vaillant (Oath of Valour) interdit de blesser les ennemis en fuite."
       ],
       "source_sha256": "ecafd5cbcc2652396f39cde70f7d57eaa9467bc4d758cd51559a4d714f6c778a"
     },
@@ -363,7 +363,7 @@
     "item.artefact": {
       "title": "Un artefact identifié",
       "steps": [
-        "{subject} est un artefact aux propriétés uniques. Examinez ses aptitudes, bonus, inconvénients et conditions d’équipement. Même un puissant artefact peut mal convenir à votre personnage."
+        "{subject} est un artefact qui possède sa propre combinaison de propriétés. Examinez ses aptitudes, bonus, inconvénients et conditions d’équipement. Même un puissant artefact peut mal convenir à votre personnage."
       ],
       "source_sha256": "4f1c8b5ff1ca243c6adaec24c1690a3b1fd6595524448039881060037791c20f"
     },
@@ -384,14 +384,14 @@
     "identification.brand": {
       "title": "Une propriété d’arme révélée",
       "steps": [
-        "Votre attaque a révélé une propriété de l’arme. Une marque (« brand ») ajoute un effet élémentaire. Un bonus de type « slay » agit contre certains types de créatures. Consultez la fiche mise à jour pour connaître les cibles concernées."
+        "Votre attaque a révélé une propriété de l’arme. Une marque (« brand ») ajoute un effet élémentaire. Un fléau (« slay ») agit contre certains types de créatures. Consultez la fiche mise à jour pour connaître les cibles concernées."
       ],
       "source_sha256": "dea2448e0d1523614f68c3e912467dcbe6ec381a2fdc50f41e2e0703d8fba42f"
     },
     "status.diseased": {
       "title": "Maladie",
       "steps": [
-        "{detail} En cas d’exposition, l’une des huit maladies est tirée au sort. Une fois guérie, elle ne peut plus vous infecter pendant cette tentative. Une herbe de guérison soigne toutes les maladies, même avant le diagnostic. C’est la seule herbe efficace contre la peste d’Angband. Pour chacune des autres maladies, une autre herbe curative est tirée au sort. Une potion de guérison ou du Miruvor soigne également toutes les maladies. La maladie ôte immédiatement 1 point de constitution, puis 1 point d’un attribut aléatoire tous les 150 tours de jeu, repos compris (300 tours avec Hardiness). Robustesse divise aussi par deux le risque d’infection. Avec Alchimie, une gemme de connaissance de soi révèle le nom de la maladie et l’herbe qui la soigne. Sans Alchimie, chaque utilisation a 50 % de chances de révéler le nom. Une fois le nom connu, chaque utilisation a 50 % de chances de révéler l’herbe. En récompense de quête, un captif humain ou elfe peut poser un diagnostic complet. Pour toute maladie autre que la peste d’Angband, il peut à la place poser le diagnostic et vous donner une herbe adaptée à manger. Vos découvertes et votre immunité sont sauvegardées. La guérison annule les malus de la maladie et vous immunise contre elle. Lorsqu’une herbe guérit votre maladie, la guérison remplace ses effets et son apport nutritif habituels. Les autres herbes agissent normalement."
+        "{detail} En cas d’exposition, l’une des huit maladies est tirée au sort. Une fois guérie, elle ne peut plus vous infecter pendant cette tentative. Une herbe de guérison soigne toutes les maladies, même avant le diagnostic. C’est la seule herbe efficace contre la peste d’Angband. Pour chacune des autres maladies, une autre herbe curative est tirée au sort. Une potion de guérison ou du Miruvor soigne également toutes les maladies. La maladie ôte immédiatement 1 point de constitution, puis 1 point d’un attribut aléatoire tous les 150 tours de jeu, repos compris (300 tours avec Robustesse). Robustesse divise aussi par deux le risque d’infection. Avec Alchimie, une gemme de connaissance de soi révèle le nom de la maladie et l’herbe qui la soigne. Sans Alchimie, chaque utilisation a 50 % de chances de révéler le nom. Une fois le nom connu, chaque utilisation a 50 % de chances de révéler l’herbe. En récompense de quête, un captif humain ou elfe peut poser un diagnostic complet. Pour toute maladie autre que la peste d’Angband, il peut à la place poser le diagnostic et vous donner une herbe adaptée à manger. Vos découvertes et votre immunité sont sauvegardées. La guérison annule les malus de la maladie et vous immunise contre elle. Lorsqu’une herbe guérit votre maladie, la guérison remplace ses effets et son apport nutritif habituels. Les autres herbes agissent normalement."
       ],
       "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494"
     },
@@ -405,7 +405,7 @@
     "status.cut": {
       "title": "Saignement",
       "steps": [
-        "{detail} Le saignement inflige des dégâts au fil du temps et bloque la régénération normale des points de vie. Au prochain déclenchement, vous perdrez autant de points de vie qu’un cinquième de la gravité actuelle du saignement, arrondi à l’entier supérieur. Une herbe de guérison, une potion de guérison ou du Miruvor divise le saignement par deux. Le chant d’hémostase (« Chant d’hémostase ») l’arrête quand son effet se déclenche."
+        "{detail} Le saignement inflige des dégâts au fil du temps et bloque la régénération normale des points de vie. Au prochain déclenchement, vous perdrez autant de points de vie qu’un cinquième de la gravité actuelle du saignement, arrondi à l’entier supérieur. Une herbe de guérison, une potion de guérison ou du Miruvor divise le saignement par deux. Le Chant d’hémostase l’arrête quand son effet se déclenche."
       ],
       "source_sha256": "8d58c7eb4486bb4e5e87df5c41298c08dd3dce15f08ecb42fd5e3f2d4c2985ab"
     },
@@ -517,7 +517,7 @@
     "status.tim_invis": {
       "title": "Vision véritable",
       "steps": [
-        "La vision véritable (« Vision véritable ») aide à repérer les créatures invisibles et confère une résistance à la cécité et aux hallucinations. La détection des ennemis invisibles reste soumise aux tests de détection, à la portée et à la ligne de vue."
+        "La vision véritable aide à repérer les créatures invisibles et confère une résistance à la cécité et aux hallucinations. La détection des ennemis invisibles reste soumise aux tests de détection, à la portée et à la ligne de vue."
       ],
       "source_sha256": "f97de24e619e45788f3482c7fbcb9e085f9f9534d04629026c2befb968955705"
     },
@@ -1035,7 +1035,7 @@
     "ability.9.preview": {
       "title": "Attaque tourbillonnante (Whirlwind Attack)",
       "steps": [
-        "Après avoir attaqué un ennemi, vous pouvez également attaquer tous les autres ennemis adjacents si au moins cinq cases adjacentes sont libres. L’aptitude fonctionne aussi avec les attaques de « Attaque de flanc » et de « Repli maîtrisé ». Si trop d’ennemis vous entourent, elle risque de manquer de place."
+        "Après avoir attaqué un ennemi, vous pouvez également attaquer tous les autres ennemis adjacents si au moins cinq cases adjacentes sont libres. L’aptitude fonctionne aussi avec les attaques accordées par « Attaque de flanc » et « Repli maîtrisé ». Si trop d’ennemis vous entourent, elle risque de manquer de place."
       ],
       "source_sha256": "2d2c591ef4896393dcb7606ecc70c25fefce48ce51043ba37e90970672a756d7"
     },
@@ -1092,7 +1092,7 @@
     "ability.20.preview": {
       "title": "Déroute (Rout)",
       "steps": [
-        "Gagnez +5 en dextérité quand vous tirez sur un ennemi en fuite. Vérifiez d’abord votre serment. Le serment de vaillance (« Serment du cœur vaillant ») interdit de blesser ces ennemis."
+        "Gagnez +5 en dextérité quand vous tirez sur un ennemi en fuite. Vérifiez d’abord votre serment. Le serment du cœur vaillant interdit de blesser ces ennemis."
       ],
       "source_sha256": "438830917961ee81cae51b71f3e97927999d2715d2f4c6272fe08d72313c482f"
     },
@@ -1127,7 +1127,7 @@
     "ability.25.preview": {
       "title": "Polyvalence (Versatility)",
       "steps": [
-        "Si vous avez investi plus de points en tir à l’arc qu’en mêlée, « Polyvalence » ajoute à la mêlée la moitié de l’écart, arrondie à l’entier inférieur. Si « Gardien » est aussi active, le bonus est alors égal au tiers des points investis en tir à l’arc, arrondi à l’entier supérieur. Les bonus d’attributs et d’équipement n’entrent pas dans ce calcul.",
+        "Si vous avez investi plus de points en tir à l’arc qu’en mêlée, « Polyvalence » ajoute à la mêlée la moitié de l’écart, arrondie à l’entier inférieur. Si l’aptitude « Gardien » est aussi active, le bonus est alors égal au tiers des points investis en tir à l’arc, arrondi à l’entier supérieur. Les bonus d’attributs et d’équipement n’entrent pas dans ce calcul.",
         "Avant votre prochaine action, vous pouvez changer une fois d’arme sans y consacrer de tour en passant d’un arc à une arme de mêlée. « Lancer » permet aussi de passer d’un arc à une arme de jet, dans les deux sens, ou entre deux arcs. « Gardien » permet aussi de passer entre deux armes de mêlée ou entre deux arcs."
       ],
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
@@ -1247,7 +1247,7 @@
     "ability.61.preview": {
       "title": "Assassinat (Assassination)",
       "steps": [
-        "Votre bonus d’attaque en mêlée est égal à votre discrétion contre les ennemis qui ne sont pas en alerte ou que le chant du déguisement (« Chant du déguisement ») trompe actuellement."
+        "Votre bonus d’attaque en mêlée est égal à votre discrétion contre les ennemis qui ne sont pas en alerte ou que le Chant du déguisement trompe actuellement."
       ],
       "source_sha256": "97a8096a910f3f931fae48805e3388002a738b711f875ef0bebeaf9cd719bf68"
     },
@@ -1359,14 +1359,14 @@
     "ability.90.preview": {
       "title": "Détourner les pièges (Rewire Traps)",
       "steps": [
-        "Quand vous désamorcez un piège qui s’y prête, vous modifiez son mécanisme. Il ne vous fait plus de mal, et les monstres peuvent le déclencher en marchant dessus. Plus votre test est réussi avec une grande marge, plus les ennemis auront du mal à remarquer ou à annuler la modification."
+        "Quand vous désamorcez un piège qui s’y prête, vous modifiez son mécanisme. Il ne vous fait plus de mal, et les monstres peuvent le déclencher en marchant dessus. Plus votre marge de réussite est grande, plus les ennemis auront du mal à remarquer ou à annuler la modification."
       ],
       "source_sha256": "d2d212c13d156a22748cc1a0969615835c449d76e813b9e5431d88dce0073c28"
     },
     "ability.100.preview": {
       "title": "Briser les malédictions (Curse Breaking)",
       "steps": [
-        "Les malédictions ordinaires d’un objet se brisent quand vous le retirez. Vous bénéficiez d’un bonus important à l’identification, surtout pour les objets maudits. Les gemmes de sainteté (« Gems of Sainteté ») peuvent aussi supprimer certaines propriétés spéciales maudites."
+        "Les malédictions ordinaires d’un objet se brisent quand vous le retirez. Vous bénéficiez d’un bonus important à l’identification, surtout pour les objets maudits. Les gemmes de sainteté (Gems of Sanctity) peuvent aussi supprimer certaines propriétés spéciales maudites."
       ],
       "source_sha256": "344ae6b5aa841ef6d9138e785ec0722b46710f0cbb5a244360a2952bb8c496c3"
     },
@@ -1604,7 +1604,7 @@
     "ability.153.preview": {
       "title": "Chant du déguisement (Song of Disguise)",
       "steps": [
-        "Vous ne pouvez pas commencer le chant du déguisement (« Chant du déguisement ») si une créature non pacifique et en alerte vous observe. Si vous attaquez, le déguisement prend fin. À chaque round, la valeur effective de votre compétence de chant, augmentée de 5 et de votre volonté, s’oppose à la somme de la volonté et de la perception de l’ennemi. Vous subissez des malus contre les observateurs, les créatures qui ont déjà percé le déguisement et les assaillants récents. La distance vous avantage. En cas de réussite, la créature se laisse tromper pour le round en cours."
+        "Vous ne pouvez pas commencer le Chant du déguisement si une créature non pacifique et en alerte vous observe. Si vous attaquez, le déguisement prend fin. À chaque round, la valeur effective de votre compétence de chant, augmentée de 5 et de votre volonté, s’oppose à la somme de la volonté et de la perception de l’ennemi. Vous subissez des malus contre les observateurs, les créatures qui ont déjà percé le déguisement et les assaillants récents. La distance vous avantage. En cas de réussite, la créature se laisse tromper pour le round en cours."
       ],
       "source_sha256": "ffcb20e82e8fd8719af2c62af53acf01f8b545a4221d2ddbd1ecb317ccd0502f"
     },
@@ -1702,7 +1702,7 @@
     "ability.167.preview": {
       "title": "Serment du cœur vaillant (Oath of the Valorous Heart)",
       "steps": [
-        "Le serment de vaillance (« Serment du cœur vaillant ») confère +1 en force. Nuire à un ennemi en fuite, même indirectement, rompt le serment. Un ennemi en fuite a perdu courage. Les créatures endormies ou qui ne se doutent de rien ne sont pas pour autant en fuite."
+        "Le serment du cœur vaillant confère +1 en force. Nuire à un ennemi en fuite, même indirectement, rompt le serment. Un ennemi en fuite a perdu courage. Les créatures endormies ou qui ne se doutent de rien ne sont pas pour autant en fuite."
       ],
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
@@ -1716,7 +1716,7 @@
     "ability.169.preview": {
       "title": "Serment de lumière (Oath of Light)",
       "steps": [
-        "Confère +1 au rayon d’éclairage tant que le serment est respecté. Équiper un objet doté de « obscurité » (Darkness) ou « affaiblissement de la lumière » (Unlight) le rompt. Vérifiez les propriétés connues avant de changer d’équipement."
+        "Confère +1 au rayon d’éclairage tant que le serment est respecté. Équiper un objet doté de la propriété « obscurité » (Darkness) ou « affaiblissement de la lumière » (Unlight) le rompt. Vérifiez les propriétés connues avant de changer d’équipement."
       ],
       "source_sha256": "c9a4d7d659127b2dff89039fbc41d6eda2359b1ca81d90ef52667d679cecae3b"
     },
@@ -2242,7 +2242,7 @@
     "effect.202": {
       "title": "Connaissance de soi — effet connu",
       "steps": [
-        "Affiche vos états actuels et les caractéristiques du personnage. En cas de maladie, l’alchimie (Alchemy) révèle son nom et l’herbe qui la guérit. Sans cette aptitude, chaque utilisation a 50 % de chances de révéler le nom. Une fois le nom connu, chaque utilisation a 50 % de chances d’identifier l’herbe. Ces découvertes valent pour cette infection et sont enregistrées dans la sauvegarde. Chaque utilisation peut aussi révéler une malédiction active, qui reste en vigueur."
+        "Affiche vos états actuels et les traits du personnage. En cas de maladie, l’alchimie (Alchemy) révèle son nom et l’herbe qui la guérit. Sans cette aptitude, chaque utilisation a 50 % de chances de révéler le nom. Une fois le nom connu, chaque utilisation a 50 % de chances d’identifier l’herbe. Ces découvertes valent pour cette infection et sont enregistrées dans la sauvegarde. Chaque utilisation peut aussi révéler une malédiction active, qui reste en vigueur."
       ],
       "source_sha256": "adec9e4419373baff8729413fe7595c008d82b5605b5264000412888a248a1b5"
     },
@@ -2319,14 +2319,14 @@
     "effect.313": {
       "title": "Miruvor — effet connu",
       "steps": [
-        "Le Miruvor dissipe l’étourdissement, la confusion, les hallucinations, l’empoisonnement, la cécité et la peur. Il divise le saignement par deux, rend toute la Voix et soigne 20 points de vie plus 20 % du maximum de vie, arrondis à l’inférieur. L’équipement doté de la propriété Medicine peut augmenter les soins. Le Miruvor guérit aussi la maladie et rend tous les points d’attributs perdus à cause d’elle. Les pertes dues à d’autres causes persistent."
+        "Le Miruvor dissipe l’étourdissement, la confusion, les hallucinations, l’empoisonnement, la cécité et la peur. Il divise le saignement par deux, rend toute la Voix et soigne 20 points de vie plus 20 % du maximum de vie, arrondis à l’inférieur. Un bonus de soins accordé par l’équipement peut augmenter les points de vie rendus. Le Miruvor guérit aussi la maladie et rend tous les points d’attributs perdus à cause d’elle. Les pertes dues à d’autres causes persistent."
       ],
       "source_sha256": "bec68ce42cf64555ac77518fc192aa6bf1c9749192e762c3b52be0019701fb95"
     },
     "effect.315": {
       "title": "Liqueur orque — effet connu",
       "steps": [
-        "Dissipe la peur et rend 6 points de vie plus 8 % du maximum de vie, arrondis à l’inférieur. Peut ajouter 2d4 points d’étourdissement selon votre protection. L’équipement doté de la propriété Medicine peut augmenter les soins. Tenez compte du risque même si vous êtes blessé."
+        "Dissipe la peur et rend 6 points de vie plus 8 % du maximum de vie, arrondis à l’inférieur. Peut ajouter 2d4 points d’étourdissement selon votre protection. Un bonus de soins accordé par l’équipement peut augmenter les points de vie rendus. Tenez compte du risque même si vous êtes blessé."
       ],
       "source_sha256": "9aee6e2cc935abc8f891d1c1b9305ebe47398296845d5606b225b5b2a3f94e50"
     },
@@ -2347,7 +2347,7 @@
     "effect.318": {
       "title": "Guérison — effet connu",
       "steps": [
-        "Divise le saignement par deux et rend 15 points de vie plus 16 % du maximum de vie, arrondis à l’inférieur. L’équipement doté de la propriété Medicine peut augmenter les soins. Le saignement restant peut encore infliger des dégâts. La potion guérit la maladie et rend tous les points d’attributs perdus à cause d’elle. Les pertes dues à d’autres causes persistent."
+        "Divise le saignement par deux et rend 15 points de vie plus 16 % du maximum de vie, arrondis à l’inférieur. Un bonus de soins accordé par l’équipement peut augmenter les points de vie rendus. Le saignement restant peut encore infliger des dégâts. La potion guérit la maladie et rend tous les points d’attributs perdus à cause d’elle. Les pertes dues à d’autres causes persistent."
       ],
       "source_sha256": "61d8ad7c00bdfd2d5fd96842621a6a0c5c4ddee55aebd5d9df84ca6935af3d8f"
     },
@@ -2480,7 +2480,7 @@
     "effect.383": {
       "title": "Guérison — effet connu",
       "steps": [
-        "En l’absence de maladie, cette herbe divise le saignement par deux, nourrit et rend 11 points de vie plus 12 % du maximum de vie, arrondis à l’inférieur. L’équipement doté de la propriété Medicine peut augmenter les soins. Si vous êtes malade, elle guérit toute maladie et rend les points d’attributs perdus, même avant le diagnostic. Dans ce cas, elle ne soigne ni les blessures ni le saignement et ne nourrit pas. C’est la seule herbe efficace contre la peste d’Angband. Une potion de guérison ou du Miruvor peuvent également la soigner."
+        "En l’absence de maladie, cette herbe divise le saignement par deux, nourrit et rend 11 points de vie plus 12 % du maximum de vie, arrondis à l’inférieur. Un bonus de soins accordé par l’équipement peut augmenter les points de vie rendus. Si vous êtes malade, elle guérit toute maladie et rend les points d’attributs perdus, même avant le diagnostic. Dans ce cas, elle ne soigne ni les blessures ni le saignement et ne nourrit pas. C’est la seule herbe efficace contre la peste d’Angband. Une potion de guérison ou du Miruvor peuvent également la soigner."
       ],
       "source_sha256": "c842f0dcca620c50b19116bae3aff1bfebd980e2cda284a7fb6a75a3f15f3142"
     },
@@ -2494,7 +2494,7 @@
     "effect.385": {
       "title": "Vide — effet connu",
       "steps": [
-        "Réduit les réserves de nourriture de l’équivalent d’environ 1 000 tours ordinaires, ce qui peut aggraver la faim. Si cette herbe est le remède à votre maladie actuelle, elle la guérit et rétablit les points d’attributs perdus. Dans ce cas, elle ne nourrit pas et son effet habituel ne s’applique pas."
+        "Réduit votre satiété de l’équivalent d’environ 1 000 tours ordinaires, ce qui peut aggraver la faim. Si cette herbe est le remède à votre maladie actuelle, elle la guérit et rétablit les points d’attributs perdus. Dans ce cas, elle ne nourrit pas et son effet habituel ne s’applique pas."
       ],
       "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
     },
@@ -2522,7 +2522,7 @@
     "effect.389": {
       "title": "Maladie — effet connu",
       "steps": [
-        "Un personnage en bonne santé qui mange cette herbe risque de tomber malade. L’infection fait perdre 1 point de Constitution, puis 1 point à un attribut aléatoire tous les 150 tours du joueur (300 avec Hardiness) jusqu’à la guérison. Le repos ne guérit pas la maladie. Prenez une herbe de guérison, une potion de guérison ou du Miruvor pour guérir n’importe quelle maladie et rétablit les points d’attributs perdus. L’herbe nourrit comme d’habitude. Si cette herbe est le remède à votre maladie actuelle, elle la guérit et rétablit les points d’attributs perdus. Dans ce cas, elle ne nourrit pas et son effet habituel ne s’applique pas."
+        "Un personnage en bonne santé qui mange cette herbe risque de tomber malade. L’infection fait perdre 1 point de Constitution, puis 1 point à un attribut aléatoire tous les 150 tours du joueur (300 avec Robustesse) jusqu’à la guérison. Le repos ne guérit pas la maladie. Prenez une herbe de guérison, une potion de guérison ou du Miruvor pour guérir n’importe quelle maladie et rétablir les points d’attributs perdus. L’herbe nourrit comme d’habitude. Si cette herbe est le remède à votre maladie actuelle, elle la guérit et rétablit les points d’attributs perdus. Dans ce cas, elle ne nourrit pas et son effet habituel ne s’applique pas."
       ],
       "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
     },
@@ -2536,7 +2536,7 @@
     "effect.400": {
       "title": "Lanière de viande séchée — effet connu",
       "steps": [
-        "Nourrit pendant environ 2 000 tours ordinaires. Le risque d’infection de base est de 20 %. Une infection fait perdre 1 point de Constitution, puis 1 point à un attribut aléatoire tous les 150 tours du joueur (300 avec Hardiness). Le repos ne guérit pas la maladie. Prenez une herbe de guérison, une potion de guérison ou du Miruvor pour guérir n’importe quelle maladie."
+        "Nourrit pendant environ 2 000 tours ordinaires. Le risque d’infection de base est de 20 %. Une infection fait perdre 1 point de Constitution, puis 1 point à un attribut aléatoire tous les 150 tours du joueur (300 avec Robustesse). Le repos ne guérit pas la maladie. Prenez une herbe de guérison, une potion de guérison ou du Miruvor pour guérir n’importe quelle maladie."
       ],
       "source_sha256": "60fb6ef370957c5bc80e489c5fc13dd8ee188e68604c3b1f8dd221f43c9335c1"
     },
@@ -2732,7 +2732,7 @@
     "tale.curse": {
       "title": "Une malédiction révélée",
       "steps": [
-        "{detail} Une malédiction du récit a été révélée. Consultez son effet et son niveau de cumul dans « Known Curses ». Elle peut toucher d’autres héros du même récit, au-delà de celui qui l’a révélée."
+        "{detail} Une malédiction du récit a été révélée. Consultez son effet et son niveau de cumul dans « Malédictions connues ». Elle peut toucher d’autres héros du même récit, au-delà de celui qui l’a révélée."
       ],
       "source_sha256": "643c4cbab6770e7477f7c02610dba41bb45d22e064014e86effdc4c084978e56"
     },
@@ -3460,7 +3460,7 @@
     "monster.rf3_orc": {
       "title": "Les Orques",
       "steps": [
-        "Cette créature appartient au groupe « Orc ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe des Orques. Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
@@ -3495,56 +3495,56 @@
     "monster.rf3_undead": {
       "title": "Les morts-vivants",
       "steps": [
-        "Cette créature appartient au groupe « Undead ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe des morts-vivants. Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "Les araignées",
       "steps": [
-        "Cette créature appartient au groupe « Spider ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe des araignées. Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
     "monster.rf3_wolf": {
       "title": "Les loups",
       "steps": [
-        "Cette créature appartient au groupe « Wolf ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe des loups. Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "2e143df4acfbf23db8b83fbc6063a1af2a94992d3611f360e81f35d0c99d2739"
     },
     "monster.rf3_man": {
       "title": "Les humains",
       "steps": [
-        "Cette créature appartient au groupe « Man ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe des humains. Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Les Elfes",
       "steps": [
-        "Cette créature appartient au groupe « Elf ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe des Elfes. Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "Les géants",
       "steps": [
-        "Cette créature appartient au groupe « Giant ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe des géants. Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "Les félins",
       "steps": [
-        "Cette créature appartient au groupe « Cat ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe des félins. Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
     "monster.rf3_horror": {
       "title": "Les horreurs",
       "steps": [
-        "Cette créature appartient au groupe « Horror ». Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
+        "Cette créature appartient au groupe des horreurs. Les bonus de votre arme contre certains ennemis, l’aptitude Fléau, vos quêtes et votre serment peuvent dépendre de ce groupe. Vérifiez quelles cibles ils désignent. Ses autres traits se découvrent séparément."
       ],
       "source_sha256": "989f9abe4857c60c9e33955655053c081580d90f27e24dce374fa793bf5abf22"
     },
@@ -3572,7 +3572,7 @@
     "status.full": {
       "title": "Rassasié",
       "steps": [
-        "Vous êtes rassasié pour le moment. Gardez vos provisions pour plus tard, sauf si vous avez besoin d’un autre effet d’une herbe. L’état « Rassasié » indique que vos réserves de nourriture sont suffisantes."
+        "Vous êtes rassasié pour le moment. Gardez vos provisions pour plus tard, sauf si vous avez besoin d’un autre effet d’une herbe. L’état « Rassasié » décrit votre satiété. Les points de vie et de voix ont leurs propres indicateurs."
       ],
       "source_sha256": "932c011b434c5fab5d60bc0d874351686bc760fa5397656e4afe7db36996066c"
     },
@@ -4024,7 +4024,7 @@
     "Stairs generate a new level. Your current and minimum depth govern the available routes.": "Emprunter un escalier crée un nouveau niveau. Les itinéraires possibles dépendent de votre profondeur actuelle et de la profondeur minimale.",
     "Your Health is at or below your warning threshold. Inspect known healing options and the escape route.": "Vos points de vie sont au seuil d’alerte ou en dessous. Vérifiez les soins à votre disposition et votre voie de repli.",
     "Voice fuels songs and horns. It does not regenerate while singing; stop singing to recover it.": "Les chants et les cors consomment de la voix. Cessez de chanter pour qu’elle se régénère.",
-    "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "Votre réserve de nourriture diminue au fil des tours. La faiblesse due à la faim réduit la Force. L’inanition inflige des dégâts et empêche la récupération des points de vie.",
+    "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "Votre satiété diminue au fil des tours. La faiblesse due à la faim réduit la Force. L’inanition inflige des dégâts et empêche la récupération des points de vie.",
     "This is the region you have entered. Read its effects before choosing your route.": "Vous venez d’entrer dans cette région. Consultez ses effets avant de choisir votre chemin.",
     "You have entered this cave's environmental region. Check its terrain and your relevant resistances.": "Vous entrez dans une zone particulière de cette caverne. Examinez le terrain et vérifiez vos résistances aux dangers locaux.",
     "Your quest state has changed. Read its current objective and restrictions in Quests.": "L’état de votre quête a changé. Consultez son objectif et ses contraintes dans « Quêtes ».",

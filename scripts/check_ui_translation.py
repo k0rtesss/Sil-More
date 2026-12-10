@@ -16,6 +16,13 @@ FORMATS = re.compile(
     r"%(?:\d+\$)?[#0\- +'^I]*(?:\*(?:\d+\$)?|\d+)?"
     r"(?:\.(?:\*(?:\d+\$)?|\d*))?[hljztLqZ]*[diouxXfFeEgGaAcCsSpnrvbB%]|%"
 )
+# Keep in sync with uses_literal_percent() in src/ui/ui-language.c.
+LITERAL_PERCENT_DESCRIPTIONS = {
+    "Enlarge gameplay UI text by 50%. Each menu keeps its own font choice.",
+    "Enlarge this menu's text by 50%. You can also tap B in its corner.",
+    "More stairs (50% more; double max)",
+    "Rings cost 30 percent less to create and ring slots are treated as major slots.",
+}
 SCRIPTS = {
     "bg": ("LATIN", "CYRILLIC"), "ru": ("LATIN", "CYRILLIC"),
     "uk": ("LATIN", "CYRILLIC"),
@@ -72,9 +79,10 @@ def check(code, catalogue, reference):
             assert "<unk>" not in text, (*where, "unconverted token")
             for artifact in ("Wikipedia", "Wayback Machine"):
                 assert artifact not in text or artifact in source, (*where, "model artifact")
-            tokens = FORMATS.findall(text)
-            assert tokens == FORMATS.findall(source), (*where, "format tokens", tokens)
-            assert all(not token.endswith("n") for token in tokens), (*where, "unsafe format")
+            if group != "strings" or source not in LITERAL_PERCENT_DESCRIPTIONS:
+                tokens = FORMATS.findall(text)
+                assert tokens == FORMATS.findall(source), (*where, "format tokens", tokens)
+                assert all(not token.endswith("n") for token in tokens), (*where, "unsafe format")
             assert source.count("\n") == text.count("\n"), (*where, "newlines")
             # Proper names may retain source orthography. Other alphabetic
             # characters must belong to the target script (or Latin bindings).

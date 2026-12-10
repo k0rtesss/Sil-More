@@ -808,45 +808,54 @@ static void describe_monster_movement(
         is_slowed = (m_ptr->slowed > 0);
     }
 
-    text_out(ui_text("This"));
-
-    if (l_ptr->flags3 & RF3_UNDEAD)
-        text_out_c(TERM_L_BLUE, ui_text(" undead"));
-
+    cptr kind = NULL;
     if (l_ptr->flags3 & RF3_DRAGON)
-        text_out_c(TERM_L_BLUE, ui_text(" dragon"));
+        kind = ui_text(" dragon");
     else if (l_ptr->flags3 & RF3_SERPENT)
-        text_out_c(TERM_L_BLUE, ui_text(" serpent"));
+        kind = ui_text(" serpent");
     else if (l_ptr->flags3 & RF3_VAMPIRE)
-        text_out_c(TERM_L_BLUE, ui_text(" vampire"));
+        kind = ui_text(" vampire");
     else if ((l_ptr->flags3 & (RF3_RAUKO | RF3_MAN))
         == (RF3_RAUKO | RF3_MAN))
-        text_out_c(TERM_L_BLUE, ui_text(" rauko in an assumed human form"));
+        kind = ui_text(" rauko in an assumed human form");
     else if ((l_ptr->flags3 & (RF3_RAUKO | RF3_ORC))
         == (RF3_RAUKO | RF3_ORC))
-        text_out_c(TERM_L_BLUE, ui_text(" rauko in an assumed Orc form"));
+        kind = ui_text(" rauko in an assumed Orc form");
     else if (l_ptr->flags3 & RF3_RAUKO)
-        text_out_c(TERM_L_BLUE, ui_text(" rauko"));
+        kind = ui_text(" rauko");
     else if (l_ptr->flags3 & RF3_TROLL)
-        text_out_c(TERM_L_BLUE, ui_text(" troll"));
+        kind = ui_text(" troll");
     else if (l_ptr->flags3 & RF3_ORC)
-        text_out_c(TERM_L_BLUE, " orc");
+        kind = ui_text(" orc");
     else if (l_ptr->flags3 & RF3_GIANT)
-        text_out_c(TERM_L_BLUE, ui_text(" giant"));
+        kind = ui_text(" giant");
     else if (l_ptr->flags3 & RF3_WOLF)
-        text_out_c(TERM_L_BLUE, ui_text(" wolf"));
+        kind = ui_text(" wolf");
     else if (l_ptr->flags3 & RF3_SPIDER)
-        text_out_c(TERM_L_BLUE, ui_text(" spider"));
+        kind = ui_text(" spider");
     else if (l_ptr->flags3 & RF3_CAT)
-        text_out_c(TERM_L_BLUE, ui_text(" cat"));
+        kind = ui_text(" cat");
     else if (l_ptr->flags3 & RF3_HORROR)
-        text_out_c(TERM_L_BLUE, ui_text(" horror"));
+        kind = ui_text(" horror");
     else if (l_ptr->flags3 & RF3_MAN)
-        text_out_c(TERM_L_BLUE, ui_text(" man"));
+        kind = ui_text(" man");
     else if (l_ptr->flags3 & RF3_ELF)
-        text_out_c(TERM_L_BLUE, ui_text(" elf"));
+        kind = ui_text(" elf");
+
+    if (!kind && !(l_ptr->flags3 & RF3_UNDEAD))
+    {
+        text_out(ui_text("This creature"));
+    }
     else
-        text_out(ui_text(" creature"));
+    {
+        text_out(ui_text("This"));
+        if (l_ptr->flags3 & RF3_UNDEAD)
+            text_out_c(TERM_L_BLUE, ui_text(" undead"));
+        if (kind)
+            text_out_c(TERM_L_BLUE, kind);
+        else
+            text_out(ui_text(" creature"));
+    }
 
     /* Describe location */
     if (r_ptr->level == 0)

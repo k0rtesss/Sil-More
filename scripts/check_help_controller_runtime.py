@@ -1048,6 +1048,84 @@ static void check_trigger_calibration_boundaries(void)
     puts("Trigger accepted calibration boundaries: stored 0/1/16000/32767, both triggers normal/capture/blocked/minimap neutral/press/release PASS");
 }
 
+void check_help_navigation(void)
+{
+    const int widths[] = {32, 33, 46, 80};
+    const char* labels[] = {"Prev", "Next", "Search", "Quit"};
+    const int choices[] = {HELP_CLICK_PREV, HELP_CLICK_NEXT, HELP_CLICK_SEARCH,
+        HELP_CLICK_QUIT};
+    size_t count;
+    const tutorial_locale* locales = tutorial_available_locales(&count);
+    int saved_w, saved_h;
+    int saved_mode = config.input_ui_mode;
+
+    Term_get_size(&saved_w, &saved_h);
+    config.input_ui_mode = SDL_INPUT_UI_MODE_PLATFORM;
+    assert(tutorial_load_catalogue(getenv("SIL_TEST_HELP_CATALOGUE")));
+    for (size_t language = 0; language < count; language++) {
+        tutorial_set_language(locales[language].code);
+        for (size_t w = 0; w < N_ELEMENTS(widths); w++) {
+            const int height = 12;
+            help_nav_layout nav;
+            assert(Term_resize(widths[w], height) == 0);
+            Term_clear();
+            help_draw_document_header(123, 456);
+            char header[2][81] = {{0}};
+            for (int row = 0; row < 2; row++)
+                memcpy(header[row], Term->scr->c[row], widths[w]);
+            assert(strstr(header[0], "[123/456]")
+                || strstr(header[1], "[123/456]"));
+            if (widths[w] == 32 && (streq(locales[language].code, "ru")
+                    || streq(locales[language].code, "bg"))) {
+                /* Reassemble the two header rows, excluding padded cells and
+                 * the page counter. The complete localized title must survive. */
+                char joined[160];
+                char *counter = strstr(header[1], "[123/456]");
+                assert(counter);
+                *counter = '\0';
+                help_search_trim_text(header[0]);
+                help_search_trim_text(header[1]);
+                strnfmt(joined, sizeof(joined), "%s %s", header[0], header[1]);
+                assert(streq(joined, tutorial_help_text("Gameplay Reference")));
+            }
+            help_build_navigation(&nav, widths[w] - 1);
+            int first_row = height - nav.row_count;
+            if (streq(locales[language].code, "fr") && widths[w] == 46)
+                assert(nav.row_count > 1);
+            if (widths[w] == 80)
+                assert(nav.row_count == 1);
+
+            ui_menu_click_begin();
+            help_draw_navigation(&nav, first_row);
+            for (int row = 0; row < nav.row_count; row++) {
+                size_t len = strlen(nav.rows[row]);
+                assert(len < (size_t)widths[w]);
+                assert(!memcmp(Term->scr->c[first_row + row] + 1,
+                    nav.rows[row], len));
+            }
+            for (size_t i = 0; i < N_ELEMENTS(choices); i++) {
+                const help_nav_entry* entry = &nav.entries[i];
+                assert(entry->choice == choices[i]);
+                assert(strstr(entry->text, tutorial_help_text(labels[i])));
+                cptr line = nav.rows[entry->row];
+                cptr start = strstr(line, entry->text);
+                assert(start);
+                int col = 1 + utf8_display_width_n(line, (int)(start - line));
+                int click = 0;
+                assert(ui_menu_click_get_cell_choice(col,
+                    first_row + entry->row, &click));
+                assert(click == entry->choice);
+            }
+            ui_menu_click_clear();
+        }
+    }
+    assert(Term_resize(saved_w, saved_h) == 0);
+    config.input_ui_mode = saved_mode;
+    tutorial_set_language("en");
+    tutorial_shutdown();
+    puts("Help page counter, navigation labels and pointer targets fit in 32, 33, 46 and 80 columns in every locale: PASS");
+}
+
 static void check_help(void)
 {
     const int widths[] = {32, 50, 79, 80, 81, 120};
@@ -1173,6 +1251,28 @@ void check_localized_help(void)
                 int pages = help_dynamic_build_display_pages(24, n, starts, ends);
                 assert(help_search_collect_dynamic(goal, true, g_help_record_page_max_y + 1,
                     starts, ends, pages, &matches) > 0 && matches > 0);
+                if (streq(locales[i].code, "ru")) {
+                    const char *phrase = "НЕСКОЛЬКО ПОХОДОВ ДОБУДЬТЕ";
+                    int first_match_row = -1;
+                    bool one_line = false;
+                    for (int j = 0; j < n; j++) {
+                        if (!help_search_display_row_text(j, row, sizeof(row))) continue;
+                        if (strstr(row, "несколько") && first_match_row < 0)
+                            first_match_row = j;
+                        if (SDL_strcasestr(row, phrase)) one_line = true;
+                    }
+                    assert(!one_line && first_match_row >= 0);
+                    /* One content row per page also crosses page boundaries. */
+                    pages = help_dynamic_build_display_pages(4, n, starts, ends);
+                    int target = help_search_page_for_position(first_match_row,
+                        starts, ends, pages);
+                    assert(target > 0 && target < pages);
+                    assert(help_search_collect_dynamic(phrase, true,
+                        g_help_record_page_max_y + 1, starts, ends, pages,
+                        &matches) == 1 && matches == 1);
+                    assert(g_help_search_results[0].page == target);
+                    assert(SDL_strcasestr(g_help_search_results[0].label, phrase));
+                }
             }
         }
     }
@@ -1210,6 +1310,7 @@ int main(void)
     fixture_check_binding_labels();
     fixture_check_wizard_debug_routing();
     check_help();
+    check_help_navigation();
     check_localized_help();
     term_nuke(&t);
     SDL_Quit();
@@ -1342,7 +1443,7 @@ def main():
     source = OUT / "check.c"
     # externs.h contains legacy typedefs without an include guard, so compile
     # each source under test in its own translation unit, as the game does.
-    help_start = HARNESS.index("static void check_help(void)")
+    help_start = HARNESS.index("void check_help_navigation(void)")
     main_start = HARNESS.index("int main(void)")
     help_source = OUT / "help-check.c"
     help_source.write_text('#include "angband.h"\n#include <assert.h>\n'
@@ -1370,7 +1471,7 @@ def main():
         harness = harness.replace('#include "sdl/input/sdl-gamepad.c"',
             '#include "yes-no-baseline-gamepad.c"')
     source.write_text(harness.replace('#include "ui/help.c"', '')
-        + "void check_help(void);\nvoid check_localized_help(void);\nvoid check_main_menu_shortcuts(void);\nvoid fixture_check_binding_labels(void);\nvoid fixture_check_wizard_debug_routing(void);\n" + HARNESS[main_start:], encoding="utf-8")
+        + "void check_help(void);\nvoid check_help_navigation(void);\nvoid check_localized_help(void);\nvoid check_main_menu_shortcuts(void);\nvoid fixture_check_binding_labels(void);\nvoid fixture_check_wizard_debug_routing(void);\n" + HARNESS[main_start:], encoding="utf-8")
     menu_source = OUT / "menu-check.c"
     menu_source.write_text(MENU_CHECK, encoding="utf-8")
     settings_source = OUT / "settings-check.c"

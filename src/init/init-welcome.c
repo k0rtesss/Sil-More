@@ -5,24 +5,23 @@
 #include "ui/question.h"
 #include "ui/ui-language.h"
 
-/* App-wide setup, before the opening story and the first controls guide.
- * Keep draft choices local until the last page is accepted. */
-bool first_start_welcome(void)
+/* App-wide setup shared by startup and Options. The last page applies the draft. */
+bool show_welcome_setup(void)
 {
     size_t count;
     const tutorial_locale* locales = tutorial_available_locales(&count);
     ui_question_option* languages;
-    const char* original_ui = ui_language();
-    const char* original_tutorial = tutorial_language();
-    int language = 0;
-    int language_highlight;
+    const char* original_ui = ui_preferred_language();
+    int language_highlight = 0;
     int page = 0;
     tutorial_mode mode = get_sdl_gameplay_tutorial_mode();
     bool less_text = minimum_text_mode;
     bool prefer_blitz = load_blitz_by_default;
+    /* Returning players can keep their separately configured tutorial language
+     * by continuing from the language page without selecting a language. */
+    bool use_shared_language = !sdl_config_welcome_complete();
     bool complete = false;
 
-    if (sdl_config_welcome_complete()) return true;
     languages = calloc(count + 1, sizeof(*languages));
     if (!languages) return false;
     for (size_t i = 0; i < count; ++i) {
@@ -30,9 +29,8 @@ bool first_start_welcome(void)
         languages[i].key = english ? 'e' : 0;
         languages[i].label = english ? "English (strongly recommended)" : locales[i].name;
         languages[i].attr = english ? TERM_L_GREEN : TERM_WHITE;
-        if (streq(locales[i].code, original_ui)) language = (int)i;
+        if (streq(locales[i].code, original_ui)) language_highlight = (int)i;
     }
-    language_highlight = language;
 
     screen_save();
     screen_push_supporting_panes_hidden();
@@ -60,13 +58,14 @@ bool first_start_welcome(void)
             choice = ui_question_ask_language(ui_text("A word from the developer"),
                 description, languages, (int)count + 1, language_highlight);
             if (choice < 0) break;
-            if ((size_t)choice < count) language = choice;
-            ui_set_language(locales[language].code);
-            tutorial_set_language(locales[language].code);
             language_highlight = (int)count;
             /* Let players read the developer's message in their chosen language
              * before moving on to tutorial, reading and Blitz preferences. */
-            if ((size_t)choice == count) page++;
+            if ((size_t)choice < count) {
+                ui_preview_language(locales[choice].code);
+                use_shared_language = true;
+            }
+            else page++;
         }
         else if (page == 1) {
             const ui_question_option options[] = {
@@ -130,6 +129,8 @@ bool first_start_welcome(void)
 
     free(languages);
     if (complete) {
+        ui_set_language(ui_language());
+        if (use_shared_language) tutorial_set_language(ui_language());
         op_ptr->opt[OPT_minimum_text_mode] = less_text;
         op_ptr->opt[OPT_load_blitz_by_default] = prefer_blitz;
         sdl_config_mark_welcome_complete();
@@ -138,10 +139,14 @@ bool first_start_welcome(void)
     }
     else {
         ui_set_language(original_ui);
-        tutorial_set_language(original_tutorial);
     }
     screen_pop_touch_pane_hidden();
     screen_pop_supporting_panes_hidden();
     screen_load();
     return complete;
+}
+
+bool first_start_welcome(void)
+{
+    return sdl_config_welcome_complete() || show_welcome_setup();
 }

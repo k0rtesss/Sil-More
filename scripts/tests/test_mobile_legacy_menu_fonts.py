@@ -32,7 +32,8 @@ parts += [function(settings,x) for x in ['int sdl_terminal_menu_font_px(',
     'void sdl_push_terminal_menu_scale_for(',
     'void sdl_push_terminal_menu_scale(', 'void sdl_pop_terminal_menu_scale(']]
 parts += [function(knowledge,x) for x in ['static int equipment_entry_wrap_take(',
-    'static bool equipment_entry_wrap_next(', 'static int supply_put_wrapped(',
+    'static bool equipment_entry_wrap_next(', 'static int equipment_entry_wrapped_rows(',
+    'static int supply_put_wrapped(',
     'static void knowledge_draw_status(']]
 parts += [function(knowledge,x) for x in ['static void knowledge_init_layout(',
     'static void knowledge_expand_active_column(', 'static void knowledge_expand_entry_view(',
@@ -42,13 +43,17 @@ parts += [function(knowledge,x) for x in ['static void knowledge_init_layout(',
     'static void knowledge_touch_scroll_region(', 'static void knowledge_begin_split_touch_scroll_areas(',
     'static void inventory_browser_group_status(',
     'static bool supply_take_category_return(', 'static void supply_draw_category_return(',
+    'static void inventory_browser_reserve_status(',
     'static bool supply_touch_preview_entry_select_only(',
     'static cptr supply_browser_page_text(', 'static supply_menu_page supply_browser_turn_page(',
     'static int supply_browser_page_tab_col(', 'static int supply_browser_page_token_width(',
     'static byte supply_browser_page_tab_attr(', 'static bool supply_page_header_uses_wrapped_title(',
-    'static bool supply_page_tabs_need_paging(', 'static void supply_draw_page_header(',
+    'static int supply_page_header_width(', 'static bool supply_page_tabs_need_paging(',
+    'static int supply_paged_next_tab_col(', 'static void supply_draw_page_header(',
     'static int supply_browser_page_click_choice(', 'static void supply_register_page_tabs(']]
-parts += [function(abilities,x) for x in ['static cptr ability_browser_skill_trait_suffix(',
+parts += [function(abilities,x) for x in ['static int ability_browser_wrap_take(',
+    'static bool ability_browser_wrap_next(', 'static int ability_browser_summary_width(',
+    'static int ability_browser_summary_rows(', 'static cptr ability_browser_skill_trait_suffix(',
     'static int ability_browser_build_skill_tokens(',
     'static void ability_browser_layout_skill_tabs(',
     'static void ability_browser_init_layout_normal(',
@@ -296,10 +301,13 @@ int main(void) {
   }
   if(Term->wid<55){
    assert(k.status_rows==2);char status[384];Term_clear();
+   knowledge_browser_layout footer=k;
+   inventory_browser_reserve_status(&footer,INVENTORY_MENU_GROUP_PACK);
    inventory_browser_group_status(INVENTORY_MENU_GROUP_PACK,0,status,sizeof(status));
-   knowledge_draw_status(&k,1,status);
-   assert(!strcmp(screen[k.status_row],"Volume 0.0/26.0 qt; 26.0 left"));
-   assert(!strcmp(screen[k.status_row+1],"Weight 8.3/172.8 lb"));
+   knowledge_draw_status(&footer,1,status);
+   assert(strstr(screen[footer.status_row],"Volume 0.0/26.0 qt; 26.0"));
+   assert(strstr(screen[footer.prompt_row-1],"Weight 8.3/172.8 lb"));
+   assert(footer.entry_rows>=1);
    inventory_browser_group_status(INVENTORY_MENU_GROUP_HARNESS,1,status,sizeof(status));
    assert(strstr(status,"1.3/21.0 qt")&&strstr(status,"8.3/172.8 lb"));
    inventory_browser_group_status(INVENTORY_MENU_GROUP_QUIVER,1,status,sizeof(status));

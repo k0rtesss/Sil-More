@@ -2823,11 +2823,11 @@ static float sdl_description_overlay_render_story_run(TTF_Font* font,
     return advance_w;
 }
 
-static void sdl_description_overlay_render_plain_run(
+static int sdl_description_overlay_render_plain_run(
     const description_overlay_state* overlay,
     const description_overlay_layout* layout, SDL_Texture* atlas,
     int atlas_cell_w, int atlas_cell_h, int src_row, int run_start,
-    int run_end, float row_y)
+    int run_end, int display_col, float row_y)
 {
     int run_len = run_end - run_start;
     int idx;
@@ -2835,7 +2835,7 @@ static void sdl_description_overlay_render_plain_run(
     const char* text;
 
     if (!overlay || !layout || !overlay->chars || run_len <= 0)
-        return;
+        return 0;
 
     idx = src_row * overlay->width + run_start;
     attr = overlay->attrs[idx];
@@ -2855,9 +2855,9 @@ static void sdl_description_overlay_render_plain_run(
 
             sdl_render_mono_utf8_text_cells_at(atlas, render_atlas_cell_w,
                 render_atlas_cell_h, mono_font, (float)layout->cell_w,
-                (float)layout->cell_h, layout->text_x, row_y, run_start, 0,
+                (float)layout->cell_h, layout->text_x, row_y, display_col, 0,
                 run_len, text, sdl_description_overlay_attr_color(attr));
-            return;
+            return utf8_display_width_n(text, run_len);
         }
     }
 
@@ -2867,9 +2867,10 @@ static void sdl_description_overlay_render_plain_run(
 
         sdl_description_overlay_render_char(atlas, atlas_cell_w,
             atlas_cell_h, (float)layout->cell_w, (float)layout->cell_h,
-            layout->text_x + (float)col * (float)layout->cell_w, row_y,
+            layout->text_x + (float)(display_col + col - run_start) * layout->cell_w, row_y,
             overlay->attrs[cell_idx], overlay->chars[cell_idx]);
     }
+    return run_len;
 }
 
 /*
@@ -2889,6 +2890,7 @@ static void sdl_description_overlay_render_row(
     int limit = overlay->width;
 
     int col = 0;
+    int display_col = 0;
     while (col < limit)
     {
         int idx = src_row * overlay->width + col;
@@ -2965,7 +2967,7 @@ static void sdl_description_overlay_render_row(
                 }
             }
 
-            col = bar_end;
+            col = display_col = bar_end;
             continue;
         }
 
@@ -2973,6 +2975,12 @@ static void sdl_description_overlay_render_row(
         {
             byte attr = overlay->attrs[idx];
             int run_start = col;
+            /* Blank capture cells between explicitly positioned fields retain
+             * their grid columns. Spaces written with the text advance normally. */
+            if (attr == TERM_DARK && (overlay->chars[idx] == ' ' || !overlay->chars[idx])) {
+                display_col = ++col;
+                continue;
+            }
 
             while (col < limit)
             {
@@ -2991,8 +2999,11 @@ static void sdl_description_overlay_render_row(
                 col++;
             }
 
-            sdl_description_overlay_render_plain_run(overlay, layout, atlas,
-                atlas_cell_w, atlas_cell_h, src_row, run_start, col, row_y);
+            /* The capture stores bytes, but a change of ink does not advance
+             * the next word past the continuation bytes of the previous run. */
+            display_col += sdl_description_overlay_render_plain_run(overlay,
+                layout, atlas, atlas_cell_w, atlas_cell_h, src_row, run_start,
+                col, display_col, row_y);
             continue;
         }
 
@@ -3012,6 +3023,7 @@ static void sdl_description_overlay_render_row(
             col++;
         }
         int region_end = col;
+        display_col = region_end;
 
         TTF_Font* font = sdl_description_overlay_story_font(layout->cell_h,
             slot2 ? STORY_FONT_SLOT_SECONDARY : STORY_FONT_SLOT_DEFAULT);

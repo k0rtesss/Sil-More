@@ -6,6 +6,7 @@
 #include "cave/cave-environment.h"
 #include "cave/cave-fixtures.h"
 #include "cave/cave-bridge.h"
+#include "object/object-knowledge.h"
 
 /* These floor styles are visual materials whose edge pixels depend on
  * neighboring material visibility. Keep the IDs stable with the renderer's
@@ -276,12 +277,11 @@ void note_spot(int y, int x)
     cave_environment_observe(y, x);
     sil_achievements_on_terrain_seen(y, x);
 
-    /* Hack -- memorize objects */
+    /* Memorize visible floor objects */
     for (o_ptr = get_first_object(y, x); o_ptr; o_ptr = get_next_object(o_ptr))
     {
-        /* Memorize objects */
         if (object_can_see_floor(y, x))
-            o_ptr->marked = true;
+            object_mark_floor_seen(o_ptr);
     }
 
     /* Hack -- memorize grids */

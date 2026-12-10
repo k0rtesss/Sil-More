@@ -827,53 +827,47 @@ void prt_evn(void)
         left_panel_armour_display_object(), 0);
 }
 
+static void left_panel_put_vital_label(int col, int row, int width, byte attr,
+    cptr label, cptr short_label)
+{
+    if (width <= 0)
+        return;
+
+    cptr text = ui_text(label);
+    if (strlen(text) > (size_t)width)
+        text = ui_text(short_label);
+    if (strlen(text) > (size_t)width)
+        text = short_label;
+    if (strlen(text) > (size_t)width)
+        return;
+
+    sdl_story_font_enable();
+    Term_putstr(col, row, width, attr, text);
+    sdl_story_font_disable();
+}
+
 /*
  * Prints Cur/Max hit points
  */
 void prt_hp(void)
 {
-    char tmp[32];
-    byte color;
+    char current[16], maximum[16];
     byte label_attr = panel_touch_zone_attr(SDL_PANEL_CLICK_CHARACTER,
         ROW_HP, TERM_WHITE);
     byte max_attr = panel_touch_zone_attr(SDL_PANEL_CLICK_CHARACTER,
         ROW_HP, TERM_L_GREEN);
+    byte color = panel_touch_zone_attr(SDL_PANEL_CLICK_CHARACTER, ROW_HP,
+        health_attr(p_ptr->chp, p_ptr->mhp));
+    int current_len = strnfmt(current, sizeof(current), "%d", p_ptr->chp);
+    int maximum_len = strnfmt(maximum, sizeof(maximum), "%d", p_ptr->mhp);
+    int value_col = COL_HP + LEFT_PANEL_CONTENT_WID - current_len - 1 - maximum_len;
 
-    /* Clear the line */
     Term_erase(COL_HP, ROW_HP, LEFT_PANEL_CONTENT_WID);
-
-    sdl_story_font_enable();
-
-    if (p_ptr->mhp >= 100)
-    {
-        c_put_str(label_attr, ui_text("Hth"), ROW_HP, COL_HP);
-    }
-    else
-    {
-        c_put_str(label_attr, ui_text("Health"), ROW_HP, COL_HP);
-    }
-
-    sdl_story_font_disable();
-
-    /* Get color for current HP */
-    color = health_attr(p_ptr->chp, p_ptr->mhp);
-    color = panel_touch_zone_attr(SDL_PANEL_CLICK_CHARACTER, ROW_HP, color);
-
-    /* Calculate lengths for left (current) and right (max) parts */
-    int chp_len = sprintf(tmp, "%d", p_ptr->chp);
-    int mhp_len = sprintf(tmp, "%d", p_ptr->mhp);
-    int total_len = chp_len + 1 + mhp_len; /* +1 for the slash */
-
-    /* Print current HP in color */
-    sprintf(tmp, "%d", p_ptr->chp);
-    c_put_str(color, tmp, ROW_HP, COL_HP + 12 - total_len);
-
-    /* Print slash in green */
-    c_put_str(max_attr, "/", ROW_HP, COL_HP + 12 - total_len + chp_len);
-
-    /* Print max HP in green */
-    sprintf(tmp, "%d", p_ptr->mhp);
-    c_put_str(max_attr, tmp, ROW_HP, COL_HP + 12 - total_len + chp_len + 1);
+    left_panel_put_vital_label(COL_HP, ROW_HP, value_col - COL_HP - 1,
+        label_attr, "Health", "Hth");
+    c_put_str(color, current, ROW_HP, value_col);
+    c_put_str(max_attr, "/", ROW_HP, value_col + current_len);
+    c_put_str(max_attr, maximum, ROW_HP, value_col + current_len + 1);
 }
 
 /*
@@ -1248,23 +1242,13 @@ void prt_sp(void)
         TERM_WHITE);
     byte max_attr = panel_touch_zone_attr(SDL_PANEL_CLICK_SONG, ROW_SP,
         TERM_L_GREEN);
-    int len;
+    int len = strnfmt(tmp, sizeof(tmp), "%d:%d", p_ptr->csp, p_ptr->msp);
+    int value_col = COL_SP + LEFT_PANEL_CONTENT_WID - len;
 
-    /* Clear the line */
     Term_erase(COL_SP, ROW_SP, LEFT_PANEL_CONTENT_WID);
-
-    sdl_story_font_enable();
-
-    if (p_ptr->msp >= 100)
-        c_put_str(label_attr, ui_text("Vce"), ROW_SP, COL_SP);
-    else
-        c_put_str(label_attr, ui_text("Voice"), ROW_SP, COL_SP);
-
-    sdl_story_font_disable();
-
-    len = sprintf(tmp, "%d:%d", p_ptr->csp, p_ptr->msp);
-
-    c_put_str(max_attr, tmp, ROW_SP, COL_SP + 12 - len);
+    left_panel_put_vital_label(COL_SP, ROW_SP, value_col - COL_SP - 1,
+        label_attr, "Voice", "Vce");
+    c_put_str(max_attr, tmp, ROW_SP, value_col);
 
     /* Done? */
     if (p_ptr->csp >= p_ptr->msp)
@@ -1280,10 +1264,10 @@ void prt_sp(void)
     }
 
     /* Show current mana using another color */
-    sprintf(tmp, "%d", p_ptr->csp);
+    strnfmt(tmp, sizeof(tmp), "%d", p_ptr->csp);
 
     color = panel_touch_zone_attr(SDL_PANEL_CLICK_SONG, ROW_SP, color);
-    c_put_str(color, tmp, ROW_SP, COL_SP + 12 - len);
+    c_put_str(color, tmp, ROW_SP, value_col);
 }
 
 static void hidden_left_panel_add_line_mode(hidden_overlay_line* lines,

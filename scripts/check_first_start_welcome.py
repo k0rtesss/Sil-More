@@ -42,6 +42,7 @@ struct step {
 static const char* settings_path;
 static const struct step* next_step;
 static const struct step* last_step;
+static cptr initial_ui, initial_tutorial;
 static tutorial_mode initial_mode;
 static bool initial_less;
 static bool initial_blitz;
@@ -94,12 +95,12 @@ static int choose(enum page page, int highlighted)
     assert(!sdl_config_welcome_complete() && saves == 0);
     assert(get_sdl_gameplay_tutorial_mode() == initial_mode);
     assert(minimum_text_mode == initial_less && load_blitz_by_default == initial_blitz);
+    assert(streq(ui_preferred_language(), initial_ui));
+    assert(streq(tutorial_language(), initial_tutorial));
     const struct step* step = next_step++;
     assert(step->page == page && step->highlighted == highlighted);
-    if (step->language) {
+    if (step->language)
         assert(streq(ui_language(), step->language));
-        assert(streq(tutorial_language(), step->language));
-    }
     return step->choice;
 }
 
@@ -167,6 +168,8 @@ static bool play(const struct step* sequence, size_t count)
 {
     next_step = sequence;
     last_step = sequence + count;
+    initial_ui = ui_preferred_language();
+    initial_tutorial = tutorial_language();
     bool complete = first_start_welcome();
     assert(next_step == last_step && overlay_depth == 0);
     return complete;
@@ -333,7 +336,9 @@ def welcome_translation_keys():
         value = ''.join(json.loads(token) for token in re.findall(r'"(?:\\.|[^"\\])*"', group))
         if value in ("Back", "Continue") or (len(value) > 6 and '%' not in value):
             keys.add(value)
-    keys.update(("Blitz default", "Prefer Blitz",
+    keys.update(("Game Setup",
+                 "Choose your language, tutorial, reading preferences, and default game mode.",
+                 "Blitz default", "Prefer Blitz",
                  "Prefer Blitz when resuming; start Blitz if no living character exists"))
     return sorted(keys)
 

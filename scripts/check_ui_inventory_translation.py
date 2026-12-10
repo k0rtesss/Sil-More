@@ -18,6 +18,8 @@ INSPECT = r'''
 
 static int browser_height = 40, row_reserve;
 static bool phone, portrait, equipped, saw_item, saw_title, saw_row_click, saw_tab_targets;
+static bool saw_russian_space_label;
+static bool saw_local_bow_slot;
 static char frame[256][256];
 
 bool __wrap_sdl_handheld_ui_active(void) { return phone; }
@@ -83,6 +85,8 @@ static void inspect_browser(void)
         if (!phone && y == 0)
             inspect_desktop_tabs(row);
         saw_title |= strstr(row, local_title) != NULL;
+        saw_russian_space_label |= strstr(row, "свободно") != NULL;
+        saw_local_bow_slot |= strstr(row, ui_text("Bow")) != NULL;
         const char *entry = strstr(row, item);
         if (entry && y < Term->hgt - row_reserve - 1) {
             item_in_frame = true;
@@ -109,7 +113,7 @@ LOCALES = r'''
 static void check_locales(cptr output)
 {
     const char *languages[] = {"ru", "ja", "ko", "zh"};
-    const int viewports[][3] = {{120,40,0}, {80,24,0}, {64,24,0}, {51,16,4}, {51,10,4}};
+    const int viewports[][3] = {{120,40,0}, {80,24,0}, {64,24,0}, {51,16,4}, {51,10,4}, {45,35,4}};
     const int preview[] = {'!'};
 
     for (size_t l = 0; l < N_ELEMENTS(languages); ++l) {
@@ -122,6 +126,8 @@ static void check_locales(cptr output)
             for (int page = 0; page < 2; ++page) {
                 equipped = mixed_harness = page != 0;
                 saw_item = saw_title = saw_row_click = saw_tab_targets = false;
+                saw_russian_space_label = false;
+                saw_local_bow_slot = false;
                 printf("%s %s at %dx%d: ", languages[l], equipped ? "Equipped" : "Inventory",
                     browser_width, browser_height);
                 fflush(stdout);
@@ -134,6 +140,8 @@ static void check_locales(cptr output)
                 }
                 assert(saw_title && saw_item && saw_row_click);
                 assert(phone || saw_tab_targets);
+                if (browser_width == 45 && streq(languages[l], "ru"))
+                    assert(equipped ? saw_local_bow_slot : saw_russian_space_label);
                 char path[2048];
                 strnfmt(path, sizeof(path), "%s/%s-%s-%dx%d.txt", output,
                     languages[l], equipped ? "equipped" : "inventory", browser_width, browser_height);
