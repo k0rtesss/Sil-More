@@ -52,11 +52,28 @@ int __wrap_ui_question_ask_language(cptr heading, cptr description,
     ++language_picker_calls;
     size_t locale_count;
     const tutorial_locale *locales = tutorial_available_locales(&locale_count);
-    assert(streq(heading, ui_text("Interface language")));
-    assert(streq(description,
-        ui_text("Choose the language for menus, controls, status text, and messages.")));
+    bool monsters = streq(heading, ui_text("Monster language"));
+    bool items = streq(heading, ui_text("Item language"));
+    if (streq(heading, ui_text("Ability language"))) {
+        assert(streq(description, ui_text("Choose the language for ability names, effects, and lore.")));
+        assert((size_t)count == locale_count + 1 && initial >= 0 && initial < count);
+        assert(streq(answers[0].label, ui_text("Follow interface language")));
+        assert(streq(ability_preferred_language(), initial ? locales[initial - 1].code : "ui"));
+        for (int i = 1; i < count; ++i) {
+            assert(streq(answers[i].label, locales[i - 1].name));
+            assert(!answers[i].disabled);
+        }
+        return __real_ui_question_ask_language(heading, description, answers, count, initial);
+    }
+    assert(items || monsters || streq(heading, ui_text("Interface language")));
+    assert(streq(description, ui_text(items
+        ? "Choose the language for item names and descriptions, including artefacts and special items."
+        : monsters
+        ? "Choose the language for monster names and descriptions."
+        : "Choose the language for menus, controls, status text, and messages.")));
     assert((size_t)count == locale_count && initial >= 0 && initial < count);
-    assert(streq(locales[initial].code, ui_language()));
+    assert(streq(locales[initial].code, items ? item_language()
+        : monsters ? monster_language() : ui_language()));
     for (int i = 0; i < count; ++i) {
         assert(streq(answers[i].label, locales[i].name));
         assert(!answers[i].disabled);
@@ -258,6 +275,57 @@ static void check_languages(void)
     keys("l\177o"); do_cmd_options(); consumed();
     assert(streq(ui_language(), "en") && app_saves == 3 + (int)count);
     assert(language_picker_calls == 4 + (int)count);
+    assert(streq(monster_language(), "en"));
+    int saved = app_saves;
+    keys("m\033o"); do_cmd_options(); consumed();
+    keys("m\ro"); do_cmd_options(); consumed();
+    assert(streq(monster_language(), "en") && app_saves == saved);
+    next_click = OPTIONS_MONSTER_LANGUAGE;
+    keys("\177"); assert(options_menu(&focus) == OPTIONS_MONSTER_LANGUAGE); consumed();
+    for (size_t i = 1; i <= count; ++i) {
+        next_click = (int)(i % count);
+        keys("m\177o"); do_cmd_options(); consumed();
+        assert(streq(monster_language(), locales[i % count].code));
+        assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
+        assert(app_saves == saved + (int)i);
+        assert(find_row(settings_language_name(monster_language())) >= 0);
+    }
+    saved = app_saves;
+    keys("n\033o"); do_cmd_options(); consumed();
+    keys("n\ro"); do_cmd_options(); consumed();
+    assert(streq(item_language(), "en") && app_saves == saved);
+    next_click = OPTIONS_ITEM_LANGUAGE;
+    keys("\177"); assert(options_menu(&focus) == OPTIONS_ITEM_LANGUAGE); consumed();
+    for (size_t i = 1; i <= count; ++i) {
+        next_click = (int)(i % count);
+        keys("n\177o"); do_cmd_options(); consumed();
+        assert(streq(item_language(), locales[i % count].code));
+        assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
+        assert(streq(monster_language(), "en") && app_saves == saved + (int)i);
+        assert(find_row(settings_language_name(item_language())) >= 0);
+    }
+    saved = app_saves;
+    assert(streq(ability_preferred_language(), "ui"));
+    keys("v\033o"); do_cmd_options(); consumed();
+    keys("v\ro"); do_cmd_options(); consumed();
+    assert(app_saves == saved && streq(ability_preferred_language(), "ui"));
+    next_click = OPTIONS_ABILITY_LANGUAGE;
+    keys("\177"); assert(options_menu(&focus) == OPTIONS_ABILITY_LANGUAGE); consumed();
+    for (size_t i = 0; i < count; ++i) {
+        next_click = (int)i + 1;
+        keys("v\177o"); do_cmd_options(); consumed();
+        assert(streq(ability_preferred_language(), locales[i].code));
+        assert(streq(ability_language(), locales[i].code));
+        assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
+        assert(streq(monster_language(), "en") && streq(item_language(), "en"));
+        assert(app_saves == saved + (int)i + 1);
+        assert(find_row(settings_language_name(ability_language())) >= 0);
+    }
+    next_click = 0;
+    keys("v\177o"); do_cmd_options(); consumed();
+    assert(streq(ability_preferred_language(), "ui"));
+    assert(find_row(ui_text("Follow interface language")) >= 0);
+    assert(app_saves == saved + (int)count + 1);
     tutorial_set_language("en");
     printf("All %zu interface locales are selectable through Options; keyboard, click, cancel and separate tutorial preference: PASS\n", count);
 }
@@ -342,6 +410,58 @@ static void check_handheld_settings_labels(void)
     config.bigger_font=old_big;
     memcpy(config.menu_bigger_font,old_menus,sizeof(old_menus));
     puts("Handheld normal-font settings preserve complete semantic labels and Russian/Bulgarian animation values at 50 columns: PASS");
+}
+
+static int require_full_settings_pair(cptr label, cptr value)
+{
+    char expected[512];
+    strnfmt(expected, sizeof(expected), "%s\t%s", ui_text(label), ui_text(value));
+    for (int i = 0; i < row_count; i++)
+        if (streq(labels[i], expected)) return i;
+    fprintf(stderr, "%s: missing full setting pair %s\n", ui_language(), expected);
+    abort();
+}
+
+static void check_localized_settings_capacity(void)
+{
+    static const int gameplay[] = {
+        OPT_active_weapon_switch_confirm, OPT_assassination_over_charge,
+        OPT_lockpick_minigame, OPT_chest_trap_minigame,
+    };
+    static const cptr locales[] = { "bg", "ru", "uk" };
+    int width, height;
+    Term_get_size(&width, &height);
+    assert(Term_resize(45, height) >= 0);
+    force_handheld = force_semantic_active = true;
+    for (size_t i = 0; i < N_ELEMENTS(locales); i++)
+    {
+        ui_set_language(locales[i]);
+        keys("\033");
+        do_cmd_pane_settings();
+        consumed();
+        char distance[24];
+        strnfmt(distance, sizeof(distance), "%d", get_sdl_camera_center_clearance_horizontal());
+        require_full_settings_pair("Camera Horizontal Recenter Distance", distance);
+#if SIL_SDL_MOBILE_BUILD
+        require_full_settings_pair("Portrait Button Wheel Position",
+            get_sdl_touch_round_portrait_centered() ? "smart center" : "side lane");
+        require_full_settings_pair("Use Unsafe Area (notch/cutout area)",
+            get_sdl_use_unsafe_area() ? "yes" : "no");
+#endif
+
+        inspect(GAMEPLAY_PAGE);
+        for (size_t opt = 0; opt < N_ELEMENTS(gameplay); opt++)
+            require_full_settings_pair(option_desc[gameplay[opt]],
+                op_ptr->opt[gameplay[opt]] ? "yes" : "no ");
+        inspect(VISUAL_PAGE);
+        int facing = require_full_settings_pair(option_desc[OPT_mirror_monster_tile_facing],
+            op_ptr->opt[OPT_mirror_monster_tile_facing] ? "yes" : "no ");
+        assert(strlen(labels[facing]) > 159);
+    }
+    force_semantic_active = force_handheld = false;
+    ui_set_language("en");
+    assert(Term_resize(width, height) >= 0);
+    puts("Long Bulgarian, Russian and Ukrainian Display/Gameplay/Visual pairs reach the renderer in full: PASS");
 }
 
 static void check_diagnostics(void)
@@ -464,26 +584,54 @@ static void check_persistence(void)
     for (size_t i = 0; i < count; ++i) {
         cptr interface_code = locales[i].code;
         cptr tutorial_code = locales[(i + 1) % count].code;
+        cptr monster_code = locales[(i + 2) % count].code;
+        cptr item_code = locales[(i + 3) % count].code;
+        cptr ability_code = locales[(i + 4) % count].code;
         ui_set_language(interface_code);
         tutorial_set_language(tutorial_code);
+        monster_set_language(monster_code);
+        item_set_language(item_code);
+        ability_set_language(ability_code);
         assert(sdl_config_save(config_file, &config, profiles, SDL_PANE_PROFILE_COUNT));
         ui_set_language(tutorial_code);
         tutorial_set_language(interface_code);
+        monster_set_language(interface_code);
+        item_set_language(interface_code);
+        ability_set_language("ui");
         sdl_config_load_app_options(config_file);
         assert(streq(ui_language(), interface_code));
         assert(streq(tutorial_language(), tutorial_code));
+        assert(streq(monster_language(), monster_code));
+        assert(streq(item_language(), item_code));
+        assert(streq(ability_preferred_language(), ability_code));
     }
 
-    const char bad_config[] = "{\"appOptions\":{\"uiLanguage\":\"invalid\",\"tutorialLanguage\":\"fr\"}}";
+    const char bad_config[] = "{\"appOptions\":{\"uiLanguage\":\"invalid\",\"tutorialLanguage\":\"fr\",\"monsterLanguage\":\"bad\",\"itemLanguage\":\"bad\",\"abilityLanguage\":\"bad\"}}";
     assert(SDL_SaveFile(config_file, bad_config, sizeof(bad_config) - 1));
     sdl_config_load_app_options(config_file);
     assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
+    assert(streq(monster_language(), "en"));
+    assert(streq(item_language(), "en"));
+    assert(streq(ability_preferred_language(), "en"));
     ui_set_language("de");
+    monster_set_language("ja");
+    item_set_language("ko");
+    ability_set_language("ru");
     const char old_config[] = "{\"appOptions\":{\"tutorialLanguage\":\"fr\"}}";
     assert(SDL_SaveFile(config_file, old_config, sizeof(old_config) - 1));
     sdl_config_load_app_options(config_file);
     assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
-    printf("All %zu interface locales round-trip separately; legacy and invalid settings select English: PASS\n", count);
+    assert(streq(monster_language(), "en"));
+    assert(streq(item_language(), "en"));
+    assert(streq(ability_preferred_language(), "ui"));
+    ui_set_language("fr");
+    assert(streq(ability_language(), "fr"));
+    assert(sdl_config_save(config_file, &config, profiles, SDL_PANE_PROFILE_COUNT));
+    ability_set_language("en");
+    sdl_config_load_app_options(config_file);
+    assert(streq(ability_preferred_language(), "ui") && streq(ability_language(), "fr"));
+    ui_set_language("en");
+    printf("All %zu interface, monster, item and ability locales round-trip separately. Legacy and invalid settings: PASS\n", count);
 }
 
 static void check_minimum_text_option(void)
@@ -642,7 +790,8 @@ def main():
     char filename[2048]; strnfmt(filename, sizeof(filename), "%s/settings.json", argv[2]);
     config_file = filename;
     ANGBAND_DIR_HELP = argv[3];
-    check_categories(); check_navigation(); check_languages(); check_handheld_settings_labels(); check_diagnostics();
+    check_categories(); check_navigation(); check_languages(); check_handheld_settings_labels();
+    check_localized_settings_capacity(); check_diagnostics();
     check_progress_reset_warnings(); check_extra_controls();
     check_alarm_option(); check_minimum_text_option(); check_persistence(); check_ui_messages();
     check_catalogue_fallbacks(argv[2]);

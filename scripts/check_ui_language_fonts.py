@@ -49,7 +49,8 @@ static void check_glyphs(TTF_Font *font, cptr code, cptr text)
     assert(!missing);
 }
 
-static Uint64 cell_pixels(sdl_view *view, cptr glyph, bool expect_ink)
+static Uint64 cell_pixels(sdl_view *view, cptr glyph, bool expect_ink,
+    bool expect_wide)
 {
     assert(!Term_clear());
     assert(!Term_putstr(2, 1, -1, TERM_WHITE, glyph));
@@ -60,11 +61,16 @@ static Uint64 cell_pixels(sdl_view *view, cptr glyph, bool expect_ink)
     assert(pixels);
     Uint64 hash = 1;
     int bright = 0;
+    int last_ink_column = -1;
     for (int y = 0; y < pixels->h; y++) {
         for (int x = 0; x < pixels->w; x++) {
             Uint8 r, g, b, a;
             assert(SDL_ReadSurfacePixel(pixels, x, y, &r, &g, &b, &a));
-            if (r || g || b) bright++;
+            if (r || g || b) {
+                bright++;
+                if (x > last_ink_column)
+                    last_ink_column = x;
+            }
             hash = hash * 33 + r;
         }
     }
@@ -73,6 +79,10 @@ static Uint64 cell_pixels(sdl_view *view, cptr glyph, bool expect_ink)
         fprintf(stderr, "%s U+%04X yielded %d bright pixels\n", ui_language(),
             (unsigned)SDL_StepUTF8(&glyph, NULL), bright);
         assert(bright > 4);
+    }
+    if (expect_wide) {
+        assert(last_ink_column >= view->cell_w
+            && "East Asian glyph was squeezed into one cell");
     }
     return hash;
 }
@@ -166,14 +176,15 @@ static void check_sample(sdl_view *view, cptr code, cptr label, cptr glyph)
     assert(sdl_ui_text_texture(font, label, ink, &w, &h));
     assert(w > 4 && h > 4 && w <= width && h <= height);
 
-    Uint64 localized = cell_pixels(view, glyph, true);
+    bool wide = streq(code, "ja") || streq(code, "ko") || streq(code, "zh");
+    Uint64 localized = cell_pixels(view, glyph, true, wide);
     ui_set_language("en");
-    if (streq(code, "ja") || streq(code, "ko") || streq(code, "zh")) {
+    if (wide) {
         /* Rasterize the same UTF-8 glyph without a matching interface face,
          * then switch back at the same size and compare the real glyph. */
-        assert(localized != cell_pixels(view, glyph, false));
+        assert(localized != cell_pixels(view, glyph, false, false));
         ui_set_language(code);
-        assert(localized == cell_pixels(view, glyph, true));
+        assert(localized == cell_pixels(view, glyph, true, true));
     }
 }
 
@@ -312,13 +323,38 @@ static int check_catalogues(cptr path)
     cJSON_ArrayForEach(item, catalogues) {
         cptr code = item->string;
         assert(cJSON_IsString(item));
-        ui_set_language(code);
-        assert(streq(ui_language(), code));
+        monster_set_language("en");
+        item_set_language("en");
+        if (prefix(code, "monsters.")) {
+            code += strlen("monsters.");
+            ui_set_language("en");
+            ability_set_language("ui");
+            monster_set_language(code);
+            assert(streq(monster_language(), code));
+        } else if (prefix(code, "items.")) {
+            code += strlen("items.");
+            ui_set_language("en");
+            ability_set_language("ui");
+            item_set_language(code);
+            assert(streq(item_language(), code));
+        } else if (prefix(code, "abilities.")) {
+            code += strlen("abilities.");
+            ui_set_language("en");
+            ability_set_language(code);
+            assert(streq(ability_language(), code));
+        } else {
+            ability_set_language("ui");
+            ui_set_language(code);
+            assert(streq(ui_language(), code));
+        }
         tutorial_set_language(streq(code, "ja") ? "zh" : "ja");
         for (int slot = 0; slot < STORY_FONT_SLOTS; slot++)
             check_glyphs(sdl_story_font_for_height_slot(22, slot), code, item->valuestring);
         count++;
     }
+    ability_set_language("ui");
+    item_set_language("en");
+    monster_set_language("en");
     cJSON_Delete(catalogues);
     return count;
 }
@@ -394,12 +430,20 @@ int main(int argc, char **argv)
 '''
 
 
-def repertoire(path):
+def repertoire(path, domains=("strings", "messages")):
     catalogue = json.loads(path.read_text(encoding="utf-8"))
-    text = {char for domain in ("strings", "messages")
+    text = {char for domain in domains
             for entry in catalogue[domain].values() for char in entry
             if not char.isspace()}
     return "".join(sorted(text))
+
+
+def serial_repertoire(path, group):
+    entries = json.loads(path.read_text(encoding="utf-8"))[group]
+    return "".join(sorted({ch for entry in entries.values()
+                           for row in (entry, entry.get("emberfall", {}))
+                           for value in row.values() if isinstance(value, str)
+                           for ch in value if not ch.isspace()}))
 
 
 def main():
@@ -434,6 +478,11 @@ def main():
                    cwd=BUILD, env=env, check=True)
     locales = () if args.samples_only else args.language or LANGUAGES
     repertoires = {code: repertoire(ROOT / f"lib/help/ui.{code}.json") for code in locales}
+    repertoires.update({f"items.{code}": repertoire(
+        ROOT / f"lib/help/items.{code}.json", ("names", "descriptions")) for code in locales})
+    for group in ("abilities", "monsters"):
+        repertoires.update({f"{group}.{code}": serial_repertoire(
+            ROOT / f"lib/help/{group}.{code}.json", group) for code in locales})
     fixtures = OUT / "repertoires.json"
     fixtures.write_text(json.dumps(repertoires, ensure_ascii=False), encoding="utf-8")
     command = [str(exe), str(fixtures)]

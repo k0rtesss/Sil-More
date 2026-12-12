@@ -4459,7 +4459,9 @@ bool sdl_display_pixel_map(int* cy, int* cx)
     source_w = map_cols * TILE_SIZE;
     source_h = map_rows * TILE_SIZE;
     canvas_w = d->cols * d->cell_w;
-    canvas_h = (get_sdl_bigger_font() && g_minimap.active ? d->rows
+    bool wrapped_prompt = g_minimap.active
+        && (get_sdl_menu_bigger_font() || sdl_touch_only_device_active());
+    canvas_h = (wrapped_prompt ? d->rows
         : (d->rows > 1 ? d->rows - 1 : d->rows)) * d->cell_h;
     if (source_w <= 0 || source_h <= 0 || canvas_w <= 0 || canvas_h <= 0)
         return false;
@@ -4592,7 +4594,7 @@ bool sdl_display_pixel_map(int* cy, int* cx)
         map_dst.y = ((float)canvas_h - map_dst.h) * 0.5f;
     }
     sdl_minimap_store_map_layout(&map_dst, min_y, min_x, max_y, max_x);
-    if (get_sdl_bigger_font() && g_minimap.active) {
+    if (wrapped_prompt) {
         SDL_Rect clip = {(int)viewport.x, (int)viewport.y,
             (int)viewport.w, (int)viewport.h};
         SDL_SetRenderClipRect(g_state.renderer, &clip);

@@ -13,21 +13,6 @@
 static bool queue_deferred_pickup_pack_drop(int item, int amount, bool refill_oil_pool);
 static void flush_deferred_pickup_drop(void);
 
-static void strip_brass_lantern_turns_suffix(char* o_name, const object_type* o_ptr)
-{
-    char* fuel_suffix;
-
-    if (!o_name || !o_ptr)
-        return;
-
-    if (o_ptr->tval != TV_LIGHT || o_ptr->sval != SV_LIGHT_LANTERN)
-        return;
-
-    fuel_suffix = strstr(o_name, " (");
-    if (fuel_suffix && strstr(fuel_suffix, " turns)"))
-        *fuel_suffix = '\0';
-}
-
 static void give_player_item_internal(object_type* o_ptr,
     object_storage_type destination)
 {
@@ -43,8 +28,10 @@ static void give_player_item_internal(object_type* o_ptr,
 
     if (slot == SUPPLIES_INDEX)
     {
-        object_desc(o_name, sizeof(o_name), &copy, true, 3);
-        strip_brass_lantern_turns_suffix(o_name, &copy);
+        if (copy.tval == TV_LIGHT && copy.sval == SV_LIGHT_LANTERN)
+            object_desc_without_fuel(o_name, sizeof(o_name), &copy);
+        else
+            object_desc(o_name, sizeof(o_name), &copy, true, 3);
         char label = supplies_label_char();
         if (!label)
             label = 'a';
@@ -332,6 +319,17 @@ static void format_staff_prompt_name(char* buf, size_t max,
     if (!o_ptr || !o_ptr->k_idx)
         return;
 
+    if (o_ptr->tval == TV_STAFF && object_aware_p(o_ptr) && !streq(item_language(), "en"))
+    {
+        /* Omit the material in the channel prompt, without revealing affixes. */
+        if (object_known_p(o_ptr))
+        {
+            object_desc_spoil(buf, max, o_ptr, pref, 0);
+            return;
+        }
+        if (object_kind_translated_name(buf, max, o_ptr->k_idx))
+            return;
+    }
     object_desc(full, sizeof(full), o_ptr, pref, 0);
 
     if (o_ptr->tval != TV_STAFF)

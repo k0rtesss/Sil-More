@@ -127,6 +127,59 @@ static void check_recall_color_spacing(void)
     puts("Colored Cyrillic recall preserves monochrome glyph positions, intentional spaces and fixed columns PASS");
 }
 
+static void check_mixed_item_capture(void)
+{
+    term scratch;
+    term *previous = Term;
+    text_out_wrap_region region;
+    int cols = sdl_description_overlay_capture_cols(100, true);
+    int control_rows, control_cols, control_pixels;
+    assert(sdl_description_overlay_capture_flow(false, true, false, cols,
+        &control_rows, &control_cols, &control_pixels));
+    assert(term_init(&scratch, 4 * cols + 1, 120, 16) == 0);
+    Term_activate(&scratch);
+    text_out_wrap = cols;
+    text_out_indent = 0;
+    text_out_wrap_region_push(control_rows, control_cols, control_pixels, &region);
+    for (int i = 0; i < 4; i++) {
+        text_out_to_screen_overlay_mono(TERM_WHITE,
+            "Предмет можно держать наготове в разгрузке или убрать в рюкзак. "
+            "Дальность метания: ");
+        text_out_to_screen_overlay_mono(TERM_YELLOW, "11");
+        text_out_to_screen_overlay_mono(TERM_WHITE,
+            " кл. (Dagger, 界). Наносит урон при попадании.\n");
+    }
+    int widest_body = 0, colored_digits = 0;
+    for (int y = 0; y < scratch.scr->cy; y++) {
+        cptr line = scratch.scr->c[y];
+        int used = scratch.wid;
+        while (used && (line[used - 1] == ' ' || line[used - 1] == '\0')) used--;
+        for (int x = 0; x < used;) {
+            int bytes = utf8_sequence_len_n(line + x, used - x);
+            assert(bytes > 0);
+            if ((unsigned char)line[x] >= 0x80) assert(bytes > 1);
+            if (scratch.scr->a[y][x] == TERM_YELLOW && line[x] == '1')
+                colored_digits++;
+            x += bytes;
+        }
+        int cells = utf8_display_width_n(line, used);
+        assert(cells <= (y < control_rows ? control_cols : cols));
+        if (y >= control_rows) widest_body = MAX(widest_body, cells);
+    }
+    assert(widest_body > 3 * cols / 4 && colored_digits == 8);
+    text_out_wrap_region_pop(&region);
+    text_out_wrap = 0;
+    Term_activate(previous);
+    term_nuke(&scratch);
+
+    description_overlay_layout layout = {.visible_cols = 12, .cell_w = 12};
+    cptr caption = "Прокрутить страницу";
+    int fitted = sdl_description_overlay_fit_footer(NULL, &layout, caption, "1/5");
+    assert(fitted == (int)strlen("Прокрути"));
+    assert(utf8_display_width_n(caption, fitted) == 8);
+    puts("Mixed UTF-8 item rows fill the panel, preserve color and fit beneath controls; the footer leaves room for scrolling PASS");
+}
+
 int main(int argc,char **argv){
     assert(argc==6);setbuf(stdout,NULL);log_set_quiet(true);
     width=atoi(argv[1]);height=atoi(argv[2]);density=atof(argv[3]);
@@ -142,6 +195,7 @@ int main(int argc,char **argv){
     for(int big=0;big<2;big++) {
         config.bigger_font=big;
         check_capture(true);check_capture(false);
+        check_mixed_item_capture();
     }
     check_recall_color_spacing();
     Term_activate(NULL);term_nuke(&base);

@@ -1,0 +1,881 @@
+{
+  "version": 1,
+  "language": "fi",
+  "abilities": {
+    "0": {
+      "name": "Voimaisku",
+      "effect": "Lähitaistelun vahinkonoppiin +1 sivu. Kriittisen osuman perusarvo nousee 1 pisteen.",
+      "lore": "Beleriandin taisteluissa Fingolfinin noldor löivät niin, että kilvet säleilivät ja kypärät halkesivat. Sellaisessa iskussa oli vähän sijaa miekkailun hienouksille.",
+      "emberfall": {
+        "lore": "Romupinoja halkoessaan valimon vartijat oppivat panemaan koko painonsa iskuun, vaikka terää oli silloin vaikeampi ohjata."
+      }
+    },
+    "1": {
+      "name": "Tarkkuus",
+      "effect": "Lähitaistelun kriittisen osuman perusarvo laskee arvosta 7 arvoon 5.",
+      "lore": "Anfauglithin tasangolla Fingolfin tanssi Morgothin nuijan alta, ja Ringil löysi jokaisen raon Mustan ruhtinaan rautakruunusta.",
+      "emberfall": {
+        "lore": "Harjoitusterän liitujälki suojalevyn reunassa kertoo, mistä kapeasta raosta isku olisi päässyt läpi."
+      }
+    },
+    "2": {
+      "name": "Takaisku",
+      "effect": "Voit sysätä vihollista lähitaistelussa ruudun taaksepäin, jäällä seisovaa vihollista kaksi ruutua. Voimaasi verrataan vihollisen kuntoon.",
+      "lore": "Nirnaeth Arnoediadissa Huor ja Húrin murtautuivat örkkien rivien läpi. Viholliset horjuivat taaksepäin edainin rynnäkön tieltä.",
+      "emberfall": {
+        "lore": "Vedenottolaiturilla yksikin horjahdus voi ratkaista taistelun, kun isket vihollisen tasapainosta ja pakotat tämän perääntymään."
+      }
+    },
+    "3": {
+      "name": "Heitto",
+      "effect": "Heittoaseilla hyökkäykseen +1. Etäisyyshaitat puolittuvat ja kriittinen osuma on helpompi saada. Heittoaseet vievät varustevyössä 20% vähemmän tilaa. Voit pikaheittää tikareita vyöltä, jos et ole varustanut lähitaisteluasetta tai jos käytössäsi on yhden tai puolentoista käden lähitaisteluase, heittoase tai lyhytjousi. Ensimmäinen käytössä olevan aseen vaihto ennen seuraavaa toimintoa on ilmainen heittoaseiden välillä. Vartija sallii myös vaihdon lähitaisteluaseen ja heittoaseen tai kahden lähitaisteluaseen välillä. Monipuolisuus sallii vaihdon myös jousen ja heittoaseen tai kahden jousen välillä. Molemmilla kyvyillä ensimmäinen vaihto on aina ilmainen.",
+      "lore": "Doriathin rajalla Thingolin vartijat kaatoivat tunkeilijat heittokeihäillään jo ennen kuin nämä ehtivät Neldorethin lumottujen puiden alle.",
+      "emberfall": {
+        "lore": "Laiturien tiedustelijat pitivät terät ja heittokeihäät kummankin käden ulottuvilla, ja heitto, veto ja aseen vaihto sulautuivat yhdeksi liikkeeksi."
+      }
+    },
+    "4": {
+      "name": "Salkoasetaidot",
+      "effect": "Salkoaseilla hyökkäykseen +2 lähitaistelun ollessa käytössä. Kun odotat (z/5) tai vaihdat kaukotaistelusta lähitaisteluun, asetat salkoaseen valmiiksi ja saat ilmaisia hyökkäyksiä lähestyviä vihollisia vastaan.",
+      "lore": "Gondolinin tuhoutuessa Turgonin keihäsmiehet pitivät sillat ja kapeikot keihäät tanassa balrogeja ja örkkejä vastassa.",
+      "emberfall": {
+        "lore": "Pitkä varsi sulkee huoltokäytävän ilman porttiakin, kun pidät kärjen vakaana lähestyvän vihollisen tiellä."
+      }
+    },
+    "5": {
+      "name": "Rynnäkkö",
+      "effect": "Voimaan ja ketteryyteen +3, kun hyökkäät heti liikuttuasi kohti kohdetta.",
+      "lore": "Dagor Aglarebissa Fingolfinin ratsumiehet syöksyivät Hithlumista Ard-galeniin. Jokaisessa iskussa oli koko ratsun vauhti.",
+      "emberfall": {
+        "lore": "Ensimmäinen askel määrää hyökkäyksen suunnan, ja seuraava tuo sinut perille yhtä aikaa aseen kanssa."
+      }
+    },
+    "6": {
+      "name": "Jatkolyönti",
+      "effect": "Kun surmaat vihollisen, jatkat hyökkäystä seuraavaan viereisessä ruudussa olevaan viholliseen.",
+      "lore": "Brethilin metsissä Beleg Väkeväjousi raivasi tiensä örkkien halki. Yhden kaatanut isku jatkoi matkaansa kohti seuraavaa.",
+      "emberfall": {
+        "lore": "Kaatuva vastustaja avaa täyteen käytävään hetkeksi aukon, johon jatkat samaa lyöntiä ennen kuin seuraava ehtii sulkea sen."
+      }
+    },
+    "7": {
+      "name": "Seivästys",
+      "effect": "Iske vastustajan läpi ja osu myös tämän takana olevaan viholliseen. Vain salkoaseilla ja suurmiekoilla.",
+      "lore": "Dagor Bragollachin palavilla tasangoilla viholliset seisoivat niin tiheässä, että noldorin keihäs saattoi haavoittaa kahta yhdellä pistolla.",
+      "emberfall": {
+        "lore": "Ahtaassa oviaukossa pitkä pisto voi ulottua ensimmäisen rivin läpi aina seuraavaan asti."
+      }
+    },
+    "8": {
+      "name": "Hienovaraisuus",
+      "effect": "Lähitaistelun kriittisen osuman perusarvo laskee 2 pistettä, kun käytät yhden käden asetta ja toinen kätesi on vapaa.",
+      "lore": "Narogin rannalla Nargothrondin miekkailijat harjoittelivat terä toisessa kädessä, toinen vapaana. Pieninkin aukko suojauksessa riitti.",
+      "emberfall": {
+        "lore": "Vapaa käsi vakauttaa asentosi ja kätkee pistosta kielivän painonsiirron, jolloin ainoa teräsi osuu tarkasti."
+      }
+    },
+    "9": {
+      "name": "Pyörrehyökkäys",
+      "effect": "Kun hyökkäät yhden viereisen vihollisen kimppuun, saat ilmaisen hyökkäyksen kaikkia viereisiä vihollisia vastaan. Vaatii 5 avointa viereistä ruutua. Toimii myös sivusta ja perääntyessä hyökätessä.",
+      "lore": "Kun viholliset saartoivat Turgonin Vinyamarissa, hänestä tuli teräspyörre, joka piti koko renkaan loitolla.",
+      "emberfall": {
+        "lore": "Leveällä huoltotasanteella mahdut pyörähtämään ja pyyhkäisemään terällä kaikkien saartajien suojausten ohi."
+      }
+    },
+    "10": {
+      "name": "Hallinta-alue",
+      "effect": "Jos et liikkunut viime vuorolla, saat ilmaisen hyökkäyksen, kun vastustaja liikkuu kahden sinua ympäröivän viereisen ruudun välillä.",
+      "lore": "Maedhrosin liiton päälliköt pitivät puolensa järkähtämättä. Joka yritti pujahtaa heidän ohitseen, sai pian tuntea terän.",
+      "emberfall": {
+        "lore": "Risteystä vartioidessa seuraat vihollisen kulkureittiä ja isket tukevasta asennosta jokaiseen, joka yrittää livahtaa ohi."
+      }
+    },
+    "11": {
+      "name": "Murskaisku",
+      "effect": "Ensimmäinen lähitaisteluhyökkäys kahden käden aseella tekee suurimman mahdollisen vahingon. Sen jälkeen toipuminen vie vuoron.",
+      "lore": "Gondolinin suihkulähteillä Ecthelion kaatoi Gothmogin, balrogien herran. Niin yhdistyy kummankin käden voima yhteen murskaavaan iskuun.",
+      "emberfall": {
+        "lore": "Paaluttajien tapaan käytät kahden käden aseella kaiken voimasi yhteen alas suuntautuvaan iskuun ja toivut ennen seuraavaa nostoa."
+      }
+    },
+    "12": {
+      "name": "Kahden aseen taistelu",
+      "effect": "Käytä toisessa kädessä yhden käden asetta saadaksesi lisähyökkäyksen, jossa voimaan ja ketteryyteen tulee -3.",
+      "lore": "Fëanorin kaksospojat Amrod ja Amras metsästivät Ossiriandissa terä kummassakin kädessä. Harva eldarin joukossa hallitsi tuon taidon.",
+      "emberfall": {
+        "lore": "Kaksi lyhyttä asetta vaatii yhteisen rytmin, jossa heikompi käsi löytää aukon vahvemman sitoessa vihollisen huomion."
+      }
+    },
+    "13": {
+      "name": "Pikahyökkäys",
+      "effect": "Ylimääräinen lähitaisteluhyökkäys, jossa voimaan ja ketteryyteen tulee -3. Ensimmäinen käytössä olevan aseen vaihto ennen seuraavaa toimintoa on ilmainen lähitaisteluaseiden välillä.",
+      "lore": "Gondolinin sortuessa Glorfindel iski balrogia nopeammin kuin silmä ehti seurata. Jokainen isku menetti hiukan voimaa, mutta seuraava tuli jo sen kannoilla.",
+      "emberfall": {
+        "lore": "Lyhyet iskut antavat aikaa lyödä uudelleen ja vaihtaa työkalua rytmiä rikkomatta."
+      }
+    },
+    "14": {
+      "name": "Voima",
+      "effect": "Voima +1.",
+      "lore": "Kahden puun valossa Tirionissa vannottu vala sitoi Fëanorin poikia, ja Beleriandin pitkät sodat karaisivat heidän jänteensä.",
+      "emberfall": {
+        "lore": "Märkien vaijerien veto ja juuttuneiden sulkusalpojen nosto ovat vahvistaneet koko kehoasi."
+      }
+    },
+    "15": {
+      "name": "Vartija",
+      "effect": "Jos lähitaistelun perusarvo ylittää jousiammunnan perusarvon, saat puolet erotuksesta bonuksena jousiammuntaan. Jos sinulla on myös Monipuolisuus, bonus on kolmannes lähitaistelun perusarvosta ylöspäin pyöristettynä. Perusarvoon lasketaan vain sijoitetut taitopisteet, ei ominaisuuksia tai muita bonuksia. Ensimmäinen käytössä olevan aseen vaihto ennen seuraavaa toimintoa on ilmainen lähitaisteluaseesta jouseen. Heitto sallii myös vaihdon lähitaisteluaseen ja heittoaseen tai kahden lähitaisteluaseen välillä. Monipuolisuus sallii vaihdon myös kahden lähitaisteluaseen tai kahden jousen välillä.",
+      "lore": "Beleg Väkeväjousi vartioi Melianin vyötä niin miekalla kuin jousellakin. Vihollisen liikkeet tunteva silmä ohjasi nuolenkin maaliinsa.",
+      "emberfall": {
+        "lore": "Vartija ei tiedä, pääseekö vihollinen muurille asti, joten hän harjoittelee ohjaamaan nuolta lähitaistelussa opitulla silmällä."
+      }
+    },
+    "16": {
+      "name": "Voimaheitto",
+      "effect": "Kun olet käyttänyt vuoron lähitaisteluaseen valmisteluun tai odottamiseen, voit lyödä viereistä vihollista ja heittää samalla varustevyöltä keihään tai käsikirveen. Heitä kummallekin hyökkäykselle erikseen väistöä vastaan, laske osumien vahingot yhteen ja heitä suoja vain kerran. Lähitaisteluase pysyy käytössä.",
+      "lore": "Teräsi heilahtaa juuri kun keihäs tai kirves irtoaa kädestäsi. Vastustaja ei ehdi vaihtaa suojausta iskujen välillä.",
+      "emberfall": {
+        "lore": "Pidät lähiasetta valmiina ja tunnustelet heittoaseen tasapainoa, jotta molemmat iskut saapuvat yhtä aikaa."
+      }
+    },
+    "20": {
+      "name": "Takaa-ajo",
+      "effect": "Ketteryyteen +5 ampuessasi pakenevia hirviöitä.",
+      "lore": "Dagor Aglarebin jälkeen Angrodin ja Aegnorin jousimiehet Dorthonionista antoivat nuolten sataa pakenevien örkkien niskaan.",
+      "emberfall": {
+        "lore": "Pakenevan olennon kiireinen askel paljastaa seuraavan suunnan, ja jousesi seuraa liikettä."
+      }
+    },
+    "21": {
+      "name": "Nuolten valmistus",
+      "effect": "Paranna nuolia tasolle +3 komennolla '-' muuttamatta niiden etu- tai jälkiliitteitä. Jokainen nuoli vie vuoron. Veistä soihdusta 3 nuolta tai sauvasta 6. Irralliset nuolet vievät repussa 20% vähemmän tilaa.",
+      "lore": "Ossiriandin viherhaltiat valitsivat nuoliinsa suorasyistä koivua ja saarnea sekä sulkia Gelionin rannoilta.",
+      "emberfall": {
+        "lore": "Avustusryhmät eivät voineet odottaa täydennystä, joten ne veistivät nuolia puuesineistä ja paransivat vanhoja niiden käsittelyä rikkomatta."
+      }
+    },
+    "22": {
+      "name": "Lähilaukaus",
+      "effect": "Kun ammut viereistä hirviötä, se ei saa tilaisuushyökkäystä. Muut valppaat viereiset viholliset voivat yhä hyökätä. Voit käyttää pyöreää kilpeä lyhytjousen kanssa.",
+      "lore": "Kun Nogrodin kääpiöt ryntäsivät Menegrothiin, tuhannen luolan puolustajat oppivat ampumaan ennen kuin aivan lähelle ehtinyt vihollinen ennätti lyödä.",
+      "emberfall": {
+        "lore": "Ahtaalla lauttakannella on turvallisempaa ampua aivan läheltä ja pitää pieni kilpi jousen vierellä kuin laskea jousi."
+      }
+    },
+    "23": {
+      "name": "Läpäisy",
+      "effect": "Jos vihollisen haarniska torjuisi nuolesi vahingon kokonaan, teet silti 5 pistettä vahinkoa.",
+      "lore": "Hithlumin jousimiehet tunsivat haarniskan jokaisen sauman. Eivät edes Angbandin rautaan puetut uruk-hait olleet turvassa heidän nuoliltaan.",
+      "emberfall": {
+        "lore": "Jäykkä liitos välittää hyvin tähdätyn nuolen iskun, vaikka kärki ei läpäisisi haarniskaa."
+      }
+    },
+    "24": {
+      "name": "Väijytys",
+      "effect": "Saat ylimääräisen kriittisen vahingon nopan, kun osut nuolella pahaa aavistamattomaan tai nukkuvaan hirviöön.",
+      "lore": "Pyökkien juurilla ja sammalten peittämien kivien takana Melianin vyön sisällä Thingolin jousimiehet odottivat hievahtamatta. Nuolet näyttivät lähtevän metsästä itsestään.",
+      "emberfall": {
+        "lore": "Kun saalis vielä nukkuu tai luulee olevansa turvassa, ehdit valita kohdan, jonka hätäinen nuoli ohittaisi."
+      }
+    },
+    "25": {
+      "name": "Monipuolisuus",
+      "effect": "Jos jousiammunnan perusarvo ylittää lähitaistelun perusarvon, saat puolet erotuksesta bonuksena lähitaisteluun. Jos sinulla on myös Vartija, bonus on kolmannes jousiammunnan perusarvosta ylöspäin pyöristettynä. Perusarvoon lasketaan vain sijoitetut taitopisteet, ei ominaisuuksia tai muita bonuksia. Ensimmäinen käytössä olevan aseen vaihto ennen seuraavaa toimintoa on ilmainen jousesta lähitaisteluaseeseen. Heitto sallii myös vaihdon jousen ja heittoaseen tai kahden jousen välillä. Vartija sallii vaihdon myös kahden lähitaisteluaseen tai kahden jousen välillä.",
+      "lore": "Nargothrondin metsissä Túrin Turambar kantoi sekä Belegin jousta että mustaa Gurthang-miekkaa. Jousimiehen tarkka silmä ohjasi myös miekkakättä.",
+      "emberfall": {
+        "lore": "Jousen tähtäimen läpi opittu etäisyyden taju ohjaa myös terää, jonka vedät esiin jo lähestyessäsi."
+      }
+    },
+    "26": {
+      "name": "Rampauttava laukaus",
+      "effect": "Kriittiset osumat voivat hidastaa hirviöitä tilapäisesti. Osuman kriittistä tasoa verrataan hirviön tahtoon.",
+      "lore": "Dagor-nuin-Giliathissa, taistelussa tähtien alla, Fëanorin nuolet osuivat sääriin ja jänteisiin. Sitten tulivat miekat.",
+      "emberfall": {
+        "lore": "Louhoksen metsästäjät tunsivat painoa kantavat nivelet ja osasivat pysäyttää takaa-ajajan seuraavan askeleen nuolella."
+      }
+    },
+    "27": {
+      "name": "Kuolinsade",
+      "effect": "Nuolet tekevät kaksinkertaisen vahingon vuorolla, joka seuraa vihollisen surmaamista nuolella.",
+      "lore": "Dagor Aglarebissa örkkien sotajoukko murtui noldorin nuolisateessa. Aina kun vihollinen kaatui, jousien laulu kiihtyi.",
+      "emberfall": {
+        "lore": "Ensimmäisen kohteen kaatuminen avaa näkymän ja varmistaa etäisyyden, joten voit lähettää seuraavan nuolen tavallista voimakkaammin."
+      }
+    },
+    "28": {
+      "name": "Ketteryys",
+      "effect": "Ketteryys +1.",
+      "lore": "Amanissa kahden puun valossa noldorin jousimiesten sormet oppivat ensi kerran jänteen laulun.",
+      "emberfall": {
+        "lore": "Liikkuvaa maalia harjoitellessa kädet ovat oppineet korjaamaan tähtäystä ennen ajatusta, eikä vakaus katoa jousen mukana."
+      }
+    },
+    "29": {
+      "name": "Liikkuva ammunta",
+      "effect": "Jos liikuit viime vuorolla ja käytät vain kevyitä suojuksia, jousella ampuminen vie puoli vuoroa. Ensimmäinen käytössä olevan aseen vaihto ennen seuraavaa toimintoa on ilmainen jousien välillä.",
+      "lore": "Dorthonionin kevyesti varustautuneet jousimiehet väistyivät ylivoiman tieltä ja kääntyivät ampumaan. Jokainen askel antoi aikaa vielä yhdelle nuolelle.",
+      "emberfall": {
+        "lore": "Avoimia ylivuotokanavia ylittävä tiedustelija vakauttaa jousen askeleen aikana ja ampuu jalan osuessa maahan."
+      }
+    },
+    "40": {
+      "name": "Väistöliike",
+      "effect": "Väistöön +3, jos liikuit viime vuorolla. Toimii vain kevyissä suojuksissa.",
+      "lore": "Ossiriandin hämärissä metsissä laiquendi väistivät kynnet ja terät kuin tuuli lehvästössä. Raskas haarniska olisi sitonut heidän askeleensa.",
+      "emberfall": {
+        "lore": "Harjoitustelineen levyt heilahtelevat epätasaisesti, ja opit siirtämään painoasi niin, että isku osuu juuri jättämääsi tilaan."
+      }
+    },
+    "41": {
+      "name": "Kilpitorjunta",
+      "effect": "Kilven suoja kaksinkertaistuu, jos et liikkunut viime vuorolla.",
+      "lore": "Falasin satamissa Círdanin kilpimiehet iskivät kantapäänsä maahan ja seisoivat rautamuurina vihollisaaltoa toisensa jälkeen vastassa.",
+      "emberfall": {
+        "lore": "Ryntäävää väkijoukkoa vastassa kilpi kantaa kuorman parhaiten, kun sen takana seisovat jalat eivät anna periksi."
+      }
+    },
+    "42": {
+      "name": "Torjunta",
+      "effect": "Kaksinkertaistaa ensisijaisen lähitaisteluaseesi väistöbonuksen.",
+      "lore": "Ennen pimentymistä noldorin miekkamestarit oppivat Tirionin harjoitussaleissa käyttämään terää kilpenä ja ohjaamaan vihollisen teräksen sivuun.",
+      "emberfall": {
+        "lore": "Terän pieni suunnanmuutos suojaa kehoa ja avaa samalla tilaisuuden omaan iskuun."
+      }
+    },
+    "43": {
+      "name": "Taistelu ylivoimaa vastaan",
+      "effect": "Puolittaa vihollisten saaman saartobonuksen.",
+      "lore": "Nirnaeth Arnoediadin, lukemattomien kyynelten taistelun, tungoksessa kokeneet soturit oppivat saamaan saartajansa toistensa tielle.",
+      "emberfall": {
+        "lore": "Kun pidät yhden hyökkääjän toisen tiellä, saartajat eivät saa koko ylivoimaansa käyttöön."
+      }
+    },
+    "44": {
+      "name": "Hyppy",
+      "effect": "Hyppää kuilujen ja ansojen yli, jos liikuit niitä kohti viime vuorolla. Ei toimi pesiin eikä seitteihin.",
+      "lore": "Paetessaan Dorthonionista Dagor Bragollachin jälkeen Beren otti vauhtia ja loikkasi rotkojen yli. Pelkkä rohkeus ei silti voita jokaista estettä.",
+      "emberfall": {
+        "lore": "Katkenneet kulkusillat opettivat korjaajat mittaamaan aukon jo ennen reunaa ja valmistautumaan hyppyyn ajoissa."
+      }
+    },
+    "45": {
+      "name": "Pikajuoksu",
+      "effect": "Vauhtisi kasvaa, kun juokset suunnilleen samaan suuntaan vähintään 3 ruutua pelkissä kevyissä suojuksissa tai muulloin vähintään 4 ruutua.",
+      "lore": "Hithlumista Nargothrondiin juosseet viestinviejät löysivät rytminsä Beleriandin lakeuksilla ja kiihdyttivät vauhtiaan askel askeleelta.",
+      "emberfall": {
+        "lore": "Kun jokainen askel löytää edellisen linjan, tasainen juoksu vie avoimella tiellä pidemmälle kuin toistuvat kiireiset lähdöt."
+      }
+    },
+    "46": {
+      "name": "Sivustahyökkäys",
+      "effect": "Saat ilmaisen hyökkäyksen, kun astut vastustajan viereisestä ruudusta toiseen sen viereiseen ruutuun. Toimii vain kevyissä suojuksissa.",
+      "lore": "Doriathista länteen Túrinin lainsuojattomat kiersivät vihollisen sivustaan ja iskivät suunnasta, josta heitä ei osattu odottaa.",
+      "emberfall": {
+        "lore": "Kevyet varusteet antavat terän seurata askelta heti, kun liikut sivuun vihollisen vartioimalta linjalta."
+      }
+    },
+    "47": {
+      "name": "Raskaan haarniskan käyttö",
+      "effect": "[1dX] lisäsuojaa vain fyysistä vahinkoa vastaan, ei alkuainehyökkäyksiin. X = suojusten yhteispaino / 15 lb. Lyhyessä tai pitkässä rengaspaidassa väistöön +1.",
+      "lore": "Sinivuorten kääpiöt kantoivat Belegostin raskaita rengaspaitoja selkä suorana. Painosta, joka olisi taivuttanut muut, tuli heidän turvansa.",
+      "emberfall": {
+        "lore": "Haarniskasepät opettivat vartijat ottamaan iskut vahvimmille pinnoille niin, että paino suojaa mutta kääntymiselle jää tilaa."
+      }
+    },
+    "48": {
+      "name": "Vastaisku",
+      "effect": "Saat ilmaisen hyökkäyksen kerran kierroksessa, kun vastustajan osumasta puuttuu vähintään 10 + aseen paino.",
+      "lore": "Angbandin piirityksen aikana Fingon odotti, kunnes vastustaja kurottautui liian pitkälle. Ylikuninkaan terä vastasi jokaiseen ohi menneeseen iskuun.",
+      "emberfall": {
+        "lore": "Odota, kunnes ohi lyönyt ase on ojentunut liian kauas suojatakseen omistajaansa, ja vastaa avautuneeseen aukkoon."
+      }
+    },
+    "49": {
+      "name": "Hallittu vetäytyminen",
+      "effect": "Saat ilmaisen hyökkäyksen astuessasi poispäin vastustajasta, jos et liikkunut viime kierroksella.",
+      "lore": "Gondolinin kukistuessa Turgonin jälkijoukko vetäytyi järjestyksessä. Kukin soturi ehti vielä lyödä ennen kuin astui taaksepäin.",
+      "emberfall": {
+        "lore": "Joskus käytävän pitäminen vaatii muutaman askeleen luovuttamista, joten houkuttelet iskun ja vastaat perääntyessäsi."
+      }
+    },
+    "50": {
+      "name": "Ketteryys",
+      "effect": "Ketteryys +1.",
+      "lore": "Neldorethin tähtikirkkailla aukeilla Lúthien tanssi kevein, virtaavin askelin kuin Esgalduinin vesi.",
+      "emberfall": {
+        "lore": "Kapeilla tarkastuskiskoilla tasapainoilu on tehnyt askeleistasi niin varmoja, että keho seuraa päätöstä hukkaamatta liikettä."
+      }
+    },
+    "60": {
+      "name": "Naamioituminen",
+      "effect": "Puolittaa havaitsemisbonuksen, jonka hereillä olevat mutta pahaa aavistamattomat viholliset saavat, kun olet näköpiirissä.",
+      "lore": "Beren otti ihmissusi Draugluinin hahmon ja Lúthien vampyyri Thuringwethilin. Niin he pääsivät Angbandiin vartijoiden silmien edestä.",
+      "emberfall": {
+        "lore": "Kiireisen näköinen työntekijä sopii melkein mihin tahansa alakerroksissa, kunhan kiireen todellinen syy pysyy piilossa."
+      }
+    },
+    "61": {
+      "name": "Salamurha",
+      "effect": "Saat hiiviskelyarvosi verran bonusta lähitaisteluun pahaa aavistamattomia olentoja ja Naamioitumisen laulun harhauttamia hirviöitä vastaan.",
+      "lore": "Dorthonionin ylängöillä Barahirin lainsuojattomat iskivät varjoista. Ennen kuin Morgothin palvelijat aavistivat vaaraa, terä oli jo löytänyt maalinsa.",
+      "emberfall": {
+        "lore": "Lähestyt ääneti, ja ennen kuin olento tajuaa taistelun alkaneen, hiljaisuus on jo ohjannut terän perille."
+      }
+    },
+    "62": {
+      "name": "Julma isku",
+      "effect": "Kriittiset osumat voivat hämmentää hirviöitä. Osuman kriittistä tasoa verrataan hirviön tahtoon. Jos kyky tulee varustetusta esineestä, se nopeuttaa vähimmäissyvyyden ajastinta yhtä paljon kuin Syvyyden kutsu, vaikka kyky olisi pois käytöstä.",
+      "lore": "Thangorodrimin syövereissä Morgothin palvelijat oppivat tuskan synkät taidot. Yksikin isku niveleen saattoi saada maailman pyörimään uhrin silmissä.",
+      "emberfall": {
+        "lore": "Vanginvartijat kirjasivat kipupisteet pelottavan tarkasti, ja niihin osuva isku sekoittaa ajatukset, vaikka tietoa kantavat välineet tuovat synkkää kiirettä."
+      }
+    },
+    "63": {
+      "name": "Vaihda paikkaa",
+      "effect": "Vaihda paikkaa viereisen vihollisen kanssa komennolla 'X'. Vihollinen saa ilmaisen hyökkäyksen ohittaessasi sen.",
+      "lore": "Maedhrosin rajaseudun tiedustelijat pujahtivat vihollisen ohi niin ketterästi, että paikat olivat vaihtuneet ennen kuin vastustaja ehti kääntyä.",
+      "emberfall": {
+        "lore": "Sivuaskeleella pääset vihollisen viereiseen aukkoon ja vaihdat paikkaa sen kanssa, jos uskallat kulkea suoraan sen ulottuville."
+      }
+    },
+    "64": {
+      "name": "Tilaisuuden taju",
+      "effect": "Saat ilmaisen hyökkäyksen, kun viereinen vastustaja liikkuu sinusta poispäin.",
+      "lore": "Ensimmäisen ajan metsästäjät iskivät heti kun saalis käänsi selkänsä. Morgothin palvelijoille paosta tuli yhtä vaarallista kuin taistelusta.",
+      "emberfall": {
+        "lore": "Perääntyessä suojaus aukeaa, ja ehdit iskeä ennen kuin vieressäsi ollut vihollinen pääsee ulottumattomiin."
+      }
+    },
+    "65": {
+      "name": "Katoaminen",
+      "effect": "Hiiviskelyyn +10, kun yrität saada viholliset luopumaan valppaudestaan niiden näköpiirin ulkopuolella.",
+      "lore": "Nirnaeth Arnoediadin jälkeen Halethin kansan rippeet katosivat Brethilin metsiin. Näkymättömissä he hiljenivät niin, että taitavimmatkin jäljittäjät luovuttivat.",
+      "emberfall": {
+        "lore": "Kadottuasi näkyvistä rikot takaa-ajajan odottaman rytmin, ja pidätetty hengitys saa etsijän epäilemään jälkiä."
+      }
+    },
+    "66": {
+      "name": "Ketteryys",
+      "effect": "Ketteryys +1.",
+      "lore": "Ennen auringon nousua esikoiset kulkivat ääneti nuoren maan päällä, keveinä kuin varjot Beleriandin tähtien valaisemissa metsissä.",
+      "emberfall": {
+        "lore": "Opit laskemaan jalan kohtaan, jossa lattia ei liikahda eikä vastaa, ja koko kehosi nopeutuu samalla."
+      }
+    },
+    "80": {
+      "name": "Nopea oppija",
+      "effect": "Opi edistyneitä kykyjä ilman ennakkovaatimuksia. Pieni bonus esineiden tunnistamiseen.",
+      "lore": "Gondolinin kätkettyyn kaupunkiin oppineet kokosivat noldorin viisauden. He näkivät muilta piilevät yhteydet ja omaksuivat uudet taidot nopeasti.",
+      "emberfall": {
+        "lore": "Kriisin keskellä oppiville työntekijöille laaditut ohjeet auttavat yhdistämään vieraita työtapoja ja huomaamaan uuden työkalun tärkeän yksityiskohdan."
+      }
+    },
+    "81": {
+      "name": "Keskitetty hyökkäys",
+      "effect": "Jos odotit viime vuorolla, saat hyökkäykseen bonuksen havaitseminen/2.",
+      "lore": "Kuin haukka Ard-galenin yllä ensimmäisen ajan viisaimmat soturit malttoivat odottaa. Hetken hiljaisuus paljasti aukon, jota hätäinen ei huomannut.",
+      "emberfall": {
+        "lore": "Lyhyt tauko antaa aikaa katsoa hartioita, jalkoja ja aseen kulmaa ennen seuraavan iskun valintaa."
+      }
+    },
+    "82": {
+      "name": "Tarkat aistit",
+      "effect": "Näet viholliset aivan valon kantaman ulkopuolella. Näkymättömien olentojen havaitsemiseen +5.",
+      "lore": "Crissaegrimin huipuilta Manwën kotkat tähystivät Morgothin maita. Niiltä ei jäänyt huomaamatta pieninkään varjo valon rajalla tai lumouksen väreily.",
+      "emberfall": {
+        "lore": "Valon rajalla liike ja pienet väreilyt paljastavat kätkeytyneen olennon tarkalle katselijalle."
+      }
+    },
+    "83": {
+      "name": "Keskittyminen",
+      "effect": "Hyökkäykseen +1 jokaiselta peräkkäiseltä kierrokselta, jolla hyökkäät samaa vihollista vastaan, enintään havaitseminen/2.",
+      "lore": "Fëanor ei nostanut katsettaan silmarileista ennen kuin ne olivat täydellisiä. Yhtä vakaasti keskittymällä löydät vastustajastasi uusia heikkouksia joka iskulla.",
+      "emberfall": {
+        "lore": "Jokainen iskuvaihto paljastaa lisää saman vastustajan rytmistä, ja havaintosi tekevät hyökkäyksistä yhä tarkempia."
+      }
+    },
+    "84": {
+      "name": "Alkemia",
+      "effect": "Tunnistat automaattisesti yrtit, juomat, sauvat ja torvet. Sairaana ollessasi itsetuntemuksen jalokivi näyttää taudin nimen ja parantavan yrtin. Voit pikaheittää heitettäessä vaikuttavia juomia. Ne roiskuvat osumaruutuun ja kaikkiin viereisiin ruutuihin. Paljastamisen, vihollisten ja aarteiden jalokivien kantamaan +50%.",
+      "lore": "Laurelinin hohteessa Tirionin oppineet tutkivat yrttejä ja mineraaleja. He tunsivat juomat silmäyksellä ja aistivat lumottujen kiteiden soinnin.",
+      "emberfall": {
+        "lore": "Kenttäkemisti tuntee lääkkeen valmistustavasta ja ymmärtää myös tulehtunutta kudosta, haihtuvia seoksia ja konehuoneiden kartoituskiteitä."
+      }
+    },
+    "85": {
+      "name": "Turma",
+      "effect": "Saat bonuksen kaikkiin taitoheittoihin valitsemaasi vihollistyyppiä vastaan. Bonus kasvaa surmien myötä.",
+      "lore": "Fingon oli Dor-lóminin örkkien turma ja Túrin erämaiden Morgothin palvelijoiden. Jokainen kohtaaminen paljasti lisää vihollisen tavoista ja heikkouksista.",
+      "emberfall": {
+        "lore": "Kirjaat kärsivällisesti yhden vihollislajin katseet, käännökset ja epäröinnit, ja joka kohtaaminen täydentää tietojasi."
+      }
+    },
+    "86": {
+      "name": "Oveluus",
+      "effect": "Kun sinuun osutaan kriittisesti, vertaa havaitsemistasi hyökkääjän havaitsemiseen. Onnistuminen mitätöi kaiken kriittisen vahingon.",
+      "lore": "Finrod Felagund näki Sauronin valepukujen läpi Tol-in-Gaurhothilla. Yhtä tarkkanäköinen soturi lukee iskun aikeen ja ehtii kääntyä syrjään.",
+      "emberfall": {
+        "lore": "Vaarallisen iskun aie näkyy hetkeä ennen osumaa, ja ehdit pilata juuri sen osan, joka tekisi haavasta poikkeuksellisen pahan."
+      }
+    },
+    "87": {
+      "name": "Kaiku",
+      "effect": "Havaitset näkymättömissä olevia vihollisia joka vuoro. Tunnistamisessa havaitseminen lasketaan kahdesti, sulo yhä vain kerran.",
+      "lore": "Melian kuunteli kuiskauksia Doriathia ympäröivän vyönsä sisällä. Niin näkymättömän askel kuin lumouksen hento ylä-äänikin tavoitti hänen korvansa.",
+      "emberfall": {
+        "lore": "Tarkastuskäytävissä askel kantaa ääntä kauemmas, ja opit lukemaan yhtä pieniä vihjeitä myös esineiden työnjäljessä."
+      }
+    },
+    "88": {
+      "name": "Mestarimetsästäjä",
+      "effect": "Hyökkäykseen +1 jokaisesta aiemmin surmaamastasi samantyyppisestä hirviöstä, enintään havaitseminen/2.",
+      "lore": "Celegorm ratsasti metsästäjä Oromën kanssa Valinorissa ja metsästi Huan rinnallaan Himladin laaksoissa. Jokainen kaato opetti hänelle lisää saaliin tavoista.",
+      "emberfall": {
+        "lore": "Ensimmäinen jahti opettaa, mihin saalis pystyy, seuraavat milloin se toimii, ja jokainen kaato ohjaa seuraavaa iskua."
+      }
+    },
+    "89": {
+      "name": "Sulo",
+      "effect": "Sulo +1. Varustevyön tilavuus +6.0 qt.",
+      "lore": "Kuolemattomilla mailla Manwën kotkat kantoivat viestejä puiden valossa. Yhtä keveästi kannat useampia aseita hihnojen ja varsien haittaamatta kulkuasi.",
+      "emberfall": {
+        "lore": "Täyden varustevyön järjestely katsomatta on opettanut kädet pitämään yhä enemmän tavaraa käyttövalmiina."
+      }
+    },
+    "90": {
+      "name": "Ansojen viritys",
+      "effect": "Kun purat sopivan ansan, viritätkin sen uudelleen. Se ei enää vahingoita sinua, mutta sen yli kulkevat hirviöt voivat laukaista sen. Mitä selvemmin onnistut, sitä vaikeampi vihollisten on huomata tai kumota muutos.",
+      "lore": "Noldor käänsivät vihollisen ansat tätä itseään vastaan. Se, joka osaa vaientaa koneiston, osaa herättää sen tottelemaan uutta herraa.",
+      "emberfall": {
+        "lore": "Ansa tunnistaa saaliinsa vain yhdellä tavalla, ja tuota tapaa muuttamalla saat koneiston toimimaan puolestasi."
+      }
+    },
+    "100": {
+      "name": "Kirousten purku",
+      "effect": "Purat kiroukset riisuessasi varusteet. Suuri bonus etenkin kirottujen esineiden tunnistamiseen. Pyhyyden jalokivet voivat poistaa manattuja erityisominaisuuksia.",
+      "lore": "Sama tahto, jolla jotkut noldor uhmasivat Mandosin tuomiota, murtaa Morgothin kiroukset ja opettaa tunnistamaan pahuuden jäljet.",
+      "emberfall": {
+        "lore": "Tunnistat työkalun toiminnan alle pakotetun kirouksen, murrat sen riisuessasi esineen ja puhdistat syvemmän turmeluksen jalokivellä."
+      }
+    },
+    "101": {
+      "name": "Kanavointi",
+      "effect": "Tunnistat sauvat ja torvet automaattisesti. Torvien äänikustannus puolittuu. Voit kanavoida latauksia vaaratta.",
+      "lore": "Valinorissa maiar opettivat eldarille, miten voima johdetaan esineiden läpi. Sauvan ja torven salat tunteva kutsuu voiman esiin vaaratta.",
+      "emberfall": {
+        "lore": "Ylikuormitettu kanava voi kuluttaa käyttäjänsäkin loppuun, mutta sinä saat voiman sauvoista ja torvista vaaratta."
+      }
+    },
+    "102": {
+      "name": "Voimaa vastoinkäymisistä",
+      "effect": "Voimaan, ketteryyteen ja suloon +1, kun terveyttä on jäljellä enintään 50%. Samoihin ominaisuuksiin +3, kun jäljellä on enintään 25%.",
+      "lore": "Kun Ungoliantin jälkeläiset ahdistivat Bereniä Nan Dungorthebissa, hän löysi verissään ja epätoivon partaalla voimia, jotka olivat levänneet kätkössä parempina aikoina.",
+      "emberfall": {
+        "lore": "Kun voimat ehtyvät, kipu karsii turhat liikkeet ja keskittää voiman, nopeuden ja ajatuksen selviytymiseen."
+      }
+    },
+    "103": {
+      "name": "Pelottava",
+      "effect": "Surma lähitaistelussa pelästyttää kaikki näkyvät viholliset. Haavasi eivät vaikuta vihollisten taistelutahtoon.",
+      "lore": "Fingolfin ratsasti yksin Anfauglithin halki Angbandin porteille. Morgothin sotajoukot pakenivat hänen vihaansa saamatta rohkeutta edes hänen haavoistaan.",
+      "emberfall": {
+        "lore": "Määrätietoinen surmanisku voi lopettaa monta kamppailua, kun katselijat eivät saa haavoistasikaan rohkaisua."
+      }
+    },
+    "104": {
+      "name": "Sisäinen valo",
+      "effect": "Valon voimakkuuteen +2 valokehäsi sisällä. Valon säde ei kasva.",
+      "lore": "Kuten silmarilit säilyttivät kahden puun loiston, siunatun valtakunnan noldor kantoivat sisällään Valinorin tulta, joka valaisi pimeyden.",
+      "emberfall": {
+        "lore": "Paluutallenteeseen jää matkojen välissä pieni varaus, jolla kirkastat lampun jo valaisemaa tilaa."
+      }
+    },
+    "105": {
+      "name": "Lannistumaton",
+      "effect": "Vastustat pelkoa, hämmennystä, tainnutusta ja aistiharhoja. Nälkä kasvaa 1/3 normaalivauhdista.",
+      "lore": "Húrin Thalion uhmasi Morgothia kasvoista kasvoihin ja kesti kaksikymmentäkahdeksan vuotta kidutusta Thangorodrimilla. Sellainen tahto kannattelee mieltä ja ruumista.",
+      "emberfall": {
+        "lore": "Hätäohjeista selkäytimeen harjoiteltu järjestys pitää pelon, sekavuuden ja ruumiin tarpeet erillään käsillä olevasta tehtävästä."
+      }
+    },
+    "106": {
+      "name": "Vala",
+      "effect": "Vanno suuri vala saadaksesi palkkion. Valan rikkomisella on seurauksensa.",
+      "lore": "Taniquetililla Fëanor ja hänen poikansa kutsuivat Manwën ja Vardan todistajiksi ja ikuisen pimeyden ylleen, jos he rikkoisivat valansa.",
+      "emberfall": {
+        "lore": "Hoitajat eivät näe jokaista valintaasi syvyyksissä, joten kirjattu sopimus sitoo avun lupaukseesi ja määrää rikkomukselle hinnan."
+      }
+    },
+    "107": {
+      "name": "Sitkeys",
+      "effect": "Saat yhden tason myrkynkestävyyttä. Tartuntariski puolittuu, ja sairauden haittojen väli kaksinkertaistuu 300 pelaajan vuoroon.",
+      "lore": "Ered Gorgorothin solissa Halethin kansa karaistui kestämään Ungoliantin jälkeläisten myrkkyä ja syvyyksien riuduttavia kuumeita.",
+      "emberfall": {
+        "lore": "Työ saastuneiden keruukaivojen äärellä on karaissut sinut myrkkyjä sekä seisovan veden ja pilaantuneen ruoan kuumeita vastaan."
+      }
+    },
+    "108": {
+      "name": "Kosto",
+      "effect": "Kun olet saanut vahinkoa lähitaistelussa, seuraavaan lähitaisteluosumaan tulee +1 vahinkonoppa. Ei kasaudu.",
+      "lore": "Alqualondën sukusurman ja Losgarin laivapalon jälkeen kosto ajoi noldorin yli kirskuvan jään. Niin haavan kipu antaa voimaa vastaiskullesi.",
+      "emberfall": {
+        "lore": "Isku paljastaa, kuinka lähelle vihollinen on tullut, ja muutat haavan järkytyksen vastaiskuksi ennen kuin tilaisuus katoaa."
+      }
+    },
+    "109": {
+      "name": "Majesteettisuus",
+      "effect": "Vihollisen taistelutahto heikkenee puolella oman ja vihollisen tahdon erotuksesta.",
+      "lore": "Menegrothin saleissa seisoi Thingol Harmaatakki, uljain Ilúvatarin lapsista. Pelkkä hänen läsnäolonsa vei heikoilta rohkeuden.",
+      "emberfall": {
+        "lore": "Kriisissä puhut kuin seuraava päätös olisi jo tehty, ja epävarma vastustaja alkaa epäillä omia mahdollisuuksiaan."
+      }
+    },
+    "110": {
+      "name": "Kunto",
+      "effect": "Kunto +1. Repun tilavuus +6.0 qt.",
+      "lore": "Belegostin kääpiöiden veistämät Menegrothin pylväät kestivät Doriathin tuhoon asti. Pitkät koettelemukset ovat opettaneet sinutkin kantamaan raskaampaa taakkaa.",
+      "emberfall": {
+        "lore": "Pitkät korjaukset täysi reppu selässä ovat opettaneet sinut kulkemaan ja taistelemaan raskaamman taakan kanssa."
+      }
+    },
+    "120": {
+      "name": "Aseseppä",
+      "effect": "Tao aseita pajassa. Pieni bonus aseiden tunnistamiseen. Kun kyky on opittu ja käytössä, kaikkeen taontaan lisätään puolet pysyvästä ketteryydestäsi.",
+      "lore": "Nogrodin sepät takoivat Curufinin veitsen Angristin, joka leikkasi rautaa kuin tuoretta puuta. Terän takoja tuntee sen laadun yhdellä silmäyksellä.",
+      "emberfall": {
+        "lore": "Kun tunnet jokaisen vaiheen metalliaihiosta tasapainoiseen terään, osaat lukea myös toisen aseen työnjälkeä."
+      }
+    },
+    "121": {
+      "name": "Haarniskaseppä",
+      "effect": "Tao suojuksia pajassa. Pieni bonus suojusten tunnistamiseen. Kun kyky on opittu ja käytössä, kaikkeen taontaan lisätään puolet pysyvästä voimastasi.",
+      "lore": "Belegostissa taottiin Dor-lóminin lohikäärmekypärä Azaghâlille, jonka rengaspaita kesti Glaurungin tulen. Sellainen seppä tuntee renkaiden lujuuden sormissaan.",
+      "emberfall": {
+        "lore": "Haarniska pettää ensin liitoksista, ja sitä tehdessä opit jakamaan iskun niiden kesken ja tunnistamaan saman taidon toisen työssä."
+      }
+    },
+    "122": {
+      "name": "Koruseppä",
+      "effect": "Valmista sormuksia, amuletteja, torvia ja valonlähteitä ja tunnista ne automaattisesti. Pieni bonus korujen tunnistamiseen. Kun kyky on opittu ja käytössä, kaikkeen taontaan lisätään puolet pysyvästä sulostasi.",
+      "lore": "Nargothrondin kätketyissä pajoissa noldor loivat Nauglamírin. Heidän taitoihinsa kuuluivat myös kiteet ja valoastiat, jotka he tunnistivat heti.",
+      "emberfall": {
+        "lore": "Hienot sovitteet ohjaavat koneiston kannettavien laitteiden voimaa, kun istutat kiviä, taivutat renkaita ja muotoilet valon tai äänen astioita."
+      }
+    },
+    "123": {
+      "name": "Lumous",
+      "effect": "Luo {erikoisesineitä} ja selvitä esineiden lumoukset. Pieni bonus tunnistamiseen. Kun kyky on opittu ja käytössä, kaikkeen taontaan lisätään puolet pysyvästä sulostasi.",
+      "lore": "Nogrodin Telchar, kääpiöseppien etevin, sitoi voimaa itse metalliin. Lumouksen kutoja erottaa sen toistenkin töistä.",
+      "emberfall": {
+        "lore": "Aineiden ja merkkien tarkka järjestys antaa esineelle tavallista suuremman kyvyn, ja opit lukemaan järjestyksen toisenkin työstä."
+      }
+    },
+    "124": {
+      "name": "Ammattitaito",
+      "effect": "Taonta-aika puolittuu. Taonta ei kuluta kokemusta eikä ominaisuuspisteitä. Kun kyky on opittu ja käytössä, kaikkeen taontaan lisätään puolet pysyvästä ketteryydestäsi.",
+      "lore": "Fëanorin pojista Curufin oli taitavin käsistään. Lähes huolettomasti hän muovasi hetkessä sen, minkä parissa muut uurastivat tuntikausia.",
+      "emberfall": {
+        "lore": "Kun suunnittelet vaiheet ennen metallin kuumentamista, säästyt turhilta korjauksilta ja taonnan henkilökohtaisilta uhrauksilta."
+      }
+    },
+    "125": {
+      "name": "Artefaktien taonta",
+      "effect": "Luo pitkälle räätälöityjä artefakteja. Suuri bonus esineiden tunnistamiseen. Kun kyky on opittu ja käytössä, kaikkeen taontaan lisätään puolet pysyvästä sulostasi.",
+      "lore": "Siunatussa valtakunnassa Fëanor loi silmarilit ja palantírit. Kukaan ei voinut toistaa noita esineiden syvimmästä tuntemuksesta syntyneitä töitä.",
+      "emberfall": {
+        "lore": "Parhaat tekniset tallenteet opettavat periaatteet, joiden avulla luot oman artefaktin valmiin mallin toistamisen sijaan."
+      }
+    },
+    "126": {
+      "name": "Mestariteos",
+      "effect": "Luo esineitä yli tavallisen vaikeusrajan. Jokainen rajan ylittävä piste kuluttaa taontataitoa. Kun kyky on opittu ja käytössä, kaikkeen taontaan lisätään puolet pysyvästä sulostasi.",
+      "lore": "Ensimmäisen ajan mestariteokset vaativat suuria uhrauksia. Seppä vuodatti mahdottomaan työhön osan olemuksestaan ja lähti pajasta heikentyneenä.",
+      "emberfall": {
+        "lore": "Saat vaativan suunnitelman toteutumaan, kun uhraat osan taidosta, joka teki yrityksen mahdolliseksi."
+      }
+    },
+    "127": {
+      "name": "Sulo",
+      "effect": "Sulo +1.",
+      "lore": "Ennen pimentymistä Varda Elentári pyhitti noldorin suurimmat luomukset. Hänen siunauksensa lepää yhä eldarin töiden yllä.",
+      "emberfall": {
+        "lore": "Pajan vaativa harjoittelu tuo kärsivällisyyden ja innoituksen yhteen, ja katseesi löytää ratkaisevan yksityiskohdan."
+      }
+    },
+    "128": {
+      "name": "Seosmetallien hallinta",
+      "effect": "Seosta aseisiin ja suojuksiin mithriliä tai tähtirautaa ilman lisäkuluja. Tao varusteita mithrilistä tai tähtiraudasta.",
+      "lore": "Sinivuorten kääpiöt varjelivat tarkoin mithrilin ja tähtiraudan teräkseen seostamisen salaisuutta. Näin taotut aseet saivat harvinaisia ominaisuuksia.",
+      "emberfall": {
+        "effect": "Seosta aseisiin ja suojuksiin valohopeaa tai tähtirautaa ilman lisäkuluja. Tao varusteita valohopeasta tai tähtiraudasta.",
+        "lore": "Metalli on tunnettava jo sulana, jotta valohopea ja tähtirauta liittyvät tavalliseen rakenteeseen ominaisuuksiaan menettämättä."
+      }
+    },
+    "129": {
+      "name": "Uudelleentaonta",
+      "effect": "Korjaa vaurioituneita esineitä pajassa, kunnosta rikkinäisiä siltoja tai lisää löytämääsi esineeseen puuttuva etuliite. Uudelleentaonnan vaikeus on 1.5 kertaa vaikeuden lisäys.",
+      "lore": "Taistelun jälkeen Nogrodin kärsivälliset sepät oikaisivat vääntyneitä renkaita ja teroittivat vanhoja teriä. Syvyyksistä löydettykin esine saattoi parantua entisestään.",
+      "emberfall": {
+        "lore": "Korjaus alkaa ehjän osan löytämisestä, olipa kyse kolhitusta työkalusta, katkenneesta sillasta tai paranneltavasta löydöstä."
+      }
+    },
+    "140": {
+      "name": "Elberethin laulu",
+      "effect": "Ajaa viholliset pakoon. Vihollisten tahto vähenee määrällä laulu/5.",
+      "lore": "Leithianin laulussa Lúthien kutsui tähtiä. Sinä ylistät samoin tähtikuningatar Vardaa, ja hylätyn pyhän valon muisto ajaa Angbandin palvelijat pakoon.",
+      "emberfall": {
+        "name": "Solenin laulu",
+        "lore": "Vanhojen merkkitallenteiden nouseva evakuointihälytys saa viholliset uskomaan, että käytävä on menetetty ja vain pako auttaa."
+      }
+    },
+    "141": {
+      "name": "Haasteen laulu",
+      "effect": "Vihollisten tahto ja hiiviskely vähenevät kumpikin määrällä laulu/5. Raivostuttaa viholliset hyökkäämään varomattomasti.",
+      "lore": "Laulat kuin Fingolfin haastaessaan Morgothin Angbandin porteilla. Viholliset ryntäävät kohti kuin metsästäjän torven villitsemät sudet.",
+      "emberfall": {
+        "lore": "Meluisan kuilun yli heitetyn haasteen karkea rytmi saa vastapuolen unohtamaan varovaisuuden ja vastaamaan harkitsematta."
+      }
+    },
+    "142": {
+      "name": "Syvyyksien laulu",
+      "effect": "Paljastaa vähitellen ympäröivät käytävät ja kammiot tutkituilta alueilta alkaen.",
+      "lore": "Nogrodin ja Belegostin kääpiöiden syvät sävelet elivät Nargothrondin oppineiden lauluissa. Matala ääni houkuttelee kiven paljastamaan salaiset tiensä.",
+      "emberfall": {
+        "lore": "Laulat tyhjien putkien koestukseen käytettyä mittaussäveltä, ja kaiku piirtää karttaa tutuista käytävistä ulospäin."
+      }
+    },
+    "143": {
+      "name": "Vapauden laulu",
+      "effect": "Paljastaa salaovet, purkaa ansat ja raivaa kivikot. Suojaa hidastavilta vaikutuksilta.",
+      "lore": "Kilpalaulussa Sauronia vastaan Tol-in-Gaurhothilla Finrod Felagund lauloi katkenneista kahleista, länsimerellä puhaltavasta tuulesta ja vapaista linnuista vankitornien yllä.",
+      "emberfall": {
+        "lore": "Äänesi kantaa vanhan huoltokäskyn, joka irrottaa salvat, poistaa esteet ja vapauttaa sinut pidäkkeistä."
+      }
+    },
+    "144": {
+      "name": "Hiljaisuuden laulu",
+      "effect": "Vaimentaa ääniä, jolloin vihollisten on vaikeampi havaita sinut tai kutsua apua.",
+      "lore": "Kuin Lúthien matkallaan Doriathista Angbandiin kudot ympärillesi hiljaisuutta. Itse pimeys tuntuu nielevän vihollisten huudot.",
+      "emberfall": {
+        "lore": "Vastakkaiset sävelet kumoavat huoltokuilussa kantautuvat äänet, niin paljastavan askeleen kuin avunhuudonkin."
+      }
+    },
+    "145": {
+      "name": "Verenseisautuksen laulu",
+      "effect": "Tyrehdyttää verenvuodon heti. Nopeuttaa luonnollista paranemista huomattavasti.",
+      "lore": "Adurantin Tol Galenilla Beren ja Lúthien elivät rauhassa palattuaan kuolemasta. Saaren haltioiden lempeät valituslaulut sulkevat haavat ja herättävät elämän.",
+      "emberfall": {
+        "lore": "Sairastuvan tallenteiden tasainen syke ohjaa ruumista tuoreen haavan sulkemisesta hitaaseen toipumiseen."
+      }
+    },
+    "146": {
+      "name": "Kynnysten laulu",
+      "effect": "Suljetut ovet sinetöityvät vihollisia pidätteleviksi esteiksi.",
+      "lore": "Thingolin neuvosta Finrod suojasi Nargothrondin salaisen jokiportin loitsuin. Äänesi sinetöi ovet yhtä varmasti kuin kääpiöraudan salvat.",
+      "emberfall": {
+        "lore": "Annat suljetulle ovelle painehädän pitosignaalin, ja sen helat vastustavat tulijaa niin kauan kuin sävel jatkuu."
+      }
+    },
+    "147": {
+      "name": "Puiden laulu",
+      "effect": "Valon säteeseen +1 laulutaidolla 0-5, +2 taidolla 6-11, +3 taidolla 12-18 ja niin edelleen. Pimeyden olennot voivat taintua tai haavoittua (vastustetaan tahdolla).",
+      "lore": "Ennen kuin Morgoth ja Ungoliant tuhosivat ne, hopeinen Telperion ja kultainen Laurelin valaisivat Valinorin. Niiden valon muisto polttaa pimeyden olentoja.",
+      "emberfall": {
+        "lore": "Lampun säätömelodia levittää varastoitua valoa yhä laajemmalle, kunnes kirkkaus satuttaa pimeyden varassa eläviä."
+      }
+    },
+    "148": {
+      "name": "Punotut sävelaiheet",
+      "effect": "Laula päälaulun rinnalla sivuteemaa puolella laulutaidollasi.",
+      "lore": "Doriathin laulaja Daeron punoi kaksi sävelmää yhdeksi, kuten ainur punoivat yhteen suuren soiton aiheet ennen maailman syntyä.",
+      "emberfall": {
+        "lore": "Kaksi huoltosignaalia mahtuu samalle linjalle, kun pidät hiljaisen sivusävelen rytmin erillään päämelodiasta."
+      }
+    },
+    "149": {
+      "name": "Surman laulu",
+      "effect": "Kriittinen lähitaisteluosuma surmaa vihollisen, jos sen terveyspisteitä on enintään 2 kertaa laulutaitosi verran.",
+      "lore": "Nirnaeth Arnoediadissa Hadorin pojat lauloivat kaatuessaan Turgonin jälkijoukossa. Syvä haava tuon laulun tahdissa sinetöi vihollisen kohtalon.",
+      "emberfall": {
+        "lore": "Taistelurytmi ajoittaa iskusi hetkeen, jolloin puolustus horjuu, ja tarpeeksi syvästä haavasta tulee viimeinen."
+      }
+    },
+    "150": {
+      "name": "Paljastamisen laulu",
+      "effect": "Heitä joka vuoro lauluheitto paljastaaksesi läheiset hirviöt ja esineet. Paljastettujen, mukana kulkevien ja varustettujen esineiden tunnistamiseen +1d5.",
+      "lore": "Tol-in-Gaurhothilla Sauron lauloi paljastaakseen petoksen. Käännät hänen läpitunkevat sävelensä itse pimeyttä vastaan ja tuot kätketyn päivänvaloon.",
+      "emberfall": {
+        "lore": "Etsintäsignaalin eri kaiut paljastavat läheisten olentojen ja esineiden sijainnin sekä rakenteen yksityiskohtia."
+      }
+    },
+    "151": {
+      "name": "Haltiain laulu",
+      "effect": "Sulo +1. Väistöön +1 laulutaidolla 0-7, +2 taidolla 8-15, +3 taidolla 16-24 ja niin edelleen.",
+      "lore": "Alqualondën sukusurman valituslaulussa suru ja kauneus kietoutuvat yhteen. Kun laulat Valinorin rannoista ja Eldamarin tähtivesistä, muinaisaikojen loisto verhoaa sinut.",
+      "emberfall": {
+        "lore": "Tasapainoharjoitusten soljuva sävel vakauttaa liikkeesi pysäyttämättä niitä ja tekee sulosta tutun rytmin."
+      }
+    },
+    "152": {
+      "name": "Kestävyyden laulu",
+      "effect": "Tahtoon +laulu/2. [2d2] suojaa kaikkea vahinkoa vastaan.",
+      "lore": "Sauronia vastaan Finrod Felagund lauloi lujasta luottamuksesta ja tornin kaltaisesta voimasta. Hänen äänensä kesti pimeyden hyökkäyksen kuin Gondolinin muurit.",
+      "emberfall": {
+        "lore": "Pettävän pumpun tärinässä työryhmää koossa pitänyt tahti vakauttaa nyt mielesi ja suojelee ruumistasi."
+      }
+    },
+    "153": {
+      "name": "Naamioitumisen laulu",
+      "effect": "Valppaat viholliset pitävät sinua yhtenä omistaan. Lauluasi verrataan joka kierroksella niiden havaitsemiseen ja tahtoon. Jokainen sinut huomannut vihollinen antaa heittoon -1.",
+      "lore": "Thuringwethilin hahmossa Lúthien kulki Angbandin porteista, ja Sauronin sudetkin luulivat häntä omakseen. Valpas silmä voi silti nähdä harhan läpi.",
+      "emberfall": {
+        "lore": "Toistat työryhmän tuttua poljentoa kuin yksi joukosta, mutta jokainen uusi tarkkailija vaikeuttaa harhautusta."
+      }
+    },
+    "154": {
+      "name": "Lórienin laulu",
+      "effect": "Nukuttaa vähitellen lähellä olevat vastustajat.",
+      "lore": "Lúthien lauloi Morgothin uneen rautavaltaistuimelleen silmarilien painon alle. Niin laskeutuu Lórienin puutarhojen lepo kuulijoidesi ylle.",
+      "emberfall": {
+        "name": "Narethin laulu",
+        "lore": "Lepojakson kiireetön sävel vähentää valppautta, kunnes läheisten vihollisten on helpompi nukahtaa kuin pysyä hereillä."
+      }
+    },
+    "155": {
+      "name": "Särkymisen laulu",
+      "effect": "Särkee vihollisten aseet ja suojukset, jopa kiviolentojen kehot, heikentäen hyökkäystä ja puolustusta. Vaikutusta vastustetaan tahdolla.",
+      "lore": "Kun Lúthien lauloi, Tol-in-Gaurhothin muurit sortuivat. Sinä laulat repeävästä raudasta ja murtuvasta teräksestä, ja vihollisen haarniska antaa periksi.",
+      "emberfall": {
+        "lore": "Löydät sävelkorkeuden, jolla rakenne värähtelee itseään vastaan, ja toistuva riitasointu murtaa aseita, suojuksia ja kivikehojakin."
+      }
+    },
+    "156": {
+      "name": "Hallinnan laulu",
+      "effect": "Voi alistaa vihollisten mielet niin, etteivät ne pysty liikkumaan tai toimimaan.",
+      "lore": "Morgoth alisti palvelijansa laululla, mutta Lúthien kesytti itsensä susien herran. Äänesi sitoo heikompien tahdon ja pysäyttää askeleet.",
+      "emberfall": {
+        "lore": "Sama käsky läpäisee kaikki kilpailevat ajatukset, ja siihen alistuva mieli menettää vapautensa liikkua ja toimia."
+      }
+    },
+    "157": {
+      "name": "Sulo",
+      "effect": "Sulo +1.",
+      "lore": "Ennen maailman perustamista Ilúvatar näytti ainurille luomisen aiheet. Jokainen henki lainasi äänensä kaiken muovanneeseen lauluun.",
+      "emberfall": {
+        "lore": "Koko merkkitallenteiston kuunteleminen opettaa, milloin sävel vaatii malttia ja milloin lujuutta, ja vaativakin työ kevenee."
+      }
+    },
+    "158": {
+      "name": "Kaksintaistelun laulu",
+      "effect": "Haasta vihollinen kilpalauluun. Jos se häviää, sen tahto, hiiviskely, väistö ja haarniska heikkenevät pitkäksi aikaa.",
+      "lore": "Kuin Finrod Felagund ja Sauron Tol-in-Gaurhothilla asetat laulun laulua vastaan. Jos vastustajan henki horjuu, hän poistuu kamppailusta heikentyneenä.",
+      "emberfall": {
+        "lore": "Vastaat vihollisen ääneen sen omat heikkoudet paljastavalla sävelellä, ja tappio horjuttaa sen luottamusta ja puolustusta pitkäksi aikaa."
+      }
+    },
+    "159": {
+      "name": "Valituslaulu",
+      "effect": "Vähentää pysyvästi kohteen terveyttä, vahinkoa ja päättäväisyyttä.",
+      "lore": "Niennan kyyneleet runnellun Ardan tähden ja Maglorin Noldolantë kaatuneille kokoavat aikakausien surun vihollisen harteille, kunnes elinvoima ehtyy.",
+      "emberfall": {
+        "lore": "Laskeva sävel palauttaa mieleen kaiken turhan vaivan ja jättää sen painon yhden vastustajan ruumiiseen ja mieleen vielä laulun päätyttyäkin."
+      }
+    },
+    "160": {
+      "name": "Mandosin tuomio",
+      "effect": "Olet immuuni pelolle, aistiharhoille, transsille, raivolle, tainnutukselle ja hämmennykselle. Tehtäväpalkinto.",
+      "lore": "Aramanin rannoilla Mandos ennusti maanpakoon lähteville noldorille lukemattomia kyyneliä. Sen tuomion kantajaa eivät vähäisemmät kauhut horjuta.",
+      "emberfall": {
+        "name": "Paluun velka",
+        "lore": "Löytynyt hoitajien tallenne sitoo reaktiosi vakaaseen sisäiseen järjestykseen, jota paniikki, sekavuus tai vieraat tunteet eivät järkytä."
+      }
+    },
+    "161": {
+      "name": "Aulën paja",
+      "effect": "Voit ylittää todellisen taontataitosi enintään kaksinkertaisen perustaontataitosi verran. Jokaiset 2 ylimääräistä vaikeuspistettä maksavat 1 taonnan peruspisteen. Hinta pyöristetään ylöspäin. Korvaa Mestariteoksen. Tehtäväpalkinto.",
+      "lore": "Aulë, valarin suurin seppä, muovasi Ardan ja loi kääpiöt salaa vuorten alla. Hänen tulensa antaa kuolevaisen sepän ylittää taitojensa rajat.",
+      "emberfall": {
+        "name": "Korrenin paja",
+        "lore": "Mestaripajan tarkat ohjeet vievät työn turvallisten rajojen yli, mutta niiden noudattaminen vaatii osan omasta opistasi."
+      }
+    },
+    "162": {
+      "name": "Armon vala",
+      "effect": "Sulo +1. Rikkoutuu, jos vahingoitat näkyvää ihmistä tai haltiaa.",
+      "lore": "Finrod Felagund otti Berenin ystäväkseen Nargothrondissa. Ihmisten ja haltioiden säästäminen tuo saman lempeän armon, mutta yksikin haava voi rikkoa valan.",
+      "broken": "Hylkäsit myötätunnon, ja armon valasi kaiku pilkkaa sinua nyt, kun vala on iäksi rikottu.",
+      "death": "Sinut muistetaan kuolemasi jälkeen siitä, että vannoit laupeutta mutta valitsit lopulta julmuuden.",
+      "emberfall": {
+        "lore": "Kirjaat avustussopimuksen, jossa ihmishenki käy nopean voiton edelle ja apu edellyttää suojeltujen säästämistä."
+      }
+    },
+    "163": {
+      "name": "Hiljaisuuden vala",
+      "effect": "Ketteryys +1. Rikkoutuu, jos laulat minkään laulun.",
+      "lore": "Beleriandin poikki marssivat soturit säästivät voimiaan hiljaisuudessa. Heidän huuliltaan ei kuulunut valitusta eikä laulua.",
+      "broken": "Heikkouden hetkellä yksi ääni hukutti alleen lupaamasi hiljaisuuden ja rikkoi hiljaisuuden valasi iäksi.",
+      "death": "Tarinasi päättyi onttoon ääneen, ja sinut muistetaan siitä, että päättäväisyytesi haihtui kuin lausuttu sana.",
+      "emberfall": {
+        "lore": "Lupaat kulkea laitoksen läpi lisäämättä ääntäsi sen merkkien joukkoon, ja liikkeesi terävöityvät, mutta laululle ei jää sijaa."
+      }
+    },
+    "164": {
+      "name": "Raudan vala",
+      "effect": "Kunto +1. Rikkoutuu, jos yrität nousta tavallisia portaita ilman silmarilia. Utumnon paluuportaat ovat poikkeus.",
+      "lore": "Taniquetililla Fëanor vannoi, ettei koskaan perääntyisi silmarilien etsinnässä. Vala antaa vuorten kestävyyden mutta kieltää pakenemasta.",
+      "emberfall": {
+        "effect": "Kunto +1. Rikkoutuu, jos yrität nousta tavallisia portaita ilman aamunsiementä. Uponneiden pajojen paluuportaat ovat poikkeus.",
+        "lore": "Laskeutumissopimus antaa kestävyyttä sillä ehdolla, ettet palaa tavallisia nousureittejä ennen kuin olet löytänyt voimakennon."
+      },
+      "broken": "Hylkäsit suuren päämääräsi ja pakenit kohtaloasi, ja raudan valasi särkyi iäksi.",
+      "death": "Pakenit kohtaloasi ja poistuit maailmasta, ja jälkeesi jää muisto tahdosta, joka petti viimeisessä koetuksessa."
+    },
+    "165": {
+      "name": "Niennan armonlahja",
+      "effect": "Hiiviskelyyn enintään +10 säästettyjen hirviöiden osuuden perusteella. Bonus on 10*(nähdyt-surmatut)/nähdyt. Tehtäväpalkinto.",
+      "lore": "Nienna itki jokaista maailman haavaa. Hänen kyyneleensä tuovat viisautta, ja armoa osoittavan askel kevenee.",
+      "emberfall": {
+        "name": "Ilyran armonlahja",
+        "lore": "Avustustallenne laskee myös säästämäsi henget, ja harjoiteltu maltti vie sinut alhaalla elävien olentojen ohi niitä säikyttämättä."
+      }
+    },
+    "166": {
+      "name": "Sepän vala",
+      "effect": "Taonta +5. Rikkoutuu, jos poimit muiden tekemiä aseita tai suojuksia.",
+      "lore": "Curufin ja hänen seuraajansa kantoivat ylpeinä vain itse takomiaan aseita. Uskollisuus omalle käsityölle teki heistä mestareita.",
+      "broken": "Vaihdoit luottamuksen omaan taitoosi toisen työn tuomaan hetken helppouteen ja rikoit sepän valasi iäksi.",
+      "death": "Poistuit maailmasta toisen takomin varustein, ja sinut muistetaan seppänä, joka menetti uskonsa omiin käsiinsä.",
+      "emberfall": {
+        "lore": "Lasket matkasi oman työsi varaan, ja sopimus tukee taitoasi, kunhan jätät toisten aseet ja suojukset paikoilleen."
+      }
+    },
+    "167": {
+      "name": "Urhean sydämen vala",
+      "effect": "Voima +1. Rikkoutuu, jos vahingoitat näkyvää pakenevaa vihollista.",
+      "lore": "Húrin Thalion taisteli säälimättä Nirnaethissa mutta piti pakenevan vihollisen lyömistä häpeänä. Sellainen kunnia vahvistaa kättä niitä vastaan, jotka jäävät.",
+      "broken": "Vaihdoit soturin kunnian raakalaisen tekoon ja rikoit urhean sydämen valasi iäksi.",
+      "death": "Kuoltuasi sinut muistetaan kunniattomana soturina, joka löi maahan voimaasi kauhuissaan paenneet.",
+      "emberfall": {
+        "lore": "Lupaat kohdata vastarinnan käyttämättä pakenevan hätää hyväksesi, ja voimalle löytyy tarkoitus silloinkin, kun voitto olisi helpoin."
+      }
+    },
+    "168": {
+      "name": "Uniikkien turma",
+      "effect": "Hyökkäykseen ja väistöön +3 ainutlaatuisia hirviöitä vastaan. Tehtäväpalkinto.",
+      "lore": "Ennen kuin Beren kohtasi mahtavan Carcharoth-suden Angbandin porteilla, hän opetteli sen tavat. Sellaista vihollista vastaan tieto on terävä kuin teräs.",
+      "emberfall": {
+        "lore": "Hoitaja avaa aiemmat ryhmät kukistaneiden ainutlaatuisten uhkien tiedostot, ja niiden erikoiset tavat opastavat hyökkäystäsi ja puolustustasi."
+      }
+    },
+    "169": {
+      "name": "Valon vala",
+      "effect": "Sisäisen valon voimakkuus +1. Rikkoutuu, jos puet yllesi valoasi vähentäviä varusteita.",
+      "lore": "Kahden puun muistoksi uskolliset noldor pitivät Vardan tähdet loistamassa Angbandin syvyyksissäkin. Kun kartat valoasi himmentäviä varusteita, sisäinen tulesi kirkastuu.",
+      "broken": "Tukahdutit omin käsin liekin, jota lupasit suojella, ja rikoit valon valasi iäksi.",
+      "death": "Varjo sammutti valosi, ja kuoltuasi sinut muistetaan siitä, että sait lahjaksi tähtien valon ja heitit sen pois.",
+      "emberfall": {
+        "lore": "Sitoudut viemään kirkkaan merkin syvyyksiin, ja sopimus vahvistaa valoasi mutta kieltää sitä tarkoituksella himmentävät varusteet."
+      }
+    }
+  }
+}

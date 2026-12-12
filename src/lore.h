@@ -11,6 +11,7 @@ bool lore_init(void);
 void lore_cleanup(void);
 bool lore_set_generic(bool enabled);
 cptr lore_text(cptr canonical);
+void lore_output_localized(void (*output)(cptr), cptr text);
 bool lore_has_description(cptr canonical);
 void lore_copy(char* dest, size_t size, cptr canonical);
 /* Reassemble archived prose using authored templates while retaining the

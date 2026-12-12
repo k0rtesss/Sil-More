@@ -1,6 +1,7 @@
 #include "angband.h"
 #include "cave/cave-environment.h"
 #include "sdl/main-sdl-private.h"
+#include "ui/ui-language.h"
 
 typedef struct description_overlay_touch_scroll_state
 {
@@ -1892,8 +1893,8 @@ cptr sdl_description_overlay_footer_text(
         return overlay->footer_text;
 
     return steamdeck_controls_active()
-        ? "<B> Close  <A> page  D-pad / <RS> scroll"
-        : "Esc close  Space page  Dir scroll";
+        ? ui_text("<B> Close  <A> page  D-pad / <RS> scroll")
+        : ui_text("Esc close  Space page  Dir scroll");
 }
 
 static bool sdl_description_overlay_actions_use_touch_dock(
@@ -2225,18 +2226,26 @@ bool sdl_description_overlay_fit_around_avoid(
     return true;
 }
 
+static void sdl_description_overlay_format_view_label(char* label, size_t size,
+    cptr prefix, bool comparison_view)
+{
+    strnfmt(label, size, "%s%s", prefix,
+        comparison_view ? ui_text("Full description") : ui_text("Compare items"));
+}
+
 static void sdl_description_overlay_view_label(char* label, size_t size)
 {
     const description_overlay_state* overlay = &g_description_overlay;
-    strnfmt(label, size, "%s%s",
+    sdl_description_overlay_format_view_label(label, size,
         overlay->interactive ? (steamdeck_controls_active() ? "<Y> " : "V ") : "",
-        overlay->comparison_view ? "Full" : "Comparison");
+        overlay->comparison_view);
 }
 
 static void sdl_description_overlay_view_button_size(cptr label,
     int cell_w, int cell_h, int* width, int* height)
 {
-    int text_w = (int)strlen(label) * cell_w, text_h = cell_h;
+    int text_w = utf8_display_width_n(label, (int)strlen(label)) * cell_w;
+    int text_h = cell_h;
     TTF_Font* font = sdl_story_font_for_height_slot(cell_h,
         STORY_FONT_SLOT_SECONDARY);
     if (font)
@@ -2322,7 +2331,7 @@ bool sdl_description_overlay_layout(description_overlay_layout* out)
     }
     if (overlay->has_view_toggle)
     {
-        char label[32];
+        char label[96];
         sdl_description_overlay_view_label(label, sizeof(label));
         /* Fit the button to the label without reducing the label's font. */
         sdl_description_overlay_view_button_size(label, cell_w, cell_h,
@@ -2342,7 +2351,12 @@ bool sdl_description_overlay_layout(description_overlay_layout* out)
     actions_use_touch_dock =
         sdl_description_overlay_actions_use_touch_dock(overlay);
     if (overlay->interactive && !actions_use_touch_dock)
-        footer_cols = (int)strlen(sdl_description_overlay_footer_text(overlay));
+    {
+        cptr footer_text = sdl_description_overlay_footer_text(overlay);
+        footer_cols = (int)strlen(footer_text);
+        if (!overlay->footer_text[0])
+            footer_cols = utf8_display_width_n(footer_text, footer_cols);
+    }
 
     footer_forced = overlay->interactive && !actions_use_touch_dock
         && (overlay->footer_always || overlay->footer_text[0]);
@@ -2518,9 +2532,11 @@ bool sdl_description_overlay_capture_flow(bool story, bool interactive,
         /* Changing input device while the popup is open may add a controller
          * hint. Reserve its measured width without enlarging the button. */
         int hint_width, hint_height;
-        sdl_description_overlay_view_button_size(
-            comparison_view ? "<Y> Full" : "<Y> Comparison",
-            layout.cell_w, layout.cell_h, &hint_width, &hint_height);
+        char label[96];
+        sdl_description_overlay_format_view_label(label, sizeof(label),
+            "<Y> ", comparison_view);
+        sdl_description_overlay_view_button_size(label, layout.cell_w,
+            layout.cell_h, &hint_width, &hint_height);
         width = MAX(width, hint_width);
         height = MAX(height, hint_height);
     }
@@ -2821,6 +2837,61 @@ static float sdl_description_overlay_render_story_run(TTF_Font* font,
         (float)text_w, (float)text_h };
     sdl_ui_render_text_texture(texture, NULL, &dst);
     return advance_w;
+}
+
+static int sdl_description_overlay_fit_footer(TTF_Font* font,
+    const description_overlay_layout* layout, cptr text, cptr scroll)
+{
+    int total = (int)strlen(text), fitted = 0;
+    float width = (float)(layout->visible_cols * layout->cell_w);
+    if (scroll[0])
+    {
+        int len = (int)strlen(scroll);
+        width -= (font ? sdl_description_overlay_run_advance(font,
+            (float)layout->cell_h, scroll, len) : len * layout->cell_w)
+            + layout->cell_w;
+    }
+    while (fitted < total)
+    {
+        int bytes = utf8_sequence_len_n(text + fitted, total - fitted);
+        if (bytes <= 0)
+            break;
+        int next = fitted + bytes;
+        float advance = font ? sdl_description_overlay_run_advance(font,
+            (float)layout->cell_h, text, next)
+            : (float)(utf8_display_width_n(text, next) * layout->cell_w);
+        if (advance > width)
+            break;
+        fitted = next;
+    }
+    return fitted;
+}
+
+static void sdl_description_overlay_render_mono_label(SDL_Texture* atlas,
+    int atlas_cell_w, int atlas_cell_h, const description_overlay_layout* layout,
+    cptr text, int len, float x, float y, byte attr)
+{
+    TTF_Font* font = sdl_acquire_mono_font_cells(sdl_monospace_font_path(),
+        layout->cell_w, layout->cell_h);
+    if (font)
+    {
+        sdl_render_mono_utf8_text_cells_at(atlas,
+            atlas_cell_w > 0 ? atlas_cell_w : layout->cell_w,
+            atlas_cell_h > 0 ? atlas_cell_h : layout->cell_h, font,
+            (float)layout->cell_w, (float)layout->cell_h, x, y, 0, 0,
+            len, text, sdl_description_overlay_attr_color(attr));
+    }
+    else
+    {
+        for (int i = 0; i < len; i++)
+        {
+            if ((unsigned char)text[i] >= 0x80)
+                break;
+            sdl_description_overlay_render_char(atlas, atlas_cell_w,
+                atlas_cell_h, (float)layout->cell_w, (float)layout->cell_h,
+                x + (float)(i * layout->cell_w), y, attr, text[i]);
+        }
+    }
 }
 
 static int sdl_description_overlay_render_plain_run(
@@ -3185,13 +3256,16 @@ void sdl_description_overlay_render(void)
 
     if (layout.footer)
     {
-        char scroll_buf[32];
+        char scroll_buf[32] = "";
         cptr footer_text = sdl_description_overlay_footer_text(overlay);
         /* The command row uses the secondary story font (storyfont2), matching
          * the menu/log UI; glyphs are snapped per-cell so footer hover/column
          * hit-testing stays aligned with the monospace layout. */
         TTF_Font* footer_font = sdl_description_overlay_story_font(
             layout.cell_h, STORY_FONT_SLOT_SECONDARY);
+        if (layout.max_scroll > 0)
+            strnfmt(scroll_buf, sizeof(scroll_buf), "%d/%d",
+                layout.scroll + 1, overlay->height - layout.fixed_rows);
 
         if (overlay->interactive
             && !sdl_description_overlay_actions_use_touch_dock(overlay))
@@ -3201,7 +3275,20 @@ void sdl_description_overlay_render(void)
             if (len > layout.visible_cols)
                 len = layout.visible_cols;
 
-            if (footer_font)
+            if (!overlay->footer_text[0])
+            {
+                len = sdl_description_overlay_fit_footer(footer_font,
+                    &layout, footer_text, scroll_buf);
+                if (footer_font)
+                    sdl_description_overlay_render_story_run(footer_font,
+                        layout.text_x, layout.footer_y, (float)layout.cell_h,
+                        footer_text, len, TERM_SLATE);
+                else
+                    sdl_description_overlay_render_mono_label(atlas, atlas_cell_w,
+                        atlas_cell_h, &layout, footer_text, len, layout.text_x,
+                        layout.footer_y, TERM_SLATE);
+            }
+            else if (footer_font)
             {
                 /* Proportional: draw contiguous runs that share a hover state
                  * as whole words, advancing by the measured pixel width. */
@@ -3245,11 +3332,8 @@ void sdl_description_overlay_render(void)
                 }
             }
         }
-        if (layout.max_scroll > 0)
+        if (scroll_buf[0])
         {
-            strnfmt(scroll_buf, sizeof(scroll_buf), "%d/%d",
-                layout.scroll + 1, overlay->height - layout.fixed_rows);
-
             if (footer_font)
             {
                 /* Right-align by the run's measured proportional width. */
@@ -3285,7 +3369,7 @@ void sdl_description_overlay_render(void)
     {
         SDL_FRect rect = layout.view_toggle_rect;
         bool hover = overlay->view_toggle_hover;
-        char label[32];
+        char label[96];
         sdl_description_overlay_view_label(label, sizeof(label));
         SDL_SetRenderDrawColor(g_state.renderer, hover ? 35 : 18,
             hover ? 60 : 30, hover ? 85 : 44, 255);
@@ -3312,11 +3396,12 @@ void sdl_description_overlay_render(void)
         }
         else
         {
-            float width = (float)strlen(label) * layout.cell_w;
-            sdl_description_overlay_render_text(atlas, atlas_cell_w, atlas_cell_h,
-                label, rect.x + MAX(0.0f, (rect.w - width) * 0.5f),
-                rect.y + (rect.h - layout.cell_h) * 0.5f,
-                (float)layout.cell_w, (float)layout.cell_h, TERM_L_BLUE);
+            int len = (int)strlen(label);
+            float width = (float)(utf8_display_width_n(label, len) * layout.cell_w);
+            sdl_description_overlay_render_mono_label(atlas, atlas_cell_w,
+                atlas_cell_h, &layout, label, len,
+                rect.x + MAX(0.0f, (rect.w - width) * 0.5f),
+                rect.y + (rect.h - layout.cell_h) * 0.5f, TERM_L_BLUE);
         }
     }
     sdl_description_overlay_render_close_button(&layout,

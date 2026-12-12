@@ -9,6 +9,7 @@
 
 #include "angband.h"
 #include "sdl/main-sdl-private.h"
+#include "ui/ui-language.h"
 
 typedef struct sdl_song_menu_layout_info {
     SDL_FRect panel;
@@ -24,6 +25,8 @@ typedef struct sdl_song_menu_layout_info {
     int font_px;
     int first_entry;
     int visible_count;
+    int previous_entry;
+    int next_entry;
     bool has_title;
     bool has_divider;
 } sdl_song_menu_layout_info;
@@ -91,18 +94,63 @@ static float sdl_song_menu_text_width(TTF_Font* font, cptr text,
     return (float)strlen(text) * (float)font_px * 0.55f;
 }
 
+static TTF_Font* sdl_song_menu_title_font(TTF_Font* body_font)
+{
+    if (sdl_handheld_ui_active() && get_sdl_menu_bigger_font()) {
+        TTF_Font* font = sdl_story_font_for_height_slot(
+            sdl_menu_role_font_px(SDL_UI_FONT_TITLE), SDL_STORY_FONT_SLOT_DEFAULT);
+        if (font)
+            return font;
+    }
+    return body_font;
+}
+
+static float sdl_song_menu_text_height(TTF_Font* font, cptr text, float width)
+{
+    int height = 0;
+
+    (void)sdl_ui_wrapped_text_texture(font, text, MAX(1, (int)width),
+        g_state.palette[TERM_WHITE], NULL, &height);
+    return (float)height;
+}
+
+static int sdl_song_menu_page_end(const float heights[], int first, float room)
+{
+    int end = first + 1;
+    float used = heights[first];
+
+    while (end < g_song_menu.count && used + heights[end] <= room)
+        used += heights[end++];
+    return end;
+}
+
+static int sdl_song_menu_page_start(const float heights[], int end, float room)
+{
+    int first = end - 1;
+    float used = heights[first];
+
+    while (first > 0 && used + heights[first - 1] <= room)
+        used += heights[--first];
+    return first;
+}
+
 static bool sdl_song_menu_layout(sdl_song_menu_layout_info* out)
 {
     SDL_Rect anchor;
     TTF_Font* story_font;
+    TTF_Font* title_font;
     TTF_Font* mono_font;
     int font_px;
     int margin;
     float pad_x;
     float pad_y;
     float row_h;
+    float row_heights[SDL_SONG_MENU_MAX_ENTRIES];
+    float entries_h = 0.0f;
+    float pager_h = 0.0f;
     float divider_gap;
     float text_w = 0.0f;
+    float title_w;
     float letter_w = 0.0f;
     float letter_gap;
     float content_w;
@@ -110,8 +158,10 @@ static bool sdl_song_menu_layout(sdl_song_menu_layout_info* out)
     float panel_h;
     float max_panel_w;
     float max_panel_h;
-    float rows_top;
-    float title_h;
+    float available_h;
+    float row_y;
+    float title_h = 0.0f;
+    float header_h = 0.0f;
     float controller_hint_h = 0;
 
     if (!out)
@@ -120,9 +170,13 @@ static bool sdl_song_menu_layout(sdl_song_menu_layout_info* out)
 
     if (!g_song_menu.active || g_song_menu.count <= 0)
         return false;
-    if (!sdl_overlay_pane_anchor_rect(PANE_DESCRIPTION, &anchor))
+    if (sdl_handheld_ui_active())
+        anchor = sdl_get_layout_screen_rect();
+    else if (!sdl_overlay_pane_anchor_rect(PANE_DESCRIPTION, &anchor))
         return false;
     anchor = sdl_menu_content_rect(anchor);
+    if (!sdl_rect_has_area(&anchor))
+        return false;
 
     font_px = sdl_main_menu_pane_font_px();
     if (sdl_handheld_ui_active()) {
@@ -133,6 +187,7 @@ static bool sdl_song_menu_layout(sdl_song_menu_layout_info* out)
         SDL_STORY_FONT_SLOT_MENU);
     if (!story_font)
         return false;
+    title_font = sdl_song_menu_title_font(story_font);
     mono_font = sdl_main_menu_mono_font_for_height(font_px);
 
     for (int i = 0; i < g_song_menu.count; i++)
@@ -155,14 +210,7 @@ static bool sdl_song_menu_layout(sdl_song_menu_layout_info* out)
     }
 
     out->has_title = (g_song_menu.title[0] != '\0');
-    if (out->has_title)
-    {
-        float w = sdl_song_menu_text_width(story_font, g_song_menu.title,
-            font_px);
-
-        if (w > text_w + letter_w)
-            text_w = w - letter_w;
-    }
+    title_w = sdl_song_menu_text_width(title_font, g_song_menu.title, font_px);
 
     margin = sdl_overlay_margin_px();
     pad_x = sdl_touch_pane_clampf((float)font_px * 0.68f, 10.0f, 18.0f);
@@ -175,15 +223,14 @@ static bool sdl_song_menu_layout(sdl_song_menu_layout_info* out)
         row_h = MAX(row_h, (float)TTF_GetFontHeight(mono_font) + 4.0f);
     if (get_sdl_menu_bigger_font())
         row_h = MAX(44.0f, (float)TTF_GetFontHeight(story_font) * 1.3f);
-    if (sdl_handheld_ui_active() && get_sdl_menu_bigger_font())
+    if (sdl_handheld_ui_active())
         row_h = MAX(row_h, (float)sdl_ui_min_tap_px());
     divider_gap = sdl_touch_pane_clampf((float)font_px * 0.3f, 3.0f, 8.0f);
     letter_gap = letter_w > 0.0f
         ? sdl_touch_pane_clampf((float)font_px * 0.38f, 5.0f, 10.0f)
         : 0.0f;
 
-    content_w = letter_w + letter_gap + text_w;
-    panel_w = content_w + pad_x * 2.0f;
+    panel_w = MAX(title_w, letter_w + letter_gap + text_w) + pad_x * 2.0f;
     if (panel_w < (float)font_px * 9.0f)
         panel_w = (float)font_px * 9.0f;
     max_panel_w = (float)anchor.w - (float)margin * 2.0f;
@@ -192,77 +239,75 @@ static bool sdl_song_menu_layout(sdl_song_menu_layout_info* out)
     if (panel_w > max_panel_w)
         panel_w = max_panel_w;
 
-    {
-        int text_h = 0;
-        int wrap_w = MAX(1, (int)(panel_w - pad_x * 2.0f
-            - letter_w - letter_gap));
-
-        for (int i = 0; i < g_song_menu.count; i++) {
-            (void)sdl_ui_wrapped_text_texture(story_font,
-                g_song_menu.entries[i].text, wrap_w,
-                g_state.palette[TERM_WHITE], NULL, &text_h);
-            row_h = MAX(row_h, text_h + 8.0f);
-        }
-    }
-
-    title_h = row_h;
-    if (sdl_handheld_ui_active() && (get_sdl_menu_bigger_font() && out->has_title)) {
-        int h = 0, w = 0;
-        TTF_Font* title_font = sdl_story_font_for_height_slot(
-            sdl_menu_role_font_px(SDL_UI_FONT_TITLE), SDL_STORY_FONT_SLOT_DEFAULT);
-        TTF_GetStringSizeWrapped(title_font, g_song_menu.title, 0,
-            MAX(1, (int)(panel_w - pad_x * 2)), &w, &h);
-        title_h = MAX(title_h, h + 6.0f * sdl_ui_density_scale());
+    content_w = panel_w - pad_x * 2.0f;
+    if (content_w <= 0.0f)
+        return false;
+    if (out->has_title) {
+        title_h = MAX(row_h, sdl_song_menu_text_height(title_font,
+            g_song_menu.title, content_w) + 6.0f);
+        header_h = title_h + divider_gap;
     }
 
     bool selectable = false;
-    for (int i = 0; i < g_song_menu.count; i++)
-        if (g_song_menu.entries[i].choice >= 0) selectable = true;
+    for (int i = 0; i < g_song_menu.count; i++) {
+        const sdl_song_menu_entry_state* entry = &g_song_menu.entries[i];
+        float width = entry->letter[0]
+            ? content_w - letter_w - letter_gap : content_w;
+        float height = sdl_song_menu_text_height(story_font, entry->text, width);
+
+        row_heights[i] = MAX(row_h, height + 8.0f);
+        entries_h += row_heights[i];
+        selectable |= entry->choice >= 0;
+    }
+
     out->controller_hint_text = sdl_controller_menu_hint(selectable, false);
     if (out->controller_hint_text[0])
-    {
-        int w = 0, h = 0;
-        TTF_GetStringSizeWrapped(story_font, out->controller_hint_text, 0,
-            MAX(1, (int)(panel_w - pad_x * 2)), &w, &h);
-        controller_hint_h = h + divider_gap;
-    }
-    panel_h = pad_y * 2.0f + row_h * (float)g_song_menu.count + controller_hint_h;
-    if (out->has_title)
-        panel_h += title_h + divider_gap;
+        controller_hint_h = sdl_song_menu_text_height(story_font,
+            out->controller_hint_text, content_w) + divider_gap;
+
     max_panel_h = (float)anchor.h - (float)margin * 2.0f;
     if (max_panel_h < 1.0f)
         max_panel_h = (float)anchor.h;
-    if (panel_h > max_panel_h)
-        panel_h = max_panel_h;
-
+    available_h = max_panel_h - pad_y * 2.0f - header_h - controller_hint_h;
+    panel_h = pad_y * 2.0f + header_h + entries_h + controller_hint_h;
     out->visible_count = g_song_menu.count;
-    if (get_sdl_menu_bigger_font() || steamdeck_controls_active()) {
-        float header_h = out->has_title ? title_h + divider_gap : 0.0f;
-        float available_h = max_panel_h - pad_y * 2.0f - header_h - controller_hint_h;
 
-        if (row_h * g_song_menu.count > available_h) {
-            out->visible_count = MAX(1, (int)((available_h - row_h) / row_h));
-            out->visible_count = MIN(out->visible_count, g_song_menu.count);
-            int max_first = g_song_menu.count - out->visible_count;
-            g_song_menu_first_entry = MIN(MAX(0, g_song_menu_first_entry), max_first);
-            if (g_song_menu_last_highlight != g_song_menu.highlight) {
-                for (int i = 0; i < g_song_menu.count; i++) {
-                    if (g_song_menu.entries[i].choice != g_song_menu.highlight)
-                        continue;
-                    if (i < g_song_menu_first_entry)
-                        g_song_menu_first_entry = i;
-                    if (i >= g_song_menu_first_entry + out->visible_count)
-                        g_song_menu_first_entry = i - out->visible_count + 1;
-                    break;
-                }
+    if (entries_h > available_h && g_song_menu.count > 1) {
+        int first = MIN(g_song_menu_first_entry, g_song_menu.count - 1);
+        float prev_height = sdl_song_menu_text_height(story_font,
+            ui_text("Prev"), content_w * 0.5f);
+        float next_height = sdl_song_menu_text_height(story_font,
+            ui_text("Next"), content_w * 0.5f);
+        int last;
+
+        pager_h = MAX(row_h, 8.0f + MAX(prev_height, next_height));
+        available_h -= pager_h;
+        last = sdl_song_menu_page_end(row_heights, first, available_h);
+
+        if (g_song_menu_last_highlight != g_song_menu.highlight
+            && g_song_menu.highlight >= 0) {
+            for (int i = 0; i < g_song_menu.count; i++) {
+                if (g_song_menu.entries[i].choice != g_song_menu.highlight)
+                    continue;
+                if (i < first)
+                    first = i;
+                else if (i >= last)
+                    first = sdl_song_menu_page_start(row_heights, i + 1, available_h);
+                last = sdl_song_menu_page_end(row_heights, first, available_h);
+                break;
             }
-            out->first_entry = g_song_menu_first_entry;
-            panel_h = pad_y * 2.0f + header_h
-                + row_h * (out->visible_count + 1) + controller_hint_h;
-        } else
-            g_song_menu_first_entry = 0;
-        g_song_menu_last_highlight = g_song_menu.highlight;
+        }
+        out->first_entry = g_song_menu_first_entry = first;
+        out->visible_count = last - first;
+        out->next_entry = last;
+        out->previous_entry = first > 0
+            ? sdl_song_menu_page_start(row_heights, first, available_h) : 0;
+        panel_h = max_panel_h;
+    } else {
+        g_song_menu_first_entry = 0;
+        panel_h = MIN(panel_h, max_panel_h);
     }
+    g_song_menu_last_highlight = g_song_menu.highlight;
 
     out->panel = (SDL_FRect){
         .x = (float)anchor.x + ((float)anchor.w - panel_w) * 0.5f,
@@ -278,36 +323,35 @@ static bool sdl_song_menu_layout(sdl_song_menu_layout_info* out)
     out->letter_w = letter_w;
     out->letter_gap = letter_gap;
 
-    rows_top = out->panel.y + pad_y;
+    row_y = out->panel.y + pad_y;
     if (out->has_title)
     {
         out->title_row = (SDL_FRect){
             .x = out->panel.x + pad_x,
-            .y = rows_top,
+            .y = row_y,
             .w = out->panel.w - pad_x * 2.0f,
             .h = title_h,
         };
-        out->divider_y = rows_top + title_h + divider_gap * 0.5f;
+        out->divider_y = row_y + title_h + divider_gap * 0.5f;
         out->has_divider = true;
-        rows_top += title_h + divider_gap;
+        row_y += title_h + divider_gap;
     }
 
-    for (int i = 0; i < g_song_menu.count; i++)
+    for (int i = out->first_entry; i < out->first_entry + out->visible_count; i++)
     {
-        if (i < out->first_entry || i >= out->first_entry + out->visible_count)
-            continue;
         out->rows[i] = (SDL_FRect){
             .x = out->panel.x + pad_x,
-            .y = rows_top + (float)(i - out->first_entry) * row_h,
-            .w = out->panel.w - pad_x * 2.0f,
-            .h = row_h,
+            .y = row_y,
+            .w = content_w,
+            .h = row_heights[i],
         };
+        row_y += row_heights[i];
     }
-    if (out->visible_count < g_song_menu.count) {
-        float y = rows_top + out->visible_count * row_h;
-        float w = (panel_w - pad_x * 2.0f) * 0.5f;
-        out->prev = (SDL_FRect){ out->panel.x + pad_x, y, w, row_h };
-        out->next = (SDL_FRect){ out->prev.x + w, y, w, row_h };
+    if (pager_h > 0.0f) {
+        float y = out->panel.y + out->panel.h - pad_y - controller_hint_h - pager_h;
+        float w = content_w * 0.5f;
+        out->prev = (SDL_FRect){ out->panel.x + pad_x, y, w, pager_h };
+        out->next = (SDL_FRect){ out->prev.x + w, y, w, pager_h };
     }
 
     return true;
@@ -324,6 +368,14 @@ void sdl_song_menu_clear(void)
     g_song_menu.highlight = -1;
 }
 
+static void sdl_song_menu_copy_text(char* dest, size_t capacity, cptr text)
+{
+    int len = utf8_safe_prefix_len(text, (int)MIN(strlen(text), capacity - 1));
+
+    SDL_memcpy(dest, text, (size_t)len);
+    dest[len] = '\0';
+}
+
 void sdl_song_menu_begin(cptr title)
 {
     title = lore_text(title);
@@ -331,7 +383,7 @@ void sdl_song_menu_begin(cptr title)
     g_song_menu.active = true;
     g_song_menu.highlight = -1;
     if (title)
-        SDL_strlcpy(g_song_menu.title, title, sizeof(g_song_menu.title));
+        sdl_song_menu_copy_text(g_song_menu.title, sizeof(g_song_menu.title), title);
     g_state.need_present = true;
 }
 
@@ -352,14 +404,13 @@ void sdl_song_menu_add_entry(int choice, cptr letter, cptr text, byte attr)
     entry->choice = choice;
     entry->text_attr = attr;
     SDL_strlcpy(entry->letter, letter ? letter : "", sizeof(entry->letter));
-    SDL_strlcpy(entry->text, text, sizeof(entry->text));
+    sdl_song_menu_copy_text(entry->text, sizeof(entry->text), text);
     g_state.need_present = true;
 }
 
 /* Information-only line: rendered like an entry but never hit-tested. */
 void sdl_song_menu_add_text(cptr text, byte attr)
 {
-    text = lore_text(text);
     sdl_song_menu_add_entry(-1, "", text, attr);
 }
 
@@ -431,11 +482,7 @@ void sdl_song_menu_render(void)
 
     if (layout.has_title)
     {
-        TTF_Font* title_font = story_font;
-        if (sdl_handheld_ui_active() && get_sdl_menu_bigger_font())
-            title_font = sdl_story_font_for_height_slot(
-            sdl_menu_role_font_px(SDL_UI_FONT_TITLE), SDL_STORY_FONT_SLOT_DEFAULT);
-        sdl_song_menu_draw_text(title_font, g_song_menu.title,
+        sdl_song_menu_draw_text(sdl_song_menu_title_font(story_font), g_song_menu.title,
             g_state.palette[TERM_WHITE], layout.title_row.x,
             layout.title_row.y, layout.title_row.w, layout.title_row.h,
             true);
@@ -466,8 +513,7 @@ void sdl_song_menu_render(void)
         SDL_Color letter_color = g_state.palette[
             selected || hovered ? TERM_L_BLUE : TERM_SLATE];
         SDL_Color text_color = g_state.palette[entry->text_attr];
-        float text_x = row.x + layout.letter_w + layout.letter_gap;
-        float text_w = row.w - layout.letter_w - layout.letter_gap;
+        float indent = entry->letter[0] ? layout.letter_w + layout.letter_gap : 0.0f;
 
         if (selected || hovered)
         {
@@ -485,14 +531,16 @@ void sdl_song_menu_render(void)
                 row.x, row.y, layout.letter_w, row.h, false);
         }
         sdl_song_menu_draw_text(story_font, entry->text, text_color,
-            text_x, row.y, text_w, row.h, false);
+            row.x + indent, row.y, row.w - indent, row.h, false);
     }
 
     if (layout.prev.w > 0.0f) {
-        SDL_Color color = g_state.palette[TERM_WHITE];
-        sdl_song_menu_draw_text(story_font, "< Prev", color,
+        SDL_Color prev = g_state.palette[layout.first_entry > 0 ? TERM_WHITE : TERM_SLATE];
+        SDL_Color next = g_state.palette[layout.next_entry < g_song_menu.count
+            ? TERM_WHITE : TERM_SLATE];
+        sdl_song_menu_draw_text(story_font, ui_text("Prev"), prev,
             layout.prev.x, layout.prev.y, layout.prev.w, layout.prev.h, true);
-        sdl_song_menu_draw_text(story_font, "Next >", color,
+        sdl_song_menu_draw_text(story_font, ui_text("Next"), next,
             layout.next.x, layout.next.y, layout.next.w, layout.next.h, true);
     }
     if (layout.controller_hint.h > 0)
@@ -503,64 +551,44 @@ void sdl_song_menu_render(void)
     SDL_SetRenderClipRect(g_state.renderer, NULL);
 }
 
-static bool sdl_song_menu_choice_at(float x, float y, int* out_choice,
-    bool* out_in_panel)
+static int sdl_song_menu_choice_at(const sdl_song_menu_layout_info* layout,
+    float x, float y)
 {
-    sdl_song_menu_layout_info layout;
-
-    if (out_choice)
-        *out_choice = -1;
-    if (out_in_panel)
-        *out_in_panel = false;
-
-    if (!sdl_song_menu_layout(&layout))
-        return false;
-    if (!sdl_point_in_frect(&layout.panel, x, y))
-        return false;
-
-    if (out_in_panel)
-        *out_in_panel = true;
-
-    for (int i = 0; i < g_song_menu.count; i++)
+    for (int i = layout->first_entry;
+         i < layout->first_entry + layout->visible_count; i++)
     {
-        if (g_song_menu.entries[i].choice < 0)
-            continue;
-        if (sdl_point_in_frect(&layout.rows[i], x, y))
-        {
-            if (out_choice)
-                *out_choice = g_song_menu.entries[i].choice;
-            return true;
-        }
+        int choice = g_song_menu.entries[i].choice;
+        if (choice >= 0 && sdl_point_in_frect(&layout->rows[i], x, y))
+            return choice;
     }
 
-    return false;
+    return -1;
 }
 
 bool sdl_song_menu_handle_pointer(float x, float y, int action)
 {
-    int choice = -1;
-    bool in_panel = false;
+    sdl_song_menu_layout_info layout;
+    int choice;
     bool wake = false;
 
-    if (!g_song_menu.active)
+    if (!sdl_song_menu_layout(&layout)
+        || !sdl_point_in_frect(&layout.panel, x, y))
         return false;
-    if (get_sdl_menu_bigger_font()) {
-        sdl_song_menu_layout_info layout;
-        if (sdl_song_menu_layout(&layout)
-            && (sdl_point_in_frect(&layout.prev, x, y)
-                || sdl_point_in_frect(&layout.next, x, y))) {
-            if (action != UI_MENU_CLICK_HOVER) {
-                int dir = sdl_point_in_frect(&layout.prev, x, y) ? -1 : 1;
-                g_song_menu_first_entry = MIN(MAX(0,
-                    g_song_menu_first_entry + dir * layout.visible_count),
-                    g_song_menu.count - layout.visible_count);
-                g_state.need_present = true;
-            }
-            return true;
+    if (action != UI_MENU_CLICK_HOVER) {
+        int first = layout.first_entry;
+        if (sdl_point_in_frect(&layout.prev, x, y))
+            first = layout.previous_entry;
+        else if (sdl_point_in_frect(&layout.next, x, y)
+            && layout.next_entry < g_song_menu.count)
+            first = layout.next_entry;
+        if (first != layout.first_entry) {
+            g_song_menu_first_entry = first;
+            g_state.need_present = true;
         }
     }
-    if (!sdl_song_menu_choice_at(x, y, &choice, &in_panel))
-        return in_panel;
+    choice = sdl_song_menu_choice_at(&layout, x, y);
+    if (choice < 0)
+        return true;
 
     if (!ui_menu_click_handle_choice_action(choice, action, &wake))
         return true;
@@ -575,21 +603,19 @@ bool sdl_song_menu_handle_pointer(float x, float y, int action)
 
 bool sdl_song_menu_handle_hover_pointer(float x, float y)
 {
-    int choice = -1;
-    bool in_panel = false;
+    sdl_song_menu_layout_info layout;
+    int choice;
     bool wake = false;
 
-    if (!g_song_menu.active)
+    if (!sdl_song_menu_layout(&layout)
+        || !sdl_point_in_frect(&layout.panel, x, y))
         return false;
-    if (!sdl_song_menu_choice_at(x, y, &choice, &in_panel))
+    choice = sdl_song_menu_choice_at(&layout, x, y);
+    if (choice < 0)
     {
-        if (in_panel)
-        {
-            if (ui_menu_click_clear_hover(&wake) && wake)
-                Term_keypress(UI_MENU_CLICK_WAKE_KEY);
-            return true;
-        }
-        return false;
+        if (ui_menu_click_clear_hover(&wake) && wake)
+            Term_keypress(UI_MENU_CLICK_WAKE_KEY);
+        return true;
     }
 
     if (!ui_menu_click_handle_choice_action(choice, UI_MENU_CLICK_HOVER,

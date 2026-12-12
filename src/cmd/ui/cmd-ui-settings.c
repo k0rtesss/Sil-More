@@ -674,9 +674,12 @@ static void settings_menu_begin_scroll_area(int list_start_row, int visible_rows
 static void settings_ui_format_pair_line(char* buf, size_t buflen, cptr label,
     cptr value, int max_chars, int min_value_chars)
 {
+    if (!buflen)
+        return;
     if (sdl_character_sheet_screen_active()
         && (get_sdl_menu_bigger_font() || sdl_handheld_ui_active())) {
         strnfmt(buf, buflen, "%s: %s", label ? label : "", value ? value : "");
+        buf[utf8_safe_prefix_len(buf, (int)strlen(buf))] = '\0';
         return;
     }
     char label_buf[128];
@@ -684,9 +687,6 @@ static void settings_ui_format_pair_line(char* buf, size_t buflen, cptr label,
     int desired_value;
     int value_budget;
     int label_budget;
-
-    if (!buflen)
-        return;
 
     if (!label)
         label = "";
@@ -1152,7 +1152,7 @@ static void settings_semantic_add_row(int choice, cptr label, byte attr)
 static void settings_semantic_add_pair_row(int choice, cptr label, cptr value,
     byte attr)
 {
-    char line[160];
+    char line[SDL_SELECT_ROW_LABEL_LEN];
 
     if (value && value[0])
         strnfmt(line, sizeof(line), "%s\t%s", label ? label : "", value);
@@ -1168,7 +1168,7 @@ static void settings_semantic_line_from_menu_line(char* out, size_t outsz,
     const char* colon;
     const char* value;
     size_t label_len;
-    char label[160];
+    char label[SDL_SELECT_ROW_LABEL_LEN];
 
     if (!out || !outsz)
         return;
@@ -2084,7 +2084,7 @@ extern void do_cmd_options_aux(int page, cptr info)
     struct option_group_marker iface_groups[
         OPT_PAGE_PER + IFACE_PANE_ROW_MAX + 1];
 
-    char buf[160];
+    char buf[SDL_SELECT_ROW_LABEL_LEN];
 
     int dir;
 
@@ -3773,7 +3773,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
                 || k == PANE_SETTING_PANE_FONT_SIZES ? "Open" : "Done"));
 
         /* Display current settings */
-        char buf[96];
+        char buf[SDL_SELECT_ROW_LABEL_LEN];
         char value_buf[32];
         byte a;
         char font_value[24];
@@ -3783,7 +3783,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
         do {                                                                   \
             (void)(OFFSET);                                                    \
             if (pane_setting_visible[(CHOICE)]) {                              \
-                char semantic_line[160];                                       \
+                char semantic_line[SDL_SELECT_ROW_LABEL_LEN];                  \
                 settings_semantic_line_from_menu_line(semantic_line,           \
                     sizeof(semantic_line), (TEXT));                            \
                 settings_semantic_add_row((CHOICE), semantic_line, (ATTR));    \
@@ -4344,7 +4344,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
                 int old_value = get_sdl_main_view_scale();
                 int value = old_value;
 
-                if (settings_pick_integer_range("Main Terminal Scale", NULL,
+                if (settings_pick_integer_range("Map Zoom", NULL,
                         get_sdl_min_main_view_scale(), get_sdl_max_scale(),
                         old_value, false, &value)
                     && value != old_value)
@@ -4359,7 +4359,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
                 int old_value = get_sdl_terminal_menu_scale_offset();
                 int value = old_value;
 
-                if (settings_pick_integer_range("Terminal Menu Scale Offset",
+                if (settings_pick_integer_range("All Menu Text Sizes",
                         NULL,
                         SDL_TERMINAL_MENU_SCALE_OFFSET_MIN,
                         SDL_TERMINAL_MENU_SCALE_OFFSET_MAX, old_value, true,
@@ -10111,6 +10111,9 @@ static void do_cmd_about_actions(void)
 enum {
     OPTIONS_TUTORIAL_LANGUAGE = 10,
     OPTIONS_UI_LANGUAGE,
+    OPTIONS_MONSTER_LANGUAGE,
+    OPTIONS_ITEM_LANGUAGE,
+    OPTIONS_ABILITY_LANGUAGE,
     OPTIONS_GAME_SETUP,
     OPTIONS_RETURN
 };
@@ -10133,57 +10136,69 @@ static cptr settings_language_name(cptr language)
     return language;
 }
 
-static void settings_choose_ui_language(void)
+static const struct {
+    char key;
+    cptr label;
+    cptr description;
+} options_rows[] = {
+    { 'a', "Input Options", "Keyboard, controller, and mouse input settings and tutorials." },
+    { 'b', "Display and Layout", "Window and map layout, zoom, fullscreen, tiles, and supporting panes." },
+    { 'c', "Interface Options", "How information is presented and how menus and the HUD behave." },
+    { 'd', "Visual Options", "Map and tile appearance, highlighting, and related visuals." },
+    { 'e', "Text Options", "Text size, fonts, names and lore, and narrative presentation." },
+    { 'f', "Gameplay Options", "Rules and quality-of-life options that affect play." },
+    { 'g', "Sound Options", "Sound effects, music, and volume." },
+    { 'i', "About and Actions", "Privacy policy, journal notes, and ending the current character." },
+    { 'p', "Developer Settings", "Generation, item and dungeon diagnostics, and raw configuration access." },
+    { 't', "Tutorial and help language", "Choose the language for tutorials and help pages." },
+    { 'l', "Interface language", "Choose the language for menus, controls, status text, and messages." },
+    { 'm', "Monster language", "Choose the language for monster names and descriptions." },
+    { 'n', "Item language", "Choose the language for item names and descriptions, including artefacts and special items." },
+    { 'v', "Ability language", "Choose the language for ability names, effects, and lore." },
+    { 's', "Game Setup", "Choose your language, tutorial, reading preferences, and default game mode." },
+    { 'o', "Return to Game", "Close the menu and return to play." },
+};
+
+static void settings_choose_language(int setting, cptr language,
+    void (*set_language)(cptr))
 {
     size_t count;
     const tutorial_locale *locales = tutorial_available_locales(&count);
-    ui_question_option *options = calloc(count, sizeof(*options));
+    /* The ability picker can follow the interface or pin any locale. */
+    int offset = setting == OPTIONS_ABILITY_LANGUAGE ? 1 : 0;
+    ui_question_option *options = calloc(count + offset, sizeof(*options));
     if (!options) return;
 
-    cptr language = ui_language();
     int current = 0;
-    for (size_t i = 0; i < count; ++i) {
-        options[i].label = locales[i].name;
-        options[i].attr = TERM_WHITE;
-        if (streq(locales[i].code, "en")) options[i].key = 'e';
-        if (streq(locales[i].code, "de")) options[i].key = 'd';
-        if (streq(language, locales[i].code)) current = (int)i;
+    if (offset) {
+        options[0].label = ui_text("Follow interface language");
+        options[0].attr = TERM_WHITE;
     }
-    int choice = ui_question_ask_language(ui_text("Interface language"),
-        ui_text("Choose the language for menus, controls, status text, and messages."),
-        options, (int)count, current);
+    for (size_t i = 0; i < count; ++i) {
+        ui_question_option *option = &options[i + offset];
+        option->label = locales[i].name;
+        option->attr = TERM_WHITE;
+        if (streq(locales[i].code, "en")) option->key = 'e';
+        if (streq(locales[i].code, "de")) option->key = 'd';
+        if (streq(language, locales[i].code)) current = (int)i + offset;
+    }
+    int choice = ui_question_ask_language(
+        ui_text(options_rows[setting - 1].label),
+        ui_text(options_rows[setting - 1].description),
+        options, (int)count + offset, current);
     free(options);
-    if (choice >= 0 && (size_t)choice < count && choice != current)
+    if (choice >= 0 && choice < (int)count + offset && choice != current)
     {
-        ui_set_language(locales[choice].code);
+        set_language(choice < offset ? "ui" : locales[choice - offset].code);
         (void)save_pane_config_to_json();
     }
 }
 
 int options_menu(int* highlight)
 {
-    static const struct {
-        char key;
-        cptr label;
-        cptr description;
-    } rows[] = {
-        { 'a', "Input Options", "Keyboard, controller, and mouse input settings and tutorials." },
-        { 'b', "Display and Layout", "Window and map layout, zoom, fullscreen, tiles, and supporting panes." },
-        { 'c', "Interface Options", "How information is presented and how menus and the HUD behave." },
-        { 'd', "Visual Options", "Map and tile appearance, highlighting, and related visuals." },
-        { 'e', "Text Options", "Text size, fonts, names and lore, and narrative presentation." },
-        { 'f', "Gameplay Options", "Rules and quality-of-life options that affect play." },
-        { 'g', "Sound Options", "Sound effects, music, and volume." },
-        { 'i', "About and Actions", "Privacy policy, journal notes, and ending the current character." },
-        { 'p', "Developer Settings", "Generation, item and dungeon diagnostics, and raw configuration access." },
-        { 't', "Tutorial and help language", "Choose the language for tutorials and help pages." },
-        { 'l', "Interface language", "Choose the language for menus, controls, status text, and messages." },
-        { 's', "Game Setup", "Choose your language, tutorial, reading preferences, and default game mode." },
-        { 'o', "Return to Game", "Close the menu and return to play." },
-    };
     tutorial_game_menu("settings", "Input, presentation and gameplay options are separate. Gameplay tutorial mode and Tale tutorial history are managed from Tutorial cards; controls tutorials and skeleton tips retain their separate settings.");
     int ch;
-    int options = (int)N_ELEMENTS(rows);
+    int options = (int)N_ELEMENTS(options_rows);
     int clicked_choice = 0;
     bool steamdeck = steamdeck_controls_active();
     bool menu_letters = sdl_menu_letters_enabled();
@@ -10196,18 +10211,25 @@ int options_menu(int* highlight)
         char label[128];
         cptr value = NULL;
         int choice = i + 1;
-        keyed_menu_entry_label(label, sizeof(label), rows[i].key, ui_text(rows[i].label));
+        keyed_menu_entry_label(label, sizeof(label), options_rows[i].key, ui_text(options_rows[i].label));
         if (choice == OPTIONS_TUTORIAL_LANGUAGE)
             value = settings_language_name(tutorial_language());
         else if (choice == OPTIONS_UI_LANGUAGE)
             value = settings_language_name(ui_language());
+        else if (choice == OPTIONS_MONSTER_LANGUAGE)
+            value = settings_language_name(monster_language());
+        else if (choice == OPTIONS_ITEM_LANGUAGE)
+            value = settings_language_name(item_language());
+        else if (choice == OPTIONS_ABILITY_LANGUAGE)
+            value = streq(ability_preferred_language(), "ui")
+                ? ui_text("Follow interface language") : settings_language_name(ability_language());
         byte attr = *highlight == choice ? TERM_L_BLUE : TERM_WHITE;
         if (value)
             settings_semantic_add_pair_row(choice, label, value, attr);
         else
             settings_semantic_add_row(choice, label, attr);
     }
-    sdl_character_sheet_screen_set_select_description(ui_text(rows[*highlight - 1].description));
+    sdl_character_sheet_screen_set_select_description(ui_text(options_rows[*highlight - 1].description));
     sdl_character_sheet_screen_commit_select(*highlight);
 
     /* Get key (while allowing menu commands) */
@@ -10248,7 +10270,7 @@ int options_menu(int* highlight)
     if (menu_letters)
     {
         for (int i = 0; i < options; i++)
-            if (tolower((unsigned char)ch) == rows[i].key)
+            if (tolower((unsigned char)ch) == options_rows[i].key)
             {
                 *highlight = i + 1;
                 return *highlight;
@@ -10718,6 +10740,9 @@ void do_cmd_options(void)
     int original_width = 0;
     int original_height = 0;
     cptr original_ui_language = ui_language();
+    cptr original_monster_language = monster_language();
+    cptr original_item_language = item_language();
+    cptr original_ability_language = ability_language();
     bool original_tiles = use_bigtile;
     bool original_portrait = get_sdl_mobile_portrait_mode();
 
@@ -10830,7 +10855,16 @@ void do_cmd_options(void)
             tutorial_game_select_language();
             break;
         case OPTIONS_UI_LANGUAGE:
-            settings_choose_ui_language();
+            settings_choose_language(choice, ui_language(), ui_set_language);
+            break;
+        case OPTIONS_MONSTER_LANGUAGE:
+            settings_choose_language(choice, monster_language(), monster_set_language);
+            break;
+        case OPTIONS_ITEM_LANGUAGE:
+            settings_choose_language(choice, item_language(), item_set_language);
+            break;
+        case OPTIONS_ABILITY_LANGUAGE:
+            settings_choose_language(choice, ability_preferred_language(), ability_set_language);
             break;
         case OPTIONS_GAME_SETUP:
             (void)show_welcome_setup();
@@ -10874,7 +10908,10 @@ void do_cmd_options(void)
             if (projection_changed)
                 p_ptr->update |= PU_PANEL;
             p_ptr->redraw |= PR_MAP | PR_BASIC | PR_EXTRA;
-            if (!streq(original_ui_language, ui_language()))
+            if (!streq(original_ui_language, ui_language())
+                || !streq(original_monster_language, monster_language())
+                || !streq(original_item_language, item_language())
+                || !streq(original_ability_language, ability_language()))
                 p_ptr->window |= PW_INVEN | PW_EQUIP | PW_PLAYER_0 | PW_MESSAGE
                     | PW_OVERHEAD | PW_MONSTER | PW_OBJECT | PW_MONLIST | PW_SUPPLY;
             handle_stuff();
@@ -14788,7 +14825,7 @@ void do_cmd_visuals(void)
                 /* Label the object */
                 Term_putstr(5, 17, -1, TERM_WHITE,
                     format(ui_text("Monster = %d, Name = %-40.40s"), r,
-                        (r_name + r_ptr->name)));
+                        monster_display_name(r)));
 
                 /* Label the Default values */
                 Term_putstr(10, 19, -1, TERM_WHITE,

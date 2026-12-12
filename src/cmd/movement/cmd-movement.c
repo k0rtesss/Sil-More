@@ -925,10 +925,10 @@ void do_cmd_rest(void)
         && !((light->sval == SV_LIGHT_LANTERN)
             && (object_ego_prefix(light) == EGO_BROKEN_BRASS_LANTERN)))
     {
-        cptr light_name = (light->sval == SV_LIGHT_LANTERN) ? "lamp" : "torch";
-
-        p_ptr->resting_light_off = get_check(format(
-            ui_text("Turn off your %s while resting to save fuel? "), light_name));
+        p_ptr->resting_light_off = get_check(
+            light->sval == SV_LIGHT_LANTERN
+                ? "Turn off your lamp while resting to save fuel? "
+                : "Turn off your torch while resting to save fuel? ");
     }
 
     // typically resting ends your current song

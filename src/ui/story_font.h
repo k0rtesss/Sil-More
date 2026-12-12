@@ -37,6 +37,7 @@ void story_font_term_pop(story_font_term_state* prev);
 
 void text_out_to_screen_story(byte a, cptr str);
 void text_out_to_screen_overlay_story(byte a, cptr str);
+void text_out_to_screen_overlay_mono(byte a, cptr str);
 
 void story_print_text(int row, int col, int max_cols, byte attr, cptr text);
 void story_print_text_grid(int row, int col, int max_cols, byte attr, cptr text);

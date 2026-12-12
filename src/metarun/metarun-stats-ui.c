@@ -480,7 +480,7 @@ static void story_book_sdl_update(bool startup_scene,
     if (!state)
         return;
     sdl_character_sheet_screen_begin_book_update(
-        "The Chronicle of the Long Defiance", keep_view);
+        ui_text("The Chronicle of the Long Defiance"), keep_view);
 
     /* Let the reader leave from any page with the mouse (or a touch tap). */
     sdl_character_sheet_screen_set_book_close_button(true);

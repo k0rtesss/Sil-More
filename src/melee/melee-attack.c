@@ -792,7 +792,7 @@ static bool make_attack_melee(monster_type* m_ptr, bool ordinary)
     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
 
     /* Get the "died from" information (i.e. "a white worm mass") */
-    monster_desc(ddesc, sizeof(ddesc), m_ptr, 0x88);
+    monster_killer_desc(ddesc, sizeof(ddesc), m_ptr);
 
     /* Assume no blink */
     blinked = false;

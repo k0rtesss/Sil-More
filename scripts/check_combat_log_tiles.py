@@ -214,11 +214,15 @@ int main(int argc, char **argv)
             for(size_t i=0;i<N_ELEMENTS(widths);i++)check(widths[i],big,double_tile,ascii,scenario);
     /* Notes have a separate backing array. A stale combat entry at the same
      * index must not make their prose use combat's byte-cell row budget. */
-    const char *note="漢字漢字漢字漢字";
+    /* A Japanese monster name occupies 16 display columns, 24 UTF-8 bytes.
+     * The wrapper reserves the last terminal column for the cursor. */
+    const char *note="太古の青玉の大蛇";
     log_history_note_lines[0]=(log_history_note_line){note,(int)strlen(note)};
     log_history_entries[0].kind=LOG_HISTORY_ENTRY_COMBAT;
     config.bigger_font=true;
-    assert(log_history_wrapped_entry_rows(LOG_HISTORY_FILTER_NOTES,0,12)==1);
+    assert(log_history_wrapped_entry_rows(LOG_HISTORY_FILTER_NOTES,0,12)==2);
+    assert(log_history_wrapped_entry_rows(LOG_HISTORY_FILTER_NOTES,0,16)==2);
+    assert(log_history_wrapped_entry_rows(LOG_HISTORY_FILTER_NOTES,0,17)==1);
     puts("Combat full log: overlay values/colors, SDL icons, narrow wrapping, font sizes, double tiles, misses, no-damage/combined attacks, resisted/vulnerable breath, poison, highlights and slices: PASS");
     return 0;
 }

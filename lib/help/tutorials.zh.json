@@ -31,7 +31,7 @@
       "steps": [
         "{detail} 双方各掷一枚二十面骰。你的攻击加骰点必须高于目标的闪避加骰点，平手算未命中。因此双方数值相等时，命中率略低于一半。",
         "命中后掷伤害骰，再减去目标的防护骰点。护甲有时能挡下全部伤害。例如伤害为 8、防护为 3，就会损失 5 点生命值。可在战斗记录中查看骰点。",
-        "命中时超过闪避的差值越大，越可能获得额外的暴击伤害骰。轻武器所需差值较小。例如重 3 磅的近战武器通常在差值达 10 和 20 时分别加一枚和两枚骰子；巧击（巧击）可将门槛降至 8 和 16。"
+        "命中时超过闪避的差值越大，越可能获得额外的暴击伤害骰。轻武器所需差值较小。例如重 3 磅的近战武器通常在差值达 10 和 20 时分别加一枚和两枚骰子；巧击（Finesse）可将门槛降至 8 和 16。"
       ],
       "source_sha256": "3ddcbbdc1e71dca2e3e61992b6ae4ef1221633525d5d566eb4064343e9e90e12"
     },
@@ -45,21 +45,21 @@
     "combat.fleeing": {
       "title": "逃跑的敌人",
       "steps": [
-        "{subject}正在逃跑。你可以趁机恢复或离开。追击可能撞上其他敌人，逃敌也可能重拾勇气。勇气誓言（Oath of Valour）禁止伤害逃跑的敌人。"
+        "{subject}正在逃跑。你可以趁机恢复或离开。追击可能撞上其他敌人，逃敌也可能重拾勇气。勇毅之心之誓（Oath of Valour）禁止伤害逃跑的敌人。"
       ],
       "source_sha256": "ecafd5cbcc2652396f39cde70f7d57eaa9467bc4d758cd51559a4d714f6c778a"
     },
     "combat.surrounded": {
       "title": "被多个敌人包围",
       "steps": [
-        "身旁有几个敌人。包围你会提高它们的攻击。退到门口或狭道，可减少同时接战的敌人。群战（群战）能将敌人的包围加成减半。"
+        "身旁有几个敌人。包围你会提高它们的攻击。退到门口或狭道，可减少同时接战的敌人。群战（Crowd Fighting）能将敌人的包围加成减半。"
       ],
       "source_sha256": "c3f14764b74a8ed09db31b7acc094e111e88869d43a24fccb3e82d6d121e85ab"
     },
     "combat.critical": {
       "title": "暴击",
       "steps": [
-        "{detail} 暴击会增加伤害骰，武器越轻，所需命中差值越小。巧击 使近战暴击间隔减 2，强力打击 使其加 1。若满足武器与空手要求，精妙打击 可再减 2。"
+        "{detail} 暴击会增加伤害骰，武器越轻，所需命中差值越小。「巧击」使近战暴击间隔减 2，「强力打击」使其加 1。若满足武器与空手要求，「精妙打击」可再减 2。"
       ],
       "source_sha256": "d11087fa085415de42d17ff51d890f23bcfb20017281a7c8d37678bd02884f41"
     },
@@ -228,7 +228,7 @@
     "item.shield": {
       "title": "盾牌",
       "steps": [
-        "当前武器要留出一只手才能用盾。双手武器通常不能配盾。有 格挡 时，若上一回合没有移动，盾牌防护翻倍。"
+        "当前武器要留出一只手才能用盾。双手武器通常不能配盾。有「格挡」时，若上一回合没有移动，盾牌防护翻倍。"
       ],
       "source_sha256": "d33ba72c09fb77c5ac5465870489d3ae5df60fb5a540fd89fd3f5e53cccd3931"
     },
@@ -242,7 +242,7 @@
     "item.amulet": {
       "title": "护符",
       "steps": [
-        "护符可提供加成、抗性或特殊能力，也要查看缺点。在 首饰 中可佩戴护符，管理已保存的戒指与护符组合。"
+        "护符可提供加成、抗性或特殊能力，也要查看缺点。在「首饰」中可佩戴护符，管理已保存的戒指与护符组合。"
       ],
       "source_sha256": "97c5c4ffecf8221f8c3c822a7a59478e152a57018e0da48231ef0748f4ead8ba"
     },
@@ -305,7 +305,7 @@
     "world.skeleton": {
       "title": "搜索骸骨",
       "steps": [
-        "在地面骸骨的菜单选“搜索”。每具只能搜一次，可能找到补给、破损装备、字条，也可能空无一物。搜索半兽人遗骸在免疫和 坚韧 之前有 3% 的基础疾病暴露概率。骸骨提示有独立设置，以后可重读。"
+        "在地面骸骨的菜单选“搜索”。每具只能搜一次，可能找到补给、破损装备、字条，也可能空无一物。搜索半兽人遗骸在免疫和「坚韧」之前有 3% 的基础疾病暴露概率。骸骨提示有独立设置，以后可重读。"
       ],
       "source_sha256": "cd91bc8349d0901ead97ef461e55d44cdcef7b4602a0b20c881f764936ed7c18"
     },
@@ -326,7 +326,7 @@
     "item.horn": {
       "title": "号角",
       "steps": [
-        "吹号消耗声力并发出巨响。先读已知效果，再瞄准所需方向。通常消耗 20 点声力，有 导引魔力 时为 10 点。附近生物可能被惊动。"
+        "吹号消耗声力并发出巨响。先读已知效果，再瞄准所需方向。通常消耗 20 点声力，有「导引魔力」时为 10 点。附近生物可能被惊动。"
       ],
       "source_sha256": "5899033d90b74d6290c29c056115381c88d9529a0742bc2df2e81ba709276725"
     },
@@ -391,7 +391,7 @@
     "status.diseased": {
       "title": "疾病",
       "steps": [
-        "{detail} 每次暴露会从八种疾病中抽取一种，本次冒险中治愈过的病不会再感染。治疗草药即使在确诊前也可治好所有疾病；安格班瘟疫只认这一种草药，其他疾病各有一种随机对应的解药草。治疗药水和米茹沃尔也可治愈所有疾病。染病立刻使体质减 1，之后每 150 个玩家回合随机一项属性减 1，休息也算。有 坚韧 时感染概率减半，间隔延长至 300 回合。学会炼金术后，自知宝石可揭示病名与解药草；否则每次使用有 50% 概率识别病名，已知病名后有 50% 概率找出解药。人类或精灵奴仆的任务奖励可提供完整诊断；除安格班瘟疫外，还可选择诊断并获得一份对症草药。发现与免疫会保存。治愈可恢复疾病扣除的属性并获得免疫。对症草药用于治病时不再提供原本的效果或营养，其他草药照常。"
+        "{detail} 每次暴露会从八种疾病中抽取一种，本次冒险中治愈过的病不会再感染。治疗草药即使在确诊前也可治好所有疾病；安格班瘟疫只认这一种草药，其他疾病各有一种随机对应的解药草。治疗药水和米茹沃尔也可治愈所有疾病。染病立刻使体质减 1，之后每 150 个玩家回合随机一项属性减 1，休息也算。有「坚韧」时感染概率减半，间隔延长至 300 回合。学会炼金术后，自知宝石可揭示病名与解药草；否则每次使用有 50% 概率识别病名，已知病名后有 50% 概率找出解药。人类或精灵奴仆的任务奖励可提供完整诊断；除安格班瘟疫外，还可选择诊断并获得一份对症草药。发现与免疫会保存。治愈可恢复疾病扣除的属性并获得免疫。对症草药用于治病时不再提供原本的效果或营养，其他草药照常。"
       ],
       "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494"
     },
@@ -475,7 +475,7 @@
     "status.darkened": {
       "title": "光线变暗",
       "steps": [
-        "效果压暗了你的光源，即便有燃料也会照得更暗。查看 Darkened 状态和实际视野，单纯添油无法解除。"
+        "效果压暗了你的光源，即便有燃料也会照得更暗。查看「变暗」状态和实际视野，单纯添油无法解除。"
       ],
       "source_sha256": "6d2b01c076d77e9092e837f67a0755600238cf63fb9059b5aeaa3db309b2e54f"
     },
@@ -941,9 +941,9 @@
       "source_sha256": "1159b4faa9fbfe2d1f01c6479c44cc2a2f5e2b5b637ab859c707e2e69c440ba3"
     },
     "menu.thralls": {
-      "title": "奴仆",
+      "title": "俘虏",
       "steps": [
-        "选择一名奴仆了解其处境和选项。营救、献祭或接受奖励之前，先读清条件与后果。"
+        "选择一名俘虏了解其处境和选项。营救、献祭或接受奖励之前，先读清条件与后果。"
       ],
       "source_sha256": "0683ab1f36e2e24505cda29af62570385ab6ef8a4bab0e762b9e4f78bb75937b"
     },
@@ -969,7 +969,7 @@
       "source_sha256": "9d477755332035e910fd71a75e2425a8b988de97174006c85bbc1dd45839144d"
     },
     "ability.0.preview": {
-      "title": "强力打击 (Power)",
+      "title": "猛力 (Power)",
       "steps": [
         "近战伤害骰的面数加 1，但暴击基础间隔也加 1。以 3 磅武器为例，无其他修正时第一次暴击的命中差值从 10 升至 11。增加骰面与增加骰子数量是不同的加成。"
       ],
@@ -993,7 +993,7 @@
       "title": "投掷 (Throwing)",
       "steps": [
         "投掷武器攻击加 1，距离惩罚减半，且更易暴击。亲自学会此能力后，投掷武器在武装带所占体积减少 20%。未装备近战武器，或当前选用单手／手半近战武器、投掷武器或短弓时，均可快速投出武装带上的匕首。",
-        "下次行动前，首次在投掷武器间切换不耗时。搭配 守卫，还能免费切换近战与投掷武器或两件近战武器；搭配 多面手 则适用于弓与投掷武器或两把弓。三项兼备时，首次切换任意武器都免费。"
+        "下次行动前，首次在投掷武器间切换不耗时。搭配「守卫」，还能免费切换近战与投掷武器或两件近战武器；搭配「多面手」则适用于弓与投掷武器或两把弓。三项兼备时，首次切换任意武器都免费。"
       ],
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
@@ -1012,7 +1012,7 @@
       "source_sha256": "2e97001e09564ae733abf6e13ab874a2f66c63464c571acfc910ab73c61e6dc2"
     },
     "ability.6.preview": {
-      "title": "顺势追击 (Follow-Through)",
+      "title": "顺势连击 (Follow-Through)",
       "steps": [
         "近战击杀一个敌人后，可以顺势攻击另一相邻敌人。触发连锁前，注意周围的目标和誓言。"
       ],
@@ -1026,9 +1026,9 @@
       "source_sha256": "75de641144f400737818f200e5d121ef5ee380bada19474e2b5e4b23afd1047e"
     },
     "ability.8.preview": {
-      "title": "精妙打击 (Subtlety)",
+      "title": "精妙 (Subtlety)",
       "steps": [
-        "合适的单手近战武器配空副手，近战暴击基础间隔减 2。持盾无此加成。配合 巧击，重 3 磅的武器命中差值达 6、12 时可分别增加一枚、两枚伤害骰。部分特性或物品可放宽武器条件。"
+        "合适的单手近战武器配空副手，近战暴击基础间隔减 2。持盾无此加成。配合「巧击」，重 3 磅的武器命中差值达 6、12 时可分别增加一枚、两枚伤害骰。部分特性或物品可放宽武器条件。"
       ],
       "source_sha256": "a14a80aae03b0767f34724fc757eca0aab60405bcfcc13f965c164c76864e0a8"
     },
@@ -1054,14 +1054,14 @@
       "source_sha256": "4269630fb2eae63e917cdd1e5491a3c0c7e04d01565b9a110cb07ebe16da94da"
     },
     "ability.12.preview": {
-      "title": "双持作战 (Two Weapon Fighting)",
+      "title": "双武器战斗 (Two Weapon Fighting)",
       "steps": [
         "副手装备单手武器可多攻击一次，副手这击的力量、敏捷各减 3。装备前检查武器与盾牌的搭配。"
       ],
       "source_sha256": "42b08bc8c463ceff2f170b80ed9a99e47c6ce39411e5f08de7048caea6a95885"
     },
     "ability.13.preview": {
-      "title": "连击 (Rapid Attack)",
+      "title": "快速攻击 (Rapid Attack)",
       "steps": [
         "多一次近战攻击，连击时力量与敏捷各减 3。下次行动前首次在两件近战武器间切换免费。"
       ],
@@ -1077,8 +1077,8 @@
     "ability.15.preview": {
       "title": "守卫 (Warden)",
       "steps": [
-        "若投入的近战点数高于射术，差值的一半（向下取整）计入射术。若同时启用 多面手，改为加入近战投入点数的三分之一（向上取整）。均只看投入点数，不含装备与属性加成。",
-        "下次行动前，首次从近战武器切到弓免费。搭配 投掷，还适用于近战与投掷武器互换或两件近战武器互换。搭配 多面手，还适用于两件近战武器或两把弓之间的切换。"
+        "若投入的近战点数高于射术，差值的一半（向下取整）计入射术。若同时启用「多面手」，改为加入近战投入点数的三分之一（向上取整）。均只看投入点数，不含装备与属性加成。",
+        "下次行动前，首次从近战武器切到弓免费。搭配 投掷，还适用于近战与投掷武器互换或两件近战武器互换。搭配「多面手」，还适用于两件近战武器或两把弓之间的切换。"
       ],
       "source_sha256": "5dd794eb47016cb523d154c563c53e7a00e660970b2d27e97bff8dc4ab882fc9"
     },
@@ -1090,7 +1090,7 @@
       "source_sha256": "2cd156e91f84b252398b21033159276f973303929066473e826d737625964b0c"
     },
     "ability.20.preview": {
-      "title": "溃敌 (Rout)",
+      "title": "追击 (Rout)",
       "steps": [
         "射击逃跑的敌人时敏捷加 5。先检查誓言：勇气誓言禁止伤害逃敌。"
       ],
@@ -1104,14 +1104,14 @@
       "source_sha256": "3a4a3f0d5bc5b732e9ca454c67b14183bffc2dc05af2c53f624c4c59ad818ce5"
     },
     "ability.22.preview": {
-      "title": "近身射术 (Point Blank Archery)",
+      "title": "贴身射击 (Point Blank Archery)",
       "steps": [
         "射击相邻敌人时，目标不能借机反击，但旁边其他警觉敌人仍能出手。此能力还允许短弓与圆盾同时生效。"
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
     "ability.23.preview": {
-      "title": "穿刺 (Puncture)",
+      "title": "破甲 (Puncture)",
       "steps": [
         "箭必须先命中。若护甲本会完全挡下伤害，此能力会改为造成 5 点伤害。"
       ],
@@ -1125,10 +1125,10 @@
       "source_sha256": "417badcebd06167ac44ce12f48ccba42302e02f6c6fba3e745fefbd3bfb89094"
     },
     "ability.25.preview": {
-      "title": "多面手 (Versatility)",
+      "title": "多才多艺 (Versatility)",
       "steps": [
-        "若投入的射术点数高于近战，差值的一半（向下取整）计入近战。若同时启用 守卫，改为加入射术投入点数的三分之一（向上取整）。不计装备与属性加成。",
-        "下次行动前，首次从弓切到近战武器免费。搭配 投掷，还适用于弓与投掷武器互换或两把弓互换。搭配 守卫，还适用于两件近战武器或两把弓之间的切换。"
+        "若投入的射术点数高于近战，差值的一半（向下取整）计入近战。若同时启用「守卫」，改为加入射术投入点数的三分之一（向上取整）。不计装备与属性加成。",
+        "下次行动前，首次从弓切到近战武器免费。搭配 投掷，还适用于弓与投掷武器互换或两把弓互换。搭配「守卫」，还适用于两件近战武器或两把弓之间的切换。"
       ],
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
     },
@@ -1252,28 +1252,28 @@
       "source_sha256": "97a8096a910f3f931fae48805e3388002a738b711f875ef0bebeaf9cd719bf68"
     },
     "ability.62.preview": {
-      "title": "残酷打击 (Cruel Blow)",
+      "title": "狠击 (Cruel Blow)",
       "steps": [
-        "近战暴击可令敌人混乱，需对抗其意志。若此能力来自装备，穿戴期间最低深度计时器的加速与 Deep Call 相同，即使关闭能力仍有效。"
+        "近战暴击可令敌人混乱，需对抗其意志。若此能力来自装备，穿戴期间最低深度计时器的加速与「深渊呼唤」相同，即使关闭能力仍有效。"
       ],
       "source_sha256": "01ac507301606cf32743ae9655433f85a5e5f6a887069a17147cedf1c5c109c9"
     },
     "ability.63.preview": {
       "title": "换位 (Exchange Places)",
       "steps": [
-        "用 换位 与相邻敌人互换位置。擦身而过时敌人可免费攻击你一次。确认前先看落脚点和周围敌人。"
+        "用「换位」与相邻敌人互换位置。擦身而过时敌人可免费攻击你一次。确认前先看落脚点和周围敌人。"
       ],
       "source_sha256": "2eca0dfe349508df46e564e5cf31b854962f69510e5bceb68895d2b06b0f9ebb"
     },
     "ability.64.preview": {
-      "title": "乘隙攻击 (Opportunist)",
+      "title": "乘隙而击 (Opportunist)",
       "steps": [
         "相邻敌人远离你时，你可免费近战攻击一次。趁敌人后撤出手仍受普通攻击限制。"
       ],
       "source_sha256": "8da287cf9ee71a0869c8fcddad6ebcfb6d3c0bc63f264d872ed90089ab9d3b3e"
     },
     "ability.65.preview": {
-      "title": "隐匿行踪 (Vanish)",
+      "title": "隐踪 (Vanish)",
       "steps": [
         "离开敌人视线后，使其恢复未警觉状态的判定获得潜行加 10。先切断视线，它们不会立刻忘记你。"
       ],
@@ -1294,7 +1294,7 @@
       "source_sha256": "7e1e0ad241a50d11429a5fb79505491d75b1155994a742d36ea2452dc4ce5ea5"
     },
     "ability.81.preview": {
-      "title": "专注攻击 (Focused attack)",
+      "title": "凝神一击 (Focused attack)",
       "steps": [
         "等待一回合后，下一次适用的攻击获得相当于感知一半的加成。可在敌人靠近时等待蓄势。"
       ],
@@ -1343,7 +1343,7 @@
       "source_sha256": "7841775030dd2d0d4cd3867db89f28d246687589e18b99ea5f4f8bedb8da11c5"
     },
     "ability.88.preview": {
-      "title": "猎人大师 (Master Hunter)",
+      "title": "狩猎大师 (Master Hunter)",
       "steps": [
         "先前每击杀过一只同种怪物，对该种的攻击便加 1，上限为感知的一半。各种怪物分开计数。"
       ],
@@ -1364,16 +1364,16 @@
       "source_sha256": "d2d212c13d156a22748cc1a0969615835c449d76e813b9e5431d88dce0073c28"
     },
     "ability.100.preview": {
-      "title": "破除诅咒 (Curse Breaking)",
+      "title": "破咒 (Curse Breaking)",
       "steps": [
         "卸下物品时可打破普通诅咒。鉴定能力大幅提高，对受诅咒的物品尤其有效。圣洁宝石还可清除符合条件的厄运特殊属性。"
       ],
       "source_sha256": "344ae6b5aa841ef6d9138e785ec0722b46710f0cbb5a244360a2952bb8c496c3"
     },
     "ability.101.preview": {
-      "title": "导引魔力 (Channeling)",
+      "title": "引导 (Channeling)",
       "steps": [
-        "自动鉴定法杖与号角。用 Channel 可将地上兼容法杖的充能转入随身法杖。吹号消耗从 20 点声力降至 10 点，充能宝石的恢复量翻倍。"
+        "自动鉴定法杖与号角。使用「导引魔力」，可将地上兼容法杖的充能转入随身法杖。吹号消耗的声力从 20 点降至 10 点，充能宝石恢复的充能次数翻倍。"
       ],
       "source_sha256": "3fe56db31f7d409661d9818766e2f8cbbd944fec43f1830031c11ad5b8a3cf7c"
     },
@@ -1385,7 +1385,7 @@
       "source_sha256": "53b3da93c4eda8e43c425fd1be112124d0d2b546ca7fefeab7fe3d183faaad64"
     },
     "ability.103.preview": {
-      "title": "威势 (Formidable)",
+      "title": "威慑 (Formidable)",
       "steps": [
         "近战击杀会惊吓可见敌人，敌人也不再因你受伤而壮胆。可借此打击敌群士气。"
       ],
@@ -1413,7 +1413,7 @@
       "source_sha256": "5fbae887e1a8f6b3c9c211794dd6784a40417dc79a491d26d2f33f9318624ec8"
     },
     "ability.107.preview": {
-      "title": "坚韧 (Hardiness)",
+      "title": "强健 (Hardiness)",
       "steps": [
         "毒抗增加一层，感染疾病的概率减半。染病后的属性惩罚间隔从 150 延长至 300 个玩家回合。已有的中毒仍需等待或解毒，疾病则需要对症治疗。"
       ],
@@ -1427,7 +1427,7 @@
       "source_sha256": "56fc491ab42f8bdb442fa41b37f702b60af2562e7fc3424aff65311bf15a9960"
     },
     "ability.109.preview": {
-      "title": "威严 (Majesty)",
+      "title": "威仪 (Majesty)",
       "steps": [
         "降低意志低于你的敌人的士气。意志优势越大，敌人越容易逃跑。"
       ],
@@ -1455,7 +1455,7 @@
       "source_sha256": "16b9acb9a7bf3d90caad2622fc13f324b165d5b3cdc55c040a4995c88465143c"
     },
     "ability.122.preview": {
-      "title": "珠宝匠 (Jeweller)",
+      "title": "首饰匠 (Jeweller)",
       "steps": [
         "可在熔炉制作戒指、护符、号角和光源，并自动辨认其种类。单件装备的特殊属性仍可能需要鉴定。学会并启用后，所有配方的锻造能力额外增加永久灵性的一半。"
       ],
@@ -1469,7 +1469,7 @@
       "source_sha256": "6df49478c9c23c77b67b9cf185c7d26aa911ae6faf02ed4634466bd6d8750c30"
     },
     "ability.124.preview": {
-      "title": "熟练工艺 (Expertise)",
+      "title": "精工 (Expertise)",
       "steps": [
         "锻造时间减半，免除通常的经验和属性花费。材料与熔炉次数仍需支付，请查阅完整方案。学会并启用后，所有配方的锻造能力额外增加永久敏捷的一半。"
       ],
@@ -1660,61 +1660,61 @@
     "ability.161.preview": {
       "title": "奥力的熔炉 (Aulë's Forge)",
       "steps": [
-        "奥力的熔炉取代 杰作 的消耗规则。超过通常锻造上限的难度每 2 点花 1 点基础锻造，费用向上取整。最多可在通常上限之上再增加基础锻造两倍的难度。这是效率更高的任务奖励。"
+        "奥力的熔炉取代「杰作」的消耗规则。超过通常锻造上限的难度每 2 点花 1 点基础锻造，费用向上取整。最多可在通常上限之上再增加基础锻造两倍的难度。这是效率更高的任务奖励。"
       ],
       "source_sha256": "73e041c63c309b895644d6db95b2b25a9023c9653a4b62f00e2410f0900dcef0"
     },
     "ability.162.preview": {
-      "title": "仁慈誓言 (Oath of Mercy)",
+      "title": "慈悲之誓 (Oath of Mercy)",
       "steps": [
-        "仁慈誓言使灵性加 1，禁止攻击或伤害人类或精灵，包括间接伤害。发誓前先读清条款。"
+        "慈悲之誓使灵性加 1，禁止攻击或伤害人类或精灵，包括间接伤害。发誓前先读清条款。"
       ],
       "source_sha256": "c0b72e2afd5cf5ff8115e9aa6304f046ba49e8e39260bd5aa76e394314d22d3d"
     },
     "ability.163.preview": {
-      "title": "缄默誓言 (Oath of Silence)",
+      "title": "沉默之誓 (Oath of Silence)",
       "steps": [
-        "缄默誓言使敏捷加 1，唱歌就会违誓。接受前先规划不依赖歌唱的技能与资源。"
+        "沉默之誓使敏捷加 1，唱歌就会违誓。接受前先规划不依赖歌唱的技能与资源。"
       ],
       "source_sha256": "e16bea3eff20dd14895494eb05c5796a319e422edd7ea64eb79eb7c4969c485c"
     },
     "ability.164.preview": {
-      "title": "钢铁誓言 (Oath of Iron)",
+      "title": "铁之誓 (Oath of Iron)",
       "steps": [
-        "钢铁誓言使体质加 1。获得精灵宝钻前，不可上楼或离开深处。请为不能退回浅层的旅程做好准备。"
+        "钢铁之誓使体质加 1。获得精灵宝钻前，不可上楼或离开深处。请为不能退回浅层的旅程做好准备。"
       ],
       "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
     },
     "ability.165.preview": {
-      "title": "妮娜的慈悲之赐 (Nienna's Gift of Mercy)",
+      "title": "涅娜的慈悲之赐 (Nienna's Gift of Mercy)",
       "steps": [
         "妮娜的恩赐根据你见过并放过的非独一生物比例，最多提供 10 点潜行。例如放过一半即加 5，结果向上取整。尚未见过这类生物时加成为 0。角色界面可查看计数与当前加成。"
       ],
       "source_sha256": "e0dc7fc90a3c85cfd31ec40b61562f4e8df03dc976710860c6af30bb6ef7d337"
     },
     "ability.166.preview": {
-      "title": "工匠誓言 (Oath of the Smith)",
+      "title": "工匠之誓 (Oath of the Smith)",
       "steps": [
-        "工匠誓言使锻造加 5，但不可拾取、持用或穿戴他人制作的武器和护甲。接受前准备好自己的装备，仔细阅读物品行动。"
+        "工匠之誓使锻造加 5，但不可拾取、持用或穿戴他人制作的武器和护甲。接受前准备好自己的装备，仔细阅读物品行动。"
       ],
       "source_sha256": "853a73a76f31b6e5127e9cdd6c34487eab0a50e903aec587237c356a6f8a36e2"
     },
     "ability.167.preview": {
-      "title": "勇者之心誓言 (Oath of the Valorous Heart)",
+      "title": "勇毅之心之誓 (Oath of the Valorous Heart)",
       "steps": [
-        "勇气誓言使力量加 1。伤害逃跑的敌人会违誓，间接伤害也算。逃敌是已经失去勇气的敌人，与睡着或未警觉的生物不同。"
+        "勇毅之心之誓使力量加 1。伤害逃跑的敌人会违誓，间接伤害也算。逃敌是已经失去勇气的敌人，与睡着或未警觉的生物不同。"
       ],
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "独一怪物的克星 (Unique Bane)",
+      "title": "独特怪物克星 (Unique Bane)",
       "steps": [
-        "这项任务奖励使你对独一怪物的攻击与闪避各加 3。"
+        "这项任务奖励使你对独特怪物的攻击与闪避各加 3。"
       ],
       "source_sha256": "7728322adef949cf30432a1132b80af92924a9dcfcd601c61292c4cd2740979a"
     },
     "ability.169.preview": {
-      "title": "光明誓言 (Oath of Light)",
+      "title": "光明之誓 (Oath of Light)",
       "steps": [
         "光明誓言有效时照明半径加 1。装备带 「黑暗」 或 「幽暗之光」 的物品会违誓，换装前先检查已知属性。"
       ],
@@ -2165,7 +2165,7 @@
       "title": "浅水",
       "steps": [
         "进入、涉过或离开浅水，移动耗时增加 50%，溅水使潜行减 3。静止没有额外移动消耗。水会切断气味踪迹，但敌人仍可循视线或声音追踪。",
-        "健康时，每步行进入一格水，在计入免疫或 坚韧 之前有 0.5% 的基础概率接触疾病。静止不再判定。跳跃成功可避开接触与溅水声，但落地仍有声音。疾病在休息中继续发展；治疗草药、治疗药水或米茹沃尔可治好所有疾病。除安格班瘟疫外也可用各自对应的解药草。"
+        "健康时，每步行进入一格水，在计入免疫或「坚韧」之前有 0.5% 的基础概率接触疾病。静止不再判定。跳跃成功可避开接触与溅水声，但落地仍有声音。疾病在休息中继续发展；治疗草药、治疗药水或米茹沃尔可治好所有疾病。除安格班瘟疫外也可用各自对应的解药草。"
       ],
       "source_sha256": "2db23b5559af8e90b15007a978cd514300ea076fe79efbe2e2467d404d8349cd"
     },
@@ -2193,7 +2193,7 @@
     "effect.195": {
       "title": "圣洁（已知效果）",
       "steps": [
-        "从装备、背包或地面选一件可净化的物品，移除规则允许解除的诅咒。有 破除诅咒 还可破除符合条件的厄运词缀。确认前先选择有效目标。"
+        "从装备、背包或地面选一件可净化的物品，移除规则允许解除的诅咒。掌握「破除诅咒」后，还可破除符合条件的厄运词缀。确认前先选择有效目标。"
       ],
       "source_sha256": "82e3896ecc5380406dcb901f685290b3fcea005d594053720688e7b7cd6afc86"
     },
@@ -2263,7 +2263,7 @@
     "effect.206": {
       "title": "充能（已知效果）",
       "steps": [
-        "为所选法杖恢复充能。导引魔力 使充能宝石恢复的次数翻倍。确认前检查法杖和余量；取消可保留宝石。"
+        "为所选法杖恢复充能。「导引魔力」使充能宝石恢复的次数翻倍。确认前检查法杖和余量；取消可保留宝石。"
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
@@ -2461,21 +2461,21 @@
       "steps": [
         "狂怒持续 10d4 回合：力量和体质各加 1，敏捷和灵性各减 1，获得特殊近战攻击和恐惧抗性，但感知和潜行受限。并提供普通草药的营养。若它正是当前疾病的解药，食用会改为治病、恢复该病扣除的属性，不产生通常效果或营养。"
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "滋养（已知效果）",
       "steps": [
         "可维持约 2,000 个普通回合的饱食度，实际消耗速度取决于当前修正。若它正是当前疾病的解药，食用会改为治病、恢复该病扣除的属性，不产生通常效果或营养。"
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "恐怖（已知效果）",
       "steps": [
         "若恐惧未被防护抵挡，会陷入恐惧 10d4 回合，同时加速 5d4 回合。挡下恐惧也就没有加速。另提供普通草药的营养。若它正是当前疾病的解药，食用会改为治病、恢复该病扣除的属性，不产生通常效果或营养。"
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "治疗（已知效果）",
@@ -2489,42 +2489,42 @@
       "steps": [
         "每项受损属性最多恢复 3 点，另提供普通草药的营养。与此无关的装备惩罚不会消除。若它正是当前疾病的解药，食用会改为治病、恢复该病扣除的属性，不产生通常效果或营养。"
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "空虚（已知效果）",
       "steps": [
         "饱食度减少约 1,000 个普通回合的量，可能使饥饿加重。若它正是当前疾病的解药，食用会改为治病、恢复该病扣除的属性，不产生通常效果或营养。"
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "幻象（已知效果）",
       "steps": [
         "消除失明，但会造成 80d4 回合的幻觉。使用前请权衡恢复视力的代价。若它正是当前疾病的解药，食用会改为治病、恢复该病扣除的属性，不产生通常效果或营养。"
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "恍惚（已知效果）",
       "steps": [
         "可能使你陷入恍惚 10d4 回合，期间无法正常行动。不想冒险可留待以后。若它正是当前疾病的解药，食用会改为治病、恢复该病扣除的属性，不产生通常效果或营养。"
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "虚弱（已知效果）",
       "steps": [
         "力量损耗 1 点，并获得普通草药的营养。营养无法抵消属性损耗。若它正是当前疾病的解药，食用会改为治病、恢复该病扣除的属性，不产生通常效果或营养。"
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "疾病（已知效果）",
       "steps": [
         "未患病时食用可能感染疾病。感染时体质减 1，此后每 150 个玩家回合随机一项属性减 1（有「坚韧」时为 300 回合），直至治愈。休息不能治病。治疗草药、治疗药水和米茹沃尔都能治愈任何疾病。治愈后会恢复该疾病扣除的属性。此草药通常会提供营养。若它正是当前疾病的解药，食用会治病并恢复该病扣除的属性，而不会带来感染风险或提供营养。"
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "一块黑面包（已知效果）",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "选用投掷武器",
       "steps": [
-        "打开 「切换当前武器」，为备好的武器选择标有 Throwing（投掷） 的一行。矛也可能另有 Melee（近战） 行，本练习要选 Throwing。确认将生效的武器与盾牌后再提交；要保留原配置可跳过。"
+        "打开「切换当前武器」，为已备好的武器选择「投掷」一行。矛还可能有单独的「近战」一行，本次练习请选择「投掷」。查看将要使用的武器和盾牌，再确认切换。若想保持当前配置，可跳过练习。"
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -2704,35 +2704,35 @@
     "advancement.song": {
       "title": "可唱的歌",
       "steps": [
-        "可在 Songs 中查看这首歌的效果及声力花费，再选起唱时机。唱歌耗时，停唱前声力不会恢复。检查是否有禁唱誓言。"
+        "可在「歌曲」中查看这首歌的效果及声力花费，再选起唱时机。唱歌耗时，停唱前声力不会恢复。检查是否有禁唱誓言。"
       ],
       "source_sha256": "2b4161dcbbd69c5bd45ee2c74afed130b628a8d85a4ad4b9dd5031559f78ea79"
     },
     "quest.progress": {
       "title": "任务进展",
       "steps": [
-        "{detail} 到 任务 查看剩余目标与限制。达成目标后，也可能要返回领取奖励。"
+        "{detail} 到「任务」查看剩余目标与限制。达成目标后，也可能要返回领取奖励。"
       ],
       "source_sha256": "f01b40c27b5554bae219cbd79a200bc253080620dbd7c9973fcb8c36919bcf5e"
     },
     "quest.completed": {
       "title": "任务完成",
       "steps": [
-        "{detail} 到 任务 查看结果与奖励。若已达成但尚未领奖，请依提示返回。新解锁的誓言仍需自行选择。"
+        "{detail} 到「任务」查看结果与奖励。若已达成但尚未领奖，请依提示返回。新解锁的誓言仍需自行选择。"
       ],
       "source_sha256": "ac6492c18cde994e71777533bbdf446168133b8a8ed94777929f8ab06298d450"
     },
     "quest.failed": {
       "title": "任务失败",
       "steps": [
-        "{detail} 到 任务 查看失败原因与后果。造成失败的行动已经发生，本传说的下一位英雄或许有不同机会。"
+        "{detail} 到「任务」查看失败原因与后果。造成失败的行动已经发生，本传说的下一位英雄或许有不同机会。"
       ],
       "source_sha256": "ac468e0ab024628f128752a3715951099090cfd39d3a4223ee639136a4d5b935"
     },
     "tale.curse": {
       "title": "诅咒显现",
       "steps": [
-        "{detail} 一项传说诅咒已被揭示。在 Known Curses 查看其效果与叠加层数。它与普通受诅咒的装备不同，影响可能延续到其他英雄。"
+        "{detail} 一项传说诅咒已被揭示。在「已知的诅咒」中查看其效果与叠加层数。它与普通受诅咒的装备不同，影响可能延续到其他英雄。"
       ],
       "source_sha256": "643c4cbab6770e7477f7c02610dba41bb45d22e064014e86effdc4c084978e56"
     },
@@ -2844,7 +2844,7 @@
     "quest.1": {
       "title": "强者图卡斯",
       "steps": [
-        "{detail} 猎杀 任务 中指定的生物，再返回图卡斯处领奖。交战前查看目标已知的攻击方式。"
+        "{detail} 猎杀「任务」中指定的生物，再返回图卡斯处领奖。交战前查看目标已知的攻击方式。"
       ],
       "source_sha256": "122273fe7ed2b38312b361b2f5607c8b838595b2cc4905172a1b8532c3d6f2ad"
     },
@@ -2858,7 +2858,7 @@
     "quest.3": {
       "title": "司命者曼督斯",
       "steps": [
-        "{detail} 按曼督斯的要求处置受束缚的灵魂，再领取奖励。到 任务 查看确切目标。领奖前离开本层会放弃任务。"
+        "{detail} 按曼督斯的要求处置受束缚的灵魂，再领取奖励。到「任务」查看确切目标。领奖前离开本层会放弃任务。"
       ],
       "source_sha256": "a5e15e78f02946cbd295ae422bad111088902f615f8033c7085d13be31677443"
     },
@@ -2872,7 +2872,7 @@
     "quest.5": {
       "title": "伟大猎手欧洛米",
       "steps": [
-        "{detail} 狼、蜘蛛、蛇、吸血鬼的猎杀数量分别计数。到 任务 查看各项进度；多杀一种不能补足另一种的要求。"
+        "{detail} 狼、蜘蛛、蛇、吸血鬼的猎杀数量分别计数。到「任务」查看各项进度；多杀一种不能补足另一种的要求。"
       ],
       "source_sha256": "fa30aed71e692886518c943a0091fe1a01f7a3b8d3f5a37a03037c447a10c3e5"
     },
@@ -2968,7 +2968,7 @@
       "source_sha256": "d5e0fc4032294056dc20e06ff4acfe3bfbabcd9e4fb865ec15c73c6226364d56"
     },
     "monster.rf2_short_sighted": {
-      "title": "目光短浅的生物",
+      "title": "只能在近处察觉你的生物",
       "steps": [
         "它的常规感知判定只有在近距离才可能发现你。想悄悄通过就保持距离。"
       ],
@@ -3614,7 +3614,7 @@
     "status.skip_next_turn": {
       "title": "用一回合恢复",
       "steps": [
-        "上次行动或所受效果要求你花一个回合恢复，例如使用 重击 后。恢复完毕才能选择下一次普通行动。"
+        "上次行动或所受效果要求你花一个回合恢复，例如使用「重击」后。恢复完毕才能选择下一次普通行动。"
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },
@@ -3656,7 +3656,7 @@
     "status.singing": {
       "title": "正在唱歌",
       "steps": [
-        "你正在唱显示的歌曲，若有副旋律也会一同显示。唱歌持续消耗声力并阻止其自然恢复。无需该效果时，可在 Songs 菜单停唱。"
+        "你正在唱显示的歌曲，若有副旋律也会一同显示。唱歌持续消耗声力并阻止其自然恢复。无需该效果时，可在「歌曲」菜单停唱。"
       ],
       "source_sha256": "65e95be5e4d1f22df220ef758c5d490f52c09559966ed87323f7d95df80e0590"
     },
@@ -3907,7 +3907,7 @@
       "title": "深水",
       "steps": [
         "踏入、游过或离开深水，移动耗能均为平时四倍；没入水中时无法攻击。入水前规划上岸路线，有桥可沿桥面干走。",
-        "游泳溅水使潜行减 3。健康时每进入一格水，就有 0.5% 基础概率接触疾病，之后才计入免疫或 坚韧。停在原地不受额外移动惩罚，也不再判定感染，但踏上安全地面前仍无法攻击。"
+        "游泳溅水使潜行减 3。健康时每进入一格水，就有 0.5% 基础概率接触疾病，之后才计入免疫或「坚韧」。停在原地不受额外移动惩罚，也不再判定感染，但踏上安全地面前仍无法攻击。"
       ],
       "source_sha256": "c331749fe6aedf1c8db6da3ec67ee1d26b863d86956dfb50b1178d8198b45612"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "选择要穿戴或持用的装备。",
     "Select an item to preview.": "选择要预览的物品。",
     "Select the required item and choose Use.": "选中所需物品，然后选择 Use（使用）。",
-    "Choose a Throwing row, then confirm the change.": "选择标有 Throwing（投掷）的一行，再确认切换。",
+    "Choose a Throwing row, then confirm the change.": "选择「投掷」一行，再确认切换。",
     "Make the requested selection in the open menu.": "在当前菜单中选择教程指定的项目。",
     "Throw active weapon": "投掷当前武器",
     "Attack": "攻击",
@@ -4143,14 +4143,14 @@
     "<a>Click rows:</a> character, skills, abilities, song, supplies, inventory, and attack-mode shortcuts.\n<n>Use when:</n> you want the relevant screen without opening the full menu.": "<a>点击</a>相应行，直接打开角色、技能、能力、歌曲、补给、物品栏或攻击方式，无需经过主菜单。",
     "<a>Tap rows:</a> character, skills, abilities, song, supplies, inventory, and attack-mode shortcuts.\n<n>Use when:</n> you want the relevant screen without opening the full menu.": "<a>轻点</a>相应行，直接打开角色、技能、能力、歌曲、补给、物品栏或攻击方式，无需经过主菜单。",
     "Map / player": "地图／角色",
-    "<a>Left-click:</a> path to an explored or open square, or select a <t>target</t>.\n<a>Hold</a> on an adjacent floor square. Release when the arrow appears to <t>run</t>. Move off the square or press Esc to cancel.\n<a>Right-click:</a> open <t>contextual actions</t>, look, or special movement choices.\n<t>Mouse Movement:</t> choose On, Off, or Right click only in <t>Mouse Input</t>.": "<a>左击</a>已探索或空旷的格子可自动寻路，也可点选目标。<a>按住</a>相邻地面，箭头出现后松开即可奔跑；移出该格或按 Esc 取消。<a>右击</a>可查看情境行动、观察或特殊移动。在 Mouse Input 的 Mouse Movement 中可选择开启、关闭或仅右键。",
+    "<a>Left-click:</a> path to an explored or open square, or select a <t>target</t>.\n<a>Hold</a> on an adjacent floor square. Release when the arrow appears to <t>run</t>. Move off the square or press Esc to cancel.\n<a>Right-click:</a> open <t>contextual actions</t>, look, or special movement choices.\n<t>Mouse Movement:</t> choose On, Off, or Right click only in <t>Mouse Input</t>.": "<a>左击</a>已探索或空旷的格子可自动寻路，也可点选目标。<a>按住</a>相邻地面，箭头出现后松开即可奔跑；移出该格或按 Esc 取消。<a>右击</a>可查看情境行动、观察或特殊移动。在「鼠标输入」的「鼠标移动」中可选择开启、关闭或仅右键。",
     "<a>Tap:</a> path to an explored or open square, or select a <t>target</t>.\n<a>Hold:</a> open <t>contextual actions</t>, look, or special movement choices.\n<t>Player square:</t> <a>hold</a> for the action wheel; <a>tap</a> to use the square. <a>Use/Desc</a> act on the floor item, <a>hold</a> them for full item menus.": "<a>轻点</a>已探索或空旷的格子可寻路或选目标；<a>长按</a>打开情境行动、观察或特殊移动。长按自己的格子打开行动轮，轻点则使用该格。Use/Desc 操作脚下物品，长按按钮可打开完整物品菜单。",
     "Combat overlay": "战斗面板",
     "<a>Click</a> an attack row to choose the matching <t>attack mode</t>.\n<n>Default placement: lower-left corner.</n>": "<a>点击</a>攻击所在行，切换到对应的<t>攻击方式</t>。<n>默认位于左下角。</n>",
     "<a>Tap</a> an attack row to choose the matching <t>attack mode</t>.\n<n>Default placement: lower-left corner.</n>": "<a>轻点</a>攻击所在行，切换到对应的<t>攻击方式</t>。<n>默认位于左下角。</n>",
     "Quick access": "快捷栏",
-    "<a>Click</a> an icon for its command; <a>right-click</a> to edit it.\n<n>Default placement: bottom center.</n> Item descriptions open above this anchor. Edit buttons in <t>Touch Settings</t>.": "<a>点击</a>图标执行指令，右击编辑。<n>默认位于底部中央</n>，物品说明在上方打开。可在 Touch Settings 中编辑按钮。",
-    "<a>Tap</a> an icon for its command; <a>hold</a> for its description. The square changes it; the cross closes the description.\n<n>Default placement: bottom center.</n> Item descriptions open above this anchor. Edit buttons in <t>Touch Settings</t>.": "<a>轻点</a>图标执行指令，长按查看说明。方框更改指令，叉号关闭说明。<n>默认位于底部中央</n>，物品说明在上方打开。可在 Touch Settings 中编辑按钮。",
+    "<a>Click</a> an icon for its command; <a>right-click</a> to edit it.\n<n>Default placement: bottom center.</n> Item descriptions open above this anchor. Edit buttons in <t>Touch Settings</t>.": "<a>点击</a>图标执行指令，右击编辑。<n>默认位于底部中央</n>，物品说明在上方打开。可在「触控设置」中编辑按钮。",
+    "<a>Tap</a> an icon for its command; <a>hold</a> for its description. The square changes it; the cross closes the description.\n<n>Default placement: bottom center.</n> Item descriptions open above this anchor. Edit buttons in <t>Touch Settings</t>.": "<a>轻点</a>图标执行指令，长按查看说明。方框更改指令，叉号关闭说明。<n>默认位于底部中央</n>，物品说明在上方打开。可在「触控设置」中编辑按钮。",
     "Status overlay": "状态面板",
     "Shows <t>temporary conditions</t> and remaining durations.\n<n>Default placement: lower-right corner.</n>": "显示<t>临时状态</t>与剩余时间。<n>默认位于右下角。</n>",
     "Roll log overlay": "骰点记录面板",
@@ -4173,53 +4173,53 @@
     "<a>Tap</a> highlighted regions to open views. The fixed overlays use the placements shown here.": "<a>轻点</a>高亮区域打开相应界面。图中标出了固定面板的位置。",
     "Touch Pane": "触控面板",
     "Preset: Touch pane + touch screen": "预设：触控面板＋触摸屏",
-    "Visible command pad. <a>Tap</a> buttons for actions; <a>hold</a> for alternates. Change presets any time in <t>Touch Settings</t>.": "屏幕上显示指令面板。<a>轻点</a>按钮执行指令，<a>长按</a>执行备用操作。可随时在 Touch Settings 中切换预设。",
-    "<a>Tap:</a> use the command printed on the button. <a>Tap</a> <t>2nd Panel</t> to swap panes, then <a>tap</a> it again to return.\n<t>Second panel adds:</t> <y>interaction</y>, <y>Exchange</y>, <y>Equip</y>, <y>Fletch</y>, <y>Map</y>, <y>Smith</y>, <y>Ability</y>, and <y>Quaff</y>.\n<t>Char</t> opens character details. <t>Supply</t> opens supplies. <t>Shoot</t> fires your selected arrows.\n<t>Confirm (pick):</t> confirms prompts, picks up, enters, or waits depending on context.\n<t>Direction buttons:</t> step in one of eight directions; <a>long-touch</a> movement uses the active profile's <n>alternate movement</n> behavior.\n<n>Presets:</n> change this layout any time in Options > Input Options > <t>Touch Settings</t>.": "<a>轻点</a>按钮执行上面的指令。轻点 <t>2nd Panel</t> 切换面板，再点一次返回。第二面板提供交互、换位、装备、制箭、地图、锻造、能力和饮用药水。Char 查看角色，Supply 打开补给，Shoot 射出选中的箭。Confirm (pick) 随情境执行确认、拾取、进入或等待。方向键可八向移动；长按使用当前预设的备用移动方式。可在 Options > Input Options > Touch Settings 更改布局。",
+    "Visible command pad. <a>Tap</a> buttons for actions; <a>hold</a> for alternates. Change presets any time in <t>Touch Settings</t>.": "屏幕上显示指令面板。<a>轻点</a>按钮执行指令，<a>长按</a>执行备用操作。可随时在「触控设置」中切换预设。",
+    "<a>Tap:</a> use the command printed on the button. <a>Tap</a> <t>2nd Panel</t> to swap panes, then <a>tap</a> it again to return.\n<t>Second panel adds:</t> <y>interaction</y>, <y>Exchange</y>, <y>Equip</y>, <y>Fletch</y>, <y>Map</y>, <y>Smith</y>, <y>Ability</y>, and <y>Quaff</y>.\n<t>Char</t> opens character details. <t>Supply</t> opens supplies. <t>Shoot</t> fires your selected arrows.\n<t>Confirm (pick):</t> confirms prompts, picks up, enters, or waits depending on context.\n<t>Direction buttons:</t> step in one of eight directions; <a>long-touch</a> movement uses the active profile's <n>alternate movement</n> behavior.\n<n>Presets:</n> change this layout any time in Options > Input Options > <t>Touch Settings</t>.": "<a>轻点</a>按钮执行上面的指令。轻点<t>第二面板</t>切换，再点一次返回。第二面板提供交互、换位、装备、制作箭矢、地图、锻造、能力和饮用药水。「角色」查看角色详情，「补给」打开补给品，「射击」射出选中的箭。「确认（拾取）」视情况执行确认、拾取、进入或等待。方向键可八向移动，长按使用当前预设的备用移动方式。可在「设置 > 操作设置 > 触控设置」更改布局。",
     "Touch pane buttons": "触控面板按钮",
     "Touch pane unavailable": "触控面板未显示",
     "The <t>touch pane</t> is currently <n>hidden or disabled</n>. Choose the <t>Touch pane + touch screen</t> profile to show it by default.": "<t>触控面板</t>已隐藏或关闭。选择「触控面板＋触摸屏」预设可默认显示。",
     "Corners": "边角控件",
     "Preset: Corners + quick access": "预设：边角控件＋快捷栏",
-    "Pane hidden. <t>Side corner zones</t> handle movement and fast commands. Change presets any time in <t>Touch Settings</t>.": "此预设隐藏面板，以<t>屏幕侧边的角区</t>移动并使用快捷指令。可在 Touch Settings 中切换。",
+    "Pane hidden. <t>Side corner zones</t> handle movement and fast commands. Change presets any time in <t>Touch Settings</t>.": "此预设隐藏面板，以<t>屏幕侧边的角区</t>移动并使用快捷指令。可在「触控设置」中切换。",
     "Corners preset": "边角控件预设",
-    "<a>Tap arrows:</a> step in the shown direction.\nThe top and bottom non-arrow buttons use <t>configurable commands</t>.\n<a>Hold</a> center blocks or command buttons for <n>alternate bindings</n>.\n<a>Swipe edge:</a> reveal or hide touch controls.\nChange <t>preset</t> and corner side in <t>Touch Settings</t>.": "<a>轻点箭头</a>朝相应方向走一步。上下方无箭头按钮可自定义指令。长按中央区块或指令按钮使用备用绑定。沿边缘滑动可显示或隐藏控件。在 Touch Settings 中可更改预设或切换角区所在的一侧。",
+    "<a>Tap arrows:</a> step in the shown direction.\nThe top and bottom non-arrow buttons use <t>configurable commands</t>.\n<a>Hold</a> center blocks or command buttons for <n>alternate bindings</n>.\n<a>Swipe edge:</a> reveal or hide touch controls.\nChange <t>preset</t> and corner side in <t>Touch Settings</t>.": "<a>轻点箭头</a>朝相应方向走一步。上下方无箭头按钮可自定义指令。长按中央区块或指令按钮使用备用绑定。沿边缘滑动可显示或隐藏控件。在「触控设置」中可更改预设或切换角区所在的一侧。",
     "Corners preset unavailable": "边角预设未启用",
     "<a>Tap</a> the <t>side corner arrows</t> to move. The non-arrow top and bottom buttons are <t>configurable commands</t>.": "<a>轻点侧边角区的箭头</a>移动。上下方无箭头按钮可自定义指令。",
     "Button Wheel": "方向轮",
-    "<a>Release</a> to act after tapping, holding, or dragging. Adjust the wheel in <t>Touch Settings</t>.": "轻点、长按或拖动后，<a>松手</a>才执行行动。在 Touch Settings 中调整方向轮。",
-    "<t>Arrows:</t> <a>tap</a> to step. <a>Long press an arrow:</a> preview an action; <a>release</a> to attack, tunnel, or disarm.\n<t>Inner wheel:</t> <a>press and drag</a> toward a direction; <a>release</a> to step.\n<t>Run:</t> start <a>inside</a>; <a>drag to the outer rim</a> until <g>Run</g> appears, then <a>release</a> to run.\n<t>Center:</t> <a>tap</a> to repeat the last direction.\n<t>Wait / Rest:</t> <a>tap</a> to wait; <a>hold</a> to rest. <a>Swipe edge:</a> show or hide the touch pane.": "<t>箭头：</t>轻点走一步。长按箭头预览行动，松手后攻击、挖掘或拆除陷阱。<t>内圈：</t>按住并向某方向拖动，松手走一步。<t>奔跑：</t>从内圈拖到外缘，看到 Run 后松手。点中心可重复上次方向。轻点 Wait / Rest 等待，长按休息。滑动屏幕边缘可显示或隐藏面板。",
+    "<a>Release</a> to act after tapping, holding, or dragging. Adjust the wheel in <t>Touch Settings</t>.": "轻点、长按或拖动后，<a>松手</a>才执行行动。在「触控设置」中调整方向轮。",
+    "<t>Arrows:</t> <a>tap</a> to step. <a>Long press an arrow:</a> preview an action; <a>release</a> to attack, tunnel, or disarm.\n<t>Inner wheel:</t> <a>press and drag</a> toward a direction; <a>release</a> to step.\n<t>Run:</t> start <a>inside</a>; <a>drag to the outer rim</a> until <g>Run</g> appears, then <a>release</a> to run.\n<t>Center:</t> <a>tap</a> to repeat the last direction.\n<t>Wait / Rest:</t> <a>tap</a> to wait; <a>hold</a> to rest. <a>Swipe edge:</a> show or hide the touch pane.": "<t>箭头：</t>轻点走一步。长按箭头预览行动，松手后攻击、挖掘或拆除陷阱。<t>内圈：</t>按住并向某方向拖动，松手走一步。<t>奔跑：</t>从内圈拖到外缘，看到「奔跑」后松手。点中心可重复上次方向。轻点「等待／休息」即可等待，长按休息。滑动屏幕边缘可显示或隐藏面板。",
     "Vitals": "角色概况",
-    "Your live status at a glance.\n<t>Exp:</t> unspent / earned - the pool you spend on skills and abilities.\n<t>Burden:</t> weight carried / the most you can bear before slowing.\n<t>Depth c/m:</t> current depth / the shallowest you may climb back to.\n<t>Health and Voice:</t> your hit points and song points.\n<t>Melee & Bows</t> show <y>(to-hit, damage)</y>; <t>Armor</t> shows <y>[evasion, protection]</y>.": "<t>Exp：</t>未用／已获经验，可用于提升技能和学习能力。<t>Burden：</t>负重／减速前可承受的最大重量。<t>Depth c/m：</t>当前深度／还能返回的最浅深度。Health 是生命值，Voice 是声力。Melee 和 Bows 显示（命中、伤害），Armor 显示［闪避、防护］。",
+    "Your live status at a glance.\n<t>Exp:</t> unspent / earned - the pool you spend on skills and abilities.\n<t>Burden:</t> weight carried / the most you can bear before slowing.\n<t>Depth c/m:</t> current depth / the shallowest you may climb back to.\n<t>Health and Voice:</t> your hit points and song points.\n<t>Melee & Bows</t> show <y>(to-hit, damage)</y>; <t>Armor</t> shows <y>[evasion, protection]</y>.": "<t>经验：</t>未用／已获经验，可用于提升技能和学习能力。<t>负重：</t>当前负重／减速前可承受的最大重量。<t>深度 c/m：</t>当前深度／还能返回的最浅深度。生命值表示你还可承受多少伤害，声力用于歌唱。近战和弓显示（命中、伤害），护甲显示［闪避、防护］。",
     "Combat numbers": "战斗数值",
-    "Your offence and defence, pulled out on wide screens.\n<t>Melee / Bows:</t> <y>(to-hit bonus, damage dice)</y>.\n<t>Armor:</t> <y>[evasion, protection]</y> - dodge first, then soak.\nSee the two Combat steps at the end for how these are used.": "宽屏会单独显示攻防数值。<t>Melee / Bows</t> 为（命中加成、伤害骰），<t>Armor</t> 为［闪避、防护］：先尝试躲避，再抵消伤害。末尾两页会说明战斗判定。",
+    "Your offence and defence, pulled out on wide screens.\n<t>Melee / Bows:</t> <y>(to-hit bonus, damage dice)</y>.\n<t>Armor:</t> <y>[evasion, protection]</y> - dodge first, then soak.\nSee the two Combat steps at the end for how these are used.": "宽屏会单独显示攻防数值。<t>近战／弓</t>显示（命中加成、伤害骰），<t>护甲</t>显示［闪避、防护］。先尝试躲避，再抵消伤害。最后两页会说明战斗判定。",
     "Traits": "特性",
     "Innate strengths and flaws from your hero and house.\n<a>++ mastery</a> and <g>+ affinity</g> raise current skill and lower its ability costs.\n<r>- and --</r> are penalties; <v>UNIQUE</v> marks a special power.\nChoose abilities that suit the skills you want to train.": "英雄与家族决定天赋和弱点。<a>++ 精通</a>和<g>+ 亲和</g>提高当前技能、降低其能力花费。<r>- 与 --</r> 表示惩罚，<v>UNIQUE</v> 表示独特力量。选择与你打算训练的技能相配的能力。",
     "Attributes": "属性",
     "<t>Str, Dex, Con, Gra</t> - the roots every skill grows from.\n<t>Str:</t> weapon damage die sides and carried-weight limit.\n<t>Dex:</t> feeds Melee, Evasion, Archery and Stealth.\n<t>Con:</t> sets maximum Health.\n<t>Gra:</t> feeds will, perception, song, smithing and voice.\nRead each as <y>Current = Base +equip +misc -drain</y>.": "<t>Str</t>（力量）影响武器伤害骰面数和负重上限；<t>Dex</t>（敏捷）影响近战、闪避、射术和潜行；<t>Con</t>（体质）决定生命值上限；<t>Gra</t>（灵性）影响意志、感知、歌曲、锻造与声力。<y>当前值＝基础＋装备＋其他－损耗。</y>",
     "Skills": "技能",
-    "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>Click</a> a skill, or press <a>i</a>, to raise it.": "经验可用于训练技能。<y>总值＝基础＋属性＋装备＋其他。</y>近战用于近身和投掷，射术用于弓，闪避用于躲开攻击。潜行避免暴露，感知发现隐藏事物。意志抵抗敌对效果，锻造制作装备，歌曲影响歌唱。\n点击技能或按 <a>i</a> 提升。",
+    "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>Click</a> a skill, or press <a>i</a>, to raise it.": "经验可用于训练技能。<y>总值＝基础＋属性＋装备＋其他。</y>近战用于近身和投掷，射箭影响弓箭攻击，闪避用于躲开攻击。潜行避免暴露，感知发现隐藏事物。意志抵抗敌对效果，锻造制作装备，歌唱决定歌曲的威力。\n点击技能或按 <a>i</a> 提升。",
     "Combat: attack & evasion": "战斗：攻击与闪避",
     "Whether a blow lands is one <y>opposed roll</y>:\n  you: <y>1d20 + Melee</y>   vs   them: <y>1d20 + Evasion</y>.\nThe higher total wins; a tie misses.\nSurrounding foes gain <n>attack bonuses</n>, especially from behind -\nfight in doorways and corridors to limit their advantage.\nArchery uses the same roll, your <t>Archery</t> vs their <t>Evasion</t>.\nBeat their roll by a wide margin to land a <r>critical hit</r>,\nwhich rolls extra damage dice.": "命中采用<y>对抗判定</y>：你掷 1d20＋近战，对方掷 1d20＋闪避。你的结果必须更高，平手算未中。包围你的敌人有攻击加成，背后尤甚；可用门口与走廊限制它们。射箭同理，用射术对抗闪避。大幅胜出会造成<r>暴击</r>，增加伤害骰。",
     "Combat: damage & armour": "战斗：伤害与护甲",
-    "Damage is rolled only after a hit connects:\n  <y>damage die sides = weapon sides + Strength</y> (capped by weapon weight).\nA foe's armour is shown as <y>[Evasion, Protection]</y>.\n<t>Protection</t> rolls a value within that range each blow and is\nsubtracted from your damage - <n>only the excess wounds them</n>.\nSo heavy armour can shrug off small hits entirely;\n<r>criticals</r> (extra dice) are how you punch through it.\nYour own <t>Armor</t> line works the same way against their attacks.": "只有命中后才掷伤害骰。<y>骰面数＝武器面数＋力量</y>，受武器重量限制。敌方防具显示［闪避、防护］。每次命中都掷防护骰，从伤害中减去骰点，只有剩余部分会造成伤害。重甲能挡下轻击，<r>暴击</r>的额外骰子有助于破甲。你自己的 Armor 数值也按此方式抵挡敌人攻击。",
+    "Damage is rolled only after a hit connects:\n  <y>damage die sides = weapon sides + Strength</y> (capped by weapon weight).\nA foe's armour is shown as <y>[Evasion, Protection]</y>.\n<t>Protection</t> rolls a value within that range each blow and is\nsubtracted from your damage - <n>only the excess wounds them</n>.\nSo heavy armour can shrug off small hits entirely;\n<r>criticals</r> (extra dice) are how you punch through it.\nYour own <t>Armor</t> line works the same way against their attacks.": "只有命中后才掷伤害骰。<y>骰面数＝武器面数＋力量</y>，受武器重量限制。敌方防具显示［闪避、防护］。每次命中都掷防护骰，从伤害中减去骰点，只有剩余部分会造成伤害。重甲能挡下轻击，<r>暴击</r>的额外骰子有助于破甲。你自己的护甲数值也按此方式抵挡敌人攻击。",
     "Choose your hero": "选择英雄",
     "The screen shows description, traits and a <t>power rating</t>.\nA higher <t>power rating</t> means an easier start - <n>ideal when you are new</n>.\n<a>Pick</a> the hero whose strengths match the run you want.": "此处显示英雄说明、特性与<t>实力评级</t>。评级越高，起步越容易，适合新玩家。请按本次冒险的打算，选择特长合适的英雄。",
     "Assign attributes": "分配属性",
-    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.\nEvery point ripples into the skills shown alongside.": "在四项属性间分配点数。Str 影响武器伤害骰面数与负重上限；Dex 影响近战、闪避、射术与潜行；Con 决定生命值上限；Gra 影响意志、感知、歌曲、锻造与声力上限。<y>Cost</y> 是下一点的价格，<y>Points Left</y> 是剩余点数。旁边的技能随属性变化。",
+    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.\nEvery point ripples into the skills shown alongside.": "在四项属性间分配点数。力量影响武器伤害骰面数与负重上限，敏捷影响近战、闪避、射箭与潜行，体质决定生命值上限，灵性影响意志、感知、歌唱、锻造与声力上限。<y>花费</y>是下一点的价格，<y>剩余点数</y>是还能分配的点数。旁边的技能随属性变化。",
     "Buy skills": "训练技能",
-    "Spend experience on the <t>eight skills</t>.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "用经验训练<t>八项技能</t>。<y>总值＝基础＋属性＋装备＋其他。</y>训练出的基础点数决定以后能学哪一阶能力。技能越高，下一点越贵；Points Left 是剩余经验。",
-    "<a>Swipe</a> or <a>tap</a> the side arrows to browse heroes.\n<a>Tap</a> the hero name or <a>Choose</a> to confirm; <a>Back</a> returns to peoples.\nThe screen shows description, traits and a <t>power rating</t>.\nA higher <t>power rating</t> means an easier start - <n>ideal when you are new</n>.\n<a>Pick</a> the hero whose strengths match the run you want.": "滑动或轻点两侧箭头浏览英雄。轻点英雄名字或 Choose 确认，Back 返回族群选择。\n此处显示英雄说明、特性与<t>实力评级</t>。评级越高，起步越容易，适合新玩家。请按本次冒险的打算，选择特长合适的英雄。",
+    "Spend experience on the <t>eight skills</t>.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "用经验训练<t>八项技能</t>。<y>总值＝基础＋属性＋装备＋其他。</y>训练出的基础点数决定以后能学哪一阶能力。技能越高，下一点越贵；「剩余点数」显示可用经验。",
+    "<a>Swipe</a> or <a>tap</a> the side arrows to browse heroes.\n<a>Tap</a> the hero name or <a>Choose</a> to confirm; <a>Back</a> returns to peoples.\nThe screen shows description, traits and a <t>power rating</t>.\nA higher <t>power rating</t> means an easier start - <n>ideal when you are new</n>.\n<a>Pick</a> the hero whose strengths match the run you want.": "滑动或轻点两侧箭头浏览英雄。轻点英雄名字或「选择」确认，点「返回」回到族群选择。\n此处显示英雄说明、特性与<t>实力评级</t>。评级越高，起步越容易，适合新玩家。请按本次冒险的打算，选择特长合适的英雄。",
     "<a>D-pad/left stick Up/Down</a> moves the highlight.\nRight or <a>%s</a> confirms; Left or <a>%s</a> returns to peoples.\nThe screen shows description, traits and a <t>power rating</t>.\nA higher <t>power rating</t> means an easier start - <n>ideal when you are new</n>.\n<a>Pick</a> the hero whose strengths match the run you want.": "用方向键或左摇杆上下选择；向右或按 <a>%s</a> 确认，向左或按 <a>%s</a> 返回族群选择。\n此处显示英雄说明、特性与<t>实力评级</t>。评级越高，起步越容易，适合新玩家。请按本次冒险的打算，选择特长合适的英雄。",
     "Use <a>Up/Down</a> to move the highlight, or <a>click</a> a hero to highlight it.\n<a>Enter</a> confirms; <a>Esc</a> returns to peoples.\n<a>Click</a> the highlighted hero again to confirm.\nThe screen shows description, traits and a <t>power rating</t>.\nA higher <t>power rating</t> means an easier start - <n>ideal when you are new</n>.\n<a>Pick</a> the hero whose strengths match the run you want.": "用上下键或点击选中英雄。按 Enter 或再次点击确认，Esc 返回族群选择。\n此处显示英雄说明、特性与<t>实力评级</t>。评级越高，起步越容易，适合新玩家。请按本次冒险的打算，选择特长合适的英雄。",
-    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>Tap</a> a stat to select it; <a>tap it again</a> to raise it.\n<a>Long-tap</a> a stat to lower it. <a>Confirm</a> accepts; <a>Back</a> returns to heroes.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "轻点选中属性，再点一次提高；长按降低。Confirm 接受，Back 返回英雄选择。\n在四项属性间分配点数。Str 影响武器伤害骰面数与负重上限；Dex 影响近战、闪避、射术与潜行；Con 决定生命值上限；Gra 影响意志、感知、歌曲、锻造与声力上限。<y>Cost</y> 是下一点的价格，<y>Points Left</y> 是剩余点数。旁边的技能随属性变化。",
-    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>D-pad Up/Down</a> picks a stat; <a>Left/Right</a> lowers or raises it.\n<a>%s</a> accepts; <a>%s</a> returns to heroes.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "方向键上下选择属性，左右降低或提高。按 <a>%s</a> 接受，按 <a>%s</a> 返回英雄选择。\n在四项属性间分配点数。Str 影响武器伤害骰面数与负重上限；Dex 影响近战、闪避、射术与潜行；Con 决定生命值上限；Gra 影响意志、感知、歌曲、锻造与声力上限。<y>Cost</y> 是下一点的价格，<y>Points Left</y> 是剩余点数。旁边的技能随属性变化。",
-    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>Up/Down</a> picks a stat; <a>Left/Right</a> lowers or raises it.\n<a>Enter</a> accepts; <a>Esc</a> returns to heroes.\n<a>Click</a> a stat to select it; <a>click again</a> to raise; <a>right-click</a> lowers.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "上下键选择属性，左右键降低或提高。点击选中，再点一次提高，右击降低。Enter 接受，Esc 返回英雄选择。\n在四项属性间分配点数。Str 影响武器伤害骰面数与负重上限；Dex 影响近战、闪避、射术与潜行；Con 决定生命值上限；Gra 影响意志、感知、歌曲、锻造与声力上限。<y>Cost</y> 是下一点的价格，<y>Points Left</y> 是剩余点数。旁边的技能随属性变化。",
-    "Spend experience on the <t>eight skills</t>.\n<a>Tap</a> a skill to select it; <a>tap it again</a> to raise it.\n<a>Long-tap</a> a skill to lower it. <a>Confirm</a> accepts; <a>Back</a> returns to attributes.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "轻点选中技能，再点一次提高，长按降低。Confirm 接受，Back 返回属性分配。\n用经验训练<t>八项技能</t>。<y>总值＝基础＋属性＋装备＋其他。</y>训练出的基础点数决定以后能学哪一阶能力。技能越高，下一点越贵；Points Left 是剩余经验。",
-    "Spend experience on the <t>eight skills</t>.\n<a>D-pad Up/Down</a> picks a skill; <a>Left/Right</a> lowers or raises it.\n<a>%s</a> accepts; <a>%s</a> returns to attributes.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "方向键上下选择技能，左右降低或提高。按 <a>%s</a> 接受，按 <a>%s</a> 返回属性分配。\n用经验训练<t>八项技能</t>。<y>总值＝基础＋属性＋装备＋其他。</y>训练出的基础点数决定以后能学哪一阶能力。技能越高，下一点越贵；Points Left 是剩余经验。",
-    "Spend experience on the <t>eight skills</t>.\n<a>Up/Down</a> picks a skill; <a>Left/Right</a> lowers or raises it.\n<a>Enter</a> accepts; <a>Esc</a> returns to attributes.\n<a>Click</a> a skill to select it; <a>click again</a> to raise; <a>right-click</a> lowers.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "上下键选择技能，左右键降低或提高。点击选中，再点一次提高，右击降低。Enter 接受，Esc 返回属性分配。\n用经验训练<t>八项技能</t>。<y>总值＝基础＋属性＋装备＋其他。</y>训练出的基础点数决定以后能学哪一阶能力。技能越高，下一点越贵；Points Left 是剩余经验。",
-    "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>Tap</a> a skill once to focus it, then <a>tap again</a> or <a>tap Increase</a> to raise it.": "经验可用于训练技能。<y>总值＝基础＋属性＋装备＋其他。</y>近战用于近身和投掷，射术用于弓，闪避用于躲开攻击。潜行避免暴露，感知发现隐藏事物。意志抵抗敌对效果，锻造制作装备，歌曲影响歌唱。\n轻点选中技能，再点一次或点 Increase 提升。",
-    "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>D-pad or left stick</a> moves focus; <a>%s</a> raises the focused skill.": "经验可用于训练技能。<y>总值＝基础＋属性＋装备＋其他。</y>近战用于近身和投掷，射术用于弓，闪避用于躲开攻击。潜行避免暴露，感知发现隐藏事物。意志抵抗敌对效果，锻造制作装备，歌曲影响歌唱。\n用方向键或左摇杆选择，按 <a>%s</a> 提升所选技能。",
-    "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>Click</a> a skill twice, or press <a>i/Space</a>, to raise skills.": "经验可用于训练技能。<y>总值＝基础＋属性＋装备＋其他。</y>近战用于近身和投掷，射术用于弓，闪避用于躲开攻击。潜行避免暴露，感知发现隐藏事物。意志抵抗敌对效果，锻造制作装备，歌曲影响歌唱。\n点击技能两次，或按 <a>i/Space</a> 提升。",
+    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>Tap</a> a stat to select it; <a>tap it again</a> to raise it.\n<a>Long-tap</a> a stat to lower it. <a>Confirm</a> accepts; <a>Back</a> returns to heroes.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "轻点选中属性，再点一次提高；长按降低。点「确认」接受，点「返回」回到英雄选择。\n在四项属性间分配点数。力量影响武器伤害骰面数与负重上限，敏捷影响近战、闪避、射箭与潜行，体质决定生命值上限，灵性影响意志、感知、歌唱、锻造与声力上限。<y>花费</y>是下一点的价格，<y>剩余点数</y>是还能分配的点数。旁边的技能随属性变化。",
+    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>D-pad Up/Down</a> picks a stat; <a>Left/Right</a> lowers or raises it.\n<a>%s</a> accepts; <a>%s</a> returns to heroes.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "方向键上下选择属性，左右降低或提高。按 <a>%s</a> 接受，按 <a>%s</a> 返回英雄选择。\n在四项属性间分配点数。力量影响武器伤害骰面数与负重上限，敏捷影响近战、闪避、射箭与潜行，体质决定生命值上限，灵性影响意志、感知、歌唱、锻造与声力上限。<y>花费</y>是下一点的价格，<y>剩余点数</y>是还能分配的点数。旁边的技能随属性变化。",
+    "Spend your points across <t>Str, Dex, Con and Gra</t>.\n<a>Up/Down</a> picks a stat; <a>Left/Right</a> lowers or raises it.\n<a>Enter</a> accepts; <a>Esc</a> returns to heroes.\n<a>Click</a> a stat to select it; <a>click again</a> to raise; <a>right-click</a> lowers.\n<t>Str:</t> weapon damage die sides & carried-weight limit.\n<t>Dex:</t> Melee, Evasion, Archery and Stealth.\n<t>Con:</t> maximum Health.\n<t>Gra:</t> Will, Perception, Song, Smithing and maximum Voice.\n<y>Cost =</y> price of the next point; <y>Points Left =</y> your budget.": "上下键选择属性，左右键降低或提高。点击选中，再点一次提高，右击降低。Enter 接受，Esc 返回英雄选择。\n在四项属性间分配点数。力量影响武器伤害骰面数与负重上限，敏捷影响近战、闪避、射箭与潜行，体质决定生命值上限，灵性影响意志、感知、歌唱、锻造与声力上限。<y>花费</y>是下一点的价格，<y>剩余点数</y>是还能分配的点数。旁边的技能随属性变化。",
+    "Spend experience on the <t>eight skills</t>.\n<a>Tap</a> a skill to select it; <a>tap it again</a> to raise it.\n<a>Long-tap</a> a skill to lower it. <a>Confirm</a> accepts; <a>Back</a> returns to attributes.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "轻点选中技能，再点一次提高，长按降低。点「确认」接受，点「返回」回到属性分配。\n用经验训练<t>八项技能</t>。<y>总值＝基础＋属性＋装备＋其他。</y>训练出的基础点数决定以后能学哪一阶能力。技能越高，下一点越贵；「剩余点数」显示可用经验。",
+    "Spend experience on the <t>eight skills</t>.\n<a>D-pad Up/Down</a> picks a skill; <a>Left/Right</a> lowers or raises it.\n<a>%s</a> accepts; <a>%s</a> returns to attributes.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "方向键上下选择技能，左右降低或提高。按 <a>%s</a> 接受，按 <a>%s</a> 返回属性分配。\n用经验训练<t>八项技能</t>。<y>总值＝基础＋属性＋装备＋其他。</y>训练出的基础点数决定以后能学哪一阶能力。技能越高，下一点越贵；「剩余点数」显示可用经验。",
+    "Spend experience on the <t>eight skills</t>.\n<a>Up/Down</a> picks a skill; <a>Left/Right</a> lowers or raises it.\n<a>Enter</a> accepts; <a>Esc</a> returns to attributes.\n<a>Click</a> a skill to select it; <a>click again</a> to raise; <a>right-click</a> lowers.\n<y>Total = Base +stat +equip +misc</y>.\n<n>Trained base sets which ability ranks you may buy later.</n>\n<t>Cost</t> climbs the higher the skill; <y>Points Left =</y> your experience.": "上下键选择技能，左右键降低或提高。点击选中，再点一次提高，右击降低。Enter 接受，Esc 返回属性分配。\n用经验训练<t>八项技能</t>。<y>总值＝基础＋属性＋装备＋其他。</y>训练出的基础点数决定以后能学哪一阶能力。技能越高，下一点越贵；「剩余点数」显示可用经验。",
+    "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>Tap</a> a skill once to focus it, then <a>tap again</a> or <a>tap Increase</a> to raise it.": "经验可用于训练技能。<y>总值＝基础＋属性＋装备＋其他。</y>近战用于近身和投掷，射箭影响弓箭攻击，闪避用于躲开攻击。潜行避免暴露，感知发现隐藏事物。意志抵抗敌对效果，锻造制作装备，歌唱决定歌曲的威力。\n轻点选中技能，再点一次或点「提升」增加技能值。",
+    "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>D-pad or left stick</a> moves focus; <a>%s</a> raises the focused skill.": "经验可用于训练技能。<y>总值＝基础＋属性＋装备＋其他。</y>近战用于近身和投掷，射箭影响弓箭攻击，闪避用于躲开攻击。潜行避免暴露，感知发现隐藏事物。意志抵抗敌对效果，锻造制作装备，歌唱决定歌曲的威力。\n用方向键或左摇杆选择，按 <a>%s</a> 提升所选技能。",
+    "What you train by spending experience.\n<y>Total = Base +stat +equip +misc</y>.\n<t>Melee:</t> close/thrown attacks. <t>Archery:</t> bows. <t>Evasion:</t> opposes attacks.\n<t>Stealth / Perception:</t> avoid notice and find hidden things.\n<t>Will</t> resists hostile effects; <t>Smithing</t> forges; <t>Song</t> powers songs.\n<a>Click</a> a skill twice, or press <a>i/Space</a>, to raise skills.": "经验可用于训练技能。<y>总值＝基础＋属性＋装备＋其他。</y>近战用于近身和投掷，射箭影响弓箭攻击，闪避用于躲开攻击。潜行避免暴露，感知发现隐藏事物。意志抵抗敌对效果，锻造制作装备，歌唱决定歌曲的威力。\n点击技能两次，或按 <a>i/Space</a> 提升。",
     "Touch pane + touch screen": "触控面板＋触摸屏",
     "<t>Visible command pad</t> with movement and common actions on screen. <n>Best for phones and first touch games.</n>": "屏幕上常驻<t>指令面板</t>，显示移动与常用行动。适合手机或初次使用触控的玩家。",
     "Corners + quick access": "边角控件＋快捷栏",
@@ -4240,7 +4240,7 @@
     "Action wheel": "行动轮",
     "Suggested base skills: Melee 5, Evasion 5, Will 3, Perception 3. Lower any purchased rank here to recover its XP.": "推荐的基础技能为近战 5、闪避 5、意志 3、感知 3。在这里调低已购买的等级即可退还对应经验。",
     " Your character suits stealth: consider spending remaining XP on Stealth to help avoid detection.": "你的英雄擅长潜行，可以把剩余经验投到潜行上，让敌人更难发现你。",
-    " Your character suits Song, but singing would break your Oath of Silence.": "你的英雄擅长歌唱，但唱歌会违背缄默誓言。",
+    " Your character suits Song, but singing would break your Oath of Silence.": "你的英雄擅长歌唱，但唱歌会违背沉默之誓。",
     " Your character suits singing: consider raising Song. Training Song does not teach you a song: you must know a song ability and actively sing it to benefit.": "你的英雄擅长歌唱，可以提高歌曲技能。训练技能本身不会教会你歌曲；还需习得歌曲能力，实际唱起来才有效果。",
     "Starting skill advice": "初始技能建议"
   }

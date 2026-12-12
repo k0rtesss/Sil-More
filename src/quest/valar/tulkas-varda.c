@@ -7,6 +7,7 @@
 #include "sdl-config.h"
 #include "quest/quest-internal.h"
 #include "ui/targeting/targeting-internal.h"
+#include "ui/ui-language.h"
 
 static bool varda_interacted_this_player_turn;
 
@@ -153,7 +154,8 @@ void tulkas_quest_interaction(void)
                     SDL_strlcpy(before, temp_text, before_len + 1);
                     before[before_len] = '\0';
                     SDL_strlcpy(after, monster_pos + 14, sizeof(after)); /* 14 = strlen("[monster name]") */
-                    strnfmt(temp_text, sizeof(temp_text), "%s%s%s", before, r_name + r_ptr->name, after);
+                    strnfmt(temp_text, sizeof(temp_text), "%s%s%s", before,
+                        monster_display_name(target_r_idx), after);
                 }
 
                 /* Replace [artifact name] with actual artifact name */

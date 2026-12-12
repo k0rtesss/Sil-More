@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/character-screen.h"
 #include "ui/ui-language.h"
 #include "externs.h"
 #include "log/log.h"
@@ -345,6 +346,21 @@ static void left_panel_format_evasion_value(char* buf, size_t buflen)
     p_ptr->active_ability[S_EVN][EVN_BLOCKING] = block;
 }
 
+/* A narrow field can show an initial only when the entire UTF-8 character
+ * fits before the separator and value. */
+static void left_panel_put_attack_label(cptr label, byte attr, int row,
+    int col, int value_col)
+{
+    int available = value_col - col - 1;
+    if (!label || !label[0] || available < 1)
+        return;
+    int len = (int)strlen(label);
+    if (len > available)
+        len = utf8_sequence_len(label);
+    if (len > 0 && len <= available)
+        Term_putstr(col, row, len, attr, label);
+}
+
 static void prt_pointer_attack_value_row_icon(cptr label, byte label_attr,
     byte value_attr, cptr value, int row, const object_type* icon_obj,
     byte icon_bg_attr)
@@ -380,19 +396,7 @@ static void prt_pointer_attack_value_row_icon(cptr label, byte label_attr,
             value_col = COL_MEL + LEFT_PANEL_CONTENT_WID - value_len;
             if (value_col < label_col)
                 value_col = label_col;
-            if (label && label[0]
-                && ((int)strlen(label) + 1) <= value_col - label_col)
-            {
-                c_put_str(label_attr, label, row, label_col);
-            }
-            else if (label && label[0] && value_col > label_col + 1)
-            {
-                char short_label[2];
-
-                short_label[0] = label[0];
-                short_label[1] = '\0';
-                c_put_str(label_attr, short_label, row, label_col);
-            }
+            left_panel_put_attack_label(label, label_attr, row, label_col, value_col);
             c_put_str(value_attr, value, row, value_col);
             return;
         }
@@ -402,18 +406,7 @@ static void prt_pointer_attack_value_row_icon(cptr label, byte label_attr,
     if (value_col < COL_MEL)
         value_col = COL_MEL;
 
-    if (label && label[0] && ((int)strlen(label) + 1) <= value_col - COL_MEL)
-    {
-        c_put_str(label_attr, label, row, COL_MEL);
-    }
-    else if (label && label[0] && value_col > COL_MEL + 1)
-    {
-        char short_label[2];
-
-        short_label[0] = label[0];
-        short_label[1] = '\0';
-        c_put_str(label_attr, short_label, row, COL_MEL);
-    }
+    left_panel_put_attack_label(label, label_attr, row, COL_MEL, value_col);
 
     c_put_str(value_attr, value, row, value_col);
 }
@@ -837,9 +830,12 @@ static void left_panel_put_vital_label(int col, int row, int width, byte attr,
     if (strlen(text) > (size_t)width)
         text = ui_text(short_label);
     if (strlen(text) > (size_t)width)
-        text = short_label;
-    if (strlen(text) > (size_t)width)
-        return;
+    {
+        int initial = utf8_sequence_len(text);
+        if (initial <= 0 || initial > width)
+            return;
+        width = initial;
+    }
 
     sdl_story_font_enable();
     Term_putstr(col, row, width, attr, text);
@@ -1733,22 +1729,8 @@ int hidden_left_panel_build_lines(hidden_overlay_line* lines, int max_lines)
         && !ui_compact_status_line_handles_song()
         && (p_ptr->song1 != SNG_NOTHING || p_ptr->song2 != SNG_NOTHING))
     {
-        char* song1_name
-            = b_name + (&b_info[ability_index(S_SNG, p_ptr->song1)])->name;
-        char* song2_name
-            = b_name + (&b_info[ability_index(S_SNG, p_ptr->song2)])->name;
-        buf[0] = '\0';
-
-        if (p_ptr->song1 != SNG_NOTHING && p_ptr->song2 != SNG_NOTHING)
-            strnfmt(buf, sizeof(buf), "%s+%s", song1_name + 8, song2_name + 8);
-        else if (p_ptr->song1 != SNG_NOTHING)
-            SDL_strlcpy(buf, song1_name + 8, sizeof(buf));
-        else if (p_ptr->song2 != SNG_NOTHING)
-            SDL_strlcpy(buf, song2_name + 8, sizeof(buf));
-
-        if ((int)strlen(buf) > 8)
-            strnfmt(short_buf, sizeof(short_buf), "S:%.*s", 6, buf);
-        else
+        format_active_songs(buf, sizeof(buf), short_buf, sizeof(short_buf));
+        if (strlen(buf) <= 8)
             SDL_strlcpy(short_buf, buf, sizeof(short_buf));
 
         {

@@ -2,6 +2,7 @@
 
 #include "angband.h"
 #include "ui/ui-language.h"
+#include "support/utf8.h"
 #include "externs.h"
 #include "object/object-ui-enhanced.h"
 #include "object/object-internal.h"
@@ -986,7 +987,7 @@ void show_inven_enhanced(void)
                 continue;
 
             object_desc_floor_display(o_name, sizeof(o_name), o_ptr, true, 3);
-            o_name[lim] = '\0';
+            o_name[utf8_safe_prefix_len(o_name, lim)] = '\0';
 
             out_index[k] = 0 - floor_list[i];
             out_is_floor[k] = true;
@@ -1033,7 +1034,7 @@ void show_inven_enhanced(void)
             continue;
 
         object_desc_display(o_name, sizeof(o_name), o_ptr, true, 3);
-        o_name[lim] = '\0';
+        o_name[utf8_safe_prefix_len(o_name, lim)] = '\0';
 
         out_index[k] = i;
         out_is_floor[k] = false;
@@ -2092,7 +2093,7 @@ void show_equip_enhanced(void)
         }
         
         /* Truncate the description (exactly like show_equip) */
-        o_name[lim] = 0;
+        o_name[utf8_safe_prefix_len(o_name, lim)] = '\0';
         
         /* Save the index (exactly like show_equip) */
         out_index[k] = i;

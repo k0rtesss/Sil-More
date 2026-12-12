@@ -80,6 +80,17 @@ void fixture_localized_layout(void)
     for (size_t i = 0; i < locale_count; i++)
     {
         ui_set_language(locales[i].code);
+        assert(!Term_resize(80, 24));
+        for (int draft = 0; draft <= 1; draft++)
+        {
+            Term_clear();
+            char caption[160];
+            strnfmt(caption, sizeof(caption), "%s%s", ui_text("Work order"),
+                draft ? ui_text("Draft") : "");
+            int rows = smith_sheet_order_heading(47, 5, 30, 16, draft);
+            assert(rows >= 1 && rows <= 11);
+            fixture_expect_smith_text(caption, 5, 5 + rows, 47, 77, 0);
+        }
         for (int cols = 30; cols <= 44; cols += 14)
         {
             assert(!Term_resize(cols, 45));
@@ -129,6 +140,69 @@ void fixture_localized_layout(void)
     assert(!Term_resize(80, 24));
     printf("Smithing portrait headings, tab targets, UTF-8 wrapping and costs in %zu locales PASS\n",
         locale_count);
+}
+
+static void fixture_expect_bulgarian_forge_uses(int uses)
+{
+    int row = 0;
+    for (; row < Term->hgt; row++)
+    {
+        char text[46];
+        for (int col = 0; col < Term->wid; col++)
+        {
+            byte attr;
+            assert(!Term_what(col, row, &attr, &text[col]));
+        }
+        text[Term->wid] = '\0';
+        if (strstr(text, ui_text("Difficulty"))) break;
+    }
+
+    assert(row + 2 < Term->hgt);
+    char expected[96];
+    strnfmt(expected, sizeof(expected), "%s %d / %d", ui_text("Forge uses"),
+        uses, forge_uses(p_ptr->py, p_ptr->px));
+    fixture_expect_smith_text(expected, row + 1, row + 3, 0, Term->wid, 0);
+}
+
+void fixture_bulgarian_fields(int handle, int prefix)
+{
+    assert(!Term_resize(45, 50));
+    ui_set_language("bg");
+    create_base_object(TV_SWORD, SV_DAGGER);
+    smith_ui_detail_cost.uses = 1;
+    smith_ui_detail_turns = 10;
+
+    smith_sheet_layout sheet = smith_sheet_geometry();
+    smith_sheet_begin(&sheet, false);
+    smith_sheet_order(&sheet, smith_o_ptr, 0, false, false, SMITH_NAME_READ_ONLY);
+    fixture_expect_bulgarian_forge_uses(1);
+
+    smith_editor_card cards[SMITH_EDITOR_MAX] = { 0 };
+    int count = smith_artifice_cards(true, false, cards);
+    smith_sheet_begin(&sheet, false);
+    smith_picker_grid grid = smith_sheet_grid(&sheet, count, 1, sheet.body, sheet.list_end);
+    smith_artifice_fit_fields(&grid, sheet.list_end, cards, count);
+    assert(grid.stride >= 3 && grid.visible >= 4);
+    for (int i = 0; i < grid.visible; i++)
+    {
+        smith_sheet_choice(&sheet, &grid, i, 1010 + i, -1, cards[i].label,
+            cards[i].value, NULL, TERM_DARK, TERM_WHITE);
+        char expected[128];
+        strnfmt(expected, sizeof(expected), "%s %s", cards[i].label, cards[i].value);
+        int row = grid.first + i * grid.stride;
+        fixture_expect_smith_text(expected, row, row + grid.stride, 0, Term->wid, 1010 + i);
+    }
+
+    const object_type* source = player_inventory_object(handle);
+    reforge_preview_type preview;
+    assert(reforge_preview_build(source, prefix, &preview));
+    prt_reforge_preview(&sheet, &preview, source);
+    fixture_expect_bulgarian_forge_uses(preview.cost.uses);
+
+    ui_set_language("en");
+    assert(!Term_resize(80, 24));
+    puts("Bulgarian Smithing: full charge label and values in Work order/Reforge, "
+        "complete Artifice cards and shared continuation targets PASS");
 }
 
 void fixture_detail_bill(int* uses, int* turns)
@@ -244,6 +318,7 @@ extern void fixture_details(int,int,int);
 extern void fixture_detail_bill(int*,int*);
 extern void fixture_long_costs(void);
 extern void fixture_localized_layout(void);
+extern void fixture_bulgarian_fields(int handle, int prefix);
 extern cptr fixture_effects(void);
 typedef enum { DRAFT_UNCHECKED, DRAFT_PLAIN, DRAFT_PREFIX, DRAFT_ARTEFACT } draft_check;
 typedef enum { NEW_WORK, INTERRUPTED_WORK, PAID_REFORGE } work_check;
@@ -1153,6 +1228,13 @@ static void details_checks(void)
 {
     ANGBAND_DIR_HELP = SDL_getenv("SIL_SMITHING_HELP");
     fixture_localized_layout();
+    scenario = "Bulgarian Smithing fields";
+    prepare(3);
+    int bg_prefix, bg_turns, bg_dex;
+    assert(fixture_reforge_plan(selected_item, &bg_prefix, &bg_turns, &bg_dex) >= 0);
+    editor_touch = true;
+    fixture_bulgarian_fields(selected_item, bg_prefix);
+    editor_touch = false;
     scenario = "read-only Smithing Details";
     prepare(3);
     config.menu_bigger_font[SDL_MENU_FONT_SMITHING] = true;

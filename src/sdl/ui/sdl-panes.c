@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/character-screen.h"
 #include "ui/ui-language.h"
 #include "sdl/main-sdl-private.h"
 
@@ -754,58 +755,10 @@ void sdl_status_pane_add_timed(status_pane_entry* entries,
     sdl_status_pane_add(entries, max_entries, count, label, detail, attr);
 }
 
-bool sdl_status_pane_song_name(byte song, char* out, size_t out_sz)
-{
-    int ability;
-    cptr name;
-    cptr label;
-
-    if (!out || out_sz == 0)
-        return false;
-    out[0] = '\0';
-
-    if (song == SNG_NOTHING || !b_info || !b_name)
-        return false;
-
-    ability = ability_index(S_SNG, song);
-    if (ability < 0)
-        return false;
-
-    name = b_name + b_info[ability].name;
-    if (!name || !name[0])
-        return false;
-
-    label = (strncmp(name, "Song of ", 8) == 0) ? name + 8 : name;
-    SDL_strlcpy(out, label, out_sz);
-    return out[0] != '\0';
-}
-
 bool sdl_status_pane_current_song_detail(char* out, size_t out_sz)
 {
-    char song1[32] = "";
-    char song2[32] = "";
-
-    if (!out || out_sz == 0)
-        return false;
-    out[0] = '\0';
-
-    if (!p_ptr)
-        return false;
-    if (p_ptr->song1 == SNG_NOTHING && p_ptr->song2 == SNG_NOTHING)
-        return false;
-
-    (void)sdl_status_pane_song_name(p_ptr->song1, song1, sizeof(song1));
-    (void)sdl_status_pane_song_name(p_ptr->song2, song2, sizeof(song2));
-
-    if (song1[0] && song2[0])
-        strnfmt(out, out_sz, "%s+%s", song1, song2);
-    else if (song1[0])
-        SDL_strlcpy(out, song1, out_sz);
-    else if (song2[0])
-        SDL_strlcpy(out, song2, out_sz);
-    else
-        SDL_strlcpy(out, "active", out_sz);
-
+    if (!out || !out_sz || !p_ptr) return false;
+    format_active_songs(out, out_sz, NULL, 0);
     return out[0] != '\0';
 }
 

@@ -1012,7 +1012,7 @@
       "source_sha256": "2e97001e09564ae733abf6e13ab874a2f66c63464c571acfc910ab73c61e6dc2"
     },
     "ability.6.preview": {
-      "title": "Folgehieb (Follow-Through)",
+      "title": "Nachsetzen (Follow-Through)",
       "steps": [
         "Nachdem du einen Gegner im Nahkampf besiegt hast, kannst du den Angriff auf einen anderen, benachbarten Gegner fortsetzen. Achte auf die Ziele in deiner Umgebung und deinen Eid, bevor du eine Angriffskette auslöst."
       ],
@@ -1047,7 +1047,7 @@
       "source_sha256": "dff48e40ac60e1150f25692f736130ee93b6665017d121159c5e75960f7cc22f"
     },
     "ability.11.preview": {
-      "title": "Zerschmettern (Smite)",
+      "title": "Schmetterschlag (Smite)",
       "steps": [
         "Mit einer zweihändigen Nahkampfwaffe verursacht der erste Hieb eines geeigneten Nahkampfangriffs den maximalen Würfelschaden, auch für Zusatzwürfel. Danach brauchst du einen Zug zur Erholung, selbst bei einem Fehlschlag. Schutz mindert den Schaden weiterhin."
       ],
@@ -1090,7 +1090,7 @@
       "source_sha256": "2cd156e91f84b252398b21033159276f973303929066473e826d737625964b0c"
     },
     "ability.20.preview": {
-      "title": "In die Flucht schlagen (Rout)",
+      "title": "Fliehende Ziele (Rout)",
       "steps": [
         "Du erhältst +5 auf Geschicklichkeit, wenn du auf fliehende Gegner schießt. Prüfe zuerst deinen Eid. Der Tapferkeitseid (Oath of Valour) verbietet es, fliehenden Gegnern zu schaden."
       ],
@@ -1111,7 +1111,7 @@
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
     "ability.23.preview": {
-      "title": "Durchschlag (Puncture)",
+      "title": "Durchschuss (Puncture)",
       "steps": [
         "Wenn eine Rüstung den Schaden eines Pfeils vollständig abblockt, verursacht diese Fähigkeit stattdessen 5 Schadenspunkte. Der Pfeil muss trotzdem treffen."
       ],
@@ -1133,35 +1133,35 @@
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
     },
     "ability.26.preview": {
-      "title": "Verlangsamender Schuss (Crippling Shot)",
+      "title": "Lähmender Schuss (Crippling Shot)",
       "steps": [
         "Ein kritischer Pfeiltreffer kann das Ziel verlangsamen. Ob das gelingt, hängt von einer Vergleichsprobe der Stufe des kritischen Treffers gegen den Willen des Ziels ab."
       ],
       "source_sha256": "49d949257e1818b8b6ecc363d44a12c23ee0cc9b90036880fc1baad80a4aab6f"
     },
     "ability.27.preview": {
-      "title": "Tödlicher Pfeilhagel (Deadly Hail)",
+      "title": "Tödlicher Hagel (Deadly Hail)",
       "steps": [
         "Nachdem du einen Gegner mit einem Pfeil besiegt hast, verursachen Pfeile in deinem nächsten Zug den doppelten Schaden. Diese Gelegenheit ist kurz, also prüfe dein nächstes Ziel, bevor du diesen Zug dafür einsetzt."
       ],
       "source_sha256": "688082c4453581d5cb25b6a10d4d630e2039c2e2188952d6db1f4be8f6f7c766"
     },
     "ability.28.preview": {
-      "title": "Geschicklichkeit (Dexterity)",
+      "title": "Geschick (Dexterity)",
       "steps": [
         "+1 auf Geschicklichkeit. Das verbessert die Fertigkeiten, die von Geschicklichkeit abhängen."
       ],
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Schießen in Bewegung (Skirmishing)",
+      "title": "Plänkeln (Skirmishing)",
       "steps": [
         "Wenn du dich im vorigen Zug bewegt hast und nur leichte Rüstung trägst, kostet ein Bogenschuss einen halben Zug. Vor deiner nächsten Aktion kannst du einmal ohne Zeitaufwand von einem Bogen zu einem anderen wechseln."
       ],
       "source_sha256": "b083273628ee1987646855972f460e37eb1db2037ccb75eecd939f45cfd8f1b4"
     },
     "ability.40.preview": {
-      "title": "Ausweichen in Bewegung (Dodging)",
+      "title": "Ausweichmanöver (Dodging)",
       "steps": [
         "Du erhältst +3 Ausweichen, wenn du in deinem vorherigen Zug eine Bewegung ausgeführt hast und nur leichte Rüstung trägst. Wenn du stillstehst oder schwerere Rüstung trägst, verfällt dieser Vorteil."
       ],
@@ -1182,7 +1182,7 @@
       "source_sha256": "3bb3d1d66190297060f752cd40dfe3a92e452d8a6dec7967e29544dd7eb7e97d"
     },
     "ability.43.preview": {
-      "title": "Kampf gegen Gruppen (Crowd Fighting)",
+      "title": "Kampf im Gedränge (Crowd Fighting)",
       "steps": [
         "Die Bonuswerte, die Gegner erhalten, wenn sie dich umgeben, werden halbiert. Ein enger Gang kann trotzdem hilfreich sein, da er die Anzahl der Gegner, die dich angreifen können, begrenzt."
       ],
@@ -1224,21 +1224,21 @@
       "source_sha256": "8e8902a1ee8c120da2b461403ea47e685de3a43b9728984bdbd55eb50978fdc7"
     },
     "ability.49.preview": {
-      "title": "Kontrollierter Rückzug (Controlled Retreat)",
+      "title": "Geordneter Rückzug (Controlled Retreat)",
       "steps": [
         "Wenn du dich im vorigen Zug nicht bewegt hast, kannst du beim Schritt von einem benachbarten Gegner weg einen Nahkampfangriff gegen ihn ausführen, ohne dafür einen weiteren Zug zu brauchen. Prüfe zuerst das Feld, auf das du dich zurückziehst."
       ],
       "source_sha256": "01467a22b9eb27232b7a184982c863f0389113de8861465cd76a32fb21e8e86c"
     },
     "ability.50.preview": {
-      "title": "Geschicklichkeit (Dexterity)",
+      "title": "Geschick (Dexterity)",
       "steps": [
         "+1 Geschicklichkeit."
       ],
       "source_sha256": "c14347d4f5a82412039bb071ff11c30962d4ee79eeaf789c1a768628b88df550"
     },
     "ability.60.preview": {
-      "title": "Tarnung (Disguise)",
+      "title": "Verkleidung (Disguise)",
       "steps": [
         "Halbiert den Entdeckungsbonus, den wache, noch arglose Gegner bei freier Sicht auf dich erhalten. So kannst du näher herankommen, bevor sie alarmiert sind."
       ],
@@ -1280,7 +1280,7 @@
       "source_sha256": "28c42e108f72c15560a0dc83d00f3254ca7e040504d52edfecd68ed83337f247"
     },
     "ability.66.preview": {
-      "title": "Geschicklichkeit (Dexterity)",
+      "title": "Geschick (Dexterity)",
       "steps": [
         "+1 Geschicklichkeit."
       ],
@@ -1301,7 +1301,7 @@
       "source_sha256": "3b873ae5f95fd5b50ea094b5031aa6c326b69dfd83872e3330750dacb4687cc7"
     },
     "ability.82.preview": {
-      "title": "Geschärfte Sinne (Keen Senses)",
+      "title": "Scharfe Sinne (Keen Senses)",
       "steps": [
         "Du kannst Kreaturen knapp außerhalb deines Lichtradius sehen und erhältst +5 auf Proben zum Entdecken unsichtbarer Kreaturen. Wände und andere Sichtregeln gelten weiterhin."
       ],
@@ -1322,7 +1322,7 @@
       "source_sha256": "6233a61c84c16220f39efc944a19cb897281e867d7f155ce3c90437d55f3b235"
     },
     "ability.85.preview": {
-      "title": "Verderben (Bane)",
+      "title": "Bann (Bane)",
       "steps": [
         "Wähle eine Kreaturenart, gegen die du Boni bei vergleichenden Fertigkeitsproben erhältst. Der Bonus wächst mit jedem getöteten Gegner dieser Art. Sieh dir vor der Wahl die verfügbaren Arten an."
       ],
@@ -1357,23 +1357,23 @@
       "source_sha256": "c812128d264feb733c88504217f32cec4127b059e3b494ebeca13b03e1da2104"
     },
     "ability.90.preview": {
-      "title": "Fallen umfunktionieren (Rewire Traps)",
+      "title": "Fallen umstellen (Rewire Traps)",
       "steps": [
         "Statt eine geeignete Falle vollständig zu entschärfen, baust du ihren Mechanismus um. Sie schadet dir danach nicht mehr, kann aber von Monstern ausgelöst werden, die darüberlaufen. Je größer der Vorsprung bei deiner Probe, desto schwerer ist es für Gegner, die Änderung zu bemerken oder rückgängig zu machen."
       ],
       "source_sha256": "d2d212c13d156a22748cc1a0969615835c449d76e813b9e5431d88dce0073c28"
     },
     "ability.100.preview": {
-      "title": "Flüche brechen (Curse Breaking)",
+      "title": "Fluchbrechen (Curse Breaking)",
       "steps": [
         "Gewöhnliche Gegenstandsflüche brechen, wenn du den Gegenstand ablegst. Die Fähigkeit gibt dir einen hohen Bonus beim Identifizieren, besonders bei verfluchten Gegenständen. Edelsteine der Heiligkeit (Gems of Sanctity) können auch bestimmte verfluchte Sondereigenschaften entfernen."
       ],
       "source_sha256": "344ae6b5aa841ef6d9138e785ec0722b46710f0cbb5a244360a2952bb8c496c3"
     },
     "ability.101.preview": {
-      "title": "Kanalisierung (Channeling)",
+      "title": "Kanalisieren (Channeling)",
       "steps": [
-        "Identifiziert Stäbe und Hörner automatisch. Mit „Channel“ überträgst du Ladungen aus einem passenden Stab am Boden auf einen mitgeführten Stab. Hörner kosten 10 statt 20 Stimmpunkte. Edelsteine der Aufladung stellen doppelt so viele Ladungen wieder her."
+        "Du erkennst Stäbe und Hörner automatisch. Mit „Ladungen übertragen“ überträgst du Ladungen von einem passenden Stab am Boden auf einen mitgeführten Stab. Hörner kosten 10 statt 20 Stimmpunkte. Edelsteine der Aufladung stellen doppelt so viele Ladungen wieder her."
       ],
       "source_sha256": "3fe56db31f7d409661d9818766e2f8cbbd944fec43f1830031c11ad5b8a3cf7c"
     },
@@ -1385,7 +1385,7 @@
       "source_sha256": "53b3da93c4eda8e43c425fd1be112124d0d2b546ca7fefeab7fe3d183faaad64"
     },
     "ability.103.preview": {
-      "title": "Furchtgebietend (Formidable)",
+      "title": "Furchteinflößend (Formidable)",
       "steps": [
         "Wenn du einen Gegner im Nahkampf tötest, erschreckst du sichtbare Gegner. Deine Verletzungen machen ihnen keinen Mut mehr. So kannst du die Moral einer Gruppe mitten im Kampf brechen."
       ],
@@ -1399,7 +1399,7 @@
       "source_sha256": "f37967e0766746c39775903c77e0b07b0defd66a227a9c5e57d9e9795dccfe75"
     },
     "ability.105.preview": {
-      "title": "Unbezwingbar (Indomitable)",
+      "title": "Unbeugsam (Indomitable)",
       "steps": [
         "Du erhältst Resistenz gegen Furcht, Verwirrung, Benommenheit und Halluzinationen. Der Hunger nimmt mit einem Drittel der üblichen Geschwindigkeit zu."
       ],
@@ -1413,7 +1413,7 @@
       "source_sha256": "5fbae887e1a8f6b3c9c211794dd6784a40417dc79a491d26d2f33f9318624ec8"
     },
     "ability.107.preview": {
-      "title": "Widerstandskraft (Hardiness)",
+      "title": "Zähigkeit (Hardiness)",
       "steps": [
         "Du erhältst eine zusätzliche Stufe Giftresistenz. Das Ansteckungsrisiko für Krankheiten halbiert sich und die Krankheitsabzüge treten alle 300 statt alle 150 Spielerzüge ein. Eine bestehende Vergiftung klingt mit der Zeit oder durch ein Gegenmittel ab. Gegen eine Krankheit brauchst du ein Heilmittel."
       ],
@@ -1427,7 +1427,7 @@
       "source_sha256": "56fc491ab42f8bdb442fa41b37f702b60af2562e7fc3424aff65311bf15a9960"
     },
     "ability.109.preview": {
-      "title": "Majestät (Majesty)",
+      "title": "Erhabenheit (Majesty)",
       "steps": [
         "Senkt die Moral von Gegnern, deren Wille niedriger ist als deiner. Je größer der Vorsprung bei deinem Willen, desto eher ergreifen sie die Flucht."
       ],
@@ -1497,7 +1497,7 @@
       "source_sha256": "318407e939880f8ee4ddb9470d41c8ab1638ba55d156706933b28ba8af096b2a"
     },
     "ability.128.preview": {
-      "title": "Legierungskunst (Alloy mastery)",
+      "title": "Legierungsmeisterschaft (Alloy mastery)",
       "steps": [
         "Du kannst Ausrüstung aus Mithril oder Sterneneisen schmieden oder geeignete Waffen und Rüstungen mit diesen Metallen legieren. Das Legieren erhöht die Schwierigkeit nicht, verbraucht aber weiterhin das entsprechende Material."
       ],
@@ -1686,14 +1686,14 @@
       "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
     },
     "ability.165.preview": {
-      "title": "Niennas Gabe der Gnade (Nienna's Gift of Mercy)",
+      "title": "Niennas Gnadengabe (Nienna's Gift of Mercy)",
       "steps": [
         "Niennas Gabe gewährt bis zu +10 auf Tarnung. Der Bonus hängt davon ab, welchen Anteil der gesehenen nicht einzigartigen Kreaturen du verschont hast. Verschonst du die Hälfte, erhältst du +5. Das Ergebnis wird aufgerundet. Bis du eine nicht einzigartige Kreatur siehst, bleibt der Bonus bei 0. Im Charakterbogen siehst du die aktuelle Anzahl und den Bonus."
       ],
       "source_sha256": "e0dc7fc90a3c85cfd31ec40b61562f4e8df03dc976710860c6af30bb6ef7d337"
     },
     "ability.166.preview": {
-      "title": "Schmiedeeid (Oath of the Smith)",
+      "title": "Eid des Schmieds (Oath of the Smith)",
       "steps": [
         "Gewährt +5 auf Schmieden. Der Eid verbietet, Waffen oder Rüstungen aufzuheben, zu führen oder zu tragen, die jemand anderes gefertigt hat. Stelle deine Ausrüstung selbst her und prüfe vor dem Schwur sorgfältig die möglichen Gegenstandsaktionen."
       ],
@@ -1707,7 +1707,7 @@
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "Verderben einzigartiger Monster (Unique Bane)",
+      "title": "Bann der Einzigartigen (Unique Bane)",
       "steps": [
         "Diese Questbelohnung gewährt +3 auf Angriff und Ausweichen gegen einzigartige Monster."
       ],
@@ -2461,21 +2461,21 @@
       "steps": [
         "Verleiht für 10d4 Züge Raserei: +1 auf Stärke und Konstitution, -1 auf Geschicklichkeit und Anmut, einen besonderen Nahkampfangriff und Furchtwiderstand. Raserei schränkt Wahrnehmung und Tarnung ein. Das Kraut hat den üblichen Nährwert. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Nahrung – bekannte Wirkung",
       "steps": [
         "Nährt dich für etwa 2000 normale Züge. Deine aktuellen Modifikatoren können den Nahrungsverbrauch ändern. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Schrecken – bekannte Wirkung",
       "steps": [
         "Hält dein Schutz die Furcht nicht auf, erleidest du 10d4 Züge lang Furcht und wirst für 5d4 Züge schneller. Wer die Furcht abwehrt, erhält auch keinen Geschwindigkeitsbonus. Das Kraut hat den üblichen Nährwert. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "Heilung – bekannte Wirkung",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Gibt jedem Attribut bis zu 3 verlorene Punkte zurück. Das Kraut hat den üblichen Nährwert. Abzüge durch Ausrüstung bleiben bestehen. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Leere – bekannte Wirkung",
       "steps": [
         "Die normale Wirkung verringert deine Sättigung um etwa 1.000 gewöhnliche Züge und kann deinen Hunger verschlimmern. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Visionen – bekannte Wirkung",
       "steps": [
         "Löst für 80d4 Züge Halluzinationen aus, heilt aber Blindheit. Bedenke diesen Preis, wenn du dein Augenlicht wiedererlangen willst. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Trance – bekannte Wirkung",
       "steps": [
         "Kann dich für 10d4 Züge in Trance versetzen. In Trance kannst du keine normalen Aktionen wählen. Hebe das Kraut auf, wenn du dieses Risiko nicht eingehen willst. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Schwäche – bekannte Wirkung",
       "steps": [
         "Entzieht 1 Punkt Stärke und nährt dich wie ein gewöhnliches Kraut. Der Nährwert hebt den Attributsverlust nicht auf. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Krankheit – bekannte Wirkung",
       "steps": [
         "Isst ein gesunder Charakter das Kraut, kann er erkranken: sofort -1 Konstitution, dann bis zur Heilung alle 150 Spielerzüge -1 auf ein zufälliges Attribut (300 mit Widerstandskraft). Rasten heilt die Krankheit nicht. Heilkraut, Heiltrank und Miruvor heilen jede Krankheit und heben ihre Abzüge auf. Das Kraut hat den üblichen Nährwert. Ist dieses Kraut das Heilmittel für deine aktuelle Krankheit, heilt es sie und hebt ihre Attributsabzüge auf. Dabei entfallen die normale Wirkung und der Nährwert. Andernfalls wirkt es wie gewohnt."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "Stück Schwarzbrot – bekannte Wirkung",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Eine Wurfwaffe aktivieren",
       "steps": [
-        "Öffne „Aktive Waffe wechseln“ und wähle bei der bereitgehaltenen Waffe die Zeile für Wurfwaffen („Throwing“). Ein Speer kann zusätzlich eine Zeile für den Nahkampf („Melee“) haben. Wähle für diese Übung „Throwing“. Prüfe, welche Waffe und welcher Schild aktiv sein werden, und bestätige. Überspringe die Lektion, wenn du die aktuelle Auswahl behalten möchtest."
+        "Öffne „Aktive Waffe wechseln“ und wähle für die bereitgehaltene Waffe die Zeile „Werfen“. Bei einem Speer kann es zusätzlich eine Zeile „Nahkampf“ geben. Wähle für diese Übung „Werfen“. Prüfe, welche Waffe und welcher Schild aktiv sein werden, und bestätige. Überspringe die Lektion, wenn du deine aktuelle Auswahl behalten möchtest."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Wähle die Waffe, die du führen, oder das Ausrüstungsstück, das du anlegen möchtest.",
     "Select an item to preview.": "Wähle einen Gegenstand zum Ansehen.",
     "Select the required item and choose Use.": "Wähle den benötigten Gegenstand und dann „Benutzen“ (Use).",
-    "Choose a Throwing row, then confirm the change.": "Wähle eine Zeile für Wurfwaffen („Throwing“) und bestätige den Wechsel.",
+    "Choose a Throwing row, then confirm the change.": "Wähle eine Zeile „Werfen“ und bestätige den Wechsel.",
     "Make the requested selection in the open menu.": "Triff die geforderte Auswahl im offenen Menü.",
     "Throw active weapon": "Aktive Waffe werfen",
     "Attack": "Angreifen",
@@ -4047,7 +4047,7 @@
     "Grace": "Anmut",
     "Challenge echo": "Echo der Herausforderung",
     "Elbereth echo": "Elbereths Echo",
-    "You have updated the game to version 0.9.8. This version adds gameplay tutorials. For consistency, they will be enabled for your next new character, after this one dies. This character will continue without gameplay tutorials.": "Du hast auf Version 0.9.8 aktualisiert. Diese Version führt Tutorials ein. Dein aktueller Charakter spielt wie bisher ohne sie weiter. Nach seinem Tod stehen sie deinem nächsten neuen Charakter zur Verfügung.",
+    "You have updated the game to version 0.9.8. This version adds gameplay tutorials. For consistency, they will be enabled for your next new character, after this one dies. This character will continue without gameplay tutorials.": "Du hast auf Version 0.9.8 aktualisiert. Diese Version führt Spieltutorials ein. Dein aktueller Charakter spielt wie bisher ohne sie weiter. Nach seinem Tod werden die Tutorials für deinen nächsten Charakter aktiviert.",
     "You have updated the game to version 0.9.8. This version adds gameplay tutorials. You are starting a new character, so tutorials are available now.": "Du hast auf Version 0.9.8 aktualisiert. Diese Version führt Tutorials ein. Da du mit einem neuen Charakter beginnst, stehen sie sofort zur Verfügung.",
     "Your saved tutorial setting is Disabled. They will stay off until you choose Normal or Extended in Options.": "Dein gespeicherter Modus ist Aus. Tutorials bleiben aus, bis du in den Optionen Normal oder Erweitert wählst.",
     "Extended is the default. You can choose Disabled, Normal or Extended in Options; changing this setting will not enable tutorials for an older character.": "Erweitert ist die Voreinstellung. In den Optionen kannst du Aus, Normal oder Erweitert wählen. Das schaltet die Tutorials für einen älteren Charakter nicht nachträglich ein.",

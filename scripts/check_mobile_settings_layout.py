@@ -25,9 +25,15 @@ static bool fixture_record_nonrow_text;
 static int fixture_recorded_resets;
 static char fixture_recorded_text[8192];
 static char fixture_recorded_nonrow_text[8192];
+static cptr fixture_checked_title;
+static SDL_FRect fixture_title_ink;
 static void fixture_record_settings_text(cptr text, int tw, int th,
     const SDL_FRect *src, const SDL_FRect *dst)
 {
+    if (fixture_checked_title && streq(text, fixture_checked_title)) {
+        fixture_assert(src->w + 1 >= tw && src->h + 1 >= th);
+        fixture_title_ink = *dst;
+    }
     if (!fixture_inside_settings_row && fixture_record_nonrow_text)
         SDL_strlcat(fixture_recorded_nonrow_text, text,
             sizeof(fixture_recorded_nonrow_text));
@@ -105,6 +111,94 @@ static void check_japanese_settings_no_crop(void)
     ui_set_language("en");
 }
 
+static void check_russian_display_description(void)
+{
+    static const cptr labels[] = {"Minimum Terminal Size", "Map Zoom",
+        "Starting Zoom Offset", "Camera Vertical Recenter Distance",
+        "Camera Horizontal Recenter Distance", "Orientation",
+        "Portrait Button Wheel Position", "Tiles [Alt+A]"};
+    static const cptr values[] = {"compact (50x16)", "2", "+2", "3", "3",
+        "portrait", "side lane", "yes"};
+    ANGBAND_DIR_HELP = SDL_getenv("SIL_SETTINGS_HELP");
+    ANGBAND_DIR_XTRA = SDL_getenv("SIL_SETTINGS_XTRA");
+    ui_set_language("ru");
+    fixture_set_all_fonts(false);
+    cptr description = ui_text("Smallest character grid the game will use. A "
+        "larger grid fits more content by limiting zoom. Compact allows larger "
+        "map text and tiles on small displays.");
+    cptr title = ui_text("Display and Layout");
+    set_sdl_show_menu_font_button(true);
+    ui_menu_click_begin();
+    sdl_character_sheet_screen_begin_select(1, title);
+    sdl_character_sheet_screen_set_font_menu(SDL_MENU_FONT_SETTINGS);
+    sdl_character_sheet_screen_set_select_menu_style(true);
+    for (int i = 0; i < (int)N_ELEMENTS(labels); i++) {
+        char row[SDL_SELECT_ROW_LABEL_LEN];
+        strnfmt(row, sizeof(row), "%s\t%s", ui_text(labels[i]), ui_text(values[i]));
+        sdl_character_sheet_screen_add_select_row(i + 1, row, TERM_WHITE, "");
+        sdl_character_sheet_screen_set_last_select_row_reset(1001 + i);
+    }
+    sdl_character_sheet_screen_set_select_description(description);
+    fixture_recorded_nonrow_text[0] = '\0';
+    fixture_record_nonrow_text = true;
+    fixture_title_ink = (SDL_FRect){0};
+    fixture_checked_title = title;
+    fixture_assert(sdl_character_sheet_screen_commit_select(1));
+    fixture_assert(sdl_render_current_window_frame());
+    fixture_record_nonrow_text = false;
+    fixture_checked_title = NULL;
+    SDL_FRect shortcut = sdl_menu_font_button_bounds();
+    fixture_assert(fixture_title_ink.w > 0 && shortcut.w > 0);
+    fixture_assert(!SDL_HasRectIntersectionFloat(&fixture_title_ink, &shortcut));
+    char expected[512], actual[8192];
+    fixture_normalize(description, expected, sizeof(expected));
+    fixture_normalize(fixture_recorded_nonrow_text, actual, sizeof(actual));
+    if (!strstr(actual, expected))
+        fprintf(stderr, "Russian Display description clipped: '%s'\n", fixture_recorded_nonrow_text);
+    fixture_assert(strstr(actual, expected));
+
+    SDL_FRect visible = g_sdl_character_sheet_screen.select_scroll_rect;
+    int rows = 0;
+    for (int i = 0; i < g_sdl_character_sheet_screen.hit_count; i++) {
+        const sdl_character_sheet_hit *hit = &g_sdl_character_sheet_screen.hits[i];
+        SDL_FRect r = hit->rect;
+        if (hit->choice >= 1 && hit->choice <= (int)N_ELEMENTS(labels)
+            && r.y >= visible.y && r.y + r.h <= visible.y + visible.h + 1)
+            rows++;
+    }
+    fixture_assert(rows >= 3);
+    capture("settings-russian-description");
+    sdl_character_sheet_screen_hide();
+    ui_menu_click_clear();
+    ui_set_language("en");
+}
+
+static void check_ukrainian_long_setting_row(void)
+{
+    ui_set_language("uk");
+    cptr label = ui_text("On unaware targets, use Assassination instead of Charge bonuses");
+    fixture_assert(strlen(label) > 159);
+    char row[SDL_SELECT_ROW_LABEL_LEN], expected[512], actual[8192];
+    strnfmt(row, sizeof(row), "%s\t%s", label, ui_text("no"));
+    fixture_set_all_fonts(false);
+    ui_menu_click_begin();
+    sdl_character_sheet_screen_begin_select(1, ui_text("Gameplay Options"));
+    sdl_character_sheet_screen_set_font_menu(SDL_MENU_FONT_SETTINGS);
+    sdl_character_sheet_screen_set_select_menu_style(true);
+    sdl_character_sheet_screen_add_select_row(1, row, TERM_WHITE, "");
+    fixture_assert(streq(row, g_sdl_character_sheet_screen.select_rows[0].label));
+    sdl_character_sheet_screen_set_last_select_row_reset(1001);
+    fixture_recorded_text[0] = '\0';
+    fixture_assert(sdl_character_sheet_screen_commit_select(1));
+    fixture_assert(sdl_render_current_window_frame());
+    fixture_normalize(row, expected, sizeof(expected));
+    fixture_normalize(fixture_recorded_text, actual, sizeof(actual));
+    fixture_assert(strstr(actual, expected));
+    sdl_character_sheet_screen_hide();
+    ui_menu_click_clear();
+    ui_set_language("en");
+}
+
 static void check_mobile_settings_no_crop(void)
 {
     static cptr rows[]={
@@ -162,6 +256,10 @@ static void check_mobile_settings_no_crop(void)
         fixture_assert(normal_single_line_row_h<sdl_ui_min_tap_px());
     if(fixture_width==1080 && fixture_height==2400)
         check_japanese_settings_no_crop();
+    if(fixture_width==720 && fixture_height==1600) {
+        check_russian_display_description();
+        check_ukrainian_long_setting_row();
+    }
     printf("Mobile settings %dx%d @%.3f: full labels, values and Reset text in both font modes; compact normal rows: PASS\n",
         fixture_width,fixture_height,fixture_density);
 }
@@ -228,7 +326,7 @@ def main():
         "@CMakeFiles/sil-more.dir/includes_C.rsp", str(c_file), "@" + str(response),
         "@CMakeFiles/sil-more.dir/linkLibs.rsp", "-Wl," + ",".join("--wrap=" + w for w in wraps),
         "-o", str(exe)], cwd=BUILD, env=env, check=True)
-    for width,height,density in [(1080,2400,2.625),(2400,1080,2.625),
+    for width,height,density in [(720,1600,2),(1080,2400,2.625),(2400,1080,2.625),
                                   (1200,1920,2),(1920,1200,2),
                                   (1600,2560,2),(2560,1600,2)]:
         subprocess.run([str(exe),str(ROOT/"lib/xtra/font/EBGaramond-Regular.ttf"),

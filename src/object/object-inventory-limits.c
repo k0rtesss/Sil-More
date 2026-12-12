@@ -1,6 +1,7 @@
 /* File: object/object-inventory-limits.c */
 
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "externs.h"
 #include "log/log.h"
 #include "object/object-internal.h"
@@ -872,7 +873,7 @@ cptr inventory_limit_carriage_ability_name_for_object(
     if (!b_ptr || !b_name || !b_ptr->name)
         return NULL;
 
-    return b_name + b_ptr->name;
+    return ability_display_name(b_ptr);
 }
 
 int inventory_limit_limit_for_group(enum inventory_limit_group group)

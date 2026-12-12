@@ -6,6 +6,7 @@ import os
 import re
 import shlex
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -246,6 +247,109 @@ static SDL_Rect green_ink(SDL_Surface* surface, SDL_Rect region)
     return (SDL_Rect){left,top,right-left+1,bottom-top+1};
 }
 
+static SDL_Rect expected_button_ink(TTF_Font *font, const char *text, bool wrapped,
+    SDL_Surface *frame, SDL_Rect box, byte attr)
+{
+    SDL_Color color = sdl_welcome_color(attr, 255);
+    SDL_Surface *raster = wrapped
+        ? TTF_RenderText_Blended_Wrapped(font, text, 0, color, box.w)
+        : TTF_RenderText_Blended(font, text, 0, color);
+    assert(raster);
+    SDL_Surface *reference = SDL_CreateSurface(raster->w, raster->h,
+        SDL_PIXELFORMAT_RGBA8888);
+    assert(reference);
+    Uint8 r, g, b, a;
+    /* Sample the fill just inside the border so antialiasing is measured
+     * over the same color as the real text. */
+    assert(SDL_ReadSurfacePixel(frame, box.x + 2, box.y + 2, &r, &g, &b, &a));
+    assert(SDL_FillSurfaceRect(reference, NULL, SDL_MapSurfaceRGB(reference, r, g, b)));
+    assert(SDL_BlitSurface(raster, NULL, reference, NULL));
+    SDL_Rect ink = green_ink(reference, (SDL_Rect){0, 0, reference->w, reference->h});
+    SDL_DestroySurface(reference);
+    SDL_DestroySurface(raster);
+    return ink;
+}
+
+#ifdef FIXTURE_LOCALIZED_FOOTER
+static void check_localized_footer(bool bigger)
+{
+    size_t locale_count;
+    const tutorial_locale *locales = tutorial_available_locales(&locale_count);
+    sdl_character_sheet_screen_state *book = &g_sdl_character_sheet_screen;
+    float padding = bigger ? MAX(4.0f, fixture_density * 4.0f) : 0.0f;
+    int prompt_px = bigger ? sdl_menu_role_font_px(SDL_UI_FONT_CONTROL)
+        : sdl_menu_font_px(sdl_char_sheet_clampi((int)(fixture_height * 0.052f), 30, 58));
+
+    ANGBAND_DIR_HELP = "lib/help";
+    SDL_strlcpy(config.story_font, "lib/xtra/font/Cinzel-Medium.ttf",
+        sizeof(config.story_font));
+    for (size_t language = 0; language < locale_count; ++language) {
+        ui_set_language(locales[language].code);
+        build_achievement_book(0, false);
+        ui_menu_click_begin();
+        sdl_character_sheet_screen_render();
+        assert(!strcmp(book->narrative_title, ui_text("Achievements")));
+        assert(book->narrative_page_count > 2);
+        int pages[] = {0, book->narrative_page_count / 2, book->narrative_page_count - 1};
+        for (size_t sample = 0; sample < N_ELEMENTS(pages); ++sample) {
+            bool last = sample == N_ELEMENTS(pages) - 1;
+            sdl_character_sheet_screen_set_book_page(pages[sample]);
+            ui_menu_click_begin();
+            sdl_character_sheet_screen_render();
+            SDL_Surface *frame = SDL_RenderReadPixels(g_state.renderer, NULL);
+            assert(frame);
+            int buttons = 0;
+            for (int i = 0; i < book->hit_count; ++i) {
+                int choice = book->hits[i].choice;
+                bool close = choice == SDL_SELECT_CLICK_CLOSE;
+                cptr label;
+
+                if (close) label = "Back";
+                else if (choice == SDL_SELECT_CLICK_PAGE_PREV)
+                    label = bigger ? "Prev" : "<";
+                else if (choice == SDL_SELECT_CLICK_PAGE_NEXT)
+                    label = bigger ? (last ? "Done" : "Next") : ">";
+                else continue;
+
+                label = ui_text(label);
+                SDL_FRect rect = book->hits[i].rect;
+                TTF_Font *font = NULL;
+                /* Find the largest fitting single-line raster independently of
+                 * the renderer's choice of measurement and texture helpers. */
+                for (int px = prompt_px; px > 0; --px) {
+                    int w = 0, h = 0;
+                    font = sdl_story_font_for_height_slot(px, SDL_STORY_FONT_SLOT_DEFAULT);
+                    assert(TTF_GetStringSize(font, label, 0, &w, &h));
+                    if (w <= SDL_floorf(rect.w - padding) && h <= rect.h)
+                        break;
+                    font = NULL;
+                }
+                assert(font);
+                SDL_Rect box = {(int)rect.x, (int)rect.y,
+                    (int)SDL_ceilf(rect.w), (int)SDL_ceilf(rect.h)};
+                assert(box.x >= 0 && box.y >= 0);
+                assert(box.x + box.w <= fixture_width && box.y + box.h <= fixture_height);
+                byte attr = close && !bigger ? TERM_L_GREEN : TERM_L_BLUE;
+                SDL_Rect actual = green_ink(frame, box);
+                SDL_Rect expected = expected_button_ink(font, label, false, frame, box, attr);
+                if (abs(actual.w - expected.w) > 1 || abs(actual.h - expected.h) > 1)
+                    fprintf(stderr, "%s: %s drawn %dx%d, expected single line %dx%d at %dx%d big=%d\n",
+                        ui_language(), label, actual.w, actual.h, expected.w, expected.h,
+                        fixture_width, fixture_height, bigger);
+                assert(abs(actual.w - expected.w) <= 1 && abs(actual.h - expected.h) <= 1);
+                ++buttons;
+            }
+            assert(buttons == 1 + (sample != 0) + (bigger || !last));
+            SDL_DestroySurface(frame);
+        }
+    }
+    printf("Mobile achievement footer %dx%d big=%d: %zu locales, complete localized navigation PASS\n",
+        fixture_width, fixture_height, bigger, locale_count);
+    ui_set_language("en");
+    ui_language_cleanup();
+}
+#endif
+
 static int gray_pixels(SDL_Surface* surface, SDL_Rect region)
 {
     int pixels = 0;
@@ -351,8 +455,11 @@ static void check_catalogue(sdl_character_sheet_screen_state *book, bool require
     int toggles = 0;
     for (int j = 0; j < book->narrative_para_count; ++j)
         if (book->narrative_para_choice[j] == 2) {
-            assert(!strcmp(book->narrative_paras[j], requirements
-                ? "Hide hidden requirements [R]" : "Show hidden requirements [R]"));
+            char reveal_label[64];
+            strnfmt(reveal_label, sizeof(reveal_label), "%s%s", requirements
+                ? "Hide hidden requirements" : "Show hidden requirements",
+                fixture_mobile ? "" : " [R]");
+            assert(!strcmp(book->narrative_paras[j], reveal_label));
             ++toggles;
         }
     assert(toggles == 1);
@@ -415,6 +522,9 @@ int main(int argc, char **argv)
     assert(sil_achievements_saved());
     assert(!strcmp(main_menu_title(MAIN_MENU_ACHIEVEMENTS), "Achievements"));
     assert(main_menu_keyboard_key(MAIN_MENU_ACHIEVEMENTS) == 'v');
+#ifdef FIXTURE_LOCALIZED_FOOTER
+    check_localized_footer(bigger != 0);
+#else
     uint64_t earned_before[SIL_ACH_WORD_COUNT];
     for (unsigned word = 0; word < SIL_ACH_WORD_COUNT; ++word)
         earned_before[word] = sil_achievements_mask(word);
@@ -488,10 +598,7 @@ int main(int argc, char **argv)
         float prompt_h = sdl_char_sheet_line_h(back_font,prompt_px,1.02f);
         back_font = sdl_story_font_for_height_slot((int)(prompt_h*1.12f+0.5f),SDL_STORY_FONT_SLOT_DEFAULT);
     }
-    SDL_Surface* expected_back = TTF_RenderText_Blended(back_font,"Back",0,(SDL_Color){0,255,0,255});
-    assert(expected_back);
-    SDL_Rect expected_ink = green_ink(expected_back,(SDL_Rect){0,0,expected_back->w,expected_back->h});
-    SDL_DestroySurface(expected_back);
+    SDL_Rect expected_ink = {0};
     int locked_rings_para = -1;
     if (!sil_achievement_unlocked_at(SIL_ACH_THREE_UNTOUCHED))
         for (int para = 0; para < book->narrative_para_count; ++para)
@@ -538,8 +645,12 @@ int main(int argc, char **argv)
             assert(actual >= wanted*9/10 && actual <= wanted*11/10);
             SDL_DestroySurface(expected);
         }
-        SDL_Rect back_ink = green_ink(pixels,(SDL_Rect){(int)close_rect.x,(int)close_rect.y,
-            (int)SDL_ceilf(close_rect.w),(int)SDL_ceilf(close_rect.h)});
+        SDL_Rect box = {(int)close_rect.x, (int)close_rect.y,
+            (int)SDL_ceilf(close_rect.w), (int)SDL_ceilf(close_rect.h)};
+        if (page == 0)
+            expected_ink = expected_button_ink(back_font, "Back", bigger, pixels, box,
+                fixture_mobile && bigger ? TERM_L_BLUE : TERM_L_GREEN);
+        SDL_Rect back_ink = green_ink(pixels, box);
         if (abs(back_ink.w-expected_ink.w)>1 || abs(back_ink.h-expected_ink.h)>1)
             fprintf(stderr,"Back ink %dx%d differs from native %dx%d at %dx%d big=%d\n",
                 back_ink.w,back_ink.h,expected_ink.w,expected_ink.h,width,height,bigger);
@@ -593,6 +704,7 @@ int main(int argc, char **argv)
     }
     toggle_hidden_requirements();
     assert(!show_hidden_requirements);
+#endif
     sdl_character_sheet_screen_hide();
     sdl_story_font_cache_clear(); SDL_DestroyTexture(view->canvas);
     term_nuke(&view->t); view->term_ready=false; term_screen=NULL; Term=NULL;
@@ -654,6 +766,35 @@ def main():
             *(["-lstdc++"] if STEAM else []),
             "-Wl,--wrap=SDL_GetDisplayContentScale,--wrap=msg_format,--wrap=inkey,--wrap=sdl_mobile_portrait_layout_active,--wrap=sdl_touch_only_device_active,--wrap=sdl_suspend_main_view_zoom_for_saved_screen,--wrap=sdl_resume_main_view_zoom_for_saved_screen,--wrap=handle_stuff",
             "-o", str(target)], cwd=BUILD, env=env, check=True)
+
+    def run_localized_footer():
+        # The mobile layout branches are shared by Android and iOS. Compile
+        # the screens with those branches enabled while keeping the SDL test
+        # executable and platform services on the Windows host.
+        screens = OUT / "mobile-screens.o"
+        subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-DSIL_IOS",
+            "-std=c17", "-O0", "@CMakeFiles/sil-more.dir/includes_C.rsp",
+            "-c", str(ROOT / "src/sdl/ui/sdl-screens.c"), "-o", str(screens)],
+            cwd=BUILD, env=env, check=True)
+        mobile_response = OUT / "mobile-objects.rsp"
+        mobile_response.write_text("\n".join('"' + obj + '"' for obj in objects
+            if not obj.endswith("/src/sdl/ui/sdl-screens.c.obj")), encoding="utf-8")
+        mobile = OUT / "check-mobile-footer.exe"
+        compile_fixture(mobile, mobile_response, [str(screens)],
+                        ["-DFIXTURE_LOCALIZED_FOOTER"])
+        with tempfile.TemporaryDirectory(prefix="profile-", dir=OUT) as directory:
+            profile = Path(directory)
+            (profile / "achievements.json").write_text('{"version":1,"unlocked":{}}')
+            for width, height, density in ((360, 800, 1), (720, 1600, 2), (1280, 720, 2)):
+                for bigger in (0, 1):
+                    subprocess.run([str(mobile),
+                        str(ROOT / "lib/xtra/font/EBGaramond-Regular.ttf"), str(profile),
+                        str(width), str(height), str(bigger), str(OUT / "mobile-footer"),
+                        str(density), "1"], cwd=ROOT, env=env, check=True, timeout=45)
+
+    run_localized_footer()
+    if sys.argv[1:] == ["--localized-footer-only"]:
+        return
 
     exe = OUT / "check.exe"
     compile_fixture(exe, response)

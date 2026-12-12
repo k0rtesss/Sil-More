@@ -25,7 +25,7 @@ def main():
         # Include all picker names and common Latin/Cyrillic characters for
         # bindings, names, titles and English text inserted by the engine.
         text = json.dumps(json.loads(catalog), ensure_ascii=False) + "日本語한국어简体中文"
-        for domain in ("reference", "ui"):
+        for domain in ("reference", "ui", "items", "abilities", "monsters"):
             catalogue = ROOT / f"lib/help/{domain}.{language}.json"
             if catalogue.is_file():
                 text += json.dumps(json.loads(catalogue.read_text(encoding="utf-8")), ensure_ascii=False)

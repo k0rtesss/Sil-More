@@ -1,0 +1,1422 @@
+{
+  "version": 1,
+  "language": "fr",
+  "monsters": {
+    "6": {
+      "name": "Nienna, Dame de Pitié",
+      "description": "Devant vous se tient Nienna, Dame de Pitié, qui pleure toutes les blessures d’Arda. Ses larmes arrosèrent les Arbres mourants. Qui l’écoute apprend la compassion et la persévérance dans l’espérance. Son regard grave et doux repose sur vous, plein d’une douleur sans désespoir.",
+      "minimum": "Devant vous se tient Nienna, Dame de Pitié, qui pleure toutes les blessures d’Arda.",
+      "emberfall": {
+        "name": "Ilyra, Dame de Pitié",
+        "description": "Ilyra consigne les noms des noyés dans un livre relié de toile à voile. Les rescapés des cités des marées lui confient des deuils trop lourds pour être dits. Au bord des eaux calmes, elle écoute avec la patience de qui a porté tant de récits sans rien perdre de sa bonté.",
+        "minimum": "Devant vous se tient Ilyra, Dame de Pitié, qui pleure toutes les blessures d’Emberfall."
+      }
+    },
+    "11": {
+      "name": "Loup",
+      "description": "Un loup maigre et affamé, élevé dans les chenils d’Angband pour courir avec les bandes d’orques. Une ruse sauvage luit dans ses yeux jaunes.",
+      "minimum": "Un loup maigre et affamé, élevé dans les chenils d’Angband pour courir avec les bandes d’orques.",
+      "emberfall": {
+        "description": "Ses flancs maigres et son poil rêche trahissent la rude vie du chenil. Ce loup suit les soldats pour quelques restes puis rejoint sa meute pour harceler les proies blessées de morsures déchirantes. Ses yeux jaunes suivent tout ce qui bouge au-delà de ses crocs.",
+        "minimum": "Un loup maigre et affamé, élevé dans les chenils de Karth Vault pour courir avec les bandes d’orques."
+      }
+    },
+    "12": {
+      "name": "Ronce enchevêtrée",
+      "description": "« … de grandes ronces se tordaient et s’enchevêtraient à terre. Les unes portaient de longues épines acérées, les autres des crochets qui déchiraient comme des couteaux. »",
+      "minimum": "Une plante hérissée d’épines.",
+      "emberfall": {
+        "description": "Des ronces noueuses emplissent le passage, ancrées dans le sol fendu. Entre les épines droites qui percent, des crochets agrippent les habits et déchirent la peau quand on se dégage. Les tiges sèches semblent faciles à brûler, mais nul passage sûr ne traverse ce lacis vivant."
+      }
+    },
+    "13": {
+      "name": "Esclave humain abattu",
+      "description": "Un homme sale et couvert de cicatrices, vêtu d’un simple pagne. Un collier de métal lui enserre le cou. Il traîne les pieds dans la mine, brisant le quartz sous l’œil des surveillants et déblayant les gravats à mesure qu’il avance.",
+      "minimum": "Un homme sale et couvert de cicatrices, vêtu d’un simple pagne.",
+      "emberfall": {
+        "description": "Un mineur en pagne crasseux taille le quartz à gestes lents, épuisé. Un collier de fer lui a écorché le cou. Il dégage les débris en ménageant le peu de forces que lui ont laissé les surveillants."
+      }
+    },
+    "14": {
+      "name": "Esclave elfe abattu",
+      "description": "Un elfe aux fers taille lentement le quartz, le regard vide, les cheveux crasseux tombant sur ses épaules. Son dos et ses bras portent les traces du fouet. Il détache des éclats de quartz et dégage les gravats.",
+      "minimum": "Un elfe aux fers taille lentement le quartz, le regard vide, les cheveux crasseux tombant sur ses épaules.",
+      "emberfall": {
+        "description": "Un elfe aux fers attaque la paroi de quartz et dégage les éclats sans lever les yeux. Ses cheveux collés de poussière cachent son expression. De vieilles zébrures de fouet croisent sous les bleus frais de ses épaules. Chaque coup de pioche semble exiger un nouvel effort de volonté."
+      }
+    },
+    "15": {
+      "name": "Contremaître orque",
+      "description": "Un orque brutal chargé de surveiller les malheureux esclaves des mines de Morgoth. Il manie gourdin et fouet avec une égale cruauté et se délecte de leurs souffrances. Il ramasse les gemmes que leur labeur met au jour.",
+      "minimum": "Un orque brutal chargé de surveiller les malheureux esclaves des mines de Morgoth.",
+      "emberfall": {
+        "description": "Le contremaître juge ses ouvriers au tas de gravats à leurs pieds et ramasse les gemmes découvertes. Dans un poing pend un gourdin, dans l’autre s’enroule un fouet prêt à saisir aussi bien une arme qu’un bras de prisonnier. Ses clés et son armure soignée disent les privilèges acquis par la cruauté.",
+        "minimum": "Un orque brutal chargé de surveiller les malheureux esclaves des mines de Varkesh."
+      }
+    },
+    "16": {
+      "name": "Esclave humain aux aguets",
+      "description": "Un homme sale et couvert de cicatrices, attaché au mur par une longue chaîne. La tête levée, il observe attentivement les alentours.",
+      "minimum": "Un homme sale et couvert de cicatrices, attaché au mur par une longue chaîne.",
+      "emberfall": {
+        "description": "Une longue chaîne fixe ce mineur au mur. Malgré la crasse et les cicatrices, sa tête haute et ses yeux scrutateurs témoignent d’une attention intacte. Il observe le passage derrière vous, guettant le retour du surveillant."
+      }
+    },
+    "17": {
+      "name": "Esclave elfe aux aguets",
+      "description": "Un elfe enchaîné se tient accroupi ici, les cheveux crasseux tombant sur ses épaules. Du sang séché macule son noble visage. Ses yeux sont fixés sur vous.",
+      "minimum": "Un elfe enchaîné se tient accroupi ici, les cheveux crasseux tombant sur ses épaules.",
+      "emberfall": {
+        "description": "Du sang a séché sur la joue de cet elfe sous ses cheveux sales. Accroupi dans l’étroit espace que lui laissent ses chaînes, il vous fixe. Son immobilité semble voulue, comme s’il réservait chaque geste pour une occasion encore à venir."
+      }
+    },
+    "18": {
+      "name": "Tulkas le Nu",
+      "description": "Voici Tulkas le Fort, dernier des Puissants à descendre en Arda et le plus grand dans les exploits de force. Ses mains lui suffisent pour armes. Son rire résonne contre la pierre jusqu’à faire choir la poussière de la voûte invisible.",
+      "minimum": "Tulkas le Fort, Vala de la force.",
+      "emberfall": {
+        "name": "Drevan le Nu",
+        "description": "Jadis Drevan remettait en place les vannes brisées à la force des bras tandis que les bateaux d’évacuation passaient dessous. Il se repose ici, les mains vides, avec l’aisance d’un ouvrier chevronné. Son rire tonitruant emplit la salle et secoue la poussière des poutres.",
+        "minimum": "Drevan le Fort, Gardien de la force."
+      }
+    },
+    "19": {
+      "name": "Aulë le Forgeron",
+      "description": "Voici Aulë, le grand Forgeron des Valar, patient et attentif. Son regard jauge votre art sans égard pour votre bravoure. Près de lui, les feux d’une immense forge attendent une œuvre digne de son approbation.",
+      "minimum": "Voici Aulë, le grand Forgeron des Valar, patient et attentif.",
+      "emberfall": {
+        "name": "Korren le Forgeron",
+        "description": "Korren entretient une forge assemblée avec les vestiges des ateliers des cités des marées. Il examine l’équilibre de chaque outil avant son décor et observe vos mains avec autant de soin. Le feu attend une œuvre qui mérite le métal qu’on y consacrera.",
+        "minimum": "Voici Korren, le grand Forgeron des Neuf Gardiens, patient et attentif."
+      }
+    },
+    "20": {
+      "name": "Mandos le Juge",
+      "description": "Devant vous se tient Mandos, Juge des Valar et gardien des Maisons des Morts. Il n’oublie rien de ce qui fut et ne dit que les desseins d’Ilúvatar. Sa solennité dépasse toute parole. Ses yeux gardent mémoire de chaque sentence prononcée.",
+      "minimum": "Mandos, gardien des Maisons des Morts.",
+      "emberfall": {
+        "name": "Nareth le Juge",
+        "description": "Nareth veille sur les Chambres du Rappel où de fragiles cristaux conservent les derniers témoignages des morts. Il rapproche les noms des registres sauvés des quartiers inondés. Son silence a le poids d’un juge scrupuleux qui ne laissera ni rang ni convenance effacer une vie.",
+        "minimum": "Nareth, gardien des Chambres du Rappel."
+      }
+    },
+    "21": {
+      "name": "Tirailleur orque",
+      "description": "Une misérable créature vêtue de lambeaux de cuir, à peine armée mais féroce de désespoir. On envoie ces soldats de bas rang en avant de l’armée sonder les défenses et harceler les imprudents de leurs lames grossières.",
+      "minimum": "Une misérable créature vêtue de lambeaux de cuir, à peine armée mais féroce de désespoir.",
+      "emberfall": {
+        "description": "Des lambeaux de cuir pendent sur ce tirailleur affamé. Les querelles de rations ont autant ébréché sa lame grossière que les batailles. Envoyé en avant des troupes mieux équipées, il cherche la faille avec la rage désespérée du soldat dont nul n’attend le retour."
+      }
+    },
+    "22": {
+      "name": "Faucon sinistre",
+      "description": "Un rapace élevé dans les aires d’Angband, monture et messager de prédilection des éclaireurs orques. De cruels crochets de fer terminent ses serres. Peu de mouvements dans les profondeurs échappent à son œil perçant.",
+      "minimum": "Un rapace élevé dans les aires d’Angband, monture et messager de prédilection des éclaireurs orques.",
+      "emberfall": {
+        "description": "Du fer luit sur les serres crochues de ce rapace des tunnels. Élevé dans les tours de ventilation de Karth Vault, il survole les lieux difficiles d’accès pour ses maîtres. Sa tête étroite suit les mouvements au sol avant qu’il plonge, bec pointé.",
+        "minimum": "Un rapace élevé dans les aires de Karth Vault, monture et messager de prédilection des éclaireurs orques."
+      }
+    },
+    "23": {
+      "name": "Mewlip",
+      "description": "Au-delà des monts Merlock, au-delà du marais de Tode, vivent les Mewlips. Ces êtres pâles aux doigts d’araignée se tapissent dans les mares sombres et se repaissent des os des voyageurs imprudents. Leurs yeux luisent de faim dans le noir.",
+      "minimum": "Une créature tapie dans les marais.",
+      "emberfall": {
+        "name": "Rôdeur des vases",
+        "description": "Des doigts pâles s’écartent comme des pattes d’araignée au-dessus de l’eau croupie. Un rôdeur des vases a quitté les bassins de drainage abandonnés, chargé de trésors pris sur les os des voyageurs noyés. Autour de ses yeux affamés la lumière semble faiblir."
+      }
+    },
+    "31": {
+      "name": "Éclaireur orque",
+      "description": "Furtif, l’œil vif, cet orque se glisse en silence dans les noirs tunnels à l’affût des intrus. S’il vous repère, il poussera un cri perçant pour alerter toute la vermine à portée de voix avant de se fondre dans l’ombre.",
+      "minimum": "Un éclaireur orque furtif.",
+      "emberfall": {
+        "description": "Cet éclaireur s’arrête à chaque croisement pour écouter, sa petite lame serrée contre lui. Il connaît les tunnels de service et leurs serrures. S’il découvre un intrus, son cri perçant donnera l’alarme bien au-delà du prochain coude."
+      }
+    },
+    "32": {
+      "name": "Araigneau",
+      "description": "De monstrueuses araignées à peine écloses, déjà hautes comme un chien. Elles seraient sans doute peu à craindre sans le venin de leur morsure…",
+      "minimum": "De monstrueuses araignées à peine écloses, déjà hautes comme un chien.",
+      "emberfall": {
+        "description": "À peine éclose, cette araignée est déjà haute comme un chien de chenil. Ses pattes semblent trop longues, mais ses crochets bien formés luisent de venin. D’autres petits de la même ponte se rassemblent, tâtant le sol à pas mal assurés."
+      }
+    },
+    "33": {
+      "name": "Serpent bleu",
+      "description": "Un serpent long comme un homme, cuirassé de dures écailles bleues qui scintillent comme la glace. L’air est glacial autour de lui et le givre marque la pierre où reposaient ses anneaux.",
+      "minimum": "Un serpent long comme un homme, cuirassé de dures écailles bleues qui scintillent comme la glace.",
+      "emberfall": {
+        "description": "Des écailles bleues se chevauchent étroitement le long de ce serpent long comme un homme. Le givre marque le repos de ses anneaux et un nuage pâle se forme entre ses mâchoires. Il supporte le froid qu’il exhale. La flamme est une autre affaire."
+      }
+    },
+    "41": {
+      "name": "Soldat orque",
+      "description": "Une des sinistres parodies des Premiers-Nés créées par Morgoth. Vêtu de cuir noir, muni d’une épée et d’un bouclier rudimentaires, il sert dans les sombres armées de Bauglir.",
+      "minimum": "Une des sinistres parodies des Premiers-Nés créées par Morgoth.",
+      "emberfall": {
+        "description": "Cuir noir, bouclier cabossé et épée en état de servir signalent un soldat régulier de la garnison. Il suit ses compagnons de près à travers portes, gravats et passerelles brisées. La discipline du régiment survit même dans ce passage délaissé.",
+        "minimum": "Une des sinistres parodies des Premiers-Nés créées par Varkesh."
+      }
+    },
+    "42": {
+      "name": "Épine de folie",
+      "description": "Surtout répandue au cœur de Taur-nu-Fuin, cette plante est plus redoutée des voyageurs que les loups, car le poison de ses épines peut rendre fou.",
+      "minimum": "Une plante épineuse de Taur-nu-Fuin.",
+      "emberfall": {
+        "description": "Un buisson épineux a percé les restes d’un jardin de simples inondé. Des perles humides s’amassent aux pointes, chargées d’un poison qui brouille la pensée dès que l’épine perce la peau. Il ne peut vous poursuivre, mais un frôlement peut suffire.",
+        "minimum": "Une plante épineuse du Verger de Rouille."
+      }
+    },
+    "43": {
+      "name": "Corbeau sanguinaire",
+      "description": "Un oiseau immonde créé par Morgoth et élevé avec les Crebain pour harceler et tourmenter ses ennemis. Il frappe aussitôt la chair à découvert, lacérant de son bec cruel le visage et les yeux.",
+      "minimum": "Un oiseau immonde créé par Morgoth et élevé avec les Crebain pour harceler et tourmenter ses ennemis.",
+      "emberfall": {
+        "description": "Le bout du bec crochu de cet oiseau est sombre et rayé. Élevé pour harceler sa proie de près, il vole vers les visages nus en évitant les membres cuirassés. Un petit compagnon guette à proximité une nouvelle ouverture vers les yeux.",
+        "minimum": "Un oiseau immonde créé par Varkesh et élevé avec les corneilles de scorie pour harceler et tourmenter ses ennemis."
+      }
+    },
+    "44": {
+      "name": "Araignée pondeuse",
+      "description": "Une énorme araignée pesante portant des grappes d’œufs sur le dos. Un liquide sombre mouille ses mandibules velues.",
+      "minimum": "Une énorme araignée pesante portant des grappes d’œufs sur le dos.",
+      "emberfall": {
+        "description": "Des grappes d’œufs couvrent le dos de cette lourde araignée comme des fruits pâles. Un venin noir mouille ses mandibules hérissées. Lorsqu’elle bouge, les œufs tremblent et se fendent, libérant des petits qui se répandent autour de leur énorme mère."
+      }
+    },
+    "51": {
+      "name": "Archer orque",
+      "description": "Un orque formé au maniement de l’arc court, grossière copie de ceux des Eldar. Il décoche ses flèches à l’abri des ténèbres. Si son tir manque de la grâce des Premiers-Nés, le nombre et la malveillance compensent sa maladresse.",
+      "minimum": "Un orque de l’armée de Morgoth.",
+      "emberfall": {
+        "description": "Cet archer bande son arc court et grossier avec l’assurance de longues années de tir en couloirs étroits. Ses compagnons lui laissent le champ libre par-dessus leurs épaules. Une lame au fourreau attend ceux qui l’atteindront.",
+        "minimum": "Un orque de l’armée de Varkesh."
+      }
+    },
+    "52": {
+      "name": "Loup blanc",
+      "description": "Un grand loup blanc des déserts glacés au nord d’Angband, où même les orques craignent de s’aventurer. Son épaisse fourrure le protège du froid mordant et ses mâchoires broient les os.",
+      "minimum": "Un grand loup blanc des déserts glacés au nord d’Angband, où même les orques craignent de s’aventurer.",
+      "emberfall": {
+        "description": "Une fourrure blanche assez épaisse pour les rives du nord battues par les vents couvre ce puissant loup. Le givre à ses moustaches ne le gêne guère. Près de sa meute, il ouvre des mâchoires faites pour déchirer profondément la proie qui se détourne.",
+        "minimum": "Un grand loup blanc des déserts glacés au nord de Karth Vault, où même les orques craignent de s’aventurer."
+      }
+    },
+    "53": {
+      "name": "Serpent rouge",
+      "description": "Un serpent long comme un homme, aux écailles d’un rouge terne qui dégagent une chaleur intense. L’air ondule et se déforme autour de lui. La pierre a noirci sous son ventre là où il s’est couché.",
+      "minimum": "Un serpent long comme un homme, aux écailles d’un rouge terne qui dégagent une chaleur intense.",
+      "emberfall": {
+        "description": "Des écailles rouge terne luisent sur un ventre noirci de suie. La chaleur déforme l’air autour des anneaux du serpent et une flamme vacille dans sa gueule ouverte. Il se plaît près des conduites brûlantes. Le froid lui serait moins doux."
+      }
+    },
+    "54": {
+      "name": "Gorgol le Boucher",
+      "description": "Gorgol doit son titre aux massacres de captifs qu’il donne en spectacle à sa bande pour entretenir la terreur de son courroux. Grand pour un capitaine orque, il brandit un lourd couperet noirci de sang séché. Les siens le suivent par peur plus que par loyauté.",
+      "minimum": "Un capitaine orque redouté de sa propre bande.",
+      "emberfall": {
+        "name": "Urzhek le Boucher",
+        "description": "Urzhek dirigeait l’abattoir qui fournissait les cuisines de la place forte. Il emporta son couperet aux tournois du régiment et ses victoires brutales lui valurent le grade de capitaine. Ses soldats répondent vite à son appel. Ils ont vu ce que fait sa lame noircie de sang à ceux qu’il désigne."
+      }
+    },
+    "61": {
+      "name": "Guerrier orque",
+      "description": "Plus grand et plus féroce que l’orque ordinaire, ce guerrier a survécu aux brutales épreuves des fosses d’entraînement d’Angband. Il fonce au combat, une lourde hache au poing, grondant entre ses dents coiffées de fer.",
+      "minimum": "Un guerrier orque aguerri.",
+      "emberfall": {
+        "description": "Sous le casque cabossé de ce guerrier, des dents ferrées se découvrent dans un rictus. Il serre une lourde hache et se penche pour jauger sa charge. À l’exercice, il a appris à lancer tout son poids avant que l’adversaire assure sa garde."
+      }
+    },
+    "62": {
+      "name": "Araignée sabre",
+      "description": "Une araignée noire géante aux mandibules tranchantes comme des épées, élevée dans les fosses obscures sous Angband. Sa rapidité trouble et sa morsure tranche aussi bien le cuir que la chair.",
+      "minimum": "Une araignée noire géante aux mandibules tranchantes comme des épées, élevée dans les fosses obscures sous Angband.",
+      "emberfall": {
+        "description": "Une araignée noir luisant étend ses pattes en travers du passage. Ses longues mandibules se rejoignent comme deux lames, les tranchants nets malgré les lambeaux de cuir pris sous elle. Sur son coin de sol, elle attend de quoi mordre à pleines dents.",
+        "minimum": "Une araignée noire géante aux mandibules tranchantes comme des épées, élevée dans les fosses obscures sous Karth Vault."
+      }
+    },
+    "63": {
+      "name": "Crebain",
+      "description": "Les Crebain sont des corneilles sombres élevées par les serviteurs de Morgoth comme espions et éclaireurs. Leurs cris rauques signalent votre présence aux ennemis proches et rien de ce qui bouge dans les ombres en contrebas n’échappe à leurs yeux perçants.",
+      "minimum": "Les Crebain sont des corneilles sombres élevées par les serviteurs de Morgoth comme espions et éclaireurs.",
+      "emberfall": {
+        "name": "Corneilles de scorie",
+        "description": "Les corneilles de scorie portaient jadis des rubans de messages entre les fonderies. Cette volée a appris un service plus rude, épier les étrangers dans les couloirs et les annoncer de cris rauques. De près, leurs becs peuvent ouvrir des plaies étonnamment profondes.",
+        "minimum": "Les corneilles de scorie sont des corneilles sombres élevées par les serviteurs de Varkesh comme espions et éclaireurs."
+      }
+    },
+    "64": {
+      "name": "Fantôme",
+      "description": "Une présence effacée, jadis homme ou elfe peut-être, liée désormais au monde des ombres par les arts noirs pratiqués au service de Morgoth. Elle traverse les salles sans être vue. Son contact inspire une terreur dont la raison ne peut délivrer ses victimes.",
+      "minimum": "Un esprit effacé lié au monde des ombres.",
+      "emberfall": {
+        "description": "Quelque chose effleure votre conscience là où nul corps n’est visible. Ce fantôme, vestige d’une vie prisonnière d’un rappel manqué, dérive dans les couloirs qui menaient jadis chez lui. Son contact inspire une terreur soudaine tandis que la lumière faiblit."
+      }
+    },
+    "71": {
+      "name": "Attercop",
+      "description": "Un attercop, ou araignée venimeuse comme dit le peuple, gros comme un chien et couvert de soies sombres et drues. Il tisse des toiles de soie mortelle pour prendre les imprudents. Dans ses yeux pâles et globuleux luit une faim presque consciente.",
+      "minimum": "Une grande araignée hérissée de soies sombres.",
+      "emberfall": {
+        "name": "Fileuse à crochets",
+        "description": "Des soies couvrent cette fileuse à crochets grosse comme un chien, ne laissant voir que ses yeux pâles et gonflés. Elle sonde l’air avant de jeter ses fils en travers d’une voie d’approche probable. Sa morsure peut paralyser sa proie le temps que la soie se referme."
+      }
+    },
+    "72": {
+      "name": "Épine nocturne",
+      "description": "Cette plante épineuse et difforme née de la malveillance de Morgoth aspire jusqu’à la lumière de l’air, ne laissant qu’une obscurité glaciale. On la découvrit rampant dans les salles sans lumière d’Angband. Depuis, ses racines ont envahi bien des cavernes.",
+      "minimum": "Une plante difforme née de la malveillance de Morgoth.",
+      "emberfall": {
+        "description": "Des tiges noires se nouent sous des épines crochues. La plante envahit une conduite désaffectée, si touffue que la lumière atteint à peine ses racines. Elle reste sur place, mais ses lourdes pointes punissent qui passe à portée.",
+        "minimum": "Une plante difforme née de la malveillance de Varkesh."
+      }
+    },
+    "73": {
+      "name": "Serpent vert",
+      "description": "Un serpent long comme un homme, aux écailles vertes mouchetées et luisantes d’une sécrétion infecte. Une puanteur de pourriture l’entoure et l’air même qu’il respire devient malsain et toxique.",
+      "minimum": "Un serpent long comme un homme, aux écailles vertes mouchetées et luisantes d’une sécrétion infecte.",
+      "emberfall": {
+        "description": "Un éclat humide couvre les écailles vertes mouchetées de ce serpent long comme un homme. Il lève la tête dans la vapeur aigre qui s’amasse autour de sa gueule. Son souffle empoisonné porte le danger de ses crocs ordinaires bien au-delà de la longueur de son corps."
+      }
+    },
+    "74": {
+      "name": "Troll des montagnes",
+      "description": "Un grand troll des montagnes au nord d’Angband, où les serviteurs de Morgoth élevèrent les premiers de sa race. Sa peau est dure comme la pierre. Il ne craint que le jour qui le rendrait au roc dont il est issu.",
+      "minimum": "Un grand troll des montagnes au nord d’Angband, où les serviteurs de Morgoth élevèrent les premiers de sa race.",
+      "emberfall": {
+        "description": "Un troll des montagnes se courbe sous le plafond, la peau rude comme du roc usé. Sur ses bras épais de vieilles plaies se referment. Ses coups peuvent repousser un ennemi, mais la lumière qui inonde le passage le fait reculer.",
+        "minimum": "Un grand troll des montagnes au nord de Karth Vault, où les serviteurs de Varkesh élevèrent les premiers de sa race."
+      }
+    },
+    "75": {
+      "name": "Revenant en haillons",
+      "description": "Un misérable mort-vivant enveloppé des lambeaux d’un suaire depuis longtemps pourri. Dépouillé des trésors ensevelis avec lui, il erre de salle en salle dans une vaine fureur. Ses doigts agrippent les vivants et ôtent toute agilité à leur chair et à leurs os.",
+      "minimum": "Un misérable mort-vivant enveloppé des lambeaux d’un suaire depuis longtemps pourri.",
+      "emberfall": {
+        "description": "Des lambeaux de linceul pendent de ce cadavre agité. On lui vola ses offrandes funéraires il y a longtemps, laissant une colère possessive sans rien à garder. Ses doigts flétris rendent les mains vivantes lentes et maladroites tandis qu’une obscurité surnaturelle s’amasse alentour."
+      }
+    },
+    "76": {
+      "name": "Baugon l’Impitoyable",
+      "description": "Capitaine orque endurci par des années de raids contre les Eldar, Baugon règne par la peur sur sa bande. Il se fait gloire des prisonniers ramenés vivants à Angband. Les siens savent le sort de qui le déçoit. Sa force brutale est celle d’un orque, sans esprit pour l’animer.",
+      "minimum": "Capitaine orque endurci par des années de raids contre les Eldar, Baugon règne par la peur sur sa bande.",
+      "emberfall": {
+        "name": "Krask l’Impitoyable",
+        "description": "Krask commande les convois de prisonniers qui alimentent les mines inférieures. Arc à portée de main, il ne voit dans un captif en mouvement qu’une cible à jauger et à frapper. Son escorte sait que sa patience prend fin au moindre retard.",
+        "minimum": "Capitaine orque endurci par des années de raids contre les Premiers Colons, Krask règne par la peur sur sa bande."
+      }
+    },
+    "81": {
+      "name": "Champion orque",
+      "description": "Un champion issu des fosses sanglantes d’Angband, où les orques font leurs preuves devant les capitaines de Morgoth. Il porte les cicatrices d’innombrables duels et une armure de belle facture. Sa hache ébréchée est noircie du sang des siens autant que de celui de ses ennemis.",
+      "minimum": "Un champion des fosses de combat orques.",
+      "emberfall": {
+        "description": "Une belle armure s’ajuste mal sur un corps marqué par l’arène. La hache ébréchée de ce champion a survécu à maints rivaux et à plusieurs propriétaires. Il vous étudie sans hâte, habitué à voir arriver un nouveau défi sitôt le précédent emporté."
+      }
+    },
+    "82": {
+      "name": "Guerrier oriental",
+      "description": "Un guerrier des Orientaux, un de ces peuples qui entrèrent en Beleriand et prêtèrent serment aux seigneurs des Eldar, pour se parjurer dès que les promesses de Morgoth leur parurent plus douces. Muni d’une lame grossière et d’un bouclier, il ne sert plus que le Seigneur Ténébreux.",
+      "minimum": "Un guerrier des Orientaux.",
+      "emberfall": {
+        "name": "Guerrier des Rives",
+        "description": "Ce fantassin des Rives porte l’insigne d’une troupe levée contre du grain et des remises de dettes. Son bouclier usé est soigneusement sanglé et sa lame courte a beaucoup servi. Il tient bon auprès des siens, gardant ce bouclier entre son corps et l’ennemi.",
+        "minimum": "Un guerrier des Riverains."
+      }
+    },
+    "83": {
+      "name": "Frelon vrombissant",
+      "description": "Une guêpe monstrueuse, plus grande que tout insecte naturel, élevée dans les fosses empoisonnées sous Angband. Ses ailes emplissent l’air d’un bourdonnement à rendre fou. Le venin de son dard peut plonger les plus forts dans la confusion et le désespoir.",
+      "minimum": "Une guêpe monstrueuse, plus grande que tout insecte naturel, élevée dans les fosses empoisonnées sous Angband.",
+      "emberfall": {
+        "description": "Les ailes de cette guêpe énorme produisent un vrombissement grinçant. Elle zigzague sans prévenir parmi ses semblables avant de fondre sur sa proie, dard en avant. Son venin sème la confusion et empêche ses victimes de bien juger ce qui les entoure.",
+        "minimum": "Une guêpe monstrueuse, plus grande que tout insecte naturel, élevée dans les fosses empoisonnées sous Karth Vault."
+      }
+    },
+    "84": {
+      "name": "Balcmeg l’Inlassable",
+      "description": "Un énorme champion orque en épaisse armure noire, portant bouclier et hache toute ébréchée. Balafré et sinistre, Balcmeg doit son nom à sa façon de traquer ses proies. Il ne s’arrête ni ne se repose jamais, et nul fuyard n’a trouvé refuge. La terreur pousse sa bande à le suivre.",
+      "minimum": "Un énorme champion orque en épaisse armure noire, portant bouclier et hache toute ébréchée.",
+      "emberfall": {
+        "name": "Drezhak l’Inlassable",
+        "description": "Des plaques arrachées aux rivaux vaincus rapiècent la lourde armure noire de Drezhak. Il porte un bouclier et une hache profondément entaillée à la mesure de sa carrure. Jadis percepteur des dîmes de forge impayées, il règle aujourd’hui de plus gros litiges pour la garnison."
+      }
+    },
+    "85": {
+      "name": "Lug le Grotesque",
+      "description": "Un petit orque d’une laideur exceptionnelle, la plus difforme des parodies de Morgoth. Malgré sa piètre allure, Lug fait preuve d’une dextérité surprenante, lançant sa lame courte et large d’une main à l’autre. Il frappe là où les blessures sont les plus profondes. Peu survivent longtemps à ses soins.",
+      "minimum": "Un petit orque d’une laideur exceptionnelle, la plus difforme des parodies de Morgoth.",
+      "emberfall": {
+        "name": "Ozzek le Grotesque",
+        "description": "Le petit corps tordu d’Ozzek paraît peu fait pour son large couteau, jusqu’à ce qu’il bouge. Il se passe la lame de main en main avec une précision troublante, cherchant les points sensibles que l’armure découvre. Les chirurgiens reconnaissent son œuvre à la cruauté des plaies.",
+        "minimum": "Un petit orque d’une laideur exceptionnelle, la plus difforme des parodies de Varkesh."
+      }
+    },
+    "91": {
+      "name": "Capitaine orque",
+      "description": "Un orque qui s’est hissé à son rang par le sang et la ruse. Il marche avec l’assurance de celui qui a écrasé de son talon des orques plus faibles. Les entailles de sa lame racontent ses victoires dans les salles obscures d’Angband.",
+      "minimum": "Un orque qui s’est hissé à son rang par le sang et la ruse.",
+      "emberfall": {
+        "description": "On a martelé un insigne de capitaine sur l’armure cabossée de ce vétéran. Son épée porte une entaille par campagne le long des canaux de drainage. Les soldats proches guettent ses signaux, prêts à reprendre courage quand il les rappellera au combat."
+      }
+    },
+    "92": {
+      "name": "Warg",
+      "description": "Un Warg, élevé dans les fosses d’Angband pour surpasser en taille et en ruse tout loup sauvage. Les chefs orques en font leurs montures. Leur vive intelligence en fait de dangereux chasseurs.",
+      "minimum": "Un Warg, élevé dans les fosses d’Angband pour surpasser en taille et en ruse tout loup sauvage.",
+      "emberfall": {
+        "description": "Plus grande qu’un loup de chenil, cette bête de chasse au dos large a été élevée pour porter des cavaliers en armure. Elle étudie portes et obstacles avec une intelligence inquiétante. Sa meute l’enhardit à s’approcher pour déchirer de ses longs crocs la chair d’un membre sans protection.",
+        "minimum": "Un Warg, élevé dans les fosses de Karth Vault pour surpasser en taille et en ruse tout loup sauvage."
+      }
+    },
+    "93": {
+      "name": "Revenant des tombes",
+      "description": "Un esprit encore lié à la terre par la nécromancie des serviteurs de Morgoth, enveloppé d’un suaire pourrissant. Il garde les trésors déposés dans sa tombe. Sa main flétrie aspire au toucher la force des vivants.",
+      "minimum": "Un esprit enveloppé d’un suaire pourrissant.",
+      "emberfall": {
+        "description": "Un linceul pourri enveloppe un cadavre debout près de son mobilier funéraire. Le mécanisme défaillant qui l’anime lui a conservé son attachement au trésor. Son étreinte épuise les muscles et ses rites murmurés attirent les ténèbres et alourdissent le pas."
+      }
+    },
+    "94": {
+      "name": "Serpent sombre",
+      "description": "Un serpent façonné dans les ténèbres de Morgoth, dont les écailles boivent toute lumière qui les frappe. Les ombres s’épaississent sur son passage et son haleine porte un froid qui étouffe l’esprit.",
+      "minimum": "Un serpent façonné dans les ténèbres de Morgoth, dont les écailles boivent toute lumière qui les frappe.",
+      "emberfall": {
+        "description": "Les écailles du serpent avalent les reflets, ne laissant qu’une silhouette dressée. Une vapeur noire et dense coule entre ses crocs. Sa morsure est déjà dangereuse, mais le noir qu’il exhale peut atteindre qui se croit assez loin de ses anneaux.",
+        "minimum": "Un serpent façonné dans les ténèbres de Varkesh, dont les écailles boivent toute lumière qui les frappe."
+      }
+    },
+    "95": {
+      "name": "Orcobal, Champion des Orques",
+      "description": "Orcobal a gravi les échelons des hordes orques de Morgoth à la force du bras et par une ruse sans scrupules. Marqué par cent batailles contre les Eldar, il force le respect des capitaines mêmes qui le haïssent. Les chants des Noldor maudissent son nom, car il a tué nombre des leurs à l’ombre du Thangorodrim.",
+      "minimum": "Orcobal a gravi les échelons des hordes orques de Morgoth à la force du bras et par une ruse sans scrupules.",
+      "emberfall": {
+        "name": "Karzhek, Champion des Orques",
+        "description": "Karzhek devint champion après avoir repris la solde perdue aux mutins des ateliers inférieurs. Il porte encore leurs meilleures pièces d’armure, ajustées à sa puissante carrure. Son escorte obéit à des ordres secs et son arme lourde explique la fin de la mutinerie.",
+        "minimum": "Karzhek a gravi les échelons des hordes orques de Varkesh à la force du bras et par une ruse sans scrupules."
+      }
+    },
+    "101": {
+      "name": "Ombre murmurante",
+      "description": "Une obscurité vacillante qui se répand comme une tache dans les salles et se multiplie en se nourrissant. De faibles voix suppliantes vous appellent en son sein. Ceux qu’elle a déjà dévorés murmurent, invitant d’autres à les rejoindre dans le froid.",
+      "minimum": "Une obscurité vacillante qui se répand comme une tache dans les salles et se multiplie en se nourrissant.",
+      "emberfall": {
+        "description": "Une tache d’obscurité vacille sur le sol, ébauche de mille bouches. Les murmures se chevauchent jusqu’à ce qu’on ne distingue plus les voix. La tache se divise en s’étendant et son contact inflige la froide douleur d’une ténèbre solide."
+      }
+    },
+    "102": {
+      "name": "Araignée boursouflée",
+      "description": "Une monstrueuse araignée de la couvée d’Ungoliant, le corps gonflé de venin. Une seule morsure peut paralyser sa proie tandis que ses sucs digestifs la dissolvent lentement de l’intérieur.",
+      "minimum": "Une araignée enflée de la couvée d’Ungoliant.",
+      "emberfall": {
+        "description": "Le venin a gonflé l’abdomen de cette araignée au point que ses pattes semblent trop fines pour la porter. Elle attend à ras du sol près d’un repas enveloppé de vieille soie. Une goutte sombre perle à chaque crochet quand elle ouvre ses mandibules.",
+        "minimum": "Une araignée enflée de la couvée d’Uzzara."
+      }
+    },
+    "103": {
+      "name": "Archer oriental",
+      "description": "Un archer des armées orientales, voué au service de Morgoth. Son peuple arriva en Beleriand avec de belles paroles, mais de sombres promesses achetèrent sa fidélité. Il bande son arc d’un geste sûr. Ses flèches ont abattu dans l’ombre bien des seigneurs elfes.",
+      "minimum": "Un archer des armées orientales, voué au service de Morgoth.",
+      "emberfall": {
+        "name": "Archer des Rives",
+        "description": "Cet archer des Rives a enveloppé son arc de tissu contre l’humidité. Ses gestes économes disent des années de garde sur les longues chaussées. Un couteau pend à sa ceinture mais son attention reste sur la ligne de tir dégagée entre l’arc et sa cible.",
+        "minimum": "Un archer des armées des Rives, voué au service de Varkesh."
+      }
+    },
+    "104": {
+      "name": "Chauve-souris difforme",
+      "description": "Une chauve-souris que la corruption de Morgoth a défigurée au mépris de toute loi naturelle. Sa tête grotesquement déformée porte de longs crocs recourbés qui aspirent la force des chairs qu’ils percent. Sa vitesse dément son apparence brisée.",
+      "minimum": "Une chauve-souris que la corruption de Morgoth a défigurée au mépris de toute loi naturelle.",
+      "emberfall": {
+        "description": "Un crâne irrégulier et des ailes tordues donnent à cette chauve-souris l’air d’un spécimen mal assemblé. Elle vole bien plus vite que sa forme ne le laisse croire. Ses longs crocs courbes épuisent les victimes et les rendent moins aptes à supporter l’assaut suivant.",
+        "minimum": "Une chauve-souris que la corruption de Varkesh a défigurée au mépris de toute loi naturelle."
+      }
+    },
+    "105": {
+      "name": "Othrod, Seigneur orque",
+      "description": "Un seigneur orque d’une grande ruse, dont les longs services lui ont valu la faveur de Morgoth. Une lourde armure couvre son corps massif. Il manie aussi habilement l’épée que le fouet. Sa cruauté envers subalternes et prisonniers fait trembler les armées d’Angband à son seul nom.",
+      "minimum": "Un seigneur orque d’une grande ruse, dont les longs services lui ont valu la faveur de Morgoth.",
+      "emberfall": {
+        "name": "Orrhod, Seigneur orque",
+        "description": "Orrhod contrôle les entrepôts de la garnison et son escorte mange mieux que la plupart des soldats. Une lourde armure couvre son corps énorme. Épée et fouet punissent la résistance et arrachent les armes des mains. Quand la pression monte, il appelle ses gens à la rescousse.",
+        "minimum": "Un seigneur orque d’une grande ruse, dont les longs services lui ont valu la faveur de Varkesh."
+      }
+    },
+    "111": {
+      "name": "Troll des neiges",
+      "description": "Un troll des neiges des déserts glacés de l’extrême nord. Sa peau blanche se confond avec la neige et la glace. Ses mains griffues déchirent l’acier. Le froid qui tuerait des créatures moindres le rend plus fort.",
+      "minimum": "Un troll des neiges des déserts glacés de l’extrême nord.",
+      "emberfall": {
+        "description": "Une peau blanche comme neige tassée couvre ce troll. Ses mains peuvent repousser un adversaire et du givre se forme autour de ses dents. Le froid ne le gêne guère, mais la flamme brûle sa peau pâle plus facilement que prévu."
+      }
+    },
+    "112": {
+      "name": "Revenant des tertres",
+      "description": "Un esprit enchaîné à la terre par un noir enchantement, incapable de gagner les salles de Mandos. Drapé de lambeaux funéraires, il hante sa chambre sépulcrale. Le froid qui en émane glace jusqu’à l’âme.",
+      "minimum": "Un esprit enchaîné à la terre par un noir enchantement, incapable de gagner les salles de Mandos.",
+      "emberfall": {
+        "description": "La chambre funéraire a préservé les habits de ce revenant d’une décomposition complète. Un rite de rappel inachevé le retient ici. Des ténèbres et des paroles qui ralentissent l’entourent. Son toucher ternit la clarté intérieure dont dépendent voix et volonté.",
+        "minimum": "Un esprit enchaîné à la terre par un noir enchantement, incapable de gagner la Salle du Retour."
+      }
+    },
+    "113": {
+      "name": "Horreur tapie",
+      "description": "Dans le noir d’encre du plus profond cachot, elle attend, immobile et patiente, toute en griffes et en dents. Quand elle mord, elle blesse et ne lâche plus prise. L’effroi qui s’en dégage peut briser la volonté des plus braves.",
+      "minimum": "Une créature tapie, toute en griffes et en dents.",
+      "emberfall": {
+        "description": "Des griffes raclent une fois dans le noir, puis silence. L’horreur tapie attend qu’une forme approche assez pour que ses yeux faibles la discernent. Sa morsure tenace peut réduire sa victime à l’impuissance et l’effroi qu’elle inspire rend l’approche pénible."
+      }
+    },
+    "114": {
+      "name": "Géant",
+      "description": "Un géant des armées de Morgoth, haut comme trois hommes et armé d’une énorme massue. Ces brutes servent le Seigneur Ténébreux depuis avant le lever du Soleil. Leur force est terrifiante à voir. De loin, ils lancent d’énormes rochers sur leurs ennemis.",
+      "minimum": "Un géant des armées de Morgoth, haut comme trois hommes et armé d’une énorme massue.",
+      "emberfall": {
+        "description": "Taillée dans une poutre porteuse, la massue du géant porte encore les trous des boulons le long du fil. Dominant les soldats humains, il porte des pierres comme des balles de fronde. Un ennemi éloigné risque un rocher avant d’arriver à portée de l’énorme arme de bois.",
+        "minimum": "Un géant des armées de Varkesh, haut comme trois hommes et armé d’une énorme massue."
+      }
+    },
+    "115": {
+      "name": "Uldor le Maudit",
+      "description": "Fils d’Ulfang le Noir, Uldor fut l’instigateur de la trahison des Orientaux à la Nirnaeth Arnoediad. Au plus fort de la bataille, la victoire à portée de main, ses troupes se retournèrent contre les fils de Fëanor. Sa trahison perdit l’Union de Maedhros et le voua à l’infamie éternelle. Maglor le tua, mais son nom reste maudit. Uldor le Maudit.",
+      "minimum": "Fils d’Ulfang le Noir, Uldor fut l’instigateur de la trahison des Orientaux à la Nirnaeth Arnoediad.",
+      "emberfall": {
+        "name": "Varrek le Maudit",
+        "description": "Varrek tenait les ponts à péage durant une famine et apprit à voir en chaque traversée un couloir de tir. Il garde près de lui son escorte et un arc déjà cordé. Ses flèches peuvent estropier un voyageur, lui laissant le temps de percevoir ce que le monde lui doit encore à ses yeux.",
+        "minimum": "Fils de Zarvok le Noir, Varrek fut l’instigateur de la trahison des Riverains à la bataille des Digues rompues."
+      }
+    },
+    "117": {
+      "name": "Brodda, Seigneur des Orientaux",
+      "description": "Un cruel Oriental qui régna d’une main de fer sur le Dor-lomin après la Nirnaeth Arnoediad. Il opprima le peuple de la maison de Húrin. On lui prédit la mort par la lame de Túrin, mais le destin a changé. La puissance des ténèbres retient encore son esprit ici.",
+      "minimum": "Un cruel Oriental qui régna d’une main de fer sur le Dor-lomin après la Nirnaeth Arnoediad.",
+      "emberfall": {
+        "name": "Borruk, Seigneur des Riverains",
+        "description": "Borruk possédait les registres de dettes de trois quartiers des canaux. Un rappel manqué l’a laissé gardien des comptes scellés dans un corps pourrissant. Son toucher épuise force et endurance. Ses ordres ralentissent les vivants ou les figent devant les rayons.",
+        "minimum": "Un cruel Riverain qui régna d’une main de fer sur les Rives des Cairns après la bataille des Digues rompues."
+      }
+    },
+    "121": {
+      "name": "Espion oriental",
+      "description": "Un espion des armées orientales, vêtu de sombre et armé pour agir en silence. Morgoth infiltra ces Hommes perfides parmi les Eldar pour y semer des rumeurs et le renseigner. Ils ont porté leur art à une sombre perfection.",
+      "minimum": "Un espion des armées orientales, vêtu de sombre et armé pour agir en silence.",
+      "emberfall": {
+        "name": "Espion des Rives",
+        "description": "Cet agent des Rives a couvert de tissu sombre les ferrures de son équipement. Il marche avec le soin de qui est payé pour écouter sans intervenir. Un petit arc sert à ses travaux discrets, mais une fois découvert il donne vite l’alarme.",
+        "minimum": "Un espion des armées des Rives, vêtu de sombre et armé pour agir en silence."
+      }
+    },
+    "122": {
+      "name": "Chauve-souris des ombres",
+      "description": "Une chauve-souris que le pouvoir de Morgoth a changée en bête féroce et contre nature. Les ailes noires comme le vide, elle chasse dans les profondeurs sans lumière en poussant un cri qui glace le sang. Même dans le noir, elle trouve sa proie avec une facilité troublante.",
+      "minimum": "Une chauve-souris que le pouvoir de Morgoth a changée en bête féroce et contre nature.",
+      "emberfall": {
+        "description": "Des ailes noires de suie rendent cette chauve-souris difficile à distinguer de la voûte. Elle vire dans les passages obscurs et mord tout ce qui traverse son terrain de chasse. Une lumière vive révèle sa silhouette et la fait reculer.",
+        "minimum": "Une chauve-souris que le pouvoir de Varkesh a changée en bête féroce et contre nature."
+      }
+    },
+    "123": {
+      "name": "Sulrauko",
+      "description": "Un esprit des vents séduit par Morgoth aux jours qui précédèrent le Soleil. Rapide et invisible, il parcourt en hurlant les salles d’Angband, frappant tous ceux qui s’opposent à son funeste maître.",
+      "minimum": "Un esprit des vents séduit par Morgoth aux jours qui précédèrent le Soleil.",
+      "emberfall": {
+        "name": "Revenant des bourrasques",
+        "description": "Un revenant des bourrasques tord poussière et gravier en colonne mouvante. Né de l’éclatement d’une chambre de pression, il conserve un fragment furieux de l’ordre donné par la machine de faire circuler l’air. Des coups invisibles martèlent tout sur son chemin et les portes tremblent à son approche.",
+        "minimum": "Un esprit des vents séduit par Varkesh aux jours qui précédèrent le Soleil."
+      }
+    },
+    "124": {
+      "name": "Dragonneau de feu",
+      "description": "À peine éclos dans les fosses ardentes où Morgoth élève ses dragons, ce petit a déjà la taille d’un homme. Des filets de fumée s’échappent de ses narines et ses écailles ont encore le doux éclat de la jeunesse. Déjà son souffle peut brûler la chair jusqu’à l’os.",
+      "minimum": "Un dragon de feu à peine éclos.",
+      "emberfall": {
+        "description": "Le jeune dragon de feu est déjà grand comme un homme, malgré l’éclat tendre de ses écailles neuves. Chaque respiration chasse de la fumée par ses narines. Élevé près des fourneaux inférieurs, il répond aux intrusions par des crocs brûlants et de brèves flambées."
+      }
+    },
+    "125": {
+      "name": "Ulfang le Noir",
+      "description": "Ulfang le Noir, chef des Orientaux, prêta faussement allégeance aux fils de Fëanor alors qu’il était secrètement à la solde de Morgoth. Sa trahison à la Nirnaeth Arnoediad brisa l’Union de Maedhros et condamna d’innombrables Eldar et Edain à la mort ou à l’esclavage. Rusé et impitoyable, il frappe à la moindre ouverture.",
+      "minimum": "Un chef oriental allié à Morgoth.",
+      "emberfall": {
+        "name": "Zarvok le Noir",
+        "description": "Zarvok a bâti son pouvoir en rachetant les dettes des villages isolés des Rives puis en offrant à leurs habitants une place dans sa suite. Il cherche son avantage dans chaque échange. Sa voix rallie ses gens et sa lame punit qui s’aventure imprudemment à sa portée.",
+        "minimum": "Un chef des Rives allié à Varkesh."
+      }
+    },
+    "126": {
+      "name": "Duruin, le moindre des Balrogs",
+      "description": "Les Valaraukar, démons de puissance, comptent parmi les plus puissants et redoutés serviteurs de Morgoth. Devant vous se dresse Duruin, Flamme de la Nuit, grande silhouette drapée de feu et d’ombre. Il brandit une épée et un fouet enflammés.",
+      "minimum": "Les Valaraukar, démons de puissance, comptent parmi les plus puissants et redoutés serviteurs de Morgoth.",
+      "emberfall": {
+        "name": "Ashvek, le moindre des démons des cendres",
+        "description": "Ashvek fut laissé à la garde d’un four après la fuite des ouvriers. Des années de chaleur ont soudé son armure à la forme ardente qu’elle recouvre. Épée en feu et fouet qui attrape les armes en main, il applique ses anciennes consignes à la lettre, avec des effets destructeurs.",
+        "minimum": "Les démons des cendres, démons de puissance, comptent parmi les plus puissants et redoutés serviteurs de Varkesh."
+      }
+    },
+    "131": {
+      "name": "Loup-garou",
+      "description": "Sous cette apparence de loup se cache un esprit immonde enchaîné par les arts noirs de Sauron. Ces créatures servaient de gardes et de chasseurs sur Tol-in-Gaurhoth. Leur venin donne une mort lente et douloureuse.",
+      "minimum": "Sous cette apparence de loup se cache un esprit immonde enchaîné par les arts noirs de Sauron.",
+      "emberfall": {
+        "description": "Cette créature lupine manie les portes presque aussi bien qu’un homme. Une empreinte de mémoire volée anime la bête d’une volonté de chasseur. Les griffes ouvrent de longues plaies et le poison luit sur les dents sous les babines retroussées.",
+        "minimum": "Sous cette apparence de loup se cache un esprit immonde enchaîné par les arts noirs de Sareth."
+      }
+    },
+    "132": {
+      "name": "Araignée des ombres",
+      "description": "Une grande araignée noire enveloppée d’ombres tenaces, parente de la progéniture d’Ungoliant. Tapie dans les ténèbres, elle peut par sa morsure ôter la lumière à vos yeux mêmes.",
+      "minimum": "Une grande araignée noire enveloppée d’ombres tenaces, parente de la progéniture d’Ungoliant.",
+      "emberfall": {
+        "description": "Une araignée noire se tapit dans une frange d’ombre tenace. Son corps se confond avec la pénombre tant que ses pattes restent immobiles. Ses crochets déchirent la chair et leur morsure peut plonger la vue dans les ténèbres.",
+        "minimum": "Une grande araignée noire enveloppée d’ombres tenaces, parente de la progéniture d’Uzzara."
+      }
+    },
+    "133": {
+      "name": "Ombre",
+      "description": "Un simple surcroît d’obscurité, une tache d’ombre qui bouge à contre-jour dans la faible lueur. Pourtant, quelque chose épie de l’intérieur. Jadis peut-être un esprit vivant, que les arts noirs des serviteurs de Morgoth ont dépouillé de tout sauf de malveillance et de faim. Son contact apporte une obscurité qu’aucune flamme ne dissipe.",
+      "minimum": "Une tache d’ombre mouvante.",
+      "emberfall": {
+        "description": "Une tache d’ombre profonde bouge indépendamment de la torche. Le rappel manqué qui l’a produite n’a laissé aucun corps visible, seulement une trace affamée qui se glisse à travers les portes fermées. Son toucher blesse par les ténèbres et une lumière vive révèle sa fragilité."
+      }
+    },
+    "134": {
+      "name": "Serpent de saphir",
+      "description": "Un grand serpent antique et terrible aux écailles de saphir étincelant. Un froid glacial l’entoure et l’air même se fige sur son passage, comme si l’hiver était descendu dans ces salles obscures.",
+      "minimum": "Un grand serpent antique et terrible aux écailles de saphir étincelant.",
+      "emberfall": {
+        "description": "De dures écailles de saphir renvoient la lumière en facettes bleu froid. La morsure du grand serpent distille un froid pénétrant et un nuage de glace se forme quand il inspire. Il repose à l’aise dans un givre qui chasserait des créatures à sang chaud."
+      }
+    },
+    "135": {
+      "name": "Gilim, Géant d’Eruman",
+      "description": "Gilim vint d’Eruman, les terres sombres et gelées au sud de Valinor, quand Melkor leva sa bannière pour la première fois. Géant de l’hiver, il traîne le givre dans son sillage. Son souffle gèle l’air et ses pas ébranlent la pierre. Il sert depuis longtemps le Seigneur Ténébreux et longtemps les gens du Nord maudiront son nom.",
+      "minimum": "Un géant des terres d’Eruman.",
+      "emberfall": {
+        "name": "Orrusk, Géant de la Couronne Aride",
+        "description": "Orrusk portait à mains nues les blocs de glace aux réservoirs de refroidissement. Les équipes sont parties mais le géant suit encore les circuits d’entretien, avec une massue et des pierres à lancer. Le givre cuirasse son armure et le froid de ses coups persiste douloureusement dans la chair.",
+        "minimum": "Un géant des terres de la Couronne Aride."
+      }
+    },
+    "141": {
+      "name": "Serpent de rubis",
+      "description": "Un grand serpent aux écailles de rubis étincelant, apparenté aux antiques dragons de feu bien qu’il ne crache aucune flamme. Ses anneaux irradient une telle chaleur que la pierre se fend et se déforme sous lui.",
+      "minimum": "Un grand serpent aux écailles de rubis.",
+      "emberfall": {
+        "description": "Des facettes couleur rubis couvrent les larges anneaux de ce serpent des fournaises. Des étincelles brillent derrière ses dents quand il ouvre la gueule. Sa morsure et son souffle de feu portent la chaleur des salles où il vit."
+      }
+    },
+    "142": {
+      "name": "Horreur rampante",
+      "description": "Elle glisse et rampe vivement vers vous, au ras du sol, toute d’effroi et de malveillance corrosive. Ses griffes dissolvent chair et pierre. La terreur qu’elle dégage vous déchire l’esprit bien avant qu’elle ne vous atteigne.",
+      "minimum": "Une horreur qui rampe au ras du sol.",
+      "emberfall": {
+        "description": "Une forme basse court vers vous sur des membres irrégulièrement répartis. L’acide perle à ses griffes et ronge le sol à chaque arrêt. L’effroi vous gagne avant qu’elle puisse frapper, comme si son corps n’était que la partie la plus proche du danger."
+      }
+    },
+    "143": {
+      "name": "Ringrauko",
+      "description": "Esprit mineur tombé avec Morgoth, ce Rauko a choisi pour domaine le froid plutôt que la flamme. Un froid pesant l’entoure et la lame pâle qui luit dans sa main boit la chaleur de tout ce qu’elle touche.",
+      "minimum": "Un esprit déchu au service de Morgoth.",
+      "emberfall": {
+        "name": "Revenant du givre",
+        "description": "Un revenant du givre porte une lame pâle dans une brume de cristaux glacés. C’est l’ordre persistant d’un dispositif de refroidissement qui a pris forme hostile. Le froid passe de l’acier à tout ce qu’il frappe et la chaleur défait son corps gelé.",
+        "minimum": "Un esprit déchu au service de Varkesh."
+      }
+    },
+    "145": {
+      "name": "Delthaur, Balrog de la Terreur",
+      "description": "On a appelé les Balrogs « Démons de la Terreur », mais nul n’inspire autant d’effroi que Delthaur. Sa seule présence emplit le cœur d’une peur sans nom. Les plus braves ont fui en hurlant à son approche. Sa malveillance vise surtout ceux qui creusent les entrailles de la terre. De sombres salles garderont peut-être de lui un souvenir plus sombre encore, celui du Fléau de Durin.",
+      "minimum": "On a appelé les Balrogs « Démons de la Terreur », mais nul n’inspire autant d’effroi que Delthaur.",
+      "emberfall": {
+        "name": "Cindrek, démon des cendres de la Terreur",
+        "description": "Cindrek surveillait les équipes qui creusaient sous la machine. Le démon des cendres voit encore dans les outils des mineurs des preuves de désobéissance. Le feu court sur son épée, son fouet accroche les armes et la peur disperse les ouvriers avant son arrivée.",
+        "minimum": "On a appelé les démons des cendres « Démons de la Terreur », mais nul n’inspire autant d’effroi que Cindrek."
+      }
+    },
+    "146": {
+      "name": "Nan le Géant",
+      "description": "Frère de Gilim, Nan est le géant de l’été et des terres du sud. Là où Gilim apporte le gel, Nan apporte chaleur torride et sécheresse dévastatrice. Il se dresse tel un grand arbre et tient dans sa dextre la plus longue lame que vous ayez jamais vue. Les deux frères prêtèrent allégeance à Melkor dans la jeunesse du monde et le servent depuis lors.",
+      "minimum": "Frère de Gilim, Nan est le géant de l’été et des terres du sud.",
+      "emberfall": {
+        "name": "Borrath le Géant",
+        "description": "Borrath charriait le bois avant que le régent recrute des géants pour la garnison. Il manie une épée presque aussi longue qu’un mât avec la force tranquille d’un ouvrier qui dégage un obstacle. Les pierres descellées lui servent de projectiles contre ceux qui restent hors de portée.",
+        "minimum": "Frère d’Orrusk, Borrath est le géant de l’été et des terres du sud."
+      }
+    },
+    "151": {
+      "name": "Troll des cavernes",
+      "description": "Un troll élevé dans les fosses les plus profondes d’Angband où jamais lumière n’a pénétré. Sa peau est grise comme la pierre humide et ses membres massifs et puissants ont été façonnés par des siècles de ténèbres accablantes. Sa peur de la lumière le rend plus féroce encore au combat.",
+      "minimum": "Un troll élevé dans les fosses les plus profondes d’Angband où jamais lumière n’a pénétré.",
+      "emberfall": {
+        "description": "Une peau grise retombe en plis lourds sur les membres puissants du troll des cavernes. Il plisse les yeux à la lumière et ses cicatrices mal fermées se tendent quand il lève les bras. Il repousse les intrus à grands coups avant de mordre ce qui reste à portée.",
+        "minimum": "Un troll élevé dans les fosses les plus profondes de Karth Vault où jamais lumière n’a pénétré."
+      }
+    },
+    "152": {
+      "name": "Serpent d’émeraude",
+      "description": "Un grand serpent aux écailles d’émeraude étincelante, élevé dans les profondeurs empoisonnées où la corruption de Morgoth imprègne la terre même. Les vapeurs nocives qui l’entourent peuvent flétrir la chair avant même que frappent ses crocs.",
+      "minimum": "Un grand serpent aux écailles d’émeraude.",
+      "emberfall": {
+        "description": "Des écailles d’émeraude glissent dans un voile de vapeur aigre. Ce serpent a prospéré près des cuves de traitement qui fuient sous les vieilles cités. Le venin s’amasse sur ses crocs et coule de sa gueule quand il souffle vers une menace."
+      }
+    },
+    "153": {
+      "name": "Spectre parjure",
+      "description": "L’esprit de qui rompit un serment sacré et fut condamné à errer à jamais dans les ténèbres. Avide de la chaleur des vivants, ce spectre aspire au toucher toute vitalité. Attiré par ceux qui ont prononcé des vœux, il cherche à les entraîner dans sa propre damnation.",
+      "minimum": "L’esprit de qui rompit un serment sacré et fut condamné à errer à jamais dans les ténèbres.",
+      "emberfall": {
+        "description": "Un spectre parjure est un vestige de rappel condamné à répéter une promesse qu’il ne comprend plus. Il tend les mains aux vivants comme pour chercher un témoin. Son toucher creuse la faim et ses paroles insistantes peuvent figer l’auditeur assez longtemps pour les réentendre."
+      }
+    },
+    "154": {
+      "name": "Chat guerrier",
+      "description": "Ce grand chat, guerrier de la cour de Tevildo, marche debout comme un homme, mais aucun homme n’égale sa vitesse. Ses longues griffes en faux frappent avec une terrible précision. La grâce fluide de ses mouvements le rend presque impossible à suivre.",
+      "minimum": "Un grand chat guerrier de la cour de Tevildo.",
+      "emberfall": {
+        "description": "Un chat guerrier se tient aisément sur ses pattes arrière, ses longues griffes au-dessus du sol. Ces soldats protégeaient les greniers avant que Razzek fasse de leur compagnie sa cour privée. Il contourne ses adversaires avec souplesse, échangeant sa place avec eux pour garder la chair nue à portée.",
+        "minimum": "Un grand chat guerrier de la cour de Razzek."
+      }
+    },
+    "161": {
+      "name": "Serpent d’améthyste",
+      "description": "Un grand serpent aux écailles d’améthyste à l’éclat sombre. Il traverse les salles voilé d’ombres toujours plus denses. Qui l’aperçoit dans la pénombre le regrette souvent, car les ténèbres le suivent de près.",
+      "minimum": "Un grand serpent aux écailles d’améthyste à l’éclat sombre.",
+      "emberfall": {
+        "description": "L’améthyste luit sur de lourds anneaux, visible seulement quand la lumière frappe une facette. Le noir monte dans la gueule du serpent avant que ses crocs s’écartent. Sa morsure porte la même obscurité, ce qui rend l’approche aussi dangereuse que son souffle."
+      }
+    },
+    "162": {
+      "name": "Kemenrauko",
+      "description": "Un esprit de terre et de pierre corrompu par Morgoth pour garder ses salles profondes. Il traverse le roc aussi aisément que l’air et ses coups peuvent briser l’acier. Les fondations mêmes d’Angband obéissent à sa volonté.",
+      "minimum": "Un esprit de terre et de pierre corrompu par Morgoth pour garder ses salles profondes.",
+      "emberfall": {
+        "name": "Revenant de pierre",
+        "description": "Un revenant de pierre surgit de fondations endommagées par l’effondrement de la machine. Son corps est un assemblage mouvant de roches que lie un ordre de reconstruire. Il perce les murs sans suivre les passages et ses coups peuvent fendre le sol.",
+        "minimum": "Un esprit de terre et de pierre corrompu par Varkesh pour garder ses salles profondes."
+      }
+    },
+    "163": {
+      "name": "Grotesque",
+      "description": "« Des formes immenses se dressaient là, tels des trolls géants taillés dans le roc foudroyé, parodies des traits des mortels. Monstrueuses, menaçantes, ensevelies, elles surgissaient en silence à chaque détour, dans les lueurs capricieuses qui jaillissaient et mouraient. »",
+      "minimum": "Une horreur monstrueuse semblable à une statue.",
+      "emberfall": {
+        "description": "Une figure sculptée attend parmi les statues brisées, griffes posées sur des genoux de pierre. On dirait un troll créé par un sculpteur plus versé dans la menace que dans l’anatomie. Elle bouge quand on détourne le regard, laissant des sillons frais à la place de la pierre immobile."
+      }
+    },
+    "164": {
+      "name": "Jeune dragon du froid",
+      "description": "Tous les dragons n’ont pas le don du feu, mais celui-ci s’en passe aisément. Sa queue cinglante, ses grandes griffes, ses dents acérées et surtout ses yeux fascinants… Croiser son regard, c’est sentir sa volonté se dissiper comme brume sous l’emprise de l’antique et terrible esprit d’un dragon.",
+      "minimum": "Un jeune dragon du froid.",
+      "emberfall": {
+        "description": "Ce jeune dragon se passe de souffle de fournaise pour garder sa salle. Griffes massives et longues dents lui suffisent de près. Ses yeux fixes sont plus dangereux que son âge ne le laisse croire. Ils brouillent la pensée, éveillent l’effroi et figent la proie."
+      }
+    },
+    "165": {
+      "name": "Umuiyan le Portier",
+      "description": "Grisonnant et rusé, Umuiyan veille aux portes de la forteresse de Tevildo depuis les premiers jours. Nul ne passe sans son accord et rien n’échappe à ses yeux perçants. Bien des prisonniers ont été traînés devant lui vers les salles obscures, pour ne jamais reparaître. Il se plaît à tourmenter à petit feu ceux qui se croient assez malins pour se faufiler.",
+      "minimum": "Grisonnant et rusé, Umuiyan veille aux portes de la forteresse de Tevildo depuis les premiers jours.",
+      "emberfall": {
+        "name": "Murrik le Portier",
+        "description": "Murrik garde la cour des greniers depuis le temps où elle s’ouvrait sur un quai animé. Son poil gris et son air patient cachent le discernement d’une sentinelle. Il tient son arc prêt derrière le seuil, entouré de serviteurs griffus pour accueillir qui le rejoint.",
+        "minimum": "Grisonnant et rusé, Murrik veille aux portes de la forteresse de Razzek depuis les premiers jours."
+      }
+    },
+    "166": {
+      "name": "Belegwath, Balrog de l’Ombre",
+      "description": "Des ténèbres plus profondes que les fosses d’Angband enveloppent Belegwath, mais en leur sein brûle une flamme terrible. Ses grandes ailes de nuit se déploient pour éteindre toute lumière. Il traverse les salles comme le destin en marche. Pour maints Enfants d’Ilúvatar, cette Ombre Puissante fut leur dernière vision.",
+      "minimum": "Un Balrog drapé de ténèbres.",
+      "emberfall": {
+        "name": "Vozhrek, démon des cendres de l’Ombre",
+        "description": "Vozhrek entretenait les volets opaques qui protégeaient les ouvriers des fours de la lumière aveuglante. Suie et ombre collent désormais à l’armure du démon des cendres autour d’un cœur de flamme. Son épée brûle dans la pénombre et son fouet crochu jaillit pour saisir l’arme adverse.",
+        "minimum": "Un démon des cendres drapé de ténèbres."
+      }
+    },
+    "167": {
+      "name": "Apparition",
+      "description": "Un spectre immatériel, à peine un lambeau d’ombre ayant pris forme. Ses yeux sont deux gouffres noirs dans un visage ravagé et le froid qui en émane flétrit les vivants. Il traverse les murs comme s’ils n’existaient pas.",
+      "minimum": "Un spectre immatériel, à peine un lambeau d’ombre ayant pris forme.",
+      "emberfall": {
+        "description": "Le visage dévasté de l’apparition traverse le mur avant le reste de sa silhouette vague. C’est un de ces vestiges de rappel qui ne distinguent plus salle et couloir. Ses mains portent un froid douloureux et leur contact affaiblit la force intérieure des vivants."
+      }
+    },
+    "171": {
+      "name": "Araignée de Gorgoroth",
+      "description": "Cette grande araignée est née de la ponte de la Non-Lumière, Ungoliant, dans les monts Ered Gorgoroth. Certaines de ses sœurs ont gagné Angband au nord et se sont glissées jusque dans les recoins les plus obscurs de la forteresse.",
+      "minimum": "Une grande araignée de la couvée d’Ungoliant.",
+      "emberfall": {
+        "name": "Araignée de Skadroun",
+        "description": "Une grande araignée niche dans les conduites fendues sous les crêtes de basalte. Son immobilité paraît si délibérée qu’on la croirait pensive. Sa morsure broyeuse peut paralyser sa proie. Quand la lumière touche la toile, elle défend son obscurité avec une férocité redoublée.",
+        "minimum": "Une grande araignée de la couvée d’Uzzara."
+      }
+    },
+    "172": {
+      "name": "Loup-garou supérieur",
+      "description": "Un loup-garou monstrueux, immense et rusé, peut-être jadis un puissant guerrier avant que Sauron n’enchaîne son esprit dans un corps de loup. Ses yeux brillent d’une terrible intelligence et ses crocs dégouttent d’un venin mortel.",
+      "minimum": "Un grand loup-garou.",
+      "emberfall": {
+        "description": "Un énorme corps de loup se meut avec le discernement d’un combattant aguerri. La mémoire prisonnière a survécu assez longtemps pour maîtriser ces membres empruntés. Ses griffes ouvrent de profondes plaies et ses grands crocs portent un venin dangereux."
+      }
+    },
+    "173": {
+      "name": "Serpent de diamant",
+      "description": "Un grand serpent cuirassé d’écailles plus dures que toute pierre du monde mortel, dont les facettes diffractent la lumière en mille couleurs. Il souffle feu, froid, poison et ombre. Peu d’êtres vivants égalent sa terrible diversité de pouvoirs.",
+      "minimum": "Un grand serpent aux écailles irisées.",
+      "emberfall": {
+        "description": "Des écailles à facettes se recouvrent comme des fragments de la pierre la plus dure du joaillier. Dans la gueule du serpent se mêlent les anciens produits instables de la machine, flamme, givre, venin et ténèbres. Sa peau résiste au feu, au froid et au poison, un avantage qui vaut aussi de près."
+      }
+    },
+    "174": {
+      "name": "Vampire mineur",
+      "description": "Ce serviteur de Thuringwethil vole dans les ténèbres sur de grandes ailes de chauve-souris, mais jamais chauve-souris n’eut tant de malveillance dans les yeux. Sa morsure aspire la vie de ses victimes, les laissant froides et vides.",
+      "minimum": "Un serviteur de Thuringwethil.",
+      "emberfall": {
+        "description": "Une maigre silhouette ailée replie contre ses flancs de longs membres de chauve-souris. Ce vampire mineur observe les vivants avec une faim qui a survécu à son identité. Ses griffes entaillent profondément et sa morsure épuise la proie, la rendant moins résistante aux blessures.",
+        "minimum": "Un serviteur de Nerezza."
+      }
+    },
+    "175": {
+      "name": "Chat assassin",
+      "description": "Chasseur silencieux de la cour de Tevildo, ce chat noir de jais se meut dans l’ombre comme s’il en était né. Invisible et patient, il décoche dans le noir ses flèches cruelles avec la précision sereine de qui a souvent traqué et tué.",
+      "minimum": "Un chat noir de la cour de Tevildo.",
+      "emberfall": {
+        "description": "Un archer au pelage noir se meut dans les ombres qui semblent vides. Ce chat assassin fait partie des discrets collecteurs de la cour chargés des dettes impossibles à recouvrer au grand jour. Il tire à couvert, ses longues griffes prêtes pour qui s’approche.",
+        "minimum": "Un chat noir de la cour de Razzek."
+      }
+    },
+    "176": {
+      "name": "Scatha le Ver",
+      "description": "Un jeune dragon du froid, long et sinueux, enroulé sur les dalles. Rusé pour son âge, Scatha amasse déjà un trésor par le vol et le meurtre. Si sa race n’a pas le feu des Uruloki, ses griffes sont acérées et son regard recèle un terrible pouvoir. Un jour peut-être il sortira d’Angband pour tourmenter le monde d’en haut.",
+      "minimum": "Un jeune dragon du froid, long et sinueux, enroulé sur les dalles.",
+      "emberfall": {
+        "name": "Skareth le Ver",
+        "description": "Skareth s’enroule sur un trésor tiré des stations de pompage et des coffres volés aux convois. Le jeune dragon grandit encore dans la salle qu’il s’est appropriée. Le givre coule de ses mâchoires et son regard fixe peut troubler, terrifier ou paralyser l’intrus avant que ses griffes s’abattent."
+      }
+    },
+    "177": {
+      "name": "Oikeroi, Garde de Tevildo",
+      "description": "Premier des vassaux de Tevildo, Oikeroi a juré de défendre son maître des crocs et des griffes. Passé maître dans l’art de l’embuscade, il a tué bien des adversaires du Prince des Chats. La peur et une sombre dévotion nourrissent sa fidélité absolue à Tevildo.",
+      "minimum": "Un des gardes de Tevildo.",
+      "emberfall": {
+        "name": "Keshak, Garde de Razzek",
+        "description": "Keshak s’éleva au-dessus des gardes du grenier en démasquant un empoisonneur parmi les cuisiniers. Depuis, il assure la protection rapprochée de Razzek. Avare de gestes, il attend griffes aiguisées auprès du souverain dont la survie est devenue son métier.",
+        "minimum": "Un des gardes de Razzek."
+      }
+    },
+    "181": {
+      "name": "Jeune dragon de feu",
+      "description": "… nul pas ne lui parvint, bien que tremblât la terre quand le jeune dragon étancha sa soif et que fuma le ruisseau à sa porte obscure. Les flammes sifflèrent sur le sol humide. Seul il mourut dans le feu rouge, ses os réduits en cendres dans la boue brûlante.",
+      "minimum": "Un jeune dragon de feu.",
+      "emberfall": {
+        "description": "L’eau siffle sous le poids du jeune dragon de feu. Ses griffes rayent le sol humide et la flamme coule entre ses dents quand il se tourne vers un intrus. Il garde un petit trésor avec la férocité de qui vient de découvrir le plaisir de posséder."
+      }
+    },
+    "182": {
+      "name": "Horreur fulgurante",
+      "description": "Pas plus grande qu’un loup, mais bien plus rapide, une confusion de membres et de malveillance que l’œil peine à saisir. Nul ne sait quelle pensée mauvaise lui donna le jour. Sa morsure ouvre une plaie et emplit l’esprit de visions si terribles que la raison s’effondre.",
+      "minimum": "Une petite horreur aux membres multiples.",
+      "emberfall": {
+        "description": "L’horreur fulgurante dépasse à peine la taille d’un loup, mais ses membres se brouillent en un tourbillon déroutant. Sa morsure inonde les sens de visions impossibles. Une vague d’effroi peut suivre avant que l’esprit distingue ces images de la créature qui l’attaque encore."
+      }
+    },
+    "183": {
+      "name": "Spectre",
+      "description": "Une forme de néant drapée d’un manteau, jadis homme ou elfe peut-être, défigurée par la nécromancie de Gorthaur, le plus grand serviteur de Morgoth. Sans nez, elle hume l’air de tous côtés, attirée par la chaleur des vivants. Son contact répand des ténèbres qui pénètrent jusqu’à l’âme. Sa volonté peut rendre sa victime aussi impuissante qu’au tombeau.",
+      "minimum": "Une forme de néant drapée d’un manteau, jadis homme ou elfe peut-être.",
+      "emberfall": {
+        "description": "Un manteau vide se tourne comme à l’écoute d’une voix familière. Le spectre a perdu nom et corps lors d’un rappel. Il ne lui reste que l’ordre de retenir quiconque il croise. Son toucher blesse par les ténèbres et ses ordres murmurés ralentissent ou figent les vivants."
+      }
+    },
+    "184": {
+      "name": "Ururauko",
+      "description": "Un esprit du feu incarné sous une forme terrible, à peine discernable tant il flamboie. Jadis esprit de flamme comme Arien qui guide le Soleil, il choisit de suivre Melkor dans la jeunesse du Monde. Son feu désormais ne sert qu’à détruire.",
+      "minimum": "Un esprit du feu incarné sous une forme terrible, à peine discernable tant il flamboie.",
+      "emberfall": {
+        "name": "Revenant des braises",
+        "description": "Un revenant des braises brûle de la chaleur concentrée d’une chambre d’allumage défaillante. Une intelligence hostile persiste dans la flamme mouvante, la poussant vers tout ce qui interrompt l’ancienne séquence de mise à feu. Ses coups brûlent la chair mais un froid intense défait sa forme ardente."
+      }
+    },
+    "185": {
+      "name": "Tevildo, Prince des Chats",
+      "description": "Tevildo est un puissant esprit féerique au service de Melko, seigneur et maître de tous les chats. Il torture de nombreux esclaves dans sa forteresse et sa haine du Chien de Valinor est légendaire. Il tire une part de sa force du collier d’or à son cou, où est enfermé un sortilège. Tant qu’il le porte, nul ne peut le vaincre.",
+      "minimum": "Tevildo est un puissant esprit féerique au service de Melko, seigneur et maître de tous les chats.",
+      "emberfall": {
+        "name": "Razzek, Prince des Chats",
+        "description": "Razzek porte un collier d’or commandé aux derniers joailliers du quartier des greniers. Il a changé les vivres en influence et les gardes en courtisans. Quand le marchandage échoue, ses griffes rapides et son œil cruel pour la chair exposée assurent son autorité. Il contourne ses adversaires avec l’aisance du prédateur.",
+        "minimum": "Razzek est un puissant esprit féerique au service de Varkesh, seigneur et maître de tous les chats."
+      }
+    },
+    "186": {
+      "name": "Turkano, Balrog des Armées",
+      "description": "Un Balrog qui doit son rang à ses victoires autant qu’à la terreur qu’il inspire. Turkano commande avec une froide autorité une armée de Raukar mineurs. Sous ses ordres, ils ont brisé des armées des Eldar sur les pentes du Thangorodrim. Son épée brûle d’une flamme plus ancienne que le Soleil.",
+      "minimum": "Un Balrog qui doit son rang à ses victoires autant qu’à la terreur qu’il inspire.",
+      "emberfall": {
+        "name": "Zhavrek, démon des cendres des Armées",
+        "description": "Zhavrek coordonnait les fourneaux depuis une galerie de lampes de signalisation. Le démon des cendres commande ses serviteurs survivants avec la même assurance sèche, en faisant une troupe disciplinée. Épée brûlante et fouet qui agrippe imposent des consignes désormais sans objet.",
+        "minimum": "Un démon des cendres qui doit son rang à ses victoires autant qu’à la terreur qu’il inspire."
+      }
+    },
+    "191": {
+      "name": "Antique serpent de saphir",
+      "description": "Ce grand serpent repose enroulé dans les profondeurs glacées d’Angband depuis avant le lever du Soleil. Un givre intérieur fait luire ses écailles de saphir et l’air se cristallise autour de lui en poussière scintillante. Son souffle peut geler sur place un guerrier avec toute son armure.",
+      "minimum": "Ce grand serpent repose enroulé dans les profondeurs glacées d’Angband depuis avant le lever du Soleil.",
+      "emberfall": {
+        "description": "Des générations de gel ont terni le sol autour de cet immense serpent de saphir. Ses écailles restent limpides, emprisonnant la lumière sous leur surface bleue. Une morsure glaciale et une puissante rafale de souffle gelé protègent la salle qu’il habite depuis des années.",
+        "minimum": "Ce grand serpent repose enroulé dans les profondeurs glacées de Karth Vault depuis avant le lever du Soleil."
+      }
+    },
+    "192": {
+      "name": "Garde troll",
+      "description": "Les plus grands et les plus robustes des trolls sont choisis pour la garde personnelle de Gothmog, grand capitaine d’Angband. Sans relâche exercés à la guerre, ils portent des armures issues des forges souterraines et des armes capables de briser le roc. Seule la mort peut les arrêter.",
+      "minimum": "Un troll de la garde personnelle de Gothmog.",
+      "emberfall": {
+        "description": "Une armure de plates change cet énorme troll en barricade mobile. Choisi pour la garnison intérieure du régent, il a appris à se battre malgré la douleur. Son arme lourde repousse les ennemis tandis que les plaies se referment sur sa peau épaisse sous le métal.",
+        "minimum": "Un troll de la garde personnelle de Korrav."
+      }
+    },
+    "193": {
+      "name": "Vampire",
+      "description": "Une créature de cauchemar de la race des vampires, serviteurs de Sauron qui vivent dans les ténèbres. Ses ailes de chauve-souris le portent en silence à travers les salles. Sa morsure aspire force et vitalité.",
+      "minimum": "Une créature de cauchemar de la race des vampires, serviteurs de Sauron qui vivent dans les ténèbres.",
+      "emberfall": {
+        "description": "Un vampire glisse dans le couloir sur de sombres ailes de cuir. Ses griffes peuvent ouvrir de longues blessures mais son regard affamé reste fixé sur la gorge. Sa morsure affaiblit force et endurance.",
+        "minimum": "Une créature de cauchemar de la race des vampires, serviteurs de Sareth qui vivent dans les ténèbres."
+      }
+    },
+    "194": {
+      "name": "Chose sans nom",
+      "description": "« Loin, bien loin sous les plus profondes excavations des Nains, des choses sans nom rongent le monde… » Pareille à une larve gigantesque, elle se fraie un chemin en dévorant les racines de la terre.",
+      "minimum": "Une chose sans nom semblable à une immense larve.",
+      "emberfall": {
+        "description": "Une immense larve pâle se fraie un chemin dans la pierre par ondulations musculaires. L’acide lubrifie son corps et ronge les surfaces écrasées sous son poids. Ses blessures se referment dans la chair molle tandis qu’elle creuse au hasard vers de nouvelles salles."
+      }
+    },
+    "195": {
+      "name": "Smaug le Doré",
+      "description": "Dragon de feu d’une avidité rare même parmi ses semblables cupides, Smaug entasse déjà des trésors volés dans les coffres de Morgoth lui-même. Jeune et ambitieux, ses écailles d’or luisant dans l’ombre, il contemple tout ce qu’il estime lui revenir de droit. Les siècles feront peut-être de lui une véritable terreur. Déjà c’est un ennemi mortel.",
+      "minimum": "Un dragon de feu qui amasse des trésors volés.",
+      "emberfall": {
+        "name": "Ravaz le Doré",
+        "description": "Les écailles d’or de Ravaz portent les rayures des soupiraux du trésor où il s’est faufilé. Des pièces et ferrures arrachées aux quartiers abandonnés lui font un nid scintillant. Le dragon ailé défend son bien par le feu et par un regard qui trouble l’esprit ou immobilise le voleur."
+      }
+    },
+    "196": {
+      "name": "Maeglin, Traître de Gondolin",
+      "description": "Fils d’Eol l’Elfe Noir et d’Aredhel de Gondolin, Maeglin prit une place éminente au conseil du roi Turgon. Mais un désir interdit pour Idril Celebrindal le consumait. Capturé par Morgoth, il révéla la cachette de Gondolin contre la promesse du pouvoir et de la main d’Idril. Sa trahison perdit la plus belle cité des elfes. Depuis, son cœur n’a fait que s’assombrir.",
+      "minimum": "Fils d’Eol l’Elfe Noir et d’Aredhel de Gondolin, Maeglin prit une place éminente au conseil du roi Turgon.",
+      "emberfall": {
+        "name": "Ossresar, Traître d’Aster Quay",
+        "description": "Ossresar conçut les portes d’inspection d’Aster Quay puis vendit des doubles des clés aux agents du régent. Il gagna une place dans la forteresse où chaque couloir lui rappelle la valeur d’une serrure. Ses entailles sont précises et cruelles et il riposte aussitôt à toute attaque manquée.",
+        "minimum": "Fils de Zavrek l’Elfe Noir et de Perya d’Aster Quay, Ossresar prit une place éminente au conseil du roi Darsen."
+      }
+    },
+    "201": {
+      "name": "Antique serpent de rubis",
+      "description": "Ce serpent est devenu immense à se chauffer dans les fournaises d’Angband depuis la jeunesse du monde, et ses écailles de rubis semblent éclairées de l’intérieur. Des volutes de fumée montent de ses narines. La chaleur extrême qu’il dégage rend chaque respiration douloureuse.",
+      "minimum": "Un antique serpent aux écailles de rubis.",
+      "emberfall": {
+        "description": "La fumée dessine les fissures entre les écailles de rubis incandescentes de cet énorme serpent. Il a grandi des années au bord des conduits des fours, nourri de la chaleur que fuient les autres créatures. Morsure brûlante et profondes expirations de feu rendent ses larges anneaux difficiles à approcher."
+      }
+    },
+    "202": {
+      "name": "Grand dragon du froid",
+      "description": "Un antique dragon du froid de taille immense, tout aussi meurtrier que les Uruloki malgré son absence de feu. Son regard hypnotique peut figer ses proies sur place. Ses griffes et ses crocs ont tué d’innombrables guerriers. Des siècles de ténèbres lui ont donné une ruse qui dépasse l’entendement des mortels.",
+      "minimum": "Un antique dragon du froid de taille immense.",
+      "emberfall": {
+        "description": "Un immense dragon veille sur une salle polie par ses passages. Le temps a aiguisé sa ruse autant que ses griffes et ses crocs. À sa froide patience répond un regard qui disperse la pensée, emplit l’esprit d’effroi ou fige sa victime."
+      }
+    },
+    "203": {
+      "name": "Veilleur silencieux",
+      "description": "On eût dit de grandes figures assises sur des trônes. Chacune avait trois corps soudés et trois têtes tournées vers l’extérieur, vers l’intérieur et en travers du portail. Les têtes avaient des faces de vautour et des mains en forme de serres reposaient sur leurs énormes genoux. Taillées semblait-il dans d’immenses blocs de pierre, immobiles, elles avaient pourtant conscience, habitées par quelque terrible esprit de vigilance maléfique. Elles reconnaissaient l’ennemi. Visible ou invisible, nul ne passait inaperçu. Elles lui interdiraient l’entrée ou la fuite.",
+      "minimum": "Une figure silencieuse assise sur un trône.",
+      "emberfall": {
+        "description": "Trois corps de pierre soudés siègent en travers du seuil, chacun tournant son visage crochu vers un accès différent. Des mains griffues reposent sur leurs genoux communs. Le veilleur ne quitte jamais son siège, mais une conscience terrible habite la sculpture, prête à hurler à la vue d’un étranger."
+      }
+    },
+    "204": {
+      "name": "Gwathrauko",
+      "description": "Un Rauko d’ombre et de ténèbres, parmi les premiers esprits déchus quand Melkor leva sa bannière pour défier Ilúvatar. Il parcourt les salles comme un néant rampant. Son contact apporte une obscurité si profonde que même les torches ne peuvent y brûler.",
+      "minimum": "Un esprit déchu de l’ombre.",
+      "emberfall": {
+        "name": "Revenant de l’ombre",
+        "description": "Un revenant de l’ombre se forme autour des contours d’un ancien écran d’occultation. Sa surface ne renvoie aucun reflet, seulement des profondeurs de ténèbres mouvantes. Cette obscurité blesse partout où elle frappe et une forte lumière ronge sa forme instable."
+      }
+    },
+    "205": {
+      "name": "Draugluin, Père des Loups-garous",
+      "description": "Père de tous les loups-garous, Draugluin fut élevé par Morgoth dans les fosses d’Angband et donné à Sauron pour commander ses armées de loups. Le plus grand et le plus terrible des siens vécut sur l’Île des Loups-garous jusqu’à ce que Huan de Valinor le terrasse. La mort ne put longtemps retenir ce serviteur du Seigneur Ténébreux. Il rôde à nouveau dans ces salles.",
+      "minimum": "Le père des loups-garous.",
+      "emberfall": {
+        "name": "Grozhak, Père des Loups-garous",
+        "description": "Grozhak fut le plus gros sujet des essais menés pour lier des gardes entraînés à des corps de chasseurs. Il brisa les portes du chenil et prit la tête de la meute survivante. Longues griffes et crocs empoisonnés protègent son autorité et sa ruse humaine rend les couloirs peu sûrs."
+      }
+    },
+    "206": {
+      "name": "Vallach, Balrog de la Flamme Subite",
+      "description": "Vallach comptait parmi les Balrogs qui jaillirent lors de la Dagor Bragollach, la Bataille de la Flamme Subite, quand des fleuves de feu dévalèrent le Thangorodrim. Immense silhouette drapée de flamme et d’ombre, il fond sur ses ennemis à une vitesse terrifiante et les fauche de sa hache ardente avant qu’ils ne lèvent leurs armes. L’élan aveugle de sa colère semble devoir l’emporter un jour avec un seigneur d’or vers une fin commune.",
+      "minimum": "Vallach, Balrog de la Flamme Subite.",
+      "emberfall": {
+        "name": "Verrusk, démon des cendres de la Flamme Subite",
+        "description": "Verrusk fut pris dans l’embrasement qui détruisit les commandes des fours du sud. Le démon des cendres se hâte encore comme un opérateur aux prises avec une panne imminente. Sa hache ardente et son fouet qui désarme ouvrent la voie vers une tâche désormais impossible à achever.",
+        "minimum": "Verrusk, démon des cendres de la Flamme Subite."
+      }
+    },
+    "211": {
+      "name": "Araignée antique",
+      "description": "Parmi les plus anciens rejetons encore vivants d’Ungoliant la Tisseuse de Ténèbres, cette araignée a acquis au fil des âges une taille et une ruse prodigieuses. De son corps boursouflé suinte un venin si puissant que même les dragons craignent sa morsure. Elle se tapit dans le noir depuis avant le premier lever du Soleil.",
+      "minimum": "Une antique araignée de la couvée d’Ungoliant.",
+      "emberfall": {
+        "description": "Le ventre de l’araignée antique frôle le sol quand elle déplace son poids immense. Des années de chasse lui ont appris la patience et la valeur d’un passage étroit. Le venin s’accumule sur ses crochets et sa force peut disloquer une porte qui coupe son territoire.",
+        "minimum": "Une antique araignée de la couvée d’Uzzara."
+      }
+    },
+    "212": {
+      "name": "Antique serpent d’émeraude",
+      "description": "Le plus grand des serpents venimeux élevés au fond des fosses d’Angband, dont les écailles d’émeraude jettent une lueur malsaine dans la pénombre. Il avance dans un nuage tourbillonnant de vapeurs toxiques si dense que respirer près de lui suffit à causer maladie et mort.",
+      "minimum": "Un énorme serpent aux écailles d’émeraude.",
+      "emberfall": {
+        "description": "Un souffle toxique roule devant cet énorme serpent d’émeraude. Ses écailles brillantes se sont épaissies près des installations de traitement qui fuient. Crocs et vapeurs menacent la chair vive tandis que la créature circule librement parmi les toxines."
+      }
+    },
+    "213": {
+      "name": "Seigneur vampire",
+      "description": "Un antique vampire d’une grande puissance, gracieux et terrible. Peut-être servit-il Thuringwethil elle-même avant sa chute. Ses yeux noirs voient en tout être vivant une proie et son contact aspire l’essence même de la vie.",
+      "minimum": "Un antique vampire d’une grande puissance, gracieux et terrible.",
+      "emberfall": {
+        "description": "Le seigneur vampire a la grâce mesurée de qui a l’habitude d’être obéi. Ses ailes se replient comme un manteau d’apparat, révélant de longues griffes précises. Sa morsure épuise toutes les facultés des vivants, diminuant même les plus robustes et lucides."
+      }
+    },
+    "214": {
+      "name": "Dagorhir, Fléau des Elfes",
+      "description": "Dagorhir surpasse en taille les plus puissants trolls, vêtu de plaques de fer forgées à Angband. Il gagna le nom de Fléau des Elfes à la Nirnaeth Arnoediad, où son grand marteau écrasa d’innombrables fils des Eldar. Il mène à présent les patrouilles de la redoutable garde troll dans les salles profondes. Ses pas glacent d’effroi quiconque les entend.",
+      "minimum": "Un immense troll bardé de fer.",
+      "emberfall": {
+        "name": "Drazken, Fléau des Elfes",
+        "description": "Drazken dirigeait les équipes de récupération lourde qui dépouillaient les quartiers noyés. Des plaques de fer couvrent le corps immense du troll et son marteau servait à desceller les ferrures. Il mène désormais des gardes en armure dans les salles basses, repoussant l’ennemi à coups que peu encaissent sans broncher."
+      }
+    },
+    "215": {
+      "name": "Gostir au Regard Terrible",
+      "description": "Parmi les dragons du froid du Nord, Gostir est le plus redouté pour son regard terrible. Qui croise ses yeux reste figé comme lié de chaînes invisibles, incapable de fuir le trépas qui approche. Privé du feu de ses cousins, il a fait par son regard hypnotique plus de victimes que bien des dragons cracheurs de feu.",
+      "minimum": "Gostir, un dragon du froid du Nord.",
+      "emberfall": {
+        "name": "Ozhar au Regard Terrible",
+        "description": "Ozhar apprit à surveiller les portes du ravitaillement depuis une salle près du réservoir de refroidissement. Le grand dragon bouge à peine avant qu’un intrus croise ses yeux. Son regard trouble, terrifie et immobilise la proie, laissant aux longues griffes et aux dents déchirantes le temps de finir le travail.",
+        "minimum": "Ozhar, un dragon du froid du Nord."
+      }
+    },
+    "221": {
+      "name": "Antique serpent d’améthyste",
+      "description": "Les ténèbres s’attachent à cet antique serpent comme un linceul vivant. Ses écailles d’améthyste semblent boire le peu de lumière qui parvient à ces profondeurs. Les ombres s’épaississent sur son passage. Les yeux les plus perçants peinent à distinguer sa vraie forme avant que ses crocs ne soient déjà sur vous.",
+      "minimum": "Les ténèbres s’attachent à cet antique serpent comme un linceul vivant.",
+      "emberfall": {
+        "description": "L’âge a presque noirci les écailles d’améthyste de ce serpent. Il lève la tête d’un nid d’ombres, montrant des crocs assombris par la force qui s’amasse dans sa gorge. Morsure et souffle propagent ces ténèbres douloureuses."
+      }
+    },
+    "222": {
+      "name": "Grand dragon de feu",
+      "description": "Un grand Uruloki, dragon de feu d’Angband devenu immense et terrible au fil de siècles de carnage. Son souffle est un torrent de flammes capable de fondre la pierre. Ses écailles luisent comme des braises. Il a amassé un trésor digne de sa terrible puissance, car qui oserait défier un Dragon ?",
+      "minimum": "Un grand Uruloki, dragon de feu d’Angband devenu immense et terrible au fil de siècles de carnage.",
+      "emberfall": {
+        "description": "Un énorme dragon de feu repose sur un trésor noirci par des années de chaleur des fours. Des écailles de braise glissent sur ses membres puissants quand il se lève. D’un regard il peut figer un intrus ou le jeter dans la panique, puis viennent le torrent de flammes et les dents brûlantes.",
+        "minimum": "Un grand dragon des fournaises, dragon de feu de Karth Vault devenu immense et terrible au fil de siècles de carnage."
+      }
+    },
+    "223": {
+      "name": "Hithrauko",
+      "description": "Un Rauko de brume et d’air empoisonné, un des plus subtils serviteurs de Morgoth. Invisible, il flotte dans les salles d’Angband, miasme rampant de malveillance. Ceux qu’il engloutit ont des visions si horribles que leur esprit vole en éclats comme du verre.",
+      "minimum": "Un Rauko de brume.",
+      "emberfall": {
+        "name": "Revenant de brume",
+        "description": "Un revenant de brume filtre à travers une porte fermée sans montrer de corps solide. Né autour d’un dispositif de contrôle des vapeurs défaillant, il transporte encore les dangereux résidus de la salle. Des visions saisissantes et déroutantes submergent ceux que son courant invisible enveloppe.",
+        "minimum": "Un revenant de brume."
+      }
+    },
+    "224": {
+      "name": "Shelob, Araignée des Ténèbres",
+      "description": "Dernière et plus puissante fille d’Ungoliant la Tisseuse de Ténèbres, Shelob a hérité de sa mère une faim insatiable de lumière. L’obscurité s’épaissit partout où elle demeure, car elle boit toute clarté pour tisser ses toiles d’ombre. Devenue immense et terrible dans les profondeurs d’Angband, elle reçoit l’hommage tremblant de toutes les araignées moindres.",
+      "minimum": "Une araignée monstrueuse, fille d’Ungoliant.",
+      "emberfall": {
+        "name": "Trevethor, Araignée des Ténèbres",
+        "description": "Trevethor s’empara d’une chambre de service obscure après la décrue et en scella les accès sous de vieilles soies. La grande araignée attend dans de longs silences une proie digne d’elle. Sa morsure paralyse les victimes et une lumière vive irrite la gardienne de cette retraite profonde.",
+        "minimum": "Une araignée monstrueuse, fille d’Uzzara."
+      }
+    },
+    "225": {
+      "name": "Lungorthin, Seigneur des Balrogs",
+      "description": "Seul Gothmog surpasse Lungorthin parmi les Valaraukar, et c’est lui qui commande la garde d’Angband même. Une flamme si intense enveloppe son corps massif que la pierre noircit sous ses pas. Ses yeux de braise ont vu tomber d’innombrables héros et son souffle ardent a consumé des armées. Rares sont ceux qui l’ont affronté et ont vécu pour le raconter.",
+      "minimum": "Seul Gothmog surpasse Lungorthin parmi les Valaraukar, et c’est lui qui commande la garde d’Angband même.",
+      "emberfall": {
+        "name": "Kharvek, Seigneur des démons des cendres",
+        "description": "Kharvek commande les gardes survivants de la chambre de feu. La chaleur des fours rayonne de la lourde armure du démon des cendres, s’amasse dans sa gorge et jaillit en flammes. Son arme brûlante et son fouet crochu laissent peu de latitude à un assaillant proche.",
+        "minimum": "Seul Korrav surpasse Kharvek parmi les démons des cendres, et c’est lui qui commande la garde de Karth Vault même."
+      }
+    },
+    "231": {
+      "name": "Antique serpent de diamant",
+      "description": "Le plus puissant des grands serpents, cuirassé d’écailles de diamant qu’aucune lame forgée de main mortelle ne peut entamer. Des couleurs irisées miroitent sur ses flancs tandis qu’il souffle tour à tour feu, froid, poison et ombre. On le dit aussi vieux qu’Angband.",
+      "minimum": "Un grand serpent aux écailles de diamant.",
+      "emberfall": {
+        "description": "Les écailles de l’immense serpent composent une mosaïque de facettes dures et colorées. Il a survécu aux alternances de chaleur, de gel et de fuites chimiques de la machine et réunit ces dangers dans son haleine. Feu, froid, poison et ténèbres jaillissent tour à tour des mêmes mâchoires puissantes."
+      }
+    },
+    "232": {
+      "name": "Horreur implacable",
+      "description": "Vous ignorez ce qui a pu créer la créature qui se traîne vers vous, si tant est que le mot convienne. Elle semble se dévorer sans cesse sans jamais diminuer. Comment pourrait-on tuer une telle chose ?",
+      "minimum": "Une horreur méconnaissable.",
+      "emberfall": {
+        "description": "L’horreur implacable mâche son propre corps en avançant. La chair déchirée se referme derrière les dents, reconstituant le volume à peine avalé. Sa morsure toxique et l’effroi qui l’entoure rendent périlleuse l’approche de cette masse qui se dévore."
+      }
+    },
+    "233": {
+      "name": "Ancalagon le Noir",
+      "description": "Des fosses d’Angband surgirent les dragons ailés, encore jamais vus. Si soudaine et dévastatrice fut la charge de cette flotte terrible que l’armée des Valar recula, car les dragons venaient dans un grand fracas de tonnerre, des éclairs et une tempête de feu.",
+      "minimum": "Un colossal dragon ailé.",
+      "emberfall": {
+        "name": "Vorrakash le Noir",
+        "description": "Vorrakash niche dans un puits qui évacuait les plus fortes surpressions de la machine météorologique. De vastes ailes sombres portent le dragon à travers l’ouverture dans le fracas d’une voilerie qui s’écroule. Le feu coule de ses mâchoires et son trésor comprend des pièces arrachées à des machines plus grandes qu’une porte de ville."
+      }
+    },
+    "234": {
+      "name": "Thuringwethil, Messagère vampire",
+      "description": "Thuringwethil, Femme de l’Ombre Secrète, porte les messages entre Sauron à Tol-in-Gaurhoth et Morgoth à Angband. La plus puissante des vampires vole grâce à une peau de chauve-souris hérissée de pointes de fer. Sa beauté masque une faim terrible. Ses griffes ont déchiré la gorge de bien des victimes séduites par ses charmes.",
+      "minimum": "Une messagère vampire au service de Sauron et de Morgoth.",
+      "emberfall": {
+        "name": "Nerezza, Messagère vampire",
+        "description": "Nerezza portait les ordres scellés entre les salles de commande de la machine et les cités des marées. Sur son corps de vampire elle porte encore le harnais d’ailes à pointes de fer de sa charge. Sa courtoisie cache la faim. Griffes acérées et morsure qui épuise toutes les facultés règlent les rencontres qui tournent mal.",
+        "minimum": "Une messagère vampire au service de Sareth et de Varkesh."
+      }
+    },
+    "241": {
+      "name": "Gothmog, Grand Capitaine des Balrogs",
+      "description": "Gothmog, Seigneur des Balrogs, est grand capitaine d’Angband et maréchal des armées de Morgoth. Fëanor et Fingon, Hauts Rois des Noldor, tombèrent de sa main. Jamais il n’a été vaincu au combat. De leurs fouets de flamme, lui et ses démons chassèrent Ungoliant loin de leur maître quand le cri de Morgoth retentit dans le Nord tremblant.",
+      "minimum": "Gothmog, Seigneur des Balrogs, est grand capitaine d’Angband et maréchal des armées de Morgoth.",
+      "emberfall": {
+        "name": "Korrav, Grand Capitaine des démons des cendres",
+        "description": "Korrav dirigeait les équipes de secours du régent avant qu’elles deviennent une armée. Le grand capitaine des cendres porte une armure roussie par des décennies près de la machine. Son arme ardente et son fouet qui agrippe imposent le dernier ordre qu’il accepte, tenir la forteresse intérieure quels que soient les survivants au-dehors.",
+        "minimum": "Korrav, Seigneur des démons des cendres, est grand capitaine de Karth Vault et maréchal des armées de Varkesh."
+      }
+    },
+    "242": {
+      "name": "Ungoliant, Tisseuse de Ténèbres",
+      "description": "Un esprit hideux des ténèbres extérieures, qui marche désormais sous la forme d’une araignée d’une taille monstrueuse. Une nuée de Non-Lumière l’entoure, car elle boit dans son corps enflé toute lumière vivante et la retisse en ténèbres étouffantes. Sa faim n’a ni fond ni fin. On dit qu’au comble de la famine elle finira par se dévorer elle-même.",
+      "minimum": "Un esprit hideux des ténèbres extérieures, qui marche désormais sous la forme d’une araignée d’une taille monstrueuse.",
+      "emberfall": {
+        "name": "Uzzara, Tisseuse de Ténèbres",
+        "description": "Uzzara devint immense dans les chambres de filtration abandonnées, se nourrissant parmi les déchets et le noir après l’inondation. Son ventre enflé pèse sur les pattes massives de l’araignée. Le venin mouille ses énormes crochets et un souffle noir suffocant roule vers tout ce qui entre."
+      }
+    },
+    "243": {
+      "name": "Glaurung le Trompeur",
+      "description": "Voici le dragon d’or du Dieu des Enfers, Père des Dragons, premier des Uruloki à sortir d’Angband ! Glaurung mena l’assaut à la Dagor Bragollach et dévasta Nargothrond. Son regard peut enchaîner la volonté et obscurcir la mémoire. Par ces arts noirs il perdit Túrin Turambar et la belle Niënor. Seule sa ruse égale sa malveillance et son trésor est sans mesure.",
+      "minimum": "Un grand dragon surnommé le Trompeur.",
+      "emberfall": {
+        "name": "Drazhul le Trompeur",
+        "description": "Drazhul prit possession des canaux de décharge de matière en fusion et fit de leur chaleur le cœur de son territoire. Des écailles d’or couvrent un corps lourd sans ailes et une intelligence aiguë veille dans ses yeux fixes. Flamme et dents brûlantes sont redoutables, mais son pouvoir de troubler, terrifier et figer la proie exige autant de jugement que de courage."
+      }
+    },
+    "244": {
+      "name": "Gorthaur, Serviteur de Morgoth",
+      "description": "Premier des serviteurs de Morgoth, Gorthaur le Cruel était jadis un Maia d’Aulë avant que le pouvoir de Melkor ne le séduise. Maître des loups-garous et seigneur de Tol-in-Gaurhoth, c’est un sorcier d’une terrible puissance. De ses formes multiples il a pris celle d’un grand loup, le plus puissant après Draugluin. Ses yeux brûlent d’une malveillance plus ancienne que le Soleil.",
+      "minimum": "Le premier serviteur de Morgoth, jadis un Maia d’Aulë.",
+      "emberfall": {
+        "name": "Sareth, Serviteur de Varkesh",
+        "description": "Sareth dirigea les expériences de fixation de la mémoire avant de transférer son propre esprit dans un grand loup de chasse. Crocs empoisonnés et puissantes griffes servent désormais l’intelligence qui conçut le procédé. Il peut paralyser l’ennemi et son chant impérieux puise dans la discipline coercitive imposée jadis à ses sujets.",
+        "minimum": "Le premier serviteur de Varkesh, jadis gardien de la machine de Korren."
+      }
+    },
+    "245": {
+      "name": "Dragon du froid volant",
+      "description": "Pâle rejeton de la lignée ailée d’Ancalagon, ce dragon du froid fend les ténèbres sur de vastes ailes blanches. Le givre borde ses mâchoires et une bise mordante jaillit de sa gorge, gelant pierre et chair sous son ombre.",
+      "minimum": "Pâle rejeton de la lignée ailée d’Ancalagon, ce dragon du froid fend les ténèbres sur de vastes ailes blanches.",
+      "emberfall": {
+        "description": "De vastes ailes blanches portent le dragon du froid dans les ténèbres du haut. Le givre s’accumule sur ses mâchoires avant que jaillisse une bourrasque glaciale. Griffes et morsure déchirante défendent le territoire qu’il survole. Sa peau pâle résiste bien mieux au froid qu’à la chaleur.",
+        "minimum": "Pâle rejeton de la lignée ailée de Vorrakash, ce dragon du froid fend les ténèbres sur de vastes ailes blanches."
+      }
+    },
+    "246": {
+      "name": "Dragon de feu volant",
+      "description": "Un dragon aux ailes rouges issu de la première nuée déchaînée par Ancalagon hors d’Angband, plus grand et plus rapide que les Uruloki qui rampent en contrebas. La chaleur ondule sur ses écailles de braise. Quand il plonge des voûtes, un torrent de flammes de fournaise jaillit de sa gueule.",
+      "minimum": "Un dragon volant aux ailes rouges.",
+      "emberfall": {
+        "description": "Des ailes rouges se déploient au-dessus d’écailles couleur de braise quand le dragon décolle. Il niche haut dans une cheminée de four où la chaleur montante lui assure la paix. En vol, le feu coule de ses mâchoires. La même chaleur habite la morsure qui attend l’assaillant de près."
+      }
+    },
+    "251": {
+      "name": "Morgoth, Seigneur des Ténèbres",
+      "description": "C’est Morgoth Bauglir, le Noir Ennemi du Monde, le plus puissant et le plus terrible de tous les êtres d’Arda. Jadis il était Melkor, le plus grand des Ainur, mais son orgueil et sa malveillance l’ont amoindri. Désormais une colère éternelle le consume sur son trône obscur. Dans sa dextre il porte Grond, le Marteau des Enfers. Sur sa couronne de fer flambent les trois Silmarils qui lui brûlent le front d’une douleur qu’il ne peut ni supporter ni apaiser. Il est la source de toute ombre au monde et le père des dragons, des orques et de toute corruption qui afflige les Enfants d’Ilúvatar.",
+      "minimum": "C’est Morgoth Bauglir, le Noir Ennemi du Monde, le plus puissant et le plus terrible de tous les êtres d’Arda.",
+      "emberfall": {
+        "name": "Varkesh, Seigneur des Ténèbres",
+        "description": "Varkesh gouvernait les cités des marées grâce à la machine météorologique sous Karth Vault. À sa panne, il sertit les dernières graines d’aube dans sa couronne de fer, s’accrochant à ces cellules d’énergie comme à la preuve que son règne pouvait durer. Il serre Ruinmaul, marteau conçu pour briser les fondations de la machine. Ses coups fendent le roc, ses ordres paralysent la résistance et la forteresse tremble autour du souverain qui refuse de la lâcher.",
+        "minimum": "C’est Varkesh, Régent de Fer, le Noir Ennemi du Monde, le plus puissant et le plus terrible de tous les êtres d’Emberfall."
+      }
+    },
+    "253": {
+      "name": "Carcharoth, Mâchoires de la Soif",
+      "description": "Au loin devant eux enfin ils virent le spectre vacillant du jour, l’arche puissante de la porte, et là guettait une horreur nouvelle. Sur le seuil, terrible et vigilant, les yeux rallumés d’un feu sourd, se dressait Carcharoth, mort en attente. Sa gueule béait comme une tombe, ses crocs à nu, sa langue en feu. Aux aguets, il veillait à ce que nul ne vînt, ombre fugace ou forme traquée, chercher à s’échapper d’Angband.",
+      "minimum": "Un loup géant qui garde les portes d’Angband.",
+      "emberfall": {
+        "name": "Ruzzak, Mâchoires de la Soif",
+        "description": "Ruzzak fut dressé à garder la dernière sortie et à poursuivre quiconque le dépasse. Ses mâchoires immenses s’ouvrent sur des dents mouillées de venin. Ce chien vigilant porte la violence contenue de toutes ces années devant une porte que ses maîtres ne l’ont jamais laissé franchir.",
+        "minimum": "Un loup géant qui garde les portes de Karth Vault."
+      }
+    },
+    "260": {
+      "name": "Nienna, Dame de Pitié",
+      "description": "Devant vous se tient Nienna, Dame de Pitié, qui pleure toutes les blessures d’Arda. Ses larmes arrosèrent les Arbres mourants. Qui l’écoute apprend la compassion et la persévérance dans l’espérance. Son regard grave et doux repose sur vous, plein d’une douleur sans désespoir.",
+      "minimum": "Devant vous se tient Nienna, Dame de Pitié, qui pleure toutes les blessures d’Arda.",
+      "emberfall": {
+        "name": "Ilyra, Dame de Pitié",
+        "description": "Ilyra consigne les noms des noyés dans un livre relié de toile à voile. Les rescapés des cités des marées lui confient des deuils trop lourds pour être dits. Au bord des eaux calmes, elle écoute avec la patience de qui a porté tant de récits sans rien perdre de sa bonté.",
+        "minimum": "Devant vous se tient Ilyra, Dame de Pitié, qui pleure toutes les blessures d’Emberfall."
+      }
+    },
+    "301": {
+      "name": "Fëanor, Haut Roi des Noldor",
+      "emberfall": {
+        "name": "Caedren, Haut Roi des Verriers"
+      }
+    },
+    "302": {
+      "name": "Lúthien Tinúviel",
+      "emberfall": {
+        "name": "Nysara"
+      }
+    },
+    "303": {
+      "name": "Thingol, Roi Caché",
+      "emberfall": {
+        "name": "Arveth, Roi Caché"
+      }
+    },
+    "304": {
+      "name": "Beren, fils de Barahir",
+      "emberfall": {
+        "name": "Senvar, fils de Havren"
+      }
+    },
+    "305": {
+      "name": "Huan, Chien de Valinor",
+      "emberfall": {
+        "name": "Brakken, Chien du Haut Réservoir"
+      }
+    },
+    "306": {
+      "name": "Aigle de Manwë",
+      "emberfall": {
+        "name": "Aigle d’Avel"
+      }
+    },
+    "307": {
+      "name": "Thorondor, Roi des Aigles",
+      "emberfall": {
+        "name": "Orrik le Gardien du Ciel, Roi des Aigles"
+      }
+    },
+    "308": {
+      "name": "Ent",
+      "emberfall": {
+        "name": "Gardien des racines"
+      }
+    },
+    "309": {
+      "name": "Femme-Ent",
+      "emberfall": {
+        "name": "Matriarche des racines"
+      }
+    },
+    "320": {
+      "name": "Manwë, Seigneur du Souffle d’Arda",
+      "emberfall": {
+        "name": "Avel, Seigneur du Souffle d’Emberfall"
+      }
+    },
+    "321": {
+      "name": "Varda, Dame des Étoiles",
+      "description": "La lumière des étoiles se rassemble autour de la Dame des Étoiles. Son regard patient et limpide évalue votre mérite avant qu’elle ne parle.",
+      "minimum": "La lumière des étoiles se rassemble autour de la Dame des Étoiles.",
+      "emberfall": {
+        "name": "Solen, Dame des Étoiles",
+        "description": "Solen conserve les cartes stellaires rescapées des ingénieurs du climat, vérifiant leurs marques dans le ciel par une fente du toit. Une pâle lueur baigne son travail. Elle vous regarde avec l’attention patiente d’une observatrice qui choisit sa première question."
+      }
+    },
+    "322": {
+      "name": "Ulmo, Seigneur des Eaux",
+      "emberfall": {
+        "name": "Ossan, Seigneur des Eaux"
+      }
+    },
+    "323": {
+      "name": "Aulë, le Forgeron",
+      "emberfall": {
+        "name": "Korren, le Forgeron"
+      }
+    },
+    "324": {
+      "name": "Yavanna, Dispensatrice des Fruits",
+      "emberfall": {
+        "name": "Thessa, Dispensatrice des Fruits"
+      }
+    },
+    "325": {
+      "name": "Mandos, Juge des Valar",
+      "emberfall": {
+        "name": "Nareth, Juge des Neuf Gardiens"
+      }
+    },
+    "326": {
+      "name": "Vairë la Tisserande",
+      "emberfall": {
+        "name": "Ilyra la Tisserande"
+      }
+    },
+    "327": {
+      "name": "Lórien, Maître des Rêves",
+      "emberfall": {
+        "name": "Nareth, Maître des Rêves"
+      }
+    },
+    "328": {
+      "name": "Este la Guérisseuse",
+      "emberfall": {
+        "name": "Ilyra la Guérisseuse"
+      }
+    },
+    "329": {
+      "name": "Nienna, Dame du Deuil",
+      "emberfall": {
+        "name": "Ilyra, Dame du Deuil"
+      }
+    },
+    "330": {
+      "name": "Tulkas le Vaillant",
+      "emberfall": {
+        "name": "Drevan le Vaillant"
+      }
+    },
+    "331": {
+      "name": "Nessa la Danseuse",
+      "emberfall": {
+        "name": "Veylan le Danseur"
+      }
+    },
+    "332": {
+      "name": "Oromë, Seigneur des Forêts",
+      "description": "Devant vous se tient Oromë le Grand, Seigneur des Forêts, Chasseur des Valar qui, dans la jeunesse du monde, traquait les monstres de Morgoth à la lueur des étoiles. Tout être cruel le redoute et l’écho de son cor Valaróma terrifie les serviteurs des ténèbres.",
+      "minimum": "Oromë, Seigneur des Forêts.",
+      "emberfall": {
+        "name": "Veylan, Seigneur des Forêts",
+        "description": "Veylan cartographia les forêts qui reconquéraient les routes d’irrigation désertées, apprenant à distinguer les traces des bêtes de celles des déplacés. Son vieux cor de chasse repose près de lui. Il attend sans menace, avec l’autorité tranquille du guide qui a ramené chez eux les voyageurs effrayés.",
+        "minimum": "Veylan, Seigneur des Forêts."
+      }
+    },
+    "333": {
+      "name": "Vana, l’Éternellement Jeune",
+      "emberfall": {
+        "name": "Thessa, l’Éternellement Jeune"
+      }
+    },
+    "401": {
+      "name": "Melkor, Seigneur légitime d’Arda",
+      "description": "Vêtu de blanc resplendissant, il apparaît comme un phare d’espoir et de force dans ce monde déchu.",
+      "minimum": "Vêtu de blanc resplendissant, il apparaît comme un phare d’espoir et de force dans ce monde déchu.",
+      "emberfall": {
+        "name": "Varkesh, Seigneur légitime d’Emberfall",
+        "description": "En habit de cérémonie blanc, Varkesh ressemble au gouverneur des anciennes affiches de secours. Son air posé date du temps où la promesse de maîtriser la pluie gagnait encore la confiance d’une ville. Nulle trace des quartiers inondés en contrebas sur l’étoffe immaculée.",
+        "minimum": "En habit de cérémonie blanc, Varkesh ressemble au gouverneur des anciennes affiches de secours."
+      }
+    },
+    "402": {
+      "name": "Vert grand dragon",
+      "description": "Une lourde masse d’écailles vertes repose enroulée parmi les vestiges d’un récit inachevé. Sur le feuillet le plus ancien, deux mots ont été signalés comme devant être corrigés. L’objection laisse le dragon de marbre. Ses griffes ont creusé de profonds sillons dans la pierre, mais les parchemins fragiles qu’elles recouvrent demeurent intacts.",
+      "minimum": "Une lourde masse d’écailles vertes repose enroulée parmi les vestiges d’un récit inachevé.",
+      "emberfall": {
+        "description": "Un grand dragon vert repose parmi des liasses de registres d’entretien inachevés. Ses griffes ont sillonné la pierre sans toucher aux fragiles feuilles. Il observe les visiteurs avec le soin jaloux d’un archiviste qui en est venu à tenir toute la collection pour son trésor."
+      }
+    },
+    "403": {
+      "name": "Ringwion, la Lame Pâle",
+      "description": "Le givre suit le fil de sa lame étroite. Il épie vos mains avec une patience millénaire, sans céder un pouce de terrain jusqu’à ce que vous frappiez. Alors l’acier pâle se met en mouvement.",
+      "minimum": "Une silhouette portant une lame étroite.",
+      "emberfall": {
+        "name": "Nerzek, la Lame Pâle",
+        "description": "Nerzek enseignait le duel aux gardes du refroidissement avant la rupture de leurs liens de rappel. Le givre suit le fil étroit de sa lame. Il étudie les mains de l’adversaire avec une attention croissante, prêt à répondre à un coup irréfléchi par l’acier froid."
+      }
+    },
+    "404": {
+      "name": "Helcamo, le Givre",
+      "description": "Une épaisse couche de givre couvre ses épaules. Derrière lui, la glace scelle les portes brisées et sous cette glace quelque chose porte encore ses chaînes. Il lève son arme et votre souffle reste suspendu entre vous.",
+      "minimum": "Une épaisse couche de givre couvre ses épaules.",
+      "emberfall": {
+        "name": "Vekk, Gardien du Gel, le Givre",
+        "description": "Vekk, gardien du gel, scella les chambres de refroidissement inférieures lors de la panne. Le givre couvre ses épaules et les portes brisées qu’il défend encore. Son arme porte un froid profond et chaque souffle mesuré suspend dans l’air un ordre qui ralentit."
+      }
+    },
+    "405": {
+      "name": "Lhamthanc, Langue Fourchue",
+      "description": "Des ailes brunes se déploient au-dessus d’un amas d’objets volés. De sa gueule ne sort aucune fumée, seulement une langue fourchue et un murmure de malveillance. Les gardiens ont depuis longtemps abandonné cette salle. Ce qu’ils y ont élevé veille encore sur la porte.",
+      "minimum": "Des ailes brunes se déploient au-dessus d’un amas d’objets volés.",
+      "emberfall": {
+        "name": "Veshrek, Langue Fourchue",
+        "description": "Veshrek s’échappa des chambres d’élevage quand les gardiens abandonnèrent la forteresse. Des ailes brunes se déploient sur du matériel volé et une langue fourchue sonde l’air au-delà du trésor. Il ne crache pas de feu. Griffes, dents et présence inquiétante suffisent à faire regretter aux intrus leur découverte."
+      }
+    },
+    "406": {
+      "name": "Angacirca, Faucheur d’Esclaves",
+      "description": "Sous le heaume sombre paraît un visage d’orque, mais la malveillance qu’il cache est plus ancienne que les Orques. Le tranchant intérieur de sa lame crochue est poli. Les gardes s’écartent à son passage.",
+      "minimum": "Sous le heaume sombre paraît un visage d’orque, mais la malveillance qu’il cache est plus ancienne que les Orques.",
+      "emberfall": {
+        "name": "Razhven, Faucheur d’Esclaves",
+        "description": "Razhven porte une armure de geôlier sur un corps habité par une chose moins mortelle que ne le suggère son visage. Il maintint les quotas quand les équipes de mineurs commencèrent à disparaître. Sa lame recourbée vers l’intérieur ouvre de profondes blessures, accroche les armes et rend les abords périlleux."
+      }
+    },
+    "407": {
+      "name": "Langon, le Héraut Impétueux",
+      "description": "Sa cape flotte derrière lui malgré l’air immobile. Dessous vous entrevoyez une épée tirée et une silhouette qui ne peut rester en repos. Il se tourne vers les salles profondes, prenant déjà son souffle pour crier.",
+      "minimum": "Sa cape flotte derrière lui malgré l’air immobile.",
+      "emberfall": {
+        "name": "Jasken, le Héraut Impétueux",
+        "description": "Jasken portait les signaux urgents dans les galeries étanches de la machine. Le héraut court encore vers les ateliers profonds, cape flottant autour d’une épée tirée. Les portes le retardent à peine et son cri perçant peut donner l’alarme en un instant dans un passage tranquille."
+      }
+    },
+    "408": {
+      "name": "Dúron, Gardien des Voies Obscures",
+      "description": "La silhouette se tient à l’écart du mur, pourtant son ombre rejoint toutes les ombres alentour. Aucune flamme ne se reflète sur son visage. Quand elle bouge, l’entrée derrière elle semble changer de place.",
+      "minimum": "La silhouette se tient à l’écart du mur, pourtant son ombre rejoint toutes les ombres alentour.",
+      "emberfall": {
+        "name": "Nurvek, Gardien des Voies Obscures",
+        "description": "Nurvek entretenait les voies d’inspection sans lumière où la lueur de la machine faussait les mesures délicates. Sa silhouette se fond à présent dans les ombres, se glisse à travers les portes et contourne les gardes adverses. Ses esquives font jaillir les ténèbres d’un angle inattendu."
+      }
+    },
+    "409": {
+      "name": "Fankil, Semeur de Discorde",
+      "description": "Rouge et or ornent encore le sombre habit de l’émissaire. Il parle de présents, de terres par-delà les montagnes et de la faiblesse de ceux en qui vous aviez confiance. À son ordre murmuré, les gardes se tournent vers vous.",
+      "minimum": "Rouge et or ornent encore le sombre habit de l’émissaire.",
+      "emberfall": {
+        "name": "Kezhvar, Semeur de Discorde",
+        "description": "Kezhvar négociait les contrats de travail en tenue officielle rouge et or. Il parle encore comme si une promesse convaincante pouvait restaurer les cités et apaiser chaque grief. Ses mots insufflent du courage aux gardes proches ou de l’effroi à l’adversaire. Une arme à portée de main appuie le marché."
+      }
+    },
+    "410": {
+      "name": "Ondotur, le Seigneur Enseveli",
+      "description": "Ce qui semblait être un pilier renversé se soulève du sol. De la poussière coule de cavités à la place du visage et sous la poussière la pierre est intacte. Les racines de la montagne gémissent quand il se tourne.",
+      "minimum": "Ce qui semblait être un pilier renversé se soulève du sol.",
+      "emberfall": {
+        "name": "Dorvakk, le Seigneur Enseveli",
+        "description": "Dorvakk fut lié aux fondations pour garder alignés les supports inférieurs de la machine. Un pilier tombé se redresse là où marche désormais le seigneur enseveli, la poussière tombant d’un visage de pierre intact. Les murs cèdent à son passage et ses grands coups ébranlent le sol."
+      }
+    },
+    "411": {
+      "name": "Nambatur, Gardien de la Forge de Grond",
+      "description": "Des mains pâles se referment sur le manche d’un grand marteau. Derrière le forgeron se dresse une enclume plus grande qu’une tombe royale, striée par un travail dont nul bras mortel n’eût été capable. L’arme du maître a disparu, mais son gardien n’a pas abandonné le feu.",
+      "minimum": "Des mains pâles se referment sur le manche d’un grand marteau.",
+      "emberfall": {
+        "name": "Brannok, Gardien de la Forge de Ruinmaul",
+        "description": "Brannok forgeait les outils de rechange pour les plus lourds travaux de la machine, dont le grand marteau du régent. Des mains pâles serrent une autre arme massive près d’une enclume marquée par des années de service. Le gardien de la forge veille encore sur le feu et assène des coups écrasants à qui interrompt sa tâche inachevée."
+      }
+    }
+  }
+}

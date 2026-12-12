@@ -525,17 +525,20 @@ void update_lore_aux(object_type* o_ptr)
                 if (!e_info[ego_pfx].aware)
                 {
                     cptr ego_name = e_name + e_info[ego_pfx].name;
+                    char label[128];
+                    cptr display = object_special_translated_name(label, sizeof(label),
+                        ego_pfx, "") ? label : ego_name;
                     e_info[ego_pfx].aware = true;
                     new_exp += 75;
                     if (ego_name_is_prefix(ego_name))
                     {
                         msg_format("The fore-name %s is made plain to you, and 75 experience is won.",
-                            ego_name);
+                            display);
                     }
                     else
                     {
                         msg_format("The after-name %s is made plain to you, and 75 experience is won.",
-                            ego_name);
+                            display);
                     }
                 }
             }
@@ -546,17 +549,20 @@ void update_lore_aux(object_type* o_ptr)
                 if (!e_info[ego_sfx].aware)
                 {
                     cptr ego_name = e_name + e_info[ego_sfx].name;
+                    char label[128];
+                    cptr display = object_special_translated_name(label, sizeof(label),
+                        ego_sfx, "") ? label : ego_name;
                     e_info[ego_sfx].aware = true;
                     new_exp += 75;
                     if (ego_name_is_prefix(ego_name))
                     {
                         msg_format("The fore-name %s is made plain to you, and 75 experience is won.",
-                            ego_name);
+                            display);
                     }
                     else
                     {
                         msg_format("The after-name %s is made plain to you, and 75 experience is won.",
-                            ego_name);
+                            display);
                     }
                 }
             }

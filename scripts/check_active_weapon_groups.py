@@ -115,7 +115,7 @@ int main(void)
     choices[1].shield_item = -1; /* Retained equipped shield. */
     choices[2].shield_item = INVEN_ARM;
     choices[2].shield_object = gear[INVEN_ARM];
-    SDL_strlcpy(choices[2].label, "Choice 2 [active]", sizeof(choices[2].label));
+    choices[2].active = true;
     choices[3].o_ptr = &gear[1]; icons[3] = &gear[1];
     choices[4].o_ptr = &gear[2]; icons[4] = &gear[2];
     for (int i = 5; i <= 6; i++) {

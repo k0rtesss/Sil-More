@@ -382,7 +382,7 @@
       "source_sha256": "fa69212fd8cb574c0cc120375ef8bba5b7475af1627a7f56066dc7901a4a285b"
     },
     "identification.brand": {
-      "title": "O proprietate a armei descoperită",
+      "title": "Ai descoperit o proprietate a armei",
       "steps": [
         "Atacul tău a dezvăluit o proprietate a armei. O marcă elementală (brand) adaugă un efect elemental; o proprietate ucigașă (slay) este eficientă împotriva anumitor tipuri de creaturi. Citește descrierea actualizată ca să vezi ce ținte afectează."
       ],
@@ -998,7 +998,7 @@
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
     "ability.4.preview": {
-      "title": "Măiestria armelor cu coadă lungă (Polearm Mastery)",
+      "title": "Măiestria armelor de prăjină (Polearm Mastery)",
       "steps": [
         "Cât timp lupta corp la corp este activă, armele cu coadă lungă primesc +2 la atac. Așteaptă sau treci de la tir la corp la corp ca să îți fixezi arma: ea poate ataca apoi gratuit un inamic care îți intră în rază."
       ],
@@ -1012,7 +1012,7 @@
       "source_sha256": "2e97001e09564ae733abf6e13ab874a2f66c63464c571acfc910ab73c61e6dc2"
     },
     "ability.6.preview": {
-      "title": "Lovitură în continuare (Follow-Through)",
+      "title": "Atac în lanț (Follow-Through)",
       "steps": [
         "După ce ucizi un inamic corp la corp, poți continua atacul asupra altui inamic adiacent. Ia în seamă țintele din jur și jurământul tău înainte să declanșezi un lanț de atacuri."
       ],
@@ -1047,7 +1047,7 @@
       "source_sha256": "dff48e40ac60e1150f25692f736130ee93b6665017d121159c5e75960f7cc22f"
     },
     "ability.11.preview": {
-      "title": "Lovitură zdrobitoare (Smite)",
+      "title": "Lovitură năprasnică (Smite)",
       "steps": [
         "Cu o armă de două mâini, prima lovitură a unui atac corp la corp eligibil obține valoarea maximă pe toate zarurile de daune, inclusiv cele suplimentare. După atac pierzi o tură pentru a-ți reveni, chiar dacă ai ratat. Protecția țintei reduce daunele ca de obicei."
       ],
@@ -1083,28 +1083,28 @@
       "source_sha256": "5dd794eb47016cb523d154c563c53e7a00e660970b2d27e97bff8dc4ab882fc9"
     },
     "ability.16.preview": {
-      "title": "Aruncare puternică (Power Throw)",
+      "title": "Aruncare în forță (Power Throw)",
       "steps": [
         "După o tură în care ai așteptat sau ai pregătit arma de luptă corp la corp, poți arunca o suliță sau o secure din harnașament asupra unui inamic alăturat în același timp cu lovitura corp la corp. Fiecare atac se verifică separat împotriva eschivei. Se adună daunele atacurilor care au nimerit, apoi se aruncă o singură dată zarurile de protecție. Arma corp la corp rămâne activă."
       ],
       "source_sha256": "2cd156e91f84b252398b21033159276f973303929066473e826d737625964b0c"
     },
     "ability.20.preview": {
-      "title": "Punere pe fugă (Rout)",
+      "title": "Debandadă (Rout)",
       "steps": [
         "Primești +5 la dexteritate când tragi în inamici care fug. Verifică mai întâi jurământul: Jurământul vitejiei (Oath of Valour) interzice să îi rănești."
       ],
       "source_sha256": "438830917961ee81cae51b71f3e97927999d2715d2f4c6272fe08d72313c482f"
     },
     "ability.21.preview": {
-      "title": "Confecționarea săgeților (Fletchery)",
+      "title": "Fabricarea săgeților (Fletchery)",
       "steps": [
         "Confecționarea săgeților le poate îmbunătăți până la +3, păstrându-le proprietățile speciale, cu o tură pentru fiecare săgeată. Poți și ciopli 3 săgeți dintr-o torță sau 6 dintr-un toiag, consumând sursa. Dacă înveți personal aptitudinea, săgețile libere ocupă cu 20% mai puțin volum în rucsac."
       ],
       "source_sha256": "3a4a3f0d5bc5b732e9ca454c67b14183bffc2dc05af2c53f624c4c59ad818ce5"
     },
     "ability.22.preview": {
-      "title": "Tir de foarte aproape (Point Blank Archery)",
+      "title": "Tir de aproape (Point Blank Archery)",
       "steps": [
         "Când tragi într-un monstru adiacent, ținta respectivă nu primește un atac de oportunitate. Ceilalți inamici adiacenți aflați în alertă îl pot primi. Tirul de foarte aproape îți permite să ții activ un scut rotund împreună cu un arc scurt."
       ],
@@ -1140,7 +1140,7 @@
       "source_sha256": "49d949257e1818b8b6ecc363d44a12c23ee0cc9b90036880fc1baad80a4aab6f"
     },
     "ability.27.preview": {
-      "title": "Grindină ucigătoare (Deadly Hail)",
+      "title": "Grindină ucigașă (Deadly Hail)",
       "steps": [
         "După ce ucizi un inamic cu o săgeată, săgețile provoacă daune duble în tura ta următoare. Ocazia este scurtă, așa că alege următoarea țintă înainte să consumi tura."
       ],
@@ -1154,21 +1154,21 @@
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Tir din mers (Skirmishing)",
+      "title": "Hărțuire (Skirmishing)",
       "steps": [
         "Dacă te-ai mișcat în tura precedentă și porți doar armură ușoară, tragerea cu arcul costă o jumătate de tură. Prima schimbare a armei active înainte de următoarea ta acțiune este gratuită între arcuri."
       ],
       "source_sha256": "b083273628ee1987646855972f460e37eb1db2037ccb75eecd939f45cfd8f1b4"
     },
     "ability.40.preview": {
-      "title": "Eschivă în mișcare (Dodging)",
+      "title": "Eschivare (Dodging)",
       "steps": [
         "Primești +3 la eschivă dacă te-ai mișcat în tura precedentă și porți doar armură ușoară. Dacă stai pe loc sau porți armură mai grea, pierzi avantajul."
       ],
       "source_sha256": "a1e80adea028acca4f21307cf07fb3105ae7e21f3d6d76df157903127ae8227f"
     },
     "ability.41.preview": {
-      "title": "Blocare (Blocking)",
+      "title": "Blocaj (Blocking)",
       "steps": [
         "Scutul tău activ oferă protecție dublă dacă nu te-ai mișcat în tura precedentă. Așteptarea sau atacul de pe același pătrat pregătește această apărare."
       ],
@@ -1182,14 +1182,14 @@
       "source_sha256": "3bb3d1d66190297060f752cd40dfe3a92e452d8a6dec7967e29544dd7eb7e97d"
     },
     "ability.43.preview": {
-      "title": "Luptă contra unui grup (Crowd Fighting)",
+      "title": "Luptă în învălmășeală (Crowd Fighting)",
       "steps": [
         "Înjumătățește bonusul primit de inamicii care te înconjoară. Un pasaj îngust rămâne util, deoarece limitează numărul inamicilor care te pot ataca."
       ],
       "source_sha256": "f4938a7bd1713f527edb33663973c3977cfc8912cfd800bc5960f71f12dfaeaf"
     },
     "ability.44.preview": {
-      "title": "Salt (Leaping)",
+      "title": "Sărituri (Leaping)",
       "steps": [
         "Dacă în tura precedentă te-ai mișcat spre un gol sau o capcană, Saltul te poate trece peste ele. Verifică mai întâi pătratul de aterizare. Poți sări peste apă, lavă, gheață și acid otrăvitor, dar lava te arde și în aer. Nu poți ocoli cuiburile și pânzele de păianjen."
       ],
@@ -1203,7 +1203,7 @@
       "source_sha256": "ecc0bb4fb8d3b8b56fca8f3c098c73bc52bfb07fdc05ec2df548dd7dd1dd9e55"
     },
     "ability.46.preview": {
-      "title": "Atac din flanc (Flanking)",
+      "title": "Flancare (Flanking)",
       "steps": [
         "Cât porți doar armură ușoară, mutarea între două pătrate de lângă un inamic îți oferă un atac corp la corp gratuit împotriva lui. După mutare trebuie să rămâi adiacent acelui inamic."
       ],
@@ -1259,7 +1259,7 @@
       "source_sha256": "01ac507301606cf32743ae9655433f85a5e5f6a887069a17147cedf1c5c109c9"
     },
     "ability.63.preview": {
-      "title": "Schimb de poziții (Exchange Places)",
+      "title": "Schimbă locul (Exchange Places)",
       "steps": [
         "Folosește „Schimb de poziții” (Exchange Places) ca să faci schimb de pătrat cu un inamic adiacent. Inamicul primește un atac gratuit când treci. Verifică destinația și inamicii din jur înainte să confirmi."
       ],
@@ -1322,14 +1322,14 @@
       "source_sha256": "6233a61c84c16220f39efc944a19cb897281e867d7f155ce3c90437d55f3b235"
     },
     "ability.85.preview": {
-      "title": "Năpastă (Bane)",
+      "title": "Nimicitor (Bane)",
       "steps": [
         "Alege un tip de creatură ca să primești bonusuri în probele de deprinderi împotriva lui. Bonusul crește pe măsură ce ucizi mai multe astfel de creaturi. Citește tipurile disponibile înainte să alegi."
       ],
       "source_sha256": "efb56126b165acadc0dc7ab0af6a246a6de8fb400f8469b79de6b3fe8ae3d37d"
     },
     "ability.86.preview": {
-      "title": "Viclenie (Outwit)",
+      "title": "Istețime (Outwit)",
       "steps": [
         "Când un inamic obține o lovitură critică, percepția ta se măsoară cu a lui. Dacă reușești, elimini zarurile suplimentare ale loviturii critice. Daunele normale ale loviturii te pot răni în continuare."
       ],
@@ -1343,7 +1343,7 @@
       "source_sha256": "7841775030dd2d0d4cd3867db89f28d246687589e18b99ea5f4f8bedb8da11c5"
     },
     "ability.88.preview": {
-      "title": "Vânător iscusit (Master Hunter)",
+      "title": "Maestru vânător (Master Hunter)",
       "steps": [
         "Primești +1 la atac pentru fiecare monstru din aceeași rasă ucis înainte, până la jumătate din percepția ta. Rasele diferite au numărători separate."
       ],
@@ -1364,7 +1364,7 @@
       "source_sha256": "d2d212c13d156a22748cc1a0969615835c449d76e813b9e5431d88dce0073c28"
     },
     "ability.100.preview": {
-      "title": "Înlăturarea blestemelor (Curse Breaking)",
+      "title": "Ruperea blestemelor (Curse Breaking)",
       "steps": [
         "Poți rupe blestemele obișnuite ale obiectelor când le dezechipezi. Primești un bonus important la identificare, mai ales pentru obiectele blestemate. Nestematele de sfințenie pot înlătura și anumite proprietăți speciale purtătoare de blestem."
       ],
@@ -1373,19 +1373,19 @@
     "ability.101.preview": {
       "title": "Canalizare (Channeling)",
       "steps": [
-        "Identifici automat toiegele și cornurile. Cu Channel poți transfera încărcături dintr-un toiag compatibil de pe podea într-unul pe care îl porți. Cornurile consumă 10 puncte de voce în loc de 20, iar nestematele de reîncărcare refac de două ori mai multe încărcături."
+        "Identifici automat toiegele și cornurile. Folosește „Transferă încărcături” ca să muți încărcături dintr-un toiag compatibil de pe podea într-unul pe care îl porți. Cornurile consumă 10 puncte de voce în loc de 20, iar nestematele de reîncărcare refac de două ori mai multe încărcături."
       ],
       "source_sha256": "3fe56db31f7d409661d9818766e2f8cbbd944fec43f1830031c11ad5b8a3cf7c"
     },
     "ability.102.preview": {
-      "title": "Putere în restriște (Strength in Adversity)",
+      "title": "Forță la ananghie (Strength in Adversity)",
       "steps": [
         "La jumătate din viață sau mai puțin, primești +1 la forță, dexteritate și grație. La un sfert din viață sau mai puțin, bonusul devine +3. La aceste niveluri scăzute de viață rămâi în pericol de moarte."
       ],
       "source_sha256": "53b3da93c4eda8e43c425fd1be112124d0d2b546ca7fefeab7fe3d183faaad64"
     },
     "ability.103.preview": {
-      "title": "Prezență impunătoare (Formidable)",
+      "title": "Înfricoșător (Formidable)",
       "steps": [
         "Uciderile corp la corp îi sperie pe inamicii care le văd. Inamicii nu mai prind curaj nici de pe urma rănilor tale. Asta ajută la frângerea moralului unui grup în timpul luptei."
       ],
@@ -1399,7 +1399,7 @@
       "source_sha256": "f37967e0766746c39775903c77e0b07b0defd66a227a9c5e57d9e9795dccfe75"
     },
     "ability.105.preview": {
-      "title": "Neînduplecat (Indomitable)",
+      "title": "Neînfricat (Indomitable)",
       "steps": [
         "Primești rezistență la frică, confuzie, amețire și halucinații. Ți se face foame de trei ori mai lent."
       ],
@@ -1413,7 +1413,7 @@
       "source_sha256": "5fbae887e1a8f6b3c9c211794dd6784a40417dc79a491d26d2f33f9318624ec8"
     },
     "ability.107.preview": {
-      "title": "Robustețe (Hardiness)",
+      "title": "Vigoare (Hardiness)",
       "steps": [
         "Primești un nivel de rezistență la otravă. Șansele de îmbolnăvire se înjumătățesc, iar penalizările bolii apar la fiecare 300 de ture ale jucătorului în loc de 150. Otrava existentă are tot nevoie de timp sau de un remediu, iar boala de leacul ei."
       ],
@@ -1427,7 +1427,7 @@
       "source_sha256": "56fc491ab42f8bdb442fa41b37f702b60af2562e7fc3424aff65311bf15a9960"
     },
     "ability.109.preview": {
-      "title": "Maiestate (Majesty)",
+      "title": "Măreție (Majesty)",
       "steps": [
         "Scade moralul inamicilor care au voința mai mică decât a ta. Cu cât avantajul tău de voință este mai mare, cu atât îi împinge mai tare spre fugă."
       ],
@@ -1476,7 +1476,7 @@
       "source_sha256": "06ded559e9634914fee328d885279d91bfbe56ef05fe076e73231c9363503935"
     },
     "ability.125.preview": {
-      "title": "Arta artefactelor (Artifice)",
+      "title": "Meșteșug iscusit (Artifice)",
       "steps": [
         "Poți făuri artefacte proprii și primești un bonus important la identificare. Proiectul arată costul proprietăților alese. Aptitudinea învățată și activă adaugă jumătate din grația permanentă fiecărui obiect făurit."
       ],
@@ -1497,7 +1497,7 @@
       "source_sha256": "318407e939880f8ee4ddb9470d41c8ab1638ba55d156706933b28ba8af096b2a"
     },
     "ability.128.preview": {
-      "title": "Măiestria aliajelor (Alloy mastery)",
+      "title": "Maestru al aliajelor (Alloy mastery)",
       "steps": [
         "Poți făuri echipament din mithril sau fier stelar. Poți folosi aceste metale și pentru a crea aliaje la armele și armurile potrivite. Alierea nu mărește dificultatea, dar ai nevoie de material."
       ],
@@ -1658,7 +1658,7 @@
       "source_sha256": "48b323dd71972cd95ac6ed9f81c5b5489b2f3ace5cb01b8aa9d86d2e38a59f0a"
     },
     "ability.161.preview": {
-      "title": "Fierăria lui Aulë (Aulë's Forge)",
+      "title": "Forja lui Aulë (Aulë's Forge)",
       "steps": [
         "Fierăria lui Aulë îmbunătățește aptitudinea Capodoperă. Pentru fiecare 2 puncte de dificultate peste limita ta normală cheltuiești definitiv 1 punct din valoarea de bază a fierăriei, rotunjind costul în sus. Poți depăși limita normală cu cel mult dublul valorii de bază a fierăriei. Această recompensă de misiune înlocuiește regula obișnuită a aptitudinii Capodoperă."
       ],
@@ -1686,7 +1686,7 @@
       "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
     },
     "ability.165.preview": {
-      "title": "Darul milei al Niennei (Nienna's Gift of Mercy)",
+      "title": "Darul milei Niennei (Nienna's Gift of Mercy)",
       "steps": [
         "Darul Niennei îți oferă până la +10 la furișare în funcție de proporția creaturilor neunice întâlnite pe care le-ai cruțat. Dacă ai cruțat jumătate, primești +5. Rezultatul se rotunjește în sus. Până întâlnești prima creatură eligibilă, bonusul este 0. Poți vedea numărul creaturilor și bonusul actual în fișa personajului."
       ],
@@ -1707,7 +1707,7 @@
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "Năpasta inamicilor unici (Unique Bane)",
+      "title": "Nimicitor de unici (Unique Bane)",
       "steps": [
         "Năpasta inamicilor unici este o recompensă de misiune. Oferă +3 la atac și eschivă împotriva monștrilor unici."
       ],
@@ -2389,28 +2389,28 @@
     "effect.327": {
       "title": "Forță — efect cunoscut",
       "steps": [
-        "Verifică pierderea atributului forță. Dacă ai pierdut cel puțin 3 puncte, poțiunea redă imediat 3. Altfel oferă +3 la acel atribut pentru 20d4 ture și redă până la 3 puncte pierdute la expirare."
+        "Verifică mai întâi câte puncte ai pierdut la Forță. Dacă ai pierdut cel puțin 3, poțiunea îți redă imediat 3 puncte în loc să îți ofere un bonus temporar. Altfel, primești +3 la Forță timp de 20d4 ture. Când bonusul expiră, recuperezi până la 3 puncte pierdute."
       ],
       "source_sha256": "5edeeab1fbdd03e00295e1fa2cd8c81b216e07b9452e0923769e8b07d7fc05a6"
     },
     "effect.328": {
       "title": "Dexteritate — efect cunoscut",
       "steps": [
-        "Verifică pierderea atributului dexteritate. Dacă ai pierdut cel puțin 3 puncte, poțiunea redă imediat 3. Altfel oferă +3 la acel atribut pentru 20d4 ture și redă până la 3 puncte pierdute la expirare."
+        "Verifică mai întâi câte puncte ai pierdut la Dexteritate. Dacă ai pierdut cel puțin 3, poțiunea îți redă imediat 3 puncte în loc să îți ofere un bonus temporar. Altfel, primești +3 la Dexteritate timp de 20d4 ture. Când bonusul expiră, recuperezi până la 3 puncte pierdute."
       ],
       "source_sha256": "d9c5e303c75e3df4c79f6685c279cc6a0f83c64d2036c32c87151ecc62891fad"
     },
     "effect.329": {
       "title": "Constituție — efect cunoscut",
       "steps": [
-        "Verifică pierderea atributului constituție. Dacă ai pierdut cel puțin 3 puncte, poțiunea redă imediat 3. Altfel oferă +3 la acel atribut pentru 20d4 ture și redă până la 3 puncte pierdute la expirare."
+        "Verifică mai întâi câte puncte ai pierdut la Constituție. Dacă ai pierdut cel puțin 3, poțiunea îți redă imediat 3 puncte în loc să îți ofere un bonus temporar. Altfel, primești +3 la Constituție timp de 20d4 ture. Când bonusul expiră, recuperezi până la 3 puncte pierdute."
       ],
       "source_sha256": "7e7c544659380baf745ee7e3926ca9471a1be95556c174f47f466a217bcab59d"
     },
     "effect.330": {
       "title": "Grație — efect cunoscut",
       "steps": [
-        "Verifică pierderea atributului grație. Dacă ai pierdut cel puțin 3 puncte, poțiunea redă imediat 3. Altfel oferă +3 la acel atribut pentru 20d4 ture și redă până la 3 puncte pierdute la expirare."
+        "Verifică mai întâi câte puncte ai pierdut la Grație. Dacă ai pierdut cel puțin 3, poțiunea îți redă imediat 3 puncte în loc să îți ofere un bonus temporar. Altfel, primești +3 la Grație timp de 20d4 ture. Când bonusul expiră, recuperezi până la 3 puncte pierdute."
       ],
       "source_sha256": "116d947c14644f40a14568a84830c7996c7acdb8eb11555011d5e8eb742f8cac"
     },
@@ -2461,21 +2461,21 @@
       "steps": [
         "Intri în furie pentru 10d4 ture: +1 la forță și constituție, -1 la dexteritate și grație, un atac special corp la corp și rezistență la frică. Furia limitează ce poți observa și îți restrânge furișarea. Planta oferă și cantitatea obișnuită de hrană. Dacă această plantă este leacul bolii tale, vindecă boala și îți redă punctele de atribut pierdute din cauza ei. În acest caz nu își produce efectul obișnuit și nu te hrănește."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Hrănire — efect cunoscut",
       "steps": [
         "Te hrănește pentru aproximativ 2.000 de ture obișnuite. Ritmul în care consumi hrana depinde de modificatorii actuali. Dacă această plantă este leacul bolii tale, vindecă boala și îți redă punctele de atribut pierdute din cauza ei. În acest caz nu își produce efectul obișnuit și nu te hrănește."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Teroare — efect cunoscut",
       "steps": [
         "Dacă protecția împotriva fricii nu te apără, simți frică timp de 10d4 ture și te miști mai repede timp de 5d4 ture. Dacă frica este împiedicată, nu primești nici bonusul de viteză. Planta oferă și cantitatea obișnuită de hrană. Dacă această plantă este leacul bolii tale, vindecă boala și îți redă punctele de atribut pierdute din cauza ei. În acest caz nu își produce efectul obișnuit și nu te hrănește."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "Vindecare — efect cunoscut",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Reface până la 3 puncte pierdute din fiecare atribut și oferă cantitatea obișnuită de hrană. Penalizările date de echipament rămân. Dacă această plantă este leacul bolii tale, vindecă boala și îți redă punctele de atribut pierdute din cauza ei. În acest caz nu își produce efectul obișnuit și nu te hrănește."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Deșertăciune — efect cunoscut",
       "steps": [
         "Îți scade rezerva de hrană cu echivalentul a aproximativ 1.000 de ture obișnuite, ceea ce poate agrava foamea. Dacă această plantă este leacul bolii tale, vindecă boala și îți redă punctele de atribut pierdute din cauza ei. În acest caz nu își produce efectul obișnuit și nu te hrănește."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Viziuni — efect cunoscut",
       "steps": [
         "Provoacă halucinații timp de 80d4 ture, dar înlătură orbirea. Compromisul acesta nu seamănă cu un remediu curat pentru vedere. Dacă planta este leacul bolii tale actuale, vindecă boala și îi anulează penalizările în loc să aplice efectul obișnuit sau să hrănească; altfel are efectul normal."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Transă — efect cunoscut",
       "steps": [
         "Te poate pune în transă timp de 10d4 ture. În transă nu poți alege acțiuni obișnuite. Păstrează planta dacă nu vrei să accepți riscul. Dacă este leacul bolii actuale, vindecă boala și îi înlătură penalizările în loc să ofere efectul și hrana obișnuite. Altfel acționează normal."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Slăbiciune — efect cunoscut",
       "steps": [
         "Îți scade forța cu 1 punct. Planta te hrănește ca de obicei, dar hrana nu compensează pierderea de forță. Dacă această plantă este leacul bolii tale, vindecă boala și îți redă punctele de atribut pierdute din cauza ei. În acest caz nu își produce efectul obișnuit și nu te hrănește."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Boală — efect cunoscut",
       "steps": [
         "Dacă ești sănătos, planta te poate îmbolnăvi. La infectare pierzi 1 punct de constituție, apoi 1 punct dintr-un atribut aleatoriu la fiecare 150 de ture ale tale (300 cu Robustețe), până la vindecare. Odihna nu te vindecă. O iarbă de vindecare, o poțiune de vindecare sau Miruvor vindecă orice boală și îi înlătură penalizările. Planta oferă și cantitatea obișnuită de hrană. Dacă această plantă este leacul bolii tale, vindecă boala și îți redă punctele de atribut pierdute din cauza ei. În acest caz nu își produce efectul obișnuit și nu te hrănește."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "Bucată de pâine neagră — efect cunoscut",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Armă de aruncat: activare",
       "steps": [
-        "Deschide „Schimbă arma activă” (Change Active) și alege rândul Throwing pentru arma pregătită. O suliță poate avea și un rând separat Melee. Pentru acest exercițiu alege Throwing. Verifică ce armă și ce scut vor fi active și confirmă. Sari peste lecție pentru a păstra echiparea actuală."
+        "Deschide „Schimbă arma activă” și alege rândul „Aruncare” pentru arma pregătită. O suliță poate avea și un rând separat, „Luptă corp la corp”. Pentru acest exercițiu alege „Aruncare”. Verifică ce armă și ce scut vor fi active, apoi confirmă. Sari peste lecție ca să păstrezi echiparea actuală."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -2737,7 +2737,7 @@
       "source_sha256": "643c4cbab6770e7477f7c02610dba41bb45d22e064014e86effdc4c084978e56"
     },
     "tale.blessing": {
-      "title": "Disponibilă o binecuvântare",
+      "title": "Ai la dispoziție o binecuvântare",
       "steps": [
         "{detail} Citește avantajul, costul și limitele binecuvântării înainte să o alegi. Poți compara opțiunile fără să cheltuiești puncte de binecuvântare."
       ],
@@ -2788,7 +2788,7 @@
     "world.partition.2": {
       "title": "Peșteri",
       "steps": [
-        "{detail} Peșterile naturale au drumuri neregulate și linii lungi de vedere. Verifică ieșirile și adăposturile înainte să te apropii de inamici. Pe jos găsești mai ales provizii; poți da și peste nestemate, iar la adâncimi potrivite, peste mithril."
+        "{detail} Peșterile naturale au căi neregulate și porțiuni unde poți vedea până departe. Verifică ieșirile și locurile unde te poți adăposti înainte să te apropii de inamici. Pe jos găsești mai ales provizii. Poți găsi și nestemate, iar la adâncimile potrivite, mithril."
       ],
       "source_sha256": "ad27e2bd211eda12cf2dfa3b81404546eecba3cffff9325ade79f32477586c72"
     },
@@ -3649,7 +3649,7 @@
     "status.power_throw": {
       "title": "Aruncarea puternică este pregătită",
       "steps": [
-        "Aruncarea puternică este pregătită. Aruncă o suliță sau un topor de mână din harnașament spre un inamic adiacent în timp ce îl lovești corp la corp. Cele două atacuri se aruncă separat; daunele reușite se adună înaintea unei singure aruncări de protecție. Arma ta corp la corp rămâne activă."
+        "Aruncarea puternică este pregătită. Aruncă o suliță sau un topor de mână din harnașament spre un inamic alăturat în timp ce îl ataci corp la corp. Se aruncă zarurile separat pentru fiecare atac. Daunele loviturilor reușite se adună înainte de o singură aruncare pentru protecție. Arma de luptă corp la corp rămâne activă."
       ],
       "source_sha256": "17ce483ef21345b672af7ad50d9eb16456d8ba4e308ac4ec00c4ab084b3c0689"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Alege echipamentul pe care vrei să-l porți sau să-l mânuiești.",
     "Select an item to preview.": "Alege un obiect de examinat.",
     "Select the required item and choose Use.": "Selectează obiectul cerut, apoi alege „Folosește” (Use).",
-    "Choose a Throwing row, then confirm the change.": "Alege un rând Throwing și confirmă schimbarea.",
+    "Choose a Throwing row, then confirm the change.": "Alege un rând „Aruncare”, apoi confirmă schimbarea.",
     "Make the requested selection in the open menu.": "Fă alegerea cerută în meniul deschis.",
     "Throw active weapon": "Aruncă arma activă",
     "Attack": "Atacă",
@@ -4016,14 +4016,14 @@
     "Reset this Tale's lesson history": "Șterge istoricul lecțiilor acestei povești",
     "Cancel": "Anulează",
     "Reset tutorials": "Resetează tutorialul",
-    "Only tutorial history for the current Tale will be cleared. The game and device controls do not reset.": "Se șterge doar istoricul tutorialului pentru povestea curentă. Jocul și tutorialele pentru comenzile dispozitivului nu se resetează.",
+    "Only tutorial history for the current Tale will be cleared. The game and device controls do not reset.": "Se șterge doar istoricul tutorialelor din povestea curentă. Progresul în joc și comenzile dispozitivului se păstrează.",
     "This item is identified. Read its known properties and any drawbacks.": "Acest obiect este identificat. Citește-i proprietățile cunoscute și eventualele dezavantaje.",
     "Its effect is still unknown. Examining does not identify it, and an unknown effect is not necessarily safe.": "Efectul lui este încă necunoscut. Examinarea nu îl identifică, iar un efect necunoscut nu este neapărat sigur.",
     "This item is not fully identified. The preview shows only what your hero has learned; undiscovered properties remain hidden.": "Acest obiect nu este identificat complet. Descrierea arată doar ce a aflat eroul tău; proprietățile nedescoperite rămân ascunse.",
     "The game has revealed new information about this item.": "Jocul a dezvăluit informații noi despre acest obiect.",
     "Stairs generate a new level. Your current and minimum depth govern the available routes.": "Scările generează un nivel nou. Adâncimea ta curentă și cea minimă stabilesc drumurile disponibile.",
     "Your Health is at or below your warning threshold. Inspect known healing options and the escape route.": "Viața ta este la pragul de avertizare sau sub el. Verifică opțiunile de vindecare cunoscute și calea de scăpare.",
-    "Voice fuels songs and horns. It does not regenerate while singing; stop singing to recover it.": "Vocea alimentează cântecele și cornurile. Nu se reface cât cânți; oprește-te din cântat ca să o recapeți.",
+    "Voice fuels songs and horns. It does not regenerate while singing; stop singing to recover it.": "Cântecele și cornurile consumă puncte de voce. Vocea nu se reface cât timp cânți. Oprește-te din cântat ca să o recapeți.",
     "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "Hrana se consumă pe măsură ce jocul înaintează. Slăbiciunea reduce forța; înfometarea te rănește și împiedică refacerea vieții.",
     "This is the region you have entered. Read its effects before choosing your route.": "Aceasta este regiunea în care ai intrat. Citește-i efectele înainte să îți alegi drumul.",
     "You have entered this cave's environmental region. Check its terrain and your relevant resistances.": "Ai intrat în regiunea cu mediul acestei peșteri. Verifică terenul și rezistențele tale relevante.",
@@ -4047,7 +4047,7 @@
     "Grace": "Grație",
     "Challenge echo": "Ecoul provocării",
     "Elbereth echo": "Ecoul lui Elbereth",
-    "You have updated the game to version 0.9.8. This version adds gameplay tutorials. For consistency, they will be enabled for your next new character, after this one dies. This character will continue without gameplay tutorials.": "Jocul a fost actualizat la versiunea 0.9.8, care adaugă tutoriale de joc. Pentru consecvență, ele vor fi activate pentru următorul tău personaj nou, după ce acesta moare. Personajul acesta va continua fără tutoriale.",
+    "You have updated the game to version 0.9.8. This version adds gameplay tutorials. For consistency, they will be enabled for your next new character, after this one dies. This character will continue without gameplay tutorials.": "Ai actualizat jocul la versiunea 0.9.8, care adaugă tutoriale de joc. Personajul actual va continua fără tutoriale. După moartea lui, tutorialele vor fi activate pentru următorul personaj pe care îl creezi.",
     "You have updated the game to version 0.9.8. This version adds gameplay tutorials. You are starting a new character, so tutorials are available now.": "Jocul a fost actualizat la versiunea 0.9.8, care adaugă tutoriale de joc. Începi un personaj nou, așa că tutorialele sunt disponibile de pe acum.",
     "Your saved tutorial setting is Disabled. They will stay off until you choose Normal or Extended in Options.": "Setarea ta salvată pentru tutoriale este Dezactivat. Vor rămâne oprite până alegi Normal sau Extins în Opțiuni.",
     "Extended is the default. You can choose Disabled, Normal or Extended in Options; changing this setting will not enable tutorials for an older character.": "Modul implicit este Extins. În Opțiuni poți alege Dezactivat, Normal sau Extins; schimbarea acestei setări nu activează tutorialele pentru un personaj mai vechi.",

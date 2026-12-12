@@ -100,12 +100,10 @@ static struct {
     SDL_FRect body;
 } g_halls_mobile;
 
-/* Controllers retain the memorial composition. Only the pre-existing large
- * touch layout uses the mobile reading surface. */
+/* Touch memorials need to reflow their text and controls at either font size. */
 static bool sdl_halls_flow_layout(void)
 {
-    return !steamdeck_controls_active()
-        && sdl_handheld_ui_active() && get_sdl_menu_bigger_font();
+    return !steamdeck_controls_active() && sdl_handheld_ui_active();
 }
 
 static struct {

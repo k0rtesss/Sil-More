@@ -157,6 +157,16 @@ static void check_allocation_gestures(void)
     sdl_character_sheet_screen_hide();
     ui_menu_click_clear();
 
+    /* A tap that opens a confirmation must not become a long-press Back. */
+    g_screen_back_touch_press.active=true;
+    g_screen_back_touch_press.start_time=SDL_GetTicksNS();
+    sdl_touch_pane_begin_yes_no_prompt("Train this skill?");
+    fixture_assert(!g_screen_back_touch_press.active);
+    fixture_assert(!sdl_screen_back_gesture_flush_pending_press(
+        SDL_GetTicksNS()+1000000000ULL));
+    fixture_assert(Term_inkey(&key,false,true)!=0);
+    sdl_touch_pane_end_yes_no_prompt();
+
     /* Closing allocation restores the parent's original Back gesture. */
     menu(9);
     touch(SDL_EVENT_FINGER_DOWN,x,y);

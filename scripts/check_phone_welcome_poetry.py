@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check actual welcome/poetry texture scale, wrapped bands and input dispatch."""
 from pathlib import Path
+import argparse
 import os
 import shlex
 import subprocess
@@ -72,6 +73,48 @@ static void indicator(void)
     ui_scroll_area_clear();
     fixture_assert(!ui_scroll_area_get_indicator(0,&left,&right,&top,&bottom,&current,&maximum));
 }
+static void localized_welcome(void)
+{
+    SDL_Rect canvas={0,0,fixture_width,fixture_height};
+    size_t locale_count;
+    const tutorial_locale* locales=tutorial_available_locales(&locale_count);
+    ANGBAND_DIR_HELP=SDL_getenv("SIL_WELCOME_HELP");
+    ANGBAND_DIR_XTRA=SDL_getenv("SIL_WELCOME_XTRA");
+    for(size_t n=1;n<locale_count;n++) {
+        ui_set_language(locales[n].code);
+        for(int style=INTRO_STYLE_FLAME;style<INTRO_STYLE_MAX;style++) {
+            strnfmt(fixture_id,sizeof(fixture_id),"welcome-%s-%d",ui_language(),style);
+            fixture_assert(sdl_welcome_screen_show_intro(style,false));
+            fixture_assert(sdl_welcome_screen_show_menu(false,false));
+            sdl_welcome_layout_line lines[SDL_WELCOME_MAX_LINES];
+            sdl_welcome_layout_metrics metrics={0};
+            int count=sdl_welcome_prepare_layout(&canvas,lines,SDL_WELCOME_MAX_LINES,&metrics);
+            fixture_assert(count>0);
+            for(int i=0;i<count;i++) {
+                const sdl_welcome_intro_line *line=lines[i].source;
+                cptr text=sdl_welcome_display_text(line);
+                bool localized=line->role==SDL_WELCOME_LINE_SUBTITLE
+                    || line->role==SDL_WELCOME_LINE_BODY || line->role==SDL_WELCOME_LINE_ACTION;
+                fixture_assert((strcmp(text,line->text)!=0)==localized);
+                int w,h;
+                fixture_assert(TTF_GetStringSizeWrapped(lines[i].font,text,0,0,&w,&h));
+                if(lines[i].box.y+lines[i].box.h>metrics.intro_bottom+1) {
+                    fprintf(stderr,"%s: base %d, height %.1f in %.1f..%.1f\n",
+                        fixture_id,metrics.base_px,metrics.intro_total_h,metrics.top,metrics.intro_bottom);
+                    for(int j=0;j<count;j++)
+                        fprintf(stderr,"  %d: %dx%d in %.1fx%.1f at %.1f\n",j,
+                            lines[j].text_w,lines[j].text_h,lines[j].box.w,lines[j].box.h,lines[j].box.y);
+                }
+                fixture_assert(w<=lines[i].box.w+1 && h<=lines[i].box.h+1);
+                fixture_assert(lines[i].box.y>=metrics.top-1);
+                fixture_assert(lines[i].box.y+lines[i].box.h<=metrics.intro_bottom+1);
+            }
+        }
+    }
+    ui_set_language("en");
+    ui_language_cleanup();
+    printf("Localized titles: %zu languages, all styles PASS\n",locale_count-1);
+}
 static void welcome(void)
 {
     SDL_Rect canvas={0,0,fixture_width,fixture_height};
@@ -113,7 +156,7 @@ static void welcome(void)
         fixture_assert(count>0);
         for(int i=0;i<count;i++) {
             int w=0,h=0;
-            cptr text=sdl_welcome_display_text(lines[i].source->text);
+            cptr text=sdl_welcome_display_text(lines[i].source);
             int natural_w=0,natural_h=0;
             fixture_assert(TTF_GetStringSizeWrapped(lines[i].font,text,0,0,&natural_w,&natural_h));
             TTF_HorizontalAlignment line_alignment=TTF_GetFontWrapAlignment(lines[i].font);
@@ -221,7 +264,7 @@ static void welcome(void)
             last.box.y-=g_sdl_standalone_pager.offset;
             int tw=0,th=0;
             fixture_assert(TTF_GetStringSizeWrapped(last.font,
-                sdl_welcome_display_text(last.source->text),0,(int)last.box.w,&tw,&th));
+                sdl_welcome_display_text(last.source),0,(int)last.box.w,&tw,&th));
             fixture_assert(last.box.y>=metrics.top-1);
             fixture_assert(last.box.y+last.box.h<=viewport.y+viewport.h+1);
             ink(last.box,sdl_welcome_font_px_for_role(metrics.base_px,last.source->role));
@@ -340,6 +383,12 @@ static void poetry(void)
     for(int i=0;i<16;i++) {
         angband_color_table[i][1]=angband_color_table[i][2]=angband_color_table[i][3]=220;
     }
+    if(SDL_getenv("SIL_WELCOME_LOCALIZED")) {
+        config.bigger_font=false;
+        for(int menu=0;menu<SDL_MENU_FONT_COUNT;menu++) config.menu_bigger_font[menu]=false;
+        localized_welcome();
+        return 0;
+    }
     indicator();
     for(int big=0;big<2;big++) {
         config.bigger_font=big;
@@ -354,7 +403,7 @@ static void poetry(void)
 '''
 
 
-def main(mobile=True):
+def main(mobile=True, localized_only=False):
     output=OUT if mobile else OUT/"desktop"
     output.mkdir(parents=True,exist_ok=True)
     harness=HARNESS if mobile else HARNESS.replace(
@@ -371,6 +420,8 @@ def main(mobile=True):
     env=os.environ.copy();env["PATH"]=os.pathsep.join(
         [str(BUILD/"_deps"/dep) for dep in ["SDL","SDL_ttf","SDL_image","SDL_mixer"]]
         +["C:/msys64/mingw64/bin","C:/msys64/usr/bin",env["PATH"]])
+    env["SIL_WELCOME_HELP"]=str(ROOT/"lib/help")
+    env["SIL_WELCOME_XTRA"]=str(ROOT/"lib/xtra")
     wraps=["tutorial_get_view","tutorial_is_active","tutorial_revision","get_sdl_gameplay_tutorial_mode",
         "SDL_WaitEvent","sdl_touch_round_layer_controls_active","sdl_touch_round_compute_layout",
         "sdl_touch_thumb_current_bounds","sdl_map_grid_cell_rect","sdl_touch_only_device_active",
@@ -384,13 +435,23 @@ def main(mobile=True):
         "-o",str(exe)],cwd=BUILD,env=env,check=True)
     sizes=[(720,1600,2),(1080,2340,2.75),(1080,2400,2.625)] if mobile else [
         (360,800,1),(720,1280,1),(1080,1920,1)]
+    fonts=[str(ROOT/"lib/xtra/font"/name) for name in (
+        "EBGaramond-Regular.ttf","Cinzel-Medium.ttf","VictorMono-Medium.ttf")]
+    screen=["720","1600","2"] if mobile else ["1280","720","1"]
+    subprocess.run([str(exe),*screen,*fonts],cwd=output,
+        env=dict(env,SIL_WELCOME_LOCALIZED="1"),check=True,timeout=180)
+    if localized_only:
+        return
     for width,height,density in sizes:
         for w,h in [(width,height),(height,width)]:
-            subprocess.run([str(exe),str(w),str(h),str(density),
-                str(ROOT/"lib/xtra/font/EBGaramond-Regular.ttf"),str(ROOT/"lib/xtra/font/Cinzel-Medium.ttf"),
-                str(ROOT/"lib/xtra/font/VictorMono-Medium.ttf")],cwd=output,env=env,check=True,timeout=60)
+            subprocess.run([str(exe),str(w),str(h),str(density),*fonts],
+                cwd=output,env=env,check=True,timeout=60)
 
 
 if __name__=="__main__":
-    main()
-    main(mobile=False)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--localized-only",action="store_true",
+        help="Check all title translations on mobile and desktop without the input/poetry suite.")
+    args=parser.parse_args()
+    main(localized_only=args.localized_only)
+    main(mobile=False,localized_only=args.localized_only)

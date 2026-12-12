@@ -391,7 +391,7 @@
     "status.diseased": {
       "title": "Sygdom",
       "steps": [
-        "{detail} Ved smittefare udtrækkes én af otte sygdomme. En helbredt sygdom kan ikke smitte dig igen på dette togt. En lægeurt, en helbredende drik eller Miruvor kurerer enhver sygdom, også før diagnosen. Mod Angbands pest er lægeurten den eneste virksomme urt. Andre sygdomme har også en tilfældigt udpeget helbredende urt. Smitte koster straks 1 udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur, også under hvile. Hårdførhed øger intervallet til 300 ture og halverer smitterisikoen. Med Alkymi afslører en selvindsigtens ædelsten sygdommens navn og urten. Uden Alkymi giver hver brug 50% chance for navnet og, når navnet kendes, 50% chance for urten. Fanger blandt mennesker og elvere kan stille en fuld diagnose som belønning. Undtagen ved pesten kan de også stille diagnosen og give dig en passende urt at spise. Helbredelse ophæver sygdommens egenskabsfradrag og giver immunitet. Opdagelser og immunitet gemmes. Når en urt kurerer sygdommen, erstatter kuren dens normale virkning og næring. Andre urter virker normalt."
+        "{detail} Ved smittefare udtrækkes én af otte sygdomme. En helbredt sygdom kan ikke smitte dig igen på dette togt. En lægeurt, en helbredende drik eller Miruvor kurerer enhver sygdom, også før diagnosen. Mod Angbands pest er lægeurten den eneste virksomme urt. Andre sygdomme har også en tilfældigt udpeget helbredende urt. Smitte koster straks 1 udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur, også under hvile. Hårdførhed øger intervallet til 300 ture og halverer smitterisikoen. Med Alkymi afslører en selvkundskabssten sygdommens navn og den urt, der kurerer den. Uden Alkymi giver hver brug 50% chance for navnet og, når navnet kendes, 50% chance for urten. Fanger blandt mennesker og elvere kan stille en fuld diagnose som belønning. Undtagen ved pesten kan de også stille diagnosen og give dig en passende urt at spise. Helbredelse ophæver sygdommens egenskabsfradrag og giver immunitet. Opdagelser og immunitet gemmes. Når en urt kurerer sygdommen, erstatter kuren dens normale virkning og næring. Andre urter virker normalt."
       ],
       "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494"
     },
@@ -475,7 +475,7 @@
     "status.darkened": {
       "title": "Dit lys er dæmpet",
       "steps": [
-        "En virkning har dæmpet dit lys. Belysningen svækkes, selv når lampen har brændsel. Tjek tilstanden Darkened og sigtbarheden omkring dig. Mere brændsel alene fjerner ikke virkningen."
+        "En virkning har dæmpet dit lys. Belysningen svækkes, selv når lampen har brændsel. Tjek tilstanden »Formørket« og sigtbarheden omkring dig. Mere brændsel alene fjerner ikke virkningen."
       ],
       "source_sha256": "6d2b01c076d77e9092e837f67a0755600238cf63fb9059b5aeaa3db309b2e54f"
     },
@@ -920,7 +920,7 @@
       "source_sha256": "db3959d8128e9d02bccac6b91ad0523c1dd1b08992d47ad41d6c9e4b0aed0ca5"
     },
     "menu.combat-history": {
-      "title": "Kamplog",
+      "title": "Kamphistorik",
       "steps": [
         "Se angrebs- og undvigelseskast, skadeterninger, beskyttelse og følger. Et angreb, der rammer forbi, giver intet træf. Selv et træf kan blive helt standset af beskyttelse. Kritiske terninger, elementbonusser og bonusser mod bestemte væsner vises hver for sig."
       ],
@@ -934,7 +934,7 @@
       "source_sha256": "0749ed53ec7d78f1d889da0db9c2ac5176771207df4e0a83eaf962859c0bff3d"
     },
     "menu.hints": {
-      "title": "Råd",
+      "title": "Tips",
       "steps": [
         "Her kan du genlæse fundne råd. De gælder bestemte situationer; tjek dit eget udstyr og dine tilstande, før du handler. Skeletråd har en indstilling adskilt fra spilundervisningen."
       ],
@@ -969,14 +969,14 @@
       "source_sha256": "9d477755332035e910fd71a75e2425a8b988de97174006c85bbc1dd45839144d"
     },
     "ability.0.preview": {
-      "title": "Slagkraft (Power)",
+      "title": "Kraft (Power)",
       "steps": [
         "Giver nærkampens skadeterninger 1 ekstra side, men øger også grundintervallet for kritiske træffere med 1. For et våben på 3 lb uden andre ændringer stiger den første kritiske træfmargen fra 10 til 11. En ekstra side og en ekstra kritisk terning er forskellige bonusser."
       ],
       "source_sha256": "e2eceddbfc394a4dfb8e722faa0548bc4e326214cbc3f3a497687508a6a94bcf"
     },
     "ability.1.preview": {
-      "title": "Finesse",
+      "title": "Præcision (Finesse)",
       "steps": [
         "Sænker grundintervallet for kritiske træffere i nærkamp fra 7 til 5. Et våben på 3 lb kræver en margen på 8 i stedet for 10 for én ekstra terning og 16 i stedet for 20 for to. De kritiske tærskler ændres, mens angrebsværdi og almindeligt træfkast er uændrede."
       ],
@@ -998,7 +998,7 @@
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
     "ability.4.preview": {
-      "title": "Mesterskab med stangvåben (Polearm Mastery)",
+      "title": "Stangvåbenmester (Polearm Mastery)",
       "steps": [
         "Når nærkamp er aktiv, får stangvåben +2 til angreb. Vent eller skift fra afstandskamp til nærkamp for at sætte våbnet klar. Det kan da angribe gratis, når en fjende rykker inden for rækkevidde."
       ],
@@ -1012,7 +1012,7 @@
       "source_sha256": "2e97001e09564ae733abf6e13ab874a2f66c63464c571acfc910ab73c61e6dc2"
     },
     "ability.6.preview": {
-      "title": "Opfølgende hug (Follow-Through)",
+      "title": "Følgehug (Follow-Through)",
       "steps": [
         "Dræber du en fjende i nærkamp, kan angrebet fortsætte mod en anden tilstødende fjende. Tænk over mål i nærheden og din ed, før du udløser en række slag."
       ],
@@ -1026,7 +1026,7 @@
       "source_sha256": "75de641144f400737818f200e5d121ef5ee380bada19474e2b5e4b23afd1047e"
     },
     "ability.8.preview": {
-      "title": "Raffinement (Subtlety)",
+      "title": "Finesse (Subtlety)",
       "steps": [
         "Med et egnet enhåndsvåben i nærkamp og den anden hånd tom sænkes det kritiske grundinterval med 2. Et skjold hindrer fordelen. Sammen med Finesse kræver et våben på 3 lb margener på 6 og 12 for én og to ekstra terninger. Særlige træk eller genstande kan udvide kredsen af egnede våben."
       ],
@@ -1090,23 +1090,23 @@
       "source_sha256": "2cd156e91f84b252398b21033159276f973303929066473e826d737625964b0c"
     },
     "ability.20.preview": {
-      "title": "Fordrivelse (Rout)",
+      "title": "Forfølgelse (Rout)",
       "steps": [
         "Giver +5 til behændighed, når du skyder på flygtende fjender. Tjek din ed: Det tapre hjertes ed forbyder at skade dem."
       ],
       "source_sha256": "438830917961ee81cae51b71f3e97927999d2715d2f4c6272fe08d72313c482f"
     },
     "ability.21.preview": {
-      "title": "Pilemageri (Fletchery)",
+      "title": "Pilefremstilling (Fletchery)",
       "steps": [
         "Forbedr pile til +3 uden at miste deres særlige egenskaber. Det tager en tur per pil. Du kan også snitte 3 pile af en fakkel eller 6 af en stav og derved opbruge genstanden. Lærer du selv Pilemageri, fylder løse pile i rygsækken 20% mindre."
       ],
       "source_sha256": "3a4a3f0d5bc5b732e9ca454c67b14183bffc2dc05af2c53f624c4c59ad818ce5"
     },
     "ability.22.preview": {
-      "title": "Bueskydning på klos hold (Point Blank Archery)",
+      "title": "Skud på klos hold (Point Blank Archery)",
       "steps": [
-        "Når du skyder på et tilstødende monster, får netop målet ikke et gratis lejlighedsangreb. Andre årvågne fjender ved siden af dig kan stadig angribe. Med Bueskydning på klos hold kan du bruge et rundt skjold sammen med en kortbue."
+        "Når du skyder på et monster i et nabofelt, får det ikke et gratis angreb. Andre årvågne fjender ved siden af dig kan stadig angribe. Med Bueskydning på klos hold kan du bruge et rundskjold sammen med en kortbue."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
@@ -1140,7 +1140,7 @@
       "source_sha256": "49d949257e1818b8b6ecc363d44a12c23ee0cc9b90036880fc1baad80a4aab6f"
     },
     "ability.27.preview": {
-      "title": "Dødelig pileregn (Deadly Hail)",
+      "title": "Dødbringende hagl (Deadly Hail)",
       "steps": [
         "Når du dræber en fjende med en pil, gør dine pile dobbelt skade på den næste tur. Muligheden er kort; vælg næste mål, før du bruger turen."
       ],
@@ -1154,7 +1154,7 @@
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Skydning i bevægelse (Skirmishing)",
+      "title": "Bevægelig skytte (Skirmishing)",
       "steps": [
         "Flyttede du dig på sidste tur, koster et bueskud kun en halv tur, hvis du kun bærer let rustning. Det første skift mellem aktive buer før næste handling er gratis."
       ],
@@ -1175,7 +1175,7 @@
       "source_sha256": "fdfab145943168f0e48fedd0255cb07fae1ad22f013e47b45f5c8a7b225e71f3"
     },
     "ability.42.preview": {
-      "title": "Parade (Parry)",
+      "title": "Parér (Parry)",
       "steps": [
         "Fordobler undvigelsesbonussen fra dit primære nærkampsvåben. Jo større våbnets undvigelsesbonus er, desto mere får du ud af Parade."
       ],
@@ -1191,7 +1191,7 @@
     "ability.44.preview": {
       "title": "Spring (Leaping)",
       "steps": [
-        "Bevæg dig mod en kløft eller fælde på den foregående tur for at kunne springe over. Tjek landingsfeltet først. Du kan springe over vand, lava, is og giftig syre, men lava brænder stadig i luften. Spring omgår hverken fuglesæder eller spind."
+        "Hvis du på sidste tur bevægede dig hen mod en kløft eller fælde, kan du bruge Spring til at komme over den. Tjek landingsfeltet først. Du kan springe over vand, lava, is og giftig syre, men lava brænder dig også i luften. Du kan ikke springe forbi reder eller spind."
       ],
       "source_sha256": "2cbe715e7c5c192cb5a92a0b1b0d0ebfb91fdb4bd572d08730454df8274f8d1b"
     },
@@ -1210,7 +1210,7 @@
       "source_sha256": "94e82e5b60c86c3622886e8a94ddfeacc803b33c055a32ab2997c53e672a63b8"
     },
     "ability.47.preview": {
-      "title": "Brug af tung rustning (Heavy Armour Use)",
+      "title": "Tung rustning (Heavy Armour Use)",
       "steps": [
         "For hver fulde 15 lb rustning, du har på, får du 1 fast point fysisk beskyttelse. For eksempel giver 30 lb 2 beskyttelse. Xd1 er en fast værdi, mens 1dX er et tilfældigt kast. Bonussen beskytter ikke mod elementskade. Korte og lange ringbrynjer giver også +1 til undvigelse."
       ],
@@ -1224,7 +1224,7 @@
       "source_sha256": "8e8902a1ee8c120da2b461403ea47e685de3a43b9728984bdbd55eb50978fdc7"
     },
     "ability.49.preview": {
-      "title": "Kontrolleret tilbagetog (Controlled Retreat)",
+      "title": "Ordnet tilbagetog (Controlled Retreat)",
       "steps": [
         "Hvis du stod stille på din sidste tur, giver et skridt væk fra en tilstødende fjende et gratis nærkampsangreb. Tjek feltet, du trækker dig tilbage til."
       ],
@@ -1252,14 +1252,14 @@
       "source_sha256": "97a8096a910f3f931fae48805e3388002a738b711f875ef0bebeaf9cd719bf68"
     },
     "ability.62.preview": {
-      "title": "Grusomt hug (Cruel Blow)",
+      "title": "Grusomt slag (Cruel Blow)",
       "steps": [
-        "Kritiske nærkampstræffere kan forvirre fjender efter en prøve mod deres vilje. Får du Grusomt hug fra udstyr, får det også tiden for mindste dybde til at gå hurtigere i samme grad som Deep Call, selv når evnen er slået fra."
+        "Kritiske træffere i nærkamp kan forvirre fjender, hvis de ikke klarer en prøve mod deres vilje. Hvis du har udstyr på, der giver Grusomt hug, stiger mindste dybde lige så hurtigt som med Dybets kald, selv når evnen er slået fra."
       ],
       "source_sha256": "01ac507301606cf32743ae9655433f85a5e5f6a887069a17147cedf1c5c109c9"
     },
     "ability.63.preview": {
-      "title": "Pladsbytte (Exchange Places)",
+      "title": "Byt plads (Exchange Places)",
       "steps": [
         "Brug Pladsbytte til at bytte felt med en tilstødende fjende. Fjenden får et gratis angreb, mens du passerer. Tjek målfeltet og andre fjender, før du bekræfter."
       ],
@@ -1273,7 +1273,7 @@
       "source_sha256": "8da287cf9ee71a0869c8fcddad6ebcfb6d3c0bc63f264d872ed90089ab9d3b3e"
     },
     "ability.65.preview": {
-      "title": "Forsvinden (Vanish)",
+      "title": "Forsvind (Vanish)",
       "steps": [
         "Uden for fjenders synslinje får du +10 til snigen, når du prøver at få dem til at blive intetanende igen. Bryd først synslinjen. Det får dem ikke straks til at glemme dig."
       ],
@@ -1317,7 +1317,7 @@
     "ability.84.preview": {
       "title": "Alkymi (Alchemy)",
       "steps": [
-        "Identificerer automatisk urter, drikke, tryllestave og horn. Under sygdom viser en selvindsigtens ædelsten sygdommens navn og kururt. Drikke med kastevirkning kan hurtigkastes og rammer nedslagsfeltet og alle nabofelter. Ædelstenene Revelation, Fjender og Skatte får +50% rækkevidde."
+        "Du identificerer automatisk urter, drikke, tryllestave og horn. Er du syg, viser en selvkundskabssten sygdommens navn og den urt, der kurerer den. Drikke med kastevirkning kan hurtigkastes og sprøjter ud over nedslagsfeltet og alle nabofelter. Ædelsten med Åbenbaringer, Fjender og Skatte får +50 % rækkevidde."
       ],
       "source_sha256": "6233a61c84c16220f39efc944a19cb897281e867d7f155ce3c90437d55f3b235"
     },
@@ -1329,7 +1329,7 @@
       "source_sha256": "efb56126b165acadc0dc7ab0af6a246a6de8fb400f8469b79de6b3fe8ae3d37d"
     },
     "ability.86.preview": {
-      "title": "Overliste (Outwit)",
+      "title": "Overlist (Outwit)",
       "steps": [
         "Når en fjende opnår en kritisk træffer, prøves din opfattelse mod dens opfattelse. En succes fjerner de ekstra kritiske skadeterninger. Den almindelige træffer kan stadig såre dig."
       ],
@@ -1357,14 +1357,14 @@
       "source_sha256": "c812128d264feb733c88504217f32cec4127b059e3b494ebeca13b03e1da2104"
     },
     "ability.90.preview": {
-      "title": "Ombygning af fælder (Rewire Traps)",
+      "title": "Omstil fælder (Rewire Traps)",
       "steps": [
         "Når du uskadeliggør en egnet fælde, ombygger du i stedet mekanismen. Den skader ikke længere dig, men monstre kan udløse den ændrede fælde. Jo større margen du lykkes med, desto sværere har fjender ved at opdage eller ophæve ændringen."
       ],
       "source_sha256": "d2d212c13d156a22748cc1a0969615835c449d76e813b9e5431d88dce0073c28"
     },
     "ability.100.preview": {
-      "title": "Bryde forbandelser (Curse Breaking)",
+      "title": "Bryd forbandelser (Curse Breaking)",
       "steps": [
         "Bryd almindelige genstandsforbandelser, når du tager genstanden af. Du får en betydelig bonus til identifikation, især af forbandede genstande. Ædelsten med Hellighed kan også fjerne egnede forheksede særegenskaber."
       ],
@@ -1373,7 +1373,7 @@
     "ability.101.preview": {
       "title": "Kanalisering (Channeling)",
       "steps": [
-        "Identificerer automatisk tryllestave og horn. Brug Channel til at overføre ladninger fra en kompatibel stav på gulvet til en stav, du bærer. Horn koster 10 stemme i stedet for 20, og genopladningssten giver dobbelt så mange ladninger tilbage."
+        "Du identificerer automatisk tryllestave og horn. Brug »Kanalisér« til at overføre ladninger fra en passende stav på gulvet til en stav, du bærer. Horn koster 10 stemmepoint i stedet for 20, og genopladningssten giver dobbelt så mange ladninger tilbage."
       ],
       "source_sha256": "3fe56db31f7d409661d9818766e2f8cbbd944fec43f1830031c11ad5b8a3cf7c"
     },
@@ -1455,7 +1455,7 @@
       "source_sha256": "16b9acb9a7bf3d90caad2622fc13f324b165d5b3cdc55c040a4995c88465143c"
     },
     "ability.122.preview": {
-      "title": "Juveler (Jeweller)",
+      "title": "Juvelér (Jeweller)",
       "steps": [
         "Du kan fremstille ringe, amuletter, horn og lyskilder ved en smedje og genkender automatisk deres type. Enkeltgenstandes særlige egenskaber kan stadig kræve identifikation. Når evnen er indlært og aktiv, tæller halvdelen af din permanente ynde med i alt, du smeder."
       ],
@@ -1497,7 +1497,7 @@
       "source_sha256": "318407e939880f8ee4ddb9470d41c8ab1638ba55d156706933b28ba8af096b2a"
     },
     "ability.128.preview": {
-      "title": "Legeringsmester (Alloy mastery)",
+      "title": "Legeringskunst (Alloy mastery)",
       "steps": [
         "Smed udstyr af mithril eller stjernejern, eller brug metallerne til at legere egnede våben og rustninger. Legering øger ikke sværhedsgraden yderligere, men kræver stadig materialet."
       ],
@@ -1651,7 +1651,7 @@
       "source_sha256": "3d0ee17313e137b1f742a3204deec90180913f2a679ab71f63e27d73d8291989"
     },
     "ability.160.preview": {
-      "title": "Mandos’ dom (Mandos' Doom)",
+      "title": "Mandos' dom (Mandos' Doom)",
       "steps": [
         "Mandos’ dom er en opgavebelønning, der giver immunitet mod frygt, hallucinationer, trance, raseri, bedøvelse og forvirring."
       ],
@@ -1686,7 +1686,7 @@
       "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
     },
     "ability.165.preview": {
-      "title": "Niennas barmhjertighedsgave (Nienna's Gift of Mercy)",
+      "title": "Niennas nådegave (Nienna's Gift of Mercy)",
       "steps": [
         "Niennas gave giver op til +10 til snigen ud fra andelen af de sete, ikke-unikke væsner, du har skånet. Skåner du halvdelen, får du +5. Resultatet rundes op. Før du har set nogen, er bonussen 0. Se det aktuelle antal og bonussen i figurarket."
       ],
@@ -1707,7 +1707,7 @@
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "Unikke fjenders bane (Unique Bane)",
+      "title": "Unikbane (Unique Bane)",
       "steps": [
         "Denne opgavebelønning giver +3 til angreb og undvigelse mod unikke monstre."
       ],
@@ -1716,7 +1716,7 @@
     "ability.169.preview": {
       "title": "Lysets ed (Oath of Light)",
       "steps": [
-        "Giver +1 lysradius, så længe eden holdes. Du bryder den ved at udstyre genstande med Darkness eller Unlight. Tjek deres kendte egenskaber før et udstyrsskift."
+        "Lysets ed giver +1 til din lysradius, så længe du holder eden. Tager du udstyr med Mørke eller Ulys på, bryder du eden. Tjek genstandenes kendte egenskaber, før du skifter udstyr."
       ],
       "source_sha256": "c9a4d7d659127b2dff89039fbc41d6eda2359b1ca81d90ef52667d679cecae3b"
     },
@@ -2207,7 +2207,7 @@
     "effect.197": {
       "title": "Åbenbaringer — kendt virkning",
       "steps": [
-        "Afslører terræn i en radius på 10 plus din vilje. Alkymi øger rækkevidden af en Revelation-ædelsten med 50%. Kortlagt terræn afslører ikke nødvendigvis de væsner, der står der."
+        "Afslører terræn i en radius på 10 plus din vilje. Alkymi øger rækkevidden af en ædelsten med Åbenbaringer med 50%. Kortlagt terræn afslører ikke nødvendigvis de væsner, der står der."
       ],
       "source_sha256": "18d5b32c15e3d38d689fdc1cb7bafc3b77474f5dac2b28cefe42ec5e5403d97e"
     },
@@ -2263,7 +2263,7 @@
     "effect.206": {
       "title": "Genopladning — kendt virkning",
       "steps": [
-        "Genoplader en valgt tryllestav. Kanalisering fordobler ladningerne fra en Gem of Genopladning. Tjek staven og dens ladninger, før du bekræfter. Annullerer du valget, bevarer du anvendelsen."
+        "Genoplader en valgt tryllestav. Med Kanalisering giver en genopladningssten dobbelt så mange ladninger tilbage. Tjek staven og dens ladninger, før du bekræfter. Hvis du annullerer valget, bruger du ikke stenen."
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
@@ -2340,7 +2340,7 @@
     "effect.317": {
       "title": "Klarhed — kendt virkning",
       "steps": [
-        "Kurerer bedøvelse, forvirring og hallucinationer og afslutter raseri. Dette er et middel mod tilstande, ikke en almindelig helbredende drik."
+        "Fjerner fortumling, forvirring og hallucinationer og afslutter raseri. Drikken afhjælper disse tilstande, men genopretter ikke tabt helbred."
       ],
       "source_sha256": "b0770b07c8bd1f93e1edd18a8237dcf2f2c24d0b0bd1773476a00809f0e1bfd5"
     },
@@ -2389,28 +2389,28 @@
     "effect.327": {
       "title": "Styrke — kendt virkning",
       "steps": [
-        "Tjek tabet i egenskaben styrke. Mangler der mindst 3 point, genopretter drikken straks 3. Ellers giver den +3 i egenskaben i 20d4 ture og giver op til 3 mistede point tilbage, når bonussen udløber."
+        "Tjek, hvor mange point du har mistet i styrke. Mangler du mindst 3 point, får du straks 3 tilbage i stedet for en midlertidig bonus. Ellers giver drikken +3 i styrke i 20d4 ture. Når bonussen udløber, får du op til 3 mistede point tilbage."
       ],
       "source_sha256": "5edeeab1fbdd03e00295e1fa2cd8c81b216e07b9452e0923769e8b07d7fc05a6"
     },
     "effect.328": {
       "title": "Behændighed — kendt virkning",
       "steps": [
-        "Tjek tabet i egenskaben behændighed. Mangler der mindst 3 point, genopretter drikken straks 3. Ellers giver den +3 i egenskaben i 20d4 ture og giver op til 3 mistede point tilbage, når bonussen udløber."
+        "Tjek, hvor mange point du har mistet i behændighed. Mangler du mindst 3 point, får du straks 3 tilbage i stedet for en midlertidig bonus. Ellers giver drikken +3 i behændighed i 20d4 ture. Når bonussen udløber, får du op til 3 mistede point tilbage."
       ],
       "source_sha256": "d9c5e303c75e3df4c79f6685c279cc6a0f83c64d2036c32c87151ecc62891fad"
     },
     "effect.329": {
       "title": "Udholdenhed — kendt virkning",
       "steps": [
-        "Tjek tabet i egenskaben udholdenhed. Mangler der mindst 3 point, genopretter drikken straks 3. Ellers giver den +3 i egenskaben i 20d4 ture og giver op til 3 mistede point tilbage, når bonussen udløber."
+        "Tjek, hvor mange point du har mistet i udholdenhed. Mangler du mindst 3 point, får du straks 3 tilbage i stedet for en midlertidig bonus. Ellers giver drikken +3 i udholdenhed i 20d4 ture. Når bonussen udløber, får du op til 3 mistede point tilbage."
       ],
       "source_sha256": "7e7c544659380baf745ee7e3926ca9471a1be95556c174f47f466a217bcab59d"
     },
     "effect.330": {
       "title": "Ynde — kendt virkning",
       "steps": [
-        "Tjek tabet i egenskaben ynde. Mangler der mindst 3 point, genopretter drikken straks 3. Ellers giver den +3 i egenskaben i 20d4 ture og giver op til 3 mistede point tilbage, når bonussen udløber."
+        "Tjek, hvor mange point du har mistet i ynde. Mangler du mindst 3 point, får du straks 3 tilbage i stedet for en midlertidig bonus. Ellers giver drikken +3 i ynde i 20d4 ture. Når bonussen udløber, får du op til 3 mistede point tilbage."
       ],
       "source_sha256": "116d947c14644f40a14568a84830c7996c7acdb8eb11555011d5e8eb742f8cac"
     },
@@ -2461,21 +2461,21 @@
       "steps": [
         "Giver raseri i 10d4 ture: +1 styrke og udholdenhed, -1 behændighed og ynde, et særligt nærkampsangreb og frygtmodstand. Raseri begrænser opmærksomhed og snigen. Urten giver almindelig næring. Er den kuren for din nuværende sygdom, kurerer den i stedet sygdommen og fjerner dens egenskabsfradrag uden raseri eller næring. Ellers virker den normalt."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Næring — kendt virkning",
       "steps": [
         "Giver næring til omkring 2000 almindelige ture. Forbruget afhænger af dine aktuelle modifikatorer. Er urten kuren for din nuværende sygdom, kurerer den i stedet sygdommen og fjerner dens fradrag uden sædvanlig virkning eller næring. Ellers virker den normalt."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Skræk — kendt virkning",
       "steps": [
         "Standser din beskyttelse ikke frygten, får du frygt i 10d4 ture og øget hastighed i 5d4 ture. Hvis frygten blokeres, bortfalder også hastighedsfordelen. Urten giver almindelig næring. Er den kuren for din nuværende sygdom, kurerer den i stedet sygdommen og ophæver dens fradrag uden sædvanlig virkning eller næring. Ellers virker den normalt."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "Heling — kendt virkning",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Giver op til 3 drænede point tilbage i hver egenskab og giver almindelig urtenæring. Den fjerner ikke uvedkommende udstyrsfradrag. Er urten kuren for din nuværende sygdom, kurerer den i stedet sygdommen og ophæver dens fradrag uden sædvanlig virkning eller næring. Ellers virker den normalt."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Tomhed — kendt virkning",
       "steps": [
         "Den normale virkning fjerner næring svarende til omkring 1000 almindelige ture og kan forværre sulten. Er urten kuren for din nuværende sygdom, kurerer den i stedet sygdommen og ophæver dens fradrag uden sædvanlig virkning eller næring. Ellers virker den normalt."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Syner — kendt virkning",
       "steps": [
         "Giver hallucinationer i 80d4 ture, men helbreder blindhed. Husk det, hvis du vil genvinde synet. Hvis urten er kuren mod din nuværende sygdom, helbreder den sygdommen og ophæver dens egenskabsfradrag i stedet for at give sin normale virkning og næring. Ellers virker den som normalt."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Trance — kendt virkning",
       "steps": [
         "Kan bringe dig i trance i 10d4 ture. Under trancen kan du ikke vælge almindelige handlinger. Gem urten, hvis du ikke vil løbe risikoen. Er den kuren mod din nuværende sygdom, kurerer den i stedet sygdommen og fjerner dens egenskabsfradrag uden normal virkning eller næring. Ellers virker den som normalt."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Svaghed — kendt virkning",
       "steps": [
         "Dræner 1 styrke og giver almindelig urtenæring. Næringen ophæver ikke egenskabstabet. Er urten kuren for din nuværende sygdom, kurerer den i stedet sygdommen og ophæver dens fradrag uden sædvanlig virkning eller næring. Ellers virker den normalt."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Sygdom — kendt virkning",
       "steps": [
         "Urten giver normalt næring og forsøger at smitte en rask person med sygdom. Smitte giver -1 udholdenhed og derefter -1 til en tilfældig egenskab hver 150. spillertur (300 med Hardiness), indtil sygdommen kureres. Hvile er ikke en kur. Lægeurt, helbredende drik og Miruvor kurerer enhver sygdom og fjerner dens fradrag. Er denne urt kuren for den sygdom, du allerede har, helbreder den og ophæver fradragene i stedet for at smitte eller give næring. Ellers virker den normalt."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "Et stykke mørkt brød — kendt virkning",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Vælg aktivt kastevåben",
       "steps": [
-        "Åbn »Skift aktivt våben«, og vælg rækken »Throwing« for det klargjorte kastevåben. Et spyd kan også stå i en særskilt række for nærkamp, »Melee«. Vælg »Throwing« til denne øvelse. Tjek, hvilket våben og skjold der bliver aktive, og bekræft. Spring lektionen over for at beholde din nuværende opsætning."
+        "Åbn »Skift aktivt våben«, og vælg rækken »Kast« for et klargjort våben. Et spyd kan også have sin egen række under »Nærkamp«. Vælg »Kast« til denne øvelse. Tjek, hvilket våben og skjold der bliver aktive, og bekræft. Spring lektionen over for at beholde din nuværende opsætning."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -2704,7 +2704,7 @@
     "advancement.song": {
       "title": "En sang er tilgængelig",
       "steps": [
-        "Du har en sang til rådighed. Se dens virkning og pris i stemme under Songs, og vælg hvornår du vil begynde. Sang tager tid og forhindrer stemmens genopretning, indtil du holder op. Tjek om din ed forbyder sang."
+        "Du har en sang til rådighed. Se under »Sange«, hvad sangen gør, og hvor mange stemmepoint den koster. Vælg derefter, hvornår du vil begynde. Sang tager tid, og du genvinder ikke stemmepoint, mens du synger. Tjek, om din ed forbyder sang."
       ],
       "source_sha256": "2b4161dcbbd69c5bd45ee2c74afed130b628a8d85a4ad4b9dd5031559f78ea79"
     },
@@ -2732,7 +2732,7 @@
     "tale.curse": {
       "title": "En forbandelse er afsløret",
       "steps": [
-        "{detail} En af fortællingens forbandelser er blevet afsløret. Se virkning og antal lag i Known Curses. Den kan ramme flere helte, i modsætning til en almindelig forbandet genstand."
+        "{detail} En af fortællingens forbandelser er blevet afsløret. Se virkning og antal lag under »Kendte forbandelser«. Den kan ramme flere helte, i modsætning til en almindelig forbandet genstand."
       ],
       "source_sha256": "643c4cbab6770e7477f7c02610dba41bb45d22e064014e86effdc4c084978e56"
     },
@@ -3145,7 +3145,7 @@
     "monster.rf2_crippling": {
       "title": "Fjendens evne: Hæmmende skud",
       "steps": [
-        "En kritisk afstandstræffer fra væsnet kan sænke din fart. Tjek både skaden og tilstanden Slow bagefter."
+        "Et kritisk skud fra væsnet kan sænke din hastighed. Tjek både skaden og din hastighed, hvis du bliver ramt."
       ],
       "source_sha256": "ad08ad694b88f3b7d0c3088965a30e84710c1c072a50b5d27124fdda735707a3"
     },
@@ -3460,98 +3460,98 @@
     "monster.rf3_orc": {
       "title": "Viden om væsner: orker",
       "steps": [
-        "Væsnet tilhører gruppen Orc. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen orker. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
     "monster.rf3_troll": {
       "title": "Viden om væsner: trolde",
       "steps": [
-        "Væsnet tilhører gruppen Troll. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen trolde. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "bb4f5e7e8c6d985ce34076876ff37496bae6e2e3501a92db5bb13411d4adfc9c"
     },
     "monster.rf3_serpent": {
       "title": "Viden om væsner: slanger",
       "steps": [
-        "Væsnet tilhører gruppen Serpent. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen slanger. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "59e1937d197421e2e0a991f662d7f2e919efbddeee7d57a766a2d80115694d32"
     },
     "monster.rf3_dragon": {
       "title": "Viden om væsner: drager",
       "steps": [
-        "Væsnet tilhører gruppen Dragon. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen drager. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "62a62f36848c19625aefd68454174097637ead7cf688fbb9e661efbdeefd5584"
     },
     "monster.rf3_rauko": {
       "title": "Viden om væsner: raukar",
       "steps": [
-        "Væsnet tilhører gruppen Rauko. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen raukar. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "c2e1cfb9b22dbcd2cf0282e230d258037b02d8a45a92bf903a831255cb72cc8e"
     },
     "monster.rf3_undead": {
       "title": "Viden om væsner: udøde",
       "steps": [
-        "Væsnet tilhører gruppen Undead. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen udøde. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "7a07530b0a77f333bdb10606df0f3a46d2ba0639edd7f62a668cd90eb7722399"
     },
     "monster.rf3_spider": {
       "title": "Viden om væsner: edderkopper",
       "steps": [
-        "Væsnet tilhører gruppen Spider. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen edderkopper. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "722968511d39432f2a4e6369d26b625bc348f9349da66745d208d08ed0684be9"
     },
     "monster.rf3_wolf": {
       "title": "Viden om væsner: ulve",
       "steps": [
-        "Væsnet tilhører gruppen Wolf. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen ulve. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "2e143df4acfbf23db8b83fbc6063a1af2a94992d3611f360e81f35d0c99d2739"
     },
     "monster.rf3_man": {
       "title": "Viden om væsner: mennesker",
       "steps": [
-        "Væsnet tilhører gruppen Man. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen mennesker. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "ea3d3f83319aa153f47acca8bea73da6f7a2767415e230fd55285a3391708dcc"
     },
     "monster.rf3_elf": {
       "title": "Viden om væsner: elvere",
       "steps": [
-        "Væsnet tilhører gruppen Elf. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen elvere. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "a4b1a93168ff01e7487c3560a49f9a7fe24911de2cbcf0c9ee83c60e6963e7e1"
     },
     "monster.rf3_giant": {
       "title": "Viden om væsner: kæmper",
       "steps": [
-        "Væsnet tilhører gruppen Giant. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen kæmper. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "f34ff935eaf867a245a3c84995a1c18abbd957e3e89360c5affa426cb149329f"
     },
     "monster.rf3_cat": {
       "title": "Viden om væsner: kattedyr",
       "steps": [
-        "Væsnet tilhører gruppen Cat. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen kattedyr. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "e70eb1c4441e1097f04882db3a1e24e5e6d064beb6ea10558ce1b1487c91a045"
     },
     "monster.rf3_horror": {
       "title": "Viden om væsner: rædsler",
       "steps": [
-        "Væsnet tilhører gruppen Horror. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen rædsler. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "989f9abe4857c60c9e33955655053c081580d90f27e24dce374fa793bf5abf22"
     },
     "monster.rf3_vampire": {
       "title": "Viden om væsner: vampyrer",
       "steps": [
-        "Væsnet tilhører gruppen Vampire. Tjek hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Deres virkninger kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
+        "Væsnet tilhører gruppen vampyrer. Tjek, hvilke fjender våbnets særlige bonusser, evnen Bane, dine opgaver og din ed gælder for. Virkningerne kan afhænge af væsnets type. Andre egenskaber skal opdages særskilt."
       ],
       "source_sha256": "9acdbdf034fb6f517ac6777e0d382f4aa0f7c321b9bb88e781dd71fb002f1df5"
     },
@@ -3619,7 +3619,7 @@
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },
     "status.was_entranced": {
-      "title": "Opvågning af trance",
+      "title": "Opvågning fra trance",
       "steps": [
         "Trancen er netop ophørt. I et kort stykke tid er du beskyttet mod ny trance og har dermed mulighed for at handle. Vælg et sikkert næste skridt, før beskyttelsen udløber."
       ],
@@ -3635,7 +3635,7 @@
     "status.focused": {
       "title": "Fokuseret angreb er klar",
       "steps": [
-        "Efter at have ventet har du gjort Focused Attack klar. Dit næste angreb kan få en bonus svarende til halvdelen af din opfattelse. Bevægelse eller en anden handling kan koste dig muligheden."
+        "Du har gjort Fokuseret angreb klar ved at vente. Dit næste angreb kan få en bonus svarende til halvdelen af din opfattelse. Du kan miste muligheden, hvis du bevæger dig eller gør noget andet."
       ],
       "source_sha256": "4170119f50fd0350684ee363c5da1e5993094d4f0de7d47e2debced0b7adfd7a"
     },
@@ -3656,7 +3656,7 @@
     "status.singing": {
       "title": "Du synger",
       "steps": [
-        "Du synger den viste sang og eventuelt et sidetema. Sang bruger stemme over tid, og stemmen kan ikke genopbygges, mens du synger. Stop via Songs, når virkningen ikke længere er nyttig."
+        "Du synger den viste sang og eventuelt et sidetema. Du bruger stemmepoint, så længe du synger, og du kan først genvinde dem, når du holder op. Stop sangen i menuen »Sange«, når virkningen ikke længere er nyttig."
       ],
       "source_sha256": "65e95be5e4d1f22df220ef758c5d490f52c09559966ed87323f7d95df80e0590"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Vælg det udstyr, du vil tage på eller holde i hånden.",
     "Select an item to preview.": "Vælg en genstand at undersøge.",
     "Select the required item and choose Use.": "Vælg den genstand, du skal bruge, og vælg derefter »Brug«.",
-    "Choose a Throwing row, then confirm the change.": "Vælg rækken »Throwing« for kastevåben, og bekræft skiftet.",
+    "Choose a Throwing row, then confirm the change.": "Vælg en række med »Kast«, og bekræft skiftet.",
     "Make the requested selection in the open menu.": "Foretag det ønskede valg i den åbne menu.",
     "Throw active weapon": "Kast det aktive våben",
     "Attack": "Angrib",

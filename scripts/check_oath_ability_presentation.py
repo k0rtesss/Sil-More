@@ -16,6 +16,9 @@ BUILD = ROOT / "build-standard"
 OUT = ROOT / "scripts/output/oath-ability-presentation"
 
 CHECKS = r'''
+#include "tutorial/tutorial.h"
+/* birth-internal.h would bring in the fixture's unguarded externs.h twice. */
+void birth_format_ability_hint(int skill, int ability, char* buf, size_t buflen);
 #undef assert
 #define assert(expr) do { if (!(expr)) { fprintf(stderr, "%s line %d\n", #expr, __LINE__); exit(1); } } while (0)
 
@@ -32,7 +35,7 @@ static ability_browser_entry special_entry(int ability)
     ability_browser_entry entry = {0};
     entry.abilitynum = ability;
     entry.b_ptr = &b_info[ability_index(S_SPC, ability)];
-    SDL_strlcpy(entry.name, b_name + entry.b_ptr->name, sizeof(entry.name));
+    SDL_strlcpy(entry.name, ability_display_name(entry.b_ptr), sizeof(entry.name));
     p_ptr->have_ability[S_SPC][ability] = true;
     p_ptr->innate_ability[S_SPC][ability] = true;
     return entry;
@@ -86,6 +89,70 @@ static void check_oaths(void)
     death_spectator_mode = false; p_ptr->is_dead = false;
     puts("Classic oath browser: four correct effects, gifts grant/off, intact oath off, broken oath lost, living/dead/Final Look text and free browsing PASS.");
 }
+
+static bool controller;
+bool __wrap_steamdeck_controls_active(void) { return controller; }
+void __wrap_controller_prompt_label_no_sticks(int key, cptr fallback, char *out, size_t size)
+{
+    SDL_strlcpy(out, key == 'z' ? "RB" : key == '-' ? "LT" : key == 'X' ? "RT" : fallback, size);
+}
+
+static void check_translated_descriptions(void)
+{
+    size_t count;
+    const tutorial_locale *locales = tutorial_available_locales(&count);
+    const int commands[] = {4, 21, 63};
+    const cptr buttons[] = {"RB/5", "LT", "RT"};
+    for (size_t i = 1; i < count; ++i) {
+        ability_set_language(locales[i].code);
+        assert(streq(ui_language(), "en"));
+        char song[384];
+        cptr freedom = ability_text("Current effect: +1 free action while singing.");
+        assert(!streq(freedom, "Current effect: +1 free action while singing."));
+        assert(ability_browser_song_bonus_text(&b_info[143], song, sizeof(song)));
+        assert(strstr(song, freedom) && strstr(song, ability_text("1 Voice per 3 turns")));
+        char bane[96];
+        ability_format_bane(bane, sizeof(bane), &b_info[85], "Spider");
+        assert(strstr(bane, ability_display_name(&b_info[85])));
+        assert(strstr(bane, ability_text("Spider")));
+        controller = true;
+        for (size_t n = 0; n < N_ELEMENTS(commands); ++n) {
+            char text[2048];
+            cptr effect = ability_display_effect(&b_info[commands[n]]);
+            cptr adapted = ability_menu_controller_text(effect, text, sizeof(text));
+            assert(strstr(adapted, buttons[n]));
+            assert(strlen(adapted) + 10 >= strlen(effect));
+        }
+        controller = false;
+        char hint[2048];
+        birth_format_ability_hint(S_MEL, MEL_THROWING, hint, sizeof(hint));
+        assert(strstr(hint, ability_display_name(&b_info[3])));
+        assert(strstr(hint, ability_display_effect(&b_info[3])));
+
+        for (int id = 0; id < z_info->b_max; ++id) {
+            const ability_type *definition = &b_info[id];
+            if (!definition->name || definition->skilltype != S_SPC) continue;
+            int oath = ability_browser_oath_for_special(definition->abilitynum);
+            if (!oath) continue;
+            ability_browser_entry entry = special_entry(definition->abilitynum);
+            p_ptr->oaths_broken = (byte)(1U << (oath - 1));
+            for (int dead = 0; dead < 2; ++dead) {
+                p_ptr->is_dead = dead;
+                cptr message = ability_broken_oath_text(definition, oath, dead);
+                assert(!streq(message, dead ? oath_death_message(oath) : oath_permanent_message(oath)));
+                ability_browser_desc_line lines[ABILITY_BROWSER_DESC_MAX_LINES];
+                int n = ability_browser_build_description(S_SPC, &entry, lines, 100);
+                char start[32];
+                int bytes = utf8_safe_prefix_len(message, MIN(22, (int)strlen(message)));
+                strnfmt(start, sizeof(start), "%.*s", bytes, message);
+                assert(description_has(lines, n, start));
+            }
+        }
+        p_ptr->is_dead = false;
+    }
+    ui_language_cleanup();
+    puts("Translated ability hints, controller substitutions and six living/dead oath descriptions PASS.");
+}
 '''
 
 
@@ -97,10 +164,11 @@ def main():
     # ENGINE_FIXTURE already includes this unguarded declaration header.
     browser = browser.replace('#include "externs.h"\n', "", 1)
     init = ENGINE_FIXTURE[ENGINE_FIXTURE.index("int main(int argc,char** argv)"):]
-    init = init[:init.index("    check_templates();")]
+    init = init[:init.index("    check_templates();")].replace(
+        "assert(argc==3);", "assert(argc==4); ANGBAND_DIR_HELP=argv[3];")
     source = OUT / "check.c"
     source.write_text(prefix + browser + "\n" + CHECKS + init +
-                      "    check_oaths(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
+                      "    check_oaths(); check_translated_descriptions(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
     objects = shlex.split((BUILD / "CMakeFiles/sil-more.dir/objects1.rsp").read_text())
     response = OUT / "objects.rsp"
     response.write_text("\n".join('"' + obj + '"' for obj in objects
@@ -113,10 +181,11 @@ def main():
     exe = OUT / "check.exe"
     subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0",
                     "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source), "@" + str(response),
-                    "@CMakeFiles/sil-more.dir/linkLibs.rsp", "-o", str(exe)],
+                    "@CMakeFiles/sil-more.dir/linkLibs.rsp", "-Wl,--wrap=steamdeck_controls_active",
+                    "-Wl,--wrap=controller_prompt_label_no_sticks", "-o", str(exe)],
                    cwd=BUILD, env=env, check=True)
     with tempfile.TemporaryDirectory(prefix="fixture-", dir=OUT) as state:
-        subprocess.run([str(exe), str(ROOT / "lib/edit"), state], cwd=state,
+        subprocess.run([str(exe), str(ROOT / "lib/edit"), state, str(ROOT / "lib/help")], cwd=state,
                        env=env, check=True, timeout=15)
 
 

@@ -4,6 +4,7 @@ This compiles the header and summary functions against a small terminal
 fixture; it does not use a shared build, device, or player save.
 """
 from pathlib import Path
+import json
 import os
 import shutil
 import subprocess
@@ -25,6 +26,7 @@ def function(marker):
 
 
 markers = [
+    "static int browser_group_content_width(",
     "static int equipment_entry_wrap_take(",
     "static bool equipment_entry_wrap_next(",
     "static void supply_put_fitted(",
@@ -45,8 +47,12 @@ markers = [
     "static void supply_draw_page_header(",
     "static int supply_browser_page_click_choice(",
     "static void supply_register_page_tabs(",
+    "static void equipment_entry_init_columns(",
+    "static cptr supply_touch_row_action_text(",
 ]
-production = "\n".join(function(marker) for marker in markers)
+columns = SOURCE[SOURCE.index("typedef struct equipment_entry_columns"):
+                 SOURCE.index("static void equipment_entry_init_columns(")]
+production = columns + "\n".join(function(marker) for marker in markers)
 
 HARNESS = r"""
 #include <assert.h>
@@ -61,13 +67,14 @@ typedef enum { SUPPLY_MENU_PAGE_EQUIPPED, SUPPLY_MENU_PAGE_INVENTORY,
     SUPPLY_MENU_PAGE_JEWELRY, SUPPLY_MENU_PAGE_SUPPLIES } supply_menu_page;
 typedef struct {
  int title_row,tabs_row,header_row,divider_row,list_row,list_rows,term_wid;
- int group_row,group_rows,entry_header_row,entry_row,entry_rows;
+ int group_col,group_row,group_rows,entry_header_row,entry_row,entry_rows,list_col,list_w;
  bool stacked;
 } knowledge_browser_layout;
 static struct {int wid,hgt;} state={77,24},*Term=&state;
 static bool handheld,touch_only,bigger,portrait;
 #define USE_SDL
 #define MIN(a,b) ((a)<(b)?(a):(b))
+#define MAX(a,b) ((a)>(b)?(a):(b))
 #define TERM_L_BLUE 14
 #define TERM_SLATE 2
 #define TERM_L_DARK 8
@@ -89,7 +96,17 @@ static int font_controls_start, font_controls_rows;
 static int sdl_menu_font_button_available_columns(int row,int columns){
  return row<font_controls_rows?MIN(columns,font_controls_start):columns;
 }
-static cptr ui_text(cptr text){return text;}
+static bool use_bigtile;
+typedef struct {cptr where;} equipment_list_entry;
+static cptr equipment_entry_source_text(equipment_list_entry *entry,char *buf,size_t n){
+ return entry->where;
+}
+static cptr keys[]={"Volume","Weight","V(qt)","W(lb)","Where","delete"};
+static cptr *translations;
+static cptr ui_text(cptr text){
+ if(translations)for(int i=0;i<6;i++)if(!strcmp(keys[i],text))return translations[i];
+ return text;
+}
 static int utf8_sequence_len_n(cptr s,int n){return n&&*s?1:0;}
 static int utf8_display_width_n(cptr s,int n){return n;}
 static int utf8_safe_prefix_len(cptr s,int n){return n;}
@@ -132,6 +149,9 @@ int main(void){
   assert(sdl_touch_only_device_active()==!controller);
   knowledge_browser_layout l={.title_row=0,.tabs_row=1,
    .header_row=p?4:2,.term_wid=Term->wid};
+  /* Full-width counts must clear the scrollbar, split panes have a gutter. */
+  assert(browser_group_content_width(&l,Term->wid)==Term->wid-1);
+  assert(browser_group_content_width(&l,Term->wid/3)==Term->wid/3);
   clear();supply_draw_page_header(&l,SUPPLY_MENU_PAGE_SUPPLIES,-1,title);
   supply_register_page_tabs(&l,SUPPLY_MENU_PAGE_SUPPLIES);
   assert(!strstr(screen[0],"..."));
@@ -180,7 +200,45 @@ int main(void){
  supply_register_page_tabs(&l,SUPPLY_MENU_PAGE_SUPPLIES);
  assert(screen[0][9]=='>'&&screen[0][10]==' '&&click_count==2);
  assert(click_col[1]==9&&click_width[1]==1);
- puts("Inventory header wrapping, font-control clearance, and tab navigation PASS");
+ /* Long translated captions must fit in the actual byte-counted columns.
+    If the columns cannot fit, keep all values on the item's wrapped lines. */
+ equipment_list_entry item={"A very long translated destination slot name"};
+ for(int i=0;i<sizeof(catalogs)/sizeof(catalogs[0]);i++){
+  translations=catalogs[i];
+  assert(!strcmp(supply_touch_row_action_text(false,false,true,"use"),translations[5]));
+  for(int mode=0;mode<16;mode++)for(int width=20;width<=100;width++){
+   bool equipped=mode&1,source=mode&2;
+   portrait=mode&4;bigger=mode&8;
+   l.term_wid=width;l.list_col=width>=60?22:0;l.list_w=width-l.list_col;
+   equipment_entry_columns cols;
+   equipment_entry_init_columns(&l,&item,1,source,equipped,&cols);
+   assert(cols.name_w>=12);
+   if(cols.inline_metadata){
+    assert(cols.inline_source==source&&cols.name_col+cols.name_w==width);
+    assert(!cols.show_weight&&!cols.show_volume&&!cols.show_source);
+    continue;
+   }
+   assert(cols.show_weight&&cols.show_volume&&cols.show_source==source);
+   assert(cols.name_col+cols.name_w<cols.volume_col);
+   assert(cols.volume_w>=strlen(ui_text(portrait?"V(qt)":"Volume")));
+   assert(cols.weight_w>=strlen(ui_text(portrait?"W(lb)":"Weight")));
+   assert(cols.volume_col+cols.volume_w<cols.weight_col);
+   assert(cols.weight_col+cols.weight_w<=width);
+   if(source){
+    assert(cols.source_w>=strlen(ui_text("Where")));
+    assert(cols.weight_col+cols.weight_w<cols.source_col);
+    assert(cols.source_col+cols.source_w==width);
+   }
+  }
+ }
+ equipment_list_entry long_slot={"Светлина"};
+ equipment_entry_columns narrow;
+ portrait=false;bigger=true;translations=catalogs[0];
+ l.term_wid=80;l.list_col=31;l.list_w=49;
+ equipment_entry_init_columns(&l,&long_slot,1,true,true,&narrow);
+ assert(narrow.inline_metadata && narrow.inline_source);
+ assert(narrow.name_col+narrow.name_w==80);
+ puts("Inventory header wrapping, translated columns and tab navigation PASS");
 }
 """
 
@@ -192,6 +250,15 @@ if msys.exists():
 with tempfile.TemporaryDirectory(prefix="sil-mobile-headers-") as directory:
     source = Path(directory) / "test.c"
     exe = Path(directory) / ("test.exe" if os.name == "nt" else "test")
-    source.write_text(HARNESS + production + MAIN, encoding="utf-8")
+    keys = ("Volume", "Weight", "V(qt)", "W(lb)", "Where", "delete")
+    rows = [keys]
+    for path in sorted((ROOT / "lib/help").glob("ui.??.json")):
+        catalog = json.loads(path.read_text(encoding="utf-8-sig"))["strings"]
+        rows.append([catalog.get(key, key) for key in keys])
+    catalogs = "static cptr catalogs[][6]={\n" + ",\n".join(
+        "{" + ",".join(json.dumps(value, ensure_ascii=False) for value in row) + "}"
+        for row in rows
+    ) + "};\n"
+    source.write_text(HARNESS + catalogs + production + MAIN, encoding="utf-8")
     subprocess.run([cc, "-std=c17", str(source), "-o", str(exe)], check=True, env=env)
     subprocess.run([str(exe)], check=True, env=env)

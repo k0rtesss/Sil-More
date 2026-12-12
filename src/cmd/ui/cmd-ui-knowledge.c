@@ -737,8 +737,6 @@ static cptr do_cmd_challenge_text[14]
  */
 void ghost_challenge(void)
 {
-    monster_race* r_ptr = &r_info[r_ghost];
-
     /*paranoia*/
     /* Check there is a name/ghost first */
     if (ghost_name[0] == '\0')
@@ -748,7 +746,7 @@ void ghost_challenge(void)
         return;
     }
 
-    msg_format("%^s, the %^s %s", ghost_name, r_name + r_ptr->name,
+    msg_format("%^s, the %^s %s", ghost_name, monster_display_name(r_ghost),
         do_cmd_challenge_text[rand_int(14)]);
 
     message_flush();
@@ -1170,9 +1168,10 @@ static void describe_supply_group_status(int group_idx, int term_wid,
             ui_text("Jewelry Pouch: rings and amulets."), len);
         break;
     case SUPPLY_GROUP_SUPPLY:
-        SDL_strlcpy(buf,
-            ui_text("All supply-cache entries. Press a listed letter to use that item."),
-            len);
+        if (!sdl_touch_only_device_active())
+            SDL_strlcpy(buf,
+                ui_text("All supply-cache entries. Press a listed letter to use that item."),
+                len);
         break;
     case SUPPLY_GROUP_JEWELRY_PRESETS:
         if (term_wid <= 42)
@@ -1261,29 +1260,6 @@ static void build_supply_weight_summary(char* buf, size_t buflen, int term_wid,
         light_weight / 10, light_weight % 10,
         lamp_oil, lamp_capacity);
     SDL_strlcpy(buf, temp, buflen);
-}
-
-static void strip_supply_light_turns_suffix(char* name)
-{
-    char* suffix;
-
-    if (!name)
-        return;
-
-    suffix = strstr(name, " (");
-    while (suffix)
-    {
-        char* turns = suffix + 2;
-        while (isdigit((unsigned char)*turns))
-            turns++;
-        if (turns > suffix + 2 && strncmp(turns, " turns)", 7) == 0)
-        {
-            /* Keep the identification status and inscriptions after fuel. */
-            memmove(suffix, turns + 7, strlen(turns + 7) + 1);
-            return;
-        }
-        suffix = strstr(suffix + 2, " (");
-    }
 }
 
 static object_type* supply_entry_display_object(const supply_list_entry* entry,
@@ -1477,20 +1453,15 @@ static void supply_entry_display_name(char* buf, size_t buflen,
         return;
     }
 
-    if (current_group == SUPPLY_GROUP_JEWELRY
-        || current_group == SUPPLY_GROUP_LIGHTS)
+    if (current_group == SUPPLY_GROUP_LIGHTS)
+        object_desc_without_fuel(buf, buflen, o_ptr);
+    else if (current_group == SUPPLY_GROUP_JEWELRY)
         object_desc(buf, buflen, o_ptr, true, 3);
     else
         object_desc(buf, buflen, o_ptr, false, 0);
     supply_strip_leading_name_unit(buf);
 
-    if (current_group == SUPPLY_GROUP_LIGHTS)
-    {
-        strip_supply_light_turns_suffix(buf);
-        if (entry->equipped)
-            SDL_strlcat(buf, ui_text(" [equipped]"), buflen);
-    }
-    else if (current_group == SUPPLY_GROUP_JEWELRY)
+    if (current_group == SUPPLY_GROUP_LIGHTS || current_group == SUPPLY_GROUP_JEWELRY)
     {
         if (entry->equipped)
             SDL_strlcat(buf, ui_text(" [equipped]"), buflen);
@@ -3277,6 +3248,17 @@ static int supply_entry_row_offset(const knowledge_browser_layout* layout,
     }
 
     return offset;
+}
+
+/* Side-by-side lists already have a gutter before the divider. In a
+ * full-width list the scroll indicator overlays the last cell. Keep the
+ * count clear of it without narrowing the selection or touch region. */
+static int browser_group_content_width(
+    const knowledge_browser_layout* layout, int width)
+{
+    if (width > 3 && layout->group_col + width == layout->term_wid)
+        return width - 1;
+    return width;
 }
 
 static void display_supply_group_list(int col, int row, int wid,
@@ -5146,7 +5128,8 @@ static int equipment_entry_wrapped_rows(cptr text, int width);
 static void equipment_group_row_offsets(const knowledge_browser_layout* layout,
     int offsets[EQUIPMENT_MENU_SLOT_COUNT + 1])
 {
-    int text_w = layout->group_w - (use_bigtile ? 2 : 1) - 3;
+    int text_w = browser_group_content_width(layout, layout->group_w)
+        - (use_bigtile ? 2 : 1) - 3;
 
     offsets[0] = 0;
     for (int i = 0; i < EQUIPMENT_MENU_SLOT_COUNT; ++i)
@@ -5316,10 +5299,12 @@ static void equipment_entry_init_columns(const knowledge_browser_layout* layout,
     const bool compact_units = sdl_mobile_portrait_layout_active();
     cptr volume_heading = ui_text(compact_units ? "V(qt)" : "Volume");
     cptr weight_heading = ui_text(compact_units ? "W(lb)" : "Weight");
-    int volume_w = compact_units ? 5 : 8;
-    int weight_w = compact_units ? 5 : 8;
+    /* Term_putstr budgets one cell per UTF-8 byte in both browsers. */
+    int volume_w = MAX(compact_units ? 5 : 8, (int)strlen(volume_heading));
+    int weight_w = MAX(compact_units ? 5 : 8, (int)strlen(weight_heading));
     int sym_w = use_bigtile ? 2 : 1;
-    const int min_name_w = 6;
+    const int min_name_w = 12;
+    const int where_w = show_source ? (int)strlen(ui_text("Where")) : 0;
     int list_right;
     int right_edge;
 
@@ -5332,12 +5317,6 @@ static void equipment_entry_init_columns(const knowledge_browser_layout* layout,
     if (!layout)
         return;
 
-    if (equipped)
-    {
-        volume_w = MAX(volume_w, (int)strlen(volume_heading));
-        weight_w = MAX(weight_w, (int)strlen(weight_heading));
-    }
-
     cols->name_col = layout->list_col + sym_w + 1;
     list_right = layout->list_col + layout->list_w;
     if (list_right > layout->term_wid)
@@ -5347,8 +5326,8 @@ static void equipment_entry_init_columns(const knowledge_browser_layout* layout,
 
     if (((get_sdl_menu_bigger_font() || (equipped && compact_units))
             && layout->term_wid < 55)
-        || (equipped && list_right - cols->name_col
-            < min_name_w + volume_w + weight_w + 2))
+        || list_right - cols->name_col
+            < min_name_w + volume_w + weight_w + 2 + (show_source ? where_w + 1 : 0))
     {
         cols->name_w = MAX(1, list_right - cols->name_col);
         cols->inline_metadata = true;
@@ -5356,35 +5335,44 @@ static void equipment_entry_init_columns(const knowledge_browser_layout* layout,
         return;
     }
 
-    cols->show_weight =
-        (list_right - cols->name_col) >= (min_name_w + 1 + weight_w);
-    cols->weight_w = cols->show_weight ? weight_w : 0;
-    cols->show_volume =
-        (list_right - cols->name_col)
-            >= (min_name_w + 1 + volume_w + 1 + weight_w);
-    cols->volume_w = cols->show_volume ? volume_w : 0;
-
     if (show_source && entries)
     {
         /* Keep long translated slot names from hiding item names. Source
          * text can wrap within its column when there is room. */
         int entry_width = list_right - cols->name_col;
-        int max_source_w = MIN(entry_width - min_name_w, entry_width / 3);
-        int width = (int)strlen(ui_text("Where"));
-
-        if (equipped)
-            max_source_w = MIN(max_source_w,
-                entry_width - min_name_w - volume_w - weight_w - 3);
+        int max_source_w = MIN(entry_width - min_name_w - volume_w - weight_w - 3,
+            MAX(where_w, entry_width / 3));
+        int width = where_w;
 
         for (int idx = 0; idx < entry_cnt; idx++)
         {
-            char source_buf[24];
+            char source_buf[96];
             cptr source;
 
             source = equipment_entry_source_text(&entries[idx], source_buf,
                 sizeof(source_buf));
             if (!source || !source[0])
                 continue;
+
+            /* A slot name such as Светлина can exceed the column by a
+             * single character. Use the existing full-width equipment rows
+             * instead of splitting the word and squeezing the item name. */
+            if (equipped)
+            {
+                for (cptr word = source; *word;)
+                {
+                    size_t bytes = strcspn(word, " \t\n");
+                    if (bytes > (size_t)max_source_w)
+                    {
+                        cols->name_w = entry_width;
+                        cols->inline_metadata = true;
+                        cols->inline_source = true;
+                        return;
+                    }
+                    word += bytes;
+                    word += strspn(word, " \t\n");
+                }
+            }
 
             for (cptr line = source; *line;)
             {
@@ -5398,49 +5386,20 @@ static void equipment_entry_init_columns(const knowledge_browser_layout* layout,
             }
         }
 
-        if (max_source_w >= (int)strlen(ui_text("Where")))
-        {
-            cols->show_source = true;
-            cols->source_w = MIN(width, max_source_w);
-            cols->source_col = list_right - cols->source_w;
-        }
+        cols->show_source = true;
+        cols->source_w = MIN(width, max_source_w);
+        cols->source_col = list_right - cols->source_w;
     }
 
     right_edge = cols->show_source ? (cols->source_col - 1) : list_right;
 
-    if (cols->show_weight)
-    {
-        cols->weight_col = right_edge - cols->weight_w;
-        if (cols->weight_col < cols->name_col + min_name_w + 1)
-        {
-            cols->show_weight = false;
-            cols->weight_w = 0;
-            cols->weight_col = 0;
-        }
-        else
-        {
-            right_edge = cols->weight_col - 1;
-        }
-    }
-
-    if (cols->show_volume)
-    {
-        cols->volume_col = right_edge - cols->volume_w;
-        if (cols->volume_col < cols->name_col + min_name_w + 1)
-        {
-            cols->show_volume = false;
-            cols->volume_w = 0;
-            cols->volume_col = 0;
-        }
-        else
-        {
-            right_edge = cols->volume_col - 1;
-        }
-    }
-
-    cols->name_w = right_edge - cols->name_col;
-    if (cols->name_w < 1)
-        cols->name_w = 1;
+    cols->show_weight = true;
+    cols->weight_w = weight_w;
+    cols->weight_col = right_edge - weight_w;
+    cols->show_volume = true;
+    cols->volume_w = volume_w;
+    cols->volume_col = cols->weight_col - 1 - volume_w;
+    cols->name_w = cols->volume_col - 1 - cols->name_col;
 }
 
 static int equipment_reserve_entry_heading(knowledge_browser_layout* layout,
@@ -5706,7 +5665,7 @@ static bool equipment_entry_wrapped_values(equipment_list_entry* entry,
     {
         if (cols->inline_source)
         {
-            char source_buf[24];
+            char source_buf[96];
             cptr source = equipment_entry_source_text(entry, source_buf,
                 sizeof(source_buf));
             if (source && source[0])
@@ -5732,7 +5691,7 @@ static bool equipment_entry_wrapped_values(equipment_list_entry* entry,
         weight / 10, ABS(weight % 10));
     if (cols->inline_source)
     {
-        char source_buf[24];
+        char source_buf[96];
         cptr source = equipment_entry_source_text(entry, source_buf,
             sizeof(source_buf));
         if (source && source[0])
@@ -5741,6 +5700,16 @@ static bool equipment_entry_wrapped_values(equipment_list_entry* entry,
     SDL_strlcat(text, "\n", text_len);
     SDL_strlcat(text, metadata, text_len);
     return true;
+}
+
+/* Empty slots have no measurements. Keep the location column intact while
+ * using the vacant volume and weight columns for the translated placeholder. */
+static int equipment_entry_name_width(const equipment_entry_columns* cols,
+    const object_type* item)
+{
+    if (!item && cols->show_weight)
+        return cols->weight_col + cols->weight_w - cols->name_col;
+    return cols->name_w;
 }
 
 static int equipment_entry_display_rows(equipment_list_entry* entry, int idx,
@@ -5758,10 +5727,11 @@ static int equipment_entry_display_rows(equipment_list_entry* entry, int idx,
         return 1;
     }
 
-    rows = equipment_entry_wrapped_rows(display_name, cols->name_w);
+    rows = equipment_entry_wrapped_rows(display_name,
+        equipment_entry_name_width(cols, o_ptr));
     if (cols->show_source)
     {
-        char source_buf[24];
+        char source_buf[96];
         cptr source = equipment_entry_source_text(entry, source_buf,
             sizeof(source_buf));
 
@@ -5903,7 +5873,7 @@ static int display_equipment_slot_entries_wrapped(
         byte base_attr;
         byte attr;
         char display_name[384];
-        char source_buf[24];
+        char source_buf[96];
         cptr cursor;
         cptr source_cursor = "";
         bool selected;
@@ -5916,6 +5886,7 @@ static int display_equipment_slot_entries_wrapped(
             continue;
         }
 
+        int name_w = equipment_entry_name_width(cols, o_ptr);
         display_rows = equipment_entry_display_rows(entry, idx, cols);
         if (display_rows > available_rows)
             display_rows = available_rows;
@@ -5939,10 +5910,10 @@ static int display_equipment_slot_entries_wrapped(
         for (int line_idx = 0; line_idx < display_rows; line_idx++)
         {
             char line[180];
-            char source_line[24];
+            char source_line[180];
             int y = row + used_rows + line_idx;
 
-            if (!equipment_entry_wrap_next(&cursor, cols->name_w, line,
+            if (!equipment_entry_wrap_next(&cursor, name_w, line,
                     sizeof(line)))
             {
                 line[0] = '\0';
@@ -5951,12 +5922,12 @@ static int display_equipment_slot_entries_wrapped(
             if (selected)
             {
                 int selection_w = supply_browser_selection_width(
-                    layout->list_col, cols->name_col, cols->name_w, line,
+                    layout->list_col, cols->name_col, name_w, line,
                     layout->list_w);
                 supply_browser_fill_row(layout->list_col, y, selection_w,
                     attr);
             }
-            supply_put_fitted(cols->name_col, y, cols->name_w, attr, line);
+            supply_put_fitted(cols->name_col, y, name_w, attr, line);
             if (cols->show_source)
             {
                 if (!equipment_entry_wrap_next(&source_cursor,
@@ -7000,10 +6971,24 @@ static void inventory_browser_group_status(inventory_menu_group group,
                     used / 10, ABS(used % 10), limit / 10,
                     ABS(limit % 10), ABS(remaining) / 10,
                     ABS(remaining) % 10, remaining >= 0 ? ui_text("Available") : ui_text("over"));
+                /* Short portrait layouts can have just three status rows.
+                 * Keep capacity, savings and weight on one line each. */
+                if ((int)strlen(buf) > Term->wid)
+                    strnfmt(buf, buflen, "%s %d.%d/%d.%d (%c%d.%d)",
+                        ui_text("V(qt)"), used / 10, ABS(used % 10),
+                        limit / 10, ABS(limit % 10), remaining < 0 ? '-' : '+',
+                        ABS(remaining) / 10, ABS(remaining) % 10);
                 size_t used_text = strlen(buf);
                 if (saved > 0)
-                    strnfcat(buf, buflen, &used_text,
+                {
+                    char savings[160];
+                    strnfmt(savings, sizeof(savings),
                         ui_text("\nCarriage saves %d.%d qt"), saved / 10, saved % 10);
+                    if ((int)strlen(savings) > Term->wid + 1)
+                        strnfmt(savings, sizeof(savings), "\n%s -%d.%d qt",
+                            ui_text("Carriage"), saved / 10, saved % 10);
+                    strnfcat(buf, buflen, &used_text, "%s", savings);
+                }
                 strnfcat(buf, buflen, &used_text, ui_text("\nWeight %s"), weight);
                 return;
             }
@@ -9268,7 +9253,8 @@ static int knowledge_place_tabs(const knowledge_browser_layout* layout,
 
     for (int i = 0; i < 4; i++)
     {
-        cptr label = knowledge_tab_label(i);
+        cptr label = sdl_touch_only_device_active()
+            ? knowledge_page_name(i) : knowledge_tab_label(i);
         /* Terminal and click spans share the grid's UTF-8 byte positions. */
         int width = (int)strlen(label);
 
@@ -10043,7 +10029,8 @@ static void knowledge_object_display_name(char* buf, size_t buflen,
     switch (obj->type)
     {
     case OBJ_NORMAL:
-        strip_name(buf, obj->idx);
+        if (!object_kind_translated_name(buf, buflen, obj->idx))
+            strip_name(buf, obj->idx);
         break;
 
     case OBJ_SPECIAL:
@@ -10052,12 +10039,15 @@ static void knowledge_object_display_name(char* buf, size_t buflen,
 
         if (obj->sval == -1)
         {
-            strnfmt(buf, buflen, "  %s", &e_name[e_ptr->name]);
+            char label[128];
+            cptr name = object_special_translated_name(label, sizeof(label), obj->e_idx, "")
+                ? label : &e_name[e_ptr->name];
+            strnfmt(buf, buflen, "  %s", name);
         }
         else
         {
             int j;
-            char base_name[80];
+            char base_name[192];
 
             base_name[0] = '\0';
             for (j = 0; j < z_info->k_max; ++j)
@@ -10065,12 +10055,14 @@ static void knowledge_object_display_name(char* buf, size_t buflen,
                 if ((k_info[j].tval == obj->tval)
                     && (k_info[j].sval == obj->sval))
                 {
-                    strip_name(base_name, j);
+                    if (!object_kind_translated_name(base_name, sizeof(base_name), j))
+                        strip_name(base_name, j);
                     break;
                 }
             }
 
-            strnfmt(buf, buflen, "%s %s", base_name, &e_name[e_ptr->name]);
+            if (!object_special_translated_name(buf, buflen, obj->e_idx, base_name))
+                strnfmt(buf, buflen, "%s %s", base_name, &e_name[e_ptr->name]);
         }
         break;
     }
@@ -10134,7 +10126,7 @@ static int knowledge_max_artefact_name_len(int artefact_idx[], int artefact_cnt)
     {
         object_type object_type_body;
         object_type* i_ptr = &object_type_body;
-        char o_name[80];
+        char o_name[192];
         int len;
 
         object_wipe(i_ptr);
@@ -10156,7 +10148,7 @@ static int knowledge_max_object_name_len(object_list_entry object_idx[],
 
     for (i = 0; i < object_cnt; i++)
     {
-        char buf[80];
+        char buf[192];
         int len;
 
         knowledge_object_display_name(buf, sizeof(buf), &object_idx[i]);
@@ -10224,7 +10216,7 @@ static void knowledge_display_artefacts(const knowledge_browser_layout* layout,
         int idx = artefact_top + i;
         object_type object_type_body;
         object_type* i_ptr = &object_type_body;
-        char o_name[80];
+        char o_name[192];
         byte attr;
 
         Term_erase(layout->list_col, row, 255);
@@ -10285,7 +10277,7 @@ static void knowledge_display_objects(const knowledge_browser_layout* layout,
         ego_item_type* e_ptr;
         byte attr;
         byte cursor;
-        char buf[80];
+        char buf[192];
         byte icon_attr = TERM_WHITE;
         char icon_chr = '\0';
         bool has_icon;
@@ -11188,7 +11180,7 @@ void do_cmd_knowledge_browser_page(int page)
             knowledge_browser_layout draw_layout;
             knowledge_browser_layout full_layout;
             char status[96];
-            cptr list_label = "Monster";
+            cptr list_label = "Monsters";
             int split_name_w;
             int full_name_w;
             int max_name_len;
@@ -11970,7 +11962,7 @@ static cptr supply_touch_row_action_text(bool desc_overlay_on,
     bool drop_click_mode, bool delete_click_mode, cptr normal_action)
 {
     if (delete_click_mode)
-        return "delete";
+        return ui_text("delete");
     if (drop_click_mode)
         return ui_text("drop");
     if (desc_overlay_on)
@@ -12583,7 +12575,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     group_selection_w = layout.divider_col - layout.group_col;
 
                 display_equipment_group_list(layout.group_col, layout.group_row,
-                    layout.group_w, group_selection_w, layout.group_rows,
+                    browser_group_content_width(&layout, layout.group_w),
+                    group_selection_w, layout.group_rows,
                     equip_grp_cur, equip_grp_top, equip_totals, equip_icons,
                     group_offsets, equip_column == 0);
             }
@@ -13879,7 +13872,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     group_selection_w = layout.divider_col - layout.group_col;
 
                 display_inventory_browser_group_list(layout.group_col,
-                    layout.group_row, layout.group_w, group_selection_w,
+                    layout.group_row, browser_group_content_width(&layout, layout.group_w),
+                    group_selection_w,
                     layout.group_rows, inv_grp_cur, inv_grp_top,
                     inventory_totals, inventory_icons, inv_column == 0);
 
@@ -14349,43 +14343,47 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             else
             {
                 char prompt_buf[160];
-                char letter_full[160];
-                char letter_mid[160];
-                char letter_short[96];
-                char move_full[160];
-                char move_mid[160];
-                char move_short[96];
+                char letter_full[512];
+                char letter_mid[384];
+                char letter_short[256];
+                char move_full[384];
+                char move_mid[384];
+                char move_short[256];
+                char keys_only[64];
                 const char* const* variants;
                 size_t variant_count;
                 const char* letter_variants[] = {
-                    letter_full, letter_mid, letter_short
+                    letter_full, letter_mid, letter_short, keys_only
                 };
                 const char* move_variants[] = {
-                    move_full, move_mid, move_short
+                    move_full, move_mid, move_short, keys_only
                 };
 
                 cptr use_key = browser_entry_index_from_label('u',
                     inventory_entry_cnt) >= 0 ? "Space" : "u";
                 cptr delete_key = browser_entry_index_from_label('y',
                     inventory_entry_cnt) >= 0 ? "Ctrl+y" : "y";
+                cptr delete_label = ui_text(delete_action);
                 cptr short_delete = streq(delete_action, "delete")
-                    ? "delete" : ui_text("prise");
+                    ? delete_label : ui_text("prise");
+                strnfmt(keys_only, sizeof(keys_only), "%s  %s  z  %s  Esc",
+                    use_key, preview_key, delete_key);
                 strnfmt(letter_full, sizeof(letter_full),
                     ui_text("letter %s  Dir move  %s preview  %s %s  z drop  %s %s  Tab  Esc"),
                     ui_text(primary_action), preview_key, use_key, ui_text(primary_action),
-                    delete_key, delete_action);
+                    delete_key, delete_label);
                 strnfmt(letter_mid, sizeof(letter_mid),
                     ui_text("%s %s  %s preview  z drop  %s %s  Esc"),
-                    use_key, ui_text(primary_action), preview_key, delete_key, delete_action);
+                    use_key, ui_text(primary_action), preview_key, delete_key, delete_label);
                 strnfmt(letter_short, sizeof(letter_short),
                     ui_text("%s %s  %s preview  %s %s  Esc"),
                     use_key, ui_text("use"), preview_key, delete_key, short_delete);
                 strnfmt(move_full, sizeof(move_full),
                     ui_text("Dir move  %s preview  %s %s  z drop  %s %s  Tab  Esc"),
-                    preview_key, use_key, ui_text(primary_action), delete_key, delete_action);
+                    preview_key, use_key, ui_text(primary_action), delete_key, delete_label);
                 strnfmt(move_mid, sizeof(move_mid),
                     ui_text("%s %s  %s preview  z drop  %s %s  Esc"),
-                    use_key, ui_text(primary_action), preview_key, delete_key, delete_action);
+                    use_key, ui_text(primary_action), preview_key, delete_key, delete_label);
                 strnfmt(move_short, sizeof(move_short),
                     ui_text("%s %s  %s preview  %s %s  Esc"),
                     use_key, ui_text("use"), preview_key, delete_key, short_delete);
@@ -14411,7 +14409,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     supply_highlight_prompt_token(&layout, prompt_buf, ui_text("drop"),
                         TERM_YELLOW);
                 if (delete_click_mode)
-                    supply_highlight_prompt_token(&layout, prompt_buf, "delete",
+                    supply_highlight_prompt_token(&layout, prompt_buf, delete_label,
                         TERM_YELLOW);
             }
 
@@ -15422,7 +15420,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     - draw_layout.group_col;
 
             display_supply_group_list(draw_layout.group_col, draw_layout.group_row,
-                group_list_w, group_selection_w, draw_layout.group_rows,
+                browser_group_content_width(&draw_layout, group_list_w),
+                group_selection_w, draw_layout.group_rows,
                 grp_idx, grp_cur, grp_top, group_totals, group_icons,
                 column == 0);
 
@@ -16381,13 +16380,13 @@ void do_cmd_knowledge_kills(void)
         if (r_ptr->flags1 & (RF1_UNIQUE))
         {
             /* Print a message */
-            SDL_IOprintf(fff, "         %-40s\n", (r_name + r_ptr->name));
+            SDL_IOprintf(fff, "         %-40s\n", monster_display_name(who[i]));
         }
         else
         {
             /* Print a message */
             SDL_IOprintf(
-                fff, "  %5d  %-40s\n", l_ptr->pkills, (r_name + r_ptr->name));
+                fff, "  %5d  %-40s\n", l_ptr->pkills, monster_display_name(who[i]));
         }
     }
 

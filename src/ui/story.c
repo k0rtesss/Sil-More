@@ -12,6 +12,7 @@
 #include "metarun.h"
 #include "sdl-config.h"
 #include "sdl-sound.h"
+#include "ui/ui-language.h"
 #include <stdbool.h>
 #include <string.h>
 
@@ -52,8 +53,11 @@ static void story_semantic_prompt_text(bool final, char* buf,
 
     if (sdl_touch_only_device_active())
     {
-        SDL_strlcpy(buf, final ? "[Tap to continue]"
-            : "[Tap to continue]  *  [Back] fast forward", buflen);
+        if (final)
+            strnfmt(buf, buflen, "[%s]", ui_text("Tap to continue"));
+        else
+            strnfmt(buf, buflen, "[%s]  *  [%s]", ui_text("Tap to continue"),
+                ui_text("Skip"));
         return;
     }
 
@@ -66,20 +70,23 @@ static void story_semantic_prompt_text(bool final, char* buf,
             sizeof(next_label));
         if (final)
         {
-            strnfmt(buf, buflen, "[%s] continue", next_label);
+            strnfmt(buf, buflen, "[%s] %s", next_label, ui_text("Continue"));
         }
         else
         {
             story_prompt_label(steamdeck_back_key(), "B", back_label,
                 sizeof(back_label));
-            strnfmt(buf, buflen, "[%s] next  *  [%s] fast forward",
-                next_label, back_label);
+            strnfmt(buf, buflen, "[%s] %s  *  [%s] %s", next_label,
+                ui_text("Next"), back_label, ui_text("Skip"));
         }
         return;
     }
 
-    SDL_strlcpy(buf, final ? "[Press any key to continue]"
-        : "[Enter] next  *  [Esc] fast forward", buflen);
+    if (final)
+        strnfmt(buf, buflen, "[%s]", ui_text("Press any key to continue"));
+    else
+        strnfmt(buf, buflen, "[Enter] %s  *  [Esc] %s", ui_text("Next"),
+            ui_text("Skip"));
 }
 
 static int story_semantic_transition_key(void)
@@ -185,12 +192,12 @@ static void print_story_sdl(const int* sel_idx, int start, int total,
     bool fast_forward = false;
     bool saved_cursor_state = false;
     bool saved_hide_cursor = false;
-    char prompt[96];
+    char prompt[192];
     int completed_entry = -1;
 
     if (!sel_idx || start < 0 || start >= total)
         return;
-    if (!sdl_tale_screen_begin("=== The Tale So Far ==="))
+    if (!sdl_tale_screen_begin(ui_text("The tale so far")))
     {
         log_error("Unable to open the SDL Tale screen");
         return;

@@ -63,7 +63,8 @@ static void inspect_browser(void)
 {
     cptr english_title = equipped ? "Equipped" : "Inventory";
     cptr local_title = ui_text(english_title);
-    cptr item = equipped ? "Longsword" : "an Arrow";
+    char item[128];
+    assert(object_kind_translated_name(item, sizeof(item), equipped ? 64 : 116));
     assert(strcmp(local_title, english_title));
     bool item_in_frame = false;
 
@@ -118,6 +119,7 @@ static void check_locales(cptr output)
 
     for (size_t l = 0; l < N_ELEMENTS(languages); ++l) {
         ui_set_language(languages[l]);
+        item_set_language(languages[l]);
         for (size_t v = 0; v < N_ELEMENTS(viewports); ++v) {
             browser_width = viewports[v][0];
             browser_height = viewports[v][1];

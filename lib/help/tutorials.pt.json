@@ -976,7 +976,7 @@
       "source_sha256": "e2eceddbfc394a4dfb8e722faa0548bc4e326214cbc3f3a497687508a6a94bcf"
     },
     "ability.1.preview": {
-      "title": "Precisão (Finesse)",
+      "title": "Finesse",
       "steps": [
         "Reduz de 7 para 5 a base do intervalo de críticos corpo a corpo. Com uma arma de 3 lb, um dado extra exige margem de 8 em vez de 10, e dois exigem 16 em vez de 20. Mudam os limites de crítico. O valor de ataque e a rolagem básica de acerto continuam iguais."
       ],
@@ -998,7 +998,7 @@
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
     "ability.4.preview": {
-      "title": "Maestria em armas de haste (Polearm Mastery)",
+      "title": "Domínio de armas de haste (Polearm Mastery)",
       "steps": [
         "Com uma arma corpo a corpo ativa, armas de haste recebem +2 de ataque. Espere ou mude de uma arma à distância para uma corpo a corpo para firmar sua arma de haste. Assim, você pode atacar sem gastar tempo um inimigo que avance para o seu alcance."
       ],
@@ -1012,14 +1012,14 @@
       "source_sha256": "2e97001e09564ae733abf6e13ab874a2f66c63464c571acfc910ab73c61e6dc2"
     },
     "ability.6.preview": {
-      "title": "Golpe em cadeia (Follow-Through)",
+      "title": "Ataque em sequência (Follow-Through)",
       "steps": [
         "Após derrotar um inimigo em combate corpo a corpo, você pode continuar o ataque contra outro inimigo adjacente. Considere os alvos próximos e seu juramento antes de iniciar uma sequência de ataques."
       ],
       "source_sha256": "967a901f21cca9391d8ba8153999dd4812fcf97015240574e13fa53c507763df"
     },
     "ability.7.preview": {
-      "title": "Empalar (Impale)",
+      "title": "Empalamento (Impale)",
       "steps": [
         "Um ataque corpo a corpo com uma arma de haste ou um montante pode atingir também um segundo inimigo logo atrás do primeiro. Posicione-se de modo que os dois inimigos fiquem em linha com você."
       ],
@@ -1133,7 +1133,7 @@
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
     },
     "ability.26.preview": {
-      "title": "Disparo incapacitante (Crippling Shot)",
+      "title": "Tiro incapacitante (Crippling Shot)",
       "steps": [
         "Uma flecha crítica pode desacelerar o alvo, e o nível crítico é comparado com a sua Vontade. Uma flecha crítica não garante o efeito de desaceleração."
       ],
@@ -1154,14 +1154,14 @@
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Tiro em movimento (Skirmishing)",
+      "title": "Escaramuça (Skirmishing)",
       "steps": [
         "Se você se moveu no turno anterior e usa apenas armadura leve, disparar com o arco custa meio turno. Antes da próxima ação, você também pode trocar uma vez entre arcos sem gastar tempo."
       ],
       "source_sha256": "b083273628ee1987646855972f460e37eb1db2037ccb75eecd939f45cfd8f1b4"
     },
     "ability.40.preview": {
-      "title": "Esquiva em movimento (Dodging)",
+      "title": "Esquiva ágil (Dodging)",
       "steps": [
         "Obtenha +3 de esquiva se você se moveu na sua jogada anterior e estiver usando apenas armadura leve. Permanecer parado ou usar armadura mais pesada anula esse benefício."
       ],
@@ -1182,7 +1182,7 @@
       "source_sha256": "3bb3d1d66190297060f752cd40dfe3a92e452d8a6dec7967e29544dd7eb7e97d"
     },
     "ability.43.preview": {
-      "title": "Combate contra grupos (Crowd Fighting)",
+      "title": "Combate em desvantagem numérica (Crowd Fighting)",
       "steps": [
         "Reduz pela metade o bônus que os inimigos recebem por cercar você. Um corredor estreito ainda pode ajudar a limitar o número de inimigos que conseguem atacar."
       ],
@@ -1196,7 +1196,7 @@
       "source_sha256": "2cbe715e7c5c192cb5a92a0b1b0d0ebfb91fdb4bd572d08730454df8274f8d1b"
     },
     "ability.45.preview": {
-      "title": "Corrida (Sprinting)",
+      "title": "Disparada (Sprinting)",
       "steps": [
         "Mova-se aproximadamente na mesma direção por pelo menos três casas usando armadura leve, ou quatro em outras situações, para ganhar velocidade. Virar bruscamente ou interromper o movimento anula esse benefício."
       ],
@@ -1224,7 +1224,7 @@
       "source_sha256": "8e8902a1ee8c120da2b461403ea47e685de3a43b9728984bdbd55eb50978fdc7"
     },
     "ability.49.preview": {
-      "title": "Recuo controlado (Controlled Retreat)",
+      "title": "Retirada controlada (Controlled Retreat)",
       "steps": [
         "Se você não se moveu no turno anterior, dar um passo para longe de um inimigo adjacente concede um ataque corpo a corpo sem custo de tempo. Confira a casa de destino antes de recuar."
       ],
@@ -1294,7 +1294,7 @@
       "source_sha256": "7e1e0ad241a50d11429a5fb79505491d75b1155994a742d36ea2452dc4ce5ea5"
     },
     "ability.81.preview": {
-      "title": "Ataque concentrado (Focused attack)",
+      "title": "Ataque focado (Focused attack)",
       "steps": [
         "Depois de esperar um turno, você ganha um bônus de ataque igual à metade da sua percepção no próximo ataque aplicável. Aproveite a pausa para se preparar enquanto o inimigo se aproxima."
       ],
@@ -1357,7 +1357,7 @@
       "source_sha256": "c812128d264feb733c88504217f32cec4127b059e3b494ebeca13b03e1da2104"
     },
     "ability.90.preview": {
-      "title": "Modificar armadilhas (Rewire Traps)",
+      "title": "Adaptação de armadilhas (Rewire Traps)",
       "steps": [
         "Quando você desativa uma armadilha adequada, você, na verdade, reconfigura seu mecanismo: ela não mais o prejudica, e monstros que a atravessem podem ativar seu funcionamento alterado. Quanto maior for sua margem na tentativa, mais difícil se torna para os inimigos perceberem ou desfazerem a mudança."
       ],
@@ -1373,7 +1373,7 @@
     "ability.101.preview": {
       "title": "Canalização (Channeling)",
       "steps": [
-        "Identifica automaticamente cajados e trompas. Use “Channel” para transferir cargas de um cajado compatível no chão para um que você carrega. Trompas custam 10 de voz em vez de 20, e gemas de recarga restauram o dobro de cargas."
+        "Identifica automaticamente cajados e trompas. Use “Transferir cargas” para passar cargas de um cajado compatível no chão para um que você carrega. As trompas gastam 10 pontos de Voz em vez de 20, e as gemas de recarga restauram o dobro de cargas."
       ],
       "source_sha256": "3fe56db31f7d409661d9818766e2f8cbbd944fec43f1830031c11ad5b8a3cf7c"
     },
@@ -1385,7 +1385,7 @@
       "source_sha256": "53b3da93c4eda8e43c425fd1be112124d0d2b546ca7fefeab7fe3d183faaad64"
     },
     "ability.103.preview": {
-      "title": "Formidável (Formidable)",
+      "title": "Temível (Formidable)",
       "steps": [
         "Matar um inimigo corpo a corpo assusta os inimigos visíveis. Eles deixam de ganhar confiança com seus ferimentos. Isso pode quebrar o moral de um grupo durante a luta."
       ],
@@ -1686,7 +1686,7 @@
       "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
     },
     "ability.165.preview": {
-      "title": "Dom de piedade de Nienna (Nienna's Gift of Mercy)",
+      "title": "Dádiva de piedade de Nienna (Nienna's Gift of Mercy)",
       "steps": [
         "O dom de Nienna concede até +10 em furtividade conforme a proporção de criaturas não únicas avistadas que você poupou. Poupar metade dá +5. O resultado é arredondado para cima. O bônus é 0 até que você aviste uma criatura não única. Confira a contagem e o bônus na ficha do personagem."
       ],
@@ -1707,7 +1707,7 @@
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "Flagelo de monstros únicos (Unique Bane)",
+      "title": "Flagelo dos monstros únicos (Unique Bane)",
       "steps": [
         "Esta recompensa de missão concede +3 em ataque e esquiva contra monstros únicos."
       ],
@@ -2461,21 +2461,21 @@
       "steps": [
         "Concede fúria por 10d4 turnos: +1 em força e constituição, -1 em destreza e graça, um ataque corpo a corpo especial e resistência ao medo. A fúria limita a percepção dos arredores e a furtividade. A erva fornece a nutrição habitual. Se esta erva for o remédio para a doença atual, ela cura a doença e reverte as penalidades no lugar de fornecer os efeitos e a nutrição habituais. Caso contrário, funciona normalmente."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Sustento — efeito conhecido",
       "steps": [
         "Alimenta por cerca de 2000 turnos normais. Os modificadores atuais podem alterar o ritmo de consumo. Se esta erva for o remédio para a doença atual, ela cura a doença e reverte as penalidades no lugar de fornecer os efeitos e a nutrição habituais. Caso contrário, funciona normalmente."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Terror — efeito conhecido",
       "steps": [
         "Se a proteção não impedir o medo, você sente medo por 10d4 turnos e ganha velocidade por 5d4. Bloquear o medo também impede o ganho de velocidade. A erva fornece a nutrição habitual. Se esta erva for o remédio para a doença atual, ela cura a doença e reverte as penalidades no lugar de fornecer os efeitos e a nutrição habituais. Caso contrário, funciona normalmente."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "Cura — efeito conhecido",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Devolve até 3 pontos perdidos em cada atributo. A erva fornece a nutrição habitual e não elimina penalidades de equipamento. Se esta erva for o remédio para a doença atual, ela cura a doença e reverte as penalidades no lugar de fornecer os efeitos e a nutrição habituais. Caso contrário, funciona normalmente."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Vazio — efeito conhecido",
       "steps": [
         "O efeito normal retira o equivalente a cerca de 1000 turnos de alimento e pode agravar a fome. Se esta erva for o remédio para a doença atual, ela cura a doença e reverte as penalidades no lugar de fornecer os efeitos e a nutrição habituais. Caso contrário, funciona normalmente."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Visões — efeito conhecido",
       "steps": [
         "Causa alucinações por 80d4 turnos, mas cura a cegueira. Leve em conta as alucinações antes de usá-la para recuperar a visão. Se esta erva for o remédio para a doença atual, ela cura a doença e reverte as penalidades no lugar de fornecer os efeitos e a nutrição habituais. Caso contrário, funciona normalmente."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Transe — efeito conhecido",
       "steps": [
         "Pode induzir transe por 10d4 turnos. Durante o transe não é possível escolher ações normais. Guarde a erva se não quiser correr esse risco. Se esta erva for o remédio para a doença atual, ela cura a doença e reverte as penalidades no lugar de fornecer os efeitos e a nutrição habituais. Caso contrário, funciona normalmente."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Fraqueza — efeito conhecido",
       "steps": [
         "Retira 1 ponto de força e alimenta como uma erva comum. A nutrição não anula a perda do atributo. Se esta erva for o remédio para a doença atual, ela cura a doença e reverte as penalidades no lugar de fornecer os efeitos e a nutrição habituais. Caso contrário, funciona normalmente."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Doença — efeito conhecido",
       "steps": [
         "Ao comer esta erva, um personagem saudável corre o risco de ficar doente. A infecção tira 1 ponto de Constituição e depois 1 ponto de um atributo aleatório a cada 150 turnos do jogador (300 com Robustez) até a cura. Descansar não cura a doença. Uma erva de cura, uma poção de cura ou o Miruvor curam qualquer doença e devolvem os pontos perdidos. A erva fornece a nutrição habitual. Se for o remédio para a doença atual, cura e devolve os pontos perdidos sem infectar nem alimentar."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "Pedaço de pão escuro — efeito conhecido",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Ativar uma arma de arremesso",
       "steps": [
-        "Abra “Trocar arma ativa” e escolha a linha de arremesso (“Throwing”) da arma preparada. Uma lança também pode ter uma linha de combate corpo a corpo (“Melee”). Para este exercício, escolha “Throwing”. Confira qual arma e qual escudo ficarão ativos e confirme. Pule a lição para manter a configuração atual."
+        "Abra “Trocar arma ativa” e escolha a linha “Arremesso” da arma preparada. Uma lança também pode ter uma linha “Combate corpo a corpo”. Para este exercício, escolha “Arremesso”. Confira qual arma e qual escudo ficarão ativos e confirme. Pule a lição para manter a configuração atual."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Selecione a peça que quer vestir ou a arma que quer empunhar.",
     "Select an item to preview.": "Selecione um item para examiná-lo.",
     "Select the required item and choose Use.": "Selecione o item indicado e escolha “Usar” (Use).",
-    "Choose a Throwing row, then confirm the change.": "Escolha a linha de arremesso (Throwing) e confirme a troca.",
+    "Choose a Throwing row, then confirm the change.": "Escolha uma linha “Arremesso” e confirme a troca.",
     "Make the requested selection in the open menu.": "Faça a seleção indicada no menu aberto.",
     "Throw active weapon": "Arremessar a arma ativa",
     "Attack": "Ataque",
@@ -4023,7 +4023,7 @@
     "The game has revealed new information about this item.": "Você descobriu algo novo sobre este item.",
     "Stairs generate a new level. Your current and minimum depth govern the available routes.": "Usar as escadas gera um novo nível. A profundidade atual e a mínima determinam os caminhos disponíveis.",
     "Your Health is at or below your warning threshold. Inspect known healing options and the escape route.": "Seus pontos de vida estão no limite de alerta ou abaixo dele. Confira os meios de cura conhecidos e sua rota de fuga.",
-    "Voice fuels songs and horns. It does not regenerate while singing; stop singing to recover it.": "Cantos e trompas consomem voz. Pare de cantar para recuperá-la.",
+    "Voice fuels songs and horns. It does not regenerate while singing; stop singing to recover it.": "Cantos e trompas consomem Voz. A Voz não se regenera enquanto você canta. Pare de cantar para recuperá-la.",
     "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "A comida é consumida com o passar dos turnos. A fraqueza reduz a força. A inanição causa dano e impede a regeneração de vida.",
     "This is the region you have entered. Read its effects before choosing your route.": "Você entrou nesta região. Confira os efeitos dela antes de escolher o caminho.",
     "You have entered this cave's environmental region. Check its terrain and your relevant resistances.": "Você entrou em uma região especial da caverna. Examine o terreno e confira suas resistências aos perigos locais.",
@@ -4047,7 +4047,7 @@
     "Grace": "Graça",
     "Challenge echo": "Eco do desafio",
     "Elbereth echo": "Eco de Elbereth",
-    "You have updated the game to version 0.9.8. This version adds gameplay tutorials. For consistency, they will be enabled for your next new character, after this one dies. This character will continue without gameplay tutorials.": "A versão 0.9.8 introduz os tutoriais. Seu personagem atual vai continuar sem eles. Depois que ele morrer, os tutoriais ficarão disponíveis para o próximo personagem que você criar.",
+    "You have updated the game to version 0.9.8. This version adds gameplay tutorials. For consistency, they will be enabled for your next new character, after this one dies. This character will continue without gameplay tutorials.": "Você atualizou o jogo para a versão 0.9.8, que introduz os tutoriais. Seu personagem atual continuará sem eles. Quando ele morrer, os tutoriais serão ativados para o próximo personagem que você criar.",
     "You have updated the game to version 0.9.8. This version adds gameplay tutorials. You are starting a new character, so tutorials are available now.": "Você atualizou o jogo para a versão 0.9.8, que introduz os tutoriais. Como está começando com um personagem novo, eles já estão disponíveis.",
     "Your saved tutorial setting is Disabled. They will stay off until you choose Normal or Extended in Options.": "O modo salvo é Desativado. Os tutoriais continuarão desligados até você escolher Normal ou Ampliado nas opções.",
     "Extended is the default. You can choose Disabled, Normal or Extended in Options; changing this setting will not enable tutorials for an older character.": "Ampliado é o modo padrão. Nas opções, você pode escolher Desativado, Normal ou Ampliado. A mudança não ativa os tutoriais para um personagem de uma partida anterior.",

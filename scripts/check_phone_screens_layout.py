@@ -41,13 +41,82 @@ HARNESS = BASE.replace(
 
 
 FOOTER = r'''
+static int footer_ink_height(SDL_Surface *surface, SDL_Rect box, bool reference)
+{
+    int top = box.y + box.h;
+    int bottom = box.y - 1;
+    for (int y = box.y; y < box.y + box.h; ++y) {
+        for (int x = box.x; x < box.x + box.w; ++x) {
+            Uint8 r, g, b, a;
+            fixture_assert(SDL_ReadSurfacePixel(surface, x, y, &r, &g, &b, &a));
+            if (reference ? a >= 128 : MAX(r, MAX(g, b)) < 73) {
+                top = MIN(top, y);
+                bottom = MAX(bottom, y);
+            }
+        }
+    }
+    return MAX(0, bottom - top + 1);
+}
+
+static void check_crowded_smithing_footer(void)
+{
+    static const cptr labels[] = {"Переплавить", "Перековать", "Затраты",
+        "Спроектировать", "Выход"};
+    ui_menu_click_begin();
+    for (int i = 0; i < (int)N_ELEMENTS(labels); ++i)
+        ui_menu_click_add_touch_button(601 + i, labels[i], TERM_DARK);
+    sdl_touch_menu_button_layout_entry buttons[SDL_TOUCH_MENU_BUTTON_MAX];
+    int count = sdl_touch_menu_button_layout(buttons, N_ELEMENTS(buttons));
+    fixture_assert(count == N_ELEMENTS(labels));
+    const sdl_view *view = &g_views[PANE_MAIN];
+    float bottom = view->rows * view->cell_h;
+    int covered = sdl_touch_menu_button_reserved_rows() * view->cell_h;
+    int font_px = sdl_touch_exit_button_font_px(buttons[0].rect.h);
+    SDL_SetRenderDrawColor(g_state.renderer, 0, 0, 0, 255);
+    SDL_RenderClear(g_state.renderer);
+    sdl_touch_exit_button_render();
+    SDL_Surface *frame = SDL_RenderReadPixels(g_state.renderer, NULL);
+    fixture_assert(frame);
+    for (int i = 0; i < count; ++i) {
+        SDL_FRect r = buttons[i].rect;
+        inside(r);
+        fixture_assert(r.y == buttons[0].rect.y && bottom - r.y <= covered + 1);
+        fixture_assert(r.w + 1 >= sdl_ui_min_tap_px());
+        if (i) fixture_assert(buttons[i - 1].rect.x + buttons[i - 1].rect.w <= r.x);
+        int fitted = sdl_ui_fitted_font_px(labels[i], SDL_STORY_FONT_SLOT_MENU,
+            font_px, r.w - sdl_ui_density_scale() * 8.0f, r.h, false);
+        TTF_Font *font = sdl_story_font_for_height_slot(fitted, SDL_STORY_FONT_SLOT_MENU);
+        SDL_Surface *source = TTF_RenderText_Blended(font, labels[i], 0,
+            (SDL_Color){0, 0, 0, 255});
+        fixture_assert(source);
+        int expected = footer_ink_height(source, (SDL_Rect){0, 0, source->w, source->h}, true);
+        SDL_DestroySurface(source);
+        SDL_Rect interior = {(int)r.x + 3, (int)r.y + 3, (int)r.w - 6, (int)r.h - 6};
+        int actual = footer_ink_height(frame, interior, false);
+        if (abs(actual - expected) > 2)
+            fprintf(stderr, "Crowded footer at %dx%d big=%d label %d renders %dpx, expected %dpx\n",
+                fixture_width, fixture_height, get_sdl_menu_bigger_font(), i, actual, expected);
+        fixture_assert(actual > 0 && abs(actual - expected) <= 2);
+        fixture_assert(sdl_touch_exit_button_handle_pointer(r.x + r.w / 2, r.y + r.h / 2));
+        int choice = 0, action = 0;
+        fixture_assert(ui_menu_click_take_action(&choice, &action));
+        fixture_assert(choice == 601 + i && action == UI_MENU_CLICK_PRIMARY);
+        char key = 0;
+        fixture_assert(Term_inkey(&key, false, true) == 0 && key == UI_MENU_CLICK_WAKE_KEY);
+    }
+    SDL_DestroySurface(frame);
+    ui_menu_click_clear();
+}
+
 static void check_terminal_footer(void)
 {
     sdl_view saved = g_views[PANE_MAIN];
     bool saved_big = config.bigger_font;
+    bool saved_menu_fonts[SDL_MENU_FONT_COUNT];
+    memcpy(saved_menu_fonts, config.menu_bigger_font, sizeof(saved_menu_fonts));
     SDL_strlcpy(fixture_id,"terminal-footer",sizeof(fixture_id));
-    for(int big=1;big<2;big++) {
-        config.bigger_font=big;
+    for(int big=0;big<2;big++) {
+        fixture_set_all_fonts(big);
         sdl_view *view=&g_views[PANE_MAIN];
         view->rect=(SDL_Rect){0,0,fixture_width,fixture_height};
         view->cell_h=sdl_ui_role_font_px(SDL_UI_FONT_BODY);
@@ -55,6 +124,8 @@ static void check_terminal_footer(void)
         view->cols=fixture_width/view->cell_w;
         view->rows=fixture_height/view->cell_h;
         view->margin_x=view->margin_y=0; view->term_ready=true;
+        check_crowded_smithing_footer();
+        if (!big) continue;
         ui_menu_click_begin();
         ui_menu_click_add_touch_button(501,"Preview",TERM_DARK);
         ui_menu_click_add_touch_button(502,"Drop On",TERM_YELLOW);
@@ -95,12 +166,11 @@ static void check_terminal_footer(void)
         ui_menu_click_clear();
     }
     g_views[PANE_MAIN]=saved; config.bigger_font=saved_big;
+    memcpy(config.menu_bigger_font, saved_menu_fonts, sizeof(saved_menu_fonts));
 }
 '''
 HARNESS = HARNESS.replace("static void check(int width,int height)",FOOTER+"\nstatic void check(int width,int height)")
-HARNESS = HARNESS.replace("    check_welcome_cache();", "    check_welcome_cache(); check_terminal_footer();")
-# The imported fixture calls these helpers on one line.
-HARNESS = HARNESS.replace("check_welcome_cache();\n    printf", "check_welcome_cache(); check_terminal_footer();\n    printf")
+HARNESS = HARNESS.replace("check_welcome_cache();\n", "check_welcome_cache(); check_terminal_footer();\n", 1)
 
 
 def main():

@@ -535,56 +535,56 @@
       "You learn the path from stock metal to a balanced edge, testing each stage against the demands of use. That knowledge also makes the workmanship of another weapon easier to read."
     ],
     [
-      "Create weapons at the forge. Modest bonus to identifying weapons.",
-      "Forge new weapons and gain a modest bonus to weapon identification."
+      "Create weapons at the forge. Modest bonus to identifying weapons. Adds half your permanent Dexterity to all Smithing when learned and active.",
+      "Forge new weapons and gain a modest bonus to weapon identification. Once learned and active, this ability adds half your permanent Dexterity to all Smithing."
     ],
     [
       "Crafting armour as the dwarves of Belegost fashioned the Dragon-helm of Dor-lomin for Azaghal their lord, whose coat of mail turned even the fire of Glaurung. To forge armour is to learn how each ring and plate bears the weight of a blow, knowledge that reveals the quality of any harness at a touch.",
       "A harness fails at its joins before its polished surfaces. Making armor teaches you to distribute a blow across those joins and recognize whether another smith has done the same."
     ],
     [
-      "Create armour at the forge. Modest bonus to identifying armour.",
-      "Forge new armour and gain a modest bonus to armour identification."
+      "Create armour at the forge. Modest bonus to identifying armour. Adds half your permanent Strength to all Smithing when learned and active.",
+      "Forge new armour and gain a modest bonus to armour identification. Once learned and active, this ability adds half your permanent Strength to all Smithing."
     ],
     [
       "Working gems and precious metals as the craftsmen of the Noldor fashioned the Nauglamir in the hidden workshops of Nargothrond. The jeweller's art encompasses not only rings and necklaces but also the shaping of crystals and light-bearing vessels, and one versed in this craft recognises such works at once.",
       "Fine fittings govern the flow of power through the engine's portable instruments. You learn to set stones, form bands, and shape the vessels that carry light or voice."
     ],
     [
-      "Create rings, amulets, horns, and light sources. Auto-identify them. Modest jewellery ID bonus.",
-      "Make rings, amulets, horns, and light sources, and identify those item classes automatically. Also gain a modest jewellery identification bonus."
+      "Create rings, amulets, horns, and light sources. Auto-identify them. Modest jewellery ID bonus. Adds half your permanent Grace to all Smithing when learned and active.",
+      "Make rings, amulets, horns, and light sources, and identify those item classes automatically. Also gain a modest jewellery identification bonus. Once learned and active, this ability adds half your permanent Grace to all Smithing."
     ],
     [
       "Enchanting items with the artistry of Telchar of Nogrod, greatest of dwarven smiths, whose works were imbued with power beyond their mere substance. The enchanter weaves virtue into the very fabric of their creations, and can discern the enchantments hidden within the works of others.",
       "A careful sequence of materials and marks can make an ordinary object perform beyond its bare construction. You learn both to establish that pattern and to read it in another maker's work."
     ],
     [
-      "Create {special} items. Determine enchantments on items. Modest ID bonus.",
-      "Make {special} items and determine the enchantments on items. Gain a modest identification bonus."
+      "Create {special} items. Determine enchantments on items. Modest ID bonus. Adds half your permanent Grace to all Smithing when learned and active.",
+      "Make {special} items and determine the enchantments on items. Gain a modest identification bonus. Once learned and active, this ability adds half your permanent Grace to all Smithing."
     ],
     [
       "Attaining the effortless mastery of Curufin, most skilled of the sons of Fëanor in the crafts of hand, who could shape metal with a speed and ease that seemed almost careless. Such expertise allows the smith to work without waste, achieving in moments what lesser craftsmen labor over for hours.",
       "You prepare every operation before heating the metal, eliminating needless corrections and repeated work. The resulting economy spares both your time and the personal cost of forging."
     ],
     [
-      "Halve forging time. Negate all experience and stat costs of smithing.",
-      "Forging takes half the usual time. Smithing consumes neither experience nor stats."
+      "Halve forging time. Negate all experience and stat costs of smithing. Adds half your permanent Dexterity to all Smithing when learned and active.",
+      "Forging takes half the usual time. Smithing consumes neither experience nor stats. Once learned and active, this ability adds half your permanent Dexterity to all Smithing."
     ],
     [
       "Mastering the highest artifice as Fëanor did when he created the Silmarils and the palantiri in the Blessed Realm, works so extraordinary that they could never be duplicated. Such mastery allows the creation of truly unique objects of power, and grants deep insight into the nature of all crafted things.",
       "The best technical records describe principles rather than a finished pattern. Using those principles, you can construct a unique artifact instead of repeating a workshop model."
     ],
     [
-      "Create highly customised artifacts. Significant bonus to identifying items.",
-      "Make highly customised artifacts and receive a significant bonus to item identification."
+      "Create highly customised artifacts. Significant bonus to identifying items. Adds half your permanent Grace to all Smithing when learned and active.",
+      "Make highly customised artifacts and receive a significant bonus to item identification. Once learned and active, this ability adds half your permanent Grace to all Smithing."
     ],
     [
       "Crafting a masterpiece that strains the very limits of skill, as the great works of the First Age were wrought only through tremendous sacrifice. The smith pours their very essence into the creation, achieving what should be impossible, though the effort leaves them diminished.",
       "A masterwork asks more than a familiar process can comfortably give. You can force a difficult design into being, at the expense of some of the skill that made the attempt possible."
     ],
     [
-      "Create items beyond normal difficulty limit. Drains Smithing skill per excess difficulty point.",
-      "You may forge items above your normal difficulty limit. Each point of excess difficulty drains Smithing skill."
+      "Create items beyond normal difficulty limit. Drains Smithing skill per excess difficulty point. Adds half your permanent Grace to all Smithing when learned and active.",
+      "You may forge items above your normal difficulty limit. Each point of excess difficulty drains Smithing skill. Once learned and active, this ability adds half your permanent Grace to all Smithing."
     ],
     [
       "Inspired as by the touch of Varda Elentari upon the works of the Eldar, whose blessing hallowed the greatest creations of the Noldor in the years before the Darkening.",

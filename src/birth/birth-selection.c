@@ -277,10 +277,11 @@ static void birth_add_character_title_candidates(void)
             stars, sizeof(stars), &star_attr, &power_label);
         if (power_label && power_label[0])
         {
-            char power_word[16];
+            char power_word[48];
 
             SDL_strlcpy(power_word, power_label, sizeof(power_word));
-            power_word[0] = (char)tolower((unsigned char)power_word[0]);
+            if (streq(ui_language(), "en"))
+                power_word[0] = (char)tolower((unsigned char)power_word[0]);
             strnfmt(power_text, sizeof(power_text), "%s %s", stars,
                 power_word);
         }
@@ -305,7 +306,7 @@ static void birth_add_character_title_candidates(void)
 static void birth_select_emit_detail(int race, int character, bool affinities_vary)
 {
     char line[128];
-    char hint[256];
+    char hint[2048]; /* Full localized starting ability, including its effect. */
     int i;
 
     if (race < 0 || race >= z_info->p_max)
@@ -335,7 +336,7 @@ static void birth_select_emit_detail(int race, int character, bool affinities_va
         else if (adj == 2)      attr = TERM_L_GREEN;
         else                    attr = TERM_L_BLUE;
 
-        strnfmt(line, sizeof(line), "%s\t%+d", name, adj);
+        strnfmt(line, sizeof(line), "%s\t%+d", ui_text(name), adj);
         hint[0] = '\0';
         character_sheet_format_stat_hint(i, adj, true, hint, sizeof(hint));
         sdl_character_sheet_screen_add_select_detail(line, attr, hint);
@@ -344,7 +345,7 @@ static void birth_select_emit_detail(int race, int character, bool affinities_va
     if (character >= 0)
     {
         char pretty_name[40];
-        char title_stars[32];
+        char title_stars[64];
         char stars[16];
         byte star_attr;
 #if defined(__ANDROID__) || defined(SIL_IOS)
@@ -383,10 +384,11 @@ static void birth_select_emit_detail(int race, int character, bool affinities_va
             stars, sizeof(stars), &star_attr, &power_label);
         if (power_label && power_label[0])
         {
-            char power_word[16];
+            char power_word[48];
 
             SDL_strlcpy(power_word, power_label, sizeof(power_word));
-            power_word[0] = (char)tolower((unsigned char)power_word[0]);
+            if (streq(ui_language(), "en"))
+                power_word[0] = (char)tolower((unsigned char)power_word[0]);
             strnfmt(title_stars, sizeof(title_stars), "%s %s", stars,
                 power_word);
         }
@@ -442,7 +444,8 @@ static void birth_select_emit_detail(int race, int character, bool affinities_va
             hint[0] = '\0';
             birth_format_ability_hint(ability_skills[i], ability_ids[i],
                 hint, sizeof(hint));
-            sdl_character_sheet_screen_add_select_detail(ability_lines[i],
+            sdl_character_sheet_screen_add_select_detail(
+                ability_lines[i],
                 ability_skill_color(ability_skills[i]), hint);
         }
     }
@@ -456,9 +459,9 @@ static void birth_select_emit_detail(int race, int character, bool affinities_va
         for (i = 0; i < n; i++)
             if (traits[i].txt && traits[i].txt[0])
             {
-                hint[0] = '\0';
-                birth_format_trait_hint(&traits[i], hint, sizeof(hint));
-                sdl_character_sheet_screen_add_select_detail(traits[i].txt,
+                birth_format_trait_detail(&traits[i], line, sizeof(line),
+                    hint, sizeof(hint));
+                sdl_character_sheet_screen_add_select_detail(line,
                     traits[i].attr, hint);
             }
     }

@@ -1,0 +1,1422 @@
+{
+  "version": 1,
+  "language": "sv",
+  "monsters": {
+    "6": {
+      "name": "Nienna, medlidandets härskarinna",
+      "description": "Framför dig står Nienna, medlidandets härskarinna, hon som sörjer varje sår som Arda lidit. Hennes tårar vattnade de döende Träden. Den som lyssnar till henne lär sig medlidande och uthållighet i hoppet. Hennes blick vilar på dig, allvarlig och mild, fylld av sorg utan förtvivlan.",
+      "minimum": "Framför dig står Nienna, medlidandets härskarinna, hon som sörjer varje sår som Arda lidit.",
+      "emberfall": {
+        "name": "Ilyra, medlidandets härskarinna",
+        "description": "Ilyra för de drunknades namn i en bok bunden i segelduk. Överlevande från tidvattenstäderna kommer med sorger för tunga för ord. Vid det stilla vattnet väntar hon och lyssnar tålmodigt som den som burit många berättelser utan att mista sin godhet.",
+        "minimum": "Framför dig står Ilyra, medlidandets härskarinna, hon som sörjer varje sår som Emberfall lidit."
+      }
+    },
+    "11": {
+      "name": "Varg",
+      "description": "En mager, hungrig varg, uppfödd i Angbands kennlar för att löpa med orchernas flockar. Vild list glimmar i de gula ögonen.",
+      "minimum": "En mager, hungrig varg, uppfödd i Angbands kennlar för att löpa med orchernas flockar.",
+      "emberfall": {
+        "description": "Magra sidor och sträv päls röjer kennelvargens hårda liv. Den följer soldater för matrester och ansätter sedan sårade byten med flocken i vassa, slitande bett. Gula ögon följer varje rörelse framför käftarna.",
+        "minimum": "En mager, hungrig varg, uppfödd i Karthvalvets kennlar för att löpa med orchernas flockar."
+      }
+    },
+    "12": {
+      "name": "Snårtörne",
+      "description": "”... väldiga härvor av slingrande törnbuskar bredde ut sig. Några bar långa, stickande taggar, andra hullingar som slet likt knivar.”",
+      "minimum": "En växt täckt av törnen.",
+      "emberfall": {
+        "description": "Hoptrasslat törnsnår fyller gången, fast rotat i det spruckna golvet. Raka taggar sticker mellan hullingar som fångar kläder och river huden när man drar sig loss. Torra stjälkar ser lättantändliga ut men ingen säker lucka finns i den levande härvan."
+      }
+    },
+    "13": {
+      "name": "Modlös människoträl",
+      "description": "En smutsig, ärrad man i enbart höftskynke. En metallring omsluter halsen. Han släpar sig långsamt genom gruvan, knackar sönder kvarts under uppsyningsmännens blickar och röjer undan gruset efter sig.",
+      "minimum": "En smutsig, ärrad man i enbart höftskynke.",
+      "emberfall": {
+        "description": "En gruvarbetare i smutsigt höftskynke hackar trött och långsamt på kvartsen. En järnring har skavt halsen blodig. Han röjer undan stenen och sparar de sista krafter som uppsyningsmännen lämnat honom."
+      }
+    },
+    "14": {
+      "name": "Modlös alvträl",
+      "description": "En fjättrad alv arbetar sakta med kvartsen, med tom blick och smutsigt hår till axlarna. Rygg och armar bär spår av piskan. Han hackar loss kvarts och röjer undan gruset.",
+      "minimum": "En fjättrad alv arbetar sakta med kvartsen, med tom blick och smutsigt hår till axlarna.",
+      "emberfall": {
+        "description": "En fjättrad alv bryter kvarts och röjer sten utan att se upp. Stendamm har tovat håret som döljer ansiktet. Gamla piskslag korsar axlarna under färska blåmärken. Varje lyft av hackan tycks kräva ett eget viljebeslut."
+      }
+    },
+    "15": {
+      "name": "Orchisk slavdrivare",
+      "description": "En brutal orch som övervakar de arma trälarna i Morgoths gruvor. Med samma grymhet för han påk och piska. Han njuter av deras lidande och samlar in ädelstenarna de gräver fram.",
+      "minimum": "En brutal orch som övervakar de arma trälarna i Morgoths gruvor.",
+      "emberfall": {
+        "description": "Förmannen mäter arbetarna efter gruset vid deras fötter och samlar ädelstenarna de finner. Ena näven håller en påk, den andra en hoprullad piska som lika lätt fångar ett vapen som en fånges arm. Nycklar och välskött rustning vittnar om förmåner vunna genom grymhet.",
+        "minimum": "En brutal orch som övervakar de arma trälarna i Varkeshs gruvor."
+      }
+    },
+    "16": {
+      "name": "Vaksam människoträl",
+      "description": "En smutsig, ärrad man, fjättrad vid väggen med en lång kedja. Med lyft huvud ser han sig vaksamt omkring.",
+      "minimum": "En smutsig, ärrad man, fjättrad vid väggen med en lång kedja.",
+      "emberfall": {
+        "description": "En lång kedja fäster gruvarbetaren vid väggen. Under smuts och ärr visar lyft huvud och sökande ögon att tröttheten inte dövat vaksamheten. Han granskar gången bakom dig och lyssnar efter förmannens återkomst."
+      }
+    },
+    "17": {
+      "name": "Vaksam alvträl",
+      "description": "Här hukar en kedjad alv med smutsigt hår till axlarna. Torkat blod täcker ett ädelt ansikte. Hans ögon är fästa på dig.",
+      "minimum": "Här hukar en kedjad alv med smutsigt hår till axlarna.",
+      "emberfall": {
+        "description": "Blod har torkat längs alvens kind under smutsigt hår. Han hukar så långt kedjorna medger och iakttar dig uppmärksamt. Stillheten verkar avsiktlig som om han spar varje rörelse till ett tillfälle som ännu inte kommit."
+      }
+    },
+    "18": {
+      "name": "Tulkas den nakne",
+      "description": "Här står Tulkas den starke, sist av Makterna att stiga ned i Arda och främst i kraftprov. Hans händer är vapen nog. Skrattet ekar mot stenen tills damm faller från det osynliga taket.",
+      "minimum": "Tulkas den starke, styrkans vala.",
+      "emberfall": {
+        "name": "Drevan den nakne",
+        "description": "Drevan drog en gång trasiga slussportar på plats medan räddningsbåtar passerade under dem. Nu vilar han tomhänt med en van arbetares lediga hållning. Hans dånande skratt fyller kammaren och skakar damm ur takbjälkarna.",
+        "minimum": "Drevan den starke, styrkans väktare."
+      }
+    },
+    "19": {
+      "name": "Aulë smeden",
+      "description": "Här står Aulë, valars store smed, tålmodig och samlad. Hans ögon bedömer ditt hantverk, inte ditt mod. Intill honom väntar elden i en mäktig ässja på ett verk värdigt hans bifall.",
+      "minimum": "Här står Aulë, valars store smed, tålmodig och samlad.",
+      "emberfall": {
+        "name": "Korren smeden",
+        "description": "Korren sköter en smedja byggd av det som återstår av tidvattenstädernas verkstäder. Han prövar verktygens balans före utsmyckningen och ser lika noga på dina händer. Elden väntar på ett arbete värt metallen det kostar.",
+        "minimum": "Här står Korren, de nio väktarnas store smed, tålmodig och samlad."
+      }
+    },
+    "20": {
+      "name": "Mandos domaren",
+      "description": "Framför dig står Mandos, valars domare, väktare av de dödas salar. Han glömmer inget som varit och förkunnar endast Ilúvatars rådslut. Obeskrivligt allvar omger honom. I hans ögon finns minnet av varje avkunnad dom.",
+      "minimum": "Mandos, väktare av de dödas salar.",
+      "emberfall": {
+        "name": "Nareth domaren",
+        "description": "Nareth vårdar återkallandets kamrar där skör kristall bevarar de dödas sista vittnesmål. Han jämför namn med handlingar från dränkta kvarter. Tystnaden har tyngden hos en noggrann domare som varken låter bekvämlighet eller rang utplåna ett liv.",
+        "minimum": "Nareth, väktare av återkallandets kamrar."
+      }
+    },
+    "21": {
+      "name": "Orchisk förpostkrigare",
+      "description": "En ynklig varelse i skinnslamsor, knappt beväpnad men ursinnig av förtvivlan. Sådana enkla soldater skickas före hären för att pröva försvaret och ansätta oförsiktiga med sina grova klingor.",
+      "minimum": "En ynklig varelse i skinnslamsor, knappt beväpnad men ursinnig av förtvivlan.",
+      "emberfall": {
+        "description": "Läderlappar hänger kring den undernärda förpostkrigaren. Den grova klingan har lika många hack från slagsmål om ransoner som från strid. Skickad före bättre rustade trupper söker den svagheter med desperationen hos en soldat som ingen väntar tillbaka."
+      }
+    },
+    "22": {
+      "name": "Grimhök",
+      "description": "En rovfågel uppfödd på Angbands klipphyllor, omtyckt som riddjur och budbärare bland orchspanare. Grymma järnhullingar kröner klorna. Föga rör sig i djupet därunder utan att de skarpa ögonen ser det.",
+      "minimum": "En rovfågel uppfödd på Angbands klipphyllor, omtyckt som riddjur och budbärare bland orchspanare.",
+      "emberfall": {
+        "description": "Järnbeslag glimmar på tunnelrovfågelns krökta klor. Uppfödd i Karthvalvets lufttorn kretsar den över platser dit skötarna knappt når. Det smala huvudet följer rörelser nedanför innan den dyker med spetsig näbb.",
+        "minimum": "En rovfågel uppfödd på Karthvalvets klipphyllor, omtyckt som riddjur och budbärare bland orchspanare."
+      }
+    },
+    "23": {
+      "name": "Mewlip",
+      "description": "Bortom Merlockbergen, bortom Todes träsk, bor mewliparna. Dessa bleka varelser med spindelfingrar lurar i mörka gölar och lever av oförsiktiga vandrares ben. Deras ögon glimmar hungrigt i mörkret.",
+      "minimum": "En varelse som lurar i träsken.",
+      "emberfall": {
+        "name": "Slamlurare",
+        "description": "Bleka fingrar spretar som spindelben över stillastående vatten. En slamlurare har krupit ur de övergivna avloppsdammarna med skatter plockade från drunknade resenärers ben. Kring dess hungriga ögon tycks ljuset mattas."
+      }
+    },
+    "31": {
+      "name": "Orchspanare",
+      "description": "Med snabb blick smyger orchen vant genom mörka gångar på jakt efter inkräktare. Får den syn på dig varnar den med ett skri alla odjur inom hörhåll och smiter sedan in i skuggorna.",
+      "minimum": "En smygande orchspanare.",
+      "emberfall": {
+        "description": "Vid varje vägskäl stannar spanaren och lyssnar med den lilla klingan tätt mot kroppen. Den känner till servicegångarna och låsen. Vid intrång väcker ett genomträngande larm uppmärksamhet långt bortom nästa krök."
+      }
+    },
+    "32": {
+      "name": "Spindelunge",
+      "description": "Vidunderliga, nykläckta spindlar, redan höga som hundar. De vore nog rätt harmlösa om det inte vore för giftet i bettet …",
+      "minimum": "Vidunderliga, nykläckta spindlar, redan höga som hundar.",
+      "emberfall": {
+        "description": "En nykläckt spindel är redan hög som en hund. Benen verkar för långa men huggtänderna är fullbildade och våta av gift. Syskon samlas intill och prövar golvet med ojämna steg."
+      }
+    },
+    "33": {
+      "name": "Blå orm",
+      "description": "En manslång orm i hårda blå fjäll som glittrar likt is. Bitande kyla fyller luften och rimfrost bildas där den legat hopringlad på stenen.",
+      "minimum": "En manslång orm i hårda blå fjäll som glittrar likt is.",
+      "emberfall": {
+        "description": "Blå fjäll ligger tätt över varandra på den manslånga ormen. Frost tecknar dess viloplats och ett blekt moln samlas mellan käkarna. Den tål kylan den andas ut, men eld är en annan sak."
+      }
+    },
+    "41": {
+      "name": "Orchsoldat",
+      "description": "Han är en av Morgoths grymma vrångbilder av de förstfödda. Klädd i svart läder med grovt svärd och sköld tjänar han i Bauglirs mörka härar.",
+      "minimum": "Han är en av Morgoths grymma vrångbilder av de förstfödda.",
+      "emberfall": {
+        "description": "Svart läder, en bucklig sköld och brukbart svärd utmärker en menig i valvets garnison. Den håller jämna steg med kamraterna genom dörrar, bråte och trasiga övergångar. Regementets disciplin lever kvar även i denna försummade gång.",
+        "minimum": "Han är en av Varkeshs grymma vrångbilder av de förstfödda."
+      }
+    },
+    "42": {
+      "name": "Vanvettstörne",
+      "description": "Den växer främst djupt i Taur-nu-Fuin. Vandrare fruktar den mer än vargar, ty taggarnas gift kan driva dem till vansinne.",
+      "minimum": "En törnväxt från Taur-nu-Fuin.",
+      "emberfall": {
+        "description": "En törnbuske tränger genom resterna av en översvämmad örtagård. Droppar på spetsarna bär gift som grumlar tanken när huden brister. Den kan inte förfölja någon men en lätt beröring i förbifarten kan räcka.",
+        "minimum": "En törnväxt från Rostlunden."
+      }
+    },
+    "43": {
+      "name": "Askråka",
+      "description": "En vidrig fågel som Morgoth födde upp jämte crebain för att hetsa och plåga sina fiender. Utan tvekan angriper den bar hud och hackar efter ansikte och ögon med grym näbb.",
+      "minimum": "En vidrig fågel som Morgoth födde upp jämte crebain för att hetsa och plåga sina fiender.",
+      "emberfall": {
+        "description": "Kroknäbben är repig och mörk kring spetsen. Avlad för närgången jakt fladdrar fågeln mot oskyddade ansikten förbi bepansrade lemmar. Den lilla följeslagaren väntar intill på nästa öppning mot ögonen.",
+        "minimum": "En vidrig fågel som Varkesh födde upp jämte slaggkråkor för att hetsa och plåga sina fiender."
+      }
+    },
+    "44": {
+      "name": "Yngelspindel",
+      "description": "En väldig, tung spindel med klungor av ägg på ryggen. Dess ludna käkar är våta av en mörk vätska.",
+      "minimum": "En väldig, tung spindel med klungor av ägg på ryggen.",
+      "emberfall": {
+        "description": "Äggklasar täcker den tunga spindelns rygg som bleka frukter. Mörkt gift fuktar de borstiga mundelarna. Vid varje rörelse darrar och spricker äggen. Ungarna sprider sig kring sin väldiga mor."
+      }
+    },
+    "51": {
+      "name": "Orchbågskytt",
+      "description": "En orch tränad med kortbåge, ett grovt efterliknat vapen från eldar. Han skjuter i skydd av mörkret. Där de förstföddas elegans och skicklighet fattas tar övermakt och illvilja vid.",
+      "minimum": "En orch ur Morgoths här.",
+      "emberfall": {
+        "description": "Skytten spänner en grov kortbåge med säkerhet från lång övning i trånga gångar. Kamraterna ger plats att skjuta förbi deras axlar. Den som kommer nära möter en klinga som ännu vilar i slidan.",
+        "minimum": "En orch ur Varkeshs här."
+      }
+    },
+    "52": {
+      "name": "Vit varg",
+      "description": "En stor vit varg från isöknarna norr om Angband dit även orcher fruktar att gå. Tät päls skyddar mot bitande köld. Käkarna krossar ben.",
+      "minimum": "En stor vit varg från isöknarna norr om Angband dit även orcher fruktar att gå.",
+      "emberfall": {
+        "description": "En vit päls tät nog för oskyddade nordstränder täcker denna kraftiga varg. Frosten i morrhåren stör den inte. Tätt intill flocken öppnar den käftar byggda för att riva djupa sår när bytet vänder sig bort.",
+        "minimum": "En stor vit varg från isöknarna norr om Karthvalvet dit även orcher fruktar att gå."
+      }
+    },
+    "53": {
+      "name": "Röd orm",
+      "description": "En manslång orm vars mattröda fjäll strålar av våldsam hetta. Luften dallrar och böjs omkring den. Stenen där buken vilat är bränd svart.",
+      "minimum": "En manslång orm vars mattröda fjäll strålar av våldsam hetta.",
+      "emberfall": {
+        "description": "Mattröda fjäll glänser över en buk svart av ugnssot. Luften dallrar av heta slingor och i det öppna gapet flämtar en låga. Vid heta ledningar trivs ormen, kyla vore ett kärvare mottagande."
+      }
+    },
+    "54": {
+      "name": "Gorgol slaktaren",
+      "description": "Gorgol fick sitt namn genom att slakta fångar inför sin skara för att hålla skräcken för sin vrede vid liv. Han är stor för en orchkapten och bär en tung köttyxa mörk av gammalt blod. Flocken följer honom av rädsla snarare än trohet.",
+      "minimum": "En orchkapten som fruktas av sina egna.",
+      "emberfall": {
+        "name": "Urzhek slaktaren",
+        "description": "Urzhek drev slakteriet som försörjde valvets kök och tog med köttyxan till regementets tävlingar. Brutala segrar gjorde honom till kapten. Soldaterna lyder snabbt hans rop. De har sett vad den blodmörka eggen gör med dem han väljer ut."
+      }
+    },
+    "61": {
+      "name": "Orchkrigare",
+      "description": "Större och vildare än vanliga orcher har denne krigare överlevt Angbands brutala träningsgropar. Med tung yxa rusar han huvudstupa in i striden och blottar järnskodda tänder i ett morrande.",
+      "minimum": "En stridshärdad orchkrigare.",
+      "emberfall": {
+        "description": "Under krigarens buckliga hjälm blottas järnskodda tänder i ett morrande. Med tung yxa lutar den sig fram som för att mäta ett anlopp. Övningsgården har lärt den att sätta in hela tyngden innan fienden hinner gardera sig."
+      }
+    },
+    "62": {
+      "name": "Svärdsspindel",
+      "description": "En jättelik svart spindel med svärdsvassa käkar, uppfödd i de mörka groparna under Angband. Den är kusligt snabb och biter genom såväl läder som kött.",
+      "minimum": "En jättelik svart spindel med svärdsvassa käkar, uppfödd i de mörka groparna under Angband.",
+      "emberfall": {
+        "description": "En blanksvart spindel breder benen över gången. Långa käkar möts som två klingor med rena eggar trots läderbitarna därunder. På sin utvalda golvfläck väntar den på något stort nog att bita i.",
+        "minimum": "En jättelik svart spindel med svärdsvassa käkar, uppfödd i de mörka groparna under Karthvalvet."
+      }
+    },
+    "63": {
+      "name": "Crebain",
+      "description": "Crebain är mörka kråkor som Morgoths tjänare fött upp till spioner och spanare. Deras sträva skrin röjer dig för fiender i närheten. Inget som rör sig i skuggorna nedanför undgår deras skarpa blick.",
+      "minimum": "Crebain är mörka kråkor som Morgoths tjänare fött upp till spioner och spanare.",
+      "emberfall": {
+        "name": "Slaggkråkor",
+        "description": "Slaggkråkor bar förr budband mellan gjuterierna. Flocken har lärt sig hårdare tjänst. Den spanar efter främlingar i gångarna och anmäler dem med hesa skrin. På nära håll ger näbbarna förvånansvärt djupa sår.",
+        "minimum": "Slaggkråkor är mörka kråkor som Varkeshs tjänare fött upp till spioner och spanare."
+      }
+    },
+    "64": {
+      "name": "Fantom",
+      "description": "En bleknad skepnad, kanske en gång människa eller alv, bunden till skuggvärlden genom svartkonst i Morgoths tjänst. Den färdas osedd genom salarna. Den som känner dess beröring grips av en skräck som inget förnuft kan häva.",
+      "minimum": "En bleknad ande bunden till skuggvärlden.",
+      "emberfall": {
+        "description": "Något snuddar vid ditt medvetande där ingen kropp syns. Fantomet är en skadad livsrest fångad i ett misslyckat återkallande. Det driver genom gångar som en gång ledde hem. Beröringen väcker plötslig skräck medan ljuset omkring bleknar."
+      }
+    },
+    "71": {
+      "name": "Etterspindel",
+      "description": "En etterspindel, giftspindel i folkmun, stor som en jakthund och täckt av täta mörka borst. Den fångar oförsiktiga i nät av dödligt silke. Dess bleka, utstående ögon lyser av en nästan medveten hunger.",
+      "minimum": "En stor spindel täckt av mörka borst.",
+      "emberfall": {
+        "name": "Krokspinnare",
+        "description": "Borst täcker den hundstora krokspinnaren utom de bleka svullna ögonen. Den prövar luften och kastar trådar över en trolig väg in. Bettet kan hålla bytet hjälplöst tills silket sluter sig kring det."
+      }
+    },
+    "72": {
+      "name": "Nattörne",
+      "description": "En förvriden törnväxt född ur Morgoths ondska suger ljuset ur luften och lämnar kallt mörker efter sig. Först sågs den krypa genom Angbands ljuslösa salar. Nu har den slagit rot i mången grotta.",
+      "minimum": "En förvriden växt född ur Morgoths ondska.",
+      "emberfall": {
+        "description": "Svarta stjälkar knyter sig under krökta törnen. Växten har fyllt en övergiven ledning så tätt att knappt något ljus når rötterna. Den står still men de kraftiga spetsarna straffar alla inom räckhåll.",
+        "minimum": "En förvriden växt född ur Varkeshs ondska."
+      }
+    },
+    "73": {
+      "name": "Grön orm",
+      "description": "En manslång orm med grönfläckiga fjäll hala av vidrigt slem. Stank av förruttnelse omger den och själva luften den andas blir osund och giftig.",
+      "minimum": "En manslång orm med grönfläckiga fjäll hala av vidrigt slem.",
+      "emberfall": {
+        "description": "Våt glans täcker den manslånga ormens grönfläckiga fjäll. Huvudet höjs genom sur ånga kring gapet. Giftig andedräkt ger de oansenliga tänderna räckvidd långt bortom kroppens längd."
+      }
+    },
+    "74": {
+      "name": "Bergtroll",
+      "description": "Ett högrest troll från bergen norr om Angband där Morgoths tjänare först avlade dess släkte. Huden är hård som sten. Det fruktar endast dagsljuset som skulle göra det till klippa igen.",
+      "minimum": "Ett högrest troll från bergen norr om Angband där Morgoths tjänare först avlade dess släkte.",
+      "emberfall": {
+        "description": "Ett bergtroll hukar under taket med sträv hud som vittrad klippa. Gamla sår läks längs de grova armarna. Slagen kastar fiender bakåt men ljuset i gången får trollet att rygga.",
+        "minimum": "Ett högrest troll från bergen norr om Karthvalvet där Varkeshs tjänare först avlade dess släkte."
+      }
+    },
+    "75": {
+      "name": "Trasig gengångare",
+      "description": "En eländig odöd insvept i resterna av en förmultnad svepning. Berövad alla gravgåvor vandrar den i tom vrede genom salarna och griper efter levande med fingrar som suger smidigheten ur kött och ben.",
+      "minimum": "En eländig odöd insvept i resterna av en förmultnad svepning.",
+      "emberfall": {
+        "description": "Trasor av svepning hänger på det rastlösa liket. Gravgåvorna stals för länge sedan, kvar är girig vrede utan något att vakta. Vissna fingrar gör levande händer klumpiga och långsamma när onaturligt mörker samlas."
+      }
+    },
+    "76": {
+      "name": "Baugon den skoningslöse",
+      "description": "Orchkaptenen Baugon, härdad av år av räder mot eldar, styr sin skara med skräck. Han är stolt över fångar som når Angband levande. Hans följe vet vad som väntar den som sviker. Hans grymma styrka är orchens egen, utan någon ande bakom.",
+      "minimum": "Orchkaptenen Baugon, härdad av år av räder mot eldar, styr sin skara med skräck.",
+      "emberfall": {
+        "name": "Krask den skoningslöse",
+        "description": "Krask leder fångtransporter till de nedre gruvorna. Med bågen nära ser han varje fånge i rörelse som ett mål att bedöma och träffa. Följet vet att hans tålamod tar slut så snart transporten blir försenad.",
+        "minimum": "Orchkaptenen Krask, härdad av år av räder mot de första bosättarna, styr sin skara med skräck."
+      }
+    },
+    "81": {
+      "name": "Orchkämpe",
+      "description": "En kämpe ur Angbands brutala stridsgropar där orcher visar sitt värde inför Morgoths kaptener. Han bär otaliga ärr och välgjord rustning. Hans hackiga stridsyxa är lika mörk av det egna släktets blod som av fiendens.",
+      "minimum": "En kämpe ur orchernas stridsgropar.",
+      "emberfall": {
+        "description": "En fin rustning sitter illa på kroppen full av ärr från arenan. Kämpens hackiga yxa har överlevt många rivaler och flera ägare. Lugnt granskar den dig, van att möta en ny utmanare när den förra burits bort."
+      }
+    },
+    "82": {
+      "name": "Östringakrigare",
+      "description": "En krigare av östringarna, ett av de folk som kom till Beleriand och svor eldars herrar trohet tills Morgoths löften lät ljuvare. Med grov klinga och sköld tjänar han nu endast Mörkrets herre.",
+      "minimum": "En krigare av östringarna.",
+      "emberfall": {
+        "name": "Strandfolkets krigare",
+        "description": "En fotsoldat av strandfolket bär märket för ett uppbåd köpt med spannmål och skuldavskrivning. Den slitna skölden är omsorgsfullt fastspänd, den korta klingan väl använd. Han står fast vid kamraternas sida med skölden mellan kroppen och fienden.",
+        "minimum": "En krigare av strandfolket."
+      }
+    },
+    "83": {
+      "name": "Brumhorn",
+      "description": "En väldig geting, större än någon naturlig insekt, uppfödd i giftgroparna under Angband. Vingarna fyller luften med ett olidligt surr. Gaddens gift kan slå även den starke med förvirring och förtvivlan.",
+      "minimum": "En väldig geting, större än någon naturlig insekt, uppfödd i giftgroparna under Angband.",
+      "emberfall": {
+        "description": "Den väldiga getingens vingar ger ett skärande surr. Den kastar sig oberäkneligt kring kamraterna och skjuter fram den vassa bakkroppen. Gaddens gift förvirrar offren så att de knappt kan bedöma sin omgivning.",
+        "minimum": "En väldig geting, större än någon naturlig insekt, uppfödd i giftgroparna under Karthvalvet."
+      }
+    },
+    "84": {
+      "name": "Balcmeg den outtröttlige",
+      "description": "En väldig orchkämpe i tjock svart rustning med sköld och svårt hackad yxa. Ärrig och hotfull fick Balcmeg sitt namn av jakten. Han stannar aldrig, vilar aldrig, och ingen som flytt har nått säkerheten. Hans skara följer av skräck.",
+      "minimum": "En väldig orchkämpe i tjock svart rustning med sköld och svårt hackad yxa.",
+      "emberfall": {
+        "name": "Drezhak den outtröttlige",
+        "description": "Plåtar från besegrade rivaler lappar Drezhaks tunga svarta rustning. Sköld och djupt hackad yxa passar hans massiva kropp. Förr drev han in förfallet smedjetionde, nu avgör han större tvister åt garnisonen."
+      }
+    },
+    "85": {
+      "name": "Lug den vanskapte",
+      "description": "En liten och ovanligt ful orch, den mest förvridna av Morgoths vrångbilder. Trots sitt ynkliga yttre rör sig Lug förbluffande smidigt och kastar den korta breda klingan mellan händerna. Huggen träffar där de sårar djupast. Få överlever länge hans uppmärksamhet.",
+      "minimum": "En liten och ovanligt ful orch, den mest förvridna av Morgoths vrångbilder.",
+      "emberfall": {
+        "name": "Ozzek den vanskapte",
+        "description": "Ozzeks lilla krokiga kropp verkar illa lämpad för den breda kniven tills han rör sig. Med kuslig precision byter klingan hand och söker mjuka ställen som rustningen lämnar bara. Valvets kirurger känner igen hans verk på sårens grymhet.",
+        "minimum": "En liten och ovanligt ful orch, den mest förvridna av Varkeshs vrångbilder."
+      }
+    },
+    "91": {
+      "name": "Orchkapten",
+      "description": "En orch som med blod och list kämpat sig till sin rang. Han går med självsäkerheten hos den som krossat lägre orcher under hälen. Den hackiga klingan vittnar om segrar i Angbands mörka salar.",
+      "minimum": "En orch som med blod och list kämpat sig till sin rang.",
+      "emberfall": {
+        "description": "Ett kaptensmärke har hamrats fast på veteranens buckliga rustning. Svärdet bär ett hack för varje fälttåg längs avloppsvägarna. Soldaterna intill söker hans tecken, redo att fatta nytt mod när han kallar dem tillbaka till striden."
+      }
+    },
+    "92": {
+      "name": "Ulv",
+      "description": "En ulv, avlad i Angbands gropar till att bli större och listigare än någon vanlig varg. Orchhövdingar rider på dem. Deras skarpa förstånd gör dem till farliga jägare.",
+      "minimum": "En ulv, avlad i Angbands gropar till att bli större och listigare än någon vanlig varg.",
+      "emberfall": {
+        "description": "Större än en kennelvarg är detta bredryggade jaktodjur uppfött för bepansrade ryttare. Det granskar dörrar och hinder med oroande förstånd. Flocken ger mod att tränga sig nära och slita kött från oskyddade lemmar med långa tänder.",
+        "minimum": "En ulv, avlad i Karthvalvets gropar till att bli större och listigare än någon vanlig varg."
+      }
+    },
+    "93": {
+      "name": "Gravgast",
+      "description": "En ande insvept i ruttnande svepning, bunden till jorden genom dödsmagi i Morgoths tjänst. Den vaktar sina gravskatter. Beröringen av dess förtvinade hand suger kraft ur levande kött.",
+      "minimum": "En ande i ruttnande svepning.",
+      "emberfall": {
+        "description": "I rutten svepning står ett lik intill gravgåvorna. Det trasiga maskineri som håller det i rörelse har bevarat dess kärlek till skatten. Greppet suger muskelkraft medan mumlade riter drar till sig mörker och hämmar offrets steg."
+      }
+    },
+    "94": {
+      "name": "Mörkerorm",
+      "description": "En orm skapad i Morgoths mörker, med fjäll som slukar allt ljus som faller på dem. Där den drar fram tätnar skuggorna. Dess andedräkt bär en kyla som kväver själen.",
+      "minimum": "En orm skapad i Morgoths mörker, med fjäll som slukar allt ljus som faller på dem.",
+      "emberfall": {
+        "description": "Ormens fjäll slukar speglingar och lämnar bara den uppresta konturen. Tät svart ånga väller mellan tänderna. Bettet är farligt nog men mörkret den andas ut når även den som tror sig på säkert avstånd.",
+        "minimum": "En orm skapad i Varkeshs mörker, med fjäll som slukar allt ljus som faller på dem."
+      }
+    },
+    "95": {
+      "name": "Orcobal, orchernas förkämpe",
+      "description": "Med armstyrka och hänsynslös list steg Orcobal i graderna i Morgoths orchhärar. Han bär ärr från hundra slag mot eldar. Även kaptener som avskyr honom visar aktning. Noldor förbannar hans namn i sång, ty många av deras fränder föll för honom i Thangorodrims skugga.",
+      "minimum": "Med armstyrka och hänsynslös list steg Orcobal i graderna i Morgoths orchhärar.",
+      "emberfall": {
+        "name": "Karzhek, orchernas förkämpe",
+        "description": "Karzhek blev förkämpe när han återtog den försvunna lönekassan från myterister i de nedre verken. Än bär han deras bästa rustningsdelar, lagade för hans kraftiga kropp. Följet lyder korta order. Det tunga vapnet förklarar hur myteriet slutade.",
+        "minimum": "Med armstyrka och hänsynslös list steg Karzhek i graderna i Varkeshs orchhärar."
+      }
+    },
+    "101": {
+      "name": "Viskande skugga",
+      "description": "Ett fladdrande mörker som sprider sig som en fläck genom salarna och förökar sig medan det äter. Inifrån hörs svaga röster, längtande, lockande. De redan slukade viskar och kallar andra till sig i kylan.",
+      "minimum": "Ett fladdrande mörker som sprider sig som en fläck genom salarna och förökar sig medan det äter.",
+      "emberfall": {
+        "description": "En mörk fläck fladdrar över golvet med antydan till många munnar. Viskningar överlappar varandra tills rösterna inte längre går att skilja åt. Fläcken delar sig när den växer och beröring ger det fasta mörkrets kalla smärta."
+      }
+    },
+    "102": {
+      "name": "Uppsvälld spindel",
+      "description": "En väldig spindel av Ungoliants avkomma med kroppen spänd av gift. Ett enda bett kan förlama bytet medan matsmältningsvätskor sakta löser upp det inifrån.",
+      "minimum": "En uppsvälld spindel av Ungoliants avkomma.",
+      "emberfall": {
+        "description": "Gift har svällt spindelns bakkropp så att benen tycks för tunna att bära den. Den väntar lågt vid golvet bredvid en måltid i gammalt silke. En mörk droppe bildas vid varje huggtand när käkarna öppnas.",
+        "minimum": "En uppsvälld spindel av Uzzaras avkomma."
+      }
+    },
+    "103": {
+      "name": "Östringabågskytt",
+      "description": "En bågskytt ur östringarnas här, svuren åt Morgoth. Med vackra ord kom hans folk till Beleriand men mörka löften köpte deras trohet. Vant spänner han bågen. Ur skuggorna har hans pilar fällt mången alvfurste.",
+      "minimum": "En bågskytt ur östringarnas här, svuren åt Morgoth.",
+      "emberfall": {
+        "name": "Strandfolkets bågskytt",
+        "description": "Strandfolkets skytt har lindat tyg kring bågen mot fukt. Den sparsamma hållningen vittnar om år på vakt längs långa vägbankar. En kniv hänger i bältet men blicken följer den fria linjen mellan båge och mål.",
+        "minimum": "En bågskytt ur strandfolkets här, svuren åt Varkesh."
+      }
+    },
+    "104": {
+      "name": "Vanskapt fladdermus",
+      "description": "En fladdermus förvriden bortom all naturlig form av Morgoths fördärv. I det groteska huvudet sitter långa böjda huggtänder som suger styrkan ur köttet de tränger in i. Dess trasiga kropp röjer inte hur snabb den är.",
+      "minimum": "En fladdermus förvriden bortom all naturlig form av Morgoths fördärv.",
+      "emberfall": {
+        "description": "Ojämn skalle och sneda vingar får fladdermusen att se slarvigt hopsatt ut. Den flyger mycket snabbare än formen antyder. Långa krökta tänder utmattar offren och gör dem mindre rustade för nästa anfall.",
+        "minimum": "En fladdermus förvriden bortom all naturlig form av Varkeshs fördärv."
+      }
+    },
+    "105": {
+      "name": "Othrod, orchfursten",
+      "description": "En mycket listig orchfurste som tjänat Morgoth länge nog att vinna hans gunst. Tung rustning täcker hans massiva kropp. Han för svärd och piska lika skickligt. Grymheten mot underlydande och fångar har gjort hans namn fruktat i Angbands härar.",
+      "minimum": "En mycket listig orchfurste som tjänat Morgoth länge nog att vinna hans gunst.",
+      "emberfall": {
+        "name": "Orrhod, orchfursten",
+        "description": "Orrhod styr garnisonens förråd och hans följe äter bättre än de flesta soldater i valvet. Tung rustning täcker hans väldiga kropp. Med svärd och piska straffar han motstånd och rycker vapen ur händer. När trycket ökar ropar han fram sina män.",
+        "minimum": "En mycket listig orchfurste som tjänat Varkesh länge nog att vinna hans gunst."
+      }
+    },
+    "111": {
+      "name": "Snötroll",
+      "description": "Ett snötroll från isöknarna längst i norr. Vit hud smälter in i is och snö. Klorna river sönder stål. Kyla som dödar svagare varelser gör det bara starkare.",
+      "minimum": "Ett snötroll från isöknarna längst i norr.",
+      "emberfall": {
+        "description": "Vit hud täcker trollet som packad snö. Händerna kan driva en fiende bakåt och frost bildas kring tänderna. Köld stör knappt trollet men lågor sveder den bleka huden lättare än väntat."
+      }
+    },
+    "112": {
+      "name": "Kummelgast",
+      "description": "En ande fjättrad till jorden av svart magi och utestängd från Mandos salar. I trasiga gravkläder hemsöker den sin gravkammare. Kylan som sipprar ur den når ända in i själen.",
+      "minimum": "En ande fjättrad till jorden av svart magi och utestängd från Mandos salar.",
+      "emberfall": {
+        "description": "Gravkammaren har skyddat gastens kläder från fullständigt förfall. En oavslutad återkallningsrit binder den här. Mörker och hämmande ord omger den. Beröringen grumlar den inre klarhet som röst och beslutsamhet vilar på.",
+        "minimum": "En ande fjättrad till jorden av svart magi och utestängd från Återkomstens sal."
+      }
+    },
+    "113": {
+      "name": "Lurande fasa",
+      "description": "Tåligt och orörligt väntar det i fängelsehålans svartaste mörker, bara klor och tänder. Bettet sårar och håller fast. Skräcken som strömmar ut kan bryta även den tapprastes vilja.",
+      "minimum": "En lurande varelse med klor och tänder.",
+      "emberfall": {
+        "description": "Klor skrapar en gång i mörkret och tystnar. Den lurande fasan väntar tills en form når inom synhåll för dess svaga ögon. Bettet kan hålla offret hjälplöst. Skräcken den sprider gör det svårt att närma sig."
+      }
+    },
+    "114": {
+      "name": "Jätte",
+      "description": "En jätte ur Morgoths härar, tre manslängder hög och väpnad med en väldig klubba. Dessa bestar har tjänat Mörkrets herre sedan före solens första uppgång. Deras styrka är fasansfull att skåda. På långt håll slungar de klippblock mot fienden.",
+      "minimum": "En jätte ur Morgoths härar, tre manslängder hög och väpnad med en väldig klubba.",
+      "emberfall": {
+        "description": "Jättens klubba är skuren ur en bärbjälke, gamla bulthål syns längs ådringen. Han tornar över mänskliga soldater och bär sten som slungkulor. En avlägsen fiende kan få ett stenblock över sig före mötet med träklubban.",
+        "minimum": "En jätte ur Varkeshs härar, tre manslängder hög och väpnad med en väldig klubba."
+      }
+    },
+    "115": {
+      "name": "Uldor den förbannade",
+      "description": "Uldor, son till Ulfang den svarte, ledde östringarnas svek i Nirnaeth Arnoediad. Mitt i striden, när segern var nära, vände hans här sig mot Fëanors söner. Sveket fällde Maedhros förbund och gav honom evig vanära. Maglor dräpte honom men namnets förbannelse består – Uldor den förbannade.",
+      "minimum": "Uldor, son till Ulfang den svarte, ledde östringarnas svek i Nirnaeth Arnoediad.",
+      "emberfall": {
+        "name": "Varrek den förbannade",
+        "description": "Varrek höll tullbroarna under en hungersnöd och lärde sig att se varje övergång som ett skottfält. Följet är nära och bågen strängad. Pilarna kan lemlästa en resenär och ge tid att kräva in det han anser världen ännu skyldig honom.",
+        "minimum": "Varrek, son till Zarvok den svarte, ledde strandfolkets svek i slaget vid de brustna vallarna."
+      }
+    },
+    "117": {
+      "name": "Brodda, östringarnas herre",
+      "description": "En grym östring som styrde Dor-lomin med järnhand efter Nirnaeth Arnoediad. Han kuvade folket av Húrins hus. Spådomen sade att han skulle falla för Túrins klinga men ödet har ändrats. Den mörka makten binder ännu hans ande här.",
+      "minimum": "En grym östring som styrde Dor-lomin med järnhand efter Nirnaeth Arnoediad.",
+      "emberfall": {
+        "name": "Borruk, strandfolkets herre",
+        "description": "Borruk ägde förr skuldböckerna för tre kanalkvarter. Efter ett misslyckat återkallande vaktar han de förseglade räkenskaperna i en ruttnande kropp. Beröringen tömmer uthållighet och styrka. Order saktar ned levande eller binder dem orörliga framför hyllorna.",
+        "minimum": "En grym strandbo som styrde Rösestränderna med järnhand efter slaget vid de brustna vallarna."
+      }
+    },
+    "121": {
+      "name": "Östringaspion",
+      "description": "En spion ur östringarnas här, mörkklädd och rustad för tyst arbete. Morgoth placerade dessa svekfulla människor bland eldar för att viska och rapportera. De har förfinat sin konst till mörk fulländning.",
+      "minimum": "En spion ur östringarnas här, mörkklädd och rustad för tyst arbete.",
+      "emberfall": {
+        "name": "Strandfolkets spion",
+        "description": "Strandfolkets spion täcker utrustningens metalldelar med mörkt tyg. Han rör sig försiktigt som den som får betalt för att höra samtal utan att delta. En liten båge tjänar hans tysta värv, men avslöjas han slår han snabbt larm.",
+        "minimum": "En spion ur strandfolkets här, mörkklädd och rustad för tyst arbete."
+      }
+    },
+    "122": {
+      "name": "Skuggfladdermus",
+      "description": "En fladdermus förvriden av Morgoths makt till något vilt och onaturligt. Med vingar svarta som tomheten jagar den i ljuslösa djup med skrin som isar blodet. Även i mörker finner den sitt byte med kuslig lätthet.",
+      "minimum": "En fladdermus förvriden av Morgoths makt till något vilt och onaturligt.",
+      "emberfall": {
+        "description": "Sotsvarta vingar gör fladdermusen svår att skilja från valvet ovanför. Den kretsar i mörka gångar och hugger efter allt som korsar jaktmarken. Starkt ljus avslöjar konturen och får den att rygga.",
+        "minimum": "En fladdermus förvriden av Varkeshs makt till något vilt och onaturligt."
+      }
+    },
+    "123": {
+      "name": "Sulrauko",
+      "description": "En ande av vind som lockades i Morgoths tjänst före solens tid. Osynlig och snabb tjuter den genom Angbands salar och slår alla som trotsar dess grymme herre.",
+      "minimum": "En ande av vind som lockades i Morgoths tjänst före solens tid.",
+      "emberfall": {
+        "name": "Stormgast",
+        "description": "En stormgast virvlar upp damm och grus i en vandrande pelare. Den föddes när en tryckkammare brast och bevarar en vred spillra av maskinens order att hålla luften i rörelse. Osynliga slag drabbar allt i vägen och dörrar skakar vid dess ankomst.",
+        "minimum": "En ande av vind som lockades i Varkeshs tjänst före solens tid."
+      }
+    },
+    "124": {
+      "name": "Elddraksunge",
+      "description": "Knappt kläckt i eldhålorna där Morgoth föder upp sina drakar är den redan stor som en man. Tunn rök ringlar ur näsborrarna. Fjällen har ännu ungdomens mjuka glans men elden i dess andedräkt bränner redan kött från ben.",
+      "minimum": "En nykläckt elddrake.",
+      "emberfall": {
+        "description": "Den unga elddraken är redan stor som en man men fjällen glänser ännu mjukt. Rök sipprar ur näsborrarna vid varje andetag. Uppfödd vid de nedre ugnarna möter den intrång med brännande tänder och korta eldstötar."
+      }
+    },
+    "125": {
+      "name": "Ulfang den svarte",
+      "description": "Östringarnas hövding Ulfang den svarte svor Fëanors söner falsk trohet medan han i hemlighet tog sold av Morgoth. Sveket i Nirnaeth Arnoediad krossade Maedhros förbund och dömde otaliga eldar och edain till död eller träldom. Listig och hänsynslös slår han till vid varje blotta.",
+      "minimum": "En östringahövding i förbund med Morgoth.",
+      "emberfall": {
+        "name": "Zarvok den svarte",
+        "description": "Zarvok byggde sin makt på att köpa avlägsna strandbyars skulder och erbjuda invånarna plats i sitt följe. Han söker fördel i varje utbyte. Rösten samlar följet och klingan straffar den som oförsiktigt kommer inom räckhåll.",
+        "minimum": "En hövding av strandfolket i förbund med Varkesh."
+      }
+    },
+    "126": {
+      "name": "Duruin, den minste av balrogerna",
+      "description": "Valaraukar, maktens demoner, är bland Morgoths mäktigaste och mest fruktade tjänare. Framför dig står Duruin, Nattens låga, en väldig gestalt i eld och skugga. Han för flammande svärd och piska.",
+      "minimum": "Valaraukar, maktens demoner, är bland Morgoths mäktigaste och mest fruktade tjänare.",
+      "emberfall": {
+        "name": "Ashvek, den minste av glöddemonerna",
+        "description": "Ashvek lämnades att sköta en ugn när arbetarna flydde. År av hetta har smält samman rustningen med eldgestalten under. Med brinnande svärd och vapenfångande piska följer han sin gamla plikt med förödande bokstavstro.",
+        "minimum": "Glöddemonerna, maktens demoner, är bland Varkeshs mäktigaste och mest fruktade tjänare."
+      }
+    },
+    "131": {
+      "name": "Varulv",
+      "description": "Ingen vanlig varg utan en ond ande bunden i vargskepnad av Saurons svartkonst. Dessa varelser var väktare och jägare på Tol-in-Gaurhoth. Deras gift ger en långsam, plågsam död.",
+      "minimum": "Ingen vanlig varg utan en ond ande bunden i vargskepnad av Saurons svartkonst.",
+      "emberfall": {
+        "description": "Varggestalten hanterar dörrar nästan lika skickligt som en människa. Ett stulet minnesavtryck styr djurkroppen med en jägares målmedvetenhet. Klor river långa sår och gift glittrar på tänderna bakom uppdragna läppar.",
+        "minimum": "Ingen vanlig varg utan en ond ande bunden i vargskepnad av Sareths svartkonst."
+      }
+    },
+    "132": {
+      "name": "Skuggspindel",
+      "description": "En stor svart spindel höljd i klibbande skugga, frände till Ungoliants avkomma. Den lurar i mörkret. Dess bett kan stjäla ljuset ur dina ögon.",
+      "minimum": "En stor svart spindel höljd i klibbande skugga, frände till Ungoliants avkomma.",
+      "emberfall": {
+        "description": "En svart spindel hukar i en frans av klibbande skugga. Kroppen går knappt att skilja från dunklet förrän benen rör sig. Tänderna hotar med mer än sönderrivet kött. Bettet kan sänka offrets syn i mörker.",
+        "minimum": "En stor svart spindel höljd i klibbande skugga, frände till Uzzaras avkomma."
+      }
+    },
+    "133": {
+      "name": "Skugga",
+      "description": "Det liknar bara ett tätare mörker, en skuggfläck som rör sig mot det svaga ljuset. Ändå vakar något därinne, kanske en gång en levande ande innan Morgoths tjänare med mörk konst berövade den allt utom ondska och hunger. Dess beröring bringar ett mörker som ingen låga skingrar.",
+      "minimum": "En skuggfläck som rör sig.",
+      "emberfall": {
+        "description": "En djupare skugga rör sig oberoende av fackelskenet. Det misslyckade återkallandet lämnade ingen synlig kropp, bara ett hungrigt spår som kan glida genom stängda dörrar. Beröringen sårar med mörker medan starkt ljus avslöjar hur skör resten är."
+      }
+    },
+    "134": {
+      "name": "Safirorm",
+      "description": "En stor orm med fjäll av glittrande safir, uråldrig och fasansfull. Iskyla omger den. Luften blir stilla och kall där den passerar, som om vintern själv kommit till dessa mörka salar.",
+      "minimum": "En stor orm med fjäll av glittrande safir, uråldrig och fasansfull.",
+      "emberfall": {
+        "description": "Hårda safirfjäll speglar ljus i kalla blå fasetter. Den stora ormens bett bär genomträngande köld. Ett ismoln samlas när den andas in. Den trivs i frost som skulle driva varmare varelser på flykt."
+      }
+    },
+    "135": {
+      "name": "Gilim, jätten från Eruman",
+      "description": "Från Eruman, de mörka frusna landen söder om Valinor, kom Gilim när Melkor först höjde sitt baner. Frost följer vinterns jätte. Hans andedräkt fryser luften, hans steg skakar stenen. Länge har han tjänat Mörkrets herre och länge ska folken i norr förbanna hans namn.",
+      "minimum": "En jätte från Erumans land.",
+      "emberfall": {
+        "name": "Orrusk, jätten från Torra kronan",
+        "description": "Orrusk bar en gång isblock till kylbassänger med bara händerna. Arbetarna är borta men jätten följer ännu servicevägarna med klubba och kaststenar. Rimfrost täcker rustningen. Kylan från slagen dröjer smärtsamt i köttet.",
+        "minimum": "En jätte från Torra kronans land."
+      }
+    },
+    "141": {
+      "name": "Rubinorm",
+      "description": "En stor orm med fjäll av glänsande rubin, släkt med forna elddrakar men utan egen eld. En våldsam hetta strålar från kroppen så att stenen under den spricker och vrids.",
+      "minimum": "En stor orm med rubinfjäll.",
+      "emberfall": {
+        "description": "Rubinröda fasetter täcker ugnsormens breda slingor. Gnistor glöder bakom tänderna när gapet öppnas. Både bett och eldandedräkt bär hettan från dess hemkammare."
+      }
+    },
+    "142": {
+      "name": "Krypande fasa",
+      "description": "Lågt och snabbt krälar den mot dig över golvet, ett väsen av fasa och frätande ondska. Klorna löser upp både kött och sten. Skräcken den sprider sliter i ditt sinne långt innan den når fram.",
+      "minimum": "En lågt krypande fasa.",
+      "emberfall": {
+        "description": "En låg gestalt skyndar mot dig på ojämnt spridda lemmar. Syra pärlar på klorna och etsar golvet vid varje stopp. Skräcken når fram före slagen som om kroppen bara vore den närmaste delen av hotet."
+      }
+    },
+    "143": {
+      "name": "Ringrauko",
+      "description": "Denna rauko, en av de lägre andar som föll med Morgoth, valde kölden framför elden till sitt rike. Kylan hänger tung i luften. Den blekt glänsande klingan i dess hand dricker värmen ur allt den rör vid.",
+      "minimum": "En fallen ande i Morgoths tjänst.",
+      "emberfall": {
+        "name": "Rimfrostgast",
+        "description": "En rimfrostgast bär en blek klinga genom dis av iskristaller. Den är en kvarvarande order från ett kylskydd som fått fientlig form. Köld strömmar genom stålet in i allt det träffar medan hetta stör den frusna gestalten.",
+        "minimum": "En fallen ande i Varkeshs tjänst."
+      }
+    },
+    "145": {
+      "name": "Delthaur, skräckens balrog",
+      "description": "Somliga kallar balrogerna ”skräckens demoner”, men ingen väcker sådan fasa som Delthaur. Hans närvaro fyller hjärtat med namnlös fruktan. De tappraste krigare har flytt skrikande. Mest hatar han dem som gräver i jordens djup. Mörka salar kan en dag minnas honom under ett mörkare namn – Durins bane.",
+      "minimum": "Somliga kallar balrogerna ”skräckens demoner”, men ingen väcker sådan fasa som Delthaur.",
+      "emberfall": {
+        "name": "Cindrek, skräckens glöddemon",
+        "description": "Cindrek övervakade förr grävarna under maskinen. Glöddemonen ser ännu gruvarbetarnas verktyg som bevis för olydnad. Eld löper längs svärdet, piskan fångar vapen och skräcken skingrar arbetarna innan han når dem.",
+        "minimum": "Somliga kallar glöddemonerna ”skräckens demoner”, men ingen väcker sådan fasa som Cindrek."
+      }
+    },
+    "146": {
+      "name": "Nan, jätten",
+      "description": "Nan, Gilims bror, är sommarens och söderns jätte. Där Gilim för med sig frost kommer Nan med brännande hetta och förtärande torka. Han reser sig som ett väldigt träd och bär den längsta klinga du sett i höger hand. Bröderna svor Melkor trohet i världens ungdom och har tjänat honom sedan dess.",
+      "minimum": "Nan, Gilims bror, är sommarens och söderns jätte.",
+      "emberfall": {
+        "name": "Borrath, jätten",
+        "description": "Borrath släpade timmer innan regenten värvade jättar till garnisonen. Svärdet är nästan långt som en skeppsmast. Han svingar det med en arbetares lugna kraft när ett hinder ska röjas. Löst murverk blir ammunition mot dem som håller sig utom räckhåll.",
+        "minimum": "Borrath, Orrusks bror, är sommarens och söderns jätte."
+      }
+    },
+    "151": {
+      "name": "Grottroll",
+      "description": "Ett troll avlat i Angbands djupaste hålor dit inget ljus någonsin nått. Huden är grå som våt sten. Tidsåldrar i krossande mörker formade dess grova, starka lemmar. Det fruktar ljuset och slåss desto vildare av rädsla.",
+      "minimum": "Ett troll avlat i Angbands djupaste hålor dit inget ljus någonsin nått.",
+      "emberfall": {
+        "description": "Grå hud hänger i tunga veck över grottrollets starka lemmar. Ögonen kisar mot ljuset och halvläkta ärr stramar när armarna höjs. Det slår undan inkräktare och biter i allt som stannar inom räckhåll.",
+        "minimum": "Ett troll avlat i Karthvalvets djupaste hålor dit inget ljus någonsin nått."
+      }
+    },
+    "152": {
+      "name": "Smaragdorm",
+      "description": "En stor orm med fjäll av glänsande smaragd, avlad i giftiga djup där Morgoths fördärv sipprar in i själva jorden. Ångorna omkring den kan få kött att vissna innan huggtänderna når fram.",
+      "minimum": "En stor orm med smaragdfjäll.",
+      "emberfall": {
+        "description": "Smaragdfjäll glider genom sur ånga. Ormen har frodats vid läckande reningskar under de gamla städerna. Gift samlas på tänderna och flödar ur gapet när den andas mot ett hot."
+      }
+    },
+    "153": {
+      "name": "Edsgast",
+      "description": "Anden efter en som bröt en helig ed och dömdes att för evigt vandra i mörker. Omättligt hungrar den efter de levandes värme. Dess beröring tömmer all livskraft. Den dras till dem som avlagt löften för att dra dem med i sin fördömelse.",
+      "minimum": "Anden efter en som bröt en helig ed och dömdes att för evigt vandra i mörker.",
+      "emberfall": {
+        "description": "En edsgast är en rest av ett återkallande, dömd att upprepa ett löfte den inte längre förstår. Den sträcker sig efter levande som för att söka vittnen. Beröringen ger gnagande hunger. De envisa orden kan binda lyssnaren tills de hörs på nytt."
+      }
+    },
+    "154": {
+      "name": "Kattkrigare",
+      "description": "En krigare vid Tevildos hov, en stor katt som går upprätt som en människa men är snabbare än någon människa. Långa lieklor träffar med fruktansvärd precision. Dess smidiga rörelser är nästan omöjliga att följa.",
+      "minimum": "En stor katt och krigare vid Tevildos hov.",
+      "emberfall": {
+        "description": "En upprätt kattkrigare balanserar lätt på bakbenen med långa klor ovanför golvet. Dessa soldater skyddade spannmålsmagasinen innan Razzek gjorde kompaniet till sitt hov. Smidigt kretsar den kring fiender och byter plats för att hålla klorna nära oskyddat kött.",
+        "minimum": "En stor katt och krigare vid Razzeks hov."
+      }
+    },
+    "161": {
+      "name": "Ametistorm",
+      "description": "En stor orm med fjäll av mörkt skimrande ametist. Den glider genom salarna höljd i tätnande skugga. De som skymtar den i dunklet ångrar det ofta, ty tätt bakom följer mörkret.",
+      "minimum": "En stor orm med fjäll av mörkt skimrande ametist.",
+      "emberfall": {
+        "description": "Ametist glimmar på tunga slingor bara där ljuset träffar en fasett. Mörker väller upp i gapet innan tänderna säras. Samma mörker i bettet gör närkamp lika farlig som ormens andedräkt."
+      }
+    },
+    "162": {
+      "name": "Kemenrauko",
+      "description": "En ande av jord och sten, fördärvad av Morgoth till väktare över hans djupa salar. Den rör sig genom berg lika lätt som genom luft. Slagen splittrar stål. Själva Angbands grundvalar lyder dess vilja.",
+      "minimum": "En ande av jord och sten, fördärvad av Morgoth till väktare över hans djupa salar.",
+      "emberfall": {
+        "name": "Stengast",
+        "description": "En stengast reser sig ur en grund skadad när maskinen störtade samman. Stenar skiftar i kroppen som hålls ihop av en order att bygga upp på nytt. Den bryter genom väggar i stället för att följa gångar. Slagen kan spräcka marken.",
+        "minimum": "En ande av jord och sten, fördärvad av Varkesh till väktare över hans djupa salar."
+      }
+    },
+    "163": {
+      "name": "Stenbeläte",
+      "description": "”Väldiga skepnader stod där som jättetroll ur söndersprängd klippa huggna, till hån mot dödlig gestalt. Vidunderliga och hotande, som inmurade reste de sig tysta vid varje krök i flämtande sken som flammade och dog.”",
+      "minimum": "En monstruös fasa lik en staty.",
+      "emberfall": {
+        "description": "En huggen gestalt väntar bland trasiga statyer med klor på stenknän. Den liknar ett troll av en skulptör som kunde mer om hot än anatomi. När blicken viker undan rör den sig och lämnar färska skåror där orörlig sten borde stå."
+      }
+    },
+    "164": {
+      "name": "Ung kölddrake",
+      "description": "Alla drakar har inte eldens gåva, men här behövs den inte. Den piskande svansen, de väldiga klorna, de vassa tänderna – och främst de trollbindande ögonen. Möt dess blick och känn viljan lösas som dimma, fången i en drakes uråldriga, fruktansvärda sinne.",
+      "minimum": "En ung kölddrake.",
+      "emberfall": {
+        "description": "Den unga draken behöver ingen ugnseld för att försvara sin kammare. Tunga klor och långa tänder tjänar i närstrid. De stadiga ögonen är farligare än ungdomen antyder. De stör tanken, väcker skräck och håller bytet kvar."
+      }
+    },
+    "165": {
+      "name": "Umuiyan, portvakten",
+      "description": "Grånad och listig har Umuiyan vaktat portarna till Tevildos fäste sedan urminnes tid. Ingen passerar utan hans lov. Inget undgår hans skarpa blick. Mången fånge har släpats förbi in i mörka salar utan att återvända. Han njuter av att långsamt plåga dem som tror sig listiga nog att smita förbi.",
+      "minimum": "Grånad och listig har Umuiyan vaktat portarna till Tevildos fäste sedan urminnes tid.",
+      "emberfall": {
+        "name": "Murrik, portvakten",
+        "description": "Murrik har vaktat magasinsgården sedan portarna öppnades mot en livlig kaj. Grånad päls och tålmodig min döljer väktarens omdöme. Bakom tröskeln håller han en båge redo med kloförsedda tjänare intill för den som når fram.",
+        "minimum": "Grånad och listig har Murrik vaktat portarna till Razzeks fäste sedan urminnes tid."
+      }
+    },
+    "166": {
+      "name": "Belegwath, skuggans balrog",
+      "description": "Belegwath omges av mörker djupare än Angbands hålor men därinne brinner en fruktansvärd låga. Hans väldiga nattvingar breder ut sig och utplånar ljuset. Som ödet självt drar han genom salarna. För många av Ilúvatars barn blev denna Mäktiga skugga det sista de såg.",
+      "minimum": "En balrog höljd i mörker.",
+      "emberfall": {
+        "name": "Vozhrek, skuggans glöddemon",
+        "description": "Vozhrek skötte mörkläggningsluckorna som skyddade ugnsarbetarna mot bländande sken. Nu klibbar sot och skugga vid glöddemonens rustning kring en kärna av eld. Svärdet brinner i dunklet och en krokpiska slår ut efter fiendens vapen.",
+        "minimum": "En glöddemon höljd i mörker."
+      }
+    },
+    "167": {
+      "name": "Vålnad",
+      "description": "En kroppslös gast, knappt mer än en skuggslöja som fått form. Ögonen är mörka hålor i ett förstört ansikte. Kylan den utstrålar fördärvar de levande. Den glider genom väggar som om de inte fanns.",
+      "minimum": "En kroppslös gast, knappt mer än en skuggslöja som fått form.",
+      "emberfall": {
+        "description": "Vålnadens förstörda ansikte glider genom en vägg före resten av den svaga konturen. Den är en av flera rester efter återkallanden som inte längre skiljer rum från gång. Händerna bär smärtsam kyla och en beröring som dämpar de levandes inre kraft."
+      }
+    },
+    "171": {
+      "name": "Gorgorothspindel",
+      "description": "Denna stora spindel tillhör kullen som Oljuset, Ungoliant, lade i Ered Gorgoroths berg. Några tog sig norrut till Angband och kröp ned i fästets allra mörkaste delar.",
+      "minimum": "En stor spindel av Ungoliants avkomma.",
+      "emberfall": {
+        "name": "Spindel från Skadroun",
+        "description": "En stor spindel bygger bo i spruckna ledningar under basaltryggarna. Stillheten verkar nästan avsiktlig nog att tyda på tankar. Det krossande bettet kan lämna bytet hjälplöst. När ljus når nätet försvarar den sitt mörker särskilt vilt.",
+        "minimum": "En stor spindel av Uzzaras avkomma."
+      }
+    },
+    "172": {
+      "name": "Större varulv",
+      "description": "En väldig och listig varulv, kanske en gång en mäktig krigare innan Sauron band dess ande i vargskepnad. Ögonen lyser av skrämmande förstånd och huggtänderna droppar av dödligt gift.",
+      "minimum": "En stor varulv.",
+      "emberfall": {
+        "description": "En väldig vargkropp rör sig med en erfaren kämpes omdöme. Minnet därinne har överlevt länge nog att bemästra de lånade lemmarna. Klor river djupa sår och stora huggtänder bär farligt gift."
+      }
+    },
+    "173": {
+      "name": "Adamantorm",
+      "description": "En stor orm i fjäll hårdare än all jordisk sten, skimrande i regnbågens färger när ljuset träffar fasetterna. Den andas eld, köld, gift och skugga. Få levande varelser kan mäta sig med dess skrämmande mångsidighet.",
+      "minimum": "En stor orm med regnbågsskimrande fjäll.",
+      "emberfall": {
+        "description": "Fasettslipade fjäll överlappar som bitar av juvelerarens hårdaste sten. I gapet blandas maskinens gamla alster ostadigt – lågor, frost, gift och mörker. Huden tål eld, köld och gift. Mångsidigheten hotar även i närkamp."
+      }
+    },
+    "174": {
+      "name": "Mindre vampyr",
+      "description": "En tjänare åt Thuringwethil fladdrar i mörkret på stora fladdermusvingar. Ingen fladdermus kunde gömma sådan ondska bakom ögonen. Bettet suger livet ur offren och lämnar dem kalla och tomma.",
+      "minimum": "En tjänare åt Thuringwethil.",
+      "emberfall": {
+        "description": "En mager bevingad gestalt viker långa fladdermuslemmar mot sidorna. Den mindre vampyren ser på levande med en hunger som överlevt dess gamla jag. Klor skär djupt och bettet utmattar bytet så att det tål skador sämre.",
+        "minimum": "En tjänare åt Nerezza."
+      }
+    },
+    "175": {
+      "name": "Kattlönnmördare",
+      "description": "En av de tysta jägarna vid Tevildos hov, en kolsvart katt som rör sig som född ur skuggan. Osedd och tålmodig skjuter den grymma pilar ur mörkret med den lugna säkerheten hos den som jagat och dödat många gånger förr.",
+      "minimum": "En svart katt från Tevildos hov.",
+      "emberfall": {
+        "description": "En svartpälsad skytt rör sig i skenbart tomma skuggor. Kattlönnmördaren hör till hovets tysta indrivare som söker skulder ingen öppet kan kräva in. Den skjuter från gömslet med långa klor redo för den som närmar sig.",
+        "minimum": "En svart katt från Razzeks hov."
+      }
+    },
+    "176": {
+      "name": "Scatha, draken",
+      "description": "En ung kölddrake, lång och smidig, ringlar sig på stengolvet. Listig för sin ålder har Scatha redan börjat samla en skatt genom stöld och mord. Hans släkte saknar urulokis eld men klorna är vassa och blicken har fruktansvärd makt. En dag kanske han kryper ur Angband för att plåga världen ovanför.",
+      "minimum": "En ung kölddrake, lång och smidig, ringlar sig på stengolvet.",
+      "emberfall": {
+        "name": "Skareth, draken",
+        "description": "Skareth ringlar över en skatt från pumphus och stulna transportkistor. Den unga draken växer ännu i sin erövrade kammare. Frost väller ur gapet. Den stadiga blicken kan förvirra, skrämma eller binda inkräktare innan klorna faller."
+      }
+    },
+    "177": {
+      "name": "Oikeroi, Tevildos vakt",
+      "description": "Främst bland Tevildos följeslagare har Oikeroi svurit att skydda sin herre med tand och klo. Skicklig på bakhåll har han dödat många som sökt utmana katternas furste. Hans trohet mot Tevildo är fullkomlig, född ur fruktan och mörk hängivenhet.",
+      "minimum": "En av Tevildos vakter.",
+      "emberfall": {
+        "name": "Keshak, Razzeks vakt",
+        "description": "Keshak steg i graderna bland magasinsvakterna när han avslöjade en giftmördare i köket. Sedan dess skyddar han Razzek personligen. Utan en överflödig rörelse väntar han med vässade klor vid härskaren vars överlevnad blivit hans yrke.",
+        "minimum": "En av Razzeks vakter."
+      }
+    },
+    "181": {
+      "name": "Ung elddrake",
+      "description": "... inga steg hörde han, fast jorden skalv när den unga draken släckte törsten och bäcken rök vid hans mörka port. Lågorna väste på det fuktiga golvet. Ensam dog han i röd eld, hans ben blev aska i het dy.",
+      "minimum": "En ung elddrake.",
+      "emberfall": {
+        "description": "Vatten väser under den unga elddrakens tyngd. Klor ristar det våta golvet och eld sipprar mellan tänderna när den vänder sig mot en inkräktare. Den vaktar sin lilla skatt med vildheten hos den som nyss lärt känna ägandets glädje."
+      }
+    },
+    "182": {
+      "name": "Kilande fasa",
+      "description": "Inte större än en varg men långt snabbare, ett ofattbart virrvarr av lemmar och ondska. Ingen vet vilken ond tanke som först förde in den i världen. Bettet sårar och fyller sinnet med så hemska syner att förnuftet vittrar sönder.",
+      "minimum": "En liten fasa med många lemmar.",
+      "emberfall": {
+        "description": "Den kilande fasan är knappt större än en varg men lemmarna rör sig i ett förvillande flimmer. Bettet fyller sinnena med omöjliga syner. En ny våg av skräck kan följa innan man skilt bilderna från varelsen som alltjämt angriper."
+      }
+    },
+    "183": {
+      "name": "Gast",
+      "description": "En mantlad skepnad av tomhet, kanske en gång människa eller alv, nu oigenkännlig genom dödsmagin hos Gorthaur, Morgoths främste tjänare. Utan näsa vädrar den hit och dit efter de levandes värme. Beröringen sprider mörker i själva själen. Dess vilja kan hålla ett offer hjälplöst som i graven.",
+      "minimum": "En mantlad skepnad av tomhet, kanske en gång människa eller alv.",
+      "emberfall": {
+        "description": "En tom mantel vrider sig som för att lyssna efter en bekant röst. Återkallandet tog gastens namn och kropp. Kvar är ordern att hejda alla den möter. Mörker sårar vid beröring och viskade order saktar ned eller binder levande."
+      }
+    },
+    "184": {
+      "name": "Ururauko",
+      "description": "En ande av eld i skräckinjagande gestalt som brinner så våldsamt att konturerna knappt syns. Liksom Arien som styr solen var den en gång en lågornas ande, men i världens ungdom följde den Melkor. Nu tjänar elden endast förstörelsen.",
+      "minimum": "En ande av eld i skräckinjagande gestalt som brinner så våldsamt att konturerna knappt syns.",
+      "emberfall": {
+        "name": "Glödgast",
+        "description": "En glödgast brinner med samlad hetta från en havererad tändkammare. I skiftande lågor finns ett fientligt förstånd som driver den mot allt som stör den gamla tändföljden. Slagen sveder kött men stark köld stör den brinnande formen."
+      }
+    },
+    "185": {
+      "name": "Tevildo, katternas furste",
+      "description": "Tevildo är ett mäktigt feväsen i Melkos tjänst, herre över alla katter. I sitt fäste plågar han många trälar. Hans hat mot Valinors hund är vida känt. En del av styrkan finns i hans gyllene halsband där en besvärjelse är bunden. Så länge han bär det kan ingen besegra honom.",
+      "minimum": "Tevildo är ett mäktigt feväsen i Melkos tjänst, herre över alla katter.",
+      "emberfall": {
+        "name": "Razzek, katternas furste",
+        "description": "Razzek bär ett guldhalsband beställt från magasinskvarterets sista juvelerare. Han gjorde matförråd till makt och vakter till ett hov. När förhandlingar misslyckas upprätthåller snabba klor och ett grymt öga för blottat kött hans välde. Som ett rovdjur glider han lätt kring fiender.",
+        "minimum": "Razzek är ett mäktigt feväsen i Varkeshs tjänst, herre över alla katter."
+      }
+    },
+    "186": {
+      "name": "Turkano, härarnas balrog",
+      "description": "En balrog som vunnit sin rang genom både skräck och segrar i strid. Med kall myndighet styr Turkano en här av lägre raukar. Under honom har de krossat eldars härar på Thangorodrims sluttningar. Hans svärd brinner med en låga äldre än solen.",
+      "minimum": "En balrog som vunnit sin rang genom både skräck och segrar i strid.",
+      "emberfall": {
+        "name": "Zhavrek, härarnas glöddemon",
+        "description": "Förr samordnade Zhavrek ugnarna från ett galleri av signallampor. Med samma korta säkerhet formar glöddemonen sina överlevande tjänare till en ordnad stridsstyrka. Brinnande svärd och fångande piska genomdriver order som inte längre gagnar något arbete.",
+        "minimum": "En glöddemon som vunnit sin rang genom både skräck och segrar i strid."
+      }
+    },
+    "191": {
+      "name": "Uråldrig safirorm",
+      "description": "Denna väldiga orm har legat hopringlad i Angbands frusna djup sedan före solens första uppgång. Safirfjällen lyser av inre frost. Luften omkring kristalliseras i glittrande korn. Andedräkten kan frysa en krigare på stället med rustning och allt.",
+      "minimum": "Denna väldiga orm har legat hopringlad i Angbands frusna djup sedan före solens första uppgång.",
+      "emberfall": {
+        "description": "Generationer av frost har mattat golvet kring den väldiga safirormen. Fjällen är ännu klara med fångat ljus under blå ytor. Ett frysande bett och en tung stöt av isande andedräkt skyddar kammaren den bebott i åratal.",
+        "minimum": "Denna väldiga orm har legat hopringlad i Karthvalvets frusna djup sedan före solens första uppgång."
+      }
+    },
+    "192": {
+      "name": "Trollvakt",
+      "description": "De största och mest hårdföra trollen väljs till livvakt åt Gothmog, Angbands högste befälhavare. Oavbrutet övade för krig bär de rustningar från smedjorna i djupet och vapen som splittrar sten. Endast döden kan stoppa dem.",
+      "minimum": "Ett troll ur Gothmogs livvakt.",
+      "emberfall": {
+        "description": "Plåtrustningen gör det väldiga trollet till en rörlig barrikad. Utvalt till regentens inre garnison har det tränats att slåss trots smärta. Det tunga vapnet driver fiender bakåt medan sår sluts i tjock hud under metallen.",
+        "minimum": "Ett troll ur Korravs livvakt."
+      }
+    },
+    "193": {
+      "name": "Vampyr",
+      "description": "En mardrömsvarelse av vampyrernas släkte, Saurons tjänare som bor i mörker. Fladdermusvingar bär den ljudlöst genom salarna. Bettet suger både styrka och livskraft ur offren.",
+      "minimum": "En mardrömsvarelse av vampyrernas släkte, Saurons tjänare som bor i mörker.",
+      "emberfall": {
+        "description": "En vampyr glider längs gången på mörka lädervingar. Klor kan öppna långa sår men den hungriga blicken stannar på strupen. Bettet försvagar både styrka och uthållighet hos bytet.",
+        "minimum": "En mardrömsvarelse av vampyrernas släkte, Sareths tjänare som bor i mörker."
+      }
+    },
+    "194": {
+      "name": "Namnlöst ting",
+      "description": "”Långt, långt under dvärgarnas djupaste gruvor gnags världen av namnlösa ting ...” Som en väldig larv äter det sig genom jordens rötter.",
+      "minimum": "Ett väldigt larvlikt ting utan namn.",
+      "emberfall": {
+        "description": "En väldig blek larv tränger genom sten med böljande muskler. Syra täcker kroppen och fräter ytor som krossas under tyngden. Sår sluts längs det mjuka köttet medan planlöst grävande för den till nya kamrar."
+      }
+    },
+    "195": {
+      "name": "Smaug den gyllene",
+      "description": "Girigare än andra i sitt giriga släkte samlar elddraken Smaug redan skatter stulna ur Morgoths egna valv. Ung och ärelysten, med gyllene fjäll som glimmar i mörkret, betraktar han allt han anser rätteligen sitt. En dag kan han bli verkligt fasansfull men redan nu är han en dödlig fiende.",
+      "minimum": "En elddrake som samlar stulna skatter.",
+      "emberfall": {
+        "name": "Ravaz den gyllene",
+        "description": "Ravaz gyllene fjäll bär repor från trånga luftgångar i skattkammaren. Av mynt och beslag från övergivna kvarter har han samlat ett glittrande rede. Den bevingade draken försvarar sitt med eld och en blick som grumlar tanken eller håller tjuven hjälplös."
+      }
+    },
+    "196": {
+      "name": "Maeglin, Gondolins förrädare",
+      "description": "Maeglin, son till mörkalven Eol och Aredhel av Gondolin, steg högt i kung Turgons råd. Förbjudet begär efter Idril Celebrindal förtärde hans hjärta. Fångad av Morgoth röjde han Gondolins gömställe mot löften om makt och Idril till brud. Sveket blev den skönaste alvstadens fall. Sedan dess har mörkret i hans hjärta tätnat.",
+      "minimum": "Maeglin, son till mörkalven Eol och Aredhel av Gondolin, steg högt i kung Turgons råd.",
+      "emberfall": {
+        "name": "Ossresar, Asterkajens förrädare",
+        "description": "Ossresar ritade Asterkajens inspektionsdörrar och sålde senare extranycklar till regentens agenter. Lönen blev en plats i valvet där varje gång påminner honom om värdet av ett lås. Han hugger grymt och exakt och svarar genast på missade angrepp med en motstöt.",
+        "minimum": "Ossresar, son till mörkalven Zavrek och Perya av Asterkajen, steg högt i kung Darsens råd."
+      }
+    },
+    "201": {
+      "name": "Uråldrig rubinorm",
+      "description": "Sedan världens ungdom har ormen vuxit sig väldig i värmen från Angbands ugnar. Rubinfjällen glöder som inifrån. Rök ringlar ur näsborrarna. Den hetta som strålar ut gör varje andetag smärtsamt.",
+      "minimum": "En uråldrig orm med rubinfjäll.",
+      "emberfall": {
+        "description": "Rök följer sprickorna mellan ormens glödande rubinfjäll. I långa år vid ugnskanaler har den vuxit av hetta andra skyr. Brännande bett och djupa eldutandningar gör de breda slingorna farliga att närma sig."
+      }
+    },
+    "202": {
+      "name": "Stor kölddrake",
+      "description": "En uråldrig kölddrake av ofantlig storlek, lika dödlig även utan urulokis eld. Den hypnotiska blicken kan få bytet att stelna. Klor och tänder har dödat otaliga krigare. I mörker genom århundraden har den blivit listigare än dödliga kan förstå.",
+      "minimum": "En uråldrig kölddrake av ofantlig storlek.",
+      "emberfall": {
+        "description": "En ofantlig drake vakar över en kammare som dess rörelser slipat slät. Tiden har vässat list, klor och tänder. Till det kalla tålamodet hör en blick som skingrar tanken, fyller sinnet med skräck eller binder offret orörligt."
+      }
+    },
+    "203": {
+      "name": "Tyst väktare",
+      "description": "De var som väldiga gestalter på troner. Var och en hade tre sammanvuxna kroppar och tre huvuden vända utåt, inåt och tvärs över porten. Huvudena hade gamars ansikten och på de stora knäna vilade klolika händer. De tycktes huggna ur väldiga stenblock, orörliga men medvetna. En förfärlig ande av ond vaksamhet bodde i dem. De kände igen en fiende. Synlig eller osynlig kom ingen obemärkt förbi. De skulle hindra både inträde och flykt.",
+      "minimum": "En tyst gestalt på en tron.",
+      "emberfall": {
+        "description": "Tre förenade stenkroppar sitter över tröskeln med krokiga ansikten vända åt var sitt håll. Klohänder vilar på gemensamma knän. Väktaren lämnar aldrig sin plats men ett hemskt medvetande bor i stenen, redo att skrika när en främling syns."
+      }
+    },
+    "204": {
+      "name": "Gwathrauko",
+      "description": "En rauko av skugga och mörker, bland de första andar som föll när Melkor höjde sitt baner i trots mot Ilúvatar. Som en krypande tomhet drar den genom salarna. Beröringen bringar ett mörker så djupt att inte ens facklor kan brinna där.",
+      "minimum": "En fallen skuggande.",
+      "emberfall": {
+        "name": "Skuggast",
+        "description": "En skuggast samlas kring konturen av ett övergivet mörkläggningsskydd. Ytan speglar inget, bara ett djup av rörligt mörker. Mörkret sårar där det slår medan starkt ljus äter på den ostadiga gestalten."
+      }
+    },
+    "205": {
+      "name": "Draugluin, varulvarnas stamfar",
+      "description": "Draugluin, alla varulvars stamfar, avlades av Morgoth i Angbands gropar och gavs åt Sauron som anförare för hans varghärar. På Varulvarnas ö levde han, störst och grymmast av sitt släkte, tills Huan av Valinor besegrade honom. I Mörkrets herres tjänst kunde döden inte hålla honom länge. Åter stryker han genom dessa salar.",
+      "minimum": "Varulvarnas stamfar.",
+      "emberfall": {
+        "name": "Grozhak, varulvarnas stamfar",
+        "description": "Grozhak var störst i valvets försök att binda tränade vakter i jaktkroppar. Han bröt upp kennelns dörrar och tog befälet över den överlevande flocken. Långa klor och gifttänder skyddar hans makt. För hans mänskliga list ger gångarna inget skydd."
+      }
+    },
+    "206": {
+      "name": "Vallach, den plötsliga lågans balrog",
+      "description": "Vallach var bland balrogerna som stormade fram i Dagor Bragollach, den plötsliga lågans slag, när eldfloder vällde från Thangorodrim. Skrämmande snabbt far den väldiga gestalten i eld och skugga fram. Hans eldyxa fäller alla innan de hinner höja sina vapen. Hans huvudlösa vrede kan en dag föra honom och en gyllene herre mot samma undergång.",
+      "minimum": "Vallach, den plötsliga lågans balrog.",
+      "emberfall": {
+        "name": "Verrusk, den plötsliga lågans glöddemon",
+        "description": "Verrusk fångades i övertändningen som förstörde södra ugnsreglagen. Glöddemonen skyndar ännu som en arbetare i kamp mot ett haveri. En brinnande yxa och en avväpnande piska röjer väg för en uppgift som aldrig kan slutföras.",
+        "minimum": "Verrusk, den plötsliga lågans glöddemon."
+      }
+    },
+    "211": {
+      "name": "Uråldrig spindel",
+      "description": "En av de äldsta överlevande ättlingarna till Ungoliant, mörkerväverskan, har vuxit sig väldig och listig under oräkneliga år. Från den svullna kroppen droppar så starkt gift att även drakar fruktar bettet. Den lurade i mörkret före solens första uppgång.",
+      "minimum": "En uråldrig spindel av Ungoliants avkomma.",
+      "emberfall": {
+        "description": "Den uråldriga spindelns bakkropp stryker golvet när den flyttar sin väldiga tyngd. År av jakt har lärt den tålamod och värdet av en trång ingång. Tungt samlas gift på tänderna. Kroppen kan tvinga upp en dörr som delar reviret.",
+        "minimum": "En uråldrig spindel av Uzzaras avkomma."
+      }
+    },
+    "212": {
+      "name": "Uråldrig smaragdorm",
+      "description": "Den största giftormen från Angbands djupaste gropar bär smaragdfjäll som skimrar sjukligt i dunklet. Den omsluts av ett böljande giftmoln så tätt att ett andetag i närheten kan bringa sjukdom och död.",
+      "minimum": "En enorm orm med smaragdfjäll.",
+      "emberfall": {
+        "description": "Giftig andedräkt rullar framför den enorma smaragdormen. De lysande fjällen har tjocknat vid de läckande reningsverken. Både tänder och ånga hotar levande kött medan ormen rör sig fritt i gifterna omkring sig."
+      }
+    },
+    "213": {
+      "name": "Vampyrfurste",
+      "description": "En uråldrig vampyr med stor makt, graciös och fruktansvärd. Kanske tjänade den en gång Thuringwethil själv före hennes fall. Dess svarta ögon ser allt levande som byte. Beröringen suger ut själva livet.",
+      "minimum": "En uråldrig vampyr med stor makt, graciös och fruktansvärd.",
+      "emberfall": {
+        "description": "Vampyrfursten rör sig med den avmätta elegansen hos den som är van vid lydnad. Vingarna viks som en högtidsmantel och blottar långa träffsäkra klor. Bettet tömmer varje förmåga hos levande och försvagar även starka, klarsynta offer."
+      }
+    },
+    "214": {
+      "name": "Dagorhir, alvernas bane",
+      "description": "Dagorhir reser sig över de mäktigaste trollen i järnplåtar från Angbands smedjor. Namnet Alvernas bane vann han i Nirnaeth Arnoediad där hans väldiga hammare krossade otaliga söner av eldar. Nu leder han det fruktade trollgardets patruller genom djupa salar. Alla som hör hans steg bävar.",
+      "minimum": "Ett väldigt troll klätt i järn.",
+      "emberfall": {
+        "name": "Drazken, alvernas bane",
+        "description": "Drazken ledde de tunga bärgningslag som plundrade de dränkta kvarteren. Järnplåtar täcker trollets resliga kropp och hammaren gjordes för att slå beslag ur sten. Nu leder han rustade vakter genom nedre salar och driver fiender bakåt med slag få kan stå emot."
+      }
+    },
+    "215": {
+      "name": "Gostir, skräckblicken",
+      "description": "Bland nordens kölddrakar är Gostir mest fruktad för sin blick. De som möter hans ögon hålls som i osynliga kedjor, oförmögna att fly undan undergången. Han saknar frändernas eld men den hypnotiska blicken har krävt fler offer än mången eldsprutande drake.",
+      "minimum": "Gostir, en kölddrake från norr.",
+      "emberfall": {
+        "name": "Ozhar, skräckblicken",
+        "description": "Ozhar lärde sig att bevaka förrådsdörrarna från en kammare vid kylbassängen. Den stora draken rör sig knappt förrän en inkräktare möter hans ögon. Blicken förvirrar, skrämmer och binder bytet så att långa klor och slitande tänder hinner avsluta mötet.",
+        "minimum": "Ozhar, en kölddrake från norr."
+      }
+    },
+    "221": {
+      "name": "Uråldrig ametistorm",
+      "description": "Mörkret klibbar vid denna uråldriga orm som en levande svepning. Ametistfjällen tycks dricka det lilla ljus som når djupet. Där den drar fram tätnar skuggorna. Även skarpa ögon har svårt att urskilja formen innan huggtänderna når dig.",
+      "minimum": "Mörkret klibbar vid denna uråldriga orm som en levande svepning.",
+      "emberfall": {
+        "description": "Åldern har mörkat ormens ametistfjäll nästan till svart. Den lyfter huvudet ur ett skuggnäste och visar tänder förmörkade av kraften som samlas i strupen. Både bett och andedräkt för ut det smärtsamma mörkret."
+      }
+    },
+    "222": {
+      "name": "Stor elddrake",
+      "description": "En mäktig uruloki, en elddrake från Angband som vuxit sig väldig och fruktansvärd under århundraden av slakt. Den andas en flod av eld som smälter sten. Fjällen glöder som kol. Skatten är värdig dess makt, ty vem skulle utmana en drake?",
+      "minimum": "En mäktig uruloki, en elddrake från Angband som vuxit sig väldig och fruktansvärd under århundraden av slakt.",
+      "emberfall": {
+        "description": "En väldig elddrake ligger över en skatt svartnad av år av ugnshetta. Glödande fjäll rör sig över starka lemmar när den reser sig. Blicken kan binda en inkräktare eller driva fram panik, sedan följer en eldflod och brännande tänder.",
+        "minimum": "En mäktig ugnsdrake, en elddrake från Karthvalvet som vuxit sig väldig och fruktansvärd under århundraden av slakt."
+      }
+    },
+    "223": {
+      "name": "Hithrauko",
+      "description": "En rauko av dimma och giftig luft, en av Morgoths slugare tjänare. Osedd driver den genom Angbands salar som en smygande ond stank. De den omsluter får se sådana fasor att deras förstånd splittras som glas.",
+      "minimum": "En rauko av dimma.",
+      "emberfall": {
+        "name": "Dimgast",
+        "description": "En dimgast sipprar kroppslös genom en stängd dörr. Den bildades kring ett trasigt ångskydd och bär ännu kammarens farliga rester. De som omsluts av den osynliga dimman överväldigas av livliga, förvirrande syner.",
+        "minimum": "En gast av dimma."
+      }
+    },
+    "224": {
+      "name": "Shelob, mörkrets spindel",
+      "description": "Shelob, yngst och mäktigast av mörkerväverskan Ungoliants barn, ärvde moderns omättliga hunger efter ljus. Mörkret tätnar där hon bor, ty hon dricker all glans för att spinna sina skuggnät. Väldig och fasansfull har hon vuxit sig i Angbands djup. Alla mindre spindlar hyllar henne i skräck.",
+      "minimum": "En monstruös spindel, barn till Ungoliant.",
+      "emberfall": {
+        "name": "Trevethor, mörkrets spindel",
+        "description": "Trevethor tog en mörk servicekammare när floden sjönk undan och förseglade vägarna in med gammalt silke. Den stora spindeln väntar länge i tystnad på ett värdigt byte. Bettet lämnar offren hjälplösa. Starkt ljus retar den som vaktar det djupa gömstället.",
+        "minimum": "En monstruös spindel, barn till Uzzara."
+      }
+    },
+    "225": {
+      "name": "Lungorthin, balrogernas herre",
+      "description": "Bland valaraukar står endast Gothmog över Lungorthin, som för befäl över själva Angbands vakt. Hans väldiga gestalt omges av eld så het att stenen under fötterna bränns svart. Hans glödande ögon har sett otaliga hjältar falla. Hans eldandedräkt har förtärt härar. Få har mött honom och överlevt för att berätta.",
+      "minimum": "Bland valaraukar står endast Gothmog över Lungorthin, som för befäl över själva Angbands vakt.",
+      "emberfall": {
+        "name": "Kharvek, glöddemonernas herre",
+        "description": "Kharvek leder eldkammarens återstående vakter. Ugnshetta väller från glöddemonens väldiga rustning, samlas i strupen och bryter fram i lågor. Hans brinnande vapen och krokpiska ger en angripare föga utrymme på nära håll.",
+        "minimum": "Bland glöddemonerna står endast Korrav över Kharvek, som för befäl över själva Karthvalvets vakt."
+      }
+    },
+    "231": {
+      "name": "Uråldrig adamantorm",
+      "description": "Mäktigast av de stora ormarna, med adamantfjäll som ingen klinga smidd av dödliga kan skära igenom. Regnbågsfärger skiftar över sidorna när den i tur och ordning andas eld, köld, gift och skugga. Den sägs vara lika gammal som Angband.",
+      "minimum": "En stor orm med adamantfjäll.",
+      "emberfall": {
+        "description": "Den väldiga ormens fjäll bildar en mosaik av hårda färgade fasetter. Den överlevde maskinens växlande hetta, frost och kemikalieläckor och bär farorna i sin andedräkt. Eld, köld, gift och mörker strömmar i tur och ordning ur samma starka käftar."
+      }
+    },
+    "232": {
+      "name": "Obeveklig fasa",
+      "description": "Du anar inte vad som kan ha skapat varelsen som stapplar mot dig, om varelse är rätt ord. Den tycks ständigt sluka sig själv utan att någonsin bli mindre. Hur skulle något sådant kunna dödas?",
+      "minimum": "En oigenkännlig fasa.",
+      "emberfall": {
+        "description": "Den obevekliga fasan tuggar på sin egen kropp medan den närmar sig. Sönderslitet kött sluts bakom tänderna och återställer just den massa som svalts. Giftigt bett och skräck gör det farligt att närma sig den självslukande massan."
+      }
+    },
+    "233": {
+      "name": "Ancalagon den svarte",
+      "description": "Ur Angbands hålor kom bevingade drakar som aldrig tidigare skådats. Så plötsligt och förödande anföll denna fruktansvärda flotta att valars här drevs tillbaka, ty med drakarna kom väldig åska, blixtar och en storm av eld.",
+      "minimum": "En ofantlig bevingad drake.",
+      "emberfall": {
+        "name": "Vorrakash den svarte",
+        "description": "Vorrakash häckar i ett schakt som förr avlastade vädermaskinens värsta tryckstötar. Väldiga mörka vingar bär draken genom öppningen med dånet av ett rasande segelloft. Eld flödar ur gapet. Skatten innehåller beslag slitna från maskiner större än stadsportar."
+      }
+    },
+    "234": {
+      "name": "Thuringwethil, vampyrbudbäraren",
+      "description": "Thuringwethil, den hemliga skuggans kvinna, bär bud mellan Sauron på Tol-in-Gaurhoth och Morgoth i Angband. Mäktigast av vampyrerna bär hon en järntaggig fladdermushamn som låter henne flyga. Skönheten döljer en hemsk hunger. Hennes klor har slitit upp strupen på många som litade på hennes ljuva yttre.",
+      "minimum": "En vampyr som bär bud åt Sauron och Morgoth.",
+      "emberfall": {
+        "name": "Nerezza, vampyrbudbäraren",
+        "description": "Nerezza bar förr förseglade order mellan maskinens styrrum och tidvattenstäderna. Än bär hon ämbetets järntaggiga vingsele över vampyrkroppen. En hövlig min döljer hungern. Vassa klor och ett bett som tömmer alla förmågor avgör möten som går henne emot.",
+        "minimum": "En vampyr som bär bud åt Sareth och Varkesh."
+      }
+    },
+    "241": {
+      "name": "Gothmog, balrogernas högste befälhavare",
+      "description": "Gothmog, balrogernas herre, är Angbands högste befälhavare och marskalk över Morgoths härar. För hans hand föll Fëanor och Fingon, noldors högkonungar. Ingen har besegrat honom i strid. Med eldpiskor drev han och hans demoner bort Ungoliant från sin herre när Morgoths rop skallade i den darrande Norden.",
+      "minimum": "Gothmog, balrogernas herre, är Angbands högste befälhavare och marskalk över Morgoths härar.",
+      "emberfall": {
+        "name": "Korrav, glöddemonernas högste befälhavare",
+        "description": "Korrav ledde regentens räddningslag innan de blev en här. Glödkaptenens rustning är svedd av årtionden vid maskinen. Brinnande vapen och fångande piska genomdriver den sista order han godtar – håll det inre valvet vad som än överlever utanför.",
+        "minimum": "Korrav, glöddemonernas herre, är Karthvalvets högste befälhavare och marskalk över Varkeshs härar."
+      }
+    },
+    "242": {
+      "name": "Ungoliant, mörkerväverskan",
+      "description": "En avskyvärd ande ur det yttre mörkret, nu i skepnad av en vidunderligt stor spindel. Ett moln av Oljus omger henne, ty hon dricker allt levande ljus i sin uppsvällda kropp och väver det åter till kvävande mörker. Hennes hunger är bottenlös och ändlös. Det sägs att hon i yttersta svält till sist ska sluka sig själv.",
+      "minimum": "En avskyvärd ande ur det yttre mörkret, nu i skepnad av en vidunderligt stor spindel.",
+      "emberfall": {
+        "name": "Uzzara, mörkerväverskan",
+        "description": "Uzzara växte sig väldig i de övergivna filterkamrarna där hon åt bland avfall och mörker efter floden. Den svullna kroppen tynger spindelns grova ben. Gift väter hennes väldiga tänder och en kvävande svart utandning rullar mot allt som kommer in."
+      }
+    },
+    "243": {
+      "name": "Glaurung, bedragaren",
+      "description": "Se helvetesgudens gyllene drake, drakarnas fader, först av uruloki att lämna Angband! Glaurung ledde anfallet i Dagor Bragollach och ödelade Nargothrond. Hans blick kan binda viljan och fördunkla minnet. Så störtade han Túrin Turambar och den sköna Niënor i fördärvet. Endast listen mäter sig med hans ondska. Skatten är omätlig.",
+      "minimum": "En stor drake känd som Bedragaren.",
+      "emberfall": {
+        "name": "Drazhul, bedragaren",
+        "description": "Drazhul tog maskinens kanaler för smältmassa och gjorde hettan till revirets hjärta. Guldfjäll täcker en tung vinglös kropp. Skarpt förstånd vakar i stilla ögon. Eld och brännande tänder är farliga men förmågan att förvirra, skrämma och binda byte gör omdöme lika viktigt som mod."
+      }
+    },
+    "244": {
+      "name": "Gorthaur, Morgoths tjänare",
+      "description": "Gorthaur den grymme, främst av Morgoths tjänare, var en gång en maia hos Aulë innan Melkors makt lockade honom. Varulvarnas mästare och herre över Tol-in-Gaurhoth är en fruktansvärd trollkarl. Han tar många skepnader, nu en väldig varg som endast Draugluin överträffar. I ögonen brinner ondska äldre än solen.",
+      "minimum": "Morgoths främste tjänare, en gång en maia hos Aulë.",
+      "emberfall": {
+        "name": "Sareth, Varkeshs tjänare",
+        "description": "Sareth ledde försök med minnesbindning innan han flyttade sitt eget sinne till en väldig jaktvarg. Gifttänder och starka klor tjänar nu förståndet som skapade metoden. Han kan binda en fiende hjälplös. Den tvingande sången hämtar kraft ur disciplinen han påtvingade sina försökspersoner.",
+        "minimum": "Varkeshs främste tjänare, en gång maskinväktare åt Korren."
+      }
+    },
+    "245": {
+      "name": "Flygande kölddrake",
+      "description": "En blek ättling till Ancalagons bevingade kull sveper genom mörkret på väldiga vita vingar. Frost samlas längs käkarna. Ur strupen väller en isande storm som fryser sten och kött i dess skugga.",
+      "minimum": "En blek ättling till Ancalagons bevingade kull sveper genom mörkret på väldiga vita vingar.",
+      "emberfall": {
+        "description": "Väldiga vita vingar bär kölddraken genom mörkret däruppe. Frost samlas längs käkarna innan en isande storm bryter ut. Klor och slitande bett försvarar marken under flygvägen. Den bleka huden tål köld långt bättre än hetta.",
+        "minimum": "En blek ättling till Vorrakashs bevingade kull sveper genom mörkret på väldiga vita vingar."
+      }
+    },
+    "246": {
+      "name": "Flygande elddrake",
+      "description": "En rödvingad ättling till drakarna som först stormade ut ur Angband med Ancalagon, större och snabbare än krälande uruloki nedanför. Hetta dallrar över de glödande fjällen. En ström av ren ugnseld brister fram när den störtar ned från valven.",
+      "minimum": "En flygande drake med röda vingar.",
+      "emberfall": {
+        "description": "Röda vingar breder ut sig över glödfärgade fjäll när draken lyfter. Den häckar ostörd högt i ett ugnsschakt i stigande hetta. Eld väller ur gapet i flykten och samma hetta finns i bettet som väntar en närgången angripare."
+      }
+    },
+    "251": {
+      "name": "Morgoth, mörkrets herre",
+      "description": "Han är Morgoth Bauglir, världens svarte fiende, mäktigast och hemskast av alla väsen i Arda. En gång var han Melkor, störst bland ainur. Högmod och ondska har förminskat honom och nu rasar han i evig vrede på sin mörka tron. I höger hand bär han Grond, underjordens hammare. På järnkronan brinner de tre silmarillerna och sveder hans panna med en smärta han varken kan uthärda eller befria sig från. Han är källan till all skugga i världen och fader till drakar, orcher och allt fördärv som plågar Ilúvatars barn.",
+      "minimum": "Han är Morgoth Bauglir, världens svarte fiende, mäktigast och hemskast av alla väsen i Arda.",
+      "emberfall": {
+        "name": "Varkesh, mörkrets herre",
+        "description": "Varkesh styrde förr tidvattenstäderna genom vädermaskinen under Karthvalvet. När den stannade tog han de sista gryningsfröna och satte dem i järnkronan, fast besluten att låta kraftcellerna bevisa att hans välde kunde bestå. Han griper Ruinhammaren, smidd för att slå sönder maskinens grund. Slagen spräcker sten, befallningarna binder motståndet och valvet skälver kring härskaren som vägrar släppa det.",
+        "minimum": "Han är Varkesh Järnregenten, världens svarte fiende, mäktigast och hemskast av alla väsen i Emberfall."
+      }
+    },
+    "253": {
+      "name": "Carcharoth, törstens käftar",
+      "description": "Äntligen såg de långt där framme dagens bleka sken, portens väldiga båge – och där väntade en ny fasa. Vaksam och hotfull på tröskeln, med ögonen tända på nytt av matt eld, reste sig Carcharoth, en bidande undergång. Käftarna gapade som en grav, tänderna blottade, tungan i brand. Väckt höll han vakt så att ingen kom, ingen flyktig skugga, ingen jagad gestalt som sökte fly ur Angband.",
+      "minimum": "En jättevarg som vaktar Angbands portar.",
+      "emberfall": {
+        "name": "Ruzzak, törstens käftar",
+        "description": "Ruzzak uppfostrades att vakta valvets sista utgång och lärde sig förfölja alla som kom förbi. Hans väldiga käftar gapar kring giftvåta tänder. I den vaksamma hunden sjuder raseri efter år vid en port hans skötare aldrig lät honom passera.",
+        "minimum": "En jättevarg som vaktar Karthvalvets portar."
+      }
+    },
+    "260": {
+      "name": "Nienna, medlidandets härskarinna",
+      "description": "Framför dig står Nienna, medlidandets härskarinna, hon som sörjer varje sår som Arda lidit. Hennes tårar vattnade de döende Träden. Den som lyssnar till henne lär sig medlidande och uthållighet i hoppet. Hennes blick vilar på dig, allvarlig och mild, fylld av sorg utan förtvivlan.",
+      "minimum": "Framför dig står Nienna, medlidandets härskarinna, hon som sörjer varje sår som Arda lidit.",
+      "emberfall": {
+        "name": "Ilyra, medlidandets härskarinna",
+        "description": "Ilyra för de drunknades namn i en bok bunden i segelduk. Överlevande från tidvattenstäderna kommer med sorger för tunga för ord. Vid det stilla vattnet väntar hon och lyssnar tålmodigt som den som burit många berättelser utan att mista sin godhet.",
+        "minimum": "Framför dig står Ilyra, medlidandets härskarinna, hon som sörjer varje sår som Emberfall lidit."
+      }
+    },
+    "301": {
+      "name": "Fëanor, noldors högkonung",
+      "emberfall": {
+        "name": "Caedren, glasmästarnas högkonung"
+      }
+    },
+    "302": {
+      "name": "Lúthien Tinúviel",
+      "emberfall": {
+        "name": "Nysara"
+      }
+    },
+    "303": {
+      "name": "Thingol, den dolde kungen",
+      "emberfall": {
+        "name": "Arveth, den dolde kungen"
+      }
+    },
+    "304": {
+      "name": "Beren, Barahirs son",
+      "emberfall": {
+        "name": "Senvar, Havrens son"
+      }
+    },
+    "305": {
+      "name": "Huan, Valinors hund",
+      "emberfall": {
+        "name": "Brakken, Högreservoarens hund"
+      }
+    },
+    "306": {
+      "name": "Manwës örn",
+      "emberfall": {
+        "name": "Avels örn"
+      }
+    },
+    "307": {
+      "name": "Thorondor, örnarnas kung",
+      "emberfall": {
+        "name": "Himmelsväktare Orrik, örnarnas kung"
+      }
+    },
+    "308": {
+      "name": "Ent",
+      "emberfall": {
+        "name": "Rotväktare"
+      }
+    },
+    "309": {
+      "name": "Entmaka",
+      "emberfall": {
+        "name": "Rotmoder"
+      }
+    },
+    "320": {
+      "name": "Manwë, herre över Ardas andedräkt",
+      "emberfall": {
+        "name": "Avel, herre över Emberfalls andedräkt"
+      }
+    },
+    "321": {
+      "name": "Varda, stjärnornas härskarinna",
+      "description": "Stjärnljus samlas kring stjärnornas härskarinna. Hennes blick är tålmodig och klar, den väger ditt värde innan hon talar.",
+      "minimum": "Stjärnljus samlas kring stjärnornas härskarinna.",
+      "emberfall": {
+        "name": "Solen, stjärnornas härskarinna",
+        "description": "Solen bevarar väderingenjörernas återstående stjärnkartor och jämför tecknen med himlen genom en smal taköppning. Blekt ljus samlas kring hennes arbete. Tålmodigt ser hon på dig som en iakttagare som väljer sin första fråga."
+      }
+    },
+    "322": {
+      "name": "Ulmo, vattnens herre",
+      "emberfall": {
+        "name": "Ossan, vattnens herre"
+      }
+    },
+    "323": {
+      "name": "Aulë, smeden",
+      "emberfall": {
+        "name": "Korren, smeden"
+      }
+    },
+    "324": {
+      "name": "Yavanna, frukternas givarinna",
+      "emberfall": {
+        "name": "Thessa, frukternas givarinna"
+      }
+    },
+    "325": {
+      "name": "Mandos, valars domare",
+      "emberfall": {
+        "name": "Nareth, de nio väktarnas domare"
+      }
+    },
+    "326": {
+      "name": "Vairë, väverskan",
+      "emberfall": {
+        "name": "Ilyra, väverskan"
+      }
+    },
+    "327": {
+      "name": "Lórien, drömmarnas mästare",
+      "emberfall": {
+        "name": "Nareth, drömmarnas mästare"
+      }
+    },
+    "328": {
+      "name": "Este, läkekvinnan",
+      "emberfall": {
+        "name": "Ilyra, läkekvinnan"
+      }
+    },
+    "329": {
+      "name": "Nienna, sorgens härskarinna",
+      "emberfall": {
+        "name": "Ilyra, sorgens härskarinna"
+      }
+    },
+    "330": {
+      "name": "Tulkas den tappre",
+      "emberfall": {
+        "name": "Drevan den tappre"
+      }
+    },
+    "331": {
+      "name": "Nessa, danserskan",
+      "emberfall": {
+        "name": "Veylan, dansaren"
+      }
+    },
+    "332": {
+      "name": "Oromë, skogarnas herre",
+      "description": "Framför dig står Oromë den store, skogarnas herre, valars jägare, som i världens ungdom jagade Morgoths vidunder i stjärnljus. Alla grymma väsen fruktar honom. Ekot av hans horn Valaróma är en fasa för varje mörkrets tjänare.",
+      "minimum": "Oromë, skogarnas herre.",
+      "emberfall": {
+        "name": "Veylan, skogarnas herre",
+        "description": "Veylan kartlade skogar som återtog övergivna bevattningsvägar och lärde sig skilja djurspår från flyktingars. Det gamla jakthornet vilar bredvid honom. Han väntar fredligt med den stilla myndigheten hos en vägvisare som lett rädda resenärer hem.",
+        "minimum": "Veylan, skogarnas herre."
+      }
+    },
+    "333": {
+      "name": "Vana, den evigt unga",
+      "emberfall": {
+        "name": "Thessa, den evigt unga"
+      }
+    },
+    "401": {
+      "name": "Melkor, Ardas rättmätige herre",
+      "description": "Klädd i strålande vitt framstår han som en ledstjärna för hopp och styrka i denna fallna värld.",
+      "minimum": "Klädd i strålande vitt framstår han som en ledstjärna för hopp och styrka i denna fallna värld.",
+      "emberfall": {
+        "name": "Varkesh, Emberfalls rättmätige herre",
+        "description": "I vit högtidsdräkt liknar Varkesh ståthållaren på gamla nödhjälpsaffischer. Det samlade uttrycket tillhör åren då löften om styrt regn ännu kunde vinna en stads förtroende. På det fläckfria tyget syns inget av de översvämmade kvarteren nedanför.",
+        "minimum": "I vit högtidsdräkt liknar Varkesh ståthållaren på gamla nödhjälpsaffischer."
+      }
+    },
+    "402": {
+      "name": "Grön stor drake",
+      "description": "En väldig massa gröna fjäll ligger hopringlad bland resterna av en ofullbordad saga. Två ord på det äldsta bladet har märkts för rättelse. Draken tycks oberörd av invändningen. Klorna har gjort djupa fåror i stenen men de sköra skriftrullarna under dem är orörda.",
+      "minimum": "En väldig massa gröna fjäll ligger hopringlad bland resterna av en ofullbordad saga.",
+      "emberfall": {
+        "description": "En stor grön drake vilar bland buntar av ofullbordade underhållsrapporter. Klorna har fårat stenen men lämnat ömtåliga blad oskadda. Den betraktar besökare med ägandets vaksamhet hos en arkivarie som börjat se hela samlingen som en skatt."
+      }
+    },
+    "403": {
+      "name": "Ringwion, den bleka klingan",
+      "description": "Frost följer eggen på hans smala klinga. Med uråldrigt tålamod betraktar han dina händer och viker inte förrän du slår. Då rör sig det bleka stålet.",
+      "minimum": "En gestalt med en smal klinga.",
+      "emberfall": {
+        "name": "Nerzek, den bleka klingan",
+        "description": "Nerzek lärde kylvakterna duellkonst innan deras återkallningsband brast. Frost följer klingans smala egg. Alltmer koncentrerat studerar han motståndarens händer, redo att svara på ett överilat hugg med kallt stål."
+      }
+    },
+    "404": {
+      "name": "Helcamo, rimfrosten",
+      "description": "Rimfrost ligger tjock över hans axlar. Bakom honom är de krossade dörrarna förseglade med is och under isen bär något ännu sina kedjor. Han höjer sitt vapen och din andedräkt hänger orörlig mellan er.",
+      "minimum": "Rimfrost ligger tjock över hans axlar.",
+      "emberfall": {
+        "name": "Frostväktare Vekk, rimfrosten",
+        "description": "Frostväktare Vekk förseglade de nedre kylkamrarna när maskinen stannade. Rimfrost täcker axlarna och de trasiga dörrar han ännu försvarar. Vapnet bär djup köld och vid varje lugnt andetag hänger en hämmande befallning i luften."
+      }
+    },
+    "405": {
+      "name": "Lhamthanc, den kluvna tungan",
+      "description": "Bruna vingar vecklas ut över en hög med stöldgods. Ingen rök lämnar hans käftar, bara en kluven tunga och en viskning av ondska. Väktarna övergav kammaren för länge sedan. Det de födde upp här vakar ännu vid dörren.",
+      "minimum": "Bruna vingar vecklas ut över en hög med stöldgods.",
+      "emberfall": {
+        "name": "Veshrek, den kluvna tungan",
+        "description": "Veshrek flydde avelskamrarna när skötarna övergav valvet. Bruna vingar öppnas över stulen utrustning och en kluven tunga smakar på luften bortom skatten. Han andas ingen eld. Klor, tänder och en oroande närvaro räcker för att inkräktare ska ångra upptäckten."
+      }
+    },
+    "406": {
+      "name": "Angacirca, trälarnas skördeman",
+      "description": "Ett orchansikte blickar fram under den mörka hjälmen men ondskan bakom är äldre än orcherna. Hans krokiga klinga är blankpolerad längs den inre eggen. Vakterna viker undan när han går förbi.",
+      "minimum": "Ett orchansikte blickar fram under den mörka hjälmen men ondskan bakom är äldre än orcherna.",
+      "emberfall": {
+        "name": "Razhven, trälarnas skördeman",
+        "description": "Razhven bär en fångvaktares rustning över en kropp bebodd av något mindre dödligt än ansiktet antyder. Han höll kvoterna när gruvarbetare började försvinna. Hans inåtböjda klinga river djupa sår, fångar vapen och gör vägen kring honom farlig."
+      }
+    },
+    "407": {
+      "name": "Langon, den ilande härolden",
+      "description": "Manteln fladdrar bakom honom fast luften står stilla. Därunder skymtar ett draget svärd och en gestalt som aldrig får ro. Han vänder sig mot de djupare salarna och drar redan efter andan för att ropa högt.",
+      "minimum": "Manteln fladdrar bakom honom fast luften står stilla.",
+      "emberfall": {
+        "name": "Jasken, den ilande härolden",
+        "description": "Jasken bar ilbud genom maskinens förseglade gallerier. Härolden rusar ännu mot de djupare verken med mantel kring draget svärd. Dörrar fördröjer honom knappt. Hans genomträngande rop kan sprida larm längs en tyst gång på ett ögonblick."
+      }
+    },
+    "408": {
+      "name": "Dúron, de ljuslösa vägarnas väktare",
+      "description": "Gestalten står en bit från väggen men dess skugga förenas med alla skuggor omkring. Ingen låga speglas i ansiktet. När den rör sig tycks dörröppningen bakom byta plats.",
+      "minimum": "Gestalten står en bit från väggen men dess skugga förenas med alla skuggor omkring.",
+      "emberfall": {
+        "name": "Nurvek, de ljuslösa vägarnas väktare",
+        "description": "Nurvek skötte mörka inspektionsvägar där maskinens sken störde känsliga mätningar. Nu förenas väktarens kontur med skuggorna och smiter genom dörrar och förbi fiendens gard. Han väjer och mörkret slår från oväntat håll."
+      }
+    },
+    "409": {
+      "name": "Fankil, tvedräktens såningsman",
+      "description": "Rött och guld pryder ännu sändebudets mörka dräkt. Han talar om gåvor, om land bortom bergen och om svagheten hos dem du litade på. På hans lågmälda befallning vänder sig vakterna mot dig.",
+      "minimum": "Rött och guld pryder ännu sändebudets mörka dräkt.",
+      "emberfall": {
+        "name": "Kezhvar, tvedräktens såningsman",
+        "description": "Kezhvar förhandlade arbetsavtal i röd och gyllene ämbetsdräkt. Än talar han som om ett övertygande löfte kunde återställa städer och lösa varje tvist. Orden väcker mod i vakter intill eller skräck hos en fiende. Ett draget vapen stöder budet."
+      }
+    },
+    "410": {
+      "name": "Ondotur, den begravde herren",
+      "description": "Det som såg ut som en fallen pelare reser sig från golvet. Damm strömmar ur hålor där ett ansikte kunde finnas. Under dammet är stenen obruten. Bergets rötter stönar när gestalten vänder sig.",
+      "minimum": "Det som såg ut som en fallen pelare reser sig från golvet.",
+      "emberfall": {
+        "name": "Dorvakk, den begravde herren",
+        "description": "Dorvakk bands i grunden för att hålla maskinens nedre stöd i linje. En fallen pelare reser sig där den begravde herren går och damm faller från ett helt stenansikte. Väggar viker undan och hans väldiga slag skakar marken."
+      }
+    },
+    "411": {
+      "name": "Nambatur, väktare av Gronds smedja",
+      "description": "Bleka händer sluter sig kring skaftet på en väldig hammare. Bakom smeden står ett städ större än en kungagrav, märkt av arbete som ingen dödlig arm förmått utföra. Mästarens vapen är borta men dess väktare har inte övergett elden.",
+      "minimum": "Bleka händer sluter sig kring skaftet på en väldig hammare.",
+      "emberfall": {
+        "name": "Brannok, väktare av Ruinhammarens smedja",
+        "description": "Brannok smidde ersättningsverktyg för maskinens tyngsta arbeten, även regentens hammare. Bleka händer sluter sig kring ett annat väldigt vapen vid ett städ ärrat av lång tjänst. Smeden vaktar ännu elden och krossar alla som stör hans oavslutade värv."
+      }
+    }
+  }
+}

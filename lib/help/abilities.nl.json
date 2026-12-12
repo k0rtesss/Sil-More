@@ -1,0 +1,881 @@
+{
+  "version": 1,
+  "language": "nl",
+  "abilities": {
+    "0": {
+      "name": "Slagkracht",
+      "effect": "+1 zijde per schadedobbelsteen in het nabijgevecht. De basisdrempel voor kritieke treffers stijgt met 1.",
+      "lore": "In Beleriand velden Fingolfins Noldor orks en trollen. Hun slagen versplinterden schilden en spleten helmen, maar lieten weinig ruimte voor fijn schermwerk.",
+      "emberfall": {
+        "lore": "Op stapels schroot leerden de gieterijwachten hun volle gewicht achter een slag te zetten, al laat de kling zich dan nauwelijks nog bijsturen."
+      }
+    },
+    "1": {
+      "name": "Finesse",
+      "effect": "De basisdrempel voor kritieke treffers in het nabijgevecht daalt van 7 naar 5.",
+      "lore": "Op de vlakte van Anfauglith danste Fingolfin voor Morgoths knots. Na eeuwen oefening in het Gezegende Rijk vond Ringil elke kier in de ijzeren kroon.",
+      "emberfall": {
+        "lore": "Het krijt op je oefenzwaard tekent op de pantserplaten af waar je kling ertussendoor zou zijn geglipt."
+      }
+    },
+    "2": {
+      "name": "Terugstoten",
+      "effect": "In het nabijgevecht kun je een vijand één vak terugstoten, of twee als hij met zijn voeten op het ijs staat. Je Kracht wordt getoetst aan zijn Gestel.",
+      "lore": "In de Nirnaeth Arnoediad braken Huor en Húrin door de rijen orks. Voor de daverende stormloop van de heren der Edain deinsden de vijanden struikelend terug.",
+      "emberfall": {
+        "lore": "Op de losplatforms kan een vijand die je uit zijn evenwicht stoot en terugdrijft de strijd al vóór de volgende slag verliezen."
+      }
+    },
+    "3": {
+      "name": "Werpen",
+      "effect": "+1 op aanvallen met werpwapens. Halve afstandsstraffen en gemakkelijker kritieke treffers bij het werpen. Werpwapens nemen 20% minder ruimte in aan de draagriem. Je kunt dolken van de draagriem met een snelle worp gooien als je geen wapen voor het nabijgevecht hebt uitgerust of als je actieve wapen een eenhandig of anderhalfhandig wapen voor het nabijgevecht, een werpwapen of een korte boog is. De eerste wissel van je actieve wapen vóór je volgende actie is gratis tussen werpwapens. Met Wachter kun je ook wisselen tussen nabijgevecht en werpen of tussen wapens voor het nabijgevecht. Met Veelzijdigheid kan dat ook tussen boog en werpwapen of tussen bogen. Met beide talenten is elke wissel mogelijk.",
+      "lore": "Aan de grenzen van Doriath velden Thingols Sindar indringers van verre met werpsperen, nog voor ze de betoverde bomen van Neldoreth bereikten.",
+      "emberfall": {
+        "lore": "De verkenners op de kade hielden messen en werpsperen binnen bereik van beide handen en lieten werpen, trekken en wisselen in één beweging overgaan."
+      }
+    },
+    "4": {
+      "name": "Meesterschap met stokwapens",
+      "effect": "+2 op aanvallen met stokwapens als nabijgevecht actief is. Bij het wachten (z/5) en bij de overgang van afstandsgevecht naar nabijgevecht zet je het stokwapen schrap voor gratis aanvallen op naderende vijanden.",
+      "lore": "Bij de val van Gondolin, de Verborgen Stad, hielden Turgons speerdragers bruggen en stegen. Ze zetten hun lange speren schrap tegen de aanstormende Balrogs en hun orkslaven.",
+      "emberfall": {
+        "lore": "Een lange schacht sluit een dienstgang af als een hek wanneer je de punt stilhoudt en de vijand erop laat inlopen."
+      }
+    },
+    "5": {
+      "name": "Stormloop",
+      "effect": "+3 op Kracht en Behendigheid als je meteen aanvalt nadat je naar het doelwit toe bent gestapt.",
+      "lore": "In de Dagor Aglareb stormden Fingolfins Noldorruiters uit Hithlum over Ard-galen. Niets weerstond hun woeste vaart.",
+      "emberfall": {
+        "lore": "De eerste pas bepaalt de aanvalslijn, de tweede draagt je lichaam met het wapen mee in de slag."
+      }
+    },
+    "6": {
+      "name": "Doorhalen",
+      "effect": "Als je een vijand doodt, zet je de aanval voort tegen de volgende vijand naast je.",
+      "lore": "In de bossen van Brethil maaide Beleg Cúthalion de orks neer. Als de helden van de Eerste Era nam hij de vaart van elke slag mee in de volgende.",
+      "emberfall": {
+        "lore": "In de volle gang zwaai je door de opening die een vallende vijand even vrijlaat."
+      }
+    },
+    "7": {
+      "name": "Spietsen",
+      "effect": "Doorboor een tegenstander om een vijand achter hem te treffen. Alleen met stokwapens en tweehandige zwaarden.",
+      "lore": "Op de brandende vlakten van de Dagor Bragollach stonden de vijanden zo dicht opeen dat de Noldor er twee met één speerstoot doorboorden.",
+      "emberfall": {
+        "lore": "In een volle deuropening reikt een lange stoot door de eerste rij tot in de tweede."
+      }
+    },
+    "8": {
+      "name": "Verfijning",
+      "effect": "Met een eenhandig wapen en je andere hand vrij daalt de basisdrempel voor kritieke treffers in het nabijgevecht met 2.",
+      "lore": "In de galmende grotten van Nargothrond aan de Narog hielden de schermers één hand vrij. Hun schijnbewegingen legden de kleinste opening bloot.",
+      "emberfall": {
+        "lore": "Je vrije hand houdt je in evenwicht en verbergt de lichte gewichtsverplaatsing die een stoot verraadt."
+      }
+    },
+    "9": {
+      "name": "Wervelwindaanval",
+      "effect": "Als je een vijand naast je aanvalt, krijg je een gratis aanval tegen alle vijanden naast je. Vereist 5 vrije vakken om je heen. Werkt ook bij flankaanvallen en aanvallen tijdens de terugtocht.",
+      "lore": "Bij de verdediging van Vinyamar werd Turgon een wervelwind van staal. De dodelijke bogen van zijn kling hielden de hele kring van vijanden op afstand.",
+      "emberfall": {
+        "lore": "Op een breed onderhoudsbordes kun je in één zwaai langs de dekking van alle omstanders slaan."
+      }
+    },
+    "10": {
+      "name": "Controlezone",
+      "effect": "Als je in je vorige beurt niet bewoog, krijg je een gratis aanval zodra een tegenstander van het ene vak naast je naar een ander vak naast je gaat.",
+      "lore": "De aanvoerders van het Verbond van Maedhros weken geen duimbreed. Elke dienaar van Morgoth die langs hen wilde glippen, voelde meteen hun staal.",
+      "emberfall": {
+        "lore": "Bij een splitsing voorzie je de route van de vijand en tref je hem in het voorbijgaan zonder een stap te verzetten."
+      }
+    },
+    "11": {
+      "name": "Verpletterende slag",
+      "effect": "Je eerste aanval met een tweehandig wapen in het nabijgevecht doet maximale schade. Daarna heb je een beurt nodig om te herstellen.",
+      "lore": "Bij de fonteinen van Gondolin trof Ecthelion Gothmog, heer der Balrogs, dodelijk. Zo bundel je met beide handen alle kracht om schilden en moed te breken.",
+      "emberfall": {
+        "lore": "Van de heiers leerde je het ritme van de zware tweehandige slag en de rust om op adem te komen."
+      }
+    },
+    "12": {
+      "name": "Vechten met twee wapens",
+      "effect": "Draag een eenhandig wapen in je tweede hand voor een extra aanval met -3 op Kracht en Behendigheid.",
+      "lore": "Op jacht in Ossiriand voerden Fëanors tweelingzonen Amrod en Amras elk twee klingen. Die zeldzame kunst onder de Eldar vergde kracht en behendigheid.",
+      "emberfall": {
+        "lore": "Elk wapen heeft zijn eigen bereik, maar de handen delen één ritme zodat de zwakkere de opening van de sterkere benut."
+      }
+    },
+    "13": {
+      "name": "Snelle aanval",
+      "effect": "Extra aanval in het nabijgevecht met -3 op Kracht en Behendigheid. De eerste wissel van je actieve wapen vóór je volgende actie is gratis tussen wapens voor het nabijgevecht.",
+      "lore": "Bij de val van Gondolin kon geen sterfelijk oog Glorfindels kling tegen de Balrog volgen. Elke slag won aan snelheid wat hij aan kracht verloor.",
+      "emberfall": {
+        "lore": "Met korte slagen kun je opnieuw toeslaan of van werktuig wisselen zonder je ritme te verliezen."
+      }
+    },
+    "14": {
+      "name": "Kracht",
+      "effect": "+1 op Kracht.",
+      "lore": "In het licht van de Twee Bomen sterkten de eden van Tirion Fëanors zonen. Eeuwen oorlog in Beleriand staalden hun spieren.",
+      "emberfall": {
+        "lore": "Het slepen van natte kabels en lichten van vastgelopen sluisgrendels heeft je hele lichaam gesterkt."
+      }
+    },
+    "15": {
+      "name": "Wachter",
+      "effect": "Als je basiswaarde voor Nabijgevecht hoger is dan die voor Boogschieten, krijg je de helft van het verschil als bonus op Boogschieten. Met Veelzijdigheid wordt de bonus een derde van je basiswaarde voor Nabijgevecht, naar boven afgerond. De basiswaarde omvat alleen bestede vaardigheidspunten, vóór eigenschappen en andere bonussen. De eerste wissel van je actieve wapen vóór je volgende actie is gratis van nabijgevecht naar boog. Met Werpen kun je ook wisselen tussen nabijgevecht en werpen of tussen wapens voor het nabijgevecht. Met Veelzijdigheid kan dat ook tussen wapens voor het nabijgevecht of tussen bogen.",
+      "lore": "Aan de rand van Melians Gordel leidde Beleg Sterkboog de grenswachten van Doriath. Onder het bladerdak stuurde hetzelfde geoefende oog zijn zwaard en pijl.",
+      "emberfall": {
+        "lore": "Een wachter weet nooit hoe dichtbij het gevaar komt en laat zijn ervaring met de kling het verre schot leiden."
+      }
+    },
+    "16": {
+      "name": "Krachtworp",
+      "effect": "Als je een beurt hebt gewacht of besteed aan het gereedmaken van je wapen voor het nabijgevecht, werp je een speer of handbijl van je draagriem naar een vijand naast je terwijl je toeslaat. Werp voor beide aanvallen apart tegen Ontwijking, tel de schade van de treffers op en werp één keer voor bescherming. Je wapen voor het nabijgevecht blijft actief.",
+      "lore": "Met de kling geheven sla je toe zodra speer of bijl je hand verlaat. Voor een tweede afweer heeft de vijand geen tijd.",
+      "emberfall": {
+        "lore": "Je houdt het ene wapen gereed en weegt het andere in je werphand tot worp en slag tegelijk treffen."
+      }
+    },
+    "20": {
+      "name": "Op de vlucht",
+      "effect": "+5 op Behendigheid wanneer je op vluchtende monsters schiet.",
+      "lore": "Na de Dagor Aglareb, de Roemrijke Slag, lieten de schutters van Angrod en Aegnor uit Dorthonion de dood neerregenen op Morgoths vluchtende orks.",
+      "emberfall": {
+        "lore": "Elke gehaaste stap van een vluchtend prooidier verraadt waarheen je de boog moet richten."
+      }
+    },
+    "21": {
+      "name": "Pijlen maken",
+      "effect": "Gebruik '-' om pijlen tot +3 te verbeteren zonder hun voor- en achtervoegsels te veranderen (één beurt per pijl). Snijd 3 pijlen uit een fakkel of 6 uit een staf. Losse pijlen nemen 20% minder ruimte in de rugzak in.",
+      "lore": "In Ossiriand sneden de Laiquendi geduldig pijlen uit rechtdradig berken- en essenhout en voorzagen ze van veren van de oevers van de Gelion.",
+      "emberfall": {
+        "lore": "Zonder op bevoorrading te wachten haalde de aflossing schachten uit houten gerei en verbeterde pijlen met behoud van hun behandeling."
+      }
+    },
+    "22": {
+      "name": "Schieten van dichtbij",
+      "effect": "Als je op een monster naast je schiet, krijgt dat doelwit geen gelegenheidsaanval. Andere alerte vijanden naast je kunnen die nog wel krijgen. Je kunt een rond schild activeren bij een korte boog.",
+      "lore": "Toen de dwergen van Nogrod Menegroth verwoestten, schoten de elfen van de Duizend Grotten van dichtbij vóór de eerste slag viel.",
+      "emberfall": {
+        "lore": "Op het volle veerdek leer je van dichtbij te schieten met een klein schild naast de boog."
+      }
+    },
+    "23": {
+      "name": "Doorboring",
+      "effect": "Als het pantser van de vijand alle schade van je boogschot zou tegenhouden, doe je toch precies 5 schade.",
+      "lore": "De schutters van Hithlum zagen elke kier in het maliënwerk, elke naad tussen de platen. Zelfs het ijzer van Angbands Uruk-hai hield hun pijlen niet tegen.",
+      "emberfall": {
+        "lore": "Ook waar de punt afketst, geeft een starre verbinding de schok van een goed gemikte pijl door."
+      }
+    },
+    "24": {
+      "name": "Hinderlaag",
+      "effect": "Een extra dobbelsteen voor kritieke schade als je met pijlen nietsvermoedende of slapende monsters raakt.",
+      "lore": "In Melians Gordel wachtten Thingols schutters roerloos tussen beukenwortels en bemoste stenen. Het bos zelf leek hun pijlen af te schieten.",
+      "emberfall": {
+        "lore": "Een slapend of argeloos doelwit geeft je de tijd om te kiezen waar je het verwondt."
+      }
+    },
+    "25": {
+      "name": "Veelzijdigheid",
+      "effect": "Als je basiswaarde voor Boogschieten hoger is dan die voor Nabijgevecht, krijg je de helft van het verschil als bonus op Nabijgevecht. Met Wachter wordt de bonus een derde van je basiswaarde voor Boogschieten, naar boven afgerond. De basiswaarde omvat alleen bestede vaardigheidspunten, vóór eigenschappen en andere bonussen. De eerste wissel van je actieve wapen vóór je volgende actie is gratis van boog naar nabijgevecht. Met Werpen kun je ook wisselen tussen boog en werpwapen of tussen bogen. Met Wachter kan dat ook tussen wapens voor het nabijgevecht of tussen bogen.",
+      "lore": "In de bossen van Nargothrond droeg Túrin Turambar Belegs grote boog en het zwarte zwaard Gurthang. Zijn schuttersoog gaf zijn zwaardarm zekerheid.",
+      "emberfall": {
+        "lore": "Het afstandsgevoel dat je met de boog ontwikkelt, leidt ook de kling die je al naderend trekt."
+      }
+    },
+    "26": {
+      "name": "Verlammend schot",
+      "effect": "Kritieke treffers kunnen monsters tijdelijk vertragen (niveau van de kritieke treffer tegen de Wil van het monster).",
+      "lore": "In de Dagor-nuin-Giliath, de Slag onder de Sterren, troffen Fëanors pijlen Morgoths troepen in benen en pezen. Mank waren ze een makkelijke prooi voor de zwaarden.",
+      "emberfall": {
+        "lore": "De jagers in de steengroeven mikten op dragende gewrichten om achtervolgers de pas af te snijden."
+      }
+    },
+    "27": {
+      "name": "Dodelijke hagel",
+      "effect": "Pijlen doen dubbele schade in de beurt nadat je met een pijl een vijand hebt gedood.",
+      "lore": "In de Dagor Aglareb brak de pijlenhagel van de Noldor het leger van de orks. Elke vallende vijand wakkerde de woede van het volgende salvo aan.",
+      "emberfall": {
+        "lore": "Een vallend doelwit maakt je zicht vrij en bevestigt de afstand, zodat je de volgende pijl ongewoon krachtig afschiet."
+      }
+    },
+    "28": {
+      "name": "Behendigheid",
+      "effect": "+1 op Behendigheid.",
+      "lore": "In Aman leerden de vlugge, vaste vingers van de Noldorschutters bij het licht van de Twee Bomen het lied van de pees.",
+      "emberfall": {
+        "lore": "Na uren op bewegende doelen reageren je handen vóór je gedachten en blijven ze vast als je de boog weglegt."
+      }
+    },
+    "29": {
+      "name": "Schermutselen",
+      "effect": "Als je in je vorige beurt bewoog en alleen licht pantser draagt, kost een boogschot een halve beurt. De eerste wissel van je actieve wapen vóór je volgende actie is gratis tussen bogen.",
+      "lore": "Voor een overmacht weken de schutters van Dorthonion zonder zwaar pantser terug. Elke stap won een hartslag om zich om te draaien en te schieten.",
+      "emberfall": {
+        "lore": "Op de open overlaten richt de verkenner zijn boog in de pas en schiet zodra zijn voet neerkomt."
+      }
+    },
+    "40": {
+      "name": "Ontwijken",
+      "effect": "+3 op Ontwijking als je in je vorige beurt bewoog. Werkt alleen als je uitsluitend licht pantser draagt.",
+      "lore": "In de bossen van Ossiriand ontweken de Laiquendi klauw en kling als wind door het loof. Zwaar pantser zou hun die gratie ontnemen.",
+      "emberfall": {
+        "lore": "De onregelmatig slingerende oefenplaten leren je elke slag de lege plek te laten treffen die je net verliet."
+      }
+    },
+    "41": {
+      "name": "Blokkeren",
+      "effect": "Je schild biedt dubbele bescherming als je in je vorige beurt niet bewoog.",
+      "lore": "In de Havens van de Falas stonden Círdans Falathrim pal. Golf na golf van Morgoths leger brak op de ijzeren muur van hun schilden.",
+      "emberfall": {
+        "lore": "Tegen een opdringende menigte zet je de voeten schrap en laat je het schild de druk opvangen."
+      }
+    },
+    "42": {
+      "name": "Pareren",
+      "effect": "Verdubbelt de bonus op Ontwijking van je voornaamste wapen voor het nabijgevecht.",
+      "lore": "Vóór de Verduistering maakten de Noldormeesters in de zalen van Tirion hun kling tot een schild dat vijandelijk staal opving en afwendde.",
+      "emberfall": {
+        "lore": "Een kleine draai van je kling leidt de vijandelijke snede af en maakt ruimte voor je antwoord."
+      }
+    },
+    "43": {
+      "name": "Vechten in het gedrang",
+      "effect": "Halveert de bonus die tegenstanders krijgen als ze je omsingelen.",
+      "lore": "In de Nirnaeth Arnoediad, de Slag van de Ontelbare Tranen, keerden de veteranen het gedrang tegen de vijanden die hen omsingelden.",
+      "emberfall": {
+        "lore": "Houd de ene aanvaller de andere in de weg en de menigte verliest haar overwicht."
+      }
+    },
+    "44": {
+      "name": "Springen",
+      "effect": "Spring over kloven en vallen als je er in je vorige beurt naartoe bewoog. Werkt niet bij roestplaatsen of webben.",
+      "lore": "Op de vlucht uit Dorthonion na de Dagor Bragollach sprong Beren over kloven. Een aanloop draagt ver, maar moed alleen overwint niet elk obstakel.",
+      "emberfall": {
+        "lore": "Gebroken loopbruggen leerden de onderhoudsploegen het gat in te schatten en hun pas te regelen vóór de rand."
+      }
+    },
+    "45": {
+      "name": "Sprinten",
+      "effect": "Je snelheid stijgt als je ongeveer dezelfde kant op rent. Met uitsluitend licht pantser is minstens 3 vakken genoeg, anders minstens 4.",
+      "lore": "De boden van Beleriand renden zonder rust van Hithlum naar Nargothrond. Eenmaal in hun ritme groeide met elke pas de onvermoeibare snelheid van de Eerstgeborenen.",
+      "emberfall": {
+        "lore": "Op een vrije weg brengt een gelijkmatige pas je sneller vooruit dan telkens gehaast aanzetten."
+      }
+    },
+    "46": {
+      "name": "Flankaanval",
+      "effect": "Gratis aanval tegen een tegenstander als je van het ene vak naast hem naar een ander vak naast hem stapt. Werkt alleen als je uitsluitend licht pantser draagt.",
+      "lore": "Ten westen van Doriath omsingelden Túrins vogelvrijen hun prooi. Vanuit hun hinderlagen sloegen ze toe uit de onverwachtste hoek.",
+      "emberfall": {
+        "lore": "Met lichte uitrusting volgt de kling meteen je voeten als je zijwaarts langs de dekking stapt."
+      }
+    },
+    "47": {
+      "name": "Zwaar pantser dragen",
+      "effect": "[1dX] extra bescherming tegen fysieke schade. Dit geldt niet voor elementaire aanvallen. X = totaalgewicht van het pantser in pond / 15. +1 op Ontwijking met maliënkolders en lange maliënhemden.",
+      "lore": "De dwergen van de Blauwe Bergen, bondgenoten van de Noldor, droegen het maliënwerk en de platen van Belegost fier rechtop. Het gewicht zelf werd een bolwerk.",
+      "emberfall": {
+        "lore": "Harnassmeden leerden je slagen op de sterkste vlakken op te vangen en toch vrij te kunnen draaien."
+      }
+    },
+    "48": {
+      "name": "Riposte",
+      "effect": "Gratis aanval als een tegenstander je mist met een marge van minstens 10 + het wapengewicht (eenmaal per ronde).",
+      "lore": "Bij het beleg van Angband wachtte Hoge Koning Fingon geduldig tot zijn tegenstander te ver uitviel. Zijn zwaard antwoordde bliksemsnel op elke misser.",
+      "emberfall": {
+        "lore": "Een te ver doorgeschoten kling laat de dekking open voor je antwoord."
+      }
+    },
+    "49": {
+      "name": "Beheerste terugtocht",
+      "effect": "Gratis aanval als je bij een tegenstander vandaan stapt en in de vorige ronde niet bewoog.",
+      "lore": "Bij de val van Gondolin week de achterhoede van Turgons aanvoerders ordelijk terug. Elke krijger won tijd met een laatste slag voor hij terugstapte.",
+      "emberfall": {
+        "lore": "Om de doorgang te houden lok je stilstaand een aanval uit en sla je toe terwijl je terugstapt."
+      }
+    },
+    "50": {
+      "name": "Behendigheid",
+      "effect": "+1 op Behendigheid.",
+      "lore": "Op de door sterren verlichte open plekken van Neldoreth danste Lúthien vloeiend als de Esgalduin, met een gratie ongeëvenaard onder elfen en stervelingen.",
+      "emberfall": {
+        "lore": "Evenwichtsoefeningen op de smalle inspectierails hebben je tred snel en zeker gemaakt."
+      }
+    },
+    "60": {
+      "name": "Vermomming",
+      "effect": "Halveert de bonus waarmee wakkere maar nietsvermoedende vijanden je kunnen opmerken als ze vrij zicht op je hebben.",
+      "lore": "Om Angband binnen te komen namen Beren en Lúthien de gedaanten van de weerwolf Draugluin en de vampiervleermuis Thuringwethil aan. Een goede vermomming ontgaat een vluchtige blik.",
+      "emberfall": {
+        "lore": "In de lagere werkplaatsen gaat wie druk bezig lijkt en zijn haast verbergt voor een gewone arbeider door."
+      }
+    },
+    "61": {
+      "name": "Sluipmoord",
+      "effect": "Tegen wezens die niet alert zijn en monsters die door het Lied van vermomming zijn misleid, is je bonus op Nabijgevecht gelijk aan je waarde voor Sluipen.",
+      "lore": "In de hooglanden van Dorthonion troffen Barahirs vogelvrijen Morgoths dienaren vanuit de schaduw. Verrassing leidde hun klingen zekerder dan open strijd.",
+      "emberfall": {
+        "lore": "Nader zonder te verraden wanneer het gevecht begint en de stilte leidt je slag."
+      }
+    },
+    "62": {
+      "name": "Wrede slag",
+      "effect": "Kritieke treffers kunnen monsters verwarren (niveau van de kritieke treffer tegen de Wil van het monster). Als een uitgerust voorwerp je dit talent verleent, versnelt het de teller voor de minimumdiepte evenveel als Roep uit de diepte, ook als het talent uitstaat.",
+      "lore": "In de kuilen van Thangorodrim leerden Morgoths dienaren de duistere kunsten van de pijn. Een slag op zenuw of gewricht brengt de zinnen in de war.",
+      "emberfall": {
+        "lore": "De cipiers noteerden met gruwelijke zorg waar pijn de gedachten verstrooit, en hun werktuigen jagen je met een duistere haast voort."
+      }
+    },
+    "63": {
+      "name": "Van plaats wisselen",
+      "effect": "Gebruik 'X' om van plaats te wisselen met een vijand naast je. Hij krijgt een gratis aanval terwijl je passeert.",
+      "lore": "In de Mark van Maedhros glipten verkenners zo behendig langs de vijand dat ze in een oogwenk van plaats wisselden en hij de verkeerde kant op keek.",
+      "emberfall": {
+        "lore": "Een vastberaden zijstap door de opening naast de vijand verwisselt jullie plaatsen, maar brengt je binnen zijn bereik."
+      }
+    },
+    "64": {
+      "name": "Opportunist",
+      "effect": "Gratis aanval als een tegenstander naast je bij je weggaat.",
+      "lore": "De jagers van de Eerste Era troffen Morgoths dienaren zodra die hun de rug toekeerden. Vluchten werd even gevaarlijk als vechten.",
+      "emberfall": {
+        "lore": "Sla toe zodra de terugtocht de dekking opent, vóór de vijand buiten bereik is."
+      }
+    },
+    "65": {
+      "name": "Verdwijnen",
+      "effect": "Buiten het zicht van vijanden krijg je +10 op Sluipen om ze hun waakzaamheid te laten verliezen.",
+      "lore": "Na de ramp van de Nirnaeth Arnoediad verdwenen de overlevenden van Haleths volk in de bossen van Brethil. Uit het zicht verstilden ze tot de beste jagers hun spoor verloren.",
+      "emberfall": {
+        "lore": "Eenmaal uit zicht verbreek je het ritme van de vlucht, houd je de adem in en laat je de jager twijfelen."
+      }
+    },
+    "66": {
+      "name": "Behendigheid",
+      "effect": "+1 op Behendigheid.",
+      "lore": "Vóór de opkomst van de Zon liepen de Eerstgeborenen in het sterrenlicht over de jonge aarde, vlug en stil als schaduwen in Beleriands bossen.",
+      "emberfall": {
+        "lore": "Door je voeten te plaatsen waar de vloer niet wijkt of kraakt, is je hele lichaam sneller geworden."
+      }
+    },
+    "80": {
+      "name": "Snel leren",
+      "effect": "Je kunt gevorderde talenten leren zonder aan de voorwaarden te voldoen. Kleine bonus bij het identificeren van voorwerpen.",
+      "lore": "In Gondolin, de Verborgen Stad, bewaarden de geleerden de kennis van de Noldor. Hun liefde voor alle kunsten onthulde verbanden die anderen ontgingen.",
+      "emberfall": {
+        "lore": "De bewaard gebleven noodhandleidingen leren je onbekende werkwijzen te verbinden en het nut van een werktuig te herkennen."
+      }
+    },
+    "81": {
+      "name": "Gerichte aanval",
+      "effect": "Aanvalsbonus van +Waarneming/2 als je de vorige beurt hebt gepast.",
+      "lore": "Als de havik die boven Ard-galen cirkelt, wachtten wijze krijgers van de Eerste Era stil tot ze de opening zagen die een haastig oog miste.",
+      "emberfall": {
+        "lore": "Een ogenblik om schouders, voeten en de stand van het wapen te bekijken geeft je volgende slag zekerheid."
+      }
+    },
+    "82": {
+      "name": "Scherpe zintuigen",
+      "effect": "Je ziet vijanden net voorbij de rand van het licht. +5 om onzichtbare wezens op te merken.",
+      "lore": "Vanaf de toppen van de Crissaegrim bespiedden Manwës grote adelaars het rijk van Morgoth. Geen schaduw in de zoom van het fakkellicht, geen glans van betovering ontging hun.",
+      "emberfall": {
+        "lore": "Aan de vage rand van het licht verraadt een lichte trilling een verborgen lichaam."
+      }
+    },
+    "83": {
+      "name": "Concentratie",
+      "effect": "+1 op aanval voor elke opeenvolgende ronde waarin je dezelfde vijand aanvalt (maximaal Waarneming/2).",
+      "lore": "Pas toen de Silmarillen volmaakt waren, hief Fëanor de blik. Houd zo één vijand in het oog en elke slag onthult een nieuwe zwakte.",
+      "emberfall": {
+        "lore": "Elke uitwisseling met dezelfde tegenstander verraadt meer van zijn ritme en maakt je slagen trefzekerder."
+      }
+    },
+    "84": {
+      "name": "Alchemie",
+      "effect": "Identificeert kruiden, drankjes, staven en hoorns automatisch. Bij ziekte toont een edelsteen van zelfkennis de naam van de ziekte en het geneeskrachtige kruid. Drankjes met een werpeffect kun je met een snelle worp gooien. Ze spatten uiteen op het getroffen vak en alle aangrenzende vakken. +50% bereik voor edelstenen van onthulling, vijanden en schatten.",
+      "lore": "In Tirion bestudeerden de Noldor kruiden en mineralen bij het licht van Laurelin. Eén blik onthulde het geheim van elixers, één trilling dat van betoverde kristallen.",
+      "emberfall": {
+        "lore": "De veldchemicus herkent een middel aan de bereiding en kent besmet weefsel, vluchtige mengsels en meetkristallen."
+      }
+    },
+    "85": {
+      "name": "Gesel",
+      "effect": "Bonus op alle vaardigheidsworpen tegen een gekozen soort vijand. De bonus groeit naarmate je meer vijanden van die soort doodt.",
+      "lore": "Fingon was de gesel van de orks van Dor-lómin, Túrin van Morgoths dienaren. Elke ontmoeting onthulde weer een gewoonte, weer een zwakte.",
+      "emberfall": {
+        "lore": "Je noteert waar je prooi kijkt, hoe ze draait en wat haar doet aarzelen, en toetst je aantekeningen bij elke ontmoeting."
+      }
+    },
+    "86": {
+      "name": "Listigheid",
+      "effect": "Bij een kritieke treffer tegen jou werp je Waarneming tegen de Waarneming van de aanvaller om alle kritieke schade teniet te doen.",
+      "lore": "Op Tol-in-Gaurhoth doorzag Finrod Felagund Saurons vermommingen. Doorzie zo de bedoeling van de slag en een zware wond wordt een schram.",
+      "emberfall": {
+        "lore": "Vlak voor de slag valt lees je de bedoeling van de aanvaller en verijdel je het gevaarlijkste deel."
+      }
+    },
+    "87": {
+      "name": "Resonantie",
+      "effect": "Spoort elke beurt vijanden op die je niet ziet. Bij het identificeren telt Waarneming dubbel en Gratie nog steeds maar één keer.",
+      "lore": "Melian de Maia luisterde naar het gefluister van haar Gordel om Doriath. Alles trilt, van een ongeziene voetstap tot de ijle boventoon van een betovering.",
+      "emberfall": {
+        "lore": "In de inspectiegangen draagt een voetstap verder dan een stem, en even kleine aanwijzingen verraden de aard van een voorwerp."
+      }
+    },
+    "88": {
+      "name": "Meesterjager",
+      "effect": "+1 op aanval per eerder gedood monster van dezelfde soort (maximaal Waarneming/2).",
+      "lore": "Celegorm reed met Oromë de Jager door Valinor en joeg later met Huan in Himlad. Elke prooi leerde hem de volgende beter doorgronden.",
+      "emberfall": {
+        "lore": "De eerste jacht leert je wat het dier kan, de volgende wanneer het dat zal doen."
+      }
+    },
+    "89": {
+      "name": "Gratie",
+      "effect": "+1 op Gratie. +6,0 qt ruimte aan de draagriem.",
+      "lore": "In de Onsterfelijke Landen brachten Manwës adelaars tijding en schonken de Bomen de gratie van de Valar. Riem noch schede hindert je wapens meer.",
+      "emberfall": {
+        "lore": "Blind je draagriem ordenen heeft hand en aandacht zo op elkaar afgestemd dat je meer gerei paraat kunt houden."
+      }
+    },
+    "90": {
+      "name": "Vallen ombouwen",
+      "effect": "Als je een geschikte val onschadelijk maakt, stel je het mechanisme anders af. De val doet jou geen kwaad meer, maar monsters die eroverheen gaan kunnen hem laten afgaan. Hoe groter je succesmarge, hoe moeilijker het voor vijanden is om de wijziging te ontdekken of ongedaan te maken.",
+      "lore": "De Noldor keerden de vallen van de Vijand tegen hem. Wie een mechaniek kan doen zwijgen, kan het weer laten spreken en bepalen wie het spaart.",
+      "emberfall": {
+        "lore": "Verander wat de machine als doel herkent en haar gevaarlijke delen werken voor jou."
+      }
+    },
+    "100": {
+      "name": "Vloeken verbreken",
+      "effect": "Verbreekt vloeken als je het voorwerp aflegt. Grote bonus bij het identificeren van voorwerpen, vooral vervloekte. Edelstenen van heiliging kunnen behekste eigenschappen verwijderen.",
+      "lore": "De wil waarmee sommige Noldor Mandos’ oordeel trotseerden, verbreekt de tover van Morgoths dienaren en onthult de aard van bezoedelde dingen.",
+      "emberfall": {
+        "lore": "Je herkent het opgedrongen vloekpatroon, verbreekt het bij het afleggen en zuivert dieper bederf met een edelsteen."
+      }
+    },
+    "101": {
+      "name": "Kanaliseren",
+      "effect": "Identificeert staven en hoorns automatisch. Halveert de kosten in Stem voor hoorns. Je kunt ladingen zonder risico kanaliseren.",
+      "lore": "In Valinor leerden de Maiar de Eldar de stroom van betovering te leiden. Zo geven staven en hoorns hun kracht zonder wilde ontlading vrij.",
+      "emberfall": {
+        "lore": "Een overbelast kanaal put de gebruiker evenzeer uit als de voorraad, maar jij weet de kracht veilig af te tappen."
+      }
+    },
+    "102": {
+      "name": "Kracht in tegenspoed",
+      "effect": "Bij 50% HP of minder krijg je +1 op Kracht, Behendigheid en Gratie. Bij 25% HP of minder krijg je +3 op alle drie.",
+      "lore": "In Nan Dungortheb trotseerde Beren Ungoliants gebroed en de wanhoop. Aan de rand van de afgrond vindt de gewonde krijger nieuwe kracht, lenigheid en moed.",
+      "emberfall": {
+        "lore": "Als je reserves opraken, richt pijn al je kracht, snelheid en helderheid op overleven."
+      }
+    },
+    "103": {
+      "name": "Ontzagwekkend",
+      "effect": "Dood je een vijand in het nabijgevecht, dan jaag je alle zichtbare vijanden schrik aan. Je verwondingen beïnvloeden hun moreel niet.",
+      "lore": "Alleen reed Fingolfin over Anfauglith naar de poorten van Angband. Zijn woede verdreef Morgoths legers en zelfs zijn wonden gaven hun geen moed.",
+      "emberfall": {
+        "lore": "Een vastberaden doodslag ontneemt toeschouwers alle moed die ze uit je wonden zouden kunnen putten."
+      }
+    },
+    "104": {
+      "name": "Innerlijk licht",
+      "effect": "+2 lichtsterkte binnen je lichtstraal. De straal blijft gelijk.",
+      "lore": "Zoals de Silmarillen de glans van de Twee Bomen bewaarden, droegen de Noldor uit het Gezegende Rijk het licht van Valinor dat de duisternis verdreef.",
+      "emberfall": {
+        "lore": "Tussen twee terugkeren bewaart het terugroepregister een restlading waarmee je het schijnsel van je lamp versterkt."
+      }
+    },
+    "105": {
+      "name": "Onverzettelijk",
+      "effect": "Weerstand tegen angst, verwarring, verdoving en hallucinaties. Honger neemt toe met 1/3 van de normale snelheid.",
+      "lore": "Húrin Thalion tartte Morgoth in zijn gezicht en doorstond ongebroken achtentwintig jaar kwelling op de Thangorodrim. Zo’n wil sterkt het lichaam en beschermt de geest.",
+      "emberfall": {
+        "lore": "Ingeslepen noodprocedures laten je handelen ondanks angst, verwarring en lichamelijke nood."
+      }
+    },
+    "106": {
+      "name": "Eed",
+      "effect": "Leg een plechtige eed af voor een beloning. De eed breken heeft gevolgen.",
+      "lore": "Op de Taniquetil riepen Fëanor en zijn zonen Manwë en Varda tot getuigen en bij woordbreuk eeuwige duisternis over zich af. Zo’n eed sterkt of vernietigt.",
+      "emberfall": {
+        "lore": "De hoeders leggen vast welk gedrag in de diepte hun hulp verdient en wat een breuk van het verbond kost."
+      }
+    },
+    "107": {
+      "name": "Gehardheid",
+      "effect": "Geeft één niveau gifweerstand. Halveert de kans op besmetting en verdubbelt de tijd tussen straffen door ziekte tot 300 spelersbeurten.",
+      "lore": "In de passen van de Ered Gorgoroth weerstond Haleths volk het gif van Ungoliants gebroed. Een gehard lichaam verdraagt gif en koorts uit de diepte.",
+      "emberfall": {
+        "lore": "Werk bij vervuilde pompputten sterkte je tegen gif en de koortsen van stilstaand water en bedorven voedsel."
+      }
+    },
+    "108": {
+      "name": "Wraak",
+      "effect": "+1 schadedobbelsteen bij je volgende treffer in het nabijgevecht nadat je in het nabijgevecht schade hebt opgelopen. Stapelt niet.",
+      "lore": "Na de broedermoord in Alqualondë en het verbranden van de schepen bij Losgar dreef woede de Noldor over het Malende IJs. Zo voedt pijn de vergeldingsslag.",
+      "emberfall": {
+        "lore": "De klap verraadt hoe dichtbij de vijand is gekomen en geeft je onmiddellijke antwoord kracht."
+      }
+    },
+    "109": {
+      "name": "Majesteit",
+      "effect": "Verlaagt het moreel van de vijanden met de helft van het verschil tussen jouw Wil en die van hen.",
+      "lore": "In de zalen van Menegroth ontnam Thingol Grijsmantel, de rijzigste en edelste van Ilúvatars Kinderen, zwakkere geesten met zijn aanwezigheid alleen al de moed.",
+      "emberfall": {
+        "lore": "In nood klinkt je stem alsof het besluit al vaststaat en twijfelen de weifelaars of ze je kunnen weerstaan."
+      }
+    },
+    "110": {
+      "name": "Gestel",
+      "effect": "+1 op Gestel. +6,0 qt ruimte in de rugzak.",
+      "lore": "De zuilen van Menegroth, gehouwen door de dwergen van Belegost, hielden stand tot de val van Doriath. Ontberingen leerden je zwaarder beladen te reizen en te vechten.",
+      "emberfall": {
+        "lore": "Langdurige reparaties met volle rugzak gaven je het uithoudingsvermogen om onderweg en in de strijd meer te dragen."
+      }
+    },
+    "120": {
+      "name": "Wapensmid",
+      "effect": "Maak wapens bij de smidse. Kleine bonus bij het identificeren van wapens. Zodra je dit talent hebt geleerd en ingeschakeld, telt de helft van je permanente Behendigheid mee bij al het smeden.",
+      "lore": "De meesters van Nogrod smeedden Angrist, Curufins mes dat ijzer sneed als groen hout. Wie wapens smeedt, kent hun aard in één oogopslag.",
+      "emberfall": {
+        "lore": "Van ruw metaal tot uitgebalanceerde kling leert elke stap je het werk van een andere smid te lezen."
+      }
+    },
+    "121": {
+      "name": "Harnassmid",
+      "effect": "Maak pantser bij de smidse. Kleine bonus bij het identificeren van pantser. Zodra je dit talent hebt geleerd en ingeschakeld, telt de helft van je permanente Kracht mee bij al het smeden.",
+      "lore": "De dwergen van Belegost smeedden de Drakenhelm van Dor-lómin voor Azaghâl, wiens maliën Glaurungs vuur weerstonden. De smid keurt elke ring en plaat op de tast.",
+      "emberfall": {
+        "lore": "Pantser bezwijkt bij de naden en bij het smeden leer je de klap te verdelen en goed werk te herkennen."
+      }
+    },
+    "122": {
+      "name": "Juwelier",
+      "effect": "Maak ringen, amuletten, hoorns en lichtbronnen en identificeer ze automatisch. Kleine bonus bij het identificeren van sieraden. Zodra je dit talent hebt geleerd en ingeschakeld, telt de helft van je permanente Gratie mee bij al het smeden.",
+      "lore": "In de geheime werkplaatsen van Nargothrond maakten de Noldor de Nauglamír. Een juwelier herkent sieraden, kristallen en lichtvaten meteen.",
+      "emberfall": {
+        "lore": "Fijne vattingen leiden de kracht door draagbare instrumenten, van gezette stenen tot houders voor licht en stem."
+      }
+    },
+    "123": {
+      "name": "Betovering",
+      "effect": "Maak {bijzondere} voorwerpen en bepaal welke betoveringen op voorwerpen rusten. Kleine identificatiebonus. Zodra je dit talent hebt geleerd en ingeschakeld, telt de helft van je permanente Gratie mee bij al het smeden.",
+      "lore": "Als Telchar van Nogrod, de grootste dwergensmid, weef je kracht in de stof zelf en herken je verborgen betoveringen in andermans werk.",
+      "emberfall": {
+        "lore": "Een vaste volgorde van materialen en tekens geeft gewone dingen nieuwe kracht en is ook in andermans werk te lezen."
+      }
+    },
+    "124": {
+      "name": "Vakkennis",
+      "effect": "Halveert de smeedtijd. Smeden kost geen ervaring of eigenschapspunten meer. Zodra je dit talent hebt geleerd en ingeschakeld, telt de helft van je permanente Behendigheid mee bij al het smeden.",
+      "lore": "Curufin, de handigste van Fëanors zonen, vormde metaal met bijna achteloos gemak. Hij deed in ogenblikken waar anderen uren op zwoegden.",
+      "emberfall": {
+        "lore": "Door elke stap vóór het verhitten te plannen bespaar je herstelwerk, tijd en eigen kracht."
+      }
+    },
+    "125": {
+      "name": "Artefactkunst",
+      "effect": "Maak artefacten die je tot in detail zelf samenstelt. Grote bonus bij het identificeren van voorwerpen. Zodra je dit talent hebt geleerd en ingeschakeld, telt de helft van je permanente Gratie mee bij al het smeden.",
+      "lore": "In het Gezegende Rijk maakte Fëanor de onnavolgbare Silmarillen en palantíri. Zulk meesterschap doorgrondt elk maaksel en schept iets unieks.",
+      "emberfall": {
+        "lore": "De beste handboeken leren je de beginselen waarmee je zonder werkplaatsmodel een uniek artefact maakt."
+      }
+    },
+    "126": {
+      "name": "Meesterwerk",
+      "effect": "Maak voorwerpen boven de normale moeilijkheidsgrens. Elk punt boven de grens verlaagt je vaardigheid in Smeden. Zodra je dit talent hebt geleerd en ingeschakeld, telt de helft van je permanente Gratie mee bij al het smeden.",
+      "lore": "Als de meesters van de Eerste Era giet de smid een deel van zijn wezen in het werk. Het onmogelijke krijgt vorm en laat de maker verzwakt achter.",
+      "emberfall": {
+        "lore": "Een ontwerp voorbij de vertrouwde werkwijze kost je iets van het vakmanschap dat het mogelijk maakt."
+      }
+    },
+    "127": {
+      "name": "Gratie",
+      "effect": "+1 op Gratie.",
+      "lore": "Vóór de Verduistering bezielde Varda Elentári met haar aanraking de Eldar en heiligde haar zegen de grootste werken van de Noldor.",
+      "emberfall": {
+        "lore": "De tucht van de werkplaats verenigt geduld en bezieling en richt je blik op het beslissende detail."
+      }
+    },
+    "128": {
+      "name": "Legeringsmeesterschap",
+      "effect": "Maak zonder meerkosten legeringen met mithril of sterrenijzer voor wapens en pantser. Smeed uitrusting van mithril of sterrenijzer.",
+      "emberfall": {
+        "effect": "Maak zonder meerkosten legeringen met lichtzilver of sterrenijzer voor wapens en pantser. Smeed uitrusting van lichtzilver of sterrenijzer.",
+        "lore": "Aan gesmolten metaal leer je lichtzilver en sterrenijzer toe te voegen zonder hun bijzondere eigenschappen te verliezen."
+      },
+      "lore": "In de Eerste Era bewaakten de dwergen van de Blauwe Bergen angstvallig het geheim om gewoon staal te veredelen met mithril of sterrenijzer."
+    },
+    "129": {
+      "name": "Hersmeden",
+      "effect": "Herstel beschadigde voorwerpen bij de smidse, repareer beschadigde bruggen of voeg een ontbrekend voorvoegsel toe aan een gevonden voorwerp. De moeilijkheid van het hersmeden is 1,5 maal de toename in moeilijkheid.",
+      "lore": "Na de strijd richtten de geduldige ambachtslieden van Nogrod verbogen ringen en scherpten oude sneden. Een vondst kon beter worden zonder alles opnieuw te maken.",
+      "emberfall": {
+        "lore": "Zoek eerst wat nog deugt om gereedschap of brug te herstellen of een vondst uit te breiden met behoud van het oude werk."
+      }
+    },
+    "140": {
+      "name": "Lied van Elbereth",
+      "effect": "Jaagt vijanden op de vlucht en verlaagt hun Wil met Zang/5.",
+      "emberfall": {
+        "name": "Lied van Solen",
+        "lore": "De stijgende tonen van het oude ontruimingsalarm vertellen de vijand dat de gang verloren is en alleen vluchten rest."
+      },
+      "lore": "Op de wijs van het Lied van Leithian, waarin Lúthien de sterren aanriep, bezing je Varda, Sterrenkoningin. In Angband verdreef haar naam Morgoths dienaren met de herinnering aan het verloochende licht."
+    },
+    "141": {
+      "name": "Lied van de uitdaging",
+      "effect": "Verlaagt de Wil en het Sluipen van vijanden elk met Zang/5. Maakt hen zo razend dat ze roekeloos aanvallen.",
+      "lore": "Je stem herhaalt Fingolfins uitdaging aan Morgoth voor de poorten van Angband. Vijanden stormen roekeloos toe als wolven, dolgedraaid door de jachthoorn.",
+      "emberfall": {
+        "lore": "Het harde ritme waarmee ploegen elkaar boven het schachtlawaai uit uitdaagden, lokt een roekeloos antwoord uit."
+      }
+    },
+    "142": {
+      "name": "Lied van de diepten",
+      "effect": "Onthult vanuit verkende gebieden geleidelijk de omliggende gangen en kamers.",
+      "lore": "De elfengeleerden van Nargothrond bewerkten de diepe gezangen van de dwergen van Nogrod en Belegost. Aan die lage tonen vertrouwt de steen zijn geheime wegen toe.",
+      "emberfall": {
+        "lore": "De echo van het oude peillied voor lege leidingen tekent een kaart die vanuit bekende gangen groeit."
+      }
+    },
+    "143": {
+      "name": "Lied van de vrijheid",
+      "effect": "Onthult verborgen deuren, maakt vallen onschadelijk en ruimt puin op. Beschermt je tegen vertragende effecten.",
+      "lore": "In zijn zangduel met Sauron op Tol-in-Gaurhoth bezong Finrod Felagund gebroken ketens, de vrije wind op de Westerzee en vogels boven gevangenistorens.",
+      "emberfall": {
+        "lore": "Het oude onderhoudsbevel in je stem maakt verborgen klemmen los en weerstaat de krachten die je vasthouden."
+      }
+    },
+    "144": {
+      "name": "Lied van de stilte",
+      "effect": "Dempt geluiden, zodat vijanden je moeilijker opmerken of bondgenoten kunnen roepen.",
+      "lore": "Als Lúthien tussen Doriath en Angband weef je een sluier van stilte om je heen. De duisternis zelf lijkt de kreten van vijanden op te slokken.",
+      "emberfall": {
+        "lore": "Tegentonen smoren in de dienstschacht zowel de verraderlijke voetstap als de hulpkreet."
+      }
+    },
+    "145": {
+      "name": "Lied van bloedstelping",
+      "effect": "Stelpt bloedingen onmiddellijk en versnelt de natuurlijke genezing aanzienlijk.",
+      "lore": "Op Tol Galen, het groene eiland in de Adurant, leefden Beren en Lúthien in vrede na hun terugkeer uit de dood. Zachte elfenklachten sloten wonden en verkwikten vermoeid vlees.",
+      "emberfall": {
+        "lore": "De vaste polsslag van de ziekenzaalliederen leidt het lichaam van verse wond tot langzaam herstel."
+      }
+    },
+    "146": {
+      "name": "Lied van de drempels",
+      "effect": "Gesloten deuren worden verzegelde barrières die vijanden tegenhouden.",
+      "lore": "Op raad van Thingol bouwde Finrod de poorten van Nargothrond om de geheime rivieringang te bewaken. Je stem verzegelt deuren even vast als grendels van dwergenijzer.",
+      "emberfall": {
+        "lore": "Het noodsignaal voor overdruk houdt de deur vergrendeld zolang je de toon aanhoudt."
+      }
+    },
+    "147": {
+      "name": "Lied van de Bomen",
+      "effect": "+1 lichtstraal bij Zang 0–5, +2 bij 6–11, +3 bij 12–18 enzovoort. Wezens van de duisternis kunnen verdoofd of gewond raken (tegen Wil).",
+      "lore": "In Valinor mengden Telperions zilver en Laurelins goud zich. Morgoth en Ungoliant vernietigden de Twee Bomen, maar hun licht leeft in het lied en verzengt wezens van de duisternis.",
+      "emberfall": {
+        "lore": "De melodie voor het afstellen van lampen verwijdt de lichtkring en doet de wezens van het donker pijn."
+      }
+    },
+    "148": {
+      "name": "Verweven thema’s",
+      "effect": "Zing een neventhema naast je hoofdlied met de helft van je waarde voor Zang.",
+      "lore": "Zoals de Ainur in de Grote Muziek vóór de Wereld vervlocht Daeron, Doriaths grootste minstreel, zijn melodieën. Twee stemmen sterken elkaar in één klankweefsel.",
+      "emberfall": {
+        "lore": "Twee onderhoudssignalen delen één lijn als het zachtere onder de hoofdmelodie zijn eigen ritme behoudt."
+      }
+    },
+    "149": {
+      "name": "Lied van de slachting",
+      "effect": "Kritieke treffers in het nabijgevecht doden de vijand als die nog hoogstens 2 keer je waarde voor Zang aan HP heeft.",
+      "lore": "In de Nirnaeth Arnoediad zongen Hadors zonen terwijl ze tot de dood Turgons aftocht dekten. Hun lied bezegelt het lot van wie op zijn maat zwaar gewond raakt.",
+      "emberfall": {
+        "lore": "Het strijdritme laat de slag vallen zodra de dekking wankelt en maakt een diepe wond tot de laatste."
+      }
+    },
+    "150": {
+      "name": "Lied van onthulling",
+      "effect": "Werp elke beurt voor Zang om monsters en voorwerpen in de buurt te onthullen. +1d5 bij het identificeren van onthulde, meegedragen en uitgeruste voorwerpen.",
+      "lore": "Op Tol-in-Gaurhoth zong Sauron om verraad bloot te leggen. Je keert zijn scherpe tonen tegen het donker en ontrukt de schaduw haar geheimen.",
+      "emberfall": {
+        "lore": "Het zoeksignaal keert uit de kamers terug met verschillende echo’s die plaats en aard van lichamen en voorwerpen verraden."
+      }
+    },
+    "151": {
+      "name": "Elfenlied",
+      "effect": "+1 op Gratie. +1 op Ontwijking bij Zang 0–7, +2 bij 8–15, +3 bij 16–24 enzovoort.",
+      "lore": "In de klaagzangen om de broedermoord in Alqualondë vervloeien verdriet en schoonheid. Je bezingt de kusten van Valinor en het sterrenwater van Eldamar, gehuld in de gratie van weleer.",
+      "emberfall": {
+        "lore": "De vloeiende melodie van de evenwichtsoefeningen geeft je bewegingen de zekerheid van een vertrouwd ritme."
+      }
+    },
+    "152": {
+      "name": "Lied van volharding",
+      "effect": "+Zang/2 op Wil. [2d2] bescherming tegen alle schade.",
+      "lore": "Tegen Sauron bezong Finrod Felagund ongeschonden vertrouwen en de kracht van een staande toren. Zijn stem weerstond het duistere tij als de muren van Gondolin.",
+      "emberfall": {
+        "lore": "Het ritme dat de ploegen bijeenhield toen een falende pomp alles deed schudden, sterkt je geest en beschermt je lichaam."
+      }
+    },
+    "153": {
+      "name": "Lied van vermomming",
+      "effect": "Waakzame vijanden zien je voor een van hen aan. Elke ronde wordt je Zang getoetst aan hun Waarneming en Wil, met -1 per vijand die van je aanwezigheid weet.",
+      "lore": "In de gedaante van Thuringwethil passeerde Lúthien de poorten van Angband en misleidde zelfs Saurons wolven. Je lied weeft dezelfde waan, die waakzame ogen kunnen doorzien.",
+      "emberfall": {
+        "lore": "De vertrouwde cadans van een werkploeg laat je doorgaan voor een van hen, maar elke extra toeschouwer bemoeilijkt het bedrog."
+      }
+    },
+    "154": {
+      "name": "Lied van Lórien",
+      "effect": "Brengt tegenstanders in de buurt geleidelijk in slaap.",
+      "emberfall": {
+        "name": "Lied van Nareth",
+        "lore": "De melodie van de rusttijd vermindert de waakzaamheid tot slapen makkelijker wordt dan wakker blijven."
+      },
+      "lore": "Lúthien wiegde Morgoth op zijn ijzeren troon onder het gewicht van de Silmarillen in slaap. Als de tuinen van Lórien in Valinor doet je wiegelied alle zorgen in diepe slaap verzinken."
+    },
+    "155": {
+      "name": "Lied van verbrijzeling",
+      "effect": "Verbrijzelt de wapens en het pantser van vijanden en zelfs de lichamen van stenen wezens, waardoor hun aanval en verdediging verzwakken. Wil biedt weerstand.",
+      "lore": "Voor de torens van Tol-in-Gaurhoth zong Lúthien muren omver. Je wanklanken scheuren ijzer en ontbinden het staal van wapens en pantser.",
+      "emberfall": {
+        "lore": "Bij de toon waarop een bouwwerk tegen zichzelf in trilt, wringen herhaalde wanklanken wapens, pantser en stenen lichamen los."
+      }
+    },
+    "156": {
+      "name": "Lied van beheersing",
+      "effect": "Kan de geest van vijanden overweldigen en voorkomen dat ze bewegen of handelen.",
+      "lore": "Morgoth boog zijn dienaren door zang en Lúthien bedwong zelfs de Heer der Wolven. Je stem bindt de wil van zwakkere geesten en stuit hun handelen.",
+      "emberfall": {
+        "lore": "Eén bevel overstemt elke andere gedachte en ontneemt een bezweken geest de vrijheid om te bewegen of te handelen."
+      }
+    },
+    "157": {
+      "name": "Gratie",
+      "effect": "+1 op Gratie.",
+      "lore": "Vóór de grondvesting van de Wereld openbaarde Ilúvatar de Ainur de thema’s van de schepping. Elke geest leende zijn stem aan de Grote Muziek die alles vormgaf.",
+      "emberfall": {
+        "lore": "Het volledige signaalarchief leert je wanneer je moet inhouden of kracht bijzetten en maakt elke moeilijke taak lichter."
+      }
+    },
+    "158": {
+      "name": "Lied van het duel",
+      "effect": "Daag een vijand uit voor een zangduel. Verliest de vijand, dan krijgt die langdurige straffen op Wil, Sluipen, Ontwijking en Pantser.",
+      "lore": "Op Tol-in-Gaurhoth botsten de liederen van Finrod Felagund en Sauron als legers. Daag zo een vijandige stem uit en wie wankelt blijft geschokt achter.",
+      "emberfall": {
+        "lore": "Je antwoord onthult de zwakke plekken in de andere stem en een nederlaag ondermijnt langdurig zelfvertrouwen en verdediging."
+      }
+    },
+    "159": {
+      "name": "Klaaglied",
+      "effect": "Verlaagt de gezondheid, schade en vastberadenheid van een doelwit blijvend.",
+      "lore": "Van Nienna’s tranen om het geschonden Arda tot Maglors Noldolantë voor de gevallenen verzamel je het verdriet der eeuwen. Het verplettert de geest van de vijand en put zijn ledematen uit.",
+      "emberfall": {
+        "lore": "De dalende melodie herinnert aan inspanning zonder verlichting en drukt nog na de laatste noot op lichaam en moed."
+      }
+    },
+    "160": {
+      "name": "Mandos’ oordeel",
+      "effect": "Immuun voor angst, hallucinaties, trance, razernij, verdoving en verwarring. Beloning voor een opdracht.",
+      "emberfall": {
+        "name": "Schuld van de terugkeer",
+        "lore": "Het teruggevonden verslag van de hoeders verankert een ritme in je dat paniek, verwarring en opgedrongen gevoelens niet kunnen verstoren."
+      },
+      "lore": "Aan de kusten van Araman voorspelde Mandos de Noldor die in ballingschap gingen tranen zonder tal. Wie dat oordeel draagt, beeft niet meer voor geringere verschrikkingen."
+    },
+    "161": {
+      "name": "Aulës smidse",
+      "effect": "Je kunt je effectieve waarde voor Smeden met maximaal het dubbele van je basiswaarde voor Smeden overschrijden. Elke 2 extra moeilijkheidspunten kosten 1 basispunt Smeden. De kosten worden naar boven afgerond. Vervangt Meesterwerk. Beloning voor een opdracht.",
+      "emberfall": {
+        "name": "Smidse van Korren",
+        "lore": "De precieze aanwijzingen van de meestersmidse maken uitzonderlijk werk mogelijk ten koste van een deel van je scholing."
+      },
+      "lore": "Aulë de Smid, grootste ambachtsman van de Valar, vormde Arda en schiep in het geheim de dwergen onder de bergen. Zijn vuur verheft sterfelijke smeedkunst boven haar grenzen."
+    },
+    "162": {
+      "name": "Eed van genade",
+      "effect": "+1 op Gratie. Je breekt de eed als je een zichtbare Mens of Elf verwondt.",
+      "lore": "In Nargothrond sloot Finrod Felagund vriendschap met Beren en eerde de band tussen de vrije volken. Zachte genade rust op wie Mensen en Elfen spaart tot hij er een verwondt.",
+      "emberfall": {
+        "lore": "Het hulpverbond stelt levens boven snelle winst en helpt je zolang je de beschermden spaart."
+      },
+      "broken": "Je genade klinkt nog slechts als spot en je eed is voorgoed gebroken.",
+      "death": "Na je dood blijft de herinnering dat je mededogen zwoer en wreedheid koos."
+    },
+    "163": {
+      "name": "Eed van stilte",
+      "effect": "+1 op Behendigheid. Je breekt de eed als je enig lied zingt.",
+      "lore": "De krijgers trokken zonder klacht of lied door Beleriand en spaarden zwijgend hun krachten. Die tucht hardt het lichaam en eist dat de stem zwijgt.",
+      "emberfall": {
+        "lore": "Je belooft in de werkhallen je stem niet met de signalen te mengen en beweegt scherper zolang je niet zingt."
+      },
+      "broken": "Eén geluid heeft de beloofde stilte overstemd en je eed voorgoed gebroken.",
+      "death": "Je verhaal eindigt met een holle klank en laat de herinnering aan een besluit zo vluchtig als een gesproken woord."
+    },
+    "164": {
+      "name": "Eed van ijzer",
+      "effect": "+1 op Gestel. Je breekt de eed als je zonder Silmaril een gewone trap probeert op te gaan. Terugkeertrappen uit Utumno zijn uitgezonderd.",
+      "emberfall": {
+        "effect": "+1 op Gestel. Je breekt de eed als je zonder dageraadzaad een gewone trap probeert op te gaan. Terugkeertrappen uit de Verzonken Werken zijn uitgezonderd.",
+        "lore": "Het afdalingsverbond geeft je meer uithoudingsvermogen mits je vóór de gewone terugtocht een energiecel terugvindt."
+      },
+      "lore": "Op de Taniquetil zwoer Fëanor nooit te wijken in zijn jacht op de Silmarillen. IJzer geeft de volharding van de bergen, maar vluchten breekt je woord.",
+      "broken": "Je bent je lot ontvlucht, hebt je grote doel opgegeven en je eed van ijzer voorgoed gebroken.",
+      "death": "Na je dood herinnert men zich je vlucht en je wil die bij de laatste beproeving tekortschiet."
+    },
+    "165": {
+      "name": "Nienna’s gave van genade",
+      "effect": "Tot +10 op Sluipen naar het aandeel gespaarde monsters, berekend als 10 × (gezien - gedood) / gezien. Beloning voor een opdracht.",
+      "emberfall": {
+        "name": "Ilyra’s gave van genade",
+        "lore": "Het hulpregister telt ook de gespaarde levens en je terughoudendheid maakt je tred stiller tussen de wezens van de diepte."
+      },
+      "lore": "Nienna, Vala van mededogen, beweent elke wond van de wereld. Haar tranen schenken wijsheid en de stille kracht van erbarmen en verlichten de tred van wie levens spaart."
+    },
+    "166": {
+      "name": "Eed van de smid",
+      "effect": "+5 op Smeden. Je breekt de eed als je door anderen gemaakte wapens of pantser opraapt.",
+      "lore": "Onder de Noldor droegen Curufin en de zijnen alleen wapens die ze zelf hadden gesmeed. Die trouw aan eigen werk schonk hun ongeëvenaard meesterschap.",
+      "emberfall": {
+        "lore": "Je vertrouwt bij de afdaling op je eigen werk en het verbond steunt je ambacht zolang je andermans wapens en pantser laat liggen."
+      },
+      "broken": "Voor het korte gemak van andermans werk heb je je ambacht verloochend en de eed van de smid voorgoed gebroken.",
+      "death": "Na je dood herinnert men zich de smid die zich met andermans werk wapende omdat hij het vertrouwen in eigen handen verloor."
+    },
+    "167": {
+      "name": "Eed van het dappere hart",
+      "effect": "+1 op Kracht. Je breekt de eed als je een zichtbare vluchtende vijand verwondt.",
+      "lore": "In de Nirnaeth vocht Húrin Thalion meedogenloos, maar heldeneer verbiedt wie vlucht te treffen. Zo sterkt ze zijn arm tegen wie standhoudt.",
+      "emberfall": {
+        "lore": "Je belooft weerstand te trotseren en vluchtenden te sparen, zelfs op de drempel van een makkelijke zege."
+      },
+      "broken": "Door de krijgseer voor bruut geweld te verruilen heb je de eed van het dappere hart voorgoed gebroken.",
+      "death": "Na je dood blijft je naam bezoedeld omdat je neersloeg wie doodsbang voor je kracht wegvluchtte."
+    },
+    "168": {
+      "name": "Gesel van unieke vijanden",
+      "effect": "+3 op aanval en Ontwijking tegen unieke monsters. Beloning voor een opdracht.",
+      "lore": "Voor hij Carcharoth bij Angbands poorten trotseerde, bestudeerde Beren de gewoonten van de machtigste wolf. Tegen een unieke vijand snijdt kennis als een kling.",
+      "emberfall": {
+        "lore": "Een hoeder opent de dossiers van de vijanden die eerdere ploegen versloegen en hun gewoonten leiden je aanval en verdediging."
+      }
+    },
+    "169": {
+      "name": "Eed van het licht",
+      "effect": "+1 op de sterkte van je innerlijke licht. Je breekt de eed als je uitrusting aantrekt die je licht verzwakt.",
+      "lore": "Trouw aan de Twee Bomen hielden de Noldor Varda’s sterren zelfs in Angbands duisternis brandend. Weiger wat je glans dooft en je innerlijke vuur groeit.",
+      "emberfall": {
+        "lore": "Je zweert een helder signaal de diepte in te dragen en het verbond versterkt je licht zolang je uitrusting het niet verduistert."
+      },
+      "broken": "Je eigen hand heeft de vlam die je zwoer te bewaken verstikt en de eed van het licht voorgoed gebroken.",
+      "death": "Bij je dood doofde je licht in de schaduw en men zal zich herinneren dat je de gave van het sterrenlicht verwierp."
+    }
+  }
+}

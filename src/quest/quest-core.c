@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "externs.h"
 #include "log/log.h"
 #include "player/killer.h"
@@ -383,7 +384,7 @@ void apply_quest_rewards(int quest_idx)
                 /* Get the ability name for the message */
                 ability_type* b_ptr = &b_info[ability_index(S_SPC, q_ptr->ability_id)];
                 if (b_ptr && b_ptr->name && b_name) {
-                    msg_format("You have learned %s!", b_name + b_ptr->name);
+                    msg_format("You have learned %s!", ability_display_name(b_ptr));
                     log_trace("Applied special ability: %s (skill=%d, ability=%d)",
                              b_name + b_ptr->name, q_ptr->ability_type, q_ptr->ability_id);
                 } else {
@@ -395,7 +396,7 @@ void apply_quest_rewards(int quest_idx)
                 /* Already have this ability */
                 ability_type* b_ptr = &b_info[ability_index(S_SPC, q_ptr->ability_id)];
                 if (b_ptr && b_ptr->name && b_name) {
-                    msg_format("You already possess %s.", b_name + b_ptr->name);
+                    msg_format("You already possess %s.", ability_display_name(b_ptr));
                 } else {
                     msg_print("You already possess this special ability.");
                 }

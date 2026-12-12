@@ -969,14 +969,14 @@
       "source_sha256": "9d477755332035e910fd71a75e2425a8b988de97174006c85bbc1dd45839144d"
     },
     "ability.0.preview": {
-      "title": "Erőteljes ütés (Power)",
+      "title": "Nyers erő (Power)",
       "steps": [
         "Közelharcban 1 oldallal növeli a sebzéskockákat, de a kritikus lépcső alapját is 1 ponttal növeli. Egy 3 lb súlyú fegyvernél más módosító nélkül az első kritikus találat küszöbe 10-ről 11-re nő. Az extra kockaoldal és az extra kritikus kocka különböző bónusz."
       ],
       "source_sha256": "e2eceddbfc394a4dfb8e722faa0548bc4e326214cbc3f3a497687508a6a94bcf"
     },
     "ability.1.preview": {
-      "title": "Finom technika (Finesse)",
+      "title": "Finesz (Finesse)",
       "steps": [
         "Közelharcban 7-ről 5-re csökkenti a kritikus lépcső alapját. Egy 3 lb súlyú fegyvernek egy extra kockához 10 helyett 8, kettőhöz 20 helyett 16 pont különbség kell. A kritikus küszöbök változnak, a támadásérték és az alap találati dobás nem."
       ],
@@ -990,7 +990,7 @@
       "source_sha256": "85e2c8c7bdb0c638a03dcbf9c1348b610202e234f3bd7f73b8d9e4b6fab7c854"
     },
     "ability.3.preview": {
-      "title": "Hajítás (Throwing)",
+      "title": "Dobás (Throwing)",
       "steps": [
         "+1 támadást kapsz hajítófegyverekkel, feleződik a távolság miatti levonás, és könnyebb a kritikus találat dobásnál. Ha magad tanulod meg a Hajítást, a hajítófegyverek 20%-kal kevesebb helyet foglalnak a fegyverövön. Gyorsan is eldobhatod a fegyverövön lévő tőröket, ha nincs nálad közelharci fegyver, vagy ha egykezes vagy másfélkezes közelharci fegyver, hajítófegyver vagy rövid íj az aktív.",
         "A következő műveleted előtt az aktív fegyver első váltása ingyenes hajítófegyverek között. Az Őrző (Warden) ezt kiterjeszti a közelharci és hajítófegyver, illetve két közelharci fegyver közötti váltásra; a Sokoldalúság (Versatility) az íj és hajítófegyver, illetve két íj közöttire. Ha mindkettő megvan, bármely aktív fegyverek között ingyenes a váltás."
@@ -998,7 +998,7 @@
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
     "ability.4.preview": {
-      "title": "Szálfegyverek mestere (Polearm Mastery)",
+      "title": "A szálfegyverek mestere (Polearm Mastery)",
       "steps": [
         "Amíg a közelharc az aktív, a szálfegyverek +2 támadást kapnak. Várj, vagy válts távolsági harcról közelharcra, hogy megvesd a szálfegyvert: ekkor ingyen támadhat a hatótávjába lépő ellenségre."
       ],
@@ -1012,7 +1012,7 @@
       "source_sha256": "2e97001e09564ae733abf6e13ab874a2f66c63464c571acfc910ab73c61e6dc2"
     },
     "ability.6.preview": {
-      "title": "Továbbvitt csapás (Follow-Through)",
+      "title": "Továbbvágás (Follow-Through)",
       "steps": [
         "Ha közelharcban megölsz egy ellenséget, a támadást egy másik szomszédos ellenségen folytathatod. Mielőtt támadásláncot indítasz, gondold végig a közeli célpontokat és az esküdet."
       ],
@@ -1026,21 +1026,21 @@
       "source_sha256": "75de641144f400737818f200e5d121ef5ee380bada19474e2b5e4b23afd1047e"
     },
     "ability.8.preview": {
-      "title": "Kifinomultság (Subtlety)",
+      "title": "Finom pengevezetés (Subtlety)",
       "steps": [
         "Ha megfelelő egykezes közelharci fegyvert használsz, és a másik kezed üres, a közelharci kritikus lépcső alapja 2-vel csökken. Pajzzsal elvész ez az előny. A Finom technikával (Finesse) együtt egy 3 lb súlyú fegyvernek 6-os és 12-es különbség kell egy, illetve két extra kockához. Bizonyos különleges vonások vagy tárgyak bővítik a megfelelő fegyverek körét."
       ],
       "source_sha256": "a14a80aae03b0767f34724fc757eca0aab60405bcfcc13f965c164c76864e0a8"
     },
     "ability.9.preview": {
-      "title": "Forgószéltámadás (Whirlwind Attack)",
+      "title": "Forgószél (Whirlwind Attack)",
       "steps": [
         "Egy ellenség megtámadása minden más szomszédos ellenséget is megtámad, ha legalább öt szomszédos mező szabad. Az Oldaltámadás és az Irányított visszavonulás támadásaival is működik. Ha több ellenség vesz körül, eltűnhet a szükséges szabad hely."
       ],
       "source_sha256": "2d2c591ef4896393dcb7606ecc70c25fefce48ce51043ba37e90970672a756d7"
     },
     "ability.10.preview": {
-      "title": "Ellenőrzési zóna (Zone of Control)",
+      "title": "Ellenőrzött terület (Zone of Control)",
       "steps": [
         "Ha az előző körödben nem mozogtál, ingyen megtámadhatod azt az ellenséget, amely két melletted lévő mező között lép át. Ha tartod a helyed, fenyegeted a körülötted zajló mozgást."
       ],
@@ -1075,7 +1075,7 @@
       "source_sha256": "48d040928f437deec75b04df77042788fe5da18f22b119c909b750e1a5afde58"
     },
     "ability.15.preview": {
-      "title": "Őrző (Warden)",
+      "title": "Őrszem (Warden)",
       "steps": [
         "Ha a Közelharc alapértéke magasabb az Íjászaténál, az Őrző a különbség lefelé kerekített felét hozzáadja az Íjászathoz. Ha a Sokoldalúság is aktív, ehelyett a Közelharc alapértékének felfelé kerekített harmadát adja hozzá. A felszerelés és a tulajdonságok bónuszai nem számítanak bele.",
         "A következő műveleted előtt az első váltás közelharci fegyverről íjra nem kerül időbe. A Hajítás képességgel ez közelharci fegyver és hajítófegyver, illetve két közelharci fegyver közötti váltásra is vonatkozik. A Sokoldalúsággal két közelharci fegyver vagy két íj között is válthatsz így."
@@ -1083,7 +1083,7 @@
       "source_sha256": "5dd794eb47016cb523d154c563c53e7a00e660970b2d27e97bff8dc4ab882fc9"
     },
     "ability.16.preview": {
-      "title": "Erőteljes hajítás (Power Throw)",
+      "title": "Erődobás (Power Throw)",
       "steps": [
         "Miután egy kört a közelharci fegyvered előkészítésére vagy várakozásra fordítottál, lándzsát vagy kézi baltát dobhatsz a fegyverövedről egy szomszédos ellenfélre, miközben közelharcban is támadod. Mindkét támadás külön dobást kap a kitérés ellen. A találatok sebzése összeadódik, mielőtt az ellenfél egyszer dob a védelemre. A közelharci fegyvered aktív marad."
       ],
@@ -1104,7 +1104,7 @@
       "source_sha256": "3a4a3f0d5bc5b732e9ca454c67b14183bffc2dc05af2c53f624c4c59ad818ce5"
     },
     "ability.22.preview": {
-      "title": "Íjászat közvetlen közelről (Point Blank Archery)",
+      "title": "Közvetlen lövés (Point Blank Archery)",
       "steps": [
         "Ha szomszédos szörnyre lősz, maga a célpont nem kap alkalmi támadást. Más szomszédos éber ellenfelek továbbra is kaphatnak. A Point Blank Archery lehetővé teszi a kerek pajzs használatát rövidíj mellett."
       ],
@@ -1154,28 +1154,28 @@
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Mozgásból lövés (Skirmishing)",
+      "title": "Portyázás (Skirmishing)",
       "steps": [
         "Ha az előző körödben mozogtál, és csak könnyű páncélt viselsz, az íjlövés fél körbe kerül. A következő műveleted előtt az aktív fegyver első váltása ingyenes, ha íjak között váltasz."
       ],
       "source_sha256": "b083273628ee1987646855972f460e37eb1db2037ccb75eecd939f45cfd8f1b4"
     },
     "ability.40.preview": {
-      "title": "Kitérés mozgásból (Dodging)",
+      "title": "Félreugrás (Dodging)",
       "steps": [
         "+3 kitérést kapsz, ha az előző körödben mozogtál, és csak könnyű páncélt viselsz. Ha egy helyben állsz, vagy nehezebb páncélt hordasz, elveszted az előnyt."
       ],
       "source_sha256": "a1e80adea028acca4f21307cf07fb3105ae7e21f3d6d76df157903127ae8227f"
     },
     "ability.41.preview": {
-      "title": "Hárítás pajzzsal (Blocking)",
+      "title": "Pajzsfedezék (Blocking)",
       "steps": [
         "Az aktív pajzsod dupla védelmet ad, ha az előző körödben nem mozogtál. A várakozás vagy az ugyanarról a mezőről indított támadás előkészíti ezt a védekezést."
       ],
       "source_sha256": "fdfab145943168f0e48fedd0255cb07fae1ad22f013e47b45f5c8a7b225e71f3"
     },
     "ability.42.preview": {
-      "title": "Hárítás fegyverrel (Parry)",
+      "title": "Hárítás (Parry)",
       "steps": [
         "Megduplázza az elsődleges közelharci fegyvered kitérési bónuszát. Minél nagyobb a fegyver kitérési bónusza, annál többet nyer a Hárítás fegyverrel (Parry) képességből."
       ],
@@ -1203,14 +1203,14 @@
       "source_sha256": "ecc0bb4fb8d3b8b56fca8f3c098c73bc52bfb07fdc05ec2df548dd7dd1dd9e55"
     },
     "ability.46.preview": {
-      "title": "Oldaltámadás (Flanking)",
+      "title": "Oldalba támadás (Flanking)",
       "steps": [
         "Ha csak könnyű páncélt viselsz, és egy ellenség melletti két mező között lépsz át, ingyenes közelharci támadást kapsz ellene. A lépés után is szomszédosnak kell maradnod vele."
       ],
       "source_sha256": "94e82e5b60c86c3622886e8a94ddfeacc803b33c055a32ab2997c53e672a63b8"
     },
     "ability.47.preview": {
-      "title": "Nehézpáncél viselése (Heavy Armour Use)",
+      "title": "Nehézpáncél-viselés (Heavy Armour Use)",
       "steps": [
         "A viselt páncél minden teljes 15 lb tömege 1 rögzített pont fizikai védelmet ad. Például 30 lb után 2 védelem jár. Az Xd1 rögzített érték, az 1dX véletlen dobás. A bónusz nem véd elemi sebzés ellen. A rövid és hosszú sodronyingek +1 kitérést is kapnak."
       ],
@@ -1224,7 +1224,7 @@
       "source_sha256": "8e8902a1ee8c120da2b461403ea47e685de3a43b9728984bdbd55eb50978fdc7"
     },
     "ability.49.preview": {
-      "title": "Irányított visszavonulás (Controlled Retreat)",
+      "title": "Rendezett visszavonulás (Controlled Retreat)",
       "steps": [
         "Ha az előző körödben nem mozogtál, egy szomszédos ellenségtől ellépve ingyenes közelharci támadást kapsz. Előbb nézd meg a mezőt, ahová visszavonulsz."
       ],
@@ -1245,7 +1245,7 @@
       "source_sha256": "eb1db57e3f38c642577f2c74f16a33412937837c4ae0f3084fecb071064389bc"
     },
     "ability.61.preview": {
-      "title": "Orgyilkosság (Assassination)",
+      "title": "Orvgyilkosság (Assassination)",
       "steps": [
         "Közelharci támadási bónuszt kapsz, amely megegyezik a lopakodásoddal, a nem éber és az álcázás dalával éppen megtévesztett ellenségek ellen."
       ],
@@ -1266,7 +1266,7 @@
       "source_sha256": "2eca0dfe349508df46e564e5cf31b854962f69510e5bceb68895d2b06b0f9ebb"
     },
     "ability.64.preview": {
-      "title": "Alkalomleső (Opportunist)",
+      "title": "Alkalomlesés (Opportunist)",
       "steps": [
         "Ingyenes közelharci támadást indítasz, amikor egy szomszédos ellenség elmozdul mellőled. Az ellenség visszavonulása így ütési lehetőséggé válhat; a támadás szokásos korlátai érvényesek."
       ],
@@ -1322,14 +1322,14 @@
       "source_sha256": "6233a61c84c16220f39efc944a19cb897281e867d7f155ce3c90437d55f3b235"
     },
     "ability.85.preview": {
-      "title": "Végzet (Bane)",
+      "title": "Veszedelem (Bane)",
       "steps": [
         "Válassz egy lénytípust, és bónuszt kapsz az ellene vívott jártasságpróbákra. A bónusz nő, ahogy egyre többet ölsz meg közülük. Választás előtt olvasd el az elérhető típusokat."
       ],
       "source_sha256": "efb56126b165acadc0dc7ab0af6a246a6de8fb400f8469b79de6b3fe8ae3d37d"
     },
     "ability.86.preview": {
-      "title": "Túljárni az eszén (Outwit)",
+      "title": "Túljársz az eszén (Outwit)",
       "steps": [
         "Amikor egy ellenség kritikus találatot ér el, az észlelésed az ő észlelésével mérkőzik. Siker esetén elmaradnak az extra kritikus sebzéskockák; a rendes találat ettől még sebezhet."
       ],
@@ -1343,7 +1343,7 @@
       "source_sha256": "7841775030dd2d0d4cd3867db89f28d246687589e18b99ea5f4f8bedb8da11c5"
     },
     "ability.88.preview": {
-      "title": "Mestervadász (Master Hunter)",
+      "title": "Vadászmester (Master Hunter)",
       "steps": [
         "+1 támadást kapsz ugyanannak a szörnyfajnak minden korábban megölt egyede után, legfeljebb az észlelésed feléig. A különböző fajok öléseit külön számoljuk."
       ],
@@ -1371,9 +1371,9 @@
       "source_sha256": "344ae6b5aa841ef6d9138e785ec0722b46710f0cbb5a244360a2952bb8c496c3"
     },
     "ability.101.preview": {
-      "title": "Erőátvitel (Channeling)",
+      "title": "Töltetátvitel (Channeling)",
       "steps": [
-        "Automatikusan azonosítod a varázsbotokat és a kürtöket. Az Átvitel (Channel) paranccsal egy padlón heverő, megfelelő bot tölteteit átviheted a nálad lévő botba. A kürtök 20 helyett 10 hangba kerülnek, az újratöltés drágakövei pedig kétszer annyi töltetet adnak vissza."
+        "Automatikusan azonosítod a varázsbotokat és a kürtöket. Az „Átvitel” paranccsal a földön heverő, megfelelő varázsbot tölteteit átviheted egy nálad lévő botba. A kürtök 20 helyett 10 Hangot fogyasztanak, az újratöltés drágakövei pedig kétszer annyi töltetet adnak vissza."
       ],
       "source_sha256": "3fe56db31f7d409661d9818766e2f8cbbd944fec43f1830031c11ad5b8a3cf7c"
     },
@@ -1385,7 +1385,7 @@
       "source_sha256": "53b3da93c4eda8e43c425fd1be112124d0d2b546ca7fefeab7fe3d183faaad64"
     },
     "ability.103.preview": {
-      "title": "Félelmetes jelenlét (Formidable)",
+      "title": "Félelmetes fellépés (Formidable)",
       "steps": [
         "A közelharci ölések megrémítik az ezt látó ellenségeket. Az ellenségek a sérüléseidből sem merítenek többé bátorságot. Ez segít megtörni egy csoport morálját harc közben."
       ],
@@ -1399,7 +1399,7 @@
       "source_sha256": "f37967e0766746c39775903c77e0b07b0defd66a227a9c5e57d9e9795dccfe75"
     },
     "ability.105.preview": {
-      "title": "Rendíthetetlen (Indomitable)",
+      "title": "Rendíthetetlenség (Indomitable)",
       "steps": [
         "Ellenállást ad a félelem, a zavarodottság, a kábultság és a hallucinációk ellen. Az éhség a szokásos sebesség harmadával nő."
       ],
@@ -1476,7 +1476,7 @@
       "source_sha256": "06ded559e9634914fee328d885279d91bfbe56ef05fe076e73231c9363503935"
     },
     "ability.125.preview": {
-      "title": "Ereklyekészítés (Artifice)",
+      "title": "Mesterművesség (Artifice)",
       "steps": [
         "Saját ereklyéket kovácsolhatsz, és jelentős azonosítási bónuszt kapsz. A terv megmutatja a választott tulajdonságok költségét. Megtanulva és aktívan minden kovácsmunkához hozzáadja az állandó kecsességed felét."
       ],
@@ -1658,28 +1658,28 @@
       "source_sha256": "48b323dd71972cd95ac6ed9f81c5b5489b2f3ace5cb01b8aa9d86d2e38a59f0a"
     },
     "ability.161.preview": {
-      "title": "Aulë kovácsműhelye (Aulë's Forge)",
+      "title": "Aulë műhelye (Aulë's Forge)",
       "steps": [
         "Aulë kovácsműhelye továbbfejleszti a Mesterművet. A szokásos kovácsolási határod fölött minden 2 többlet nehézségpontért 1 alap Kovácsolás pontot költesz; a költség felfelé kerekül. A szokásos határt legfeljebb az alap Kovácsolásod kétszeresével lépheted túl. Ez a küldetésjutalom a Mestermű kevésbé kedvező szabályát váltja fel."
       ],
       "source_sha256": "73e041c63c309b895644d6db95b2b25a9023c9653a4b62f00e2410f0900dcef0"
     },
     "ability.162.preview": {
-      "title": "Az irgalom esküje (Oath of Mercy)",
+      "title": "Irgalom esküje (Oath of Mercy)",
       "steps": [
         "Az irgalom esküje +1 kecsességet ad, és tiltja, hogy embereket vagy tündéket megtámadj vagy nekik árts, akár közvetve is. Mielőtt leteszed, olvasd el a pontos feltételeit."
       ],
       "source_sha256": "c0b72e2afd5cf5ff8115e9aa6304f046ba49e8e39260bd5aa76e394314d22d3d"
     },
     "ability.163.preview": {
-      "title": "A hallgatás esküje (Oath of Silence)",
+      "title": "Hallgatás esküje (Oath of Silence)",
       "steps": [
         "A hallgatás esküje +1 ügyességet ad. Az éneklés megszegi. Mielőtt elfogadod, gondold végig, hogyan használod másképp a jártasságaidat és az erőforrásaidat."
       ],
       "source_sha256": "e16bea3eff20dd14895494eb05c5796a319e422edd7ea64eb79eb7c4969c485c"
     },
     "ability.164.preview": {
-      "title": "A vas esküje (Oath of Iron)",
+      "title": "Vas esküje (Oath of Iron)",
       "steps": [
         "A vas esküje +1 állóképességet ad. Amíg nincs nálad szilmaril, tiltja, hogy lépcsőn felmenj vagy elhagyd a mélységet. Készülj olyan útra, amelyről nincs visszavonulás sekélyebb szintekre."
       ],
@@ -1693,28 +1693,28 @@
       "source_sha256": "e0dc7fc90a3c85cfd31ec40b61562f4e8df03dc976710860c6af30bb6ef7d337"
     },
     "ability.166.preview": {
-      "title": "A kovács esküje (Oath of the Smith)",
+      "title": "Kovács esküje (Oath of the Smith)",
       "steps": [
         "A kovács esküje +5 Kovácsolást ad. Tiltja, hogy mások készítette fegyvert vagy páncélt felvegyél, forgass vagy viselj. Mielőtt elfogadod, készíts saját felszerelést, és olvasd el figyelmesen a tárgyak műveleteit."
       ],
       "source_sha256": "853a73a76f31b6e5127e9cdd6c34487eab0a50e903aec587237c356a6f8a36e2"
     },
     "ability.167.preview": {
-      "title": "A vitéz szív esküje (Oath of the Valorous Heart)",
+      "title": "Bátor szív esküje (Oath of the Valorous Heart)",
       "steps": [
         "A vitézség esküje +1 erőt ad. Megszegi, ha menekülő ellenségnek ártasz, akár közvetett hatással is. A menekülő lény elvesztette a bátorságát; ez más, mint az alvó vagy gyanútlan lény."
       ],
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "Egyedi ellenfelek végzete (Unique Bane)",
+      "title": "Egyedi szörnyek veszedelme (Unique Bane)",
       "steps": [
-        "Az Egyedi ellenfelek végzete küldetésjutalom. +3 támadást és kitérést ad az egyedi szörnyek ellen."
+        "Az Egyediek végzete küldetésjutalom. +3 támadást és kitérést ad az egyedi szörnyek ellen."
       ],
       "source_sha256": "7728322adef949cf30432a1132b80af92924a9dcfcd601c61292c4cd2740979a"
     },
     "ability.169.preview": {
-      "title": "A fény esküje (Oath of Light)",
+      "title": "Fény esküje (Oath of Light)",
       "steps": [
         "A fény esküje +1 fénysugarat ad, amíg érvényes. Megszegi, ha Sötétség (Darkness) vagy Fénytelenség (Unlight) tulajdonságú tárgyat veszel fel. Felszerelésváltás előtt nézd meg a tárgyak ismert tulajdonságait."
       ],
@@ -2461,21 +2461,21 @@
       "steps": [
         "10d4 körre dühöngést ad: +1 erő és állóképesség, -1 ügyesség és kecsesség, különleges közelharci támadás és félelem elleni ellenállás. A dühöngés korlátozza a figyelmet és a lopakodást. A szokásos módon táplál is. Ha ez a fű a jelenlegi betegséged gyógyfüve, meggyógyítja a betegséget, és visszaadja az általa elvett tulajdonságpontokat; ilyenkor nem okoz dühöngést és nem táplál. Egyébként a szokásos hatása érvényesül."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Táplálék — ismert hatás",
       "steps": [
         "Nagyjából 2000 szokásos körre elegendő táplálékot ad. A tényleges fogyás ütemét az aktuális módosítóid befolyásolhatják. Ha ez a növény a jelenlegi betegséged ellenszere, meggyógyít és megszünteti a betegség okozta hátrányokat. Ilyenkor a szokásos hatása és tápértéke elmarad. Egyébként a szokásos módon hat."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Rettegés — ismert hatás",
       "steps": [
         "Ha a félelem elleni védelmed nem hat, a gyógynövény 10d4 körre félelmet okoz, és 5d4 körre felgyorsít. Ha sikerül kivédened a félelmet, a gyorsulás is elmarad. A gyógynövény a szokásos módon táplál. Ha ez a gyógynövény a jelenlegi betegséged ellenszere, meggyógyít, és visszaadja a betegség miatt elveszített tulajdonságpontjaidat. Ilyenkor elmarad a szokásos hatás és a tápérték. Egyébként a szokásos módon hat."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "Gyógyítás — ismert hatás",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Minden tulajdonságból legfeljebb 3 elveszített pontot állít vissza, és a szokásos módon táplál. A felszerelés okozta egyéb hátrányok megmaradnak. Ha ez a gyógynövény a jelenlegi betegséged ellenszere, meggyógyít, és visszaadja a betegség miatt elveszített tulajdonságpontjaidat. Ilyenkor elmarad a szokásos hatás és a tápérték. Egyébként a szokásos módon hat."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Üresség — ismert hatás",
       "steps": [
         "Nagyjából 1000 szokásos környi táplálékot von el, ami súlyosbíthatja az éhséget. Ha ez a fű a jelenlegi betegséged gyógyfüve, meggyógyítja a betegséget, és visszaadja az általa elvett tulajdonságpontokat; ilyenkor nem fejti ki a szokásos hatását és nem táplál. Egyébként a szokásos hatása érvényesül."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Látomások — ismert hatás",
       "steps": [
         "80d4 körre hallucinációkat okoz, de megszünteti a vakságot. Ezt vedd figyelembe, ha a látásodat szeretnéd visszanyerni. Ha ez a növény a jelenlegi betegséged gyógyszere, szokásos hatása és tápértéke helyett meggyógyítja a betegséget és megszünteti a miatta kapott hátrányokat. Máskor a szokásos módon hat."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Transz — ismert hatás",
       "steps": [
         "10d4 körre transzba ejthet. Transzban nem választhatsz szokásos műveleteket. Tedd félre, ha nem vállalod a kockázatot. Ha ez a jelenlegi betegséged ellenszere, szokásos hatása és tápértéke helyett meggyógyítja a betegséget és megszünteti annak hátrányait. Egyébként rendesen hat."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Gyengeség — ismert hatás",
       "steps": [
         "Az Erőt 1 ponttal csökkenti, és a szokásos módon táplál. A táplálék nem adja vissza az elveszített Erőt. Ha ez a gyógynövény a jelenlegi betegséged ellenszere, meggyógyít, és visszaadja a betegség miatt elveszített tulajdonságpontjaidat. Ilyenkor elmarad a szokásos hatás és a tápérték. Egyébként a szokásos módon hat."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Betegség — ismert hatás",
       "steps": [
         "Szokásos hatásként megpróbálja megfertőzni az egészséges fogyasztót: fertőzéskor -1 állóképesség, utána 150 játékoskörönként (Edzettséggel 300) -1 egy véletlen tulajdonságra, amíg meg nem gyógyulsz. A pihenés nem gyógyítja. A gyógyító fű, a gyógyital vagy a Miruvor minden betegséget meggyógyít. A gyógyulás visszaadja a betegség levonásait. A szokásos módon táplál is. Ha ez a fű a jelenlegi betegséged gyógyfüve, meggyógyítja a betegséget, és visszaadja az általa elvett tulajdonságpontokat; ilyenkor nem fertőz és nem táplál. Egyébként a szokásos hatása érvényesül."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "Egy darab barna kenyér — ismert hatás",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Hajítófegyver: aktiválás",
       "steps": [
-        "Nyisd meg az „Aktív fegyver váltása” (Change Active) menüt, és az előkészített fegyvernél válaszd a Throwing sort. A lándzsához külön Melee sor is tartozhat. Most a Throwing sort válaszd. Ellenőrizd, melyik fegyver és pajzs lesz aktív, majd erősítsd meg a váltást. Kihagyással megtarthatod a jelenlegi elrendezést."
+        "Nyisd meg az „Aktív fegyver váltása” menüt, és az előkészített fegyvernél válaszd a „Dobás” sort. A lándzsához külön „Közelharc” sor is tartozhat. Most a „Dobás” sort válaszd. Ellenőrizd, melyik fegyver és pajzs lesz aktív, majd erősítsd meg a váltást. Ha meg akarod tartani a jelenlegi felszerelésedet, hagyd ki a gyakorlatot."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -3647,9 +3647,9 @@
       "source_sha256": "69656654fecd87c4e7122da2d797ad7084e523fb0b58b40f39b803f286214e09"
     },
     "status.power_throw": {
-      "title": "Az Erőteljes hajítás készen áll",
+      "title": "Az Erődobás készen áll",
       "steps": [
-        "Az Erőteljes hajítás készen áll. Hajító lándzsát vagy kézi baltát dobhatsz a fegyverövedről egy szomszédos ellenfélre, miközben közelharci támadást indítasz ellene. A két támadásra külön dobsz. A találatok sebzése összeadódik, mielőtt az ellenfél egyszer dob a védelemre. A közelharci fegyvered aktív marad."
+        "Az Erődobás készen áll. Hajító lándzsát vagy kézi baltát dobhatsz a fegyverövedről egy szomszédos ellenfélre, miközben közelharci támadást indítasz ellene. A két támadásra külön dobsz. A találatok sebzése összeadódik, mielőtt az ellenfél egyszer dob a védelemre. A közelharci fegyvered aktív marad."
       ],
       "source_sha256": "17ce483ef21345b672af7ad50d9eb16456d8ba4e308ac4ec00c4ab084b3c0689"
     },
@@ -3812,7 +3812,7 @@
       "source_sha256": "3dea2f75e58ef608be8fa64fb8bc948f9e3a33bb100ef5cd18b592df5f4d698d"
     },
     "terrain.87": {
-      "title": "Túlsős sav",
+      "title": "Mérgező sav",
       "steps": [
         "A mérgező savval való érintkezés 8-tal növeli a mérgezés súlyosságát, mielőtt az ellenállásod és az esetleges védelmed érvényesülne. A méregbarlangok csökkenthetik az ellenállásodat, így súlyosabbá tehetik a mérgezést. Újabb adagot kapsz, amikor a savba lépsz, majd minden benne töltött körben, akkor is, ha pihensz vagy tárgyat használsz.",
         "A méreg idővel sebez, és megakadályozza az életerő szokásos visszatöltődését. Menj tiszta talajra, mielőtt ellenszert vagy Miruvort használsz, különben az újabb érintkezés megint megmérgezhet. A levegőben megtett sikeres átkelés elkerüli az érintkezést."
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Válaszd ki, mit szeretnél felvenni vagy kézbe fogni.",
     "Select an item to preview.": "Válassz ki egy megvizsgálandó tárgyat.",
     "Select the required item and choose Use.": "Válaszd ki a kért tárgyat, majd a „Használat” (Use) parancsot.",
-    "Choose a Throwing row, then confirm the change.": "Válaszd a Throwing sort, majd erősítsd meg a váltást.",
+    "Choose a Throwing row, then confirm the change.": "Válaszd a „Dobás” sort, majd erősítsd meg a váltást.",
     "Make the requested selection in the open menu.": "Válaszd ki a kért lehetőséget a megnyitott menüben.",
     "Throw active weapon": "Aktív fegyver elhajítása",
     "Attack": "Támadj",

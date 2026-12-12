@@ -57,6 +57,24 @@ def check(code, catalogue, reference):
     for key in welcome_translation_keys():
         assert key in catalogue["strings"], (code, "missing welcome translation", key)
         assert catalogue["strings"][key] != key, (code, "untranslated welcome text", key)
+    # These can disappear from every catalogue at once, including the reference.
+    # The message printer looks up the cave warning only in the messages table.
+    for key in ("Blind", "Bl", "Status", "Monster", "Carriage", "Scancode %d",
+                "%d Silmaril", "%d Silmarils", "Morgoth", "an unknown doom",
+                "Seek help", "Easy: On", "Prologue", "Reveal"):
+        assert key in catalogue["strings"], (code, "missing interface label", key)
+    cave = "In the natural caves here, torch and lamp drink their fuel twice as fast."
+    assert catalogue["messages"].get(cave) not in (None, cave), (code, "cave warning")
+    # The 12-byte HUD field has six bytes left after a value like 41/41
+    # and its separator. Longer abbreviations used to fall back to English.
+    for key in ("Hth", "Vce"):
+        assert len(catalogue["strings"][key].encode("utf-8")) <= 6, (code, key)
+    # ability_browser_state_heading() splits at the first pair of spaces.
+    heading = catalogue["strings"]["Lvl Ability                       State"]
+    columns = re.split(r" {2,}", heading)
+    assert len(columns) == 2 and all(columns), (code, "ability headings", heading)
+    assert catalogue["strings"]["Ability"] in columns[0], (code, heading)
+    assert columns[1] != "State", (code, heading)
     # These ordinary UI labels are not names, abbreviations or shared
     # vocabulary in any supported locale. Key coverage alone must not let an
     # English copy-through catalogue pass as translated.

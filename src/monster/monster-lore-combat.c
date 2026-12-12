@@ -72,7 +72,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
                 text_out(ui_text(", or "));
 
             /* Dump */
-            text_out_c(TERM_L_RED, vp[n]);
+            text_out_c(TERM_L_RED, ui_text(vp[n]));
         }
 
         /* Damage */
@@ -141,7 +141,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
                 text_out(ui_text(", or "));
 
             /* Dump */
-            text_out_c(TERM_L_RED, vp[n]);
+            text_out_c(TERM_L_RED, ui_text(vp[n]));
         }
 
         text_out(format(" (%dd%d). ", spower, 4));
@@ -192,7 +192,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
                 text_out(ui_text(" or "));
 
             /* Dump */
-            text_out_c(TERM_ORANGE, vp[n]);
+            text_out_c(TERM_ORANGE, ui_text(vp[n]));
         }
 
         /* End this sentence */
@@ -505,14 +505,14 @@ void describe_monster_attack(
             p = "do something weird";
 
         /* Describe the method */
-        text_out(p);
+        text_out(ui_text(p));
 
         /* Describe the effect (if any) */
         if (q)
         {
             /* Describe the attack type */
             text_out(ui_text(" to "));
-            text_out_c(TERM_L_RED, q);
+            text_out_c(TERM_L_RED, ui_text(q));
 
             /* Describe damage (if known) */
             if ((know_damage(l_ptr, m)) || lore_knows_lament_stats(l_ptr)
@@ -550,7 +550,7 @@ void describe_monster_attack(
     /* Or describe the lack of knowledge */
     else
     {
-        text_out(format(ui_text("Nothing is known about %s attack.  "), ui_text(wd_his[msex])));
+        text_out(ui_text("Nothing is known about this creature's attacks.  "));
     }
 }
 
@@ -584,7 +584,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
     if (r_ptr->flags4 & (RF4_EDAINBANE))
         vp[vn++] = "edain-bane"; // edain-bane is obvious
     if (l_ptr->flags2 & (RF2_CHARGE))
-        vp[vn++] = "charge";
+        vp[vn++] = "Charge";
     if (l_ptr->flags2 & (RF2_KNOCK_BACK))
         vp[vn++] = "knock back";
     if (l_ptr->flags2 & (RF2_CRIPPLING))
@@ -646,7 +646,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
                 text_out(ui_text(" and "));
 
             /* Dump */
-            text_out_c(TERM_RED, vp[n]);
+            text_out_c(TERM_RED, ui_text(vp[n]));
         }
 
         /* End */
@@ -750,7 +750,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
                 text_out(ui_text(" and "));
 
             /* Dump */
-            text_out(vp[n]);
+            text_out(ui_text(vp[n]));
         }
 
         /* End */
@@ -861,7 +861,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
                 text_out(ui_text(" and "));
 
             /* Dump */
-            text_out_c(TERM_L_BLUE, vp[n]);
+            text_out_c(TERM_L_BLUE, ui_text(vp[n]));
         }
 
         /* End */
@@ -897,7 +897,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
                 text_out(ui_text(" and "));
 
             /* Dump */
-            text_out(vp[n]);
+            text_out(ui_text(vp[n]));
         }
 
         /* End */
@@ -935,7 +935,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
                 text_out(ui_text(" or "));
 
             /* Dump */
-            text_out_c(TERM_YELLOW, vp[n]);
+            text_out_c(TERM_YELLOW, ui_text(vp[n]));
         }
 
         /* End */
@@ -979,12 +979,12 @@ static void compact_monster_flags(cptr heading, u32b flags,
     const compact_monster_flag* entries, int count, byte color)
 {
     bool found = false;
-    text_out_c(TERM_L_BLUE, heading);
+    text_out_c(TERM_L_BLUE, ui_text(heading));
     for (int i = 0; i < count; i++)
     {
         if (!(flags & entries[i].flag)) continue;
         if (found) text_out(", ");
-        text_out_c(color, entries[i].label);
+        text_out_c(color, ui_text(entries[i].label));
         found = true;
     }
     if (!found) text_out_c(TERM_SLATE, ui_text("unknown"));
@@ -1144,9 +1144,9 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
         if (!blow->method || (!lore->blows[i] && !lore_knows_lament_stats(lore)))
             continue;
         if (found) text_out("; ");
-        text_out_c(TERM_L_RED, compact_blow_method(blow->method));
+        text_out_c(TERM_L_RED, ui_text(compact_blow_method(blow->method)));
         effect = compact_blow_effect(blow->effect);
-        if (effect) text_out(format(": %s", effect));
+        if (effect) text_out(format(": %s", ui_text(effect)));
         attack = blow->att; dice = blow->dd; sides = blow->ds;
         if (live)
         {
@@ -1183,19 +1183,19 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
         if (race->flags4 & obvious_banes[i].flag)
         {
             if (found) text_out(", ");
-            text_out(obvious_banes[i].label); found = true;
+            text_out(ui_text(obvious_banes[i].label)); found = true;
         }
     for (int i = 0; i < (int)N_ELEMENTS(abilities2); i++)
         if (lore->flags2 & abilities2[i].flag)
         {
             if (found) text_out(", ");
-            text_out(abilities2[i].label); found = true;
+            text_out(ui_text(abilities2[i].label)); found = true;
         }
     for (int i = 0; i < (int)N_ELEMENTS(abilities5); i++)
         if (lore->flags5 & abilities5[i].flag)
         {
             if (found) text_out(", ");
-            text_out(abilities5[i].label); found = true;
+            text_out(ui_text(abilities5[i].label)); found = true;
         }
     if (!found) text_out_c(TERM_SLATE, ui_text("unknown"));
     text_out("\n");

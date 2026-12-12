@@ -69,6 +69,24 @@ The catalogues are `lib/help/ui.<language>.json`; English source strings are the
 
 New UI packs are marked `machine-assisted` and need native-speaker review. They reuse existing terminology and reviewed navigation labels. Run `python scripts/check_ui_translation.py` to check all catalogue keys, UTF-8 text, language scripts, newlines, and ordered format arguments. The runtime rejects invalid format entries and falls back to English. Run `python scripts/check_ui_language_fonts.py --capture` for glyph coverage, language switching, terminal rendering, and desktop/touch language-picker captures. `python tools/apply_ui_translation_overrides.py --check` verifies the reviewed label overrides; omit `--check` to reapply them to the authoritative shipped catalogues.
 
+### Monster language
+
+**Options → Monster language** sets the language of monster names and descriptions in both story settings. Choose any of the 22 languages independently of the interface. Learned traits, combat messages and controls use the interface language. The setting defaults to English and is saved as `appOptions.monsterLanguage` in `sil_sdl.json`.
+
+The files `lib/help/monsters.<language>.json` use the serials from `lib/edit/monster.txt`. Each entry can include a full description, the short version for Minimum text mode and Emberfall replacements. Run `python scripts/check_monster_translation.py --runtime` after a standard build to check both settings and font coverage.
+
+### Item language
+
+**Options → Item language** controls object names, unidentified appearances, artefacts and special item modifiers, including full and Minimum text descriptions. Choose any of the 22 languages independently of the interface. Player-chosen names and inscriptions keep their original wording.
+
+The app stores this choice as `appOptions.itemLanguage` in `sil_sdl.json` and defaults to English. English comes from the game templates. The other languages use `lib/help/items.<language>.json`. Run `python scripts/check_item_translation.py` to check the catalogues and identification rules.
+
+### Ability language
+
+**Options → Ability language** controls ability names, effects and lore, including songs and broken oaths. **Follow interface language** is the default. Choose a specific language to keep it when the interface changes.
+
+The app stores the locale code or `ui` in `appOptions.abilityLanguage` in `sil_sdl.json`. The files `lib/help/abilities.<language>.json` use the serials from `lib/edit/ability.txt`. English comes from the game templates. Run `python scripts/check_ability_translations.py` to check coverage for both story settings.
+
 ### Lesson level
 
 Default: **Extended**. The catalogue has **170 Normal** lessons and **386 Extended** lessons. The card's mode button opens a selector for **Disabled**, **Normal**, and **Extended**.

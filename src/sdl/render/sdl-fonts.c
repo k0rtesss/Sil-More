@@ -80,6 +80,9 @@ typedef struct {
     char text[SDL_FONT_FIT_TEXT_MAX];
     int slot;
     int interface_region;
+    int monster_region;
+    int item_region;
+    int ability_region;
     int maximum_px;
     float width;
     float height;
@@ -1023,20 +1026,26 @@ static TTF_Font *sdl_add_story_fallback(TTF_Font *font, cptr filename, int px, i
 }
 
 static story_font_entry* sdl_story_font_lookup(int pixel_height, int slot,
-    int interface_region)
+    int interface_region, int monster_region, int item_region, int ability_region)
 {
     const char* font_path;
     story_font_entry entry = {
         .pixel_height = pixel_height,
         .slot = slot,
         .interface_region = interface_region,
+        .monster_region = monster_region,
+        .item_region = item_region,
+        .ability_region = ability_region,
     };
     int target_index;
 
     for (int i = 0; i < g_state.story_font_count; i++) {
         if (g_state.story_fonts[i].pixel_height == pixel_height
             && g_state.story_fonts[i].slot == slot
-            && g_state.story_fonts[i].interface_region == interface_region) {
+            && g_state.story_fonts[i].interface_region == interface_region
+            && g_state.story_fonts[i].monster_region == monster_region
+            && g_state.story_fonts[i].item_region == item_region
+            && g_state.story_fonts[i].ability_region == ability_region) {
             g_state.story_fonts[i].last_used = ++g_story_font_use_clock;
             return &g_state.story_fonts[i];
         }
@@ -1065,10 +1074,32 @@ static story_font_entry* sdl_story_font_lookup(int pixel_height, int slot,
         entry.fallbacks[1] = sdl_add_story_fallback(font, interface_font,
             pixel_height, slot);
 
+    /* A monster name can appear in an ordinary message, including when
+     * the interface uses a different script. Keep the UI face first. */
+    cptr monster_font = sdl_bundled_story_font(monster_region);
+    if (monster_font && monster_region != slot && monster_region != interface_region)
+        entry.fallbacks[3] = sdl_add_story_fallback(font, monster_font,
+            pixel_height, slot);
+
+    cptr item_font = sdl_bundled_story_font(item_region);
+    if (item_font && item_region != slot && item_region != interface_region
+        && item_region != monster_region)
+        entry.fallbacks[4] = sdl_add_story_fallback(font, item_font,
+            pixel_height, slot);
+
+    cptr ability_font = sdl_bundled_story_font(ability_region);
+    if (ability_font && ability_region != slot && ability_region != interface_region
+        && ability_region != monster_region && ability_region != item_region)
+        entry.fallbacks[5] = sdl_add_story_fallback(font, ability_font,
+            pixel_height, slot);
+
     /* Every native name must be visible even before a locale is chosen. */
     if ((slot == SDL_STORY_FONT_SLOT_TUTORIAL_MENU
             || slot == SDL_STORY_FONT_SLOT_LANGUAGE_PICKER)
-        && interface_region != SDL_STORY_FONT_SLOT_TUTORIAL_JA)
+        && interface_region != SDL_STORY_FONT_SLOT_TUTORIAL_JA
+        && monster_region != SDL_STORY_FONT_SLOT_TUTORIAL_JA
+        && item_region != SDL_STORY_FONT_SLOT_TUTORIAL_JA
+        && ability_region != SDL_STORY_FONT_SLOT_TUTORIAL_JA)
         entry.fallbacks[2] = sdl_add_story_fallback(font,
             sdl_bundled_story_font(SDL_STORY_FONT_SLOT_TUTORIAL_JA),
             pixel_height, slot);
@@ -1104,7 +1135,10 @@ TTF_Font* sdl_story_font_for_height_slot(int pixel_height, int slot)
 {
     story_font_entry* entry = pixel_height > 0
         ? sdl_story_font_lookup(pixel_height, sdl_story_slot_resolve(slot),
-            sdl_regional_font_slot(ui_language(), -1))
+            sdl_regional_font_slot(ui_language(), -1),
+            sdl_regional_font_slot(monster_language(), -1),
+            sdl_regional_font_slot(item_language(), -1),
+            sdl_regional_font_slot(ability_language(), -1))
         : NULL;
     return entry ? entry->font : NULL;
 }
@@ -1120,6 +1154,9 @@ int sdl_ui_fitted_font_px(cptr text, int slot, int maximum_px,
     wrapped = wrapped && width > 0.0f;
     slot = sdl_story_slot_resolve(slot);
     int interface_region = sdl_regional_font_slot(ui_language(), -1);
+    int monster_region = sdl_regional_font_slot(monster_language(), -1);
+    int item_region = sdl_regional_font_slot(item_language(), -1);
+    int ability_region = sdl_regional_font_slot(ability_language(), -1);
     size_t text_len = strlen(text);
     bool cacheable = text_len < SDL_FONT_FIT_TEXT_MAX;
 
@@ -1129,6 +1166,9 @@ int sdl_ui_fitted_font_px(cptr text, int slot, int maximum_px,
 
             if (entry->maximum_px == maximum_px && entry->slot == slot
                 && entry->interface_region == interface_region
+                && entry->monster_region == monster_region
+                && entry->item_region == item_region
+                && entry->ability_region == ability_region
                 && entry->width == width && entry->height == height
                 && entry->wrapped == wrapped && streq(entry->text, text))
             {
@@ -1138,7 +1178,7 @@ int sdl_ui_fitted_font_px(cptr text, int slot, int maximum_px,
     }
 
     story_font_entry* base = sdl_story_font_lookup(maximum_px, slot,
-        interface_region);
+        interface_region, monster_region, item_region, ability_region);
     TTF_Font* measure = base ? TTF_CopyFont(base->font) : NULL;
     if (!measure)
         return best;
@@ -1193,6 +1233,9 @@ int sdl_ui_fitted_font_px(cptr text, int slot, int maximum_px,
         memcpy(entry->text, text, text_len + 1);
         entry->slot = slot;
         entry->interface_region = interface_region;
+        entry->monster_region = monster_region;
+        entry->item_region = item_region;
+        entry->ability_region = ability_region;
         entry->maximum_px = maximum_px;
         entry->width = width;
         entry->height = height;

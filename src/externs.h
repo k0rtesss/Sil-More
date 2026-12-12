@@ -1322,6 +1322,7 @@ extern void display_monlist(void);
 extern void monster_desc(
     char* desc, size_t max, const monster_type* m_ptr, int mode);
 extern void monster_desc_race(char* desc, size_t max, int r_idx);
+extern void monster_killer_desc(char* desc, size_t max, const monster_type* m_ptr);
 extern void lore_probe_aux(int r_idx);
 extern void lore_treasure(int m_idx, int num_item);
 extern int monster_skill(monster_type* m_ptr, int skill_type);
@@ -1412,8 +1413,11 @@ extern void object_flags_known4(
 extern bool object_grants_ability(
     const object_type* o_ptr, int skilltype, int abilitynum);
 extern void strip_name(char* buf, int k_idx);
+extern bool object_kind_translated_name(char* buf, size_t max, int k_idx);
+extern bool object_special_translated_name(char* buf, size_t max, int e_idx, cptr base);
 extern void object_desc(
     char* buf, size_t max, const object_type* o_ptr, int pref, int mode);
+extern void object_desc_without_fuel(char* buf, size_t max, const object_type* o_ptr);
 extern void object_desc_display(
     char* buf, size_t max, const object_type* o_ptr, int pref, int mode);
 extern void object_desc_floor_display(
@@ -1950,6 +1954,7 @@ extern void sdl_character_sheet_screen_set_select_confirm_label(cptr label);
 extern void sdl_character_sheet_screen_set_select_dynamic_description(
     bool enabled);
 extern int sdl_character_sheet_screen_select_menu_rows_per_column(void);
+#define SDL_SELECT_ROW_LABEL_LEN 256 /* bytes, including the localized value after a tab */
 extern void sdl_character_sheet_screen_add_select_row(int choice, cptr label,
     int attr, cptr desc);
 extern void sdl_character_sheet_screen_set_last_select_row_reset(

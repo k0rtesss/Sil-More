@@ -34,7 +34,9 @@ static void check_utf8(void)
     const char bounded[] = {'a',(char)0xe4,(char)0xb8};
     assert(utf8_safe_prefix_len(bounded,sizeof(bounded))==1);
     assert(utf8_sequence_len_n(bounded+1,2)==1);
-    assert(utf8_display_width_n(text,sizeof(text)-1)==6);
+    assert(utf8_display_width_n(text,sizeof(text)-1)==7);
+    const char east_asian[] = "中あ한！ｶ";
+    assert(utf8_display_width_n(east_asian,sizeof(east_asian)-1)==9);
     puts("UTF-8: every clipping boundary, bounded unterminated input and display widths PASS.");
 }
 

@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/character-screen.h"
 #include "ui/ui-language.h"
 #include "externs.h"
 #include "log/log.h"
@@ -36,23 +37,13 @@ void prt_song(void)
     if (!ui_compact_height())
         Term_erase(COL_SONG, ROW_SONG + 1, LEFT_PANEL_CONTENT_WID);
 
-    char* song1_name
-        = b_name + (&b_info[ability_index(S_SNG, p_ptr->song1)])->name;
-    char* song2_name
-        = b_name + (&b_info[ability_index(S_SNG, p_ptr->song2)])->name;
-
     sdl_story_font_enable();
 
     if (ui_compact_height())
     {
         /* Compact height: render a single combined song line. */
-        char buf[32] = "";
-        if (p_ptr->song1 != SNG_NOTHING && p_ptr->song2 != SNG_NOTHING)
-            strnfmt(buf, sizeof(buf), "%s+%s", song1_name + 8, song2_name + 8);
-        else if (p_ptr->song1 != SNG_NOTHING)
-            SDL_strlcpy(buf, song1_name + 8, sizeof(buf));
-        else if (p_ptr->song2 != SNG_NOTHING)
-            SDL_strlcpy(buf, song2_name + 8, sizeof(buf));
+        char buf[192];
+        format_active_songs(buf, sizeof(buf), NULL, 0);
 
         if (buf[0])
             Term_putstr(COL_SONG, ROW_SONG, LEFT_PANEL_CONTENT_WID,
@@ -68,7 +59,7 @@ void prt_song(void)
             Term_putstr(COL_SONG, ROW_SONG, LEFT_PANEL_CONTENT_WID,
                 panel_touch_zone_attr(SDL_PANEL_CLICK_SONG, ROW_SONG,
                     TERM_L_BLUE),
-                song1_name + 8);
+                character_sheet_song_name(p_ptr->song1));
         }
 
         // show the second song
@@ -77,7 +68,7 @@ void prt_song(void)
             Term_putstr(COL_SONG, ROW_SONG + 1, LEFT_PANEL_CONTENT_WID,
                 panel_touch_zone_attr(SDL_PANEL_CLICK_SONG, ROW_SONG + 1,
                     TERM_BLUE),
-                song2_name + 8);
+                character_sheet_song_name(p_ptr->song2));
         }
     }
 
@@ -1262,26 +1253,10 @@ void prt_status_line_compact(void)
     cptr depth_long = p_ptr->depth ? depth_value : ui_text("Surface");
     byte depth_attr = status_depth_attr();
 
-    char song_long[32] = "";
+    char song_long[192] = "";
     char song_short[12] = "";
-    if (fold_song && (p_ptr->song1 != SNG_NOTHING || p_ptr->song2 != SNG_NOTHING))
-    {
-        char* song1_name
-            = b_name + (&b_info[ability_index(S_SNG, p_ptr->song1)])->name;
-        char* song2_name
-            = b_name + (&b_info[ability_index(S_SNG, p_ptr->song2)])->name;
-
-        if (p_ptr->song1 != SNG_NOTHING && p_ptr->song2 != SNG_NOTHING)
-            strnfmt(song_long, sizeof(song_long), "%s+%s", song1_name + 8,
-                song2_name + 8);
-        else if (p_ptr->song1 != SNG_NOTHING)
-            SDL_strlcpy(song_long, song1_name + 8, sizeof(song_long));
-        else if (p_ptr->song2 != SNG_NOTHING)
-            SDL_strlcpy(song_long, song2_name + 8, sizeof(song_long));
-
-        if (song_long[0])
-            strnfmt(song_short, sizeof(song_short), "S:%.*s", 6, song_long);
-    }
+    if (fold_song)
+        format_active_songs(song_long, sizeof(song_long), song_short, sizeof(song_short));
 
     #define ADD_SEG(LTXT, STXT, ATTR, REQ, ACTION) \
         do { \
@@ -1297,7 +1272,7 @@ void prt_status_line_compact(void)
 
     ADD_SEG(hunger_long, hunger_short, hunger_attr, hunger_required,
         SDL_STATUS_CLICK_MAIN_MENU);
-    ADD_SEG(p_ptr->blind ? ui_text("Blind") : "", "Bl", TERM_ORANGE, true,
+    ADD_SEG(p_ptr->blind ? ui_text("Blind") : "", ui_text("Bl"), TERM_ORANGE, true,
         SDL_STATUS_CLICK_MAIN_MENU);
     ADD_SEG(p_ptr->confused ? ui_text("Confused") : "", ui_text("Cn"), TERM_ORANGE, true,
         SDL_STATUS_CLICK_MAIN_MENU);

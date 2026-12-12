@@ -6,6 +6,7 @@
  * are included in all such copies.  Other copyrights may also apply.
  */
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "ui/character-dump.h"
 #include "score/score_entry.h"
 #include "score/score_logic.h"
@@ -275,21 +276,22 @@ errr file_character(cptr name, bool full)
             if (b_ptr->skilltype == S_PER && b_ptr->abilitynum == PER_BANE
                 && p_ptr->bane_type > 0)
             {
-                SDL_IOprintf(fff, "%s-%s\n", bane_name[p_ptr->bane_type],
-                    (b_name + b_ptr->name));
+                char label[128];
+                ability_format_bane(label, sizeof(label), b_ptr, bane_name[p_ptr->bane_type]);
+                SDL_IOprintf(fff, "%s\n", label);
             }
             else if (b_ptr->skilltype == S_WIL && b_ptr->abilitynum == WIL_OATH
                 && p_ptr->oath_type > 0)
             {
                 if (oath_invalid(p_ptr->oath_type))
-                    SDL_IOprintf(fff, "%s: %s (Broken)\n", (b_name + b_ptr->name),
+                    SDL_IOprintf(fff, "%s: %s (Broken)\n", ability_display_name(b_ptr),
                         oath_name[p_ptr->oath_type]);
                 else
-                    SDL_IOprintf(fff, "%s: %s\n", (b_name + b_ptr->name),
+                    SDL_IOprintf(fff, "%s: %s\n", ability_display_name(b_ptr),
                         oath_name[p_ptr->oath_type]);
             }
             else
-                SDL_IOprintf(fff, "%s\n", (b_name + b_ptr->name));
+                SDL_IOprintf(fff, "%s\n", ability_display_name(b_ptr));
         }
     }
 
@@ -309,13 +311,13 @@ errr file_character(cptr name, bool full)
         {
             /* Print a message */
             SDL_IOprintf(fff, "  %-7s %s \n", l_ptr->pkills ? "(slain)" : "(seen)",
-                (r_name + r_ptr->name));
+                monster_display_name(i));
         }
         else
         {
             /* Print a message */
             SDL_IOprintf(fff, "%3d /%3d  %-40s\n", l_ptr->pkills, l_ptr->psights,
-                (r_name + r_ptr->name));
+                monster_display_name(i));
         }
     }
 

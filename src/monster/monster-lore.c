@@ -115,13 +115,11 @@ static void monster_lore_learn_live_song_duels(
 static void describe_monster_desc(int r_idx)
 {
     const monster_race* r_ptr = &r_info[r_idx];
-    char buf[2048];
-
-    /* Simple method */
-    lore_copy(buf, sizeof(buf), r_text + r_ptr->text);
-
-    /* Dump it */
-    text_out(buf);
+    cptr description = monster_translated_description(r_idx, false);
+    if (description)
+        lore_output_localized(text_out, description);
+    else
+        text_out(r_text + r_ptr->text);
     text_out("\n");
 }
 
@@ -133,6 +131,14 @@ static void describe_monster_minimum_text(int r_idx)
     char path[1024];
     size_t size = 0;
     cptr line;
+
+    cptr translated = monster_translated_description(r_idx, true);
+    if (translated)
+    {
+        lore_output_localized(text_out, translated);
+        text_out("\n");
+        return;
+    }
 
     if (!attempted)
     {
@@ -399,7 +405,7 @@ static void describe_monster_toughness(
                 if (hp_loss > 0)
                     text_out_c(TERM_L_RED, format("-%d", hp_loss));
             }
-            text_out(" hp");
+            text_out(ui_text(" hp"));
         }
 
         /* Defence */
@@ -491,7 +497,7 @@ static void describe_monster_skills(
         if (knows_will)
         {
             text_out_c(TERM_L_GREEN, format("%d", will));
-            text_out(" Will");
+            text_out(ui_text(" Will"));
             printed = true;
         }
         if (knows_stealth)
@@ -499,7 +505,7 @@ static void describe_monster_skills(
             if (printed)
                 text_out(", ");
             text_out_c(TERM_L_GREEN, format("%d", stealth));
-            text_out(" Stealth");
+            text_out(ui_text(" Stealth"));
             printed = true;
         }
         if (knows_normal_skills)
@@ -620,7 +626,7 @@ static void describe_monster_observations(const monster_type* m_ptr)
         [MON_AI_ZONE] = { "zone of control", NULL },
         [MON_AI_POLEARM] = { "polearm attack", NULL },
         [MON_AI_RIPOSTE] = { "riposte", NULL },
-        [MON_AI_CHARGE] = { "charge", NULL },
+        [MON_AI_CHARGE] = { "Charge", NULL },
         [MON_AI_KNOCKBACK] = { "knockback", NULL },
         [MON_AI_EXCHANGE] = { "exchange places", NULL },
         [MON_AI_KITING] = { "kiting", NULL },
@@ -652,10 +658,10 @@ static void describe_monster_observations(const monster_type* m_ptr)
 
         if (printed)
             text_out("; ");
-        text_out_c(monster_observation_color(feature, confidence), description);
+        text_out_c(monster_observation_color(feature, confidence), ui_text(description));
         text_out_c(TERM_SLATE, format(" (%s)",
-            ABS(confidence) == 1 ? "weak"
-                : ABS(confidence) == 2 ? "moderate" : "strong"));
+            ui_text(ABS(confidence) == 1 ? "weak"
+                : ABS(confidence) == 2 ? "moderate" : "strong")));
         printed = true;
     }
     if (!printed)

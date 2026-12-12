@@ -899,9 +899,9 @@
       "source_sha256": "fa7fea72de262eb4a9b0e9b16c5ecdd29f0e03cb45b37863d1ec5d08c678274a"
     },
     "menu.look": {
-      "title": "İncele",
+      "title": "Bak",
       "steps": [
-        "“İncele” ile tur harcamadan kareleri, eşyaları ve yaratıkları inceleyebilirsin. Tanımadığın bir araziye veya düşmana yaklaşmadan önce kullan. Hatırladığın arazi artık görüşünde olmasa da haritada görünebilir."
+        "“Bak” komutuyla tur harcamadan kareleri, eşyaları ve yaratıkları inceleyebilirsin. Tanımadığın bir araziye veya düşmana yaklaşmadan önce kullan. Hatırladığın arazi artık görüşünde olmasa da haritada görünebilir."
       ],
       "source_sha256": "248cb97b6ea771a24a91219170babfa391757a487ad2b3cf4cef50f067a13bf4"
     },
@@ -941,9 +941,9 @@
       "source_sha256": "1159b4faa9fbfe2d1f01c6479c44cc2a2f5e2b5b637ab859c707e2e69c440ba3"
     },
     "menu.thralls": {
-      "title": "Tutsaklar",
+      "title": "Esirler",
       "steps": [
-        "Durumunu ve seçenekleri görmek için bir tutsak seç. Birini kurtarmadan, kurban etmeden veya ödül kabul etmeden önce koşullara ve sonuçlara bak."
+        "Durumunu ve seçenekleri görmek için bir esir seç. Birini kurtarmadan, kurban etmeden veya ödül kabul etmeden önce koşullara ve sonuçlara bak."
       ],
       "source_sha256": "0683ab1f36e2e24505cda29af62570385ab6ef8a4bab0e762b9e4f78bb75937b"
     },
@@ -983,7 +983,7 @@
       "source_sha256": "ccf4d6e728ae309ae0a4ac1c27eda25c092d35b468904c297d062b0f99f0cdcd"
     },
     "ability.2.preview": {
-      "title": "Geri itme (Knock Back)",
+      "title": "Geri İtme (Knock Back)",
       "steps": [
         "Gücün düşmanın dayanıklılığına üstün gelirse yakın dövüş vuruşun onu bir kare geri itebilir. Buzun üzerinde ayakta duran düşman iki kareye kadar kayar. Hedefin arkasına bak. İtilmesi sana hangi düşmanların ulaşabileceğini değiştirebilir veya yaratığı tehlikeye sürükleyebilir."
       ],
@@ -1012,14 +1012,14 @@
       "source_sha256": "2e97001e09564ae733abf6e13ab874a2f66c63464c571acfc910ab73c61e6dc2"
     },
     "ability.6.preview": {
-      "title": "Devam saldırısı (Follow-Through)",
+      "title": "Kesintisiz Darbe (Follow-Through)",
       "steps": [
         "Yakın dövüşte bir düşmanı öldürünce saldırıyı diğer bir bitişik düşmana sürdürebilirsin. Saldırı zincirini başlatmadan önce yakındaki hedeflere ve yeminine bak."
       ],
       "source_sha256": "967a901f21cca9391d8ba8153999dd4812fcf97015240574e13fa53c507763df"
     },
     "ability.7.preview": {
-      "title": "Şişleme (Impale)",
+      "title": "Delip Geçme (Impale)",
       "steps": [
         "Sırıklı bir silahla ya da büyük kılıçla yapılan yakın dövüş saldırısı, ilk hedefin hemen arkasındaki ikinci düşmana da vurabilir. Menzili kullanmak için düşmanları aynı hizaya getir."
       ],
@@ -1040,7 +1040,7 @@
       "source_sha256": "2d2c591ef4896393dcb7606ecc70c25fefce48ce51043ba37e90970672a756d7"
     },
     "ability.10.preview": {
-      "title": "Kontrol bölgesi (Zone of Control)",
+      "title": "Denetim Alanı (Zone of Control)",
       "steps": [
         "Önceki tur hareket etmediysen yanındaki iki kare arasında ilerleyen düşmana tur harcamadan saldırabilirsin. Yerinde durarak çevrende hareket eden düşmanları tehdit edersin."
       ],
@@ -1090,7 +1090,7 @@
       "source_sha256": "2cd156e91f84b252398b21033159276f973303929066473e826d737625964b0c"
     },
     "ability.20.preview": {
-      "title": "Bozguna uğratma (Rout)",
+      "title": "Bozgun (Rout)",
       "steps": [
         "Kaçan düşmanlara ok atarken +5 çeviklik kazanırsın. Önce yeminini kontrol et: Yiğitlik Yemini onlara zarar vermeyi yasaklar."
       ],
@@ -1104,14 +1104,14 @@
       "source_sha256": "3a4a3f0d5bc5b732e9ca454c67b14183bffc2dc05af2c53f624c4c59ad818ce5"
     },
     "ability.22.preview": {
-      "title": "Bitişikten okçuluk (Point Blank Archery)",
+      "title": "Yakın Mesafe Okçuluğu (Point Blank Archery)",
       "steps": [
         "Bitişik karedeki canavara ok attığında hedef fırsat saldırısı yapamaz. Diğer bitişik ve tetikteki düşmanlar yine yapabilir. “Bitişikten Okçuluk” kısa yayla birlikte yuvarlak kalkanı etkin tutmanı sağlar."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
     "ability.23.preview": {
-      "title": "Zırh delme (Puncture)",
+      "title": "Delme (Puncture)",
       "steps": [
         "Zırh okun hasarını tümüyle engellerse bu yetenek vuruşun yine de 5 hasar vermesini sağlar. Okun hedefi vurması gerekir."
       ],
@@ -1133,14 +1133,14 @@
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
     },
     "ability.26.preview": {
-      "title": "Sakatlayıcı atış (Crippling Shot)",
+      "title": "Sakatlayan Atış (Crippling Shot)",
       "steps": [
         "Kritik ok isabeti hedefi yavaşlatabilir. Kritik seviye hedefin iradesine karşı sınanır. Kritik isabet yavaşlamayı garanti etmez."
       ],
       "source_sha256": "49d949257e1818b8b6ecc363d44a12c23ee0cc9b90036880fc1baad80a4aab6f"
     },
     "ability.27.preview": {
-      "title": "Ölümcül ok yağmuru (Deadly Hail)",
+      "title": "Ölümcül Yağmur (Deadly Hail)",
       "steps": [
         "Bir düşmanı okla öldürdüğünde okların sonraki tur iki kat hasar verir. Bu fırsat kısa sürer, tura başlamadan sonraki hedefini kontrol et."
       ],
@@ -1154,21 +1154,21 @@
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Hareket hâlinde atış (Skirmishing)",
+      "title": "Vur Kaç (Skirmishing)",
       "steps": [
         "Önceki tur hareket ettiysen ve yalnızca hafif zırh giyiyorsan yayla atış yarım tur harcar. Sonraki eyleminden önce iki yay arasındaki ilk geçiş zaman almaz."
       ],
       "source_sha256": "b083273628ee1987646855972f460e37eb1db2037ccb75eecd939f45cfd8f1b4"
     },
     "ability.40.preview": {
-      "title": "Hareketle sıyrılma (Dodging)",
+      "title": "Kaçınma (Dodging)",
       "steps": [
         "Önceki tur hareket ettiysen ve yalnızca hafif zırh giyiyorsan +3 sıyrılma kazanırsın. Yerinde durmak veya daha ağır zırh kuşanmak bonusu kaldırır."
       ],
       "source_sha256": "a1e80adea028acca4f21307cf07fb3105ae7e21f3d6d76df157903127ae8227f"
     },
     "ability.41.preview": {
-      "title": "Bloklama (Blocking)",
+      "title": "Kalkanla Engelleme (Blocking)",
       "steps": [
         "Önceki tur hareket etmediysen etkin kalkanın iki kat koruma sağlar. Aynı karede beklemek veya saldırmak bu savunmayı hazırlayabilir."
       ],
@@ -1182,7 +1182,7 @@
       "source_sha256": "3bb3d1d66190297060f752cd40dfe3a92e452d8a6dec7967e29544dd7eb7e97d"
     },
     "ability.43.preview": {
-      "title": "Kalabalığa karşı dövüş (Crowd Fighting)",
+      "title": "Kalabalıkla Dövüş (Crowd Fighting)",
       "steps": [
         "Düşmanların etrafını sardıklarında aldığı bonusu yarıya indirir. Dar geçit, saldırabilen düşmanların sayısını yine sınırlayabilir."
       ],
@@ -1196,7 +1196,7 @@
       "source_sha256": "2cbe715e7c5c192cb5a92a0b1b0d0ebfb91fdb4bd572d08730454df8274f8d1b"
     },
     "ability.45.preview": {
-      "title": "Sürat koşusu (Sprinting)",
+      "title": "Depar (Sprinting)",
       "steps": [
         "Hız kazanmak için yaklaşık aynı yönde hafif zırhla en az üç, aksi hâlde dört kare ilerle. Keskin dönüş veya koşuyu kesmek bonusu bitirir."
       ],
@@ -1217,7 +1217,7 @@
       "source_sha256": "11057b387f5b19e255f07c668019df843b6537cd0c4b165d2d04342a8047d334"
     },
     "ability.48.preview": {
-      "title": "Karşı hamle (Riposte)",
+      "title": "Karşı Vuruş (Riposte)",
       "steps": [
         "Düşmanın saldırısı en az 10 artı silahının libre cinsinden ağırlığı kadar farkla ıskalarsa raunt başına bir karşı saldırı yapabilirsin. Hafif silah gereken farkı küçültür."
       ],
@@ -1266,7 +1266,7 @@
       "source_sha256": "2eca0dfe349508df46e564e5cf31b854962f69510e5bceb68895d2b06b0f9ebb"
     },
     "ability.64.preview": {
-      "title": "Fırsatçı (Opportunist)",
+      "title": "Fırsatçılık (Opportunist)",
       "steps": [
         "Bitişik düşman uzaklaşınca tur harcamadan yakın dövüş saldırısı yapabilirsin. Olağan saldırı koşulları karşılanıyorsa bir düşmanın geri çekilmesi sana saldırı fırsatı verir."
       ],
@@ -1294,7 +1294,7 @@
       "source_sha256": "7e1e0ad241a50d11429a5fb79505491d75b1155994a742d36ea2452dc4ce5ea5"
     },
     "ability.81.preview": {
-      "title": "Odaklanmış saldırı (Focused attack)",
+      "title": "Odaklı Saldırı (Focused attack)",
       "steps": [
         "Bir tur beklersen sonraki uygun saldırıda algının yarısı kadar saldırı bonusu kazanırsın. Düşman yaklaşırken hazırlanmak için bekle."
       ],
@@ -1308,7 +1308,7 @@
       "source_sha256": "5cb0d2d1d1a98bd168606c0027b9445e4cfb0d964f4e60022b064902216d5e80"
     },
     "ability.83.preview": {
-      "title": "Yoğunlaşma (Concentration)",
+      "title": "Konsantrasyon (Concentration)",
       "steps": [
         "Aynı düşmana saldırdığın her art arda raunt, algının yarısına kadar +1 saldırı verir. Hedefi değiştirmek seriyi sıfırlar."
       ],
@@ -1322,7 +1322,7 @@
       "source_sha256": "6233a61c84c16220f39efc944a19cb897281e867d7f155ce3c90437d55f3b235"
     },
     "ability.85.preview": {
-      "title": "Felaket (Bane)",
+      "title": "Bela (Bane)",
       "steps": [
         "Beceri sınamalarında bonus kazanmak için bir yaratık türü seç. O türden daha fazla yaratık öldürdükçe bonus artar. Seçmeden önce mevcut türlere bak."
       ],
@@ -1371,9 +1371,9 @@
       "source_sha256": "344ae6b5aa841ef6d9138e785ec0722b46710f0cbb5a244360a2952bb8c496c3"
     },
     "ability.101.preview": {
-      "title": "Güç aktarma (Channeling)",
+      "title": "Yük Aktarımı (Channeling)",
       "steps": [
-        "Büyü asalarını ve boruları otomatik olarak tanımlarsın. “Yük aktar” (Channel) komutuyla yerdeki uyumlu bir asanın yüklerini taşıdığın asaya aktar. Borular 20 yerine 10 ses puanı harcar. Yeniden yükleme mücevherleri olağan yük sayısının iki katını geri verir."
+        "Büyü asalarını ve boruları otomatik olarak tanımlarsın. “Yük aktar” komutuyla yerdeki uyumlu bir asanın yüklerini taşıdığın asaya aktarabilirsin. Borular 20 yerine 10 Ses puanı harcar. Yeniden yükleme mücevherleri normalin iki katı yük kazandırır."
       ],
       "source_sha256": "3fe56db31f7d409661d9818766e2f8cbbd944fec43f1830031c11ad5b8a3cf7c"
     },
@@ -1392,7 +1392,7 @@
       "source_sha256": "acd055a3fe747b9920da8d35f16446f8557c9850e2294a362da0287a4c836730"
     },
     "ability.104.preview": {
-      "title": "İç ışık (Inner Light)",
+      "title": "İç Işık (Inner Light)",
       "steps": [
         "Işık yarıçapın içinde yoğunluğu +2 artırır. Işığın daha parlak olur ama daha uzağa erişmez."
       ],
@@ -1413,7 +1413,7 @@
       "source_sha256": "5fbae887e1a8f6b3c9c211794dd6784a40417dc79a491d26d2f33f9318624ec8"
     },
     "ability.107.preview": {
-      "title": "Dirençlilik (Hardiness)",
+      "title": "Sağlamlık (Hardiness)",
       "steps": [
         "Bir kat zehir direnci kazanırsın. Hastalık kapma ihtimali yarıya iner. Hastalık cezaları 150 yerine her 300 oyuncu turunda işler. Mevcut zehrin geçmesi zaman veya panzehir gerektirir. Hastalık için kendi tedavisi gerekir."
       ],
@@ -1427,7 +1427,7 @@
       "source_sha256": "56fc491ab42f8bdb442fa41b37f702b60af2562e7fc3424aff65311bf15a9960"
     },
     "ability.109.preview": {
-      "title": "Azamet (Majesty)",
+      "title": "Haşmet (Majesty)",
       "steps": [
         "İradesi seninkinden düşük düşmanların moralini düşürür. İrade farkı arttıkça kaçma baskısı artar."
       ],
@@ -1651,14 +1651,14 @@
       "source_sha256": "3d0ee17313e137b1f742a3204deec90180913f2a679ab71f63e27d73d8291989"
     },
     "ability.160.preview": {
-      "title": "Mandos’un Hükmü (Mandos' Doom)",
+      "title": "Mandos'un Hükmü (Mandos' Doom)",
       "steps": [
         "“Mandos’un Hükmü” korkuya, sanrılara, transa, öfkeye, sersemlemeye ve kafa karışıklığına bağışıklık veren bir görev ödülüdür."
       ],
       "source_sha256": "48b323dd71972cd95ac6ed9f81c5b5489b2f3ace5cb01b8aa9d86d2e38a59f0a"
     },
     "ability.161.preview": {
-      "title": "Aulë’nin Demirhanesi (Aulë's Forge)",
+      "title": "Aulë'nin Ocağı (Aulë's Forge)",
       "steps": [
         "“Aulë’nin Demirhanesi”, “Başyapıt”ı geliştirir. Olağan demircilik sınırını aşan her 2 zorluk puanı için yukarı yuvarlayarak 1 temel demircilik puanı harcarsın. Olağan sınırı en fazla temel demircilik puanının iki katı kadar aşabilirsin. Bu görev ödülü “Başyapıt”ın daha az verimli kuralının yerini alır."
       ],
@@ -1686,14 +1686,14 @@
       "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
     },
     "ability.165.preview": {
-      "title": "Nienna’nın Merhamet Armağanı (Nienna's Gift of Mercy)",
+      "title": "Nienna'nın Merhamet Armağanı (Nienna's Gift of Mercy)",
       "steps": [
         "Nienna’nın Armağanı, gördüğün eşsiz olmayan yaratıkların ne kadarını bağışladığına göre gizliliğe +10’a kadar bonus verir. Örneğin yarısını bağışlarsan +5 alırsın. Sonuç yukarı yuvarlanır. Bu yaratıklardan hiçbirini görmediysen bonus 0’dır. Güncel sayıyı ve bonusu karakter sayfasında görebilirsin."
       ],
       "source_sha256": "e0dc7fc90a3c85cfd31ec40b61562f4e8df03dc976710860c6af30bb6ef7d337"
     },
     "ability.166.preview": {
-      "title": "Demircinin Yemini (Oath of the Smith)",
+      "title": "Demirci Yemini (Oath of the Smith)",
       "steps": [
         "Demircinin Yemini +5 demircilik verir. Başkalarının yaptığı silah ve zırhları toplamayı, kullanmayı veya kuşanmayı yasaklar. Yemin etmeden önce teçhizatını hazırla ve eşya eylemlerini dikkatle oku."
       ],
@@ -1707,9 +1707,9 @@
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "Eşsizlerin Felaketi (Unique Bane)",
+      "title": "Eşsiz Canavarların Belası (Unique Bane)",
       "steps": [
-        "“Eşsizlerin Felaketi”, eşsiz canavarlara karşı +3 saldırı ve sıyrılma veren bir görev ödülüdür."
+        "“Eşsiz Kıranı”, eşsiz canavarlara karşı +3 saldırı ve sıyrılma veren bir görev ödülüdür."
       ],
       "source_sha256": "7728322adef949cf30432a1132b80af92924a9dcfcd601c61292c4cd2740979a"
     },
@@ -2165,7 +2165,7 @@
       "title": "Sığ su",
       "steps": [
         "Sığ suya girmek, suyun içinde yürümek ve sudan çıkmak %50 daha fazla zaman harcatır. Sıçrayan su Gizliliğe -3 verir. Yerinde durmak ek hareket süresi harcatmaz. Su, koku izini keser, ancak düşmanlar seni görerek veya işiterek takip edebilir.",
-        "Sağlıklıysan yürüyerek girdiğin her su karesinde, bağışıklık veya Metanet hesaba katılmadan önce, hastalığa maruz kalma olasılığın %0,5’tir. Yerinde durmak yeni bir bulaşma kontrolü başlatmaz. Başarılı bir atlama suya teması ve su sıçratmayı önler, ancak iniş yine ses çıkarır. Hastalık dinlenirken de devam eder. İyileştirme otu, İyileştirme iksiri veya Miruvor her hastalığı tedavi eder. Diğer şifalı otlar Angband Vebası dışındaki hastalıklarda işe yarar."
+        "Sağlıklıysan yürüyerek girdiğin her su karesinde, bağışıklık veya Dirençlilik hesaba katılmadan önce, hastalığa maruz kalma olasılığın %0,5’tir. Yerinde durmak yeni bir bulaşma kontrolü başlatmaz. Başarılı bir atlama suya teması ve su sıçratmayı önler, ancak iniş yine ses çıkarır. Hastalık dinlenirken de devam eder. İyileştirme otu, İyileştirme iksiri veya Miruvor her hastalığı tedavi eder. Diğer şifalı otlar Angband Vebası dışındaki hastalıklarda işe yarar."
       ],
       "source_sha256": "2db23b5559af8e90b15007a978cd514300ea076fe79efbe2e2467d404d8349cd"
     },
@@ -2193,7 +2193,7 @@
     "effect.195": {
       "title": "Arındırma — bilinen etki",
       "steps": [
-        "Donanımından, sırt çantandan veya yerden seçtiğin eşyayı arındırır. Kurallar izin veriyorsa lanetini kaldırır. Lanet Kırma, koşulları sağlayan uğursuz özellikleri de kaldırabilir. Onaylamadan önce uygun bir eşya seç."
+        "Donanımından, sırt çantandan veya yerden seçtiğin eşyayı arındırır. Kurallar izin veriyorsa lanetini kaldırır. Lanet bozma, koşulları sağlayan uğursuz özellikleri de kaldırabilir. Onaylamadan önce uygun bir eşya seç."
       ],
       "source_sha256": "82e3896ecc5380406dcb901f685290b3fcea005d594053720688e7b7cd6afc86"
     },
@@ -2263,7 +2263,7 @@
     "effect.206": {
       "title": "Yeniden Yükleme — bilinen etki",
       "steps": [
-        "Seçilen asanın yüklerini geri kazandırır. Aktarım, Yükleme Taşı’nın geri kazandırdığı yük sayısını ikiye katlar. Onaylamadan önce asaya ve yüklerine bak. Seçimi iptal edersen kullanım hakkı harcanmaz."
+        "Seçilen asanın yüklerini geri kazandırır. Güç aktarma, Yükleme Taşı’nın geri kazandırdığı yük sayısını ikiye katlar. Onaylamadan önce asaya ve yüklerine bak. Seçimi iptal edersen kullanım hakkı harcanmaz."
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
@@ -2461,21 +2461,21 @@
       "steps": [
         "10d4 tur boyunca öfkelenirsin. Güç ve Dayanıklılığa +1, Çeviklik ve Zarafete -1, özel bir yakın dövüş saldırısı ve korkuya direnç verir. Öfke, çevreni fark etmeni ve gizlenmeni zorlaştırır. Ot normal besin değerini de verir. Bu ot mevcut hastalığını iyileştiriyorsa hastalığı giderir ve kaybettiğin özellik puanlarını geri kazandırır. Bu durumda öfke veya besin vermez. Aksi hâlde normal etkisi geçerlidir."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Besin — bilinen etki",
       "steps": [
         "Yaklaşık 2.000 normal tur yetecek besin verir. Gerçek tüketim hızı mevcut değiştiricilerine göre değişebilir. Bu ot mevcut hastalığının ilacıysa hastalığı iyileştirir ve kaybettiğin özellik puanlarını geri kazandırır. Bu durumda olağan etkisini göstermez ve besin vermez. Aksi hâlde normal etkisi geçerlidir."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Dehşet — bilinen etki",
       "steps": [
         "Koruma korkuyu önlemezse 10d4 tur boyunca korkuya kapılır ve 5d4 tur boyunca hızlanırsın. Korku önlenirse hız artışı da olmaz. Ot normal besin değerini verir. Bu ot mevcut hastalığının ilacıysa hastalığı iyileştirir ve kaybettiğin özellik puanlarını geri kazandırır. Bu durumda olağan etkisini göstermez ve besin vermez. Aksi hâlde normal etkisi geçerlidir."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "İyileştirme — bilinen etki",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Her özelliğin eksilen puanlarından en fazla 3’ünü geri kazandırır ve normal besin değerini verir. Donanımdan gelen ayrı cezaları kaldırmaz. Bu ot mevcut hastalığının ilacıysa hastalığı iyileştirir ve kaybettiğin özellik puanlarını geri kazandırır. Bu durumda olağan etkisini göstermez ve besin vermez. Aksi hâlde normal etkisi geçerlidir."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Boşluk — bilinen etki",
       "steps": [
         "Besin rezervini yaklaşık 1.000 normal tura yetecek miktarda azaltır. Normal etkisi açlığını artırabilir. Bu ot mevcut hastalığının ilacıysa hastalığı iyileştirir ve kaybettiğin özellik puanlarını geri kazandırır. Bu durumda olağan etkisini göstermez ve besin vermez. Aksi hâlde normal etkisi geçerlidir."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Görüler — bilinen etki",
       "steps": [
         "80d4 tur sanrıya yol açar ama körlüğü giderir. Görüşünü geri kazanmak için kullanacaksan bunu hesaba kat. Bu bitki mevcut hastalığının ilacıysa normal etkisi ve besin değeri yerine hastalığı iyileştirir ve yol açtığı özellik kayıplarını giderir. Aksi hâlde normal etkisini gösterir."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Trans — bilinen etki",
       "steps": [
         "Seni 10d4 tur transa sokabilir. Transtayken normal eylemleri seçemezsin. Bu riski istemiyorsan otu sakla. Ot mevcut hastalığının ilacıysa olağan etkisi ve besin değeri yerine hastalığı iyileştirir ve özellik cezalarını kaldırır. Aksi hâlde normal çalışır."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Zayıflık — bilinen etki",
       "steps": [
         "Gücü 1 azaltır ve normal besin değerini verir. Besin, Güç kaybını gidermez. Bu ot mevcut hastalığının ilacıysa hastalığı iyileştirir ve kaybettiğin özellik puanlarını geri kazandırır. Bu durumda olağan etkisini göstermez ve besin vermez. Aksi hâlde normal etkisi geçerlidir."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Hastalık — bilinen etki",
       "steps": [
         "Normalde sağlıklı kişiye hastalık bulaştırabilir. Bulaşırsa Dayanıklılığın 1 azalır. İyileşene kadar her 150 oyuncu turunda rastgele bir özelliğin 1 azalır. Dirençlilik varsa bu süre 300 turdur. Dinlenmek hastalığı iyileştirmez. İyileştirme otu, İyileştirme iksiri veya Miruvor her hastalığı iyileştirir. İyileşince hastalıktan kaybettiğin özellik puanları geri gelir. Ot normal besin değerini verir. Mevcut hastalığının ilacıysa seni hastalandırmak veya besin vermek yerine hastalığını iyileştirir ve kaybettiğin özellik puanlarını geri kazandırır."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "Bir Parça Esmer Ekmek — bilinen etki",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Etkin fırlatma silahını seç",
       "steps": [
-        "‘Etkin Silahı Değiştir’ (Change Active) menüsünü aç ve hazır silah için ‘Fırlatma’ (Throwing) satırını seç. Mızrağın ayrıca ‘Yakın Dövüş’ (Melee) satırı olabilir. Bu alıştırmada ‘Fırlatma’yı seç. Hangi silah ve kalkanın etkin olacağına bakıp onayla. Mevcut düzeni korumak için dersi atla."
+        "“Etkin silahı değiştir” menüsünü aç ve hazır silah için “Fırlatma” satırını seç. Mızrak için ayrı bir “Yakın dövüş” satırı da olabilir. Bu alıştırmada “Fırlatma”yı seç. Hangi silah ve kalkanın etkin olacağını kontrol edip onayla. Mevcut düzeni korumak için dersi atla."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -3598,7 +3598,7 @@
       "source_sha256": "987229d5fa284a78d888c884ff5839e30b56c4b318d04fc2eca7037baddbf06f"
     },
     "status.leaping": {
-      "title": "Atlama",
+      "title": "Sıçrama",
       "steps": [
         "Atlayışın sürüyor. İniş, başlattığın eylemin bir parçası. İniş karesi engelliyse üzerinden geçtiğin kareye düşebilirsin. Atlayış bitince araziye ve düşmanlara bak."
       ],
@@ -3614,7 +3614,7 @@
     "status.skip_next_turn": {
       "title": "Toparlanma turu",
       "steps": [
-        "Son eyleminden veya bir etkiden sonra toparlanmak için bir tur beklemelisin. Ağır Vuruş (Smite) buna bir örnektir. Başka bir olağan eylem seçmeden önce bu turun geçmesini bekle."
+        "Son eyleminden veya bir etkiden sonra toparlanmak için bir tur beklemelisin. Ezici darbe (Smite) buna bir örnektir. Başka bir olağan eylem seçmeden önce bu turun geçmesini bekle."
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },
@@ -3640,9 +3640,9 @@
       "source_sha256": "4170119f50fd0350684ee363c5da1e5993094d4f0de7d47e2debced0b7adfd7a"
     },
     "status.concentration": {
-      "title": "Odaklanma artıyor",
+      "title": "Konsantrasyon artıyor",
       "steps": [
-        "Aynı düşmana art arda saldırarak Odaklanmayı geliştirirsin. Bu, Saldırıya Algının yarısına kadar bonus ekler. Hedef değiştirirsen birikim sıfırlanır."
+        "Aynı düşmana art arda saldırarak Konsantrasyonunu artırırsın. Bu, Saldırıya Algının yarısına kadar bonus ekler. Hedef değiştirirsen birikim sıfırlanır."
       ],
       "source_sha256": "69656654fecd87c4e7122da2d797ad7084e523fb0b58b40f39b803f286214e09"
     },
@@ -3907,7 +3907,7 @@
       "title": "Derin su",
       "steps": [
         "Derin suya girmek, içinde ilerlemek ve sudan çıkmak, normal hareketin dört katı enerji ister. Suyun içindeyken saldıramazsın. Girmeden önce kuru zemine çıkış yolu planla. Köprü suyun üzerinden kuru geçiş sağlar.",
-        "Yüzerken su sıçrar ve Gizlilik -3 ceza alır. Sağlıklıysan girdiğin her su karesinde, bağışıklık veya Metanet hesaba katılmadan önce, hastalığa maruz kalma olasılığın %0,5’tir. Yerinde durmak hareket cezası veya yeni bir bulaşma kontrolü getirmez. Güvenli zemine çıkana kadar saldıramazsın."
+        "Yüzerken su sıçrar ve Gizlilik -3 ceza alır. Sağlıklıysan girdiğin her su karesinde, bağışıklık veya Dirençlilik hesaba katılmadan önce, hastalığa maruz kalma olasılığın %0,5’tir. Yerinde durmak hareket cezası veya yeni bir bulaşma kontrolü getirmez. Güvenli zemine çıkana kadar saldıramazsın."
       ],
       "source_sha256": "c331749fe6aedf1c8db6da3ec67ee1d26b863d86956dfb50b1178d8198b45612"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Giymek ya da eline almak istediğin eşyayı seç.",
     "Select an item to preview.": "İncelemek için bir eşya seç.",
     "Select the required item and choose Use.": "Gereken eşyayı seç ve Kullan (Use) komutunu ver.",
-    "Choose a Throwing row, then confirm the change.": "Fırlatma (Throwing) satırını seç ve değişikliği onayla.",
+    "Choose a Throwing row, then confirm the change.": "“Fırlatma” satırını seç ve değişikliği onayla.",
     "Make the requested selection in the open menu.": "Açık menüde istenen seçimi yap.",
     "Throw active weapon": "Etkin silahı fırlat",
     "Attack": "Saldır",

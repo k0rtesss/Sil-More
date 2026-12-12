@@ -3168,6 +3168,8 @@ void sdl_touch_pane_begin_yes_no_prompt_impl(cptr prompt,
 
     sdl_touch_cancel_all_inputs();
     sdl_menu_touch_cancel();
+    /* The modal receives the release that would clear the parent Back gesture. */
+    sdl_screen_back_touch_cancel();
     g_touch_pane_yes_no_prompt_placement = placement;
     g_touch_pane_yes_no_prompt_hover = SDL_TOUCH_YES_NO_HOVER_NONE;
     g_touch_pane_yes_no_prompt_anchor_active = false;

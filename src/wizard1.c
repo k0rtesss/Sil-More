@@ -545,7 +545,7 @@ static void spoil_mon_desc(cptr fname)
     {
         monster_race* r_ptr = &r_info[who[i]];
 
-        cptr name = (r_name + r_ptr->name);
+        cptr name = monster_display_name(who[i]);
 
         /* Get the "name" */
         if (r_ptr->flags1 & (RF1_UNIQUE))
@@ -730,7 +730,7 @@ static void spoil_mon_ss(cptr fname)
     {
         monster_race* r_ptr = &r_info[who[i]];
 
-        cptr name = (r_name + r_ptr->name);
+        cptr name = monster_display_name(who[i]);
 
         /* Get the "name" */
         if (r_ptr->flags1 & (RF1_UNIQUE))
@@ -926,7 +926,7 @@ static void spoil_mon_info(cptr fname)
 
         /* Name */
         strnfmt(
-            buf, sizeof(buf), "%s  (", (r_name + r_ptr->name)); /* ---)--- */
+            buf, sizeof(buf), "%s  (", monster_display_name(r_idx)); /* ---)--- */
         text_out(buf);
 
         /* Color */

@@ -1,0 +1,1422 @@
+{
+  "version": 1,
+  "language": "hu",
+  "monsters": {
+    "6": {
+      "name": "Nienna, az Irgalom Úrnője",
+      "description": "Előtted áll Nienna, az Irgalom Úrnője, aki Arda minden sebét megsiratja. Könnyei öntözték a haldokló Fákat, és aki hallgat rá, irgalmat és állhatatos reményt tanul. Komoly, szelíd tekintetében bánat ül, de nincs benne kétségbeesés.",
+      "minimum": "Előtted áll Nienna, az Irgalom Úrnője, aki Arda minden sebét megsiratja.",
+      "emberfall": {
+        "name": "Ilyra, az Irgalom Úrnője",
+        "description": "Ilyra vitorlavászonba kötött könyvbe írja a vízbe fúltak nevét. A dagályvárosok túlélői kimondhatatlan veszteségeikkel jönnek hozzá a csendes vízhez. Türelmesen figyel, annyi történet terhe alatt is megőrizte jóságát.",
+        "minimum": "Előtted áll Ilyra, az Irgalom Úrnője, aki Emberfall minden sebét megsiratja."
+      }
+    },
+    "11": {
+      "name": "Farkas",
+      "description": "Sovány, éhes farkas, Angband kenneleiben nevelték, hogy az orkfalkákkal fusson. Sárga szemében vad ravaszság csillog.",
+      "minimum": "Sovány, éhes farkas, Angband kenneleiben nevelték, hogy az orkfalkákkal fusson.",
+      "emberfall": {
+        "description": "Beesett horpasz és durva szőr árulkodik a kennel nehéz életéről. A farkas maradékért követi a katonákat, majd a falkával tépi a sebzett zsákmányt. Sárga szeme minden mozdulatot követ.",
+        "minimum": "Sovány éhes farkas Karth erődjének kenneleiből, az orkfalkák mellé nevelték."
+      }
+    },
+    "12": {
+      "name": "Gubancstövis",
+      "description": "„…hatalmas, tekergő, összefonódott szederindák terpeszkedtek. Némelyiken hosszú, szúró tövisek, másokon késként tépő horgok nőttek.”",
+      "minimum": "Tüskékkel borított növény.",
+      "emberfall": {
+        "description": "A padló repedéseiből sűrű szederinda tört elő. Egyenes tövisek szúrnak, a horgok ruhát fognak és bőrt tépnek hátráláskor. A száraz szárak könnyen éghetnek, de nincs biztos út az élő gubancon át."
+      }
+    },
+    "13": {
+      "name": "Megtört emberrabszolga",
+      "description": "Mocskos, sebhelyes férfi, csak ágyékkötőt visel. Nyakán fémörv. Lassan csoszog a bányában, a felügyelők szeme előtt kvarcot tör és eltakarítja a törmeléket.",
+      "minimum": "Mocskos, sebhelyes férfi, csak ágyékkötőt visel.",
+      "emberfall": {
+        "description": "Mocskos ágyékkötős bányász fáradtan töri a kvarcot. A vasörv véresre dörzsölte nyakát. Eltakarítja a követ, kíméli maradék erejét, amit a felügyelők meghagytak."
+      }
+    },
+    "14": {
+      "name": "Megtört tünderabszolga",
+      "description": "Bilincsbe vert tünde lassan fejti a kvarcot, mocskos haja válláig ér, tekintete üres. Hátán és karján ostornyomok. Kvarcot hasít és eltakarítja a törmeléket.",
+      "minimum": "Bilincsbe vert tünde lassan fejti a kvarcot, mocskos haja válláig ér, tekintete üres.",
+      "emberfall": {
+        "description": "Bilincsbe vert tünde lehajtott fejjel fejti a kvarcot és hordja az omladékot. Poros gubancos haja eltakarja arcát, vállán friss zúzódások alatt régi ostornyomok. Minden csákányemelés külön akaraterőt kíván."
+      }
+    },
+    "15": {
+      "name": "Ork hajcsár",
+      "description": "Durva ork, Morgoth bányáinak nyomorult rabszolgáira felügyel. Egyforma kegyetlenséggel forgatja a husángot és az ostort, élvezi szenvedésüket. Összeszedi a munkájukkal feltárt drágaköveket.",
+      "minimum": "Durva ork, Morgoth bányáinak nyomorult rabszolgáira felügyel.",
+      "emberfall": {
+        "description": "A felügyelő a törmelékhalmokból ítél és begyűjti a talált drágaköveket. Egyik öklében husáng, a másikban ostor, amely fegyvert éppúgy elkap, mint rabot karjánál fogva. Kulcsok és gondozott páncél a kegyetlenség jutalma.",
+        "minimum": "Durva ork Varkesh bányáinak nyomorult rabszolgái fölött."
+      }
+    },
+    "16": {
+      "name": "Éber emberrabszolga",
+      "description": "Mocskos, sebhelyes férfi, hosszú lánccal a falhoz kötve. Felemelt fejjel éberen kémleli környezetét.",
+      "minimum": "Mocskos, sebhelyes férfi, hosszú lánccal a falhoz kötve.",
+      "emberfall": {
+        "description": "Hosszú lánc köti a bányászt a falhoz. Csupa mocsok és heg, mégis emelt fővel figyel, a kimerültség nem tompította el. A mögötted lévő járatot fürkészi, hallgatja, jön-e a felügyelő."
+      }
+    },
+    "17": {
+      "name": "Éber tünderabszolga",
+      "description": "Megláncolt tünde gubbaszt itt, mocskos haja válláig ér. Nemes arcára vér száradt. Le nem veszi rólad a szemét.",
+      "minimum": "Megláncolt tünde gubbaszt itt, mocskos haja válláig ér.",
+      "emberfall": {
+        "description": "A tünde piszkos haja alatt vér száradt az arcára. Láncai szűk körében gubbaszt és feszülten néz. Szándékosan mozdulatlan, mintha minden mozdulatot egy későbbi alkalomra tartogatna."
+      }
+    },
+    "18": {
+      "name": "Meztelen Tulkas",
+      "description": "Itt áll Erős Tulkas, a Hatalmak közül utolsóként szállt le Ardára, de erő dolgában az első. Fegyvert nem hord, elég a két keze, nevetése visszaverődik a kőről, por hull a láthatatlan boltozatról.",
+      "minimum": "Erős Tulkas, az erő valája.",
+      "emberfall": {
+        "name": "Meztelen Drevan",
+        "description": "Drevan leszakadt zsilipeket emelt vissza, míg alul menekülő csónakok úsztak át. Most üres kézzel pihen, könnyedén, mint egy tapasztalt munkás. Mennydörgő nevetése port ráz le a gerendákról.",
+        "minimum": "Erős Drevan, az Erő Őre."
+      }
+    },
+    "19": {
+      "name": "Aulë, a Kovács",
+      "description": "Itt áll Aulë, a valák nagy Kovácsa, türelmesen és figyelmesen. Mesterségedet mérlegeli, nem vitézségedet. Mellette hatalmas kohó tüze vár elismerésére méltó művet.",
+      "minimum": "Itt áll Aulë, a valák nagy Kovácsa, türelmesen és figyelmesen.",
+      "emberfall": {
+        "name": "Korren, a Kovács",
+        "description": "Korren a dagályvárosok megmaradt műhelyeiből állított össze kohót. A szerszám egyensúlyát a díszítés előtt vizsgálja, kezedet ugyanilyen figyelemmel nézi. A tűz a ráfordított fémhez méltó munkát vár.",
+        "minimum": "Korren, a Kilenc Őr nagy Kovácsa, türelmesen és figyelmesen."
+      }
+    },
+    "20": {
+      "name": "Mandos, az Ítélethirdető",
+      "description": "Előtted áll Mandos, a valák Ítélethirdetője, a Holtak Házainak őre, aki semmit sem feled a múltból, s csak Ilúvatar végzéseit hirdeti. Leírhatatlanul ünnepélyes, szemében minden kimondott ítélet emléke él.",
+      "minimum": "Mandos, a Holtak Házainak őre.",
+      "emberfall": {
+        "name": "Nareth, az Ítélethirdető",
+        "description": "Nareth gondozza az Emlékezet Csarnokait, ahol törékeny kristály őrzi a holtak utolsó vallomását. A neveket elöntött negyedek irataival egyezteti. Hallgatásában olyan bíró súlya, aki sem kényelemért, sem rangért nem töröl ki egy életet.",
+        "minimum": "Nareth, az Emlékezet Csarnokainak őre."
+      }
+    },
+    "21": {
+      "name": "Ork portyázó",
+      "description": "Bőrcafatokba bújt nyomorult lény, alig van fegyvere, de kétségbeesésében vad. Az ilyen közkatonákat a sereg előtt küldik, hogy próbára tegyék a védelmet és durva pengéikkel zaklassák az óvatlanokat.",
+      "minimum": "Bőrcafatokba bújt nyomorult lény, alig van fegyvere, de kétségbeesésében vad.",
+      "emberfall": {
+        "description": "Bőrcafatok lógnak a sovány portyázón. Durva pengéje éppúgy csorbult az adagokért vívott verekedésekben, mint csatában. A jobban felszerelt csapatok előtt olyan ember kétségbeesésével keres gyenge pontot, akit senki sem vár vissza."
+      }
+    },
+    "22": {
+      "name": "Zord héja",
+      "description": "Angband sziklafészkeiben nevelt ragadozó madár, az ork felderítők kedvelt hátasa és hírvivője. Karmai végén kegyetlen vashorgok, éles szeme alig vét el mozdulatot a mélyben.",
+      "minimum": "Angband sziklafészkeiben nevelt ragadozó madár, az ork felderítők kedvelt hátasa és hírvivője.",
+      "emberfall": {
+        "description": "A járatok ragadozójának horgas karmain vas csillan. Karth erődjének szellőzőtornyaiban nőtt fel, gondozói számára elérhetetlen terekben köröz. Keskeny feje a lenti mozgást követi, mielőtt hegyes csőrével lecsap.",
+        "minimum": "Karth erődjében nevelt ragadozó madár, az ork felderítők kedvelt hátasa és hírvivője."
+      }
+    },
+    "23": {
+      "name": "Mewlip",
+      "description": "A Merlock-hegyeken és Tode mocsarán túl élnek a mewlipek. Sápadt, pókujjú lények, sötét tavacskákban lesnek az óvatlan utasokra és csontjaikon rágódnak. Szemük éhesen villan a sötétben.",
+      "minimum": "Lesben álló mocsári lény.",
+      "emberfall": {
+        "name": "Iszapleső",
+        "description": "Póklábként nyílnak szét sápadt ujjak az állóvíz fölött. Az elhagyott ülepítőkből iszapleső mászott elő, vízbe fúlt utasok csontjairól szedett kincsekkel. Éhes szeme körül gyengül a fény."
+      }
+    },
+    "31": {
+      "name": "Ork felderítő",
+      "description": "Éles szemű ork lopakodik gyakorlottan a sötét járatokban, betolakodókra les. Ha meglát, rikoltva felriaszt minden ocsmány lényt hallótávolságon belül, aztán eltűnik az árnyak közt.",
+      "minimum": "Lopakodó ork felderítő.",
+      "emberfall": {
+        "description": "A felderítő minden elágazásnál hallgatózik, rövid pengéjét testéhez szorítja. Ismeri a szervizjáratokat és záraikat. Ha betolakodót lát, éles riasztása messze a következő kanyaron túlra hallik."
+      }
+    },
+    "32": {
+      "name": "Pókivadék",
+      "description": "Alig keltek ki az óriáspókok, máris akkorák, mint egy kutya. Aligha lennének veszélyesek, ha nem volna mérges a marásuk…",
+      "minimum": "Alig keltek ki az óriáspókok, máris akkorák, mint egy kutya.",
+      "emberfall": {
+        "description": "Az alig kikelt pók már kutyányi. Lábai túl hosszúnak tűnnek, de agyarai teljesen kifejlettek és méregtől nedvesek. Testvérei bizonytalan léptekkel próbálgatják a padlót körülötte."
+      }
+    },
+    "33": {
+      "name": "Kék kígyó",
+      "description": "Emberhosszú kígyó, kemény kék pikkelyei jégként csillognak. Dermesztő hideg veszi körül, gyűrűi helyén dér ül a kövön.",
+      "minimum": "Emberhosszú kígyó, kemény kék pikkelyei jégként csillognak.",
+      "emberfall": {
+        "description": "Szorosan fedik egymást a kék pikkelyek az emberhosszú kígyón. Gyűrűi helyét dér jelzi, szájában halvány felhő gyűlik. Saját fagyos leheletét bírja, a láng más kérdés."
+      }
+    },
+    "41": {
+      "name": "Ork katona",
+      "description": "Morgoth egyik zord gúnyképe az Elsőszülöttekről. Fekete bőrben, durva karddal és pajzzsal szolgál Bauglir sötét hadaiban.",
+      "minimum": "Morgoth egyik zord gúnyképe az Elsőszülöttekről.",
+      "emberfall": {
+        "description": "Fekete bőr, ütött pajzs és használható kard jelzi a helyőrség katonáját. Ajtókon, törmeléken és tört átkelőkön tart lépést társaival. Az ezred fegyelme még itt is él.",
+        "minimum": "Varkesh egyik zord gúnyképe az Elsőszülöttekről."
+      }
+    },
+    "42": {
+      "name": "Tébolytövis",
+      "description": "Leginkább Taur-nu-Fuin mélyén terem. Az utazók jobban félnek tőle, mint a farkasoktól, mert töviseinek mérge őrületet okozhat.",
+      "minimum": "Tövises növény Taur-nu-Fuinból.",
+      "emberfall": {
+        "description": "Tövisbokor tört át az elöntött füveskerten. Tüskéin a cseppek gondolatot zavaró mérget juttatnak a bőr alá. Nem üldözhet, de elég hozzáérni.",
+        "minimum": "Tövises növény a Rozsdakertből."
+      }
+    },
+    "43": {
+      "name": "Dögvarjú",
+      "description": "Morgoth ocsmány madara, a crebainokkal együtt tenyésztette ellenségei kínzására. Habozás nélkül a fedetlen húsra veti magát, kegyetlen csőrével az arcot és szemet vájja.",
+      "minimum": "Morgoth ocsmány madara, a crebainokkal együtt tenyésztette ellenségei kínzására.",
+      "emberfall": {
+        "description": "Horgas csőre karcos és a végén sötét. Közelről zaklató madár, a fedetlen arcot támadja a páncélozott végtagok helyett. Kisebb társa a szemre vár újabb alkalmat.",
+        "minimum": "Varkesh ocsmány madara, salakvarjakkal együtt tenyésztette ellenségei kínzására."
+      }
+    },
+    "44": {
+      "name": "Anyapók",
+      "description": "Hatalmas, lomha pók, hátán petefürtök. Szőrös csáprágóiról sötét nedv csöpög.",
+      "minimum": "Hatalmas, lomha pók, hátán petefürtök.",
+      "emberfall": {
+        "description": "Halvány gyümölcsként fedik petefürtök a nehéz pók hátát. Szőrös csáprágóin sötét méreg. Ahogy mozdul, a peték remegnek és felrepednek, kicsinyek szaladnak szét a hatalmas szülő körül."
+      }
+    },
+    "51": {
+      "name": "Ork íjász",
+      "description": "Rövid íjjal bánni tanított ork, fegyvere az eldák íjának durva mása. A sötét rejtekéből lő. Ami az Elsőszülöttek ügyességéből hiányzik, azt az orkok sokasággal és gonoszsággal pótolják.",
+      "minimum": "Ork Morgoth seregéből.",
+      "emberfall": {
+        "description": "Az íjász biztosan feszíti durva rövidíját, szűk folyosókon gyakorolt éveket. Társai hagynak helyet a válluk fölötti lövéshez. A közel érőket hüvelyben várja a penge.",
+        "minimum": "Ork Varkesh seregéből."
+      }
+    },
+    "52": {
+      "name": "Fehér farkas",
+      "description": "Nagy fehér farkas az Angbandtól északra fekvő jégmezőkről, ahová még az orkok sem merészkednek. Vastag bundája védi a fagytól, állkapcsa csontot roppant.",
+      "minimum": "Nagy fehér farkas az Angbandtól északra fekvő jégmezőkről, ahová még az orkok sem merészkednek.",
+      "emberfall": {
+        "description": "Az erős farkas fehér bundája elég vastag a nyílt északi partokra. Bajuszán nem zavarja a dér. A falka mellett marad, mély sebet tépő állkapcsát nyitja, ha a zsákmány elfordul.",
+        "minimum": "Nagy fehér farkas Karth erődjétől északra a jégmezőkről, ahová az orkok sem merészkednek."
+      }
+    },
+    "53": {
+      "name": "Vörös kígyó",
+      "description": "Emberhosszú kígyó, tompavörös pikkelyei vad hőt sugároznak. A levegő remeg és hullámzik, a kő feketére égett a hasa alatt.",
+      "minimum": "Emberhosszú kígyó, tompavörös pikkelyei vad hőt sugároznak.",
+      "emberfall": {
+        "description": "Tompa vörös pikkelyek csillognak a koromfekete has fölött. A hő meggörbíti a levegőt a gyűrűk körül, a nyitott szájban láng villan. A forró vezetékeknél otthon van, a hideg mostohábban fogadná."
+      }
+    },
+    "54": {
+      "name": "Gorgol, a Mészáros",
+      "description": "Gorgol a foglyok lemészárlásával érdemelte ki nevét, a látvánnyal tartja rettegésben csapatát. Orkvezérnek is nagy, súlyos bárdja régi vértől sötétlik. Falkája félelemből követi, nem hűségből.",
+      "minimum": "Orkvezér, akit saját csapata is retteg.",
+      "emberfall": {
+        "name": "Urzhek, a Mészáros",
+        "description": "Urzhek az erőd konyháinak vágóhídját vezette, onnan vitte bárdját az ezred versenyeire. Kegyetlen győzelmei kapitányi rangot hoztak. A katonák sietnek hívására, látták, mit tesz a vértől sötét penge a kiszemeltekkel."
+      }
+    },
+    "61": {
+      "name": "Ork harcos",
+      "description": "Közönséges társainál nagyobb és vadabb ork, túlélte Angband vermének kegyetlen kiképzését. Nehéz baltával veti magát a harcba, vassal borított fogait vicsorítja.",
+      "minimum": "Harcokban edzett ork harcos.",
+      "emberfall": {
+        "description": "Horpadásos sisak alól vasfogas vicsor. A harcos nehéz baltát szorít, előrehajol, felméri a rohamot. A gyakorlótéren megtanult teljes súlyával lecsapni, mielőtt ellenfele védekezne."
+      }
+    },
+    "62": {
+      "name": "Kardpók",
+      "description": "Óriási fekete pók, csáprágói kardélesek, Angband sötét vermeiben tenyésztették. Nyugtalanítóan gyors, bőrt és húst egyaránt átharap.",
+      "minimum": "Óriási fekete pók, csáprágói kardélesek, Angband sötét vermeiben tenyésztették.",
+      "emberfall": {
+        "description": "Fényes fekete pók teríti szét lábait az átjáróban. Hosszú csáprágói összezáruló pengék, tiszták az alászorult bőrcafatok ellenére. Kiválasztott helyén vár kiadós falatot.",
+        "minimum": "Kardéles csáprágójú fekete óriáspók Karth erődjének sötét vermeiből."
+      }
+    },
+    "63": {
+      "name": "Crebain",
+      "description": "A crebainok sötét varjak, Morgoth szolgái kémnek és felderítőnek nevelik őket. Rekedt kiáltásuk elárul a közeli ellenségnek, éles szemük minden mozgást észrevesz az árnyak közt.",
+      "minimum": "A crebainok sötét varjak, Morgoth szolgái kémnek és felderítőnek nevelik őket.",
+      "emberfall": {
+        "name": "Salakvarjak",
+        "description": "Régen szalagokon vittek hírt az öntödék között. A raj ma szigorúbb szolgálatban idegeneket keres a folyosókon, rekedt kiáltással jelzi őket. Közelről csőrük meglepően mélyet vág.",
+        "minimum": "Varkesh szolgái által kémnek és felderítőnek nevelt sötét varjak."
+      }
+    },
+    "64": {
+      "name": "Fantom",
+      "description": "Halvány alak, talán ember vagy tünde volt, most Morgoth szolgáinak fekete mágiája köti az árnyak világához. Láthatatlanul járja a csarnokokat, érintése észérvekkel el nem űzhető rettegést kelt.",
+      "minimum": "Az árnyak világához kötött fakó szellem.",
+      "emberfall": {
+        "description": "Valami megérinti tudatodat, ahol nem látszik test. A fantom sikertelen visszahívásban rekedt életfoszlány, egykor hazavezető folyosókon sodródik. Érintése hirtelen rettegést kelt, a fény elhalványul."
+      }
+    },
+    "71": {
+      "name": "Méregpók",
+      "description": "Méregpók, ahogy a nép nevezi, akkora, mint egy kopó, sűrű sötét serték borítják. Halálos selyemből sző hálót az óvatlanoknak, fakó kidülledt szemében szinte tudatos éhség csillog.",
+      "minimum": "Nagy, sötét sertékkel borított pók.",
+      "emberfall": {
+        "name": "Horogszövő",
+        "description": "A kopónyi horogszövő sertéi alól csak halvány, duzzadt szeme látszik. Próbálgatja a levegőt, majd szálakat vet a várható útvonalra. Marása addig bénít, amíg a selyem körbezár."
+      }
+    },
+    "72": {
+      "name": "Éjtövis",
+      "description": "Morgoth gonoszságának torz hajtása kiszívja a fényt a levegőből, hideg sötétet hagyva maga után. Először Angband fénytelen csarnokaiban látták kúszni, azóta sok barlangban gyökeret vert.",
+      "minimum": "Morgoth gonoszságának torz hajtása.",
+      "emberfall": {
+        "description": "Fekete szárak fonódnak horgas tövisek alatt. A használaton kívüli vezetéket úgy benőtte, hogy alig jut fény a gyökerekig. Helyben marad, súlyos tüskéi mindenkit büntetnek a közelben.",
+        "minimum": "Varkesh gonoszságának torz hajtása."
+      }
+    },
+    "73": {
+      "name": "Zöld kígyó",
+      "description": "Emberhosszú kígyó, foltos zöld pikkelyei undok váladéktól síkosak. Rothadás bűze lengi körül, lehelete magát a levegőt is megmérgezi.",
+      "minimum": "Emberhosszú kígyó, foltos zöld pikkelyei undok váladéktól síkosak.",
+      "emberfall": {
+        "description": "Nedvesen fénylik az emberhosszú kígyó foltos zöld pikkelyzete. Feje a szája körüli savanyú párából emelkedik. Mérges lehelete sokkal messzebb ér, mint közönségesnek látszó agyarai."
+      }
+    },
+    "74": {
+      "name": "Hegyi troll",
+      "description": "Magas troll az Angbandtól északra húzódó hegyekből, ahol Morgoth szolgái kitenyésztették fajtáját. Bőre kőkemény, csak a napfénytől fél, amely visszaváltoztatná kővé.",
+      "minimum": "Magas troll az Angbandtól északra húzódó hegyekből, ahol Morgoth szolgái kitenyésztették fajtáját.",
+      "emberfall": {
+        "description": "Málló sziklához hasonló bőrű hegyi troll görnyed a mennyezet alatt. Vastag karján régi sebek forrnak. Ütése hátralöki az ellenfelet, de a járatból áradó fényre összerezzen.",
+        "minimum": "Magas troll Karth erődjétől északra a hegyekből, ahol Varkesh szolgái kitenyésztették fajtáját."
+      }
+    },
+    "75": {
+      "name": "Rongyos élőholt",
+      "description": "Nyomorult élőholt rég elkorhadt szemfedő foszlányaiban. Vele temetett kincseit ellopták, üres dühében a csarnokokban bolyong, az élőket ragadja meg ujjaival, amelyek kiszívják az ügyességet a testből.",
+      "minimum": "Nyomorult élőholt rég elkorhadt szemfedő foszlányaiban.",
+      "emberfall": {
+        "description": "Szemfedő foszlányai lógnak a nyughatatlan holttestről. Síri javait rég elvitték, őriznivaló nélkül maradt a birtokvágy dühe. Aszott ujjai ügyetlenné és lassúvá teszik az élő kezet, körülötte természetellenes sötét gyűlik."
+      }
+    },
+    "76": {
+      "name": "Baugon, a Könyörtelen",
+      "description": "Az eldák elleni portyákban edzett orkvezér, Baugon félelemmel uralkodik. Büszke az élve Angbandba hurcolt foglyokra, követői tudják, mi vár a kudarcot vallókra. Kegyetlen ereje az orké, nem áll mögötte szellem.",
+      "minimum": "Az eldák elleni portyákban edzett orkvezér, Baugon félelemmel uralkodik.",
+      "emberfall": {
+        "name": "Krask, a Könyörtelen",
+        "description": "Krask vezeti a fogolymeneteket az alsó bányákba. Íja kéznél, minden mozgó rab újabb célpont. Kísérői tudják, hogy az első késés véget vet türelmének.",
+        "minimum": "Az Első Telepesek elleni portyákban edzett Krask orkvezér félelemmel uralkodik."
+      }
+    },
+    "81": {
+      "name": "Ork bajnok",
+      "description": "Angband véres arénáinak győztese, ott bizonyítanak az orkok Morgoth vezérei előtt. Sebhelyes, remek páncélt visel, kicsorbult csatabárdja éppúgy sötétlik saját fajtája vérétől, mint az ellenségétől.",
+      "minimum": "Az orkok küzdővermeinek bajnoka.",
+      "emberfall": {
+        "description": "A remek páncél rosszul ül az aréna hegeivel borított testen. A bajnok csorba bárdja sok vetélytársat és több gazdát túlélt. Ráérősen figyel, megszokta, hogy az előző ellenfél elszállítása után máris jön az új."
+      }
+    },
+    "82": {
+      "name": "Keletlakó harcos",
+      "description": "Egyike a keleti népek harcosainak, akik Beleriandba érve hűséget esküdtek az eldák urainak, ám Morgoth ígéretei édesebbek voltak. Durva pengével és pajzzsal már csak a Sötét Urat szolgálja.",
+      "minimum": "A keletlakók harcosa.",
+      "emberfall": {
+        "name": "Partvidéki harcos",
+        "description": "A gyalogos gabonával és adósságelengedéssel toborzott sereg jelét hordja. Kopott pajzsát gondosan rögzítette, rövid pengéje sokat szolgált. Társaival tartja a sort a pajzs mögött.",
+        "minimum": "A partvidék harcosa."
+      }
+    },
+    "83": {
+      "name": "Zúgó darázs",
+      "description": "Szörnyű darázs, minden természetes rovarnál nagyobb, Angband mérgezett vermeiben tenyésztették. Szárnyai zúgása őrjítő, fullánkja mérge az erőseket is összezavarja és kétségbe ejti.",
+      "minimum": "Szörnyű darázs, minden természetes rovarnál nagyobb, Angband mérgezett vermeiben tenyésztették.",
+      "emberfall": {
+        "description": "Az óriási darázs szárnyai csikorgón zúgnak. Kiszámíthatatlanul cikázik társai között, majd hegyes farkával lecsap. Fullánkja mérge összezavarja az áldozatot és nehezíti a tájékozódást.",
+        "minimum": "Minden természetes rovarnál nagyobb darázs Karth erődjének mérgezett vermeiből."
+      }
+    },
+    "84": {
+      "name": "Balcmeg, a Fáradhatatlan",
+      "description": "Hatalmas ork bajnok vastag fekete páncélban, pajzzsal és csorba baltával. A sebhelyes, gonosz Balcmeg üldözés közben nem áll meg, nem pihen, senki sem menekült meg előle. Csapata rettegésből követi.",
+      "minimum": "Hatalmas ork bajnok vastag fekete páncélban, pajzzsal és csorba baltával.",
+      "emberfall": {
+        "name": "Drezhak, a Fáradhatatlan",
+        "description": "Drezhak nehéz fekete páncélját legyőzött ellenfelek lemezeivel foltozták. Pajzsa és mélyen csorba baltája hatalmas testéhez illik. Régen a kovácsok elmaradt tizedét hajtotta be, ma a helyőrség nagyobb vitáit rendezi."
+      }
+    },
+    "85": {
+      "name": "Lug, a Rút",
+      "description": "Apró, rendkívül csúnya ork, Morgoth gúnyképei közül a legtorzabb. Külsejét meghazudtoló ügyességgel dobálja rövid, széles pengéjét egyik kezéből a másikba. A legérzékenyebb pontokra sújt, kevesen élik túl sokáig figyelmét.",
+      "minimum": "Apró, rendkívül csúnya ork, Morgoth gúnyképei közül a legtorzabb.",
+      "emberfall": {
+        "name": "Ozzek, a Rút",
+        "description": "A széles kés nem illik Ozzek kis torz testéhez, amíg meg nem mozdul. Félelmetes pontossággal adja kézről kézre a pengét, védtelen helyeket keres a páncél alatt. Az erőd sebészei a sebek kegyetlenségéről ismerik fel munkáját.",
+        "minimum": "Apró, rendkívül csúnya ork, Varkesh legtorzabb gúnyképe."
+      }
+    },
+    "91": {
+      "name": "Orkvezér",
+      "description": "Vérrel és ravaszsággal rangra jutott ork. Magabiztos léptei elárulják, hogy gyengébb orkokat tipor, csorba pengéje az angbandi sötét csarnokokban aratott győzelmekről beszél.",
+      "minimum": "Vérrel és ravaszsággal rangra jutott ork.",
+      "emberfall": {
+        "description": "A veterán ütött páncéljára kapitányi jelvényt vertek. A kardon minden vízelvezető utak menti hadjárat után egy csorba. A katonák jelét várják, hogy hívására újult erővel térjenek vissza a harcba."
+      }
+    },
+    "92": {
+      "name": "Varg",
+      "description": "Angband vermeiben tenyésztett varg, minden vad farkasnál nagyobb és ravaszabb. Az ork főnökök hátasai, éles eszük veszélyes vadászokká teszi őket.",
+      "minimum": "Angband vermeiben tenyésztett varg, minden vad farkasnál nagyobb és ravaszabb.",
+      "emberfall": {
+        "description": "Farkasnál nagyobb széles hátú vad, páncélos lovasoknak nevelték. Nyugtalanító értelemmel vizsgál ajtót és akadályt. Falkában bátran közelít, hosszú agyarai fedetlen végtagról tépnek húst.",
+        "minimum": "Karth erődjének vermeiben tenyésztett varg, nagyobb és ravaszabb a vad farkasnál."
+      }
+    },
+    "93": {
+      "name": "Síri élőholt",
+      "description": "Rothadó szemfedőbe burkolt szellem, Morgoth szolgáinak halottidézése köti a földhöz. A vele temetett kincseket őrzi, aszott kezének érintése kiszívja az erőt az élő testből.",
+      "minimum": "Rothadó szemfedőbe burkolt szellem.",
+      "emberfall": {
+        "description": "Rothadó szemfedős holttest áll síri javai mellett. A hibás szerkezet megőrizte mozgását és ragaszkodását a kincshez. Szorítása izomerőt szív el, mormolt szertartása sötétséget vonz és lassítja a lépteket."
+      }
+    },
+    "94": {
+      "name": "Sötét kígyó",
+      "description": "Morgoth sötétjében formált kígyó, pikkelyei minden rájuk hulló fényt elnyelnek. Nyomában mélyülnek az árnyak, lehelete lélekfojtó hideget hoz.",
+      "minimum": "Morgoth sötétjében formált kígyó, pikkelyei minden rájuk hulló fényt elnyelnek.",
+      "emberfall": {
+        "description": "Pikkelyei elnyelik a tükröződést, csak felemelt körvonala látszik. Agyarai közül fekete pára száll. A marás veszélyes, de a kilehelt sötétség a magukat biztonságos távolban tudókat is eléri.",
+        "minimum": "Varkesh sötétjében formált kígyó, pikkelyei minden fényt elnyelnek."
+      }
+    },
+    "95": {
+      "name": "Orcobal, az orkok bajnoka",
+      "description": "Karja erejével és kegyetlen ravaszsággal emelkedett fel Orcobal Morgoth hordáiban. Az eldák elleni száz csata hegeit viseli, még az őt gyűlölő vezérek is tisztelik. A noldák dalaikban átkozzák, mert oly sok rokonukat ölte meg Thangorodrim árnyékában.",
+      "minimum": "Karja erejével és kegyetlen ravaszsággal emelkedett fel Orcobal Morgoth hordáiban.",
+      "emberfall": {
+        "name": "Karzhek, az orkok bajnoka",
+        "description": "Karzhek az alsó üzemek lázadóitól visszaszerzett zsolddal lett bajnok. Legjobb páncéldarabjaikat ma is viseli, erős testére szabva. Kísérete éles parancsokra felel, nehéz fegyvere mutatja, miért ért véget a lázadás.",
+        "minimum": "Karja erejével és kegyetlen ravaszsággal emelkedett fel Karzhek Varkesh hordáiban."
+      }
+    },
+    "101": {
+      "name": "Suttogó árny",
+      "description": "Vibráló sötétség terjed foltként a csarnokokban, táplálkozva sokasodik. Belülről halk, vágyakozó hangok hallatszanak — az elnyeltek suttogása másokat is a hidegbe hív.",
+      "minimum": "Vibráló sötétség terjed foltként a csarnokokban, táplálkozva sokasodik.",
+      "emberfall": {
+        "description": "Sötét folt vibrál a padlón, sok száj sejlik fel. Suttogás fed suttogást, a hangok összeolvadnak. A folt terjedve osztódik, érintése tapintható sötétség hidegével sebez."
+      }
+    },
+    "102": {
+      "name": "Felpuffadt pók",
+      "description": "Ungoliant ivadéka ez a szörnyű pók, teste méregtől duzzad. Már egyetlen marása is megbéníthatja a zsákmányt, miközben emésztőnedvei lassan feloldják belülről.",
+      "minimum": "Felpuffadt pók Ungoliant ivadékai közül.",
+      "emberfall": {
+        "description": "A méregtől duzzadt potrohhoz túl vékonynak látszanak a lábak. A pók a padlóhoz simulva vár régi selyembe csomagolt étele mellett. Nyitott agyarain egy-egy sötét csepp gyűlik.",
+        "minimum": "Felpuffadt pók Uzzara ivadékai közül."
+      }
+    },
+    "103": {
+      "name": "Keletlakó íjász",
+      "description": "A keleti sereg íjásza, Morgoth szolgálatára esküdött. Népe szép szavakkal érkezett Beleriandba, de sötét ígéretekért eladta hűségét. Könnyedén feszíti íját, nyilai sok tündeurat leterítettek az árnyak közül.",
+      "minimum": "A keleti sereg íjásza, Morgoth szolgálatára esküdött.",
+      "emberfall": {
+        "name": "Partvidéki íjász",
+        "description": "Az íjász ruhával védte íját a nedvességtől. Takarékos tartása hosszú töltéseken töltött őrévekről vall. Övén kés, de figyelme az íj és a cél közötti szabad vonalon marad.",
+        "minimum": "Varkesh szolgálatára esküdött partvidéki íjász."
+      }
+    },
+    "104": {
+      "name": "Torz denevér",
+      "description": "Morgoth rontása természetellenesen eltorzította ezt a denevért. Rút fejéből hosszú görbe agyarak merednek, kiszívják az erőt az átszúrt testből. Nyomorék alakja ellenére bámulatosan gyors.",
+      "minimum": "Morgoth rontása természetellenesen eltorzította ezt a denevért.",
+      "emberfall": {
+        "description": "Egyenetlen koponya és görbe szárnyak rosszul összerakott példánnyá teszik a denevért. Sokkal gyorsabban repül, mint hinnéd. Hosszú görbe agyarai kimerítik a zsákmányt, gyengítik a következő támadás előtt.",
+        "minimum": "Varkesh rontásától természetellenesen eltorzult denevér."
+      }
+    },
+    "105": {
+      "name": "Othrod, az orkok ura",
+      "description": "Ravasz ork úr, hosszú szolgálattal érdemelte ki Morgoth kegyét. Hatalmas testét nehéz páncél védi, karddal és ostorral egyformán ügyes. Alattvalói és foglyai iránti kegyetlensége miatt nevét rettegik Angband hadaiban.",
+      "minimum": "Ravasz ork úr, hosszú szolgálattal érdemelte ki Morgoth kegyét.",
+      "emberfall": {
+        "name": "Orrhod, az orkok ura",
+        "description": "Orrhod kezeli a raktárakat, kísérete jobban eszik a legtöbb katonánál. Hatalmas testét nehéz páncél fedi. Karddal és ostorral bünteti az ellenállást, fegyvert üt ki kézből, szorult helyzetben előrehívja követőit.",
+        "minimum": "Ravasz ork úr, hosszú szolgálattal érdemelte ki Varkesh kegyét."
+      }
+    },
+    "111": {
+      "name": "Hótroll",
+      "description": "Hótroll a messzi észak jeges pusztáiról. Fehér bőre egybeolvad a jéggel és hóval, karmai acélt tépnek. A gyengébb lényeket elpusztító hideg csak erősíti.",
+      "minimum": "Hótroll a messzi észak jeges pusztáiról.",
+      "emberfall": {
+        "description": "Fehér bőr borítja a trollt, mint a tömör hó. Keze hátralök, fogai körül dér. Hideg alig bántja, a láng viszont könnyen megégeti halvány bőrét."
+      }
+    },
+    "112": {
+      "name": "Sírbuckalakó",
+      "description": "Sötét varázslattal a földhöz láncolt szellem, nem juthat Mandos csarnokaiba. Rongyos szemfedőben kísért a sírkamrában, belőle áradó hideg testet és lelket egyaránt dermeszt.",
+      "minimum": "Sötét varázslattal a földhöz láncolt szellem, nem juthat Mandos csarnokaiba.",
+      "emberfall": {
+        "description": "A sírkamrában még nem korhadt el teljesen a szellem ruhája. Befejezetlen visszahívó szertartás köti ide. Sötétség és lassító szavak övezik, érintése tompítja a hangot és elszántságot tápláló belső tisztaságot.",
+        "minimum": "Földhöz láncolt szellem, nem juthat a Visszatérés Csarnokába."
+      }
+    },
+    "113": {
+      "name": "Lesben álló rém",
+      "description": "A tömlöc legsötétebb zugában türelmesen és mozdulatlanul vár egy csupa karom és fog lény. Ha beléd mar, nem ereszt, a belőle áradó rettegés a legbátrabbak akaratát is megtöri.",
+      "minimum": "Karmokkal és fogakkal lesben álló lény.",
+      "emberfall": {
+        "description": "Karmok egyszer megkaparják a sötétet, aztán csend. A rém megvárja, míg gyenge szemével kiveszi a közeli alakot. Szorító harapása bénít, a rettegés megnehezíti a közelítést."
+      }
+    },
+    "114": {
+      "name": "Óriás",
+      "description": "Morgoth seregének óriása három ember magas, hatalmas bunkót hord. E félelmetes erejű vadak már a Nap felkelte előtt a Sötét Urat szolgálták. Messziről sziklákat hajítanak ellenségeikre.",
+      "minimum": "Morgoth seregének óriása három ember magas, hatalmas bunkót hord.",
+      "emberfall": {
+        "description": "Az óriás bunkója tartógerendából készült, a csavarok helye még látszik. A katonák fölé magasodik, sziklákat cipel parittyakő gyanánt. A távoli ellenség előbb kap sziklát, mint bunkót.",
+        "minimum": "Varkesh seregének óriása három ember magas, hatalmas bunkót hord."
+      }
+    },
+    "115": {
+      "name": "Uldor, az Átkozott",
+      "description": "Fekete Ulfang fia vezette a keletlakók árulását a Nirnaeth Arnoediadban. A csata hevében, amikor közel volt a győzelem, serege Fëanor fiai ellen fordult. Árulása Maedhros Szövetségének vesztét és örök gyalázatot hozott rá. Maglor megölte, de az átok nevében él tovább — Átkozott Uldor.",
+      "minimum": "Fekete Ulfang fia vezette a keletlakók árulását a Nirnaeth Arnoediadban.",
+      "emberfall": {
+        "name": "Varrek, az Átkozott",
+        "description": "Varrek éhínség idején tartotta a vámhidakat, minden átkelőt lőpályának tekint. Kísérete közel, íja felajzva. Nyilai megnyomorítják az utast, marad idő behajtani, amivel szerinte még mindig adós a világ.",
+        "minimum": "Fekete Zarvok fia vezette a partvidékiek árulását a Tört Gátak Csatájában."
+      }
+    },
+    "117": {
+      "name": "Brodda, a keletlakók ura",
+      "description": "Kegyetlen keletlakó, aki a Nirnaeth Arnoediad után vasmarokkal uralta Dor-lómint. Elnyomta Húrin házának népét. Túrin pengéje általi halált jósoltak neki, de a sors megváltozott. A sötét erő még ideköti szellemét.",
+      "minimum": "Kegyetlen keletlakó, aki a Nirnaeth Arnoediad után vasmarokkal uralta Dor-lómint.",
+      "emberfall": {
+        "name": "Borruk, a partvidék ura",
+        "description": "Borruk három csatornanegyed adóskönyveit birtokolta. Sikertelen visszahívás után rothadó testben őrzi a lepecsételt számlákat. Érintése erőt és állóképességet von el, parancsai lassítják vagy a polcokhoz kötik az élőket.",
+        "minimum": "Kegyetlen partvidéki úr, vasmarokkal uralta a Kőhalom-partot a Tört Gátak Csatája után."
+      }
+    },
+    "121": {
+      "name": "Keletlakó kém",
+      "description": "A keleti sereg sötét ruhás kéme, csendes munkához fegyverkezett. Morgoth az eldák közé küldte ezeket az árulókat sugdolózni és jelenteni. Sötét mesterségüket tökélyre vitték.",
+      "minimum": "A keleti sereg sötét ruhás kéme, csendes munkához fegyverkezett.",
+      "emberfall": {
+        "name": "Partvidéki kém",
+        "description": "A kém sötét ruhába csavarta felszerelése fémeit. Úgy lép, mint akit beszélgetések észrevétlen kihallgatásáért fizetnek. Kis íja segíti a csendes munkát, leleplezve gyorsan riadóztat.",
+        "minimum": "Sötét ruhás partvidéki kém, csendes munkához fegyverkezett."
+      }
+    },
+    "122": {
+      "name": "Árnydenevér",
+      "description": "Morgoth hatalma vad, természetellenes lénnyé torzított egy denevért. Az űrnél feketébb szárnyakon, vérfagyasztó sikollyal vadászik a fénytelen mélyben. Sötétben is hátborzongató könnyedséggel lel zsákmányra.",
+      "minimum": "Morgoth hatalma vad, természetellenes lénnyé torzított egy denevért.",
+      "emberfall": {
+        "description": "A koromfekete szárnyak beleolvadnak a boltozatba. A denevér sötét járatokban köröz és odakap mindenhez a vadászterületén. Erős fény kirajzolja és hátrálásra készteti.",
+        "minimum": "Varkesh hatalma vad, természetellenes lénnyé torzított egy denevért."
+      }
+    },
+    "123": {
+      "name": "Sulrauko",
+      "description": "A szelek szelleme, még a Nap előtt csábult Morgoth szolgálatába. Láthatatlanul és sebesen süvít át Angband csarnokain, elsodorva gonosz ura minden ellenségét.",
+      "minimum": "A szelek szelleme, még a Nap előtt csábult Morgoth szolgálatába.",
+      "emberfall": {
+        "name": "Szélkísértet",
+        "description": "A kísértet port és homokot kavar mozgó oszloppá. Nyomáskamra robbanásánál született, a gép légáramot fenntartó parancsának dühös töredékét őrzi. Láthatatlan ütések vernek félre mindent, az ajtók előre remegnek.",
+        "minimum": "A szelek szelleme, még a Nap előtt csábult Varkesh szolgálatába."
+      }
+    },
+    "124": {
+      "name": "Tűzsárkányfióka",
+      "description": "Alig kelt ki Morgoth tüzes vermeiben, máris embernyi ez a sárkány. Orrlyukából vékony füst száll, pikkelyein még a fiatalság szelíd fénye, de lehelete lángja már csontig égeti a húst.",
+      "minimum": "Frissen kikelt tűzsárkány.",
+      "emberfall": {
+        "description": "A fiatal tűzsárkány már embernyi, pikkelyein még a friss fény. Orrlyukából minden lélegzetnél füst száll. Alsó kemencék mellett nőtt fel, égő fogakkal és rövid lángkitörésekkel fogadja az idegent."
+      }
+    },
+    "125": {
+      "name": "Fekete Ulfang",
+      "description": "A keletlakók fejedelme hamisan esküdött hűséget Fëanor fiainak, titokban Morgoth fizette. Árulása a Nirnaeth Arnoediadban szétzúzta Maedhros Szövetségét, számtalan eldát és adánt ítélt halálra vagy rabságra. Ravasz, könyörtelen, minden rést kihasznál.",
+      "minimum": "A keletlakók Morgoth-tal szövetséges vezére.",
+      "emberfall": {
+        "name": "Fekete Zarvok",
+        "description": "Zarvok távoli partvidéki telepek adósságait vásárolta fel, majd helyet kínált az embereknek a kíséretében. Minden cserében előnyt keres. Hangja lelkesít, pengéje bünteti a túl közel lépőt.",
+        "minimum": "Varkesh szövetségese, partvidéki vezér."
+      }
+    },
+    "126": {
+      "name": "Duruin, a balrogok legkisebbike",
+      "description": "A valaraukok, a hatalom démonai Morgoth legerősebb és legrettegettebb szolgái közé tartoznak. Előtted áll Duruin, az Éjszaka Lángja, hatalmas alak tűzben és árnyékban. Lángoló kardot és ostort forgat.",
+      "minimum": "A valaraukok, a hatalom démonai Morgoth legerősebb és legrettegettebb szolgái közé tartoznak.",
+      "emberfall": {
+        "name": "Ashvek, a hamudémonok legkisebbike",
+        "description": "Ashvekre bízták a kemencét, miután kezelői elmenekültek. Az évek forrósága összeolvasztotta páncélját tüzes testével. Égő karddal és fegyvert fogó ostorral, pusztító pontossággal teljesíti régi parancsát.",
+        "minimum": "A hamudémonok, a hatalom démonai Varkesh legerősebb és legrettegettebb szolgái közé tartoznak."
+      }
+    },
+    "131": {
+      "name": "Vérfarkas",
+      "description": "Sauron sötét mágiájával farkastestbe zárt gonosz szellem. E lények őrként és vadászként szolgáltak Tol-in-Gaurhothon, mérgük lassú és fájdalmas halált hoz.",
+      "minimum": "Sauron sötét mágiájával farkastestbe zárt gonosz szellem.",
+      "emberfall": {
+        "description": "A farkas alakú lény szinte emberi ügyességgel bánik az ajtókkal. Lopott emléklenyomat hajtja vadászatra a testet. Karmai hosszú sebet tépnek, vicsorgó fogain méreg fénylik.",
+        "minimum": "Sareth sötét mágiájával farkastestbe zárt gonosz szellem."
+      }
+    },
+    "132": {
+      "name": "Árnypók",
+      "description": "Tapadó árnyékba burkolt nagy fekete pók, Ungoliant ivadékainak rokona. Sötétben lapul, marása elrabolhatja szemed világát.",
+      "minimum": "Tapadó árnyékba burkolt nagy fekete pók, Ungoliant ivadékainak rokona.",
+      "emberfall": {
+        "description": "Fekete pók lapul tapadó árnyékban, lába mozdulatáig alig látható. Marása húst tép és sötétségbe boríthatja az áldozat látását.",
+        "minimum": "Nagy fekete pók tapadó árnyban, Uzzara ivadékainak rokona."
+      }
+    },
+    "133": {
+      "name": "Árny",
+      "description": "Mintha csak sűrűbb volna a sötét, egy árnyfolt mozdul a gyér fénnyel szemben. Belülről figyel valami, talán hajdan élő szellem, amelyben Morgoth szolgáinak varázsa csak gonoszságot és éhséget hagyott. Érintése olyan sötétet hoz, amelyet láng nem oszlat el.",
+      "minimum": "Mozgó árnyfolt.",
+      "emberfall": {
+        "description": "Mélyebb árnyfolt mozdul a fáklyafénytől függetlenül. A sikertelen visszahívás test helyett éhes nyomot hagyott, amely zárt ajtón is átsiklik. Érintése sötétséggel sebez, erős fény leleplezi törékenységét."
+      }
+    },
+    "134": {
+      "name": "Zafírkígyó",
+      "description": "Nagy, ősi és rettenetes kígyó csillogó zafírpikkelyekkel. Jeges hideg veszi körül, nyomában megdermed a levegő, mintha maga a tél érkezett volna a sötét csarnokokba.",
+      "minimum": "Nagy, ősi és rettenetes kígyó csillogó zafírpikkelyekkel.",
+      "emberfall": {
+        "description": "Kemény zafírpikkelyek hideg kék lapjai verik vissza a fényt. A nagy kígyó marása metsző hideget hoz, belégzéskor jeges felhő gyűlik. Jól érzi magát a melegebb lényeket elűző dérben."
+      }
+    },
+    "135": {
+      "name": "Gilim, Eruman óriása",
+      "description": "Erumanból, a Valinortól délre fekvő sötét jégvidékről jött Gilim, amikor Melkor először emelt zászlót. A tél óriását dér követi, lehelete megfagyasztja a levegőt, léptei megrázzák a követ. Sokáig szolgálta a Sötét Urat, sokáig átkozzák még Észak lakói.",
+      "minimum": "Óriás Eruman földjéről.",
+      "emberfall": {
+        "name": "Orrusk, a Száraz Korona óriása",
+        "description": "Orrusk puszta kézzel hordott jégtömböket a hűtőtározókba. A munkások eltűntek, az óriás ma is a karbantartók útját járja bunkóval és hajítani való kövekkel. Páncélján dér, ütése hidege sokáig fáj a húsban.",
+        "minimum": "Óriás a Száraz Korona földjéről."
+      }
+    },
+    "141": {
+      "name": "Rubinkígyó",
+      "description": "Nagy kígyó csillogó rubinpikkelyekkel, a régi tűzsárkányok rokona, bár maga nem okád lángot. Gyűrűi hevében a kő megrepedezik és eltorzul.",
+      "minimum": "Nagy, rubinpikkelyes kígyó.",
+      "emberfall": {
+        "description": "Rubinszínű lapok fedik a kemencekígyó széles gyűrűit. Nyitott szájában fogai mögött szikrák izzanak. Marása és kifújt lángja egyaránt otthona kamráinak hevét hordozza."
+      }
+    },
+    "142": {
+      "name": "Kúszó rém",
+      "description": "A padlóhoz simulva sebesen kúszik feléd a rettegés és maró gonoszság megtestesülése. Karmai húst és követ egyaránt feloldanak, a félelem már messziről az elmédet tépi.",
+      "minimum": "Alacsonyan kúszó rém.",
+      "emberfall": {
+        "description": "Alacsony alak szalad feléd szabálytalanul szétnyúló végtagokon. Karmai savcseppjei minden megállásnál megmarják a padlót. Előbb ér ide a rettegés, mintha a test csak a veszély legközelebbi része volna."
+      }
+    },
+    "143": {
+      "name": "Ringrauko",
+      "description": "E rauko a Morgoth-tal bukott kisebb szellemek egyike, a láng helyett a hideget választotta. Körülötte súlyos fagy ül, kezében a halványan csillogó penge mindenből kiiszza a meleget, amihez hozzáér.",
+      "minimum": "Bukott szellem Morgoth szolgálatában.",
+      "emberfall": {
+        "name": "Dérkísértet",
+        "description": "Jégkristályok ködében sápadt pengét visz a kísértet. Egy hűtővédelem fennmaradt parancsa öltött ellenséges alakot. Az acélból hideg árad a célpontba, a hő szétzilálja a fagyott testet.",
+        "minimum": "Bukott szellem Varkesh szolgálatában."
+      }
+    },
+    "145": {
+      "name": "Delthaur, a rettegés balrogja",
+      "description": "A balrogokat a „rettegés démonainak” nevezik, de egyik sem kelt akkora rémületet, mint Delthaur. Puszta jelenléte névtelen félelemmel tölt el, a legbátrabbak sikoltva futnak. Leginkább a föld mélyén ásókat gyűlöli, s a sötét csarnokok egyszer még sötétebb néven emlékezhetnek rá — Durin Veszte.",
+      "minimum": "A balrogokat a „rettegés démonainak” nevezik, de egyik sem kelt akkora rémületet, mint Delthaur.",
+      "emberfall": {
+        "name": "Cindrek, a rettegés hamudémonja",
+        "description": "Cindrek a gép alatt ásó munkásokat felügyelte. Ma is engedetlenség bizonyítékának tekinti a bányászszerszámot. Kardján tűz fut, ostora fegyvert fog, a rettegés már messziről szétszórja a munkásokat.",
+        "minimum": "A hamudémonokat a „rettegés démonainak” nevezik, de egyik sem kelt akkora rémületet, mint Cindrek."
+      }
+    },
+    "146": {
+      "name": "Nan, az óriás",
+      "description": "Gilim testvére, Nan a nyár és a déli földek óriása. Gilim fagyot, Nan perzselő hőséget és sorvasztó aszályt hoz. Hatalmas faként magasodik, jobbjában a leghosszabb penge, amit valaha láttál. Mindketten a világ ifjúkorában esküdtek hűséget Melkornak és azóta szolgálják.",
+      "minimum": "Gilim testvére, Nan a nyár és a déli földek óriása.",
+      "emberfall": {
+        "name": "Borrath, az óriás",
+        "description": "Borrath fát hordott, mielőtt a régens óriásokat toborzott a helyőrségbe. Majdnem árbócnyi kardját akadályt eltávolító munkás ráérős erejével lendíti. A távoli ellenfelekre laza falazatból szed köveket.",
+        "minimum": "Borrath, Orrusk testvére, a nyár és a déli földek óriása."
+      }
+    },
+    "151": {
+      "name": "Barlangi troll",
+      "description": "Angband legmélyebb vermeiben tenyésztett troll, ahová sosem jutott fény. Bőre nedves kőszürke, vastag, erős végtagjait a nyomasztó sötétség hosszú korszakai formálták. Fél a fénytől, félelmében még vadabbul küzd.",
+      "minimum": "Angband legmélyebb vermeiben tenyésztett troll, ahová sosem jutott fény.",
+      "emberfall": {
+        "description": "Szürke bőr redői lógnak a troll erős végtagjain. Hunyorog a fényben, karemeléskor félig gyógyult hegek feszülnek meg. Félreüti a betolakodókat és megharapja, ami elérhető marad.",
+        "minimum": "Karth erődjének legmélyebb vermeiben tenyésztett troll, ahová sosem jutott fény."
+      }
+    },
+    "152": {
+      "name": "Smaragdkígyó",
+      "description": "Nagy kígyó csillogó smaragdpikkelyekkel a mérgezett mélyből, ahol Morgoth rontása a földbe szivárog. Ártalmas gőzei már az agyarak csapása előtt elsorvasztják a húst.",
+      "minimum": "Nagy, smaragdpikkelyes kígyó.",
+      "emberfall": {
+        "description": "Smaragdpikkelyek siklanak savanyú párában. A kígyó jól fejlődött a régi városok szivárgó tisztítókádjai alatt. Agyarain méreg gyűlik, fenyegetésre kilégzéssel ömlik ki a száján."
+      }
+    },
+    "153": {
+      "name": "Esküszegő kísértete",
+      "description": "Szent esküjét megszegő lélek, örök bolyongásra átkozva a sötétben. Telhetetlenül vágyik az élők melegére, érintése kiszívja az életerőt. A fogadalmat tettekhez vonzódik, saját kárhozatába akarja rántani őket.",
+      "minimum": "Szent esküjét megszegő lélek, örök bolyongásra átkozva a sötétben.",
+      "emberfall": {
+        "description": "A visszahívás maradványa örökké egy már nem értett ígéretet ismétel. Az élők felé nyúl, mintha tanút keresne. Érintése kínzó éhséget hoz, erősködő szavai a következő ismétlésig fogva tarthatják a hallgatót."
+      }
+    },
+    "154": {
+      "name": "Macskaharcos",
+      "description": "Tevildo udvarának e hatalmas macskája emberként jár két lábon, de ember nem ér fel gyorsaságával. Hosszú sarlós karmai félelmetes pontossággal sújtanak, kecses mozdulatait szinte lehetetlen követni.",
+      "minimum": "Hatalmas macska, Tevildo udvari harcosa.",
+      "emberfall": {
+        "description": "A macska könnyedén egyensúlyoz hátsó lábán, hosszú karmai a padló felett. Katonái magtárakat őriztek, mielőtt Razzek magánudvarrá tette csapatukat. Folyékonyan kerüli meg ellenfeleit, helyet cserél, hogy karmai fedetlen hús közelében maradjanak.",
+        "minimum": "Nagy macska, Razzek udvari harcosa."
+      }
+    },
+    "161": {
+      "name": "Ametisztkígyó",
+      "description": "Nagy kígyó sötéten csillogó ametisztpikkelyekkel. Sűrűsödő árnyban siklik a csarnokokon át, aki észreveszi a félhomályban, gyakran megbánja, mert szorosan mögötte sötétség jár.",
+      "minimum": "Nagy kígyó sötéten csillogó ametisztpikkelyekkel.",
+      "emberfall": {
+        "description": "A nehéz gyűrűkön csak a fényben villan meg az ametiszt. A szájban már az agyarak szétnyílása előtt sötét gyűlik. Ugyanez jár a marással, közelről éppoly veszélyes, mint a lehelete."
+      }
+    },
+    "162": {
+      "name": "Kemenrauko",
+      "description": "A föld és kő szelleme, Morgoth megrontotta, hogy mély csarnokait őrizze. Sziklán úgy halad át, mint levegőn, ütései acélt zúznak. Angband alapjai is engedelmeskednek neki.",
+      "minimum": "A föld és kő szelleme, Morgoth megrontotta, hogy mély csarnokait őrizze.",
+      "emberfall": {
+        "name": "Kőkísértet",
+        "description": "A gép összeomlásakor megsérült alapból kísértet emelkedik. Teste mozgó sziklahalom, az újjáépítés parancsa fogja össze. Folyosók helyett falakon tör át, ütései meghasítják a földet.",
+        "minimum": "A föld és kő szelleme, Varkesh megrontotta, hogy mély csarnokait őrizze."
+      }
+    },
+    "163": {
+      "name": "Torzkép",
+      "description": "„Hatalmas alakok álltak ott, akár meghasadt sziklából a halandók csúfjára faragott óriás trollok. Szörnyen és fenyegetőn, kőbe zárva, minden fordulónál némán magasodtak a fellobbanó és kihunyó fényben.”",
+      "minimum": "Szoborszerű szörnyeteg.",
+      "emberfall": {
+        "description": "Tört szobrok között faragott alak, karmai kőtérdén. Mintha olyan szobrász készített volna trollt, aki a fenyegetést jobban érti az anatómiánál. Ha elfordul a figyelem, elmozdul, friss vájatokat hagyva az álló kő helyén."
+      }
+    },
+    "164": {
+      "name": "Fiatal hidegsárkány",
+      "description": "Nem minden sárkány kapta meg a tűz adományát, de ennek nincs rá szüksége. Ostorozó farok, hatalmas karmok, éles fogak és mindenekelőtt bűvölő szemek. Tekintetében az akarat ködként foszlik szét a rettenetes ősi elme fogságában.",
+      "minimum": "Fiatal hidegsárkány.",
+      "emberfall": {
+        "description": "A fiatal sárkánynak nem kell kemencelehelet kamrája védelméhez. Közelre elég a nehéz karom és hosszú fog. Koránál veszedelmesebb tekintete zavarja a gondolkodást, rémít és helyhez köti a zsákmányt."
+      }
+    },
+    "165": {
+      "name": "Umuiyan, a kapuőr",
+      "description": "Az őszülő, ravasz Umuiyan kezdettől őrzi Tevildo erődjének kapuit. Engedélye nélkül senki sem jut át, éles szeme mindent lát. Sok foglyot hurcoltak el mellette örökre a sötét csarnokokba. Élvezi azok lassú kínzását, akik elég ügyesnek hiszik magukat, hogy elsurranjanak.",
+      "minimum": "Az őszülő, ravasz Umuiyan kezdettől őrzi Tevildo erődjének kapuit.",
+      "emberfall": {
+        "name": "Murrik, a kapuőr",
+        "description": "Murrik azóta őrzi a magtárudvart, hogy ajtói működő rakpartra nyíltak. Ősz bundája és türelmes arca éber ítélőképességet rejt. A küszöb mögött íja készen, közelben karmos szolgák fogadják az odaérőket.",
+        "minimum": "Az őszülő, ravasz Murrik kezdettől őrzi Razzek erődjének kapuit."
+      }
+    },
+    "166": {
+      "name": "Belegwath, az árny balrogja",
+      "description": "Belegwathot Angband vermeinél mélyebb sötétség övezi, benne rettenetes láng ég. Éjszárnyait kitárva minden fényt elfed, úgy jár, mint maga a végzet. Ilúvatar sok Gyermekének e Hatalmas Árny volt az utolsó látványa.",
+      "minimum": "Sötétbe burkolt balrog.",
+      "emberfall": {
+        "name": "Vozhrek, az árny hamudémonja",
+        "description": "Vozhrek a kemencék vakító fénye ellen védő zsalukat gondozta. Most korom és árny tapad a lángmagot övező páncélra. Kardja ég a homályban, horgas ostora az ellenfél fegyveréért csap ki.",
+        "minimum": "Sötétbe burkolt hamudémon."
+      }
+    },
+    "167": {
+      "name": "Jelenés",
+      "description": "Testetlen szellem, alig több egy alakot öltött árnyfoszlánynál. Szemét két sötét gödör jelzi roncsolt arcán, hidege az élők veszte. Átsiklik a falakon, mintha ott sem lennének.",
+      "minimum": "Testetlen szellem, alig több egy alakot öltött árnyfoszlánynál.",
+      "emberfall": {
+        "description": "A jelenés roncsolt arca lebeg át először a falon, majd halvány körvonala követi. A visszahívás maradványa már nem különbözteti meg a szobát a folyosótól. Keze fájdalmas hideget hoz, érintése tompítja az élők belső erejét."
+      }
+    },
+    "171": {
+      "name": "Gorgoroth pókja",
+      "description": "Nagy pók Ungoliant, a Fénytelen ivadékai közül, az Ered Gorgoroth hegyeiben kelt ki. Néhányan északra, Angbandig jutottak, az erőd legsötétebb zugaiba másztak.",
+      "minimum": "Nagy pók Ungoliant ivadékai közül.",
+      "emberfall": {
+        "name": "Skadroun pókja",
+        "description": "A bazaltgerincek repedt vezetékeiben nagy pók fészkel. Mozdulatlansága szinte tudatos. Roppantó marása megbénítja a zsákmányt, és különösen vadul védi sötétjét, ha fény éri a hálót.",
+        "minimum": "Nagy pók Uzzara ivadékai közül."
+      }
+    },
+    "172": {
+      "name": "Nagy vérfarkas",
+      "description": "Szörnyen nagy és ravasz vérfarkas, talán hatalmas harcos volt, mielőtt Sauron farkas alakba zárta szellemét. Szemében rettenetes értelem csillog, agyaráról halálos méreg csöpög.",
+      "minimum": "Nagy termetű vérfarkas.",
+      "emberfall": {
+        "description": "Hatalmas farkastest mozog tapasztalt harcos ítéletével. A bezárt emlék megtanulta irányítani a kölcsönzött végtagokat. Karmai mély sebet nyitnak, nagy agyarai veszélyes mérget hordoznak."
+      }
+    },
+    "173": {
+      "name": "Gyémántkígyó",
+      "description": "Nagy kígyó minden földi kőnél keményebb pikkelyekben, csiszolt lapjaikon szivárvánnyá törik a fény. Tüzet, hideget, mérget és árnyat egyaránt lehel, kevés élőlény ilyen félelmetesen sokoldalú.",
+      "minimum": "Nagy, szivárványpikkelyes kígyó.",
+      "emberfall": {
+        "description": "Csiszolt pikkelyek fedik egymást, mint a legkeményebb drágakő lapjai. A kígyó szájában a gép régi termékeinek ingatag keveréke — láng, fagy, méreg és sötétség. Bőre tűznek, hidegnek és méregnek ellenáll, közelről is fenyegető."
+      }
+    },
+    "174": {
+      "name": "Kisebb vámpír",
+      "description": "Thuringwethil szolgája óriási denevérszárnyakon röpköd a sötétben, de egyetlen denevér szemében sincs ennyi gonoszság. Harapása kiszívja az életet, hideg üres burkot hagy maga után.",
+      "minimum": "Thuringwethil szolgája.",
+      "emberfall": {
+        "description": "Sovány alak hajtja oldalához hosszú denevérszárnyait. A vámpír egykori énjét túlélt éhséggel figyeli az élőket. Karmai mélyen vágnak, harapása kimerít és csökkenti a sebekkel szembeni ellenállást.",
+        "minimum": "Nerezza szolgája."
+      }
+    },
+    "175": {
+      "name": "Macskaorgyilkos",
+      "description": "Tevildo udvarának e szurokfekete, néma vadásza úgy mozog az árnyban, mintha abból született volna. Láthatatlanul, türelmesen lövi ki kegyetlen nyilait a sötétből egy gyakorlott gyilkos nyugodt pontosságával.",
+      "minimum": "Fekete macska Tevildo udvarából.",
+      "emberfall": {
+        "description": "Fekete szőrű íjász mozog az üresnek látszó árnyakban. A macska az udvar csendes behajtói közé tartozik, nyilvánosan nem kérhető adósságok után küldik. Rejtekből lő, hosszú karmai készen várják a közeledőt.",
+        "minimum": "Fekete macska Razzek udvarából."
+      }
+    },
+    "176": {
+      "name": "Scatha, a féreg",
+      "description": "Fiatal hidegsárkány hosszú, hajlékony gyűrűkben a kőpadlón. Scatha koránál ravaszabb, már lopással és gyilkossággal gyűjt kincset. Az urulókik tüze hiányzik belőle, de karmai élesek és tekintete félelmetes hatalmú. Egyszer talán kimászik Angbandból a fenti világ vesztére.",
+      "minimum": "Fiatal hidegsárkány hosszú, hajlékony gyűrűkben a kőpadlón.",
+      "emberfall": {
+        "name": "Skareth, a féreg",
+        "description": "Skareth szivattyúházakból és lopott szállítmányládákból gyűjtött kincsen tekereg. A fiatal sárkány még nő az elfoglalt kamrában. Állkapcsáról dér hull, tekintete összezavarhat, megrémíthet vagy megfoghat a karmok lecsapása előtt."
+      }
+    },
+    "177": {
+      "name": "Oikeroi, Tevildo őre",
+      "description": "Tevildo első hűbérese megesküdött, hogy foggal és karommal védi urát. A rajtaütés mestere, a Macskák Fejedelmének sok kihívóját megölte. Feltétlen hűsége félelemből és sötét odaadásból fakad.",
+      "minimum": "Tevildo egyik őre.",
+      "emberfall": {
+        "name": "Keshak, Razzek őre",
+        "description": "Keshak a magtárőrségből emelkedett fel, amikor méregkeverőt fedezett fel a konyhán. Azóta Razzek személyes védője. Kevés mozdulattal, éles karmokkal vár az uralkodó mellett, akinek túlélése a szakmája lett.",
+        "minimum": "Razzek egyik őre."
+      }
+    },
+    "181": {
+      "name": "Fiatal tűzsárkány",
+      "description": "…lépteket nem hallott, bár megremegett a föld, mikor az ifjú sárkány szomját oltotta, s a patak füstölt sötét ajtajánál. Láng sziszegett a nyirkos kövön, magányosan halt meg a vörös tűzben, csontja hamuvá lett a forró sárban.",
+      "minimum": "Fiatal tűzsárkány.",
+      "emberfall": {
+        "description": "Víz sziszeg a fiatal tűzsárkány súlya alatt. Karmai felszántják a nedves padlót, fogai között láng ömlik ki az idegen felé. Kis kincsét a birtoklás örömét frissen megismerő lény hevével őrzi."
+      }
+    },
+    "182": {
+      "name": "Cikázó rém",
+      "description": "Nem nagyobb egy farkasnál, de sokkal gyorsabb — végtagok és gonoszság felfoghatatlan örvénye. Senki sem tudja, milyen gonosz gondolat szülte. Harapása megsebez, és olyan rémképekkel tölt el, hogy az értelem összeomlik.",
+      "minimum": "Kicsi, soklábú rém.",
+      "emberfall": {
+        "description": "A rém alig nagyobb farkasnál, de végtagjai zavarba ejtő örvényben cikáznak. Harapása lehetetlen képekkel árasztja el az érzékeket. Külön félelemhullám érkezhet, mielőtt az elme elválasztja a látomást a támadótól."
+      }
+    },
+    "183": {
+      "name": "Kísértet",
+      "description": "Köpenybe öltözött üresség, talán ember vagy tünde volt, mielőtt Gorthaur, Morgoth legnagyobb szolgája halottidézéssel felismerhetetlenné torzította. Orr nélkül szimatol, az élők melegét keresi. Érintése a lélekbe viszi a sötétet, akarata sírként bénítja meg áldozatát.",
+      "minimum": "Köpenybe öltözött üresség, talán ember vagy tünde volt.",
+      "emberfall": {
+        "description": "Üres köpeny fordul meg, mintha ismerős hangot hallana. A visszahívás után név és test helyett minden szembejövő feltartóztatásának parancsa maradt. Érintése sötéttel sebez, suttogása lassítja vagy megállítja az élőket."
+      }
+    },
+    "184": {
+      "name": "Ururauko",
+      "description": "Rettenetes alakot öltött tűzszellem, körvonalai alig látszanak az izzó lángban. A Napot vezető Arienhez hasonlóan a láng szelleme volt, de a világ ifjúkorában Melkort követte. Tüze már csak pusztít.",
+      "minimum": "Rettenetes alakot öltött tűzszellem, körvonalai alig látszanak az izzó lángban.",
+      "emberfall": {
+        "name": "Parázskísértet",
+        "description": "A kísértetben egy meghibásodott gyújtókamra összpontosított hője ég. A változó lángban ellenséges értelem él, mindenre rátámad, ami megzavarja a régi gyújtási sorrendet. Ütése éget, erős hideg szétzilálja a lángtestet."
+      }
+    },
+    "185": {
+      "name": "Tevildo, a Macskák Fejedelme",
+      "description": "Hatalmas szellem Melko szolgálatában, minden macska ura. Erődjében sok rabszolgát gyötör, Valinor Kopója iránti gyűlölete legendás. Erejének egy része az arany nyakörvébe zárt varázsban rejlik, amíg viseli, senki sem győzheti le.",
+      "minimum": "Hatalmas szellem Melko szolgálatában, minden macska ura.",
+      "emberfall": {
+        "name": "Razzek, a Macskák Fejedelme",
+        "description": "Razzek a magtárnegyed utolsó ötvöseinek arany nyakörvét viseli. Élelmiszert befolyásra váltott, őrökből udvart formált. Ha az alku kudarc, gyors karmai és fedetlen húsra éles szeme tartják fenn hatalmát. Ragadozóként siklik ellenfelei köré.",
+        "minimum": "Hatalmas szellem Varkesh szolgálatában, minden macska ura."
+      }
+    },
+    "186": {
+      "name": "Turkano, a seregek balrogja",
+      "description": "Balrog, aki rettegéssel és csaták megnyerésével szerezte rangját. Turkano hideg tekintéllyel vezeti a kisebb raukók seregét, akik parancsára az eldák hadait zúzták szét Thangorodrim lejtőin. Kardjának lángja idősebb a Napnál.",
+      "minimum": "Balrog, aki rettegéssel és csaták megnyerésével szerezte rangját.",
+      "emberfall": {
+        "name": "Zhavrek, a seregek hamudémonja",
+        "description": "Zhavrek jelzőlámpák karzatáról irányította a kemencéket. Ugyanazokkal a kurta határozott parancsokkal rendezi harci sorba túlélő szolgáit. Égő kard és fogó ostor kényszeríti ki a már haszontalan utasításokat.",
+        "minimum": "Hamudémon, aki rettegéssel és csaták megnyerésével szerezte rangját."
+      }
+    },
+    "191": {
+      "name": "Ősi zafírkígyó",
+      "description": "A hatalmas kígyó már az első napkelte előtt Angband jeges mélyén tekergett. Zafírpikkelyeit belső dér ragyogja be, a levegő szikrázó szemcsékké fagy körülötte. Lehelete páncélostul helyben megfagyaszt egy harcost.",
+      "minimum": "A hatalmas kígyó már az első napkelte előtt Angband jeges mélyén tekergett.",
+      "emberfall": {
+        "description": "Nemzedékek fagya tompította a padló fényét a zafírkígyó körül. Áttetsző kék pikkelyeiben foglyul ejtett fény ragyog. Fagyos harapás és erős jeges lehelet őrzi a régen elfoglalt kamrát.",
+        "minimum": "Az óriási kígyó már az első napkelte előtt Karth erődjének jeges mélyén tekergett."
+      }
+    },
+    "192": {
+      "name": "Troll őr",
+      "description": "A legnagyobb és legszívósabb trollokat választják Gothmog, Angband fővezére testőrségébe. Szüntelenül harcra edzik őket, az alsó kovácsműhelyek páncéljait viselik, fegyvereik követ zúznak. Csak a halál állíthatja meg őket.",
+      "minimum": "Troll Gothmog testőrségéből.",
+      "emberfall": {
+        "description": "A lemezpáncél mozgó torlasszá teszi a trollt. A régens belső őrségében fájdalmon át is küzdeni tanult. Nehéz fegyvere hátralök, a fém alatt vastag bőrén sebek zárulnak.",
+        "minimum": "Troll Korrav testőrségéből."
+      }
+    },
+    "193": {
+      "name": "Vámpír",
+      "description": "Rémálomba illő lény Sauron sötétben lakó szolgái, a vámpírok közül. Denevérszárnyai hangtalanul viszik át a csarnokokon, harapása erőt és életerőt szív ki.",
+      "minimum": "Rémálomba illő lény Sauron sötétben lakó szolgái, a vámpírok közül.",
+      "emberfall": {
+        "description": "Sötét bőrszárnyakon vámpír siklik a folyosón. Karmai hosszú sebeket nyitnak, de éhes szeme a torkot nézi. Harapása erőt és állóképességet csökkent.",
+        "minimum": "Rémálomba illő lény Sareth sötétben lakó szolgái, a vámpírok közül."
+      }
+    },
+    "194": {
+      "name": "Névtelen lény",
+      "description": "„Messze, messze a törpök legmélyebb vágatai alatt névtelen lények rágják a világot…” Hatalmas pajorként eszi át magát a föld gyökerein.",
+      "minimum": "Óriási pajorhoz hasonló névtelen lény.",
+      "emberfall": {
+        "description": "Óriási sápadt pajor izmainak hullámzásával tör át a kövön. Sav borítja, felmarja a súlya alatt összezúzott felületeket. Puha húsán sebek zárulnak, míg céltalan alagútjai új termekbe vezetnek."
+      }
+    },
+    "195": {
+      "name": "Arany Smaug",
+      "description": "Fajtájához képest is rendkívül kapzsi tűzsárkány, már Morgoth saját kincstáraiból lopott javakat halmoz fel. Fiatal és becsvágyó, arany pikkelyei felragyognak, ahogy végigméri mindazt, amit jogos tulajdonának tart. Korok múltán igazán rettenetessé nőhet, de már most halálos ellenség.",
+      "minimum": "Lopott kincseket gyűjtő tűzsárkány.",
+      "emberfall": {
+        "name": "Arany Ravaz",
+        "description": "Ravaz arany pikkelyeit megkarcolták a kincstár szűk szellőzői. Elhagyott negyedek érméiből és vereteiből csillogó fészket rakott. A szárnyas sárkány lánggal és gondolatot zavaró vagy tolvajt bénító tekintettel védi."
+      }
+    },
+    "196": {
+      "name": "Maeglin, Gondolin árulója",
+      "description": "A sötét tünde Eöl és a gondolini Aredhel fia magasra jutott Turgon király tanácsában. Idril Celebrindal iránti tiltott vágy emésztette, s Morgoth fogságában hatalom és Idril kezének ígéretéért elárulta Gondolin rejtekét. Árulása a legszebb tündeváros vesztét okozta. Szívében azóta sűrűbb a sötét.",
+      "minimum": "A sötét tünde Eöl és a gondolini Aredhel fia magasra jutott Turgon király tanácsában.",
+      "emberfall": {
+        "name": "Ossresar, az Aster rakpart árulója",
+        "description": "Ossresar tervezte az Aster rakpart ellenőrző ajtóit, majd kulcsmásolatokat adott el a régens embereinek. Helyet kapott az erődben, ahol minden folyosó a zár értékére emlékeztet. Pontos kegyetlen vágásokkal harcol, elhibázott támadásra rögtön visszavág.",
+        "minimum": "Zavrek sötét tünde és az Aster rakparti Perya fia magasra jutott Darsen király tanácsában."
+      }
+    },
+    "201": {
+      "name": "Ősi rubinkígyó",
+      "description": "A világ ifjúkora óta Angband kemencéiben sütkérezett és hatalmasra nőtt, rubinpikkelyei mintha belülről izzanának. Orrlyukából füst száll, a hőségben lélegezni is fáj.",
+      "minimum": "Ősi kígyó rubinpikkelyekkel.",
+      "emberfall": {
+        "description": "Füst rajzolja ki az izzó rubinpikkelyek réseit. A kemencecsatornák mellett évekig nőtt más lényeket elűző hőn. Égető marás és mély tűzlehelet nehezíti a széles gyűrűk megközelítését."
+      }
+    },
+    "202": {
+      "name": "Nagy hidegsárkány",
+      "description": "Ősi, óriási hidegsárkány, az urulókik tüze nélkül is ugyanolyan halálos. Bűvölő tekintete helyhez köti a zsákmányt, karmai és agyarai számtalan harcost megöltek. Évszázadok sötétjében ravaszsága halandó számára felfoghatatlanná vált.",
+      "minimum": "Ősi, óriási hidegsárkány.",
+      "emberfall": {
+        "description": "Hatalmas sárkány őrzi a mozgásától simára kopott termet. Az idő ravaszságát karmaival és agyaraival együtt élesítette. Hideg türelméhez gondolatot szétszóró, rémítő vagy helyhez kötő tekintet társul."
+      }
+    },
+    "203": {
+      "name": "Néma őrszem",
+      "description": "Trónusokon ülő óriási alakoknak látszottak. Mindegyiknek három összenőtt teste és három feje volt, kifelé, befelé és a kapun keresztbe néztek. Keselyűarcuk volt, hatalmas térdükön karmos kéz nyugodott. Mintha sziklatömbökből faragták volna őket, mozdulatlanul is mindent érzékeltek. Gonosz éberség rémes szelleme lakott bennük. Felismerték az ellenséget. Láthatón vagy láthatatlanul senki sem juthatott át észrevétlenül. Megakadályozták volna belépését vagy szökését.",
+      "minimum": "Trónuson ülő néma alak.",
+      "emberfall": {
+        "description": "Három összenőtt kőtest ül a küszöbön, horgas arcuk különböző irányba néz, karmos kezük közös térden nyugszik. Az őrszem nem áll fel, de rettenetes tudat lakik a faragványban, kész felsikoltani idegen láttán."
+      }
+    },
+    "204": {
+      "name": "Gwathrauko",
+      "description": "Az árny és sötétség raukója az első bukott szellemek egyike, amikor Melkor zászlót bontott Ilúvatar ellen. Kúszó ürességként járja a csarnokokat, érintése olyan sötétet hoz, hogy még fáklya sem ég benne.",
+      "minimum": "Az árny bukott szelleme.",
+      "emberfall": {
+        "name": "Árnykísértet",
+        "description": "Elhagyott elsötétítő védelem körvonala körül kísértet gyűlik. Tükröződés helyett mozgó sötétség mélysége. Minden csapás e sötéttel sebez, az erős fény felemészti a bizonytalan alakot."
+      }
+    },
+    "205": {
+      "name": "Draugluin, a vérfarkasok ősatyja",
+      "description": "Morgoth Angband vermeiben tenyésztette ki a vérfarkasok ősatyját és Sauronnak adta farkashadai élére. Fajtája legnagyobb és legrettegettebb tagjaként a Vérfarkasok Szigetén élt, míg a valinori Huan legyőzte. A halál nem tarthatta sokáig fogva a Sötét Úr szolgáját, újra itt portyázik.",
+      "minimum": "A vérfarkasok ősatyja.",
+      "emberfall": {
+        "name": "Grozhak, a vérfarkasok ősatyja",
+        "description": "Grozhak volt a legnagyobb alany, amikor képzett őröket próbáltak vadásztestbe kötni. Kitörte a kennelajtókat, átvette az élő falka vezetését. Hosszú karmok és mérges agyarak védik hatalmát, emberi ravaszsága miatt a folyosó sem menedék."
+      }
+    },
+    "206": {
+      "name": "Vallach, a hirtelen láng balrogja",
+      "description": "Vallach a Dagor Bragollachban, a Hirtelen Láng Csatájában előtörő balrogok közt volt, amikor tűzfolyók ömlöttek le Thangorodrimról. Hatalmas alakja lángban és árnyban félelmetes gyorsasággal száguld, tüzes bárdja lesújt, mielőtt ellenfelei fegyvert emelhetnének. Féktelen dühe egyszer talán közös végzetbe sodorja őt és egy arany urat.",
+      "minimum": "Vallach, a hirtelen láng balrogja.",
+      "emberfall": {
+        "name": "Verrusk, a hirtelen láng hamudémonja",
+        "description": "Verruskot elkapta a déli kemencevezérlést elpusztító fellobbanás. A démon ma is úgy siet, mint a hibával versenyző kezelő. Égő balta és lefegyverző ostor tör utat egy soha el nem végezhető feladathoz.",
+        "minimum": "Verrusk, a hirtelen láng hamudémonja."
+      }
+    },
+    "211": {
+      "name": "Ősi pók",
+      "description": "Ungoliant, a Homályszövő egyik legöregebb élő ivadéka számtalan év alatt hatalmasra és ravaszra nőtt. Puffadt testéről olyan erős méreg csöpög, hogy marásától a sárkányok is félnek. Már az első napkelte előtt a sötétben lapult.",
+      "minimum": "Ősi pók Ungoliant ivadékai közül.",
+      "emberfall": {
+        "description": "Az ősi pók potroha súrolja a padlót, ahogy mozdul. Sok év vadászat tanította türelemre és a szűk megközelítés értékére. Agyarain méreg gyűlik, erős teste szétfeszíti a területét elvágó ajtót.",
+        "minimum": "Ősi pók Uzzara ivadékai közül."
+      }
+    },
+    "212": {
+      "name": "Ősi smaragdkígyó",
+      "description": "Angband mélyének legnagyobb mérges kígyója, smaragdpikkelyei betegesen csillognak a homályban. Olyan sűrű méregfelhőben mozog, hogy egyetlen lélegzet a közelében betegséget és halált hozhat.",
+      "minimum": "Hatalmas smaragdpikkelyes kígyó.",
+      "emberfall": {
+        "description": "Mérges lehelet gördül az óriási smaragdkígyó előtt. Fényes pikkelyei megvastagodtak a szivárgó tisztítómű mellett. Agyar és pára fenyegeti az élő húst, maga szabadon jár a mérgek között."
+      }
+    },
+    "213": {
+      "name": "Vámpírúr",
+      "description": "Ősi, hatalmas vámpír, kecses és rettenetes. Talán magát Thuringwethilt szolgálta bukása előtt. Fekete szeme minden élőben zsákmányt lát, érintése az élet lényegét szívja ki.",
+      "minimum": "Ősi, hatalmas vámpír, kecses és rettenetes.",
+      "emberfall": {
+        "description": "A vámpírúr engedelmességhez szokott lény kimért kecsességével mozog. Szárnya ünnepi köpenyként hajlik össze, feltárva hosszú, pontos karmait. Harapása minden képességet elszív, még az erős és tiszta elméjű áldozatot is gyengíti."
+      }
+    },
+    "214": {
+      "name": "Dagorhir, a tündék veszte",
+      "description": "Dagorhir a leghatalmasabb trollok fölé magasodik Angband kovácsműhelyeinek vaslemezeiben. A Tündék Veszte nevet a Nirnaeth Arnoediadban nyerte, ahol kalapácsa az eldák számtalan fiát zúzta össze. Most a rettegett trollőrség járőreit vezeti a mély csarnokokban, léptei félelmet keltenek.",
+      "minimum": "Hatalmas, vasba öltözött troll.",
+      "emberfall": {
+        "name": "Drazken, a tündék veszte",
+        "description": "Drazken irányította az elöntött negyedek nehéz bontási munkáit. Vaslemezek fedik az óriási trollt, kalapácsa vasalatokat tört ki a kőből. Most páncélos őröket vezet az alsó termeken át, csapása hátralök, kevesen maradnak talpon."
+      }
+    },
+    "215": {
+      "name": "Gostir, a rettenetes tekintet",
+      "description": "Észak hidegsárkányai közül Gostirt rettegi mindenki leginkább a tekintetéért. Aki a szemébe néz, láthatatlan láncok rabjaként nem menekülhet a végzet elől. Rokonai tüze nélkül is több áldozatot szedett bűvölő pillantásával, mint sok tűzokádó sárkány.",
+      "minimum": "Gostir, Észak hidegsárkánya.",
+      "emberfall": {
+        "name": "Ozhar, a rettenetes tekintet",
+        "description": "Ozhar a hűtőtározó melletti teremből tanulta figyelni a raktárajtókat. Alig mozdul, míg az idegen a szemébe nem néz. Tekintete összezavar, rémít és megköt, időt ad a hosszú karmoknak és tépő fogaknak.",
+        "minimum": "Ozhar, Észak hidegsárkánya."
+      }
+    },
+    "221": {
+      "name": "Ősi ametisztkígyó",
+      "description": "Élő szemfedőként tapad a sötétség az ősi kígyóhoz. Ametisztpikkelyei mintha a mélybe jutó kevés fényt is meginnák, nyomában sűrűsödnek az árnyak. Éles szem is alig látja alakját, míg agyarai el nem érnek.",
+      "minimum": "Élő szemfedőként tapad a sötétség az ősi kígyóhoz.",
+      "emberfall": {
+        "description": "A kor szinte feketére sötétítette az ametisztpikkelyeket. Árnyfészekből emeli fejét, agyarai a torkában gyűlő erőtől sötétek. Harapás és lehelet ugyanazt a fájó sötétséget hordozza."
+      }
+    },
+    "222": {
+      "name": "Nagy tűzsárkány",
+      "description": "Nagy urulóki, Angband tűzsárkánya, évszázadok öldöklése alatt hatalmasra és rettenetesre nőtt. Lehelete követ olvasztó lángáradat, pikkelyei parázsként izzanak. Erejéhez méltó kincset gyűjtött, hisz ki merne kihívni egy Sárkányt?",
+      "minimum": "Nagy urulóki, Angband tűzsárkánya, évszázadok öldöklése alatt hatalmasra és rettenetesre nőtt.",
+      "emberfall": {
+        "description": "Óriási tűzsárkány fekszik a kemence hevétől fekete kincsen. Felkel, erős végtagjain izzó pikkelyek mozdulnak. Tekintetével megköti vagy pánikba hajtja a betolakodót, aztán lángáradat és égő fogak következnek.",
+        "minimum": "Karth erődjének nagy kemencesárkánya, évszázadok öldöklése alatt hatalmasra és rettenetesre nőtt."
+      }
+    },
+    "223": {
+      "name": "Hithrauko",
+      "description": "A köd és mérges levegő raukója, Morgoth egyik legalattomosabb szolgája. Láthatatlanul sodródik Angband csarnokaiban, kúszó gonosz kipárolgás. Akit körülfog, olyan borzalmakat lát, hogy elméje üvegként törik szét.",
+      "minimum": "A köd raukója.",
+      "emberfall": {
+        "name": "Ködkísértet",
+        "description": "Szilárd test nélkül szivárog át a zárt ajtón. Hibás páraszabályozó védelem körül született, ma is a kamra veszélyes maradékát hordja. Láthatatlan áramlása élénk, tájékozódást zavaró látomásokkal áraszt el.",
+        "minimum": "A köd kísértete."
+      }
+    },
+    "224": {
+      "name": "Banyapók, a sötétség pókja",
+      "description": "Ungoliant, a Homályszövő utolsó és leghatalmasabb leánya örökölte anyja telhetetlen fényéhségét. Lakhelyén sűrűsödik a sötét, mert minden ragyogást megiszik és árnyhálóvá sző. Angband mélyén hatalmasra és rettenetesre nőtt, a kisebb pókok rettegve hódolnak neki.",
+      "minimum": "Szörnyeteg pók, Ungoliant gyermeke.",
+      "emberfall": {
+        "name": "Trevethor, a sötétség pókja",
+        "description": "Az ár levonulta után Trevethor elfoglalt egy sötét szervizkamrát, útjait selyemmel zárta le. Hosszan vár csendben méltó zsákmányra. Marása bénít, az erős fény feldühíti a mély rejtek őrzőjét.",
+        "minimum": "Szörnyeteg pók, Uzzara gyermeke."
+      }
+    },
+    "225": {
+      "name": "Lungorthin, a balrogok ura",
+      "description": "A valaraukok közt csak Gothmog előzi meg Lungorthint, Angband őrségének parancsnokát. Hatalmas testét olyan láng övezi, hogy lába alatt feketére ég a kő. Parázsló szeme számtalan hős bukását látta, tüzes lehelete seregeket emésztett fel. Kevesen élték túl, hogy mesélhessenek róla.",
+      "minimum": "A valaraukok közt csak Gothmog előzi meg Lungorthint, Angband őrségének parancsnokát.",
+      "emberfall": {
+        "name": "Kharvek, a hamudémonok ura",
+        "description": "Kharvek vezeti a tűzkamra megmaradt őrségét. Kemencehő árad súlyos páncéljáról, torkában gyűlik és lángként tör ki. Égő fegyvere és horgas ostora alig hagy helyet közeli támadásra.",
+        "minimum": "A hamudémonok közt csak Korrav előzi meg Kharveket, Karth erődje őrségének parancsnokát."
+      }
+    },
+    "231": {
+      "name": "Ősi gyémántkígyó",
+      "description": "A nagy kígyók leghatalmasabbika, gyémántpikkelyeit halandó kovácsolta penge nem vágja át. Oldalán szivárvány játszik, ahogy felváltva tüzet, hideget, mérget és árnyat lehel. Állítólag egyidős Angbanddal.",
+      "minimum": "Nagy kígyó gyémántpikkelyekkel.",
+      "emberfall": {
+        "description": "Pikkelyei kemény színes lapok mozaikja. Túlélte a gép váltakozó hevét, fagyát és vegyi szivárgásait, mindet leheletébe foglalta. Tűz, hideg, méreg és sötétség tör elő felváltva ugyanabból a szájból."
+      }
+    },
+    "232": {
+      "name": "Kérlelhetetlen rém",
+      "description": "Fogalmad sincs, mi teremthette a feléd csoszogó lényt, ha ugyan lénynek nevezhető. Úgy tűnik, folyton önmagát falja, mégsem lesz kisebb. Nem világos, hogyan lehetne egyáltalán megölni.",
+      "minimum": "Felismerhetetlen rém.",
+      "emberfall": {
+        "description": "A rém saját testét rágja előrehaladás közben. A fogak mögött összezárul a hús, pótolja az elfogyasztott tömeget. Mérges harapása és a körülötte lebegő félelem miatt veszélyes megközelíteni."
+      }
+    },
+    "233": {
+      "name": "Fekete Ancalagon",
+      "description": "Angband vermeiből addig sosem látott szárnyas sárkányok törtek elő. Oly hirtelen és pusztító volt a rettenetes flotta rohama, hogy a valák serege meghátrált, mert a sárkányokat mennydörgés, villámlás és tűzvihar kísérte.",
+      "minimum": "Óriási szárnyas sárkány.",
+      "emberfall": {
+        "name": "Fekete Vorrakash",
+        "description": "Vorrakash az időjárásgép túlterheléseit levezető aknában fészkel. Hatalmas sötét szárnyai összeomló vitorlaműhely robajával viszik át. Állkapcsából tűz ömlik, kincsei között városkapunál nagyobb gépek veretei."
+      }
+    },
+    "234": {
+      "name": "Thuringwethil, a vámpírhírnök",
+      "description": "Thuringwethil, a Titkos Árny Asszonya, híreket visz a Tol-in-Gaurhothon élő Sauron és az angbandi Morgoth között. A leghatalmasabb vámpír, vastüskés denevérbőr ruhája repíti. Szépsége rettenetes éhséget rejt, karmai sokak torkát tépték fel, akik bíztak bájában.",
+      "minimum": "Sauron és Morgoth vámpírhírnöke.",
+      "emberfall": {
+        "name": "Nerezza, a vámpírhírnök",
+        "description": "Nerezza lepecsételt utasításokat vitt a gép vezérlői és a dagályvárosok között. Ma is hivatali vastüskés szárnyhámját hordja. Udvariassága éhséget rejt, kedvezőtlen találkozásait karmok és minden képességet elszívó harapás zárja.",
+        "minimum": "Sareth és Varkesh vámpírhírnöke."
+      }
+    },
+    "241": {
+      "name": "Gothmog, a balrogok fővezére",
+      "description": "Gothmog, a balrogok ura Angband fővezére és Morgoth hadainak marsallja. Kezétől esett el Fëanor és Fingon, a noldák két nagykirálya, őt még sosem győzték le csatában. Mikor Morgoth kiáltása megrázta Északot, démonaival lángostorral űzte el Ungoliantot urától.",
+      "minimum": "Gothmog, a balrogok ura Angband fővezére és Morgoth hadainak marsallja.",
+      "emberfall": {
+        "name": "Korrav, a hamudémonok fővezére",
+        "description": "Korrav a régens mentőcsapatait vezette, mielőtt hadsereg lettek. Évtizedek perzselték páncélját a gépnél. Égő fegyverrel és fogó ostorral hajtja végre az utolsó elfogadott parancsot — tartani a belső erődöt, bármi maradjon odakint.",
+        "minimum": "Korrav, a hamudémonok ura Karth erődjének fővezére és Varkesh hadainak marsallja."
+      }
+    },
+    "242": {
+      "name": "Ungoliant, a Homályszövő",
+      "description": "Iszonyú szellem a külső sötétségből, most szörnyű pók alakját öltötte. Fénytelen felhő övezi, mert minden élő fényt megiszik puffadt testébe és fojtogató sötétté szövi újra. Éhsége feneketlen és végtelen, mondják, hogy végső éhében önmagát is felfalja.",
+      "minimum": "Iszonyú szellem a külső sötétségből, most szörnyű pók alakját öltötte.",
+      "emberfall": {
+        "name": "Uzzara, a Homályszövő",
+        "description": "Az ár után Uzzara az elhagyott szűrőkamrák sötét hulladékában táplálkozva hatalmasra nőtt. Erős lábai nehezen tartják puffadt testét. Agyarait méreg nedvesíti, fojtogató fekete lehelet gördül minden belépő felé."
+      }
+    },
+    "243": {
+      "name": "Glaurung, a Csaló",
+      "description": "Íme a pokol istenének aranysárkánya, a Sárkányok Atyja, az első urulóki, aki kijött Angbandból. Glaurung vezette a rohamot a Dagor Bragollachban és romba döntötte Nargothrondot. Tekintete megköti az akaratot és elhomályosítja az emlékezetet, így okozta Túrin Turambar és a szép Niënor vesztét. Gonoszságával csak ravaszsága vetekszik, kincse mérhetetlen.",
+      "minimum": "Nagy sárkány, a Csaló néven ismerik.",
+      "emberfall": {
+        "name": "Drazhul, a Csaló",
+        "description": "Drazhul az olvadékot elvezető forró csatornákat tette területe központjává. Aranypikkelyek fedik nehéz szárnyatlan testét, mozdulatlan szeme mögött éles értelem figyel. Lángja és égő foga félelmetes, de zavaró, rémítő és bénító képessége miatt a jó ítélet éppolyan fontos, mint a bátorság."
+      }
+    },
+    "244": {
+      "name": "Gorthaur, Morgoth szolgája",
+      "description": "Morgoth legnagyobb szolgája, Kegyetlen Gorthaur Aulë maiája volt, mielőtt Melkor hatalma elcsábította. A vérfarkasok és Tol-in-Gaurhoth ura rettenetes varázsló. Sok alakja közül most hatalmas farkasét öltötte fel, csak Draugluin erősebb nála. Szemében a Napnál ősibb gonoszság ég.",
+      "minimum": "Morgoth legfőbb szolgája, egykor Aulë maiája.",
+      "emberfall": {
+        "name": "Sareth, Varkesh szolgája",
+        "description": "Sareth irányította az emlékkötési kísérleteket, majd saját elméjét nagy vadászfarkasba vitte át. Mérges agyar és erős karom szolgálja az eljárás alkotóját. Megbénítja ellenfelét, kényszerítő énekében az alanyaira erőltetett fegyelem szól.",
+        "minimum": "Varkesh legfőbb szolgája, egykor Korren gépőre."
+      }
+    },
+    "245": {
+      "name": "Repülő hidegsárkány",
+      "description": "Ancalagon szárnyas ivadékainak fakó sarja hatalmas fehér szárnyakon szeli a sötétet. Állkapcsán dér gyűlik, torkából jeges szélvihar tör elő, követ és húst fagyasztva árnyékában.",
+      "minimum": "Ancalagon szárnyas ivadékainak fakó sarja hatalmas fehér szárnyakon szeli a sötétet.",
+      "emberfall": {
+        "description": "Hatalmas fehér szárnyak viszik a sárkányt a felső sötétben. Állkapcsán dér gyűlik, majd jeges vihar tör ki. Karmok és tépő fogak őrzik a lenti területet, fakó bőre a hideget jobban bírja a hőnél.",
+        "minimum": "Vorrakash szárnyas ivadékainak fakó sarja hatalmas fehér szárnyakon szeli a sötétet."
+      }
+    },
+    "246": {
+      "name": "Repülő tűzsárkány",
+      "description": "Ancalagon első angbandi rohamának vörös szárnyú leszármazottja nagyobb és gyorsabb a lent kúszó urulókiknál. Parázsfényű pikkelyeiről hő hullámzik, mikor lecsap a boltozatról, lehelete kohótűzként árad elő.",
+      "minimum": "Vörös szárnyú repülő sárkány.",
+      "emberfall": {
+        "description": "Felszálláskor vörös szárnyak nyílnak a parázsszínű pikkelyek fölött. Magasan a kemenceaknában fészkel, felszálló hő védi. Repülve tűz ömlik szájából, ugyanez a hő várja harapásában a közeli támadót."
+      }
+    },
+    "251": {
+      "name": "Morgoth, a Sötétség Ura",
+      "description": "Ő Morgoth Bauglir, a Világ Fekete Ellensége, Arda leghatalmasabb és legrettegettebb lénye. Egykor Melkor, az ainuk legnagyobbika, gőgjétől és gonoszságától megfogyatkozva most örök haraggal tombol sötét trónján. Jobbjában Grond, az Alvilág Pörölye, vaskoronáján a három szilmaril lángol, elviselhetetlen és csillapíthatatlan fájdalommal égetve homlokát. A világ minden árnyának forrása, sárkányok, orkok és az Ilúvatar Gyermekeit gyötrő minden rontás atyja.",
+      "minimum": "Ő Morgoth Bauglir, a Világ Fekete Ellensége, Arda leghatalmasabb és legrettegettebb lénye.",
+      "emberfall": {
+        "name": "Varkesh, a Sötétség Ura",
+        "description": "Varkesh a Karth erődje alatti időjárásgéppel kormányozta a dagályvárosokat. Meghibásodásakor elragadta az utolsó hajnal magvait és vaskoronájába foglalta, az energiacellákban hatalma tartósságának bizonyítékát látta. A Rompörölyt szorítja, a gép alapjainak szétverésére készült kalapácsot. Ütése követ repeszt, parancsa megköti az ellenállást, az erőd remeg az uralkodó körül, aki nem engedi el.",
+        "minimum": "Varkesh Vasrégens, a Világ Fekete Ellensége, Emberfall leghatalmasabb és legrettegettebb lénye."
+      }
+    },
+    "253": {
+      "name": "Carcharoth, a Szomjúság Torka",
+      "description": "Végre meglátták a távolban a nap kísértetfényét, a kapu hatalmas ívét, ahol új iszonyat várt. Szemében újra tompa tűz gyúlt, éberen magasodott a küszöbön Carcharoth, a leselkedő végzet. Szája sírként tátongott, fogát vicsorította, nyelve lángolt. Felriadva vigyázott, nehogy suhanó árny vagy üldözött alak szökjön meg Angbandból.",
+      "minimum": "Óriási farkas Angband kapuinak őrhelyén.",
+      "emberfall": {
+        "name": "Ruzzak, a Szomjúság Torka",
+        "description": "Ruzzakot az utolsó kijárat őrzésére és a kijutók üldözésére nevelték. Tátott állkapcsában méregtől nedves fogak. A kutyában évek dühe forr a kapunál, amelyen gondozói sosem engedték át.",
+        "minimum": "Óriási farkas Karth erődjének kapuinál."
+      }
+    },
+    "260": {
+      "name": "Nienna, az Irgalom Úrnője",
+      "description": "Előtted áll Nienna, az Irgalom Úrnője, aki Arda minden sebét megsiratja. Könnyei öntözték a haldokló Fákat, és aki hallgat rá, irgalmat és állhatatos reményt tanul. Komoly, szelíd tekintetében bánat ül, de nincs benne kétségbeesés.",
+      "minimum": "Előtted áll Nienna, az Irgalom Úrnője, aki Arda minden sebét megsiratja.",
+      "emberfall": {
+        "name": "Ilyra, az Irgalom Úrnője",
+        "description": "Ilyra vitorlavászonba kötött könyvbe írja a vízbe fúltak nevét. A dagályvárosok túlélői kimondhatatlan veszteségeikkel jönnek hozzá a csendes vízhez. Türelmesen figyel, annyi történet terhe alatt is megőrizte jóságát.",
+        "minimum": "Előtted áll Ilyra, az Irgalom Úrnője, aki Emberfall minden sebét megsiratja."
+      }
+    },
+    "301": {
+      "name": "Fëanor, a noldák nagykirálya",
+      "emberfall": {
+        "name": "Caedren, az üvegművesek nagykirálya"
+      }
+    },
+    "302": {
+      "name": "Lúthien Tinúviel",
+      "emberfall": {
+        "name": "Nysara"
+      }
+    },
+    "303": {
+      "name": "Thingol, a Rejtett Király",
+      "emberfall": {
+        "name": "Arveth, a Rejtett Király"
+      }
+    },
+    "304": {
+      "name": "Beren, Barahir fia",
+      "emberfall": {
+        "name": "Senvar, Havren fia"
+      }
+    },
+    "305": {
+      "name": "Huan, Valinor Kopója",
+      "emberfall": {
+        "name": "Brakken, a Felső Tározó Kopója"
+      }
+    },
+    "306": {
+      "name": "Manwë sasa",
+      "emberfall": {
+        "name": "Avel sasa"
+      }
+    },
+    "307": {
+      "name": "Thorondor, a sasok királya",
+      "emberfall": {
+        "name": "Orrik égőr, a sasok királya"
+      }
+    },
+    "308": {
+      "name": "Ent",
+      "emberfall": {
+        "name": "Gyökérőr"
+      }
+    },
+    "309": {
+      "name": "Entasszony",
+      "emberfall": {
+        "name": "Gyökéranya"
+      }
+    },
+    "320": {
+      "name": "Manwë, Arda Leheletének Ura",
+      "emberfall": {
+        "name": "Avel, Emberfall Leheletének Ura"
+      }
+    },
+    "321": {
+      "name": "Varda, a Csillagok Úrnője",
+      "description": "Csillagfény gyűlik a Csillagok Úrnője köré. Türelmes, tiszta tekintetével felméri érdemedet, mielőtt megszólal.",
+      "minimum": "Csillagfény gyűlik a Csillagok Úrnője köré.",
+      "emberfall": {
+        "name": "Solen, a Csillagok Úrnője",
+        "description": "Solen őrzi az időjárásmérnökök megmaradt csillagtérképeit, a tető keskeny résén át az éghez méri jeleiket. Halvány fény gyűlik munkája köré. Türelmesen figyel, első kérdését mérlegeli."
+      }
+    },
+    "322": {
+      "name": "Ulmo, a Vizek Ura",
+      "emberfall": {
+        "name": "Ossan, a Vizek Ura"
+      }
+    },
+    "323": {
+      "name": "Aulë, a Kovács",
+      "emberfall": {
+        "name": "Korren, a Kovács"
+      }
+    },
+    "324": {
+      "name": "Yavanna, a Gyümölcsök Adója",
+      "emberfall": {
+        "name": "Thessa, a Gyümölcsök Adója"
+      }
+    },
+    "325": {
+      "name": "Mandos, a valák Ítélethirdetője",
+      "emberfall": {
+        "name": "Nareth, a Kilenc Őr Ítélethirdetője"
+      }
+    },
+    "326": {
+      "name": "Vairë, a Szövő",
+      "emberfall": {
+        "name": "Ilyra, a Szövő"
+      }
+    },
+    "327": {
+      "name": "Lórien, az Álmok Ura",
+      "emberfall": {
+        "name": "Nareth, az Álmok Ura"
+      }
+    },
+    "328": {
+      "name": "Estë, a Gyógyító",
+      "emberfall": {
+        "name": "Ilyra, a Gyógyító"
+      }
+    },
+    "329": {
+      "name": "Nienna, a Gyász Úrnője",
+      "emberfall": {
+        "name": "Ilyra, a Gyász Úrnője"
+      }
+    },
+    "330": {
+      "name": "Bátor Tulkas",
+      "emberfall": {
+        "name": "Bátor Drevan"
+      }
+    },
+    "331": {
+      "name": "Nessa, a Táncos",
+      "emberfall": {
+        "name": "Veylan, a Táncos"
+      }
+    },
+    "332": {
+      "name": "Oromë, az Erdők Ura",
+      "description": "Előtted áll Nagy Oromë, az Erdők Ura, a valák vadásza, aki a világ ifjúkorában csillagfénynél vadászott Morgoth szörnyeire. Minden kegyetlen lény retteg tőle, Valaróma nevű kürtjének visszhangja a sötétség minden szolgáját megrémíti.",
+      "minimum": "Oromë, az Erdők Ura.",
+      "emberfall": {
+        "name": "Veylan, az Erdők Ura",
+        "description": "Veylan feltérképezte a régi öntözőutakat visszahódító erdőket, megtanulta elkülöníteni vadak és menekültek nyomait. Mellette régi vadászkürtje. Békésen vár, ijedt utasokat hazavezető kalauz csendes tekintélyével.",
+        "minimum": "Veylan, az Erdők Ura."
+      }
+    },
+    "333": {
+      "name": "Vána, az Örökifjú",
+      "emberfall": {
+        "name": "Thessa, az Örökifjú"
+      }
+    },
+    "401": {
+      "name": "Melkor, Arda jogos ura",
+      "description": "Ragyogó fehér ruhájában a remény és erő világító fénye e bukott világban.",
+      "minimum": "Ragyogó fehér ruhájában a remény és erő világító fénye e bukott világban.",
+      "emberfall": {
+        "name": "Varkesh, Emberfall jogos ura",
+        "description": "Fehér ünnepi ruhában Varkesh a régi segélyplakátok kormányzójára emlékeztet. Nyugodt arca azokat az éveket idézi, amikor a szabályozott eső ígérete még megnyert egy várost. A makulátlan anyagon semmi nyoma a lenti elöntött negyedeknek.",
+        "minimum": "Fehér ünnepi ruhában Varkesh a régi segélyplakátok kormányzójára emlékeztet."
+      }
+    },
+    "402": {
+      "name": "Nagy zöld sárkány",
+      "description": "Zöld pikkelyek súlyos gyűrűi hevernek egy befejezetlen történet maradványai közt. A legrégebbi lapon két szót javításra jelöltek. A sárkányt hidegen hagyja a kifogás. Karmai mély barázdákat vájtak a kőbe, az alattuk lévő törékeny tekercsek mégis épek.",
+      "minimum": "Zöld pikkelyek súlyos gyűrűi hevernek egy befejezetlen történet maradványai közt.",
+      "emberfall": {
+        "description": "Nagy zöld sárkány pihen befejezetlen karbantartási iratok kötegei között. Karmai barázdát szántottak a kőbe, az érzékeny lapok épek. A vendégeket gyűjteményét kincsnek tekintő levéltáros féltékeny figyelmével nézi."
+      }
+    },
+    "403": {
+      "name": "Ringwion, a Fakó Penge",
+      "description": "Dér követi keskeny pengéje élét. Ősi türelemmel figyeli kezedet, nem hátrál, míg nem sújtasz le. Akkor megmozdul a fakó acél.",
+      "minimum": "Keskeny pengét tartó alak.",
+      "emberfall": {
+        "name": "Nerzek, a Fakó Penge",
+        "description": "Nerzek párbajra tanította a hűtés őreit, mielőtt visszahívó kötelékeik elszakadtak. Dér követi keskeny pengeélét. Egyre figyelmesebben nézi ellenfele kezét, hogy elhamarkodott csapásra hideg acéllal feleljen."
+      }
+    },
+    "404": {
+      "name": "Helcamo, a Dér",
+      "description": "Vállán vastag zúzmara ül. Mögötte jég zárja le a betört ajtókat, a jég alatt valami még mindig láncokat visel. Felemeli fegyverét, leheleted mozdulatlanul függ köztetek.",
+      "minimum": "Vállán vastag zúzmara ül.",
+      "emberfall": {
+        "name": "Vekk fagyőr, a Dér",
+        "description": "Vekk a gép hibájakor lezárta az alsó hűtőkamrákat. Zúzmara ül vállán és a törött ajtókon, amelyeket még véd. Fegyvere mély hideget hordoz, minden kimért lélegzetével lassító parancs függ a levegőben."
+      }
+    },
+    "405": {
+      "name": "Lhamthanc, a Villás Nyelv",
+      "description": "Barna szárnyak tárulnak szét a lopott holmik halma fölött. Szájából füst nem száll, csak villás nyelv és gonosz suttogás tör elő. A gondozók rég elhagyták a termet, amit itt tenyésztettek, még mindig az ajtót figyeli.",
+      "minimum": "Barna szárnyak tárulnak szét a lopott holmik halma fölött.",
+      "emberfall": {
+        "name": "Veshrek, a Villás Nyelv",
+        "description": "Veshrek megszökött a tenyészkamrákból, amikor az őrök elhagyták az erődöt. Barna szárnyak a lopott felszerelés fölött, villás nyelv próbálja a levegőt a kincsen túl. Láng nélkül is elég a karom, fog és nyugtalanító jelenlét, hogy az idegen megbánja a felfedezést."
+      }
+    },
+    "406": {
+      "name": "Angacirca, a Rabszolgák Kaszása",
+      "description": "A sötét sisak alól ork arca néz elő, de a mögötte rejlő gonoszság ősibb az orkoknál. Horgas pengéje belső éle fényesre csiszolt. Az őrök utat engednek neki.",
+      "minimum": "A sötét sisak alól ork arca néz elő, de a mögötte rejlő gonoszság ősibb az orkoknál.",
+      "emberfall": {
+        "name": "Razhven, a Rabszolgák Kaszása",
+        "description": "Razhven börtönőri páncélja alatt valami kevésbé halandó lakik, mint arcáról látszik. A munkanormákat tartatta, amikor a bányászok eltűntek. Befelé görbülő pengéje mély sebet nyit, fegyvert fog és veszélyessé teszi az elhaladást."
+      }
+    },
+    "407": {
+      "name": "Langon, a Száguldó Hírnök",
+      "description": "Köpenye lobog mögötte a mozdulatlan levegőben. Alatta kivont kardot és nyughatatlan alakot pillantasz meg. A mélyebb csarnokok felé fordul, már levegőt vesz a kiáltáshoz.",
+      "minimum": "Köpenye lobog mögötte a mozdulatlan levegőben.",
+      "emberfall": {
+        "name": "Jasken, a Száguldó Hírnök",
+        "description": "Jasken sürgős jelzéseket vitt a gép lezárt galériáin. Még mindig a mélyebb üzemek felé rohan, köpenye kivont kard körül lobog. Ajtók alig késleltetik, éles kiáltása pillanatok alatt riadót kelt a csendes folyosón."
+      }
+    },
+    "408": {
+      "name": "Dúron, a Fénytelen Utak Őre",
+      "description": "Az alak távol áll a faltól, árnyéka mégis minden környező árnnyal összeér. Arcán nem tükröződik láng. Amikor mozdul, mögötte az ajtónyílás mintha helyet változtatna.",
+      "minimum": "Az alak távol áll a faltól, árnyéka mégis minden környező árnnyal összeér.",
+      "emberfall": {
+        "name": "Nurvek, a Fénytelen Utak Őre",
+        "description": "Nurvek a sötét ellenőrzőutakat gondozta, ahol a gép fénye zavarta a finom méréseket. Most árnyékba olvad, ajtón átsiklik, védelmet megkerül. Kitérő mozdulatai után váratlan szögből csap le a sötét."
+      }
+    },
+    "409": {
+      "name": "Fankil, a Viszály Magvetője",
+      "description": "Vörös és arany díszíti még a követ sötét ruháját. Ajándékokról beszél, hegyeken túli földekről és azok gyengeségéről, akikben bíztál. Halk parancsára az őrök feléd fordulnak.",
+      "minimum": "Vörös és arany díszíti még a követ sötét ruháját.",
+      "emberfall": {
+        "name": "Kezhvar, a Viszály Magvetője",
+        "description": "Kezhvar vörös-arany hivatali ruhában tárgyalt munkaszerződésekről. Ma is úgy beszél, mintha egy ígéret újjáépítené a városokat és rendezne minden sérelmet. Szava bátorítja az őröket vagy rémíti az ellenfelet, kész fegyver támogatja az alkut."
+      }
+    },
+    "410": {
+      "name": "Ondotur, az Eltemetett Úr",
+      "description": "Ami ledőlt oszlopnak látszott, felemelkedik a padlóról. Arca helyén üregekből por ömlik, alatta a kő töretlen. Ahogy megfordul, a hegy gyökerei nyögnek.",
+      "minimum": "Ami ledőlt oszlopnak látszott, felemelkedik a padlóról.",
+      "emberfall": {
+        "name": "Dorvakk, az Eltemetett Úr",
+        "description": "Dorvakkot az alapba kötötték, hogy egyenesen tartsa a gép alsó támaszait. Ledőlt oszlop emelkedik fel, ép kőarcáról por ömlik. Falak engednek útjának, hatalmas ütései megrázzák a földet."
+      }
+    },
+    "411": {
+      "name": "Nambatur, Grond Kohójának Őre",
+      "description": "Sápadt kezek markolják egy hatalmas kalapács nyelét. A kovács mögött királysírnál nagyobb üllő, rajta halandó kéz erejét meghaladó munka nyomai. A mester fegyvere eltűnt, de őre nem hagyta el a tüzet.",
+      "minimum": "Sápadt kezek markolják egy hatalmas kalapács nyelét.",
+      "emberfall": {
+        "name": "Brannok, a Rompöröly Kohójának Őre",
+        "description": "Brannok pótszerszámokat kovácsolt a gép legnehezebb munkáihoz, köztük a régens nagy kalapácsát. Évektől sebzett üllő mellett sápadt kezek szorítanak másik súlyos fegyvert. Őrzi a tüzet, lesújt arra, aki félbeszakítja befejezetlen szolgálatát."
+      }
+    }
+  }
+}

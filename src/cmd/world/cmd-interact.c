@@ -597,11 +597,11 @@ static int door_minigame_question(int y, int x)
     int choice;
     int power = cave_feat[y][x] - FEAT_DOOR_HEAD;
     bool stuck = power >= 0x08;
-    char desc[480];
-    char lockpick_label[64];
-    char bash_label[64];
+    char desc[768];
+    char lockpick_label[160];
+    char bash_label[96];
 
-    strnfmt(bash_label, sizeof(bash_label), "Bash: %d%%",
+    strnfmt(bash_label, sizeof(bash_label), ui_text("Bash: %d%%"),
         player_skill_check_success_percent(p_ptr->stat_use[A_STR] * 2,
             door_bash_difficulty(y, x), 10, 10));
 
@@ -624,7 +624,7 @@ static int door_minigame_question(int y, int x)
     if (stuck)
     {
         SDL_strlcat(desc,
-            "The lock is jammed. The door can only be bashed open.",
+            ui_text("The lock is jammed. The door can only be bashed open."),
             sizeof(desc));
         options[count]
             = (ui_question_option){ 'b', bash_label, TERM_ORANGE, false };
@@ -636,14 +636,14 @@ static int door_minigame_question(int y, int x)
     else
     {
         strnfmt(lockpick_label, sizeof(lockpick_label),
-            "Lockpick: %d%% (jam: %d%%)",
+            ui_text("Lockpick: %d%% (jam: %d%%)"),
             player_skill_check_success_percent(p_ptr->skill_use[S_PER],
                 door_lockpick_difficulty(y, x), 10, 10),
             door_lockpick_jam_percent(p_ptr->skill_use[S_PER],
                 door_lockpick_difficulty(y, x)));
-        SDL_strlcat(desc,
+        SDL_strlcat(desc, ui_text(
             "The door is locked. Pick the lock or force it open. A failed "
-            "lockpick may jam it.", sizeof(desc));
+            "lockpick may jam it."), sizeof(desc));
         options[count]
             = (ui_question_option){
                 'p', lockpick_label, TERM_ORANGE, false
@@ -1544,9 +1544,9 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
     s16b chest_o_idx;
     bool step_choice[6];
     char title[80];
-    char desc[480];
+    char desc[768];
     char line[160];
-    char disarm_label[64];
+    char disarm_label[96];
     environment_bridge_job bridge_job;
     bool bridge_repairable;
 
@@ -1741,7 +1741,7 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
         }
         else if (disarmable)
         {
-            strnfmt(disarm_label, sizeof(disarm_label), "Disarm: %d%%",
+            strnfmt(disarm_label, sizeof(disarm_label), ui_text("Disarm: %d%%"),
                 player_skill_check_success_percent(trap_disarm_score(),
                     trap_disarm_difficulty(power), 10, 10));
             grid_question_append(desc, sizeof(desc),

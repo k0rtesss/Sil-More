@@ -2021,7 +2021,7 @@ void sdl_question_menu_begin(cptr title)
     g_question_menu.scroll_offset_ptr = &g_question_menu_internal_scroll;
     g_question_menu.scroll_follow_highlight = true;
     if (title)
-        SDL_strlcpy(g_question_menu.title, title,
+        SDL_utf8strlcpy(g_question_menu.title, title,
             sizeof(g_question_menu.title));
     g_state.need_present = true;
 }

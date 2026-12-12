@@ -548,12 +548,15 @@ static void comparison_abilities(int* any, const object_type* object,
         index = ability_index(object->skilltype[i], object->abilitynum[i]);
         if (index < 0 || index >= z_info->b_max || !b_info[index].name)
             continue;
-        name = b_name + b_info[index].name;
+        name = ability_display_name(&b_info[index]);
         if (object->skilltype[i] == S_PER
             && object->abilitynum[i] == PER_BANE
             && object->bane_type[i] > 0 && object->bane_type[i] < 9)
-            strnfmt(label, sizeof(label), "%c%s-%s", gain ? '+' : '-',
-                bane_name[object->bane_type[i]], name);
+        {
+            label[0] = gain ? '+' : '-';
+            ability_format_bane(label + 1, sizeof(label) - 1, &b_info[index],
+                bane_name[object->bane_type[i]]);
+        }
         else
             strnfmt(label, sizeof(label), "%c%s", gain ? '+' : '-', name);
         comparison_token(any, gain ? TERM_L_GREEN : TERM_L_RED, label);

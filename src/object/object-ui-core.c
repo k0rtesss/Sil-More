@@ -1334,7 +1334,7 @@ void display_inven(void)
             max_desc = col - offset - 1;
         if (max_desc < 1) max_desc = 1;
         if (max_desc >= (int)sizeof(o_name)) max_desc = (int)sizeof(o_name) - 1;
-        o_name[max_desc] = '\0';
+        o_name[utf8_safe_prefix_len(o_name, max_desc)] = '\0';
 
         /* Obtain the length of the description */
         n = (int)strlen(o_name);
@@ -1486,7 +1486,7 @@ void display_equip(void)
             max_desc = col - offset - 1;
         if (max_desc < 1) max_desc = 1;
         if (max_desc >= (int)sizeof(o_name)) max_desc = (int)sizeof(o_name) - 1;
-        o_name[max_desc] = '\0';
+        o_name[utf8_safe_prefix_len(o_name, max_desc)] = '\0';
         n = (int)strlen(o_name);
 
         /* Get inventory color (match show_inven/show_equip scheme) */
@@ -2176,7 +2176,7 @@ void show_inven(void)
                 continue;
 
             describe_inventory_menu_entry(item, o_name, sizeof(o_name));
-            o_name[lim] = '\0';
+            o_name[utf8_safe_prefix_len(o_name, lim)] = '\0';
 
             out_index[k] = item;
             out_color[k] = weapon_glows(o_ptr)
@@ -2208,7 +2208,7 @@ void show_inven(void)
         describe_inventory_menu_entry(item, o_name, sizeof(o_name));
 
         /* Hack -- enforce max length */
-        o_name[lim] = '\0';
+        o_name[utf8_safe_prefix_len(o_name, lim)] = '\0';
 
         /* Save the index */
         out_index[k] = item;
@@ -2247,7 +2247,7 @@ void show_inven(void)
                 continue;
 
             describe_inventory_menu_entry(i, o_name, sizeof(o_name));
-            o_name[lim] = '\0';
+            o_name[utf8_safe_prefix_len(o_name, lim)] = '\0';
 
             out_index[k] = i;
             out_color[k] = o_ptr->k_idx
@@ -2478,7 +2478,7 @@ void display_supplies(void)
         if (desc_limit < 1)
             desc_limit = 1;
         if (desc_limit < (int)sizeof(o_name))
-            o_name[desc_limit] = '\0';
+            o_name[utf8_safe_prefix_len(o_name, desc_limit)] = '\0';
         Term_putstr(text_col, row, desc_limit, attr, o_name);
 
         if (display_weights && o_ptr->weight)
@@ -2590,7 +2590,7 @@ void show_equip(void)
         }
 
         /* Truncate the description */
-        o_name[lim] = 0;
+        o_name[utf8_safe_prefix_len(o_name, lim)] = '\0';
 
         /* Save the index */
         out_index[k] = i;
@@ -2798,7 +2798,7 @@ void show_floor(const int* floor_list, int floor_num, int scroll_offset)
         object_desc_display(o_name, sizeof(o_name), o_ptr, true, 3);
 
         /* Hack -- enforce max length */
-        o_name[lim] = '\0';
+        o_name[utf8_safe_prefix_len(o_name, lim)] = '\0';
 
         /* Save the index */
         out_index[k] = i;

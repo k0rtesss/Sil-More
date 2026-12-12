@@ -1,0 +1,1422 @@
+{
+  "version": 1,
+  "language": "de",
+  "monsters": {
+    "6": {
+      "name": "Nienna, Herrin des Mitleids",
+      "description": "Vor dir steht Nienna, die Herrin des Mitleids, die jede Wunde beweint, die Arda je erlitt. Ihre Tränen tränkten die sterbenden Bäume. Wer ihr lauscht, lernt Mitleid und Beharrlichkeit in der Hoffnung. Ernst und sanft ruht ihr Blick auf dir, voll Trauer ohne Verzweiflung.",
+      "minimum": "Vor dir steht Nienna, die Herrin des Mitleids, die jede Wunde beweint, die Arda je erlitt.",
+      "emberfall": {
+        "name": "Ilyra, Herrin des Mitleids",
+        "description": "Ilyra verzeichnet die Namen der Ertrunkenen in einem Buch mit Segeltucheinband. Überlebende der Gezeitenstädte bringen ihr Verluste, die zu schwer für Worte sind. Am stillen Wasser wartet sie und hört geduldig zu, wie jemand, der viele solche Geschichten getragen hat, ohne seine Güte zu verlieren.",
+        "minimum": "Vor dir steht Ilyra, die Herrin des Mitleids, die jede Wunde beweint, die Emberfall je erlitt."
+      }
+    },
+    "11": {
+      "name": "Wolf",
+      "description": "Ein magerer, hungriger Wolf, in den Zwingern Angbands für die Jagd mit den Orkhorden gezüchtet. Wilde List glimmt in seinen gelben Augen.",
+      "minimum": "Ein magerer, hungriger Wolf, in den Zwingern Angbands für die Jagd mit den Orkhorden gezüchtet.",
+      "emberfall": {
+        "description": "Magere Flanken und raues Fell verraten das harte Leben eines Zwingerwolfs. Er folgt Soldaten für ein paar Reste, dann fällt er mit dem Rudel über verwundete Beute her und reißt mit spitzen Zähnen daran. Gelbe Augen verfolgen jede Bewegung vor seinem Maul.",
+        "minimum": "Ein magerer, hungriger Wolf, in den Zwingern der Karthfeste für die Jagd mit den Orkhorden gezüchtet."
+      }
+    },
+    "12": {
+      "name": "Schlingdorn",
+      "description": "»… gewaltiges, verfilztes Dornengestrüpp wand sich über den Boden. Manche Dornen waren lang und spitz, andere trugen Widerhaken, die wie Messer rissen.«",
+      "minimum": "Eine dornenübersäte Pflanze.",
+      "emberfall": {
+        "description": "Verknotete Brombeerranken füllen den Gang, fest im rissigen Boden verwurzelt. Zwischen geraden, spitzen Dornen hängen Haken, die Kleidung fangen und beim Losreißen die Haut zerfetzen. Die trockenen Stängel wirken leicht entflammbar. Durch das lebende Gewirr führt kein sicherer Weg."
+      }
+    },
+    "13": {
+      "name": "Mutloser Menschensklave",
+      "description": "Ein schmutziger, vernarbter Mann in einem bloßen Lendenschurz. Um den Hals trägt er einen Metallring. Langsam schlurft er durch die Mine, zerschlägt unter den Augen der Aufseher Quarz und räumt dabei den Schutt fort.",
+      "minimum": "Ein schmutziger, vernarbter Mann in einem bloßen Lendenschurz.",
+      "emberfall": {
+        "description": "Ein Bergmann in schmutzigem Lendenschurz hackt langsam und erschöpft am Quarz. Ein Eisenring hat ihm den Hals wund gescheuert. Beim Wegräumen des Bruchsteins schont er die wenige Kraft, die ihm die Aufseher gelassen haben."
+      }
+    },
+    "14": {
+      "name": "Mutloser Elbensklave",
+      "description": "Ein gefesselter Elb mit leerem Blick und schmutzigem, schulterlangem Haar müht sich langsam am Quarz ab. Peitschenstriemen zeichnen Rücken und Arme. Er schlägt Quarz los und räumt den Schutt weg.",
+      "minimum": "Ein gefesselter Elb mit leerem Blick und schmutzigem, schulterlangem Haar müht sich langsam am Quarz ab.",
+      "emberfall": {
+        "description": "Ein gefesselter Elb bearbeitet die Quarzwand und räumt Gestein weg, ohne aufzublicken. Von Steinstaub verfilztes Haar verbirgt seine Miene. Unter frischen Blutergüssen liegen alte Striemen auf den Schultern. Jeder Hieb mit der Hacke scheint einen eigenen Willensakt zu fordern."
+      }
+    },
+    "15": {
+      "name": "Orkischer Sklaventreiber",
+      "description": "Ein brutaler Ork, der die elenden Sklaven in Morgoths Minen beaufsichtigt. Mit gleicher Grausamkeit führt er Knüppel und Peitsche, weidet sich an ihren Qualen und sammelt die Edelsteine ein, die sie freilegen.",
+      "minimum": "Ein brutaler Ork, der die elenden Sklaven in Morgoths Minen beaufsichtigt.",
+      "emberfall": {
+        "description": "Der Aufseher misst den Wert seiner Arbeiter am Schutt zu ihren Füßen und sammelt die freigelegten Edelsteine ein. In einer Faust hängt ein Knüppel, in der anderen rollt sich eine Peitsche, die Waffen ebenso leicht fängt wie Gefangenenarme. Schlüssel und gepflegte Rüstung künden von grausam verdienten Vorrechten.",
+        "minimum": "Ein brutaler Ork, der die elenden Sklaven in Varkeshs Minen beaufsichtigt."
+      }
+    },
+    "16": {
+      "name": "Wachsamer Menschensklave",
+      "description": "Ein schmutziger, vernarbter Mann, mit einer langen Kette an die Wand gefesselt. Er hält den Kopf hoch und mustert wachsam seine Umgebung.",
+      "minimum": "Ein schmutziger, vernarbter Mann, mit einer langen Kette an die Wand gefesselt.",
+      "emberfall": {
+        "description": "Eine lange Kette bindet diesen Bergmann an die Wand. Trotz Schmutz und Narben zeigen der erhobene Kopf und die suchenden Augen, dass Erschöpfung seine Wachsamkeit nicht getrübt hat. Er mustert den Gang hinter dir und lauscht, ob der Aufseher zurückkehrt."
+      }
+    },
+    "17": {
+      "name": "Wachsamer Elbensklave",
+      "description": "Hier kauert ein angeketteter Elb mit schmutzigem, schulterlangem Haar. Getrocknetes Blut verkrustet sein edles Antlitz. Sein Blick haftet an dir.",
+      "minimum": "Hier kauert ein angeketteter Elb mit schmutzigem, schulterlangem Haar.",
+      "emberfall": {
+        "description": "Unter schmutzigem Haar klebt getrocknetes Blut an der Wange des Elben. Er kauert im engen Spielraum seiner Ketten und beobachtet dich aufmerksam. Seine Regungslosigkeit wirkt gewollt, als spare er jede Bewegung für eine Gelegenheit, die noch kommen muss."
+      }
+    },
+    "18": {
+      "name": "Tulkas der Unbekleidete",
+      "description": "Hier steht Tulkas der Starke, als Letzter der Mächte nach Arda hinabgestiegen und allen an Kraft überlegen. Waffen trägt er keine, denn seine Hände genügen. Sein Lachen hallt vom Stein wider, bis Staub von der unsichtbaren Decke rieselt.",
+      "minimum": "Tulkas der Starke, der Vala der Kraft.",
+      "emberfall": {
+        "name": "Drevan der Unbekleidete",
+        "description": "Einst zog Drevan zerbrochene Fluttore in Stellung, während Rettungsboote darunter hindurchfuhren. Nun ruht er mit leeren Händen in der gelösten Haltung eines erfahrenen Arbeiters. Sein dröhnendes Lachen hallt durch die Kammer und schüttelt Staub von den Balken.",
+        "minimum": "Drevan der Starke, der Hüter der Kraft."
+      }
+    },
+    "19": {
+      "name": "Aulë der Schmied",
+      "description": "Hier steht Aulë, der große Schmied der Valar, geduldig und gesammelt. Sein Blick prüft deine Kunst, nicht deinen Mut. Neben ihm lodert das Feuer einer mächtigen Esse in Erwartung eines Werks, das seines Beifalls würdig ist.",
+      "minimum": "Hier steht Aulë, der große Schmied der Valar, geduldig und gesammelt.",
+      "emberfall": {
+        "name": "Korren der Schmied",
+        "description": "Korren hütet eine Schmiede aus den Resten der Werkstätten der Gezeitenstädte. Bei jedem Werkzeug prüft er zuerst die Balance, dann die Zier. Mit derselben Sorgfalt beobachtet er deine Hände. Das Feuer wartet auf Arbeit, die das verbrauchte Metall wert ist.",
+        "minimum": "Hier steht Korren, der große Schmied der Neun Hüter, geduldig und gesammelt."
+      }
+    },
+    "20": {
+      "name": "Mandos der Richter",
+      "description": "Vor dir steht Mandos, Richter der Valar und Hüter der Hallen der Toten. Er vergisst nichts, was je war, und verkündet allein die Ratschlüsse Ilúvatars. Unaussprechlicher Ernst umgibt ihn. Seine Augen bergen die Erinnerung an jedes je gefällte Urteil.",
+      "minimum": "Mandos, Hüter der Hallen der Toten.",
+      "emberfall": {
+        "name": "Nareth der Richter",
+        "description": "Nareth betreut die Erinnerungskammern, wo zerbrechliche Kristalle die letzten Aussagen der Toten bewahren. Er gleicht Namen mit Akten aus überfluteten Vierteln ab. Sein Schweigen hat das Gewicht eines gewissenhaften Richters, der weder aus Bequemlichkeit noch aus Rücksicht auf Rang ein Leben tilgt.",
+        "minimum": "Nareth, Hüter der Erinnerungskammern."
+      }
+    },
+    "21": {
+      "name": "Orkischer Plänkler",
+      "description": "Eine elende Gestalt in Lederfetzen, kaum bewaffnet, doch in ihrer Verzweiflung bösartig. Solche niederen Soldaten eilen dem Heer voraus, um die Abwehr zu prüfen und mit groben Klingen Unachtsame zu bedrängen.",
+      "minimum": "Eine elende Gestalt in Lederfetzen, kaum bewaffnet, doch in ihrer Verzweiflung bösartig.",
+      "emberfall": {
+        "description": "Lederfetzen hängen an diesem ausgehungerten Plänkler. Seine grobe Klinge trägt so viele Scharten aus Kämpfen um Rationen wie aus Schlachten. Besser ausgerüsteten Truppen vorausgeschickt, sucht er nach Schwächen mit der verzweifelten Wut eines Soldaten, dessen Rückkehr niemand erwartet."
+      }
+    },
+    "22": {
+      "name": "Grimmfalke",
+      "description": "Ein Greifvogel aus den Horsten Angbands, bei Orkspähern als Reittier und Bote beliebt. Grausame eiserne Widerhaken krönen seine Fänge. Seinen scharfen Augen entgeht kaum eine Bewegung in der Tiefe.",
+      "minimum": "Ein Greifvogel aus den Horsten Angbands, bei Orkspähern als Reittier und Bote beliebt.",
+      "emberfall": {
+        "description": "Eisenbeschläge blitzen an den Hakenausläufern seiner Krallen. In den Lüftungstürmen der Karthfeste aufgezogen kreist der Tunnelgreifvogel über Orten, die seine Führer kaum erreichen. Der schmale Kopf folgt Bewegungen in der Tiefe, ehe er mit spitzem Schnabel hinabstößt.",
+        "minimum": "Ein Greifvogel aus den Horsten der Karthfeste, bei Orkspähern als Reittier und Bote beliebt."
+      }
+    },
+    "23": {
+      "name": "Mewlip",
+      "description": "Jenseits der Merlockberge, jenseits des Sumpfes von Tode leben die Mewlips. Diese bleichen Wesen mit Spinnenfingern lauern in dunklen Tümpeln und nähren sich von den Knochen unachtsamer Wanderer. Hungrig funkeln ihre Augen im Dunkel.",
+      "minimum": "Ein lauerndes Sumpfwesen.",
+      "emberfall": {
+        "name": "Schlammlauerer",
+        "description": "Bleiche Finger spreizen sich wie Spinnenbeine über stehendem Wasser. Ein Schlammlauerer ist aus den verlassenen Abflussbecken gekrochen, beladen mit Schätzen von den Gebeinen ertrunkener Reisender. Um seine hungrigen Augen scheint das Licht zu schwinden."
+      }
+    },
+    "31": {
+      "name": "Orkspäher",
+      "description": "Mit flinken Augen späht dieser Ork nach Eindringlingen, während er geübt durch die dunklen Stollen schleicht. Entdeckt er dich, warnt er mit schrillem Schrei alles Ungetier in Hörweite und verschwindet im Schatten.",
+      "minimum": "Ein verstohlen schleichender Orkspäher.",
+      "emberfall": {
+        "description": "An jeder Kreuzung hält der Späher inne und lauscht, die kleine Klinge eng am Körper. Er kennt die Wartungsgänge und ihre Schlösser. Entdeckt er einen Eindringling, trägt sein schriller Alarm weit über die nächste Biegung hinaus."
+      }
+    },
+    "32": {
+      "name": "Spinnenjunges",
+      "description": "Ungeheure Spinnen, kaum geschlüpft und schon so hoch wie ein Hund. Wohl wären sie kaum gefährlich, wäre da nicht ihr giftiger Biss …",
+      "minimum": "Ungeheure Spinnen, kaum geschlüpft und schon so hoch wie ein Hund.",
+      "emberfall": {
+        "description": "Schon frisch geschlüpft ist diese Spinne so hoch wie ein Hund. Die Beine wirken zu lang für ihren Körper, doch die Fänge sind voll entwickelt und nass von Gift. Geschwister sammeln sich in der Nähe und ertasten mit unsicheren Schritten den Boden."
+      }
+    },
+    "33": {
+      "name": "Blaue Schlange",
+      "description": "Eine mannslange Schlange im Panzer aus harten blauen Schuppen, die wie Eis glitzern. Bittere Kälte umgibt sie. Wo ihr Leib auf dem Stein ruhte, setzt sich Reif an.",
+      "minimum": "Eine mannslange Schlange im Panzer aus harten blauen Schuppen, die wie Eis glitzern.",
+      "emberfall": {
+        "description": "Blaue Schuppen liegen dicht über dem mannslangen Schlangenleib. Reif zeichnet seine Windungen nach, zwischen den Kiefern sammelt sich eine blasse Wolke. Die eigene Atemkälte erträgt die Schlange gut, mit Feuer steht es anders."
+      }
+    },
+    "41": {
+      "name": "Orksoldat",
+      "description": "Eine von Morgoths grimmigen Verhöhnungen der Erstgeborenen. In schwarzem Leder, mit grobem Schwert und Schild dient er als Soldat in Bauglirs dunklen Heeren.",
+      "minimum": "Eine von Morgoths grimmigen Verhöhnungen der Erstgeborenen.",
+      "emberfall": {
+        "description": "Schwarzes Leder, ein verbeulter Schild und ein brauchbares Schwert kennzeichnen einen einfachen Soldaten der Festungswache. Durch Türen, über Schutt und zerstörte Übergänge hält er Schritt mit seinen Gefährten. Selbst in diesem vernachlässigten Gang besteht die Zucht des Regiments fort.",
+        "minimum": "Eine von Varkeshs grimmigen Verhöhnungen der Erstgeborenen."
+      }
+    },
+    "42": {
+      "name": "Wahndorn",
+      "description": "Vor allem tief in Taur-nu-Fuin wächst diese Pflanze. Wanderer fürchten sie mehr als Wölfe, denn das Gift ihrer Dornen kann in den Wahnsinn treiben.",
+      "minimum": "Eine Dornpflanze aus Taur-nu-Fuin.",
+      "emberfall": {
+        "description": "Ein Dornbusch sprengt die Reste eines überfluteten Kräutergartens. Tropfen an den Spitzen tragen ein Gift, das beim Ritzen der Haut die Gedanken verwirrt. Der Busch kann niemandem folgen, doch schon ein Streifen im Vorbeigehen mag genügen.",
+        "minimum": "Eine Dornpflanze aus dem Rostgarten."
+      }
+    },
+    "43": {
+      "name": "Aaskrähe",
+      "description": "Ein widerlicher Vogel, den Morgoth mit den Crebain züchtete, um seine Feinde zu hetzen und zu quälen. Ohne Zögern fällt er über jede ungeschützte Stelle her und hackt mit grausamem Schnabel nach Gesicht und Augen.",
+      "minimum": "Ein widerlicher Vogel, den Morgoth mit den Crebain züchtete, um seine Feinde zu hetzen und zu quälen.",
+      "emberfall": {
+        "description": "Die Spitze des Hakenschnabels ist dunkel und zerkratzt. Zur Jagd aus nächster Nähe gezüchtet flattert der Vogel an gepanzerten Gliedern vorbei auf ungeschützte Gesichter zu. Sein kleiner Gefährte bleibt nahe und wartet auf die nächste Gelegenheit, nach den Augen zu hacken.",
+        "minimum": "Ein widerlicher Vogel, den Varkesh mit den Schlackenkrähen züchtete, um seine Feinde zu hetzen und zu quälen."
+      }
+    },
+    "44": {
+      "name": "Brutspinne",
+      "description": "Eine riesige, schwerfällige Spinne mit Eipaketen auf dem Rücken. Dunkle Flüssigkeit benetzt ihre haarigen Beißwerkzeuge.",
+      "minimum": "Eine riesige, schwerfällige Spinne mit Eipaketen auf dem Rücken.",
+      "emberfall": {
+        "description": "Wie blasse Fruchttrauben bedecken Eipakete den Rücken der schweren Spinne. Dunkles Gift glänzt an den borstigen Mundwerkzeugen. Bei jeder Bewegung zittern und platzen die Eier. Junge schwärmen um ihre gewaltige Mutter aus."
+      }
+    },
+    "51": {
+      "name": "Orkbogenschütze",
+      "description": "Ein Ork, geübt im Umgang mit dem Kurzbogen, einer plumpen Nachahmung der Waffen der Eldar. Aus sicherem Dunkel schießt er seine Pfeile. Was ihm an Anmut und Können der Erstgeborenen fehlt, machen Überzahl und Bosheit wett.",
+      "minimum": "Ein Ork aus Morgoths Heer.",
+      "emberfall": {
+        "description": "Der Schütze spannt einen groben Kurzbogen mit der Sicherheit langer Übung in engen Gängen. Seine Gefährten lassen ihm Raum, an ihren Schultern vorbeizuschießen. Wer ihn erreicht, dem antwortet eine Klinge, die noch in der Scheide ruht.",
+        "minimum": "Ein Ork aus Varkeshs Heer."
+      }
+    },
+    "52": {
+      "name": "Weißer Wolf",
+      "description": "Ein großer weißer Wolf aus den Eiswüsten nördlich von Angband, in die sich selbst Orks kaum wagen. Dichtes Fell schützt ihn vor grimmiger Kälte. Seine Kiefer zermalmen Knochen.",
+      "minimum": "Ein großer weißer Wolf aus den Eiswüsten nördlich von Angband, in die sich selbst Orks kaum wagen.",
+      "emberfall": {
+        "description": "Ein weißes Fell, dicht genug für die ungeschützten Nordufer, bedeckt diesen kräftigen Wolf. Reif im Barthaar stört ihn nicht. Er bleibt dicht beim Rudel und öffnet die Kiefer, die tiefe Wunden reißen, sobald die Beute sich abwendet.",
+        "minimum": "Ein großer weißer Wolf aus den Eiswüsten nördlich von der Karthfeste, in die sich selbst Orks kaum wagen."
+      }
+    },
+    "53": {
+      "name": "Rote Schlange",
+      "description": "Eine mannslange Schlange, deren mattrote Schuppen heftige Hitze ausstrahlen. Die Luft flimmert und verzerrt sich über ihr. Wo ihr Bauch ruhte, ist der Stein schwarz versengt.",
+      "minimum": "Eine mannslange Schlange, deren mattrote Schuppen heftige Hitze ausstrahlen.",
+      "emberfall": {
+        "description": "Mattrote Schuppen schimmern über einem von Ofenruß geschwärzten Bauch. Hitze verzerrt die Luft um die Windungen. Im offenen Maul flackert Feuer. An heißen Leitungen ist die Schlange zu Hause, Kälte empfinge sie unfreundlicher."
+      }
+    },
+    "54": {
+      "name": "Gorgol der Schlächter",
+      "description": "Gorgol verdankt seinen Namen dem Abschlachten von Gefangenen, mit dem er seinen Kriegern die Furcht vor seinem Zorn einbläut. Für einen Orkhauptmann ist er groß. Altes Blut färbt sein schweres Hackbeil dunkel. Sein Rudel folgt ihm aus Angst, nicht aus Treue.",
+      "minimum": "Ein Orkhauptmann, den seine eigene Schar fürchtet.",
+      "emberfall": {
+        "name": "Urzhek der Schlächter",
+        "description": "Urzhek führte einst einen Schlachthof für die Festungsküchen und nahm das Hackbeil zu den Wettkämpfen des Regiments mit. Seine brutalen Siege machten ihn zum Hauptmann. Die Soldaten folgen seinem Ruf schnell. Sie haben gesehen, was die blutdunkle Klinge mit den Auserwählten macht."
+      }
+    },
+    "61": {
+      "name": "Orkkrieger",
+      "description": "Größer und wilder als gewöhnliche Orks hat dieser Krieger die grausamen Übungsgruben Angbands überlebt. Mit schwerer Axt stürmt er kopfüber ins Gefecht und bleckt knurrend eisenbeschlagene Zähne.",
+      "minimum": "Ein kampferprobter Orkkrieger.",
+      "emberfall": {
+        "description": "Unter dem verbeulten Helm bleckt der Krieger eisenbeschlagene Zähne. Die schwere Axt im Griff beugt er sich vor, als schätze er die Strecke zum Ansturm. Auf dem Übungsplatz lernte er, sein Gewicht einzusetzen, ehe der Gegner Deckung findet."
+      }
+    },
+    "62": {
+      "name": "Schwertspinne",
+      "description": "Eine riesige schwarze Spinne mit schwertscharfen Kiefern, gezüchtet in den dunklen Gruben unter Angband. Sie ist beunruhigend schnell und durchbeißt Leder so leicht wie Fleisch.",
+      "minimum": "Eine riesige schwarze Spinne mit schwertscharfen Kiefern, gezüchtet in den dunklen Gruben unter Angband.",
+      "emberfall": {
+        "description": "Eine glänzend schwarze Spinne spreizt die Beine über den Gang. Die langen Kiefer schließen sich wie zwei Klingen, trotz der Lederfetzen darunter sind die Schneiden blank. Auf ihrem erwählten Fleck wartet sie auf einen Bissen, der sich lohnt.",
+        "minimum": "Eine riesige schwarze Spinne mit schwertscharfen Kiefern, gezüchtet in den dunklen Gruben unter der Karthfeste."
+      }
+    },
+    "63": {
+      "name": "Crebain",
+      "description": "Crebain sind dunkle Krähen, von Morgoths Dienern als Spione und Späher gezüchtet. Ihre rauen Schreie verraten dich nahen Feinden. Ihren scharfen Augen entgeht keine Regung in den Schatten unter ihnen.",
+      "minimum": "Crebain sind dunkle Krähen, von Morgoths Dienern als Spione und Späher gezüchtet.",
+      "emberfall": {
+        "name": "Schlackenkrähen",
+        "description": "Schlackenkrähen trugen einst Nachrichtenbänder zwischen den Gießereien. Dieser Schwarm hat härteren Dienst gelernt. Er späht in Gängen nach Fremden und meldet sie mit rauem Geschrei. Aus der Nähe schlagen die Schnäbel überraschend tiefe Wunden.",
+        "minimum": "Schlackenkrähen sind dunkle Krähen, von Varkeshs Dienern als Spione und Späher gezüchtet."
+      }
+    },
+    "64": {
+      "name": "Phantom",
+      "description": "Ein blasser Schemen, einst vielleicht Mensch oder Elb, durch schwarze Künste in Morgoths Dienst an die Schattenwelt gebunden. Ungesehen durchstreift es die Hallen. Wen es berührt, den packt ein Grauen, gegen das alle Vernunft machtlos ist.",
+      "minimum": "Ein verblasster Geist, an die Schattenwelt gebunden.",
+      "emberfall": {
+        "description": "Wo kein Körper zu sehen ist, streift etwas dein Bewusstsein. Das Phantom ist der beschädigte Rest eines Lebens, gefangen in einer missglückten Rückholung. Es treibt durch Gänge, die einst heimführten. Seine Berührung bringt jähen Schrecken, während das Licht ringsum schwindet."
+      }
+    },
+    "71": {
+      "name": "Giftspinne",
+      "description": "Eine Giftspinne, wie das Volk sie nennt, groß wie ein Jagdhund und dicht mit dunklen Borsten besetzt. In Netzen aus tödlicher Seide fängt sie Unachtsame. In ihren bleichen Glotzaugen glänzt ein fast verständiger Hunger.",
+      "minimum": "Eine große, dunkelborstige Spinne.",
+      "emberfall": {
+        "name": "Hakenspinner",
+        "description": "Borsten bedecken den hundsgroßen Hakenspinner bis auf die bleichen, geschwollenen Augen. Er prüft die Luft und spannt Fäden über einen wahrscheinlichen Zugang. Sein Biss kann die Beute hilflos machen, bis die Seide sie umschließt."
+      }
+    },
+    "72": {
+      "name": "Nachtdorn",
+      "description": "Diese verkrüppelte Ausgeburt von Morgoths Bosheit saugt das Licht aus der Luft und hinterlässt kalte Finsternis. Zuerst sah man sie durch Angbands lichtlose Hallen kriechen. Seither hat sie in vielen Höhlen Wurzeln geschlagen.",
+      "minimum": "Ein krummer Auswuchs von Morgoths Bosheit.",
+      "emberfall": {
+        "description": "Schwarze Stängel verknoten sich unter Hakendornen. Die Pflanze hat einen stillgelegten Kanal so dicht überwuchert, dass kaum Licht zu ihren Wurzeln dringt. Sie bleibt am Ort, doch ihre schweren Spitzen strafen jeden in Reichweite.",
+        "minimum": "Ein krummer Auswuchs von Varkeshs Bosheit."
+      }
+    },
+    "73": {
+      "name": "Grüne Schlange",
+      "description": "Eine mannslange Schlange, deren grün gesprenkelte Schuppen von üblem Schleim glänzen. Verwesungsgeruch umgibt sie. Selbst die Luft, die sie atmet, wird faulig und giftig.",
+      "minimum": "Eine mannslange Schlange, deren grün gesprenkelte Schuppen von üblem Schleim glänzen.",
+      "emberfall": {
+        "description": "Feuchter Glanz liegt auf den grün gefleckten Schuppen der mannslangen Schlange. Sie hebt den Kopf durch den sauren Dunst um ihr Maul. Giftiger Atem verlängert die Reichweite der unscheinbaren Fänge weit über die Körperlänge hinaus."
+      }
+    },
+    "74": {
+      "name": "Bergtroll",
+      "description": "Ein hochgewachsener Troll aus den Bergen nördlich von Angband, wo Morgoths Diener die ersten seiner Art züchteten. Seine Haut ist hart wie Stein. Er fürchtet allein das Tageslicht, das ihn wieder zu dem Fels machen würde, aus dem er entstand.",
+      "minimum": "Ein hochgewachsener Troll aus den Bergen nördlich von Angband, wo Morgoths Diener die ersten seiner Art züchteten.",
+      "emberfall": {
+        "description": "Gebückt steht ein Bergtroll unter der Decke, seine raue Haut gleicht verwittertem Fels. Alte Wunden an den dicken Armen schließen sich. Seine Hiebe schleudern Gegner zurück, doch vor dem Licht im Gang zuckt er zusammen.",
+        "minimum": "Ein hochgewachsener Troll aus den Bergen nördlich von der Karthfeste, wo Varkeshs Diener die ersten seiner Art züchteten."
+      }
+    },
+    "75": {
+      "name": "Zerlumpter Wiedergänger",
+      "description": "Ein elender Untoter in den längst zu Fetzen vermoderten Resten eines Leichentuchs. Aller Grabschätze beraubt irrt er in hohlem Zorn durch die Hallen und greift nach den Lebenden. Seine Finger rauben Fleisch und Bein die Gewandtheit.",
+      "minimum": "Ein elender Untoter in den längst zu Fetzen vermoderten Resten eines Leichentuchs.",
+      "emberfall": {
+        "description": "Fetzen eines Leichentuchs hängen an diesem ruhelosen Toten. Längst sind die Grabbeigaben fort, geblieben ist eifersüchtiger Zorn ohne etwas zu bewachen. Verdorrte Finger machen lebende Hände langsam und ungeschickt, während sich ringsum widernatürliches Dunkel sammelt."
+      }
+    },
+    "76": {
+      "name": "Baugon der Gnadenlose",
+      "description": "Durch jahrelange Überfälle auf die Eldar gestählt, regiert Orkhauptmann Baugon seine Schar mit Angst. Er ist stolz auf jeden Gefangenen, der lebend Angband erreicht. Seine Leute wissen, was Versagern blüht. Seine grausame Kraft ist die eines Orks allein, kein Geist steht dahinter.",
+      "minimum": "Durch jahrelange Überfälle auf die Eldar gestählt, regiert Orkhauptmann Baugon seine Schar mit Angst.",
+      "emberfall": {
+        "name": "Krask der Gnadenlose",
+        "description": "Krask führt die Gefangenenzüge zu den unteren Minen. Seinen Bogen hält er griffbereit, jeder Gefangene in Bewegung ist ein weiteres Ziel zum Abschätzen und Treffen. Die Eskorte weiß, dass seine Geduld mit der ersten Verspätung endet.",
+        "minimum": "Durch jahrelange Überfälle auf die Ersten Siedler gestählt, regiert Orkhauptmann Krask seine Schar mit Angst."
+      }
+    },
+    "81": {
+      "name": "Orkstreiter",
+      "description": "Ein Sieger aus den grausamen Kampfgruben Angbands, wo sich Orks vor Morgoths Hauptleuten bewähren. Unzählige Kämpfe haben ihn gezeichnet. Er trägt vortreffliche Rüstung. Seine schartige Streitaxt ist vom Blut der eigenen Art so dunkel wie von dem seiner Feinde.",
+      "minimum": "Ein Sieger aus den Kampfgruben der Orks.",
+      "emberfall": {
+        "description": "Eine feine Rüstung sitzt schlecht über den Narben der Arena. Die schartige Axt dieses Kämpfers hat viele Rivalen und mehrere Besitzer überdauert. Er mustert dich ohne Eile, gewohnt, dem nächsten Gegner entgegenzutreten, sobald der letzte hinausgetragen wurde."
+      }
+    },
+    "82": {
+      "name": "Ostlingkrieger",
+      "description": "Ein Krieger der Ostlinge, eines jener Völker, die nach Beleriand kamen und den Herren der Eldar Treue schworen, bis Morgoths Versprechen süßer klangen. Mit grober Klinge und Schild kämpft er nun allein für den Dunklen Herrn.",
+      "minimum": "Ein Krieger der Ostlinge.",
+      "emberfall": {
+        "name": "Krieger der Uferländer",
+        "description": "Ein Fußsoldat der Uferländer trägt das Abzeichen eines mit Korn und Schuldenerlass erkauften Aufgebots. Sein verwitterter Schild ist sorgfältig festgeschnallt, die kurze Klinge oft gebraucht. Neben seinen Gefährten hält er stand, den Schild stets zwischen sich und dem Feind.",
+        "minimum": "Ein Krieger der Uferländer."
+      }
+    },
+    "83": {
+      "name": "Brummhorn",
+      "description": "Eine ungeheure Wespe, größer als jedes natürliche Insekt, aus den vergifteten Gruben unter Angband. Ihre Flügel erfüllen die Luft mit irrsinnigem Dröhnen. Das Gift ihres Stachels kann selbst Starke in Verwirrung und Verzweiflung stürzen.",
+      "minimum": "Eine ungeheure Wespe, größer als jedes natürliche Insekt, aus den vergifteten Gruben unter Angband.",
+      "emberfall": {
+        "description": "Die Flügel der riesigen Wespe erzeugen ein mahlendes Dröhnen. Unberechenbar schwirrt sie um ihre Gefährten, ehe sie mit spitzem Hinterleib vorstößt. Das Gift ihres Stachels verwirrt und erschwert es den Opfern, ihre Umgebung einzuschätzen.",
+        "minimum": "Eine ungeheure Wespe, größer als jedes natürliche Insekt, aus den vergifteten Gruben unter der Karthfeste."
+      }
+    },
+    "84": {
+      "name": "Balcmeg der Rastlose",
+      "description": "Ein gewaltiger Orkstreiter in dickem schwarzem Panzer mit Schild und schartiger Axt. Der vernarbte, grimmige Balcmeg verdankt seinen Namen der Jagd. Niemals hält er inne, niemals ruht er, noch keiner entkam ihm. Seine Schar folgt ihm aus Furcht.",
+      "minimum": "Ein gewaltiger Orkstreiter in dickem schwarzem Panzer mit Schild und schartiger Axt.",
+      "emberfall": {
+        "name": "Drezhak der Rastlose",
+        "description": "Platten besiegter Rivalen flicken Drezhaks schweren schwarzen Panzer. Schild und tief gekerbte Axt sind seiner massigen Gestalt angepasst. Einst trieb er rückständigen Schmiedezehnt ein, heute schlichtet er größere Streitigkeiten der Garnison."
+      }
+    },
+    "85": {
+      "name": "Lug der Entstellte",
+      "description": "Ein kleiner, ausnehmend hässlicher Ork, die entstellteste von Morgoths Spottgestalten. Trotz seines elenden Äußeren ist Lug erstaunlich gewandt und wirft die kurze breite Klinge von Hand zu Hand. Seine Hiebe treffen dort, wo sie am tiefsten verwunden. Kaum einer überlebt seine Zuwendung lange.",
+      "minimum": "Ein kleiner, ausnehmend hässlicher Ork, die entstellteste von Morgoths Spottgestalten.",
+      "emberfall": {
+        "name": "Ozzek der Entstellte",
+        "description": "Ozzeks kleiner, krummer Leib scheint kaum zu seinem breiten Messer zu passen, bis er sich bewegt. Mit beängstigender Genauigkeit wechselt die Klinge die Hand, auf der Suche nach weichen Lücken im Panzer. Die Wundärzte der Festung erkennen seine Arbeit an der Grausamkeit der Wunden.",
+        "minimum": "Ein kleiner, ausnehmend hässlicher Ork, die entstellteste von Varkeshs Spottgestalten."
+      }
+    },
+    "91": {
+      "name": "Orkhauptmann",
+      "description": "Ein Ork, der sich mit Blut und List seinen Rang erkämpft hat. Er schreitet selbstbewusst wie einer, der geringere Orks unter seiner Ferse zertrat. Seine schartige Klinge erzählt von Siegen in Angbands dunklen Hallen.",
+      "minimum": "Ein Ork, der sich mit Blut und List seinen Rang erkämpft hat.",
+      "emberfall": {
+        "description": "Auf den zerschlagenen Panzer dieses Veteranen wurde ein Hauptmannsabzeichen gehämmert. Sein Schwert trägt für jeden Feldzug längs der Abflusswege eine eigene Kerbe. Soldaten ringsum achten auf seine Zeichen, bereit, neuen Mut zu fassen, wenn er sie zurück in die Schlacht ruft."
+      }
+    },
+    "92": {
+      "name": "Warg",
+      "description": "Ein Warg, in den Gruben Angbands größer und listiger gezüchtet als jeder gewöhnliche Wolf. Orkführer reiten auf ihnen. Ihr scharfer Verstand macht sie zu gefährlichen Jägern.",
+      "minimum": "Ein Warg, in den Gruben Angbands größer und listiger gezüchtet als jeder gewöhnliche Wolf.",
+      "emberfall": {
+        "description": "Größer als ein Zwingerwolf wurde dieses breitrückige Jagdtier für gepanzerte Reiter gezüchtet. Mit beunruhigender Intelligenz prüft es Türen und Hindernisse. Im Rudel fasst es Mut, nah genug heranzudrängen, um mit langen Fängen Fleisch aus ungeschützten Gliedern zu reißen.",
+        "minimum": "Ein Warg, in den Gruben der Karthfeste größer und listiger gezüchtet als jeder gewöhnliche Wolf."
+      }
+    },
+    "93": {
+      "name": "Grabgeist",
+      "description": "Ein Geist, durch Totenbeschwörung in Morgoths Dienst an die Erde gebunden und in ein faulendes Leichentuch gehüllt. Er bewacht seine Grabbeigaben. Die Berührung seiner verdorrten Hand entzieht lebendem Fleisch die Kraft.",
+      "minimum": "Ein Geist im faulenden Leichentuch.",
+      "emberfall": {
+        "description": "In faulendem Tuch steht eine Leiche bei ihren Grabbeigaben. Die defekte Maschine, die sie bewegt, hat ihre Bindung an den Schatz bewahrt. Ihr Griff raubt Muskelkraft, gemurmelte Riten ziehen Dunkel heran und hemmen die Schritte des Opfers."
+      }
+    },
+    "94": {
+      "name": "Dunkle Schlange",
+      "description": "Eine in Morgoths Finsternis geschaffene Schlange, deren Schuppen jedes Licht verschlingen. Auf ihrem Weg vertiefen sich die Schatten. Ihr Atem trägt eine Kälte, die den Geist erstickt.",
+      "minimum": "Eine in Morgoths Finsternis geschaffene Schlange, deren Schuppen jedes Licht verschlingen.",
+      "emberfall": {
+        "description": "Die Schuppen schlucken jede Spiegelung, nur der aufgerichtete Umriss bleibt. Dichter schwarzer Dampf quillt zwischen den Fängen hervor. Der Biss ist gefährlich genug, doch die ausgeatmete Finsternis erreicht auch den, der sich in sicherer Entfernung glaubt.",
+        "minimum": "Eine in Varkeshs Finsternis geschaffene Schlange, deren Schuppen jedes Licht verschlingen."
+      }
+    },
+    "95": {
+      "name": "Orcobal, Streiter der Orks",
+      "description": "Mit starkem Arm und skrupelloser List stieg Orcobal in Morgoths Orkheeren auf. Er trägt Narben aus hundert Schlachten gegen die Eldar. Selbst Hauptleute, die ihn verabscheuen, achten ihn. Die Noldor verfluchen seinen Namen in ihren Liedern, denn im Schatten Thangorodrims erschlug er viele ihrer Sippe.",
+      "minimum": "Mit starkem Arm und skrupelloser List stieg Orcobal in Morgoths Orkheeren auf.",
+      "emberfall": {
+        "name": "Karzhek, Streiter der Orks",
+        "description": "Karzhek wurde zum Streiter, als er Meuterern in den unteren Werken die verlorene Lohnkasse abnahm. Noch trägt er die besten Teile ihrer Rüstungen, seinem kräftigen Leib angepasst. Sein Gefolge gehorcht knappen Befehlen. Die schwere Waffe erklärt das Ende der Meuterei.",
+        "minimum": "Mit starkem Arm und skrupelloser List stieg Karzhek in Varkeshs Orkheeren auf."
+      }
+    },
+    "101": {
+      "name": "Flüsternder Schatten",
+      "description": "Flackerndes Dunkel, das sich wie ein Fleck durch die Hallen ausbreitet und beim Fressen vermehrt. Leise Stimmen dringen daraus hervor, sehnsüchtig, lockend. Es flüstern die bereits Verschlungenen und rufen andere zu sich in die Kälte.",
+      "minimum": "Flackerndes Dunkel, das sich wie ein Fleck durch die Hallen ausbreitet und beim Fressen vermehrt.",
+      "emberfall": {
+        "description": "Ein dunkler Fleck flackert über den Boden und lässt viele Münder erahnen. Geflüster überlagert Geflüster, bis die Stimmen ununterscheidbar sind. Der Fleck teilt sich beim Wachsen. Wer ihn berührt, spürt den kalten Schmerz greifbarer Finsternis."
+      }
+    },
+    "102": {
+      "name": "Aufgedunsene Spinne",
+      "description": "Eine ungeheure Spinne aus Ungoliants Brut, der Leib prall von Gift. Ein Biss kann die Beute lähmen, während Verdauungssäfte sie langsam von innen auflösen.",
+      "minimum": "Eine aufgedunsene Spinne aus Ungoliants Brut.",
+      "emberfall": {
+        "description": "Gift hat den Hinterleib der Spinne so aufgetrieben, dass die Beine ihn kaum zu tragen scheinen. Flach am Boden wartet sie neben einer in alte Seide gewickelten Mahlzeit. Beim Öffnen der Kiefer bildet sich an jedem Fang ein dunkler Tropfen.",
+        "minimum": "Eine aufgedunsene Spinne aus Uzzaras Brut."
+      }
+    },
+    "103": {
+      "name": "Ostlingbogenschütze",
+      "description": "Ein Bogenschütze der Ostlinge, Morgoth verschworen. Mit schönen Worten kam sein Volk nach Beleriand, doch finstere Versprechen erkauften seine Treue. Mühelos spannt er den Bogen. Aus dem Schatten trafen seine Pfeile schon manchen Elbenfürsten tödlich.",
+      "minimum": "Ein Bogenschütze der Ostlinge, Morgoth verschworen.",
+      "emberfall": {
+        "name": "Bogenschütze der Uferländer",
+        "description": "Der Bogenschütze der Uferländer hat seinen Bogen gegen Feuchtigkeit mit Stoff umwickelt. Seine sparsame Haltung verrät Jahre auf langen Dämmen. Am Gürtel hängt ein Messer, doch sein Blick gilt allein der freien Bahn zwischen Bogen und Ziel.",
+        "minimum": "Ein Bogenschütze der Uferländer, Varkesh verschworen."
+      }
+    },
+    "104": {
+      "name": "Missgestaltete Fledermaus",
+      "description": "Eine Fledermaus, durch Morgoths Verderbnis jeder natürlichen Gestalt beraubt. Lange krumme Fänge im grotesk verformten Kopf saugen die Kraft aus dem Fleisch, das sie durchbohren. Ihr verkrüppelter Leib lässt ihre Schnelligkeit kaum erahnen.",
+      "minimum": "Eine Fledermaus, durch Morgoths Verderbnis jeder natürlichen Gestalt beraubt.",
+      "emberfall": {
+        "description": "Der unebene Schädel und die schiefen Flügel lassen diese Fledermaus schlecht zusammengebaut wirken. Sie fliegt viel schneller, als ihr Äußeres vermuten lässt. Lange krumme Zähne erschöpfen die Opfer und schwächen ihre Widerstandskraft gegen den nächsten Angriff.",
+        "minimum": "Eine Fledermaus, durch Varkeshs Verderbnis jeder natürlichen Gestalt beraubt."
+      }
+    },
+    "105": {
+      "name": "Othrod der Orkfürst",
+      "description": "Ein überaus listiger Orkfürst, der Morgoth lange genug dient, um seine Gunst zu genießen. Schwere Rüstung umschließt seinen mächtigen Leib. Schwert und Peitsche führt er gleich geschickt. Seine Grausamkeit gegen Untergebene wie Gefangene macht seinen Namen in Angbands Heeren gefürchtet.",
+      "minimum": "Ein überaus listiger Orkfürst, der Morgoth lange genug dient, um seine Gunst zu genießen.",
+      "emberfall": {
+        "name": "Orrhod der Orkfürst",
+        "description": "Orrhod beherrscht die Vorratshäuser der Garnison. Seine Wachen essen besser als die meisten Soldaten der Festung. Schwer gepanzert straft er Widerstand mit Schwert und Peitsche und reißt Waffen aus Händen. Unter Druck ruft er seine Leute nach vorn.",
+        "minimum": "Ein überaus listiger Orkfürst, der Varkesh lange genug dient, um seine Gunst zu genießen."
+      }
+    },
+    "111": {
+      "name": "Schneetroll",
+      "description": "Ein Schneetroll aus den Eiswüsten des hohen Nordens. Seine weiße Haut verschmilzt mit Eis und Schnee. Seine Klauen zerreißen Stahl. Kälte, die schwächere Geschöpfe tötet, macht ihn nur stärker.",
+      "minimum": "Ein Schneetroll aus den Eiswüsten des hohen Nordens.",
+      "emberfall": {
+        "description": "Weiße Haut bedeckt den Troll wie festgepresster Schnee. Seine Hände stoßen Gegner zurück und um die Zähne bildet sich Reif. Kälte stört ihn kaum, Flammen hingegen versengen die blasse Haut unerwartet leicht."
+      }
+    },
+    "112": {
+      "name": "Grabunhold",
+      "description": "Ein Geist, durch dunklen Zauber an die Erde gekettet und von Mandos’ Hallen ausgeschlossen. In zerfetzten Grabtüchern spukt er in seiner Grabkammer. Die Kälte, die von ihm ausgeht, erfasst die Seele ebenso wie den Leib.",
+      "minimum": "Ein Geist, durch dunklen Zauber an die Erde gekettet und von Mandos’ Hallen ausgeschlossen.",
+      "emberfall": {
+        "description": "Die Grabkammer bewahrte die Kleidung des Unholds vor völligem Zerfall. Eine nie vollendete Rückholung bindet ihn hier. Dunkelheit und hemmende Worte umgeben ihn. Seine Berührung trübt die innere Klarheit, aus der Stimme und Entschlossenheit schöpfen.",
+        "minimum": "Ein Geist, durch dunklen Zauber an die Erde gekettet und von der Halle der Rückkehr ausgeschlossen."
+      }
+    },
+    "113": {
+      "name": "Lauernder Schrecken",
+      "description": "Geduldig und reglos wartet es im tiefsten Tintenschwarz des Verlieses, ganz Klaue und Zahn. Sein Biss reißt Wunden und hält fest. Das Grauen, das es verströmt, kann selbst den Willen der Tapfersten brechen.",
+      "minimum": "Ein lauerndes Wesen mit Klauen und Zähnen.",
+      "emberfall": {
+        "description": "Einmal schaben Klauen im Dunkel, dann schweigen sie. Der lauernde Schrecken wartet, bis sein schwaches Auge eine nahe Gestalt erkennt. Sein festhaltender Biss kann das Opfer hilflos machen, die ausgestrahlte Furcht erschwert jede Annäherung."
+      }
+    },
+    "114": {
+      "name": "Riese",
+      "description": "Ein Riese aus Morgoths Heeren, drei Mann hoch, mit gewaltiger Keule. Seit vor dem ersten Sonnenaufgang dienen diese Unholde dem Dunklen Herrn. Schrecklich ist ihre Kraft anzusehen. Von fern schleudern sie Felsbrocken auf ihre Feinde.",
+      "minimum": "Ein Riese aus Morgoths Heeren, drei Mann hoch, mit gewaltiger Keule.",
+      "emberfall": {
+        "description": "Die Keule des Riesen stammt aus einem Tragbalken. Alte Bolzenlöcher folgen der Maserung. Er überragt menschliche Soldaten und trägt Steine wie Schleuderkugeln. Einen fernen Feind trifft womöglich ein Felsblock, ehe er die große Holzwaffe erreicht.",
+        "minimum": "Ein Riese aus Varkeshs Heeren, drei Mann hoch, mit gewaltiger Keule."
+      }
+    },
+    "115": {
+      "name": "Uldor der Verfluchte",
+      "description": "Uldor, Sohn Ulfangs des Schwarzen, führte die Ostlinge beim Verrat in der Nirnaeth Arnoediad an. Mitten im Kampf, den Sieg zum Greifen nah, wandte sich sein Heer gegen Fëanors Söhne. Sein Verrat vernichtete Maedhros’ Bund und brachte ihm ewige Schande. Maglor erschlug ihn, doch der Fluch auf seinem Namen bleibt bestehen – Uldor der Verfluchte.",
+      "minimum": "Uldor, Sohn Ulfangs des Schwarzen, führte die Ostlinge beim Verrat in der Nirnaeth Arnoediad an.",
+      "emberfall": {
+        "name": "Varrek der Verfluchte",
+        "description": "Während einer Hungersnot hielt Varrek die Zollbrücken und lernte, jeden Übergang als Schussbahn zu sehen. Er hält die Eskorte nahe und den Bogen gespannt. Seine Pfeile lähmen Reisende und lassen Zeit, den Preis einzutreiben, den die Welt ihm noch zu schulden scheint.",
+        "minimum": "Varrek, Sohn Zarvoks des Schwarzen, führte die Uferländer beim Verrat in der Schlacht der geborstenen Deiche an."
+      }
+    },
+    "117": {
+      "name": "Brodda, Herr der Ostlinge",
+      "description": "Ein grausamer Ostling, der nach der Nirnaeth Arnoediad mit eiserner Faust über Dor-lomin herrschte. Er knechtete die Leute aus Húrins Haus. Túrin sollte ihn laut Weissagung erschlagen, doch das Schicksal wurde geändert. Die dunkle Macht bindet seinen Geist noch hier.",
+      "minimum": "Ein grausamer Ostling, der nach der Nirnaeth Arnoediad mit eiserner Faust über Dor-lomin herrschte.",
+      "emberfall": {
+        "name": "Borruk, Herr der Uferländer",
+        "description": "Einst gehörten Borruk die Schuldbücher dreier Kanalviertel. Seit einer missglückten Rückholung bewacht er in verfallendem Leib die versiegelten Konten. Seine Berührung raubt Ausdauer und Kraft. Seine Befehle verlangsamen Lebende oder bannen sie reglos vor die Regale.",
+        "minimum": "Ein grausamer Uferländer, der nach der Schlacht der geborstenen Deiche mit eiserner Faust über die Hügelufer herrschte."
+      }
+    },
+    "121": {
+      "name": "Ostlingspion",
+      "description": "Ein Spion des Ostlingheeres, dunkel gekleidet und für lautloses Handwerk gerüstet. Morgoth schleuste diese treulosen Menschen unter die Eldar, um zu flüstern und zu berichten. Sie haben ihre Kunst zu finsterer Vollendung gebracht.",
+      "minimum": "Ein Spion des Ostlingheeres, dunkel gekleidet und für lautloses Handwerk gerüstet.",
+      "emberfall": {
+        "name": "Spion der Uferländer",
+        "description": "Dunkler Stoff bedeckt das Metall an der Ausrüstung dieses Spions der Uferländer. Er bewegt sich vorsichtig wie einer, der fürs Mithören bezahlt wird. Ein kleiner Bogen dient dem stillen Handwerk, doch fliegt er auf, schlägt er rasch Alarm.",
+        "minimum": "Ein Spion aus dem Heer der Uferländer, dunkel gekleidet und für lautloses Handwerk gerüstet."
+      }
+    },
+    "122": {
+      "name": "Schattenfledermaus",
+      "description": "Eine Fledermaus, durch Morgoths Macht zu etwas Wildem, Widernatürlichem verzerrt. Mit Schwingen schwarz wie das Nichts jagt sie in lichtlosen Tiefen. Ihr Schrei lässt das Blut gefrieren. Selbst im Dunkeln findet sie ihre Beute mit unheimlicher Leichtigkeit.",
+      "minimum": "Eine Fledermaus, durch Morgoths Macht zu etwas Wildem, Widernatürlichem verzerrt.",
+      "emberfall": {
+        "description": "Rußschwarze Flügel verschwimmen mit dem Gewölbe. Die Fledermaus kreist durch dunkle Gänge und schnappt nach allem, was ihr Jagdrevier kreuzt. Helles Licht enthüllt den Umriss und lässt sie zurückweichen.",
+        "minimum": "Eine Fledermaus, durch Varkeshs Macht zu etwas Wildem, Widernatürlichem verzerrt."
+      }
+    },
+    "123": {
+      "name": "Sulrauko",
+      "description": "Ein Windgeist, vor dem ersten Sonnenaufgang in Morgoths Dienst gelockt. Unsichtbar und schnell heult er durch Angbands Hallen und schlägt auf jeden ein, der sich seinem finsteren Herrn widersetzt.",
+      "minimum": "Ein Windgeist, vor dem ersten Sonnenaufgang in Morgoths Dienst gelockt.",
+      "emberfall": {
+        "name": "Sturmwiedergänger",
+        "description": "Ein Sturmwiedergänger wirbelt Staub und Kies zu einer wandernden Säule auf. Er entstand beim Bersten einer Druckkammer und bewahrt einen zornigen Rest des Maschinenbefehls, die Luft in Bewegung zu halten. Unsichtbare Schläge treffen alles im Weg, Türen beben bei seiner Nähe.",
+        "minimum": "Ein Windgeist, vor dem ersten Sonnenaufgang in Varkeshs Dienst gelockt."
+      }
+    },
+    "124": {
+      "name": "Feuerdrachenjunges",
+      "description": "Kaum in den Feuergruben geschlüpft, wo Morgoth seine Drachen züchtet, ist dieser Jungdrache schon mannsgroß. Feine Rauchfäden kräuseln sich aus seinen Nüstern, die Schuppen schimmern noch jugendlich zart. Doch sein Feueratem brennt schon Fleisch vom Knochen.",
+      "minimum": "Ein frisch geschlüpfter Feuerdrache.",
+      "emberfall": {
+        "description": "Der junge Feuerdrache ist schon mannsgroß, doch die Schuppen glänzen noch zart. Mit jedem Atemzug entweicht Rauch aus den Nüstern. Neben den unteren Öfen aufgewachsen empfängt er Eindringlinge mit brennenden Zähnen und kurzen Feuerstößen."
+      }
+    },
+    "125": {
+      "name": "Ulfang der Schwarze",
+      "description": "Ulfang der Schwarze, Häuptling der Ostlinge, schwor Fëanors Söhnen falsche Treue und stand heimlich in Morgoths Sold. Sein Verrat in der Nirnaeth Arnoediad zerschlug Maedhros’ Bund und verdammte zahllose Eldar und Edain zu Tod oder Knechtschaft. Listig und erbarmungslos nutzt er jede Blöße.",
+      "minimum": "Ein mit Morgoth verbündeter Ostlinghäuptling.",
+      "emberfall": {
+        "name": "Zarvok der Schwarze",
+        "description": "Zarvok kaufte die Schulden abgelegener Ufersiedlungen und bot ihren Bewohnern Plätze im Gefolge. Darauf gründet seine Macht. Er sucht bei jedem Handel den Vorteil. Seine Stimme sammelt die Getreuen, seine Klinge straft jeden unbedachten Schritt in Reichweite.",
+        "minimum": "Ein mit Varkesh verbündeter Häuptling der Uferländer."
+      }
+    },
+    "126": {
+      "name": "Duruin, Geringster der Balrogs",
+      "description": "Die Valaraukar, Dämonen der Macht, zählen zu Morgoths mächtigsten Dienern und sind weithin gefürchtet. Vor dir steht Duruin, Flamme der Nacht, eine gewaltige Gestalt in Feuer und Schatten. Er führt Flammenschwert und Feuerpeitsche.",
+      "minimum": "Die Valaraukar, Dämonen der Macht, zählen zu Morgoths mächtigsten Dienern und sind weithin gefürchtet.",
+      "emberfall": {
+        "name": "Ashvek, Geringster der Glutdämonen",
+        "description": "Ashvek sollte einen Ofen beaufsichtigen, nachdem die Arbeiter geflohen waren. Jahrelange Hitze verschmolz den Panzer mit der Feuergestalt darunter. Mit brennendem Schwert und waffenfangender Peitsche erfüllt er seine alte Pflicht mit zerstörerischer Worttreue.",
+        "minimum": "Die Glutdämonen, Dämonen der Macht, zählen zu Varkeshs mächtigsten Dienern und sind weithin gefürchtet."
+      }
+    },
+    "131": {
+      "name": "Werwolf",
+      "description": "Kein gewöhnlicher Wolf, sondern ein böser Geist, den Saurons schwarze Kunst in Wolfsgestalt bannte. Diese Wesen dienten auf Tol-in-Gaurhoth als Wächter und Jäger. Ihr Gift bringt langsamen, qualvollen Tod.",
+      "minimum": "Kein gewöhnlicher Wolf, sondern ein böser Geist, den Saurons schwarze Kunst in Wolfsgestalt bannte.",
+      "emberfall": {
+        "description": "Das wolfsähnliche Wesen öffnet Türen fast so geschickt wie ein Mensch. Ein gestohlener Erinnerungsabdruck lenkt den Tierkörper mit dem Ziel eines Jägers. Klauen reißen lange Wunden. Hinter hochgezogenen Lefzen glitzert Gift auf den Zähnen.",
+        "minimum": "Kein gewöhnlicher Wolf, sondern ein böser Geist, den Sareths schwarze Kunst in Wolfsgestalt bannte."
+      }
+    },
+    "132": {
+      "name": "Schattenspinne",
+      "description": "Eine große schwarze Spinne, von klebendem Schatten umhüllt und mit Ungoliants Brut verwandt. Sie lauert im Dunkeln. Ihr Biss kann deinen Augen das Licht rauben.",
+      "minimum": "Eine große schwarze Spinne, von klebendem Schatten umhüllt und mit Ungoliants Brut verwandt.",
+      "emberfall": {
+        "description": "Eine schwarze Spinne kauert im Saum klebender Schatten. Erst wenn die Beine sich bewegen, löst sich der Leib aus dem Dunkel. Ihre Fänge drohen mit mehr als zerrissenem Fleisch. Der Biss kann das Augenlicht in Finsternis tauchen.",
+        "minimum": "Eine große schwarze Spinne, von klebendem Schatten umhüllt und mit Uzzaras Brut verwandt."
+      }
+    },
+    "133": {
+      "name": "Schatten",
+      "description": "Nur eine Verdichtung der Finsternis scheint es, ein Schattenfleck, der sich gegen das schwache Licht bewegt. Doch etwas späht daraus hervor. Vielleicht war es einst ein lebender Geist, dem Morgoths Diener durch dunkle Kunst nur Bosheit und Hunger ließen. Seine Berührung bringt Dunkelheit, die keine Flamme vertreibt.",
+      "minimum": "Ein wandernder Schattenfleck.",
+      "emberfall": {
+        "description": "Ein tieferer Schatten bewegt sich unabhängig vom Fackelschein. Die missglückte Rückholung hinterließ keinen sichtbaren Körper, nur eine hungrige Spur, die durch geschlossene Türen schlüpft. Ihre Berührung verwundet mit Dunkelheit, helles Licht offenbart ihre Zerbrechlichkeit."
+      }
+    },
+    "134": {
+      "name": "Saphirschlange",
+      "description": "Eine große Schlange mit Schuppen aus funkelndem Saphir, uralt und schrecklich. Eiseskälte umgibt sie. Die Luft auf ihrem Weg wird still und kalt, als wäre der Winter selbst in diese dunklen Hallen eingekehrt.",
+      "minimum": "Eine große Schlange mit Schuppen aus funkelndem Saphir, uralt und schrecklich.",
+      "emberfall": {
+        "description": "Harte Saphirschuppen spiegeln Licht in kalten blauen Facetten. Der Biss der großen Schlange trägt stechende Kälte. Beim Einatmen sammelt sich eine Eiswolke. Behaglich ruht sie im Frost, der wärmere Geschöpfe vertreiben würde."
+      }
+    },
+    "135": {
+      "name": "Gilim, Riese von Eruman",
+      "description": "Aus Eruman, dem dunklen Eisland südlich von Valinor, kam Gilim, als Melkor erstmals sein Banner erhob. Dem Winterriesen folgt der Frost. Sein Atem gefriert die Luft, sein Schritt erschüttert den Stein. Lange dient er schon dem Dunklen Herrn, und lange noch wird der Norden seinen Namen verfluchen.",
+      "minimum": "Ein Riese aus den Landen Erumans.",
+      "emberfall": {
+        "name": "Orrusk, Riese der Dürren Krone",
+        "description": "Einst trug Orrusk Eisblöcke mit bloßen Händen zu den Kühlbecken. Die Mannschaften sind fort, doch der Riese folgt mit Keule und Wurfsteinen weiter den Wartungswegen. Reif panzert seine Rüstung. Die Kälte seiner Schläge schmerzt lange im Fleisch.",
+        "minimum": "Ein Riese aus den Landen der Dürren Krone."
+      }
+    },
+    "141": {
+      "name": "Rubinschlange",
+      "description": "Eine große Schlange mit Schuppen aus glänzendem Rubin, verwandt mit den Feuerdrachen der Vorzeit, doch selbst ohne Feueratem. Ihre Windungen strahlen solche Hitze aus, dass der Stein unter ihr birst und sich verformt.",
+      "minimum": "Eine große Schlange mit Rubinschuppen.",
+      "emberfall": {
+        "description": "Rubinrote Facetten bedecken die breiten Windungen der Ofenschlange. Funken glühen hinter den Zähnen, wenn sie das Maul öffnet. Biss und Feueratem tragen die Hitze der Kammern, in denen sie daheim ist."
+      }
+    },
+    "142": {
+      "name": "Kriechender Schrecken",
+      "description": "Flach und schnell kriecht und schlängelt es sich über den Boden auf dich zu, ein Wesen aus Grauen und ätzender Bosheit. Seine Klauen lösen Fleisch und Stein gleichermaßen auf. Sein Schrecken zerreißt dir den Verstand, lange bevor es dich erreicht.",
+      "minimum": "Ein flach dahinkriechender Schrecken.",
+      "emberfall": {
+        "description": "Flach huscht eine Gestalt auf ungleich verteilten Gliedern heran. Säure perlt an den Klauen und ätzt bei jedem Halt den Boden. Schon vor dem ersten möglichen Schlag kommt die Furcht, als sei der Leib nur der nächste Teil der Gefahr."
+      }
+    },
+    "143": {
+      "name": "Ringrauko",
+      "description": "Dieser Rauko, einer der geringeren Geister, die mit Morgoth fielen, erwählte die Kälte statt der Flamme zu seinem Reich. Schwer hängt der Frost in der Luft. Die blass schimmernde Klinge in seiner Hand trinkt die Wärme aus allem, was sie berührt.",
+      "minimum": "Ein gefallener Geist in Morgoths Dienst.",
+      "emberfall": {
+        "name": "Reifwiedergänger",
+        "description": "Ein Reifwiedergänger trägt eine blasse Klinge durch Eisnebel. Der fortwirkende Befehl eines Kühlzaubers hat feindliche Gestalt angenommen. Durch Stahl fließt Kälte in alles Getroffene, doch Hitze stört die gefrorene Form.",
+        "minimum": "Ein gefallener Geist in Varkeshs Dienst."
+      }
+    },
+    "145": {
+      "name": "Delthaur, Balrog des Schreckens",
+      "description": "Manche nennen die Balrogs »Dämonen des Schreckens«. Keiner weckt solches Grauen wie Delthaur. Seine Nähe erfüllt das Herz mit namenloser Angst. Die tapfersten Krieger flohen schreiend vor ihm. Am tiefsten hasst er jene, die tief in der Erde graben. In dunklen Hallen mag er einst einen noch dunkleren Namen tragen – Durins Fluch.",
+      "minimum": "Manche nennen die Balrogs »Dämonen des Schreckens«.",
+      "emberfall": {
+        "name": "Cindrek, Glutdämon des Schreckens",
+        "description": "Cindrek überwachte einst Grabungen unter der Maschine. Noch gelten dem Glutdämon Bergwerkzeuge als Zeichen von Ungehorsam. Feuer läuft über sein Schwert, seine Peitsche fängt Waffen, sein Schrecken zerstreut Arbeiter, ehe er sie erreicht.",
+        "minimum": "Manche nennen die Glutdämonen »Dämonen des Schreckens«, doch keiner weckt solche Angst wie Cindrek."
+      }
+    },
+    "146": {
+      "name": "Nan der Riese",
+      "description": "Nan, Gilims Bruder, ist der Riese des Sommers und des Südens. Wo Gilim Frost bringt, bringt Nan sengende Hitze und zehrende Dürre. Hoch wie ein Baum ragt er auf, in der Rechten die längste Klinge, die du je sahst. Beide Brüder schworen Melkor in der Jugend der Welt Treue und dienen ihm seither.",
+      "minimum": "Nan, Gilims Bruder, ist der Riese des Sommers und des Südens.",
+      "emberfall": {
+        "name": "Borrath der Riese",
+        "description": "Borrath schleppte Bauholz, ehe der Regent Riesen für die Garnison anwarb. Sein Schwert ist fast so lang wie ein Schiffsmast. Er schwingt es mit der gemessenen Kraft eines Arbeiters, der ein Hindernis beseitigt. Wer Abstand hält, dem gilt loses Mauerwerk als Geschoss.",
+        "minimum": "Borrath, Orrusks Bruder, ist der Riese des Sommers und des Südens."
+      }
+    },
+    "151": {
+      "name": "Höhlentroll",
+      "description": "Ein Troll aus den tiefsten Gruben Angbands, die nie ein Licht erreichte. Grau wie nasser Stein ist seine Haut. Ewige, erdrückende Finsternis formte seine massigen, starken Glieder. Aus Furcht vor dem Licht kämpft er umso wilder.",
+      "minimum": "Ein Troll aus den tiefsten Gruben Angbands, die nie ein Licht erreichte.",
+      "emberfall": {
+        "description": "In schweren Falten liegt graue Haut über den kräftigen Gliedern des Höhlentrolls. Er blinzelt gegen das Licht. Halb verheilte Narben spannen sich beim Heben der Arme. Er schlägt Eindringlinge beiseite und beißt nach allem, was in Reichweite bleibt.",
+        "minimum": "Ein Troll aus den tiefsten Gruben der Karthfeste, die nie ein Licht erreichte."
+      }
+    },
+    "152": {
+      "name": "Smaragdschlange",
+      "description": "Eine große Schlange mit Schuppen aus glänzendem Smaragd, gezüchtet in den giftigen Tiefen, wo Morgoths Verderbnis ins Erdreich sickert. Ihre giftigen Dämpfe lassen Fleisch verdorren, ehe sie ihre Zähne einschlägt.",
+      "minimum": "Eine große Schlange mit Smaragdschuppen.",
+      "emberfall": {
+        "description": "Smaragdschuppen gleiten durch sauren Dunst. Nahe den undichten Klärbottichen unter den alten Städten gedieh diese Schlange. Gift sammelt sich auf den Fängen und strömt aus dem Maul, wenn sie einer Bedrohung entgegenatmet."
+      }
+    },
+    "153": {
+      "name": "Eidgespenst",
+      "description": "Der Geist eines Eidbrechers, für den Bruch eines heiligen Schwurs zu ewiger Wanderschaft im Dunkeln verflucht. Unstillbar hungert er nach der Wärme der Lebenden. Seine Berührung raubt alle Lebenskraft. Gelübde ziehen ihn an, denn er will die Schwörenden mit sich in die Verdammnis reißen.",
+      "minimum": "Der Geist eines Eidbrechers, für den Bruch eines heiligen Schwurs zu ewiger Wanderschaft im Dunkeln verflucht.",
+      "emberfall": {
+        "description": "Ein Eidgespenst ist der Rest einer Rückholung, gefangen in der Wiederholung eines unverständlich gewordenen Versprechens. Wie nach Zeugen greift es nach Lebenden. Seine Berührung weckt nagenden Hunger. Die drängenden Worte können Zuhörer bannen, bis sie alles erneut hören."
+      }
+    },
+    "154": {
+      "name": "Katzenkrieger",
+      "description": "Ein Krieger an Tevildos Hof, eine große Katze, die aufrecht wie ein Mensch geht und jeden Menschen an Schnelligkeit übertrifft. Die langen Sichelklauen treffen mit furchtbarer Präzision. Ihren geschmeidigen Bewegungen vermag das Auge kaum zu folgen.",
+      "minimum": "Eine große Kriegerkatze von Tevildos Hof.",
+      "emberfall": {
+        "description": "Mühelos balanciert der Katzenkrieger auf den Hinterbeinen, die langen Klauen über dem Boden. Diese Soldaten schützten Kornspeicher, ehe Razzek ihre Truppe zum eigenen Hof machte. Geschmeidig umkreist er Gegner und tauscht Plätze, um die Klauen an bloßem Fleisch zu halten.",
+        "minimum": "Eine große Kriegerkatze von Razzeks Hof."
+      }
+    },
+    "161": {
+      "name": "Amethystschlange",
+      "description": "Eine große Schlange mit Schuppen aus dunkel funkelndem Amethyst. Von tiefer werdenden Schatten umwallt gleitet sie durch die Hallen. Wer sie im Zwielicht erspäht, bereut es oft, denn dicht hinter ihr folgt die Finsternis.",
+      "minimum": "Eine große Schlange mit Schuppen aus dunkel funkelndem Amethyst.",
+      "emberfall": {
+        "description": "Amethyst funkelt auf schweren Windungen nur dort, wo Licht eine Facette trifft. Dunkelheit quillt im Schlangenmaul auf, ehe die Fänge auseinanderweichen. Dieselbe Finsternis im Biss macht die Nähe so gefährlich wie den Atem."
+      }
+    },
+    "162": {
+      "name": "Kemenrauko",
+      "description": "Ein Geist aus Erde und Stein, von Morgoth zum Wächter seiner tiefen Hallen verdorben. Fels durchdringt er so leicht wie Luft. Seine Schläge zerschmettern Stahl. Selbst Angbands Grundfesten gehorchen seinem Willen.",
+      "minimum": "Ein Geist aus Erde und Stein, von Morgoth zum Wächter seiner tiefen Hallen verdorben.",
+      "emberfall": {
+        "name": "Steinwiedergänger",
+        "description": "Ein Steinwiedergänger erhebt sich aus einem Fundament, das der Einsturz der Maschine beschädigte. Wandelndes Gestein hält allein der Befehl zum Wiederaufbau zusammen. Er bricht durch Wände, statt Gängen zu folgen, und seine Hiebe können den Boden sprengen.",
+        "minimum": "Ein Geist aus Erde und Stein, von Varkesh zum Wächter seiner tiefen Hallen verdorben."
+      }
+    },
+    "163": {
+      "name": "Steinfratze",
+      "description": "»Gewaltige Gestalten standen dort, wie Riesentrolle aus geborstenem Fels gehauen zum Hohn auf alles Sterbliche. Unhold und drohend, wie begraben, ragten sie stumm an jeder Biegung auf im flackernden Schein, der aufsprang und erlosch.«",
+      "minimum": "Ein ungeheurer Schrecken in Gestalt eines Standbilds.",
+      "emberfall": {
+        "description": "Zwischen zerbrochenen Statuen wartet eine gemeißelte Figur, die Klauen auf Steinknien. Sie gleicht einem Troll, dessen Bildhauer Bedrohung besser verstand als Körperbau. Wendet sich der Blick ab, bewegt sie sich. Frische Kerben bleiben, wo regloser Stein stehen sollte."
+      }
+    },
+    "164": {
+      "name": "Junger Kaltdrache",
+      "description": "Nicht jeder Drache besitzt die Gabe des Feuers. Dieser braucht sie kaum. Der peitschende Schwanz, die mächtigen Klauen, die scharfen Zähne – und vor allem die bannenden Augen! Wer hineinblickt, spürt seinen Willen wie Nebel vergehen, gefangen im uralten, schrecklichen Geist eines Drachen.",
+      "minimum": "Ein junger Kaltdrache.",
+      "emberfall": {
+        "description": "Dieser junge Drache braucht keinen Feueratem zur Verteidigung seiner Kammer. Schwere Klauen und lange Zähne dienen im Nahkampf. Die ruhigen Augen sind gefährlicher, als seine Jugend ahnen lässt. Sie verwirren Gedanken, wecken Furcht und halten Beute fest."
+      }
+    },
+    "165": {
+      "name": "Umuiyan der Torhüter",
+      "description": "Ergraut und listig bewacht Umuiyan seit frühesten Tagen die Tore von Tevildos Festung. Keiner passiert ohne seine Erlaubnis, nichts entgeht seinen scharfen Augen. Mancher Gefangene wurde an ihm vorbei ins Dunkel geschleift und kehrte nie zurück. Wer sich schlau genug wähnt, vorbeizuschlüpfen, den quält er mit Genuss und Muße.",
+      "minimum": "Ergraut und listig bewacht Umuiyan seit frühesten Tagen die Tore von Tevildos Festung.",
+      "emberfall": {
+        "name": "Murrik der Torhüter",
+        "description": "Murrik bewacht den Speicherhof, seit seine Tore auf einen geschäftigen Kai führten. Graues Fell und geduldige Miene verbergen den prüfenden Blick des Wächters. Hinter der Schwelle hält er einen Bogen bereit. Krallenbewehrte Diener erwarten jeden, der ihn erreicht.",
+        "minimum": "Ergraut und listig bewacht Murrik seit frühesten Tagen die Tore von Razzeks Festung."
+      }
+    },
+    "166": {
+      "name": "Belegwath, Balrog des Schattens",
+      "description": "Tiefer als Angbands Gruben ist die Finsternis um Belegwath, doch darin brennt eine grausige Flamme. Seine gewaltigen Nachtschwingen breiten sich aus und tilgen alles Licht. Wie das Verhängnis selbst durchschreitet er die Hallen. Für viele Kinder Ilúvatars war dieser Mächtige Schatten der letzte Anblick.",
+      "minimum": "Ein in Dunkelheit gehüllter Balrog.",
+      "emberfall": {
+        "name": "Vozhrek, Glutdämon des Schattens",
+        "description": "Vozhrek wartete die Verdunklungsläden, die Ofenarbeiter vor grellem Licht schützten. Nun umhüllen Ruß und Schatten den Panzer des Glutdämons um einen Kern aus Feuer. Sein Schwert brennt im Dunkel, die Hakenpeitsche schnappt nach feindlichen Waffen.",
+        "minimum": "Ein in Dunkelheit gehüllter Glutdämon."
+      }
+    },
+    "167": {
+      "name": "Spukgestalt",
+      "description": "Ein körperloser Geist, kaum mehr als ein Fetzen Schatten, der Gestalt annahm. Seine Augen sind dunkle Gruben im entstellten Gesicht. Seine Kälte bringt den Lebenden Verderben. Durch Wände schwebt er wie durch Luft.",
+      "minimum": "Ein körperloser Geist, kaum mehr als ein Fetzen Schatten, der Gestalt annahm.",
+      "emberfall": {
+        "description": "Die zerstörten Züge der Spukgestalt treiben durch die Wand, ehe der blasse Umriss folgt. Dieser Rest einer Rückholung kennt wie andere keinen Unterschied mehr zwischen Zimmer und Gang. Die Hände tragen schmerzhafte Kälte und schwächen bei Berührung die innere Kraft der Lebenden."
+      }
+    },
+    "171": {
+      "name": "Spinne von Gorgoroth",
+      "description": "Diese große Spinne entsprang der Brut, die Ungoliant, das Unlicht, im Ered Gorgoroth ablegte. Einige krochen nordwärts nach Angband bis in die finstersten Tiefen der Festung.",
+      "minimum": "Eine große Spinne aus Ungoliants Brut.",
+      "emberfall": {
+        "name": "Spinne von Skadroun",
+        "description": "Eine große Spinne nistet in geborstenen Leitungen unter den Basaltkämmen. Ihre gewollte Stille wirkt fast nachdenklich. Der zermalmende Biss kann Beute hilflos machen. Trifft Licht aufs Netz, verteidigt sie ihr Dunkel besonders wild.",
+        "minimum": "Eine große Spinne aus Uzzaras Brut."
+      }
+    },
+    "172": {
+      "name": "Großer Werwolf",
+      "description": "Ein ungeheurer Werwolf von großer List und Kraft, vielleicht einst ein mächtiger Krieger, ehe Sauron seinen Geist in Wolfsgestalt bannte. Schrecklicher Verstand funkelt in seinen Augen. Von seinen Fängen tropft tödliches Gift.",
+      "minimum": "Ein großer Werwolf.",
+      "emberfall": {
+        "description": "Ein gewaltiger Wolfsleib bewegt sich mit dem Urteil eines erfahrenen Kämpfers. Die darin gebundene Erinnerung lebte lange genug, die geliehenen Glieder zu meistern. Klauen reißen tiefe Wunden, große Fänge tragen gefährliches Gift."
+      }
+    },
+    "173": {
+      "name": "Adamantschlange",
+      "description": "Eine große Schlange im Schuppenpanzer, härter als jeder irdische Stein und im Licht der Facetten in allen Regenbogenfarben schillernd. Sie speit Feuer, Kälte, Gift und Schatten. Wenige Lebewesen erreichen ihre schreckliche Vielseitigkeit.",
+      "minimum": "Eine große Schlange mit schillernden Schuppen.",
+      "emberfall": {
+        "description": "Facettierte Schuppen überlappen wie Stücke des härtesten Edelsteins. Im Maul mischen sich unstet die alten Erzeugnisse der Maschine – Feuer, Frost, Gift und Dunkelheit. Die Haut widersteht Feuer, Kälte und Gift. Diese Vielfalt gefährdet auch den Nahkämpfer."
+      }
+    },
+    "174": {
+      "name": "Niederer Vampir",
+      "description": "Ein Diener Thuringwethils huscht auf mächtigen Fledermausschwingen durch die Nacht. Keine Fledermaus könnte solche Bosheit im Blick bergen. Sein Biss saugt seinen Opfern das Leben aus und lässt sie kalt und leer zurück.",
+      "minimum": "Ein Diener Thuringwethils.",
+      "emberfall": {
+        "description": "Eine magere Gestalt legt lange Fledermausschwingen an die Seiten. Der niedere Vampir mustert Lebende mit einem Hunger, der sein altes Ich überdauert hat. Klauen schneiden tief. Der Biss erschöpft und mindert die Widerstandskraft gegen Verletzungen.",
+        "minimum": "Ein Diener Nerezzas."
+      }
+    },
+    "175": {
+      "name": "Katzenmeuchler",
+      "description": "Ein lautloser Jäger von Tevildos Hof, eine pechschwarze Katze, die sich wie im Schatten geboren bewegt. Ungesehen und geduldig schießt sie grausame Pfeile aus dem Dunkel, ruhig und zielsicher nach zahllosen Pirschgängen und Morden.",
+      "minimum": "Eine schwarze Katze von Tevildos Hof.",
+      "emberfall": {
+        "description": "Ein schwarzpelziger Schütze bewegt sich in scheinbar leeren Schatten. Der Katzenmeuchler gehört zu den stillen Eintreibern des Hofes, zuständig für öffentlich uneinbringliche Schulden. Er schießt aus dem Verborgenen, lange Krallen bereit für jeden, der näher kommt.",
+        "minimum": "Eine schwarze Katze von Razzeks Hof."
+      }
+    },
+    "176": {
+      "name": "Scatha der Wurm",
+      "description": "Ein junger, langer, geschmeidiger Kaltdrache windet sich auf dem Steinboden. Für seine Jahre erstaunlich listig hat Scatha schon begonnen, durch Raub und Mord einen Hort anzuhäufen. Ihm fehlt das Feuer der Uruloki, doch seine Klauen sind scharf und sein Blick birgt schreckliche Macht. Einst mag er aus Angband kriechen und die Oberwelt heimsuchen.",
+      "minimum": "Ein junger, langer, geschmeidiger Kaltdrache windet sich auf dem Steinboden.",
+      "emberfall": {
+        "name": "Skareth der Wurm",
+        "description": "Skareth windet sich über einen Hort aus Pumpwerken und gestohlenen Transporttruhen. Der junge Drache wächst noch in die eroberte Kammer hinein. Frost strömt aus den Kiefern. Der feste Blick kann verwirren, erschrecken oder bannen, ehe die Klauen niederfahren."
+      }
+    },
+    "177": {
+      "name": "Oikeroi, Wächter Tevildos",
+      "description": "Als Erster unter Tevildos Gefolgsleuten schwor Oikeroi, seinen Herrn mit Zahn und Klaue zu schützen. Meisterhaft legt er Hinterhalte. Viele erschlug er, die den Fürsten der Katzen herausforderten. Furcht und finstere Hingabe machen seine Treue zu Tevildo unerschütterlich.",
+      "minimum": "Einer von Tevildos Wächtern.",
+      "emberfall": {
+        "name": "Keshak, Wächter Razzeks",
+        "description": "Keshak stieg unter den Speicherwachen auf, als er einen Giftmischer im Küchenpersonal entdeckte. Seither schützt er Razzek persönlich. Ohne eine Bewegung zu verschwenden wartet er mit geschärften Klauen neben dem Herrscher, dessen Überleben sein Beruf geworden ist.",
+        "minimum": "Einer von Razzeks Wächtern."
+      }
+    },
+    "181": {
+      "name": "Junger Feuerdrache",
+      "description": "… keinen Schritt vernahm er, doch die Erde bebte, als der junge Drache seinen Durst stillte und der Bach vor seinem dunklen Tor dampfte. Flammen zischten auf dem feuchten Grund. Einsam starb er in roter Glut, seine Knochen Asche im heißen Schlamm.",
+      "minimum": "Ein junger Feuerdrache.",
+      "emberfall": {
+        "description": "Wasser zischt unter dem Gewicht des jungen Feuerdrachen. Klauen ritzen den feuchten Boden. Als er sich einem Eindringling zuwendet, dringen Flammen zwischen den Zähnen hervor. Wild bewacht er seinen kleinen Hort, seit er eben erst die Freude am Besitz entdeckt hat."
+      }
+    },
+    "182": {
+      "name": "Huschender Schrecken",
+      "description": "Kaum wolfsgroß, doch viel schneller, ein unfassbares Gewirr aus Gliedern und Bosheit. Wer weiß, welch böser Gedanke es einst in die Welt brachte? Sein Biss reißt Wunden und erfüllt den Geist mit so furchtbaren Bildern, dass die Vernunft zerbricht.",
+      "minimum": "Ein kleiner, vielgliedriger Schrecken.",
+      "emberfall": {
+        "description": "Kaum größer als ein Wolf verwirrt der huschende Schrecken durch das Flimmern seiner Glieder. Sein Biss überflutet die Sinne mit unmöglichen Bildern. Eine zweite Welle der Angst kann folgen, ehe der Geist die Trugbilder vom weiter angreifenden Wesen trennt."
+      }
+    },
+    "183": {
+      "name": "Gespenst",
+      "description": "Eine verhüllte Gestalt aus Leere, vielleicht einst Mensch oder Elb, durch die Totenmagie Gorthaurs, des größten Dieners Morgoths, bis zur Unkenntlichkeit entstellt. Nasenlos wittert es hin und her nach der Wärme der Lebenden. Seine Berührung trägt Finsternis bis tief in die Seele. Sein Wille hält Opfer hilflos wie im Grabe fest.",
+      "minimum": "Eine verhüllte Gestalt aus Leere, vielleicht einst Mensch oder Elb.",
+      "emberfall": {
+        "description": "Ein leerer Mantel dreht sich, als lausche er einer vertrauten Stimme. Dem Gespenst nahm die Rückholung Namen und Leib. Geblieben ist der Befehl, jeden Begegnenden festzusetzen. Dunkelheit verwundet bei Berührung, geflüsterte Befehle hemmen oder bannen Lebende."
+      }
+    },
+    "184": {
+      "name": "Ururauko",
+      "description": "Ein Feuergeist von schrecklicher Gestalt, so hell lodernd, dass sein Umriss kaum zu erkennen ist. Wie Arien, die die Sonne lenkt, war er einst ein Flammengeist. In der Jugend der Welt folgte er Melkor. Nun dient sein Feuer allein der Zerstörung.",
+      "minimum": "Ein Feuergeist von schrecklicher Gestalt, so hell lodernd, dass sein Umriss kaum zu erkennen ist.",
+      "emberfall": {
+        "name": "Glutwiedergänger",
+        "description": "Ein Glutwiedergänger brennt mit der geballten Hitze einer ausgefallenen Zündkammer. Im wechselnden Feuer lebt feindlicher Verstand und treibt ihn gegen jede Störung der alten Zündfolge. Die Schläge versengen Fleisch, starke Kälte stört die Flammengestalt."
+      }
+    },
+    "185": {
+      "name": "Tevildo, Fürst der Katzen",
+      "description": "Tevildo ist ein mächtiger Geist in Melkos Dienst, Herr und Meister aller Katzen. In seiner Festung quält er viele Sklaven. Sein Hass auf den Hund von Valinor ist legendär. Ein Teil seiner Kraft liegt in einem verzauberten goldenen Halsband. Solange er es trägt, kann ihn niemand besiegen.",
+      "minimum": "Tevildo ist ein mächtiger Geist in Melkos Dienst, Herr und Meister aller Katzen.",
+      "emberfall": {
+        "name": "Razzek, Fürst der Katzen",
+        "description": "Razzek trägt ein goldenes Halsband der letzten Juweliere des Speicherviertels. Er machte aus Vorräten Einfluss und aus Wachen einen Hof. Scheitern Verhandlungen, sichern schnelle Krallen und ein grausamer Blick für bloßes Fleisch seine Macht. Raubtierleicht schlüpft er um Gegner herum.",
+        "minimum": "Razzek ist ein mächtiger Geist in Varkeshs Dienst, Herr und Meister aller Katzen."
+      }
+    },
+    "186": {
+      "name": "Turkano, Balrog der Heerscharen",
+      "description": "Ein Balrog, der seinen Rang durch Schrecken und gewonnene Schlachten errang. Mit kalter Autorität führt Turkano eine Schar niederer Raukar. Unter ihm zerschlugen sie an den Hängen Thangorodrims ganze Heere der Eldar. Sein Schwert brennt mit einer Flamme, älter als die Sonne.",
+      "minimum": "Ein Balrog, der seinen Rang durch Schrecken und gewonnene Schlachten errang.",
+      "emberfall": {
+        "name": "Zhavrek, Glutdämon der Heerscharen",
+        "description": "Einst steuerte Zhavrek die Öfen von einer Galerie voller Signallampen. Mit derselben knappen Sicherheit formt der Glutdämon seine überlebenden Helfer zur geordneten Kampftruppe. Brennendes Schwert und fangende Peitsche erzwingen Befehle, die keiner nützlichen Arbeit mehr dienen.",
+        "minimum": "Ein Glutdämon, der seinen Rang durch Schrecken und gewonnene Schlachten errang."
+      }
+    },
+    "191": {
+      "name": "Uralte Saphirschlange",
+      "description": "Seit vor dem ersten Sonnenaufgang liegt dieser gewaltige Wurm zusammengerollt in Angbands eisigen Tiefen. Innerer Frost leuchtet in seinen Saphirschuppen. Die Luft ringsum gefriert zu glitzernden Kristallen. Sein Atem kann einen Krieger samt Rüstung auf der Stelle einfrieren.",
+      "minimum": "Seit vor dem ersten Sonnenaufgang liegt dieser gewaltige Wurm zusammengerollt in Angbands eisigen Tiefen.",
+      "emberfall": {
+        "description": "Generationen von Frost haben den Boden um diese riesige Saphirschlange matt gemacht. Die Schuppen bleiben klar, gefangenes Licht glänzt unter blauem Glas. Eisiger Biss und ein mächtiger Froststoß schützen die seit Jahren bewohnte Kammer.",
+        "minimum": "Seit vor dem ersten Sonnenaufgang liegt dieser gewaltige Wurm zusammengerollt in den eisigen Tiefen der Karthfeste."
+      }
+    },
+    "192": {
+      "name": "Trollwache",
+      "description": "Nur die größten und zähesten Trolle gelangen in die Leibwache Gothmogs, des obersten Hauptmanns von Angband. Unablässig für den Krieg gedrillt tragen sie Rüstungen aus den tiefen Schmieden und Waffen, die Stein zerschmettern. Nur der Tod hält sie auf.",
+      "minimum": "Ein Troll aus Gothmogs Leibwache.",
+      "emberfall": {
+        "description": "Plattenrüstung macht den gewaltigen Troll zur wandelnden Barrikade. Für die innere Wache des Regenten erwählt lernte er, trotz Schmerzen weiterzukämpfen. Die schwere Waffe treibt Feinde zurück, während unter dem Metall Wunden in der dicken Haut zuwachsen.",
+        "minimum": "Ein Troll aus Korravs Leibwache."
+      }
+    },
+    "193": {
+      "name": "Vampir",
+      "description": "Ein Nachtmahr aus dem Geschlecht der Vampire, jener Diener Saurons, die im Dunkeln hausen. Fledermausschwingen tragen ihn lautlos durch die Hallen. Sein Biss raubt Kraft und Leben.",
+      "minimum": "Ein Nachtmahr aus dem Geschlecht der Vampire, jener Diener Saurons, die im Dunkeln hausen.",
+      "emberfall": {
+        "description": "Auf dunklen Lederflügeln gleitet ein Vampir durch den Gang. Klauen reißen lange Wunden, doch der hungrige Blick haftet an der Kehle. Der Biss schwächt Kraft und Ausdauer der Beute.",
+        "minimum": "Ein Nachtmahr aus dem Geschlecht der Vampire, jener Diener Sareths, die im Dunkeln hausen."
+      }
+    },
+    "194": {
+      "name": "Namenloses Ding",
+      "description": "»Weit, weit unter den tiefsten Stollen der Zwerge nagen namenlose Dinge an der Welt …« Wie eine gewaltige Made frisst es sich durch die Wurzeln der Erde.",
+      "minimum": "Ein riesiges, madenartiges Ding ohne Namen.",
+      "emberfall": {
+        "description": "Eine riesige bleiche Made schiebt sich mit wellenden Muskeln durch Stein. Säure überzieht den Leib und zerfrisst Flächen, die sein Gewicht zermalmt. Wunden im weichen Fleisch schließen sich, während zielloses Graben sie in neue Kammern führt."
+      }
+    },
+    "195": {
+      "name": "Smaug der Goldene",
+      "description": "Selbst unter seinen habgierigen Artgenossen ragt Feuerdrache Smaug durch Gier hervor. Schon hortet er Schätze aus Morgoths eigenen Gewölben. Jung und ehrgeizig, die goldenen Schuppen im Dunkeln glänzend, überschaut er alles, was ihm rechtens zu gehören scheint. Einst mag er wahrhaft furchtbar werden, doch schon jetzt ist er ein tödlicher Feind.",
+      "minimum": "Ein Feuerdrache, der geraubte Schätze hortet.",
+      "emberfall": {
+        "name": "Ravaz der Goldene",
+        "description": "Kratzer vom Kriechen durch Schatzkammerlüftungen zeichnen Ravaz’ goldene Schuppen. Aus Münzen und Beschlägen verlassener Viertel häufte er ein glitzerndes Nest. Der Flügeldrache verteidigt es mit Feuer und einem Blick, der Gedanken trübt oder Diebe hilflos bannt."
+      }
+    },
+    "196": {
+      "name": "Maeglin, Verräter von Gondolin",
+      "description": "Maeglin, Sohn des Dunkelelben Eol und Aredhels von Gondolin, stieg in König Turgons Rat hoch auf. Verbotenes Verlangen nach Idril Celebrindal verzehrte sein Herz. Als Morgoth ihn fing, verriet er Gondolins Versteck für die Aussicht auf Macht und Idril als Braut. Sein Verrat besiegelte den Untergang der schönsten Elbenstadt. Seither wuchs das Dunkel in seinem Herzen.",
+      "minimum": "Maeglin, Sohn des Dunkelelben Eol und Aredhels von Gondolin, stieg in König Turgons Rat hoch auf.",
+      "emberfall": {
+        "name": "Ossresar, Verräter von Asterkai",
+        "description": "Ossresar entwarf Asterkais Kontrolltüren und verkaufte später Nachschlüssel an die Leute des Regenten. Sein Lohn war ein Platz in der Festung, wo jeder Gang ihn an den Wert eines Schlosses erinnert. Er führt präzise, grausame Schnitte und beantwortet jeden Fehlhieb sofort mit einem Gegenstoß.",
+        "minimum": "Ossresar, Sohn des Dunkelelben Zavrek und Peryas von Asterkai, stieg in König Darsens Rat hoch auf."
+      }
+    },
+    "201": {
+      "name": "Uralte Rubinschlange",
+      "description": "Seit der Jugend der Welt sonnt sich diese gewaltige Schlange in Angbands Öfen. Ihre Rubinschuppen glühen wie von innen. Rauchkringel steigen aus ihren Nüstern. Ihre Hitze macht jeden Atemzug zur Qual.",
+      "minimum": "Eine uralte Schlange mit Rubinschuppen.",
+      "emberfall": {
+        "description": "Rauch zeichnet Risse zwischen den glühenden Rubinschuppen der riesigen Schlange nach. Jahrelang wuchs sie an Ofenkanälen in Hitze, die andere meiden. Brennender Biss und tiefe Feueratemzüge erschweren die sichere Annäherung an ihre breiten Windungen."
+      }
+    },
+    "202": {
+      "name": "Großer Kaltdrache",
+      "description": "Ein uralter Kaltdrache von ungeheurer Größe, auch ohne das Feuer der Uruloki tödlich. Sein bannender Blick lässt Beute erstarren. Klauen und Fänge erschlugen unzählige Krieger. Jahrhunderte der Dunkelheit machten ihn listiger, als Sterbliche ermessen können.",
+      "minimum": "Ein uralter Kaltdrache von ungeheurer Größe.",
+      "emberfall": {
+        "description": "Ein gewaltiger Drache bewacht eine Kammer, die seine Bewegungen glatt geschliffen haben. Die Zeit hat List, Klauen und Fänge geschärft. Zu seiner kalten Geduld passt ein Blick, der Gedanken zerstreut, Angst weckt oder Opfer reglos bannt."
+      }
+    },
+    "203": {
+      "name": "Stummer Wächter",
+      "description": "Wie gewaltige Gestalten saßen sie auf Thronen. Jeder hatte drei verbundene Leiber und drei Köpfe, nach außen, nach innen und quer über das Tor gerichtet. Geiergesichter trugen sie und klauenartige Hände auf gewaltigen Knien. Wie aus riesigen Steinblöcken gemeißelt, unbeweglich, und doch bei Bewusstsein. Ein schrecklicher Geist böser Wachsamkeit wohnte in ihnen. Sie erkannten einen Feind. Sichtbar oder unsichtbar kam keiner unbemerkt vorbei. Sie verwehrten ihm Eintritt wie Flucht.",
+      "minimum": "Eine stumme Gestalt auf einem Thron.",
+      "emberfall": {
+        "description": "Drei verbundene Steinleiber sitzen auf der Schwelle, jedes Hakengesicht einem anderen Zugang zugewandt. Klauenhände ruhen auf gemeinsamen Knien. Niemals verlässt der Wächter den Sitz, doch schreckliches Bewusstsein wohnt im Stein, bereit zu kreischen, sobald ein Fremder erscheint."
+      }
+    },
+    "204": {
+      "name": "Gwathrauko",
+      "description": "Ein Rauko aus Schatten und Finsternis, einer der ersten Geister, die fielen, als Melkor sein Banner gegen Ilúvatar erhob. Wie kriechende Leere durchzieht er die Hallen. Seine Berührung bringt so tiefes Dunkel, dass selbst Fackeln darin erlöschen.",
+      "minimum": "Ein gefallener Schattengeist.",
+      "emberfall": {
+        "name": "Schattenwiedergänger",
+        "description": "Um die Umrisse eines verlassenen Verdunklungszaubers sammelt sich ein Schattenwiedergänger. Keine Spiegelung zeigt sich, nur tiefe bewegte Finsternis. Sie verwundet bei jedem Schlag, doch starkes Licht zehrt an der unsteten Gestalt."
+      }
+    },
+    "205": {
+      "name": "Draugluin, Stammvater der Werwölfe",
+      "description": "Draugluin, Vater aller Werwölfe, wurde von Morgoth in Angbands Gruben gezüchtet und Sauron zum Hauptmann seiner Wolfsheere gegeben. Auf der Werwolfinsel lebte er als Größter und Schrecklichster seiner Art, bis Huan von Valinor ihn bezwang. Doch im Dienst des Dunklen Herrn hielt ihn der Tod nicht lange. Wieder durchstreift er diese Hallen.",
+      "minimum": "Der Stammvater der Werwölfe.",
+      "emberfall": {
+        "name": "Grozhak, Stammvater der Werwölfe",
+        "description": "Grozhak war das größte Versuchswesen, als man in der Festung ausgebildete Wächter an Jagdtierkörper band. Er zerbrach die Zwingertüren und übernahm das überlebende Rudel. Lange Klauen und Giftzähne sichern seinen Rang. Vor seiner menschlichen List bieten die Gänge keinen Schutz."
+      }
+    },
+    "206": {
+      "name": "Vallach, Balrog der jähen Flamme",
+      "description": "Vallach brach mit den Balrogs in der Dagor Bragollach hervor, der Schlacht der jähen Flamme, als Feuerströme von Thangorodrim flossen. Entsetzlich schnell fegt die riesige Gestalt in Feuer und Schatten heran. Seine Flammenaxt fällt jeden, ehe sich eine Waffe zur Abwehr hebt. Sein ungestümer Zorn mag ihn einst mit einem goldenen Fürsten ins gleiche Verderben reißen.",
+      "minimum": "Vallach, Balrog der jähen Flamme.",
+      "emberfall": {
+        "name": "Verrusk, Glutdämon der jähen Flamme",
+        "description": "Verrusk geriet in die Stichflamme, die die südliche Ofensteuerung zerstörte. Noch eilt der Glutdämon wie ein Arbeiter, dem die Anlage zu versagen droht. Brennende Axt und entwaffnende Peitsche bahnen ihm den Weg zu einer unerfüllbaren Aufgabe.",
+        "minimum": "Verrusk, Glutdämon der jähen Flamme."
+      }
+    },
+    "211": {
+      "name": "Uralte Spinne",
+      "description": "Eines der ältesten lebenden Kinder Ungoliants, der Dunkelweberin, ist in zahllosen Jahren gewaltig und listig geworden. Vom aufgedunsenen Leib tropft so starkes Gift, dass selbst Drachen ihren Biss fürchten. Schon vor dem ersten Sonnenaufgang lauerte sie im Dunkeln.",
+      "minimum": "Eine uralte Spinne aus Ungoliants Brut.",
+      "emberfall": {
+        "description": "Beim Verlagern ihres gewaltigen Gewichts streift der Hinterleib der uralten Spinne den Boden. Jahre der Jagd lehrten sie Geduld und den Wert eines engen Zugangs. Schwer hängt Gift an ihren Fängen. Der kräftige Leib sprengt jede Tür, die ihr Revier teilt.",
+        "minimum": "Eine uralte Spinne aus Uzzaras Brut."
+      }
+    },
+    "212": {
+      "name": "Uralte Smaragdschlange",
+      "description": "Die größte Giftschlange aus Angbands tiefsten Gruben trägt krankhaft schimmernde Smaragdschuppen. Sie gleitet in einer wallenden Giftwolke dahin, so dicht, dass ein Atemzug in ihrer Nähe Krankheit und Tod bringen kann.",
+      "minimum": "Eine gewaltige Schlange mit Smaragdschuppen.",
+      "emberfall": {
+        "description": "Giftiger Atem rollt der gewaltigen Smaragdschlange voraus. Neben den undichten Klärwerken wurden ihre glänzenden Schuppen dick. Fänge und Dampf bedrohen lebendes Fleisch, während sie selbst frei durch das Gift um sie her gleitet."
+      }
+    },
+    "213": {
+      "name": "Vampirfürst",
+      "description": "Ein uralter Vampir von großer Macht, anmutig und schrecklich. Vielleicht diente er vor ihrem Sturz Thuringwethil selbst. Seinen schwarzen Augen ist alles Lebende Beute. Seine Berührung saugt das Leben selbst aus.",
+      "minimum": "Ein uralter Vampir von großer Macht, anmutig und schrecklich.",
+      "emberfall": {
+        "description": "Der Vampirfürst bewegt sich mit der gemessenen Anmut dessen, der Gehorsam gewohnt ist. Die Schwingen falten sich wie ein Festmantel und entblößen lange, zielsichere Klauen. Der Biss raubt Lebenden jede Fähigkeit, selbst starke Opfer mit klarem Verstand bleiben geschwächt zurück."
+      }
+    },
+    "214": {
+      "name": "Dagorhir, Elbenfluch",
+      "description": "Dagorhir überragt selbst die mächtigsten Trolle, in Eisenplatten aus Angbands Schmieden gehüllt. Den Namen Elbenfluch verdiente er in der Nirnaeth Arnoediad, als sein gewaltiger Hammer zahllose Söhne der Eldar zermalmte. Heute führt er Streifen der gefürchteten Trollwache durch die tiefen Hallen. Wer seine Schritte hört, erbebt.",
+      "minimum": "Ein riesiger Troll in Eisen.",
+      "emberfall": {
+        "name": "Drazken, Elbenfluch",
+        "description": "Drazken führte schwere Bergetrupps, die die versunkenen Viertel ausschlachteten. Eisenplatten bedecken den turmhohen Troll. Sein Hammer sollte Beschläge aus Stein brechen. Nun führt er gepanzerte Wachen durch die unteren Hallen und treibt Gegner mit Hieben zurück, denen kaum einer standhält."
+      }
+    },
+    "215": {
+      "name": "Gostir, Schreckensblick",
+      "description": "Unter den Kaltdrachen des Nordens ist Gostir für seinen Blick am meisten gefürchtet. Wer ihm in die Augen schaut, ist wie unsichtbar gekettet und kann dem nahenden Verderben nicht entfliehen. Ihm fehlt das Feuer seiner Sippe, doch sein bannender Blick kostete mehr Leben als die Flammen manch anderen Drachen.",
+      "minimum": "Gostir, ein Kaltdrache des Nordens.",
+      "emberfall": {
+        "name": "Ozhar, Schreckensblick",
+        "description": "In einer Kammer am Kühlbecken lernte Ozhar, die Versorgungstüren im Blick zu halten. Der große Drache regt sich kaum, bis ein Eindringling ihm in die Augen blickt. Der Blick verwirrt, erschreckt und bannt die Beute, bis lange Klauen und reißende Zähne das Werk vollenden.",
+        "minimum": "Ozhar, ein Kaltdrache des Nordens."
+      }
+    },
+    "221": {
+      "name": "Uralte Amethystschlange",
+      "description": "Wie ein lebendiges Leichentuch haftet Finsternis an diesem uralten Wurm. Seine Amethystschuppen scheinen das spärliche Licht der Tiefe zu trinken. Schatten verdichten sich auf seinem Weg. Selbst scharfe Augen erkennen seine wahre Gestalt kaum, ehe dich seine Fänge erreichen.",
+      "minimum": "Wie ein lebendiges Leichentuch haftet Finsternis an diesem uralten Wurm.",
+      "emberfall": {
+        "description": "Das Alter hat die Amethystschuppen fast schwarz gefärbt. Aus einem Nest von Schatten hebt die Schlange den Kopf und zeigt Fänge, verdunkelt von der Kraft, die sich in ihrer Kehle sammelt. Biss und Atem tragen diese schmerzhafte Finsternis nach außen."
+      }
+    },
+    "222": {
+      "name": "Großer Feuerdrache",
+      "description": "Ein mächtiger Uruloki, Feuerdrache Angbands, in Jahrhunderten des Mordens gewaltig und schrecklich geworden. Sein Flammenstrom schmilzt Stein, seine Schuppen glühen wie Kohlen. Sein Hort ist seiner Macht würdig, denn wer wagte je, einen Drachen herauszufordern?",
+      "minimum": "Ein mächtiger Uruloki, Feuerdrache Angbands, in Jahrhunderten des Mordens gewaltig und schrecklich geworden.",
+      "emberfall": {
+        "description": "Ein riesiger Feuerdrache liegt auf einem von jahrelanger Ofenhitze geschwärzten Schatz. Kohlengluthelle Schuppen gleiten beim Aufstehen über kräftige Glieder. Sein Blick kann Eindringlinge bannen oder in Panik treiben, dann folgen Feuerflut und brennende Zähne.",
+        "minimum": "Ein mächtiger Ofendrache, Feuerdrache der Karthfeste, in Jahrhunderten des Mordens gewaltig und schrecklich geworden."
+      }
+    },
+    "223": {
+      "name": "Hithrauko",
+      "description": "Ein Rauko aus Nebel und giftiger Luft, einer der verschlageneren Diener Morgoths. Unsichtbar zieht er durch Angbands Hallen wie ein schleichender Hauch von Bosheit. Wen er einhüllt, den überfallen so grausige Bilder, dass sein Verstand wie Glas zerspringt.",
+      "minimum": "Ein Rauko des Nebels.",
+      "emberfall": {
+        "name": "Nebelwiedergänger",
+        "description": "Ein Nebelwiedergänger sickert körperlos durch eine geschlossene Tür. Um einen ausgefallenen Dampfbann entstanden trägt er noch die gefährlichen Rückstände der Kammer. Wen sein unsichtbarer Dunst umschließt, den überwältigen lebhafte, verwirrende Bilder.",
+        "minimum": "Ein Wiedergänger aus Nebel."
+      }
+    },
+    "224": {
+      "name": "Kankra, Spinne der Finsternis",
+      "description": "Kankra, jüngstes und mächtigstes Kind Ungoliants der Dunkelweberin, erbte den unstillbaren Lichthunger ihrer Mutter. Wo sie haust, verdichtet sich die Finsternis, denn aus allem Glanz, den sie trinkt, spinnt sie Schattennetze. Gewaltig und schrecklich wurde sie tief in Angband. Alle geringeren Spinnen huldigen ihr zitternd.",
+      "minimum": "Eine ungeheure Spinne, ein Kind Ungoliants.",
+      "emberfall": {
+        "name": "Trevethor, Spinne der Finsternis",
+        "description": "Nach Abzug der Flut nahm Trevethor eine dunkle Wartungskammer in Besitz und verschloss die Zugänge mit alter Seide. Die große Spinne wartet in langer Stille auf lohnende Beute. Ihr Biss macht Opfer hilflos. Helles Licht reizt die Hüterin dieses tiefen Verstecks.",
+        "minimum": "Eine ungeheure Spinne, ein Kind Uzzaras."
+      }
+    },
+    "225": {
+      "name": "Lungorthin, Herr der Balrogs",
+      "description": "Unter den Valaraukar steht nur Gothmog über Lungorthin, dem Befehlshaber der Wache Angbands. So heiß lodert die Flamme um seine mächtige Gestalt, dass der Stein unter seinen Füßen schwarz versengt. Seine glimmenden Augen sahen zahllose Helden fallen, sein Feueratem verzehrte Heere. Wenige traten ihm entgegen und lebten, davon zu erzählen.",
+      "minimum": "Unter den Valaraukar steht nur Gothmog über Lungorthin, dem Befehlshaber der Wache Angbands.",
+      "emberfall": {
+        "name": "Kharvek, Herr der Glutdämonen",
+        "description": "Kharvek befehligt die verbliebene Wache der Feuerkammer. Ofenhitze wallt aus der massiven Rüstung des Glutdämons, sammelt sich in seiner Kehle und bricht als Feuer hervor. Die brennende Waffe und die Hakenpeitsche lassen Angreifern in seiner Nähe kaum Raum.",
+        "minimum": "Unter den Glutdämonen steht nur Korrav über Kharvek, dem Befehlshaber der Wache der Karthfeste."
+      }
+    },
+    "231": {
+      "name": "Uralte Adamantschlange",
+      "description": "Die mächtigste der großen Schlangen trägt Adamantschuppen, die keine von Sterblichen geschmiedete Klinge durchtrennt. Regenbogenfarben schillern auf ihren Flanken, während sie nacheinander Feuer, Kälte, Gift und Schatten speit. Sie soll so alt wie Angband sein.",
+      "minimum": "Eine große Schlange mit Adamantschuppen.",
+      "emberfall": {
+        "description": "Die Schuppen der gewaltigen Schlange bilden ein Mosaik harter bunter Facetten. Sie überstand wechselnde Hitze, Frost und Chemielecks der Maschine. Nun vereint ihr Atem diese Gefahren. Feuer, Kälte, Gift und Dunkelheit strömen abwechselnd aus denselben mächtigen Kiefern."
+      }
+    },
+    "232": {
+      "name": "Unablässiger Schrecken",
+      "description": "Du ahnst nicht, was die Kreatur erschaffen haben könnte, die auf dich zutaumelt – falls Kreatur das rechte Wort ist. Ständig scheint sie sich selbst zu verschlingen, ohne je weniger zu werden. Wie ließe sich so etwas je töten?",
+      "minimum": "Ein Schrecken ohne erkennbare Gestalt.",
+      "emberfall": {
+        "description": "Der unablässige Schrecken kaut im Vorrücken am eigenen Leib. Hinter den Zähnen schließt sich das zerrissene Fleisch und ersetzt die eben verschlungene Masse. Giftbiss und umgebendes Grauen machen jede Annäherung an das sich selbst fressende Ungetüm gefährlich."
+      }
+    },
+    "233": {
+      "name": "Ancalagon der Schwarze",
+      "description": "Aus den Gruben Angbands kamen geflügelte Drachen hervor, wie sie noch niemand gesehen hatte. So plötzlich und verheerend griff die grausige Flotte an, dass das Heer der Valar zurückwich, denn mit gewaltigem Donner, Blitz und Feuersturm kamen die Drachen.",
+      "minimum": "Ein gewaltiger geflügelter Drache.",
+      "emberfall": {
+        "name": "Vorrakash der Schwarze",
+        "description": "Vorrakash nistet im Schacht, der einst die stärksten Druckstöße der Wettermaschine ableitete. Gewaltige dunkle Schwingen tragen ihn mit dem Krachen einer einstürzenden Segelmacherei durch die Öffnung. Feuer strömt aus seinem Maul. Sein Hort enthält Beschläge von Maschinen größer als ein Stadttor."
+      }
+    },
+    "234": {
+      "name": "Thuringwethil, Vampirbotin",
+      "description": "Thuringwethil, Frau des geheimen Schattens, dient Sauron auf Tol-in-Gaurhoth und Morgoth in Angband als Botin. Die mächtigste der Vampire trägt ein eisendorniges Fledermausfell, das ihr den Flug erlaubt. Ihre Schönheit verbirgt grässlichen Hunger. Manchem, der ihrem Liebreiz traute, zerrissen ihre Klauen die Kehle.",
+      "minimum": "Eine Vampirbotin in Saurons und Morgoths Dienst.",
+      "emberfall": {
+        "name": "Nerezza, Vampirbotin",
+        "description": "Nerezza brachte einst versiegelte Anweisungen von den Leitständen der Maschine in die Gezeitenstädte und zurück. Noch trägt die Vampirin das eiserne Widerhakengeschirr ihrer Amtsschwingen. Höflichkeit verbirgt Hunger. Scheitern Verhandlungen, entscheiden scharfe Klauen und ein Biss, der alle Fähigkeiten raubt.",
+        "minimum": "Eine Vampirbotin in Sareths und Varkeshs Dienst."
+      }
+    },
+    "241": {
+      "name": "Gothmog, Oberster Hauptmann der Balrogs",
+      "description": "Gothmog, Herr der Balrogs, ist Angbands oberster Hauptmann und Marschall der Heere Morgoths. Durch seine Hand fielen Fëanor und Fingon, Hohe Könige der Noldor. Noch nie bezwang ihn jemand im Kampf. Mit Flammenpeitschen vertrieben er und seine Dämonen Ungoliant von ihrem Herrn, als Morgoths Schrei durch den bebenden Norden hallte.",
+      "minimum": "Gothmog, Herr der Balrogs, ist Angbands oberster Hauptmann und Marschall der Heere Morgoths.",
+      "emberfall": {
+        "name": "Korrav, Oberster Hauptmann der Glutdämonen",
+        "description": "Korrav führte die Rettungstrupps des Regenten, ehe daraus ein Heer wurde. Jahrzehnte an der Maschine versengten den Panzer des obersten Gluthauptmanns. Mit brennender Waffe und fangender Peitsche erfüllt er den letzten anerkannten Befehl – die innere Festung halten, gleich was draußen überlebt.",
+        "minimum": "Korrav, Herr der Glutdämonen, ist oberster Hauptmann der Karthfeste und Marschall der Heere Varkeshs."
+      }
+    },
+    "242": {
+      "name": "Ungoliant, die Dunkelweberin",
+      "description": "Ein abscheulicher Geist aus der äußeren Finsternis, nun in Gestalt einer ungeheuren Spinne. Eine Wolke aus Unlicht umgibt sie, denn sie trinkt jedes lebendige Licht in ihren aufgedunsenen Leib und webt es als erstickendes Dunkel wieder hervor. Ihr Hunger ist bodenlos und endlos. In äußerster Not, heißt es, wird sie zuletzt sich selbst verschlingen.",
+      "minimum": "Ein abscheulicher Geist aus der äußeren Finsternis, nun in Gestalt einer ungeheuren Spinne.",
+      "emberfall": {
+        "name": "Uzzara, die Dunkelweberin",
+        "description": "Uzzara wuchs in verlassenen Filterkammern zur Riesin, nach der Flut zwischen Unrat und Dunkelheit fressend. Der geschwollene Leib belastet selbst die schweren Spinnenbeine. Gift benetzt die gewaltigen Fänge. Erstickender schwarzer Atem rollt allem entgegen, was ihre Kammer betritt."
+      }
+    },
+    "243": {
+      "name": "Glaurung der Täuscher",
+      "description": "Siehe, der goldene Drache des Höllengottes, Vater der Drachen und erster der Uruloki, der Angband verließ! Glaurung führte den Angriff in der Dagor Bragollach und verheerte Nargothrond. Sein Blick bindet den Willen und trübt die Erinnerung. So brachte er Túrin Turambar und der schönen Niënor den Untergang. Nur seine List gleicht seiner Bosheit. Unermesslich ist sein Hort.",
+      "minimum": "Ein großer Drache, genannt der Täuscher.",
+      "emberfall": {
+        "name": "Drazhul der Täuscher",
+        "description": "Drazhul machte die heißen Schmelzkanäle der Maschine zum Herzen seines Reviers. Goldschuppen bedecken den schweren flügellosen Leib, scharfer Verstand wacht in stillen Augen. Flammen und brennende Zähne sind furchtbar. Da er Beute verwirrt, erschreckt und bannt, zählt Urteilskraft so viel wie Mut."
+      }
+    },
+    "244": {
+      "name": "Gorthaur, Diener Morgoths",
+      "description": "Gorthaur der Grausame, höchster Diener Morgoths, war einst ein Maia Aulës, ehe Melkors Macht ihn verführte. Als Meister der Werwölfe und Herr von Tol-in-Gaurhoth ist er ein gewaltiger Zauberer. Viele Gestalten trägt er. Jetzt erscheint er als großer Wolf, nur Draugluin unterlegen. In seinen Augen brennt Bosheit, älter als die Sonne.",
+      "minimum": "Morgoths höchster Diener, einst ein Maia Aulës.",
+      "emberfall": {
+        "name": "Sareth, Diener Varkeshs",
+        "description": "Sareth leitete Versuche zur Bindung von Erinnerungen, ehe er den eigenen Geist in einen großen Jagdwolf übertrug. Giftzähne und mächtige Klauen dienen nun dem Verstand, der das Verfahren ersann. Er kann Feinde hilflos bannen. Sein zwingender Gesang schöpft aus dem Zwang, den er einst seinen Versuchswesen auferlegte.",
+        "minimum": "Varkeshs höchster Diener, einst ein Maschinenwächter Korrens."
+      }
+    },
+    "245": {
+      "name": "Fliegender Kaltdrache",
+      "description": "Ein bleicher Spross von Ancalagons geflügelter Brut zieht auf riesigen weißen Schwingen durchs Dunkel. Reif säumt seine Kiefer. Eisiger Sturm bricht aus seinem Schlund und lässt Stein und Fleisch in seinem Schatten gefrieren.",
+      "minimum": "Ein bleicher Spross von Ancalagons geflügelter Brut zieht auf riesigen weißen Schwingen durchs Dunkel.",
+      "emberfall": {
+        "description": "Gewaltige weiße Schwingen tragen den Kaltdrachen durch das Dunkel der Höhe. Reif sammelt sich an den Kiefern, dann bricht Eissturm hervor. Klauen und reißender Biss verteidigen das Revier unter seiner Flugbahn. Die helle Haut verträgt Kälte weit besser als Hitze.",
+        "minimum": "Ein bleicher Spross von Vorrakashs geflügelter Brut zieht auf riesigen weißen Schwingen durchs Dunkel."
+      }
+    },
+    "246": {
+      "name": "Fliegender Feuerdrache",
+      "description": "Ein rotgeflügelter Nachkomme der Drachen, die mit Ancalagon aus Angband stürmten, größer und schneller als die kriechenden Uruloki unten. Hitze flimmert über seinen gluthellen Schuppen. Stößt er vom Gewölbe herab, bricht ein reißender Strom aus reiner Ofenglut aus ihm hervor.",
+      "minimum": "Ein fliegender Drache mit roten Schwingen.",
+      "emberfall": {
+        "description": "Rote Flügel breiten sich über glutroten Schuppen aus, als der Drache abhebt. Hoch im Ofenschacht nistet er ungestört in aufsteigender Hitze. Im Flug strömt Feuer aus den Kiefern. Dieselbe Glut erwartet nahe Angreifer in seinem Biss."
+      }
+    },
+    "251": {
+      "name": "Morgoth, Herr der Finsternis",
+      "description": "Er ist Morgoth Bauglir, der Schwarze Feind der Welt, mächtigstes und schrecklichstes Wesen Ardas. Einst war er Melkor, größter der Ainur. Stolz und Bosheit minderten ihn, und nun wütet er in ewigem Zorn auf seinem dunklen Thron. In der Rechten hält er Grond, den Hammer der Unterwelt. Auf seiner Eisenkrone lodern die drei Silmaril und versengen seine Stirn mit einem Schmerz, den er weder ertragen noch abschütteln kann. Er ist der Ursprung aller Schatten der Welt und der Vater der Drachen, der Orks und allen Verderbens, das Ilúvatars Kinder plagt.",
+      "minimum": "Er ist Morgoth Bauglir, der Schwarze Feind der Welt, mächtigstes und schrecklichstes Wesen Ardas.",
+      "emberfall": {
+        "name": "Varkesh, Herr der Finsternis",
+        "description": "Einst lenkte Varkesh die Gezeitenstädte mit der Wettermaschine unter der Karthfeste. Als sie versagte, riss er die letzten Morgensaaten an sich und setzte die Kraftzellen als Pfand fortdauernder Herrschaft in seine Eisenkrone. Er umklammert den Trümmerhammer, geschaffen zum Brechen der Maschinenfundamente. Seine Hiebe spalten Stein, seine Befehle lähmen Widerstand. Die Festung erbebt um den Herrscher, der sie nicht freigibt.",
+        "minimum": "Er ist Varkesh, der Eiserne Regent, Schwarzer Feind der Welt und mächtigstes und schrecklichstes Wesen Emberfalls."
+      }
+    },
+    "253": {
+      "name": "Carcharoth, Rachen des Durstes",
+      "description": "Endlich sahen sie fern vor sich den geisterhaften Schimmer des Tages, den mächtigen Torbogen – und dort wartete neues Grauen. Wachsam und drohend auf der Schwelle, die Augen neu entfacht in matter Glut, ragte Carcharoth auf, ein lauerndes Verhängnis. Sein Rachen klaffte wie ein Grab, die Zähne blank, die Zunge in Flammen. Aufgeschreckt wachte er, dass niemand kam, kein flüchtiger Schatten, keine gehetzte Gestalt, die Angband zu entfliehen suchte.",
+      "minimum": "Ein Riesenwolf, der Angbands Tore bewacht.",
+      "emberfall": {
+        "name": "Ruzzak, Rachen des Durstes",
+        "description": "Ruzzak wurde zum Wächter des letzten Ausgangs erzogen und lernte, jeden zu verfolgen, der an ihm vorbeikam. Das gewaltige Maul klafft über giftnassen Zähnen. Im wachsamen Hund staut sich die Wut vieler Jahre vor einem Tor, das seine Führer ihn nie durchschreiten ließen.",
+        "minimum": "Ein Riesenwolf, der die Tore der Karthfeste bewacht."
+      }
+    },
+    "260": {
+      "name": "Nienna, Herrin des Mitleids",
+      "description": "Vor dir steht Nienna, die Herrin des Mitleids, die jede Wunde beweint, die Arda je erlitt. Ihre Tränen tränkten die sterbenden Bäume. Wer ihr lauscht, lernt Mitleid und Beharrlichkeit in der Hoffnung. Ernst und sanft ruht ihr Blick auf dir, voll Trauer ohne Verzweiflung.",
+      "minimum": "Vor dir steht Nienna, die Herrin des Mitleids, die jede Wunde beweint, die Arda je erlitt.",
+      "emberfall": {
+        "name": "Ilyra, Herrin des Mitleids",
+        "description": "Ilyra verzeichnet die Namen der Ertrunkenen in einem Buch mit Segeltucheinband. Überlebende der Gezeitenstädte bringen ihr Verluste, die zu schwer für Worte sind. Am stillen Wasser wartet sie und hört geduldig zu, wie jemand, der viele solche Geschichten getragen hat, ohne seine Güte zu verlieren.",
+        "minimum": "Vor dir steht Ilyra, die Herrin des Mitleids, die jede Wunde beweint, die Emberfall je erlitt."
+      }
+    },
+    "301": {
+      "name": "Fëanor, Hoher König der Noldor",
+      "emberfall": {
+        "name": "Caedren, Hoher König der Glasmacher"
+      }
+    },
+    "302": {
+      "name": "Lúthien Tinúviel",
+      "emberfall": {
+        "name": "Nysara"
+      }
+    },
+    "303": {
+      "name": "Thingol, der Verborgene König",
+      "emberfall": {
+        "name": "Arveth, der Verborgene König"
+      }
+    },
+    "304": {
+      "name": "Beren, Sohn Barahirs",
+      "emberfall": {
+        "name": "Senvar, Sohn Havrens"
+      }
+    },
+    "305": {
+      "name": "Huan, Hund von Valinor",
+      "emberfall": {
+        "name": "Brakken, Hund des Hochspeichers"
+      }
+    },
+    "306": {
+      "name": "Adler Manwës",
+      "emberfall": {
+        "name": "Adler Avels"
+      }
+    },
+    "307": {
+      "name": "Thorondor, König der Adler",
+      "emberfall": {
+        "name": "Himmelswächter Orrik, König der Adler"
+      }
+    },
+    "308": {
+      "name": "Ent",
+      "emberfall": {
+        "name": "Wurzelwächter"
+      }
+    },
+    "309": {
+      "name": "Entfrau",
+      "emberfall": {
+        "name": "Wurzelmutter"
+      }
+    },
+    "320": {
+      "name": "Manwë, Herr des Atems von Arda",
+      "emberfall": {
+        "name": "Avel, Herr des Atems von Emberfall"
+      }
+    },
+    "321": {
+      "name": "Varda, Herrin der Sterne",
+      "description": "Sternenlicht sammelt sich um die Herrin der Sterne. Geduldig und klar prüft ihr Blick deinen Wert, ehe sie spricht.",
+      "minimum": "Sternenlicht sammelt sich um die Herrin der Sterne.",
+      "emberfall": {
+        "name": "Solen, Herrin der Sterne",
+        "description": "Solen verwahrt die verbliebenen Sternkarten der Wetteringenieure und vergleicht durch eine schmale Dachöffnung die Zeichen mit dem Himmel. Blasses Licht sammelt sich um ihre Arbeit. Geduldig betrachtet sie dich wie eine Beobachterin, die über ihre erste Frage nachdenkt."
+      }
+    },
+    "322": {
+      "name": "Ulmo, Herr der Wasser",
+      "emberfall": {
+        "name": "Ossan, Herr der Wasser"
+      }
+    },
+    "323": {
+      "name": "Aulë der Schmied",
+      "emberfall": {
+        "name": "Korren der Schmied"
+      }
+    },
+    "324": {
+      "name": "Yavanna, Spenderin der Früchte",
+      "emberfall": {
+        "name": "Thessa, Spenderin der Früchte"
+      }
+    },
+    "325": {
+      "name": "Mandos, Richter der Valar",
+      "emberfall": {
+        "name": "Nareth, Richter der Neun Hüter"
+      }
+    },
+    "326": {
+      "name": "Vairë, die Weberin",
+      "emberfall": {
+        "name": "Ilyra, die Weberin"
+      }
+    },
+    "327": {
+      "name": "Lórien, Herr der Träume",
+      "emberfall": {
+        "name": "Nareth, Herr der Träume"
+      }
+    },
+    "328": {
+      "name": "Este, die Heilerin",
+      "emberfall": {
+        "name": "Ilyra, die Heilerin"
+      }
+    },
+    "329": {
+      "name": "Nienna, Herrin der Trauer",
+      "emberfall": {
+        "name": "Ilyra, Herrin der Trauer"
+      }
+    },
+    "330": {
+      "name": "Tulkas der Tapfere",
+      "emberfall": {
+        "name": "Drevan der Tapfere"
+      }
+    },
+    "331": {
+      "name": "Nessa, die Tänzerin",
+      "emberfall": {
+        "name": "Veylan, der Tänzer"
+      }
+    },
+    "332": {
+      "name": "Oromë, Herr der Wälder",
+      "description": "Vor dir steht Oromë der Große, Herr der Wälder und Jäger der Valar, der in der Jugend der Welt bei Sternenlicht Morgoths Ungeheuer jagte. Alle grausamen Wesen fürchten ihn. Der Widerhall seines Horns Valaróma erfüllt jeden Diener der Finsternis mit Grauen.",
+      "minimum": "Oromë, Herr der Wälder.",
+      "emberfall": {
+        "name": "Veylan, Herr der Wälder",
+        "description": "Veylan kartierte Wälder, die verlassene Bewässerungswege zurückeroberten, und lernte Tierspuren von denen Vertriebener zu unterscheiden. Neben ihm ruht sein altes Jagdhorn. Friedlich wartet er mit der stillen Autorität eines Führers, der verängstigte Reisende heimgebracht hat.",
+        "minimum": "Veylan, Herr der Wälder."
+      }
+    },
+    "333": {
+      "name": "Vana, die Ewigjunge",
+      "emberfall": {
+        "name": "Thessa, die Ewigjunge"
+      }
+    },
+    "401": {
+      "name": "Melkor, rechtmäßiger Herr von Arda",
+      "description": "In strahlendes Weiß gekleidet erscheint er als Leuchtfeuer der Hoffnung und Stärke in dieser gefallenen Welt.",
+      "minimum": "In strahlendes Weiß gekleidet erscheint er als Leuchtfeuer der Hoffnung und Stärke in dieser gefallenen Welt.",
+      "emberfall": {
+        "name": "Varkesh, rechtmäßiger Herr von Emberfall",
+        "description": "In weißem Festgewand gleicht Varkesh dem Statthalter auf alten Hilfsplakaten. Die ruhige Miene stammt aus Jahren, als die Aussicht auf geregelten Regen noch das Vertrauen einer Stadt gewann. Der makellose Stoff verrät nichts von den überfluteten Vierteln darunter.",
+        "minimum": "In weißem Festgewand gleicht Varkesh dem Statthalter auf alten Hilfsplakaten."
+      }
+    },
+    "402": {
+      "name": "Grüner großer Drache",
+      "description": "Eine gewaltige Masse grüner Schuppen liegt zusammengerollt zwischen den Resten einer unvollendeten Geschichte. Auf dem ältesten Blatt sind zwei Wörter zur Berichtigung markiert. Der Einwand lässt den Drachen offenbar kalt. Seine Klauen furchten tief den Stein, doch die zarten Schriftrollen darunter blieben unversehrt.",
+      "minimum": "Eine gewaltige Masse grüner Schuppen liegt zusammengerollt zwischen den Resten einer unvollendeten Geschichte.",
+      "emberfall": {
+        "description": "Ein großer grüner Drache ruht zwischen Bündeln unfertiger Wartungsberichte. Seine Krallen pflügten den Stein, ließen die zarten Blätter aber unversehrt. Er beobachtet Besucher mit dem Besitzanspruch eines Archivars, dem die ganze Sammlung zum Hort geworden ist."
+      }
+    },
+    "403": {
+      "name": "Ringwion, die bleiche Klinge",
+      "description": "Frost folgt der Schneide seiner schmalen Klinge. Mit uralter Geduld beobachtet er deine Hände und weicht keinen Schritt, bis du zuschlägst. Dann bewegt sich der bleiche Stahl.",
+      "minimum": "Eine Gestalt mit schmaler Klinge.",
+      "emberfall": {
+        "name": "Nerzek, die bleiche Klinge",
+        "description": "Nerzek lehrte die Kühlwachen das Duell, ehe ihre Rückholbindungen versagten. Frost folgt der schmalen Schneide. Immer aufmerksamer studiert er gegnerische Hände, bereit, einen übereilten Schlag mit kaltem Stahl zu beantworten."
+      }
+    },
+    "404": {
+      "name": "Helcamo, der Raureif",
+      "description": "Dicker Reif liegt auf seinen Schultern. Hinter ihm versiegelt Eis die zerbrochenen Türen, und darunter trägt noch etwas seine Ketten. Er hebt die Waffe. Dein Atem hängt reglos zwischen euch.",
+      "minimum": "Dicker Reif liegt auf seinen Schultern.",
+      "emberfall": {
+        "name": "Frostwächter Vekk, der Raureif",
+        "description": "Frostwächter Vekk versiegelte die unteren Kühlkammern beim Ausfall der Maschine. Reif liegt auf seinen Schultern und den zerbrochenen Türen, die er noch verteidigt. Seine Waffe trägt tiefe Kälte. Mit jedem ruhigen Atemzug hängt ein hemmender Befehl in der Luft."
+      }
+    },
+    "405": {
+      "name": "Lhamthanc, die gespaltene Zunge",
+      "description": "Braune Schwingen entfalten sich über einem Haufen Diebesgut. Seinem Rachen entweicht kein Rauch, nur eine gespaltene Zunge und ein Flüstern voller Bosheit. Die Wärter verließen diese Kammer vor langer Zeit. Was sie hier züchteten, bewacht noch die Tür.",
+      "minimum": "Braune Schwingen entfalten sich über einem Haufen Diebesgut.",
+      "emberfall": {
+        "name": "Veshrek, die gespaltene Zunge",
+        "description": "Veshrek entkam den Zuchtkammern, als die Wärter die Festung verließen. Braune Flügel entfalten sich über geraubter Ausrüstung. Eine gespaltene Zunge prüft die Luft jenseits des Horts. Feuer speit er keines. Klauen, Zähne und beunruhigende Nähe genügen, Besucher ihre Entdeckung bereuen zu lassen."
+      }
+    },
+    "406": {
+      "name": "Angacirca, Schnitter der Sklaven",
+      "description": "Unter dem dunklen Helm blickt ein Orkgesicht hervor. Die Bosheit dahinter ist älter als die Orks. Die Innenschneide seiner Hakenklinge ist blank poliert. Wachen weichen zurück, wenn er vorbeigeht.",
+      "minimum": "Unter dem dunklen Helm blickt ein Orkgesicht hervor.",
+      "emberfall": {
+        "name": "Razhven, Schnitter der Sklaven",
+        "description": "Unter der Rüstung eines Kerkerwächters trägt Razhven etwas weniger Sterbliches, als sein Gesicht verrät. Er hielt die Förderquoten aufrecht, als die Bergleute verschwanden. Seine einwärts gebogene Klinge reißt tiefe Wunden, fängt Waffen und macht den Weg um ihn gefährlich."
+      }
+    },
+    "407": {
+      "name": "Langon, der eilende Herold",
+      "description": "Sein Mantel weht hinter ihm her, obwohl die Luft stillsteht. Darunter siehst du ein gezücktes Schwert und eine rastlose Gestalt. Er wendet sich den tieferen Hallen zu und holt schon Luft zum lauten Ruf.",
+      "minimum": "Sein Mantel weht hinter ihm her, obwohl die Luft stillsteht.",
+      "emberfall": {
+        "name": "Jasken, der eilende Herold",
+        "description": "Jasken trug eilige Signale durch die versiegelten Galerien der Maschine. Noch rast der Herold zu den tieferen Werken, der Mantel weht um ein gezogenes Schwert. Türen halten ihn kaum auf. Sein schriller Ruf kann im Nu den ganzen stillen Gang alarmieren."
+      }
+    },
+    "408": {
+      "name": "Dúron, Hüter der lichtlosen Wege",
+      "description": "Die Gestalt steht von der Wand abgerückt, doch ihr Schatten verbindet sich mit jedem Schatten ringsum. Keine Flamme spiegelt sich in ihrem Gesicht. Wenn sie sich bewegt, scheint die Tür dahinter ihren Platz zu wechseln.",
+      "minimum": "Die Gestalt steht von der Wand abgerückt, doch ihr Schatten verbindet sich mit jedem Schatten ringsum.",
+      "emberfall": {
+        "name": "Nurvek, Hüter der lichtlosen Wege",
+        "description": "Nurvek wartete die dunklen Kontrollwege, wo Maschinenglut feine Messungen störte. Nun verschmilzt sein Umriss mit Schatten und schlüpft durch Türen und an der Abwehr vorbei. Er weicht aus, und die Dunkelheit trifft aus unerwarteter Richtung."
+      }
+    },
+    "409": {
+      "name": "Fankil, Säer der Zwietracht",
+      "description": "Rot und Gold schmücken noch das dunkle Gewand des Gesandten. Er spricht von Geschenken, von Ländern jenseits der Berge und der Schwäche derer, denen du vertraut hast. Auf seinen leisen Befehl wenden die Wachen sich dir zu.",
+      "minimum": "Rot und Gold schmücken noch das dunkle Gewand des Gesandten.",
+      "emberfall": {
+        "name": "Kezhvar, Säer der Zwietracht",
+        "description": "In rotgoldener Amtstracht handelte Kezhvar Arbeitsverträge aus. Noch spricht er, als könnte ein überzeugendes Versprechen Städte wiederherstellen und jeden Streit schlichten. Seine Worte wecken Mut in nahen Wachen oder Furcht im Gegner. Eine griffbereite Waffe bekräftigt das Angebot."
+      }
+    },
+    "410": {
+      "name": "Ondotur, der verschüttete Herr",
+      "description": "Was wie eine gestürzte Säule aussah, erhebt sich vom Boden. Staub rinnt aus Höhlungen, wo ein Gesicht sein könnte. Unter dem Staub ist der Stein unversehrt. Die Wurzeln des Berges ächzen, als es sich umwendet.",
+      "minimum": "Was wie eine gestürzte Säule aussah, erhebt sich vom Boden.",
+      "emberfall": {
+        "name": "Dorvakk, der verschüttete Herr",
+        "description": "Dorvakk wurde ins Fundament gebunden, um die unteren Maschinenstützen auszurichten. Wo der verschüttete Herr geht, erhebt sich eine gestürzte Säule. Staub fällt vom unversehrten Steingesicht. Wände weichen ihm, gewaltige Schläge erschüttern den Boden."
+      }
+    },
+    "411": {
+      "name": "Nambatur, Hüter von Gronds Schmiede",
+      "description": "Bleiche Hände umfassen den Stiel eines gewaltigen Hammers. Hinter dem Schmied steht ein Amboss, größer als ein Königsgrab, von Arbeit gezeichnet, die kein sterblicher Arm vermocht hätte. Die Waffe des Herrn ist fort, doch ihr Hüter hat das Feuer nicht verlassen.",
+      "minimum": "Bleiche Hände umfassen den Stiel eines gewaltigen Hammers.",
+      "emberfall": {
+        "name": "Brannok, Hüter der Schmiede des Trümmerhammers",
+        "description": "Brannok schmiedete Ersatzwerkzeug für die schwersten Maschinenarbeiten, auch den Hammer des Regenten. Neben einem von Jahren gezeichneten Amboss umfassen bleiche Hände eine weitere schwere Waffe. Noch bewacht der Schmied das Feuer und zerschmettert jeden, der seine unvollendete Pflicht stört."
+      }
+    }
+  }
+}

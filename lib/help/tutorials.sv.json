@@ -52,14 +52,14 @@
     "combat.surrounded": {
       "title": "Flera fiender intill dig",
       "steps": [
-        "Flera fiender står intill dig. De får en anfallsbonus när de omringar dig. En dörröppning eller smal passage kan begränsa hur många som når dig samtidigt. Gruppstrid (Crowd Fighting) halverar deras omringningsbonus."
+        "Flera fiender står intill dig. De får en anfallsbonus när de omringar dig. En dörröppning eller smal passage kan begränsa hur många som når dig samtidigt. Strid mot flera (Crowd Fighting) halverar deras omringningsbonus."
       ],
       "source_sha256": "c3f14764b74a8ed09db31b7acc094e111e88869d43a24fccb3e82d6d121e85ab"
     },
     "combat.critical": {
       "title": "Kritiska träffar",
       "steps": [
-        "{detail} En kritisk träff ger extra skadetärningar. Lätta vapen behöver mindre träffmarginal. I närstrid sänker Finess det kritiska intervallet med 2 och Slagkraft höjer det med 1. Subtlety sänker det med ytterligare 2 om vapnet passar och den andra handen är tom."
+        "{detail} En kritisk träff ger extra skadetärningar. Lätta vapen behöver mindre träffmarginal. I närstrid sänker Finess det kritiska intervallet med 2 och Slagkraft höjer det med 1. Förfining sänker det med ytterligare 2 om vapnet passar och den andra handen är tom."
       ],
       "source_sha256": "d11087fa085415de42d17ff51d890f23bcfb20017281a7c8d37678bd02884f41"
     },
@@ -391,7 +391,7 @@
     "status.diseased": {
       "title": "Sjukdom",
       "steps": [
-        "{detail} Vid smittrisk väljs en av åtta sjukdomar. En sjukdom som du tillfrisknat från kan inte smitta dig igen under den här färden. En läkeört, läkande dryck eller Miruvor botar alla sjukdomar även före diagnos. För Angbands pest är läkeörten den enda örtkuren. Varje annan sjukdom har också en slumpvis utsedd botande ört. En infektion ger genast -1 i uthållighet och därefter -1 i en slumpmässig egenskap var 150:e spelardrag, även under vila. Härdighet ökar intervallet till 300 drag och halverar smittrisken. Med Alchemy avslöjar en självkännedomens ädelsten namnet och botemedlet. Utan Alchemy är chansen 50% per användning att lära sig namnet och, när det är känt, 50% att lära sig örten. Mänskliga och alviska fångar kan ge en fullständig diagnos som uppdragsbelöning. Utom vid pesten kan de också ställa diagnos och ge dig en lämplig ört att äta. Ett botemedel häver sjukdomens avdrag och ger immunitet. Upptäckter och immunitet sparas. När örten botar ersätter boten dess vanliga effekt och näring. Andra örter verkar som vanligt."
+        "{detail} Vid smittrisk väljs en av åtta sjukdomar. En sjukdom som du tillfrisknat från kan inte smitta dig igen under den här färden. En läkeört, läkande dryck eller Miruvor botar alla sjukdomar även före diagnos. För Angbands pest är läkeörten den enda örtkuren. Varje annan sjukdom har också en slumpvis utsedd botande ört. En infektion ger genast -1 i uthållighet och därefter -1 i en slumpmässig egenskap var 150:e spelardrag, även under vila. Härdighet ökar intervallet till 300 drag och halverar smittrisken. Med Alkemi avslöjar självkännedomens ädelsten sjukdomens namn och vilken ört som botar den. Utan Alkemi är chansen 50% per användning att lära sig namnet och, när det är känt, 50% att lära sig örten. Mänskliga och alviska fångar kan ge en fullständig diagnos som uppdragsbelöning. Utom vid pesten kan de också ställa diagnos och ge dig en lämplig ört att äta. Ett botemedel häver sjukdomens avdrag och ger immunitet. Upptäckter och immunitet sparas. När örten botar ersätter boten dess vanliga effekt och näring. Andra örter verkar som vanligt."
       ],
       "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494"
     },
@@ -410,7 +410,7 @@
       "source_sha256": "8d58c7eb4486bb4e5e87df5c41298c08dd3dce15f08ecb42fd5e3f2d4c2985ab"
     },
     "status.stun": {
-      "title": "Omtöckad",
+      "title": "Omtöckning",
       "steps": [
         "{detail} Omtöckning sänker alla färdigheter med 2, eller med 4 vid en grad på minst 50. Över 100 blir du medvetslös och kan inte agera. Klarhet (Clarity) eller Miruvor häver omtöckningen. Använd medlet medan du fortfarande kan agera."
       ],
@@ -920,7 +920,7 @@
       "source_sha256": "db3959d8128e9d02bccac6b91ad0523c1dd1b08992d47ad41d6c9e4b0aed0ca5"
     },
     "menu.combat-history": {
-      "title": "Stridslogg",
+      "title": "Stridshistorik",
       "steps": [
         "Här ser du slag för anfall, undvikande, skada och skydd samt vilka följder de fick. En miss ger ingen träff. Skydd kan även fånga upp all skada från en träff. Kritiska tärningar, elementbonusar och bonusar mot vissa varelser kan ändra resultatet."
       ],
@@ -969,21 +969,21 @@
       "source_sha256": "9d477755332035e910fd71a75e2425a8b988de97174006c85bbc1dd45839144d"
     },
     "ability.0.preview": {
-      "title": "Slagkraft (Power)",
+      "title": "Kraft (Power)",
       "steps": [
         "Ger närstridens skadetärningar 1 extra sida, men höjer också grundintervallet för kritiska träffar med 1. För ett vapen på 3 lb utan andra ändringar ökar den första kritiska träffmarginalen från 10 till 11. En extra sida och en extra kritisk tärning är olika bonusar."
       ],
       "source_sha256": "e2eceddbfc394a4dfb8e722faa0548bc4e326214cbc3f3a497687508a6a94bcf"
     },
     "ability.1.preview": {
-      "title": "Finess (Finesse)",
+      "title": "Precision (Finesse)",
       "steps": [
         "Sänker grundintervallet för kritiska närstridsträffar från 7 till 5. Med ett vapen på 3 lb behövs marginal 8 i stället för 10 för en extra tärning och 16 i stället för 20 för två. De kritiska gränserna ändras, medan anfallsvärdet och det vanliga träffslaget är desamma."
       ],
       "source_sha256": "ccf4d6e728ae309ae0a4ac1c27eda25c092d35b468904c297d062b0f99f0cdcd"
     },
     "ability.2.preview": {
-      "title": "Tillbakaknuff (Knock Back)",
+      "title": "Tillbakastöt (Knock Back)",
       "steps": [
         "Dina närstridsattacker kan skjuta tillbaka en fiende ett steg om din styrka är starkare än dess uthållighet; en fiende som är på is glider uppåt två steg. Kontrollera utrymmet bakom målet: förflyttningen kan ändra vem som kan nå dig och kan skicka ett monster till en farlig zon."
       ],
@@ -1019,14 +1019,14 @@
       "source_sha256": "967a901f21cca9391d8ba8153999dd4812fcf97015240574e13fa53c507763df"
     },
     "ability.7.preview": {
-      "title": "Spetsning (Impale)",
+      "title": "Spetsa (Impale)",
       "steps": [
         "Med ett stångvapen eller ett storsvärd kan ett närstridsanfall också träffa en andra fiende rakt bakom den första. Få fienderna på rad för att utnyttja räckvidden."
       ],
       "source_sha256": "75de641144f400737818f200e5d121ef5ee380bada19474e2b5e4b23afd1047e"
     },
     "ability.8.preview": {
-      "title": "Förfining (Subtlety)",
+      "title": "Finess (Subtlety)",
       "steps": [
         "Sänker grundintervallet för kritiska närstridsträffar med 2 när du använder ett lämpligt enhandsvapen och den andra handen är tom. En sköld tar bort fördelen. Tillsammans med Finess kräver ett vapen på 3 lb marginalerna 6 och 12 för en respektive två extra tärningar. Vissa särskilda drag eller föremål utvidgar reglerna för vilka vapen som räknas."
       ],
@@ -1047,7 +1047,7 @@
       "source_sha256": "dff48e40ac60e1150f25692f736130ee93b6665017d121159c5e75960f7cc22f"
     },
     "ability.11.preview": {
-      "title": "Förkrossande slag (Smite)",
+      "title": "Krossande hugg (Smite)",
       "steps": [
         "Med ett tvåhandsvapen slår det första hugget i ett lämpligt närstridsanfall maximal skada, inklusive de extra skadetärningarna. Därefter förlorar du ett drag på att hämta dig, även om anfallet missade. Skydd minskar fortfarande skadan."
       ],
@@ -1061,7 +1061,7 @@
       "source_sha256": "42b08bc8c463ceff2f170b80ed9a99e47c6ce39411e5f08de7048caea6a95885"
     },
     "ability.13.preview": {
-      "title": "Snabbt anfall (Rapid Attack)",
+      "title": "Snabbanfall (Rapid Attack)",
       "steps": [
         "Få ett extra närstridsanfall, med -3 styrka och smidighet på de snabba anfallen. Ditt första byte av aktivt vapen före nästa handling är gratis när du byter mellan närstridsvapen."
       ],
@@ -1078,7 +1078,7 @@
       "title": "Väktare (Warden)",
       "steps": [
         "Om du har satsat fler poäng på Närstrid än på Bågskytte får du med Väktare en bonus på Bågskytte som motsvarar halva skillnaden, avrundad nedåt. Om Mångsidighet också är aktiv får du i stället en tredjedel av de satsade närstridspoängen som bonus på Bågskytte, avrundad uppåt. Bonusar från utrustning och egenskaper räknas inte med.",
-        "Ditt första byte av aktivt vapen från närstridsvapen till båge är gratis före nästa handling. Med Throwing kan du också byta mellan ett närstridsvapen och ett kastvapen eller mellan närstridsvapen. Med Mångsidighet kan du också byta mellan närstridsvapen eller mellan bågar."
+        "Ditt första byte av aktivt vapen från närstridsvapen till båge är gratis före nästa handling. Med Kast kan du också byta mellan ett närstridsvapen och ett kastvapen eller mellan närstridsvapen. Med Mångsidighet kan du också byta mellan närstridsvapen eller mellan bågar."
       ],
       "source_sha256": "5dd794eb47016cb523d154c563c53e7a00e660970b2d27e97bff8dc4ab882fc9"
     },
@@ -1090,7 +1090,7 @@
       "source_sha256": "2cd156e91f84b252398b21033159276f973303929066473e826d737625964b0c"
     },
     "ability.20.preview": {
-      "title": "Fördrivning (Rout)",
+      "title": "Förföljelse (Rout)",
       "steps": [
         "Få +5 smidighet när du skjuter på flyende fiender. Kontrollera din ed först: Det tappra hjärtats ed förbjuder dig att skada dem."
       ],
@@ -1104,14 +1104,14 @@
       "source_sha256": "3a4a3f0d5bc5b732e9ca454c67b14183bffc2dc05af2c53f624c4c59ad818ce5"
     },
     "ability.22.preview": {
-      "title": "Bågskytte på nära håll (Point Blank Archery)",
+      "title": "Närskytte (Point Blank Archery)",
       "steps": [
-        "När du skjuter på ett angränsande monster får just det målet inget gratis tillfälle att anfalla. Andra vaksamma fiender intill dig kan fortfarande få det. Point Blank Archery låter dig använda en rund sköld tillsammans med en kortbåge."
+        "När du skjuter på ett monster i en angränsande ruta får det inget gratis anfall. Andra vaksamma fiender intill dig kan fortfarande anfalla. Med Bågskytte på nära håll kan du använda en rundsköld tillsammans med en kortbåge."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
     "ability.23.preview": {
-      "title": "Genomborrning (Puncture)",
+      "title": "Genomslag (Puncture)",
       "steps": [
         "Om rustningen helt blockerar skadan från en pil, så kommer denna förmåga att göra att träffen orsakar 5 skada istället. Pilen måste fortfarande träffa."
       ],
@@ -1128,7 +1128,7 @@
       "title": "Mångsidighet (Versatility)",
       "steps": [
         "Om du har satsat fler poäng på Bågskytte än på Närstrid får du med Mångsidighet en bonus på Närstrid som motsvarar halva skillnaden, avrundad nedåt. Om Väktare också är aktiv får du i stället en tredjedel av de satsade bågskyttepoängen som bonus på Närstrid, avrundad uppåt. Bonusar från utrustning och egenskaper räknas inte med.",
-        "Ditt första byte av aktivt vapen från båge till närstridsvapen är gratis före nästa handling. Med Throwing kan du också byta mellan en båge och ett kastvapen eller mellan bågar. Med Väktare kan du också byta mellan närstridsvapen eller mellan bågar."
+        "Ditt första byte av aktivt vapen från båge till närstridsvapen är gratis före nästa handling. Med Kast kan du också byta mellan en båge och ett kastvapen eller mellan bågar. Med Väktare kan du också byta mellan närstridsvapen eller mellan bågar."
       ],
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
     },
@@ -1140,7 +1140,7 @@
       "source_sha256": "49d949257e1818b8b6ecc363d44a12c23ee0cc9b90036880fc1baad80a4aab6f"
     },
     "ability.27.preview": {
-      "title": "Dödligt pilregn (Deadly Hail)",
+      "title": "Dödligt hagel (Deadly Hail)",
       "steps": [
         "Efter att ha dödat en fiende med en pil, gör pilar dubbel skada under nästa drag. Möjligheten är kort, så kontrollera ditt nästa mål innan du använder den turen."
       ],
@@ -1154,7 +1154,7 @@
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Skytte i rörelse (Skirmishing)",
+      "title": "Rörligt skytte (Skirmishing)",
       "steps": [
         "Efter att du har tagit ett steg under din förra drag, kostar det att använda en båge ett halvt drag, om du bara har lätt rustning på dig. Ditt första aktiva vapenbyte innan nästa åtgärd är gratis när du byter mellan bågar."
       ],
@@ -1175,7 +1175,7 @@
       "source_sha256": "fdfab145943168f0e48fedd0255cb07fae1ad22f013e47b45f5c8a7b225e71f3"
     },
     "ability.42.preview": {
-      "title": "Parad (Parry)",
+      "title": "Parera (Parry)",
       "steps": [
         "Dubbla bonusen för undvikande från ditt primära vapen för närstrid. Ett vapen med en större bonus för undvikande får mer fördel av att parera."
       ],
@@ -1203,7 +1203,7 @@
       "source_sha256": "ecc0bb4fb8d3b8b56fca8f3c098c73bc52bfb07fdc05ec2df548dd7dd1dd9e55"
     },
     "ability.46.preview": {
-      "title": "Flankanfall (Flanking)",
+      "title": "Flankering (Flanking)",
       "steps": [
         "När du bara bär lätt rustning ger en förflyttning mellan två rutor intill en fiende ett gratis närstridsanfall mot den. Du måste fortfarande stå intill fienden efter förflyttningen."
       ],
@@ -1224,7 +1224,7 @@
       "source_sha256": "8e8902a1ee8c120da2b461403ea47e685de3a43b9728984bdbd55eb50978fdc7"
     },
     "ability.49.preview": {
-      "title": "Kontrollerad reträtt (Controlled Retreat)",
+      "title": "Ordnad reträtt (Controlled Retreat)",
       "steps": [
         "Om du inte rörde dig under ditt förra drag får du ett gratis närstridsanfall när du kliver bort från en intilliggande fiende. Kontrollera rutan du drar dig tillbaka till innan du använder det."
       ],
@@ -1254,12 +1254,12 @@
     "ability.62.preview": {
       "title": "Grymt hugg (Cruel Blow)",
       "steps": [
-        "Kritiska närstridsträffar kan förvirra fiender, prövat mot deras vilja. Om utrustning du bär ger Grymt hugg skyndar den också på klockan för minsta djup lika mycket som Djupens kallelse (Deep Call), även när förmågan är avstängd."
+        "Kritiska träffar i närstrid kan förvirra fiender om de misslyckas med ett slag mot sin vilja. Om du bär utrustning som ger Grymt hugg ökar minimidjupet lika snabbt som med Djupets kall, även när förmågan är avstängd."
       ],
       "source_sha256": "01ac507301606cf32743ae9655433f85a5e5f6a887069a17147cedf1c5c109c9"
     },
     "ability.63.preview": {
-      "title": "Platsbyte (Exchange Places)",
+      "title": "Byt plats (Exchange Places)",
       "steps": [
         "Använd Platsbyte för att byta ruta med en intilliggande fiende. Fienden får ett gratisanfall när du passerar. Kontrollera målrutan och fienderna i närheten innan du bekräftar."
       ],
@@ -1273,7 +1273,7 @@
       "source_sha256": "8da287cf9ee71a0869c8fcddad6ebcfb6d3c0bc63f264d872ed90089ab9d3b3e"
     },
     "ability.65.preview": {
-      "title": "Försvinnande (Vanish)",
+      "title": "Försvinn (Vanish)",
       "steps": [
         "När fienderna inte har fri sikt till dig får du +10 i smygande för att få dem att bli aningslösa igen. Bryt först siktlinjen. Bara det får dem inte att glömma dig genast."
       ],
@@ -1345,7 +1345,7 @@
     "ability.88.preview": {
       "title": "Mästerjägare (Master Hunter)",
       "steps": [
-        "Få +1 attack för varje tidigare död av samma monsterart, upp till hälften av din Perception. Olika arter har separata dödsräkningar."
+        "Du får +1 i anfall för varje monster av samma art som du tidigare har dödat. Bonusen kan som mest bli hälften av ditt värde i Uppfattning. Antalet dödade monster räknas separat för varje art."
       ],
       "source_sha256": "a94bc5cc6c4a0953ecccc6c2e9f451cb7978ba17d147bc82e9aaff684bbd7419"
     },
@@ -1357,14 +1357,14 @@
       "source_sha256": "c812128d264feb733c88504217f32cec4127b059e3b494ebeca13b03e1da2104"
     },
     "ability.90.preview": {
-      "title": "Bygga om fällor (Rewire Traps)",
+      "title": "Gillra om fällor (Rewire Traps)",
       "steps": [
         "När du desarmerar en lämplig fälla, återställer du istället dess mekanism: den skadar dig inte längre, och monster som passerar den kan utlösa dess förändrade funktioner. Ju större marginal du har på försöket, desto svårare är det för fiender att upptäcka eller åtgärda förändringen."
       ],
       "source_sha256": "d2d212c13d156a22748cc1a0969615835c449d76e813b9e5431d88dce0073c28"
     },
     "ability.100.preview": {
-      "title": "Bryta förbannelser (Curse Breaking)",
+      "title": "Bryt förbannelser (Curse Breaking)",
       "steps": [
         "Bryter vanliga förbannelser på föremål när du tar av föremålet. Ger en betydande identifieringsbonus, särskilt för förbannade föremål. Ädelstenar med Helighet kan dessutom ta bort vissa olycksbringande särskilda egenskaper."
       ],
@@ -1385,7 +1385,7 @@
       "source_sha256": "53b3da93c4eda8e43c425fd1be112124d0d2b546ca7fefeab7fe3d183faaad64"
     },
     "ability.103.preview": {
-      "title": "Respektingivande (Formidable)",
+      "title": "Injaga skräck (Formidable)",
       "steps": [
         "Att döda fiender i närstrid skrämmer synliga fiender. Fiender kommer också inte längre att vinna självförtroende från dina skador. Detta kan hjälpa till att bryta gruppens moral under en strid."
       ],
@@ -1469,7 +1469,7 @@
       "source_sha256": "6df49478c9c23c77b67b9cf185c7d26aa911ae6faf02ed4634466bd6d8750c30"
     },
     "ability.124.preview": {
-      "title": "Sakkunskap (Expertise)",
+      "title": "Yrkesskicklighet (Expertise)",
       "steps": [
         "Halverar smidestiden och tar bort den vanliga kostnaden i erfarenhets- och egenskapspoäng. Material och smedjans återstående användningar räknas fortfarande. Granska hela förslaget. När förmågan är inlärd och aktiv räknas hälften av din permanenta smidighet till allt du smider."
       ],
@@ -1497,7 +1497,7 @@
       "source_sha256": "318407e939880f8ee4ddb9470d41c8ab1638ba55d156706933b28ba8af096b2a"
     },
     "ability.128.preview": {
-      "title": "Legeringsmästare (Alloy mastery)",
+      "title": "Legeringskonst (Alloy mastery)",
       "steps": [
         "Tillverka utrustning av mithril eller stjärnjärn, eller smälta samman lämpliga vapen och rustningar med dessa metaller. Att smälta samman metaller ökar inte svårighetsgraden, men kräver fortfarande material."
       ],
@@ -1686,7 +1686,7 @@
       "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
     },
     "ability.165.preview": {
-      "title": "Niennas barmhärtighetsgåva (Nienna's Gift of Mercy)",
+      "title": "Niennas nådegåva (Nienna's Gift of Mercy)",
       "steps": [
         "Niennas gåva ger upp till +10 smygande efter hur stor andel av de icke unika varelser du har sett som du har skonat. Skonar du till exempel hälften får du +5. Resultatet avrundas uppåt; innan du har sett några är bonusen 0. Det aktuella antalet och bonusen ser du på rollformuläret."
       ],
@@ -1707,7 +1707,7 @@
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "Unika fienders bane (Unique Bane)",
+      "title": "Unikbane (Unique Bane)",
       "steps": [
         "Unika fienders bane är en uppdragsbelöning som ger +3 anfall och undvikande mot unika monster."
       ],
@@ -2291,7 +2291,7 @@
     "effect.241": {
       "title": "Åska — känd effekt",
       "steps": [
-        "Försöker omtöckna de varelser som påverkas. Ett försök att omtöckna stoppar inte säkert varje fiende; se efter hur det faktiskt gick innan du går fram."
+        "Försöker omtöckna de varelser som träffas. Det är inte säkert att alla fiender hejdas. Kontrollera resultatet innan du går vidare."
       ],
       "source_sha256": "385f438915e5e82f78c12c25618464aaa315573859c92dbb0a4bab83b7fc24db"
     },
@@ -2340,7 +2340,7 @@
     "effect.317": {
       "title": "Klarhet — känd effekt",
       "steps": [
-        "Botar förvirring, chock och hallucination, samt avslutar raseri. Det är en medicin för att återställa tillstånd, inte en allmän hälsoelixir."
+        "Häver omtöckning, förvirring, hallucinationer och raseri. Drycken lindrar dessa tillstånd men återställer inte förlorad hälsa."
       ],
       "source_sha256": "b0770b07c8bd1f93e1edd18a8237dcf2f2c24d0b0bd1773476a00809f0e1bfd5"
     },
@@ -2389,28 +2389,28 @@
     "effect.327": {
       "title": "Styrka — känd effekt",
       "steps": [
-        "Kontrollera förlusten i egenskapen styrka. Om du har förlorat minst 3 poäng återställer drycken omedelbart 3. Annars får du +3 i egenskapen i 20d4 drag och återfår upp till 3 förlorade poäng när bonusen upphör."
+        "Kontrollera hur många poäng du har förlorat i styrka. Om du saknar minst 3 poäng får du genast tillbaka 3 i stället för en tillfällig bonus. Annars ger drycken +3 i styrka i 20d4 drag. När bonusen upphör får du tillbaka upp till 3 förlorade poäng."
       ],
       "source_sha256": "5edeeab1fbdd03e00295e1fa2cd8c81b216e07b9452e0923769e8b07d7fc05a6"
     },
     "effect.328": {
       "title": "Smidighet — känd effekt",
       "steps": [
-        "Kontrollera förlusten i egenskapen smidighet. Om du har förlorat minst 3 poäng återställer drycken omedelbart 3. Annars får du +3 i egenskapen i 20d4 drag och återfår upp till 3 förlorade poäng när bonusen upphör."
+        "Kontrollera hur många poäng du har förlorat i smidighet. Om du saknar minst 3 poäng får du genast tillbaka 3 i stället för en tillfällig bonus. Annars ger drycken +3 i smidighet i 20d4 drag. När bonusen upphör får du tillbaka upp till 3 förlorade poäng."
       ],
       "source_sha256": "d9c5e303c75e3df4c79f6685c279cc6a0f83c64d2036c32c87151ecc62891fad"
     },
     "effect.329": {
       "title": "Uthållighet — känd effekt",
       "steps": [
-        "Kontrollera förlusten i egenskapen uthållighet. Om du har förlorat minst 3 poäng återställer drycken omedelbart 3. Annars får du +3 i egenskapen i 20d4 drag och återfår upp till 3 förlorade poäng när bonusen upphör."
+        "Kontrollera hur många poäng du har förlorat i uthållighet. Om du saknar minst 3 poäng får du genast tillbaka 3 i stället för en tillfällig bonus. Annars ger drycken +3 i uthållighet i 20d4 drag. När bonusen upphör får du tillbaka upp till 3 förlorade poäng."
       ],
       "source_sha256": "7e7c544659380baf745ee7e3926ca9471a1be95556c174f47f466a217bcab59d"
     },
     "effect.330": {
       "title": "Elegans — känd effekt",
       "steps": [
-        "Kontrollera förlusten i egenskapen elegans. Om du har förlorat minst 3 poäng återställer drycken omedelbart 3. Annars får du +3 i egenskapen i 20d4 drag och återfår upp till 3 förlorade poäng när bonusen upphör."
+        "Kontrollera hur många poäng du har förlorat i elegans. Om du saknar minst 3 poäng får du genast tillbaka 3 i stället för en tillfällig bonus. Annars ger drycken +3 i elegans i 20d4 drag. När bonusen upphör får du tillbaka upp till 3 förlorade poäng."
       ],
       "source_sha256": "116d947c14644f40a14568a84830c7996c7acdb8eb11555011d5e8eb742f8cac"
     },
@@ -2461,21 +2461,21 @@
       "steps": [
         "Ger raseri i 10d4 rundor: +1 styrka/uthållighet, -1 smidighet/elegans, en speciell närstridsattack och motstånd mot rädsla. Raseri begränsar medvetenhet och smygande. Det ger också vanlig örtnäring. Om detta är boten för din nuvarande sjukdom, botar det sjukdomen och återställer dess negativa effekter istället för att tillämpa raseri eller näring; annars gäller dess normala effekt."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Näring — känd effekt",
       "steps": [
         "Ger näring för ungefär 2 000 vanliga drag. Det faktiska näringsbehovet beror på dina aktuella modifierare. Om örten är botemedlet mot din sjukdom häver den sjukdomen och dess avdrag. Då uteblir örtens vanliga effekt och näring. Annars verkar den som vanligt."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Skräck — känd effekt",
       "steps": [
         "Om ditt skydd inte avvärjer rädslan blir du rädd i 10d4 drag och får högre hastighet i 5d4 drag. Om du motstår rädslan får du heller ingen hastighetsbonus. Örten ger normalt med näring. Om örten är boten mot din nuvarande sjukdom botar den sjukdomen och tar bort dess egenskapsavdrag. Då uteblir den vanliga effekten och näringen. Annars verkar örten som vanligt."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "Helande — känd effekt",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Återställer alla attribut med upp till 3 punkter. Ger också vanlig örtnäring. Tar inte bort straffen för orelaterad utrustning. Om detta är boten för din nuvarande sjukdom, botar den sjukdomen och återställer dess straff istället för att tillämpa den normala effekten eller näringen; annars tillämpas den normala effekten."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Tomhet — känd effekt",
       "steps": [
         "Den vanliga effekten minskar din näring med ungefär 1 000 vanliga drag och kan förvärra hungern. Om örten är botemedlet mot din nuvarande sjukdom häver den sjukdomen och återställer de egenskapspoäng du har förlorat. Då uteblir örtens vanliga effekt och påverkan på näringen. Annars verkar den som vanligt."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Visioner — känd effekt",
       "steps": [
         "Ger hallucinationer i 80d4 drag men botar blindhet. Tänk på det om du vill få tillbaka synen. Om örten är botemedlet mot din nuvarande sjukdom tar den i stället bort sjukdomen och dess egenskapsavdrag. Då uteblir den vanliga effekten och näringen. Annars verkar den som vanligt."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Trans — känd effekt",
       "steps": [
         "Kan försätta dig i trans i 10d4 drag. Under transen kan du inte välja vanliga handlingar. Spara örten om du inte vill ta risken. Är den botemedlet för din nuvarande sjukdom botar den i stället sjukdomen och tar bort dess egenskapsavdrag, utan vanlig effekt eller näring. Annars verkar den som vanligt."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Svaghet — känd effekt",
       "steps": [
         "Minskar styrkan med 1 och ger vanlig örtnäring. Näringen upphäver inte dess negativa effekter. Om detta är botemedlet för din nuvarande sjukdom, botar det sjukdomen och återställer dess negativa effekter istället för att tillämpa den normala effekten eller näringen; annars tillämpas den normala effekten."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Sjukdom — känd effekt",
       "steps": [
         "Dess normala effekt är att försöka smitta en frisk person med sjukdom: -1 uthållighet vid infektion, sedan -1 till en slumpmässig egenskap var 150 drag (300 med Härdighet) tills personen är botad. Vila botar inte sjukdomen. En ört för helande eller en helande dryck eller Miruvor botar alla sjukdomar. Helande återställer de negativa effekterna av sjukdomen. Det ger vanliga örter som näring. Om detta är boten för din nuvarande sjukdom, botar det sjukdomen och återställer dess effekter istället för att smitta dig eller ge näring; annars gäller dess normala effekt."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "En bit mörkt bröd — känd effekt",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Kastvapen: gör aktivt",
       "steps": [
-        "Öppna ”Byt aktivt vapen” och välj raden ”Throwing” för ditt redo kastvapen. Ett spjut kan också ha en separat rad för närstrid, ”Melee”. Välj ”Throwing” i den här övningen. Kontrollera vilket vapen och vilken sköld som blir aktiva och bekräfta. Hoppa över lektionen om du vill behålla din utrustning."
+        "Öppna ”Byt aktivt vapen” och välj raden ”Kast” för ett vapen du har gjort i ordning. Ett spjut kan också ha en egen rad under ”Närstrid”. Välj ”Kast” i den här övningen. Kontrollera vilket vapen och vilken sköld som blir aktiva och bekräfta. Hoppa över lektionen om du vill behålla nuvarande inställningar."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -3460,7 +3460,7 @@
     "monster.rf3_orc": {
       "title": "Kunskap om varelser: orker",
       "steps": [
-        "Varelsen hör till gruppen orker. Se vilka fiender som anges för vapnets särskilda bonusar, förmågan Bane, dina uppdrag och din ed. Deras effekter kan bero på varelsens typ. Övriga egenskaper upptäcker du separat."
+        "Varelsen hör till gruppen orcher. Se vilka fiender som anges för vapnets särskilda bonusar, förmågan Bane, dina uppdrag och din ed. Deras effekter kan bero på varelsens typ. Övriga egenskaper upptäcker du separat."
       ],
       "source_sha256": "bccaf362c011a36aaa47098c16923ef9ad8f91e7332dc6ce530cc2e2a008c85e"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Välj utrustningen du vill bära eller hålla i handen.",
     "Select an item to preview.": "Välj ett föremål att granska.",
     "Select the required item and choose Use.": "Välj föremålet som behövs och sedan ”Använd”.",
-    "Choose a Throwing row, then confirm the change.": "Välj raden ”Throwing” för kastvapen och bekräfta bytet.",
+    "Choose a Throwing row, then confirm the change.": "Välj en rad med ”Kast” och bekräfta bytet.",
     "Make the requested selection in the open menu.": "Gör det efterfrågade valet i den öppna menyn.",
     "Throw active weapon": "Kasta det aktiva vapnet",
     "Attack": "Anfall",

@@ -12,6 +12,15 @@ enum {
     DISPLAY_PLAYER_MODE_COMPACT_HISTORY = 103,
 };
 
+typedef enum {
+    CHARACTER_SHEET_ITEM_SKILL,
+    CHARACTER_SHEET_ITEM_TRAIT,
+    CHARACTER_SHEET_ITEM_VALUE,
+} character_sheet_item_kind;
+
+cptr character_sheet_song_name(byte song);
+void format_active_songs(char *full, size_t size, char *brief, size_t brief_size);
+cptr character_sheet_trait_suffix(int score);
 void display_player_stat_info(int row, int col);
 void display_player_xtra_info(int mode);
 void display_player_standard_layout_set(int skill_row, int history_row);

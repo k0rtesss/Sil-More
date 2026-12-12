@@ -47,7 +47,7 @@ static void creation_intro_skip(void)
             fixture_assert(title.y+title.h<=metrics.body_y);
             SDL_FRect glyph;
             float next_x,next_y;
-            if(big) {
+            if(big || sdl_touch_only_device_active()) {
                 glyph=creation_find(strchr(prompts[i],'*')+3);
                 SDL_FRect next=g_sdl_tale_screen.prompt_next_rect;
                 next_x=next.x+next.w*.5f;

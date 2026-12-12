@@ -91,12 +91,6 @@ void do_cmd_redraw(void)
 #define CHARACTER_SHEET_MAX_ITEMS 96
 
 typedef enum {
-    CHARACTER_SHEET_ITEM_SKILL = 0,
-    CHARACTER_SHEET_ITEM_TRAIT = 1,
-    CHARACTER_SHEET_ITEM_VALUE = 2
-} character_sheet_item_kind;
-
-typedef enum {
     CHARACTER_SHEET_VALUE_EXP = 0,
     CHARACTER_SHEET_VALUE_BURDEN,
     CHARACTER_SHEET_VALUE_DEPTH,
@@ -132,7 +126,6 @@ typedef struct {
     u32b pen_flag;
     cptr label;
     cptr desc;
-    char label_buf[64];
 } character_sheet_item;
 
 typedef struct {
@@ -142,12 +135,12 @@ typedef struct {
 
 static const character_sheet_named_trait character_sheet_named_traits[] = {
     { "Master Artisan", "Artefacts use 2 forge charges. Fire and light items are easier to make." },
-    { "Creator of Galvorn", "You may smith Galvorn armour and begin with humbler bread." },
+    { "Creator of Galvorn", "You can forge Galvorn armour and start with ordinary bread." },
     { "Chosen of Ulmo", "Horns are twice as effective." },
     { "Indomitable Will", "Will Affinity is fixed at 3 and cannot be reduced by curses." },
-    { "Himself", "Majesty is 1.5x effective." },
+    { "Oromë Himself", "Majesty is 1.5x effective." },
     { "Songs of Power", "Song of Staying is twice as effective." },
-    { "Elven Dance", "Song of Lorien is 1.5x effective." },
+    { "Elven Dance", "Song of Lórien is 1.5 times as effective." },
     { "Girdle of Melian", "Song of Thresholds and Gems of Warding are twice as effective." },
     { "Creator of Angrist", "You can create very sharp items; sharp and accurate items are easier to smith." },
     { "Old Master", "Using 3 forge charges can create mithril items without mithril." },
@@ -155,12 +148,12 @@ static const character_sheet_named_trait character_sheet_named_traits[] = {
     { "Aure entuluva", "Song of Slaying is twice as effective." },
     { "Voice of the Girdle", "Song of Mastery is 1.75x effective." },
     { "Forgotten", "You begin with all stealth abilities." },
-    { "One Handed", "Melee abilities are twice as effective and one-handed combat is stronger." },
-    { "Agarwaen", "Will abilities are twice as effective and you can break fate-cursed items." },
+    { "One Handed", "Hand-and-a-half weapons gain a larger bonus. You cannot use shields, two-handed weapons or Two Weapon Fighting." },
+    { "Agarwaen", "You can resist harmful effects by flying into a rage, which may cause hallucinations." },
     { "Shadow Walker", "Song of Disguise checks add your Perception skill." },
-    { "Minstrel", "Song ability costs are reduced." },
-    { "Woven Master", "Song is not reduced for woven minor themes." },
-    { "Gift of Eru", "Story deaths are not counted if you die." },
+    { "Minstrel", "Song abilities cost less XP to learn." },
+    { "Woven Master", "Woven minor themes use your full Song skill." },
+    { "Gift of Eru", "Your death does not increase the story's death count." },
     { "Seafarer", "Abilities cost less to acquire." },
     { "Dwarven Smithing", "Each positive Smithing affinity level adds +1 to the attributes used for Smithing." },
     { "Kinslayer", "Retrieving Silmarils may endanger your kin." },
@@ -177,7 +170,7 @@ static const cptr character_sheet_skill_descriptions[S_MAX] = {
     "Detects hidden doors, traps, and invisible foes; helps identify items.",
     "Resists fear, confusion, entrancement, and other hostile effects.",
     "Determines which items you can craft at forges.",
-    "Determines song power and opposed song checks.",
+    "Determines song power and affects opposed checks involving songs.",
     ""
 };
 
@@ -202,8 +195,6 @@ static bool character_sheet_add_semantic_item(character_sheet_item items[],
         return false;
 
     items[*count] = *src;
-    if (items[*count].label_buf[0])
-        items[*count].label = items[*count].label_buf;
     (*count)++;
     return true;
 }
@@ -263,16 +254,7 @@ static bool character_sheet_add_semantic_skill_trait(
     item.proficiency = proficiency;
     item.aff_flag = aff_flag;
     item.pen_flag = pen_flag;
-    item.label = item.label_buf;
-
-    if (score == 2)
-        strnfmt(item.label_buf, sizeof(item.label_buf), "%s++", label);
-    else if (score == 1)
-        strnfmt(item.label_buf, sizeof(item.label_buf), "%s+", label);
-    else if (score == -1)
-        strnfmt(item.label_buf, sizeof(item.label_buf), "%s-", label);
-    else
-        strnfmt(item.label_buf, sizeof(item.label_buf), "%s--", label);
+    item.label = label;
 
     return character_sheet_add_semantic_item(items, count, max_items, &item);
 }
@@ -415,7 +397,7 @@ static int character_sheet_collect_semantic_items(character_sheet_item items[],
     ADD_SEMANTIC_UNIQUE_U("Creator of Galvorn", UNQ_SMT_EOL);
     ADD_SEMANTIC_UNIQUE_U("Chosen of Ulmo", UNQ_WIL_TUOR);
     ADD_SEMANTIC_UNIQUE_U("Indomitable Will", UNQ_EARENDIL);
-    ADD_SEMANTIC_UNIQUE_U("Himself", UNQ_WIL_FIN);
+    ADD_SEMANTIC_UNIQUE_U("Oromë Himself", UNQ_WIL_FIN);
     ADD_SEMANTIC_UNIQUE_U("Songs of Power", UNQ_SNG_FIN);
     ADD_SEMANTIC_UNIQUE_U("Elven Dance", UNQ_SNG_LUT);
     ADD_SEMANTIC_UNIQUE_U("Girdle of Melian", UNQ_SNG_MEL);
@@ -438,24 +420,24 @@ static int character_sheet_collect_semantic_items(character_sheet_item items[],
     ADD_SEMANTIC_UNIQUE("Doom of Mandos", RHF_CURSE);
     ADD_SEMANTIC_UNIQUE("Morgoth Curse", RHF_MOR_CURSE);
 
-    ADD_SEMANTIC_SKILL_TRAIT(ui_text("melee"), S_MEL, RHF_MEL_AFFINITY,
+    ADD_SEMANTIC_SKILL_TRAIT("melee", S_MEL, RHF_MEL_AFFINITY,
         RHF_MEL_PENALTY, false);
-    ADD_SEMANTIC_SKILL_TRAIT(ui_text("evasion"), S_EVN, RHF_EVN_AFFINITY,
+    ADD_SEMANTIC_SKILL_TRAIT("evasion", S_EVN, RHF_EVN_AFFINITY,
         RHF_EVN_PENALTY, false);
-    ADD_SEMANTIC_SKILL_TRAIT(ui_text("stealth"), S_STL, RHF_STL_AFFINITY,
+    ADD_SEMANTIC_SKILL_TRAIT("stealth", S_STL, RHF_STL_AFFINITY,
         RHF_STL_PENALTY, false);
-    ADD_SEMANTIC_SKILL_TRAIT(ui_text("archery"), S_ARC, RHF_ARC_AFFINITY,
+    ADD_SEMANTIC_SKILL_TRAIT("archery", S_ARC, RHF_ARC_AFFINITY,
         RHF_ARC_PENALTY, false);
-    ADD_SEMANTIC_SKILL_TRAIT(ui_text("will"), S_WIL, RHF_WIL_AFFINITY,
+    ADD_SEMANTIC_SKILL_TRAIT("will", S_WIL, RHF_WIL_AFFINITY,
         RHF_WIL_PENALTY, false);
-    ADD_SEMANTIC_SKILL_TRAIT(ui_text("perception"), S_PER, RHF_PER_AFFINITY,
+    ADD_SEMANTIC_SKILL_TRAIT("perception", S_PER, RHF_PER_AFFINITY,
         RHF_PER_PENALTY, false);
-    ADD_SEMANTIC_SKILL_TRAIT(ui_text("smithing"), S_SMT, RHF_SMT_AFFINITY,
+    ADD_SEMANTIC_SKILL_TRAIT("smithing", S_SMT, RHF_SMT_AFFINITY,
         RHF_SMT_PENALTY, false);
-    ADD_SEMANTIC_SKILL_TRAIT(ui_text("song"), S_SNG, RHF_SNG_AFFINITY,
+    ADD_SEMANTIC_SKILL_TRAIT("song", S_SNG, RHF_SNG_AFFINITY,
         RHF_SNG_PENALTY, false);
-    ADD_SEMANTIC_SKILL_TRAIT(ui_text("bow"), S_ARC, RHF_BOW_PROFICIENCY, 0, true);
-    ADD_SEMANTIC_SKILL_TRAIT(ui_text("axe"), S_MEL, RHF_AXE_PROFICIENCY, 0, true);
+    ADD_SEMANTIC_SKILL_TRAIT("bow", S_ARC, RHF_BOW_PROFICIENCY, 0, true);
+    ADD_SEMANTIC_SKILL_TRAIT("axe", S_MEL, RHF_AXE_PROFICIENCY, 0, true);
 
 #undef ADD_SEMANTIC_SKILL_TRAIT
 #undef ADD_SEMANTIC_UNIQUE_U
@@ -669,7 +651,7 @@ void character_sheet_format_stat_hint(int stat, int value, bool has_value,
 
     if (has_value)
     {
-        strnfmt(buf, buflen, ui_text("%s: Affects %s. Selection total modifier %+d."),
+        strnfmt(buf, buflen, ui_text("%s: Affects %s. Total modifier from this selection: %+d."),
             character_sheet_stat_full_name(stat),
             character_sheet_stat_description(stat), value);
     }
@@ -711,8 +693,8 @@ static void character_sheet_format_stat_item(const character_sheet_item* item,
     cnv_stat(p_ptr->stat_use[stat], use_buf);
     cnv_stat(p_ptr->stat_base[stat], base_buf);
     strnfmt(buf, buflen,
-        ui_text("%s: %s current (base %s, equipment %+d, misc %+d, "
-        "Drain %+d, Disease %+d). Affects %s."),
+        ui_text("%s: Current %s (base %s, equipment %+d, misc %+d, "
+        "drain %+d, disease %+d). Affects %s."),
         character_sheet_stat_full_name(stat), use_buf, base_buf,
         p_ptr->stat_equip_mod[stat], p_ptr->stat_misc_mod[stat],
         p_ptr->stat_drain[stat], p_ptr->stat_disease[stat],
@@ -772,7 +754,7 @@ static void character_sheet_format_value_item(const character_sheet_item* item,
         if (threshold > 0)
         {
             strnfmt(buf, buflen,
-                ui_text("Deep Call: minimum-depth pressure gains %d per turn (%d base %+d from extra depth, carried Deep Call items, and kills). Progress is %d/%d toward the next 50-ft rise."),
+                ui_text("Deep Call: minimum-depth pressure increases by %d per turn (base %d, %+d from extra depth, carried Deep Call items and kills). Progress until the minimum depth increases by 50 ft: %d/%d."),
                 total, base, additional, progress, threshold);
         }
         else
@@ -790,7 +772,7 @@ static void character_sheet_format_value_item(const character_sheet_item* item,
 
         min_depth_timer_status(NULL, NULL, NULL, &progress, &threshold);
         strnfmt(buf, buflen,
-            ui_text("Minimum-depth progress: %d/%d toward the next 50-ft rise. It advances each turn at the Deep Call rate; extra depth, carried Deep Call items, and kills can accelerate it."),
+            ui_text("Minimum-depth progress: %d/%d until the minimum depth increases by 50 ft. Progress increases each turn at the Deep Call rate. Extra depth, carried Deep Call items and kills can speed it up."),
             progress, threshold);
         break;
     }
@@ -847,30 +829,22 @@ static void character_sheet_format_value_item(const character_sheet_item* item,
         break;
     case CHARACTER_SHEET_VALUE_SONG:
     {
-        cptr song1 = (p_ptr->song1 != SNG_NOTHING)
-            ? b_name + (&b_info[ability_index(S_SNG, p_ptr->song1)])->name
-            : NULL;
-        cptr song2 = (p_ptr->song2 != SNG_NOTHING)
-            ? b_name + (&b_info[ability_index(S_SNG, p_ptr->song2)])->name
-            : NULL;
+        cptr song1 = character_sheet_song_name(p_ptr->song1);
+        cptr song2 = character_sheet_song_name(p_ptr->song2);
 
-        if (song1 && prefix(song1, "Song of "))
-            song1 += 8;
-        if (song2 && prefix(song2, "Song of "))
-            song2 += 8;
-        if (item->label && streq(item->label, "Theme") && song2)
+        if (item->label && streq(item->label, "Theme") && song2[0])
         {
             strnfmt(buf, buflen,
                 ui_text("Theme: %s is the minor theme woven with %s. Minor themes normally use reduced Song skill, still spend their Voice cost, and may form a synergy pair."),
-                song2, song1 ? song1 : ui_text("your primary song"));
+                song2, song1[0] ? song1 : ui_text("your primary song"));
         }
-        else if (song1)
+        else if (song1[0])
         {
             strnfmt(buf, buflen,
                 ui_text("Song: %s is your primary song%s. It uses your full Song skill and spends Voice while maintained; Voice does not regenerate while singing."),
-                song1, song2 ? ui_text(" with a woven minor theme") : "");
+                song1, song2[0] ? ui_text(" with a woven minor theme") : "");
         }
-        else if (song2)
+        else if (song2[0])
             strnfmt(buf, buflen,
                 ui_text("Theme: %s is an active woven minor theme. It spends Voice while maintained; Voice does not regenerate while singing."), song2);
         else
@@ -907,7 +881,7 @@ static void character_sheet_format_skill_item(const character_sheet_item* item,
     misc_mod = p_ptr->skill_misc_mod[skill];
 
     strnfmt(buf, buflen,
-        ui_text("%s: %s Current %d = base %d%+d stat%+d equip%+d misc. Next point: %d XP."),
+        ui_text("%s: %s Current %d = base %d %+d (stat) %+d (equipment) %+d (misc). Next point: %d XP."),
         ui_text(skill_names_full[skill]), character_sheet_skill_description(skill),
         p_ptr->skill_use[skill], p_ptr->skill_base[skill], stat_mod,
         equip_mod, misc_mod, next_cost);
@@ -919,15 +893,12 @@ static void character_sheet_format_skill_item(const character_sheet_item* item,
 }
 
 static void character_sheet_format_trait_item(const character_sheet_item* item,
-    char* buf, size_t buflen)
+    cptr label, char* buf, size_t buflen)
 {
-    cptr label;
-
     if (!buf || !buflen || !item)
         return;
 
     buf[0] = '\0';
-    label = ui_text(item->label ? item->label : "Trait");
 
     if (item->trait_score != 0)
     {
@@ -956,7 +927,7 @@ static void character_sheet_format_trait_item(const character_sheet_item* item,
             rank = ui_text("Grand penalty");
 
         strnfmt(buf, buflen,
-            ui_text("%s: %s gives %+d current %s and changes ability costs in that skill."),
+            ui_text("%s: %s modifies your current skill by %+d (%s) and changes the cost of abilities in that skill."),
             label, rank, item->trait_score,
             ui_text(skill_names_full[item->skill]));
         character_sheet_append_curse_hint(buf, buflen,
@@ -980,7 +951,6 @@ void character_sheet_format_trait_description(cptr label, int skill,
     buf[0] = '\0';
     SDL_zero(item);
     item.kind = CHARACTER_SHEET_ITEM_TRAIT;
-    item.label = label;
     item.skill = skill;
     item.trait_score = trait_score;
     item.proficiency = proficiency;
@@ -988,7 +958,8 @@ void character_sheet_format_trait_description(cptr label, int skill,
     item.pen_flag = pen_flag;
     item.desc = desc;
 
-    character_sheet_format_trait_item(&item, buf, buflen);
+    character_sheet_format_trait_item(&item, ui_text(label ? label : "Trait"),
+        buf, buflen);
 }
 
 static void character_sheet_format_item_description(
@@ -1004,7 +975,12 @@ static void character_sheet_format_item_description(
     if (item->kind == CHARACTER_SHEET_ITEM_SKILL)
         character_sheet_format_skill_item(item, desc, descsz);
     else if (item->kind == CHARACTER_SHEET_ITEM_TRAIT)
-        character_sheet_format_trait_item(item, desc, descsz);
+    {
+        char label[128];
+        strnfmt(label, sizeof(label), "%s%s", ui_text(item->label),
+            character_sheet_trait_suffix(item->trait_score));
+        character_sheet_format_trait_item(item, label, desc, descsz);
+    }
     else
         character_sheet_format_value_item(item, desc, descsz);
 }
@@ -1149,7 +1125,7 @@ void do_cmd_character_sheet(void)
             sdl_character_sheet_screen_add_live_item(
                 CHARACTER_SHEET_CLICK_ITEM_BASE + i,
                 (int)sheet_items[i].kind, sheet_items[i].skill,
-                sheet_items[i].value_kind, ui_text(sheet_items[i].label), desc);
+                sheet_items[i].value_kind, sheet_items[i].label, desc);
         }
         sdl_hover_tooltip_clear();
 
@@ -1422,7 +1398,7 @@ void character_sheet_show_birth_preview(void)
         sdl_character_sheet_screen_add_live_item(
             CHARACTER_SHEET_CLICK_ITEM_BASE + i,
             (int)sheet_items[i].kind, sheet_items[i].skill,
-            sheet_items[i].value_kind, ui_text(sheet_items[i].label), desc);
+            sheet_items[i].value_kind, sheet_items[i].label, desc);
     }
     sdl_hover_tooltip_clear();
 

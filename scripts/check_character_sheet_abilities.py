@@ -26,7 +26,9 @@ static SDL_Event opening_release;
 
 static void key_event(SDL_Keycode key, SDL_Scancode scancode)
 {
-    SDL_Event event={0};
+    /* Clear the entire event union, including the keyboard modifier mask. */
+    SDL_Event event;
+    SDL_zero(event);
     event.type=SDL_EVENT_KEY_DOWN;
     event.key.windowID=SDL_GetWindowID(g_state.window);
     event.key.timestamp=SDL_GetTicksNS();
@@ -38,7 +40,8 @@ static void key_event(SDL_Keycode key, SDL_Scancode scancode)
 
 static SDL_Event pointer_event(SDL_EventType type, SDL_FRect rect)
 {
-    SDL_Event event={0};
+    SDL_Event event;
+    SDL_zero(event);
     event.type=type;
     if(type==SDL_EVENT_FINGER_DOWN || type==SDL_EVENT_FINGER_UP) {
         int width=0,height=0;
@@ -71,7 +74,9 @@ static void enter_abilities(void)
         if(entry_kind==0) {
             /* An animation/flush can dispatch hover and click together before
              * the menu consumes the hover wake. There must be only one wake. */
-            SDL_Event motion={0};motion.type=SDL_EVENT_MOUSE_MOTION;
+            SDL_Event motion;
+            SDL_zero(motion);
+            motion.type=SDL_EVENT_MOUSE_MOTION;
             motion.motion.windowID=SDL_GetWindowID(g_state.window);
             motion.motion.x=rect.x+rect.w/2;motion.motion.y=rect.y+rect.h/2;
             motion.motion.xrel=1;
@@ -87,7 +92,9 @@ static void enter_abilities(void)
         key_event(entry_kind==3?SDLK_X:SDLK_Y,
             entry_kind==3?SDL_SCANCODE_X:SDL_SCANCODE_Y);
     } else {
-        SDL_Event event={0};event.type=SDL_EVENT_GAMEPAD_BUTTON_DOWN;
+        SDL_Event event;
+        SDL_zero(event);
+        event.type=SDL_EVENT_GAMEPAD_BUTTON_DOWN;
         event.gbutton.timestamp=SDL_GetTicksNS();
         event.gbutton.button=SDL_GAMEPAD_BUTTON_WEST;event.gbutton.down=true;
         sdl_handle_event(&g_state,&event);

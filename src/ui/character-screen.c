@@ -120,19 +120,37 @@ int display_player_compact_get_max_scroll(void)
     return display_player_compact_max_scroll;
 }
 
-static cptr display_player_song_name(byte song)
+cptr character_sheet_song_name(byte song)
 {
-    cptr name;
-
-    if (song == SNG_NOTHING)
+    if (song == SNG_NOTHING || !z_info || !b_info || !b_name)
         return "";
 
-    name = b_name + (&b_info[ability_index(S_SNG, song)])->name;
+    int ability = ability_index(S_SNG, song);
+    if (ability < 0 || !b_info[ability].name)
+        return "";
+    cptr name = ability_display_name(&b_info[ability]);
+    /* A localized title may not have a detachable "Song of" prefix. */
+    return prefix(name, "Song of ") ? name + strlen("Song of ") : name;
+}
 
-    if (prefix(name, "Song of "))
-        name += 8;
+/* The HUD and its pointer hit tests must use the same UTF-8 boundaries. */
+void format_active_songs(char *full, size_t size, char *brief, size_t brief_size)
+{
+    cptr first = character_sheet_song_name(p_ptr->song1);
+    cptr second = character_sheet_song_name(p_ptr->song2);
+    strnfmt(full, size, "%s%s%s", first, *first && *second ? "+" : "", second);
+    full[utf8_safe_prefix_len(full, (int)strlen(full))] = '\0';
+    if (brief && brief_size)
+    {
+        int n = utf8_safe_prefix_len(full, MIN(6, (int)strlen(full)));
+        strnfmt(brief, brief_size, "%s%.*s", *full ? "S:" : "", n, full);
+    }
+}
 
-    return name;
+cptr character_sheet_trait_suffix(int score)
+{
+    static const cptr suffixes[] = { "--", "-", "", "+", "++" };
+    return suffixes[MIN(2, MAX(-2, score)) + 2];
 }
 
 static void put_label_fit(int x, int y, const char* label, int start)
@@ -291,10 +309,11 @@ static void put_single_right(int x, int y, int line_w,
     Term_erase(start, y, val_w);
     const char* val_text = val ? val : "";
     int val_len = (int)strlen(val_text);
-    if (val_len > val_w)
+    while (val_len > val_w)
     {
-        val_text += val_len - val_w;
-        val_len = val_w;
+        int bytes = utf8_sequence_len(val_text);
+        val_len -= bytes;
+        val_text += bytes;
     }
 
     if (val_len > 0)
@@ -338,7 +357,7 @@ static byte format_deep_call_value(char* buf, size_t buflen, int max_width)
     }
     else if (effective_total > 0)
     {
-        SDL_strlcpy(pct_buf, "INF%", sizeof(pct_buf));
+        SDL_strlcpy(pct_buf, "∞%", sizeof(pct_buf));
     }
     else
     {
@@ -472,6 +491,13 @@ static void display_player_trait_putstr_fit(int col, int row, int max_width,
     Term_putstr(col, row, max_width, attr, text ? text : "");
 }
 /* ======================================================================= */
+
+typedef struct {
+    char txt[128];
+    byte col;
+} character_trait_line;
+
+static int collect_character_trait_lines(character_trait_line* out, int out_max);
 
 void display_player_xtra_info(int mode)
 {
@@ -643,123 +669,25 @@ void display_player_xtra_info(int mode)
 
     /* Songs (optional) */
     if (p_ptr->song1 != SNG_NOTHING) {
-        strnfmt(val, sizeof(val), "%s", display_player_song_name(p_ptr->song1));
+        strnfmt(val, sizeof(val), "%s", character_sheet_song_name(p_ptr->song1));
         put_single20_right(col_stats, row_stats++,
                            "Song", val, 14, TERM_L_BLUE);
     }
     if (p_ptr->song2 != SNG_NOTHING) {
-        strnfmt(val, sizeof(val), "%s", display_player_song_name(p_ptr->song2));
+        strnfmt(val, sizeof(val), "%s", character_sheet_song_name(p_ptr->song2));
         put_single20_right(col_stats, row_stats++,
-                           "Song", val, 14, TERM_L_BLUE);
+                           "Theme", val, 14, TERM_L_BLUE);
     }
 
-    /* -------------------- FLAGS (single column at col 22) ---------------- */
+    character_trait_line traits[96];
+    int trait_count = collect_character_trait_lines(traits, N_ELEMENTS(traits));
 
-    int race  = p_ptr->prace;
-    int character = p_ptr->pcharacter;
-
-    byte attr_affinity   = TERM_GREEN;   /* AF */
-    byte attr_mastery    = TERM_L_GREEN; /* MA */
-    byte attr_penalty    = TERM_RED;     /* PE */
-    byte attr_gr_penalty = TERM_L_RED;   /* GP */
-
-    typedef struct {
-        const char *txt;
-        byte col;
-    } line_t;
-
-    line_t uniq_buf[32], ma_buf[16], af_buf[16], pen_buf[32];
-    int uniq_n = 0, ma_n = 0, af_n = 0, pen_n = 0;
-
-#define PUSH(arr, n, text, color) do { (arr)[(n)].txt = (text); (arr)[(n)++].col = (color); } while (0)
-
-#define HANDLE_SKILL_EX(LABEL, AFF_FLAG, PEN_FLAG)                                      \
-    do {                                                                                \
-        int score = 0;                                                                  \
-        if (p_info[race].flags      & (AFF_FLAG)) score++;                              \
-        if (c_info[character].flags & (AFF_FLAG)) score++;                              \
-        if (p_info[race].flags      & (PEN_FLAG)) score--;                              \
-        if (c_info[character].flags & (PEN_FLAG)) score--;                              \
-        score += curse_flag_count_rhf(AFF_FLAG);                                        \
-        score -= curse_flag_count_rhf(PEN_FLAG);                                        \
-        if (score >  2) score =  2;                                                     \
-        if (score < -2) score = -2;                                                     \
-        if (score ==  2)      PUSH(ma_buf,  ma_n,  LABEL "++", attr_mastery);          \
-        else if (score == 1)  PUSH(af_buf,  af_n,  LABEL "+ ", attr_affinity);         \
-        else if (score == -1) PUSH(pen_buf, pen_n, LABEL "- ", attr_penalty);          \
-        else if (score == -2) PUSH(pen_buf, pen_n, LABEL "--", attr_gr_penalty);       \
-    } while (0)
-
-#define HANDLE_UNIQUE(LABEL, FLAG, COLOR)                                               \
-    do {                                                                                \
-        if ((p_info[race].flags & (FLAG)) || (c_info[character].flags & (FLAG)))        \
-            PUSH(uniq_buf, uniq_n, (LABEL), (COLOR));                                   \
-    } while (0)
-
-#define HANDLE_UNIQUE_U(LABEL, FLAG, COLOR)                                             \
-    do {                                                                                \
-        if (c_info[character].flags_u & (FLAG))                                         \
-            PUSH(uniq_buf, uniq_n, (LABEL), (COLOR));                                   \
-    } while (0)
-
-    /* Skills */
-    HANDLE_SKILL_EX("melee",      RHF_MEL_AFFINITY, RHF_MEL_PENALTY);
-    HANDLE_SKILL_EX("evasion",    RHF_EVN_AFFINITY, RHF_EVN_PENALTY);
-    HANDLE_SKILL_EX("stealth",    RHF_STL_AFFINITY, RHF_STL_PENALTY);
-    HANDLE_SKILL_EX("archery",    RHF_ARC_AFFINITY, RHF_ARC_PENALTY);
-    HANDLE_SKILL_EX("will",       RHF_WIL_AFFINITY, RHF_WIL_PENALTY);
-    HANDLE_SKILL_EX("perception", RHF_PER_AFFINITY, RHF_PER_PENALTY);
-    HANDLE_SKILL_EX("smithing",   RHF_SMT_AFFINITY, RHF_SMT_PENALTY);
-    HANDLE_SKILL_EX("song",       RHF_SNG_AFFINITY, RHF_SNG_PENALTY);
-    HANDLE_SKILL_EX("bow",        RHF_BOW_PROFICIENCY, 0);
-    HANDLE_SKILL_EX("axe",        RHF_AXE_PROFICIENCY, 0);
-
-    /* Uniques (all into one buffer; they'll print first) */
-    HANDLE_UNIQUE_U("Master Artisan",     UNQ_SMT_FEANOR,   TERM_VIOLET);
-    HANDLE_UNIQUE_U("Creator of Galvorn", UNQ_SMT_EOL,      TERM_VIOLET);
-    HANDLE_UNIQUE_U("Chosen of Ulmo",     UNQ_WIL_TUOR,     TERM_VIOLET);
-    HANDLE_UNIQUE_U("Indomitable Will",   UNQ_EARENDIL,     TERM_VIOLET);
-    HANDLE_UNIQUE_U("Oromë Himself",      UNQ_WIL_FIN,      TERM_VIOLET);
-    HANDLE_UNIQUE_U("Songs of Power",     UNQ_SNG_FIN,      TERM_VIOLET);
-    HANDLE_UNIQUE_U("Elven Dance",        UNQ_SNG_LUT,      TERM_VIOLET);
-    HANDLE_UNIQUE_U("Girdle of Melian",   UNQ_SNG_MEL,      TERM_VIOLET);
-    HANDLE_UNIQUE_U("Creator of Angrist", UNQ_SMT_TELCHAR,  TERM_VIOLET);
-    HANDLE_UNIQUE_U("Old Master",         UNQ_SMT_GAMIL,    TERM_VIOLET);
-    HANDLE_UNIQUE_U("Ring Master",        UNQ_SMT_CELEBRIMBOR, TERM_VIOLET);
-    HANDLE_UNIQUE_U("Aure entuluva",      UNQ_SNG_HURIN,    TERM_VIOLET);
-    HANDLE_UNIQUE_U("Voice of the Girdle",UNQ_SNG_THINGOL,  TERM_VIOLET);
-    HANDLE_UNIQUE_U("Forgotten",          UNQ_MIM,          TERM_VIOLET);
-    HANDLE_UNIQUE_U("One Handed",         UNQ_MEL_MAEDHROS, TERM_VIOLET);
-    HANDLE_UNIQUE_U("Agarwaen",           UNQ_WIL_TURIN,    TERM_VIOLET);
-    HANDLE_UNIQUE_U("Shadow Walker",      UNQ_SNG_TURGON,   TERM_VIOLET);
-    HANDLE_UNIQUE_U("Minstrel",           UNQ_MINSTREL,     TERM_VIOLET);
-    HANDLE_UNIQUE_U("Woven Master",       UNQ_WOVEN_MASTER, TERM_VIOLET);
-    HANDLE_UNIQUE("Gift of Eru",          RHF_GIFTERU,      TERM_VIOLET);
-    HANDLE_UNIQUE("Seafarer",             RHF_FREE,         TERM_VIOLET);
-    HANDLE_UNIQUE("Dwarven Smithing",     RHF_DWARVEN_SMITHING, TERM_VIOLET);
-
-    HANDLE_UNIQUE("Kinslayer",            RHF_KINSLAYER,    TERM_UMBER);
-    HANDLE_UNIQUE("Treacherous",          RHF_TREACHERY,    TERM_UMBER);
-    HANDLE_UNIQUE("Doom of Mandos",       RHF_CURSE,        TERM_UMBER);
-    HANDLE_UNIQUE("Morgoth Curse",        RHF_MOR_CURSE,    TERM_UMBER);
-
-    /* Render: uniques -> MA -> AF -> penalties (use story font if enabled) */
-    if (story_character_enabled()) {
+    if (story_character_enabled())
         sdl_story_font_enable();
-    }
-    
-    for (int i = 0; i < uniq_n; ++i)
+
+    for (int i = 0; i < trait_count; i++)
         display_player_trait_putstr_fit(col_flags, row_flags++, flags_width,
-            uniq_buf[i].col, uniq_buf[i].txt);
-    for (int i = 0; i < ma_n; ++i)
-        display_player_trait_putstr_fit(col_flags, row_flags++, flags_width,
-            ma_buf[i].col, ma_buf[i].txt);
-    for (int i = 0; i < af_n; ++i)
-        display_player_trait_putstr_fit(col_flags, row_flags++, flags_width,
-            af_buf[i].col, af_buf[i].txt);
-    for (int i = 0; i < pen_n; ++i)
-        display_player_trait_putstr_fit(col_flags, row_flags++, flags_width,
-            pen_buf[i].col, pen_buf[i].txt);
+            traits[i].col, traits[i].txt);
 
     /* Disable story font after rendering flags/abilities */
     if (story_character_enabled()) {
@@ -1037,7 +965,7 @@ static void display_player_misc_info(void)
     
     if (p_ptr->oaths_broken) {
         /* Show "the Oathbreaker" in red if any oath is broken */
-        strnfmt(name, sizeof(name), "%s the Oathbreaker", op_ptr->full_name);
+        strnfmt(name, sizeof(name), ui_text("%s the Oathbreaker"), op_ptr->full_name);
     } else {
         /* Normal display with character title */
         strnfmt(name, sizeof(name), "%s%s", op_ptr->full_name, c_name + current_character_profile->alt_name);
@@ -1201,14 +1129,14 @@ static int display_player_compact_summary_block(int row_start)
 
         /* Songs */
         if (p_ptr->song1 != SNG_NOTHING) {
-            strnfmt(val, sizeof(val), "%s", display_player_song_name(p_ptr->song1));
+            strnfmt(val, sizeof(val), "%s", character_sheet_song_name(p_ptr->song1));
             put_single20_right(col, row++,
                        "Song", val, 14, TERM_L_BLUE);
         }
         if (p_ptr->song2 != SNG_NOTHING) {
-            strnfmt(val, sizeof(val), "%s", display_player_song_name(p_ptr->song2));
+            strnfmt(val, sizeof(val), "%s", character_sheet_song_name(p_ptr->song2));
             put_single20_right(col, row++,
-                       "Song", val, 14, TERM_L_BLUE);
+                           "Theme", val, 14, TERM_L_BLUE);
         }
 
         return row + 1;
@@ -1327,14 +1255,14 @@ static int display_player_compact_summary_block(int row_start)
         int row_song = (row_l > row_r) ? row_l : row_r;
 
         if (p_ptr->song1 != SNG_NOTHING) {
-            strnfmt(val, sizeof(val), "%s", display_player_song_name(p_ptr->song1));
+            strnfmt(val, sizeof(val), "%s", character_sheet_song_name(p_ptr->song1));
             put_single20_right(col_l, row_song++,
                                "Song", val, 14, TERM_L_BLUE);
         }
         if (p_ptr->song2 != SNG_NOTHING) {
-            strnfmt(val, sizeof(val), "%s", display_player_song_name(p_ptr->song2));
+            strnfmt(val, sizeof(val), "%s", character_sheet_song_name(p_ptr->song2));
             put_single20_right(col_l, row_song++,
-                               "Song", val, 14, TERM_L_BLUE);
+                               "Theme", val, 14, TERM_L_BLUE);
         }
 
         row_l = row_song;
@@ -1344,13 +1272,11 @@ static int display_player_compact_summary_block(int row_start)
         + (display_player_compact_tight_spacing() ? 0 : 1);
 }
 
-typedef struct {
-    const char *txt;
-    byte col;
-} compact_trait_line;
-
-static int collect_compact_trait_lines(compact_trait_line* out, int out_max)
+static int collect_character_trait_lines(character_trait_line* out, int out_max)
 {
+    if (!p_info || !c_info)
+        return 0;
+
     int race = p_ptr->prace;
     int character = p_ptr->pcharacter;
     int total = 0;
@@ -1360,10 +1286,15 @@ static int collect_compact_trait_lines(compact_trait_line* out, int out_max)
     byte attr_penalty    = TERM_RED;     /* PE */
     byte attr_gr_penalty = TERM_L_RED;   /* GP */
 
-    compact_trait_line uniq_buf[32], ma_buf[16], af_buf[16], pen_buf[32];
+    character_trait_line uniq_buf[32], ma_buf[16], af_buf[16], pen_buf[32];
     int uniq_n = 0, ma_n = 0, af_n = 0, pen_n = 0;
 
-#define PUSH(arr, n, text, color) do { (arr)[(n)].txt = (text); (arr)[(n)++].col = (color); } while (0)
+#define PUSH(arr, n, label, score, color)                                      \
+    do {                                                                       \
+        strnfmt((arr)[n].txt, sizeof((arr)[n].txt), "%s%s", ui_text(label),     \
+            character_sheet_trait_suffix(score));                              \
+        (arr)[(n)++].col = (color);                                             \
+    } while (0)
 
 #define HANDLE_SKILL_EX(LABEL, AFF_FLAG, PEN_FLAG)                                      \
     do {                                                                                \
@@ -1376,22 +1307,22 @@ static int collect_compact_trait_lines(compact_trait_line* out, int out_max)
         if ((PEN_FLAG)) score -= curse_flag_count_rhf(PEN_FLAG);                        \
         if (score >  2) score =  2;                                                     \
         if (score < -2) score = -2;                                                     \
-        if (score ==  2)      PUSH(ma_buf,  ma_n,  LABEL "++", attr_mastery);          \
-        else if (score == 1)  PUSH(af_buf,  af_n,  LABEL "+ ", attr_affinity);         \
-        else if (score == -1) PUSH(pen_buf, pen_n, LABEL "- ", attr_penalty);          \
-        else if (score == -2) PUSH(pen_buf, pen_n, LABEL "--", attr_gr_penalty);       \
+        if (score ==  2)      PUSH(ma_buf,  ma_n,  LABEL, score, attr_mastery);          \
+        else if (score == 1)  PUSH(af_buf,  af_n,  LABEL, score, attr_affinity);         \
+        else if (score == -1) PUSH(pen_buf, pen_n, LABEL, score, attr_penalty);          \
+        else if (score == -2) PUSH(pen_buf, pen_n, LABEL, score, attr_gr_penalty);       \
     } while (0)
 
 #define HANDLE_UNIQUE(LABEL, FLAG, COLOR)                                               \
     do {                                                                                \
         if ((p_info[race].flags & (FLAG)) || (c_info[character].flags & (FLAG)))        \
-            PUSH(uniq_buf, uniq_n, (LABEL), (COLOR));                                   \
+            PUSH(uniq_buf, uniq_n, (LABEL), 0, (COLOR));                                   \
     } while (0)
 
 #define HANDLE_UNIQUE_U(LABEL, FLAG, COLOR)                                             \
     do {                                                                                \
         if (c_info[character].flags_u & (FLAG))                                         \
-            PUSH(uniq_buf, uniq_n, (LABEL), (COLOR));                                   \
+            PUSH(uniq_buf, uniq_n, (LABEL), 0, (COLOR));                                   \
     } while (0)
 
 #define EMIT(arr, n)                                                                    \
@@ -1459,8 +1390,8 @@ static int display_player_compact_traits_block(int row_start, int col, int row_l
     int skip_lines)
 {
     int row = row_start;
-    compact_trait_line lines[96];
-    int line_count = collect_compact_trait_lines(lines, 96);
+    character_trait_line lines[96];
+    int line_count = collect_character_trait_lines(lines, 96);
 
     if (skip_lines < 0)
         skip_lines = 0;
@@ -1479,13 +1410,13 @@ static int display_player_compact_traits_block(int row_start, int col, int row_l
 
 static int display_player_compact_trait_max_label_chars(void)
 {
-    compact_trait_line lines[96];
-    int line_count = collect_compact_trait_lines(lines, 96);
+    character_trait_line lines[96];
+    int line_count = collect_character_trait_lines(lines, 96);
     int max_chars = 0;
 
     for (int i = 0; i < line_count; ++i)
     {
-        int len = (int)strlen(lines[i].txt ? lines[i].txt : "");
+        int len = (int)strlen(lines[i].txt);
         if (len > max_chars)
             max_chars = len;
     }
@@ -1522,7 +1453,7 @@ static bool display_player_compact_can_embed_traits(int row_start)
             skills_count++;
 
     skill_block_h = 1 + skills_count;
-    trait_lines = collect_compact_trait_lines(NULL, 0);
+    trait_lines = collect_character_trait_lines(NULL, 0);
     if (trait_lines <= 0)
         return false;
 
@@ -1768,8 +1699,8 @@ static void display_player_compact_heading(cptr text, int row, int col);
 static void display_player_compact_traits_middle_column(int row_start, int col,
     int max_cols, int row_limit)
 {
-    compact_trait_line lines[96];
-    int line_count = collect_compact_trait_lines(lines, 96);
+    character_trait_line lines[96];
+    int line_count = collect_character_trait_lines(lines, 96);
     int max_chars = 0;
     int draw_w;
     int start_col;
@@ -1780,7 +1711,7 @@ static void display_player_compact_traits_middle_column(int row_start, int col,
 
     for (int i = 0; i < line_count; ++i)
     {
-        int len = (int)strlen(lines[i].txt ? lines[i].txt : "");
+        int len = (int)strlen(lines[i].txt);
         if (len > max_chars)
             max_chars = len;
     }
@@ -1796,12 +1727,8 @@ static void display_player_compact_traits_middle_column(int row_start, int col,
 
     for (int i = 0; i < line_count && row < row_limit; ++i)
     {
-        char line_buf[64];
-        const char* src = lines[i].txt ? lines[i].txt : "";
-
-        strnfmt(line_buf, sizeof(line_buf), "%.*s", draw_w, src);
         Term_erase(col, row, max_cols);
-        Term_putstr(start_col, row, max_cols, lines[i].col, line_buf);
+        Term_putstr(start_col, row, draw_w, lines[i].col, lines[i].txt);
         row++;
     }
 }
@@ -1864,7 +1791,7 @@ static void display_player_compact_description_and_flags(int row_start,
         return;
     }
 
-    int trait_lines = collect_compact_trait_lines(NULL, 0);
+    int trait_lines = collect_character_trait_lines(NULL, 0);
     int history_lines_stacked = display_player_compact_history_line_count(wid - 1, 1);
 
     bool can_side_by_side = false;

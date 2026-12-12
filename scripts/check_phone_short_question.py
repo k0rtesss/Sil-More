@@ -16,6 +16,8 @@ PREFIX=PREFIX.replace("*rect=(SDL_Rect){0,0,fixture_width,fixture_height};",
 MAIN_START=AUX.index("int main(int argc,char **argv)")
 INIT=AUX[MAIN_START:AUX.index("    for(int big=", MAIN_START)]
 HARNESS=PREFIX+r'''
+#include "ui/ui-language.h"
+
 static cptr setup_help="Make this item active, including a compatible Harness shield and arrows where available, or choose where to keep it. [active] marks your current setup. Only active combat gear grants combat bonuses. Changing only arrows is free. Other changes keep their normal turn cost and ability exceptions. Pack actions take three turns.";
 static void background_text(cptr text,float x,float y,int px)
 {
@@ -134,6 +136,64 @@ static void short_title(void)
     draw("password-title");
     sdl_question_menu_clear(); ui_menu_click_clear();
 }
+
+static void check_picker_title(cptr title)
+{
+    ui_menu_click_begin();
+    sdl_question_menu_begin(title);
+    fixture_assert(streq(g_question_menu.title, title));
+    for (int value = 0; value <= 90; value += 10) {
+        char label[8];
+        strnfmt(label, sizeof(label), "%d%%", value);
+        sdl_question_menu_add_entry(value / 10, "", label, TERM_WHITE);
+    }
+    sdl_question_menu_finish();
+    sdl_question_menu_layout_info layout;
+    fixture_assert(sdl_question_menu_layout(&layout));
+    inside(layout.panel);
+    TTF_Font *font = sdl_question_menu_title_font(layout.font_px);
+    int width, height;
+    fixture_assert(TTF_GetStringSizeWrapped(font, title, 0,
+        (int)(layout.title_row.w + 0.5f), &width, &height));
+    fixture_assert(width <= layout.title_row.w + 1);
+    fixture_assert(height <= layout.title_row.h);
+    fixture_assert(!SDL_HasRectIntersectionFloat(&layout.title_row, &layout.close_rect));
+    SDL_SetRenderDrawColor(g_state.renderer, 0, 0, 0, 255);
+    SDL_RenderClear(g_state.renderer);
+    sdl_question_menu_render();
+    sdl_question_menu_clear();
+    ui_menu_click_clear();
+}
+
+static void localized_picker_title(void)
+{
+    size_t count;
+    const tutorial_locale *locales = tutorial_available_locales(&count);
+    ANGBAND_DIR_HELP = SDL_getenv("SIL_QUESTION_FIXTURE_HELP");
+    ANGBAND_DIR_XTRA = SDL_getenv("SIL_QUESTION_FIXTURE_XTRA");
+    for (size_t i = 0; i < count; ++i) {
+        ui_set_language(locales[i].code);
+        cptr title = ui_text("Hitpoint warning threshold (0%–90%)");
+        if (streq(locales[i].code, "ru"))
+            fixture_assert(strlen(title) > 79);
+        check_picker_title(title);
+    }
+    ui_set_language("bg");
+    check_picker_title(ui_text("Camera Horizontal Recenter Distance"));
+    check_picker_title(ui_text("Camera Vertical Recenter Distance"));
+    check_picker_title(ui_text("Noble items in vault loot"));
+    ui_set_language("en");
+    ui_language_cleanup();
+
+    char boundary[SDL_QUESTION_MENU_TITLE_LEN + 8];
+    size_t prefix = SDL_QUESTION_MENU_TITLE_LEN - 2;
+    memset(boundary, 'a', prefix);
+    SDL_strlcpy(boundary + prefix, "界 end", sizeof(boundary) - prefix);
+    sdl_question_menu_begin(boundary);
+    fixture_assert(strlen(g_question_menu.title) == prefix);
+    sdl_question_menu_clear();
+}
+
 static void wrapped_setup_columns(void)
 {
     SDL_strlcpy(fixture_id,"wrapped-item-setup-columns",sizeof(fixture_id));
@@ -240,6 +300,7 @@ static void quantity_title(void)
         config.bigger_font=big;
         for(int menu=0;menu<SDL_MENU_FONT_COUNT;menu++) config.menu_bigger_font[menu]=big;
         fixture.active=false; short_question(); short_title(); quantity_title(); wrapped_setup_columns();
+        localized_picker_title();
     }
     printf("Short question %dx%d @%.3f Off/On natural height, Help paging, IDs: PASS\n",
         fixture_width,fixture_height,fixture_density);
@@ -261,6 +322,8 @@ def main(sizes=None, timeout=60):
     env=os.environ.copy(); env["PATH"]=os.pathsep.join(
         [str(BUILD/"_deps"/dep) for dep in ["SDL","SDL_ttf","SDL_image","SDL_mixer"]]
         +["C:/msys64/mingw64/bin","C:/msys64/usr/bin",env["PATH"]])
+    env["SIL_QUESTION_FIXTURE_HELP"] = str(ROOT / "lib/help")
+    env["SIL_QUESTION_FIXTURE_XTRA"] = str(ROOT / "lib/xtra")
     wraps=["tutorial_get_view","tutorial_is_active","tutorial_revision","get_sdl_gameplay_tutorial_mode",
         "SDL_WaitEvent","sdl_touch_round_layer_controls_active","sdl_touch_round_compute_layout",
         "sdl_touch_thumb_current_bounds","sdl_map_grid_cell_rect","sdl_touch_only_device_active",

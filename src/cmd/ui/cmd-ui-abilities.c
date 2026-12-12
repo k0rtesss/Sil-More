@@ -182,13 +182,10 @@ static void ability_menu_append_text(char* out, size_t outsz, size_t* cur,
 
 static cptr ability_menu_controller_text(cptr src, char* out, size_t outsz)
 {
-    src = ui_text(lore_text(src));
     char wait_label[32];
     char fletch_label[32];
     char exchange_label[32];
     char wait_token[64];
-    char fletch_token[64];
-    char exchange_token[64];
     struct replacement
     {
         cptr from;
@@ -207,16 +204,14 @@ static cptr ability_menu_controller_text(cptr src, char* out, size_t outsz)
     controller_prompt_label_no_sticks('-', "-", fletch_label, sizeof(fletch_label));
     controller_prompt_label_no_sticks('X', "X", exchange_label, sizeof(exchange_label));
 
-    strnfmt(wait_token, sizeof(wait_token), "(%s/5)", wait_label);
-    strnfmt(fletch_token, sizeof(fletch_token), ui_text("Use %s to"), fletch_label);
-    strnfmt(exchange_token, sizeof(exchange_token), ui_text("Use %s to"), exchange_label);
-
-    replacements[0].from = "(z/5)";
+    /* Only the key tokens are invariant across translations. */
+    strnfmt(wait_token, sizeof(wait_token), "%s/5", wait_label);
+    replacements[0].from = "z/5";
     replacements[0].to = wait_token;
-    replacements[1].from = "Use '-' to";
-    replacements[1].to = fletch_token;
-    replacements[2].from = "Use 'X' to";
-    replacements[2].to = exchange_token;
+    replacements[1].from = "'-'";
+    replacements[1].to = fletch_label;
+    replacements[2].from = "'X'";
+    replacements[2].to = exchange_label;
 
     out[0] = '\0';
     p = src;
@@ -286,19 +281,12 @@ static void ability_menu_render_prerequisites_block(int skilltype,
     {
         for (j = 0; j < b_ptr->prereqs; j++)
         {
+            const ability_type *prereq = &b_info[ability_index(
+                b_ptr->prereq_skilltype[j], b_ptr->prereq_abilitynum[j])];
             if (j == 0)
-            {
-                SDL_strlcpy(buf, ui_text(lore_text(b_name
-                    + b_info[ability_index(b_ptr->prereq_skilltype[j],
-                        b_ptr->prereq_abilitynum[j])].name)), sizeof(buf));
-            }
+                SDL_strlcpy(buf, ability_display_name(prereq), sizeof(buf));
             else
-            {
-                strnfmt(buf, sizeof(buf), ui_text("or %s"),
-                    ui_text(lore_text(b_name
-                        + b_info[ability_index(b_ptr->prereq_skilltype[j],
-                            b_ptr->prereq_abilitynum[j])].name)));
-            }
+                strnfmt(buf, sizeof(buf), ui_text("or %s"), ability_display_name(prereq));
 
             Term_putstr(j == 0 ? desc_col + 2 : desc_col + 5, row + j, -1,
                 p_ptr->innate_ability[b_ptr->prereq_skilltype[j]]
@@ -312,7 +300,8 @@ static void ability_menu_render_prerequisites_block(int skilltype,
     }
     else if (b_ptr->prereqs > 0)
     {
-        Term_putstr(desc_col + 2, row, -1, TERM_GREEN, ui_text("Quick Study"));
+        Term_putstr(desc_col + 2, row, -1, TERM_GREEN,
+            ability_display_name(&b_info[ability_index(S_PER, PER_QUICK_STUDY)]));
         row++;
     }
 
@@ -362,7 +351,6 @@ static bool ability_menu_weapon_skill_bonus_text(int skilltype,
     int abilitynum, char* bonus_text, size_t text_size)
 {
     cptr target_skill = NULL;
-    cptr partner_name = NULL;
     cptr partner_skill = NULL;
     int partner_skilltype = -1;
     int partner_abilitynum = -1;
@@ -375,7 +363,6 @@ static bool ability_menu_weapon_skill_bonus_text(int skilltype,
     if (skilltype == S_MEL && abilitynum == MEL_WARDEN)
     {
         target_skill = "Archery";
-        partner_name = "Versatility";
         partner_skill = "Melee";
         partner_skilltype = S_ARC;
         partner_abilitynum = ARC_VERSATILITY;
@@ -383,7 +370,6 @@ static bool ability_menu_weapon_skill_bonus_text(int skilltype,
     else if (skilltype == S_ARC && abilitynum == ARC_VERSATILITY)
     {
         target_skill = "Melee";
-        partner_name = "Warden";
         partner_skill = "Archery";
         partner_skilltype = S_MEL;
         partner_abilitynum = MEL_WARDEN;
@@ -397,8 +383,8 @@ static bool ability_menu_weapon_skill_bonus_text(int skilltype,
         ? ability_current_skill_bonus(skilltype, abilitynum)
         : ability_potential_skill_bonus(skilltype, abilitynum);
 
-    strnfmt(bonus_text, text_size, ui_text("%s bonus: +%d %s."),
-        current ? ui_text("Current") : ui_text("Potential"), bonus, target_skill);
+    strnfmt(bonus_text, text_size, ability_text("%s bonus: +%d %s."),
+        current ? ability_text("Current") : ability_text("Potential"), bonus, ability_text(target_skill));
 
     if (!current
         && p_ptr->active_ability[partner_skilltype][partner_abilitynum])
@@ -406,8 +392,9 @@ static bool ability_menu_weapon_skill_bonus_text(int skilltype,
         size_t used = strlen(bonus_text);
 
         strnfcat(bonus_text, text_size, &used,
-            " With both active, %s's %s bonus becomes +%d.",
-            partner_name, partner_skill,
+            ability_text(" With both active, %s's %s bonus becomes +%d."),
+            ability_display_name(&b_info[ability_index(partner_skilltype, partner_abilitynum)]),
+            ability_text(partner_skill),
             ability_potential_skill_bonus_with_partner(partner_skilltype,
                 partner_abilitynum));
     }
@@ -437,13 +424,13 @@ static bool ability_menu_other_bonus_text(int skilltype, int abilitynum,
             if (current)
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Current bonus: %+d evasion while moving in light armour."),
+                    ability_text("Current bonus: %+d evasion while moving in light armour."),
                     dodging_bonus());
             }
             else
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Potential bonus: +3 evasion when you move while wearing only light armour."));
+                    ability_text("Potential bonus: +3 evasion when you move while wearing only light armour."));
             }
             break;
 
@@ -453,13 +440,13 @@ static bool ability_menu_other_bonus_text(int skilltype, int abilitynum,
             if (current)
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Current bonus: %+d evasion from your primary melee weapon."),
+                    ability_text("Current bonus: %+d evasion from your primary melee weapon."),
                     player_active_weapon_is_melee() ? bonus : 0);
             }
             else
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Potential bonus: %+d evasion from your primary melee weapon when melee is active."),
+                    ability_text("Potential bonus: %+d evasion from your primary melee weapon when melee is active."),
                     bonus);
             }
             break;
@@ -476,13 +463,13 @@ static bool ability_menu_other_bonus_text(int skilltype, int abilitynum,
             if (current)
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Current bonus: %+d melee vs non-alert creatures and Song of Disguise targets."),
+                    ability_text("Current bonus: %+d melee vs non-alert creatures and Song of Disguise targets."),
                     bonus);
             }
             else
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Potential bonus: %+d melee vs non-alert creatures and Song of Disguise targets."),
+                    ability_text("Potential bonus: %+d melee vs non-alert creatures and Song of Disguise targets."),
                     bonus);
             }
         }
@@ -496,13 +483,13 @@ static bool ability_menu_other_bonus_text(int skilltype, int abilitynum,
             if (current)
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Current bonus: up to %+d attack after passing the previous turn."),
+                    ability_text("Current bonus: up to %+d attack after passing the previous turn."),
                     bonus);
             }
             else
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Potential bonus: up to %+d attack after passing the previous turn."),
+                    ability_text("Potential bonus: up to %+d attack after passing the previous turn."),
                     bonus);
             }
             break;
@@ -521,13 +508,13 @@ static bool ability_menu_other_bonus_text(int skilltype, int abilitynum,
                 }
 
                 strnfmt(bonus_text, text_size,
-                    ui_text("Current bonus: up to %+d attack on the same target (currently %+d)."),
+                    ability_text("Current bonus: up to %+d attack on the same target (currently %+d)."),
                     bonus, current_bonus);
             }
             else
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Potential bonus: up to %+d attack per consecutive round on the same target."),
+                    ability_text("Potential bonus: up to %+d attack per consecutive round on the same target."),
                     bonus);
             }
             break;
@@ -537,13 +524,13 @@ static bool ability_menu_other_bonus_text(int skilltype, int abilitynum,
             if (current)
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Current bonus: up to %+d attack per previous kill of the same monster type."),
+                    ability_text("Current bonus: up to %+d attack per previous kill of the same monster type."),
                     bonus);
             }
             else
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Potential bonus: up to %+d attack per previous kill of the same monster type."),
+                    ability_text("Potential bonus: up to %+d attack per previous kill of the same monster type."),
                     bonus);
             }
             break;
@@ -568,13 +555,13 @@ static bool ability_menu_other_bonus_text(int skilltype, int abilitynum,
                     bonus = 3;
 
                 strnfmt(bonus_text, text_size,
-                    ui_text("Current bonus: %+d Strength, %+d Dexterity, %+d Grace at current health."),
+                    ability_text("Current bonus: %+d Strength, %+d Dexterity, %+d Grace at current health."),
                     bonus, bonus, bonus);
             }
             else
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Potential bonus: +1 Strength, Dexterity, and Grace at 50%% HP; +3 each at 25%% HP."));
+                    ability_text("Potential bonus: +1 Strength, Dexterity, and Grace at 50%% HP; +3 each at 25%% HP."));
             }
             break;
 
@@ -582,13 +569,13 @@ static bool ability_menu_other_bonus_text(int skilltype, int abilitynum,
             if (current)
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Current bonus: %+d melee damage die ready after taking melee damage."),
+                    ability_text("Current bonus: %+d melee damage die ready after taking melee damage."),
                     p_ptr->vengeance);
             }
             else
             {
                 strnfmt(bonus_text, text_size,
-                    ui_text("Potential bonus: +1 melee damage die after taking melee damage."));
+                    ability_text("Potential bonus: +1 melee damage die after taking melee damage."));
             }
             break;
 
@@ -644,218 +631,7 @@ static void ability_menu_append_song_cost(char* text, size_t text_size,
 
     size_t used = strlen(text);
     strnfcat(text, text_size, &used, " %s",
-        format(ui_text("Cost: %s."), ui_text(cost_desc)));
-}
-
-static void ability_menu_render_song_bonus_block(const ability_type* b_ptr)
-{
-    int song_skill = ability_menu_current_song_score();
-    char bonus_text[384];
-
-    bonus_text[0] = '\0';
-
-    switch (b_ptr->abilitynum)
-    {
-    case SNG_ELBERETH:
-    {
-        int will_penalty = (song_skill > 0) ? MAX(1, song_skill / 5) : 0;
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: enemy Will -%d."), will_penalty);
-        break;
-    }
-    case SNG_CHALLENGE:
-    {
-        int debuff = (song_skill > 0) ? MAX(1, song_skill / 5) : 0;
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: enemy Will and Stealth -%d."), debuff);
-        break;
-    }
-    case SNG_DELVINGS:
-    {
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: delving range %d squares."), song_skill + 8);
-        break;
-    }
-    case SNG_FREEDOM:
-    {
-        SDL_strlcpy(bonus_text,
-            "\n\nCurrent effect: +1 free action while singing.",
-            sizeof(bonus_text));
-        break;
-    }
-    case SNG_SILENCE:
-    {
-        int silence_bonus = song_skill / 2;
-        int enemy_song_penalty = silence_bonus / 2;
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: +%d to hush/noise checks; enemy songs -%d."),
-            silence_bonus, enemy_song_penalty);
-        break;
-    }
-    case SNG_STAUNCHING:
-    {
-        int base_heal = song_skill / 12;
-        int extra_turns = song_skill % 12;
-
-        if (extra_turns > 0)
-        {
-            strnfmt(bonus_text, sizeof(bonus_text),
-                ui_text("\n\nCurrent effect: stops bleeding and heals %d HP/turn, with +1 extra on %d turns in 12."),
-                base_heal, extra_turns);
-        }
-        else
-        {
-            strnfmt(bonus_text, sizeof(bonus_text),
-                ui_text("\n\nCurrent effect: stops bleeding and heals %d HP/turn."),
-                base_heal);
-        }
-        break;
-    }
-    case SNG_THRESHOLDS:
-    {
-        SDL_strlcpy(bonus_text,
-            "\n\nCurrent effect: closes doors as warded barriers.",
-            sizeof(bonus_text));
-        break;
-    }
-    case SNG_TREES:
-    {
-        int light_radius = ability_menu_stepped_song_bonus(song_skill, 5, 6);
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: +%d light radius."), light_radius);
-        break;
-    }
-    case SNG_WOVEN_THEMES:
-    {
-        int minor_skill = ability_menu_minor_song_score(song_skill);
-        int synergy_bonus = ability_menu_song_synergy_bonus(song_skill);
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: a minor theme uses Song %d; a valid synergy pair adds +%d Song. Minor themes pay their normal Voice cost."),
-            minor_skill, synergy_bonus);
-        break;
-    }
-    case SNG_SLAYING:
-    {
-        int hp_threshold = song_skill * 2;
-        if (c_info[p_ptr->pcharacter].flags_u & UNQ_SNG_HURIN)
-            hp_threshold *= 2;
-
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: criticals can slay foes at %d HP or less."),
-            hp_threshold);
-        break;
-    }
-    case SNG_REVEALING:
-    {
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: rolls to reveal monsters/items within %d squares; revealed, carried, and equipped items get +1d5 identification."),
-            (song_skill / 2) + 8);
-        break;
-    }
-    case SNG_ELVENESS:
-    {
-        int evasion_bonus = ability_menu_stepped_song_bonus(song_skill, 7, 8);
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: +1 Grace and +%d Evasion."),
-            evasion_bonus);
-        break;
-    }
-    case SNG_STAYING:
-    {
-        int will_bonus = song_skill / 2;
-        int protection_dice = 2;
-
-        if (c_info[p_ptr->pcharacter].flags_u & UNQ_SNG_FIN)
-        {
-            will_bonus = song_skill * 2;
-            protection_dice = 4;
-        }
-
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: +%d Will and [%dd2] protection."),
-            will_bonus, protection_dice);
-        break;
-    }
-    case SNG_DISGUISE:
-    {
-        int disguise_bonus = song_skill + 5;
-        const char* extra = (c_info[p_ptr->pcharacter].flags_u & UNQ_SNG_TURGON)
-            ? " + Perception"
-            : "";
-
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: disguise checks use %d + Will%s."),
-            disguise_bonus, extra);
-        break;
-    }
-    case SNG_LORIEN:
-    {
-        int sleep_score = song_skill;
-
-        if (c_info[p_ptr->pcharacter].flags_u & UNQ_SNG_LUT)
-            sleep_score = (3 * song_skill) / 2;
-
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: sleep checks use %d."), sleep_score);
-        break;
-    }
-    case SNG_SHATTERING:
-    {
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: each successful shatter has a %d%% weaken chance."),
-            song_skill / 3);
-        break;
-    }
-    case SNG_MASTERY:
-    {
-        int mastery_bonus = song_skill;
-
-        if (c_info[p_ptr->pcharacter].flags_u & UNQ_SNG_THINGOL)
-            mastery_bonus = (7 * song_skill) / 4;
-
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: mastery rolls are 2d8 + %d."),
-            mastery_bonus);
-        break;
-    }
-    case SNG_GRA:
-    {
-        SDL_strlcpy(bonus_text, "\n\nCurrent effect: +1 Grace.",
-            sizeof(bonus_text));
-        break;
-    }
-    case SNG_CONTEST:
-    {
-        int will_penalty = MAX(1, song_skill / 3);
-        int stealth_penalty = MAX(1, song_skill / 2);
-        int evasion_penalty = MAX(1, song_skill / 5);
-        int armour_penalty = MAX(1, song_skill / 12);
-
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: duel checks add Will/2; victory inflicts -%d Will, -%d Stealth, -%d Evasion, -%d armour die."),
-            will_penalty, stealth_penalty, evasion_penalty,
-            armour_penalty);
-        break;
-    }
-    case SNG_LAMENT:
-    {
-        int will_penalty = MAX(1, song_skill / 2);
-        int attrition_steps = MAX(1, song_skill / 12);
-
-        strnfmt(bonus_text, sizeof(bonus_text),
-            ui_text("\n\nCurrent effect: duel checks add Will/2; victory inflicts -%d Will and -%d health/damage steps."),
-            will_penalty, attrition_steps);
-        break;
-    }
-    default:
-        break;
-    }
-
-    if (bonus_text[0])
-    {
-        ability_menu_append_song_cost(bonus_text, sizeof(bonus_text), b_ptr);
-        text_out_to_screen(TERM_L_GREEN, bonus_text);
-    }
+        format(ability_text("Cost: %s."), ability_text(cost_desc)));
 }
 
 static void ability_menu_render_dynamic_bonus(int skilltype,
@@ -1122,10 +898,10 @@ static void song_menu_show_overlay(const int songs[], int song_count,
     for (int j = 0; j < song_count; j++)
     {
         int i = songs[j];
-        cptr name = b_name + b_info[ability_index(S_SNG, i)].name;
+        cptr name = ability_display_name(&b_info[ability_index(S_SNG, i)]);
 
         sprintf(letter, "%c)", song_menu_letter(i));
-        sdl_song_menu_add_entry(line, steamdeck ? "" : letter, ui_text(lore_text(name)),
+        sdl_song_menu_add_entry(line, steamdeck ? "" : letter, name,
             TERM_L_WHITE);
         line++;
     }
@@ -1801,7 +1577,7 @@ int bane_menu(int* highlight)
             attr = TERM_L_DARK;
         }
 
-        indexed_menu_entry_label(buf, sizeof(buf), i - 1, bane_name[i]);
+        indexed_menu_entry_label(buf, sizeof(buf), i - 1, ability_text(bane_name[i]));
         Term_putstr(list_col, row, -1, attr, buf);
         ui_menu_click_add(i, prefix_col, row,
             ability_menu_click_width(list_col, desc_col, buf));
@@ -1847,7 +1623,7 @@ int bane_menu(int* highlight)
             Term_putstr(desc_col, 2, -1, TERM_WHITE, ui_text("Enemy Details"));
             Term_putstr(desc_col, detail_row, term_wid - desc_col,
                 (k >= 4) ? TERM_SLATE : TERM_L_DARK,
-                bane_name[*highlight]);
+                ability_text(bane_name[*highlight]));
             detail_row += 2;
         }
 
@@ -2772,6 +2548,7 @@ static void ability_browser_layout_skill_tabs(ability_browser_layout* layout,
         - heading_rows - body_rows) : 1;
     int row = 0;
     int used = 0;
+    int row_width = ability_browser_summary_width(layout, layout->skill_row);
     int total_width;
 
     layout->skill_col = layout->visible_col;
@@ -2782,7 +2559,7 @@ static void ability_browser_layout_skill_tabs(ability_browser_layout* layout,
 
     total_width = ability_browser_build_skill_tokens(layout->skill_tabs,
         skill_options, skill_cur, full_labels);
-    if (!portrait && full_labels && total_width > layout->skill_w)
+    if (!portrait && full_labels && total_width > row_width)
     {
         ability_browser_build_skill_tokens(layout->skill_tabs, skill_options,
             skill_cur, false);
@@ -2794,13 +2571,15 @@ static void ability_browser_layout_skill_tabs(ability_browser_layout* layout,
 
         if (tab->width > layout->skill_w)
             break;
-        if (used + tab->width > layout->skill_w)
+        while (used + tab->width > row_width && row + 1 < max_rows)
         {
-            if (row + 1 >= max_rows)
-                break;
             row++;
             used = 0;
+            row_width = ability_browser_summary_width(layout,
+                layout->skill_row + row);
         }
+        if (used + tab->width > row_width)
+            break;
         tab->col = layout->skill_col + used;
         tab->row = layout->skill_row + row;
         used += tab->width;
@@ -2811,6 +2590,8 @@ static void ability_browser_layout_skill_tabs(ability_browser_layout* layout,
     if (layout->skill_tab_count < skill_options && (portrait || bigger))
     {
         layout->skill_rows = 1;
+        layout->skill_w = ability_browser_summary_width(layout,
+            layout->skill_row);
         layout->skill_tabs_paged = true;
         if (!portrait)
         {
@@ -3752,13 +3533,12 @@ static int ability_browser_collect_entries(int skilltype,
         if ((skilltype == S_PER) && (b_ptr->abilitynum == PER_BANE)
             && (p_ptr->bane_type > 0))
         {
-            strnfmt(entry->name, sizeof(entry->name), "%s-%s",
-                ui_text(bane_name[p_ptr->bane_type]),
-                ui_text(lore_text(b_name + b_ptr->name)));
+            ability_format_bane(entry->name, sizeof(entry->name), b_ptr,
+                bane_name[p_ptr->bane_type]);
         }
         else
         {
-            SDL_strlcpy(entry->name, ui_text(lore_text(b_name + b_ptr->name)),
+            SDL_strlcpy(entry->name, ability_display_name(b_ptr),
                 sizeof(entry->name));
         }
         entry->name[utf8_safe_prefix_len(entry->name,
@@ -3893,20 +3673,32 @@ static void ability_browser_size_entry_cards(ability_browser_layout* layout,
     int column_name_w = MAX(1, card_w - 5 - layout->ability_state_w);
     bool cards = column_name_w < 12
         || (get_sdl_menu_bigger_font() && layout->visible_w < 55);
-    int name_w = cards ? card_w : column_name_w;
-    for (int i = 0; i < count; ++i)
+    int column_rows = 1;
+    if (!cards)
     {
-        name_rows = MAX(name_rows,
-            ability_browser_wrapped_rows(entries[i].name, name_w));
-        if (cards)
+        for (int i = 0; i < count; ++i)
+            column_rows = MAX(column_rows,
+                ability_browser_wrapped_rows(entries[i].name, column_name_w));
+    }
+
+    /* A long translated word can break across a narrow name column even
+     * when it fits on one line above the cost. Prefer that layout when
+     * it doesn't reduce the number of visible entries. */
+    if (cards || (layout->stacked && column_rows > 1))
+    {
+        for (int i = 0; i < count; ++i)
         {
             char state[32], level[8], metadata[96];
+            name_rows = MAX(name_rows,
+                ability_browser_wrapped_rows(entries[i].name, card_w));
             ability_browser_entry_state(state, sizeof(state), skilltype, &entries[i]);
             strnfmt(level, sizeof(level), "%d", entries[i].b_ptr->level);
             strnfmt(metadata, sizeof(metadata), ui_text("Level %s | %s"), level, state);
             metadata_rows = MAX(metadata_rows,
                 ability_browser_wrapped_rows(metadata, card_w));
         }
+        if (name_rows + metadata_rows <= MIN(column_rows, max_rows))
+            cards = true;
     }
     if (cards)
     {
@@ -3916,7 +3708,7 @@ static void ability_browser_size_entry_cards(ability_browser_layout* layout,
     }
     else
     {
-        layout->ability_entry_rows = MIN(name_rows, max_rows);
+        layout->ability_entry_rows = MIN(column_rows, max_rows);
     }
     if (layout->stacked && layout->ability_entry_rows > 1)
     {
@@ -4076,26 +3868,26 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
     {
         int will_penalty = (song_skill > 0) ? MAX(1, song_skill / 5) : 0;
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: enemy Will -%d."), will_penalty);
+            ability_text("Current effect: enemy Will -%d."), will_penalty);
         break;
     }
     case SNG_CHALLENGE:
     {
         int debuff = (song_skill > 0) ? MAX(1, song_skill / 5) : 0;
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: enemy Will and Stealth -%d."), debuff);
+            ability_text("Current effect: enemy Will and Stealth -%d."), debuff);
         break;
     }
     case SNG_DELVINGS:
     {
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: delving range %d squares."), song_skill + 8);
+            ability_text("Current effect: delving range %d squares."), song_skill + 8);
         break;
     }
     case SNG_FREEDOM:
     {
         SDL_strlcpy(bonus_text,
-            "Current effect: +1 free action while singing.", text_size);
+            ability_text("Current effect: +1 free action while singing."), text_size);
         break;
     }
     case SNG_SILENCE:
@@ -4103,7 +3895,7 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
         int silence_bonus = song_skill / 2;
         int enemy_song_penalty = silence_bonus / 2;
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: +%d to hush/noise checks; enemy songs -%d."),
+            ability_text("Current effect: +%d to hush/noise checks; enemy songs -%d."),
             silence_bonus, enemy_song_penalty);
         break;
     }
@@ -4115,13 +3907,13 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
         if (extra_turns > 0)
         {
             strnfmt(bonus_text, text_size,
-                ui_text("Current effect: stops bleeding and heals %d HP/turn, with +1 extra on %d turns in 12."),
+                ability_text("Current effect: stops bleeding and heals %d HP/turn, with +1 extra on %d turns in 12."),
                 base_heal, extra_turns);
         }
         else
         {
             strnfmt(bonus_text, text_size,
-                ui_text("Current effect: stops bleeding and heals %d HP/turn."),
+                ability_text("Current effect: stops bleeding and heals %d HP/turn."),
                 base_heal);
         }
         break;
@@ -4129,14 +3921,14 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
     case SNG_THRESHOLDS:
     {
         SDL_strlcpy(bonus_text,
-            "Current effect: closes doors as warded barriers.", text_size);
+            ability_text("Current effect: closes doors as warded barriers."), text_size);
         break;
     }
     case SNG_TREES:
     {
         int light_radius = ability_menu_stepped_song_bonus(song_skill, 5, 6);
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: +%d light radius."), light_radius);
+            ability_text("Current effect: +%d light radius."), light_radius);
         break;
     }
     case SNG_WOVEN_THEMES:
@@ -4144,7 +3936,7 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
         int minor_skill = ability_menu_minor_song_score(song_skill);
         int synergy_bonus = ability_menu_song_synergy_bonus(song_skill);
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: a minor theme uses Song %d; a valid synergy pair adds +%d Song. Minor themes pay their normal Voice cost."),
+            ability_text("Current effect: a minor theme uses Song %d; a valid synergy pair adds +%d Song. Minor themes pay their normal Voice cost."),
             minor_skill, synergy_bonus);
         break;
     }
@@ -4155,14 +3947,14 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
             hp_threshold *= 2;
 
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: criticals can slay foes at %d HP or less."),
+            ability_text("Current effect: criticals can slay foes at %d HP or less."),
             hp_threshold);
         break;
     }
     case SNG_REVEALING:
     {
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: rolls to reveal monsters/items within %d squares; revealed, carried, and equipped items get +1d5 identification."),
+            ability_text("Current effect: rolls to reveal monsters/items within %d squares; revealed, carried, and equipped items get +1d5 identification."),
             (song_skill / 2) + 8);
         break;
     }
@@ -4170,7 +3962,7 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
     {
         int evasion_bonus = ability_menu_stepped_song_bonus(song_skill, 7, 8);
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: +1 Grace and +%d Evasion."), evasion_bonus);
+            ability_text("Current effect: +1 Grace and +%d Evasion."), evasion_bonus);
         break;
     }
     case SNG_STAYING:
@@ -4185,7 +3977,7 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
         }
 
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: +%d Will and [%dd2] protection."),
+            ability_text("Current effect: +%d Will and [%dd2] protection."),
             will_bonus, protection_dice);
         break;
     }
@@ -4193,11 +3985,11 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
     {
         int disguise_bonus = song_skill + 5;
         const char* extra = (c_info[p_ptr->pcharacter].flags_u & UNQ_SNG_TURGON)
-            ? " + Perception"
+            ? format(" + %s", ability_text("Perception"))
             : "";
 
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: disguise checks use %d + Will%s."),
+            ability_text("Current effect: disguise checks use %d + Will%s."),
             disguise_bonus, extra);
         break;
     }
@@ -4209,13 +4001,13 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
             sleep_score = (3 * song_skill) / 2;
 
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: sleep checks use %d."), sleep_score);
+            ability_text("Current effect: sleep checks use %d."), sleep_score);
         break;
     }
     case SNG_SHATTERING:
     {
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: each successful shatter has a %d%% weaken chance."),
+            ability_text("Current effect: each successful shatter has a %d%% weaken chance."),
             song_skill / 3);
         break;
     }
@@ -4227,12 +4019,12 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
             mastery_bonus = (7 * song_skill) / 4;
 
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: mastery rolls are 2d8 + %d."), mastery_bonus);
+            ability_text("Current effect: mastery rolls are 2d8 + %d."), mastery_bonus);
         break;
     }
     case SNG_GRA:
     {
-        SDL_strlcpy(bonus_text, "Current effect: +1 Grace.", text_size);
+        SDL_strlcpy(bonus_text, ability_text("Current effect: +1 Grace."), text_size);
         break;
     }
     case SNG_CONTEST:
@@ -4243,7 +4035,7 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
         int armour_penalty = MAX(1, song_skill / 12);
 
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: duel checks add Will/2; victory inflicts -%d Will, -%d Stealth, -%d Evasion, -%d armour die."),
+            ability_text("Current effect: duel checks add Will/2; victory inflicts -%d Will, -%d Stealth, -%d Evasion, -%d armour die."),
             will_penalty, stealth_penalty, evasion_penalty, armour_penalty);
         break;
     }
@@ -4253,7 +4045,7 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
         int attrition_steps = MAX(1, song_skill / 12);
 
         strnfmt(bonus_text, text_size,
-            ui_text("Current effect: duel checks add Will/2; victory inflicts -%d Will and -%d health/damage steps."),
+            ability_text("Current effect: duel checks add Will/2; victory inflicts -%d Will and -%d health/damage steps."),
             will_penalty, attrition_steps);
         break;
     }
@@ -4266,6 +4058,13 @@ static bool ability_browser_song_bonus_text(const ability_type* b_ptr,
 
     ability_menu_append_song_cost(bonus_text, text_size, b_ptr);
     return true;
+}
+
+static void ability_menu_render_song_bonus_block(const ability_type* b_ptr)
+{
+    char bonus_text[384];
+    if (ability_browser_song_bonus_text(b_ptr, bonus_text, sizeof(bonus_text)))
+        text_out_to_screen(TERM_L_GREEN, format("\n\n%s", bonus_text));
 }
 
 static void ability_browser_add_prerequisites(
@@ -4312,14 +4111,15 @@ static void ability_browser_add_prerequisites(
 
             strnfmt(buf, sizeof(buf), j == 0 ? ui_text("Ability: %s")
                                              : ui_text("or %s"),
-                ui_text(lore_text(b_name + prereq->name)));
+                ability_display_name(prereq));
             ability_desc_add_wrapped(lines, line_count, attr, buf, width);
         }
     }
     else if (b_ptr->prereqs > 0)
     {
-        ability_desc_add_wrapped(lines, line_count, TERM_GREEN,
-            ui_text("Ability: Quick Study bypasses prerequisites"), width);
+        strnfmt(buf, sizeof(buf), ui_text("Ability: %s bypasses prerequisites"),
+            ability_display_name(&b_info[ability_index(S_PER, PER_QUICK_STUDY)]));
+        ability_desc_add_wrapped(lines, line_count, TERM_GREEN, buf, width);
     }
 
     if (skilltype != S_SPC
@@ -4405,13 +4205,13 @@ static void ability_browser_add_current_blocks(
                 (mercy_ratio_times_10 + total_seen - 1) / total_seen;
 
             strnfmt(buf, sizeof(buf),
-                ui_text("Current bonus: +%d stealth (%d seen, %d spared)"),
+                ability_text("Current bonus: +%d stealth (%d seen, %d spared)"),
                 stealth_bonus, total_seen, total_seen - total_killed);
         }
         else
         {
             SDL_strlcpy(buf,
-                ui_text("Current bonus: +0 stealth (no monsters encountered yet)"),
+                ability_text("Current bonus: +0 stealth (no monsters encountered yet)"),
                 sizeof(buf));
         }
 
@@ -4428,8 +4228,8 @@ static void ability_browser_add_current_blocks(
 
         strnfmt(buf, sizeof(buf),
             learned
-                ? ui_text("Current bonus: +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)")
-                : ui_text("With current equipment: +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)"),
+                ? ability_text("Current bonus: +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)")
+                : ability_text("With current equipment: +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)"),
             protection_bonus, evasion_bonus, armour_weight / 10,
             armour_weight % 10);
         ability_desc_add_blank(lines, line_count);
@@ -4448,12 +4248,12 @@ static void ability_browser_add_current_blocks(
             threshold *= 2;
 
         ability_desc_add_blank(lines, line_count);
-        strnfmt(buf, sizeof(buf), ui_text("%s-Bane: %d slain, %+d bonus"),
-            bane_name[p_ptr->bane_type], killed, current_bonus);
+        strnfmt(buf, sizeof(buf), ability_text("%s-Bane: %d slain, %+d bonus"),
+            ability_text(bane_name[p_ptr->bane_type]), killed, current_bonus);
         ability_desc_add_wrapped(lines, line_count, TERM_L_GREEN, buf, width);
         if (threshold <= 64 || current_bonus == 0)
         {
-            strnfmt(buf, sizeof(buf), ui_text("Next bonus at %d slain."), threshold);
+            strnfmt(buf, sizeof(buf), ability_text("Next bonus at %d slain."), threshold);
             ability_desc_add_wrapped(lines, line_count, TERM_SLATE, buf, width);
         }
     }
@@ -4463,7 +4263,7 @@ static void ability_browser_add_current_blocks(
         && (p_ptr->oath_type > 0))
     {
         ability_desc_add_blank(lines, line_count);
-        strnfmt(buf, sizeof(buf), ui_text("Oath: %s"),
+        strnfmt(buf, sizeof(buf), ability_text("Oath: %s"),
             oath_name_short(p_ptr->oath_type));
         ability_desc_add_wrapped(lines, line_count, TERM_L_BLUE, buf, width);
         strnfmt(buf, sizeof(buf), "You have sworn not to %s.",
@@ -4472,7 +4272,7 @@ static void ability_browser_add_current_blocks(
 
         if (oath_invalid(p_ptr->oath_type))
             ability_desc_add_wrapped(lines, line_count, TERM_RED,
-                ui_text("You are an oathbreaker."), width);
+                ability_text("You are an oathbreaker."), width);
         else
         {
             strnfmt(buf, sizeof(buf), "Bonus: %s.",
@@ -4496,12 +4296,12 @@ static void ability_browser_add_current_blocks(
         }
 
         ability_desc_add_blank(lines, line_count);
-        strnfmt(buf, sizeof(buf), ui_text("Unique Bane: %d uniques slain, %+d bonus"),
+        strnfmt(buf, sizeof(buf), ability_text("Unique Bane: %d uniques slain, %+d bonus"),
             uniques_killed, current_bonus);
         ability_desc_add_wrapped(lines, line_count, TERM_L_GREEN, buf, width);
         if (threshold <= 64 || current_bonus == 0)
         {
-            strnfmt(buf, sizeof(buf), ui_text("Next bonus at %d uniques."), threshold);
+            strnfmt(buf, sizeof(buf), ability_text("Next bonus at %d uniques."), threshold);
             ability_desc_add_wrapped(lines, line_count, TERM_SLATE, buf, width);
         }
     }
@@ -4581,9 +4381,8 @@ static int ability_browser_build_description(int skilltype,
         : 0;
     if (oath_id > 0 && oath_invalid(oath_id))
     {
-        cptr broken_message = (p_ptr->is_dead || death_spectator_active())
-            ? oath_death_message(oath_id)
-            : oath_permanent_message(oath_id);
+        cptr broken_message = ability_broken_oath_text(b_ptr, oath_id,
+            p_ptr->is_dead || death_spectator_active());
 
         ability_desc_add_blank(lines, &line_count);
         if (broken_message && broken_message[0])
@@ -4602,11 +4401,11 @@ static int ability_browser_build_description(int skilltype,
     else
     {
         effect_text = b_ptr->effect
-            ? ability_menu_controller_text(b_text + b_ptr->effect,
+            ? ability_menu_controller_text(ability_display_effect(b_ptr),
                 effect_controller_text, sizeof(effect_controller_text))
             : NULL;
         desc_text = !minimum_text_mode && b_ptr->text
-            ? ability_menu_controller_text(b_text + b_ptr->text,
+            ? ability_menu_controller_text(ability_display_lore(b_ptr),
                 desc_controller_text, sizeof(desc_controller_text))
             : NULL;
 
@@ -5295,23 +5094,22 @@ static bool ability_browser_activate_choice(int skilltype, int abilitynum)
             return false;
 
         {
-            char gain_name[80];
+            char gain_name[160];
             char prompt[240];
 
             if (banechoice > 0)
             {
-                strnfmt(gain_name, sizeof(gain_name), "%s-%s",
-                    ui_text(bane_name[banechoice]),
-                    ui_text(lore_text(b_name + b_ptr->name)));
+                ability_format_bane(gain_name, sizeof(gain_name), b_ptr,
+                    bane_name[banechoice]);
             }
             else if (oathchoice > 0)
             {
                 strnfmt(gain_name, sizeof(gain_name), "%s: %s",
-                    b_name + b_ptr->name, oath_name_short(oathchoice));
+                    ability_display_name(b_ptr), oath_name_short(oathchoice));
             }
             else
             {
-                SDL_strlcpy(gain_name, ui_text(lore_text(b_name + b_ptr->name)),
+                SDL_strlcpy(gain_name, ability_display_name(b_ptr),
                     sizeof(gain_name));
             }
 
@@ -5825,8 +5623,8 @@ int abilities_menu2(int skilltype, int* highlight)
             && (p_ptr->bane_type > 0))
         {
             char name_buf[80];
-            strnfmt(name_buf, sizeof(name_buf), "%s-%s",
-                bane_name[p_ptr->bane_type], (b_name + b_ptr->name));
+            ability_format_bane(name_buf, sizeof(name_buf), b_ptr,
+                bane_name[p_ptr->bane_type]);
             indexed_menu_entry_label(buf, sizeof(buf), i, name_buf);
         }
         else if ((skilltype == S_WIL) && (b_ptr->abilitynum == WIL_OATH)
@@ -5834,12 +5632,12 @@ int abilities_menu2(int skilltype, int* highlight)
         {
             char name_buf[80];
             strnfmt(name_buf, sizeof(name_buf), "%s: %s",
-                (b_name + b_ptr->name), oath_name_short(p_ptr->oath_type));
+                ability_display_name(b_ptr), oath_name_short(p_ptr->oath_type));
             indexed_menu_entry_label(buf, sizeof(buf), i, name_buf);
         }
         else
         {
-            indexed_menu_entry_label(buf, sizeof(buf), i, (b_name + b_ptr->name));
+            indexed_menu_entry_label(buf, sizeof(buf), i, ability_display_name(b_ptr));
         }
 
         Term_putstr(ability_col, display_row, -1, attr, buf);
@@ -5864,38 +5662,16 @@ int abilities_menu2(int skilltype, int* highlight)
             int post_desc_row = 3; /* updated after description renders */
             {
                 /* Check if this is a broken oath ability and use Q: text instead */
-                char* description_text = NULL;
-                bool use_death_message = false;
-
-                if (skilltype == S_SPC &&
-                    (b_ptr->abilitynum == SPC_OATH_MERCY ||
-                     b_ptr->abilitynum == SPC_OATH_SILENCE ||
-                     b_ptr->abilitynum == SPC_OATH_IRON ||
-                     b_ptr->abilitynum == SPC_OATH_SMITH ||
-                     b_ptr->abilitynum == SPC_OATH_VALOROUS ||
-                     b_ptr->abilitynum == SPC_OATH_LIGHT))
-                {
-                    /* Check if this oath is broken */
-                    int oath_id = 0;
-                    if (b_ptr->abilitynum == SPC_OATH_MERCY) oath_id = OATH_MERCY;
-                    else if (b_ptr->abilitynum == SPC_OATH_SILENCE) oath_id = OATH_SILENCE;
-                    else if (b_ptr->abilitynum == SPC_OATH_IRON) oath_id = OATH_IRON;
-                    else if (b_ptr->abilitynum == SPC_OATH_SMITH) oath_id = OATH_SMITH;
-                    else if (b_ptr->abilitynum == SPC_OATH_VALOROUS) oath_id = OATH_VALOROUS;
-                    else if (b_ptr->abilitynum == SPC_OATH_LIGHT) oath_id = OATH_LIGHT;
-
-                    if (oath_id > 0 && oath_invalid(oath_id))
-                    {
-                        description_text = oath_death_message(oath_id);
-                        use_death_message = true;
-                    }
-                }
+                int oath_id = skilltype == S_SPC
+                    ? ability_browser_oath_for_special(b_ptr->abilitynum) : 0;
+                cptr description_text = oath_id > 0 && oath_invalid(oath_id)
+                    ? ability_broken_oath_text(b_ptr, oath_id, true) : NULL;
 
                 /* Clear description area first */
                 wipe_screen_from(desc_col);
 
                 /* Display ability name in description area with appropriate color */
-                Term_putstr(desc_col, 1, -1, TERM_YELLOW, b_name + b_ptr->name);
+                Term_putstr(desc_col, 1, -1, TERM_YELLOW, ability_display_name(b_ptr));
 
                 /* Wrap to the active terminal width so compact layouts do not overflow. */
                 text_out_wrap = ability_menu_description_wrap(desc_col);
@@ -5904,7 +5680,7 @@ int abilities_menu2(int skilltype, int* highlight)
                 /* Description starts at row 3 for more space */
                 Term_gotoxy(text_out_indent, 3);
 
-                if (use_death_message && description_text && description_text[0])
+                if (description_text && description_text[0])
                 {
                     /* Display Q: text in red for broken oaths */
                     text_out_to_screen(TERM_RED, description_text);
@@ -5915,11 +5691,11 @@ int abilities_menu2(int skilltype, int* highlight)
                     char desc_controller_text[2048];
                     char effect_controller_text[2048];
                     const char *desc_text = (!minimum_text_mode && b_ptr->text)
-                        ? ability_menu_controller_text(b_text + b_ptr->text,
+                        ? ability_menu_controller_text(ability_display_lore(b_ptr),
                               desc_controller_text, sizeof(desc_controller_text))
                         : NULL;
                     const char *effect_text = (b_ptr->effect)
-                        ? ability_menu_controller_text(b_text + b_ptr->effect,
+                        ? ability_menu_controller_text(ability_display_effect(b_ptr),
                               effect_controller_text, sizeof(effect_controller_text))
                         : NULL;
                     bool has_desc = desc_text && desc_text[0];
@@ -5984,14 +5760,14 @@ int abilities_menu2(int skilltype, int* highlight)
 
                             char bonus_text[100];
                             strnfmt(bonus_text, sizeof(bonus_text),
-                                   ui_text("\n\nCurrent bonus: +%d stealth (%d seen, %d spared)"),
+                                   ability_text("\n\nCurrent bonus: +%d stealth (%d seen, %d spared)"),
                                    stealth_bonus, total_monsters_seen,
                                    total_monsters_seen - total_monsters_killed);
                             text_out_to_screen(TERM_L_GREEN, bonus_text);
                         }
                         else
                         {
-                            text_out_to_screen(TERM_SLATE, ui_text("\n\nCurrent bonus: +0 stealth (no monsters encountered yet)"));
+                            text_out_to_screen(TERM_SLATE, ability_text("\n\nCurrent bonus: +0 stealth (no monsters encountered yet)"));
                         }
                     }
 
@@ -6008,8 +5784,8 @@ int abilities_menu2(int skilltype, int* highlight)
 
                         strnfmt(bonus_text, sizeof(bonus_text),
                             learned
-                                ? ui_text("\n\nCurrent bonus: +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)")
-                                : ui_text("\n\nWith current equipment, this would grant +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)"),
+                                ? ability_text("\n\nCurrent bonus: +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)")
+                                : ability_text("\n\nWith current equipment, this would grant +%d protection vs physical attacks and %+d evasion (%d.%d lb counted)"),
                             protection_bonus, evasion_bonus, armour_weight / 10,
                             armour_weight % 10);
                         text_out_to_screen(TERM_L_GREEN, bonus_text);
@@ -6048,16 +5824,16 @@ int abilities_menu2(int skilltype, int* highlight)
                 /* Place bane stats dynamically after description text */
                 int bane_row = post_desc_row + (compact_mode ? 1 : 2);
                 Term_putstr(desc_col, bane_row, -1, TERM_WHITE,
-                    format(ui_text("%s-Bane:"), bane_name[p_ptr->bane_type]));
+                    format(ability_text("%s-Bane:"), ability_text(bane_name[p_ptr->bane_type])));
                 Term_putstr(desc_col, bane_row + 2, -1, TERM_WHITE,
-                    format(ui_text("  %d slain, giving a %+d bonus"), killed, current_bonus));
+                    format(ability_text("  %d slain, giving a %+d bonus"), killed, current_bonus));
 
                 if (current_bonus == 0 && killed < 2) {
                     Term_putstr(desc_col, bane_row + 3, -1, TERM_SLATE,
-                        format(ui_text("  (next bonus at %d slain)"), next_threshold));
+                        format(ability_text("  (next bonus at %d slain)"), next_threshold));
                 } else if (next_threshold <= 64) {  // Don't show if threshold is too high
                     Term_putstr(desc_col, bane_row + 3, -1, TERM_SLATE,
-                        format(ui_text("  (next bonus at %d slain)"), next_threshold));
+                        format(ability_text("  (next bonus at %d slain)"), next_threshold));
                 }
             }
             else if (p_ptr->have_ability[skilltype][b_ptr->abilitynum]
@@ -6066,7 +5842,7 @@ int abilities_menu2(int skilltype, int* highlight)
             {
                 /* Place oath info dynamically after description text */
                 int oath_row = post_desc_row + (compact_mode ? 1 : 2);
-                Term_putstr(desc_col, oath_row, -1, TERM_WHITE, ui_text("Oath:"));
+                Term_putstr(desc_col, oath_row, -1, TERM_WHITE, ability_text("Oath:"));
                 Term_putstr(desc_col + 6, oath_row, -1, TERM_L_BLUE,
                     oath_name_short(p_ptr->oath_type));
 
@@ -6086,11 +5862,11 @@ int abilities_menu2(int skilltype, int* highlight)
 
                 if (oath_invalid(p_ptr->oath_type))
                     Term_putstr(desc_col, oath_row + 4, -1, TERM_RED,
-                        ui_text("You are an oathbreaker."));
+                        ability_text("You are an oathbreaker."));
                 else
                     Term_putstr(desc_col, oath_row + 4, -1, TERM_WHITE,
-                        format(ui_text("Bonus: %s."),
-                            ui_text(oath_reward_short(p_ptr->oath_type))));
+                        format(ability_text("Bonus: %s."),
+                            ability_text(oath_reward_short(p_ptr->oath_type))));
             }
             // if you have the unique bane special ability
             else if (p_ptr->have_ability[skilltype][b_ptr->abilitynum]
@@ -6117,17 +5893,17 @@ int abilities_menu2(int skilltype, int* highlight)
 
                 /* Place unique bane stats dynamically after description text */
                 int ubane_row = post_desc_row + (compact_mode ? 1 : 2);
-                Term_putstr(desc_col, ubane_row, -1, TERM_WHITE, ui_text("Unique Bane:"));
+                Term_putstr(desc_col, ubane_row, -1, TERM_WHITE, ability_text("Unique Bane:"));
                 Term_putstr(desc_col, ubane_row + 2, -1, TERM_WHITE,
-                    format(ui_text("  %d uniques slain, giving a %+d bonus"),
+                    format(ability_text("  %d uniques slain, giving a %+d bonus"),
                            uniques_killed, current_bonus));
 
                 if (current_bonus == 0 && uniques_killed < 2) {
                     Term_putstr(desc_col, ubane_row + 3, -1, TERM_SLATE,
-                        format(ui_text("  (next bonus at %d uniques)"), next_threshold));
+                        format(ability_text("  (next bonus at %d uniques)"), next_threshold));
                 } else if (next_threshold <= 64) {  // Don't show if threshold is too high
                     Term_putstr(desc_col, ubane_row + 3, -1, TERM_SLATE,
-                        format(ui_text("  (next bonus at %d uniques)"), next_threshold));
+                        format(ability_text("  (next bonus at %d uniques)"), next_threshold));
                 }
             }
         }

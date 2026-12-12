@@ -96,7 +96,7 @@ struct view_monster_data_line
     int monster_color;
     int alert_color;
     char direction[12];
-    char name[40];
+    char name[80];
     char stance[20];
 };
 
@@ -161,7 +161,7 @@ void show_nearby_monsters(bool line_of_sight_only)
         int m_idx = cave_m_idx[temp_y[i]][temp_x[i]];
         monster_type* m_ptr = &mon_list[m_idx];
         monster_race* r_ptr = &r_info[m_ptr->r_idx];
-        char m_name[40];
+        char m_name[80];
         int name_length;
 
         if (j >= max_lines)
@@ -196,7 +196,7 @@ void show_nearby_monsters(bool line_of_sight_only)
         lines[j].distance
             = distance(p_ptr->py, p_ptr->px, temp_y[i], temp_x[i]);
 
-        strncpy(lines[j].name, m_name, sizeof(lines[j].name));
+        SDL_utf8strlcpy(lines[j].name, m_name, sizeof(lines[j].name));
 
         j++;
     }
@@ -826,7 +826,7 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
     src_width = utf8_display_width_n(src, src_len);
     if (src_width <= max_len)
     {
-        SDL_strlcpy(dest, src, dest_sz);
+        SDL_utf8strlcpy(dest, src, dest_sz);
         return;
     }
 
@@ -836,7 +836,7 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
         int copy_len = settings_utf8_prefix_len(src, max_len);
 
         if (copy_len >= (int)dest_sz)
-            copy_len = (int)dest_sz - 1;
+            copy_len = utf8_safe_prefix_len(src, (int)dest_sz - 1);
         if (copy_len < 0)
             copy_len = 0;
 
@@ -847,8 +847,8 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
     }
 
     {
-        char base_full[128];
-        char stats_text[128];
+        char base_full[256];
+        char stats_text[256];
         int base_copy_len;
         int base_width;
         int stats_width;
@@ -865,7 +865,7 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
         base_full[base_copy_len] = '\0';
         sidebar_trim_spaces(base_full);
 
-        SDL_strlcpy(stats_text, src + stats_pos, sizeof(stats_text));
+        SDL_utf8strlcpy(stats_text, src + stats_pos, sizeof(stats_text));
         sidebar_trim_spaces(stats_text);
 
         base_width = utf8_display_width_n(base_full, (int)strlen(base_full));
@@ -876,7 +876,7 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
             int copy_len = settings_utf8_prefix_len(src, max_len);
 
             if (copy_len >= (int)dest_sz)
-                copy_len = (int)dest_sz - 1;
+                copy_len = utf8_safe_prefix_len(src, (int)dest_sz - 1);
             if (copy_len < 0)
                 copy_len = 0;
 
@@ -901,7 +901,7 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
 
             copy_len = settings_utf8_prefix_len(base_full, base_share);
             if (copy_len >= (int)sizeof(base_buf))
-                copy_len = (int)sizeof(base_buf) - 1;
+                copy_len = utf8_safe_prefix_len(base_full, (int)sizeof(base_buf) - 1);
             if (copy_len < 0)
                 copy_len = 0;
             SDL_memcpy(base_buf, base_full, (size_t)copy_len);
@@ -910,7 +910,7 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
 
             copy_len = settings_utf8_prefix_len(stats_text, stats_share);
             if (copy_len >= (int)sizeof(stats_buf))
-                copy_len = (int)sizeof(stats_buf) - 1;
+                copy_len = utf8_safe_prefix_len(stats_text, (int)sizeof(stats_buf) - 1);
             if (copy_len < 0)
                 copy_len = 0;
             SDL_memcpy(stats_buf, stats_text, (size_t)copy_len);
@@ -928,7 +928,7 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
             return;
         }
 
-        base_budget = max_len - stats_width;
+        base_budget = max_len - stats_width - 1;
         if (base_budget < 0)
             base_budget = 0;
 
@@ -939,7 +939,7 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
                 : settings_utf8_prefix_len(base_full, base_budget);
 
             if (copy_len >= (int)dest_sz)
-                copy_len = (int)dest_sz - 1;
+                copy_len = utf8_safe_prefix_len(src, (int)dest_sz - 1);
             if (copy_len < 0)
                 copy_len = 0;
 
@@ -952,6 +952,7 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
         }
 
         SDL_strlcat(dest, stats_text, dest_sz);
+        dest[utf8_safe_prefix_len(dest, (int)strlen(dest))] = '\0';
         sidebar_trim_spaces(dest);
     }
 }
@@ -1088,7 +1089,7 @@ static int unified_sidebar_compact_build_entries(
             monster_type* m_ptr;
             monster_race* r_ptr;
             unified_sidebar_compact_entry* entry;
-            char m_name[40];
+            char m_name[80];
             char name_buf[80];
             char hp_bar[10];
             char suffix[24];
@@ -1170,8 +1171,8 @@ static int unified_sidebar_compact_build_entries(
             unified_sidebar_sorted_object* sorted = &objects[i];
             object_type* o_ptr = sorted->o_ptr;
             unified_sidebar_compact_entry* entry;
-            char o_name[60];
-            char name_source[80];
+            char o_name[256];
+            char name_source[256];
             char name_buf[128];
             char suffix[40];
             char weight_buf[16];
@@ -1600,7 +1601,7 @@ void show_unified_sidebar(unified_look_state* state)
             int m_idx = cave_m_idx[temp_y[i]][temp_x[i]];
             monster_type* m_ptr = &mon_list[m_idx];
             monster_race* r_ptr = &r_info[m_ptr->r_idx];
-            char m_name[40];
+            char m_name[80];
             char morale_text[8];
             bool show_health;
 
@@ -1831,8 +1832,8 @@ void show_unified_sidebar(unified_look_state* state)
         {
             unified_sidebar_sorted_object* entry = &objects[i];
             object_type* o_ptr = entry->o_ptr;
-            char o_name[60];
-            char name_source[80];
+            char o_name[256];
+            char name_source[256];
             byte base_color = TERM_WHITE;
 
             if (state->limit_objects_top_five && group_display_counts[entry->group] >= 5)

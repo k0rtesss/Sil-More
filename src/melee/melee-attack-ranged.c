@@ -490,7 +490,7 @@ bool make_attack_ranged(monster_type* m_ptr, int attack)
     monster_desc(m_poss, sizeof(m_name), m_ptr, 0x22);
 
     /* Hack -- Get the "died from" name */
-    monster_desc(ddesc, sizeof(m_name), m_ptr, 0x88);
+    monster_killer_desc(ddesc, sizeof(ddesc), m_ptr);
 
     // Sil-y: no chance of spell failure anymore
 

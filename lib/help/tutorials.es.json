@@ -976,7 +976,7 @@
       "source_sha256": "e2eceddbfc394a4dfb8e722faa0548bc4e326214cbc3f3a497687508a6a94bcf"
     },
     "ability.1.preview": {
-      "title": "Finura (Finesse)",
+      "title": "Fineza (Finesse)",
       "steps": [
         "Reduce de 7 a 5 la base del intervalo de críticos cuerpo a cuerpo. Con un arma de 3 lb, un dado adicional requiere un margen de 8 en vez de 10 y dos requieren 16 en vez de 20. Cambia los umbrales de crítico. El valor de ataque y la tirada básica de acierto siguen iguales."
       ],
@@ -990,7 +990,7 @@
       "source_sha256": "85e2c8c7bdb0c638a03dcbf9c1348b610202e234f3bd7f73b8d9e4b6fab7c854"
     },
     "ability.3.preview": {
-      "title": "Lanzamiento (Throwing)",
+      "title": "Lanzamientos (Throwing)",
       "steps": [
         "Da +1 al ataque con armas arrojadizas, reduce a la mitad la penalización por distancia y facilita los críticos al lanzar. Si aprendes «Lanzamiento» por tu cuenta, las armas arrojadizas ocupan un 20 % menos en el tahalí. Puedes lanzar rápidamente dagas del tahalí si no llevas equipada un arma cuerpo a cuerpo o si tienes activa un arma cuerpo a cuerpo de una mano o de mano y media, un arma arrojadiza o un arco corto.",
         "Antes de tu próxima acción puedes cambiar una vez de arma arrojadiza sin gastar tiempo. «Guardián» (Warden) también permite cambiar entre armas cuerpo a cuerpo y arrojadizas o entre dos armas cuerpo a cuerpo. «Versatilidad» (Versatility) permite cambiar entre arcos y armas arrojadizas o entre dos arcos. Con ambas aptitudes puedes elegir cualquier arma activa para ese cambio."
@@ -998,7 +998,7 @@
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
     "ability.4.preview": {
-      "title": "Dominio de armas de asta (Polearm Mastery)",
+      "title": "Dominio de las armas de asta (Polearm Mastery)",
       "steps": [
         "Cuando hay un arma cuerpo a cuerpo activa, las armas de asta ganan +2 al ataque. Espera o cambia de un arma a distancia a un arma cuerpo a cuerpo para poner el arma de asta en posición. Así puedes realizar un ataque sin coste de tiempo contra un enemigo que entre en su alcance."
       ],
@@ -1019,7 +1019,7 @@
       "source_sha256": "967a901f21cca9391d8ba8153999dd4812fcf97015240574e13fa53c507763df"
     },
     "ability.7.preview": {
-      "title": "Empalar (Impale)",
+      "title": "Empalamiento (Impale)",
       "steps": [
         "Un ataque cuerpo a cuerpo con un arma de asta o un espadón también puede alcanzar a un segundo enemigo justo detrás del primero. Colócate de modo que ambos enemigos queden en línea contigo."
       ],
@@ -1047,7 +1047,7 @@
       "source_sha256": "dff48e40ac60e1150f25692f736130ee93b6665017d121159c5e75960f7cc22f"
     },
     "ability.11.preview": {
-      "title": "Golpe devastador (Smite)",
+      "title": "Golpe demoledor (Smite)",
       "steps": [
         "Con un arma cuerpo a cuerpo de dos manos, el primer golpe de un ataque válido obtiene el daño máximo, incluidos los dados adicionales. Después pierdes un turno para recuperarte aunque falles. La protección sigue reduciendo el daño."
       ],
@@ -1140,7 +1140,7 @@
       "source_sha256": "49d949257e1818b8b6ecc363d44a12c23ee0cc9b90036880fc1baad80a4aab6f"
     },
     "ability.27.preview": {
-      "title": "Lluvia letal (Deadly Hail)",
+      "title": "Granizo mortal (Deadly Hail)",
       "steps": [
         "Después de derrotar a un enemigo con una flecha, las flechas causarán doble daño en tu siguiente turno. La oportunidad es breve, así que verifica tu próximo objetivo antes de gastar ese turno."
       ],
@@ -1154,14 +1154,14 @@
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Tiro en movimiento (Skirmishing)",
+      "title": "Escaramuza (Skirmishing)",
       "steps": [
         "Después de moverte en tu turno anterior, disparar con el arco cuesta medio turno, siempre y cuando uses solo armadura ligera. Cambiar tu arma activa por primera vez antes de tu siguiente acción no consume tiempo cuando cambias entre arcos."
       ],
       "source_sha256": "b083273628ee1987646855972f460e37eb1db2037ccb75eecd939f45cfd8f1b4"
     },
     "ability.40.preview": {
-      "title": "Esquiva en movimiento (Dodging)",
+      "title": "Esquiva (Dodging)",
       "steps": [
         "Obtienes +3 de evasión si te moviste en tu turno anterior y llevas armadura ligera. Permanecer quieto o llevar armadura más pesada elimina este beneficio."
       ],
@@ -1182,7 +1182,7 @@
       "source_sha256": "3bb3d1d66190297060f752cd40dfe3a92e452d8a6dec7967e29544dd7eb7e97d"
     },
     "ability.43.preview": {
-      "title": "Combate contra grupos (Crowd Fighting)",
+      "title": "Combate en la multitud (Crowd Fighting)",
       "steps": [
         "Reduce a la mitad el bono que reciben los enemigos por rodearte. Un pasaje estrecho aún puede ayudarte, limitando el número de enemigos que pueden atacar."
       ],
@@ -1273,7 +1273,7 @@
       "source_sha256": "8da287cf9ee71a0869c8fcddad6ebcfb6d3c0bc63f264d872ed90089ab9d3b3e"
     },
     "ability.65.preview": {
-      "title": "Desvanecerse (Vanish)",
+      "title": "Desaparición (Vanish)",
       "steps": [
         "Fuera de la línea de visión de los enemigos, obtienes +10 de sigilo para las pruebas que determinan si bajan la guardia. Primero sal de su campo de visión. Pueden tardar en olvidarte."
       ],
@@ -1294,7 +1294,7 @@
       "source_sha256": "7e1e0ad241a50d11429a5fb79505491d75b1155994a742d36ea2452dc4ce5ea5"
     },
     "ability.81.preview": {
-      "title": "Ataque concentrado (Focused attack)",
+      "title": "Ataque preciso (Focused attack)",
       "steps": [
         "Después de esperar un turno, obtienes una bonificación de ataque igual a la mitad de tu percepción para el siguiente ataque válido. Aprovecha la pausa para prepararte mientras se acerca el enemigo."
       ],
@@ -1357,7 +1357,7 @@
       "source_sha256": "c812128d264feb733c88504217f32cec4127b059e3b494ebeca13b03e1da2104"
     },
     "ability.90.preview": {
-      "title": "Modificar trampas (Rewire Traps)",
+      "title": "Manipulación de trampas (Rewire Traps)",
       "steps": [
         "Al intentar desactivar una trampa adecuada, reconfiguras su mecanismo: dejará de ser peligrosa para ti, y los monstruos que la atraviesen podrían activar su funcionamiento modificado. Cuanto mayor sea tu margen de éxito, más difícil será para los enemigos notar o revertir el cambio."
       ],
@@ -1373,7 +1373,7 @@
     "ability.101.preview": {
       "title": "Canalización (Channeling)",
       "steps": [
-        "Identifica automáticamente bastones y cuernos. Usa «Channel» para transferir cargas de un bastón compatible en el suelo a uno que lleves. Los cuernos cuestan 10 de voz en vez de 20 y las gemas de recarga restauran el doble de cargas."
+        "Identificas automáticamente los bastones y los cuernos. Usa «Transferir cargas» para pasar cargas de un bastón compatible del suelo a uno que lleves. Tocar un cuerno cuesta 10 puntos de voz en vez de 20. Las gemas de recarga restauran el doble de cargas."
       ],
       "source_sha256": "3fe56db31f7d409661d9818766e2f8cbbd944fec43f1830031c11ad5b8a3cf7c"
     },
@@ -1385,7 +1385,7 @@
       "source_sha256": "53b3da93c4eda8e43c425fd1be112124d0d2b546ca7fefeab7fe3d183faaad64"
     },
     "ability.103.preview": {
-      "title": "Formidable",
+      "title": "Temible (Formidable)",
       "steps": [
         "Matar a un enemigo cuerpo a cuerpo asusta a los enemigos visibles. Tus heridas dejan de darles confianza. Así puedes quebrar la moral de un grupo durante la lucha."
       ],
@@ -1413,7 +1413,7 @@
       "source_sha256": "5fbae887e1a8f6b3c9c211794dd6784a40417dc79a491d26d2f33f9318624ec8"
     },
     "ability.107.preview": {
-      "title": "Fortaleza (Hardiness)",
+      "title": "Vigor (Hardiness)",
       "steps": [
         "Obtienes un nivel de resistencia al veneno. El riesgo de contraer una enfermedad se reduce a la mitad y las penalizaciones por enfermedad se aplican cada 300 turnos del jugador en vez de cada 150. El veneno que ya te afecta desaparece con el tiempo o con un remedio. La enfermedad requiere una cura."
       ],
@@ -1707,7 +1707,7 @@
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "Azote de monstruos únicos (Unique Bane)",
+      "title": "Azote de criaturas únicas (Unique Bane)",
       "steps": [
         "Esta recompensa de misión concede +3 a ataque y evasión contra monstruos únicos."
       ],
@@ -2461,21 +2461,21 @@
       "steps": [
         "Concede furia durante 10d4 turnos: +1 a fuerza y constitución, -1 a destreza y gracia, un ataque cuerpo a cuerpo especial y resistencia al miedo. La furia limita la percepción del entorno y el sigilo. La hierba aporta su alimento habitual. Si esta hierba es el remedio para tu enfermedad actual, la cura y revierte sus penalizaciones en lugar de aportar su efecto y alimento habituales. En otro caso actúa normalmente."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Sustento — efecto conocido",
       "steps": [
         "Alimenta durante unos 2000 turnos normales. Los modificadores actuales pueden cambiar el ritmo de consumo. Si esta hierba es el remedio para tu enfermedad actual, la cura y revierte sus penalizaciones en lugar de aportar su efecto y alimento habituales. En otro caso actúa normalmente."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Terror — efecto conocido",
       "steps": [
         "Si tu protección no evita el miedo, sufres miedo durante 10d4 turnos y ganas velocidad durante 5d4. Evitar el miedo impide también la mejora de velocidad. La hierba aporta su alimento habitual. Si esta hierba es el remedio para tu enfermedad actual, la cura y revierte sus penalizaciones en lugar de aportar su efecto y alimento habituales. En otro caso actúa normalmente."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "Curación — efecto conocido",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Devuelve hasta 3 puntos perdidos en cada atributo. La hierba aporta su alimento habitual. No elimina las penalizaciones del equipo. Si esta hierba es el remedio para tu enfermedad actual, la cura y revierte sus penalizaciones en lugar de aportar su efecto y alimento habituales. En otro caso actúa normalmente."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Vacío — efecto conocido",
       "steps": [
         "Su efecto normal te quita el equivalente a unos 1000 turnos de alimento, lo que puede agravar el hambre. Si esta hierba es el remedio para tu enfermedad actual, la cura y recuperas los puntos de atributo que perdiste. En ese caso, se omiten el efecto normal y el aporte de alimento."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Visiones — efecto conocido",
       "steps": [
         "Causa alucinaciones durante 80d4 turnos, pero cura la ceguera. Ten en cuenta las alucinaciones si buscas recuperar la vista. Si esta hierba es el remedio para tu enfermedad actual, la cura y revierte sus penalizaciones en lugar de aportar su efecto y alimento habituales. En otro caso actúa normalmente."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Trance — efecto conocido",
       "steps": [
         "Puede sumirte en trance durante 10d4 turnos. Mientras dure, no podrás elegir acciones normales. Guarda la hierba si no quieres correr ese riesgo. Si esta hierba es el remedio para tu enfermedad actual, la cura y revierte sus penalizaciones en lugar de aportar su efecto y alimento habituales. En otro caso actúa normalmente."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Debilidad — efecto conocido",
       "steps": [
         "Resta 1 punto de fuerza y aporta el alimento habitual de una hierba. El alimento no compensa la pérdida del atributo. Si esta hierba es el remedio para tu enfermedad actual, la cura y revierte sus penalizaciones en lugar de aportar su efecto y alimento habituales. En otro caso actúa normalmente."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Enfermedad — efecto conocido",
       "steps": [
         "Si un personaje sano come esta hierba, corre el riesgo de enfermar. La infección resta 1 punto de Constitución al principio y luego 1 punto de un atributo aleatorio cada 150 turnos del jugador (300 con Fortaleza) hasta que se cure. Descansar no la cura. Una hierba de curación, una poción de curación o el Miruvor curan cualquier enfermedad y devuelven los puntos de atributo perdidos. La hierba aporta su alimento habitual. Si es el remedio para tu enfermedad actual, la cura y recuperas los puntos de atributo que perdiste. En ese caso, la hierba no provoca otra infección ni te alimenta."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "Trozo de pan negro — efecto conocido",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Activar un arma arrojadiza",
       "steps": [
-        "Abre «Cambiar arma activa» y elige la fila «Throwing» (lanzamiento) del arma preparada. Una lanza también puede tener una fila «Melee» (cuerpo a cuerpo). Para este ejercicio elige «Throwing». Comprueba qué arma y escudo quedarán activos y confirma. Omite la lección para mantener la configuración actual."
+        "Abre «Cambiar arma activa» y elige la fila «Lanzamientos» del arma preparada. Una lanza también puede tener una fila «Cuerpo a cuerpo». Para este ejercicio elige «Lanzamientos». Comprueba qué arma y qué escudo quedarán activos y confirma. Omite la lección para mantener el equipo actual."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Selecciona la pieza de equipo que quieras ponerte o el arma que quieras empuñar.",
     "Select an item to preview.": "Selecciona un objeto para examinarlo.",
     "Select the required item and choose Use.": "Selecciona el objeto indicado y elige «Usar» (Use).",
-    "Choose a Throwing row, then confirm the change.": "Elige una fila de armas arrojadizas (Throwing) y confirma el cambio.",
+    "Choose a Throwing row, then confirm the change.": "Elige una fila «Lanzamientos» y confirma el cambio.",
     "Make the requested selection in the open menu.": "Haz la selección indicada en el menú abierto.",
     "Throw active weapon": "Lanzar el arma activa",
     "Attack": "Ataca",
@@ -4023,7 +4023,7 @@
     "The game has revealed new information about this item.": "Has descubierto algo nuevo sobre este objeto.",
     "Stairs generate a new level. Your current and minimum depth govern the available routes.": "Al usar las escaleras se genera un nivel nuevo. Tu profundidad actual y la mínima determinan las rutas disponibles.",
     "Your Health is at or below your warning threshold. Inspect known healing options and the escape route.": "Tus puntos de vida están en el umbral de alerta o por debajo. Revisa los medios de curación conocidos y la ruta de escape.",
-    "Voice fuels songs and horns. It does not regenerate while singing; stop singing to recover it.": "Los cantos y los cuernos gastan voz. Deja de cantar para recuperarla.",
+    "Voice fuels songs and horns. It does not regenerate while singing; stop singing to recover it.": "Los cantos y los cuernos consumen voz. La voz no se regenera mientras cantas. Deja de cantar para recuperarla.",
     "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "Consumes alimento con el paso de los turnos. La debilidad reduce la fuerza. La inanición causa daño e impide regenerar vida.",
     "This is the region you have entered. Read its effects before choosing your route.": "Has entrado en esta región. Consulta sus efectos antes de elegir tu camino.",
     "You have entered this cave's environmental region. Check its terrain and your relevant resistances.": "Has entrado en una región especial de la cueva. Examina el terreno y comprueba tus resistencias a los peligros de la zona.",

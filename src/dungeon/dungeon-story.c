@@ -2,6 +2,7 @@
 
 #include "angband.h"
 #include "dungeon-internal.h"
+#include "ui/ui-language.h"
 
 enum
 {
@@ -137,16 +138,16 @@ static void story_intro_prompt_text(enum story_intro_prompt prompt,
     char* buf, size_t buflen)
 {
     cptr action = prompt == STORY_INTRO_PROMPT_WRITING
-        ? "Reveal" : "Next";
+        ? ui_text("Reveal") : ui_text("Next");
 
     if (!buf || buflen == 0)
         return;
     if (sdl_touch_only_device_active())
     {
         if (prompt == STORY_INTRO_PROMPT_FINISH)
-            SDL_strlcpy(buf, "Continue", buflen);
+            SDL_strlcpy(buf, ui_text("Continue"), buflen);
         else
-            strnfmt(buf, buflen, "%s  *  Skip", action);
+            strnfmt(buf, buflen, "%s  *  %s", action, ui_text("Skip"));
         return;
     }
     if (steamdeck_controls_active())
@@ -158,23 +159,22 @@ static void story_intro_prompt_text(enum story_intro_prompt prompt,
             confirm_label, sizeof(confirm_label));
         if (prompt == STORY_INTRO_PROMPT_FINISH)
         {
-            strnfmt(buf, buflen, "[%s] Continue",
-                confirm_label);
+            strnfmt(buf, buflen, "[%s] %s", confirm_label, ui_text("Continue"));
         }
         else
         {
             story_intro_prompt_label(steamdeck_back_key(), "B", back_label,
                 sizeof(back_label));
-            strnfmt(buf, buflen, "[%s] %s  *  [%s] Skip",
-                confirm_label, action, back_label);
+            strnfmt(buf, buflen, "[%s] %s  *  [%s] %s",
+                confirm_label, action, back_label, ui_text("Skip"));
         }
         return;
     }
 
     if (prompt == STORY_INTRO_PROMPT_FINISH)
-        SDL_strlcpy(buf, "[Any key] Continue", buflen);
+        strnfmt(buf, buflen, "%s %s", ui_text("[Any key]"), ui_text("Continue"));
     else
-        strnfmt(buf, buflen, "[Enter] %s  *  [Esc] Skip", action);
+        strnfmt(buf, buflen, "[Enter] %s  *  [Esc] %s", action, ui_text("Skip"));
 }
 
 static int story_intro_wait_for_key(void)
@@ -235,14 +235,20 @@ void print_story_intro(void)
     bool panes_hidden = false;
 
     sdl_music_play_main_full();
-    if (!sdl_tale_screen_begin("Prologue"))
+    if (!sdl_tale_screen_begin(ui_text("Prologue")))
     {
         log_error("Unable to open the SDL story-intro manuscript");
         return;
     }
     sdl_tale_screen_set_manuscript(true);
+    /* Alternate lore maps the English passages in sdl_tale_screen_add_entry. */
     for (int i = 0; i < total; i++)
-        sdl_tale_screen_add_entry("", intro_texts[i]);
+        sdl_tale_screen_add_entry("", op_ptr && op_ptr->opt[OPT_generic]
+            ? intro_texts[i] : ui_text(intro_texts[i]));
+
+    /* Reserve the writing prompt before counting entries on the first page. */
+    story_intro_prompt_text(STORY_INTRO_PROMPT_WRITING, prompt, sizeof(prompt));
+    sdl_tale_screen_set_prompt(prompt, true, false);
 
     screen_push_supporting_panes_hidden();
     screen_push_touch_pane_hidden();

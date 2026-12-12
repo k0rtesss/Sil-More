@@ -7,6 +7,7 @@
 #include "object/object-use.h"
 #include "log/log.h"
 #include "support/utf8.h"
+#include "ui/ui-language.h"
 #include <ctype.h>
 
 
@@ -724,6 +725,140 @@ static void object_desc_mode4_shorten(char* buf, size_t max, const object_type* 
     SDL_strlcpy(buf, rebuilt, max);
 }
 
+/* Names are complete noun phrases, including the effect for an identified
+ * consumable. A second form is plural. A third distinguishes few and many. */
+static bool item_noun(char* buf, size_t max, cptr forms, int count)
+{
+    if (!forms || !*forms || !max)
+        return false;
+    cptr plural = strchr(forms, '|');
+    if (plural && count != 1)
+    {
+        ++plural;
+        cptr many = strchr(plural, '|');
+        cptr code = item_language();
+        int last = count % 10, last_two = count % 100;
+        if (many && streq(code, "cs"))
+            forms = count >= 2 && count <= 4 ? plural : many + 1;
+        else if (many && (streq(code, "uk") || streq(code, "ru") || streq(code, "pl")))
+        {
+            bool singular = last == 1 && last_two != 11 && !streq(code, "pl");
+            bool few = last >= 2 && last <= 4 && (last_two < 12 || last_two > 14);
+            if (!singular)
+                forms = few ? plural : many + 1;
+        }
+        else
+            forms = plural;
+    }
+    size_t bytes = MIN(max - 1, strcspn(forms, "|"));
+    bytes = utf8_safe_prefix_len(forms, (int)bytes);
+    memcpy(buf, forms, bytes);
+    buf[bytes] = '\0';
+    return bytes > 0;
+}
+
+bool object_kind_translated_name(char* buf, size_t max, int k_idx)
+{
+    return item_noun(buf, max, item_entry("K", k_idx, false), 1);
+}
+
+/* The single # in a translation can fall on either side of the noun.
+ * The replacement may be a player name, so never interpret it as a format. */
+static bool item_insert(char* buf, size_t max, cptr pattern, cptr value)
+{
+    cptr slot = pattern ? strchr(pattern, '#') : NULL;
+    if (!slot || strchr(slot + 1, '#') || !max)
+        return false;
+    char result[1024];
+    size_t prefix = MIN((size_t)(slot - pattern), sizeof(result) - 1);
+    memcpy(result, pattern, prefix);
+    result[prefix] = '\0';
+    SDL_strlcat(result, value, sizeof(result));
+    SDL_strlcat(result, slot + 1, sizeof(result));
+    if (!value[0])
+        object_desc_trim_spaces(result);
+    SDL_strlcpy(buf, result, max);
+    buf[utf8_safe_prefix_len(buf, (int)strlen(buf))] = '\0';
+    return true;
+}
+
+bool object_special_translated_name(char* buf, size_t max, int e_idx, cptr base)
+{
+    return item_insert(buf, max, item_entry("E", e_idx, false), base);
+}
+
+static bool item_counter(char* buf, size_t max, cptr key, int count)
+{
+    char value[24];
+    strnfmt(value, sizeof(value), "%d", count);
+    return item_insert(buf, max, item_translation(key, false), value);
+}
+
+static bool object_translated_name(char* buf, size_t max, const object_type* o_ptr,
+    int pref, int mode, cptr type, bool flavor, bool aware, bool known)
+{
+    /* A flavor is assigned at runtime. Never derive the name of an unknown
+     * ring, potion, etc. from its kind, even when a translation is missing. */
+    bool generic = type && (!aware || mode < 0);
+    cptr forms = generic ? item_translation(type, false)
+                         : item_entry("K", o_ptr->k_idx, false);
+    char name[768];
+    if (!item_noun(name, sizeof(name), forms, o_ptr->number))
+        return false;
+
+    if (type && flavor)
+    {
+        int id = k_info[o_ptr->k_idx].flavor;
+        cptr appearance = item_entry("F", id, false);
+        if (!appearance) return false;
+        SDL_strlcat(name, " (", sizeof(name));
+        SDL_strlcat(name, appearance, sizeof(name));
+        SDL_strlcat(name, ")", sizeof(name));
+    }
+    if (type && streq(type, "Easter Egg") && !generic)
+    {
+        char egg[96];
+        if (item_noun(egg, sizeof(egg), item_translation(type, false), o_ptr->number))
+        {
+            SDL_strlcat(name, " (", sizeof(name));
+            SDL_strlcat(name, egg, sizeof(name));
+            SDL_strlcat(name, ")", sizeof(name));
+        }
+    }
+    if (known && mode >= 0)
+    {
+        if (o_ptr->name1)
+        {
+            int id = o_ptr->name1;
+            cptr pattern = !adult_rand_artefacts && id < z_info->art_norm_max
+                ? item_entry("A", id, false) : NULL;
+            if (!item_insert(name, sizeof(name), pattern, name))
+            {
+                /* Random and player-forged artefacts keep their actual name. */
+                SDL_strlcat(name, " ", sizeof(name));
+                SDL_strlcat(name, a_info[id].name, sizeof(name));
+            }
+        }
+        else if (object_ego_suffix(o_ptr) && !object_special_translated_name(
+                     name, sizeof(name), object_ego_suffix(o_ptr), name))
+            return false;
+    }
+    if (object_is_fire_broken(o_ptr))
+    {
+        SDL_strlcat(name, " (", sizeof(name));
+        SDL_strlcat(name, item_text("broken"), sizeof(name));
+        SDL_strlcat(name, ")", sizeof(name));
+    }
+    if (known && object_ego_prefix(o_ptr) && !object_special_translated_name(
+            name, sizeof(name), object_ego_prefix(o_ptr), name))
+        return false;
+    if (pref && o_ptr->number != 1)
+        strnfmt(buf, max, "%d %s", o_ptr->number, name);
+    else
+        SDL_strlcpy(buf, name, max);
+    return true;
+}
+
 static const char* object_desc_unidentified_inscription(int pref, int mode)
 {
     if (mode >= 4)
@@ -860,8 +995,8 @@ static void object_desc_prepend_prefix(char* dst, size_t dst_size,
     }
 }
 
-void object_desc(
-    char* buf, size_t max, const object_type* o_ptr, int pref, int mode)
+static void object_desc_aux(char* buf, size_t max, const object_type* o_ptr,
+    int pref, int mode, bool show_fuel)
 {
     if (!buf || max == 0)
         return;
@@ -873,7 +1008,8 @@ void object_desc(
 
     bool flavor;
 
-    bool append_name;
+    cptr type = NULL;
+    bool translated;
 
     char* b;
 
@@ -890,7 +1026,7 @@ void object_desc(
     char c1 = '{', c2 = '}';
 
     char discount_buf[80];
-    char special_buf[80];
+    char special_buf[160];
 
     char tmp_buf[1024];
     char* end = tmp_buf + sizeof(tmp_buf) - 1;
@@ -934,9 +1070,6 @@ void object_desc(
      */
     if (aware)
         k_ptr->everseen = true;
-
-    /* Assume no name appending */
-    append_name = false;
 
     /* Extract default "base" string */
     basenm = (k_name + k_ptr->name);
@@ -987,116 +1120,42 @@ void object_desc(
         break;
     }
 
-    /* Amulets (including a few "Specials") */
     case TV_AMULET:
-    {
-        /* Hack -- Known artefacts */
-        if (artefact_p(o_ptr) && aware)
-            break;
-
-        /* Color the object */
-        modstr = flavor_text + flavor_info[k_ptr->flavor].text;
-        if (aware)
-            append_name = true;
-        basenm = (flavor ? "& # Amulet~" : "& Amulet~");
-
-        break;
-    }
-
-    /* Rings (including a few "Specials") */
     case TV_RING:
-    {
-        /* Hack -- Known artefacts */
-        if (artefact_p(o_ptr) && aware)
-            break;
-
-        /* Color the object */
-        modstr = flavor_text + flavor_info[k_ptr->flavor].text;
-        if (aware)
-            append_name = true;
-        basenm = (flavor ? "& # Ring~" : "& Ring~");
-
+        if (!artefact_p(o_ptr) || !aware)
+            type = o_ptr->tval == TV_RING ? "Ring" : "Amulet";
         break;
-    }
-
-    /* Staffs */
-    case TV_STAFF:
-    {
-        /* Color the object */
-        modstr = flavor_text + flavor_info[k_ptr->flavor].text;
-        if (aware)
-            append_name = true;
-        basenm = (flavor ? "& # Staff~" : "& Staff~");
-
-        break;
-    }
-
-    /* Gems */
-    case TV_GEM:
-    {
-        /* Color the object */
-        modstr = flavor_text + flavor_info[k_ptr->flavor].text;
-        if (aware)
-            append_name = true;
-        basenm = (flavor ? "& # Gem~" : "& Gem~");
-
-        break;
-    }
-
-    /* Horns */
-    case TV_HORN:
-    {
-        /* Color the object */
-        modstr = flavor_text + flavor_info[k_ptr->flavor].text;
-        if (aware)
-            append_name = true;
-        basenm = (flavor ? "& # Horn~" : "& Horn~");
-
-        break;
-    }
-
-    /* Potions */
-    case TV_POTION:
-    {
-        /* Color the object */
-        modstr = flavor_text + flavor_info[k_ptr->flavor].text;
-        if (aware)
-            append_name = true;
-        basenm = (flavor ? "& # Potion~" : "& Potion~");
-
-        break;
-    }
-
-    /* Food */
+    case TV_STAFF:  type = "Staff"; break;
+    case TV_GEM:    type = "Gem"; break;
+    case TV_HORN:   type = "Horn"; break;
+    case TV_POTION: type = "Potion"; break;
     case TV_FOOD:
-    {
-        /* Ordinary food is "boring" */
-        if (o_ptr->sval >= SV_FOOD_MIN_FOOD)
-            break;
-
-        /* Color the object */
-        modstr = flavor_text + flavor_info[k_ptr->flavor].text;
-        if (aware)
-            append_name = true;
-        basenm = (flavor ? "& # Herb~" : "& Herb~");
-
-        // Easter Eggs
-        if (easter_time())
-            basenm = (flavor ? "& # Easter Egg~" : "& Easter Egg~");
-
+        if (o_ptr->sval < SV_FOOD_MIN_FOOD)
+            type = easter_time() ? "Easter Egg" : "Herb";
         break;
-    }
-
-    /* Hack -- Default -- Used in the "inventory" routine */
     default:
-    {
-        SDL_strlcpy(buf, "(nothing)", max);
+        strnfmt(buf, max, "(%s)", item_text("nothing"));
+        buf[utf8_safe_prefix_len(buf, (int)strlen(buf))] = '\0';
         return;
     }
+
+    t = b = tmp_buf;
+    translated = object_translated_name(tmp_buf, sizeof(tmp_buf), o_ptr,
+        pref, mode, type, flavor, aware, known);
+    if (translated)
+    {
+        t += strlen(tmp_buf);
+        goto object_desc_details;
     }
 
-    /* Start dumping the result */
-    t = b = tmp_buf;
+    /* English templates retain their own articles and plural markers. */
+    char type_pattern[48];
+    if (type)
+    {
+        modstr = flavor_text + flavor_info[k_ptr->flavor].text;
+        strnfmt(type_pattern, sizeof(type_pattern), "& %s%s~", flavor ? "# " : "", type);
+        basenm = type_pattern;
+    }
 
     /* Insert visible runtime prefixes before normal ego prefixes. */
     char basenm_with_runtime[128];
@@ -1274,7 +1333,7 @@ void object_desc(
         goto object_desc_done;
 
     /* Append the "kind name" to the "base name" */
-    if (append_name)
+    if (type && aware)
     {
         object_desc_str_macro(t, " of ");
         object_desc_str_macro(t, (k_name + k_ptr->name));
@@ -1301,9 +1360,12 @@ void object_desc(
         }
     }
 
+object_desc_details:
     /* No more details wanted */
     if (mode < 1)
         goto object_desc_done;
+
+    char counter[96];
 
     /* Hack -- Chests and skeletons must be described in detail */
     if (o_ptr->tval == TV_SKELETON)
@@ -1313,10 +1375,15 @@ void object_desc(
         /* May be "searched" */
         if (!o_ptr->pval)
         {
-            tail = " (searched)";
+            tail = "searched";
         }
 
-        object_desc_str_macro(t, tail);
+        if (tail[0])
+        {
+            object_desc_str_macro(t, " (");
+            object_desc_str_macro(t, item_text(tail));
+            object_desc_chr_macro(t, p2);
+        }
     }
     else if (o_ptr->tval == TV_CHEST)
     {
@@ -1340,7 +1407,7 @@ void object_desc(
         /* May be "empty" */
         else if (!o_ptr->pval)
         {
-            tail = " (empty)";
+            tail = "empty";
         }
 
         /* May be "disarmed" */
@@ -1348,11 +1415,11 @@ void object_desc(
         {
             if (object_chest_trap_flags(o_ptr))
             {
-                tail = " (disarmed)";
+                tail = "disarmed";
             }
             else
             {
-                tail = " (unlocked)";
+                tail = "unlocked";
             }
         }
 
@@ -1364,54 +1431,59 @@ void object_desc(
             {
             case 0:
             {
-                tail = " (Locked)";
+                tail = "Locked";
                 break;
             }
             case CHEST_GAS_CONF:
             {
-                tail = " (Gas Trap)";
+                tail = "Gas Trap";
                 break;
             }
             case CHEST_GAS_STUN:
             {
-                tail = " (Gas Trap)";
+                tail = "Gas Trap";
                 break;
             }
             case CHEST_GAS_POISON:
             {
-                tail = " (Gas Trap)";
+                tail = "Gas Trap";
                 break;
             }
             case CHEST_NEEDLE_HALLU:
             {
-                tail = " (Poison Needle)";
+                tail = "Poison Needle";
                 break;
             }
             case CHEST_NEEDLE_ENTRANCE:
             {
-                tail = " (Poison Needle)";
+                tail = "Poison Needle";
                 break;
             }
             case CHEST_NEEDLE_LOSE_STR:
             {
-                tail = " (Poison Needle)";
+                tail = "Poison Needle";
                 break;
             }
             case CHEST_FLAME:
             {
-                tail = " (Flame Trap)";
+                tail = "Flame Trap";
                 break;
             }
             default:
             {
-                tail = " (Multiple Traps)";
+                tail = "Multiple Traps";
                 break;
             }
             }
         }
 
         /* Append the tail */
-        object_desc_str_macro(t, tail);
+        if (tail[0])
+        {
+            object_desc_str_macro(t, " (");
+            object_desc_str_macro(t, item_text(tail));
+            object_desc_chr_macro(t, p2);
+        }
     }
 
     /* Dump base weapon info */
@@ -1504,13 +1576,12 @@ void object_desc(
             object_desc_chr_macro(t, p1);
 
             int visible_charges = staff_usable_charges(o_ptr->pval);
-            object_desc_num_macro(t, visible_charges);
-
-            /*write out the word charge(s) as appropriate*/
-            object_desc_str_macro(t, " charge");
-            if (visible_charges != 1)
+            if (item_counter(counter, sizeof(counter), "charges", visible_charges))
+                object_desc_str_macro(t, counter);
+            else
             {
-                object_desc_chr_macro(t, 's');
+                object_desc_num_macro(t, visible_charges);
+                object_desc_str_macro(t, visible_charges == 1 ? " charge" : " charges");
             }
             object_desc_chr_macro(t, p2);
         }
@@ -1521,27 +1592,34 @@ void object_desc(
             object_desc_chr_macro(t, ' ');
             object_desc_chr_macro(t, p1);
 
-            /*write out the word charge(s) as appropriate*/
-            object_desc_str_macro(t, "used ");
-            object_desc_num_macro(t, o_ptr->xtra1);
-            object_desc_str_macro(t, " time");
-            if (o_ptr->xtra1 != 1)
+            if (item_counter(counter, sizeof(counter), "uses", o_ptr->xtra1))
+                object_desc_str_macro(t, counter);
+            else
             {
-                object_desc_chr_macro(t, 's');
+                object_desc_str_macro(t, "used ");
+                object_desc_num_macro(t, o_ptr->xtra1);
+                object_desc_str_macro(t, o_ptr->xtra1 == 1 ? " time" : " times");
             }
             object_desc_chr_macro(t, p2);
         }
     }
 
     /* Hack -- Process Lanterns/Torches */
-    if (fuelable_light_p(o_ptr)
+    if (show_fuel && fuelable_light_p(o_ptr)
         && !(o_ptr->tval == TV_LIGHT && o_ptr->sval == SV_LIGHT_LANTERN
             && player_light_uses_oil_pool(o_ptr)))
     {
         /* Hack -- Turns of light for normal lites */
         object_desc_str_macro(t, " (");
-        object_desc_num_macro(t, player_light_fuel(o_ptr));
-        object_desc_str_macro(t, " turns)");
+        int turns = player_light_fuel(o_ptr);
+        if (item_counter(counter, sizeof(counter), "turns", turns))
+            object_desc_str_macro(t, counter);
+        else
+        {
+            object_desc_num_macro(t, turns);
+            object_desc_str_macro(t, " turns");
+        }
+        object_desc_chr_macro(t, p2);
     }
 
     /* Dump "pval" flags for wearable items */
@@ -1648,7 +1726,9 @@ void object_desc(
     if (known && o_ptr->timeout && !fuelable_light_p(o_ptr))
     {
         /* Hack -- Dump " (charging)" if relevant */
-        object_desc_str_macro(t, " (recharging)");
+        object_desc_str_macro(t, " (");
+        object_desc_str_macro(t, item_text("recharging"));
+        object_desc_chr_macro(t, p2);
     }
 
     /* No more details wanted */
@@ -1672,7 +1752,7 @@ void object_desc(
     {
         object_desc_append_inscription(
             special_buf, sizeof(special_buf),
-            object_desc_unidentified_inscription(pref, mode));
+            item_text(object_desc_unidentified_inscription(pref, mode)));
     }
 
     v = NULL;
@@ -1695,16 +1775,20 @@ void object_desc(
     }
     else if (o_ptr->discount > 0)
     {
-        strnfmt(discount_buf, sizeof(discount_buf), "%d%% off", o_ptr->discount);
+        if (!item_counter(discount_buf, sizeof(discount_buf), "discount", o_ptr->discount))
+            strnfmt(discount_buf, sizeof(discount_buf), "%d%% off", o_ptr->discount);
         v = discount_buf;
     }
 
-    object_desc_append_inscription(special_buf, sizeof(special_buf), v);
+    object_desc_append_inscription(special_buf, sizeof(special_buf), item_text(v));
     v = special_buf[0] ? special_buf : NULL;
 
     /* Inscription */
     if (u || v)
     {
+        /* Compact English names have a 75-byte budget. A translated noun
+         * alone can exceed it. Keep the note and curse visible in wide views. */
+        char* limit = translated ? end - 1 : b + 75;
         /* Begin the inscription */
         object_desc_chr_macro(t, ' ');
         object_desc_chr_macro(t, c1);
@@ -1713,11 +1797,11 @@ void object_desc(
         if (u)
         {
             /* Append the inscription */
-            t = object_desc_append_compact_inscription(t, b + 75, u);
+            t = object_desc_append_compact_inscription(t, limit, u);
         }
 
         /* Special inscription too */
-        if (u && v && (t < b + 75))
+        if (u && v && (t < limit))
         {
             /* Separator */
             object_desc_chr_macro(t, ',');
@@ -1728,7 +1812,7 @@ void object_desc(
         if (v)
         {
             /* Append the inscription */
-            t = object_desc_append_compact_inscription(t, b + 75, v);
+            t = object_desc_append_compact_inscription(t, limit, v);
         }
 
         /* Terminate the inscription */
@@ -1740,7 +1824,7 @@ object_desc_done:
     /* Terminate */
     *t = '\0';
 
-    if ((mode == 4) && !pref)
+    if ((mode == 4) && !pref && !translated)
     {
         bool apply_rules = !artefact_p(o_ptr);
         object_desc_mode4_shorten(tmp_buf, sizeof(tmp_buf), o_ptr, apply_rules);
@@ -1751,15 +1835,19 @@ object_desc_done:
     buf[utf8_safe_prefix_len(buf, (int)strlen(buf))] = '\0';
 }
 
-/*
- * Describe an item that is known to be lying on the floor.
- *
- * For smithing-difficulty items that have not been identified yet (and have
- * not been handled by the player), suppress the combat stats in the short
- * name display (e.g. show just "Short Sword").
- */
-/* UI callers translate before clipping and measuring. Storage and gameplay
- * continue to use object_desc() and canonical template names. */
+void object_desc(char* buf, size_t max, const object_type* o_ptr, int pref, int mode)
+{
+    object_desc_aux(buf, max, o_ptr, pref, mode, true);
+}
+
+/* The supplies browser displays fuel separately. Suppress the counter
+ * while formatting so inscriptions and translated affixes stay intact. */
+void object_desc_without_fuel(char* buf, size_t max, const object_type* o_ptr)
+{
+    object_desc_aux(buf, max, o_ptr, true, 3, false);
+}
+
+/* Apply the optional world vocabulary before clipping and measuring. */
 void object_desc_display(char* buf, size_t max, const object_type* o_ptr,
     int pref, int mode)
 {
@@ -1782,6 +1870,7 @@ void object_desc_floor_display(char* buf, size_t max, const object_type* o_ptr,
     buf[utf8_safe_prefix_len(buf, (int)strlen(buf))] = '\0';
 }
 
+/* Hide combat stats for unidentified, unhandled floor equipment. */
 void object_desc_floor(
     char* buf, size_t max, const object_type* o_ptr, int pref, int mode)
 {
@@ -1790,7 +1879,7 @@ void object_desc_floor(
     const char* u;
     const char* v;
     char discount_buf[80];
-    char special_buf[80];
+    char special_buf[160];
 
     bool aware;
     bool known;
@@ -1798,7 +1887,8 @@ void object_desc_floor(
 
     if (!o_ptr || !o_ptr->k_idx)
     {
-        SDL_strlcpy(buf, "(nothing)", max);
+        strnfmt(buf, max, "(%s)", item_text("nothing"));
+        buf[utf8_safe_prefix_len(buf, (int)strlen(buf))] = '\0';
         return;
     }
 
@@ -1832,7 +1922,7 @@ void object_desc_floor(
     {
         object_desc_append_inscription(
             special_buf, sizeof(special_buf),
-            object_desc_unidentified_inscription(pref, mode));
+            item_text(object_desc_unidentified_inscription(pref, mode)));
     }
 
     v = NULL;
@@ -1855,11 +1945,12 @@ void object_desc_floor(
     }
     else if (o_ptr->discount > 0)
     {
-        strnfmt(discount_buf, sizeof(discount_buf), "%d%% off", o_ptr->discount);
+        if (!item_counter(discount_buf, sizeof(discount_buf), "discount", o_ptr->discount))
+            strnfmt(discount_buf, sizeof(discount_buf), "%d%% off", o_ptr->discount);
         v = discount_buf;
     }
 
-    object_desc_append_inscription(special_buf, sizeof(special_buf), v);
+    object_desc_append_inscription(special_buf, sizeof(special_buf), item_text(v));
     v = special_buf[0] ? special_buf : NULL;
 
     if (u || v)

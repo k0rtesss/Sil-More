@@ -34,8 +34,6 @@ static void display_monlist_with_health_bars(void)
 
         if (name_cols > 0)
         {
-            if ((int)strlen(m_name) > name_cols)
-                m_name[name_cols] = '\0';
             Term_putstr(name_col, line, name_cols, TERM_WHITE, m_name);
         }
 
@@ -60,7 +58,7 @@ void display_monlist(void)
     int idx, n;
     int line = 0;
 
-    char* m_name;
+    cptr m_name;
     char buf[80];
 
     monster_type* m_ptr;
@@ -158,7 +156,7 @@ void display_monlist(void)
         race_counts[m_ptr->r_idx] = 0;
 
         /* Get the monster name */
-        m_name = r_name + r_ptr->name;
+        m_name = monster_display_name(m_ptr->r_idx);
 
         /* Obtain the length of the description */
         n += strlen(m_name);
@@ -200,10 +198,6 @@ void display_monlist(void)
  *
  * Reflexives are acquired by requesting Objective plus Possessive.
  *
- * I am assuming that no monster name is more than 65 characters long,
- * so that "char desc[80];" is sufficiently large for any result, even
- * when the "offscreen" notation is added.
- *
  * Note that the "possessive" for certain unique monsters will look
  * really silly, as in "Morgoth, Lord of Darkness's".  We should
  * perhaps add a flag to "remove" any "descriptives" in the name.
@@ -231,23 +225,13 @@ void display_monlist(void)
  *   0x22 --> Possessive, genderized if visable ("his") or "its"
  *   0x23 --> Reflexive, genderized if visable ("himself") or "itself"
  */
-void monster_desc(char* desc, size_t max, const monster_type* m_ptr, int mode)
+static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
+    int mode, bool canonical)
 {
     cptr res;
-    monster_race* r_ptr;
-    cptr name;
     bool seen, pron;
-
-    if (p_ptr->image)
-    {
-        r_ptr = &r_info[m_ptr->image_r_idx];
-    }
-    else
-    {
-        r_ptr = &r_info[m_ptr->r_idx];
-    }
-
-    name = (r_name + r_ptr->name);
+    int r_idx = p_ptr->image ? m_ptr->image_r_idx : m_ptr->r_idx;
+    const monster_race* r_ptr = &r_info[r_idx];
 
     /* Can we "see" it (forced, or not hidden + visible) */
     seen = ((mode & (0x80)) || (!(mode & (0x40)) && m_ptr->ml));
@@ -357,7 +341,7 @@ void monster_desc(char* desc, size_t max, const monster_type* m_ptr, int mode)
         }
 
         /* Copy the result */
-        SDL_strlcpy(desc, res, max);
+        SDL_utf8strlcpy(desc, ui_text(res), max);
     }
 
     /* Handle visible monsters, "reflexive" request */
@@ -365,57 +349,45 @@ void monster_desc(char* desc, size_t max, const monster_type* m_ptr, int mode)
     {
         /* The monster is visible, so use its gender */
         if (r_ptr->flags1 & (RF1_FEMALE))
-            SDL_strlcpy(desc, "herself", max);
+            SDL_utf8strlcpy(desc, ui_text("herself"), max);
         else if (r_ptr->flags1 & (RF1_MALE))
-            SDL_strlcpy(desc, "himself", max);
+            SDL_utf8strlcpy(desc, ui_text("himself"), max);
         else
-            SDL_strlcpy(desc, "itself", max);
+            SDL_utf8strlcpy(desc, ui_text("itself"), max);
     }
 
     /* Handle all other visible monster requests */
     else
     {
-        /* It could be a Unique */
-        if (r_ptr->flags1 & (RF1_UNIQUE))
-        {
-            /* Start with the name (thus nominative and objective) */
-            SDL_strlcpy(desc, name, max);
-        }
-
-        /* It could be an indefinite monster */
-        else if (mode & 0x08)
-        {
-            /* XXX Check plurality for "some" */
-
-            /* Indefinite monsters need an indefinite article */
-            SDL_strlcpy(desc, is_a_vowel(name[0]) ? "an " : "a ", max);
-            SDL_strlcat(desc, name, max);
-        }
-
-        /* It could be a normal, definite, monster */
-        else
-        {
-            /* Definite monsters need a definite article */
-            SDL_strlcpy(desc, "the ", max);
-            SDL_strlcat(desc, name, max);
-        }
-
-        /* Handle the Possessive as a special afterthought */
-        if (mode & 0x02)
-        {
-            /* XXX Check for trailing "s" */
-
-            /* Simply append "apostrophe" and "s" */
-            SDL_strlcat(desc, "'s", max);
-        }
-
-        /* Mention "offscreen" monsters XXX XXX */
+        cptr original = r_name + r_ptr->name;
+        cptr name = canonical ? original : monster_display_name(r_idx);
+        bool english = canonical || streq(ui_language(), "en");
+        cptr article = "";
+        /* Translated names stand alone. Don't guess an article from their
+         * first byte, or attach English articles to translated messages. */
+        if (english && name == original && !(r_ptr->flags1 & RF1_UNIQUE))
+            article = (mode & 0x08) ? (is_a_vowel(name[0]) ? "an " : "a ") : "the ";
+        if (!max) return;
+        size_t used = SDL_utf8strlcpy(desc, article, max);
+        used += SDL_utf8strlcpy(desc + used, name, max - used);
+        if (english && (mode & 0x02))
+            used += SDL_utf8strlcpy(desc + used, "'s", max - used);
         if (!panel_contains(m_ptr->fy, m_ptr->fx))
-        {
-            /* Append special notation */
-            SDL_strlcat(desc, " (offscreen)", max);
-        }
+            SDL_utf8strlcpy(desc + used, canonical ? " (offscreen)"
+                : ui_text(" (offscreen)"), max - used);
     }
+}
+
+void monster_desc(char* desc, size_t max, const monster_type* m_ptr, int mode)
+{
+    monster_desc_aux(desc, max, m_ptr, mode, false);
+}
+
+/* Preserve the cause of death stored in scores and saves in its original
+ * form, including the hallucination and offscreen rules. */
+void monster_killer_desc(char* desc, size_t max, const monster_type* m_ptr)
+{
+    monster_desc_aux(desc, max, m_ptr, 0x88, true);
 }
 
 /*
@@ -425,19 +397,10 @@ void monster_desc(char* desc, size_t max, const monster_type* m_ptr, int mode)
  * plural_aux function in the quest.c file.  (Changes "wolf" to
  * wolves, etc.....)
  *
- * I am assuming that no monster name is more than 65 characters long,
- * so that "char desc[80];" is sufficiently large for any result, even
- * when the "offscreen" notation is added.
- *
  */
 void monster_desc_race(char* desc, size_t max, int r_idx)
 {
-    monster_race* r_ptr = &r_info[r_idx];
-
-    cptr name = (r_name + r_ptr->name);
-
-    /* Write the name */
-    SDL_strlcpy(desc, name, max);
+    SDL_utf8strlcpy(desc, monster_display_name(r_idx), max);
 }
 
 /*

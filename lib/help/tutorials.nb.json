@@ -52,14 +52,14 @@
     "combat.surrounded": {
       "title": "Flere fiender ved siden av deg",
       "steps": [
-        "Flere fiender står ved siden av deg. De får en angrepsbonus når de omringer deg. En døråpning eller trang passasje kan begrense hvor mange som når deg samtidig. Evnen Crowd Fighting halverer omringingsbonusen deres."
+        "Flere fiender står ved siden av deg. De får en angrepsbonus når de omringer deg. En døråpning eller trang passasje kan begrense hvor mange som når deg samtidig. Evnen Kamp mot flere halverer omringingsbonusen deres."
       ],
       "source_sha256": "c3f14764b74a8ed09db31b7acc094e111e88869d43a24fccb3e82d6d121e85ab"
     },
     "combat.critical": {
       "title": "Kritiske treff",
       "steps": [
-        "{detail} Et kritisk treff gir ekstra skadeterninger. Lette våpen trenger mindre treffmargin. I nærkamp reduserer Finesse det kritiske intervallet med 2, og Slagkraft øker det med 1. Subtlety reduserer det med ytterligere 2 med et egnet våpen og den andre hånden fri."
+        "{detail} Et kritisk treff gir ekstra skadeterninger. Lette våpen trenger mindre treffmargin. I nærkamp reduserer Finesse det kritiske intervallet med 2, og Slagkraft øker det med 1. Raffinement reduserer det med ytterligere 2 med et egnet våpen og den andre hånden fri."
       ],
       "source_sha256": "d11087fa085415de42d17ff51d890f23bcfb20017281a7c8d37678bd02884f41"
     },
@@ -391,7 +391,7 @@
     "status.diseased": {
       "title": "Sykdom",
       "steps": [
-        "{detail} Ved smittefare trekkes én av åtte sykdommer. En sykdom du har blitt frisk fra, kan ikke smitte deg igjen på denne ferden. En legeurt, en helbredende drikk eller Miruvor kurerer alle sykdommer, også før diagnosen. Mot Angbands pest er legeurten den eneste urtekuren. Hver annen sykdom har også en tilfeldig valgt kururt. Smitte koster straks 1 utholdenhet og deretter 1 poeng i en tilfeldig egenskap hvert 150. spillertrekk, også under hvile. Hardførhet øker intervallet til 300 trekk og halverer smittefaren. Med Alchemy avslører en selvinnsiktens edelstein navnet på sykdommen og urten. Uten Alchemy gir hver bruk 50% sjanse for å lære navnet, og når navnet er kjent, 50% for å finne urten. Menneske- og alvefanger kan gi en fullstendig diagnose som oppdragsbelønning. Bortsett fra ved pesten kan de også stille diagnosen og gi deg en passende urt å spise. Helbredelse fjerner sykdommens egenskapsfradrag og gir immunitet. Oppdagelser og immunitet lagres. Når en urt kurerer sykdommen, erstatter kuren den vanlige virkningen og næringen. Andre urter virker som normalt."
+        "{detail} Ved smittefare trekkes én av åtte sykdommer. En sykdom du har blitt frisk fra, kan ikke smitte deg igjen på denne ferden. En legeurt, en helbredende drikk eller Miruvor kurerer alle sykdommer, også før diagnosen. Mot Angbands pest er legeurten den eneste urtekuren. Hver annen sykdom har også en tilfeldig valgt kururt. Smitte koster straks 1 utholdenhet og deretter 1 poeng i en tilfeldig egenskap hvert 150. spillertrekk, også under hvile. Hardførhet øker intervallet til 300 trekk og halverer smittefaren. Med Alkymi avslører selvkunnskapens edelsten navnet på sykdommen og hvilken urt som kurerer den. Uten Alkymi gir hver bruk 50% sjanse for å lære navnet, og når navnet er kjent, 50% for å finne urten. Menneske- og alvefanger kan gi en fullstendig diagnose som oppdragsbelønning. Bortsett fra ved pesten kan de også stille diagnosen og gi deg en passende urt å spise. Helbredelse fjerner sykdommens egenskapsfradrag og gir immunitet. Oppdagelser og immunitet lagres. Når en urt kurerer sykdommen, erstatter kuren den vanlige virkningen og næringen. Andre urter virker som normalt."
       ],
       "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494"
     },
@@ -920,7 +920,7 @@
       "source_sha256": "db3959d8128e9d02bccac6b91ad0523c1dd1b08992d47ad41d6c9e4b0aed0ca5"
     },
     "menu.combat-history": {
-      "title": "Kamplogg",
+      "title": "Kamphistorikk",
       "steps": [
         "Her ser du kast for angrep, unnvikelse, skade og beskyttelse, og hvilke følger de fikk. Et bomslag treffer ikke. Beskyttelse kan også stanse all skade fra et treff. Kritiske terninger, elementbonuser og bonuser mot visse skapninger kan endre resultatet."
       ],
@@ -969,14 +969,14 @@
       "source_sha256": "9d477755332035e910fd71a75e2425a8b988de97174006c85bbc1dd45839144d"
     },
     "ability.0.preview": {
-      "title": "Slagkraft (Power)",
+      "title": "Kraft (Power)",
       "steps": [
         "Gir skadeterningene i nærkamp 1 ekstra side, men øker også grunnintervallet for kritiske treff med 1. For et våpen på 3 lb uten andre endringer øker første kritiske treffmargin fra 10 til 11. En ekstra side og en ekstra kritisk terning er ulike bonuser."
       ],
       "source_sha256": "e2eceddbfc394a4dfb8e722faa0548bc4e326214cbc3f3a497687508a6a94bcf"
     },
     "ability.1.preview": {
-      "title": "Finesse",
+      "title": "Presisjon (Finesse)",
       "steps": [
         "Senker grunnintervallet for kritiske nærkamptreff fra 7 til 5. Med et våpen på 3 lb kreves en margin på 8 i stedet for 10 for én ekstra terning og 16 i stedet for 20 for to. De kritiske tersklene endres, mens angrepsverdi og vanlig treffkast er uendret."
       ],
@@ -990,15 +990,15 @@
       "source_sha256": "85e2c8c7bdb0c638a03dcbf9c1348b610202e234f3bd7f73b8d9e4b6fab7c854"
     },
     "ability.3.preview": {
-      "title": "Kasting (Throwing)",
+      "title": "Kast (Throwing)",
       "steps": [
-        "Du får +1 angrep med kastevåpen, halverte avstandsstraffer og lettere kritiske kast. Når du lærer Throwing selv, tar kastevåpen 20 % mindre plass i bæreselen. Du kan også hurtigkaste dolker fra remmen uten nærkampvåpen, eller med et aktivt enhånds- eller halvannethåndsvåpen, kastevåpen eller en kortbue.",
-        "Det første byttet mellom aktive kastevåpen før neste handling er gratis. Med Warden gjelder det også mellom nærkamp og kast eller mellom nærkampvåpen. Med Versatility gjelder det også mellom bue og kast eller mellom buer. Med begge evnene kan du bytte gratis mellom alle aktive våpen."
+        "Du får +1 angrep med kastevåpen, halverte avstandsstraffer og lettere kritiske kast. Når du lærer Kasting selv, tar kastevåpen 20 % mindre plass i bæreselen. Du kan også hurtigkaste dolker fra remmen uten nærkampvåpen, eller med et aktivt enhånds- eller halvannethåndsvåpen, kastevåpen eller en kortbue.",
+        "Det første byttet mellom aktive kastevåpen før neste handling er gratis. Med Vokter gjelder det også mellom nærkamp og kast eller mellom nærkampvåpen. Med Allsidighet gjelder det også mellom bue og kast eller mellom buer. Med begge evnene kan du bytte gratis mellom alle aktive våpen."
       ],
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
     "ability.4.preview": {
-      "title": "Mestring av stangvåpen (Polearm Mastery)",
+      "title": "Stangvåpenmester (Polearm Mastery)",
       "steps": [
         "Når et nærkampvåpen er aktivt, får stangvåpen +2 angrep. Vent, eller bytt fra avstandsvåpen til nærkamp, for å sette stangvåpenet i beredskap: da kan det gjøre et gratisangrep mot en fiende som rykker fram innen rekkevidde."
       ],
@@ -1012,7 +1012,7 @@
       "source_sha256": "2e97001e09564ae733abf6e13ab874a2f66c63464c571acfc910ab73c61e6dc2"
     },
     "ability.6.preview": {
-      "title": "Oppfølgingshugg (Follow-Through)",
+      "title": "Følgehugg (Follow-Through)",
       "steps": [
         "Når du har drept en fiende i nærkamp, kan du fortsette angrepet mot en annen fiende i en naborute. Tenk på målene i nærheten og på eden din før du setter i gang en kjede av angrep."
       ],
@@ -1026,7 +1026,7 @@
       "source_sha256": "75de641144f400737818f200e5d121ef5ee380bada19474e2b5e4b23afd1047e"
     },
     "ability.8.preview": {
-      "title": "Raffinement (Subtlety)",
+      "title": "Finesse (Subtlety)",
       "steps": [
         "Bruker du et egnet enhåndsvåpen i nærkamp og har den andre hånden tom, synker grunnintervallet for kritiske treff med 2. Et skjold fjerner fordelen. Med Finesse trenger et våpen på 3 lb treffmarginene 6 og 12 for henholdsvis én og to ekstra terninger. Enkelte særtrekk eller gjenstander gjør flere våpen kvalifiserte."
       ],
@@ -1077,8 +1077,8 @@
     "ability.15.preview": {
       "title": "Vokter (Warden)",
       "steps": [
-        "Når du har investert mer i nærkamp enn i bueskyting, gir Warden bueskyting halvparten av forskjellen, avrundet ned. Er Versatility også aktiv, får du i stedet en tredjedel av investert nærkamp, avrundet opp. Utstyrs- og egenskapsbonuser holdes utenfor.",
-        "Før neste handling er det første byttet fra nærkampvåpen til bue gratis. Med Throwing kan du også bytte mellom nærkamp og kast eller mellom nærkampvåpen. Med Versatility kan du også bytte mellom nærkampvåpen eller mellom buer."
+        "Når du har investert mer i nærkamp enn i bueskyting, gir Vokter bueskyting halvparten av forskjellen, avrundet ned. Er Allsidighet også aktiv, får du i stedet en tredjedel av investert nærkamp, avrundet opp. Utstyrs- og egenskapsbonuser holdes utenfor.",
+        "Før neste handling er det første byttet fra nærkampvåpen til bue gratis. Med Kasting kan du også bytte mellom nærkamp og kast eller mellom nærkampvåpen. Med Allsidighet kan du også bytte mellom nærkampvåpen eller mellom buer."
       ],
       "source_sha256": "5dd794eb47016cb523d154c563c53e7a00e660970b2d27e97bff8dc4ab882fc9"
     },
@@ -1090,7 +1090,7 @@
       "source_sha256": "2cd156e91f84b252398b21033159276f973303929066473e826d737625964b0c"
     },
     "ability.20.preview": {
-      "title": "Fordrivelse (Rout)",
+      "title": "Forfølgelse (Rout)",
       "steps": [
         "Få +5 smidighet når du skyter på flyktende fiender. Sjekk eden din først: Det tapre hjertets ed forbyr deg å skade dem."
       ],
@@ -1104,14 +1104,14 @@
       "source_sha256": "3a4a3f0d5bc5b732e9ca454c67b14183bffc2dc05af2c53f624c4c59ad818ce5"
     },
     "ability.22.preview": {
-      "title": "Bueskyting på kloss hold (Point Blank Archery)",
+      "title": "Skudd på kloss hold (Point Blank Archery)",
       "steps": [
-        "Når du skyter på et monster i en naborute, får ikke målet et gratis angrep ved anledning. Andre årvåkne fiender ved siden av deg kan fortsatt angripe. Med Point Blank Archery kan du bruke et rundt skjold sammen med en kortbue."
+        "Når du skyter på et monster i en naborute, får det ikke et gratis angrep. Andre årvåkne fiender ved siden av deg kan fortsatt angripe. Med Bueskyting på kloss hold kan du bruke et rundskjold sammen med en kortbue."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
     "ability.23.preview": {
-      "title": "Gjennomboring (Puncture)",
+      "title": "Gjennomslag (Puncture)",
       "steps": [
         "Hvis rustningen fullstendig blokkerer skaden fra en pil, vil denne evnen få angrepet å forårsake 5 skade i stedet. Pilen må fortsatt treffe."
       ],
@@ -1127,8 +1127,8 @@
     "ability.25.preview": {
       "title": "Allsidighet (Versatility)",
       "steps": [
-        "Når du har investert mer i bueskyting enn i nærkamp, gir Versatility nærkamp halvparten av forskjellen, avrundet ned. Er Warden også aktiv, får du i stedet en tredjedel av investert bueskyting, avrundet opp. Utstyrs- og egenskapsbonuser holdes utenfor.",
-        "Før neste handling er det første byttet fra bue til nærkampvåpen gratis. Med Throwing kan du også bytte mellom bue og kast eller mellom buer. Med Warden kan du også bytte mellom nærkampvåpen eller mellom buer."
+        "Når du har investert mer i bueskyting enn i nærkamp, gir Allsidighet nærkamp halvparten av forskjellen, avrundet ned. Er Vokter også aktiv, får du i stedet en tredjedel av investert bueskyting, avrundet opp. Utstyrs- og egenskapsbonuser holdes utenfor.",
+        "Før neste handling er det første byttet fra bue til nærkampvåpen gratis. Med Kasting kan du også bytte mellom bue og kast eller mellom buer. Med Vokter kan du også bytte mellom nærkampvåpen eller mellom buer."
       ],
       "source_sha256": "e86a5fd3d00b207a3434b54efdf0dfe1f471e6231df621a59599e8abe61bacb7"
     },
@@ -1140,7 +1140,7 @@
       "source_sha256": "49d949257e1818b8b6ecc363d44a12c23ee0cc9b90036880fc1baad80a4aab6f"
     },
     "ability.27.preview": {
-      "title": "Dødelig pilregn (Deadly Hail)",
+      "title": "Dødelig hagl (Deadly Hail)",
       "steps": [
         "Når du har drept en fiende med en pil, gjør piler dobbel skade i ditt neste trekk. Muligheten er kort, så sjekk det neste målet før du bruker trekket."
       ],
@@ -1154,7 +1154,7 @@
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Skyting i bevegelse (Skirmishing)",
+      "title": "Bevegelig skytter (Skirmishing)",
       "steps": [
         "Hvis du beveget deg i forrige trekk, koster det et halvt trekk å skyte med bue når du bare har på lett rustning. Det første byttet av aktivt våpen før neste handling er gratis når du bytter mellom buer."
       ],
@@ -1175,7 +1175,7 @@
       "source_sha256": "fdfab145943168f0e48fedd0255cb07fae1ad22f013e47b45f5c8a7b225e71f3"
     },
     "ability.42.preview": {
-      "title": "Parade (Parry)",
+      "title": "Parer (Parry)",
       "steps": [
         "Dobler unnvikelsesbonusen til det primære nærkampvåpenet ditt. Et våpen med større unnvikelsesbonus får mer ut av Parade."
       ],
@@ -1191,7 +1191,7 @@
     "ability.44.preview": {
       "title": "Sprang (Leaping)",
       "steps": [
-        "Beveget du deg mot et gap eller en felle forrige trekk, kan Leaping bære deg over. Sjekk landingen først. Du kan hoppe over vann, lava, is og giftig syre, men lavaen brenner deg også i luften. Et hopp omgår verken reir eller spindelvev."
+        "Gikk du mot en kløft eller en felle i forrige trekk, kan du bruke Sprang til å hoppe over den. Sjekk landingsruten først. Du kan hoppe over vann, lava, is og giftig syre, men lavaen brenner deg også i luften. Du kan ikke hoppe forbi reir eller spindelvev."
       ],
       "source_sha256": "2cbe715e7c5c192cb5a92a0b1b0d0ebfb91fdb4bd572d08730454df8274f8d1b"
     },
@@ -1210,7 +1210,7 @@
       "source_sha256": "94e82e5b60c86c3622886e8a94ddfeacc803b33c055a32ab2997c53e672a63b8"
     },
     "ability.47.preview": {
-      "title": "Bruk av tung rustning (Heavy Armour Use)",
+      "title": "Tung rustning (Heavy Armour Use)",
       "steps": [
         "For hver fulle 15 lb rustning du har på deg, får du 1 fast poeng fysisk beskyttelse. For eksempel gir 30 lb 2 beskyttelse. Xd1 er en fast verdi, mens 1dX er et tilfeldig kast. Bonusen beskytter ikke mot elementskade. Korte og lange ringbrynjer gir også +1 til unnvikelse."
       ],
@@ -1224,7 +1224,7 @@
       "source_sha256": "8e8902a1ee8c120da2b461403ea47e685de3a43b9728984bdbd55eb50978fdc7"
     },
     "ability.49.preview": {
-      "title": "Kontrollert retrett (Controlled Retreat)",
+      "title": "Ordnet retrett (Controlled Retreat)",
       "steps": [
         "Hvis du ikke beveget deg i forrige trekk, får du et gratis nærkampangrep når du går bort fra en fiende i en naborute. Sjekk ruten du trekker deg tilbake til, før du bruker det."
       ],
@@ -1252,14 +1252,14 @@
       "source_sha256": "97a8096a910f3f931fae48805e3388002a738b711f875ef0bebeaf9cd719bf68"
     },
     "ability.62.preview": {
-      "title": "Grusomt hugg (Cruel Blow)",
+      "title": "Grusomt slag (Cruel Blow)",
       "steps": [
         "Kritiske nærkamptreff kan forvirre fiender, prøvd mot viljen deres. Hvis utstyr du bærer, gir Grusomt hugg, skynder det også på klokken for minste dybde like mye som Dypets kall (Deep Call), selv når evnen er slått av."
       ],
       "source_sha256": "01ac507301606cf32743ae9655433f85a5e5f6a887069a17147cedf1c5c109c9"
     },
     "ability.63.preview": {
-      "title": "Plassbytte (Exchange Places)",
+      "title": "Bytt plass (Exchange Places)",
       "steps": [
         "Bruk Plassbytte til å bytte rute med en fiende ved siden av deg. Fienden får et gratisangrep idet du passerer. Sjekk målruten og fiendene i nærheten før du bekrefter."
       ],
@@ -1273,7 +1273,7 @@
       "source_sha256": "8da287cf9ee71a0869c8fcddad6ebcfb6d3c0bc63f264d872ed90089ab9d3b3e"
     },
     "ability.65.preview": {
-      "title": "Forsvinning (Vanish)",
+      "title": "Forsvinn (Vanish)",
       "steps": [
         "Utenfor fiendenes siktlinje får du +10 i sniking når du prøver å få dem til å bli intetanende igjen. Bryt siktlinjen først. Det får dem ikke til å glemme deg med én gang."
       ],
@@ -1287,7 +1287,7 @@
       "source_sha256": "c14347d4f5a82412039bb071ff11c30962d4ee79eeaf789c1a768628b88df550"
     },
     "ability.80.preview": {
-      "title": "Rask læring (Quick Study)",
+      "title": "Hurtiglæring (Quick Study)",
       "steps": [
         "Lær avanserte evner uten de vanlige forkunnskapskravene. Kravene til ferdighet og XP gjelder fortsatt. Du får også en liten bonus på å identifisere gjenstander."
       ],
@@ -1317,7 +1317,7 @@
     "ability.84.preview": {
       "title": "Alkymi (Alchemy)",
       "steps": [
-        "Identifiserer automatisk urter, drikker, staver og horn. Er du syk, viser en Gem of Self Knowledge navnet på sykdommen og hvilken urt som kurerer den. Drikker med kastevirkning kan hurtigkastes og spruter over treffruten og alle naborutene. +50 % rekkevidde for Gems of Revelation, Foes og Treasures."
+        "Du identifiserer automatisk urter, drikker, staver og horn. Er du syk, viser selvkunnskapens edelsten navnet på sykdommen og hvilken urt som kurerer den. Drikker med kastevirkning kan hurtigkastes og spruter over treffruten og alle naborutene. Edelsteiner med Åpenbaringer, Fiender og Skatter får +50 % rekkevidde."
       ],
       "source_sha256": "6233a61c84c16220f39efc944a19cb897281e867d7f155ce3c90437d55f3b235"
     },
@@ -1329,7 +1329,7 @@
       "source_sha256": "efb56126b165acadc0dc7ab0af6a246a6de8fb400f8469b79de6b3fe8ae3d37d"
     },
     "ability.86.preview": {
-      "title": "Overliste (Outwit)",
+      "title": "Overlist (Outwit)",
       "steps": [
         "Når en fiende får inn et kritisk treff, settes oppfatningen din opp mot dens oppfatning. Lykkes du, forsvinner de ekstra kritiske skadeterningene; det vanlige treffet kan fortsatt gjøre vondt."
       ],
@@ -1357,14 +1357,14 @@
       "source_sha256": "c812128d264feb733c88504217f32cec4127b059e3b494ebeca13b03e1da2104"
     },
     "ability.90.preview": {
-      "title": "Ombygging av feller (Rewire Traps)",
+      "title": "Still om feller (Rewire Traps)",
       "steps": [
         "Når du uskadeliggjør en egnet felle, endrer du i stedet mekanismen. Den skader ikke lenger deg, og monstre som krysser den, kan utløse den nye virkningen. Jo bedre du lykkes, desto vanskeligere er det for fiendene å merke eller gjøre om endringen."
       ],
       "source_sha256": "d2d212c13d156a22748cc1a0969615835c449d76e813b9e5431d88dce0073c28"
     },
     "ability.100.preview": {
-      "title": "Bryte forbannelser (Curse Breaking)",
+      "title": "Bryt forbannelser (Curse Breaking)",
       "steps": [
         "Bryter vanlige forbannelser på gjenstander når du tar av gjenstanden. Gir en betydelig identifiseringsbonus, særlig for forbannede gjenstander. Edelsteiner med Hellighet kan dessuten fjerne visse ulykkesbringende spesialegenskaper."
       ],
@@ -1455,14 +1455,14 @@
       "source_sha256": "16b9acb9a7bf3d90caad2622fc13f324b165d5b3cdc55c040a4995c88465143c"
     },
     "ability.122.preview": {
-      "title": "Juveler (Jeweller)",
+      "title": "Juvelér (Jeweller)",
       "steps": [
         "Du kan lage ringer, amuletter, horn og lyskilder i en smie og kjenner automatisk igjen typen. Du kan fortsatt måtte identifisere de særlige egenskapene ved hver gjenstand. Når evnen er lært og aktiv, teller halvparten av din permanente ynde med i alt du smir."
       ],
       "source_sha256": "b6532ccc257c13e5f08c9ac9b7771acd2d7cdaaee9c244ff05efa381fadb8540"
     },
     "ability.123.preview": {
-      "title": "Fortrylling (Enchantment)",
+      "title": "Fortryllelse (Enchantment)",
       "steps": [
         "Du kan smi fortryllede gjenstander med navngitte spesialegenskaper i en smie. Du kan påvise fortryllelsene på gjenstander og får en liten identifiseringsbonus. Når evnen er lært og aktiv, teller halvparten av din permanente ynde med i alt du smir."
       ],
@@ -1497,7 +1497,7 @@
       "source_sha256": "318407e939880f8ee4ddb9470d41c8ab1638ba55d156706933b28ba8af096b2a"
     },
     "ability.128.preview": {
-      "title": "Legeringsmester (Alloy mastery)",
+      "title": "Legeringskunst (Alloy mastery)",
       "steps": [
         "Smi utstyr av mithril eller stjernejern, eller leger egnede våpen og rustninger med disse metallene. Legering øker ikke vanskelighetsgraden, men krever fortsatt materialet."
       ],
@@ -1651,7 +1651,7 @@
       "source_sha256": "3d0ee17313e137b1f742a3204deec90180913f2a679ab71f63e27d73d8291989"
     },
     "ability.160.preview": {
-      "title": "Mandos’ dom (Mandos' Doom)",
+      "title": "Mandos' dom (Mandos' Doom)",
       "steps": [
         "Mandos’ dom er en oppdragsbelønning som gir immunitet mot frykt, hallusinasjoner, transe, raseri, fortumling og forvirring."
       ],
@@ -1686,7 +1686,7 @@
       "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
     },
     "ability.165.preview": {
-      "title": "Niennas barmhjertighetsgave (Nienna's Gift of Mercy)",
+      "title": "Niennas nådegave (Nienna's Gift of Mercy)",
       "steps": [
         "Niennas gave gir opptil +10 sniking etter hvor stor andel av de ikke-unike skapningene du har sett, som du har spart. Sparer du for eksempel halvparten, får du +5. Resultatet rundes opp; før du har sett noen, er bonusen 0. Det gjeldende antallet og bonusen ser du på figurarket."
       ],
@@ -1707,7 +1707,7 @@
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "Unike fienders bane (Unique Bane)",
+      "title": "Unikbane (Unique Bane)",
       "steps": [
         "Unike fienders bane er en oppdragsbelønning som gir +3 angrep og unnvikelse mot unike monstre."
       ],
@@ -2291,7 +2291,7 @@
     "effect.241": {
       "title": "Torden — kjent virkning",
       "steps": [
-        "Prøver å fortumle skapningene som rammes. Et forsøk på fortumling stopper ikke sikkert hver fiende; se hvordan det faktisk gikk, før du rykker fram."
+        "Prøver å fortumle skapningene som rammes. Det er ikke sikkert at alle fiendene blir stanset. Sjekk resultatet før du rykker fram."
       ],
       "source_sha256": "385f438915e5e82f78c12c25618464aaa315573859c92dbb0a4bab83b7fc24db"
     },
@@ -2340,7 +2340,7 @@
     "effect.317": {
       "title": "Klarhet — kjent virkning",
       "steps": [
-        "Helbreder forvirring, sjokk og hallusinasjoner, og stopper raseri. Det er et middel mot en spesifikk tilstand, ikke en generell helbredende drikk."
+        "Fjerner fortumling, forvirring og hallusinasjoner og avslutter raseri. Drikken fjerner disse tilstandene, men gjenoppretter ikke tapt helse."
       ],
       "source_sha256": "b0770b07c8bd1f93e1edd18a8237dcf2f2c24d0b0bd1773476a00809f0e1bfd5"
     },
@@ -2389,28 +2389,28 @@
     "effect.327": {
       "title": "Styrke — kjent virkning",
       "steps": [
-        "Sjekk tapet i egenskapen styrke. Mangler minst 3 poeng, gir drikken straks 3 tilbake. Ellers får du +3 i egenskapen i 20d4 trekk og inntil 3 tapte poeng tilbake når bonusen utløper."
+        "Sjekk hvor mange poeng du har mistet i styrke. Mangler du minst 3 poeng, får du straks 3 tilbake i stedet for en midlertidig bonus. Ellers gir drikken +3 i styrke i 20d4 trekk. Når bonusen utløper, får du tilbake opptil 3 tapte poeng."
       ],
       "source_sha256": "5edeeab1fbdd03e00295e1fa2cd8c81b216e07b9452e0923769e8b07d7fc05a6"
     },
     "effect.328": {
       "title": "Smidighet — kjent virkning",
       "steps": [
-        "Sjekk tapet i egenskapen smidighet. Mangler minst 3 poeng, gir drikken straks 3 tilbake. Ellers får du +3 i egenskapen i 20d4 trekk og inntil 3 tapte poeng tilbake når bonusen utløper."
+        "Sjekk hvor mange poeng du har mistet i smidighet. Mangler du minst 3 poeng, får du straks 3 tilbake i stedet for en midlertidig bonus. Ellers gir drikken +3 i smidighet i 20d4 trekk. Når bonusen utløper, får du tilbake opptil 3 tapte poeng."
       ],
       "source_sha256": "d9c5e303c75e3df4c79f6685c279cc6a0f83c64d2036c32c87151ecc62891fad"
     },
     "effect.329": {
       "title": "Utholdenhet — kjent virkning",
       "steps": [
-        "Sjekk tapet i egenskapen utholdenhet. Mangler minst 3 poeng, gir drikken straks 3 tilbake. Ellers får du +3 i egenskapen i 20d4 trekk og inntil 3 tapte poeng tilbake når bonusen utløper."
+        "Sjekk hvor mange poeng du har mistet i utholdenhet. Mangler du minst 3 poeng, får du straks 3 tilbake i stedet for en midlertidig bonus. Ellers gir drikken +3 i utholdenhet i 20d4 trekk. Når bonusen utløper, får du tilbake opptil 3 tapte poeng."
       ],
       "source_sha256": "7e7c544659380baf745ee7e3926ca9471a1be95556c174f47f466a217bcab59d"
     },
     "effect.330": {
       "title": "Ynde — kjent virkning",
       "steps": [
-        "Sjekk tapet i egenskapen ynde. Mangler minst 3 poeng, gir drikken straks 3 tilbake. Ellers får du +3 i egenskapen i 20d4 trekk og inntil 3 tapte poeng tilbake når bonusen utløper."
+        "Sjekk hvor mange poeng du har mistet i ynde. Mangler du minst 3 poeng, får du straks 3 tilbake i stedet for en midlertidig bonus. Ellers gir drikken +3 i ynde i 20d4 trekk. Når bonusen utløper, får du tilbake opptil 3 tapte poeng."
       ],
       "source_sha256": "116d947c14644f40a14568a84830c7996c7acdb8eb11555011d5e8eb742f8cac"
     },
@@ -2461,21 +2461,21 @@
       "steps": [
         "Gir raseri i 10d4 trekk: +1 styrke og utholdenhet, -1 smidighet og ynde, et spesielt nærkampangrep og fryktmotstand. Raseri begrenser oppmerksomhet og sniking. Urten gir vanlig næring. Er den kuren mot sykdommen din, helbreder den i stedet sykdommen og gjenoppretter tapte egenskaper uten å gi raseri eller næring."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Næring — kjent virkning",
       "steps": [
         "Gir næring for omtrent 2000 vanlige trekk. Det faktiske forbruket avhenger av gjeldende modifikatorer. Er urten kuren mot sykdommen din, helbreder den sykdommen og erstatter tapte egenskapspoeng i stedet for å gi vanlig virkning eller næring. Ellers virker den normalt."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Skrekk — kjent virkning",
       "steps": [
         "Hvis fryktbeskyttelsen din ikke avverger virkningen, får du frykt i 10d4 trekk og økt fart i 5d4 trekk. Unngår du frykten, får du heller ikke farten. Urten gir vanlig næring. Er den kuren mot sykdommen din, helbreder den sykdommen og gjenoppretter tapte egenskaper i stedet for å gi sin vanlige virkning eller næring."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "Helbredelse — kjent virkning",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Gjenoppretter inntil 3 tapte poeng av hver egenskap og gir vanlig næring fra en urt. Den fjerner ikke andre trekk fra utstyret. Er urten kuren mot sykdommen din, helbreder den sykdommen og gjenoppretter poengene sykdommen tok, i stedet for å gi sin vanlige virkning eller næring."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Tomhet — kjent virkning",
       "steps": [
         "Reduserer næringen med omtrent 1000 vanlige trekk og kan dermed forverre sult. Er urten kuren mot sykdommen din, helbreder den sykdommen og gjenoppretter tapte egenskaper i stedet for å gi sin vanlige virkning eller næring. Ellers virker den normalt."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Visjoner — kjent virkning",
       "steps": [
         "Gir hallusinasjoner i 80d4 trekk, men kurerer blindhet. Husk det hvis du vil få synet tilbake. Hvis urten er kuren mot sykdommen du har nå, fjerner den sykdommen og egenskapsfradragene i stedet for å gi vanlig virkning og næring. Ellers virker den som normalt."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Transe — kjent virkning",
       "steps": [
         "Kan sette deg i transe i 10d4 trekk. Under transen kan du ikke velge vanlige handlinger. Spar urten hvis du ikke vil ta risikoen. Er den kuren mot sykdommen du har nå, kurerer den sykdommen og fjerner egenskapsfradragene i stedet for å gi vanlig virkning eller næring. Ellers virker den som normalt."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Svakhet — kjent virkning",
       "steps": [
         "Tapper styrke med 1 og gir vanlig næring. Næringen opphever ikke tapet av styrke. Er urten kuren mot sykdommen din, helbreder den sykdommen og gjenoppretter tapte egenskaper i stedet for å gi sin vanlige virkning eller næring."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Sykdom — kjent virkning",
       "steps": [
         "Normalt kan denne urten smitte en frisk helt. Ved smitte får du -1 utholdenhet, deretter -1 til en tilfeldig egenskap hvert 150. spillertrekk (300 med Hardiness) til du kureres. Hvile kurerer ikke sykdommen. En helbredende urt, en helbredende drikk eller Miruvor kurerer alle sykdommer og gjenoppretter sykdommens egenskapstap. Urten gir vanlig næring. Er den kuren mot sykdommen du allerede har, gjør den deg frisk og gjenoppretter tapte egenskaper i stedet for å smitte deg eller gi næring."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "Et stykke mørkt brød — kjent virkning",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Kastevåpen: gjør aktivt",
       "steps": [
-        "Åpne «Bytt aktivt våpen» og velg raden «Throwing» for kastevåpenet du har klart. Et spyd kan også ha en egen rad for nærkamp, «Melee». Velg «Throwing» til denne øvelsen. Sjekk hvilket våpen og skjold som blir aktive, og bekreft. Hopp over leksjonen hvis du vil beholde oppsettet ditt."
+        "Åpne «Bytt aktivt våpen» og velg raden «Kast» for et våpen du har gjort klart. Et spyd kan også ha en egen rad under «Nærkamp». Velg «Kast» til denne øvelsen. Sjekk hvilket våpen og skjold som blir aktive, og bekreft. Hopp over leksjonen hvis du vil beholde oppsettet ditt."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -3467,7 +3467,7 @@
     "monster.rf3_troll": {
       "title": "Kunnskap om skapninger: troll",
       "steps": [
-        "Skapningen hører til gruppen Troll. Sjekk hvilke fiender våpenets spesialbonuser, evnen Bane, oppdragene og eden din gjelder for. Virkningen kan avhenge av skapningstypen. Andre egenskaper må oppdages separat."
+        "Skapningen hører til gruppen troll. Sjekk hvilke fiender våpenets spesialbonuser, evnen Bane, oppdragene og eden din gjelder for. Virkningen kan avhenge av skapningstypen. Andre egenskaper må oppdages separat."
       ],
       "source_sha256": "bb4f5e7e8c6d985ce34076876ff37496bae6e2e3501a92db5bb13411d4adfc9c"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Velg utstyret du vil ta på eller holde i hånden.",
     "Select an item to preview.": "Velg en gjenstand å undersøke.",
     "Select the required item and choose Use.": "Velg gjenstanden du trenger, og velg deretter «Bruk».",
-    "Choose a Throwing row, then confirm the change.": "Velg raden «Throwing» for kastevåpen og bekreft byttet.",
+    "Choose a Throwing row, then confirm the change.": "Velg en rad med «Kast» og bekreft byttet.",
     "Make the requested selection in the open menu.": "Gjør det etterspurte valget i den åpne menyen.",
     "Throw active weapon": "Kast det aktive våpenet",
     "Attack": "Angrip",

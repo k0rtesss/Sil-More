@@ -583,7 +583,7 @@ static int debug_overlay_choose_monster_race(void)
 
         char* label = labels + (count * 96);
 
-        strnfmt(label, 96, "%s (%d)", r_name + r_ptr->name, i);
+        strnfmt(label, 96, "%s (%d)", monster_display_name(i), i);
         entries[count].key = 0;
         entries[count].command = 0;
         entries[count].label = label;
@@ -2374,7 +2374,7 @@ static void do_cmd_wiz_named(int r_idx, bool slp)
             return;
     }
 
-    msg_format("Unable to summon %s nearby.", r_name + r_info[r_idx].name);
+    msg_format("Unable to summon %s nearby.", monster_display_name(r_idx));
 }
 
 /*

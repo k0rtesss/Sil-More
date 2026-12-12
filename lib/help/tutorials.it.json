@@ -998,7 +998,7 @@
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
     },
     "ability.4.preview": {
-      "title": "Maestria nelle armi in asta (Polearm Mastery)",
+      "title": "Maestria nelle armi inastate (Polearm Mastery)",
       "steps": [
         "Quando è attiva un’arma da mischia, le armi in asta ottengono +2 all’attacco. Aspetta o passa da un’arma a distanza a un’arma da mischia per metterti in posizione. Con un’arma in asta pronta puoi attaccare senza spendere tempo un nemico che entra nella tua portata."
       ],
@@ -1012,14 +1012,14 @@
       "source_sha256": "2e97001e09564ae733abf6e13ab874a2f66c63464c571acfc910ab73c61e6dc2"
     },
     "ability.6.preview": {
-      "title": "Colpo a seguire (Follow-Through)",
+      "title": "Attacco a catena (Follow-Through)",
       "steps": [
         "Dopo aver sconfitto un nemico in combattimento ravvicinato, puoi continuare l'attacco verso un altro nemico adiacente. Considera i bersagli nelle vicinanze e il tuo giuramento prima di avviare una sequenza di attacchi."
       ],
       "source_sha256": "967a901f21cca9391d8ba8153999dd4812fcf97015240574e13fa53c507763df"
     },
     "ability.7.preview": {
-      "title": "Impalare (Impale)",
+      "title": "Impalamento (Impale)",
       "steps": [
         "Con un’arma in asta o uno spadone, un attacco in mischia può colpire anche un secondo nemico subito dietro al primo. Posizionati in modo che entrambi i nemici siano allineati con te."
       ],
@@ -1154,14 +1154,14 @@
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Tiro in movimento (Skirmishing)",
+      "title": "Schermaglia (Skirmishing)",
       "steps": [
         "Se ti sei mosso nel turno precedente e indossi solo armatura leggera, tirare con l’arco costa mezzo turno. Prima della prossima azione puoi anche passare una volta da un arco a un altro senza spendere tempo."
       ],
       "source_sha256": "b083273628ee1987646855972f460e37eb1db2037ccb75eecd939f45cfd8f1b4"
     },
     "ability.40.preview": {
-      "title": "Schivata in movimento (Dodging)",
+      "title": "Scarto (Dodging)",
       "steps": [
         "Ottieni +3 di Schivata se ti sei mosso nel turno precedente e indossi solo armature leggere. Restare fermo o indossare armature più pesanti annullano questo vantaggio."
       ],
@@ -1182,7 +1182,7 @@
       "source_sha256": "3bb3d1d66190297060f752cd40dfe3a92e452d8a6dec7967e29544dd7eb7e97d"
     },
     "ability.43.preview": {
-      "title": "Combattere in inferiorità (Crowd Fighting)",
+      "title": "Lotta nella calca (Crowd Fighting)",
       "steps": [
         "Riduci di metà il bonus che gli avversari ricevono per circondarti. Un passaggio stretto può comunque essere utile, limitando il numero di nemici che possono attaccarti."
       ],
@@ -1210,14 +1210,14 @@
       "source_sha256": "94e82e5b60c86c3622886e8a94ddfeacc803b33c055a32ab2997c53e672a63b8"
     },
     "ability.47.preview": {
-      "title": "Uso delle armature pesanti (Heavy Armour Use)",
+      "title": "Uso dell’armatura pesante (Heavy Armour Use)",
       "steps": [
         "Ottieni 1 punto fisso di protezione fisica per ogni 15 lb complete di armatura indossata. Per esempio, 30 lb danno 2 di protezione. Xd1 indica un valore fisso, mentre 1dX è casuale. Il bonus non protegge dai danni elementali. Corsaletti di maglia e usberghi ottengono anche +1 alla Schivata."
       ],
       "source_sha256": "11057b387f5b19e255f07c668019df843b6537cd0c4b165d2d04342a8047d334"
     },
     "ability.48.preview": {
-      "title": "Contrattacco (Riposte)",
+      "title": "Risposta (Riposte)",
       "steps": [
         "Una volta per round puoi contrattaccare se il tuo tiro di Schivata supera il tiro di attacco del nemico di almeno 10 più il peso della tua arma in libbre. Quanto più leggera è l’arma, tanto minore è il margine richiesto."
       ],
@@ -1273,7 +1273,7 @@
       "source_sha256": "8da287cf9ee71a0869c8fcddad6ebcfb6d3c0bc63f264d872ed90089ab9d3b3e"
     },
     "ability.65.preview": {
-      "title": "Svanire (Vanish)",
+      "title": "Sparizione (Vanish)",
       "steps": [
         "Quando sei fuori dalla linea di vista dei nemici, ottieni +10 alla furtività per le prove che determinano se abbassano la guardia. Prima sparisci dalla loro vista. Possono metterci del tempo a dimenticarsi di te."
       ],
@@ -1357,7 +1357,7 @@
       "source_sha256": "c812128d264feb733c88504217f32cec4127b059e3b494ebeca13b03e1da2104"
     },
     "ability.90.preview": {
-      "title": "Modificare le trappole (Rewire Traps)",
+      "title": "Modifica delle trappole (Rewire Traps)",
       "steps": [
         "Quando tenti di disinnescare una trappola adatta, ne modifichi il meccanismo: smette di danneggiare te, e i mostri che la attraversano potrebbero innescare il suo funzionamento modificato. Maggiore è il margine che ottieni nel tentativo, più difficile sarà per i nemici notare o annullare la modifica."
       ],
@@ -1373,7 +1373,7 @@
     "ability.101.preview": {
       "title": "Canalizzazione (Channeling)",
       "steps": [
-        "Identifica automaticamente bastoni e corni. Usa «Channel» per trasferire cariche da un bastone compatibile a terra a uno che porti con te. I corni costano 10 punti voce anziché 20 e le gemme di ricarica ripristinano il doppio delle cariche."
+        "Identifichi automaticamente bastoni e corni. Usa «Trasferisci cariche» per spostare le cariche da un bastone compatibile a terra a uno che porti con te. Suonare un corno costa 10 punti Voce anziché 20. Le gemme di ricarica ripristinano il doppio delle cariche."
       ],
       "source_sha256": "3fe56db31f7d409661d9818766e2f8cbbd944fec43f1830031c11ad5b8a3cf7c"
     },
@@ -1385,7 +1385,7 @@
       "source_sha256": "53b3da93c4eda8e43c425fd1be112124d0d2b546ca7fefeab7fe3d183faaad64"
     },
     "ability.103.preview": {
-      "title": "Formidabile (Formidable)",
+      "title": "Temibile (Formidable)",
       "steps": [
         "Uccidere un nemico in mischia spaventa i nemici visibili. Le tue ferite non li incoraggiano più. Puoi così spezzare il morale di un gruppo durante un combattimento."
       ],
@@ -1399,7 +1399,7 @@
       "source_sha256": "f37967e0766746c39775903c77e0b07b0defd66a227a9c5e57d9e9795dccfe75"
     },
     "ability.105.preview": {
-      "title": "Indomito (Indomitable)",
+      "title": "Indomabile (Indomitable)",
       "steps": [
         "Ottieni resistenza alla paura, alla confusione, allo stordimento e alle allucinazioni. La fame progredisce a un terzo del ritmo normale."
       ],
@@ -1469,7 +1469,7 @@
       "source_sha256": "6df49478c9c23c77b67b9cf185c7d26aa911ae6faf02ed4634466bd6d8750c30"
     },
     "ability.124.preview": {
-      "title": "Perizia (Expertise)",
+      "title": "Competenza (Expertise)",
       "steps": [
         "Dimezza il tempo di forgiatura ed elimina i normali costi in esperienza e attributi. Materiali e utilizzi della forgia contano ancora. Controlla il progetto completo. Quando è appresa e attiva, l’abilità aggiunge metà della tua destrezza permanente alla capacità per tutti i lavori di forgia."
       ],
@@ -2461,21 +2461,21 @@
       "steps": [
         "Concede furia per 10d4 turni: +1 a forza e costituzione, -1 a destrezza e grazia, un attacco speciale in mischia e resistenza alla paura. La furia limita la consapevolezza dell’ambiente e la furtività. L’erba nutre normalmente. Se l’erba è il rimedio per la tua malattia attuale, la cura e annulla le sue penalità al posto dei normali effetti e del nutrimento. Altrimenti agisce come al solito."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Sostentamento — effetto noto",
       "steps": [
         "Nutre per circa 2000 turni normali. I modificatori attuali possono cambiare la velocità di consumo. Se l’erba è il rimedio per la tua malattia attuale, la cura e annulla le sue penalità al posto dei normali effetti e del nutrimento. Altrimenti agisce come al solito."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Terrore — effetto noto",
       "steps": [
         "Se la tua protezione non blocca la paura, subisci paura per 10d4 turni e guadagni velocità per 5d4. Bloccare la paura impedisce anche il bonus alla velocità. L’erba nutre normalmente. Se l’erba è il rimedio per la tua malattia attuale, la cura e annulla le sue penalità al posto dei normali effetti e del nutrimento. Altrimenti agisce come al solito."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "Guarigione — effetto noto",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Restituisce fino a 3 punti persi per ogni attributo e nutre normalmente. Non elimina le penalità dell’equipaggiamento. Se l’erba è il rimedio per la tua malattia attuale, la cura e annulla le sue penalità al posto dei normali effetti e del nutrimento. Altrimenti agisce come al solito."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Vuoto — effetto noto",
       "steps": [
         "L’effetto normale riduce la tua sazietà dell’equivalente di circa 1000 turni e può aggravare la fame. Se l’erba è il rimedio per la tua malattia, la cura e restituisce i punti attributo persi. In quel caso non si applicano l’effetto normale e il nutrimento."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Visioni — effetto noto",
       "steps": [
         "Causa allucinazioni per 80d4 turni, ma guarisce la cecità. Tieni conto delle allucinazioni se cerchi un rimedio per la vista. Se l’erba è il rimedio per la tua malattia attuale, la cura e annulla le sue penalità al posto dei normali effetti e del nutrimento. Altrimenti agisce come al solito."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Trance — effetto noto",
       "steps": [
         "Può mandarti in trance per 10d4 turni. Durante la trance non puoi scegliere azioni normali. Conserva l’erba se non vuoi correre questo rischio. Se l’erba è il rimedio per la tua malattia attuale, la cura e annulla le sue penalità al posto dei normali effetti e del nutrimento. Altrimenti agisce come al solito."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Debolezza — effetto noto",
       "steps": [
         "Sottrae 1 punto di forza e nutre come una normale erba. Il nutrimento non annulla la perdita dell’attributo. Se l’erba è il rimedio per la tua malattia attuale, la cura e annulla le sue penalità al posto dei normali effetti e del nutrimento. Altrimenti agisce come al solito."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Malattia — effetto noto",
       "steps": [
         "Un personaggio sano che mangia quest’erba rischia di ammalarsi. All’infezione perde 1 punto di Costituzione e poi 1 punto di un attributo casuale ogni 150 turni del giocatore (300 con Tempra) fino alla guarigione. Il riposo non cura la malattia. Un’erba di guarigione, una pozione di guarigione o il Miruvor curano qualsiasi malattia e restituiscono i punti attributo persi. L’erba normalmente nutre. Se è il rimedio per la tua malattia attuale, la cura e restituisce i punti persi, senza infettarti né nutrirti."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "Pezzo di pane nero — effetto noto",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Attivare un’arma da lancio",
       "steps": [
-        "Apri «Cambia arma attiva» e scegli la riga «Throwing» (lancio) dell’arma preparata. Una lancia può avere anche una riga «Melee» (mischia). Per questo esercizio scegli «Throwing». Controlla quale arma e quale scudo saranno attivi e conferma. Salta la lezione per mantenere la disposizione attuale."
+        "Apri «Cambia arma attiva» e scegli la riga «Lancio» dell’arma preparata. Una lancia può avere anche una riga «Mischia». Per questo esercizio scegli «Lancio». Controlla quale arma e quale scudo saranno attivi, poi conferma. Salta la lezione per mantenere l’equipaggiamento attuale."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Seleziona l’arma da impugnare o l’equipaggiamento da indossare.",
     "Select an item to preview.": "Seleziona un oggetto da esaminare.",
     "Select the required item and choose Use.": "Seleziona l’oggetto richiesto e scegli «Usa» (Use).",
-    "Choose a Throwing row, then confirm the change.": "Scegli una riga delle armi da lancio (Throwing) e conferma il cambio.",
+    "Choose a Throwing row, then confirm the change.": "Scegli una riga «Lancio», poi conferma il cambio.",
     "Make the requested selection in the open menu.": "Effettua la scelta richiesta nel menu aperto.",
     "Throw active weapon": "Lancia l’arma attiva",
     "Attack": "Attacca",
@@ -4023,7 +4023,7 @@
     "The game has revealed new information about this item.": "Hai scoperto qualcosa di nuovo su questo oggetto.",
     "Stairs generate a new level. Your current and minimum depth govern the available routes.": "Le scale generano un nuovo livello. I percorsi disponibili dipendono dalla profondità attuale e da quella minima.",
     "Your Health is at or below your warning threshold. Inspect known healing options and the escape route.": "I tuoi punti vita sono pari o inferiori alla soglia di allarme. Controlla le cure note e la via di fuga.",
-    "Voice fuels songs and horns. It does not regenerate while singing; stop singing to recover it.": "Canti e corni consumano voce. Smetti di cantare per rigenerarla.",
+    "Voice fuels songs and horns. It does not regenerate while singing; stop singing to recover it.": "Canti e corni consumano Voce. La Voce non si rigenera mentre canti. Smetti di cantare per recuperarla.",
     "Food is consumed as the game advances. Weakness reduces Strength; starvation damages you and prevents Health regeneration.": "La sazietà diminuisce con il passare dei turni. La debolezza riduce la forza. L’inedia infligge danni e impedisce la rigenerazione della vita.",
     "This is the region you have entered. Read its effects before choosing your route.": "Sei entrato in questa regione. Leggi i suoi effetti prima di scegliere il percorso.",
     "You have entered this cave's environmental region. Check its terrain and your relevant resistances.": "Hai raggiunto una zona particolare della caverna. Esamina il terreno e controlla le tue resistenze ai pericoli del luogo.",
@@ -4047,7 +4047,7 @@
     "Grace": "Grazia",
     "Challenge echo": "Eco della sfida",
     "Elbereth echo": "Eco di Elbereth",
-    "You have updated the game to version 0.9.8. This version adds gameplay tutorials. For consistency, they will be enabled for your next new character, after this one dies. This character will continue without gameplay tutorials.": "La versione 0.9.8 introduce i tutorial. Il personaggio attuale continuerà senza lezioni. Dopo la sua morte saranno disponibili per il prossimo personaggio.",
+    "You have updated the game to version 0.9.8. This version adds gameplay tutorials. For consistency, they will be enabled for your next new character, after this one dies. This character will continue without gameplay tutorials.": "Hai aggiornato il gioco alla versione 0.9.8, che introduce i tutorial. Il personaggio attuale continuerà senza tutorial. Dopo la sua morte, i tutorial si attiveranno per il prossimo personaggio che creerai.",
     "You have updated the game to version 0.9.8. This version adds gameplay tutorials. You are starting a new character, so tutorials are available now.": "Hai aggiornato il gioco alla versione 0.9.8, che introduce i tutorial. Stai iniziando con un nuovo personaggio, quindi sono già disponibili.",
     "Your saved tutorial setting is Disabled. They will stay off until you choose Normal or Extended in Options.": "La modalità salvata è Disattivato. I tutorial resteranno spenti finché non scegli Normale o Esteso nelle opzioni.",
     "Extended is the default. You can choose Disabled, Normal or Extended in Options; changing this setting will not enable tutorials for an older character.": "Esteso è la modalità predefinita. Nelle opzioni puoi scegliere Disattivato, Normale o Esteso. Il cambio non attiva i tutorial per un personaggio di una partita precedente.",

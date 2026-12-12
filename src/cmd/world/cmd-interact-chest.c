@@ -6,6 +6,7 @@
 #include "metarun.h"
 #include "cmd/world/cmd-interact-chest.h"
 #include "ui/question.h"
+#include "ui/ui-language.h"
 
 s16b chest_check(int y, int x)
 {
@@ -4988,13 +4989,13 @@ static bool do_cmd_chest_minigame(int y, int x, s16b o_idx)
     bool pause_before_prompt = false;
     byte trap;
     char title[96];
-    char desc[768];
+    char desc[1024];
     char line[240];
     char effects[480];
     char previous[240];
-    char look_label[64];
-    char disarm_label[64];
-    char open_label[64];
+    char look_label[96];
+    char disarm_label[96];
+    char open_label[128];
     object_type* o_ptr;
     skill_roll_details roll;
 
@@ -5063,8 +5064,8 @@ static bool do_cmd_chest_minigame(int y, int x, s16b o_idx)
     }
     else
     {
-        chest_desc_append(desc, sizeof(desc),
-            "This chest may be trapped. You can inspect it before opening.");
+        chest_desc_append(desc, sizeof(desc), ui_text(
+            "This chest may be trapped. You can inspect it before opening."));
     }
 
     if (!fully_known && looked && !chest_can_look(o_ptr))
@@ -5081,7 +5082,7 @@ static bool do_cmd_chest_minigame(int y, int x, s16b o_idx)
             "then the chest opens.");
     }
 
-    strnfmt(look_label, sizeof(look_label), "Look for trap: %d%%",
+    strnfmt(look_label, sizeof(look_label), ui_text("Look for trap: %d%%"),
         player_skill_check_success_percent(p_ptr->skill_use[S_PER],
             chest_look_difficulty(o_ptr), CHEST_LOOK_DIE_SIDES,
             CHEST_LOOK_DIE_SIDES));
@@ -5089,20 +5090,20 @@ static bool do_cmd_chest_minigame(int y, int x, s16b o_idx)
     score = p_ptr->skill_use[S_PER];
     if (p_ptr->active_ability[S_PER][PER_REWIRE_TRAPS])
         score += 5;
-    strnfmt(disarm_label, sizeof(disarm_label), "Disarm: %d%%",
+    strnfmt(disarm_label, sizeof(disarm_label), ui_text("Disarm: %d%%"),
         player_skill_check_success_percent(
             score, chest_disarm_difficulty(o_ptr), 10, 10));
 
     if (o_ptr->pval > 0)
     {
         strnfmt(open_label, sizeof(open_label),
-            trap_known ? "Open anyway (lock): %d%%" : "Open: %d%%",
+            ui_text(trap_known ? "Open anyway (lock): %d%%" : "Open: %d%%"),
             player_skill_check_success_percent(p_ptr->skill_use[S_PER],
                 chest_lock_difficulty(o_ptr), 10, 10));
     }
     else
     {
-        SDL_strlcpy(open_label, "Open: 100%", sizeof(open_label));
+        strnfmt(open_label, sizeof(open_label), ui_text("Open: %d%%"), 100);
     }
 
 #define CHEST_MENU_ADD(action_, key_, label_, attr_)                          \

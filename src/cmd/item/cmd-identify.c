@@ -450,10 +450,8 @@ extern void ident_on_wield(object_type* o_ptr)
     {
         notice = true;
         msg_format("You have gained the ability '%s'.",
-            b_name
-                + (&b_info[ability_index(
-                       k_ptr->skilltype[0], k_ptr->abilitynum[0])])
-                      ->name);
+            ability_display_name(&b_info[ability_index(
+                    k_ptr->skilltype[0], k_ptr->abilitynum[0])]));
     }
 
     // identify the special item types that grant abilities
@@ -472,10 +470,8 @@ extern void ident_on_wield(object_type* o_ptr)
         {
             notice = true;
             msg_format("You have gained the ability '%s'.",
-                b_name
-                    + (&b_info[ability_index(
-                           e_ptr->skilltype[0], e_ptr->abilitynum[0])])
-                          ->name);
+                ability_display_name(&b_info[ability_index(
+                    e_ptr->skilltype[0], e_ptr->abilitynum[0])]));
         }
     }
 
@@ -488,10 +484,8 @@ extern void ident_on_wield(object_type* o_ptr)
         {
             notice = true;
             msg_format("You have gained the ability '%s'.",
-                b_name
-                    + (&b_info[ability_index(
-                           a_ptr->skilltype[0], a_ptr->abilitynum[0])])
-                          ->name);
+                ability_display_name(&b_info[ability_index(
+                    a_ptr->skilltype[0], a_ptr->abilitynum[0])]));
         }
     }
 

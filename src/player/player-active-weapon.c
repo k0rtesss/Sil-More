@@ -5,6 +5,7 @@
 #include "player/player-upkeep-internal.h"
 #include "player/player-active-weapon.h"
 #include "ui/question.h"
+#include "ui/ui-language.h"
 
 static byte last_ranged_weapon_mode = PLAYER_ACTIVE_WEAPON_RANGED_1;
 static byte pending_active_weapon_mode = PLAYER_ACTIVE_WEAPON_NONE;
@@ -502,13 +503,13 @@ static void ranged_slot_choice_name(char* buf, size_t buflen, int slot)
 
     if (!arrow)
     {
-        strnfmt(buf, buflen, "Quiver: empty (0/%d)",
+        strnfmt(buf, buflen, ui_text("Quiver: empty (0/%d)"),
             QUIVER_ARROW_CAPACITY);
         return;
     }
 
     object_desc(arrow_name, sizeof(arrow_name), arrow, true, 3);
-    strnfmt(buf, buflen, "Quiver: %s; %d/%d total", arrow_name,
+    strnfmt(buf, buflen, ui_text("Quiver: %s; %d/%d total"), arrow_name,
         player_quiver_arrow_count(), QUIVER_ARROW_CAPACITY);
 }
 
@@ -521,6 +522,7 @@ typedef struct active_weapon_choice
     object_type* o_ptr;
     int mode;
     int kind;
+    bool active;
     int target_slot;
     int arrow_item;
     /* The secondary item in INVEN_ARM: a shield or a second melee weapon. */
@@ -1119,14 +1121,14 @@ static void active_weapon_object_choice_name(char* buf, size_t buflen,
 static bool add_active_weapon_choice(active_weapon_choice choices[],
     ui_question_option options[], int capacity, int* count, int item,
     object_type* o_ptr, int mode, int target_slot, int arrow_item,
-    int shield_item, cptr role, cptr weapon_label, cptr shield_label)
+    int shield_item, cptr role, bool active, cptr weapon_label,
+    cptr shield_label)
 {
     active_weapon_choice* choice;
     active_weapon_preview preview;
     char source_label[300];
-    char role_label[32];
-    char* active_marker;
-    bool active = false;
+    cptr role_label;
+    cptr active_label;
 
     if (!choices || !count || *count < 0
         || *count >= capacity || !o_ptr)
@@ -1134,19 +1136,14 @@ static bool add_active_weapon_choice(active_weapon_choice choices[],
         return false;
     }
 
-    SDL_strlcpy(role_label, role ? role : "Weapon", sizeof(role_label));
-    active_marker = strstr(role_label, " [active]");
-    if (active_marker && active_marker[9] == '\0')
-    {
-        *active_marker = '\0';
-        active = true;
-    }
-
+    role_label = ui_text(role);
+    active_label = active ? ui_text("[active]") : "";
     choice = &choices[*count];
     choice->action = ACTIVE_ITEM_SETUP;
     choice->item = item;
     choice->o_ptr = o_ptr;
     choice->mode = mode;
+    choice->active = active;
     choice->kind = (mode == PLAYER_ACTIVE_WEAPON_MELEE)
         ? PLAYER_ACTIVE_WEAPON_KIND_MELEE
         : ((target_slot == INVEN_WIELD
@@ -1167,15 +1164,15 @@ static bool add_active_weapon_choice(active_weapon_choice choices[],
     }
     if (shield_label && shield_label[0])
     {
-        strnfmt(source_label, sizeof(source_label), "%s%s%s + %s",
-            active ? "[active] " : "",
+        strnfmt(source_label, sizeof(source_label), "%s%s%s%s + %s",
+            active_label, active ? " " : "",
             weapon_label ? weapon_label : "",
             item == INVEN_BELT ? " (belt)" : "", shield_label);
     }
     else
     {
-        strnfmt(source_label, sizeof(source_label), "%s%s%s",
-            active ? "[active] " : "",
+        strnfmt(source_label, sizeof(source_label), "%s%s%s%s",
+            active_label, active ? " " : "",
             weapon_label ? weapon_label : "",
             item == INVEN_BELT ? " (belt)" : "");
     }
@@ -1240,8 +1237,6 @@ static void add_ranged_active_weapon_choices(active_weapon_choice choices[],
         if (arrow_count <= 0)
         {
             int choice_index;
-            cptr role = active_bow ? "Ranged [active]" : "Ranged";
-
             ranged_slot_choice_name(quiver_name, sizeof(quiver_name), -1);
             strnfmt(label, sizeof(label), "%s; %s", bow_name, quiver_name);
 
@@ -1250,13 +1245,13 @@ static void add_ranged_active_weapon_choices(active_weapon_choice choices[],
             {
                 add_active_weapon_choice(choices, options, capacity, count,
                     item, bow, PLAYER_ACTIVE_WEAPON_RANGED_1, INVEN_BOW, -1,
-                    ACTIVE_WEAPON_SHIELD_NONE, "Ranged", label, NULL);
+                    ACTIVE_WEAPON_SHIELD_NONE, "Ranged", false, label, NULL);
             }
 
             choice_index = *count;
             if (!add_active_weapon_choice(choices, options, capacity, count,
                     item, bow, PLAYER_ACTIVE_WEAPON_RANGED_1, INVEN_BOW, -1,
-                    -1, role, label,
+                    -1, "Ranged", active_bow, label,
                     has_current_shield ? current_shield_name : NULL))
             {
                 return;
@@ -1283,7 +1278,7 @@ static void add_ranged_active_weapon_choices(active_weapon_choice choices[],
                         true, 3);
                     add_active_weapon_choice(choices, options, capacity,
                         count, item, bow, PLAYER_ACTIVE_WEAPON_RANGED_1,
-                        INVEN_BOW, -1, shield_item, "Ranged", label,
+                        INVEN_BOW, -1, shield_item, "Ranged", false, label,
                         shield_name);
                 }
             }
@@ -1295,9 +1290,6 @@ static void add_ranged_active_weapon_choices(active_weapon_choice choices[],
             int arrow_item = arrow_slots[i];
             int choice_index;
             bool selected = arrow_item == selected_arrow;
-            cptr role = (active_bow && selected)
-                ? "Ranged [active]" : "Ranged";
-
             ranged_slot_choice_name(quiver_name, sizeof(quiver_name),
                 arrow_item);
             strnfmt(label, sizeof(label), "%s; %s", bow_name, quiver_name);
@@ -1307,14 +1299,14 @@ static void add_ranged_active_weapon_choices(active_weapon_choice choices[],
             {
                 add_active_weapon_choice(choices, options, capacity, count,
                     item, bow, PLAYER_ACTIVE_WEAPON_RANGED_1, INVEN_BOW,
-                    arrow_item, ACTIVE_WEAPON_SHIELD_NONE, "Ranged", label,
-                    NULL);
+                    arrow_item, ACTIVE_WEAPON_SHIELD_NONE, "Ranged", false,
+                    label, NULL);
             }
 
             choice_index = *count;
             if (!add_active_weapon_choice(choices, options, capacity, count,
                     item, bow, PLAYER_ACTIVE_WEAPON_RANGED_1, INVEN_BOW,
-                    arrow_item, -1, role, label,
+                    arrow_item, -1, "Ranged", active_bow && selected, label,
                     has_current_shield ? current_shield_name : NULL))
             {
                 return;
@@ -1342,8 +1334,8 @@ static void add_ranged_active_weapon_choices(active_weapon_choice choices[],
                         true, 3);
                     add_active_weapon_choice(choices, options, capacity,
                         count, item, bow, PLAYER_ACTIVE_WEAPON_RANGED_1,
-                        INVEN_BOW, arrow_item, shield_item, "Ranged", label,
-                        shield_name);
+                        INVEN_BOW, arrow_item, shield_item, "Ranged", false,
+                        label, shield_name);
                 }
             }
         }
@@ -1421,7 +1413,7 @@ static void add_melee_and_throwing_active_weapon_choices(
 {
     char label[200];
     char current_shield_name[120];
-    cptr role;
+    bool active;
     int choice_index;
     bool has_current_shield;
     bool has_offhand_weapon = object_is_melee_combat_weapon(
@@ -1434,10 +1426,8 @@ static void add_melee_and_throwing_active_weapon_choices(
         current_shield_name, sizeof(current_shield_name),
         PLAYER_ACTIVE_WEAPON_MELEE, INVEN_WIELD, o_ptr);
 
-    role = (item == INVEN_WIELD && !has_offhand_weapon
-               && current_mode == PLAYER_ACTIVE_WEAPON_MELEE)
-        ? "Melee [active]"
-        : "Melee";
+    active = item == INVEN_WIELD && !has_offhand_weapon
+        && current_mode == PLAYER_ACTIVE_WEAPON_MELEE;
     active_weapon_object_choice_name(label, sizeof(label), o_ptr);
 
     if (has_current_shield
@@ -1445,17 +1435,16 @@ static void add_melee_and_throwing_active_weapon_choices(
     {
         add_active_weapon_choice(choices, options, capacity, count, item,
             o_ptr, PLAYER_ACTIVE_WEAPON_MELEE, INVEN_WIELD, -1,
-            ACTIVE_WEAPON_SHIELD_NONE, "Melee", label, NULL);
+            ACTIVE_WEAPON_SHIELD_NONE, "Melee", false, label, NULL);
     }
 
     choice_index = *count;
     if ((!has_offhand_weapon || active_weapon_offhand_removal_allowed(item))
         && add_active_weapon_choice(choices, options, capacity, count, item,
             o_ptr, PLAYER_ACTIVE_WEAPON_MELEE, INVEN_WIELD, -1,
-            has_offhand_weapon ? ACTIVE_WEAPON_SHIELD_NONE : -1, role,
-            label, has_current_shield ? current_shield_name : NULL)
-        && item == INVEN_WIELD && !has_offhand_weapon
-        && current_mode == PLAYER_ACTIVE_WEAPON_MELEE
+            has_offhand_weapon ? ACTIVE_WEAPON_SHIELD_NONE : -1, "Melee",
+            active, label, has_current_shield ? current_shield_name : NULL)
+        && active
         && default_index)
     {
         *default_index = choice_index;
@@ -1478,19 +1467,16 @@ static void add_melee_and_throwing_active_weapon_choices(
             object_desc(shield_name, sizeof(shield_name), shield, true, 3);
             add_active_weapon_choice(choices, options, capacity, count, item,
                 o_ptr, PLAYER_ACTIVE_WEAPON_MELEE, INVEN_WIELD, -1,
-                shield_item, "Melee", label, shield_name);
+                shield_item, "Melee", false, label, shield_name);
         }
     }
 
     if (!player_can_treat_as_throwing(o_ptr))
         return;
 
-    role = (item == INVEN_WIELD
-               && current_mode == PLAYER_ACTIVE_WEAPON_RANGED_1
-               && player_active_weapon_kind()
-                    == PLAYER_ACTIVE_WEAPON_KIND_THROWING)
-        ? "Throwing [active]"
-        : "Throwing";
+    active = item == INVEN_WIELD
+        && current_mode == PLAYER_ACTIVE_WEAPON_RANGED_1
+        && player_active_weapon_kind() == PLAYER_ACTIVE_WEAPON_KIND_THROWING;
     active_weapon_object_choice_name(label, sizeof(label), o_ptr);
 
     has_current_shield = active_weapon_current_shield_name(
@@ -1501,16 +1487,15 @@ static void add_melee_and_throwing_active_weapon_choices(
     {
         add_active_weapon_choice(choices, options, capacity, count, item,
             o_ptr, PLAYER_ACTIVE_WEAPON_RANGED_1, INVEN_WIELD, -1,
-            ACTIVE_WEAPON_SHIELD_NONE, "Throwing", label, NULL);
+            ACTIVE_WEAPON_SHIELD_NONE, "Throwing", false, label, NULL);
     }
 
     choice_index = *count;
     if (add_active_weapon_choice(choices, options, capacity, count, item,
             o_ptr, PLAYER_ACTIVE_WEAPON_RANGED_1, INVEN_WIELD, -1, -1,
-            role, label, has_current_shield ? current_shield_name : NULL)
-        && item == INVEN_WIELD
-        && current_mode == PLAYER_ACTIVE_WEAPON_RANGED_1
-        && player_active_weapon_kind() == PLAYER_ACTIVE_WEAPON_KIND_THROWING
+            "Throwing", active, label,
+            has_current_shield ? current_shield_name : NULL)
+        && active
         && default_index)
     {
         *default_index = choice_index;
@@ -1534,7 +1519,7 @@ static void add_melee_and_throwing_active_weapon_choices(
             object_desc(shield_name, sizeof(shield_name), shield, true, 3);
             add_active_weapon_choice(choices, options, capacity, count, item,
                 o_ptr, PLAYER_ACTIVE_WEAPON_RANGED_1, INVEN_WIELD, -1,
-                shield_item, "Throwing", label, shield_name);
+                shield_item, "Throwing", false, label, shield_name);
         }
     }
 }
@@ -1613,12 +1598,11 @@ static void add_two_weapon_active_weapon_choices(active_weapon_choice choices[],
             single_offhand.number = 1;
             object_desc(offhand_name, sizeof(offhand_name), &single_offhand,
                 true, 3);
-            strnfmt(offhand_label, sizeof(offhand_label), "Off-hand: %s",
-                offhand_name);
+            strnfmt(offhand_label, sizeof(offhand_label), "%s: %s",
+                ui_text("Off-hand"), offhand_name);
             if (add_active_weapon_choice(choices, options, capacity, count,
                     item, weapon, PLAYER_ACTIVE_WEAPON_MELEE, INVEN_WIELD,
-                    -1, offhand_item,
-                    active ? "Two weapons [active]" : "Two weapons",
+                    -1, offhand_item, "Two weapons", active,
                     main_label, offhand_label) && active)
                 *default_index = choice_index;
         }
@@ -1645,12 +1629,13 @@ static void add_empty_active_hand_choice(active_weapon_choice choices[],
     choice->o_ptr = NULL;
     choice->mode = PLAYER_ACTIVE_WEAPON_MELEE;
     choice->kind = PLAYER_ACTIVE_WEAPON_KIND_MELEE;
+    choice->active = true;
     choice->target_slot = INVEN_WIELD;
     choice->arrow_item = -1;
     choice->shield_item = -1;
     object_wipe(&choice->shield_object);
-    SDL_strlcpy(choice->label, "Melee\t[active] Empty hand",
-        sizeof(choice->label));
+    strnfmt(choice->label, sizeof(choice->label), "%s\t%s %s",
+        ui_text("Melee"), ui_text("[active]"), ui_text("Empty hand"));
     options[*count].key = active_weapon_menu_key(*count);
     options[*count].label = choice->label;
     options[*count].attr = TERM_L_WHITE;
@@ -1798,12 +1783,12 @@ static int active_weapon_filter_item_choices(active_weapon_choice choices[],
         options[kept] = options[i];
         {
             char original_label[sizeof(choices[kept].label)];
-            bool active = strstr(choices[kept].label, "[active]") != NULL;
+            bool active = choices[kept].active;
 
             SDL_strlcpy(original_label, choices[kept].label,
                 sizeof(original_label));
             strnfmt(choices[kept].label, sizeof(choices[kept].label),
-                "%s: %s", active ? "Active setup" : "Make active",
+                "%s: %s", ui_text(active ? "Active setup" : "Make active"),
                 original_label);
         }
         options[kept].label = choices[kept].label;
@@ -1823,7 +1808,7 @@ static void active_item_add_storage_choice(active_weapon_choice choices[],
     choice->item = item;
     choice->o_ptr = player_inventory_object(item);
     choice->arrow_item = -1;
-    SDL_strlcpy(choice->label, label, sizeof(choice->label));
+    SDL_utf8strlcpy(choice->label, ui_text(label), sizeof(choice->label));
     options[*count] = (ui_question_option){ active_weapon_menu_key(*count),
         choice->label, TERM_L_WHITE, disabled };
     (*count)++;
@@ -1904,7 +1889,7 @@ static int ask_active_weapon_menu(cptr title, cptr help,
         setup_count++;
         if (!options[i].disabled)
             group_enabled[group] = true;
-        if (strstr(options[i].label, "[active]"))
+        if (choices[i].active)
             group_active[group] = true;
         if (i == default_index)
             group_icons[group] = object_icons[i];
@@ -1923,8 +1908,9 @@ static int ask_active_weapon_menu(cptr title, cptr help,
         if (!group_counts[group])
             continue;
         strnfmt(group_labels[group], sizeof(group_labels[group]),
-            "%s (%d)%s", group_names[group], group_counts[group],
-            group_active[group] ? " [active]" : "");
+            "%s (%d)%s%s", ui_text(group_names[group]), group_counts[group],
+            group_active[group] ? " " : "",
+            group_active[group] ? ui_text("[active]") : "");
         root_options[root_count] = (ui_question_option){
             active_weapon_menu_key(root_count), group_labels[group],
             TERM_L_WHITE, !group_enabled[group] };

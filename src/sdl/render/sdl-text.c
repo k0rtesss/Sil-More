@@ -510,7 +510,8 @@ void sdl_render_mono_utf8_glyph(TTF_Font* font, float cell_w,
     if (!texture)
         return;
 
-    float render_w = (float)width * (cell_h / (float)height);
+    float render_h = cell_h;
+    float render_w = (float)width * (render_h / (float)height);
     float max_w = (float)cell_span * cell_w;
     if (render_w > max_w) {
         if (origin_x > 0.0f || g_left_panel_debug_dump_rows) {
@@ -521,11 +522,13 @@ void sdl_render_mono_utf8_glyph(TTF_Font* font, float cell_w,
                 (double)cell_h, width, height, (double)render_w,
                 (double)max_w, (unsigned int)(unsigned char)s[0]);
         }
+        render_h *= max_w / render_w;
         render_w = max_w;
     }
     SDL_FRect dst = {
         origin_x + (float)(x + cell_offset) * cell_w + (max_w - render_w) * 0.5f,
-        origin_y + (float)y * cell_h, render_w, cell_h
+        origin_y + (float)y * cell_h + (cell_h - render_h) * 0.5f,
+        render_w, render_h
     };
     SDL_RenderTexture(g_state.renderer, texture, NULL, &dst);
 }

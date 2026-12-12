@@ -9,6 +9,7 @@
 #include "fs/path.h"
 #include "log/log.h"
 #include "sdl-config.h"
+#include "support/utf8.h"
 
 
 /* true if a paragraph break should be output before next p_text_out() */
@@ -192,7 +193,7 @@ static void output_list(cptr list[], int n)
 }
 
 /* Colored version of output_list */
-static void output_list_c(cptr list[], int n, byte attr)
+static void output_list_c(cptr list[], int n, byte attr, bool translate)
 {
     int i;
 
@@ -211,7 +212,7 @@ static void output_list_c(cptr list[], int n, byte attr)
             if (i == n - 1)
                 p_text_out(conjunction);
         }
-        p_text_out_c(attr, ui_text(list[i]));
+        p_text_out_c(attr, translate ? ui_text(list[i]) : list[i]);
     }
 }
 
@@ -500,7 +501,7 @@ static bool describe_slay(const object_type* o_ptr, u32b f1, u32b f4)
         }
 
         /* Output list in red */
-        output_list_c(slays, slcnt, TERM_ORANGE);
+        output_list_c(slays, slcnt, TERM_ORANGE, true);
 
         /* Output end */
         p_text_out(".  ");
@@ -935,8 +936,8 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
     /* Throwing weapons. */
     if (f3 & (TR3_THROWING))
     {
-        good[gc++] = (format(
-            "can be thrown effectively (%d squares)", throwing_range(o_ptr)));
+        good[gc++] = format(ui_text("can be thrown effectively (%d squares)"),
+            throwing_range(o_ptr));
         if (object_is_belt_weapon(o_ptr))
             good[gc++] = "can be placed at the belt (belt passive abilities remain active)";
         else if (!(f4 & TR4_HARNESS_STOWABLE))
@@ -1075,7 +1076,7 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
         p_text_out(ui_text(" you "));
 
         /* Output list in light blue */
-        output_list_c(good, gc, TERM_L_BLUE);
+        output_list_c(good, gc, TERM_L_BLUE, true);
 
         /* Output end (if needed) */
         if (!bc)
@@ -1336,14 +1337,14 @@ static bool describe_abilities(const object_type* o_ptr)
         if (o_ptr->skilltype[i] == S_PER && o_ptr->abilitynum[i] == PER_BANE
             && o_ptr->bane_type[i] > 0 && o_ptr->bane_type[i] < 9)
         {
-            strnfmt(ability_buf[ac], 80, "%s-%s",
-                bane_name[o_ptr->bane_type[i]], b_name + b_ptr->name);
+            ability_format_bane(ability_buf[ac], sizeof(ability_buf[ac]), b_ptr,
+                bane_name[o_ptr->bane_type[i]]);
             ability[ac] = ability_buf[ac];
             ac++;
         }
         else
         {
-            ability[ac++] = b_name + b_ptr->name;
+            ability[ac++] = ability_display_name(b_ptr);
         }
     }
 
@@ -1361,8 +1362,8 @@ static bool describe_abilities(const object_type* o_ptr)
         p_text_out_c(TERM_L_BLUE, (ac == 1 ? ui_text("ability") : ui_text("abilities")));
         p_text_out(": ");
 
-        /* Output list in light blue */
-        output_list_c(ability, ac, TERM_VIOLET);
+        /* Names already use the selected ability language, including English. */
+        output_list_c(ability, ac, TERM_VIOLET, false);
 
         /* Output end (if needed) */
         p_text_out(".  ");
@@ -1690,7 +1691,7 @@ static void object_lore_trim_copy(const char* start, size_t len, char* out,
         len--;
 
     if (len >= out_sz)
-        len = out_sz - 1;
+        len = utf8_safe_prefix_len(start, (int)out_sz - 1);
 
     if (len > 0)
         memcpy(out, start, len);
@@ -2211,6 +2212,13 @@ static bool object_minimum_lookup(char type, int id, char* out, size_t out_sz)
 
     if (!out || out_sz == 0)
         return false;
+    char prefix[] = { 'M', type, '\0' };
+    cptr translated = item_entry(prefix, id, true);
+    if (translated)
+    {
+        object_lore_trim_copy(translated, strlen(translated), out, out_sz);
+        return out[0] != '\0';
+    }
     out[0] = '\0';
     while (line && *line)
     {
@@ -2262,10 +2270,18 @@ static cptr object_minimum_appearance(const object_type* o_ptr)
         && (!raw || !object_lore_text_is_structured(raw) || !strstr(raw, tag)))
         return NULL;
     if (alignment == OBJECT_LORE_ALIGNMENT_NOBLE)
-        return "Appearance: noble.";
+        return item_text("Appearance: noble.");
     if (alignment == OBJECT_LORE_ALIGNMENT_EVIL)
-        return "Appearance: evil.";
+        return item_text("Appearance: evil.");
     return NULL;
+}
+
+/* Keep the same tag selection for translated and original descriptions.
+ * The caller determines whether the kind or affix is known to the player. */
+static cptr object_lore_description(cptr prefix, int id, cptr original)
+{
+    cptr translated = item_entry(prefix, id, true);
+    return translated ? translated : lore_text(original);
 }
 
 cptr object_lore_select_base_text(const object_type* o_ptr, char* out,
@@ -2277,7 +2293,7 @@ cptr object_lore_select_base_text(const object_type* o_ptr, char* out,
     if (!o_ptr || !o_ptr->k_idx || !k_info[o_ptr->k_idx].text)
         return NULL;
 
-    raw = lore_text(k_text + k_info[o_ptr->k_idx].text);
+    raw = object_lore_description("K", o_ptr->k_idx, k_text + k_info[o_ptr->k_idx].text);
     if (minimum_text_mode && object_minimum_catalog())
     {
         if (object_minimum_lookup('K', o_ptr->k_idx, out, out_sz))
@@ -2300,13 +2316,21 @@ cptr object_lore_select_base_text(const object_type* o_ptr, char* out,
     return out;
 }
 
+static void object_lore_out(cptr text)
+{
+    if (streq(item_language(), "en"))
+        p_text_out(text);
+    else
+        lore_output_localized(p_text_out, text);
+}
+
 static bool screen_out_legacy_ego_lore(cptr raw_text)
 {
     if (!raw_text || !raw_text[0])
         return false;
 
     p_text_out("\n\n   ");
-    p_text_out(raw_text);
+    object_lore_out(raw_text);
     return true;
 }
 
@@ -2319,8 +2343,8 @@ static bool screen_out_ego_lore(const object_type* o_ptr)
     bool prefix_structured = false;
     bool suffix_structured = false;
     bool has_description = false;
-    char prefix_buf[1024];
-    char suffix_buf[1024];
+    char prefix_buf[2048];
+    char suffix_buf[2048];
     object_lore_profile profile;
 
     if (!o_ptr || !o_ptr->k_idx || !object_known_p(o_ptr))
@@ -2330,10 +2354,10 @@ static bool screen_out_ego_lore(const object_type* o_ptr)
     ego_sfx = object_ego_suffix(o_ptr);
 
     if (ego_pfx && e_info[ego_pfx].text)
-        prefix_text = lore_text(e_text + e_info[ego_pfx].text);
+        prefix_text = object_lore_description("E", ego_pfx, e_text + e_info[ego_pfx].text);
 
     if (ego_sfx && (ego_sfx != ego_pfx) && e_info[ego_sfx].text)
-        suffix_text = lore_text(e_text + e_info[ego_sfx].text);
+        suffix_text = object_lore_description("E", ego_sfx, e_text + e_info[ego_sfx].text);
 
     if (!prefix_text && !suffix_text)
         return false;
@@ -2361,13 +2385,13 @@ static bool screen_out_ego_lore(const object_type* o_ptr)
 
         if (prefix_buf[0])
         {
-            p_text_out(prefix_buf);
+            object_lore_out(prefix_buf);
             if (suffix_buf[0])
                 p_text_out(" ");
         }
 
         if (suffix_buf[0])
-            p_text_out(suffix_buf);
+            object_lore_out(suffix_buf);
 
         has_description = true;
     }
@@ -2450,7 +2474,7 @@ void object_info_item_header_out(const object_type* o_ptr)
 
 static bool screen_out_head(const object_type* o_ptr)
 {
-    char base_desc_buf[2048];
+    char base_desc_buf[4096];
     cptr base_desc = NULL;
 
     bool has_description = false;
@@ -2479,7 +2503,7 @@ static bool screen_out_head(const object_type* o_ptr)
         if (appearance)
         {
             p_text_out("\n\n   ");
-            p_text_out(appearance);
+            object_lore_out(appearance);
             has_description = true;
         }
 
@@ -2496,7 +2520,7 @@ static bool screen_out_head(const object_type* o_ptr)
         if (base_desc && base_desc[0])
         {
             p_text_out("\n\n   ");
-            p_text_out(base_desc);
+            object_lore_out(base_desc);
             has_description = true;
         }
         if (object_known_p(o_ptr) && (adult_rand_artefacts || !o_ptr->name1))
@@ -2507,7 +2531,7 @@ static bool screen_out_head(const object_type* o_ptr)
                     sizeof(base_desc_buf)))
             {
                 p_text_out("\n\n   ");
-                p_text_out(base_desc_buf);
+                object_lore_out(base_desc_buf);
                 has_description = true;
             }
             if (suffix && suffix != prefix
@@ -2515,7 +2539,7 @@ static bool screen_out_head(const object_type* o_ptr)
                     sizeof(base_desc_buf)))
             {
                 p_text_out("\n\n   ");
-                p_text_out(base_desc_buf);
+                object_lore_out(base_desc_buf);
                 has_description = true;
             }
         }
@@ -2527,7 +2551,8 @@ static bool screen_out_head(const object_type* o_ptr)
         && a_info[o_ptr->name1].text)
     {
         p_text_out("\n\n   ");
-        p_text_out(a_text + a_info[o_ptr->name1].text);
+        object_lore_out(object_lore_description("A", o_ptr->name1,
+            a_text + a_info[o_ptr->name1].text));
         has_description = true;
     }
     else if (object_aware_p(o_ptr) || object_known_p(o_ptr))
@@ -2538,7 +2563,7 @@ static bool screen_out_head(const object_type* o_ptr)
         if (base_desc && base_desc[0])
         {
             p_text_out("\n\n   ");
-            p_text_out(base_desc);
+            object_lore_out(base_desc);
             has_description = true;
         }
 
@@ -2573,7 +2598,8 @@ void note_info_screen(const object_type* o_ptr)
 
     /* Note text */
     Term_gotoxy(text_out_indent, 2);
-    text_out_to_screen(TERM_WHITE, k_text + k_info[o_ptr->k_idx].text);
+    lore_output_localized(text_out, object_lore_description("K", o_ptr->k_idx,
+        k_text + k_info[o_ptr->k_idx].text));
 
     /* Note outro */
     text_out_c(TERM_L_WHITE + TERM_SHADE, steamdeck_controls_active()
@@ -2623,7 +2649,7 @@ static void object_info_screen_multi_body(const object_type** objects,
         }
 
         if (clear_current_line && Term && Term->scr)
-            Term_erase(0, Term->scr->cy, 255);
+            Term_erase(0, Term->scr->cy, Term->wid);
 
         if (headings && headings[i] && headings[i][0])
         {
@@ -2779,7 +2805,8 @@ static bool object_info_screen_capture_build(
         interactive);
     if (target_wid < 20)
         target_wid = 20;
-    term_wid = use_story_font ? preferred_width : target_wid;
+    /* Keep space for UTF-8 bytes separately from the visible cell budget. */
+    term_wid = use_story_font ? preferred_width : target_wid * 4 + 1;
     if (term_wid < target_wid)
         term_wid = target_wid;
     if (term_wid < 20)
@@ -2803,8 +2830,8 @@ static bool object_info_screen_capture_build(
     story_pushed = true;
 
     text_out_hook = use_story_font
-        ? text_out_to_screen_overlay_story : text_out_to_screen;
-    text_out_wrap = use_story_font ? target_wid : 0;
+        ? text_out_to_screen_overlay_story : text_out_to_screen_overlay_mono;
+    text_out_wrap = target_wid;
     text_out_indent = 0;
     new_paragraph = false;
 

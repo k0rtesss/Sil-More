@@ -32,15 +32,21 @@ static void screenshot(cptr name)
 {
     sdl_question_menu_layout_info layout;
     fixture_assert(sdl_question_menu_layout(&layout)); inside(layout.panel);
-    fixture_assert(layout.font_px==sdl_ui_role_font_px(SDL_UI_FONT_BODY));
+    fixture_assert(layout.font_px>0);
+    if(config.bigger_font)
+        fixture_assert(layout.font_px==sdl_ui_role_font_px(SDL_UI_FONT_BODY));
     for(int i=0;i<layout.button_count;i++) {
-        fixture_assert(layout.buttons[i].w>=sdl_ui_min_tap_px());
-        fixture_assert(layout.buttons[i].h>=sdl_ui_min_tap_px());
+        inside(layout.buttons[i]);
+        if(config.bigger_font) {
+            fixture_assert(layout.buttons[i].w>=sdl_ui_min_tap_px());
+            fixture_assert(layout.buttons[i].h>=sdl_ui_min_tap_px());
+        }
     }
     SDL_SetRenderDrawColor(g_state.renderer,0,0,0,255); SDL_RenderClear(g_state.renderer);
     sdl_question_menu_render();
     if(!layout.actions_in_list) for(int i=0;i<layout.button_count;i++)
-        ink(layout.buttons[i],sdl_ui_role_font_px(SDL_UI_FONT_CONTROL));
+        ink(layout.buttons[i],config.bigger_font
+            ? sdl_ui_role_font_px(SDL_UI_FONT_CONTROL) : layout.font_px);
     capture(name);
 }
 static int click(int choice)
@@ -167,26 +173,39 @@ static void write_db(void)
     fixture_assert(file && score_runs_validate_history_db(file,&header)); SDL_CloseIO(file);
 }
 ''' + INIT + r'''
-    static monster_race races[2];
-    static char names[]="\0Azog the Orc Captain\0";
+    static monster_race races[52];
+    static char names[]="\0Azog the Orc Captain\0Orc archer";
     races[1].name=1; races[1].level=19; races[1].flags1=RF1_UNIQUE;
-    r_info=races; r_name=names; limits.r_max=2;
+    races[51].name=sizeof("\0Azog the Orc Captain");
+    r_info=races; r_name=names; limits.r_max=N_ELEMENTS(races);
+    ANGBAND_DIR_HELP=argv[9];
+    score_record_v1 death={.status=SCORE_RECORD_DEAD, .killer_kind=SCORE_KILLER_MONSTER,
+        .killer_race_index=51, .cause_of_death="an Orc archer"};
+    monster_set_language("fr");
+    fixture_assert(!streq(run_history_fate(&death), "an Orc archer"));
+    fixture_assert(streq(run_history_fate(&death), run_history_monster_name(51)));
+    fixture_assert(streq(death.cause_of_death, "an Orc archer"));
+    SDL_strlcpy(death.cause_of_death, "poison", sizeof(death.cause_of_death));
+    fixture_assert(streq(run_history_fate(&death), "poison"));
+    monster_set_language("en");
     char meta_path[64]; SDL_snprintf(meta_path,sizeof(meta_path),".%smetaruns",PATH_SEP);
     ANGBAND_DIR_APEX="."; ANGBAND_DIR_METARUN=meta_path;
     character_generated=false; player.is_dead=true;
     write_db();
-    for(int big=1;big<2;big++) {
+    for(int big=0;big<2;big++) {
         config.bigger_font=big; config.menu_bigger_font[SDL_MENU_FONT_SCORES]=big;
         fixture.active=false;
         modal_stage=inspect_count=0;
+        ANGBAND_DIR_HELP=argv[9]; ui_set_language("en");
         do_cmd_run_history();
         fixture_assert(modal_stage==15 && !g_question_menu.active);
-        ANGBAND_DIR_HELP=argv[9]; ui_set_language("de");
+        ui_set_language("de");
         do_cmd_run_history();
         fixture_assert(modal_stage==19 && !g_question_menu.active);
+        printf("Run History DB/modal %dx%d @%.3f terminal%sx%s %s font: PASS\n",
+            fixture_width,fixture_height,fixture_density,argv[7],argv[8],
+            big ? "Big" : "Normal");
     }
-    printf("Run History DB/modal %dx%d @%.3f terminal%sx%s Big font: PASS\n",
-        fixture_width,fixture_height,fixture_density,argv[7],argv[8]);
     sdl_ui_text_cache_clear(); sdl_story_font_cache_clear(); term_nuke(&view->t);
     SDL_DestroyRenderer(g_state.renderer); SDL_DestroyWindow(g_state.window); TTF_Quit(); SDL_Quit();
 }

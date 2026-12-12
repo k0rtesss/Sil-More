@@ -7,7 +7,7 @@
       "steps": [
         "Witaj w Sil-More. Twoim celem jest odzyskanie Silmarila i ucieczka z Angbandu. Odkrywaj lochy ostrożnie. Kiedy czytasz, świat czeka. „Dalej” otwiera następną stronę, a „Pomiń lekcję” zamyka bieżącą lekcję. Przycisk „Tryb” pozwala wybrać jeden z trybów: Wyłączony, Normalny lub Rozszerzony.",
         "Przed walką znajdź odpowiednią broń i pancerz. Zanim użyjesz przedmiotu lub go założysz, przeczytaj jego opis. Plecak (Pack) służy do przechowywania rzeczy. Na uprzęży (Harness) masz je pod ręką. Atakujesz aktywną bronią.",
-        "Na wolnej posadzce przesuwasz się o jedno pole w wybranym kierunku. Ruch zajmuje czas, więc pobliskie stworzenia mogą działać. Sprawdź, czy na polu docelowym nie ma wroga, pułapki ani niebezpiecznego terenu. „Dalej” wraca do gry, gdzie wybierzesz kolejne działanie."
+        "Na wolnym terenie robisz krok o jedno pole w wybranym kierunku. Ruch zajmuje czas, więc pobliskie stworzenia mogą działać. Sprawdź, czy na polu docelowym nie ma wroga, pułapki ani niebezpiecznego terenu. Wybierz „Dalej”, aby wrócić do gry i zdecydować, co zrobisz."
       ],
       "source_sha256": "54bb70a24ff744c624e83c6bfdfd5d523d6f8de9853aadd150069bdb8ada90fe"
     },
@@ -976,7 +976,7 @@
       "source_sha256": "e2eceddbfc394a4dfb8e722faa0548bc4e326214cbc3f3a497687508a6a94bcf"
     },
     "ability.1.preview": {
-      "title": "Finezyjność (Finesse)",
+      "title": "Finezja (Finesse)",
       "steps": [
         "Zmniejsza podstawę odstępu między trafieniami krytycznymi w zwarciu z 7 do 5. Przy broni o masie 3 lb jedna dodatkowa kość wymaga przewagi 8 zamiast 10, a dwie 16 zamiast 20. Zmieniają się progi krytyczne, bez zmiany ataku i podstawowego rzutu na trafienie."
       ],
@@ -1012,14 +1012,14 @@
       "source_sha256": "2e97001e09564ae733abf6e13ab874a2f66c63464c571acfc910ab73c61e6dc2"
     },
     "ability.6.preview": {
-      "title": "Cios z rozpędu (Follow-Through)",
+      "title": "Kontynuacja ciosu (Follow-Through)",
       "steps": [
         "Po zabiciu wroga w zwarciu możesz przenieść atak na innego sąsiadującego wroga. Sprawdź cele w pobliżu i warunki przysięgi, zanim rozpoczniesz serię ataków."
       ],
       "source_sha256": "967a901f21cca9391d8ba8153999dd4812fcf97015240574e13fa53c507763df"
     },
     "ability.7.preview": {
-      "title": "Przebicie (Impale)",
+      "title": "Przeszycie (Impale)",
       "steps": [
         "Atak bronią drzewcową lub wielkim mieczem może też trafić drugiego wroga bezpośrednio za pierwszym. Ustaw wrogów w linii, aby wykorzystać zasięg."
       ],
@@ -1033,7 +1033,7 @@
       "source_sha256": "a14a80aae03b0767f34724fc757eca0aab60405bcfcc13f965c164c76864e0a8"
     },
     "ability.9.preview": {
-      "title": "Wirujący atak (Whirlwind Attack)",
+      "title": "Wir ciosów (Whirlwind Attack)",
       "steps": [
         "Atak na jednego wroga może też trafić wszystkich innych wrogów obok, jeśli wolnych jest co najmniej pięć sąsiednich pól. Działa również przy „Ataku z flanki” (Flanking) i „Kontrolowanym odwrocie” (Controlled Retreat). Wrogowie mogą cię otoczyć tak ciasno, że zabraknie miejsca na ten atak."
       ],
@@ -1047,7 +1047,7 @@
       "source_sha256": "dff48e40ac60e1150f25692f736130ee93b6665017d121159c5e75960f7cc22f"
     },
     "ability.11.preview": {
-      "title": "Druzgocący cios (Smite)",
+      "title": "Miażdżący cios (Smite)",
       "steps": [
         "Pierwszy cios odpowiedniego ataku dwuręczną bronią do walki wręcz zadaje maksymalne obrażenia z kości, także dodatkowych. Potem tracisz turę na odzyskanie sił, nawet jeśli atak chybił. Ochrona nadal zmniejsza obrażenia."
       ],
@@ -1111,7 +1111,7 @@
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
     "ability.23.preview": {
-      "title": "Przebicie pancerza (Puncture)",
+      "title": "Przebicie (Puncture)",
       "steps": [
         "Jeśli pancerz całkowicie pochłonie obrażenia od strzały, ta zdolność i tak zadaje 5 obrażeń. Strzała musi trafić."
       ],
@@ -1154,14 +1154,14 @@
       "source_sha256": "5679ac475883919df60f563d3f694cd4168449608cc05301e64118a1d77be803"
     },
     "ability.29.preview": {
-      "title": "Strzelanie w ruchu (Skirmishing)",
+      "title": "Potyczka (Skirmishing)",
       "steps": [
         "Jeśli w poprzedniej turze wykonasz ruch i masz tylko lekki pancerz, strzał z łuku kosztuje pół tury. Pierwsza zmiana między łukami przed następną czynnością nie zużywa tury."
       ],
       "source_sha256": "b083273628ee1987646855972f460e37eb1db2037ccb75eecd939f45cfd8f1b4"
     },
     "ability.40.preview": {
-      "title": "Unik w ruchu (Dodging)",
+      "title": "Zwody (Dodging)",
       "steps": [
         "Zyskujesz +3 do uniku, po ruchu w poprzedniej turze, o ile nosisz tylko lekki pancerz. Zatrzymanie się lub cięższy pancerz wyłącza premię."
       ],
@@ -1182,7 +1182,7 @@
       "source_sha256": "3bb3d1d66190297060f752cd40dfe3a92e452d8a6dec7967e29544dd7eb7e97d"
     },
     "ability.43.preview": {
-      "title": "Walka w otoczeniu (Crowd Fighting)",
+      "title": "Walka w okrążeniu (Crowd Fighting)",
       "steps": [
         "Zmniejsza premię wrogów za otoczenie cię o połowę. Wąskie przejście nadal ogranicza liczbę atakujących."
       ],
@@ -1210,7 +1210,7 @@
       "source_sha256": "94e82e5b60c86c3622886e8a94ddfeacc803b33c055a32ab2997c53e672a63b8"
     },
     "ability.47.preview": {
-      "title": "Używanie ciężkiego pancerza (Heavy Armour Use)",
+      "title": "Ciężki pancerz (Heavy Armour Use)",
       "steps": [
         "Każde pełne 15 lb noszonego pancerza daje 1 stały punkt ochrony fizycznej. Na przykład 30 lb daje 2 punkty ochrony. Zapis Xd1 oznacza wynik stały, a 1dX losowy. Premia nie chroni przed obrażeniami od żywiołów. Krótkie i długie kolczugi dają też +1 do uniku."
       ],
@@ -1266,7 +1266,7 @@
       "source_sha256": "2eca0dfe349508df46e564e5cf31b854962f69510e5bceb68895d2b06b0f9ebb"
     },
     "ability.64.preview": {
-      "title": "Oportunista (Opportunist)",
+      "title": "Wykorzystanie okazji (Opportunist)",
       "steps": [
         "Możesz zaatakować w zwarciu bez zużycia tury, gdy sąsiedni wróg odchodzi od ciebie. Odwrót wroga daje okazję do uderzenia, jeśli spełnione są zwykłe warunki ataku."
       ],
@@ -1371,7 +1371,7 @@
       "source_sha256": "344ae6b5aa841ef6d9138e785ec0722b46710f0cbb5a244360a2952bb8c496c3"
     },
     "ability.101.preview": {
-      "title": "Przekazywanie mocy (Channeling)",
+      "title": "Przenoszenie ładunków (Channeling)",
       "steps": [
         "Automatycznie rozpoznajesz kostury i rogi. Polecenie „Przenieś ładunki” (Channel) przenosi ładunki z odpowiedniego kostura na posadzce do kostura, który niesiesz. Rogi zużywają 10 punktów głosu zamiast 20, a klejnoty ładowania przywracają dwa razy więcej ładunków."
       ],
@@ -1385,7 +1385,7 @@
       "source_sha256": "53b3da93c4eda8e43c425fd1be112124d0d2b546ca7fefeab7fe3d183faaad64"
     },
     "ability.103.preview": {
-      "title": "Groźna postawa (Formidable)",
+      "title": "Postrach (Formidable)",
       "steps": [
         "Zabijanie w zwarciu przeraża widocznych wrogów. Twoje rany przestają dodawać wrogom odwagi. W walce może to złamać morale grupy."
       ],
@@ -1413,7 +1413,7 @@
       "source_sha256": "5fbae887e1a8f6b3c9c211794dd6784a40417dc79a491d26d2f33f9318624ec8"
     },
     "ability.107.preview": {
-      "title": "Wytrzymałość (Hardiness)",
+      "title": "Hart (Hardiness)",
       "steps": [
         "Daje jeden poziom odporności na trucizny. Ryzyko choroby maleje o połowę, a choroba obniża cechę co 300 tur postaci zamiast co 150. Obecne zatrucie mija z czasem lub po użyciu odtrutki. Choroba wymaga odrębnego leczenia."
       ],
@@ -1658,7 +1658,7 @@
       "source_sha256": "48b323dd71972cd95ac6ed9f81c5b5489b2f3ace5cb01b8aa9d86d2e38a59f0a"
     },
     "ability.161.preview": {
-      "title": "Kuźnia Aulëgo (Aulë's Forge)",
+      "title": "Kuźnia Aulego (Aulë's Forge)",
       "steps": [
         "„Kuźnia Aulëgo” ulepsza „Arcydzieło”. Ponad zwykły limit wydajesz 1 bazowy punkt kowalstwa za każde 2 punkty nadwyżki trudności, zaokrąglając koszt w górę. Maksymalna nadwyżka to dwukrotność bazowego kowalstwa. Nagroda za zadanie zastępuje mniej wydajną zasadę „Arcydzieła”."
       ],
@@ -1707,7 +1707,7 @@
       "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
     },
     "ability.168.preview": {
-      "title": "Zguba unikatowych wrogów (Unique Bane)",
+      "title": "Zguba wyjątkowych potworów (Unique Bane)",
       "steps": [
         "„Zguba unikatowych wrogów” to nagroda za zadanie dająca +3 do ataku i uniku przeciw unikatowym potworom."
       ],
@@ -2461,21 +2461,21 @@
       "steps": [
         "Wprowadza w szał na 10d4 tur. Daje +1 do Siły i Kondycji, -1 do Zręczności i Gracji, specjalny atak wręcz oraz odporność na strach. Szał ogranicza świadomość otoczenia i Skradanie. Zioło daje też zwykłe pożywienie. Jeśli leczy twoją obecną chorobę, usuwa ją i przywraca utracone przez nią punkty cech bez wywoływania szału ani dostarczania pożywienia. W przeciwnym razie działa normalnie."
       ],
-      "source_sha256": "616ca8499f908903e134e6fe9d3fabd14444e1c12310d4b4304065a1318810e1"
+      "source_sha256": "1498ab141f8e0770e80a0cab784a5932f34cfbfe218936dfd197de8c9b7e3dae"
     },
     "effect.381": {
       "title": "Pożywienie — znany efekt",
       "steps": [
         "Zapewnia pożywienie na około 2000 zwykłych tur. Rzeczywiste tempo zużycia zależy od bieżących modyfikatorów. Jeśli to zioło leczy twoją obecną chorobę, zamiast zwykłego efektu i pożywienia usuwa ją i przywraca utracone przez nią punkty cech. W przeciwnym razie działa normalnie."
       ],
-      "source_sha256": "a8621b751b5fbc4f405a9d2e4c7136d8e04f47ca873476c7cfaf23ea86be66a2"
+      "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
       "title": "Groza — znany efekt",
       "steps": [
         "Jeśli nie zadziała ochrona przed strachem, zioło wywołuje strach na 10d4 tur i przyspiesza na 5d4 tur. Ochrona przed strachem zapobiega również przyspieszeniu. Zioło dostarcza zwykłego pożywienia. Jeśli to zioło leczy twoją obecną chorobę, zamiast zwykłego efektu i pożywienia usuwa ją i przywraca utracone przez nią punkty cech. W przeciwnym razie działa normalnie."
       ],
-      "source_sha256": "5b77dbfdeeef100f3f8328f96e08cdb72200ab12abb9767e2154fa08863e8094"
+      "source_sha256": "ef5872eb9856c82b1e29b5589fda25efc1c818c66800e4b41705c7aa08741efe"
     },
     "effect.383": {
       "title": "Leczenie — znany efekt",
@@ -2489,42 +2489,42 @@
       "steps": [
         "Przywraca do 3 utraconych punktów każdej cechy i dostarcza zwykłego pożywienia. Kary od wyposażenia pozostają. Jeśli to zioło leczy twoją obecną chorobę, zamiast zwykłego efektu i pożywienia usuwa ją i przywraca utracone przez nią punkty cech. W przeciwnym razie działa normalnie."
       ],
-      "source_sha256": "e3a464206778421f8b685812d6e57e4173f32bd6c783f1b1044c41b29e41b990"
+      "source_sha256": "8961b309569ee04814628bd76c7b3fdf861aea58cb18d4625a8fa50fb45b988c"
     },
     "effect.385": {
       "title": "Pustka — znany efekt",
       "steps": [
         "Zmniejsza zapas pożywienia o około 1000 zwykłych tur. Zwykły efekt może nasilić głód. Jeśli to zioło leczy twoją obecną chorobę, zamiast zwykłego efektu i pożywienia usuwa ją i przywraca utracone przez nią punkty cech. W przeciwnym razie działa normalnie."
       ],
-      "source_sha256": "5ce314f56c8b5bbb09224dbe1ae73c4448bb2b21642b42de198d56235d58eba6"
+      "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
     "effect.386": {
       "title": "Wizje — znany efekt",
       "steps": [
         "Powoduje halucynacje na 80d4 tur, ale leczy ślepotę. Pamiętaj o tym, jeśli chcesz odzyskać wzrok. Jeżeli to zioło leczy twoją obecną chorobę, zamiast zwykłego efektu i pożywienia usuwa chorobę oraz jej kary. W innym przypadku działa normalnie."
       ],
-      "source_sha256": "d4af33310edc714d7dc791d722681897d60c44f96a224c7f31efc4adf27f6152"
+      "source_sha256": "5500fdfb502098588b921d307ec366bcc028b81db2fc676422cd33d686a812a5"
     },
     "effect.387": {
       "title": "Trans — znany efekt",
       "steps": [
         "Może wprowadzić cię w trans na 10d4 tur. W transie nie możesz wybierać zwykłych działań. Zachowaj zioło, jeśli nie chcesz ryzykować. Jeśli to lekarstwo na obecną chorobę, usuwa chorobę i jej kary zamiast dawać zwykły efekt i pożywienie. W przeciwnym razie działa normalnie."
       ],
-      "source_sha256": "70d7af1837e5e5324332e530c2910b4346e5be2903f0da882e2b292c57511c45"
+      "source_sha256": "ea4948992f10c5db1d9e4913ad7e8592f8ec7ccadecf8815cbf73b30096b8852"
     },
     "effect.388": {
       "title": "Słabość — znany efekt",
       "steps": [
         "Obniża Siłę o 1 i dostarcza zwykłego pożywienia. Pożywienie nie cofa utraty Siły. Jeśli to zioło leczy twoją obecną chorobę, zamiast zwykłego efektu i pożywienia usuwa ją i przywraca utracone przez nią punkty cech. W przeciwnym razie działa normalnie."
       ],
-      "source_sha256": "990fd3d5b050fd0a4ae48e266ac26a598e4ac98b8ebbb5419ff79a90cd2e797b"
+      "source_sha256": "e49b41d34a863d3e0d2d5ee4fd0c3c75892f153f868389d5a6a9e6c5497c6602"
     },
     "effect.389": {
       "title": "Choroba — znany efekt",
       "steps": [
         "Zwykle może zarazić zdrową postać. Zakażenie daje -1 do Kondycji, a następnie -1 do losowej cechy co 150 tur gracza (co 300 z Wytrzymałością) aż do wyleczenia. Odpoczynek nie leczy. Zioło Leczenia, mikstura Leczenia lub Miruvor leczą każdą chorobę. Wyleczenie przywraca utracone przez nią punkty cech. Zioło daje zwykłe pożywienie. Jeśli leczy twoją obecną chorobę, usuwa ją i zwraca utracone punkty bez zakażenia ani dostarczania pożywienia. W przeciwnym razie działa normalnie."
       ],
-      "source_sha256": "1a36c79391b42d1d2638cd6767a512eb3c82dd50246dd4fe8ef6905e585cba05"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
     },
     "effect.399": {
       "title": "Kawałek ciemnego chleba — znany efekt",
@@ -2557,7 +2557,7 @@
     "item.throwing.active": {
       "title": "Wybierz aktywną broń miotaną",
       "steps": [
-        "Otwórz zmianę aktywnego wyposażenia (Change Active) i wybierz wiersz miotania (Throwing) dla przygotowanej broni. Włócznia może mieć osobny wiersz walki wręcz (Melee). Do ćwiczenia wybierz miotanie. Sprawdź, która broń i tarcza będą aktywne, a potem potwierdź. Pomiń lekcję, jeśli chcesz zachować obecny układ."
+        "Otwórz „Zmień aktywną broń” (Change Active) i wybierz wiersz „Rzucanie” (Throwing) dla przygotowanej broni. Włócznia może mieć osobny wiersz „Walka wręcz” (Melee). Do ćwiczenia wybierz „Rzucanie”. Sprawdź, która broń i tarcza będą aktywne, a potem potwierdź. Pomiń lekcję, jeśli chcesz zachować obecny układ."
       ],
       "source_sha256": "662ec2eb8ad97fb769090a4913e0b68ab4d71aced3adbc81527c8eb1e290c922"
     },
@@ -2578,7 +2578,7 @@
     "item.bow.active": {
       "title": "Wybierz aktywny łuk",
       "steps": [
-        "W menu zmiany aktywnego wyposażenia (Change Active) wybierz przygotowany łuk. Sprawdź, która broń i tarcza będą aktywne. Potwierdź, aby ukończyć ćwiczenie, lub pomiń, aby zachować obecne ustawienie."
+        "W menu „Zmień aktywną broń” (Change Active) wybierz przygotowany łuk. Sprawdź, która broń i tarcza będą aktywne. Potwierdź, aby ukończyć ćwiczenie, lub pomiń, aby zachować obecne ustawienie."
       ],
       "source_sha256": "2d8fa1bb9295b295f10c11bee1f9d9664ea80d3f8da2f3e27a6accc8b64a4642"
     },
@@ -3215,14 +3215,14 @@
     "monster.rf3_res_fire": {
       "title": "Odporność na ogień",
       "steps": [
-        "To stworzenie nie otrzymuje obrażeń od ognia i lawy ani od dodatkowych kości broni zaklętej odpowiednim żywiołem. Zwykłe obrażenia broni nadal mogą je zranić."
+        "To stworzenie nie otrzymuje obrażeń od ognia i lawy ani od dodatkowych kości broni zaklętej odpowiednim żywiołem. Wybierz inny rodzaj obrażeń lub polegaj na zwykłych obrażeniach broni."
       ],
       "source_sha256": "fc89dbd4a5ed6154e01ca871a8b88f762add3111ae2d08173c4fac590cebe4ff"
     },
     "monster.rf3_res_cold": {
       "title": "Odporność na zimno",
       "steps": [
-        "To stworzenie nie otrzymuje obrażeń od zimna ani od dodatkowych kości broni zaklętej odpowiednim żywiołem. Zwykłe obrażenia broni nadal mogą je zranić."
+        "To stworzenie nie otrzymuje obrażeń od zimna ani od dodatkowych kości broni zaklętej odpowiednim żywiołem. Wybierz inny rodzaj obrażeń lub polegaj na zwykłych obrażeniach broni."
       ],
       "source_sha256": "82c30672ee3c921a24d9a9ebc96ea56a5f5669dd87211845917c1ab41911389e"
     },
@@ -3950,7 +3950,7 @@
     "Select the equipment you want to wear or wield.": "Wybierz wyposażenie, które chcesz założyć lub wziąć do ręki.",
     "Select an item to preview.": "Wybierz przedmiot do obejrzenia.",
     "Select the required item and choose Use.": "Wybierz wskazany przedmiot i polecenie „Użyj” (Use).",
-    "Choose a Throwing row, then confirm the change.": "Wybierz wiersz broni do rzucania (Throwing) i zatwierdź zmianę.",
+    "Choose a Throwing row, then confirm the change.": "Wybierz wiersz „Rzucanie” (Throwing) i potwierdź zmianę.",
     "Make the requested selection in the open menu.": "Dokonaj wskazanego wyboru w otwartym menu.",
     "Throw active weapon": "Rzuć aktywną bronią",
     "Attack": "Atakuj",

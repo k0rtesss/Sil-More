@@ -21,6 +21,7 @@ CHECKS = r'''
 #define assert(expr) do { if (!(expr)) { fprintf(stderr, "%s (%d)\n", #expr, __LINE__); exit(1); } } while (0)
 static const char *input_sequence, *expected_name, *expected_status;
 static bool saw_expected, saw_status;
+static bool checking_language;
 static bool touch, portrait;
 static cptr active_locale;
 static int toggle_count;
@@ -85,12 +86,18 @@ static int handle_fixture_touch(int operation)
             UI_MENU_CLICK_PRIMARY, NULL));
     } else if (operation == 'a') {
         assert(touch_button("Learn") != touch_button("Train"));
+        /* In the phone layout, the Bulgarian name for Knock Back used to
+         * leave just its final letter on a separate line. */
+        if (portrait && streq(active_locale, "bg") && !get_sdl_menu_bigger_font())
+            assert(screen_contains(ability_display_name(
+                &b_info[ability_index(S_MEL, MEL_KNOCK_BACK)])));
         /* Tapping the already selected ability should keep browsing. */
         for (int y = 0; y < Term->hgt; y++) {
             char row[256];
             memcpy(row, Term->scr->c[y], Term->wid);
             row[Term->wid] = '\0';
-            if (strstr(row, ui_text("Power")) && ui_menu_click_handle_cell(0, y))
+            if (strstr(row, ability_display_name(&b_info[ability_index(S_MEL, MEL_POWER)]))
+                && ui_menu_click_handle_cell(0, y))
                 return UI_MENU_CLICK_WAKE_KEY;
         }
         assert(false);
@@ -139,7 +146,8 @@ static errr terminal_extra(int action, int value)
     }
     if (*input_sequence == ESCAPE && (expected_name || expected_status)) {
         char row[256], heading[160];
-        if (expected_name) strnfmt(heading, sizeof(heading), "%s:", expected_name);
+        if (expected_name)
+            strnfmt(heading, sizeof(heading), checking_language ? "%s" : "%s:", expected_name);
         for (int y = 0; y < Term->hgt; y++) {
             assert(Term->wid < sizeof(row));
             memcpy(row, Term->scr->c[y], Term->wid);
@@ -166,6 +174,8 @@ static void browse(cptr keys, cptr name)
     saw_status = false;
     Term_flush();
     do_cmd_ability_screen();
+    if (name && !saw_expected)
+        fprintf(stderr, "Missing %s (UI %s, abilities %s)\n", name, ui_language(), ability_language());
     assert(!*input_sequence && (!name || saw_expected));
     assert(p_ptr->new_exp == before.new_exp);
     assert(p_ptr->energy_use == before.energy_use);
@@ -191,6 +201,8 @@ static void check_shortcuts(void)
 static void check_localized_status(void)
 {
     const char* locales[] = {"ja", "ru", "it"};
+    /* Check localized status text alongside explicitly English ability names. */
+    ability_set_language("en");
     p_ptr->skill_base[S_MEL] = 0;
     for (size_t i = 0; i < N_ELEMENTS(locales); ++i) {
         ui_set_language(locales[i]);
@@ -200,6 +212,62 @@ static void check_localized_status(void)
         assert(saw_status);
     }
     puts("Japanese, Russian, and Italian locked labels fit in their ability rows PASS.");
+    expected_status = NULL;
+    ability_set_language("ui");
+}
+
+static void check_ability_languages(void)
+{
+    size_t count;
+    const tutorial_locale* locales = tutorial_available_locales(&count);
+    const ability_type *power = &b_info[ability_index(S_MEL, MEL_POWER)];
+    cptr english = b_name + power->name;
+    checking_language = true;
+    ui_set_language("fr");
+    assert(streq(ability_display_name(power), "Puissance"));
+    ability_set_language("en");
+    assert(streq(ability_display_name(power), english));
+    assert(streq(ability_display_effect(power), b_text + power->effect));
+    assert(streq(ability_display_lore(power), b_text + power->text));
+    browse("\033", english);
+    ui_set_language("en");
+    for (size_t i = 1; i < count; ++i) {
+        ability_set_language(locales[i].code);
+        assert(streq(ui_language(), "en"));
+        assert(!streq(ability_display_name(power), english));
+        for (int id = 0; id < z_info->b_max; ++id) {
+            const ability_type *ability = &b_info[id];
+            if (!ability->name) continue;
+            assert(ability_display_name(ability) != b_name + ability->name);
+            assert(ability_display_effect(ability) != b_text + ability->effect);
+            cptr lore = ability_display_lore(ability);
+            assert(lore && *lore && !streq(lore, b_text + ability->text));
+            op_ptr->opt[OPT_generic] = true;
+            cptr alternate = ability_display_lore(ability);
+            assert(alternate && *alternate && !streq(alternate, lore));
+            assert(!streq(alternate, b_text + ability->text));
+            op_ptr->opt[OPT_generic] = false;
+        }
+        browse("\033", ability_display_name(power));
+    }
+    assert(streq(english, "Power"));
+    ability_set_language("ja");
+    cptr japanese = ability_display_name(power);
+    ui_preview_language("ru");
+    assert(streq(ability_language(), "ja") && ability_display_name(power) == japanese);
+    /* A missing pack must preserve the template even with a non-English UI. */
+    ui_language_cleanup();
+    cptr help = ANGBAND_DIR_HELP;
+    ANGBAND_DIR_HELP = ANGBAND_DIR_DATA;
+    assert(ability_display_name(power) == english);
+    assert(ability_display_effect(power) == b_text + power->effect);
+    assert(ability_display_lore(power) == b_text + power->text);
+    ANGBAND_DIR_HELP = help;
+    ui_language_cleanup();
+    ui_preview_language("en");
+    checking_language = false;
+    ability_set_language("ui");
+    puts("Ability names and effects from real templates, independent UI and English override PASS.");
 }
 
 static void check_touch_localization(void)
@@ -247,7 +315,7 @@ def main():
         "assert(argc==3);", "assert(argc==4); ANGBAND_DIR_HELP=argv[3];")
     source = OUT / "check.c"
     source.write_text(prefix + CHECKS + setup +
-                      "    check_shortcuts(); check_localized_status(); check_touch_localization(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
+                      "    check_shortcuts(); check_ability_languages(); check_localized_status(); check_touch_localization(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
     cmake = BUILD / "CMakeFiles/sil-more.dir"
     objects = shlex.split((cmake / "objects1.rsp").read_text())
     response = OUT / "objects.rsp"

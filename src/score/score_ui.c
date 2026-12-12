@@ -227,20 +227,6 @@ static void score_ui_put_fit(byte attr, cptr text, int row, int col, int term_wi
     Term_putstr(col, row, max, attr, text);
 }
 
-static char run_history_status_short(score_record_status status)
-{
-    switch (status) {
-    case SCORE_RECORD_ALIVE:
-        return 'A';
-    case SCORE_RECORD_DEAD:
-        return 'D';
-    case SCORE_RECORD_ESCAPED:
-        return 'E';
-    default:
-        return '?';
-    }
-}
-
 static void run_history_build_high_score(const score_record_v1* rec, high_score* out)
 {
     if (!out) return;
@@ -497,7 +483,7 @@ static void truncate_preserving_words(const char* src, char* dst, size_t dst_siz
         cut = candidate;
 
     char head[64];
-    strnfmt(head, sizeof(head), "%.*s", cut, src);
+    strnfmt(head, sizeof(head), "%.*s", utf8_safe_prefix_len(src, cut), src);
     int head_len = (int)strlen(head);
     while (head_len > 0 && isspace((unsigned char)head[head_len - 1]))
         head[--head_len] = '\0';
@@ -534,7 +520,7 @@ static void truncate_with_ellipsis(const char* src, char* dst, size_t dst_size,
         return;
     }
 
-    strnfmt(dst, dst_size, "%.*s...", max_width - 3, src);
+    strnfmt(dst, dst_size, "%.*s...", utf8_safe_prefix_len(src, max_width - 3), src);
 }
 
 static int run_history_detail_body_rows(int term_hgt, int first_row)
@@ -765,7 +751,7 @@ static void score_ui_build_score_factors(const score_breakdown* breakdown,
     score_ui_append_points_factor(increases, increases_len, &have_increase,
         ui_text("Silmarils"), breakdown->silmaril_points);
     score_ui_append_points_factor(increases, increases_len, &have_increase,
-        "Morgoth", breakdown->morgoth_points);
+        ui_text("Morgoth"), breakdown->morgoth_points);
     score_ui_append_points_factor(increases, increases_len, &have_increase,
         breakdown->morgoth_slain && !breakdown->escaped
             ? ui_text("victory") : ui_text("escape"),
@@ -876,23 +862,23 @@ static void score_ui_build_halls_card(const high_score* entry, int place,
     {
         if (silmarils > 0 || morgoth)
             SDL_strlcpy(outcome,
-                "Escaped the iron hells and bore the light back to Valinor.",
+                ui_text("Escaped the iron hells and bore the light back to Valinor."),
                 outcome_len);
         else
             SDL_strlcpy(outcome,
-                "Escaped the iron hells of Angband empty-handed.",
+                ui_text("Escaped the iron hells of Angband empty-handed."),
                 outcome_len);
     }
     else if (alive)
-        SDL_strlcpy(outcome, "Lives still, deep within Angband's vaults.",
+        SDL_strlcpy(outcome, ui_text("Lives still, deep within Angband's vaults."),
             outcome_len);
     else if (morgoth)
         strnfmt(outcome, outcome_len,
-            "Victorious over Morgoth's illusion; fate: %s.",
-            (entry && entry->how[0]) ? entry->how : "unknown");
+            ui_text("Victorious over Morgoth's illusion; fate: %s."),
+            (entry && entry->how[0]) ? entry->how : ui_text("unknown"));
     else
         strnfmt(outcome, outcome_len, ui_text("Slain by %s at %s ft."),
-            (entry && entry->how[0]) ? entry->how : "an unknown doom",
+            (entry && entry->how[0]) ? entry->how : ui_text("an unknown doom"),
             depth_commas);
 
     if (date[0])
@@ -908,14 +894,14 @@ static void score_ui_build_halls_card(const high_score* entry, int place,
 
     honors[0] = '\0';
     if (silmarils > 0)
-        strnfmt(honors, honors_len, ui_text("%d Silmaril%s"), silmarils,
-            silmarils == 1 ? "" : "s");
+        strnfmt(honors, honors_len,
+            silmarils == 1 ? ui_text("%d Silmaril") : ui_text("%d Silmarils"),
+            silmarils);
     if (morgoth)
     {
         if (honors[0])
-            SDL_strlcat(honors, ui_text("  |  Morgoth"), honors_len);
-        else
-            SDL_strlcpy(honors, "Morgoth", honors_len);
+            SDL_strlcat(honors, "  |  ", honors_len);
+        SDL_strlcat(honors, ui_text("Morgoth"), honors_len);
     }
     if (escaped && !honors[0])
         SDL_strlcpy(honors, ui_text("Escaped"), honors_len);
@@ -957,7 +943,7 @@ static char display_scores_pages(const high_score* entries, int count,
         ui_menu_click_set_hover_enabled(true);
         ui_menu_click_set_outside_cancel_enabled(true);
         sdl_halls_screen_begin(
-            "Here are remembered the fates of those who entered Angband.",
+            ui_text("Here are remembered the fates of those who entered Angband."),
             ui_text("No memorials have yet been inscribed."), false,
             SCORE_CLICK_EXIT);
         sdl_halls_screen_set_empty(ui_text("No recorded heroes yet."));
@@ -1047,7 +1033,7 @@ static char display_scores_pages(const high_score* entries, int count,
                 score_view_order_label(order), detailed ? ui_text("full") : ui_text("brief"),
                 page + 1, total_pages);
             sdl_halls_screen_begin(
-                "Here are remembered the fates of those who entered Angband.",
+                ui_text("Here are remembered the fates of those who entered Angband."),
                 page_status, detailed, SCORE_CLICK_EXIT);
         }
 
@@ -1570,7 +1556,7 @@ static const char* run_history_monster_name(u16b r_idx)
 {
     if (!r_info || !r_name || !z_info || r_idx == 0 || r_idx >= z_info->r_max)
         return ui_text("<unknown>");
-    return r_name + r_info[r_idx].name;
+    return monster_display_name(r_idx);
 }
 static void run_history_format_timestamp(u32b utc, bool include_time,
                                          char* out, size_t out_len)
@@ -1596,6 +1582,30 @@ static void run_history_format_timestamp(u32b utc, bool include_time,
     }
 }
 
+static cptr run_history_fate(const score_record_v1* rec)
+{
+    /* The persisted English sentinel is also used to identify live scores. */
+    if (rec->status == SCORE_RECORD_ALIVE || streq(rec->cause_of_death, "(alive and well)"))
+        return ui_text("Living");
+    /* Localize only a recorded monster name. A poison death or an account
+     * written while hallucinating can name a different cause altogether. */
+    int race = rec->killer_race_index;
+    if (rec->killer_kind == SCORE_KILLER_MONSTER && race > 0 && z_info
+        && race < z_info->r_max && r_info && r_name && r_info[race].name)
+    {
+        cptr cause = rec->cause_of_death;
+        if (prefix(cause, "a ")) cause += 2;
+        else if (prefix(cause, "an ")) cause += 3;
+        cptr original = r_name + r_info[race].name;
+        if (streq(cause, original))
+        {
+            cptr name = monster_display_name(race);
+            if (name != original) return name;
+        }
+    }
+    return rec->cause_of_death;
+}
+
 static void run_history_build_summary(const char* player,
                                       const score_record_v1* rec,
                                       char* out, size_t out_len)
@@ -1610,13 +1620,13 @@ static void run_history_build_summary(const char* player,
     }
 
     const char* name = (player && *player) ? player : NULL;
-    const char* cause = rec->cause_of_death[0] ? rec->cause_of_death : NULL;
+    const char* cause = run_history_fate(rec);
 
-    if (name && cause) {
+    if (name && *cause) {
         strnfmt(out, out_len, "%s: %s", name, cause);
     } else if (name) {
         SDL_strlcpy(out, name, out_len);
-    } else if (cause) {
+    } else if (*cause) {
         SDL_strlcpy(out, cause, out_len);
     } else {
         SDL_strlcpy(out, ui_text("<unknown>"), out_len);
@@ -1917,7 +1927,9 @@ static void run_history_show_native_list(run_history_entry* entries, int count)
                     : (rec->savefile_hint[0] ? rec->savefile_hint : ui_text("Unknown hero")),
                 date, score_run_status_label(rec->status), rec->exit_depth * 50,
                 entries[i].rating, (unsigned)rec->silmarils,
-                rec->cause_of_death[0] ? rec->cause_of_death : ui_text("No fate recorded"));
+                rec->status == SCORE_RECORD_ALIVE ? ""
+                    : (rec->cause_of_death[0] ? run_history_fate(rec)
+                                              : ui_text("No fate recorded")));
             sdl_question_menu_add_entry(i, "", card, TERM_L_WHITE);
         }
         sdl_question_menu_add_button(BACK, ui_text("Back"), TERM_WHITE);
@@ -1979,6 +1991,87 @@ static void run_history_show_native_list(run_history_entry* entries, int count)
 }
 #endif
 
+/* Term stores a byte per cell. Reserve the full encoded label before
+ * placing the next column, even when SDL renders it in fewer cells. */
+static void run_history_heading(cptr label, int row, int col, int width)
+{
+    if (width <= 0)
+        return;
+    if ((int)strlen(label) <= width) {
+        Term_putstr(col, row, width, TERM_L_UMBER, label);
+        return;
+    }
+
+    /* Use an initial or a marked abbreviation in narrow tables. */
+    int initial = utf8_sequence_len(label);
+    int prefix = utf8_safe_prefix_len(label, width - 1);
+    if (prefix > initial) {
+        Term_putstr(col, row, width, TERM_L_UMBER, format("%.*s.", prefix, label));
+    } else if (initial <= width) {
+        Term_putstr(col, row, initial, TERM_L_UMBER, label);
+    }
+}
+
+typedef struct {
+    int date, status, depth, score, sils, player, fate;
+    bool compact;
+} run_history_columns;
+
+static run_history_columns run_history_layout(int width, int status_width,
+    int score_width)
+{
+    int date = MAX(10, (int)strlen(ui_text("Date")));
+    int status = MAX(status_width, (int)strlen(ui_text("Status")));
+    int depth = MAX(7, (int)strlen(ui_text("Depth")));
+    int score = MAX(MAX(score_width, 7), (int)strlen(ui_text("Score")));
+    int sils = MAX(4, (int)strlen(ui_text("Sils")));
+    int player = MAX(10, (int)strlen(ui_text("Player")));
+    int fate = MAX(8, (int)strlen(ui_text("Fate")));
+    run_history_columns c = { .date = 2, .fate = -1 };
+
+    c.compact = score_ui_compact_width(width)
+        || 8 + date + status + depth + score + sils + player + fate > width;
+    if (c.compact) {
+        /* Protect the date and numeric values first. Spend spare space on
+         * full headings while leaving enough room to identify the player. */
+        int summary = MIN(16, MAX(8, width / 4));
+        int full_status = status;
+        status = utf8_sequence_len(ui_text("Status"));
+        status = MAX(status, utf8_sequence_len(ui_text("Alive")));
+        status = MAX(status, utf8_sequence_len(ui_text("Dead")));
+        status = MAX(status, utf8_sequence_len(ui_text("Escaped")));
+        status = MAX(status, utf8_sequence_len(ui_text("Removed")));
+        score_width = MAX(6, score_width);
+        int full_sils = sils;
+        sils = width >= 48 ? 4 : 0;
+        int available = width - 2 - status - 5 - score_width - 3 - summary;
+        if (sils)
+            available -= sils + 1;
+        date = available >= 11 ? MIN(date, available - 1) : 0;
+        if (date)
+            available -= date + 1;
+        depth = MIN(depth, 5 + MAX(0, available));
+        available -= depth - 5;
+        score = MIN(score, score_width + MAX(0, available));
+        available -= score - score_width;
+        if (full_status - status <= available) {
+            available -= full_status - status;
+            status = full_status;
+        }
+        if (sils && full_sils - sils <= available)
+            sils = full_sils;
+    }
+    c.status = c.date + (date ? date + 1 : 0);
+    c.depth = c.status + status + 1;
+    c.score = c.depth + depth + 1;
+    c.sils = c.score + score + 1;
+    c.player = c.sils + (sils ? sils + 1 : 0);
+    if (!c.compact)
+        c.fate = c.player + 1 + MIN(width - c.player - fate - 1,
+            MAX(player, MIN(18, (width - c.player) / 3)));
+    return c;
+}
+
 void do_cmd_run_history(void)
 {
     enum {
@@ -1997,7 +2090,8 @@ void do_cmd_run_history(void)
         return;
     }
 #if SIL_SDL_MOBILE_BUILD
-    if (get_sdl_menu_bigger_font_for(SDL_MENU_FONT_SCORES)) {
+    if (sdl_touch_only_device_active()
+        || get_sdl_menu_bigger_font_for(SDL_MENU_FONT_SCORES)) {
         run_history_show_native_list(entries, count);
         return;
     }
@@ -2021,17 +2115,6 @@ void do_cmd_run_history(void)
         int total_pages;
         int last_page_offset;
         bool compact;
-        int col_date = 2;
-        int col_status = 0;
-        int col_depth = 0;
-        int col_score = 0;
-        int col_sils = -1;
-        int col_player = 0;
-        int col_fate = -1;
-        int player_width = 0;
-        int fate_width = 0;
-        int summary_width = 0;
-        bool show_sils = false;
         bool steamdeck = steamdeck_controls_active();
         char confirm_label[16] = "";
         char back_label[16] = "";
@@ -2066,7 +2149,16 @@ void do_cmd_run_history(void)
         last_page_offset = ((count - 1) / rows) * rows;
         if (last_page_offset < 0)
             last_page_offset = 0;
-        compact = score_ui_compact_width(term_wid);
+        int status_width = 7, score_width = 6;
+        for (int i = 0; i < count; ++i) {
+            cptr status = score_run_status_label(entries[i].record.status);
+            status_width = MAX(status_width, (int)strlen(status));
+            char rating[24];
+            strnfmt(rating, sizeof(rating), "%d", entries[i].rating);
+            score_width = MAX(score_width, (int)strlen(rating));
+        }
+        run_history_columns c = run_history_layout(term_wid, status_width, score_width);
+        compact = c.compact;
 
         if (page_offset < 0)
             page_offset = 0;
@@ -2075,116 +2167,38 @@ void do_cmd_run_history(void)
 
         int page = (rows > 0) ? (page_offset / rows) : 0;
 
+        char title[256], sort[256];
+        strnfmt(title, sizeof(title),
+            ui_text("=== Run History (%d entries) === Page %d of %d ==="),
+            count, page + 1, total_pages);
+        if (compact || (int)strlen(title) > term_wid)
+            strnfmt(title, sizeof(title), ui_text("Run History %d/%d"), page + 1, total_pages);
+        if ((int)strlen(title) > term_wid)
+            strnfmt(title, sizeof(title), "%d/%d", page + 1, total_pages);
+        score_ui_put_fit(TERM_L_BLUE, title, 0, 0, term_wid);
+
+        cptr sort_name = run_history_sort_label(sort_order);
+        cptr sort_key = steamdeck ? sort_label : "R";
+        strnfmt(sort, sizeof(sort), ui_text("Sort: %s (press [%s] to toggle)"), sort_name, sort_key);
+        if (compact || (int)strlen(sort) > term_wid - 2)
+            strnfmt(sort, sizeof(sort), ui_text("Sort: %s [%s]"), sort_name, sort_key);
+        if ((int)strlen(sort) > term_wid - 2)
+            strnfmt(sort, sizeof(sort), "%s [%s]", sort_name, sort_key);
+        score_ui_put_fit(TERM_SLATE, sort, page_label_row, 2, term_wid);
+        ui_menu_click_add_full_row(RUN_HISTORY_CLICK_SORT, page_label_row);
+        run_history_heading(ui_text("Date"), list_header_row, c.date, c.status - c.date - 1);
+        run_history_heading(ui_text("Status"), list_header_row, c.status, c.depth - c.status - 1);
+        run_history_heading(ui_text("Depth"), list_header_row, c.depth, c.score - c.depth - 1);
+        run_history_heading(ui_text("Score"), list_header_row, c.score, c.sils - c.score - 1);
+        run_history_heading(ui_text("Sils"), list_header_row, c.sils, c.player - c.sils - 1);
         if (compact) {
-            const int date_width = 10;
-            const int status_width = 1;
-            const int depth_width = 5;
-            const int score_width = 6;
-            const int sils_width = 1;
-
-            col_status = col_date + date_width + 1;
-            col_depth = col_status + status_width + 1;
-            col_score = col_depth + depth_width + 1;
-            show_sils = (term_wid >= 48);
-            if (show_sils) {
-                col_sils = col_score + score_width + 1;
-                col_player = col_sils + sils_width + 2;
-            } else {
-                col_player = col_score + score_width + 2;
-            }
-            summary_width = term_wid - col_player;
-            if (summary_width < 0)
-                summary_width = 0;
-
-            score_ui_put_fit(TERM_L_BLUE,
-                format(ui_text("Run History %d/%d"), page + 1, total_pages), 0, 0,
-                term_wid);
-            page_label_row = 1;
-            if (steamdeck) {
-                score_ui_put_fit(TERM_SLATE,
-                    format(ui_text("Sort: %s [%s]"), run_history_sort_label(sort_order),
-                        sort_label),
-                    page_label_row, 2, term_wid);
-            } else {
-                score_ui_put_fit(TERM_SLATE,
-                    format(ui_text("Sort: %s [R]"), run_history_sort_label(sort_order)),
-                    page_label_row, 2, term_wid);
-            }
-            ui_menu_click_add_full_row(RUN_HISTORY_CLICK_SORT, page_label_row);
-            c_prt(TERM_WHITE, "", list_header_row - 1, 0);
-            c_prt(TERM_L_UMBER, ui_text("Date"), list_header_row, 2);
-            c_prt(TERM_L_UMBER, "S", list_header_row, col_status);
-            c_prt(TERM_L_UMBER, ui_text("Depth"), list_header_row, col_depth);
-            c_prt(TERM_L_UMBER, ui_text("Score"), list_header_row, col_score);
-            if (show_sils)
-                c_prt(TERM_L_UMBER, ui_text("Sil"), list_header_row, col_sils);
-            if (summary_width > 0)
-                score_ui_put_fit(TERM_L_UMBER, ui_text("Player / Fate"),
-                    list_header_row, col_player, term_wid);
+            cptr label = ui_text("Player / Fate");
+            if ((int)strlen(label) > term_wid - c.player)
+                label = ui_text("Player");
+            run_history_heading(label, list_header_row, c.player, term_wid - c.player);
         } else {
-            const int date_width = 10;
-            const int status_width = 7;
-            const int depth_width = 6;
-            const int score_width = 7;
-            const int sils_width = 4;
-            int remaining;
-
-            col_status = col_date + date_width + 1;
-            col_depth = col_status + status_width + 1;
-            col_score = col_depth + depth_width + 1;
-            col_sils = col_score + score_width + 1;
-            col_player = col_sils + sils_width + 2;
-            remaining = term_wid - col_player;
-            if (remaining < 0)
-                remaining = 0;
-
-            player_width = remaining / 3;
-            if (player_width < 10)
-                player_width = 10;
-            if (player_width > 18)
-                player_width = 18;
-            if (player_width > remaining - 8)
-                player_width = MAX(8, remaining - 8);
-            fate_width = remaining - player_width - 1;
-            if (fate_width < 6 && player_width > 8) {
-                int give = MIN(player_width - 8, 6 - fate_width);
-                player_width -= give;
-                fate_width += give;
-            }
-            if (player_width < 0)
-                player_width = 0;
-            if (fate_width < 0)
-                fate_width = 0;
-            if (fate_width > 0)
-                col_fate = col_player + player_width + 1;
-
-            score_ui_put_fit(TERM_L_BLUE,
-                format(ui_text("=== Run History (%d entries) === Page %d of %d ==="),
-                    count, page + 1, total_pages),
-                0, 0, term_wid);
-            page_label_row = 1;
-            if (steamdeck) {
-                score_ui_put_fit(TERM_SLATE,
-                    format(ui_text("Sort: %s (press [%s] to toggle)"),
-                        run_history_sort_label(sort_order), sort_label),
-                    page_label_row, 2, term_wid);
-            } else {
-                score_ui_put_fit(TERM_SLATE,
-                    format(ui_text("Sort: %s (press [R] to toggle)"),
-                        run_history_sort_label(sort_order)),
-                    page_label_row, 2, term_wid);
-            }
-            ui_menu_click_add_full_row(RUN_HISTORY_CLICK_SORT, page_label_row);
-            c_prt(TERM_WHITE, "", list_header_row - 1, 0);
-            c_prt(TERM_L_UMBER, ui_text("Date"), list_header_row, col_date);
-            c_prt(TERM_L_UMBER, ui_text("Status"), list_header_row, col_status);
-            c_prt(TERM_L_UMBER, ui_text("Depth"), list_header_row, col_depth);
-            c_prt(TERM_L_UMBER, ui_text("Score"), list_header_row, col_score);
-            c_prt(TERM_L_UMBER, ui_text("Sils"), list_header_row, col_sils);
-            if (player_width > 0)
-                c_prt(TERM_L_UMBER, ui_text("Player"), list_header_row, col_player);
-            if (fate_width > 0)
-                c_prt(TERM_L_UMBER, ui_text("Fate"), list_header_row, col_fate);
+            run_history_heading(ui_text("Player"), list_header_row, c.player, c.fate - c.player - 1);
+            run_history_heading(ui_text("Fate"), list_header_row, c.fate, term_wid - c.fate);
         }
 
         for (int i = 0; i < rows; i++) {
@@ -2217,48 +2231,33 @@ void do_cmd_run_history(void)
 
             c_prt(row_color, selected ? ">" : " ", row_y, 0);
             ui_menu_click_add_full_row(idx, row_y);
-            c_prt(row_color, date, row_y, 2);
+            if (c.status > c.date)
+                c_prt(row_color, date, row_y, c.date);
+            cptr status = score_run_status_label(rec->status);
+            int status_bytes = (int)strlen(status);
+            if (status_bytes >= c.depth - c.status)
+                status_bytes = utf8_sequence_len(status);
+            Term_putstr(c.status, row_y, status_bytes, row_color, status);
+            c_prt(row_color, format(compact ? "%4d'" : "%6d'", depth_ft), row_y, c.depth);
+            c_prt(row_color, format(compact ? "%6d" : "%7d", entries[idx].rating),
+                row_y, c.score);
+            if (c.sils < c.player)
+                c_prt(row_color, format(compact ? "%1u" : "%3u", (unsigned)rec->silmarils),
+                    row_y, c.sils);
             if (compact) {
-                char summary[160];
-                char summary_fit[160];
-                char status_buf[2] = { run_history_status_short(rec->status), '\0' };
-                c_prt(row_color, status_buf, row_y, col_status);
-                c_prt(row_color, format("%4d'", depth_ft), row_y, col_depth);
-                c_prt(row_color, format("%6d", entries[idx].rating), row_y,
-                    col_score);
-                if (show_sils)
-                    c_prt(row_color, format("%1u", (unsigned)rec->silmarils),
-                        row_y, col_sils);
-                if (summary_width > 0) {
-                    run_history_build_summary(player, rec, summary,
-                        sizeof(summary));
-                    truncate_with_ellipsis(summary, summary_fit,
-                        sizeof(summary_fit), summary_width);
-                    Term_putstr(col_player, row_y, summary_width, row_color,
-                        summary_fit);
-                }
+                char summary[160], summary_fit[160];
+                run_history_build_summary(player, rec, summary, sizeof(summary));
+                truncate_with_ellipsis(summary, summary_fit, sizeof(summary_fit),
+                    term_wid - c.player);
+                score_ui_put_fit(row_color, summary_fit, row_y, c.player, term_wid);
             } else {
-                char cause[160];
-                char player_fit[32];
-
-                c_prt(row_color, score_run_status_label(rec->status), row_y,
-                    col_status);
-                c_prt(row_color, format("%6d'", depth_ft), row_y, col_depth);
-                c_prt(row_color, format("%7d", entries[idx].rating), row_y,
-                    col_score);
-                c_prt(row_color, format("%3u", (unsigned)rec->silmarils),
-                    row_y, col_sils);
-                if (player_width > 0) {
-                    truncate_preserving_words(player, player_fit,
-                        sizeof(player_fit), player_width);
-                    Term_putstr(col_player, row_y, player_width, row_color,
-                        player_fit);
-                }
-                if (fate_width > 0) {
-                    truncate_with_ellipsis(rec->cause_of_death, cause,
-                        sizeof(cause), fate_width);
-                    Term_putstr(col_fate, row_y, fate_width, row_color, cause);
-                }
+                char cause[160], player_fit[32];
+                truncate_preserving_words(player, player_fit,
+                    sizeof(player_fit), c.fate - c.player - 1);
+                Term_putstr(c.player, row_y, -1, row_color, player_fit);
+                truncate_with_ellipsis(run_history_fate(rec), cause,
+                    sizeof(cause), term_wid - c.fate);
+                Term_putstr(c.fate, row_y, -1, row_color, cause);
             }
         }
 
@@ -2584,25 +2583,43 @@ static void run_history_draw_panel_tabs(run_detail_panel active,
     int active_idx = (int)active;
     int term_wid = 80;
     int term_hgt = 24;
-    bool compact;
-
     score_ui_get_term_size(&term_wid, &term_hgt);
-    compact = (term_wid < 72);
+    int full = 0;
+    for (int i = 0; i < RUN_PANEL_COUNT; i++)
+        full += (int)strlen(ui_text(run_detail_panel_names[i])) + 3;
+    bool compact = full - 1 > term_wid;
+    cptr names[RUN_PANEL_COUNT];
+    int total = 0;
     for (int i = 0; i < RUN_PANEL_COUNT; i++) {
-        char buffer[32];
-        strnfmt(buffer, sizeof(buffer), "%s%s%s",
-            (i == active_idx) ? "[" : " ",
-            compact ? ui_text(run_detail_panel_names_compact[i])
-                    : ui_text(run_detail_panel_names[i]),
-            (i == active_idx) ? "]" : " ");
+        names[i] = ui_text(compact ? run_detail_panel_names_compact[i]
+                                   : run_detail_panel_names[i]);
+        total += (int)strlen(names[i]) + 3;
+    }
+    /* Leave brackets only around the selected tab when the row is tight.
+     * If even the short names overflow, scroll the window with selection. */
+    bool tight = total - 1 > term_wid;
+    int first = 0;
+    if (tight) {
+        int end = 2;
+        for (int i = 0; i <= active_idx; i++)
+            end += (int)strlen(names[i]) + (i > 0);
+        while (end > term_wid && first < active_idx)
+            end -= (int)strlen(names[first++]) + 1;
+    }
+    for (int i = first; i < RUN_PANEL_COUNT; i++) {
+        char buffer[128];
+        strnfmt(buffer, sizeof(buffer), i == active_idx ? "[%s]" : tight ? "%s" : " %s ",
+            names[i]);
+        int bytes = (int)strlen(buffer);
+        if (col + bytes > term_wid)
+            break;
         byte color = available[i] ? TERM_L_WHITE : TERM_SLATE;
         if (i == active_idx)
             color = available[i] ? TERM_WHITE : TERM_SLATE;
         score_ui_put_fit(color, buffer, 0, col, term_wid);
-        int label_width = utf8_display_width_n(buffer, (int)strlen(buffer));
         ui_menu_click_add(run_history_detail_tab_choice((run_detail_panel)i),
-            col, 0, label_width);
-        col += label_width + 1;
+            col, 0, utf8_display_width_n(buffer, bytes));
+        col += bytes + 1;
     }
     score_ui_put_fit(TERM_L_DARK, ui_text("Left/Right change views"), 1, 0, term_wid);
     ui_menu_click_add_text_token(RUN_DETAIL_CLICK_PREV_PANEL, 0, 1,
@@ -2890,7 +2907,7 @@ static int run_history_draw_general_panel(const score_record_v1* rec,
 
     if (rec->status == SCORE_RECORD_DEAD) {
         run_detail_text_view_blank(&view);
-        strnfmt(line, sizeof(line), ui_text("Cause of death:  %s"), rec->cause_of_death);
+        strnfmt(line, sizeof(line), ui_text("Cause of death:  %s"), run_history_fate(rec));
         run_detail_text_view_put(&view, TERM_L_RED, line);
     }
 
@@ -3140,7 +3157,7 @@ static int run_history_draw_abilities_panel(const score_run_detail_block* detail
         if (entry->skill_index < S_MAX && entry->ability_index < ABILITIES_MAX) {
             ability_type* b_ptr = &b_info[ability_index(entry->skill_index, entry->ability_index)];
             if (b_ptr && b_ptr->name && b_name)
-                ability_name = ui_text(b_name + b_ptr->name);
+                ability_name = ability_display_name(b_ptr);
         }
         byte color = (idx == state->highlight) ? TERM_L_GREEN : TERM_L_WHITE;
         char depth_buf[16];
@@ -3327,16 +3344,18 @@ static int run_history_draw_monster_panel(const score_run_detail_block* details,
     c_prt(TERM_L_DARK,
           format(ui_text("Group: %s  (G to change)"),
                  ui_text(run_history_monster_group_labels[group])), 3, 0);
-    c_prt(TERM_L_UMBER, ui_text("Monster"), 4, 2);
-    if (score_ui_compact_width(term_wid)) {
-        int seen_col = term_wid - 10;
-        int slain_col = term_wid - 5;
-        c_prt(TERM_L_UMBER, ui_text("Seen"), 4, seen_col);
-        c_prt(TERM_L_UMBER, ui_text("Slay"), 4, slain_col);
-    } else {
-        c_prt(TERM_L_UMBER, ui_text("Seen"), 4, 58);
-        c_prt(TERM_L_UMBER, ui_text("Slain"), 4, 68);
+    int seen_width = MAX(5, (int)strlen(ui_text("Seen")));
+    int slain_width = MAX(5, (int)strlen(ui_text("Slain")));
+    int count_budget = MAX(10, term_wid - 16);
+    if (seen_width + slain_width > count_budget) {
+        seen_width = MIN(seen_width, MAX(count_budget / 2, count_budget - slain_width));
+        slain_width = count_budget - seen_width;
     }
+    int slain_col = term_wid - slain_width;
+    int seen_col = slain_col - 1 - seen_width;
+    run_history_heading(ui_text("Monster"), 4, 2, seen_col - 3);
+    run_history_heading(ui_text("Seen"), 4, seen_col, seen_width);
+    run_history_heading(ui_text("Slain"), 4, slain_col, slain_width);
 
     for (int row = 0; row < rows; row++) {
         int idx = state->top + row;
@@ -3364,22 +3383,13 @@ static int run_history_draw_monster_panel(const score_run_detail_block* details,
         if (use_bigtile) {
             Term_putch(3, y, 255, -1);
         }
-        if (compact) {
-            int seen_col = term_wid - 10;
-            int slain_col = term_wid - 5;
-            int name_width = seen_col - 5;
-            if (name_width < 8)
-                name_width = 8;
-            Term_putstr(4, y, name_width, display_color, name);
-            c_prt(display_color, format("%4u", (unsigned)entry->seen), y,
-                seen_col);
-            c_prt(display_color, format("%4u", (unsigned)entry->killed), y,
-                slain_col);
-        } else {
-            c_prt(display_color, format("%-52.52s", name), y, 4);
-            c_prt(display_color, format("%5u", (unsigned)entry->seen), y, 58);
-            c_prt(display_color, format("%5u", (unsigned)entry->killed), y, 68);
-        }
+        char fitted[256];
+        truncate_with_ellipsis(name, fitted, sizeof(fitted), seen_col - 5);
+        Term_putstr(4, y, -1, display_color, fitted);
+        c_prt(display_color, format(compact ? "%4u" : "%5u", (unsigned)entry->seen),
+            y, seen_col);
+        c_prt(display_color, format(compact ? "%4u" : "%5u", (unsigned)entry->killed),
+            y, slain_col);
     }
 
     mem_free(entries);
@@ -3485,7 +3495,7 @@ static void run_history_native_records(const score_run_detail_block* details,
             cptr skill = item->skill_index < S_MAX ? ui_text(skill_names_full[item->skill_index]) : ui_text("Unknown skill");
             if (b_info && b_name && item->skill_index < S_MAX && item->ability_index < ABILITIES_MAX) {
                 ability_type* definition = &b_info[ability_index(item->skill_index, item->ability_index)];
-                if (definition->name) ability = ui_text(b_name + definition->name);
+                if (definition->name) ability = ability_display_name(definition);
             }
             strnfmt(card, sizeof(card), ui_text("%s - %s\nSequence: %u | Turn: %lu\nDepth: %d ft"),
                 skill, ability, item->order, (unsigned long)item->player_turn, item->depth * 50);
@@ -3662,7 +3672,8 @@ static void run_history_show_detail(const run_history_entry* entry)
     const char* race_name = run_history_race_name(rec->race_id);
 
 #if SIL_SDL_MOBILE_BUILD
-    if (get_sdl_menu_bigger_font_for(SDL_MENU_FONT_SCORES)) {
+    if (sdl_touch_only_device_active()
+        || get_sdl_menu_bigger_font_for(SDL_MENU_FONT_SCORES)) {
         run_history_show_native_detail(entry, &details, current_run, player, race_name,
             status, created, completed);
         if (have_details) score_runs_free_details(&details);

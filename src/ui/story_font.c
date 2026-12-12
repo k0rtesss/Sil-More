@@ -251,7 +251,7 @@ void text_out_to_screen_story(byte a, cptr str)
     log_trace("=== text_out_to_screen_story END === Final term_col=%d, final_pixel_pos=%d", x, current_x_pixels);
 }
 
-static void overlay_story_seed_line(char* line, int line_size, int y, int x,
+static void overlay_seed_line(char* line, int line_size, int y, int x,
     int* line_len)
 {
     int len;
@@ -282,24 +282,31 @@ static void overlay_story_seed_line(char* line, int line_size, int y, int x,
     *line_len = len;
 }
 
-/*
- * Like text_out_to_screen_story, but wraps to the description overlay panel's
- * pixel width using the active term's story-font slot.  The terminal grid still
- * advances one column per byte (the overlay flows the captured columns
- * proportionally at render time); only the wrap decision is pixel-based, so the
- * proportional text fills the panel instead of breaking at the monospace
- * column budget.
- */
-void text_out_to_screen_overlay_story(byte a, cptr str)
+static int overlay_text_width(cptr text, int length, int slot, bool story)
+{
+    return story ? sdl_description_overlay_story_text_width(text, length, slot)
+                 : utf8_display_width_n(text, length);
+}
+
+static int overlay_row_width(int row, int width, bool story)
+{
+    return story ? text_out_row_pixels(row, width)
+                 : text_out_row_columns(row, width);
+}
+
+/* The scratch terminal stores one byte per cell. Wrap separately to the
+ * width the overlay will actually draw: pixels for story text, or display
+ * cells for monospace text. */
+static void text_out_to_screen_overlay(byte a, cptr str, bool story)
 {
     str = lore_text(str);
+    if (!str)
+        return;
     int x, y;
     int wid, h;
     cptr s;
 
-    /* Mirror of the characters written to the current grid row, measured as a
-     * whole so the wrap matches how the overlay renders the line (which also
-     * measures contiguous runs rather than summing isolated words). */
+    /* Include earlier writes to this row, including differently colored text. */
     char line[1024];
     int line_len = 0;
 
@@ -307,22 +314,22 @@ void text_out_to_screen_overlay_story(byte a, cptr str)
     (void)Term_locate(&x, &y);
 
     int slot = (Term ? Term->story_font_slot : 0);
-    int full_wrap_pixels = sdl_description_overlay_text_px();
-    if (full_wrap_pixels <= 0)
-        full_wrap_pixels = wid * story_font_cell_width();
+    int full_wrap = story ? sdl_description_overlay_text_px() : text_out_wrap;
+    if (full_wrap <= 0)
+        full_wrap = story ? wid * story_font_cell_width() : wid;
 
-    overlay_story_seed_line(line, sizeof(line), y, x, &line_len);
+    overlay_seed_line(line, sizeof(line), y, x, &line_len);
 
     s = str;
     while (*s)
     {
-        int wrap_pixels = text_out_row_pixels(y, full_wrap_pixels);
+        int wrap = overlay_row_width(y, full_wrap, story);
         if (*s == '\n')
         {
             x = text_out_indent;
             y++;
-            Term_erase(x, y, 255);
-            overlay_story_seed_line(line, sizeof(line), y, x, &line_len);
+            Term_erase(x, y, wid - x);
+            overlay_seed_line(line, sizeof(line), y, x, &line_len);
             s++;
             continue;
         }
@@ -370,11 +377,10 @@ void text_out_to_screen_overlay_story(byte a, cptr str)
                 memcpy(line + probe_len + space_bytes, word_start, word_bytes);
                 int probe_total = probe_len + space_bytes + word_bytes;
                 line[probe_total] = '\0';
-                int probe_px =
-                    sdl_description_overlay_story_text_width(line, probe_total, slot);
+                int probe_width = overlay_text_width(line, probe_total, slot, story);
                 line[probe_len] = saved;
                 line[line_len] = '\0';
-                if (probe_px > wrap_pixels)
+                if (probe_width > wrap)
                     fits = false;
             }
         }
@@ -386,8 +392,8 @@ void text_out_to_screen_overlay_story(byte a, cptr str)
             /* Wrap: drop the inter-word spaces, start the word on a new line. */
             x = text_out_indent;
             y++;
-            Term_erase(x, y, 255);
-            overlay_story_seed_line(line, sizeof(line), y, x, &line_len);
+            Term_erase(x, y, wid - x);
+            overlay_seed_line(line, sizeof(line), y, x, &line_len);
         }
         else
         {
@@ -409,13 +415,12 @@ void text_out_to_screen_overlay_story(byte a, cptr str)
         while (remaining > 0)
         {
             int take = 0;
-            wrap_pixels = text_out_row_pixels(y, full_wrap_pixels);
+            wrap = overlay_row_width(y, full_wrap, story);
             if (x + remaining < wid && line_len + remaining < (int)sizeof(line))
             {
                 memcpy(line + line_len, part, remaining);
                 line[line_len + remaining] = '\0';
-                if (sdl_description_overlay_story_text_width(line,
-                        line_len + remaining, slot) <= wrap_pixels)
+                if (overlay_text_width(line, line_len + remaining, slot, story) <= wrap)
                     take = remaining;
                 line[line_len] = '\0';
             }
@@ -430,8 +435,8 @@ void text_out_to_screen_overlay_story(byte a, cptr str)
                         break;
                     memcpy(line + line_len + prefix, part + prefix, bytes);
                     line[line_len + prefix + bytes] = '\0';
-                    if (sdl_description_overlay_story_text_width(line,
-                            line_len + prefix + bytes, slot) > wrap_pixels)
+                    if (overlay_text_width(line, line_len + prefix + bytes,
+                            slot, story) > wrap)
                         break;
                     prefix += bytes;
                 }
@@ -439,7 +444,7 @@ void text_out_to_screen_overlay_story(byte a, cptr str)
             }
             line[line_len] = '\0';
             if (!take && line_len <= text_out_indent
-                && wrap_pixels == full_wrap_pixels)
+                && wrap == full_wrap)
                 take = MAX(1, utf8_sequence_len_n(part, remaining));
             if (take)
             {
@@ -455,13 +460,23 @@ void text_out_to_screen_overlay_story(byte a, cptr str)
             {
                 x = text_out_indent;
                 y++;
-                Term_erase(x, y, 255);
-                overlay_story_seed_line(line, sizeof(line), y, x, &line_len);
+                Term_erase(x, y, wid - x);
+                overlay_seed_line(line, sizeof(line), y, x, &line_len);
             }
         }
 
         s += space_bytes + word_bytes;
     }
+}
+
+void text_out_to_screen_overlay_story(byte a, cptr str)
+{
+    text_out_to_screen_overlay(a, str, true);
+}
+
+void text_out_to_screen_overlay_mono(byte a, cptr str)
+{
+    text_out_to_screen_overlay(a, str, false);
 }
 
 static void story_print_text_internal(int row, int col, int max_cols, byte attr, cptr text, bool force_grid)

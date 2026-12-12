@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/character-screen.h"
 #include "sdl/main-sdl-private.h"
 #include "ui/ui-language.h"
 
@@ -395,7 +396,7 @@ bool sdl_status_line_partition_label_at_col(int row, int col)
 
 bool sdl_status_line_song_label_at_col(int row, int col)
 {
-    char song_long[32] = "";
+    char song_long[192] = "";
     char song_short[12] = "";
 
     if (!Term || !p_ptr)
@@ -408,33 +409,7 @@ bool sdl_status_line_song_label_at_col(int row, int col)
     if (p_ptr->song1 == SNG_NOTHING && p_ptr->song2 == SNG_NOTHING)
         return false;
 
-    if (p_ptr->song1 != SNG_NOTHING && p_ptr->song2 != SNG_NOTHING)
-    {
-        char* song1_name
-            = b_name + (&b_info[ability_index(S_SNG, p_ptr->song1)])->name;
-        char* song2_name
-            = b_name + (&b_info[ability_index(S_SNG, p_ptr->song2)])->name;
-
-        strnfmt(song_long, sizeof(song_long), "%s+%s", song1_name + 8,
-            song2_name + 8);
-    }
-    else if (p_ptr->song1 != SNG_NOTHING)
-    {
-        char* song1_name
-            = b_name + (&b_info[ability_index(S_SNG, p_ptr->song1)])->name;
-
-        SDL_strlcpy(song_long, song1_name + 8, sizeof(song_long));
-    }
-    else if (p_ptr->song2 != SNG_NOTHING)
-    {
-        char* song2_name
-            = b_name + (&b_info[ability_index(S_SNG, p_ptr->song2)])->name;
-
-        SDL_strlcpy(song_long, song2_name + 8, sizeof(song_long));
-    }
-
-    if (song_long[0])
-        strnfmt(song_short, sizeof(song_short), "S:%.*s", 6, song_long);
+    format_active_songs(song_long, sizeof(song_long), song_short, sizeof(song_short));
 
     return (song_long[0]
             && sdl_screen_segment_col_hits_ci(Term, row, 0, Term->wid, col,

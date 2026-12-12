@@ -381,7 +381,7 @@ void message_pain(int m_idx, int dam)
         if (percentage > 66)
             msg_print("You hear a squeal.");
         else if (percentage > 33)
-            msg_print("You hear a shrieks.");
+            msg_print("You hear shrieks.");
         else
             msg_print("You hear erratic fluttering.");
     }

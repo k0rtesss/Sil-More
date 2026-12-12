@@ -7,6 +7,7 @@
 #include "cmd/ui/cmd-ui-internal.h"
 #include "sdl-config.h"
 #include "steamworks.h"
+#include "ui/ui-language.h"
 #include <time.h>
 
 /* Existing sprites and approved compositions share their atlas/store mappings. */
@@ -43,8 +44,8 @@ static void show_platform_achievements(void)
 static void build_achievement_book(int page, bool character_only)
 {
     char text[1024];
-    sdl_character_sheet_screen_begin_book(character_only
-        ? "Character achievements" : "Achievements");
+    sdl_character_sheet_screen_begin_book(ui_text(character_only
+        ? "Character achievements" : "Achievements"));
     sdl_character_sheet_screen_set_book_close_button(true);
     sdl_character_sheet_screen_set_book_close_label(character_only ? "Done" : "Back");
     if (!character_only)
@@ -52,9 +53,11 @@ static void build_achievement_book(int page, bool character_only)
         int earned = 0;
         for (int i = 0; i < SIL_ACH_COUNT; ++i)
             if (sil_achievement_unlocked_at(i)) ++earned;
-        strnfmt(text, sizeof(text), "%d of %d unlocked", earned, SIL_ACH_ACTIVE_COUNT);
+        strnfmt(text, sizeof(text), ui_text("%d of %d unlocked"),
+            earned, SIL_ACH_ACTIVE_COUNT);
         sdl_character_sheet_screen_add_book_paragraph_colored(text, TERM_L_BLUE);
-        sdl_character_sheet_screen_add_book_paragraph("Across all characters and Tales.");
+        sdl_character_sheet_screen_add_book_paragraph(
+            ui_text("Across all characters and Tales."));
     }
     bool current_character = character_generated && p_ptr
         && p_ptr->playing && !p_ptr->is_dead;
@@ -74,7 +77,8 @@ static void build_achievement_book(int page, bool character_only)
         if (!character_only && (!category || strcmp(category, section)))
         {
             category = section;
-            sdl_character_sheet_screen_add_book_paragraph_colored(category, TERM_L_BLUE);
+            sdl_character_sheet_screen_add_book_paragraph_colored(
+                ui_text(category), TERM_L_BLUE);
         }
         uint64_t unlocked = sil_achievement_unlocked_at(i);
         bool revealed = show_hidden_requirements || sil_achievement_revealed(i);
@@ -82,24 +86,28 @@ static void build_achievement_book(int page, bool character_only)
         if (!revealed)
         {
             /* The shared description symbol conceals the deed's identifying art. */
-            sdl_character_sheet_screen_add_book_icon_paragraph(
-                "Undiscovered achievement\nIts name and deed will be revealed when earned.",
+            strnfmt(text, sizeof(text), "%s\n%s",
+                ui_text("Undiscovered achievement"),
+                ui_text("Its name and deed will be revealed when earned."));
+            sdl_character_sheet_screen_add_book_icon_paragraph(text,
                 TERM_SLATE, 32, 0);
             continue;
         }
-        strnfmt(text, sizeof(text), "%s: %s", unlocked ? "Unlocked" : "Locked", entry->title);
+        cptr state = ui_text(unlocked ? "Unlocked" : "Locked");
+        cptr title = ui_text(entry->title);
+        strnfmt(text, sizeof(text), "%s: %s", state, title);
         if (unlocked)
         {
             time_t when = (time_t)unlocked;
             struct tm *date = localtime(&when);
             char formatted[32];
             if (date && strftime(formatted, sizeof(formatted), "%Y-%m-%d", date))
-                strnfmt(text, sizeof(text), "Unlocked: %s (%s)", entry->title, formatted);
+                strnfmt(text, sizeof(text), "%s: %s (%s)", state, title, formatted);
         }
         /* One paragraph per entry fits the shared book paragraph budget;
          * normal pagination and scrolling preserve the chosen readable font. */
         size_t used = strlen(text);
-        strnfmt(text + used, sizeof(text) - used, "\n%s", entry->description);
+        strnfmt(text + used, sizeof(text) - used, "\n%s", ui_text(entry->description));
         char progress[256];
         if (!unlocked && revealed
             && sil_achievement_progress_text(i, progress, sizeof(progress)))
@@ -121,13 +129,16 @@ static void build_achievement_book(int page, bool character_only)
     }
     if (character_only)
         sdl_character_sheet_screen_add_book_paragraph(
-            "Review these deeds in Main menu > Achievements.");
+            ui_text("Review these deeds in Main menu > Achievements."));
     else
     {
         sdl_character_sheet_screen_add_book_paragraph_colored(
             "Debug, cheat and practice games do not count.", TERM_SLATE);
-        sdl_character_sheet_screen_add_book_action(show_hidden_requirements
-            ? "Hide hidden requirements [R]" : "Show hidden requirements [R]", 2);
+        cptr label = ui_text(show_hidden_requirements
+            ? "Hide hidden requirements" : "Show hidden requirements");
+        strnfmt(text, sizeof(text), "%s%s", label,
+            sdl_touch_only_device_active() ? "" : " [R]");
+        sdl_character_sheet_screen_add_book_action(text, 2);
     }
     if (!sil_achievements_saved())
         sdl_character_sheet_screen_add_book_paragraph_colored(

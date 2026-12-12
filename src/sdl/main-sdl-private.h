@@ -168,12 +168,15 @@ enum {
 
 int sdl_tutorial_font_slot(int normal_slot);
 
-enum { SDL_STORY_FONT_FALLBACK_COUNT = 3 };
+enum { SDL_STORY_FONT_FALLBACK_COUNT = 6 };
 
 typedef struct story_font_entry {
     int pixel_height;
     int slot;
     int interface_region;
+    int monster_region;
+    int item_region;
+    int ability_region;
     TTF_Font* font;
     TTF_Font* fallbacks[SDL_STORY_FONT_FALLBACK_COUNT];
     Uint64 last_used;
@@ -496,14 +499,15 @@ typedef enum sdl_character_sheet_context {
 #define SDL_BOOK_MAX_PAGES 128  /* allow a full page for every semantic paragraph */
 #define SDL_BOOK_MAX_CONTENTS 8 /* persistent contents links beside the leaf */
 #define SDL_CHAR_SHEET_TOOLTIP_LEN 512
+#define SDL_CHAR_SHEET_DETAIL_DESC_LEN 2048
 
 typedef struct sdl_character_sheet_live_item {
     int choice;
     int kind;
     int skill;
     int value_kind;
-    char label[64];
-    char desc[256];
+    char source_label[64];
+    char desc[SDL_CHAR_SHEET_TOOLTIP_LEN];
 } sdl_character_sheet_live_item;
 
 typedef struct sdl_character_sheet_hit {
@@ -521,7 +525,7 @@ typedef struct sdl_character_sheet_select_row {
     byte attr;
     bool confirmable;  /* false: visible/focusable, but cannot be confirmed */
     bool is_heading;   /* book mode: non-selectable heading/blurb text */
-    char label[160];
+    char label[SDL_SELECT_ROW_LABEL_LEN];
     char desc[256];    /* hover tooltip */
 } sdl_character_sheet_select_row;
 
@@ -533,7 +537,7 @@ typedef struct sdl_character_sheet_select_row {
 typedef struct sdl_character_sheet_select_detail {
     byte attr;
     char text[512];
-    char desc[256];   /* hover tooltip (stat/trait explanation) */
+    char desc[SDL_CHAR_SHEET_DETAIL_DESC_LEN]; /* Includes full starting ability effects. */
 } sdl_character_sheet_select_detail;
 
 typedef struct sdl_character_sheet_select_rating {
@@ -1073,7 +1077,7 @@ enum {
     SDL_QUESTION_MENU_MAX_BUTTONS = 4,
     SDL_QUESTION_MENU_LETTER_LEN = 4,
     SDL_QUESTION_MENU_TEXT_LEN = 400,
-    SDL_QUESTION_MENU_TITLE_LEN = 80,
+    SDL_QUESTION_MENU_TITLE_LEN = 256,
     SDL_QUESTION_MENU_DESC_LEN = 480
 };
 
@@ -2074,7 +2078,6 @@ SDL_Color sdl_status_pane_color(byte attr);
 void sdl_status_pane_format_turns(char* buf, size_t buflen, int turns);
 void sdl_status_pane_add(status_pane_entry* entries, int max_entries, int* count, cptr label, cptr detail, byte attr);
 void sdl_status_pane_add_timed(status_pane_entry* entries, int max_entries, int* count, cptr label, int turns, byte attr);
-bool sdl_status_pane_song_name(byte song, char* out, size_t out_sz);
 bool sdl_status_pane_current_song_detail(char* out, size_t out_sz);
 int sdl_status_pane_collect(status_pane_entry* entries, int max_entries);
 void sdl_status_pane_entry_line(const status_pane_entry* entry, char* out, size_t out_sz);
@@ -2221,7 +2224,6 @@ void sdl_char_sheet_add_select_button_hit(SDL_FRect rect, int choice);
 const sdl_character_sheet_hit* sdl_char_sheet_hit_at(float x, float y);
 const sdl_character_sheet_live_item* sdl_char_sheet_live_item_by_choice( int choice);
 const sdl_character_sheet_live_item* sdl_char_sheet_live_skill_item( int skill);
-const sdl_character_sheet_live_item* sdl_char_sheet_live_label_item( cptr label);
 bool sdl_char_sheet_choice_focused(int choice);
 bool sdl_char_sheet_choice_pressable(int choice);
 bool sdl_char_sheet_prompt_focused(int choice);
@@ -2230,7 +2232,6 @@ byte sdl_char_sheet_focus_text_attr(byte attr, bool focused);
 void sdl_char_sheet_format_tenths(char* buf, size_t buflen, long tenths);
 byte sdl_char_sheet_format_deep_call(char* buf, size_t buflen);
 float sdl_char_sheet_min_depth_progress(void);
-void sdl_char_sheet_song_name(byte song, char* out, size_t outsz);
 void sdl_char_sheet_title(char* out, size_t outsz);
 void sdl_char_sheet_draw_heading(TTF_Font* font, cptr heading, float x, float y, float w, float line_h);
 void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text, byte attr, int choice, cptr desc, float x, float y, float w, float line_h, float label_fraction);

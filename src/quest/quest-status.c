@@ -463,13 +463,13 @@ static cptr process_quest_placeholders(cptr text, int quest_idx)
         /* Replace [monster name] with actual monster name */
         char* monster_pos = my_strstr(processed_buf, "[monster name]");
         if (monster_pos && p_ptr->tulkas_target_r_idx > 0 && p_ptr->tulkas_target_r_idx < z_info->r_max) {
-            monster_race* r_ptr = &r_info[p_ptr->tulkas_target_r_idx];
             char before[128], after[128];
             int before_len = monster_pos - processed_buf;
             SDL_strlcpy(before, processed_buf, before_len + 1);
             before[before_len] = '\0';
             SDL_strlcpy(after, monster_pos + 14, sizeof(after)); /* 14 = strlen("[monster name]") */
-            strnfmt(processed_buf, sizeof(processed_buf), "%s%s%s", before, r_name + r_ptr->name, after);
+            strnfmt(processed_buf, sizeof(processed_buf), "%s%s%s", before,
+                monster_display_name(p_ptr->tulkas_target_r_idx), after);
         }
 
         /* Replace [artifact name] with actual artifact name */
@@ -618,7 +618,7 @@ static cptr get_quest_reward_text(int quest_idx)
             if (idx >= 0 && idx < z_info->b_max) {
                 ability_type* b_ptr = &b_info[idx];
                 if (b_ptr->name) {
-                    ability_name = b_name + b_ptr->name;
+                    ability_name = ability_display_name(b_ptr);
                 }
             }
         }
@@ -709,7 +709,7 @@ static void quest_minimum_reward_add(char* out, size_t size, cptr text)
 {
     if (!text || !text[0]) return;
     if (out[0]) SDL_strlcat(out, ", ", size);
-    SDL_strlcat(out, ui_text(text), size);
+    SDL_strlcat(out, text, size);
 }
 
 static void quest_minimum_reward(int quest_idx, char* out, size_t size)
@@ -733,11 +733,11 @@ static void quest_minimum_reward(int quest_idx, char* out, size_t size)
         cptr prize = (p_ptr && p_ptr->tulkas_prize_a_idx > 0
             && p_ptr->tulkas_prize_a_idx < z_info->art_max)
             ? get_quest_reward_text(quest_idx) : "an artefact";
-        quest_minimum_reward_add(out, size, prize);
+        quest_minimum_reward_add(out, size, ui_text(prize));
     }
     if (quest_idx == QUEST_ID_VARDA && (!p_ptr
         || p_ptr->varda_quest != VARDA_QUEST_REWARDED))
-        quest_minimum_reward_add(out, size, "choose a radiant artefact");
+        quest_minimum_reward_add(out, size, ui_text("choose a radiant artefact"));
     for (int i = 0; i < A_MAX; i++)
         if (quest->stat_bonuses[i])
         {
@@ -756,7 +756,7 @@ static void quest_minimum_reward(int quest_idx, char* out, size_t size)
     {
         int index = ability_index(S_SPC, quest->ability_id);
         if (index >= 0 && index < z_info->b_max && b_info[index].name)
-            quest_minimum_reward_add(out, size, b_name + b_info[index].name);
+            quest_minimum_reward_add(out, size, ability_display_name(&b_info[index]));
     }
     if (quest->oath_id && oath_info && oath_name_text
         && quest->oath_id < z_info->oath_max)
@@ -942,7 +942,7 @@ static void quest_story_replace_tulkas(cptr* texts, int count)
     char prize[200];
     if (p_ptr && p_ptr->tulkas_target_r_idx > 0 && z_info
         && p_ptr->tulkas_target_r_idx < z_info->r_max && r_info && r_name)
-        target = lore_text(r_name + r_info[p_ptr->tulkas_target_r_idx].name);
+        target = lore_text(monster_display_name(p_ptr->tulkas_target_r_idx));
     {
         u64b saved_rng = Rand_state_export();
         SDL_strlcpy(prize, p_ptr && z_info && p_ptr->tulkas_prize_a_idx > 0

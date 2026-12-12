@@ -45,6 +45,7 @@ static lore_cached_text* oldest_text;
 static lore_cached_text* newest_text;
 static size_t cached_entries;
 static size_t cached_bytes;
+static bool rendering_localized_text;
 
 static void lore_cache_touch(lore_cached_text* entry)
 {
@@ -362,6 +363,17 @@ static void lore_replace(char* dest, cptr source, const lore_rule* rule)
     }
 }
 
+/* A translated passage has already selected the correct world. Keep the
+ * English term matcher out of lower-level screen and file output as well.
+ * For instance, Spanish "este" is unrelated to the name Estë. */
+void lore_output_localized(void (*output)(cptr), cptr text)
+{
+    bool previous = rendering_localized_text;
+    rendering_localized_text = true;
+    output(text);
+    rendering_localized_text = previous;
+}
+
 cptr lore_text(cptr canonical)
 {
     unsigned long hash;
@@ -370,7 +382,7 @@ cptr lore_text(cptr canonical)
     lore_cached_text* entry;
     char* out;
 
-    if (!canonical || !op_ptr || !op_ptr->opt[OPT_generic] || !catalog)
+    if (rendering_localized_text || !canonical || !op_ptr || !op_ptr->opt[OPT_generic] || !catalog)
         return canonical;
     hash = lore_hash(canonical);
     /* Descriptions are authored whole fields, including mechanical prose.

@@ -18,7 +18,17 @@ static int question_step, quest_choice, phase_choice, story_calls;
 static bool expect_completion_enabled;
 static char story_text[16384], blocks[16384];
 static int recall_stage;
+static int recall_race = 51;
 static int journal_input;
+
+/* Reassemble the text across rows. The scratch terminal stores UTF-8 bytes
+ * and pads each wrapped row with spaces. */
+static void without_spaces(char *dst, cptr src)
+{
+    for (; *src; ++src)
+        if (*src != ' ' && *src != '\n') *dst++ = *src;
+    *dst = '\0';
+}
 
 int __wrap_ui_question_ask_overlay(cptr title, cptr desc,
     const ui_question_option* options, int count, int ay, int ax, int initial)
@@ -92,12 +102,23 @@ bool __wrap_sdl_description_overlay_present(const byte* attrs, const char* chars
             g_description_overlay.footer_text);
     assert(g_description_overlay.footer_action_count == 2);
     assert(g_description_overlay.footer_actions[0].key == 'x');
-    if (recall_stage == 1 || recall_stage == 3) {
-        assert(strstr(content, "Resists:"));
-        assert(strstr(g_description_overlay.footer_text, "Full details"));
-    } else {
-        assert(!strstr(content, "Resists:"));
-        assert(strstr(g_description_overlay.footer_text, "Compact"));
+    bool compact = recall_stage != 2;
+    assert(strstr(content, monster_display_name(recall_race)));
+    assert((strstr(content, ui_text("Resists: ")) != NULL) == compact);
+    assert(strstr(g_description_overlay.footer_text, ui_text(compact ? "Full details" : "Compact")));
+    if (!streq(monster_language(), "en")) {
+        cptr prose = monster_translated_description(recall_race, compact);
+        char expected[4096], body[sizeof(content)];
+        assert(prose && strlen(prose) < sizeof(expected));
+        without_spaces(expected, prose);
+        without_spaces(body, content + width + 1);
+        assert(strstr(body, expected));
+        for (int y = 1; y < height; ++y) {
+            cptr line = content + y * (width + 1);
+            size_t remaining = width;
+            while (remaining)
+                assert(SDL_StepUTF8(&line, &remaining) != 0xfffd);
+        }
     }
     assert(__real_sdl_description_overlay_present(attrs, chars, tattrs, tchars,
         story, health, width, height, cols, scroll, interactive, visible, max_scroll));
@@ -106,8 +127,12 @@ bool __wrap_sdl_description_overlay_present(const byte* attrs, const char* chars
     SDL_Surface* pixels = SDL_RenderReadPixels(g_state.renderer, NULL);
     assert(pixels);
     char path[1024];
-    strnfmt(path, sizeof(path), "%s/monster-%d.png",
-        SDL_getenv("MINIMUM_TEST_OUTPUT"), recall_stage);
+    if (streq(monster_language(), "en"))
+        strnfmt(path, sizeof(path), "%s/monster-%d.png",
+            SDL_getenv("MINIMUM_TEST_OUTPUT"), recall_stage);
+    else
+        strnfmt(path, sizeof(path), "%s/monster-%s-%s-%d.png",
+            SDL_getenv("MINIMUM_TEST_OUTPUT"), ui_language(), monster_language(), recall_stage);
     assert(IMG_SavePNG(pixels, path));
     SDL_DestroySurface(pixels);
     return true;
@@ -193,6 +218,19 @@ static void tests(void)
     l_list[51].flags3 |= RF3_RES_FIRE;
     assert(screen_roff(51, NULL) == ESCAPE);
     assert(recall_stage == 3 && !g_description_overlay.footer_action_count);
+    const struct {cptr ui, monsters; int id; bool story;} cases[] = {
+        {"en", "ja", 251, true}, {"fr", "zh", 51, false},
+        {"ko", "ru", 411, true}, {"ja", "ko", 203, false}
+    };
+    for (size_t i = 0; i < N_ELEMENTS(cases); ++i) {
+        ui_set_language(cases[i].ui);
+        monster_set_language(cases[i].monsters);
+        op_ptr->opt[OPT_story_monster_desc] = cases[i].story;
+        recall_stage = 0;
+        recall_race = cases[i].id;
+        assert(screen_roff(recall_race, NULL) == ESCAPE);
+        assert(recall_stage == 3 && !g_description_overlay.footer_action_count);
+    }
     assert(turn == old_turn && playerturn == old_playerturn);
     op_ptr->opt[OPT_minimum_text_mode] = false;
     puts("Quest journal story/reward progress and monster compact/full toggle PASS");

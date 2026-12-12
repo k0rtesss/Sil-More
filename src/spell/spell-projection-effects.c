@@ -1730,7 +1730,7 @@ bool project_p(int who, int y, int x, int dd, int ds, int dif, int typ)
     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
 
     /* Get the monster's real name */
-    monster_desc(killer, sizeof(killer), m_ptr, 0x88);
+    monster_killer_desc(killer, sizeof(killer), m_ptr);
 
     dam = damroll(dd, ds);
 

@@ -9686,7 +9686,7 @@
       "priority": 34,
       "steps": [
         {
-          "text": "Grants rage for 10d4 turns: +1 Strength/Constitution, -1 Dexterity/Grace, a special melee attack and fear resistance. Rage restricts awareness and Stealth. It also supplies ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying rage or nourishment; otherwise, its normal effect applies.",
+          "text": "Grants rage for 10d4 turns: +1 Strength/Constitution, -1 Dexterity/Grace, a special melee attack and fear resistance. Rage restricts awareness and Stealth. It also supplies ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying rage or nourishment; otherwise, its normal effect applies.",
           "kind": "info",
           "anchor": "item-description"
         }
@@ -9708,7 +9708,7 @@
       "priority": 34,
       "steps": [
         {
-          "text": "Provides about 2,000 ordinary turns of nourishment. Actual consumption rate can change with your current modifiers. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
+          "text": "Provides about 2,000 ordinary turns of nourishment. Actual consumption rate can change with your current modifiers. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
           "kind": "info",
           "anchor": "item-description"
         }
@@ -9730,7 +9730,7 @@
       "priority": 34,
       "steps": [
         {
-          "text": "If fear protection does not prevent the effect, causes fear for 10d4 turns and speed for 5d4 turns. Preventing the fear also prevents this speed benefit. It provides ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
+          "text": "If fear protection does not prevent the effect, causes fear for 10d4 turns and speed for 5d4 turns. Preventing the fear also prevents this speed benefit. It provides ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
           "kind": "info",
           "anchor": "item-description"
         }
@@ -9774,7 +9774,7 @@
       "priority": 34,
       "steps": [
         {
-          "text": "Restores every attribute by up to 3 drained points. It also provides ordinary herb nourishment. It does not remove unrelated equipment penalties. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
+          "text": "Restores every attribute by up to 3 drained points. It also provides ordinary herb nourishment. It does not remove unrelated equipment penalties. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
           "kind": "info",
           "anchor": "item-description"
         }
@@ -9796,7 +9796,7 @@
       "priority": 34,
       "steps": [
         {
-          "text": "Reduces nourishment by about 1,000 ordinary turns, which can worsen hunger when its normal effect applies. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
+          "text": "Reduces nourishment by about 1,000 ordinary turns, which can worsen hunger when its normal effect applies. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
           "kind": "info",
           "anchor": "item-description"
         }
@@ -9818,7 +9818,7 @@
       "priority": 34,
       "steps": [
         {
-          "text": "Causes hallucination for 80d4 turns but removes blindness. This tradeoff is different from a clean sight remedy. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
+          "text": "Causes hallucination for 80d4 turns but removes blindness. This tradeoff is different from a clean sight remedy. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
           "kind": "info",
           "anchor": "item-description"
         }
@@ -9840,7 +9840,7 @@
       "priority": 34,
       "steps": [
         {
-          "text": "Can entrance you for 10d4 turns. While entranced you cannot choose ordinary actions. Save it unless you intend to accept that risk. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
+          "text": "Can entrance you for 10d4 turns. While entranced you cannot choose ordinary actions. Save it unless you intend to accept that risk. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
           "kind": "info",
           "anchor": "item-description"
         }
@@ -9862,7 +9862,7 @@
       "priority": 34,
       "steps": [
         {
-          "text": "Drains Strength by 1 and provides ordinary herb nourishment. Nourishment does not cancel its attribute drawback. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
+          "text": "Drains Strength by 1 and provides ordinary herb nourishment. Nourishment does not cancel its attribute drawback. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.",
           "kind": "info",
           "anchor": "item-description"
         }
@@ -9884,7 +9884,7 @@
       "priority": 34,
       "steps": [
         {
-          "text": "Its normal effect is to attempt to infect a healthy eater with disease: -1 Constitution on infection, then -1 to a random attribute every 150 player turns (300 with Hardiness) until cured. Rest does not cure it. A Herb of Healing or a potion of Healing or Miruvor cures every disease. Cures restore disease penalties. It provides ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and restores its penalties instead of infecting you or providing nourishment; otherwise, its normal effect applies.",
+          "text": "Its normal effect is to attempt to infect a healthy eater with disease: -1 Constitution on infection, then -1 to a random attribute every 150 player turns (300 with Hardiness) until cured. Rest does not cure it. A Herb of Healing or a potion of Healing or Miruvor cures every disease. Cures restore disease penalties. It provides ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of infecting you or providing nourishment; otherwise, its normal effect applies.",
           "kind": "info",
           "anchor": "item-description"
         }

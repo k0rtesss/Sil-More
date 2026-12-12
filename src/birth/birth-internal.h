@@ -133,8 +133,8 @@ int collect_character_starting_abilities(int character, cptr out[],
     int out_max, int out_skill[], int out_ability[]);
 void birth_format_ability_hint(int skill, int ability, char* buf,
     size_t buflen);
-void birth_format_trait_hint(const birth_compact_flag_line* line,
-    char* buf, size_t buflen);
+void birth_format_trait_detail(const birth_compact_flag_line* line,
+    char* label, size_t label_size, char* hint, size_t hint_size);
 
 bool birth_character_is_set(int bit);
 

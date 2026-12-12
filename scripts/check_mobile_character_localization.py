@@ -11,11 +11,13 @@ TRACE = r'''
 #include "tutorial/tutorial.h"
 
 static bool record_character;
+static bool check_character_command;
 static cptr character_locale;
 static char character_text[32768];
+static void check_character_frame(void);
 
 static void record_character_text(cptr text, int width, int height,
-    const SDL_FRect* source)
+    const SDL_FRect* source, const SDL_FRect* target)
 {
     if (!record_character) return;
     if (source->w + 1 < width || source->h + 1 < height) {
@@ -23,6 +25,10 @@ static void record_character_text(cptr text, int width, int height,
             character_locale, fixture_width, fixture_height, config.bigger_font,
             text, width, height, source->w, source->h);
         fixture_assert(false);
+    }
+    if (strstr(text, "Hero")) {
+        SDL_FRect shortcut = sdl_menu_font_button_bounds();
+        fixture_assert(!SDL_HasRectIntersectionFloat(target, &shortcut));
     }
     SDL_strlcat(character_text, text, sizeof(character_text));
     SDL_strlcat(character_text, "\n", sizeof(character_text));
@@ -43,6 +49,170 @@ static void normalize_character_text(cptr source, char* result, size_t size)
     result[cursor] = '\0';
 }
 
+static const struct {
+    cptr label;
+    int kind;
+} inspected_rows[] = {
+    { "Health", CHARACTER_SHEET_ITEM_VALUE },
+    { "Minimum depth progress", CHARACTER_SHEET_ITEM_VALUE },
+    { "Deep Call", CHARACTER_SHEET_ITEM_VALUE },
+    { "Str", CHARACTER_SHEET_ITEM_VALUE },
+    { "Melee", CHARACTER_SHEET_ITEM_SKILL },
+    { "melee", CHARACTER_SHEET_ITEM_TRAIT },
+    { "Master Artisan", CHARACTER_SHEET_ITEM_TRAIT },
+    { "Theme", CHARACTER_SHEET_ITEM_VALUE },
+};
+
+static void check_character_tooltip(cptr text)
+{
+    const float max_width = 280.0f;
+    TTF_Font* font = sdl_story_font_for_height_slot(28, SDL_STORY_FONT_SLOT_MENU);
+    byte attrs[SDL_CHAR_SHEET_DETAIL_DESC_LEN];
+    sdl_char_sheet_tooltip_run runs[SDL_CHAR_SHEET_TOOLTIP_MAX_RUNS];
+    int lines;
+    float width;
+
+    fixture_assert(font);
+    sdl_char_sheet_tooltip_attrs(text, TERM_L_BLUE, attrs, sizeof(attrs));
+    int count = sdl_char_sheet_tooltip_layout(font, text, attrs, max_width,
+        runs, N_ELEMENTS(runs), &lines, &width);
+    fixture_assert(count > 0 && lines > 1 && width <= max_width + 1);
+    fixture_assert(runs[count - 1].start + runs[count - 1].len == strlen(text));
+}
+
+static void check_character_hits(bool* seen)
+{
+    for (int i = 0; i < g_sdl_character_sheet_screen.hit_count; i++) {
+        const sdl_character_sheet_hit* hit = &g_sdl_character_sheet_screen.hits[i];
+        const sdl_character_sheet_live_item* item =
+            sdl_char_sheet_live_item_by_choice(hit->choice);
+        if (!item)
+            continue;
+        for (size_t j = 0; j < N_ELEMENTS(inspected_rows); j++) {
+            if (item->kind != inspected_rows[j].kind
+                || !streq(item->source_label, inspected_rows[j].label))
+                continue;
+            fixture_assert(hit->rect.w > 0 && hit->rect.h > 0 && hit->desc[0]);
+            if (item->kind == CHARACTER_SHEET_ITEM_VALUE
+                && !streq(item->source_label, "Str")) {
+                char full[640];
+                character_sheet_format_vital_description(item->source_label,
+                    full, sizeof(full));
+                fixture_assert(streq(hit->desc, full));
+                if (!seen[j] && streq(character_locale, "zh")
+                    && streq(item->source_label, "Health"))
+                    check_character_tooltip(hit->desc);
+            }
+            seen[j] = true;
+        }
+    }
+}
+
+static void check_character_frame(void)
+{
+    bool seen[N_ELEMENTS(inspected_rows)] = {0};
+    bool preview = g_sdl_character_sheet_screen.context
+        == SDL_CHARACTER_SHEET_BIRTH_PREVIEW;
+    bool big = get_sdl_menu_bigger_font() && !preview;
+    bool suppressed = g_suppress_layout_refresh_present;
+
+    fixture_assert(preview || g_sdl_character_sheet_screen.context
+        == SDL_CHARACTER_SHEET_LIVE);
+    g_suppress_layout_refresh_present = false;
+    g_sdl_character_sheet_screen.debug_page = 0;
+    character_text[0] = '\0';
+    record_character = true;
+    for (int page = 0; ; page++) {
+        g_sdl_character_sheet_screen.debug_page = page;
+        fixture_assert(sdl_render_current_window_frame());
+        check_character_hits(seen);
+        if (streq(character_locale, "ru") && !preview && page == 0)
+            capture("character-ru");
+        if (!big || page + 1 >= g_sdl_character_sheet_screen.debug_page_count)
+            break;
+    }
+    record_character = false;
+    g_suppress_layout_refresh_present = suppressed;
+
+    for (size_t i = 0; i < N_ELEMENTS(inspected_rows); i++) {
+        if (!seen[i])
+            fprintf(stderr, "%s missing interactive row '%s' (big %d preview %d)\n",
+                character_locale, inspected_rows[i].label, big, preview);
+        fixture_assert(seen[i]);
+    }
+}
+
+static void check_character_label(cptr text, cptr expected)
+{
+    char normalized[256];
+    normalize_character_text(expected, normalized, sizeof(normalized));
+    if (!strstr(text, normalized))
+        fprintf(stderr, "%s missing '%s'\n", character_locale, expected);
+    fixture_assert(strstr(text, normalized));
+}
+
+static void check_birth_details(void)
+{
+    birth_compact_flag_line traits[16];
+    char label[128], hint[SDL_CHAR_SHEET_TOOLTIP_LEN], expected[128];
+    g_sdl_character_sheet_screen.context = SDL_CHARACTER_SHEET_BIRTH_STATS;
+    g_sdl_character_sheet_screen.points_left = 1;
+    sdl_char_sheet_birth_balance(label, sizeof(label));
+    strnfmt(expected, sizeof(expected), ui_text("Points Left: %d"), 1);
+    fixture_assert(streq(label, expected));
+    g_sdl_character_sheet_screen.context = SDL_CHARACTER_SHEET_BIRTH_SKILLS;
+    g_sdl_character_sheet_screen.points_left = 500;
+    sdl_char_sheet_birth_balance(label, sizeof(label));
+    strnfmt(expected, sizeof(expected), ui_text("XP Left: %d"), 500);
+    fixture_assert(streq(label, expected));
+    sdl_character_sheet_screen_hide();
+
+    if (!streq(character_locale, "en")) {
+        char full[SDL_CHAR_SHEET_DETAIL_DESC_LEN];
+        birth_format_ability_hint(S_MEL, MEL_THROWING, full, sizeof(full));
+        fixture_assert(strstr(full, ability_display_effect(&b_info[3])));
+        g_sdl_character_sheet_screen.context = SDL_CHARACTER_SHEET_BIRTH_SELECT;
+        g_sdl_character_sheet_screen.select_detail_count = 0;
+        sdl_character_sheet_screen_add_select_detail(
+            ability_display_name(&b_info[3]), TERM_WHITE, full);
+        g_sdl_character_sheet_screen.hover_choice = SDL_CHAR_SHEET_INFO_CHOICE_BASE;
+        sdl_char_sheet_add_hit((SDL_FRect){10, 10, 200, 30},
+            SDL_CHAR_SHEET_INFO_CHOICE_BASE, full, TERM_WHITE);
+        fixture_assert(streq(sdl_char_sheet_hover_desc(NULL, NULL), full));
+        check_character_tooltip(full);
+        sdl_char_sheet_render_hover_tooltip();
+        fixture_assert(g_sdl_char_sheet_hover_tooltip_rect.h > 0);
+        fixture_assert(g_sdl_char_sheet_hover_tooltip_rect.y >= 0);
+        fixture_assert(g_sdl_char_sheet_hover_tooltip_rect.y
+            + g_sdl_char_sheet_hover_tooltip_rect.h <= fixture_height + 1);
+        sdl_character_sheet_screen_hide();
+    }
+
+    u32b saved_flags = c_info[0].flags_u;
+    c_info[0].flags_u |= UNQ_WIL_FIN | UNQ_WIL_TURIN | UNQ_MEL_MAEDHROS;
+    int count = collect_character_trait_lines(0, 0, false, traits,
+        N_ELEMENTS(traits), NULL);
+    c_info[0].flags_u = saved_flags;
+    fixture_assert(count == 7);
+    for (int i = 0; i < count; ++i) {
+        const birth_compact_flag_line* trait = &traits[i];
+        birth_format_trait_detail(trait, label, sizeof(label), hint, sizeof(hint));
+        if (trait->trait_score) {
+            if (streq(character_locale, "en"))
+                fixture_assert(streq(label, trait->txt));
+            else {
+                strnfmt(expected, sizeof(expected), "%s+", ui_text(trait->desc_label));
+                fixture_assert(streq(label, expected));
+            }
+        } else {
+            cptr desc = character_sheet_trait_description(trait->txt);
+            fixture_assert(streq(label, ui_text(trait->txt)));
+            fixture_assert(desc[0] && strstr(hint, desc));
+        }
+        fixture_assert(strstr(hint, label));
+    }
+}
+
 static void check_character_localization(void)
 {
     static const cptr normal[] = {"Vitals", "Turn", "Health", "Voice",
@@ -54,13 +224,34 @@ static void check_character_localization(void)
     static player_race race;
     static character_profile hero;
     static char hero_titles[] = " the Fixture";
+    static byte terrain[1][MAX_DUNGEON_WID];
+    /* ability.txt serials drive the localized title lookup. */
+    static ability_type songs[153];
+    static char song_names[] = "\0Song of Staying\0Song of Slaying\0Throwing";
+    static char text[] = "\0English effect";
     size_t locale_count;
     const tutorial_locale* locales = tutorial_available_locales(&locale_count);
 
     p_info = &race;
     c_info = &hero;
     c_name = hero_titles;
+    cave_feat = terrain;
     race.flags = RHF_MEL_AFFINITY | RHF_PER_AFFINITY | RHF_BOW_PROFICIENCY;
+    hero.flags_u = UNQ_SMT_FEANOR;
+    z_info->b_max = N_ELEMENTS(songs);
+    b_info = songs;
+    b_name = song_names;
+    b_text = text;
+    songs[3].name = sizeof("\0Song of Staying\0Song of Slaying");
+    songs[3].skilltype = S_MEL;
+    songs[3].abilitynum = MEL_THROWING;
+    songs[3].effect = 1;
+    songs[152].name = 1;
+    songs[152].skilltype = S_SNG;
+    songs[152].abilitynum = SNG_STAYING;
+    songs[149].name = sizeof("\0Song of Staying");
+    songs[149].skilltype = S_SNG;
+    songs[149].abilitynum = SNG_SLAYING;
     SDL_strlcpy(op_ptr->full_name, "Hero", sizeof(op_ptr->full_name));
     SDL_strlcpy(p_ptr->history, "Authored biography.", sizeof(p_ptr->history));
     turn = 5;
@@ -70,47 +261,53 @@ static void check_character_localization(void)
     p_ptr->mhp = 40;
     p_ptr->csp = 29;
     p_ptr->msp = 30;
+    p_ptr->song1 = SNG_STAYING;
+    p_ptr->song2 = SNG_SLAYING;
     ANGBAND_DIR_HELP = SDL_getenv("SIL_CHARACTER_HELP");
     ANGBAND_DIR_XTRA = SDL_getenv("SIL_CHARACTER_XTRA");
     tutorial_set_language("en");
+    set_sdl_gameplay_tutorial_mode(TUTORIAL_MODE_DISABLED);
+    g_suppress_layout_refresh_present = true;
 
     for (size_t i = 0; i < locale_count; i++) {
         character_locale = locales[i].code;
         ui_set_language(character_locale);
+        if (!streq(character_locale, "en"))
+            fixture_assert(!streq(ui_text("Master Artisan"), "Master Artisan"));
+        check_birth_details();
         for (int big = 0; big < 2; big++) {
             fixture_set_all_fonts(big);
-            ui_menu_click_begin();
-            sdl_character_sheet_screen_begin_live(-1);
-            g_sdl_character_sheet_screen.debug_page = 0;
-            character_text[0] = '\0';
-            record_character = true;
-            fixture_assert(sdl_render_current_window_frame());
-            if (streq(character_locale, "ru")) capture("character-ru");
-            if (big) {
-                for (int page = 1; page < g_sdl_character_sheet_screen.debug_page_count; page++) {
-                    g_sdl_character_sheet_screen.debug_page = page;
-                    fixture_assert(sdl_render_current_window_frame());
-                }
-            }
-            record_character = false;
+            p_ptr->oaths_broken = 1;
+            check_character_command = true;
+            do_cmd_character_sheet();
+            check_character_command = false;
             char text[sizeof(character_text)];
             normalize_character_text(character_text, text, sizeof(text));
             const cptr* expected = big ? big_font : normal;
             int count = big ? N_ELEMENTS(big_font) : N_ELEMENTS(normal);
-            for (int j = 0; j < count; j++) {
-                char label[256];
-                normalize_character_text(ui_text(expected[j]), label, sizeof(label));
-                if (!strstr(text, label))
-                    fprintf(stderr, "%s missing '%s'\n", character_locale, ui_text(expected[j]));
-                fixture_assert(strstr(text, label));
-            }
+            for (int j = 0; j < count; j++)
+                check_character_label(text, ui_text(expected[j]));
+            char title[128];
+            strnfmt(title, sizeof(title), ui_text("%s the Oathbreaker"), "Hero");
+            check_character_label(text, title);
+            check_character_label(text, ui_text("Master Artisan"));
+            check_character_label(text, streq(character_locale, "en")
+                ? "Staying" : ui_text("Song of Staying"));
+            check_character_label(text, streq(character_locale, "en")
+                ? "Slaying" : ui_text("Song of Slaying"));
             fixture_assert(strstr(text, "Authoredbiography"));
-            fixture_assert(strstr(text, "HerotheFixture"));
-            sdl_character_sheet_screen_hide();
-            ui_menu_click_clear();
+
+            p_ptr->oaths_broken = 0;
+            check_character_command = true;
+            character_sheet_show_birth_preview();
+            check_character_command = false;
+            normalize_character_text(character_text, text, sizeof(text));
+            check_character_label(text, "Hero the Fixture");
+            check_character_label(text, ui_text("Master Artisan"));
+            check_character_label(text, ui_text("Continue to Stats"));
         }
     }
-    printf("%dx%d character sheet in %zu locales, both fonts: PASS\n",
+    printf("%dx%d live character sheet and birth preview in %zu locales, both fonts: PASS\n",
         fixture_width, fixture_height, locale_count);
 }
 '''
@@ -123,13 +320,21 @@ def main():
     render = "sdl_ui_render_text_texture(texture, &src, &dst);"
     index = screens.index(render, start)
     screens = (screens[:index]
-               + "record_character_text(text, text_w, text_h, &src);\n    "
+               + "record_character_text(text, text_w, text_h, &src, &dst);\n    "
                + screens[index:])
+    # SDL already includes the unguarded externs.h declarations.
+    birth = (fixture.ROOT / "src/birth/birth-internal.h").read_text(
+        encoding="utf-8").replace('#include "externs.h"', '')
     fixture.HARNESS = fixture.HARNESS.replace(
-        '#include "sdl/ui/sdl-screens.c"', TRACE + screens, 1)
+        '#include "sdl/ui/sdl-screens.c"', TRACE + birth + "\n" + screens, 1)
     fixture.HARNESS = fixture.HARNESS.replace(
         "static void check(int width,int height)",
         CHECK + "\nstatic void check(int width,int height)", 1)
+    fixture.HARNESS = fixture.HARNESS.replace(
+        "char __wrap_inkey(void)\n{\n",
+        "char __wrap_inkey(void)\n{\n"
+        "    if (check_character_command) { check_character_frame(); return ESCAPE; }\n",
+        1)
     marker = '    if(SDL_getenv("SIL_MAIN_MENU_TEST_ONLY")) {'
     assert marker in fixture.HARNESS
     fixture.HARNESS = fixture.HARNESS.replace(

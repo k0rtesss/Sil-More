@@ -20,14 +20,15 @@ static void roff_top_live(int r_idx, const monster_type* m_ptr)
     /* Reset the cursor */
     Term_gotoxy(0, 0);
 
-    /* A title (use "The" for non-uniques) */
-    if (!(r_ptr->flags1 & RF1_UNIQUE))
+    /* Localized names are standalone titles, independent of UI grammar. */
+    cptr name = monster_display_name(r_idx);
+    if (!(r_ptr->flags1 & RF1_UNIQUE) && name == r_name + r_ptr->name)
     {
         Term_addstr(-1, TERM_WHITE, ui_text("The "));
     }
 
     /* Dump the name */
-    Term_addstr(-1, TERM_WHITE, (r_name + r_ptr->name));
+    Term_addstr(-1, TERM_WHITE, name);
 
     /* Append the "standard" attr/char info */
     Term_addstr(-1, TERM_WHITE, " - ");
@@ -171,7 +172,8 @@ static bool monster_recall_screen_capture_build(
     if (target_wid < 20)
         target_wid = 20;
 
-    term_wid = use_story_font ? 200 : target_wid;
+    /* As in object recall, store UTF-8 bytes separately from visible width. */
+    term_wid = use_story_font ? 200 : target_wid * 4 + 1;
     if (term_wid < target_wid)
         term_wid = target_wid;
 
@@ -184,8 +186,8 @@ static bool monster_recall_screen_capture_build(
     story_pushed = true;
 
     text_out_hook = use_story_font
-        ? text_out_to_screen_overlay_story : text_out_to_screen;
-    text_out_wrap = use_story_font ? target_wid : 0;
+        ? text_out_to_screen_overlay_story : text_out_to_screen_overlay_mono;
+    text_out_wrap = target_wid;
     text_out_indent = 0;
 
     Term_clear();
@@ -365,17 +367,12 @@ int screen_roff(int r_idx, const monster_type* m_ptr)
 
         if (minimum_text_mode)
         {
-            cptr toggle = compact ? "x Full details" : "x Compact";
-            cptr back = "Esc Back";
-            cptr footer = compact ? "x Full details   Esc Back"
-                                  : "x Compact   Esc Back";
-            if (steamdeck_controls_active())
-            {
-                toggle = compact ? "<X> Full details" : "<X> Compact";
-                back = "<B> Back";
-                footer = compact ? "<X> Full details   <B> Back"
-                                 : "<X> Compact   <B> Back";
-            }
+            bool deck = steamdeck_controls_active();
+            char toggle[96], footer[192];
+            cptr back = ui_text(deck ? "<B> Back" : "Esc Back");
+            strnfmt(toggle, sizeof(toggle), "%s %s", deck ? "<X>" : "x",
+                ui_text(compact ? "Full details" : "Compact"));
+            strnfmt(footer, sizeof(footer), "%s   %s", toggle, back);
             sdl_description_overlay_set_footer(footer, true);
             sdl_description_overlay_clear_footer_actions();
             sdl_description_overlay_add_footer_action('x', toggle);
@@ -438,7 +435,10 @@ void display_roff(int r_idx, const monster_type* m_ptr)
     Term_get_size(&wid, &hgt);
     text_out_indent = 0;
     text_out_wrap = (wid > 2) ? (wid - 1) : 0;
-    text_out_hook = text_out_to_screen;
+    /* A pane also stores one UTF-8 byte per cell. The description wrapper
+     * can split long runs without losing the tail of unspaced CJK prose. */
+    text_out_hook = streq(monster_language(), "en") && streq(ui_language(), "en")
+        ? text_out_to_screen : text_out_to_screen_overlay_mono;
 
     /* Recall monster */
     describe_monster(r_idx, false, m_ptr);

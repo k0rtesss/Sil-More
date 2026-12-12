@@ -5,6 +5,7 @@
 #include "object/object-info.h"
 #include "player/player-upkeep-internal.h"
 #include "sdl/main-sdl-private.h"
+#include "ui/ui-language.h"
 #include <assert.h>
 
 static char output[32768];
@@ -19,6 +20,7 @@ static cptr modal_keys;
 static int modal_step;
 static cptr render_directory;
 static bool render_big;
+static void check_russian_throw_description(void);
 
 static void item_label(char* name, size_t size, const object_type* object)
 {
@@ -233,7 +235,7 @@ static void check_numeric_and_properties(void)
     k_info[ring_kind].flags3 = TR3_PERMA_CURSE;
     k_info[armor_kind].flags3 = TR3_LIGHT_CURSE;
     compare(&selected, &reference);
-    expect("Curse light -> permanent", TERM_L_RED);
+    expect("Curse light curse -> permanent curse", TERM_L_RED);
     expect("Sharpness half -> full", TERM_L_GREEN);
     k_info[armor_kind].flags1 |= TR1_SHARPNESS2;
     compare(&selected, &reference);
@@ -761,7 +763,17 @@ static void click_view(bool touch)
     float right = layout.close_button ? layout.close_rect.x - layout.cell_w
         : layout.panel.x + layout.panel.w - (layout.text_x - layout.panel.x);
     assert(SDL_fabsf(button.x + button.w - right) < 1.0f);
-    assert(button.w < 14 * layout.cell_w);
+    cptr action = sdl_description_overlay_comparison_view()
+        ? ui_text("Full description") : ui_text("Compare items");
+    cptr prefix = !g_description_overlay.interactive ? ""
+        : steamdeck_controls_active() ? "<Y> " : "V ";
+    char label[96];
+    strnfmt(label, sizeof(label), "%s%s", prefix, action);
+    TTF_Font* font = sdl_story_font_for_height_slot(layout.cell_h,
+        STORY_FONT_SLOT_SECONDARY);
+    int label_width;
+    assert(font && TTF_GetStringSize(font, lore_text(label), 0, &label_width, NULL));
+    assert(button.w <= label_width + 4);
     assert(button.h < 2 * layout.cell_h);
     assert(button.y >= 0);
     if (layout.close_button)
@@ -1043,9 +1055,73 @@ static void render_description(cptr directory, bool big)
     modal_keys = NULL; Term_flush();
     check_flow_wrapping();
     check_scrolling_header(&selected, &reference);
-    sdl_ui_text_cache_clear(); sdl_story_font_cache_clear();
+    if (big)
+        check_russian_throw_description();
+    sdl_mono_font_cache_clear(); sdl_story_font_cache_clear();
     SDL_DestroyRenderer(g_state.renderer); SDL_DestroyWindow(g_state.window);
     g_state.renderer = NULL; g_state.window = NULL;
+}
+
+static void check_russian_throw_description(void)
+{
+    const char* range_key = "can be thrown effectively (%d squares)";
+    const char* footer_key = "Esc close  Space page  Dir scroll";
+    int dagger_kind = lookup_kind(TV_SWORD, SV_DAGGER);
+    assert(dagger_kind > 0);
+    object_type dagger = item(dagger_kind);
+    const object_type* objects[] = { &dagger };
+    char expected[192];
+
+    ui_set_language("ru");
+    cptr sentence = ui_text(range_key);
+    assert(!streq(sentence, range_key));
+    assert(!streq(ui_text("Compare items"), "Compare items"));
+    assert(!streq(ui_text("Full description"), "Full description"));
+    assert(!streq(ui_text("Full description"), ui_text("Full")));
+    cptr footer = sdl_description_overlay_footer_text(NULL);
+    assert(streq(footer, ui_text(footer_key)) && !streq(footer, footer_key));
+    strnfmt(expected, sizeof(expected), sentence, throwing_range(&dagger));
+    clear_output();
+    fixture_description(objects, NULL, 1, false);
+    assert(strstr(output, expected) && !strstr(output, "can be thrown effectively"));
+
+    object_type sword = item(comparison_sword_kind);
+    const object_type* compare[] = { &dagger, &sword };
+    const char* headings[] = { ui_text("Selected item"), ui_text("Melee") };
+    description_overlay_layout layout;
+    bool old_story = story_object_desc;
+    story_object_desc = false;
+    assert(object_info_overlay_show_multi(compare, headings, 2, true));
+    assert(sdl_description_overlay_layout(&layout) && layout.view_toggle);
+    assert(overlay_contains(expected));
+    bool full_width = false;
+    for (int row = layout.fixed_rows; row < g_description_overlay.height; row++)
+    {
+        cptr line = g_description_overlay.chars + row * g_description_overlay.width;
+        int used = g_description_overlay.width;
+        while (used && (line[used - 1] == ' ' || line[used - 1] == '\0')) used--;
+        int cells = utf8_display_width_n(line, used);
+        assert(cells <= layout.visible_cols);
+        if (used - cells > cells / 2 && cells > 3 * layout.visible_cols / 4)
+            full_width = true;
+    }
+    assert(full_width);
+    SDL_SetRenderDrawColor(g_state.renderer, 12, 15, 20, 255);
+    SDL_RenderClear(g_state.renderer);
+    sdl_description_overlay_render();
+    SDL_Surface* image = SDL_RenderReadPixels(g_state.renderer, NULL);
+    char image_path[1024];
+    strnfmt(image_path, sizeof(image_path), "%s/phone-russian-dagger.png",
+        render_directory);
+    assert(image && IMG_SavePNG(image, image_path));
+    SDL_DestroySurface(image);
+    assert(sdl_description_overlay_toggle_view());
+    assert(sdl_description_overlay_layout(&layout) && layout.view_toggle);
+    assert(!overlay_contains(expected));
+    object_info_overlay_clear();
+    story_object_desc = old_story;
+    ui_set_language("en");
+    puts("Russian Dagger details translate range before interpolation and use the localized description controls PASS");
 }
 
 int main(int argc, char** argv)
@@ -1054,6 +1130,9 @@ int main(int argc, char** argv)
     SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "dummy");
     assert(SDL_Init(SDL_INIT_EVENTS));
     ANGBAND_DIR_EDIT = argv[1];
+    char help_path[1024];
+    strnfmt(help_path, sizeof(help_path), "%s/../help", argv[1]);
+    ANGBAND_DIR_HELP = help_path;
     ANGBAND_DIR_DATA = ANGBAND_DIR_USER = ANGBAND_DIR_PREF = argv[2];
     assert(!term_init(&test_term, 80, 24, 256));
     angband_term[0] = &test_term; Term_activate(&test_term);

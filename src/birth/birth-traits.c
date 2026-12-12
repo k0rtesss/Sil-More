@@ -1,9 +1,11 @@
 /* File: birth/birth-traits.c */
 
 #include "angband.h"
+#include "ui/character-screen.h"
+#include "ui/ui-language.h"
 #include "birth/birth-internal.h"
 
-/* Character ability names */
+/* Starting abilities shown at birth, with fallbacks for missing templates. */
 static const char *character_ability_names[S_MAX][ABILITIES_MAX] =
 {
     [S_MEL] = {
@@ -159,6 +161,13 @@ int collect_character_starting_abilities(int character, cptr out[],
 
         if (out && count < out_max)
         {
+            if (z_info && b_info && b_name)
+            {
+                int idx = ability_index(stat, ability);
+                if (idx >= 0 && idx < z_info->b_max && b_info[idx].name
+                    && b_info[idx].skilltype == stat && b_info[idx].abilitynum == ability)
+                    name = ability_display_name(&b_info[idx]);
+            }
             out[count] = name;
             if (out_skill)
                 out_skill[count] = stat;
@@ -177,9 +186,7 @@ void birth_format_ability_hint(int skill, int ability, char* buf,
 {
     int idx;
     ability_type* b_ptr;
-    cptr name;
-    cptr effect = NULL;
-    cptr lore = NULL;
+    cptr description;
 
     if (!buf || !buflen)
         return;
@@ -196,21 +203,14 @@ void birth_format_ability_hint(int skill, int ability, char* buf,
     if (!b_ptr->name)
         return;
 
-    name = b_name + b_ptr->name;
-    if (b_ptr->effect)
-        effect = lore_text(b_text + b_ptr->effect);
-    if (b_ptr->text)
-        lore = lore_text(b_text + b_ptr->text);
-
-    if (effect && effect[0])
-        strnfmt(buf, buflen, "%s (%s): %s", name,
-            skill_names_full[skill], effect);
-    else if (!minimum_text_mode && lore && lore[0])
-        strnfmt(buf, buflen, "%s (%s): %s", name,
-            skill_names_full[skill], lore);
-    else
-        strnfmt(buf, buflen, "%s (%s): Starting ability.", name,
-            skill_names_full[skill]);
+    description = ability_display_effect(b_ptr);
+    if ((!description || !description[0]) && !minimum_text_mode)
+        description = ability_display_lore(b_ptr);
+    /* A translated effect can exceed strnfmt's single-argument buffer. */
+    strnfmt(buf, buflen, "%s (%s): ", ability_display_name(b_ptr),
+        ui_text(skill_names_full[skill]));
+    SDL_strlcat(buf, description && *description ? description : "Starting ability.", buflen);
+    buf[utf8_safe_prefix_len(buf, (int)strlen(buf))] = '\0';
 }
 
 int collect_character_trait_lines(int race, int character, bool short_labels,
@@ -260,22 +260,22 @@ int collect_character_trait_lines(int race, int character, bool short_labels,
             PUSH_TRAIT(ma_buf, ma_n,                                          \
                 short_labels ? LABEL_SHORT "++" : LABEL_LONG " mastery",      \
                 attr_mastery, 0, (SKILL), score, (PROFICIENCY),               \
-                (AFF_FLAG), (PEN_FLAG), NULL);                                \
+                (AFF_FLAG), (PEN_FLAG), LABEL_LONG);                          \
         else if (score == 1)                                                  \
             PUSH_TRAIT(af_buf, af_n,                                          \
                 short_labels ? LABEL_SHORT "+ " : LABEL_LONG " affinity",     \
                 attr_affinity, 0, (SKILL), score, (PROFICIENCY),              \
-                (AFF_FLAG), (PEN_FLAG), NULL);                                \
+                (AFF_FLAG), (PEN_FLAG), LABEL_LONG);                          \
         else if (score == -1)                                                 \
             PUSH_TRAIT(pen_buf, pen_n,                                        \
                 short_labels ? LABEL_SHORT "- " : LABEL_LONG " penalty",      \
                 attr_penalty, 1, (SKILL), score, (PROFICIENCY),               \
-                (AFF_FLAG), (PEN_FLAG), NULL);                                \
+                (AFF_FLAG), (PEN_FLAG), LABEL_LONG);                          \
         else if (score == -2)                                                 \
             PUSH_TRAIT(pen_buf, pen_n,                                        \
                 short_labels ? LABEL_SHORT "--" : LABEL_LONG " grand penalty",\
                 attr_gr_penalty, 1, (SKILL), score, (PROFICIENCY),            \
-                (AFF_FLAG), (PEN_FLAG), NULL);                                \
+                (AFF_FLAG), (PEN_FLAG), LABEL_LONG);                          \
     } while (0)
 
 #define HANDLE_UNIQUE_EX(LABEL_LONG, LABEL_SHORT, DESC_LABEL, FLAG, COLOR)    \
@@ -323,7 +323,7 @@ int collect_character_trait_lines(int race, int character, bool short_labels,
     HANDLE_UNIQUE_U_EX("Shadow Walker", "Shadow Walk", "Shadow Walker", UNQ_SNG_TURGON, TERM_VIOLET);
     HANDLE_UNIQUE_U_EX("Chosen of Ulmo", "Ulmo's Chosen", "Chosen of Ulmo", UNQ_WIL_TUOR, TERM_VIOLET);
     HANDLE_UNIQUE_U_EX("Indomitable Will", "Indom. Will", "Indomitable Will", UNQ_EARENDIL, TERM_VIOLET);
-    HANDLE_UNIQUE_U_EX("Oromë Himself", "Oromë", "Himself", UNQ_WIL_FIN, TERM_VIOLET);
+    HANDLE_UNIQUE_U_EX("Oromë Himself", "Oromë", "Oromë Himself", UNQ_WIL_FIN, TERM_VIOLET);
     HANDLE_UNIQUE_U_EX("Songs of Power", "Songs of Power", "Songs of Power", UNQ_SNG_FIN, TERM_VIOLET);
     HANDLE_UNIQUE_U_EX("Elven Dance", "Elven Dance", "Elven Dance", UNQ_SNG_LUT, TERM_VIOLET);
     HANDLE_UNIQUE_U_EX("Girdle of Melian", "Melian's Girdle", "Girdle of Melian", UNQ_SNG_MEL, TERM_VIOLET);
@@ -359,28 +359,26 @@ int collect_character_trait_lines(int race, int character, bool short_labels,
     return total;
 }
 
-void birth_format_trait_hint(const birth_compact_flag_line* line,
-    char* buf, size_t buflen)
+void birth_format_trait_detail(const birth_compact_flag_line* line,
+    char* label, size_t label_size, char* hint, size_t hint_size)
 {
-    cptr desc_label;
     cptr desc = NULL;
 
-    if (!buf || !buflen)
-        return;
-
-    buf[0] = '\0';
-    if (!line || !line->txt)
-        return;
-
-    desc_label = line->desc_label ? line->desc_label : line->txt;
-    if (desc_label && desc_label[0])
+    /* Only English has the assembled long labels ("melee affinity", etc.).
+     * Use the live sheet's localized name and rank for both row and hint. */
+    if (line->trait_score && !streq(ui_language(), "en"))
+        strnfmt(label, label_size, "%s%s", ui_text(line->desc_label),
+            character_sheet_trait_suffix(line->trait_score));
+    else
+        SDL_strlcpy(label, ui_text(line->txt), label_size);
+    if (!line->trait_score)
     {
-        desc = character_sheet_trait_description(desc_label);
+        desc = character_sheet_trait_description(line->desc_label);
         if (desc && !desc[0])
             desc = NULL;
     }
 
-    character_sheet_format_trait_description(line->txt, line->skill,
+    character_sheet_format_trait_description(label, line->skill,
         line->trait_score, line->proficiency, line->aff_flag, line->pen_flag,
-        desc, buf, buflen);
+        desc, hint, hint_size);
 }
