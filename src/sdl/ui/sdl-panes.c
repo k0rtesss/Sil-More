@@ -73,7 +73,7 @@ void sdl_touch_pane_finish_reset_confirm(bool confirmed)
 
     if (confirmed) {
         sdl_touch_pane_reset_bindings_to_default();
-        msg_print(ui_text("Touch controls reset to defaults."));
+        msg_print(log_text("Touch controls reset to defaults."));
     }
 
     g_state.need_present = true;
@@ -866,7 +866,7 @@ int sdl_status_pane_collect(status_pane_entry* entries, int max_entries)
     if (p_ptr->stun > 100)
         sdl_status_pane_add_timed(entries, max_entries, &count, "Knocked out",
             p_ptr->stun, TERM_RED);
-    else if (p_ptr->stun > 50)
+    else if (p_ptr->stun >= 50)
         sdl_status_pane_add_timed(entries, max_entries, &count, "Heavy stun",
             p_ptr->stun, TERM_ORANGE);
     else if (p_ptr->stun > 0)

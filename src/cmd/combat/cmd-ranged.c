@@ -25,7 +25,7 @@ static void report_shot_effect(cptr format, const monster_type* m_ptr)
         msg_print_localized(english, english);
     else
     {
-        strnfmt(localized, sizeof(localized), display_format, ui_text(m_poss));
+        strnfmt(localized, sizeof(localized), display_format, log_text(m_poss));
         msg_print_localized(english, localized);
     }
 }
@@ -43,9 +43,9 @@ static void report_power_throw_attack(cptr format, cptr weapon, bool hit,
         msg_print_localized(english, english);
     else
     {
-        cptr target_name = prefix(target, "the ") ? target + 4 : ui_text(target);
+        cptr target_name = prefix(target, "the ") ? target + 4 : log_text(target);
         strnfmt(localized, sizeof(localized), display_format, weapon,
-            ui_text(verb), target_name);
+            log_text(verb), target_name);
         msg_print_localized(english, localized);
     }
 }
@@ -951,7 +951,7 @@ void do_cmd_fire(int quiver)
                 if (hit_result > 0)
                 {
                     /* Assume a default death */
-                    cptr note_dies = ui_text(" dies.");
+                    cptr note_dies = "%^s dies.";
 
                     char m_name[80];
 
@@ -964,7 +964,7 @@ void do_cmd_fire(int quiver)
                     if (monster_nonliving(r_ptr))
                     {
                         /* Special note at death */
-                        note_dies = ui_text(" is destroyed.");
+                        note_dies = "%^s is destroyed.";
                     }
 
                     // Handle sharpness (which can change 'hit' message)
@@ -2700,7 +2700,7 @@ void do_cmd_throw(bool automatic)
                 hit_body = thrown_hit;
 
                 /* Assume a default death */
-                cptr note_dies = ui_text(" dies.");
+                cptr note_dies = "%^s dies.";
 
                 /*Mark the monster as attacked by the player*/
                 if (thrown_hit)
@@ -2712,7 +2712,7 @@ void do_cmd_throw(bool automatic)
                 if (monster_nonliving(r_ptr))
                 {
                     /* Special note at death */
-                    note_dies = ui_text(" is destroyed.");
+                    note_dies = "%^s is destroyed.";
                 }
 
                 /* Apply special damage XXX XXX XXX */

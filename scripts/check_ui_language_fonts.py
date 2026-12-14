@@ -298,11 +298,11 @@ static void capture_picker(cptr out_dir, int width, int height, cptr code,
 static void capture_pickers(cptr out_dir)
 {
     const struct { cptr code, title, description; } cases[] = {
-        {"en", "Interface language", "Choose the language for menus, controls, status text, and messages."},
-        {"ru", "Язык интерфейса", "Выберите язык меню, элементов управления, строк состояния и сообщений."},
-        {"ja", "インターフェースの言語", "メニュー、操作、ステータス表示、メッセージの言語を選択します。"},
-        {"ko", "인터페이스 언어", "메뉴, 조작, 상태 표시 및 메시지의 언어를 선택합니다."},
-        {"zh", "界面语言", "选择菜单、操作、状态文字和消息的语言。"},
+        {"en", "Interface language", "Choose the language for menus, controls, and status text."},
+        {"ru", "Язык интерфейса", "Выберите язык меню, управления и описаний состояний."},
+        {"ja", "インターフェースの言語", "メニュー、操作、ステータス表示の言語を選びます。"},
+        {"ko", "인터페이스 언어", "메뉴, 조작 및 상태 표시의 언어를 선택합니다."},
+        {"zh", "界面语言", "选择菜单、操作和状态文字的语言。"},
     };
     for (size_t i = 0; i < N_ELEMENTS(cases); i++) {
         capture_picker(out_dir, 1280, 720, cases[i].code, cases[i].title,
@@ -310,6 +310,25 @@ static void capture_pickers(cptr out_dir)
         capture_picker(out_dir, 390, 844, cases[i].code, cases[i].title,
             cases[i].description);
     }
+}
+
+static int check_log_catalogue(cptr code)
+{
+    char name[80];
+    strnfmt(name, sizeof(name), "lib/help/ui.%s.json", code);
+    char *contents = SDL_LoadFile(name, NULL);
+    assert(contents);
+    cJSON *document = cJSON_Parse(contents);
+    SDL_free(contents);
+    cJSON *messages = cJSON_GetObjectItemCaseSensitive(document, "messages"), *entry;
+    assert(cJSON_IsObject(messages));
+    int total = 0;
+    cJSON_ArrayForEach(entry, messages) {
+        assert(streq(ui_message_text(entry->string), entry->valuestring));
+        ++total;
+    }
+    cJSON_Delete(document);
+    return total;
 }
 
 static int check_catalogues(cptr path)
@@ -320,17 +339,34 @@ static int check_catalogues(cptr path)
     SDL_free(contents);
     assert(cJSON_IsObject(catalogues));
     int count = 0;
+    int log_entries = 0;
+    ANGBAND_DIR_HELP = "lib/help";
     cJSON_ArrayForEach(item, catalogues) {
         cptr code = item->string;
         assert(cJSON_IsString(item));
         monster_set_language("en");
+        character_set_language("en");
         item_set_language("en");
-        if (prefix(code, "monsters.")) {
+        log_set_language("ui");
+        if (prefix(code, "messages.")) {
+            code += strlen("messages.");
+            ui_set_language("en");
+            ability_set_language("ui");
+            log_set_language(code);
+            assert(streq(log_language(), code));
+            log_entries += check_log_catalogue(code);
+        } else if (prefix(code, "monsters.")) {
             code += strlen("monsters.");
             ui_set_language("en");
             ability_set_language("ui");
             monster_set_language(code);
             assert(streq(monster_language(), code));
+        } else if (prefix(code, "characters.")) {
+            code += strlen("characters.");
+            ui_set_language("en");
+            ability_set_language("ui");
+            character_set_language(code);
+            assert(streq(character_language(), code));
         } else if (prefix(code, "items.")) {
             code += strlen("items.");
             ui_set_language("en");
@@ -355,7 +391,19 @@ static int check_catalogues(cptr path)
     ability_set_language("ui");
     item_set_language("en");
     monster_set_language("en");
+    character_set_language("en");
+    log_set_language("ui");
+    /* History survives locale changes and can be loaded on a new install. */
+    ui_set_language("en");
+    TTF_Font *history = sdl_story_font_for_height_slot(23, SDL_STORY_FONT_SLOT_LOG);
+    cJSON_ArrayForEach(item, catalogues) {
+        if (!prefix(item->string, "messages.")) continue;
+        sdl_cover_log_glyphs(history, item->valuestring, strlen(item->valuestring));
+        check_glyphs(history, item->string, item->valuestring);
+    }
     cJSON_Delete(catalogues);
+    printf("%d translated log entries matched the runtime lookup with the interface set to English\n",
+        log_entries);
     return count;
 }
 
@@ -430,7 +478,7 @@ int main(int argc, char **argv)
 '''
 
 
-def repertoire(path, domains=("strings", "messages")):
+def repertoire(path, domains=("strings", "messages", "effects", "narrative", "emberfall")):
     catalogue = json.loads(path.read_text(encoding="utf-8"))
     text = {char for domain in domains
             for entry in catalogue[domain].values() for char in entry
@@ -478,9 +526,11 @@ def main():
                    cwd=BUILD, env=env, check=True)
     locales = () if args.samples_only else args.language or LANGUAGES
     repertoires = {code: repertoire(ROOT / f"lib/help/ui.{code}.json") for code in locales}
+    repertoires.update({f"messages.{code}": repertoire(
+        ROOT / f"lib/help/ui.{code}.json", ("messages", "emberfall")) for code in locales})
     repertoires.update({f"items.{code}": repertoire(
         ROOT / f"lib/help/items.{code}.json", ("names", "descriptions")) for code in locales})
-    for group in ("abilities", "monsters"):
+    for group in ("abilities", "monsters", "characters"):
         repertoires.update({f"{group}.{code}": serial_repertoire(
             ROOT / f"lib/help/{group}.{code}.json", group) for code in locales})
     fixtures = OUT / "repertoires.json"

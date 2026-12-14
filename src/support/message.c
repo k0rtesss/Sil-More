@@ -929,8 +929,12 @@ static void msg_print_aux(u16b type, cptr msg, cptr canonical)
         message_column = 0;
 
     /* Apply the active lore presentation to the recorded message. */
-    if (msg)
-        lore_copy(buf, sizeof(buf), msg);
+    if (msg) {
+        if ((canonical && canonical != msg) || !streq(log_language(), "en"))
+            SDL_utf8strlcpy(buf, ui_render_text(msg), sizeof(buf));
+        else
+            lore_copy(buf, sizeof(buf), msg);
+    }
     n = (msg ? strlen(buf) : 0);
 
     /* Hack -- flush when requested or needed */

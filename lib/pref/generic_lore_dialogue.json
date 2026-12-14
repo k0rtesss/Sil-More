@@ -949,6 +949,50 @@
     [
       "The elven thrall names old scents, colors, and hidden virtues with a memory no darkness has wholly broken. Your carried potions, gems, and herbs are revealed.",
       "The captive compares scent, color, and crystal structure against remembered workshop standards. Your carried potions, gems, and herbs are identified."
+    ],
+    [
+      "It is the cold clear water of mystic Esgalduin.",
+      "The mysterious reedwine is cold and clear."
+    ],
+    [
+      "Failed to spawn quest Valar.",
+      "Failed to spawn the quest givers from the Nine Custodians."
+    ],
+    [
+      "Spawned %d of %d quest Valar for tile inspection.",
+      "Spawned %d of %d Custodian quest givers for tile inspection."
+    ],
+    [
+      "Spawned %d quest Valar for tile inspection.",
+      "Spawned %d Custodian quest givers for tile inspection."
+    ],
+    [
+      "Lives still, deep within Angband's vaults.",
+      "Lives still, deep in the chambers of Karth Vault."
+    ],
+    [
+      "Abandoning the tomb will mean failure of Mandos' quest.",
+      "Abandoning the tomb will mean failure of Nareth's quest."
+    ],
+    [
+      "Warning: Mandos is not present in this vault. Go to Mandos' throne vault to receive your reward.",
+      "Warning: Nareth is not present in this vault. Go to Nareth's throne vault to receive your reward."
+    ],
+    [
+      "You have abandoned the tomb. Mandos' quest is lost.",
+      "You have abandoned the tomb. Nareth's quest is lost."
+    ],
+    [
+      "A deathly cold lies here, as if the memory of the Helcaraxë had crept beneath the earth. (You gain 300 experience.)",
+      "A deathly cold lies here, as if the memory of the Glass Strait had crept beneath the earth. (You gain 300 experience.)"
+    ],
+    [
+      "Fëanorian lamp",
+      "Caedren’s lamp"
+    ],
+    [
+      "Fëanorian lamps",
+      "Caedren’s lamps"
     ]
   ],
   "passages": [

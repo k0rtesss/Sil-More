@@ -222,8 +222,9 @@ static void check_character_localization(void)
         "Health", "Voice", "Depth timer", "Attributes", "Skills", "Melee",
         "Perception", "Traits", "Background", "Powers", "Story", "Help", "Back"};
     static player_race race;
-    static character_profile hero;
-    static char hero_titles[] = " the Fixture";
+    static character_profile heroes[2];
+    static char hero_titles[] = "Hero\0 the Fixture";
+    static char biography[] = "Authored biography.";
     static byte terrain[1][MAX_DUNGEON_WID];
     /* ability.txt serials drive the localized title lookup. */
     static ability_type songs[153];
@@ -233,11 +234,15 @@ static void check_character_localization(void)
     const tutorial_locale* locales = tutorial_available_locales(&locale_count);
 
     p_info = &race;
-    c_info = &hero;
+    c_info = heroes;
+    z_info->c_max = N_ELEMENTS(heroes);
+    heroes[0].alt_name = sizeof("Hero");
     c_name = hero_titles;
+    c_text = biography;
     cave_feat = terrain;
     race.flags = RHF_MEL_AFFINITY | RHF_PER_AFFINITY | RHF_BOW_PROFICIENCY;
-    hero.flags_u = UNQ_SMT_FEANOR;
+    heroes[0].flags_u = UNQ_SMT_FEANOR;
+    heroes[1] = heroes[0];
     z_info->b_max = N_ELEMENTS(songs);
     b_info = songs;
     b_name = song_names;
@@ -305,6 +310,42 @@ static void check_character_localization(void)
             check_character_label(text, "Hero the Fixture");
             check_character_label(text, ui_text("Master Artisan"));
             check_character_label(text, ui_text("Continue to Stats"));
+        }
+    }
+    /* With English controls, exercise actual catalogue titles and long
+     * biographies in both the regular and paged layouts. */
+    ui_set_language("en");
+    p_ptr->pcharacter = 1;
+    const char* samples[] = { "ru", "ja", "zh", "ko" };
+    for (size_t i = 0; i < N_ELEMENTS(samples); i++) {
+        character_locale = samples[i];
+        character_set_language(character_locale);
+        cptr story = character_display_history();
+        fixture_assert(strlen(story) > 160);
+        char title[128];
+        character_format_title(title, sizeof(title), 1, NULL);
+        for (int big = 0; big < 2; big++) {
+            fixture_set_all_fonts(big);
+            check_character_command = true;
+            do_cmd_character_sheet();
+            check_character_command = false;
+            char text[sizeof(character_text)];
+            normalize_character_text(character_text, text, sizeof(text));
+            check_character_label(text, title);
+            /* Ignore headings and navigation between pages. Every wrapped
+             * line of the biography must appear in order, through its end. */
+            cptr remaining = story;
+            for (char* line = strtok(character_text, "\n"); line && *remaining;
+                 line = strtok(NULL, "\n")) {
+                while (*remaining == ' ') remaining++;
+                size_t len = strlen(line);
+                if (strncmp(remaining, line, len) == 0)
+                    remaining += len;
+            }
+            if (*remaining)
+                fprintf(stderr, "%s big %d missing history from %.80s\n",
+                    character_locale, big, remaining);
+            fixture_assert(!*remaining);
         }
     }
     printf("%dx%d live character sheet and birth preview in %zu locales, both fonts: PASS\n",

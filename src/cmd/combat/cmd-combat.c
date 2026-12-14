@@ -934,10 +934,10 @@ static void slay_desc(char* description, size_t size, u32b flag,
     }
 
     monster_desc(monster, sizeof(monster), m_ptr, possessive ? 0x22 : 0);
-    cptr display_format = localized ? ui_text(format) : format;
+    cptr display_format = localized ? log_text(format) : format;
     cptr target = monster;
     if (display_format != format)
-        target = prefix(monster, "the ") ? monster + 4 : ui_text(monster);
+        target = prefix(monster, "the ") ? monster + 4 : log_text(monster);
     strnfmt(description, size, display_format, target);
 }
 
@@ -968,7 +968,7 @@ static void report_slay(cptr object_name, const monster_type* m_ptr, u32b flag,
 
     slay_desc(description, sizeof(description), flag, m_ptr, true);
     if (context)
-        strnfmt(localized, sizeof(localized), display_format, ui_text(context),
+        strnfmt(localized, sizeof(localized), display_format, log_text(context),
             object_name, description);
     else if (object_name)
         strnfmt(localized, sizeof(localized), display_format, object_name,
@@ -1144,7 +1144,7 @@ void apply_weapon_combat_effects(object_type* o_ptr, monster_type* m_ptr,
                         else
                         {
                             strnfmt(localized, sizeof(localized), display_format,
-                                ui_text(noun), ui_text(m_poss));
+                                log_text(noun), log_text(m_poss));
                             msg_print_localized(english, localized);
                         }
                     }
@@ -1181,7 +1181,7 @@ void apply_weapon_combat_effects(object_type* o_ptr, monster_type* m_ptr,
                     else
                     {
                         strnfmt(localized, sizeof(localized), display_format,
-                            ui_text(m_poss));
+                            log_text(m_poss));
                         msg_print_localized(english, localized);
                     }
                 }

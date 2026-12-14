@@ -1321,6 +1321,8 @@ extern s16b get_mon_num(
 extern void display_monlist(void);
 extern void monster_desc(
     char* desc, size_t max, const monster_type* m_ptr, int mode);
+extern void monster_ui_desc(
+    char* desc, size_t max, const monster_type* m_ptr, int mode);
 extern void monster_desc_race(char* desc, size_t max, int r_idx);
 extern void monster_killer_desc(char* desc, size_t max, const monster_type* m_ptr);
 extern void lore_probe_aux(int r_idx);
@@ -2542,7 +2544,7 @@ extern const char entry_poetry[][100];
 extern const char throne_poetry[][100];
 extern const char ultimate_bug_text[][100];
 void pause_with_text(const char desc[][100], int row, int col,
-                     const char extra[][100], byte extra_attr);
+                     const char *const extra[], byte extra_attr);
 
 /*
  * Hack -- conditional (or "bizarre") externs

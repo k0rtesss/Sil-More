@@ -431,7 +431,7 @@ enum { PLAYER_PANEL_NAME_MAX = LEFT_PANEL_CONTENT_WID };
  */
 static void get_player_panel_name(char* buf, size_t buf_len)
 {
-    const char* name = lore_text(op_ptr->full_name);
+    const char* name = character_display_name(p_ptr->pcharacter, op_ptr->full_name);
     const char* cursor;
     const char* fit_end = NULL;
 
@@ -482,8 +482,10 @@ static void get_player_panel_name(char* buf, size_t buf_len)
         return;
     }
 
-    SDL_strlcpy(buf, name, buf_len);
-    buf[MIN(buf_len - 1, (size_t)PLAYER_PANEL_NAME_MAX)] = '\0';
+    int bytes = utf8_safe_prefix_len(name,
+        (int)MIN(buf_len - 1, (size_t)PLAYER_PANEL_NAME_MAX));
+    memcpy(buf, name, bytes);
+    buf[bytes] = '\0';
 }
 
 void prt_player_name(void)

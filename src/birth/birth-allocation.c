@@ -123,7 +123,7 @@ NavResult player_birth_aux_2(int stats[A_MAX])
         if (cost > MAX_COST)
         {
             /* Warning */
-            bell(ui_text("Excessive stats!"));
+            bell("Excessive stats!");
 
             /* Reduce stat */
             stats[stat]--;

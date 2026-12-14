@@ -1344,7 +1344,7 @@ void tutorial_game_checkpoint(void)
         monster_type *monster = &mon_list[i];
         if (!tutorial_monster_observable(monster)) continue;
         char name[160];
-        monster_desc(name, sizeof(name), monster, 0);
+        monster_ui_desc(name, sizeof(name), monster, 0);
         visible_hostile = true;
         bool beside = abs(monster->fy - p_ptr->py) <= 1
             && abs(monster->fx - p_ptr->px) <= 1;
@@ -1524,7 +1524,7 @@ void tutorial_game_archive(void)
     tutorial_archive_card *cards = capacity > 0
         ? calloc((size_t)capacity, sizeof(*cards)) : NULL;
     if (capacity > 0 && !cards) {
-        msg_print(tutorial_translate("Unable to open tutorial cards."));
+        msg_print("Unable to open tutorial cards.");
         goto cleanup;
     }
     card_count = tutorial_archive_collect_cards(cards, capacity, topic_counts);

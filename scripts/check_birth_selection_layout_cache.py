@@ -3,6 +3,7 @@
 
 Reuses the production SDL renderer, fonts and isolated phone layout fixture.
 """
+import os
 import check_phone_books_layout as base
 
 CHECK = r'''
@@ -37,11 +38,66 @@ static bool reference_split(cptr intro, TTF_Font* font, float width,
     return first[0] && second[0] && third[0] && (*fourth)[0];
 }
 
+static void check_translated_intro(void)
+{
+    size_t count;
+    const tutorial_locale* languages = tutorial_available_locales(&count);
+    char help[1024], pref[1024], xtra[1024];
+    fixture_assert(path_build(help,sizeof(help),SDL_getenv("SIL_BOOK_ROOT"),"lib/help"));
+    fixture_assert(path_build(pref,sizeof(pref),SDL_getenv("SIL_BOOK_ROOT"),"lib/pref"));
+    fixture_assert(path_build(xtra,sizeof(xtra),SDL_getenv("SIL_BOOK_ROOT"),"lib/xtra"));
+    ANGBAND_DIR_HELP=help;
+    ANGBAND_DIR_PREF=pref;
+    ANGBAND_DIR_XTRA=xtra;
+    for (size_t i=1;i<count;i++) {
+        ui_set_language(languages[i].code);
+        for (int setting=0;setting<2;setting++) {
+            fixture_assert(lore_set_generic(setting!=0));
+            cptr intro=ui_story_text(birth_intro_lore);
+            cptr top=ui_story_text(birth_frame_top);
+            cptr bottom=ui_story_text(birth_frame_bottom);
+            fixture_assert(!streq(intro,lore_text(birth_intro_lore)));
+            fixture_assert(!streq(top,lore_text(birth_frame_top)));
+            fixture_assert(!streq(bottom,lore_text(birth_frame_bottom)));
+            sdl_character_sheet_screen_begin_select(0,ui_story_text("The War of the Jewels"));
+            sdl_character_sheet_screen_set_select_intro(intro);
+            sdl_character_sheet_screen_set_select_frame(top,bottom);
+            fixture_assert(streq(g_sdl_character_sheet_screen.select_intro,intro));
+            fixture_assert(streq(g_sdl_character_sheet_screen.select_frame_top,top));
+            fixture_assert(streq(g_sdl_character_sheet_screen.select_frame_bottom,bottom));
+            TTF_Font* font=sdl_story_font_for_height_slot(22,SDL_STORY_FONT_SLOT_CHAR_SELECT);
+            char first[4096], second[4096], third[4096];
+            cptr fourth;
+            fixture_assert(sdl_char_sheet_split_intro_four_pages_balanced(intro,font,
+                540,2,3,first,sizeof(first),second,sizeof(second),third,sizeof(third),&fourth));
+            cptr pages[]={first,second,third,fourth};
+            for (int j=0;j<4;j++) {
+                intro=sdl_char_sheet_skip_story_ws(intro);
+                fixture_assert(*pages[j] && !strncmp(intro,pages[j],strlen(pages[j])));
+                intro+=strlen(pages[j]);
+            }
+            fixture_assert(!*intro);
+            sdl_character_sheet_screen_hide();
+        }
+    }
+    fixture_assert(lore_set_generic(false));
+    ui_set_language("en");
+    ANGBAND_DIR_HELP=ANGBAND_DIR_PREF=ANGBAND_DIR_XTRA=NULL;
+    lore_cleanup();
+    printf("Four-page lineage introductions: %zu languages in both settings PASS\n",count-1);
+}
+
 static void check_layout_cache(void)
 {
     static cptr samples[] = {birth_intro_lore,
         "First sentence!  Second sentence? Third sentence.\n\n"
         "A longer fourth sentence with some words. Fifth. Sixth! Seventh?"};
+    /* An ideographic stop can be directly followed by the next sentence.
+     * Each page cut must lie after the entire UTF-8 punctuation mark. */
+    size_t offsets[4];
+    fixture_assert(sdl_char_sheet_collect_intro_breaks(
+        "A\xe3\x80\x82" "B\xef\xbc\x81" "C\xef\xbc\x9f" "D", offsets, 4) == 3);
+    fixture_assert(offsets[0] == 4 && offsets[1] == 8 && offsets[2] == 12);
     bool saved_bigger=config.bigger_font;
     bool saved_menus[SDL_MENU_FONT_COUNT];
     for(int menu=0;menu<SDL_MENU_FONT_COUNT;menu++) saved_menus[menu]=config.menu_bigger_font[menu];
@@ -112,12 +168,14 @@ static void check_layout_cache(void)
     sdl_story_font_cache_clear();
     config.bigger_font=saved_bigger;
     for(int menu=0;menu<SDL_MENU_FONT_COUNT;menu++) config.menu_bigger_font[menu]=saved_menus[menu];
+    check_translated_intro();
     puts("Race fit is lazy, font eviction is selective, four-page splits match brute force: PASS");
 }
 '''
 
 
 def main():
+    os.environ["SIL_BOOK_ROOT"] = str(base.ROOT)
     harness = base.HARNESS
     harness = harness.replace('static void check_books(bool narrative)',
                               CHECK + '\nstatic void check_books(bool narrative)', 1)

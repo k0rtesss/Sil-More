@@ -11,6 +11,7 @@
 #include "log/log.h"
 #include "metarun.h"
 #include "steamworks.h"
+#include "ui/ui-language.h"
 #include <math.h>
 #include <stdlib.h>
 #include <time.h>
@@ -504,7 +505,7 @@ static void unlock_achievement(int id, bool announce)
     {
         char text[160];
         strnfmt(text, sizeof(text), "Achievement unlocked: %s", catalogue[id].title);
-        msg_print(text);
+        msg_format("Achievement unlocked: %s", log_text(catalogue[id].title));
         sdl_popup_notification_show(text);
     }
 }

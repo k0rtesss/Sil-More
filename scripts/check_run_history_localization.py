@@ -19,6 +19,12 @@ HARNESS = r'''
 #define fixture_assert assert
 ''' + WRITE_DB + r'''
 static int visits;
+static int reserved;
+int __wrap_sdl_menu_font_button_available_columns(int row, int columns)
+{
+    return row < 2 ? columns - reserved : columns;
+}
+
 static char *line(int y)
 {
     static char buf[256];
@@ -33,6 +39,48 @@ static char *line(int y)
         i += n;
     }
     return buf;
+}
+
+static void check_detail_rows(void)
+{
+    score_run_stat_v1 stat = {.stat_index=A_CON, .base=23, .drain=-2, .current=21};
+    score_run_skill_v1 skill = {.skill_index=S_MEL, .base=14, .current=19,
+        .stat_bonus=3, .item_bonus=2};
+    score_run_milestone_v1 notes[8] = {0};
+    score_run_ability_v1 ability = {.skill_index=S_MEL, .order=9,
+        .player_turn=12345, .depth=4};
+    score_run_detail_block details = {.stats=&stat, .stats_count=1,
+        .skills=&skill, .skills_count=1, .milestones=notes,
+        .milestone_count=N_ELEMENTS(notes), .abilities=&ability, .ability_count=1};
+    Term_clear();
+    int rows = run_history_draw_stats_panel(&details, 0, 24, Term->wid);
+    for (int y = 3; y < MIN(22, 3 + rows); ++y) (void)line(y);
+    if (Term->wid >= 80) {
+        assert(strstr(line(5), ui_text(stat_names_full[A_CON])));
+        assert(strstr(line(5), "-2") && strstr(line(5), "21"));
+        assert(strstr(line(9), ui_text(skill_names_full[S_MEL])));
+        assert(strstr(line(9), "14") && strstr(line(9), "19"));
+    }
+
+    run_detail_list_state state = {0};
+    Term_clear();
+    run_history_draw_timeline(&details, RUN_PANEL_ABILITIES, &state, 24);
+    bool found_turn = false;
+    for (int y = 4; y < 22; ++y)
+        if (strstr(line(y), "12345")) found_turn = true;
+    assert(found_turn);
+
+    SDL_strlcpy(notes[7].note,
+        "Long milestone with several words and more than sixty bytes of text — конец END",
+        sizeof(notes[7].note));
+    state.highlight = 7;
+    Term_clear();
+    int shown = run_history_draw_timeline(&details, RUN_PANEL_MILESTONES, &state, 24);
+    assert(state.top + shown >= 8);
+    bool found_tail = false;
+    for (int y = 4; y < 22; ++y)
+        if (strstr(line(y), "END")) found_tail = true;
+    assert(found_tail);
 }
 
 char __wrap_inkey(void)
@@ -80,20 +128,29 @@ int main(int argc, char **argv)
     write_db();
     size_t count;
     const tutorial_locale *locales = tutorial_available_locales(&count);
-    int widths[] = {30, 40, 48, 68, 70, 80, 120};
+    int widths[] = {30, 40, 48, 68, 70, 80, 96, 120};
     for (size_t i = 0; i < count; ++i) {
         ui_set_language(locales[i].code);
         assert(streq(run_history_fate(&live), ui_text("Living")));
         for (size_t w = 0; w < N_ELEMENTS(widths); ++w) {
             Term_resize(widths[w], 24);
             do_cmd_run_history();
+            /* 960px desktop captures have 80 or 96 columns, with the
+             * rightmost 12 or 14 columns covered by the font controls. */
+            reserved = widths[w] == 80 ? 12 : widths[w] == 96 ? 14 : 0;
             bool available[RUN_PANEL_COUNT] = {true};
             for (int panel = 0; panel < RUN_PANEL_COUNT; panel++) {
                 Term_clear();
                 ui_menu_click_begin();
                 run_history_draw_panel_tabs(panel, available);
                 assert(strchr(line(0), '[') && strchr(line(0), ']'));
+                for (int row = 0; row < 2; ++row)
+                    for (int x = Term->wid - reserved; x < Term->wid; ++x)
+                        assert(line(row)[x] == ' ');
             }
+            reserved = 0;
+            check_detail_rows();
+            Term_clear();
             score_run_monster_v1 monster = {.r_idx=1, .seen=17, .killed=2};
             score_run_detail_block details = {.monsters=&monster};
             details.header.monster_count = details.header.monster_capacity = 1;
@@ -130,7 +187,8 @@ def main():
     subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0", "-g",
                     "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source),
                     str(ROOT / "src/ui/ui-language.c"), "@" + str(response),
-                    "@CMakeFiles/sil-more.dir/linkLibs.rsp", "-Wl,--wrap=inkey", "-o", str(exe)],
+                    "@CMakeFiles/sil-more.dir/linkLibs.rsp", "-Wl,--wrap=inkey",
+                    "-Wl,--wrap=sdl_menu_font_button_available_columns", "-o", str(exe)],
                    cwd=BUILD, env=env, check=True)
     subprocess.run([str(exe), str(ROOT / "lib/help")], cwd=OUT, env=env, check=True, timeout=60)
 

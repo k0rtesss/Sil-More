@@ -87,7 +87,7 @@ static int sdl_popup_notification_timeout_until(Uint64 now_ns,
 
 void sdl_popup_notification_show(cptr text)
 {
-    text = lore_text(text);
+    text = ui_render_text(text);
     Uint64 now_ns;
     Uint64 fade_ns;
     Uint64 hold_ns;
@@ -1645,6 +1645,7 @@ void sdl_quick_access_suggest_equipped_item(int tval)
     cptr item_name;
     cptr action_name;
     cptr wheel_verb;
+    cptr wheel_text;
     int binding;
     char desc[320];
 
@@ -1672,10 +1673,20 @@ void sdl_quick_access_suggest_equipped_item(int tval)
 
     /* The first successful equip consumes the offer even when it is declined. */
     p_ptr->quick_access_prompt_flags |= prompt_flag;
+    wheel_text = ui_text(wheel_verb);
+    if (tval == TV_HORN) {
+        /* English "blow" doubles as the noun for a strike (armour-shatter
+         * message), and the catalogues translate it that way. The horn
+         * prompt needs the verb. */
+        cptr key = "blow (horn)";
+        cptr verb = ui_text(key);
+        if (verb != key)
+            wheel_text = verb;
+    }
     strnfmt(desc, sizeof(desc),
         ui_text("You equipped %s for the first time this run. Add %s to Quick "
         "Access? You can also %s it from the character wheel."),
-        ui_text(item_name), ui_text(action_name), ui_text(wheel_verb));
+        ui_text(item_name), ui_text(action_name), wheel_text);
     sdl_quick_access_suggest_unlocked_shortcut(item_name, action_name,
         binding, true, desc);
 }

@@ -38,14 +38,14 @@ K:316:It grants a bonus of +10 to perception for 20d4 turns, and restores a quar
 K:317:It cures stunning, confusion, and hallucination; and ends your rage.
 K:318:It halves any current bleeding and restores 15 health and 16% of your maximum health. It also cures disease and restores all attribute points lost to that disease. Curing disease grants immunity to that disease for this run.
 K:319:It renews your voice.
-K:320:It restores your sight and enables you to resist blindness, resist hallucination, and see invisible creatures for 10d4 turns.
+K:320:It immediately cures blindness and hallucinations. For 10d4 turns, you can see invisible creatures and resist blindness and hallucinations.
 K:321:It cures any current poisoning.
 K:322:It makes you move more quickly (+1 to speed) for 10d4 turns.
 K:323:It grants you temporary resistance to fire and cold for 20d4 turns.
-K:327:It grants a bonus of +3 to strength for 20d4 turns, restoring strength in the process.
-K:328:It grants a bonus of +3 to dexterity for 20d4 turns, restoring dexterity in the process.
-K:329:It grants a bonus of +3 to constitution for 20d4 turns, restoring constitution in the process.
-K:330:It grants a bonus of +3 to grace for 20d4 turns, restoring grace in the process.
+K:327:If Strength is drained by at least 3 points, it restores 3 immediately instead of granting a bonus. Otherwise it grants +3 Strength for 20d4 turns and restores up to 3 drained points when the bonus expires.
+K:328:If Dexterity is drained by at least 3 points, it restores 3 immediately instead of granting a bonus. Otherwise it grants +3 Dexterity for 20d4 turns and restores up to 3 drained points when the bonus expires.
+K:329:If Constitution is drained by at least 3 points, it restores 3 immediately instead of granting a bonus. Otherwise it grants +3 Constitution for 20d4 turns and restores up to 3 drained points when the bonus expires.
+K:330:If Grace is drained by at least 3 points, it restores 3 immediately instead of granting a bonus. Otherwise it grants +3 Grace for 20d4 turns and restores up to 3 drained points when the bonus expires.
 K:343:It slows you down (-1 to speed) for 10d4 turns.
 K:344:It causes 5d4 points of poison.
 K:345:It induces blindness for 10d4 turns.
@@ -64,7 +64,7 @@ K:381:It provides nourishment for about 2,000 turns under normal conditions. If 
 K:382:It induces fear that lasts for 10d4 turns and a burst of speed that lasts 5d4 turns. Herbs provide nourishment for about 250 turns under normal conditions. If this is the cure for your current disease, eating it cures the disease and restores its disease penalties instead of applying this herb's normal effect or nourishment. Otherwise, its usual effect applies. Curing disease grants immunity to that disease for this run.
 K:383:It halves any current bleeding and restores 11 health and 12% of your maximum health. Herbs provide nourishment for about 250 turns under normal conditions. It cures every disease, including Angband Plague, even before diagnosis. When diseased, eating it restores the attribute points lost to disease instead of healing wounds, halving bleeding, or providing nourishment. Healing is the only herb that cures Angband Plague; potions of Healing or Miruvor also cure it. Curing disease grants immunity to that disease for this run.
 K:384:It restores all of your statistics by up to 3 drained points each. Herbs provide nourishment for about 250 turns under normal conditions. If this is the cure for your current disease, eating it cures the disease and restores its disease penalties instead of applying this herb's normal effect or nourishment. Otherwise, its usual effect applies. Curing disease grants immunity to that disease for this run.
-K:385:It fills the belly with a gnawing hollowness, making you more hungry (by 1,000 turns under normal conditions).If this is the cure for your current disease, eating it cures the disease and restores its disease penalties instead of applying this herb's normal effect or nourishment. Otherwise, its usual effect applies. Curing disease grants immunity to that disease for this run.
+K:385:It fills the belly with a gnawing hollowness, making you more hungry (by 1,000 turns under normal conditions). If this is the cure for your current disease, eating it cures the disease and restores its disease penalties instead of applying this herb's normal effect or nourishment. Otherwise, its usual effect applies. Curing disease grants immunity to that disease for this run.
 K:386:It causes you to hallucinate for 80d4 turns, but cures blindness in the process. Herbs provide nourishment for about 250 turns under normal conditions. If this is the cure for your current disease, eating it cures the disease and restores its disease penalties instead of applying this herb's normal effect or nourishment. Otherwise, its usual effect applies. Curing disease grants immunity to that disease for this run.
 K:387:It induces a trance that lasts for 10d4 turns. Herbs provide nourishment for about 250 turns under normal conditions. If this is the cure for your current disease, eating it cures the disease and restores its disease penalties instead of applying this herb's normal effect or nourishment. Otherwise, its usual effect applies. Curing disease grants immunity to that disease for this run.
 K:388:It reduces your strength by one point. Herbs provide nourishment for about 250 turns under normal conditions. If this is the cure for your current disease, eating it cures the disease and restores its disease penalties instead of applying this herb's normal effect or nourishment. Otherwise, its usual effect applies. Curing disease grants immunity to that disease for this run.

@@ -1118,7 +1118,7 @@ static bool make_attack_melee(monster_type* m_ptr, bool ordinary)
 
                     msg_format("Your %s feels suddenly heavy! You fail to %s "
                                "the blow!",
-                        o_name, ui_text(betrayal_wield ? "parry" : "block"));
+                        o_name, log_text(betrayal_wield ? "parry" : "block"));
                     ident_f2(TR2_TRAITOR, o_ptr);
                 }
             }

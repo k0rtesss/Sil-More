@@ -17,7 +17,7 @@
       "description": "En mager, hungrig varg, uppfödd i Angbands kennlar för att löpa med orchernas flockar. Vild list glimmar i de gula ögonen.",
       "minimum": "En mager, hungrig varg, uppfödd i Angbands kennlar för att löpa med orchernas flockar.",
       "emberfall": {
-        "description": "Magra sidor och sträv päls röjer kennelvargens hårda liv. Den följer soldater för matrester och ansätter sedan sårade byten med flocken i vassa, slitande bett. Gula ögon följer varje rörelse framför käftarna.",
+        "description": "Magra sidor och sträv päls röjer kennelvargens hårda liv. Den följer soldater i hopp om matrester och ansluter sig sedan till flocken som sliter i sårade byten med vassa tänder. Gula ögon följer varje rörelse framför käftarna.",
         "minimum": "En mager, hungrig varg, uppfödd i Karthvalvets kennlar för att löpa med orchernas flockar."
       }
     },
@@ -42,7 +42,7 @@
       "description": "En fjättrad alv arbetar sakta med kvartsen, med tom blick och smutsigt hår till axlarna. Rygg och armar bär spår av piskan. Han hackar loss kvarts och röjer undan gruset.",
       "minimum": "En fjättrad alv arbetar sakta med kvartsen, med tom blick och smutsigt hår till axlarna.",
       "emberfall": {
-        "description": "En fjättrad alv bryter kvarts och röjer sten utan att se upp. Stendamm har tovat håret som döljer ansiktet. Gamla piskslag korsar axlarna under färska blåmärken. Varje lyft av hackan tycks kräva ett eget viljebeslut."
+        "description": "En fjättrad alv bryter kvarts och röjer sten utan att se upp. Stendamm har tovat håret som döljer ansiktet. Gamla ärr efter piskslag korsar axlarna under färska blåmärken. Varje lyft av hackan tycks kräva ett eget viljebeslut."
       }
     },
     "15": {
@@ -59,7 +59,7 @@
       "description": "En smutsig, ärrad man, fjättrad vid väggen med en lång kedja. Med lyft huvud ser han sig vaksamt omkring.",
       "minimum": "En smutsig, ärrad man, fjättrad vid väggen med en lång kedja.",
       "emberfall": {
-        "description": "En lång kedja fäster gruvarbetaren vid väggen. Under smuts och ärr visar lyft huvud och sökande ögon att tröttheten inte dövat vaksamheten. Han granskar gången bakom dig och lyssnar efter förmannens återkomst."
+        "description": "En lång kedja fäster gruvarbetaren vid väggen. Trots smuts och ärr visar hans höjda huvud och sökande blick att tröttheten inte dövat vaksamheten. Han granskar gången bakom dig och lyssnar efter förmannens återkomst."
       }
     },
     "17": {
@@ -67,7 +67,7 @@
       "description": "Här hukar en kedjad alv med smutsigt hår till axlarna. Torkat blod täcker ett ädelt ansikte. Hans ögon är fästa på dig.",
       "minimum": "Här hukar en kedjad alv med smutsigt hår till axlarna.",
       "emberfall": {
-        "description": "Blod har torkat längs alvens kind under smutsigt hår. Han hukar så långt kedjorna medger och iakttar dig uppmärksamt. Stillheten verkar avsiktlig som om han spar varje rörelse till ett tillfälle som ännu inte kommit."
+        "description": "Blod har torkat längs alvens kind under smutsigt hår. Han hukar sig så långt kedjorna medger och iakttar dig uppmärksamt. Stillheten verkar avsiktlig som om han spar varje rörelse till ett tillfälle som ännu inte kommit."
       }
     },
     "18": {
@@ -136,8 +136,8 @@
     },
     "32": {
       "name": "Spindelunge",
-      "description": "Vidunderliga, nykläckta spindlar, redan höga som hundar. De vore nog rätt harmlösa om det inte vore för giftet i bettet …",
-      "minimum": "Vidunderliga, nykläckta spindlar, redan höga som hundar.",
+      "description": "Vanskapligt stora, nykläckta spindlar, redan höga som hundar. De vore nog rätt harmlösa om det inte vore för giftet i bettet …",
+      "minimum": "Vanskapligt stora, nykläckta spindlar, redan höga som hundar.",
       "emberfall": {
         "description": "En nykläckt spindel är redan hög som en hund. Benen verkar för långa men huggtänderna är fullbildade och våta av gift. Syskon samlas intill och prövar golvet med ojämna steg."
       }
@@ -155,7 +155,7 @@
       "description": "Han är en av Morgoths grymma vrångbilder av de förstfödda. Klädd i svart läder med grovt svärd och sköld tjänar han i Bauglirs mörka härar.",
       "minimum": "Han är en av Morgoths grymma vrångbilder av de förstfödda.",
       "emberfall": {
-        "description": "Svart läder, en bucklig sköld och brukbart svärd utmärker en menig i valvets garnison. Den håller jämna steg med kamraterna genom dörrar, bråte och trasiga övergångar. Regementets disciplin lever kvar även i denna försummade gång.",
+        "description": "Svart läder, en bucklig sköld och ett brukbart svärd utmärker en menig i valvets garnison. Den håller jämna steg med kamraterna genom dörrar, bråte och trasiga övergångar. Regementets disciplin lever kvar även i denna försummade gång.",
         "minimum": "Han är en av Varkeshs grymma vrångbilder av de förstfödda."
       }
     },
@@ -173,7 +173,7 @@
       "description": "En vidrig fågel som Morgoth födde upp jämte crebain för att hetsa och plåga sina fiender. Utan tvekan angriper den bar hud och hackar efter ansikte och ögon med grym näbb.",
       "minimum": "En vidrig fågel som Morgoth födde upp jämte crebain för att hetsa och plåga sina fiender.",
       "emberfall": {
-        "description": "Kroknäbben är repig och mörk kring spetsen. Avlad för närgången jakt fladdrar fågeln mot oskyddade ansikten förbi bepansrade lemmar. Den lilla följeslagaren väntar intill på nästa öppning mot ögonen.",
+        "description": "Den krokiga näbben är repig och mörk kring spetsen. Avlad för närgången jakt fladdrar fågeln mot oskyddade ansikten förbi bepansrade lemmar. Den lilla följeslagaren väntar intill på nästa öppning mot ögonen.",
         "minimum": "En vidrig fågel som Varkesh födde upp jämte slaggkråkor för att hetsa och plåga sina fiender."
       }
     },
@@ -208,7 +208,7 @@
       "description": "En manslång orm vars mattröda fjäll strålar av våldsam hetta. Luften dallrar och böjs omkring den. Stenen där buken vilat är bränd svart.",
       "minimum": "En manslång orm vars mattröda fjäll strålar av våldsam hetta.",
       "emberfall": {
-        "description": "Mattröda fjäll glänser över en buk svart av ugnssot. Luften dallrar av heta slingor och i det öppna gapet flämtar en låga. Vid heta ledningar trivs ormen, kyla vore ett kärvare mottagande."
+        "description": "Mattröda fjäll glänser över en buk svart av ugnssot. Luften dallrar av hettan kring ormens slingor och i det öppna gapet flämtar en låga. Vid heta ledningar trivs ormen, kyla vore ett kärvare mottagande."
       }
     },
     "54": {
@@ -337,7 +337,7 @@
     },
     "84": {
       "name": "Balcmeg den outtröttlige",
-      "description": "En väldig orchkämpe i tjock svart rustning med sköld och svårt hackad yxa. Ärrig och hotfull fick Balcmeg sitt namn av jakten. Han stannar aldrig, vilar aldrig, och ingen som flytt har nått säkerheten. Hans skara följer av skräck.",
+      "description": "En väldig orchkämpe i tjock svart rustning med sköld och svårt hackad yxa. Ärrig och hotfull fick Balcmeg sitt namn av jakten. Han stannar aldrig, vilar aldrig, och ingen som flytt har nått säkerheten. Hans skara följer honom av skräck.",
       "minimum": "En väldig orchkämpe i tjock svart rustning med sköld och svårt hackad yxa.",
       "emberfall": {
         "name": "Drezhak den outtröttlige",
@@ -350,7 +350,7 @@
       "minimum": "En liten och ovanligt ful orch, den mest förvridna av Morgoths vrångbilder.",
       "emberfall": {
         "name": "Ozzek den vanskapte",
-        "description": "Ozzeks lilla krokiga kropp verkar illa lämpad för den breda kniven tills han rör sig. Med kuslig precision byter klingan hand och söker mjuka ställen som rustningen lämnar bara. Valvets kirurger känner igen hans verk på sårens grymhet.",
+        "description": "Ozzeks lilla krokiga kropp verkar illa lämpad för den breda kniven tills han rör sig. Med kuslig precision byter klingan hand och söker mjuka ställen som rustningen inte täcker. Valvets kirurger känner igen hans verk på sårens grymhet.",
         "minimum": "En liten och ovanligt ful orch, den mest förvridna av Varkeshs vrångbilder."
       }
     },
@@ -411,7 +411,7 @@
       "description": "En väldig spindel av Ungoliants avkomma med kroppen spänd av gift. Ett enda bett kan förlama bytet medan matsmältningsvätskor sakta löser upp det inifrån.",
       "minimum": "En uppsvälld spindel av Ungoliants avkomma.",
       "emberfall": {
-        "description": "Gift har svällt spindelns bakkropp så att benen tycks för tunna att bära den. Den väntar lågt vid golvet bredvid en måltid i gammalt silke. En mörk droppe bildas vid varje huggtand när käkarna öppnas.",
+        "description": "Spindelns bakkropp har svällt av gift så att benen tycks för tunna att bära den. Den väntar lågt vid golvet bredvid en måltid i gammalt silke. En mörk droppe bildas vid varje huggtand när käkarna öppnas.",
         "minimum": "En uppsvälld spindel av Uzzaras avkomma."
       }
     },
@@ -421,7 +421,7 @@
       "minimum": "En bågskytt ur östringarnas här, svuren åt Morgoth.",
       "emberfall": {
         "name": "Strandfolkets bågskytt",
-        "description": "Strandfolkets skytt har lindat tyg kring bågen mot fukt. Den sparsamma hållningen vittnar om år på vakt längs långa vägbankar. En kniv hänger i bältet men blicken följer den fria linjen mellan båge och mål.",
+        "description": "Strandfolkets skytt har lindat tyg kring bågen mot fukt. Hans avmätta rörelser vittnar om år på vakt längs långa vägbankar. En kniv hänger i bältet men blicken följer den fria linjen mellan båge och mål.",
         "minimum": "En bågskytt ur strandfolkets här, svuren åt Varkesh."
       }
     },
@@ -474,7 +474,7 @@
       "description": "En jätte ur Morgoths härar, tre manslängder hög och väpnad med en väldig klubba. Dessa bestar har tjänat Mörkrets herre sedan före solens första uppgång. Deras styrka är fasansfull att skåda. På långt håll slungar de klippblock mot fienden.",
       "minimum": "En jätte ur Morgoths härar, tre manslängder hög och väpnad med en väldig klubba.",
       "emberfall": {
-        "description": "Jättens klubba är skuren ur en bärbjälke, gamla bulthål syns längs ådringen. Han tornar över mänskliga soldater och bär sten som slungkulor. En avlägsen fiende kan få ett stenblock över sig före mötet med träklubban.",
+        "description": "Jättens klubba är skuren ur en bärbjälke, gamla bulthål syns längs ådringen. Han tornar upp sig över mänskliga soldater och bär sten som slungkulor. En avlägsen fiende kan få ett stenblock över sig före mötet med träklubban.",
         "minimum": "En jätte ur Varkeshs härar, tre manslängder hög och väpnad med en väldig klubba."
       }
     },
@@ -494,7 +494,7 @@
       "minimum": "En grym östring som styrde Dor-lomin med järnhand efter Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Borruk, strandfolkets herre",
-        "description": "Borruk ägde förr skuldböckerna för tre kanalkvarter. Efter ett misslyckat återkallande vaktar han de förseglade räkenskaperna i en ruttnande kropp. Beröringen tömmer uthållighet och styrka. Order saktar ned levande eller binder dem orörliga framför hyllorna.",
+        "description": "Borruk ägde förr skuldböckerna för tre kanalkvarter. Efter ett misslyckat återkallande vaktar han de förseglade räkenskaperna i en ruttnande kropp. Hans beröring berövar offret uthållighet och styrka. Hans befallningar saktar ned de levande eller binder dem orörliga framför hyllorna.",
         "minimum": "En grym strandbo som styrde Rösestränderna med järnhand efter slaget vid de brustna vallarna."
       }
     },
@@ -551,7 +551,7 @@
       "minimum": "Valaraukar, maktens demoner, är bland Morgoths mäktigaste och mest fruktade tjänare.",
       "emberfall": {
         "name": "Ashvek, den minste av glöddemonerna",
-        "description": "Ashvek lämnades att sköta en ugn när arbetarna flydde. År av hetta har smält samman rustningen med eldgestalten under. Med brinnande svärd och vapenfångande piska följer han sin gamla plikt med förödande bokstavstro.",
+        "description": "Ashvek lämnades att sköta en ugn när arbetarna flydde. År av hetta har smält samman rustningen med eldgestalten under. Med brinnande svärd och vapenfångande piska följer han ännu sin gamla order till punkt och pricka, med förödande följder.",
         "minimum": "Glöddemonerna, maktens demoner, är bland Varkeshs mäktigaste och mest fruktade tjänare."
       }
     },
@@ -569,7 +569,7 @@
       "description": "En stor svart spindel höljd i klibbande skugga, frände till Ungoliants avkomma. Den lurar i mörkret. Dess bett kan stjäla ljuset ur dina ögon.",
       "minimum": "En stor svart spindel höljd i klibbande skugga, frände till Ungoliants avkomma.",
       "emberfall": {
-        "description": "En svart spindel hukar i en frans av klibbande skugga. Kroppen går knappt att skilja från dunklet förrän benen rör sig. Tänderna hotar med mer än sönderrivet kött. Bettet kan sänka offrets syn i mörker.",
+        "description": "En svart spindel hukar i en frans av klibbande skugga. Kroppen går knappt att skilja från dunklet förrän benen rör sig. Tänderna hotar med mer än sönderrivet kött. Bettet kan beröva offret synen.",
         "minimum": "En stor svart spindel höljd i klibbande skugga, frände till Uzzaras avkomma."
       }
     },
@@ -601,7 +601,7 @@
     },
     "141": {
       "name": "Rubinorm",
-      "description": "En stor orm med fjäll av glänsande rubin, släkt med forna elddrakar men utan egen eld. En våldsam hetta strålar från kroppen så att stenen under den spricker och vrids.",
+      "description": "En stor orm med fjäll av glänsande rubin, släkt med forna elddrakar. Liksom de sprutar den eld. En våldsam hetta strålar från kroppen så att stenen under den spricker och vrids.",
       "minimum": "En stor orm med rubinfjäll.",
       "emberfall": {
         "description": "Rubinröda fasetter täcker ugnsormens breda slingor. Gnistor glöder bakom tänderna när gapet öppnas. Både bett och eldandedräkt bär hettan från dess hemkammare."
@@ -641,7 +641,7 @@
       "minimum": "Nan, Gilims bror, är sommarens och söderns jätte.",
       "emberfall": {
         "name": "Borrath, jätten",
-        "description": "Borrath släpade timmer innan regenten värvade jättar till garnisonen. Svärdet är nästan långt som en skeppsmast. Han svingar det med en arbetares lugna kraft när ett hinder ska röjas. Löst murverk blir ammunition mot dem som håller sig utom räckhåll.",
+        "description": "Borrath släpade timmer innan regenten värvade jättar till garnisonen. Svärdet är nästan lika långt som en skeppsmast. Han svingar det med en arbetares lugna kraft när ett hinder ska röjas. Löst murverk blir ammunition mot dem som håller sig utom räckhåll.",
         "minimum": "Borrath, Orrusks bror, är sommarens och söderns jätte."
       }
     },
@@ -664,7 +664,7 @@
     },
     "153": {
       "name": "Edsgast",
-      "description": "Anden efter en som bröt en helig ed och dömdes att för evigt vandra i mörker. Omättligt hungrar den efter de levandes värme. Dess beröring tömmer all livskraft. Den dras till dem som avlagt löften för att dra dem med i sin fördömelse.",
+      "description": "Anden efter en som bröt en helig ed och dömdes att för evigt vandra i mörker. Omättligt hungrar den efter de levandes värme. Dess beröring tömmer all livskraft. Den dras till dem som avlagt löften, för att dra dem med i sin fördömelse.",
       "minimum": "Anden efter en som bröt en helig ed och dömdes att för evigt vandra i mörker.",
       "emberfall": {
         "description": "En edsgast är en rest av ett återkallande, dömd att upprepa ett löfte den inte längre förstår. Den sträcker sig efter levande som för att söka vittnen. Beröringen ger gnagande hunger. De envisa orden kan binda lyssnaren tills de hörs på nytt."
@@ -699,10 +699,10 @@
     },
     "163": {
       "name": "Stenbeläte",
-      "description": "”Väldiga skepnader stod där som jättetroll ur söndersprängd klippa huggna, till hån mot dödlig gestalt. Vidunderliga och hotande, som inmurade reste de sig tysta vid varje krök i flämtande sken som flammade och dog.”",
+      "description": "”Väldiga skepnader stod där som jättetroll ur söndersprängd klippa huggna, till hån mot dödlig gestalt. Vanskapta och hotande, som inmurade reste de sig tysta vid varje krök i flämtande sken som flammade och dog.”",
       "minimum": "En monstruös fasa lik en staty.",
       "emberfall": {
-        "description": "En huggen gestalt väntar bland trasiga statyer med klor på stenknän. Den liknar ett troll av en skulptör som kunde mer om hot än anatomi. När blicken viker undan rör den sig och lämnar färska skåror där orörlig sten borde stå."
+        "description": "En huggen gestalt väntar bland trasiga statyer med klor på stenknän. Den liknar ett troll skapat av en skulptör som visste mer om att väcka skräck än om anatomi. När blicken viker undan rör den sig och lämnar färska skåror där orörlig sten borde stå."
       }
     },
     "164": {
@@ -853,7 +853,7 @@
       "minimum": "En balrog som vunnit sin rang genom både skräck och segrar i strid.",
       "emberfall": {
         "name": "Zhavrek, härarnas glöddemon",
-        "description": "Förr samordnade Zhavrek ugnarna från ett galleri av signallampor. Med samma korta säkerhet formar glöddemonen sina överlevande tjänare till en ordnad stridsstyrka. Brinnande svärd och fångande piska genomdriver order som inte längre gagnar något arbete.",
+        "description": "Förr samordnade Zhavrek ugnarna från ett galleri av signallampor. Med samma korta, bestämda order formar glöddemonen sina överlevande tjänare till en ordnad stridsstyrka. Brinnande svärd och fångande piska genomdriver order som inte längre gagnar något arbete.",
         "minimum": "En glöddemon som vunnit sin rang genom både skräck och segrar i strid."
       }
     },
@@ -907,7 +907,7 @@
       "minimum": "Maeglin, son till mörkalven Eol och Aredhel av Gondolin, steg högt i kung Turgons råd.",
       "emberfall": {
         "name": "Ossresar, Asterkajens förrädare",
-        "description": "Ossresar ritade Asterkajens inspektionsdörrar och sålde senare extranycklar till regentens agenter. Lönen blev en plats i valvet där varje gång påminner honom om värdet av ett lås. Han hugger grymt och exakt och svarar genast på missade angrepp med en motstöt.",
+        "description": "Ossresar ritade Asterkajens inspektionsdörrar och sålde senare extranycklar till regentens agenter. Lönen blev en plats i valvet där varje korridor påminner honom om värdet av ett lås. Han hugger grymt och exakt och svarar genast på missade angrepp med en motstöt.",
         "minimum": "Ossresar, son till mörkalven Zavrek och Perya av Asterkajen, steg högt i kung Darsens råd."
       }
     },
@@ -950,7 +950,7 @@
       "minimum": "Varulvarnas stamfar.",
       "emberfall": {
         "name": "Grozhak, varulvarnas stamfar",
-        "description": "Grozhak var störst i valvets försök att binda tränade vakter i jaktkroppar. Han bröt upp kennelns dörrar och tog befälet över den överlevande flocken. Långa klor och gifttänder skyddar hans makt. För hans mänskliga list ger gångarna inget skydd."
+        "description": "Grozhak var det största försöksdjuret när man i valvet försökte binda tränade vakters sinnen till rovdjurs kroppar. Han bröt upp kennelns dörrar och tog befälet över den överlevande flocken. Långa klor och gifttänder skyddar hans makt. För hans mänskliga list ger gångarna inget skydd."
       }
     },
     "206": {
@@ -968,7 +968,7 @@
       "description": "En av de äldsta överlevande ättlingarna till Ungoliant, mörkerväverskan, har vuxit sig väldig och listig under oräkneliga år. Från den svullna kroppen droppar så starkt gift att även drakar fruktar bettet. Den lurade i mörkret före solens första uppgång.",
       "minimum": "En uråldrig spindel av Ungoliants avkomma.",
       "emberfall": {
-        "description": "Den uråldriga spindelns bakkropp stryker golvet när den flyttar sin väldiga tyngd. År av jakt har lärt den tålamod och värdet av en trång ingång. Tungt samlas gift på tänderna. Kroppen kan tvinga upp en dörr som delar reviret.",
+        "description": "Den uråldriga spindelns bakkropp stryker golvet när den flyttar sin väldiga tyngd. År av jakt har lärt den tålamod och värdet av en trång ingång. Tunga giftdroppar samlas på huggtänderna. Kroppen kan tvinga upp en dörr som delar reviret.",
         "minimum": "En uråldrig spindel av Uzzaras avkomma."
       }
     },
@@ -985,7 +985,7 @@
       "description": "En uråldrig vampyr med stor makt, graciös och fruktansvärd. Kanske tjänade den en gång Thuringwethil själv före hennes fall. Dess svarta ögon ser allt levande som byte. Beröringen suger ut själva livet.",
       "minimum": "En uråldrig vampyr med stor makt, graciös och fruktansvärd.",
       "emberfall": {
-        "description": "Vampyrfursten rör sig med den avmätta elegansen hos den som är van vid lydnad. Vingarna viks som en högtidsmantel och blottar långa träffsäkra klor. Bettet tömmer varje förmåga hos levande och försvagar även starka, klarsynta offer."
+        "description": "Vampyrfursten rör sig med den avmätta elegansen hos den som är van vid att bli åtlydd. Vingarna viks som en högtidsmantel och blottar långa träffsäkra klor. Bettet tömmer varje förmåga hos levande och försvagar även starka, klarsynta offer."
       }
     },
     "214": {
@@ -1003,7 +1003,7 @@
       "minimum": "Gostir, en kölddrake från norr.",
       "emberfall": {
         "name": "Ozhar, skräckblicken",
-        "description": "Ozhar lärde sig att bevaka förrådsdörrarna från en kammare vid kylbassängen. Den stora draken rör sig knappt förrän en inkräktare möter hans ögon. Blicken förvirrar, skrämmer och binder bytet så att långa klor och slitande tänder hinner avsluta mötet.",
+        "description": "Ozhar lärde sig att bevaka förrådsdörrarna från en kammare vid kylbassängen. Den stora draken rör sig knappt förrän en inkräktare möter hans ögon. Blicken förvirrar, skrämmer och binder bytet så att långa klor och slitande tänder hinner avgöra striden.",
         "minimum": "Ozhar, en kölddrake från norr."
       }
     },
@@ -1076,7 +1076,7 @@
       "minimum": "En ofantlig bevingad drake.",
       "emberfall": {
         "name": "Vorrakash den svarte",
-        "description": "Vorrakash häckar i ett schakt som förr avlastade vädermaskinens värsta tryckstötar. Väldiga mörka vingar bär draken genom öppningen med dånet av ett rasande segelloft. Eld flödar ur gapet. Skatten innehåller beslag slitna från maskiner större än stadsportar."
+        "description": "Vorrakash har sitt bo i ett schakt som förr avlastade vädermaskinens värsta tryckstötar. Väldiga mörka vingar bär draken genom öppningen med dånet av ett rasande segelloft. Eld flödar ur gapet. Skatten innehåller beslag slitna från maskiner större än stadsportar."
       }
     },
     "234": {
@@ -1091,7 +1091,7 @@
     },
     "241": {
       "name": "Gothmog, balrogernas högste befälhavare",
-      "description": "Gothmog, balrogernas herre, är Angbands högste befälhavare och marskalk över Morgoths härar. För hans hand föll Fëanor och Fingon, noldors högkonungar. Ingen har besegrat honom i strid. Med eldpiskor drev han och hans demoner bort Ungoliant från sin herre när Morgoths rop skallade i den darrande Norden.",
+      "description": "Gothmog, balrogernas herre, är Angbands högste befälhavare och marskalk över Morgoths härar. För hans hand föll Fëanor och Fingon, noldors högkonungar. Ingen har besegrat honom i strid. Med eldpiskor drev han och hans demoner bort Ungoliant från sin herre när Morgoths rop skallade genom det darrande Norden.",
       "minimum": "Gothmog, balrogernas herre, är Angbands högste befälhavare och marskalk över Morgoths härar.",
       "emberfall": {
         "name": "Korrav, glöddemonernas högste befälhavare",
@@ -1101,7 +1101,7 @@
     },
     "242": {
       "name": "Ungoliant, mörkerväverskan",
-      "description": "En avskyvärd ande ur det yttre mörkret, nu i skepnad av en vidunderligt stor spindel. Ett moln av Oljus omger henne, ty hon dricker allt levande ljus i sin uppsvällda kropp och väver det åter till kvävande mörker. Hennes hunger är bottenlös och ändlös. Det sägs att hon i yttersta svält till sist ska sluka sig själv.",
+      "description": "En avskyvärd ande ur det yttre mörkret, nu i skepnad av en monstruöst stor spindel. Ett moln av Oljus omger henne, ty hon dricker allt levande ljus i sin uppsvällda kropp och väver det åter till kvävande mörker. Hennes hunger är bottenlös och ändlös. Det sägs att hon i yttersta svält till sist ska sluka sig själv.",
       "minimum": "En avskyvärd ande ur det yttre mörkret, nu i skepnad av en vidunderligt stor spindel.",
       "emberfall": {
         "name": "Uzzara, mörkerväverskan",
@@ -1150,7 +1150,7 @@
       "minimum": "Han är Morgoth Bauglir, världens svarte fiende, mäktigast och hemskast av alla väsen i Arda.",
       "emberfall": {
         "name": "Varkesh, mörkrets herre",
-        "description": "Varkesh styrde förr tidvattenstäderna genom vädermaskinen under Karthvalvet. När den stannade tog han de sista gryningsfröna och satte dem i järnkronan, fast besluten att låta kraftcellerna bevisa att hans välde kunde bestå. Han griper Ruinhammaren, smidd för att slå sönder maskinens grund. Slagen spräcker sten, befallningarna binder motståndet och valvet skälver kring härskaren som vägrar släppa det.",
+        "description": "Varkesh styrde förr tidvattenstäderna genom vädermaskinen under Karthvalvet. När den stannade tog han de sista gryningsfröna och satte dem i järnkronan, fast besluten att låta kraftcellerna bevisa att hans välde kunde bestå. Han griper Ruinhammaren, smidd för att slå sönder maskinens grund. Slagen spräcker sten, befallningarna förlamar allt motstånd och valvet skälver kring härskaren som vägrar släppa det.",
         "minimum": "Han är Varkesh Järnregenten, världens svarte fiende, mäktigast och hemskast av alla väsen i Emberfall."
       }
     },
@@ -1236,7 +1236,7 @@
     },
     "321": {
       "name": "Varda, stjärnornas härskarinna",
-      "description": "Stjärnljus samlas kring stjärnornas härskarinna. Hennes blick är tålmodig och klar, den väger ditt värde innan hon talar.",
+      "description": "Stjärnljus samlas kring stjärnornas härskarinna. Med tålmodig och klar blick bedömer hon ditt värde innan hon talar.",
       "minimum": "Stjärnljus samlas kring stjärnornas härskarinna.",
       "emberfall": {
         "name": "Solen, stjärnornas härskarinna",
@@ -1305,7 +1305,7 @@
     },
     "332": {
       "name": "Oromë, skogarnas herre",
-      "description": "Framför dig står Oromë den store, skogarnas herre, valars jägare, som i världens ungdom jagade Morgoths vidunder i stjärnljus. Alla grymma väsen fruktar honom. Ekot av hans horn Valaróma är en fasa för varje mörkrets tjänare.",
+      "description": "Framför dig står Oromë den store, skogarnas herre, valars jägare, som i världens ungdom jagade Morgoths vidunder i stjärnljus. Alla grymma väsen fruktar honom. Ekot av hans horn Valaróma fyller alla mörkrets tjänare med fasa.",
       "minimum": "Oromë, skogarnas herre.",
       "emberfall": {
         "name": "Veylan, skogarnas herre",
@@ -1325,7 +1325,7 @@
       "minimum": "Klädd i strålande vitt framstår han som en ledstjärna för hopp och styrka i denna fallna värld.",
       "emberfall": {
         "name": "Varkesh, Emberfalls rättmätige herre",
-        "description": "I vit högtidsdräkt liknar Varkesh ståthållaren på gamla nödhjälpsaffischer. Det samlade uttrycket tillhör åren då löften om styrt regn ännu kunde vinna en stads förtroende. På det fläckfria tyget syns inget av de översvämmade kvarteren nedanför.",
+        "description": "I vit högtidsdräkt liknar Varkesh ståthållaren på gamla nödhjälpsaffischer. Det samlade uttrycket tillhör åren då löften om kontrollerad nederbörd ännu kunde vinna en stads förtroende. På det fläckfria tyget syns inget av de översvämmade kvarteren nedanför.",
         "minimum": "I vit högtidsdräkt liknar Varkesh ståthållaren på gamla nödhjälpsaffischer."
       }
     },

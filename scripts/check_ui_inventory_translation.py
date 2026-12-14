@@ -17,7 +17,8 @@ INSPECT = r'''
 #include "ui/ui-language.h"
 
 static int browser_height = 40, row_reserve;
-static bool phone, portrait, equipped, saw_item, saw_title, saw_row_click, saw_tab_targets;
+static bool phone, portrait, big, equipped, saw_item, saw_title, saw_row_click, saw_tab_targets;
+static bool saw_choices;
 static bool saw_russian_space_label;
 static bool saw_local_bow_slot;
 static char frame[256][256];
@@ -26,6 +27,7 @@ bool __wrap_sdl_handheld_ui_active(void) { return phone; }
 bool __wrap_sdl_touch_only_device_active(void) { return phone; }
 bool __wrap_sdl_mobile_portrait_layout_active(void) { return portrait; }
 bool __wrap_get_sdl_compact_inventory_menus(void) { return true; }
+bool __wrap_get_sdl_menu_bigger_font(void) { return big; }
 int __wrap_sdl_touch_menu_button_reserved_rows(void) { return row_reserve; }
 bool __real_ui_menu_click_take_action(int *choice, int *action);
 
@@ -61,7 +63,7 @@ static void inspect_desktop_tabs(cptr row)
 
 static void inspect_browser(void)
 {
-    cptr english_title = equipped ? "Equipped" : "Inventory";
+    cptr english_title = picker ? "Choose item" : equipped ? "Equipped" : "Inventory";
     cptr local_title = ui_text(english_title);
     char item[128];
     assert(object_kind_translated_name(item, sizeof(item), equipped ? 64 : 116));
@@ -83,8 +85,22 @@ static void inspect_browser(void)
             }
         }
 
-        if (!phone && y == 0)
+        if (!phone && !picker && y == 0)
             inspect_desktop_tabs(row);
+        assert(!strstr(row, "matching item") && !strstr(row, "destination slot"));
+        saw_choices |= strstr(row, ui_text("Choices")) != NULL;
+        if (picker && big && y == 1) {
+            cptr detail = ui_text("Choose one matching item from inventory, equipment, or floor");
+            assert(!strncmp(row, detail, 12));
+        }
+        if (picker && y == browser_height - row_reserve - 1) {
+            assert(strstr(row, "<A>"));
+            if (strchr(row, '['))
+                assert(strrchr(row, ']') && strrchr(row, '[') < strrchr(row, ']'));
+        }
+        if (streq(ui_language(), "ru") && equipped && browser_width == 45
+            && y == browser_height - row_reserve - 1)
+            assert(strstr(row, ui_text("Change setup")));
         saw_title |= strstr(row, local_title) != NULL;
         saw_russian_space_label |= strstr(row, "свободно") != NULL;
         saw_local_bow_slot |= strstr(row, ui_text("Bow")) != NULL;
@@ -113,7 +129,8 @@ static void inspect_browser(void)
 LOCALES = r'''
 static void check_locales(cptr output)
 {
-    const char *languages[] = {"ru", "ja", "ko", "zh"};
+    const char *languages[] = {"bg", "cs", "da", "de", "es", "fi", "fr", "hu", "it",
+        "ja", "ko", "nb", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "uk", "zh"};
     const int viewports[][3] = {{120,40,0}, {80,24,0}, {64,24,0}, {51,16,4}, {51,10,4}, {45,35,4}};
     const int preview[] = {'!'};
 
@@ -125,12 +142,17 @@ static void check_locales(cptr output)
             browser_height = viewports[v][1];
             row_reserve = viewports[v][2];
             phone = portrait = row_reserve > 0;
-            for (int page = 0; page < 2; ++page) {
-                equipped = mixed_harness = page != 0;
+            for (int mode = 0; mode <= (browser_width == 45); ++mode)
+            for (int page = 0; page < (browser_width == 45 ? 3 : 2); ++page) {
+                big = mode != 0;
+                equipped = mixed_harness = page == 1;
+                picker = page == 2;
+                saw_choices = false;
                 saw_item = saw_title = saw_row_click = saw_tab_targets = false;
                 saw_russian_space_label = false;
                 saw_local_bow_slot = false;
-                printf("%s %s at %dx%d: ", languages[l], equipped ? "Equipped" : "Inventory",
+                printf("%s %s %s at %dx%d: ", languages[l], big ? "Big" : "Normal",
+                    picker ? "Picker" : equipped ? "Equipped" : "Inventory",
                     browser_width, browser_height);
                 fflush(stdout);
                 run(3, true, preview, 1, 0, equipped ? 101 : 1);
@@ -141,12 +163,14 @@ static void check_locales(cptr output)
                         fprintf(stderr, "%d: %s\n", y, frame[y]);
                 }
                 assert(saw_title && saw_item && saw_row_click);
+                assert(!picker || saw_choices);
                 assert(phone || saw_tab_targets);
-                if (browser_width == 45 && streq(languages[l], "ru"))
+                if (!big && !picker && browser_width == 45 && streq(languages[l], "ru"))
                     assert(equipped ? saw_local_bow_slot : saw_russian_space_label);
                 char path[2048];
-                strnfmt(path, sizeof(path), "%s/%s-%s-%dx%d.txt", output,
-                    languages[l], equipped ? "equipped" : "inventory", browser_width, browser_height);
+                strnfmt(path, sizeof(path), "%s/%s-%s-%dx%d%s.txt", output,
+                    languages[l], picker ? "picker" : equipped ? "equipped" : "inventory",
+                    browser_width, browser_height, big ? "-big" : "");
                 FILE *stream = fopen(path, "wb");
                 assert(stream);
                 for (int y = 0; y < browser_height; ++y)
@@ -199,7 +223,7 @@ def main():
     objects = shlex.split((BUILD / "CMakeFiles/sil-more.dir/objects1.rsp").read_text())
     response = OUT / "objects.rsp"
     response.write_text("\n".join('"' + path + '"' for path in objects
-        if not path.endswith("/src/main.c.obj")), encoding="utf-8")
+        if not path.endswith(("/src/main.c.obj", "/src/cmd/ui/cmd-ui-knowledge.c.obj"))), encoding="utf-8")
     env = os.environ.copy()
     env["PATH"] = os.pathsep.join([
         *(str(BUILD / "_deps" / lib) for lib in ("SDL", "SDL_ttf", "SDL_image", "SDL_mixer")),
@@ -208,10 +232,12 @@ def main():
         "object_info_overlay_show_multi", "ui_menu_click_take_action",
         "sdl_gamepad_control_available", "steamdeck_info_key", "sdl_handheld_ui_active",
         "sdl_touch_only_device_active", "sdl_mobile_portrait_layout_active",
-        "get_sdl_compact_inventory_menus", "sdl_touch_menu_button_reserved_rows")
+        "get_sdl_compact_inventory_menus", "sdl_touch_menu_button_reserved_rows",
+        "get_sdl_menu_bigger_font")
     exe = OUT / "check.exe"
     subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0",
-        "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source), "@" + str(response),
+        "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source),
+        str(ROOT / "src/cmd/ui/cmd-ui-knowledge.c"), "@" + str(response),
         "@CMakeFiles/sil-more.dir/linkLibs.rsp", *("-Wl,--wrap=" + name for name in wraps),
         "-o", str(exe)], cwd=BUILD, env=env, check=True)
     with tempfile.TemporaryDirectory(prefix="fixture-", dir=OUT) as state:

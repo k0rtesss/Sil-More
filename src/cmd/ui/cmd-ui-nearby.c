@@ -175,7 +175,7 @@ void show_nearby_monsters(bool line_of_sight_only)
         memset(lines[j].name, '\0', sizeof(lines[j].name));
         memset(lines[j].stance, '\0', sizeof(lines[j].stance));
 
-        monster_desc(m_name, sizeof(m_name), m_ptr, 0x80);
+        monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0x80);
         name_length = strlen(m_name);
 
         longest_name_length = MAX(longest_name_length, name_length);

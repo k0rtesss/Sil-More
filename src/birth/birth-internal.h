@@ -54,6 +54,7 @@ struct birth_menu
     bool ghost;
     cptr name;
     cptr text;
+    int template_id;
 };
 
 typedef struct birth_select_page

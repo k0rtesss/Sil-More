@@ -400,7 +400,7 @@ void move_player(int dir)
                 return;
             }
 
-            monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+            monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0);
             strnfmt(prompt, sizeof(prompt), "Change places with %s? ", m_name);
             flush();
             if (!get_check_near(y, x, prompt))
@@ -605,7 +605,7 @@ void move_player(int dir)
                             char m_name[80];
 
                             /* Get the monster name */
-                            monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+                            monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0);
 
                             strnfmt(prompt, sizeof(prompt),
                                 "Are you sure you wish to leap into %s? ",

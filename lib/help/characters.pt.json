@@ -1,0 +1,616 @@
+{
+  "version": 1,
+  "language": "pt",
+  "characters": {
+    "0": {
+      "name": "Sem casa",
+      "title": "Sem casa",
+      "welcome": "Sem casa",
+      "emberfall": {
+        "name": "Sem filiação",
+        "title": "Sem filiação",
+        "welcome": "Sem filiação"
+      }
+    },
+    "1": {
+      "name": "Fëanor",
+      "title": "Fëanor, Espírito de Fogo",
+      "welcome": "Você se ergue em chamas, Espírito de Fogo, criador dos Silmarils. Seu fëa acendeu uma ira que jamais se apaga.",
+      "description": "Um poderoso fëa ardia nele. O mais brilhante e orgulhoso dos artesãos dos Eldar caiu sob a sombra, e os Silmarils que suas mãos criaram trouxeram luto e guerra. Seu terrível juramento condena os filhos à ruína. Nem a morte cala o eco que atravessará o fogo e a ira até o fim ou o renascimento do mundo. Em Mandos, seu espírito inquieto arde à espera da hora predestinada em que as Joias voltarão ou perderão o brilho e a beleza ferida de Arda será restaurada. Mas o fogo e a dor sem limites marcarão para sempre sua obra. Fëanor, Espírito de Fogo, o mais luminoso dos Noldor e o que mais fundo caiu. Sua glória e sua ruína são uma só chama.",
+      "emberfall": {
+        "name": "Caedren",
+        "title": "Caedren, Espírito de Fogo",
+        "welcome": "Você retorna na pele de Caedren. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Caedren projetava fornalhas e havia escondido um atalho perigoso na máquina que controlava o clima. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "2": {
+      "name": "Fingolfin",
+      "title": "Fingolfin, alto rei dos Noldor",
+      "welcome": "Você parte a cavalo como outrora diante dos portões de Angband, só, desafiante e sem medo.",
+      "description": "Sozinho, o valente alto rei cavalgou até os portões de Angband. Seu desafio fez Morgoth estremecer no trono escuro. Sem medo, resplandecia de ira e bravura. Tombou, mas sua trompa ainda ecoa nas terras desoladas do Norte. A espada partida e o escudo fendido dão testemunho de um orgulho e um desespero sem fim. Sua coragem inspira os seus, embora perdas ainda maiores os aguardem antes que, em dias que ninguém pode prever, estrelas mais brilhantes rasguem a escuridão. Fingolfin repousa em Mandos, o espírito iluminado pelo sacrifício e pela glória.",
+      "emberfall": {
+        "name": "Brennek",
+        "title": "Brennek, alto rei dos Vidreiros",
+        "welcome": "Você retorna na pele de Brennek. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Brennek, capitão do quebra-mar, havia desafiado o regente nas comportas de captação de água. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "3": {
+      "name": "Finarfin",
+      "title": "Finarfin de Tirion",
+      "welcome": "O mais gentil dos reis, você enfim se põe a caminho. A sabedoria é sua espada, e a cura, sua esperança.",
+      "description": "Sábio e bondoso, o mais belo dos príncipes voltou atrás diante do destino que o aguardava. Hoje reina na paz de Valinor. Mesmo em sua tristeza, espera com paciência que se fechem as feridas que separam os Noldor dos Valar. Através dos mares e das eras, os feitos de seus filhos lhe trarão honra e dor. Contudo, para além da ruína, da dor e da perda, vislumbra uma esperança distante. Talvez um dia o sangue derramado entre irmãos dê lugar à cura, à renovação e ao reencontro. Seu coração anseia por essa hora de redenção e perdão.",
+      "emberfall": {
+        "name": "Osriel",
+        "title": "Osriel de Tessara",
+        "welcome": "Você retorna na pele de Osriel. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Osriel mediava as disputas no reservatório e conseguia manter as equipes rivais à mesma mesa. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "4": {
+      "name": "Maedhros",
+      "title": "Maedhros o Ruivo",
+      "welcome": "O Juramento impele você adiante, primogênito dos deserdados. A mão que perdeu se lembra do Thangorodrim.",
+      "description": "Sob os cabelos de fogo do primogênito de Fëanor vê-se hoje o rosto marcado pela dor. Acorrentado aos penhascos do Thangorodrim, suportou o tormento sem se curvar. Lidera os irmãos numa busca fadada à ruína. Um juramento feito em um arroubo de orgulho abala sua nobreza e o prende a atos terríveis. Derramará o sangue dos seus e, num último acesso de loucura, voltará a tomar um Silmaril em meio a chamas e desespero. Assim termina a esperança de Maedhros, o Alto, que deu a mão direita em troca da vida.",
+      "emberfall": {
+        "name": "Rethan",
+        "title": "Rethan o Ruivo",
+        "welcome": "Você retorna na pele de Rethan. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Rethan era um operador de guindaste que sobreviveu ao desabamento de um pórtico e voltou ao serviço. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "5": {
+      "name": "Curufin",
+      "title": "Curufin o Astuto",
+      "welcome": "Com mãos hábeis e língua astuta, você avança em silêncio. Onde sorriu, há armadilhas à espera.",
+      "description": "De todos os filhos de Fëanor, este ferreiro de olhos atentos e mãos hábeis foi quem mais herdou o fogo do pai. Sua língua sutil atiça a discórdia, a vaidade e a traição. Seu filho Celebrimbor há de forjar um dia os perigosos Anéis de Poder. A ambição ensombrece seus atos e o exílio mancha seu nome. Com astúcia desfaz as amizades dos Eldar e semeia em segredo a ruína. Curufin o Astuto, eco sombrio da chama paterna.",
+      "emberfall": {
+        "name": "Veskir",
+        "title": "Veskir o Astuto",
+        "welcome": "Você retorna na pele de Veskir. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Veskir era um mecânico de precisão cujos reparos engenhosos às vezes serviam a planos secretos de interesse particular. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "6": {
+      "name": "Fingon",
+      "title": "Fingon o Valente",
+      "welcome": "Você dá um passo corajoso à frente, príncipe valente, amigo e salvador na hora mais sombria.",
+      "description": "Filho valente de Fingolfin, este príncipe era amigo do poderoso Maedhros. Escalou sem medo os picos terríveis e com um golpe de espada livrou o amigo do suplício. Sua coragem brilhou por pouco tempo no trono dos Noldor. O destino cruel o derrubou na planície enegrecida de Anfauglith, onde a sombra de Morgoth venceu a coragem. Seus feitos, porém, acendem a esperança como estrelas acima de reinos que se apagam. Nem a morte rompeu aquela amizade. Seu espírito vela de longe pelos seus, à espera de que se curem as feridas abertas pela espada e pela dor.",
+      "emberfall": {
+        "name": "Lereth",
+        "title": "Lereth o Valente",
+        "welcome": "Você retorna na pele de Lereth. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Lereth era um socorrista especializado em escalada que voltou para buscar os operários que ficaram presos. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "7": {
+      "name": "Turgon",
+      "title": "Turgon, senhor de Gondolin",
+      "welcome": "Rei da cidade oculta, você parte em segredo. A pedra e a estrela guardam seus planos.",
+      "description": "Orgulhoso e reservado, o senhor de Gondolin ergueu muralhas brancas num círculo de montanhas. Por muito tempo a bela cidade oculta resistiu à maldade de Morgoth. Mas o orgulho selou seu destino. Ele não ouviu os avisos que as ondas de Ulmo sussurravam e a traição entregou ao fogo tanto as torres quanto a esperança. Embora tenha caído, sua linhagem perdura em Eärendil. Para além dos sonhos desfeitos da cidade, aquela estrela distante promete redenção, quando as sombras se dissiparem e os astros voltarem a brilhar.",
+      "emberfall": {
+        "name": "Darsen",
+        "title": "Darsen, senhor do Cais de Aster",
+        "welcome": "Você retorna na pele de Darsen. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Darsen era um urbanista que construiu abrigos dentro das torres de resfriamento abandonadas. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "8": {
+      "name": "Galadriel",
+      "title": "Galadriel, Senhora da Luz",
+      "welcome": "Você caminha sob o crepúsculo, Senhora da Luz. Seu olhar distingue perigos e poderes ainda por nascer.",
+      "description": "A filha de cabelos dourados de Finarfin leva com orgulho o exílio e tem sabedoria além de seus anos. Nos olhos que veem o futuro, guarda o luto pelos seus e pelos reinos que tombaram. Vigia em silêncio no crepúsculo e percebe, nas sombras cada vez mais densas, ecos de um poder por nascer e de um perigo insuspeito. Seus sonhos anunciam os reinos que um dia moldará e o perigo sutil que os espreita. Anéis de poder ainda por forjar assombram suas visões e lhe prometem glória e tristeza no caminho entre o pesar e a esperança, rumo a um grande destino desconhecido.",
+      "emberfall": {
+        "name": "Yselle",
+        "title": "Yselle, Senhora da Luz",
+        "welcome": "Você retorna na pele de Yselle. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Yselle era a topógrafa que mapeou as marés quando as antigas cartas náuticas perderam a utilidade. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "9": {
+      "name": "Finrod Felagund",
+      "title": "Finrod Felagund, o Amigo dos Homens",
+      "welcome": "Você parte com lealdade, fiel amigo dos mortais, cujo canto ecoa além das trevas.",
+      "description": "Sob as belas torres de pedra de Nargothrond construiu grandes salões. Nobre e gentil, amado pelos Homens, foi fiel aos amigos até a morte. Por um amigo mortal, lutou contra as trevas e deu a vida para cumprir os juramentos feitos por amor, honra e coragem. Seu gesto jamais será esquecido. Tombou, mas sua canção ainda ecoa nas terras por onde os seus vagueiam. Dos salões de Mandos seu espírito luminoso contempla o destino que seus atos anunciaram, a amizade que unirá mortais e imortais.",
+      "emberfall": {
+        "name": "Tavren",
+        "title": "Tavren, o Amigo dos Homens",
+        "welcome": "Você retorna na pele de Tavren. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Tavren era um técnico de coral capaz de afinar de ouvido uma linha de controle danificada. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "10": {
+      "name": "Glorfindel",
+      "title": "Glorfindel da Flor de Ouro",
+      "welcome": "Você se ergue com bravura, dourado defensor de Gondolin, cuja coragem derrubou um Balrog.",
+      "description": "O senhor de cabelos de ouro defendeu com bravura as torres brancas de Gondolin, condenadas à ruína. Na última batalha lançou um Balrog às chamas. Seu sacrifício no alto das montanhas anuncia seu renascimento. Aguarda o chamado de Mandos, pois os Valar lhe concederão a vida pela segunda vez. Há de voltar trazendo esperança às trevas vindouras. Seu espírito radiante guiará outros por caminhos ocultos e perigosos. Voltará a se erguer, sempre vigilante, luz de uma coragem imortal.",
+      "emberfall": {
+        "name": "Eralen",
+        "title": "Eralen da Flor de Ouro",
+        "welcome": "Você retorna na pele de Eralen. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Eralen havia comandado a defesa contra enchentes no Cais de Aster e, quando foi trazido de volta, só se lembrava de trechos da evacuação. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "11": {
+      "name": "Ecthelion",
+      "title": "Ecthelion da Fonte",
+      "welcome": "Você marcha com orgulho, capitão de Gondolin, cuja lâmina cantou sem medo diante do fogo.",
+      "description": "Sob as torres de Gondolin cantava a espada de prata deste valente senhor. Capitão querido, guardava os portões da cidade secreta. Sua voz clara ressoava nas praças cheias de fontes. Severo e gentil a um só tempo, já distinguia a desgraça oculta pelas altivas muralhas brancas. Na hora da ruína enfrentará a sombra com coragem sem igual. Seu destino o une em duelo ao temível senhor dos Balrogs. Ambos cairão em meio ao fulgor das chamas, e entre pedras partidas, sob as estrelas, cantarão sua memória.",
+      "emberfall": {
+        "name": "Cevran",
+        "title": "Cevran da Fonte",
+        "welcome": "Você retorna na pele de Cevran. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Cevran era um engenheiro de fontes que lutou para manter as bombas de emergência em funcionamento. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "12": {
+      "name": "Elu Thingol",
+      "title": "Elu Thingol, senhor de Beleriand",
+      "welcome": "Você comanda com sabedoria, senhor de Doriath, enredado pela beleza e por um destino sombrio.",
+      "description": "O mais alto dos Elfos, rei do crepúsculo cinzento, governava a bela e oculta Doriath. Sua sabedoria protegia os reinos sob as florestas encantadas onde o tempo não passava. A luz de um Silmaril despertou seu orgulho e a tentação do tesouro escureceu seu destino. As dores dos corações mortais uniriam os Eldar aos Edain. A arte dos joalheiros e a cobiça dos Anões levarão seu reino à ruína. As sombras se adensam, mas a lembrança de sua grandeza percorre os bosques antes cheios de canto, anunciando a ruína nascida do desejo e um luto mais profundo que o anoitecer.",
+      "emberfall": {
+        "name": "Arveth",
+        "title": "Arveth, senhor das Marés Partidas",
+        "welcome": "Você retorna na pele de Arveth. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Arveth era o magistrado dos juncais e guardava a única estrada que atravessava os alagados. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "13": {
+      "name": "Círdan",
+      "title": "Círdan o Construtor de Navios",
+      "welcome": "Você vigia com paciência, construtor de navios e guardião da esperança. Guia as estrelas por mares sem fim.",
+      "description": "Nas praias do Oeste vive um sábio construtor de navios, mestre marinheiro de barba prateada. Seu olhar alcança longe e guia corações cansados à esperança entre marés de tristeza. Ele vê a dor crescer e os navios partirem rumo ao crepúsculo. Coube a ele construir embarcações que levarão estrelas ocultas e fogo secreto. Observa com paciência a queda dos reinos e aguarda o fim do luto. Antevê as últimas travessias de mares ainda velados pela sombra e pela tristeza. Guardião de uma esperança invisível, guiará futuros reis a praias desconhecidas.",
+      "emberfall": {
+        "name": "Marvek",
+        "title": "Marvek o Construtor de Navios",
+        "welcome": "Você retorna na pele de Marvek. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Marvek era o carpinteiro naval que consertou as últimas balsas de evacuação. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "14": {
+      "name": "Mablung",
+      "title": "Mablung da Mão Pesada",
+      "welcome": "Você monta guarda com lealdade, capitão da Mão Pesada de Doriath, inabalável em meio à tristeza.",
+      "description": "Bravo caçador e fiel capitão da guarda de Thingol, defendia com sua lança as fronteiras de Doriath sob os bosques estrelados. Viu a ruína e chorou em silêncio as tragédias que podia prever sem poder impedir. A dor forjou sua amizade com os heróis mortais, a quem não abandona apesar do destino que o espera. As perdas toldaram sua visão do futuro, mas, mesmo no desespero, a coragem ainda lhe brilha nos olhos. Tombará fiel até o fim, lembrado em lamentos sob as árvores que escurecem.",
+      "emberfall": {
+        "name": "Torren",
+        "title": "Torren da Mão Pesada",
+        "welcome": "Você retorna na pele de Torren. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Torren era um patrulheiro paciente que vigiava os diques externos. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "15": {
+      "name": "Lúthien",
+      "title": "Lúthien Tinúviel",
+      "welcome": "Você canta sem medo, a mais bela filha do crepúsculo, cujo amor desafiou Morgoth.",
+      "description": "Sob as folhas, o canto e a luz das estrelas se uniram na mais bela filha do crepúsculo. Sua voz desafiou o próprio Morgoth e sua beleza enfrentou as trevas eternas. O amor ligou um coração mortal a uma alma imortal e mudou o destino do mundo, entrelaçando a esperança e o luto. Por amor ela ousou trilhar caminhos proibidos. Abriu mão de sua graça imperecível e escolheu livremente a sorte dos mortais, deixando a luz dos Eldar. Será sempre Tinúviel, a joia mais brilhante da canção de Arda, onde a alegria se mistura à dor.",
+      "emberfall": {
+        "name": "Nysara",
+        "title": "Nysara",
+        "welcome": "Você retorna na pele de Nysara. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Nysara transmitia sinais pelo canto e aprendeu a abrir as portas de manutenção fazendo ressoar certas notas. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "16": {
+      "name": "Voronwë",
+      "title": "Voronwë o Inabalável",
+      "welcome": "Você segue viagem, mensageiro inabalável, trazendo a esperança que Ulmo lhe sussurrou.",
+      "description": "Marinheiro fiel que sobreviveu às tempestades, leva a esperança sussurrada por Ulmo. Um destino invisível guia o último mensageiro do esplendor oculto de Gondolin. Seus olhos cansados vislumbraram a tristeza vindoura enquanto conduzia um herói mortal ao encontro de sua sorte. Sua determinação lhe deu coragem. Embora anteveja a queda da cidade, continua guiando o herói pelas sombras cada vez mais densas. De coração pesado, mas firme, cumpre a vontade dos Poderes, portador de esperança no desespero e testemunha de uma glória tragada por ondas de fogo.",
+      "emberfall": {
+        "name": "Delvek",
+        "title": "Delvek o Inabalável",
+        "welcome": "Você retorna na pele de Delvek. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Delvek era um navegador que voltou com notícias dos portos submersos. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "17": {
+      "name": "Beleg",
+      "title": "Beleg Arcoforte",
+      "welcome": "Você segue a presa sem medo, Arcoforte de Doriath, coração leal que a amizade condena.",
+      "description": "As flechas do grande arqueiro de Doriath cantavam ao crepúsculo. Patrulheiro intrépido e amigo de lealdade sem igual, protegia os reinos em perigo. O afeto e um destino trágico o uniram a um companheiro mortal. Uma traição involuntária lhes traria uma dor mais funda que a morte. Na escuridão, a lâmina do amigo lhe atravessará o coração. Ainda assim, seus feitos inspiram coragem mesmo no luto. Será sempre honrado como o guardião fiel cuja lealdade ofusca a sombra do destino.",
+      "emberfall": {
+        "name": "Jassel",
+        "title": "Jassel Arcoforte",
+        "welcome": "Você retorna na pele de Jassel. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Jassel, capitão da guarda, seguiu o rastro das equipes desaparecidas por entre os juncos. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "18": {
+      "name": "Telchar",
+      "title": "Telchar, o ferreiro de Nogrod",
+      "welcome": "Você maneja o martelo com ousadia, ferreiro lendário. Forja o destino no ferro e na chama.",
+      "description": "O poderoso martelo do célebre ferreiro de Nogrod forjava lendas em ferro. Suas mãos fizeram maravilhas destinadas a grandes feitos longe dos salões dos Anões. Criava espadas capazes de fender a noite e desafiar o destino. Em sua forja ecoavam presságios de heroísmo, tragédia, bravura e traição. Uma lâmina forjada em segredo feriria o próprio Morgoth e partilharia a sorte de um herói mortal. Apesar da sombra inesperada que lhe encobriu a glória, Anões e Elfos conservam seu nome gravado na pedra e nas antigas histórias.",
+      "emberfall": {
+        "name": "Kavren",
+        "title": "Kavren, o ferreiro da Fortaleza de Dorr",
+        "welcome": "Você retorna na pele de Kavren. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Kavren era um mestre ferramenteiro que partilhava os segredos da oficina com todo aprendiz disposto a aprender. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "19": {
+      "name": "Gamil Zirak",
+      "title": "Gamil Zirak, mestre dos ferreiros",
+      "welcome": "Você trabalha com delicadeza, mestre dos ferreiros. Suas mãos dão forma às maravilhas ocultas na pedra.",
+      "description": "No fundo das montanhas vivia um mestre ferreiro, uma lenda entre os senhores dos Naugrim. Suas mãos hábeis ensinavam uma arte divina e moldavam o destino no metal. Guardava segredos sob a terra, mas sua sabedoria brilhava nas sombras. Gerações de ferreiros herdaram seu saber e os feitos deles ecoam através das eras. As maravilhas e os tesouros que forjaram anunciavam esplendor e ruína. Nos salões de pedra sua arte sobrevive ao fogo e à destruição, deixando entrever poderes e perigos que o tempo ainda esconde.",
+      "emberfall": {
+        "name": "Orvek",
+        "title": "Orvek, mestre dos ferreiros",
+        "welcome": "Você retorna na pele de Orvek. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Orvek era um velho mestre de fundição que testava cada invenção antes de elogiá-la. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "20": {
+      "name": "Naugladur",
+      "title": "Naugladur, senhor de Nogrod",
+      "welcome": "Você se move nas sombras, rei dos anões, cuja cobiça une ruína e traição.",
+      "description": "A cobiça escureceu os olhos deste rico e orgulhoso rei dos Anões. Encantado com a beleza de um Silmaril, tomou o caminho da traição e da ruína. O coração já trazia as sementes de um conflito amargo. A ganância manchou a honra de seu povo e suas mãos, ao tomar o tesouro, atraíram uma desgraça que ele jamais desejara. Fadado a cair, viu o orgulho desmoronar entre a perfídia e a ira. A ambição obscureceu seu legado. Os salões de ouro o esqueceram e seu nome é sussurrado com amargura. Os atos ditados pelo orgulho mancharam sua memória.",
+      "emberfall": {
+        "name": "Dromek",
+        "title": "Dromek, senhor da Fortaleza de Dorr",
+        "welcome": "Você retorna na pele de Dromek. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Dromek comandava a guilda dos túneis e protegia os povoados das profundezas. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "21": {
+      "name": "Rei Azaghal",
+      "title": "Rei Azaghal, senhor de Belegost",
+      "welcome": "Você se mantém firme, senhor de Belegost, cuja coragem feriu o orgulho do dragão.",
+      "description": "O poderoso senhor anão de Belegost defendeu seus salões de pedra e desafiou os dragões em meio à sombra e ao fogo vermelho. Revestido de coragem como de uma armadura, lutou com bravura entre as chamas desenfreadas. Sua sorte estava ligada ao sopro de um dragão. Caiu sob as garras de Glaurung, mas sua lâmina atravessou as escamas e o orgulho da fera. Os lamentos dos Anões recordarão para sempre sua bravura sem igual. Sua honra está gravada na pedra, pois desafiou as trevas até o último instante da batalha.",
+      "emberfall": {
+        "name": "Rei Vrannik",
+        "title": "Rei Vrannik, senhor da Fortaleza de Krev",
+        "welcome": "Você retorna na pele de Rei Vrannik. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "O rei Vrannik era um capitão das minas que mantinha as feras das fornalhas longe dos dormitórios. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "22": {
+      "name": "Mîm",
+      "title": "Mîm o Anão Pequeno",
+      "welcome": "Você espreita com cautela, Anão Pequeno preso à sombra, guardião de segredos amargos.",
+      "description": "Anão Pequeno, último sobrevivente de um povo esquecido, vivia escondido sob colinas cinzentas, o coração amargurado por antigas injustiças. Guardava segredos dolorosos que anunciavam traição e luto. O rancor lhe escurecia os olhos enquanto o destino tecia a desgraça de amigos e inimigos. A amargura deturpou seus atos e a vingança despertou uma sombra imprevista. Sua vida se entrelaçou tragicamente à dos mortais, e do rancor em seu coração nasceu a ruína. Lembram-se dele com igual piedade e temor, imagem da dor entre pedras que se desfazem.",
+      "emberfall": {
+        "name": "Kesket",
+        "title": "Kesket o Pedreiro Exilado",
+        "welcome": "Você retorna na pele de Kesket. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Kesket era um pedreiro exilado que escondia provisões em poços esquecidos. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "23": {
+      "name": "Beren",
+      "title": "Beren Erchamion",
+      "welcome": "Você enfrenta as trevas, herói mortal cuja coragem arrancou de Morgoth um Silmaril.",
+      "description": "Herói mortal que vagava sob as estrelas, enfrentou as trevas. Seu amor desafiou o próprio destino e sua coragem sem igual lhe valeu um Silmaril. Esperavam por ele caminhos perigosos e uma mão na sombra, presa em fogo de prata. Seus feitos misturaram triunfo e tragédia e uniram o sangue mortal ao imortal. Dele descenderão reis ocultos que darão forma ao fim de Arda. Seu coração se prendeu à graça de Lúthien e o amor eterno dos dois venceu a morte. Sua história brilha nas estrelas e ecoa nas canções.",
+      "emberfall": {
+        "name": "Senvar",
+        "title": "Senvar Ravmekek",
+        "welcome": "Você retorna na pele de Senvar. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Senvar era um mensageiro que atravessou as comportas de maré ocupadas pelo inimigo levando um mapa de rotas roubado. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "24": {
+      "name": "Barahir",
+      "title": "Barahir, senhor de Ladros",
+      "welcome": "Você defende a honra, audaz senhor mortal, levando a amizade para além das trevas.",
+      "description": "Valente líder dos Homens, defendeu seu povo entre as sombras da ruína. Na noite do Norte seu coração leal enfrentou a ira de Morgoth. Trazia um anel, promessa de amizade eterna entre mortais e Elfos. Sua coragem inabalável manteve a esperança viva em meio ao desespero. Seus feitos anunciavam a glória secreta de uma linhagem de heróis. Enfrentou a morte com nobreza e sua lembrança sobreviveu ao fogo e ao sofrimento, luz de honra na tempestade incessante da noite.",
+      "emberfall": {
+        "name": "Havren",
+        "title": "Havren, senhor de Yssleshesh",
+        "welcome": "Você retorna na pele de Havren. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Havren, capitão da milícia, uniu os povoados dispersos para organizar uma defesa eficaz. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "25": {
+      "name": "Eärendil",
+      "title": "Eärendil o Meio-Elfo",
+      "welcome": "Você navega com coragem, marinheiro cuja jornada leva a esperança além da noite do mundo.",
+      "description": "A profecia anunciou um marinheiro em cujas veias correria o sangue dos Eldar e dos mortais, destinado a atravessar oceanos desconhecidos levando esperança pela noite sem fim. Guiado pelas estrelas, seu navio desafiará as trevas além dos mares do Oeste. O destino o liga à chama radiante de um Silmaril, que abrirá caminho entre as sombras eternas. Sua busca promete libertação e anuncia o fim do reinado de Morgoth. Navegará para sempre pelos céus, estrela imortal sobre a tristeza do mundo. Eärendil, a esperança mais luminosa, cuja viagem decidirá a sorte de Arda.",
+      "emberfall": {
+        "name": "Teralis",
+        "title": "Teralis o Meio-Elfo",
+        "welcome": "Você retorna na pele de Teralis. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Teralis era um piloto que procurou os guardiões além dos canais de serviço inundados. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "26": {
+      "name": "Haleth",
+      "title": "Haleth, senhora dos Haladin",
+      "welcome": "Você lidera com ferocidade, guerreira de escudo dos Haladin. A sombra não curvou seu espírito.",
+      "description": "Guerreira orgulhosa, tomou o escudo e conduziu o povo das florestas contra a escuridão. Sua coragem não vacilou ao guiar os seus em meio a perigos e perdas. A dor não lhe quebrou o ânimo e sua firmeza anunciou a força que teriam nos dias de desespero. Sua determinação moldou o destino de um povo que prezava acima de tudo a liberdade. Sua memória arde como chama que não se apaga, inspirando resistência em meio às ruínas. O nome de Haleth ressoa com orgulho nos relatos dos mortais que ousaram resistir.",
+      "emberfall": {
+        "name": "Jorva",
+        "title": "Jorva, senhora do povo dos diques",
+        "welcome": "Você retorna na pele de Jorva. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Jorva construía diques e se recusou a abandonar uma comunidade que ficara isolada. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "27": {
+      "name": "Hador",
+      "title": "Hador dos Cabelos de Ouro",
+      "welcome": "Você investe com nobreza, senhor dos cabelos de ouro, cuja bravura moldou o legado dos mortais.",
+      "description": "As casas mais valentes dos Edain amavam este nobre senhor de cabelos de ouro. Seu estandarte brilhava no campo de batalha como sua coragem na noite. Generoso e feroz, estava ligado aos senhores dos Eldar pela honra e pela amizade. Tombaria lutando e deixaria a uma linhagem de heróis sua bravura imorredoura e a dor mesclada à glória futura. Homens e Elfos guardam com carinho sua lembrança em seus salões. Símbolo da coragem dos mortais, ele desafia a sombra e seu sangue dará forma ao destino oculto de Arda.",
+      "emberfall": {
+        "name": "Garven",
+        "title": "Garven dos Cabelos de Ouro",
+        "welcome": "Você retorna na pele de Garven. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Garven, comandante do porto, defendeu uma passagem estreita sobre o aterro durante toda a evacuação. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "28": {
+      "name": "Túrin Turambar",
+      "title": "Túrin Turambar, senhor do destino",
+      "welcome": "Você luta com determinação sombria, herói trágico cuja lâmina negra corta o destino e a dor.",
+      "description": "Guerreiro de cabelos escuros, herói mortal assombrado pelas sombras, corta com a lâmina negra e reluzente os fios do destino em meio a uma dor sem trégua. O orgulho e o luto o levam a desafiar a maldição de Morgoth, à qual continua preso. Seus atos arrastam amigos e inimigos para a tragédia. As sombras se adensam e o desespero o aguarda. A ruína inevitável ofusca seu heroísmo, mas sua coragem não esmorece. Está destinado a matar o dragão e vencer as trevas. Glória e dor estarão para sempre unidas na lembrança de Túrin Turambar, senhor do destino.",
+      "emberfall": {
+        "name": "Drennar",
+        "title": "Drennar, senhor do destino",
+        "welcome": "Você retorna na pele de Drennar. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Drennar era um veterano cujas escolhas na guerra das fornalhas deixaram um longo rastro de dívidas por pagar. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "29": {
+      "name": "Tuor",
+      "title": "Tuor, mensageiro de Ulmo",
+      "welcome": "Você traz notícias, mensageiro de Ulmo. Leva a Gondolin seu destino.",
+      "description": "Ulmo escolheu um mensageiro mortal e o guiou por ondas e sonhos sussurrados. Ele levou a Gondolin uma esperança secreta que reacendeu a coragem vacilante de seu povo. Seu amor por uma princesa dos Eldar uniria dois mundos em seus descendentes. Seu destino, ligado ao ocaso dos Eldar, anunciava o renascimento após a ruína. Defendeu Gondolin com ousadia em suas últimas chamas e escapou das garras da sombra. Seu filho seria o marinheiro cuja estrela anuncia perdição e salvação. O legado do mortal Tuor moldará o destino muito além daqueles dias de luto.",
+      "emberfall": {
+        "name": "Orren",
+        "title": "Orren, mensageiro de Ossan",
+        "welcome": "Você retorna na pele de Orren. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Orren era um mensageiro das comportas que trouxe um alerta de um distrito lacrado. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "30": {
+      "name": "Húrin",
+      "title": "Húrin o Inabalável",
+      "welcome": "Você resiste com bravura, o mais poderoso dos guerreiros mortais. As trevas não quebraram seu espírito.",
+      "description": "O mais poderoso guerreiro mortal enfrentou a escuridão de Morgoth. Sua bravura na planície de Anfauglith ecoou além de todo desespero humano. Um destino cruel o obrigou a assistir à destruição de sua família e de seu reino. Sua dor não teve igual, mas o tormento incessante não lhe quebrou o espírito. Da amargura e da tristeza transformada em ira nasceriam atos trágicos. Orgulhoso e desafiador até o fim mais amargo, Húrin permaneceu uma chama inabalável diante da escuridão.",
+      "emberfall": {
+        "name": "Vardek",
+        "title": "Vardek o Inabalável",
+        "welcome": "Você retorna na pele de Vardek. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Vardek era um defensor obstinado que passou anos preso ao lado dos medidores de maré. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "31": {
+      "name": "Idril",
+      "title": "Idril Celebrindal de Gondolin",
+      "welcome": "Você vigia com atenção, princesa cuja clarividência preserva a esperança em meio às ruínas.",
+      "description": "A beleza da princesa de pés de prata de Gondolin brilhava entre as ruínas. Sua sabedoria e seu dom de ver o futuro lhe mostraram caminhos ocultos nas trevas. O amor uniu um coração mortal a um imortal e abriu um destino inesperado. Além das chamas havia uma chance de sobreviver, uma nova esperança em meio ao desespero. Mãe do marinheiro que cruzaria os céus levando um fogo secreto, ela manteve a coragem nas trevas e preparou em silêncio a luz vindoura. Idril, estrela que guia o mundo rumo à renovação depois da dor.",
+      "emberfall": {
+        "name": "Sereth",
+        "title": "Sereth do Cais de Aster",
+        "welcome": "Você retorna na pele de Sereth. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Sereth organizava o socorro e preparou rotas de fuga antes mesmo que o conselho acreditasse no perigo. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "32": {
+      "name": "Gil Galad",
+      "title": "Gil Galad, Estrela Radiante",
+      "welcome": "Você reina com mão firme, rei radiante como uma estrela. Sua coragem brilha na hora mais escura.",
+      "description": "Brilhante como uma estrela, esse herdeiro de reis nasceu de uma nobre linhagem dos Eldar fadada à desgraça. Receberia a coroa entre as ruínas do fim da Primeira Era. Com sabedoria e coragem conduziu os sobreviventes a praias distantes, onde reinaria sob estrelas cada vez mais pálidas, ainda intocado pelas chamas. Nascido em tempos de tumulto e de luto, guardou sua coragem nas trevas. Sua memória brilhará muito depois da ruína. No crepúsculo dos Elfos, o nome de Gil-galad é sussurrado com esperança.",
+      "emberfall": {
+        "name": "Zereth",
+        "title": "Zereth, Estrela Radiante",
+        "welcome": "Você retorna na pele de Zereth. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Zereth era um jovem comandante que herdou uma frota de balsas avariadas. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "33": {
+      "name": "Celeborn",
+      "title": "Celeborn, príncipe de Doriath",
+      "welcome": "Você vela em silêncio, príncipe sábio cuja força sobrevive à dor.",
+      "description": "Nobre príncipe das matas do crepúsculo, este sábio senhor traz no coração uma tristeza secreta. Protegerá reinos em declínio contra sombras ainda invisíveis. O amor o une a uma Senhora cuja sabedoria decidirá a sorte de terras desconhecidas. O exílio e o sofrimento os aguardam, mas sua força perdurará. Em silêncio, guia seu povo pelas trevas e cuida do que resta de seu esplendor. Celeborn sobreviverá à ruína e verá as estrelas perderem o brilho, sentinela cujo coração resiste até às perdas mais dolorosas.",
+      "emberfall": {
+        "name": "Talvek",
+        "title": "Talvek, príncipe do Cercado de Juncos",
+        "welcome": "Você retorna na pele de Talvek. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Talvek cuidava dos estoques dos pomares e racionava as últimas sementes ainda capazes de germinar. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "34": {
+      "name": "Daeron",
+      "title": "Daeron o Menestrel",
+      "welcome": "Você canta com tristeza, menestrel cujo lamento ecoa pelo crepúsculo.",
+      "description": "As melodias do maior menestrel do reino do crepúsculo assombravam as florestas. Um amor secreto enchia seu coração de saudade e inspirava suas canções. Seu lamento ecoa através das eras e sua voz tece um destino melancólico. A dor o levou a vagar, mas os Eldar de coração partido guardaram sua lembrança. O exílio e a solidão o esperavam. Sua arte nasceu de uma tristeza sem fim e a sombra não abandona suas melodias. A beleza delas sobrevive a toda perda. A música de Daeron durará mais que os reinos e o próprio tempo.",
+      "emberfall": {
+        "name": "Lysven",
+        "title": "Lysven o Menestrel",
+        "welcome": "Você retorna na pele de Lysven. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Lysven era o arquivista que preservou os cantos de calibração. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "35": {
+      "name": "Melian Maia",
+      "title": "Melian Maia, rainha de Doriath",
+      "welcome": "Você tece um encantamento, rainha guardiã cujo poder protege contra a sombra.",
+      "description": "Maia de graça divina sob aparência mortal, velava pelas matas do crepúsculo. Seus encantamentos protegiam reinos inteiros da sombra de Morgoth e do desespero. O amor a uniu ao senhor élfico Thingol e entrelaçou tragicamente seus destinos. Sua sabedoria lhe permitia prever a dor, mas não mudar o curso da sorte. Sabia que um dia sua proteção cederia. À medida que a ruína se aproximava, seus feitiços se desfaziam e a tristeza crescia sem que sua beleza diminuísse. Com o coração poderoso e aflito, Melian mudou sutilmente o futuro.",
+      "emberfall": {
+        "name": "Meyra",
+        "title": "Meyra, rainha do Cercado de Juncos",
+        "welcome": "Você retorna na pele de Meyra. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Meyra era uma especialista em camuflagem que escondeu um povoado por trás da interferência gerada pela máquina. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "36": {
+      "name": "Celegorm",
+      "title": "Celegorm o Caçador",
+      "welcome": "Você caça sem trégua, príncipe ardente que o orgulho leva à traição.",
+      "description": "O impetuoso terceiro filho de Fëanor caçava nas florestas selvagens. A nobre beleza do príncipe orgulhoso escondia ambição e astúcia. A lealdade de seu cão superava a do dono, cuja honra já se cobria de sombras. A sede de joias e glória o levaria à traição. Sua perseguição implacável voltou os parentes uns contra os outros e o fez trair os laços sagrados do amor e da amizade. O desejo funesto que derrubou Celegorm, o altivo caçador, ainda hoje escurece sua memória.",
+      "emberfall": {
+        "name": "Casken",
+        "title": "Casken o Caçador",
+        "welcome": "Você retorna na pele de Casken. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Casken era um caçador das pedreiras capaz de seguir uma pegada sob uma chuva de cinzas. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "37": {
+      "name": "Eöl",
+      "title": "Eöl o Elfo Sombrio",
+      "welcome": "Você forja na sombra, ferreiro sombrio de Nan Elmoth, cujo orgulho ata o amor à ruína.",
+      "description": "Nas profundezas de uma floresta sombria vivia um ferreiro de coração escuro. Do ferro caído das estrelas forjava lâminas perigosas, tecendo nelas encantamentos sutis. Reservado, orgulhoso e ciumento, escondia seus desejos nas sombras. Seu destino se entrelaçou tragicamente ao de Aredhel, presságio de perda e ruína. O filho partilharia de sua sorte sombria e tramaria a destruição em salões ocultos. Ao cair da tarde, a floresta ainda sussurra histórias amargas de Eöl, o Elfo cujo orgulho forjou uma tragédia sob as folhas de Nan Elmoth.",
+      "emberfall": {
+        "name": "Zavrek",
+        "title": "Zavrek o Elfo Sombrio",
+        "welcome": "Você retorna na pele de Zavrek. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Zavrek era um metalurgista recluso que inventou o aço do crepúsculo e guardou o segredo de sua fabricação. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "38": {
+      "name": "Amrod",
+      "title": "Amrod, o gêmeo caçador do Sul",
+      "welcome": "Você caminha com leveza, caçador ruivo preso ao Juramento, veloz sob os galhos da floresta.",
+      "description": "Amrod e seu irmão gêmeo, os filhos mais novos do impetuoso Fëanor, caçavam à sombra das árvores. Unidos de coração e destino, seguiram os irmãos no caminho da ruína. O juramento implacável do pai prendia os dois e a tristeza marcava seus atos. Os cabelos ruivos lembravam o fogo que consumia sua casa. Um desejo maldito acenderia as chamas de seu fim. Morreriam numa busca vã enquanto a traição despedaçava a família. Sua lembrança se apaga como as brasas e seus nomes são sussurrados com tristeza sob as estrelas.",
+      "emberfall": {
+        "name": "Kethren",
+        "title": "Kethren, o gêmeo caçador do Sul",
+        "welcome": "Você retorna na pele de Kethren. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Kethren era um caçador dos pântanos acostumado a lutar ao lado de um companheiro de confiança. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "39": {
+      "name": "Amras",
+      "title": "Amras, o gêmeo caçador do Leste",
+      "welcome": "Você desliza por trilhas de sombras verdes, gêmeo caçador preso ao Juramento e ao luto.",
+      "description": "Gêmeo de Amrod, caçador e rastreador de olhos atentos, partilhava com o irmão um só coração e uma só sorte. Sua lealdade o prendia tanto ao irmão quanto ao juramento inescapável que fizeram em meio ao orgulho e à sombra. As perdas de um seriam as do outro e ele seguia o rastro da dor pelas terras selvagens. Sua caçada terminou sem glória, no trágico cumprimento da maldição. A condenação dos Noldor extinguiu sua vida.",
+      "emberfall": {
+        "name": "Kethra",
+        "title": "Kethra, o gêmeo caçador do Leste",
+        "welcome": "Você retorna na pele de Kethra. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Kethra era o outro caçador dos pântanos e sincronizava perfeitamente seus movimentos com os do companheiro. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "40": {
+      "name": "Maglor",
+      "title": "Maglor o Menestrel",
+      "welcome": "Você afina a harpa, filho de rei cujas canções choram o sangue derramado e as praias em chamas.",
+      "description": "Com sua voz melodiosa, o segundo filho de Fëanor entrelaçava a tristeza ao canto. Príncipe e bardo preso por juramento, tinha o coração mais terno que o dos irmãos orgulhosos. Entre ruínas sua harpa chorava o sangue derramado entre parentes e anunciava sua caminhada solitária por praias inquietas, sob estrelas refletidas nas ondas. Suas mãos tomariam um Silmaril e a culpa queimaria seu coração cansado. Cada vez mais tristes, as canções de Maglor assombrarão as ondas até o fim do mundo, prendendo-o à memória e ao amargo arrependimento.",
+      "emberfall": {
+        "name": "Sivren",
+        "title": "Sivren o Menestrel",
+        "welcome": "Você retorna na pele de Sivren. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Sivren entoava lamentos para manter vivos os nomes das tripulações perdidas. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "41": {
+      "name": "Caranthir",
+      "title": "Caranthir o Sombrio",
+      "welcome": "Você comanda com dureza, príncipe severo cuja ira desperta rixas e medo.",
+      "description": "De gênio sombrio, o quarto filho de Fëanor governava vastas terras do leste. Seus olhos orgulhosos ardiam sob o cenho franzido. Controlava as riquezas e o comércio, mas a soberba o afastou dos aliados e dos seus. Aguardavam-no disputas amargas e atos de ira numa guerra devastadora. Estava destinado a morrer lutando com trágica bravura. Seu espírito inquieto continua preso ao juramento do pai, jamais cumprido. A ira de Caranthir, aquele senhor altivo, ainda ecoa sob céus escurecidos pelas chamas.",
+      "emberfall": {
+        "name": "Vordek",
+        "title": "Vordek o Sombrio",
+        "welcome": "Você retorna na pele de Vordek. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Vordek era um intendente que escondia reservas particulares por trás de uma fachada de generosidade. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "42": {
+      "name": "Gwindor",
+      "title": "Gwindor de Nargothrond",
+      "welcome": "Você volta coberto de cicatrizes, príncipe valente, ofuscado pela sombra de Angband, mas não vencido.",
+      "description": "Nobre príncipe de Nargothrond e bravo guerreiro, viu o brilho de sua coragem empalidecer na escuridão dos salões de Angband. Marcado pelo cativeiro e pela perda, voltou à cidade das cavernas ocultas. A ruína se aproximava e um desespero silencioso encobria seu amor. Companheiro fiel apesar do destino que o aguardava, guiou sem saber os passos de Túrin rumo à desgraça. Os lamentos recordam sua bravura na sombra da derrota. O nobre espírito de Gwindor suportou as trevas e sua memória sobreviveu à queda da cidade.",
+      "emberfall": {
+        "name": "Elvren",
+        "title": "Elvren da Bacia de Vell",
+        "welcome": "Você retorna na pele de Elvren. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Elvren voltava do cativeiro com uma lembrança nítida demais dos túneis ocupados. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "43": {
+      "name": "Aredhel",
+      "title": "Aredhel, a Dama Branca de Gondolin",
+      "welcome": "Você parte a cavalo, andarilha inquieta vestida de branco, à procura de caminhos além das muralhas.",
+      "description": "A orgulhosa dama de branco, irmã de Turgon, não encontrava sossego sob as torres de Gondolin. Ávida de aventura e liberdade, cavalgava por caminhos perigosos. As trilhas que escolheu a levaram a uma escuridão insuspeita. Na floresta ao crepúsculo, sua sorte se ligaria tragicamente à de um sombrio senhor élfico. No entanto, caberia ao filho desafiar o mal. A cidade oculta a pranteia e sua história adverte contra os perigos do orgulho. A coragem inquieta de Aredhel a levou à dor e a um heroísmo secreto.",
+      "emberfall": {
+        "name": "Perya",
+        "title": "Perya, a Dama Branca do Cais de Aster",
+        "welcome": "Você retorna na pele de Perya. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Perya percorria trilhas a cavalo e preferia a liberdade das margens abertas à segurança do cercado. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "44": {
+      "name": "Andreth",
+      "title": "Andreth a Sábia",
+      "welcome": "Você mergulha em pensamentos, guardiã mortal do saber cujas perguntas atravessam a escuridão.",
+      "description": "Sábia entre os Edain, guardava os conhecimentos antigos e uma sabedoria profunda e discreta. Um amor secreto unia em seu coração a dor de um Elfo à de uma mortal. Sua condição mortal ofuscava a esperança, mas ela continuava a indagar o que existia além da dor. Entreviu os mistérios dos Homens, em que a própria mortalidade se entrelaça à esperança. Dava conselhos ponderados e dizia com delicadeza verdades a ouvidos imortais. Os Eldar a recordam com carinho. Suas perguntas ecoam sem resposta. Andreth, voz mortal da dor e da esperança em histórias sem fim.",
+      "emberfall": {
+        "name": "Sevra",
+        "title": "Sevra a Sábia",
+        "welcome": "Você retorna na pele de Sevra. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Sevra, estudiosa das marés, investigava o preço de uma vida prolongada pela máquina de retorno. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "45": {
+      "name": "Morwen",
+      "title": "Morwen Eledhwen",
+      "welcome": "Você resiste como o granito, senhora altiva que não baixa o olhar diante da noite.",
+      "description": "A orgulhosa senhora de Dor-lómin não se curvou ao desespero. Mãe feroz e silenciosa, viu a desgraça se abater sobre os seus e sua terra natal. A tristeza escondia uma força que nem a noite mais cruel pôde quebrar. Essa força anunciava uma bravura trágica enquanto sua linhagem caminhava para a sombra e o fogo. Seu orgulho e sua dor moldaram em silêncio o destino de um herói amaldiçoado. As histórias em que se misturam bravura e luto além dos limites da vida mortal sempre lembrarão Morwen, que suportou as perdas com a coragem velada por uma tristeza nunca dita.",
+      "emberfall": {
+        "name": "Mardis",
+        "title": "Mardis Drasukun",
+        "welcome": "Você retorna na pele de Mardis. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Mardis cuidava de um abrigo e organizou o abastecimento de água e comida durante o cerco. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "46": {
+      "name": "Celebrimbor",
+      "title": "Celebrimbor, herdeiro do Martelo",
+      "welcome": "Você retoma as ferramentas, ferreiro brilhante de mãos hábeis, atento à sombra do orgulho.",
+      "description": "Neto de Fëanor, ferreiro talentoso de coração menos marcado pelo orgulho, dará forma em prata e ouro a destinos ainda ocultos. Vive na inocência da juventude, mas a sombra do destino recai sobre cada golpe de seu martelo. Os anéis de poder que forjará anunciam glória e perigo. Mais nobre de coração que os antepassados, partilhará ainda assim de sua herança amarga. Sua obra moldará destinos muito além de uma vida mortal e a traição manchará sua beleza. Será lembrado como o maior ferreiro depois de Fëanor e trágico herdeiro de sua arte.",
+      "emberfall": {
+        "name": "Ferrik",
+        "title": "Ferrik, herdeiro do Martelo",
+        "welcome": "Você retorna na pele de Ferrik. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Ferrik era um jovem chefe de oficina que reconstruía ferramentas com peças resgatadas dos escombros. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "47": {
+      "name": "Aegnor",
+      "title": "Aegnor dos Olhos de Fogo",
+      "welcome": "Príncipe dos olhos de fogo, você ardeu por amor e pela guerra nas alturas de Dorthonion. Arda mais uma vez.",
+      "description": "O espírito do quarto filho de Finarfin, o príncipe de olhos de fogo, ardia como os fogos do Norte que ele vigiava com seu irmão Angrod nas alturas de Dorthonion cobertas de pinheiros. Guardava uma ferida secreta. Amava a sábia Andreth, uma mortal, mas a desgraça que antevia o impediu de tomá-la por esposa. Quando a Bragollach soltou seus rios de fogo, manteve-se firme nas encostas em chamas até que o fogo lhe consumiu a carne e a coragem. O fulgor de Aegnor se apagou cedo demais. Uma brasa ainda arde nas tristes canções do crepúsculo.",
+      "emberfall": {
+        "name": "Tavrek",
+        "title": "Tavrek dos Olhos de Fogo",
+        "welcome": "Você retorna na pele de Tavrek. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Tavrek era um sentinela das terras altas que vigiava os acessos às fornalhas. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "48": {
+      "name": "Angrod",
+      "title": "Angrod, mensageiro do Norte",
+      "welcome": "Guardião das fronteiras do norte, você trouxe notícias duras e suportou vigílias ainda mais duras. Ambas lhe serão úteis lá embaixo.",
+      "description": "Firme terceiro filho de Finarfin e atento guardião das fronteiras do Norte, aproximou com seus conselhos as casas divididas dos Noldor e dos Sindar. Anunciou nos salões vigiados de Thingol a chegada dos exilados e falou abertamente do massacre entre parentes que outros teriam encoberto. Ao lado de Aegnor defendeu Dorthonion durante os longos anos de cerco. Quando as chamas da Bragollach varreram os pinheiros, caiu ao lado do irmão. Angrod, fiel na palavra e na espada, terminou sua vigília em meio ao fogo e à dor.",
+      "emberfall": {
+        "name": "Tavrik",
+        "title": "Tavrik, mensageiro do Norte",
+        "welcome": "Você retorna na pele de Tavrik. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Tavrik era o segundo sentinela e mantinha acesas as fogueiras de alerta. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "49": {
+      "name": "Orodreth",
+      "title": "Orodreth, rei de Nargothrond",
+      "welcome": "Cauteloso rei de Nargothrond, a prudência guardou suas muralhas por muito tempo. Agora ela deve acompanhá-lo lá fora.",
+      "description": "Senhor prudente da linhagem de Finarfin, recebeu a coroa de Nargothrond quando Finrod morreu no calabouço de Sauron, fiel a um amigo mortal. Reuniu suas forças em segredo e evitou a guerra aberta, guardando os salões escavados sob as águas murmurantes do Narog. Mas o orgulho de Túrin e a astúcia de Glaurung rasgaram o véu do segredo. Tombou no campo ensanguentado de Tumhalad. Derrubaram seus salões e arrastaram Finduilas para a escuridão. O rio corria vermelho sob o dragão. Nem as muralhas de Orodreth, guardião prudente, puderam deter a ruína.",
+      "emberfall": {
+        "name": "Orsel",
+        "title": "Orsel, rei da Bacia de Vell",
+        "welcome": "Você retorna na pele de Orsel. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Orsel era um administrador cauteloso encarregado de garantir a sobrevivência da bacia inferior. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    },
+    "50": {
+      "name": "Durin",
+      "title": "Durin o Imortal",
+      "welcome": "Imortal, o primeiro a despertar, as sete estrelas esperam por você no Lago do Espelho. A pedra se lembra de seu rei.",
+      "description": "O mais velho dos Sete Pais, criado em segredo por Aulë antes do primeiro sopro de Elfos ou Homens, dormiu sob a pedra até que Ilúvatar lhe concedeu o despertar. Primeiro Anão a abrir os olhos sob as estrelas de Gundabad, percorreu terras onde ninguém pisara. Sobre as águas profundas de Kheled-zâram viu uma coroa de sete estrelas, promessa dos salões que talharia na rocha viva. Ali fundou Khazad-dûm, com pilares fincados nas raízes das montanhas e forjas resplandecentes. Chamaram-no de Imortal, pois renascia em seus descendentes a cada era. Da visão que Durin, pai do povo da pedra, teve no Lago do Espelho nasceu um reino que sobreviveu à submersão de Beleriand.",
+      "emberfall": {
+        "name": "Dravik",
+        "title": "Dravik o Imortal",
+        "welcome": "Você retorna na pele de Dravik. A câmara da memória não pode restaurar todas as lembranças, mas suas mãos experientes estão prontas.",
+        "description": "Dravik era um pedreiro das profundezas cujas marcas de oficina se tornaram a carta de fundação de uma cidade que resistiria ao tempo. No Cofre de Karth, as habilidades daquela vida passada podem ajudar você a recuperar as sementes da aurora. As decisões ao longo do caminho são suas."
+      }
+    }
+  }
+}

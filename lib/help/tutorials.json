@@ -1035,7 +1035,7 @@
       "priority": 28,
       "steps": [
         {
-          "text": "Open Inventory, select the staff, and choose Ready to move it to your Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.",
+          "text": "Open Inventory, select the staff, and choose Move to Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.",
           "kind": "action",
           "anchor": "equipment",
           "action": "ready",
@@ -1084,7 +1084,7 @@
       "priority": 28,
       "steps": [
         {
-          "text": "Open Inventory, select the horn, and choose Ready to move it to your Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.",
+          "text": "Open Inventory, select the horn, and choose Move to Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.",
           "kind": "action",
           "anchor": "equipment",
           "action": "ready",
@@ -2422,7 +2422,7 @@
       "priority": 40,
       "steps": [
         {
-          "text": "The Harness holds ready gear within its own volume limit. Select Ready on a suitable Pack item to move it here, or Unready to store it again. A ready weapon must also be selected in Change Active before you attack with it normally.",
+          "text": "The Harness holds ready gear within its own volume limit. Choose Move to Harness on a suitable Pack item to keep it ready, or Store in Pack to put it away. A ready weapon must also be selected in Change Active before you attack with it normally.",
           "kind": "info",
           "anchor": "menu"
         }
@@ -3359,7 +3359,7 @@
       "priority": 65,
       "steps": [
         {
-          "text": "Attacking one enemy can also attack all other adjacent enemies when at least five adjacent squares are open. It also works with Flanking and Controlled Retreat attacks. More surrounding enemies can remove the open space it needs.",
+          "text": "When you attack one enemy, you can also strike every other adjacent enemy. At least five consecutive squares around you must be passable. Squares occupied by enemies count. Flanking and Controlled Retreat can also trigger this attack.",
           "kind": "decision",
           "anchor": "abilities"
         }
@@ -4373,7 +4373,7 @@
       "priority": 65,
       "steps": [
         {
-          "text": "Once per round, you can counterattack when an enemy misses you by at least 10 plus your weapon's weight in pounds. A lighter weapon makes the required margin smaller.",
+          "text": "Once per round, you can counterattack if an enemy misses you by a wide enough margin. The required margin is 10 plus your weapon's weight in pounds, rounded up. A lighter weapon makes it easier to riposte.",
           "kind": "decision",
           "anchor": "abilities"
         }
@@ -6928,7 +6928,7 @@
       "priority": 65,
       "steps": [
         {
-          "text": "Oath of Mercy grants +1 Grace and forbids attacking or harming Men or Elves. This includes indirect harm. Read the exact oath terms before swearing it.",
+          "text": "Oath of Mercy grants +1 Grace. You break it by harming a visible Man or Elf, even indirectly. Read the terms before you swear it.",
           "kind": "decision",
           "anchor": "abilities"
         }
@@ -7018,7 +7018,7 @@
       "priority": 65,
       "steps": [
         {
-          "text": "Oath of Iron grants +1 Constitution. Until you possess a Silmaril, it forbids going upstairs or leaving the depths. Prepare for a journey without retreat to shallower levels.",
+          "text": "Oath of Iron grants +1 Constitution. Ascending ordinary stairs without a Silmaril breaks it. The return stairs from Utumno are exempt. Plan your descent without relying on a retreat.",
           "kind": "decision",
           "anchor": "abilities"
         }
@@ -7145,7 +7145,7 @@
       "priority": 65,
       "steps": [
         {
-          "text": "Oath of Valour grants +1 Strength. Harming fleeing enemies breaks it, including through indirect effects. A fleeing creature has lost courage; it is different from a sleeping or unwary creature.",
+          "text": "Oath of Valour grants +1 Strength. You break it by harming a visible fleeing enemy, even indirectly. A sleeping or unwary enemy is not necessarily fleeing.",
           "kind": "decision",
           "anchor": "abilities"
         }
@@ -9972,7 +9972,7 @@
       "priority": 32,
       "steps": [
         {
-          "text": "Open Inventory, select the throwing weapon, and choose Ready to move it to your Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.",
+          "text": "Open Inventory, select the throwing weapon, and choose Move to Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.",
           "kind": "action",
           "anchor": "weapon",
           "action": "ready",
@@ -10044,7 +10044,7 @@
       "priority": 32,
       "steps": [
         {
-          "text": "Open Inventory, select the bow, and choose Ready to move it to your Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.",
+          "text": "Open Inventory, select the bow, and choose Move to Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.",
           "kind": "action",
           "anchor": "weapon",
           "action": "ready",
@@ -10975,7 +10975,7 @@
       "priority": 65,
       "steps": [
         {
-          "text": "{detail} The hunt counts wolves, spiders, serpents and vampires separately. Check each live total in Quests; killing more of one group does not fill another group's requirement.",
+          "text": "{detail} The hunt counts wolves, spiders, serpents and vampires separately. Check the totals in Quests. Reach any one of the four targets to finish the hunt. Kills from different groups do not add together.",
           "kind": "decision",
           "anchor": "quests"
         }

@@ -342,7 +342,7 @@ static int show_interaction_skill_roll_animation_actor_sided(
     if (actor == PLAYER)
         SDL_strlcpy(actor_label, "You", sizeof(actor_label));
     else
-        monster_desc(actor_label, sizeof(actor_label), actor, 0);
+        monster_ui_desc(actor_label, sizeof(actor_label), actor, 0);
 
     saved_hide_cursor = hide_cursor;
     hide_cursor = true;
@@ -1610,7 +1610,7 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
         monster_type* m_ptr = &mon_list[cave_m_idx[y][x]];
         char m_name[80];
 
-        monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+        monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0);
         strnfmt(title, sizeof(title), "%^s", m_name);
         SDL_strlcpy(desc,
             "This captive is alert, but not hostile. You can speak with the "
@@ -2253,8 +2253,8 @@ static bool do_cmd_tunnel_aux(int y, int x)
     int difficulty;
     int digging_score = 0;
     char o_name[80];
-    char success_message[80];
-    char failure_message[80];
+    cptr success_message;
+    cptr failure_message;
     object_type* o_ptr;
     object_type* digger_ptr = NULL; // default to soothe compiler warnings
 
@@ -2363,80 +2363,68 @@ static bool do_cmd_tunnel_aux(int y, int x)
     if (FEAT_IS_GRANITE(cave_feat[y][x]))
     {
         difficulty = TUNNEL_DIFFICULTY_GRANITE;
-        SDL_strlcpy(success_message, "You break through the granite.",
-            sizeof(success_message));
+        success_message = "You break through the granite.";
 
         if (difficulty > digging_score)
         {
-            strnfmt(failure_message, sizeof(failure_message),
-                "You are unable to break the granite with your %s.", o_name);
+            failure_message = "You are unable to break the granite with your %s.";
         }
         else
         {
-            strnfmt(failure_message, sizeof(failure_message),
-                "You are not strong enough to break the granite.");
+            failure_message = "You are not strong enough to break the granite.";
         }
     }
     /* Quartz */
     else if (FEAT_IS_QUARTZ(cave_feat[y][x]))
     {
         difficulty = TUNNEL_DIFFICULTY_QUARTZ;
-        SDL_strlcpy(success_message, "You shatter the quartz.",
-            sizeof(success_message));
+        success_message = "You shatter the quartz.";
 
         if (difficulty > digging_score)
         {
-            strnfmt(failure_message, sizeof(failure_message),
-                "You are unable to break the quartz with your %s.", o_name);
+            failure_message = "You are unable to break the quartz with your %s.";
         }
         else
         {
-            strnfmt(failure_message, sizeof(failure_message),
-                "You are not strong enough to break the quartz.");
+            failure_message = "You are not strong enough to break the quartz.";
         }
     }
     else if (cave_feat[y][x] == FEAT_DAMAGED_WALL)
     {
         difficulty = TUNNEL_DIFFICULTY_DAMAGED;
-        SDL_strlcpy(success_message, "You break the damaged wall into rubble.", sizeof(success_message));
-        SDL_strlcpy(failure_message, difficulty > digging_score
+        success_message = "You break the damaged wall into rubble.";
+        failure_message = difficulty > digging_score
             ? "Your tool cannot break the damaged wall."
-            : "You are not strong enough to break the damaged wall.", sizeof(failure_message));
+            : "You are not strong enough to break the damaged wall.";
     }
     /* Rubble */
     else if (cave_feat[y][x] == FEAT_RUBBLE)
     {
         difficulty = TUNNEL_DIFFICULTY_RUBBLE;
-        SDL_strlcpy(
-            success_message, "You clear the rubble.", sizeof(success_message));
+        success_message = "You clear the rubble.";
 
         if (difficulty > digging_score)
         {
-            strnfmt(failure_message, sizeof(failure_message),
-                "You are unable to shift the rubble with your %s.", o_name);
+            failure_message = "You are unable to shift the rubble with your %s.";
         }
         else
         {
-            strnfmt(failure_message, sizeof(failure_message),
-                "You are not strong enough to shift the rubble.");
+            failure_message = "You are not strong enough to shift the rubble.";
         }
     }
     /* Secret doors */
     else
     {
         difficulty = TUNNEL_DIFFICULTY_GRANITE;
-        SDL_strlcpy(success_message, "You uncover a secret door.",
-            sizeof(success_message));
+        success_message = "You uncover a secret door.";
 
         if (difficulty > digging_score)
         {
-            strnfmt(failure_message, sizeof(failure_message),
-                "You are unable to break the granite with your %s.", o_name);
+            failure_message = "You are unable to break the granite with your %s.";
         }
         else
         {
-            strnfmt(failure_message, sizeof(failure_message),
-                "You are not strong enough to break the granite.");
+            failure_message = "You are not strong enough to break the granite.";
         }
     }
 
@@ -2494,7 +2482,7 @@ static bool do_cmd_tunnel_aux(int y, int x)
 
     else
     {
-        msg_print(failure_message);
+        msg_format(failure_message, o_name);
 
         // confused players trying to dig without a digger waste their turn
         // (otherwise control-dir is safe in a corridor)

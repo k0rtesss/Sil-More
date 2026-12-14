@@ -1207,7 +1207,7 @@ static void option_apply_side_effects(int opt)
         if (!lore_set_generic(op_ptr->opt[OPT_generic]))
         {
             op_ptr->opt[OPT_generic] = false;
-            msg_print(ui_text("Could not load generic lore. Update lib/pref/generic_lore.json with the game."));
+            msg_print("Could not load generic lore. Update lib/pref/generic_lore.json with the game.");
         }
         p_ptr->redraw |= PR_MAP | PR_BASIC | PR_EXTRA;
         p_ptr->window |= PW_INVEN | PW_EQUIP | PW_PLAYER_0
@@ -3438,7 +3438,7 @@ extern void do_cmd_options_aux(int page, cptr info)
 
         default:
         {
-            bell(ui_text("Illegal command for normal options!"));
+            bell("Illegal command for normal options!");
             break;
         }
         }
@@ -3565,23 +3565,23 @@ static void sdl_open_config_file(void)
     char url[2048];
 
     if (!config_path || !config_path[0]) {
-        bell(ui_text("SDL config path is not available"));
+        bell("SDL config path is not available");
         return;
     }
 
     if (!sdl_build_file_url(config_path, url, sizeof(url))) {
-        msg_format(ui_text("Could not build file URL for %s"),
+        msg_format("Could not build file URL for %s",
             sdl_config_path_leaf(config_path));
         return;
     }
 
     if (!SDL_OpenURL(url)) {
-        msg_format(ui_text("Could not open %s (%s)"),
+        msg_format("Could not open %s (%s)",
             sdl_config_path_leaf(config_path), SDL_GetError());
         return;
     }
 
-    msg_format(ui_text("Opened %s"), sdl_config_path_leaf(config_path));
+    msg_format("Opened %s", sdl_config_path_leaf(config_path));
 }
 
 
@@ -4242,7 +4242,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
             {
                 if (save_pane_config_to_json())
                 {
-                    msg_print(ui_text("Settings saved."));
+                    msg_print("Settings saved.");
                     log_debug("Settings saved to %s", config_label);
                 }
             }
@@ -4279,7 +4279,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
                 {
                     sdl_reset_interface_settings_to_defaults();
                     settings_changed = false;
-                    msg_print(ui_text("All interface settings reset to defaults."));
+                    msg_print("All interface settings reset to defaults.");
                 }
                 break;
             }
@@ -4289,7 +4289,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
             {
                 if (save_pane_config_to_json())
                 {
-                    msg_print(ui_text("Settings saved."));
+                    msg_print("Settings saved.");
                     log_debug("Settings saved to %s", config_label);
                 }
             }
@@ -4329,7 +4329,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
             }
             else
             {
-                bell(ui_text("0 sets the default aux font to auto"));
+                bell("0 sets the default aux font to auto");
             }
             break;
         }
@@ -4493,7 +4493,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
                 {
                     sdl_reset_interface_settings_to_defaults();
                     settings_changed = false;
-                    msg_print(ui_text("All interface settings reset to defaults."));
+                    msg_print("All interface settings reset to defaults.");
                 }
             }
             else if (k == PANE_SETTING_SAVE_RETURN) /* Save/Return */
@@ -4502,7 +4502,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
                 {
                     if (save_pane_config_to_json())
                     {
-                        msg_print(ui_text("Settings saved."));
+                        msg_print("Settings saved.");
                         log_debug("Settings saved to %s", config_label);
                     }
                 }
@@ -4788,7 +4788,7 @@ static void do_cmd_pane_settings_for_page(bool text_only)
 
         default:
         {
-            bell(ui_text("Illegal command for general settings!"));
+            bell("Illegal command for general settings!");
             break;
         }
         }
@@ -5028,7 +5028,7 @@ static void do_cmd_supporting_pane_font_editor(bool* settings_changed)
             }
 
             default:
-                bell(ui_text("Illegal command for pane font editor!"));
+                bell("Illegal command for pane font editor!");
                 break;
             }
         }
@@ -6790,17 +6790,17 @@ static void do_cmd_supporting_pane_layout_editor(bool* settings_changed)
             int idx = pane_indices[sel];
             if (field == 0 || field == 1)
             {
-                bell(ui_text("Use Left/Right to toggle enabled or cycle placement"));
+                bell("Use Left/Right to toggle enabled or cycle placement");
                 break;
             }
             if (field == 2 && supporting_pane_rows_locked(pane_indices, pane_count, idx))
             {
-                bell(ui_text("Rows are shared within each bottom slot"));
+                bell("Rows are shared within each bottom slot");
                 break;
             }
             if (field == 3 && supporting_pane_cols_locked(pane_indices, pane_count, idx))
             {
-                bell(ui_text("Cols are shared within each side/corner slot"));
+                bell("Cols are shared within each side/corner slot");
                 break;
             }
 
@@ -6841,7 +6841,7 @@ static void do_cmd_supporting_pane_layout_editor(bool* settings_changed)
 
                 if (supporting_pane_rows_locked(pane_indices, pane_count, idx))
                 {
-                    bell(ui_text("Rows are shared within each bottom slot"));
+                    bell("Rows are shared within each bottom slot");
                     break;
                 }
                 if (rows == 0)
@@ -6855,7 +6855,7 @@ static void do_cmd_supporting_pane_layout_editor(bool* settings_changed)
 
                 if (supporting_pane_cols_locked(pane_indices, pane_count, idx))
                 {
-                    bell(ui_text("Cols are shared within each side/corner slot"));
+                    bell("Cols are shared within each side/corner slot");
                     break;
                 }
                 if (cols == 0)
@@ -6873,7 +6873,7 @@ static void do_cmd_supporting_pane_layout_editor(bool* settings_changed)
         }
 
         default:
-            bell(ui_text("Illegal command for pane layout editor!"));
+            bell("Illegal command for pane layout editor!");
             break;
         }
     }
@@ -7803,7 +7803,7 @@ bool do_cmd_touch_top_widget_pick_button(int slot)
         if (button_choice == SETTINGS_CLICK_QUICK_ACCESS_ADD_CELL)
         {
             if (cell_count >= SDL_TOUCH_TOP_PANEL_CELL_COUNT_MAX) {
-                bell(ui_text("Quick access is already at the maximum number of cells."));
+                bell("Quick access is already at the maximum number of cells.");
                 continue;
             }
             slot = cell_count;
@@ -7840,7 +7840,7 @@ bool do_cmd_touch_top_widget_pick_button(int slot)
     if (changed)
     {
         if (!save_pane_config_to_json())
-            msg_print(ui_text("Quick access changed, but saving sil_sdl.json failed."));
+            msg_print("Quick access changed, but saving sil_sdl.json failed.");
     }
 
     return changed;
@@ -8372,7 +8372,7 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
             idx = (choice_count + idx - 1) % choice_count;
 
             if (!touch_pane_main_confirm_change_allowed(panel, button_index, choices[idx])) {
-                bell(ui_text("Bind Confirm (pick) to another main-panel button first."));
+                bell("Bind Confirm (pick) to another main-panel button first.");
                 break;
             }
 
@@ -8399,7 +8399,7 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
             idx = (idx + 1) % choice_count;
 
             if (!touch_pane_main_confirm_change_allowed(panel, button_index, choices[idx])) {
-                bell(ui_text("Bind Confirm (pick) to another main-panel button first."));
+                bell("Bind Confirm (pick) to another main-panel button first.");
                 break;
             }
 
@@ -8440,7 +8440,7 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
             if (!touch_pane_main_confirm_change_allowed(panel, button_index,
                     picked))
             {
-                bell(ui_text("Bind Confirm (pick) to another main-panel button first."));
+                bell("Bind Confirm (pick) to another main-panel button first.");
                 break;
             }
 
@@ -8463,7 +8463,7 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
 
             button_index = touch_pane_row_button_index(highlight);
             if (button_index < 0) {
-                bell(ui_text("Select a touch panel button to rename."));
+                bell("Select a touch panel button to rename.");
                 break;
             }
 
@@ -8536,7 +8536,7 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
 
                 if (!touch_pane_main_confirm_change_allowed(panel, button_index,
                         get_sdl_touch_pane_default_binding_for_panel(panel, button_index))) {
-                    bell(ui_text("Bind Confirm (pick) to another main-panel button first."));
+                    bell("Bind Confirm (pick) to another main-panel button first.");
                     break;
                 }
 
@@ -8554,7 +8554,7 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
             break;
 
         default:
-            bell(ui_text("Illegal command for touch panel settings!"));
+            bell("Illegal command for touch panel settings!");
             break;
         }
     }
@@ -8746,7 +8746,7 @@ static void do_cmd_touch_top_widget_button_editor(bool* settings_changed)
         case 'a':
         case 'A':
             if (total_rows >= SDL_TOUCH_TOP_PANEL_CELL_COUNT_MAX)
-                bell(ui_text("Quick access is already at the maximum number of cells."));
+                bell("Quick access is already at the maximum number of cells.");
             else
                 changed |= do_cmd_touch_top_widget_pick_button(total_rows);
             break;
@@ -8763,7 +8763,7 @@ static void do_cmd_touch_top_widget_button_editor(bool* settings_changed)
             changed = true;
             break;
         default:
-            bell(ui_text("Illegal command for quick access button settings!"));
+            bell("Illegal command for quick access button settings!");
             break;
         }
     }
@@ -8956,7 +8956,7 @@ static void do_cmd_touch_thumb_button_editor(bool* settings_changed)
             changed = true;
             break;
         default:
-            bell(ui_text("Illegal command for thumb button settings!"));
+            bell("Illegal command for thumb button settings!");
             break;
         }
     }
@@ -9080,7 +9080,7 @@ static void do_cmd_touch_button_settings(bool* settings_changed)
             }
             break;
         default:
-            bell(ui_text("Illegal command for touch button settings!"));
+            bell("Illegal command for touch button settings!");
             break;
         }
     }
@@ -9203,7 +9203,7 @@ static void do_cmd_touch_profile_settings(bool* settings_changed)
             highlight = (highlight + 1) % (int)N_ELEMENTS(profiles);
             break;
         default:
-            bell(ui_text("Illegal command for touch profile settings!"));
+            bell("Illegal command for touch profile settings!");
             break;
         }
     }
@@ -9354,7 +9354,7 @@ static void do_cmd_touch_settings(bool* settings_changed)
                     SDL_TOUCH_CORNER_UP_DOWN_LEFT);
                 changed = true;
             } else {
-                bell(ui_text("Illegal command for touch settings!"));
+                bell("Illegal command for touch settings!");
             }
             break;
         case '\n':
@@ -9387,7 +9387,7 @@ static void do_cmd_touch_settings(bool* settings_changed)
             }
             break;
         default:
-            bell(ui_text("Illegal command for touch settings!"));
+            bell("Illegal command for touch settings!");
             break;
         }
     }
@@ -9733,7 +9733,7 @@ static void do_cmd_touch_control_settings(bool* settings_changed)
             break;
 
         default:
-            bell(ui_text("Illegal command for touch control settings!"));
+            bell("Illegal command for touch control settings!");
             break;
         }
     }
@@ -9980,7 +9980,7 @@ static void do_cmd_mouse_settings(bool* settings_changed)
             break;
 
         default:
-            bell(ui_text("Illegal command for mouse input settings!"));
+            bell("Illegal command for mouse input settings!");
             break;
         }
     }
@@ -10098,7 +10098,7 @@ static void do_cmd_about_actions(void)
             break;
         case ABOUT_ACTION_PRIVACY:
             if (!SDL_OpenURL(SIL_MORE_PRIVACY_POLICY_URL))
-                msg_format(ui_text("Could not open the privacy policy (%s)"), SDL_GetError());
+                msg_format("Could not open the privacy policy (%s)", SDL_GetError());
             break;
         case ABOUT_ACTION_RETURN:
             done = true;
@@ -10114,6 +10114,8 @@ enum {
     OPTIONS_MONSTER_LANGUAGE,
     OPTIONS_ITEM_LANGUAGE,
     OPTIONS_ABILITY_LANGUAGE,
+    OPTIONS_CHARACTER_LANGUAGE,
+    OPTIONS_LOG_LANGUAGE,
     OPTIONS_GAME_SETUP,
     OPTIONS_RETURN
 };
@@ -10151,10 +10153,12 @@ static const struct {
     { 'i', "About and Actions", "Privacy policy, journal notes, and ending the current character." },
     { 'p', "Developer Settings", "Generation, item and dungeon diagnostics, and raw configuration access." },
     { 't', "Tutorial and help language", "Choose the language for tutorials and help pages." },
-    { 'l', "Interface language", "Choose the language for menus, controls, status text, and messages." },
+    { 'l', "Interface language", "Choose the language for menus, controls, and status text." },
     { 'm', "Monster language", "Choose the language for monster names and descriptions." },
     { 'n', "Item language", "Choose the language for item names and descriptions, including artefacts and special items." },
     { 'v', "Ability language", "Choose the language for ability names, effects, and lore." },
+    { 'r', "Character language", "Choose the language for character names, titles and stories." },
+    { 'j', "Message log language", "Choose the language for new messages in the game log." },
     { 's', "Game Setup", "Choose your language, tutorial, reading preferences, and default game mode." },
     { 'o', "Return to Game", "Close the menu and return to play." },
 };
@@ -10164,8 +10168,8 @@ static void settings_choose_language(int setting, cptr language,
 {
     size_t count;
     const tutorial_locale *locales = tutorial_available_locales(&count);
-    /* The ability picker can follow the interface or pin any locale. */
-    int offset = setting == OPTIONS_ABILITY_LANGUAGE ? 1 : 0;
+    /* These preferences can follow the interface or pin any locale. */
+    int offset = setting == OPTIONS_ABILITY_LANGUAGE || setting == OPTIONS_LOG_LANGUAGE;
     ui_question_option *options = calloc(count + offset, sizeof(*options));
     if (!options) return;
 
@@ -10223,6 +10227,11 @@ int options_menu(int* highlight)
         else if (choice == OPTIONS_ABILITY_LANGUAGE)
             value = streq(ability_preferred_language(), "ui")
                 ? ui_text("Follow interface language") : settings_language_name(ability_language());
+        else if (choice == OPTIONS_CHARACTER_LANGUAGE)
+            value = settings_language_name(character_language());
+        else if (choice == OPTIONS_LOG_LANGUAGE)
+            value = streq(log_preferred_language(), "ui")
+                ? ui_text("Follow interface language") : settings_language_name(log_language());
         byte attr = *highlight == choice ? TERM_L_BLUE : TERM_WHITE;
         if (value)
             settings_semantic_add_pair_row(choice, label, value, attr);
@@ -10741,6 +10750,8 @@ void do_cmd_options(void)
     int original_height = 0;
     cptr original_ui_language = ui_language();
     cptr original_monster_language = monster_language();
+    cptr original_character_language = character_language();
+    cptr original_log_language = log_language();
     cptr original_item_language = item_language();
     cptr original_ability_language = ability_language();
     bool original_tiles = use_bigtile;
@@ -10866,6 +10877,12 @@ void do_cmd_options(void)
         case OPTIONS_ABILITY_LANGUAGE:
             settings_choose_language(choice, ability_preferred_language(), ability_set_language);
             break;
+        case OPTIONS_CHARACTER_LANGUAGE:
+            settings_choose_language(choice, character_language(), character_set_language);
+            break;
+        case OPTIONS_LOG_LANGUAGE:
+            settings_choose_language(choice, log_preferred_language(), log_set_language);
+            break;
         case OPTIONS_GAME_SETUP:
             (void)show_welcome_setup();
             Term_clear();
@@ -10910,6 +10927,8 @@ void do_cmd_options(void)
             p_ptr->redraw |= PR_MAP | PR_BASIC | PR_EXTRA;
             if (!streq(original_ui_language, ui_language())
                 || !streq(original_monster_language, monster_language())
+                || !streq(original_character_language, character_language())
+                || !streq(original_log_language, log_language())
                 || !streq(original_item_language, item_language())
                 || !streq(original_ability_language, ability_language()))
                 p_ptr->window |= PW_INVEN | PW_EQUIP | PW_PLAYER_0 | PW_MESSAGE
@@ -11703,11 +11722,11 @@ static void do_cmd_movement_keybinds(void)
         {
             if (save_pane_config_to_json())
             {
-                msg_print(ui_text("Movement bindings saved."));
+                msg_print("Movement bindings saved.");
                 dirty = false;
             }
             else
-                msg_print(ui_text("Failed to save movement bindings."));
+                msg_print("Failed to save movement bindings.");
             message_flush();
         }
         else if (ch == '\r' || ch == '\n' || ch == ' ')
@@ -11730,9 +11749,9 @@ static void do_cmd_movement_keybinds(void)
         if (get_check(ui_text("Save movement bindings to sil_sdl.json? ")))
         {
             if (save_pane_config_to_json())
-                msg_print(ui_text("Movement bindings saved."));
+                msg_print("Movement bindings saved.");
             else
-                msg_print(ui_text("Failed to save movement bindings."));
+                msg_print("Failed to save movement bindings.");
             message_flush();
         }
     }
@@ -11989,7 +12008,7 @@ void do_cmd_keybinds(void)
                 dirty = true;
 
                 describe_keycode(new_key, key_label, sizeof(key_label));
-                msg_format(ui_text("Key %s now performs %s"), key_label, ui_text(keybinds[highlight].key_name));
+                msg_format("Key %s now performs %s", key_label, log_text(keybinds[highlight].key_name));
                 message_flush();
             }
         }
@@ -12011,7 +12030,7 @@ void do_cmd_keybinds(void)
             dirty = true;
 
             describe_keycode(target_key, key_label, sizeof(key_label));
-            msg_format(ui_text("Reset %s to default key %s"), ui_text(keybinds[highlight].key_name), key_label);
+            msg_format("Reset %s to default key %s", log_text(keybinds[highlight].key_name), key_label);
             message_flush();
         }
         else if (ch == 's' || ch == 'S')
@@ -12019,12 +12038,12 @@ void do_cmd_keybinds(void)
             settings_semantic_menu_hide();
             if (save_pane_config_to_json())
             {
-                msg_format(ui_text("Keybinds saved to %s."), default_file);
+                msg_format("Keybinds saved to %s.", default_file);
                 dirty = false;
             }
             else
             {
-                msg_print(ui_text("Failed to save keybinds."));
+                msg_print("Failed to save keybinds.");
             }
             message_flush();
         }
@@ -12045,12 +12064,12 @@ void do_cmd_keybinds(void)
         {
             if (save_pane_config_to_json())
             {
-                msg_format(ui_text("Keybinds saved to %s."), default_file);
+                msg_format("Keybinds saved to %s.", default_file);
                 message_flush();
             }
             else
             {
-                msg_print(ui_text("Failed to save keybinds."));
+                msg_print("Failed to save keybinds.");
                 message_flush();
             }
         }
@@ -13446,9 +13465,9 @@ void do_cmd_controller_settings(void)
             if (entries[highlight].type == CONTROLLER_ENTRY_ACTION) {
                 controller_clear_effective_action_bindings(entries[highlight].id);
                 if (controller_restore_action_default_bindings(entries[highlight].id)) {
-                    msg_print(ui_text("Bindings reset to defaults."));
+                    msg_print("Bindings reset to defaults.");
                 } else {
-                    msg_print(ui_text("No default binding for action."));
+                    msg_print("No default binding for action.");
                 }
                 message_flush();
             } else if (entries[highlight].type == CONTROLLER_ENTRY_CYCLE) {
@@ -13464,17 +13483,17 @@ void do_cmd_controller_settings(void)
                 } else if (entries[highlight].id == CONTROLLER_SETTING_BUTTON_ICONS) {
                     set_sdl_gamepad_glyph_style(SDL_GAMEPAD_GLYPH_AUTO);
                 }
-                msg_format(ui_text("Reset %s to default."), ui_text(entries[highlight].label));
+                msg_format("Reset %s to default.", log_text(entries[highlight].label));
                 message_flush();
             } else {
                 controller_set_toggle(entries[highlight].id,
                     controller_toggle_default_value(entries[highlight].id));
-                msg_format(ui_text("Reset %s to default."), ui_text(entries[highlight].label));
+                msg_format("Reset %s to default.", log_text(entries[highlight].label));
                 message_flush();
             }
         } else if (ch == 'R' || (steamdeck && ch == steamdeck_secondary_key())) {
             sdl_gamepad_reset_bindings_to_default();
-            msg_print(ui_text("All bindings reset to defaults."));
+            msg_print("All bindings reset to defaults.");
             message_flush();
         } else if (ch == '\r' || ch == '\n' || ch == ' ') {
             const controller_entry* entry = &entries[highlight];
@@ -13530,7 +13549,7 @@ void do_cmd_controller_settings(void)
 
                 flush();
                 if (!sdl_gamepad_capture_begin(allow_modifier_combo)) {
-                    msg_print(ui_text("No controller detected."));
+                    msg_print("No controller detected.");
                     message_flush();
                     continue;
                 }
@@ -13548,7 +13567,7 @@ void do_cmd_controller_settings(void)
                         if (!controller_action_is_confirm(entry->id)
                             && controller_capture_matches_action(INPUT_BIND_CONFIRM,
                                 cap_modifier, cap_type, cap_id)) {
-                            msg_print(ui_text("Rebind Confirm (Space) directly to change that control."));
+                            msg_print("Rebind Confirm (Space) directly to change that control.");
                             message_flush();
                             if (!sdl_gamepad_capture_begin(allow_modifier_combo))
                                 waiting = false;
@@ -13566,7 +13585,7 @@ void do_cmd_controller_settings(void)
                                 break;
                             }
 
-                            msg_print(ui_text("That combo input is not supported."));
+                            msg_print("That combo input is not supported.");
                             message_flush();
                             if (!sdl_gamepad_capture_begin(allow_modifier_combo))
                                 waiting = false;
@@ -13871,7 +13890,7 @@ static errr keymap_dump(cptr fname)
 void do_cmd_macros(void)
 {
 #ifndef ALLOW_MACROS
-    msg_print(ui_text("Legacy macros are no longer supported."));
+    msg_print("Legacy macros are no longer supported.");
 #else
     char ch;
 
@@ -13997,7 +14016,7 @@ void do_cmd_macros(void)
             (void)macro_dump(ftmp);
 
             /* Prompt */
-            msg_print(ui_text("Appended macros."));
+            msg_print("Appended macros.");
         }
 
         /* Query a macro */
@@ -14022,7 +14041,7 @@ void do_cmd_macros(void)
             if (k < 0)
             {
                 /* Prompt */
-                msg_print(ui_text("Found no macro."));
+                msg_print("Found no macro.");
             }
 
             /* Found one */
@@ -14038,7 +14057,7 @@ void do_cmd_macros(void)
                 Term_putstr(0, action_row, term_wid, TERM_WHITE, tmp);
 
                 /* Prompt */
-                msg_print(ui_text("Found a macro."));
+                msg_print("Found a macro.");
             }
         }
 
@@ -14074,7 +14093,7 @@ void do_cmd_macros(void)
                 macro_add(pat, macro_buffer);
 
                 /* Prompt */
-                msg_print(ui_text("Added a macro."));
+                msg_print("Added a macro.");
             }
         }
 
@@ -14095,7 +14114,7 @@ void do_cmd_macros(void)
             macro_add(pat, pat);
 
             /* Prompt */
-            msg_print(ui_text("Removed a macro."));
+            msg_print("Removed a macro.");
         }
 
         /* Save keymaps */
@@ -14122,7 +14141,7 @@ void do_cmd_macros(void)
             (void)keymap_dump(ftmp);
 
             /* Prompt */
-            msg_print(ui_text("Appended keymaps."));
+            msg_print("Appended keymaps.");
         }
 
         /* Query a keymap */
@@ -14147,7 +14166,7 @@ void do_cmd_macros(void)
             if (!act)
             {
                 /* Prompt */
-                msg_print(ui_text("Found no keymap."));
+                msg_print("Found no keymap.");
             }
 
             /* Found one */
@@ -14163,7 +14182,7 @@ void do_cmd_macros(void)
                 Term_putstr(0, action_row, term_wid, TERM_WHITE, tmp);
 
                 /* Prompt */
-                msg_print(ui_text("Found a keymap."));
+                msg_print("Found a keymap.");
             }
         }
 
@@ -14202,7 +14221,7 @@ void do_cmd_macros(void)
                 keymap_act[mode][(byte)(pat[0])] = str_dup(macro_buffer);
 
                 /* Prompt */
-                msg_print(ui_text("Added a keymap."));
+                msg_print("Added a keymap.");
             }
         }
 
@@ -14226,7 +14245,7 @@ void do_cmd_macros(void)
             keymap_act[mode][(byte)(pat[0])] = NULL;
 
             /* Prompt */
-            msg_print(ui_text("Removed a keymap."));
+            msg_print("Removed a keymap.");
         }
 
         /* Enter a new action */
@@ -14256,7 +14275,7 @@ void do_cmd_macros(void)
         else
         {
             /* Oops */
-            bell(ui_text("Illegal command for macros!"));
+            bell("Illegal command for macros!");
         }
 
         /* Flush messages */
@@ -14483,7 +14502,7 @@ void do_cmd_visuals(void)
             if ((term_wid < 60) || (term_hgt < 21))
             {
                 settings_semantic_menu_hide();
-                msg_print(ui_text("The attr/char editor requires a larger window than compact mode."));
+                msg_print("The attr/char editor requires a larger window than compact mode.");
                 message_flush();
                 continue;
             }
@@ -14572,7 +14591,7 @@ void do_cmd_visuals(void)
             sdl_fclose(fff);
 
             /* Message */
-            msg_print(ui_text("Dumped monster attr/chars."));
+            msg_print("Dumped monster attr/chars.");
         }
 
         /* Dump object attr/chars */
@@ -14649,7 +14668,7 @@ void do_cmd_visuals(void)
             sdl_fclose(fff);
 
             /* Message */
-            msg_print(ui_text("Dumped object attr/chars."));
+            msg_print("Dumped object attr/chars.");
         }
 
         /* Dump feature attr/chars */
@@ -14726,7 +14745,7 @@ void do_cmd_visuals(void)
             sdl_fclose(fff);
 
             /* Message */
-            msg_print(ui_text("Dumped feature attr/chars."));
+            msg_print("Dumped feature attr/chars.");
         }
 
         /* Dump flavor attr/chars */
@@ -14799,7 +14818,7 @@ void do_cmd_visuals(void)
             sdl_fclose(fff);
 
             /* Message */
-            msg_print(ui_text("Dumped flavor attr/chars."));
+            msg_print("Dumped flavor attr/chars.");
         }
 
         /* Modify monster attr/chars */
@@ -15150,13 +15169,13 @@ void do_cmd_visuals(void)
             reset_visuals(true);
 
             /* Message */
-            msg_print(ui_text("Visual attr/char tables reset."));
+            msg_print("Visual attr/char tables reset.");
         }
 
         /* Unknown option */
         else
         {
-            bell(ui_text("Illegal command for visuals!"));
+            bell("Illegal command for visuals!");
         }
 
         /* Flush messages */
@@ -15170,7 +15189,7 @@ void do_cmd_visuals(void)
 #else
 void do_cmd_visuals(void)
 {
-    msg_print(ui_text("Legacy visual overrides are no longer supported."));
+    msg_print("Legacy visual overrides are no longer supported.");
 }
 #endif
 
@@ -15672,7 +15691,7 @@ void do_cmd_colors(void)
     count = MIN(ui_colors_palette_preset_count(), UI_COLOR_PRESET_MAX);
     if (count <= 0)
     {
-        msg_print(ui_text("No palette presets are available."));
+        msg_print("No palette presets are available.");
         return;
     }
 
@@ -15695,7 +15714,7 @@ void do_cmd_colors(void)
 
     if (!ui_colors_apply_palette_preset(ui_colors_palette_preset_id(choice)))
     {
-        msg_print(ui_text("Failed to apply palette preset."));
+        msg_print("Failed to apply palette preset.");
         return;
     }
 
@@ -15705,9 +15724,9 @@ void do_cmd_colors(void)
     Term_redraw();
 
     if (save_pane_config_to_json())
-        msg_format(ui_text("Palette preset '%s' saved."), config.palette_preset);
+        msg_format("Palette preset '%s' saved.", config.palette_preset);
     else
-        msg_print(ui_text("Palette changed, but saving sil_sdl.json failed."));
+        msg_print("Palette changed, but saving sil_sdl.json failed.");
 }
 
 /*

@@ -9,12 +9,19 @@
         "Find et egnet våben og en rustning, før du går i kamp. Læs beskrivelsen af en genstand, før du bruger den eller tager den på. Rygsækken er til opbevaring. I bæreselen har du tingene lige ved hånden. Du angriber med dit aktive våben.",
         "På fri grund går du ét felt i den valgte retning. Bevægelse tager tid, så væsner i nærheden kan handle. Se efter fjender, fælder og farligt terræn på målfeltet. »Fortsæt« fører dig tilbage til spillet, hvor du vælger din næste handling."
       ],
-      "source_sha256": "54bb70a24ff744c624e83c6bfdfd5d523d6f8de9853aadd150069bdb8ada90fe"
+      "source_sha256": "54bb70a24ff744c624e83c6bfdfd5d523d6f8de9853aadd150069bdb8ada90fe",
+      "emberfall": {
+        "steps": [
+          "Velkommen til Emberfall. Hent et daggryfrø i Karthvælvet, og bring det med ud. Tag dig tid til at undersøge omgivelserne. Verden står stille, mens du læser. »Fortsæt« åbner næste side, og »Spring lektion over« lukker den aktuelle lektion. Under »Tilstand« kan du vælge Slået fra, Normal eller Udvidet.",
+          null,
+          null
+        ]
+      }
     },
     "combat.first_monster": {
       "title": "Et væsen i syne",
       "steps": [
-        "{subject} er i syne. Et sovende eller intetanende væsen har endnu ikke bemærket dig. Et årvågent væsen har opdaget en trussel. Moralen afgør, om det kæmper eller flygter. Vælg »Undersøg« for at se dets tilstand og kendte angreb, før du nærmer dig."
+        "{subject} er i syne. Et sovende eller intetanende væsen har endnu ikke bemærket dig. Et årvågent væsen har opdaget en trussel. Moralen afgør, om det kæmper eller flygter. Vælg »Se dig omkring« for at se dets tilstand og kendte angreb, før du nærmer dig."
       ],
       "source_sha256": "2c52093a90aafde32f508100593ecfd3c75d374828c4cc49565024325e7b9a28"
     },
@@ -30,8 +37,8 @@
       "title": "Læs resultatet af angrebet",
       "steps": [
         "{detail} Begge sider slår med en tyvesidet terning. Dit angreb plus kastet skal overstige målets undvigelse plus dets kast. Ved lighed rammer du forbi. Med samme værdier rammer du lidt under halvdelen af gangene.",
-        "Ved træf slår du for skade og trækker målets beskyttelseskast fra. Rustningen kan stoppe al skade. For eksempel koster 8 skade mod 3 beskyttelse målet 5 helbred. Kastene vises i kamploggen.",
-        "Overgår du undvigelsen med stor margen, kan du få ekstra kritiske skadeterninger. Lettere våben kræver mindre margen. Et nærkampsvåben på 3 lb får normalt én ekstra terning ved en margen på 10 og to ved 20. Finesse sænker grænserne til 8 og 16."
+        "Ved træf slår du for skade og trækker målets beskyttelseskast fra. Rustningen kan stoppe al skade. For eksempel koster 8 skade mod 3 beskyttelse målet 5 helbredspoint. Kastene vises i kamploggen.",
+        "Overgår du undvigelsen med stor margen, kan du få ekstra kritiske skadeterninger. Lettere våben kræver mindre margen. Et nærkampsvåben på 3 lb får normalt én ekstra terning ved en margen på 10 og to ved 20. Præcision sænker grænserne til 8 og 16."
       ],
       "source_sha256": "3ddcbbdc1e71dca2e3e61992b6ae4ef1221633525d5d566eb4064343e9e90e12"
     },
@@ -45,7 +52,7 @@
     "combat.fleeing": {
       "title": "En flygtende fjende",
       "steps": [
-        "{subject} flygter. Det kan give dig tid til at komme dig eller gå. En forfølgelse kan føre til flere fjender, og et flygtende væsen kan genvinde modet. Tapperhedseden (Oath of Valour) forbyder at skade flygtende fjender."
+        "{subject} flygter. Det kan give dig tid til at komme dig eller gå. En forfølgelse kan føre til flere fjender, og et flygtende væsen kan genvinde modet. Det tapre hjertes ed (Oath of Valour) forbyder at skade flygtende fjender."
       ],
       "source_sha256": "ecafd5cbcc2652396f39cde70f7d57eaa9467bc4d758cd51559a4d714f6c778a"
     },
@@ -59,7 +66,7 @@
     "combat.critical": {
       "title": "Kritiske træffere",
       "steps": [
-        "{detail} Et kritisk træf giver ekstra skadeterninger. Lette våben kræver mindre træfmargen. I nærkamp mindsker Finesse det kritiske interval med 2, og Slagkraft øger det med 1. Raffinement mindsker det med yderligere 2 med et egnet våben og fri hånd."
+        "{detail} Et kritisk træf giver ekstra skadeterninger. Lette våben kræver mindre træfmargen. I nærkamp mindsker Præcision det kritiske interval med 2, og Kraft øger det med 1. Finesse mindsker det med yderligere 2 med et egnet våben og fri hånd."
       ],
       "source_sha256": "d11087fa085415de42d17ff51d890f23bcfb20017281a7c8d37678bd02884f41"
     },
@@ -88,7 +95,7 @@
     "item.description": {
       "title": "Sådan læser du beskrivelsen",
       "steps": [
-        "{subject}. {detail} Beskrivelsen viser navn, antal, vægt i lb og rumfang i qt. Det fortæller dig, hvad du bærer på. At læse beskrivelsen hverken udstyrer eller bruger genstanden."
+        "{subject}. {detail} Beskrivelsen viser navn, antal, vægt i lb og rumfang i qt. Det fortæller dig, hvad du bærer på. Du tager ikke genstanden på eller i brug ved at læse beskrivelsen."
       ],
       "source_sha256": "495efbae9c9b19fd0b336894c5b77e029d8788872edc31b321f65cc76a7f5f0a"
     },
@@ -123,7 +130,7 @@
     "item.description.jewelry": {
       "title": "Beskrivelse: smykker",
       "steps": [
-        "{subject}. {detail} Se efter kendte bonusser til egenskaber, færdigheder eller modstand, og læs også om tildelte evner og ulemper. En uidentificeret ring eller amulet kan stadig have skjulte egenskaber. At læse beskrivelsen tager ikke smykket på. Du kan vente, til du ved mere."
+        "{subject}. {detail} Se efter kendte bonusser til egenskaber, færdigheder eller modstand, og læs også om tildelte evner og ulemper. En uidentificeret ring eller amulet kan stadig have skjulte egenskaber. Du tager ikke smykket på ved at læse beskrivelsen. Du kan vente, til du ved mere."
       ],
       "source_sha256": "95051a98511d08bf695f47b711d0d1ce8f41f079962e912872d6366f25fbd4e2"
     },
@@ -144,7 +151,7 @@
     "item.description.gem": {
       "title": "Beskrivelse: ædelsten",
       "steps": [
-        "{subject}. {detail} Ædelsten kan kun bruges én gang. Læs den kendte virkning og anvisningerne om målvalg. Er virkningen ukendt, ser du måske kun udseende, vægt i lb og rumfang i qt. Du kan gemme stenen til senere identifikation. At læse beskrivelsen bruger den ikke."
+        "{subject}. {detail} Ædelsten kan kun bruges én gang. Læs den kendte virkning og anvisningerne om målvalg. Er virkningen ukendt, ser du måske kun udseende, vægt i lb og rumfang i qt. Du kan gemme stenen til senere identifikation. Stenen bruges ikke op, når du læser beskrivelsen."
       ],
       "source_sha256": "71871131368b39a94ca61bdde73f8f9ea43340622d42db479569e0a7e1c95cfc"
     },
@@ -165,14 +172,14 @@
     "item.description.light": {
       "title": "Beskrivelse: lyskilde",
       "steps": [
-        "{subject}. {detail} Lysradius angiver, hvor langt lyset rækker; intensiteten angiver lysstyrken. Lyskilder med brændsel viser også, hvor meget der er tilbage. Sammenlign værdierne, vægten og de kendte egenskaber. Læsning hverken udstyrer eller genopfylder lyskilden."
+        "{subject}. {detail} Lysradius angiver, hvor langt lyset rækker; intensiteten angiver lysstyrken. Lyskilder med brændsel viser også, hvor meget der er tilbage. Sammenlign værdierne, vægten og de kendte egenskaber. Du tager ikke lyskilden i brug eller fylder den op ved at læse beskrivelsen."
       ],
       "source_sha256": "9a8e387cccfc4fefd986262f0c83557d101492d696e28484f3647c489bb0fad2"
     },
     "item.description.oil": {
       "title": "Beskrivelse: oliebeholder",
       "steps": [
-        "{subject}. {detail} Olie er brændsel til lanterner. Tjek mængden og vægten, før du beslutter, om du vil beholde den. Brug »Påfyld« på en passende lanterne. At læse beskrivelsen overfører ingen olie."
+        "{subject}. {detail} Olie er brændsel til lanterner. Tjek mængden og vægten, før du beslutter, om du vil beholde den. Brug »Fyld brændstof på« på en passende lanterne. At læse beskrivelsen overfører ingen olie."
       ],
       "source_sha256": "569c54c60acab0974b0a7b3f5699f740198e610fbe2d267200f0d4a43c486974"
     },
@@ -207,7 +214,7 @@
     "item.bow": {
       "title": "Buer",
       "steps": [
-        "Gør bue og pile klar, og vælg buen under »Skift aktivt våben«. Bueskydning afgør træfsikkerheden. Styrke og buens vægt påvirker skaden. Skyder du ved siden af årvågne fjender, kan de få gratis angreb. Bueskydning på klos hold beskytter dig kun mod det tilstødende mål."
+        "Gør bue og pile klar, og vælg buen under »Skift aktivt våben«. Bueskydning afgør træfsikkerheden. Styrke og buens vægt påvirker skaden. Skyder du ved siden af årvågne fjender, kan de få gratis angreb. Skud på klos hold beskytter dig kun mod det tilstødende mål."
       ],
       "source_sha256": "d806c42d2237f2c5f4cf8e8976ac41421596ffcddce842758f2cb4416e258acc"
     },
@@ -249,7 +256,7 @@
     "item.potion": {
       "title": "Drikke",
       "steps": [
-        "Beskrivelsen af en kendt drik forklarer dens virkning. Nogle heler, kurerer en tilstand eller giver en midlertidig bonus; andre skader dig. Det er et sats at drikke en ukendt drik. Hav nyttige kendte drikke ved hånden til de tilstande, de behandler."
+        "Beskrivelsen af en kendt drik forklarer dens virkning. Nogle heler, kurerer en tilstand eller giver en midlertidig bonus; andre skader dig. Du løber en risiko ved at drikke en ukendt drik. Hav nyttige kendte drikke ved hånden til de tilstande, de behandler."
       ],
       "source_sha256": "60fccb0c9ea8c5a4f64160621360556b8ea8743edbb2b5819278308b97d68651"
     },
@@ -293,7 +300,12 @@
       "steps": [
         "Mithril og stjernejern er smedematerialer. Gem dem, hvis du vil fremstille eller forbedre udstyr. Du skal stadig bruge en smedje, de rette evner og tilstrækkelig smedefærdighed. Forslaget viser materialer og øvrige omkostninger."
       ],
-      "source_sha256": "ca053c617dfb9d33bc694f018094db2d1c40387e12dd3d5c0a685e0e14188584"
+      "source_sha256": "ca053c617dfb9d33bc694f018094db2d1c40387e12dd3d5c0a685e0e14188584",
+      "emberfall": {
+        "steps": [
+          "Lyssølv og stjernejern er smedematerialer. Gem dem, hvis du vil fremstille eller forbedre udstyr. Du skal stadig bruge en smedje, de rette evner og tilstrækkelig smedefærdighed. Forslaget viser materialer og øvrige omkostninger."
+        ]
+      }
     },
     "world.chest": {
       "title": "Åbning af kister",
@@ -305,7 +317,7 @@
     "world.skeleton": {
       "title": "Gennemsøgning af skeletter",
       "steps": [
-        "Vælg »Søg« i skelettets handlingsmenu på gulvet. Du kan gennemsøge hvert skelet én gang og kan finde forsyninger, beskadiget udstyr, en seddel eller ingenting. At gennemsøge orkrester har 3% grundrisiko for sygdomseksponering før immunitet og Hårdførhed. Skeletråd har en særskilt indstilling og kan læses igen."
+        "Vælg »Søg« i skelettets handlingsmenu på gulvet. Du kan gennemsøge hvert skelet én gang og kan finde forsyninger, beskadiget udstyr, en seddel eller ingenting. Når du gennemsøger et orkskelet, er grundrisikoen for at blive udsat for smitte 3%, før der tages højde for immunitet og Hårdførhed. Skeletråd har en særskilt indstilling og kan læses igen."
       ],
       "source_sha256": "cd91bc8349d0901ead97ef461e55d44cdcef7b4602a0b20c881f764936ed7c18"
     },
@@ -335,7 +347,7 @@
       "steps": [
         "Åbn inventaret, vælg staven og derefter »Flyt til bæreselen«. At hente noget i rygsækken tager tre ture og kan afbrydes af et angreb. Spring lektionen over for at beholde din nuværende udrustning."
       ],
-      "source_sha256": "6d9ae83430825c2768a4ecb135e730cda5c495dafd875172e486ff4ec59317db"
+      "source_sha256": "1ab86a14cd06b4e0cbc891c00ed465492357527f35c575032cfe437b25478449"
     },
     "item.staff.use": {
       "title": "Brug en kendt stav",
@@ -350,7 +362,7 @@
       "steps": [
         "Åbn inventaret, vælg hornet og derefter »Flyt til bæreselen«. At hente noget i rygsækken tager tre ture og kan afbrydes af et angreb. Spring lektionen over for at beholde din nuværende udrustning."
       ],
-      "source_sha256": "69939b5719d6b60428c241c381ab39de389314983d498a6e4c2afbaad51cf6ab"
+      "source_sha256": "ee4a2a75b0ebcbce0b71d755ffafcee91855ec1b776f49c798456cc0566a4799"
     },
     "item.horn.use": {
       "title": "Blæs i et kendt horn",
@@ -361,9 +373,9 @@
       "source_sha256": "8cbd3a7331f7ccea8e9efd110c2370eb29598236ad9d42c2cc3c18d3d47ed089"
     },
     "item.artefact": {
-      "title": "En kendt artefakt",
+      "title": "Et kendt artefakt",
       "steps": [
-        "{subject} er en artefakt med en særlig kombination af egenskaber. Se på evner, bonusser, ulemper og krav til udstyr. Selv en mægtig artefakt passer ikke nødvendigvis til din helt."
+        "{subject} er et artefakt med en særlig kombination af egenskaber. Se på evner, bonusser, ulemper og krav til udstyr. Selv et mægtigt artefakt passer ikke nødvendigvis til din helt."
       ],
       "source_sha256": "4f1c8b5ff1ca243c6adaec24c1690a3b1fd6595524448039881060037791c20f"
     },
@@ -391,58 +403,98 @@
     "status.diseased": {
       "title": "Sygdom",
       "steps": [
-        "{detail} Ved smittefare udtrækkes én af otte sygdomme. En helbredt sygdom kan ikke smitte dig igen på dette togt. En lægeurt, en helbredende drik eller Miruvor kurerer enhver sygdom, også før diagnosen. Mod Angbands pest er lægeurten den eneste virksomme urt. Andre sygdomme har også en tilfældigt udpeget helbredende urt. Smitte koster straks 1 udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur, også under hvile. Hårdførhed øger intervallet til 300 ture og halverer smitterisikoen. Med Alkymi afslører en selvkundskabssten sygdommens navn og den urt, der kurerer den. Uden Alkymi giver hver brug 50% chance for navnet og, når navnet kendes, 50% chance for urten. Fanger blandt mennesker og elvere kan stille en fuld diagnose som belønning. Undtagen ved pesten kan de også stille diagnosen og give dig en passende urt at spise. Helbredelse ophæver sygdommens egenskabsfradrag og giver immunitet. Opdagelser og immunitet gemmes. Når en urt kurerer sygdommen, erstatter kuren dens normale virkning og næring. Andre urter virker normalt."
+        "{detail} Ved smittefare udtrækkes én af otte sygdomme. En helbredt sygdom kan ikke smitte dig igen på dette togt. Helbredelsens urt, en helbredende drik eller Miruvor kurerer enhver sygdom, også før diagnosen. Mod Angbands pest er helbredelsens urt den eneste virksomme urt. Andre sygdomme har også en tilfældigt udpeget helbredende urt. Smitte koster straks 1 udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur, også under hvile. Hårdførhed øger intervallet til 300 ture og halverer smitterisikoen. Med Alkymi afslører selvindsigtens ædelsten sygdommens navn og den urt, der kurerer den. Uden Alkymi giver hver brug 50% chance for navnet og, når navnet kendes, 50% chance for urten. Fanger blandt mennesker og elvere kan stille en fuld diagnose som belønning. Undtagen ved pesten kan de også stille diagnosen og give dig en passende urt at spise. Helbredelse ophæver sygdommens egenskabsfradrag og giver immunitet. Opdagelser og immunitet gemmes. Når en urt kurerer sygdommen, erstatter kuren dens normale virkning og næring. Andre urter virker normalt."
       ],
-      "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494"
+      "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494",
+      "emberfall": {
+        "steps": [
+          "{detail} Ved smittefare udtrækkes én af otte sygdomme. En helbredt sygdom kan ikke smitte dig igen på dette togt. Helbredelsens urt, helbredelsens drik eller forårseliksir kurerer enhver sygdom, også før diagnosen. Mod Karthvælvets pest er helbredelsens urt den eneste virksomme urt. Andre sygdomme har også en tilfældigt udpeget helbredende urt. Smitte koster straks 1 udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur, også under hvile. Hårdførhed øger intervallet til 300 ture og halverer smitterisikoen. Med Alkymi afslører selvindsigtens ædelsten sygdommens navn og den urt, der kurerer den. Uden Alkymi giver hver brug 50% chance for navnet og, når navnet kendes, 50% chance for urten. Tilfangetagne mennesker og elvere kan stille en fuld diagnose som opgavebelønning. Undtagen ved pesten kan de også stille diagnosen og give dig en passende urt at spise. Helbredelse ophæver sygdommens egenskabsfradrag og giver immunitet. Diagnose og immunitet gemmes. Når en urt kurerer sygdommen, erstatter kuren dens normale virkning og næring. Andre urter virker normalt."
+        ]
+      }
     },
     "status.poisoned": {
       "title": "Forgiftning",
       "steps": [
         "{detail} Gift gør skade over tid og standser den normale heling. Næste gang mister du helbred svarende til en femtedel af forgiftningens nuværende styrke, rundet op. Modgift eller Miruvor fjerner giften. Tabt helbred kan stadig kræve heling."
       ],
-      "source_sha256": "a49e8cb65de33a0c2f35a4abc5852bcb7c69c57f5d27e6d74e0671b126a49928"
+      "source_sha256": "a49e8cb65de33a0c2f35a4abc5852bcb7c69c57f5d27e6d74e0671b126a49928",
+      "emberfall": {
+        "steps": [
+          "{detail} Gift gør skade over tid og standser den normale heling. Næste gang mister du helbred svarende til en femtedel af forgiftningens nuværende styrke, rundet op. Modgift eller forårseliksir fjerner giften. Tabt helbred kan stadig kræve heling."
+        ]
+      }
     },
     "status.cut": {
       "title": "Blødning",
       "steps": [
-        "{detail} Blødning gør skade over tid og standser den normale heling. Næste gang mister du helbred svarende til en femtedel af blødningens nuværende styrke, rundet op. Lægeurter, helbredende drikke og Miruvor halverer blødningen. Blodstandsningens sang standser den, når sangens virkning udløses."
+        "{detail} Blødning gør skade over tid og standser den normale heling. Næste gang mister du helbred svarende til en femtedel af blødningens nuværende styrke, rundet op. Helbredelsens urt, helbredende drikke og Miruvor halverer blødningen. Blodstandsningens sang standser den, når sangens virkning udløses."
       ],
-      "source_sha256": "8d58c7eb4486bb4e5e87df5c41298c08dd3dce15f08ecb42fd5e3f2d4c2985ab"
+      "source_sha256": "8d58c7eb4486bb4e5e87df5c41298c08dd3dce15f08ecb42fd5e3f2d4c2985ab",
+      "emberfall": {
+        "steps": [
+          "{detail} Blødning gør skade over tid og standser den normale heling. Næste gang mister du helbred svarende til en femtedel af blødningens nuværende styrke, rundet op. Helbredelsens urt, helbredelsens drik og forårseliksir halverer blødningen. Blodstandsningens sang standser den, når sangens virkning udløses."
+        ]
+      }
     },
     "status.stun": {
       "title": "Fortumling",
       "steps": [
         "{detail} Fortumling sænker alle færdigheder med 2, eller med 4, når graden er mindst 50. Over 100 bliver du bevidstløs og kan ikke handle. Klarhed eller Miruvor fjerner fortumling. Brug midlet, mens du stadig kan handle."
       ],
-      "source_sha256": "3e8b128e72352e22428e57ba9475c2566409c7796684a4e1c19e379bd193140f"
+      "source_sha256": "3e8b128e72352e22428e57ba9475c2566409c7796684a4e1c19e379bd193140f",
+      "emberfall": {
+        "steps": [
+          "{detail} Fortumling sænker alle færdigheder med 2, eller med 4, når graden er mindst 50. Over 100 bliver du bevidstløs og kan ikke handle. Klarhed eller forårseliksir fjerner fortumling. Brug midlet, mens du stadig kan handle."
+        ]
+      }
     },
     "status.afraid": {
       "title": "Frygt",
       "steps": [
-        "Frygt hindrer normale nærkampsangreb og præcis sigtning på afstand. Træk dig tilbage eller brug et kendt middel, hvis du kan. Miruvor og orksprut fjerner frygt, men orksprut kan også bedøve dig."
+        "Frygt hindrer normale nærkampsangreb og præcis sigtning på afstand. Træk dig tilbage eller brug et kendt middel, hvis du kan. Miruvor og orkdrik fjerner frygt, men orkdrik kan også gøre dig fortumlet."
       ],
-      "source_sha256": "e843801085e0bbe0b55dd5c47c3c7ed165e3fa81c40b1ca468f19d7ae5f1537a"
+      "source_sha256": "e843801085e0bbe0b55dd5c47c3c7ed165e3fa81c40b1ca468f19d7ae5f1537a",
+      "emberfall": {
+        "steps": [
+          "Frygt hindrer normale nærkampsangreb og præcis sigtning på afstand. Træk dig tilbage eller brug et kendt middel, hvis du kan. Forårseliksir og orkdrik fjerner frygt, men orkdrik kan også gøre dig fortumlet."
+        ]
+      }
     },
     "status.confused": {
       "title": "Forvirring",
       "steps": [
         "Forvirring gør bevægelse og sigtning upålidelig. Klarhed eller Miruvor kurerer den. Vælg med omtanke, for en indtastet retning kan føre til en anden handling, mens du er forvirret."
       ],
-      "source_sha256": "03a63156cd7a570b94fb83b8f75df6d441b1ebf8aceb7b044c6aaf1dbcf53bf3"
+      "source_sha256": "03a63156cd7a570b94fb83b8f75df6d441b1ebf8aceb7b044c6aaf1dbcf53bf3",
+      "emberfall": {
+        "steps": [
+          "Når du er forvirret, kan du hverken stole på dine bevægelser eller dit sigte. Klarhed eller forårseliksir kurerer den. Vælg med omtanke, for en indtastet retning kan føre til en anden handling, mens du er forvirret."
+        ]
+      }
     },
     "status.blind": {
       "title": "Blindhed",
       "steps": [
-        "Du er blind. Huskede felter på kortet viser ikke, hvor væsner står nu. En drik med sandt syn eller Miruvor kurerer blindhed. At fylde en lampe op giver dig ikke synet tilbage."
+        "Du er blind. Huskede felter på kortet viser ikke, hvor væsner står nu. Det sande syns drik eller Miruvor kurerer blindhed. At fylde en lampe op giver dig ikke synet tilbage."
       ],
-      "source_sha256": "b7eb71f15bd956da8ebecb215425fdf65e62ee70b6a6aaa66a241e1502c48f37"
+      "source_sha256": "b7eb71f15bd956da8ebecb215425fdf65e62ee70b6a6aaa66a241e1502c48f37",
+      "emberfall": {
+        "steps": [
+          "Du er blind. Huskede felter på kortet viser ikke, hvor væsner står nu. Det sande syns drik eller forårseliksir kurerer blindhed. At fylde en lampe op giver dig ikke synet tilbage."
+        ]
+      }
     },
     "status.image": {
       "title": "Hallucinationer",
       "steps": [
         "Hallucinationer gør det usikkert, hvilke væsner og genstande du ser. Klarhed, sandt syn eller Miruvor fjerner dem. Stol ikke på viste navne og former, før tilstanden er ovre."
       ],
-      "source_sha256": "5c87a12214d30b2b8854cc45697cd6b7a0ae37fe8419f0c42deb32b6340aad6f"
+      "source_sha256": "5c87a12214d30b2b8854cc45697cd6b7a0ae37fe8419f0c42deb32b6340aad6f",
+      "emberfall": {
+        "steps": [
+          "Hallucinationer gør det usikkert, hvilke væsner og genstande du ser. Klarhed, sandt syn eller forårseliksir fjerner dem. Stol ikke på viste navne og former, før tilstanden er ovre."
+        ]
+      }
     },
     "status.entranced": {
       "title": "Trance",
@@ -554,7 +606,13 @@
       "steps": [
         "{detail} En sang har efterladt en midlertidig Elbereth-effekt. Tjek de nuværende færdighedsmodifikatorer og tilstande. Efterklangen kan vare ved uafhængigt af den sang, du har valgt nu."
       ],
-      "source_sha256": "5340a8b51c56253d3e61191bff126b0b5937eb7db8648dd73812044576e0c0a1"
+      "source_sha256": "5340a8b51c56253d3e61191bff126b0b5937eb7db8648dd73812044576e0c0a1",
+      "emberfall": {
+        "steps": [
+          "{detail} »Sang om Solen« virker stadig en kort tid. Tjek din tilstand og dine aktuelle færdighedsbonusser og fradrag for at se, hvad der stadig virker. Efterklangen kan stamme fra en anden sang end den valgte."
+        ],
+        "title": "En efterklang af Solen"
+      }
     },
     "status.health": {
       "title": "Lavt helbred",
@@ -564,11 +622,16 @@
       "source_sha256": "1ddff8638e4cac03a2b1328180b0f7bd51b92c188d463740d728307254af6f09"
     },
     "status.voice": {
-      "title": "Lav stemme",
+      "title": "Få stemmepoint tilbage",
       "steps": [
         "{detail} Stemme driver sange og horn og gendannes, når du ikke synger. En stemmedrik eller Miruvor gendanner al stemme. Esgalduin giver en fjerdedel af din maksimale stemme tilbage."
       ],
-      "source_sha256": "567b6e2a6c12ddae043e149fefda01e56b903b9138acdb2078cc363ec7c2126c"
+      "source_sha256": "567b6e2a6c12ddae043e149fefda01e56b903b9138acdb2078cc363ec7c2126c",
+      "emberfall": {
+        "steps": [
+          "{detail} Sange og horn koster stemmepoint. Du får dem gradvist tilbage, når du ikke synger. Stemmens drik eller forårseliksir giver dig alle stemmepoint tilbage. Rørvin giver en fjerdedel af din maksimale stemme tilbage."
+        ]
+      }
     },
     "status.hungry": {
       "title": "Sult",
@@ -594,10 +657,16 @@
     "status.diseased.remedy": {
       "title": "Middel: sygdom",
       "steps": [
-        "En lægeurt kurerer enhver sygdom, genopretter mistede egenskabspoint og giver immunitet resten af togtet. Den er den eneste urt mod Angbands pest. Andre sygdomme har også en særlig kururt. En helbredende drik eller Miruvor kurerer alle sygdomme. En helbredende urt erstatter da sin normale virkning og næring med kuren. Du har et kendt middel; spring lektionen over, hvis du vil handle anderledes.",
+        "Helbredelsens urt kurerer enhver sygdom, genopretter mistede egenskabspoint og giver immunitet resten af togtet. Den er den eneste urt mod Angbands pest. Andre sygdomme har også en særlig kururt. En helbredende drik eller Miruvor kurerer alle sygdomme. En helbredende urt erstatter da sin normale virkning og næring med kuren. Du har et kendt middel; spring lektionen over, hvis du vil handle anderledes.",
         "Vælg og brug et kendt middel mod sygdom. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
       ],
-      "source_sha256": "5363c28a60e34d7e05c72c43ac547e21f45e088c3807bf6a5804c16f44ed2878"
+      "source_sha256": "5363c28a60e34d7e05c72c43ac547e21f45e088c3807bf6a5804c16f44ed2878",
+      "emberfall": {
+        "steps": [
+          "Helbredelsens urt kurerer enhver sygdom, genopretter de egenskabspoint, sygdommen kostede dig og giver immunitet resten af togtet. Den er den eneste urt mod Karthvælvets pest. Andre sygdomme har også en særlig kururt. Helbredelsens drik eller forårseliksir kurerer alle sygdomme. Når en urt kurerer sygdommen, bortfalder dens normale virkning og næring. Du har et kendt middel. Spring lektionen over, hvis du vil handle anderledes.",
+          null
+        ]
+      }
     },
     "status.poisoned.remedy": {
       "title": "Middel: forgiftning",
@@ -605,31 +674,55 @@
         "Modgift eller Miruvor fjerner giften og standser fremtidig giftskade. Tabt helbred kan stadig kræve heling. Du har et kendt middel nu. Spring lektionen over, hvis du vil gøre noget andet.",
         "Vælg og brug et kendt middel mod forgiftning. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
       ],
-      "source_sha256": "96a906a513605513cf12de2663cc72073619ce7fbc9814da2e3e04a0c08de8d8"
+      "source_sha256": "96a906a513605513cf12de2663cc72073619ce7fbc9814da2e3e04a0c08de8d8",
+      "emberfall": {
+        "steps": [
+          "Modgift eller forårseliksir fjerner giften og standser fremtidig giftskade. Tabt helbred kan stadig kræve heling. Du har et identificeret middel ved hånden. Spring lektionen over, hvis du vil gøre noget andet.",
+          null
+        ]
+      }
     },
     "status.cut.remedy": {
       "title": "Middel: blødning",
       "steps": [
-        "Lægeurt, helbredende drik og Miruvor genopretter helbred og halverer den aktuelle blødning. Tjek hvor meget blødning der er tilbage bagefter. Du har et kendt middel nu. Spring lektionen over, hvis du foretrækker en anden handling.",
+        "Helbredelsens urt, helbredende drik og Miruvor genopretter helbred og halverer den aktuelle blødning. Tjek hvor meget blødning der er tilbage bagefter. Du har et kendt middel nu. Spring lektionen over, hvis du foretrækker en anden handling.",
         "Vælg og brug et kendt middel mod blødning. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
       ],
-      "source_sha256": "a8c56d6696d2ded707d13bf672f0cb0913f6ccbf366020682e5f60cea8bfc515"
+      "source_sha256": "a8c56d6696d2ded707d13bf672f0cb0913f6ccbf366020682e5f60cea8bfc515",
+      "emberfall": {
+        "steps": [
+          "Helbredelsens urt, helbredelsens drik og forårseliksir genopretter helbred og halverer den aktuelle blødning. Tjek hvor meget blødning der er tilbage bagefter. Du har et identificeret middel ved hånden. Spring lektionen over, hvis du foretrækker en anden handling.",
+          null
+        ]
+      }
     },
     "status.stun.remedy": {
-      "title": "Middel: bedøvelse",
+      "title": "Middel mod fortumling",
       "steps": [
-        "Klarhed eller Miruvor fjerner bedøvelse. Handl, før sværhedsgraden overstiger 100, ellers kan du miste muligheden for at bruge et middel. Du har et kendt middel nu. Du kan springe lektionen over.",
-        "Vælg og brug et kendt middel mod bedøvelse. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
+        "Klarhed eller Miruvor fjerner fortumling. Handl, før sværhedsgraden overstiger 100, ellers kan du miste muligheden for at bruge et middel. Du har et kendt middel nu. Du kan springe lektionen over.",
+        "Vælg og brug et kendt middel mod fortumling. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
       ],
-      "source_sha256": "18181847a5e8a867708062895c09a3a1844f3c9172f5a94521ff50341d9ea350"
+      "source_sha256": "18181847a5e8a867708062895c09a3a1844f3c9172f5a94521ff50341d9ea350",
+      "emberfall": {
+        "steps": [
+          "Du har et identificeret middel mod fortumling. Brug klarhedens drik eller forårseliksir, før graden overstiger 100, og du ikke længere kan handle. Spring lektionen over, hvis du vil gøre noget andet.",
+          null
+        ]
+      }
     },
     "status.afraid.remedy": {
       "title": "Middel: frygt",
       "steps": [
-        "Miruvor eller orksprut fjerner frygt. Orksprut kan også bedøve dig, så sammenlign mulighederne. Du har et kendt middel nu. Spring lektionen over, hvis du vil gøre noget andet.",
+        "Miruvor eller orkdrik fjerner frygt. Orkdrik kan også gøre dig fortumlet, så sammenlign mulighederne. Du har et kendt middel nu. Spring lektionen over, hvis du vil gøre noget andet.",
         "Vælg og brug et kendt middel mod frygt. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
       ],
-      "source_sha256": "5d3bc7fa647d11187cd6ee53e1d101ed6e4c6a7e2db407158888e8f421d269e2"
+      "source_sha256": "5d3bc7fa647d11187cd6ee53e1d101ed6e4c6a7e2db407158888e8f421d269e2",
+      "emberfall": {
+        "steps": [
+          "Forårseliksir eller orkdrik fjerner frygt. Orkdrik kan også gøre dig fortumlet, så sammenlign mulighederne. Du har et identificeret middel ved hånden. Spring lektionen over, hvis du vil gøre noget andet.",
+          null
+        ]
+      }
     },
     "status.confused.remedy": {
       "title": "Middel: forvirring",
@@ -637,7 +730,13 @@
         "Klarhed eller Miruvor fjerner forvirring, så du kan bevæge dig og sigte pålideligt igen. Du har et kendt middel nu. Spring lektionen over, hvis du vil gøre noget andet.",
         "Vælg og brug et kendt middel mod forvirring. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
       ],
-      "source_sha256": "198f65748a79b6afd4c2477c4db8d6dda16d2d24a56fa37f15b691ca1c4ddce3"
+      "source_sha256": "198f65748a79b6afd4c2477c4db8d6dda16d2d24a56fa37f15b691ca1c4ddce3",
+      "emberfall": {
+        "steps": [
+          "Klarhed eller forårseliksir fjerner forvirring, så du kan bevæge dig og sigte pålideligt igen. Du har et identificeret middel ved hånden. Spring lektionen over, hvis du vil gøre noget andet.",
+          null
+        ]
+      }
     },
     "status.blind.remedy": {
       "title": "Middel: blindhed",
@@ -645,7 +744,13 @@
         "Sandt syn eller Miruvor kurerer blindhed. Sandt syn giver også midlertidig beskyttelse af synet. Du har et kendt middel nu. Spring lektionen over, hvis du vil gøre noget andet.",
         "Vælg og brug et kendt middel mod blindhed. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
       ],
-      "source_sha256": "8cf220b7233b2a4118a814483cf2a74306a7fc5cf517a2a71988563b1f04ec66"
+      "source_sha256": "8cf220b7233b2a4118a814483cf2a74306a7fc5cf517a2a71988563b1f04ec66",
+      "emberfall": {
+        "steps": [
+          "Sandt syn eller forårseliksir kurerer blindhed. Sandt syn giver også midlertidig beskyttelse af synet. Du har et identificeret middel ved hånden. Spring lektionen over, hvis du vil gøre noget andet.",
+          null
+        ]
+      }
     },
     "status.image.remedy": {
       "title": "Middel: hallucinationer",
@@ -653,7 +758,13 @@
         "Klarhed, sandt syn eller Miruvor fjerner hallucinationer, så du igen kan genkende væsner og genstande. Du har et kendt middel nu. Spring lektionen over, hvis du vil gøre noget andet.",
         "Vælg og brug et kendt middel mod hallucinationer. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
       ],
-      "source_sha256": "65e247ee63349edd0ff42da8cd1252fee2bcca192a2a78ef13eb7de09e5ef32b"
+      "source_sha256": "65e247ee63349edd0ff42da8cd1252fee2bcca192a2a78ef13eb7de09e5ef32b",
+      "emberfall": {
+        "steps": [
+          "Klarhed, sandt syn eller forårseliksir fjerner hallucinationer, så du igen kan genkende væsner og genstande. Du har et identificeret middel ved hånden. Spring lektionen over, hvis du vil gøre noget andet.",
+          null
+        ]
+      }
     },
     "status.rage.remedy": {
       "title": "Middel: raseri",
@@ -666,18 +777,24 @@
     "status.health.remedy": {
       "title": "Middel: lavt helbred",
       "steps": [
-        "En kendt helbredende genstand kan genoprette helbred. Sammenlign den helede mængde og andre virkninger. Gift, blødning og sygdom kan også kræve behandling. Du har et kendt middel nu. Spring lektionen over, hvis du vil gøre noget andet.",
+        "En kendt helbredende genstand kan genoprette helbred. Sammenlign, hvor mange helbredspoint du får tilbage, og hvilke andre virkninger midlet har. Gift, blødning og sygdom kan også kræve behandling. Du har et kendt middel nu. Spring lektionen over, hvis du vil gøre noget andet.",
         "Vælg og brug et kendt middel mod lavt helbred. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
       ],
       "source_sha256": "e22ccac5fdc1f457a969a91946a572ac2708a44f08cbca9e93d9d2f30ce3e227"
     },
     "status.voice.remedy": {
-      "title": "Middel: lav stemme",
+      "title": "Gendan stemmepoint",
       "steps": [
-        "En stemmedrik eller Miruvor gendanner al stemme. Esgalduin gendanner en fjerdedel af din maksimale stemme. Hold op med at synge for at tillade normal genopretning. Du har et kendt middel nu. Du kan springe lektionen over.",
-        "Vælg og brug et kendt middel mod lav stemme. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
+        "Stemmens drik eller Miruvor giver dig alle stemmepoint tilbage. Esgalduin gendanner en fjerdedel af din maksimale stemme. Hold op med at synge for at tillade normal genopretning. Du har et kendt middel nu. Du kan springe lektionen over.",
+        "Vælg og brug et kendt middel til at gendanne stemmepoint. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
       ],
-      "source_sha256": "a3561a5b2b9bb2b77869f8157a3e14c57e6fb9aaabf8e348a8aeded4d742d546"
+      "source_sha256": "a3561a5b2b9bb2b77869f8157a3e14c57e6fb9aaabf8e348a8aeded4d742d546",
+      "emberfall": {
+        "steps": [
+          "Stemmens drik eller forårseliksir giver dig alle stemmepoint tilbage. Rørvin gendanner en fjerdedel af din maksimale stemme. Hold op med at synge for at få stemmen tilbage i normalt tempo. Du har et identificeret middel ved hånden. Du kan springe lektionen over.",
+          null
+        ]
+      }
     },
     "status.hunger.remedy": {
       "title": "Middel: sult",
@@ -688,7 +805,7 @@
       "source_sha256": "b4a99c09e5aceae84d5b94786bf7508f79665e0578ab2c556a3bca69d832a9d6"
     },
     "status.drain.remedy": {
-      "title": "Middel: tab af egenskaber",
+      "title": "Gendan tabte egenskabspoint",
       "steps": [
         "Genoprettelse giver op til 3 mistede point i hver egenskab tilbage. Egenskabsdrikke har særlige betingelser for genoprettelse. Læs beskrivelsen, før du vælger. Du har et kendt middel ved hånden. Spring lektionen over, hvis du vil gøre noget andet.",
         "Vælg og brug et kendt middel mod svækkede egenskaber. Brug af en passende genstand afslutter øvelsen. Annuller valget, eller spring lektionen over for at gemme genstanden."
@@ -733,7 +850,7 @@
     "menu.skills": {
       "title": "Færdigheder og erfaring",
       "steps": [
-        "Grundrangene i en færdighed er dem, du køber for XP. Egenskaber, udstyr og virkninger bidrager til den viste sum. Evnekrav kan afhænge af købte range, så en midlertidig bonus er ikke altid nok til et køb."
+        "Færdighedens grundværdi er de point, du køber for XP. Egenskaber, udstyr og virkninger indgår i den viste sum. Nogle evner kræver et bestemt antal købte point, så en midlertidig bonus er ikke altid nok til at købe dem."
       ],
       "source_sha256": "61792c7c3c450fdc90a50e74195eda5b63c94c8e82ec84a57f95fb9f7aa60622"
     },
@@ -761,7 +878,7 @@
     "menu.pack": {
       "title": "Rygsækken (Pack)",
       "steps": [
-        "Rygsækken opbevarer reserveudstyr og forsyninger op til sin rumgrænse. En handling med en genstand i rygsækken tager tre ture og kan afbrydes af et angreb. Flyt udstyr, du hurtigt kan få brug for, til bæreselen eller forsyningerne, mens du har tid."
+        "Du kan opbevare reserveudstyr og forsyninger i rygsækken, så længe der er plads. En handling med en genstand i rygsækken tager tre ture og kan afbrydes af et angreb. Flyt udstyr, du hurtigt kan få brug for, til bæreselen eller forsyningerne, mens du har tid."
       ],
       "source_sha256": "8ff5559af49a6e5c123113c7156c935dc3ff936506be1e03fccd700f2f04f53c"
     },
@@ -770,7 +887,7 @@
       "steps": [
         "Bæreselen holder udstyr klar og har sin egen rumgrænse. Vælg en egnet genstand i rygsækken og brug »Flyt til bæreselen«. Brug »Læg i rygsækken« for at lægge den tilbage. Vælg også det klargjorte våben under »Skift aktivt våben«, før du angriber med det."
       ],
-      "source_sha256": "23cb4a9a0a6d5812faf908f8c385549e6e1636fbf5a3f609129d3a751eb9ae3f"
+      "source_sha256": "c0cf06a666a7bbfd235b730ce5fdd19e24affa8e67b82de8a3ee4959ef9a5aec"
     },
     "menu.quiver": {
       "title": "Koggeret (Quiver)",
@@ -833,7 +950,12 @@
       "steps": [
         "Hvile lader turene gå, indtil målet er nået, eller du bliver afbrudt. Fjender handler, og tiden for mindste dybde går videre. Hvile kan genoprette helbred og stemme. Gift, blødning og udsultning standser normal heling, og sang standser stemmens genopretning. Sygdom udvikler sig under hvile, så behandl den før en lang rast. Lægeurt, helbredende drik og Miruvor kurerer alle sygdomme. Andre passende kururter virker undtagen mod Angbands pest."
       ],
-      "source_sha256": "48361d6b13ed427ac05f0eb6518c0c8d1f43ec1ccfe1f336e9612a63f49ab8cc"
+      "source_sha256": "48361d6b13ed427ac05f0eb6518c0c8d1f43ec1ccfe1f336e9612a63f49ab8cc",
+      "emberfall": {
+        "steps": [
+          "Hvile lader turene gå, indtil målet er nået, eller du bliver afbrudt. Fjender handler, og tiden for mindste dybde går videre. Hvile kan genoprette helbred og stemme. Gift, blødning og udsultning standser normal heling, og sang standser stemmens genopretning. Sygdom udvikler sig under hvile, så behandl den før en lang rast. Helbredelsens urt, helbredelsens drik og forårseliksir kurerer alle sygdomme. Andre passende kururter virker undtagen mod Karthvælvets pest."
+        ]
+      }
     },
     "menu.main-menu": {
       "title": "Spilmenuen",
@@ -852,21 +974,21 @@
     "menu.knowledge-objects": {
       "title": "Viden om genstande",
       "steps": [
-        "Se hvilke typer genstande fortællingen har opdaget. Når du genkender typen, kender du dens grundlæggende brug. Et bestemt stykke udstyr kan stadig have skjulte særegenskaber."
+        "Se hvilke typer genstande du har opdaget i denne fortælling. Når du genkender typen, kender du dens grundlæggende brug. Et bestemt stykke udstyr kan stadig have skjulte særegenskaber."
       ],
       "source_sha256": "e853bae4973ab1d2acb59384a7be2a8e26174cb8b1b49a914384e27fc8c7cd5d"
     },
     "menu.knowledge-artefacts": {
       "title": "Viden om artefakter",
       "steps": [
-        "Se de artefakter, der er opdaget i denne fortælling, og deres kendte egenskaber. Læs både ulemper, tildelte evner og bonusser. En registreret artefakt behøver ikke være i den nuværende helts besiddelse."
+        "Se de artefakter, der er opdaget i denne fortælling, og deres kendte egenskaber. Læs både ulemper, tildelte evner og bonusser. Et registreret artefakt behøver ikke være i den nuværende helts besiddelse."
       ],
       "source_sha256": "dd7c234391bd97625ffb1c2ebfb4bbbd1210958def7daa68d6436cb99c5b110d"
     },
     "menu.knowledge-monsters": {
       "title": "Viden om monstre",
       "steps": [
-        "Monsterviden registrerer de angreb, modstande og andre træk, du har lært. Tomme oplysninger er stadig ukendte. Undersøg et væsen i nærheden for at se dets årvågenhed, moral og placering."
+        "Monsterviden registrerer de angreb, modstande og andre træk, du har lært. Det, der mangler, er endnu ukendt. Undersøg et væsen i nærheden for at se dets årvågenhed, moral og placering."
       ],
       "source_sha256": "ba3faddfeaad90fb101860dc99f3dd28381ddba683a3b99b7f9cd339face608a"
     },
@@ -882,7 +1004,12 @@
       "steps": [
         "Vælg en genstand eller forbedring for at se sværhedsgraden, din kapacitet og omkostningerne. I smedning tæller halvdelen af din permanente behændighed og halvdelen af din permanente ynde. Permanente egenskabsværdier omfatter grundværdier og indlærte evner, der øger dem uden betingelser. Udstyr, midlertidige virkninger, tab af egenskabspoint, sange og betingede bonusser påvirker ikke disse værdier. Indlærte, aktive håndværksevner og mesterskaber giver yderligere bonus til alle opskrifter. For Naugrim giver hvert positivt niveau af anlæg for smedning +1 til de egenskaber, der tæller her. Læg bonusserne sammen, og rund ned én gang. Udstyr, der øger selve smedefærdigheden, giver stadig bonus."
       ],
-      "source_sha256": "68f4d01a2a0ca06f009e07def51c22357ba694c4bca28eab64e4f1a2af40f895"
+      "source_sha256": "68f4d01a2a0ca06f009e07def51c22357ba694c4bca28eab64e4f1a2af40f895",
+      "emberfall": {
+        "steps": [
+          "Vælg en udformning eller en forbedring for at sammenligne sværhedsgraden med din smedekapacitet og se omkostningerne. I smedning tæller halvdelen af din permanente behændighed og halvdelen af din permanente ynde. Permanente egenskabsværdier omfatter grundværdier og indlærte evner, der øger dem uden betingelser. Udstyr, midlertidige virkninger, tab af egenskabspoint, sange og betingede bonusser påvirker ikke disse værdier. Indlærte, aktive håndværksevner og mesterskaber giver yderligere bonus til alle opskrifter. For Dybets murere tæller hvert positivt niveau af affinitet for smedning med i hver af de anvendte egenskaber. Læg bonusserne sammen, og rund ned én gang. Udstyr, der øger selve smedefærdigheden, giver stadig bonus."
+        ]
+      }
     },
     "menu.nearby-monsters": {
       "title": "Væsner i nærheden",
@@ -959,7 +1086,10 @@
       "steps": [
         "Se resultater og point for de registrerede helte. Det er historiske optegnelser i deres fortællinger. At åbne en post genoptager ikke heltens spil."
       ],
-      "source_sha256": "8de211fa8ce5d74a02da8dd4f46cc452d8cb150ab2219f2629d276611afdef3c"
+      "source_sha256": "8de211fa8ce5d74a02da8dd4f46cc452d8cb150ab2219f2629d276611afdef3c",
+      "emberfall": {
+        "title": "Tilbagekaldelsens kamre"
+      }
     },
     "menu.help": {
       "title": "Spilvejledning",
@@ -992,7 +1122,7 @@
     "ability.3.preview": {
       "title": "Kast (Throwing)",
       "steps": [
-        "Giver +1 til angreb med kastevåben, halverer afstandsfradrag og gør kritiske kast lettere. Lærer du selv Kast, fylder kastevåben 20% mindre på bæreselen. Du kan også hurtigt kaste dolke fra remmen uden et udstyret nærkampsvåben, eller når du aktivt bruger et en- eller halvandenhåndsvåben, et kastevåben eller en kortbue.",
+        "Giver +1 til angreb med kastevåben, halverer afstandsfradrag og gør kritiske kast lettere. Lærer du selv Kast, fylder kastevåben 20% mindre på bæreselen. Du kan også hurtigt kaste dolke fra bæreselen uden et udstyret nærkampsvåben, eller når du aktivt bruger et en- eller halvandenhåndsvåben, et kastevåben eller en kortbue.",
         "Det første skift af aktivt våben inden din næste handling er gratis mellem kastevåben. Vogter udvider dette til nærkamp/kast og nærkamp/nærkamp; Alsidighed til bue/kast og bue/bue. Har du begge evner, kan du skifte gratis mellem alle aktive våbentyper."
       ],
       "source_sha256": "602158ba425c20d7d1206d05cb888b280fe49818bc4bd63b8040759a1729c119"
@@ -1028,16 +1158,16 @@
     "ability.8.preview": {
       "title": "Finesse (Subtlety)",
       "steps": [
-        "Med et egnet enhåndsvåben i nærkamp og den anden hånd tom sænkes det kritiske grundinterval med 2. Et skjold hindrer fordelen. Sammen med Finesse kræver et våben på 3 lb margener på 6 og 12 for én og to ekstra terninger. Særlige træk eller genstande kan udvide kredsen af egnede våben."
+        "Med et egnet enhåndsvåben i nærkamp og den anden hånd tom sænkes det kritiske grundinterval med 2. Et skjold hindrer fordelen. Sammen med Præcision kræver et våben på 3 lb margener på 6 og 12 for én og to ekstra terninger. Særlige træk eller genstande kan udvide kredsen af egnede våben."
       ],
       "source_sha256": "a14a80aae03b0767f34724fc757eca0aab60405bcfcc13f965c164c76864e0a8"
     },
     "ability.9.preview": {
       "title": "Hvirvelangreb (Whirlwind Attack)",
       "steps": [
-        "Når mindst fem tilstødende felter er åbne, kan et angreb på én fjende også ramme alle andre fjender omkring dig. Det virker også med angreb fra Flankeangreb og Kontrolleret tilbagetog. Flere omringende fjender kan optage den nødvendige friplads."
+        "Når du angriber én fjende, kan du også angribe alle andre fjender lige ved siden af dig, hvis mindst fem felter i træk i ringen omkring dig er farbare. Felter med fjender tæller også. Det gælder også angreb fra »Flankeangreb« og »Ordnet tilbagetog«."
       ],
-      "source_sha256": "2d2c591ef4896393dcb7606ecc70c25fefce48ce51043ba37e90970672a756d7"
+      "source_sha256": "f2bad74f9291b6eb4b32d87eff603af0ecf116254d686917119601c05cbd8e30"
     },
     "ability.10.preview": {
       "title": "Kontrolzone (Zone of Control)",
@@ -1056,7 +1186,7 @@
     "ability.12.preview": {
       "title": "Kamp med to våben (Two Weapon Fighting)",
       "steps": [
-        "Tag et enhåndsvåben i den anden hånd for at få et ekstra angreb. Angrebet med den hånd bruger -3 til styrke og behændighed. Tjek din resulterende kombination af våben og skjold, før du udstyrer det."
+        "Tag et enhåndsvåben i den anden hånd for at få et ekstra angreb. Ved det angreb får du -3 i styrke og behændighed. Tjek først, hvordan det påvirker dine våben og dit skjold."
       ],
       "source_sha256": "42b08bc8c463ceff2f170b80ed9a99e47c6ce39411e5f08de7048caea6a95885"
     },
@@ -1099,14 +1229,14 @@
     "ability.21.preview": {
       "title": "Pilefremstilling (Fletchery)",
       "steps": [
-        "Forbedr pile til +3 uden at miste deres særlige egenskaber. Det tager en tur per pil. Du kan også snitte 3 pile af en fakkel eller 6 af en stav og derved opbruge genstanden. Lærer du selv Pilemageri, fylder løse pile i rygsækken 20% mindre."
+        "Forbedr pile til +3 uden at miste deres særlige egenskaber. Det tager en tur per pil. Du kan også snitte 3 pile af en fakkel eller 6 af en stav og derved opbruge genstanden. Lærer du selv Pilefremstilling, fylder løse pile i rygsækken 20% mindre."
       ],
       "source_sha256": "3a4a3f0d5bc5b732e9ca454c67b14183bffc2dc05af2c53f624c4c59ad818ce5"
     },
     "ability.22.preview": {
       "title": "Skud på klos hold (Point Blank Archery)",
       "steps": [
-        "Når du skyder på et monster i et nabofelt, får det ikke et gratis angreb. Andre årvågne fjender ved siden af dig kan stadig angribe. Med Bueskydning på klos hold kan du bruge et rundskjold sammen med en kortbue."
+        "Når du skyder på et monster i et nabofelt, får det ikke et gratis angreb. Andre årvågne fjender ved siden af dig kan stadig angribe. Med Skud på klos hold kan du bruge et rundskjold sammen med en kortbue."
       ],
       "source_sha256": "4147547f32666e2f39724338218467a8697a2799c5af0c8a793a4081952b0086"
     },
@@ -1177,7 +1307,7 @@
     "ability.42.preview": {
       "title": "Parér (Parry)",
       "steps": [
-        "Fordobler undvigelsesbonussen fra dit primære nærkampsvåben. Jo større våbnets undvigelsesbonus er, desto mere får du ud af Parade."
+        "Fordobler undvigelsesbonussen fra dit primære nærkampsvåben. Jo større våbnets undvigelsesbonus er, desto mere får du ud af evnen Parér."
       ],
       "source_sha256": "3bb3d1d66190297060f752cd40dfe3a92e452d8a6dec7967e29544dd7eb7e97d"
     },
@@ -1219,9 +1349,9 @@
     "ability.48.preview": {
       "title": "Ripost (Riposte)",
       "steps": [
-        "Én gang per runde kan du slå igen, hvis en fjende rammer forbi med en margen på mindst 10 plus dit våbens vægt i pund. Et lettere våben kræver en mindre margen."
+        "Én gang per runde kan du slå igen, hvis en fjende rammer forbi med en stor nok margen. Den krævede margen er 10 plus dit eget våbens vægt i pund, rundet op. Et lettere våben gør det nemmere at slå igen."
       ],
-      "source_sha256": "8e8902a1ee8c120da2b461403ea47e685de3a43b9728984bdbd55eb50978fdc7"
+      "source_sha256": "67869e13e76555513a85feb98095448e398f5dabbb93d9f51138dc78cce1eca2"
     },
     "ability.49.preview": {
       "title": "Ordnet tilbagetog (Controlled Retreat)",
@@ -1254,14 +1384,14 @@
     "ability.62.preview": {
       "title": "Grusomt slag (Cruel Blow)",
       "steps": [
-        "Kritiske træffere i nærkamp kan forvirre fjender, hvis de ikke klarer en prøve mod deres vilje. Hvis du har udstyr på, der giver Grusomt hug, stiger mindste dybde lige så hurtigt som med Dybets kald, selv når evnen er slået fra."
+        "Kritiske træffere i nærkamp kan forvirre fjender, hvis de ikke klarer en prøve mod deres vilje. Hvis du har udstyr på, der giver Grusomt slag, stiger mindste dybde lige så hurtigt som med Dybets kald, selv når evnen er slået fra."
       ],
       "source_sha256": "01ac507301606cf32743ae9655433f85a5e5f6a887069a17147cedf1c5c109c9"
     },
     "ability.63.preview": {
       "title": "Byt plads (Exchange Places)",
       "steps": [
-        "Brug Pladsbytte til at bytte felt med en tilstødende fjende. Fjenden får et gratis angreb, mens du passerer. Tjek målfeltet og andre fjender, før du bekræfter."
+        "Brug »Byt plads« til at bytte felt med en tilstødende fjende. Fjenden får et gratis angreb, mens du passerer. Tjek målfeltet og andre fjender, før du bekræfter."
       ],
       "source_sha256": "2eca0dfe349508df46e564e5cf31b854962f69510e5bceb68895d2b06b0f9ebb"
     },
@@ -1317,7 +1447,7 @@
     "ability.84.preview": {
       "title": "Alkymi (Alchemy)",
       "steps": [
-        "Du identificerer automatisk urter, drikke, tryllestave og horn. Er du syg, viser en selvkundskabssten sygdommens navn og den urt, der kurerer den. Drikke med kastevirkning kan hurtigkastes og sprøjter ud over nedslagsfeltet og alle nabofelter. Ædelsten med Åbenbaringer, Fjender og Skatte får +50 % rækkevidde."
+        "Du identificerer automatisk urter, drikke, tryllestave og horn. Er du syg, viser selvindsigtens ædelsten sygdommens navn og den urt, der kurerer den. Drikke med kastevirkning kan hurtigkastes og sprøjter ud over nedslagsfeltet og alle nabofelter. Ædelsten med Åbenbaringer, Fjender og Skatte får +50 % rækkevidde."
       ],
       "source_sha256": "6233a61c84c16220f39efc944a19cb897281e867d7f155ce3c90437d55f3b235"
     },
@@ -1401,7 +1531,7 @@
     "ability.105.preview": {
       "title": "Ukuelig (Indomitable)",
       "steps": [
-        "Giver modstand mod frygt, forvirring, bedøvelse og hallucinationer. Sulten stiger med en tredjedel af normal hastighed."
+        "Giver modstand mod frygt, forvirring, fortumling og hallucinationer. Sulten stiger med en tredjedel af normal hastighed."
       ],
       "source_sha256": "bdeb1b85c3b630cfe5d58b581baf68df051db7a5ceedb04ee345230b99bbe2e5"
     },
@@ -1501,7 +1631,12 @@
       "steps": [
         "Smed udstyr af mithril eller stjernejern, eller brug metallerne til at legere egnede våben og rustninger. Legering øger ikke sværhedsgraden yderligere, men kræver stadig materialet."
       ],
-      "source_sha256": "e73f37484b771f0db93bd7c2547e8101d7e0061308d484bf89db9bcef085ae48"
+      "source_sha256": "e73f37484b771f0db93bd7c2547e8101d7e0061308d484bf89db9bcef085ae48",
+      "emberfall": {
+        "steps": [
+          "Smed udstyr af lyssølv eller stjernejern, eller brug metallerne til at legere egnede våben og rustninger. Legering øger ikke sværhedsgraden yderligere, men kræver stadig materialet."
+        ]
+      }
     },
     "ability.129.preview": {
       "title": "Omsmedning (Reforging)",
@@ -1515,7 +1650,10 @@
       "steps": [
         "Pres fjender i nærheden til at flygte, og sænk deres vilje med en femtedel af din effektive sangværdi. Målene kan modstå frygten."
       ],
-      "source_sha256": "0752acd975e21aded48c27e11b1f22c29d027df99459419db23d4311c4336f59"
+      "source_sha256": "0752acd975e21aded48c27e11b1f22c29d027df99459419db23d4311c4336f59",
+      "emberfall": {
+        "title": "Sang om Solen"
+      }
     },
     "ability.141.preview": {
       "title": "Udfordringens sang (Song of Challenge)",
@@ -1548,7 +1686,7 @@
     "ability.145.preview": {
       "title": "Blodstandsningens sang (Song of Staunching)",
       "steps": [
-        "Hver gang sangens virkning udløses, standser blødningen. Den gennemsnitlige heling per tur er din effektive sangværdi delt med 12. Ved sang 12 heler hver udløsning 1 helbred. Denne direkte heling koster stemme og virker uafhængigt af normal heling."
+        "Hver gang sangens virkning udløses, standser blødningen. Den gennemsnitlige heling per tur er din effektive sangværdi delt med 12. Ved sang 12 får du 1 helbredspoint tilbage hver gang. Denne direkte heling koster stemme og virker uafhængigt af normal heling."
       ],
       "source_sha256": "f2d8986953959e8890facf66536279c32e6ec546416bf7c1c01d06562861c6c5"
     },
@@ -1562,7 +1700,7 @@
     "ability.147.preview": {
       "title": "Træernes sang (Song of the Trees)",
       "steps": [
-        "Lysradius vokser med 1 ved effektiv sang 0–5, med 2 ved 6–11 og med 3 ved 12–18. Derefter bliver trinnene bredere. Lyset kan bedøve eller såre lysfølsomme væsner efter en prøve mod deres vilje."
+        "Lysradius vokser med 1 ved effektiv sang 0–5, med 2 ved 6–11 og med 3 ved 12–18. Derefter bliver trinnene bredere. Lyset kan fortumle eller såre lysfølsomme væsner efter en prøve mod deres vilje."
       ],
       "source_sha256": "ddae576d8996a86036480e3564f10128dc10d9f89e7419f876e23dd147867cc9"
     },
@@ -1595,7 +1733,7 @@
       "source_sha256": "ff11b0adce4053f67d7683d0b46fbfe09caa6e183bafea7fd28de2ad7e55f529"
     },
     "ability.152.preview": {
-      "title": "Udholdenhedens sang (Song of Staying)",
+      "title": "Standhaftighedens sang (Song of Staying)",
       "steps": [
         "Giver vilje lig med halvdelen af din effektive sang og 2d2 beskyttelse mod al skade. Særlige karaktertræk kan forbedre sangen yderligere."
       ],
@@ -1613,7 +1751,10 @@
       "steps": [
         "Gør gradvis fjender i nærheden søvnige gennem modstående sangprøver. De kan modstå virkningen og kan nå at handle, før de falder i søvn."
       ],
-      "source_sha256": "28a01cf7a4340c3587086be7ced7f65cd0ba75d220be74356f19d86dbf2748ad"
+      "source_sha256": "28a01cf7a4340c3587086be7ced7f65cd0ba75d220be74356f19d86dbf2748ad",
+      "emberfall": {
+        "title": "Sang om Nareth"
+      }
     },
     "ability.155.preview": {
       "title": "Knusningens sang (Song of Shattering)",
@@ -1653,72 +1794,125 @@
     "ability.160.preview": {
       "title": "Mandos' dom (Mandos' Doom)",
       "steps": [
-        "Mandos’ dom er en opgavebelønning, der giver immunitet mod frygt, hallucinationer, trance, raseri, bedøvelse og forvirring."
+        "Mandos’ dom er en opgavebelønning, der giver immunitet mod frygt, hallucinationer, trance, raseri, fortumling og forvirring."
       ],
-      "source_sha256": "48b323dd71972cd95ac6ed9f81c5b5489b2f3ace5cb01b8aa9d86d2e38a59f0a"
+      "source_sha256": "48b323dd71972cd95ac6ed9f81c5b5489b2f3ace5cb01b8aa9d86d2e38a59f0a",
+      "emberfall": {
+        "steps": [
+          "Gæld for tilbagekaldelse er en opgavebelønning, der giver immunitet mod frygt, hallucinationer, trance, raseri, fortumling og forvirring."
+        ],
+        "title": "Gæld for tilbagekaldelse"
+      }
     },
     "ability.161.preview": {
       "title": "Aulës smedje (Aulë's Forge)",
       "steps": [
         "Aulës smedje forbedrer Mesterværk. Over din normale smedegrænse koster hver påbegyndt gruppe af 2 ekstra sværhedspoint 1 point grundsmedning. Du kan overskride grænsen med op til det dobbelte af din grundsmedning. Denne belønning erstatter den dyrere regel fra Mesterværk."
       ],
-      "source_sha256": "73e041c63c309b895644d6db95b2b25a9023c9653a4b62f00e2410f0900dcef0"
+      "source_sha256": "73e041c63c309b895644d6db95b2b25a9023c9653a4b62f00e2410f0900dcef0",
+      "emberfall": {
+        "steps": [
+          "Korrens smedje forbedrer Mesterværk. Over din normale smedegrænse koster hver påbegyndt gruppe af 2 ekstra sværhedspoint 1 point grundsmedning. Du kan overskride grænsen med op til det dobbelte af din grundsmedning. Denne belønning erstatter den dyrere regel fra Mesterværk."
+        ],
+        "title": "Korrens smedje"
+      }
     },
     "ability.162.preview": {
       "title": "Barmhjertighedens ed (Oath of Mercy)",
       "steps": [
-        "Giver +1 ynde og forbyder dig at angribe eller skade mennesker og elvere, også indirekte. Læs de præcise vilkår, før du sværger eden."
+        "Barmhjertighedens ed — +1 i ynde. Brydes, hvis du skader et synligt menneske eller en synlig elver. Indirekte skade tæller også. Læs betingelserne, før du aflægger eden."
       ],
-      "source_sha256": "c0b72e2afd5cf5ff8115e9aa6304f046ba49e8e39260bd5aa76e394314d22d3d"
+      "source_sha256": "6519f0966e5ff52e5affdbcb2708e348c4ece386fc92704eda1fae103fd9cc3c",
+      "emberfall": {
+        "steps": [
+          "Barmhjertighedens ed — +1 i ynde. Brydes, hvis du skader et synligt menneske eller en synlig elver. Indirekte skade tæller også. Læs betingelserne, før du aflægger eden."
+        ]
+      }
     },
     "ability.163.preview": {
       "title": "Stilhedens ed (Oath of Silence)",
       "steps": [
         "Giver +1 behændighed. At synge bryder eden. Planlæg andre måder at bruge dine færdigheder og ressourcer på, før du sværger."
       ],
-      "source_sha256": "e16bea3eff20dd14895494eb05c5796a319e422edd7ea64eb79eb7c4969c485c"
+      "source_sha256": "e16bea3eff20dd14895494eb05c5796a319e422edd7ea64eb79eb7c4969c485c",
+      "emberfall": {
+        "steps": [
+          "Stilhedens ed giver +1 behændighed. At synge bryder eden. Planlæg andre måder at bruge dine færdigheder og ressourcer på, før du sværger."
+        ]
+      }
     },
     "ability.164.preview": {
       "title": "Jernets ed (Oath of Iron)",
       "steps": [
-        "Giver +1 udholdenhed. Indtil du besidder en silmaril, må du hverken gå op ad trapper eller forlade dybet. Forbered dig på en færd uden tilbagetog til højere etager."
+        "Jernets ed — +1 i udholdenhed. Brydes, hvis du går op ad en almindelig trappe uden en silmaril. Returtrapper fra Utumno er undtaget. Planlæg, så du ikke behøver at trække dig tilbage til højere etager."
       ],
-      "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
+      "source_sha256": "4df9507d7c5b3699c76a43401e5d0bf885bb8c77b7444e4612b40c71c7506a2f",
+      "emberfall": {
+        "steps": [
+          "Jernets ed — +1 i udholdenhed. Brydes, hvis du går op ad en almindelig trappe uden et daggryfrø. Returtrapper fra de sunkne værker er undtaget. Planlæg, så du ikke behøver at trække dig tilbage til højere etager."
+        ]
+      }
     },
     "ability.165.preview": {
       "title": "Niennas nådegave (Nienna's Gift of Mercy)",
       "steps": [
         "Niennas gave giver op til +10 til snigen ud fra andelen af de sete, ikke-unikke væsner, du har skånet. Skåner du halvdelen, får du +5. Resultatet rundes op. Før du har set nogen, er bonussen 0. Se det aktuelle antal og bonussen i figurarket."
       ],
-      "source_sha256": "e0dc7fc90a3c85cfd31ec40b61562f4e8df03dc976710860c6af30bb6ef7d337"
+      "source_sha256": "e0dc7fc90a3c85cfd31ec40b61562f4e8df03dc976710860c6af30bb6ef7d337",
+      "emberfall": {
+        "steps": [
+          "Ilyras nådegave giver op til +10 til snigen ud fra andelen af de sete, ikke-unikke væsner, du har skånet. Skåner du halvdelen, får du +5. Resultatet rundes op. Før du har set nogen, er bonussen 0. Se det aktuelle antal og bonussen i figurarket."
+        ],
+        "title": "Ilyras nådegave"
+      }
     },
     "ability.166.preview": {
       "title": "Smedens ed (Oath of the Smith)",
       "steps": [
         "Giver +5 til smedning. Du må ikke samle våben eller rustninger op, føre dem eller bære dem, hvis andre har fremstillet dem. Forbered dit eget udstyr, og læs genstandshandlingerne omhyggeligt, før du sværger."
       ],
-      "source_sha256": "853a73a76f31b6e5127e9cdd6c34487eab0a50e903aec587237c356a6f8a36e2"
+      "source_sha256": "853a73a76f31b6e5127e9cdd6c34487eab0a50e903aec587237c356a6f8a36e2",
+      "emberfall": {
+        "steps": [
+          "Medbring udstyr, du selv har lavet, før du vælger Smedens ed. Eden giver +5 til smedning, men du må hverken samle våben og rustninger op, føre dem eller bære dem, hvis andre har lavet dem. Tjek genstandenes handlinger nøje, mens eden gælder."
+        ]
+      }
     },
     "ability.167.preview": {
       "title": "Det tapre hjertes ed (Oath of the Valorous Heart)",
       "steps": [
-        "Giver +1 styrke. Det bryder eden at skade en flygtende fjende, også indirekte. Et flygtende væsen har mistet modet. Sovende og intetanende væsner er i andre tilstande."
+        "Det tapre hjertes ed — +1 i styrke. Brydes, hvis du skader en synlig fjende på flugt. Indirekte skade tæller også. En sovende eller uopmærksom fjende er ikke nødvendigvis på flugt."
       ],
-      "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
+      "source_sha256": "8a2e61557966ebcd42069965971474cb7c969edf5b6757b02747f10be9415031",
+      "emberfall": {
+        "steps": [
+          "Det tapre hjertes ed — +1 i styrke. Brydes, hvis du skader en synlig fjende på flugt. Indirekte skade tæller også. En sovende eller uopmærksom fjende er ikke nødvendigvis på flugt."
+        ]
+      }
     },
     "ability.168.preview": {
       "title": "Unikbane (Unique Bane)",
       "steps": [
         "Denne opgavebelønning giver +3 til angreb og undvigelse mod unikke monstre."
       ],
-      "source_sha256": "7728322adef949cf30432a1132b80af92924a9dcfcd601c61292c4cd2740979a"
+      "source_sha256": "7728322adef949cf30432a1132b80af92924a9dcfcd601c61292c4cd2740979a",
+      "emberfall": {
+        "steps": [
+          "Når du fuldfører opgaven, får du Unikbane. Den giver +3 til angreb og undvigelse mod unikke monstre."
+        ]
+      }
     },
     "ability.169.preview": {
       "title": "Lysets ed (Oath of Light)",
       "steps": [
         "Lysets ed giver +1 til din lysradius, så længe du holder eden. Tager du udstyr med Mørke eller Ulys på, bryder du eden. Tjek genstandenes kendte egenskaber, før du skifter udstyr."
       ],
-      "source_sha256": "c9a4d7d659127b2dff89039fbc41d6eda2359b1ca81d90ef52667d679cecae3b"
+      "source_sha256": "c9a4d7d659127b2dff89039fbc41d6eda2359b1ca81d90ef52667d679cecae3b",
+      "emberfall": {
+        "steps": [
+          "Lysets ed giver +1 til din lysradius, så længe du holder eden. Tager du udstyr med Mørke eller Ulys på, bryder du eden. Tjek genstandenes kendte egenskaber, før du skifter udstyr."
+        ]
+      }
     },
     "terrain.2": {
       "title": "Kløft",
@@ -1800,7 +1994,7 @@
     "terrain.19": {
       "title": "Pilefælde",
       "steps": [
-        "En dartfælde foretager et angreb. Trænger det gennem rustningen, kan det såre dig og dræne styrke. Undgå feltet, eller se på »Uskadeliggør« og risikoen ved at fejle."
+        "En pilefælde affyrer en pil. Trænger den gennem rustningen, kan den såre dig og dræne styrke. Undgå feltet, eller se på »Uskadeliggør« og risikoen ved at fejle."
       ],
       "source_sha256": "0f9be8a5883b21ee4f8a20d2fed6af0c9265c0b5c262dea553b5baca747bd4d0"
     },
@@ -1830,7 +2024,12 @@
       "steps": [
         "En lysglimtfælde kan blinde dig. En afsløret fælde er stadig aktiv. Undgå den, eller tjek muligheden for at uskadeliggøre den. Sandt syn eller Miruvor kan kurere blindhed."
       ],
-      "source_sha256": "dd163498cb739969a99298ad8f769d35e93955193e2c43e4f9cca5f74827332f"
+      "source_sha256": "dd163498cb739969a99298ad8f769d35e93955193e2c43e4f9cca5f74827332f",
+      "emberfall": {
+        "steps": [
+          "En lysglimtfælde kan blinde dig. En afsløret fælde er stadig aktiv. Undgå den, eller tjek muligheden for at uskadeliggøre den. Sandt syn eller forårseliksir kan kurere blindhed."
+        ]
+      }
     },
     "terrain.24": {
       "title": "Felt med fodangler",
@@ -1840,7 +2039,7 @@
       "source_sha256": "ec64186610467999425dc7eb3b2dd3425059057caf18fd54c943df0663fac980"
     },
     "terrain.25": {
-      "title": "Fuglenes rasteplads",
+      "title": "Hvilested for fugle og flagermus",
       "steps": [
         "Forstyrrer du en rasteplads, kan der komme fugle eller flagermus til. Et spring omgår ikke virkningen. Sørg for plads til at håndtere nye fjender, hvis du krydser stedet."
       ],
@@ -1998,7 +2197,12 @@
       "steps": [
         "De synlige krystaller kendetegner en kvartsåre. Når den knuses, frigives en ædelsten. Dybe årer kan også give mithril; stjernejern findes kun i meteoritkløfter. Det kræver et redskab med graveværdi mindst 2 og en styrke på mindst 2. Et normalt slag revner intakt kvarts. Et kraftigt slag knuser den. At rydde brokkerne kræver endnu en handling."
       ],
-      "source_sha256": "10026f3472c861b2bcd48dc84d0544cc5cfc716bd0493bf8f9975b3157b4aee8"
+      "source_sha256": "10026f3472c861b2bcd48dc84d0544cc5cfc716bd0493bf8f9975b3157b4aee8",
+      "emberfall": {
+        "steps": [
+          "På de synlige krystaller kan du skelne en kvartsåre fra en beskadiget væg. Når den knuses, frigives en ædelsten. Dybe årer kan også give lyssølv. Stjernejern findes kun i meteoritkløfter. For at grave skal både redskabets graveværdi og din styrke være mindst 2. Et normalt slag får hel kvarts til at revne. Et kraftigt slag knuser den. At rydde brokkerne kræver endnu en handling."
+        ]
+      }
     },
     "terrain.104": {
       "title": "Beskadiget væg",
@@ -2110,28 +2314,52 @@
       "steps": [
         "Smedjen Orodruth er opbrugt. Du kan ikke smede flere genstande her. Find en brugbar smedje, hvis du vil fortsætte."
       ],
-      "source_sha256": "edbc7e92425bff67d1112063f045831df5fd4c45ed44b2826575c0ae82933a0a"
+      "source_sha256": "edbc7e92425bff67d1112063f045831df5fd4c45ed44b2826575c0ae82933a0a",
+      "emberfall": {
+        "steps": [
+          "Smedjen ved De Sorte Ovne er opbrugt. Du kan ikke smede flere genstande her. Find en smedje, der stadig kan bruges, hvis du vil fortsætte."
+        ],
+        "title": "Opbrugt smedje ved De Sorte Ovne"
+      }
     },
     "terrain.77": {
       "title": "Smedjen Orodruth",
       "steps": [
         "Antallet af anvendelser er begrænset. Tjek det resterende antal og dit smedeforslag, før du begynder. Når du arbejder her, får du +7 til smedning og kan lave sværere genstande."
       ],
-      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
+      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d",
+      "emberfall": {
+        "title": "Smedje ved De Sorte Ovne",
+        "steps": [
+          "Smedjen ved De Sorte Ovne kan kun bruges et begrænset antal gange. Tjek det resterende antal og dit smedeforslag, før du begynder. Når du arbejder her, får du +7 til smedning og kan lave sværere genstande."
+        ]
+      }
     },
     "terrain.78": {
       "title": "Smedjen Orodruth",
       "steps": [
         "Antallet af anvendelser er begrænset. Tjek det resterende antal og dit smedeforslag, før du begynder. Når du arbejder her, får du +7 til smedning og kan lave sværere genstande."
       ],
-      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
+      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d",
+      "emberfall": {
+        "title": "Smedje ved De Sorte Ovne",
+        "steps": [
+          "Smedjen ved De Sorte Ovne kan kun bruges et begrænset antal gange. Tjek det resterende antal og dit smedeforslag, før du begynder. Når du arbejder her, får du +7 til smedning og kan lave sværere genstande."
+        ]
+      }
     },
     "terrain.79": {
       "title": "Smedjen Orodruth",
       "steps": [
         "Antallet af anvendelser er begrænset. Tjek det resterende antal og dit smedeforslag, før du begynder. Når du arbejder her, får du +7 til smedning og kan lave sværere genstande."
       ],
-      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
+      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d",
+      "emberfall": {
+        "steps": [
+          "Smedjen ved De Sorte Ovne kan kun bruges et begrænset antal gange. Tjek det resterende antal og dit smedeforslag, før du begynder. Når du arbejder her, får du +7 til smedning og kan lave sværere genstande."
+        ],
+        "title": "Smedje ved De Sorte Ovne"
+      }
     },
     "terrain.80": {
       "title": "Trappe op",
@@ -2167,10 +2395,16 @@
         "At gå ind i, gennem eller ud af lavt vand koster 50% mere bevægelsestid og giver -3 til snigen på grund af plasken. Når du står stille, kommer der ingen ekstra bevægelsesomkostning. Vand bryder dit duftspor, men fjender kan stadig følge dig med syn og hørelse.",
         "Er du rask, giver hvert vandfelt, du betræder til fods, 0,5% grundrisiko for sygdomseksponering før immunitet og Hårdførhed. At stå stille udløser ikke et nyt smittekast. Et vellykket spring undgår vandkontakt og plask, men landingen larmer. Sygdom udvikler sig også i hvile. Lægeurt, helbredende drik og Miruvor kurerer enhver sygdom. Andre passende kururter virker undtagen mod Angbands pest."
       ],
-      "source_sha256": "2db23b5559af8e90b15007a978cd514300ea076fe79efbe2e2467d404d8349cd"
+      "source_sha256": "2db23b5559af8e90b15007a978cd514300ea076fe79efbe2e2467d404d8349cd",
+      "emberfall": {
+        "steps": [
+          null,
+          "Er du rask, giver hvert vandfelt, du betræder til fods, 0,5% grundrisiko for sygdomseksponering før immunitet og Hårdførhed. At stå stille udløser ikke et nyt smittekast. Et vellykket spring undgår vandkontakt og plask, men landingen larmer. Sygdom udvikler sig også i hvile. Helbredelsens urt, helbredelsens drik og forårseliksir kurerer enhver sygdom. Andre passende kururter virker undtagen mod Karthvælvets pest."
+        ]
+      }
     },
     "effect.191": {
-      "title": "Indespærring — kendt virkning",
+      "title": "Fangenskab — kendt virkning",
       "steps": [
         "Lukker og låser døre i din synslinje. Undersøg rummet først, for ændrede døre kan også påvirke din egen flugtvej."
       ],
@@ -2186,21 +2420,21 @@
     "effect.193": {
       "title": "Lys — kendt virkning",
       "steps": [
-        "Oplyser det nuværende rum og en radius på 7 felter. Lysfølsomme væsner i det ramte område bliver bedøvet."
+        "Oplyser det nuværende rum og en radius på 7 felter. Lysfølsomme væsner i det ramte område bliver fortumlede."
       ],
       "source_sha256": "8974729290a30ea7a5409814e1c97c18d890900ca0a0fa268c8d6c3ef4103ac4"
     },
     "effect.195": {
       "title": "Hellighed — kendt virkning",
       "steps": [
-        "Renser en valgt genstand fra udstyret, rygsækken eller gulvet og fjerner forbandelser, hvor reglerne tillader det. Bryde forbandelser kan desuden fjerne visse forheksede egenskaber. Vælg et gyldigt mål, før du bekræfter."
+        "Renser en valgt genstand fra udstyret, rygsækken eller gulvet og fjerner forbandelser, hvor reglerne tillader det. Evnen »Bryd forbandelser« kan desuden fjerne visse forheksede egenskaber. Vælg et gyldigt mål, før du bekræfter."
       ],
       "source_sha256": "82e3896ecc5380406dcb901f685290b3fcea005d594053720688e7b7cd6afc86"
     },
     "effect.196": {
       "title": "Forståelse — kendt virkning",
       "steps": [
-        "Identificerer den genstand, du vælger. Hvis du annullerer valget, bruger du ikke anvendelsen. Resultatet gælder kun den valgte genstand."
+        "Identificerer den genstand, du vælger. Hvis du annullerer valget, beholder du ædelstenen. Resultatet gælder kun den valgte genstand."
       ],
       "source_sha256": "242bacff484909f2eb3c12f066cdb0064277cef48f62b5bb2746761a95744908"
     },
@@ -2214,14 +2448,14 @@
     "effect.198": {
       "title": "Skatte — kendt virkning",
       "steps": [
-        "Opdager genstande i en radius på 10 plus din vilje. Alkymi øger rækkevidden af en Skatte-ædelsten med 50%. Se placeringerne på kortet; genstandene forbliver på deres felter."
+        "Opdager genstande i en radius på 10 plus din vilje. Alkymi øger rækkevidden af skattenes ædelsten med 50%. Se placeringerne på kortet; genstandene forbliver på deres felter."
       ],
       "source_sha256": "4afd5ccb316b8b125631863a2bcfe4a8c7f73381f41d4bd3eea207bee76887b3"
     },
     "effect.199": {
       "title": "Fjender — kendt virkning",
       "steps": [
-        "Opdager væsner i en radius på 10 plus din vilje. Alkymi øger rækkevidden af en Fjender-ædelsten med 50%. Opdagelsen viser, at et væsen er der, men afslører ikke alle dets angreb og træk."
+        "Opdager væsner i en radius på 10 plus din vilje. Alkymi øger rækkevidden af fjendernes ædelsten med 50%. Opdagelsen viser, at et væsen er der, men afslører ikke alle dets angreb og træk."
       ],
       "source_sha256": "9572b0f07e58ba2cf7c28f8098eb64fb19e89632770d16eb66af249c55c2ff0c"
     },
@@ -2247,14 +2481,14 @@
       "source_sha256": "adec9e4419373baff8729413fe7595c008d82b5605b5264000412888a248a1b5"
     },
     "effect.203": {
-      "title": "Beskyttelsessegl — kendt virkning",
+      "title": "Værn — kendt virkning",
       "steps": [
         "Skaber et beskyttelsestegn, hvor placering er mulig. Det er svært for fjender at krydse tegnet, men det er ikke uigennemtrængeligt."
       ],
       "source_sha256": "2f758a07b2b4ce2cfd82bc811244fd4730053ff1563ecc372e78d1264e4fbed8"
     },
     "effect.204": {
-      "title": "Bestyrtelse — kendt effekt",
+      "title": "Forfærdelse — kendt virkning",
       "steps": [
         "Forsøger at forvirre monstre i din synslinje. Tjek det faktiske resultat, før du regner med, at et mål er forvirret."
       ],
@@ -2268,7 +2502,7 @@
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
     "effect.210": {
-      "title": "Tilkaldelse — kendt virkning",
+      "title": "Påkaldelse — kendt virkning",
       "steps": [
         "Tilkalder 1 til 4 væsner ved etagens trapper, hvor der er plads. Det kan bringe farlige fjender på din flugtvej. Brug kun virkningen, hvis du ønsker at tilkalde dem."
       ],
@@ -2282,7 +2516,7 @@
       "source_sha256": "5556e036093c4c86a10a9401e1edccdb906d0c81021e7efbe53098c03d4fa3e6"
     },
     "effect.240": {
-      "title": "Skræk — kendt virkning",
+      "title": "Rædsel — kendt virkning",
       "steps": [
         "Forsøger at skræmme væsner, som hornet rammer. Vælg retning og tjek stemmeprisen. Lyden kan tiltrække andre væsners opmærksomhed."
       ],
@@ -2291,14 +2525,14 @@
     "effect.241": {
       "title": "Torden — kendt virkning",
       "steps": [
-        "Forsøger at bedøve de ramte væsner. Ikke alle fjender bliver nødvendigvis standset. Tjek udfaldet, før du rykker frem."
+        "Forsøger at fortumle de ramte væsner. Ikke alle fjender bliver nødvendigvis standset. Tjek udfaldet, før du rykker frem."
       ],
       "source_sha256": "385f438915e5e82f78c12c25618464aaa315573859c92dbb0a4bab83b7fc24db"
     },
     "effect.242": {
       "title": "Kraft — kendt virkning",
       "steps": [
-        "Forsøger at skubbe fjender tilbage og bedøve dem. Selv et blokeret skub kan få målet til at vakle og blive bedøvet. Sigt omhyggeligt: stødet koster stemme, larmer og kan sende fjender ind i farligt terræn."
+        "Forsøger at skubbe fjender tilbage og fortumle dem. Selv et blokeret skub kan få målet til at vakle og blive fortumlet. Sigt omhyggeligt: stødet koster stemme, larmer og kan sende fjender ind i farligt terræn."
       ],
       "source_sha256": "1faf5ef561a9c7eddf63e4a0a16e19da5aa3fd82398f2bdde7f2b44c586357d6"
     },
@@ -2319,14 +2553,17 @@
     "effect.313": {
       "title": "Miruvor — kendt virkning",
       "steps": [
-        "Miruvor helbreder bedøvelse, forvirring, hallucinationer, forgiftning, blindhed og frygt. Det halverer blødningen, genopretter al stemme og heler 20 helbred plus 20% af dit maksimale helbred, rundet ned. Medicinsk udstyr kan øge helingen. Det kurerer sygdom og genopretter alle egenskabspoint tabt til sygdommen. Andre tab består."
+        "Miruvor helbreder fortumling, forvirring, hallucinationer, forgiftning, blindhed og frygt. Det halverer blødningen, genopretter al stemme og heler 20 helbredspoint plus 20% af dit maksimale helbred, rundet ned. Medicinsk udstyr kan øge helingen. Det kurerer sygdom og genopretter alle egenskabspoint tabt til sygdommen. Andre tab består."
       ],
-      "source_sha256": "bec68ce42cf64555ac77518fc192aa6bf1c9749192e762c3b52be0019701fb95"
+      "source_sha256": "bec68ce42cf64555ac77518fc192aa6bf1c9749192e762c3b52be0019701fb95",
+      "emberfall": {
+        "title": "Forårseliksir — kendt virkning"
+      }
     },
     "effect.315": {
-      "title": "Orksprut — kendt virkning",
+      "title": "Orkdrik — kendt virkning",
       "steps": [
-        "Fjerner frygt og heler 6 helbred plus 8% af dit maksimale helbred, rundet ned. Afhængigt af din beskyttelse kan du få 2d4 point bedøvelse. Medicinsk udstyr kan øge helingen. Tag højde for ulempen, selv når du har brug for heling."
+        "Fjerner frygt og heler 6 helbredspoint plus 8% af dit maksimale helbred, rundet ned. Afhængigt af din beskyttelse kan du få 2d4 point fortumling. Medicinsk udstyr kan øge helingen. Tag højde for ulempen, selv når du har brug for heling."
       ],
       "source_sha256": "9aee6e2cc935abc8f891d1c1b9305ebe47398296845d5606b225b5b2a3f94e50"
     },
@@ -2335,7 +2572,10 @@
       "steps": [
         "Giver +10 til opfattelse i 20d4 ture og genopretter en fjerdedel af din maksimale stemme. Bonussen er midlertidig."
       ],
-      "source_sha256": "338719897c1da45fdd1d2fa81dfb82f49c657a7c6ee3e1212677806619524171"
+      "source_sha256": "338719897c1da45fdd1d2fa81dfb82f49c657a7c6ee3e1212677806619524171",
+      "emberfall": {
+        "title": "Rørvin — kendt virkning"
+      }
     },
     "effect.317": {
       "title": "Klarhed — kendt virkning",
@@ -2347,7 +2587,7 @@
     "effect.318": {
       "title": "Heling — kendt virkning",
       "steps": [
-        "Halverer blødningen og heler 15 helbred plus 16% af maksimalt helbred, rundet ned. Medicinsk udstyr kan øge helingen. Den resterende blødning kan stadig gøre skade. Drikken kurerer sygdom og genopretter alle egenskabspoint tabt til sygdommen. Andre tab består."
+        "Halverer blødningen og heler 15 helbredspoint plus 16% af maksimalt helbred, rundet ned. Medicinsk udstyr kan øge helingen. Den resterende blødning kan stadig gøre skade. Drikken kurerer sygdom og genopretter alle egenskabspoint tabt til sygdommen. Andre tab består."
       ],
       "source_sha256": "61d8ad7c00bdfd2d5fd96842621a6a0c5c4ddee55aebd5d9df84ca6935af3d8f"
     },
@@ -2466,12 +2706,12 @@
     "effect.381": {
       "title": "Næring — kendt virkning",
       "steps": [
-        "Giver næring til omkring 2000 almindelige ture. Forbruget afhænger af dine aktuelle modifikatorer. Er urten kuren for din nuværende sygdom, kurerer den i stedet sygdommen og fjerner dens fradrag uden sædvanlig virkning eller næring. Ellers virker den normalt."
+        "Giver næring til omkring 2.000 almindelige ture. Forbruget afhænger af dine aktuelle modifikatorer. Er urten kuren for din nuværende sygdom, kurerer den i stedet sygdommen og fjerner dens fradrag uden sædvanlig virkning eller næring. Ellers virker den normalt."
       ],
       "source_sha256": "a7f18ea9e3bf0a3bb52aa45930989373d87ed2e1d6f6ca0cd5ebe5abd26d8bdd"
     },
     "effect.382": {
-      "title": "Skræk — kendt virkning",
+      "title": "Rædsel — kendt virkning",
       "steps": [
         "Standser din beskyttelse ikke frygten, får du frygt i 10d4 ture og øget hastighed i 5d4 ture. Hvis frygten blokeres, bortfalder også hastighedsfordelen. Urten giver almindelig næring. Er den kuren for din nuværende sygdom, kurerer den i stedet sygdommen og ophæver dens fradrag uden sædvanlig virkning eller næring. Ellers virker den normalt."
       ],
@@ -2480,9 +2720,14 @@
     "effect.383": {
       "title": "Heling — kendt virkning",
       "steps": [
-        "Hvis du er rask, giver urten almindelig næring, halverer blødning og heler 11 helbred plus 12% af maksimalt helbred, rundet ned. Medicinsk udstyr øger helingen. Er du syg, kurerer urten i stedet enhver sygdom og fjerner dens egenskabsfradrag, også før diagnosen. Så heler den ingen sår, halverer ingen blødning og giver ingen næring. Det er den eneste urt mod Angbands pest. Helbredende drikke og Miruvor kurerer også pesten."
+        "Hvis du er rask, giver urten almindelig næring, halverer blødning og heler 11 helbredspoint plus 12% af maksimalt helbred, rundet ned. Medicinsk udstyr øger helingen. Er du syg, kurerer urten i stedet enhver sygdom og fjerner dens egenskabsfradrag, også før diagnosen. Så heler den ingen sår, halverer ingen blødning og giver ingen næring. Det er den eneste urt mod Angbands pest. Helbredende drikke og Miruvor kurerer også pesten."
       ],
-      "source_sha256": "c842f0dcca620c50b19116bae3aff1bfebd980e2cda284a7fb6a75a3f15f3142"
+      "source_sha256": "c842f0dcca620c50b19116bae3aff1bfebd980e2cda284a7fb6a75a3f15f3142",
+      "emberfall": {
+        "steps": [
+          "Hvis du er rask, giver urten almindelig næring, halverer blødning og heler 11 helbredspoint plus 12% af maksimalt helbred, rundet ned. Medicinsk udstyr øger helingen. Er du syg, kurerer urten i stedet enhver sygdom og fjerner dens egenskabsfradrag, også før diagnosen. Så heler den ingen sår, halverer ingen blødning og giver ingen næring. Det er den eneste urt mod Karthvælvets pest. Helbredelsens drik og forårseliksir kurerer også pesten."
+        ]
+      }
     },
     "effect.384": {
       "title": "Genoprettelse — kendt virkning",
@@ -2494,7 +2739,7 @@
     "effect.385": {
       "title": "Tomhed — kendt virkning",
       "steps": [
-        "Den normale virkning fjerner næring svarende til omkring 1000 almindelige ture og kan forværre sulten. Er urten kuren for din nuværende sygdom, kurerer den i stedet sygdommen og ophæver dens fradrag uden sædvanlig virkning eller næring. Ellers virker den normalt."
+        "Den normale virkning fjerner næring svarende til omkring 1.000 almindelige ture og kan forværre sulten. Er urten kuren for din nuværende sygdom, kurerer den i stedet sygdommen og ophæver dens fradrag uden sædvanlig virkning eller næring. Ellers virker den normalt."
       ],
       "source_sha256": "7d73801536ce11a7775e18990592dbc814f2197dc9646a64f75495a002d813d7"
     },
@@ -2522,37 +2767,50 @@
     "effect.389": {
       "title": "Sygdom — kendt virkning",
       "steps": [
-        "Urten giver normalt næring og forsøger at smitte en rask person med sygdom. Smitte giver -1 udholdenhed og derefter -1 til en tilfældig egenskab hver 150. spillertur (300 med Hardiness), indtil sygdommen kureres. Hvile er ikke en kur. Lægeurt, helbredende drik og Miruvor kurerer enhver sygdom og fjerner dens fradrag. Er denne urt kuren for den sygdom, du allerede har, helbreder den og ophæver fradragene i stedet for at smitte eller give næring. Ellers virker den normalt."
+        "Urten giver normalt næring og forsøger at smitte en rask person med sygdom. Smitte giver -1 udholdenhed og derefter -1 til en tilfældig egenskab hver 150. spillertur (300 med Hårdførhed), indtil sygdommen kureres. Hvile er ikke en kur. Lægeurt, helbredende drik og Miruvor kurerer enhver sygdom og fjerner dens fradrag. Er denne urt kuren for den sygdom, du allerede har, helbreder den og ophæver fradragene i stedet for at smitte eller give næring. Ellers virker den normalt."
       ],
-      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56",
+      "emberfall": {
+        "steps": [
+          "Bladene giver normalt næring som andre urter, men er du rask, kan de gøre dig syg. Ved smitte mister du straks 1 point i udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur (hver 300. med Hårdførhed), indtil du er helbredt. Hvile kurerer ikke sygdommen. Helbredelsens urt, helbredelsens drik eller forårseliksir kurerer enhver sygdom og giver de tabte egenskabspoint tilbage. Er disse blade kuren mod din nuværende sygdom, gør de dig rask og giver pointene tilbage uden at smitte dig eller give næring."
+        ]
+      }
     },
     "effect.399": {
       "title": "Et stykke mørkt brød — kendt virkning",
       "steps": [
-        "Giver næring til omkring 1500 almindelige ture."
+        "Giver næring til omkring 1.500 almindelige ture."
       ],
       "source_sha256": "d358279640cace15de4d1a702b32ebe61c8c90796a253163279dff44dacee8fd"
     },
     "effect.400": {
       "title": "En strimmel tørret kød — kendt virkning",
       "steps": [
-        "Giver næring til omkring 2.000 almindelige ture. Grundrisikoen for smitte er 20 %. Ved smitte mister du 1 point i udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur (hver 300. med Hardiness). Hvile kurerer ikke sygdommen. En lægeurt, en helbredende drik eller Miruvor kurerer enhver sygdom."
+        "Giver næring til omkring 2.000 almindelige ture. Grundrisikoen for smitte er 20 %. Ved smitte mister du 1 point i udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur (hver 300. med Hårdførhed). Hvile kurerer ikke sygdommen. En lægeurt, en helbredende drik eller Miruvor kurerer enhver sygdom."
       ],
-      "source_sha256": "60fb6ef370957c5bc80e489c5fc13dd8ee188e68604c3b1f8dd221f43c9335c1"
+      "source_sha256": "60fb6ef370957c5bc80e489c5fc13dd8ee188e68604c3b1f8dd221f43c9335c1",
+      "emberfall": {
+        "steps": [
+          "Giver næring til omkring 2.000 almindelige ture. Grundrisikoen for smitte er 20 %. Ved smitte mister du 1 point i udholdenhed og derefter 1 point i en tilfældig egenskab hver 150. spillertur (hver 300. med Hårdførhed). Hvile kurerer ikke sygdommen. Helbredelsens urt, helbredelsens drik eller forårseliksir kurerer enhver sygdom."
+        ]
+      }
     },
     "effect.401": {
       "title": "Et stykke lembas — kendt virkning",
       "steps": [
         "Giver næring til omkring 3.000 almindelige ture og genopretter 1 mistet point i ynde."
       ],
-      "source_sha256": "c3fbee491d23938b05e2e4a9ba57ca6294c4ce5acd6c9cfae44b0e4f4afb0bff"
+      "source_sha256": "c3fbee491d23938b05e2e4a9ba57ca6294c4ce5acd6c9cfae44b0e4f4afb0bff",
+      "emberfall": {
+        "title": "Stykke rejsekiks — kendt virkning"
+      }
     },
     "item.throwing.ready": {
       "title": "Gør et kastevåben klar",
       "steps": [
         "Åbn inventaret, vælg kastevåbnet og derefter »Flyt til bæreselen«. At hente noget i rygsækken tager tre ture og kan afbrydes af et angreb. Spring lektionen over for at beholde din nuværende udrustning."
       ],
-      "source_sha256": "cf3c627074fa43b9156e7d81f269029871f96de54eaa12d6893d5e5b85324ae4"
+      "source_sha256": "1c86505ee7721c202bb89ec7df1d46b9e35a73c99fec08af1d82ecea1fa43ecf"
     },
     "item.throwing.active": {
       "title": "Vælg aktivt kastevåben",
@@ -2573,7 +2831,7 @@
       "steps": [
         "Åbn inventaret, vælg buen og derefter »Flyt til bæreselen«. At hente noget i rygsækken tager tre ture og kan afbrydes af et angreb. Spring lektionen over for at beholde din nuværende udrustning."
       ],
-      "source_sha256": "feb12c8654451c767dba1e16c5f5e5c1fe28c572a6bd249b9546b019e8bf3369"
+      "source_sha256": "0fa84479241e24f90e60af51d8903bf694748fb4f7d120eab3d1032b1e9f4596"
     },
     "item.bow.active": {
       "title": "Vælg aktiv bue",
@@ -2599,7 +2857,7 @@
     "item.armour.equip": {
       "title": "Tag rustning på",
       "steps": [
-        "Vælg »Udstyr« på en kendt rustning uden forbandelse, som passer til en ledig plads. Tjek beskyttelse, undvigelse, fradrag og din ed, før du bekræfter. Spring lektionen over, hvis du vil beholde dit nuværende udstyr."
+        "Vælg »Tag på« på en kendt rustning uden forbandelse, som passer til en ledig plads. Tjek beskyttelse, undvigelse, fradrag og din ed, før du bekræfter. Spring lektionen over, hvis du vil beholde dit nuværende udstyr."
       ],
       "source_sha256": "dda38dd3b88e9b72cea092ddf630c98ca9b8d9bddf7c817f7c2a519808f8088f"
     },
@@ -2755,14 +3013,26 @@
       "steps": [
         "{detail} Du har fået fat på en silmaril. Tjek hovedopgaven og planlæg vejen ud af Angband. For at fuldføre flugten skal du stadig nå overfladen med den."
       ],
-      "source_sha256": "9f8860d7b3bbac6bd37d1f6987650c9b04437d1da18b5ffcc0c6d90d1ea89cd1"
+      "source_sha256": "9f8860d7b3bbac6bd37d1f6987650c9b04437d1da18b5ffcc0c6d90d1ea89cd1",
+      "emberfall": {
+        "steps": [
+          "{detail} Du har fået fat på et daggryfrø. Tjek hovedopgaven og planlæg vejen ud af Karthvælvet. For at fuldføre flugten skal du stadig nå overfladen med det."
+        ],
+        "title": "Et daggryfrø"
+      }
     },
     "tale.escape": {
       "title": "Flugten fra Angband",
       "steps": [
         "{detail} Du er undsluppet. Se de hjembragte silmariller, dine point og fortællingens resterende mål. Denne helts ekspedition er slut, men fortællingen kan fortsætte med en anden helt."
       ],
-      "source_sha256": "6cba4415ef3e1ea47b38cf3486a4704b6f1b144baf0f43c95122ee658cce1f8b"
+      "source_sha256": "6cba4415ef3e1ea47b38cf3486a4704b6f1b144baf0f43c95122ee658cce1f8b",
+      "emberfall": {
+        "steps": [
+          "{detail} Du er undsluppet. Se de hjembragte daggryfrø, dine point og fortællingens resterende mål. Denne helts ekspedition er slut, men fortællingen kan fortsætte med en anden helt."
+        ],
+        "title": "Flugten fra Karthvælvet"
+      }
     },
     "tale.death": {
       "title": "En helt er faldet",
@@ -2790,7 +3060,12 @@
       "steps": [
         "{detail} Naturlige huler har uregelmæssige stier og lange sigtelinjer. Tjek udgange og dækning, før du nærmer dig fjender. Der findes især forsyninger, men også ædelsten og ved passende dybde mithril."
       ],
-      "source_sha256": "ad27e2bd211eda12cf2dfa3b81404546eecba3cffff9325ade79f32477586c72"
+      "source_sha256": "ad27e2bd211eda12cf2dfa3b81404546eecba3cffff9325ade79f32477586c72",
+      "emberfall": {
+        "steps": [
+          "{detail} Undersøg udgange og dækning, før du krydser en naturlig hule. Snoede stier og lange sigtelinjer kan gøre dig synlig for fjender. På gulvet finder du især forsyninger, men også ædelsten og i passende dybde lyssølv."
+        ]
+      }
     },
     "world.partition.3": {
       "title": "Haller i ruiner",
@@ -2818,26 +3093,31 @@
       "steps": [
         "{detail} En stor hule har lange sigtelinjer og mange adgangsveje. Fjerne fjender kan også se dig. Brug dækning og hold plads til retræte. Her findes forskellige ting, men forsyninger og ædelsten er mere almindelige end i normale haller. Der kan være mithril ved passende dybde."
       ],
-      "source_sha256": "7e56c95f05dc717d5ba40cdee0312ff99634545c177353681d8c6280bcb3d7c6"
+      "source_sha256": "7e56c95f05dc717d5ba40cdee0312ff99634545c177353681d8c6280bcb3d7c6",
+      "emberfall": {
+        "steps": [
+          "{detail} En stor hule har lange sigtelinjer og mange adgangsveje. Fjerne fjender kan også se dig. Brug dækning og hold plads til retræte. Her findes forskellige ting, men forsyninger og ædelsten er mere almindelige end i normale haller. Der kan være lyssølv ved passende dybde."
+        ]
+      }
     },
     "world.partition.fire": {
       "title": "Ildhule",
       "steps": [
-        "{detail} I denne hule mister du ét lag modstand mod henholdsvis ild, frygt og bedøvelse. Tjek værdierne før kamp eller en farlig passage. Huletypen beskriver omgivelserne uden at afsløre usete væsner. Der kan være forsyninger her; afvej en omvej mod risikoen."
+        "{detail} I denne hule mister du ét lag modstand mod henholdsvis ild, frygt og fortumling. Tjek værdierne før kamp eller en farlig passage. Huletypen beskriver omgivelserne uden at afsløre usete væsner. Der kan være forsyninger her; afvej en omvej mod risikoen."
       ],
       "source_sha256": "d4707aa2ec29c9da07c7c4bb3c6c1e17e7d40a580f1003be7d105ddc49ba5f2d"
     },
     "world.partition.cold": {
       "title": "Ishule",
       "steps": [
-        "{detail} I denne hule mister du ét lag modstand mod henholdsvis kulde, frygt og bedøvelse. Tjek værdierne før kamp eller en farlig passage. Huletypen beskriver omgivelserne uden at afsløre usete væsner. Der kan være forsyninger her; afvej en omvej mod risikoen."
+        "{detail} I denne hule mister du ét lag modstand mod henholdsvis kulde, frygt og fortumling. Tjek værdierne før kamp eller en farlig passage. Huletypen beskriver omgivelserne uden at afsløre usete væsner. Der kan være forsyninger her; afvej en omvej mod risikoen."
       ],
       "source_sha256": "e17b3a0c15157cdc6a551f038f509d13c965063d5eb9ac1d5610264dac5706fe"
     },
     "world.partition.poison": {
       "title": "Gifthule",
       "steps": [
-        "{detail} I denne hule mister du ét lag modstand mod henholdsvis gift, frygt og bedøvelse. Tjek værdierne før kamp eller en farlig passage. Huletypen beskriver omgivelserne uden at afsløre usete væsner. Der kan være forsyninger her; afvej en omvej mod risikoen."
+        "{detail} I denne hule mister du ét lag modstand mod henholdsvis gift, frygt og fortumling. Tjek værdierne før kamp eller en farlig passage. Huletypen beskriver omgivelserne uden at afsløre usete væsner. Der kan være forsyninger her; afvej en omvej mod risikoen."
       ],
       "source_sha256": "0b6e1d31b20ee4e615bf7824a0ae2839d0ebad99ca4e4a04afccaeb834544a12"
     },
@@ -2846,42 +3126,78 @@
       "steps": [
         "{detail} Jagt det væsen, der er angivet under Opgaver, og vend tilbage til Tulkas for at få belønningen. Læs om målets kendte angreb, før du konfronterer det."
       ],
-      "source_sha256": "122273fe7ed2b38312b361b2f5607c8b838595b2cc4905172a1b8532c3d6f2ad"
+      "source_sha256": "122273fe7ed2b38312b361b2f5607c8b838595b2cc4905172a1b8532c3d6f2ad",
+      "emberfall": {
+        "steps": [
+          "{detail} Se under Opgaver, hvilket væsen Drevan har udpeget. Læs om dets kendte angreb, før du nærmer dig. Dræb væsnet, og vend så tilbage til Drevan for at få belønningen."
+        ],
+        "title": "Drevan den Stærke"
+      }
     },
     "quest.2": {
       "title": "Aulë Smeden",
       "steps": [
         "{detail} Smed et værk, der opfylder Aulës nuværende krav, og hent så belønningen. Læs opgavemålet og smedeforslaget, før du bruger materialer. Forlader du etagen før belønningen, opgiver du opgaven."
       ],
-      "source_sha256": "4a57218cb48c385ecaa5c1f64a58c52a285cfdfd9dec6591958f371a3a2295f5"
+      "source_sha256": "4a57218cb48c385ecaa5c1f64a58c52a285cfdfd9dec6591958f371a3a2295f5",
+      "emberfall": {
+        "steps": [
+          "{detail} Smed et værk, der opfylder Korrens nuværende krav, og hent så belønningen. Læs opgavemålet og smedeforslaget, før du bruger materialer. Forlader du etagen før belønningen, opgiver du opgaven."
+        ],
+        "title": "Korren smeden"
+      }
     },
     "quest.3": {
       "title": "Mandos Dommeren",
       "steps": [
         "{detail} Udfør Mandos’ opgave med at befri den bundne ånd, og hent derefter belønningen. Se det præcise mål under Opgaver. Forlader du etagen, før du får belønningen, opgiver du opgaven."
       ],
-      "source_sha256": "a5e15e78f02946cbd295ae422bad111088902f615f8033c7085d13be31677443"
+      "source_sha256": "a5e15e78f02946cbd295ae422bad111088902f615f8033c7085d13be31677443",
+      "emberfall": {
+        "steps": [
+          "{detail} Nareth har givet dig en opgave om en bunden optegnelse. Se det præcise mål under Opgaver. Opfyld målet, og hent belønningen her. Forlader du etagen, før du får belønningen, opgiver du opgaven."
+        ],
+        "title": "Nareth dommeren"
+      }
     },
     "quest.4": {
       "title": "Nienna, Medlidenhedens Frue",
       "steps": [
         "{detail} Find trappen ned uden at tage liv. Følg derefter belønningsvejledningen, før du går. Undgå alt, der kan dræbe, også automatiske opfølgende angreb. Hvis du forlader etagen før belønningen, opgiver du prøven."
       ],
-      "source_sha256": "54fceb5f8fb865850d9e2c767b5fd0e8b2bc8fe8cc8f57cb3e7b881c304ebeea"
+      "source_sha256": "54fceb5f8fb865850d9e2c767b5fd0e8b2bc8fe8cc8f57cb3e7b881c304ebeea",
+      "emberfall": {
+        "steps": [
+          "{detail} Nå frem til trappen ned uden at tage liv. Følg derefter belønningsvejledningen, før du går. Undgå alt, der kan dræbe, også automatiske opfølgende angreb. Hvis du forlader etagen før belønningen, opgiver du prøven."
+        ],
+        "title": "Ilyra, medynkens frue"
+      }
     },
     "quest.5": {
       "title": "Oromë, den store jæger",
       "steps": [
-        "{detail} Jagten tæller ulve, edderkopper, slanger og vampyrer hver for sig. Se de aktuelle tal under Opgaver. Ekstra drab i én gruppe opfylder ikke en anden gruppes krav."
+        "{detail} Jagten tæller ulve, edderkopper, slanger og vampyrer hver for sig. Se de aktuelle tal under Opgaver. Du skal kun nå ét af de fire jagtmål. Drab på forskellige slags væsner lægges ikke sammen."
       ],
-      "source_sha256": "fa30aed71e692886518c943a0091fe1a01f7a3b8d3f5a37a03037c447a10c3e5"
+      "source_sha256": "6b19e62b1e06e7e5672a1faffbda1f7eafd022f961c845e413bb7df840ea3765",
+      "emberfall": {
+        "steps": [
+          "{detail} Jagten tæller ulve, edderkopper, slanger og vampyrer hver for sig. Se de aktuelle tal under Opgaver. Du skal kun nå ét af de fire jagtmål. Drab på forskellige slags væsner lægges ikke sammen."
+        ],
+        "title": "Veylan, den store jæger"
+      }
     },
     "quest.6": {
       "title": "Varda, Stjernernes Frue",
       "steps": [
         "{detail} Se det afslørede bestemmelsessted under Opgaver. Vardas prøve foregår på den første etage, du når dybere end 500 fod. Dræb Duruin, før du forlader etagen, ellers går opgaven tabt. Planlæg nedstigningen, før du går ind på etagen. Uudforskede steder er stadig ukendte."
       ],
-      "source_sha256": "9dc0677bf69588ffd86ce8f9bdc9305838915f2e0d6f341e01b209c27f575bc2"
+      "source_sha256": "9dc0677bf69588ffd86ce8f9bdc9305838915f2e0d6f341e01b209c27f575bc2",
+      "emberfall": {
+        "steps": [
+          "{detail} Se det afslørede bestemmelsessted under Opgaver. Solens prøve foregår på den første etage, du når dybere end 500 fod. Dræb Ashvek, før du forlader etagen, ellers går opgaven tabt. Planlæg nedstigningen, før du går ind på etagen. Uudforskede steder er stadig ukendte."
+        ],
+        "title": "Solen, stjernernes frue"
+      }
     },
     "monster.rf1_rand_25": {
       "title": "Uforudsigelig bevægelse",
@@ -2921,7 +3237,7 @@
     "monster.rf1_never_move": {
       "title": "Et ubevægeligt væsen",
       "steps": [
-        "Væsnet bevæger sig ikke på normal vis. Tjek angrebenes rækkevidde før tilnærmelse; det kan stadig true felter inden for rækkevidde."
+        "Væsnet bevæger sig normalt ikke. Tjek angrebenes rækkevidde før tilnærmelse; det kan stadig true felter inden for rækkevidde."
       ],
       "source_sha256": "9f8cd2a93917c7b1fb28611d6efdbfc0d3863ec8225936fa9581f3829c1efc0e"
     },
@@ -2947,7 +3263,7 @@
       "source_sha256": "a75b24075ae241edd86110d7b3e3c6a35571e022ecc4819e99c8ebffe947f35a"
     },
     "monster.rf2_mindless": {
-      "title": "Et tankeløst væsen",
+      "title": "Et væsen uden tænkeevne",
       "steps": [
         "Væsnet bruger enkel og aggressiv taktik. Regn ikke med, at normalt pres på moralen får det til at flygte. Tjek dets særskilte modstande, før du vælger en tilstandsvirkning."
       ],
@@ -2989,11 +3305,16 @@
       "source_sha256": "1aa3bb563ecb08a4e45413ecc401d2825f5644eb6dc4ac27e93e9b7db1dab7d0"
     },
     "monster.rf2_cruel_blow": {
-      "title": "Fjendens evne: Grusomt hug",
+      "title": "Fjendens evne: Grusomt slag",
       "steps": [
         "En stærk kritisk træffer fra væsnet kan forvirre dig. Tjek dine tilstande efter træfferen. Klarhed eller Miruvor kan kurere forvirring."
       ],
-      "source_sha256": "523e83275f65565b987b2c7458caeb84b9932a3bd474e3c18cd8a24bde1bad3a"
+      "source_sha256": "523e83275f65565b987b2c7458caeb84b9932a3bd474e3c18cd8a24bde1bad3a",
+      "emberfall": {
+        "steps": [
+          "En stærk kritisk træffer fra væsnet kan forvirre dig. Tjek dine tilstande efter træfferen. Klarhed eller forårseliksir kan kurere forvirring."
+        ]
+      }
     },
     "monster.rf2_exchange_places": {
       "title": "Fjendens evne: Pladsbytte",
@@ -3129,7 +3450,7 @@
       "source_sha256": "f877e3382e7367fc4f529658091cf19c6d78b5974b99386374424faf475f0c0e"
     },
     "monster.rf2_elfbane": {
-      "title": "Fjende af elvere",
+      "title": "Elvernes bane",
       "steps": [
         "Væsnet har Bane mod elvere. I relevante færdighedsprøver kan det klare sig bedre mod en elverhelt."
       ],
@@ -3166,7 +3487,7 @@
     "monster.rf3_hurt_lite": {
       "title": "Et lysfølsomt væsen",
       "steps": [
-        "Stærkt lys svækker væsnet. Visse lysvirkninger kan også bedøve eller såre det. Se på belysningen i det felt, hvor det står, og ikke kun på lampens brændsel."
+        "Stærkt lys svækker væsnet. Visse lysvirkninger kan også fortumle eller såre det. Se på belysningen i det felt, hvor det står, og ikke kun på lampens brændsel."
       ],
       "source_sha256": "02ff28d12360f9fe23a322cb3fbe97e490cdb4beb4d7d33132d7177c4b09cf57"
     },
@@ -3215,14 +3536,14 @@
     "monster.rf3_res_fire": {
       "title": "Ildmodstand",
       "steps": [
-        "Væsnet er immunt over for skade fra ild og lava og de ekstra terninger fra et våben fortryllet med det tilsvarende element. Almindelig våbenskade kan stadig såre det."
+        "Væsnet er immunt over for skade fra ild og lava og de ekstra terninger fra et våben fortryllet med det tilsvarende element. Vælg en anden skadetype eller almindelig våbenskade."
       ],
       "source_sha256": "fc89dbd4a5ed6154e01ca871a8b88f762add3111ae2d08173c4fac590cebe4ff"
     },
     "monster.rf3_res_cold": {
       "title": "Kuldemodstand",
       "steps": [
-        "Væsnet er immunt over for skade fra kulde og de ekstra terninger fra et våben fortryllet med det tilsvarende element. Almindelig våbenskade kan stadig såre det."
+        "Væsnet er immunt over for skade fra kulde og de ekstra terninger fra et våben fortryllet med det tilsvarende element. Vælg en anden skadetype eller almindelig våbenskade."
       ],
       "source_sha256": "82c30672ee3c921a24d9a9ebc96ea56a5f5669dd87211845917c1ab41911389e"
     },
@@ -3234,7 +3555,7 @@
       "source_sha256": "1fa776a1c4db945874e616de9abf73700bc9d58c26abe5e92795c4790299039d"
     },
     "monster.rf3_no_slow": {
-      "title": "Modstår langsomhed",
+      "title": "Modstår nedsat hastighed",
       "steps": [
         "Væsnet er yderst modstandsdygtigt over for nedsat hastighed. Ved den tilsvarende magiske prøve får det 100 ekstra modstand. Vælg en anden taktik frem for at stole på virkningen."
       ],
@@ -3248,9 +3569,9 @@
       "source_sha256": "a7f6b9de5946961634b9c33cd2e6fb80bd7ebb788ddff047db5050e6d3f38890"
     },
     "monster.rf3_no_stun": {
-      "title": "Kan ikke bedøves",
+      "title": "Kan ikke blive fortumlet",
       "steps": [
-        "Væsnet kan ikke bedøves. En virkning, der giver bedøvelse, kan have andre formål, men selve bedøvelsen hjælper ikke mod dette mål."
+        "Væsnet kan ikke blive fortumlet. Hvis en virkning normalt gør målet fortumlet, kan den stadig være nyttig af andre grunde."
       ],
       "source_sha256": "da894f00665c2d28a4545849a9eeedaf6b539c5bb702a5d63dc57db82914055f"
     },
@@ -3332,9 +3653,9 @@
       "source_sha256": "58f95fce11ee9b4d96df9d20cef518d88fb55f83db9bebc8b9045f0da30fa667"
     },
     "monster.rf4_screech": {
-      "title": "Et bedøvende skrig",
+      "title": "Et fortumlende skrig",
       "steps": [
-        "Væsnet kan udstøde et højt skrig og bedøve dig. Larmen og bedøvelsen er to særskilte følger."
+        "Væsnet kan udstøde et højt skrig og gøre dig fortumlet. Larmen og fortumlingen er to særskilte følger."
       ],
       "source_sha256": "a8f9b2d8dd7b961108e2d1bfa8350c2d668c6ba10753bff69ce7dabb11278ed2"
     },
@@ -3411,19 +3732,19 @@
     "monster.rf4_sng_oaths": {
       "title": "Fjendens edssang",
       "steps": [
-        "Fjendens edssang (Song of Oaths) kan tilkalde edsånder (Oathwraiths). Lader du fjenden synge videre, kan du få flere forfølgere. Stilhedens sang (Song of Silence) svækker tilkaldelsen."
+        "Fjendens edssang (Song of Oaths) kan tilkalde edsgaster (Oathwraiths). Lader du fjenden synge videre, kan du få flere forfølgere. Stilhedens sang (Song of Silence) svækker tilkaldelsen."
       ],
       "source_sha256": "3e4461156bb9b54750ff75d3fd8d545e635a5db81aba2f4a1ad604276b0a074a"
     },
     "monster.rf4_dwarfbane": {
-      "title": "Fjende af dværge",
+      "title": "Dværgenes bane",
       "steps": [
         "Væsnet har Bane mod dværge. Relevante færdighedsprøver kan være sværere for en dværgehelt."
       ],
       "source_sha256": "98f42f2bc954bbe56c84daf061799201c776d492edb20c72f397c641da10a9a2"
     },
     "monster.rf4_edainbane": {
-      "title": "Fjende af mennesker",
+      "title": "Menneskenes bane",
       "steps": [
         "Væsnet har Bane mod mennesker. Relevante færdighedsprøver kan være sværere for en menneskehelt."
       ],
@@ -3444,18 +3765,30 @@
       "source_sha256": "7d9c2c729d1756dc6eb7258238e482273674f80dfd2e4365768d386d463ff913"
     },
     "monster.rf4_noldorbane": {
-      "title": "Fjende af noldor",
+      "title": "Noldors bane",
       "steps": [
         "Væsnet har Bane mod noldor. Dets relevante færdighedsprøver kan være stærkere mod en helt af noldor."
       ],
-      "source_sha256": "cb2be9440af4cac1e0bb9ef562f200a96b06a189b8926d3daa10789adc58b200"
+      "source_sha256": "cb2be9440af4cac1e0bb9ef562f200a96b06a189b8926d3daa10789adc58b200",
+      "emberfall": {
+        "steps": [
+          "Væsnet er glarmestrenes bane. Mod en helt fra dette folk kan det få en fordel, når deres færdigheder prøves mod hinanden."
+        ],
+        "title": "Glarmestrenes bane"
+      }
     },
     "monster.rf4_sindarbane": {
-      "title": "Fjende af sindar",
+      "title": "Sindars bane",
       "steps": [
         "Væsnet har Bane mod sindar. Dets relevante færdighedsprøver kan være stærkere mod en helt af sindar."
       ],
-      "source_sha256": "edd9c491f0fdf05784e9491c5b3b6f36a78f7402f0a42c98056b86f0feea26d4"
+      "source_sha256": "edd9c491f0fdf05784e9491c5b3b6f36a78f7402f0a42c98056b86f0feea26d4",
+      "emberfall": {
+        "steps": [
+          "Væsnet er rørvandrernes bane. Mod en helt fra dette folk kan det få en fordel, når deres færdigheder prøves mod hinanden."
+        ],
+        "title": "Rørvandrernes bane"
+      }
     },
     "monster.rf3_orc": {
       "title": "Viden om væsner: orker",
@@ -3556,16 +3889,21 @@
       "source_sha256": "9acdbdf034fb6f517ac6777e0d382f4aa0f7c321b9bb88e781dd71fb002f1df5"
     },
     "status.heavy_stun": {
-      "title": "Alvorlig bedøvelse",
+      "title": "Kraftig fortumling",
       "steps": [
-        "Bedøvelsens sværhedsgrad er mindst 50. Alle færdigheder er derfor sænket med 4. Over 100 kan du ikke længere handle. Klarhed eller Miruvor kan fjerne bedøvelsen, mens du stadig kan bruge en genstand."
+        "Fortumlingens sværhedsgrad er mindst 50. Alle færdigheder er derfor sænket med 4. Over 100 kan du ikke længere handle. Klarhed eller Miruvor kan fjerne fortumlingen, mens du stadig kan bruge en genstand."
       ],
-      "source_sha256": "d2041d74ca364183b6ff7819e6677204dd809860e3c181ad8a93fff4c4ed47c5"
+      "source_sha256": "d2041d74ca364183b6ff7819e6677204dd809860e3c181ad8a93fff4c4ed47c5",
+      "emberfall": {
+        "steps": [
+          "Fortumlingens sværhedsgrad er mindst 50. Alle færdigheder er derfor sænket med 4. Over 100 kan du ikke længere handle. Klarhed eller forårseliksir kan fjerne fortumlingen, mens du stadig kan bruge en genstand."
+        ]
+      }
     },
     "status.knocked_out": {
       "title": "Slået bevidstløs",
       "steps": [
-        "Bedøvelsens sværhedsgrad er over 100. Du kan først handle igen, når den er faldet nok. »Fortsæt« lukker forklaringen. Du kan bruge midler igen, når du kan handle."
+        "Fortumlingens sværhedsgrad er over 100. Du kan først handle igen, når den er faldet nok. »Fortsæt« lukker forklaringen. Du kan bruge midler igen, når du kan handle."
       ],
       "source_sha256": "9cbfc77d25d5d1d3e250b9f1eb3fdd3dc9204907e52edad5d2e51accfbfc74cd"
     },
@@ -3607,14 +3945,14 @@
     "status.knocked_back": {
       "title": "Skubbet tilbage",
       "steps": [
-        "Du er blevet skubbet til et andet felt. Tjek terrænet under dig og fjender i nærheden, før du forsøger at fortsætte din oprindelige plan."
+        "Du er blevet skubbet til et andet felt. Tjek straks terrænet under dig og fjenderne i nærheden. Du kan være havnet i en fælde eller på et andet farligt felt."
       ],
       "source_sha256": "9958e811d72ddf7496540381799cc368816fc4d5f772cb4c7d0890035309a886"
     },
     "status.skip_next_turn": {
       "title": "En tur til at komme sig",
       "steps": [
-        "Din seneste handling kræver en tur til at komme dig. Knusende slag er et eksempel. Vent på, at du kommer dig, før du kan vælge en ny almindelig handling."
+        "Din seneste handling eller en virkning kræver en tur til at komme dig. Knusende slag er et eksempel. Vent på, at du kommer dig, før du kan vælge en ny almindelig handling."
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },
@@ -3712,9 +4050,14 @@
     "status.resting": {
       "title": "Hvile",
       "steps": [
-        "Hvile bruger ture for at komme sig. Gift, blødning og udsultning standser normal heling. Sang standser stemmens genopretning. Sygdom udvikler sig under hvile. Lægeurt, helbredende drik og Miruvor kurerer alle sygdomme. Andre passende kururter virker undtagen mod Angbands pest."
+        "Når du hviler, bruger du ture på at komme dig. Gift, blødning og udsultning standser normal heling. Sang standser stemmens genopretning. Sygdom udvikler sig under hvile. Lægeurt, helbredende drik og Miruvor kurerer alle sygdomme. Andre passende kururter virker undtagen mod Angbands pest."
       ],
-      "source_sha256": "2e05a83e26def8abcc657381564d7cacd226d6a587f91268150abd1510644a01"
+      "source_sha256": "2e05a83e26def8abcc657381564d7cacd226d6a587f91268150abd1510644a01",
+      "emberfall": {
+        "steps": [
+          "Når du hviler, bruger du ture på at komme dig. Gift, blødning og udsultning standser normal heling. Sang standser stemmens genopretning. Sygdom udvikler sig under hvile. Helbredelsens urt, helbredelsens drik og forårseliksir kurerer alle sygdomme. Andre passende kururter virker undtagen mod Karthvælvets pest."
+        ]
+      }
     },
     "status.repeat": {
       "title": "Gentagelse af en kommando",
@@ -3726,16 +4069,26 @@
     "status.mortal_wound": {
       "title": "Et dødeligt sår",
       "steps": [
-        "Blødningens sværhedsgrad er over 100. Næste skade koster mere end 20 helbred, og normal heling er blokeret. Lægeurter, helbredende drikke og Miruvor halverer blødningen. Efter én brug kan der stadig være en betydelig blødning. Blodstandsningens sang kan standse den."
+        "Blødningens sværhedsgrad er over 100. Næste skade koster mere end 20 helbredspoint, og normal heling er blokeret. Lægeurter, helbredende drikke og Miruvor halverer blødningen. Efter én brug kan der stadig være en betydelig blødning. Blodstandsningens sang kan standse den."
       ],
-      "source_sha256": "370482ddbd5cbf9d9f8399bc06251a5fab7aa37101b2af66c277c9548e8ab654"
+      "source_sha256": "370482ddbd5cbf9d9f8399bc06251a5fab7aa37101b2af66c277c9548e8ab654",
+      "emberfall": {
+        "steps": [
+          "Blødningens sværhedsgrad er over 100. Næste skade koster mere end 20 helbredspoint, og normal heling er blokeret. Helbredelsens urt, helbredelsens drik og forårseliksir halverer blødningen. Efter én brug kan der stadig være en betydelig blødning. Blodstandsningens sang kan standse den."
+        ]
+      }
     },
     "status.on_the_run": {
       "title": "På flugt",
       "steps": [
         "Du flygter med en silmaril. Tjek hovedmålet og ruten til overfladen. Dette er ekspeditionens flugtfase. Automatisk løb er en særskilt bevægelseskommando."
       ],
-      "source_sha256": "8d255d5e83981dccf22808e24c16ca108c0fe9669b1f0949ba498715a335ce9b"
+      "source_sha256": "8d255d5e83981dccf22808e24c16ca108c0fe9669b1f0949ba498715a335ce9b",
+      "emberfall": {
+        "steps": [
+          "Du bærer et daggryfrø og er nu i ekspeditionens flugtfase. Tjek hovedmålet, og vælg en vej til overfladen. Automatisk løb er en særskilt bevægelseskommando, der ikke afgør, om du er i flugtfasen."
+        ]
+      }
     },
     "combat.stealth": {
       "title": "List dig nærmere",
@@ -3748,7 +4101,7 @@
     "world.water": {
       "title": "Lavt vand",
       "steps": [
-        "At gå ind i, gennem eller ud af vand går langsommere og plasker. Hvert vandfelt, du betræder til fods, giver en lille sygdomsrisiko. Planlæg en tør rute, hvis du vil være hurtig eller lydløs. Et vellykket spring undgår kontakt, men klik for at rejse vader gennem vandet."
+        "Det tager længere tid at gå ud i vandet, gennem det eller op af det, og det plasker. Hvert vandfelt, du går på, giver en lille risiko for sygdom. Vælg en tør rute, hvis du vil være hurtig eller lydløs. Et vellykket spring holder dig tør, men klikker du for at gå til et sted, vader du gennem vandet."
       ],
       "source_sha256": "0d8c76b8e3504bbafb0776bf2bbeb16c9e82ddbc734931dc9079a71df8add203"
     },
@@ -3798,7 +4151,7 @@
     "terrain.85": {
       "title": "Flydende lava",
       "steps": [
-        "Kontakt med lava på jorden dræber straks, hvis din effektive ildmodstand på feltet er nul eller lavere. Med ét, to eller tre nettolag modstand mister du henholdsvis 40, 30 eller 24 helbred per kontakt. Rustning mindsker ikke skaden. Ildhuler og sårbarhed kan ophæve modstandslag.",
+        "Kontakt med lava på jorden dræber straks, hvis din effektive ildmodstand på feltet er nul eller lavere. Med ét, to eller tre nettolag modstand mister du henholdsvis 40, 30 eller 24 helbredspoint per kontakt. Rustning mindsker ikke skaden. Ildhuler og sårbarhed kan ophæve modstandslag.",
         "Lava skader både ved indtræden og på senere ture i den. Under et spring tæller du som havende ét ekstra lag ildmodstand, mens du er i luften, så krydsningen brænder stadig. Se forhåndsvisningen af skaden ved destinationen. Et afbrudt spring kan efterlade dig i lavaen."
       ],
       "source_sha256": "d71e4c32a40ddc622c57e14148a6c076284868e179c6243834e5c45a36fa7040"
@@ -3817,7 +4170,13 @@
         "Kontakt med giftig syre giver 8 forgiftningspoint før modstand og gældende beskyttelse. Gifthuler kan øge påvirkningen ved at sænke giftmodstand. Du får en ny dosis, når du træder ind, og på senere ture i syren, også hvis du hviler eller bruger en genstand.",
         "Gift skader over tid og hindrer normal heling. Kom på ren grund, før du bruger modgift eller Miruvor, ellers kan næste dosis forgifte dig igen. Et vellykket spring over syren undgår kontakt."
       ],
-      "source_sha256": "813aef6738ff3a354f8a1e2ffcda2e83c54df32ab705f872d75c3476e4015e7c"
+      "source_sha256": "813aef6738ff3a354f8a1e2ffcda2e83c54df32ab705f872d75c3476e4015e7c",
+      "emberfall": {
+        "steps": [
+          null,
+          "Gift gør gentagne gange skade og hindrer normal heling. Gå i sikkerhed på ren grund, før du tager modgift eller forårseliksir. Ellers kan ny kontakt forgifte dig igen. Springer du hele vejen over, undgår du kontakt."
+        ]
+      }
     },
     "terrain.88": {
       "title": "Broer",
@@ -3946,11 +4305,11 @@
     "Preview item": "Undersøg genstanden",
     "Preview the selected item%s%s": "Undersøg den valgte genstand%s%s",
     "The selected item's preview is open.": "Beskrivelsen af den valgte genstand er åben.",
-    "Select the item, then choose Ready.": "Vælg genstanden og derefter »Flyt til bæreselen«.",
+    "Select the item, then choose %s.": "Vælg genstanden og derefter »%s«.",
     "Select the equipment you want to wear or wield.": "Vælg det udstyr, du vil tage på eller holde i hånden.",
     "Select an item to preview.": "Vælg en genstand at undersøge.",
-    "Select the required item and choose Use.": "Vælg den genstand, du skal bruge, og vælg derefter »Brug«.",
-    "Choose a Throwing row, then confirm the change.": "Vælg en række med »Kast«, og bekræft skiftet.",
+    "Select the required item and choose %s.": "Vælg den genstand, du skal bruge, og vælg derefter »%s«.",
+    "Choose a %s row, then confirm the change.": "Vælg en række med »%s«, og bekræft skiftet.",
     "Make the requested selection in the open menu.": "Foretag det ønskede valg i den åbne menu.",
     "Throw active weapon": "Kast det aktive våben",
     "Attack": "Angrib",
@@ -3981,7 +4340,7 @@
     "Extended": "Udvidet",
     "This creature": "Dette væsen",
     "This item": "Denne genstand",
-    "Getting started & menus": "Kom godt i gang og menuer",
+    "Getting started & menus": "Introduktion og menuer",
     "Combat": "Kamp",
     "Items & equipment": "Genstande og udstyr",
     "Carrying & storage": "Bæring og opbevaring",
@@ -4052,7 +4411,7 @@
     "Your saved tutorial setting is Disabled. They will stay off until you choose Normal or Extended in Options.": "Din gemte lektionsindstilling er Slået fra. Lektionerne forbliver slået fra, indtil du vælger Normal eller Udvidet under indstillingerne.",
     "Extended is the default. You can choose Disabled, Normal or Extended in Options; changing this setting will not enable tutorials for an older character.": "Udvidet er standarden. Under indstillingerne kan du vælge Slået fra, Normal eller Udvidet. Et tilstandsskift slår ikke lektioner til for en ældre figur.",
     "Updated to 0.9.8": "Opdateret til 0.9.8",
-    "Use this known staff from the Harness once. It spends a charge; effects on enemies may be resisted.": "Brug den kendte stav fra bæreselen én gang. Det bruger en ladning. Fjender kan modstå virkningen.",
+    "Use this known staff from the Harness once. It spends a charge; effects on enemies may be resisted.": "Brug den identificerede stav fra bæreselen én gang. Det koster en ladning. Fjender kan modstå virkningen.",
     "Use item": "Brug genstand",
     "Examine item": "Undersøg genstand",
     "Sing / change song": "Syng / skift sang",
@@ -4070,9 +4429,9 @@
     "Attack total %d; Evasion total %d. Damage rolled %d; Protection rolled %d (%d%% applies). The combat history keeps the complete result.": "Samlet angreb: %d. Samlet undvigelse: %d. Skadeskast: %d. Beskyttelseskast: %d (%d%% tæller). Hele resultatet findes i kamploggen.",
     "Your hit margin was %d with a %.1f lb weapon, adding %d critical dice. Damage now rolls %dd%d before Protection.": "Træfmargenen var %d med et våben på %.1f lb. Ekstra kritiske terninger: %d. Skaden før beskyttelse er %dd%d.",
     "Sound this known horn toward a hostile target. It costs %d Voice and makes a loud noise.": "Blæs i det kendte horn mod en fjende. Det koster %d stemme og larmer kraftigt.",
-    "Severity %d; at this value the next damage tick is %d Health.": "Sværhedsgrad: %d. Næste skade koster %d helbred.",
+    "Severity %d; at this value the next damage tick is %d Health.": "Sværhedsgrad %d. Ved denne værdi mister du %d helbredspoint, næste gang du tager skade af virkningen.",
     "Disease penalties: Strength %+d, Dexterity %+d, Constitution %+d, Grace %+d.": "Sygdomsfradrag: styrke %+d, behændighed %+d, udholdenhed %+d, ynde %+d.",
-    "Stun %d: %+d to every skill.": "Bedøvelse %d: %+d til hver færdighed.",
+    "Stun %d: %+d to every skill.": "Fortumling %d: %+d til hver færdighed.",
     "%s drain changed from %d to %d. Check the attribute breakdown; drain differs from equipment penalties or an expiring buff.": "%s: tabet ændrede sig fra %d til %d. Egenskabsoversigten viser tab, udstyrsfradrag og udløbende bonusser hver for sig.",
     "Health: %d/%d. Read the last attack and its effects before acting again.": "Helbred: %d/%d. Se det sidste angreb og følgerne, før du handler igen.",
     "Minimum depth is now %d ft. Game actions advance this pressure; time spent reading does not.": "Mindste dybde er nu %d fod. Handlinger i spillet får dybdegrænsen til at rykke nedad. Læsning koster ingen spiltid.",
@@ -4081,5 +4440,15 @@
     "Arrows: %d. Current free Quiver space: %d.": "Pile: %d. Ledige pladser i koggeret: %d.",
     "Challenge echo %d. A song has left a temporary effect. Read your current skill breakdown.": "Udfordringens ekko %d. En sang har efterladt en midlertidig virkning. Se færdighedsoversigten.",
     "Elbereth echo %d. A song has left a temporary effect. Read your current skill breakdown.": "Elbereths ekko %d. En sang har efterladt en midlertidig virkning. Se færdighedsoversigten."
+  },
+  "emberfall": {
+    "strings": {
+      "You now carry an additional Silmaril. Read the current escape objective and consequences.": "Du bærer nu endnu et daggryfrø. Læs det aktuelle mål for flugten og dens følger.",
+      "This hero's escape has ended the expedition. Review the recovered Silmarils and the Tale's remaining objective.": "Heltens flugt har afsluttet ekspeditionen. Se de hjembragte daggryfrø og det mål, der mangler i fortællingen.",
+      "Elbereth echo": "Solens ekko"
+    },
+    "patterns": {
+      "Elbereth echo %d. A song has left a temporary effect. Read your current skill breakdown.": "Solens ekko %d. En sang har efterladt en midlertidig virkning. Se færdighedsoversigten."
+    }
   }
 }

@@ -1737,7 +1737,7 @@ static void legacy_supply_record_counts(int counts[LEGACY_SUPPLY_KIND_MAX],
 static void legacy_supply_append_count(char* buf, size_t len, bool* first,
     int count, int kind)
 {
-    char part[64];
+    char part[128];
 
     if (!buf || !first || count <= 0)
         return;
@@ -1746,7 +1746,7 @@ static void legacy_supply_append_count(char* buf, size_t len, bool* first,
         SDL_strlcat(buf, ", ", len);
 
     strnfmt(part, sizeof(part), "%d %s", count,
-        legacy_supply_kind_name(kind, count));
+        log_text(legacy_supply_kind_name(kind, count)));
     SDL_strlcat(buf, part, len);
     *first = false;
 }
@@ -2087,7 +2087,7 @@ static void queue_legacy_belt_migration_messages(
             char localized[1024];
             strnfmt(english, sizeof(english), fmt, name,
                 used / 10, used % 10, limit / 10, limit % 10);
-            strnfmt(localized, sizeof(localized), localized_fmt, ui_text(name),
+            strnfmt(localized, sizeof(localized), localized_fmt, log_text(name),
                 used / 10, used % 10, limit / 10, limit % 10);
             msg_print_localized(english, localized);
         }
@@ -2577,19 +2577,19 @@ static void migrate_legacy_supply_system(
 static void queue_legacy_supply_migration_messages(
     const legacy_supply_migration_report* report)
 {
-    char buf[256];
-    char sources[128];
+    char buf[1024];
+    char sources[256];
     bool first = true;
 
     if (!report)
         return;
 
-    message_add("Your save was converted to the 0.9.6 supply system.",
+    message_add(log_text("Your save was converted to the 0.9.6 supply system."),
         MSG_GENERIC);
 
     if (legacy_supply_counts_present(report->moved))
     {
-        SDL_strlcpy(buf, "Moved to supplies: ", sizeof(buf));
+        SDL_strlcpy(buf, log_text("Moved to supplies: "), sizeof(buf));
         first = true;
         for (int i = 0; i < LEGACY_SUPPLY_KIND_MAX; i++)
             legacy_supply_append_count(buf, sizeof(buf), &first,
@@ -2608,12 +2608,12 @@ static void queue_legacy_supply_migration_messages(
 
         if (sources[0] != '\0')
         {
-            strnfmt(buf, sizeof(buf), "Lamp oil pooled: %d turns from %s.",
+            strnfmt(buf, sizeof(buf), log_text("Lamp oil pooled: %d turns from %s."),
                 report->oil_added, sources);
         }
         else
         {
-            strnfmt(buf, sizeof(buf), "Lamp oil pooled: %d turns added.",
+            strnfmt(buf, sizeof(buf), log_text("Lamp oil pooled: %d turns added."),
                 report->oil_added);
         }
         message_add(buf, MSG_GENERIC);
@@ -2622,14 +2622,14 @@ static void queue_legacy_supply_migration_messages(
     if (report->oil_lost > 0)
     {
         strnfmt(buf, sizeof(buf),
-            "%d turns of excess lamp oil could not be stored.",
+            log_text("%d turns of excess lamp oil could not be stored."),
             report->oil_lost);
         message_add(buf, MSG_GENERIC);
     }
 
     if (legacy_supply_counts_present(report->dropped))
     {
-        SDL_strlcpy(buf, "Dropped nearby: ", sizeof(buf));
+        SDL_strlcpy(buf, log_text("Dropped nearby: "), sizeof(buf));
         first = true;
         for (int i = 0; i < LEGACY_SUPPLY_KIND_MAX; i++)
             legacy_supply_append_count(buf, sizeof(buf), &first,
@@ -2639,7 +2639,7 @@ static void queue_legacy_supply_migration_messages(
 
     if (legacy_supply_counts_present(report->discarded))
     {
-        SDL_strlcpy(buf, "Discarded as spent: ", sizeof(buf));
+        SDL_strlcpy(buf, log_text("Discarded as spent: "), sizeof(buf));
         first = true;
         for (int i = 0; i < LEGACY_SUPPLY_KIND_MAX; i++)
             legacy_supply_append_count(buf, sizeof(buf), &first,
@@ -2651,18 +2651,18 @@ static void queue_legacy_supply_migration_messages(
 static void queue_oil_container_migration_messages(
     const legacy_supply_migration_report* report)
 {
-    char buf[256];
+    char buf[1024];
     bool first = true;
 
     if (!legacy_supply_migration_changed(report))
         return;
 
-    message_add("Your save was converted to the 0.9.6.2 oil system.",
+    message_add(log_text("Your save was converted to the 0.9.6.2 oil system."),
         MSG_GENERIC);
 
     if (legacy_supply_counts_present(report->moved))
     {
-        SDL_strlcpy(buf, "Oil containers kept: ", sizeof(buf));
+        SDL_strlcpy(buf, log_text("Oil containers kept: "), sizeof(buf));
         first = true;
         legacy_supply_append_count(buf, sizeof(buf), &first,
             report->moved[LEGACY_SUPPLY_KIND_BRASS_LANTERNS],
@@ -2675,14 +2675,14 @@ static void queue_oil_container_migration_messages(
 
     if (report->oil_added > 0)
     {
-        strnfmt(buf, sizeof(buf), "Lamp oil stored: %d/%d turns.",
+        strnfmt(buf, sizeof(buf), log_text("Lamp oil stored: %d/%d turns."),
             player_lamp_oil(), player_lamp_oil_capacity());
         message_add(buf, MSG_GENERIC);
     }
 
     if (legacy_supply_counts_present(report->dropped))
     {
-        SDL_strlcpy(buf, "Oil containers dropped: ", sizeof(buf));
+        SDL_strlcpy(buf, log_text("Oil containers dropped: "), sizeof(buf));
         first = true;
         legacy_supply_append_count(buf, sizeof(buf), &first,
             report->dropped[LEGACY_SUPPLY_KIND_BRASS_LANTERNS],
@@ -2695,7 +2695,7 @@ static void queue_oil_container_migration_messages(
 
     if (report->oil_lost > 0)
     {
-        strnfmt(buf, sizeof(buf), "%d turns of excess oil could not be stored.",
+        strnfmt(buf, sizeof(buf), log_text("%d turns of excess oil could not be stored."),
             report->oil_lost);
         message_add(buf, MSG_GENERIC);
     }

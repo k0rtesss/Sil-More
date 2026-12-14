@@ -20,6 +20,8 @@ HARNESS = r'''
 #include "tutorial/tutorial.c"
 
 static metarun test_tale;
+static player_other options_body;
+player_other *op_ptr = &options_body;
 static bool test_blitz;
 cptr ANGBAND_DIR_HELP = ".";
 cptr lore_text(cptr text) { return text; } /* Core state tests use the default theme. */
@@ -439,7 +441,7 @@ int main(int argc, char **argv)
         assert(!strcmp(context_translation("Severity 15; at this value the next damage tick is 3 Health.",localized,sizeof(localized)),
             "Тяжесть: 15. Потеря здоровья при следующем срабатывании: 3."));
         assert(!strcmp(context_translation("Pack space: 12.5/24.0 qt.",localized,sizeof(localized)),
-            "Объём рюкзака: 12.5/24.0 кварты."));
+            "Объём рюкзака: 12,5/24,0 кварты."));
         assert(strstr(context_translation("Strength drain changed from -1 to -2. Check the attribute breakdown; drain differs from equipment penalties or an expiring buff.",localized,sizeof(localized)),"Сила"));
         assert(strstr(context_translation("Your hit margin was 12 with a 3.0 lb weapon, adding 1 critical dice. Damage now rolls 3d5 before Protection.",localized,sizeof(localized)),"3d5"));
         assert(!strcmp(context_translation("Unknown public item",localized,sizeof(localized)),"Unknown public item"));
@@ -482,17 +484,22 @@ int main(int argc, char **argv)
             assert(strcmp(tutorial_help_text("Tutorials & Help"),"Tutorials & Help"));
             assert(strcmp(tutorial_device_text("Choose Touch Preset"),"Choose Touch Preset"));
             assert(locales[language_index].name[0]);
-            if (!strcmp(argv[i],"ru")) continue; /* Tested above. */
             assert(tutorial_get_view(&view) && view.step==old_step);
             assert(strstr(view.body,tutorial_translate("This creature")));
             assert(tutorial_lesson_status(view.id)==old_status);
             const char *space=context_translation("Pack space: 12.5/24.0 qt.",localized,sizeof(localized));
             const bool decimal_point = !strcmp(argv[i],"ja") || !strcmp(argv[i],"ko") || !strcmp(argv[i],"zh");
             assert(strstr(space,decimal_point ? "12.5/24.0" : "12,5/24,0"));
+            const char *damage=context_translation("Your hit margin was 12 with a 3.0 lb weapon, adding 1 critical dice. Damage now rolls 3d5 before Protection.",localized,sizeof(localized));
+            assert(strstr(damage,"3d5"));
             const cJSON *lessons=cJSON_GetObjectItemCaseSensitive(translations[language_index],"lessons");
+            int alternate_pages=0, alternate_titles=0;
             for (int lesson=0;lesson<catalogue_count;++lesson) {
                 const cJSON *entry=cJSON_GetObjectItemCaseSensitive(lessons,catalogue[lesson].id);
                 const cJSON *pages=cJSON_GetObjectItemCaseSensitive(entry,"steps");
+                const cJSON *alternate=cJSON_GetObjectItemCaseSensitive(entry,"emberfall");
+                const char *other_title=json_string(alternate,"title");
+                if (other_title) alternate_titles++;
                 assert(entry && cJSON_GetArraySize(pages)==catalogue[lesson].count);
                 for (int page=0;page<catalogue[lesson].count;++page) {
                     tutorial_context empty={0};
@@ -504,8 +511,29 @@ int main(int argc, char **argv)
                     fill_view(&localized_view,lesson,page,&empty);
                     assert(!strcmp(localized_view.title,json_string(entry,"title")));
                     assert(!strcmp(localized_view.body,expected));
+                    op_ptr->opt[OPT_generic]=true;
+                    const cJSON *other=cJSON_GetArrayItem(cJSON_GetObjectItemCaseSensitive(alternate,"steps"),page);
+                    if (cJSON_IsString(other)) {
+                        render_text(expected,sizeof(expected),other->valuestring,&empty);
+                        alternate_pages++;
+                    }
+                    fill_view(&localized_view,lesson,page,&empty);
+                    assert(!strcmp(localized_view.title,other_title?other_title:json_string(entry,"title")));
+                    assert(!strcmp(localized_view.body,expected));
+                    op_ptr->opt[OPT_generic]=false;
                 }
             }
+            assert(alternate_pages>=62 && alternate_titles>=24);
+            const char *heading="SIL-MORE: SHINING DARKNESS - HELP [%d/%d]";
+            const char *standard=tutorial_help_text(heading);
+            const char *echo=tutorial_translate("Elbereth echo");
+            op_ptr->opt[OPT_generic]=true;
+            assert(strcmp(standard,tutorial_help_text(heading)));
+            assert(strcmp(echo,tutorial_translate("Elbereth echo")));
+            const char *song=context_translation("Elbereth echo 7. A song has left a temporary effect. Read your current skill breakdown.",localized,sizeof(localized));
+            assert(strstr(song,"7") && strstr(song,tutorial_translate("Elbereth echo")));
+            op_ptr->opt[OPT_generic]=false;
+            assert(!strcmp(standard,tutorial_help_text(heading)));
         }
         tutorial_set_language("en");
         assert(!strcmp(tutorial_language(),"en"));

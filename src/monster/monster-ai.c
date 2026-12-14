@@ -264,19 +264,19 @@ static void monster_ai_report_action(monster_type* m_ptr, int old_y, int old_x,
     static s32b last_message_turn = -1;
     static const char* messages[MON_TACTIC_MAX] = {
         NULL,
-        "moves out of line with its ally.",
-        "spreads out from its allies.",
-        "sidesteps your repeated attacks.",
-        "changes its approach to your retreat.",
-        "moves to guard its ranged ally.",
-        "moves to cover its ally's withdrawal.",
-        "draws back from your song.",
-        "moves to press the attack against your singing.",
-        "takes advantage of the hazardous ground.",
-        "holds back, wary of your retreating strike.",
-        "moves into position at its commander's direction.",
-        "moves into position with its pack.",
-        "moves to a better firing position."
+        "%^s moves out of line with its ally.",
+        "%^s spreads out from its allies.",
+        "%^s sidesteps your repeated attacks.",
+        "%^s changes its approach to your retreat.",
+        "%^s moves to guard its ranged ally.",
+        "%^s moves to cover its ally's withdrawal.",
+        "%^s draws back from your song.",
+        "%^s moves to press the attack against your singing.",
+        "%^s takes advantage of the hazardous ground.",
+        "%^s holds back, wary of your retreating strike.",
+        "%^s moves into position at its commander's direction.",
+        "%^s moves into position with its pack.",
+        "%^s moves to a better firing position."
     };
     int reason = m_ptr->ai.feedback_reason;
     bool moved = old_y != m_ptr->fy || old_x != m_ptr->fx;
@@ -292,8 +292,8 @@ static void monster_ai_report_action(monster_type* m_ptr, int old_y, int old_x,
     {
         if (m_ptr->ability_melee || m_ptr->previous_action[0] == ACTION_ARCHERY
             || !monster_squad_hold_position(m_ptr)) return;
-        message = m_ptr->min_range > 1 ? "holds its firing position."
-            : "holds its ground.";
+        message = m_ptr->min_range > 1 ? "%^s holds its firing position."
+            : "%^s holds its ground.";
     }
     else if (reason == MON_TACTIC_RETREAT_WAIT)
     {
@@ -303,7 +303,7 @@ static void monster_ai_report_action(monster_type* m_ptr, int old_y, int old_x,
     else if (!moved) return;
     char name[80];
     monster_desc(name, sizeof(name), m_ptr, 0);
-    msg_format("%^s %s", name, message);
+    msg_format(message, name);
     m_ptr->ai.feedback_cooldown = 8;
     last_message_turn = playerturn;
 }
@@ -330,15 +330,15 @@ static void monster_ai_report_command(monster_type* m)
         { visible_ally = true; break; }
     if (!visible_ally) return;
     const char* message = m->squad.plan == MON_PLAN_REGROUP
-        ? "calls its allies to regroup."
-        : m->squad.plan == MON_PLAN_HOLD ? "signals its allies to hold formation."
+        ? "%^s calls its allies to regroup."
+        : m->squad.plan == MON_PLAN_HOLD ? "%^s signals its allies to hold formation."
         : r_info[m->r_idx].command_style == MON_COMMAND_PACK
-            ? "leads its pack forward."
+            ? "%^s leads its pack forward."
         : r_info[m->r_idx].command_grade >= MON_COMMAND_COMMANDER
-            ? "orders its allies to advance." : "leads its group forward.";
+            ? "%^s orders its allies to advance." : "%^s leads its group forward.";
     char name[80];
     monster_desc(name, sizeof(name), m, 0);
-    msg_format("%^s %s", name, message);
+    msg_format(message, name);
     m->ai.reported_role = m->squad.role;
     m->ai.reported_plan = m->squad.plan;
     m->ai.feedback_cooldown = 8;

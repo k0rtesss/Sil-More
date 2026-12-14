@@ -11,6 +11,13 @@ void ui_set_language(const char *code);
 void ui_preview_language(const char *code);
 void ui_language_cleanup(void);
 
+/* Message templates and their grammatical fragments follow the interface
+ * by default. Names keep their own independently selected languages. */
+const char *log_language(void);
+const char *log_preferred_language(void);
+void log_set_language(const char *code);
+const char *log_text(const char *english);
+
 /* "ui" follows the interface. An explicit selection, including English,
  * stays independent. Only pass definitions from the b_info template pool. */
 struct ability_type;
@@ -28,11 +35,21 @@ const char *ability_broken_oath_text(const struct ability_type *ability,
     int oath_id, bool dead);
 
 /* Monster names and authored descriptions have their own language. Learned
- * traits, labels and message templates still use the interface language. */
+ * traits and labels use the interface language. */
 const char *monster_language(void);
 void monster_set_language(const char *code);
 const char *monster_display_name(int r_idx);
 const char *monster_translated_description(int r_idx, bool minimum);
+
+/* Character serials identify the original template even when the displayed
+ * name changes. A translated title includes the name in local word order. */
+const char *character_language(void);
+void character_set_language(const char *code);
+const char *character_display_name(int id, const char *saved_name);
+void character_format_title(char *out, size_t size, int id, const char *saved_name);
+const char *character_display_welcome(int id);
+const char *character_display_description(int id);
+const char *character_display_history(void);
 
 /* Item names and authored lore are plain text. A missing catalogue key
  * returns NULL so callers can use the original template or generated name. */
@@ -41,11 +58,22 @@ void item_set_language(const char *code);
 const char *item_translation(const char *key, bool description);
 const char *item_entry(const char *prefix, int id, bool description);
 const char *item_text(const char *english);
+/* Diagnosis and reward messages list the names the player sees in supplies.
+ * Pass NULL when the disease-specific herb has not been learned. */
+void disease_remedy_list(char *out, size_t size, const char *specific,
+    const char *conjunction);
 
 /* Use the English label or format string as the key. Translate the template
  * before formatting so names, bindings, and other arguments stay intact.
  * Translated strings remain valid until ui_language_cleanup(). */
 const char *ui_text(const char *english);
+/* For final rendering only. Canonical template lookups still use lore_text. */
+const char *ui_render_text(const char *text);
+/* Plain text from curses.txt, including the selected world's lore. */
+const char *ui_effect_text(const char *english);
+/* Whole narrative fields. Select the story before expanding game tokens. */
+const char *ui_story_text(const char *english);
+const char *ability_story_text(const char *english);
 
 /* Only gameplay message templates participate in automatic log translation. */
 const char *ui_message_text(const char *english);

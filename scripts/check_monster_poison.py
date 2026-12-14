@@ -25,8 +25,10 @@ PRELUDE = r'''
 #include "monster/monster-ai.h"
 #include "achievements.h"
 #include "monster/monster-senses.h"
+#include "monster/monster-tactics.h"
 #include <assert.h>
 #include <stdio.h>
+#define log_warn(...) assert(false)
 static player_type player;
 player_type *p_ptr=&player;
 static monster_type monsters[3];
@@ -36,10 +38,12 @@ monster_race *r_info=races;
 static monster_lore lore[3];
 monster_lore *l_list=lore;
 s16b mon_max=3;
+s32b playerturn;
 static int dealt, hits;
 void sil_achievements_on_event(sil_achievement_id id) { (void)id;assert(false); }
 bool mon_take_hit(int idx,int damage,cptr note,int who) {
-    (void)note;assert(who==0);hits++;dealt+=damage;
+    assert(!strcmp(note,monsters[idx].ml ? "%^s dies of poisoning." : ""));
+    assert(who==0);hits++;dealt+=damage;
     monsters[idx].hp-=damage;
     if(monsters[idx].hp<=0){monsters[idx].r_idx=0;return true;}
     return false;
@@ -53,7 +57,7 @@ void object_flags(const object_type *o,u32b *a,u32b *b,u32b *c) {
 static byte bytes[1024];
 static int wp,rp,extra_version;
 static bool current_version;
-static int poison_offset, player_poison_offset, abilities_offset, ai_offset;
+static int poison_offset, player_poison_offset, abilities_offset, ai_offset, squad_offset;
 static bool savefile_has_song_duels=true,savefile_has_monster_shatter=true;
 static bool savefile_has_thrall_quest=true,savefile_has_thrall_quest_requested=true;
 static void wr_byte(byte n){assert(wp<1024);bytes[wp++]=n;}
@@ -100,6 +104,8 @@ int main(void){
     reset();races[1].flags3=RF3_RES_POIS;monster_poison_add(1,20);assert(!monsters[1].poisoned);assert(lore[1].flags3&RF3_RES_POIS);
     reset();monsters[1].hp=1;monster_poison_add(1,1);assert(monster_poison_tick(1));assert(!monsters[1].r_idx);
     assert(!monster_poison_tick(1));
+    reset();monsters[1].ml=false;monsters[1].hp=1;
+    monster_poison_add(1,1);assert(monster_poison_tick(1));
     puts("Poison: all doses 1-100 conserve pending damage; ceil(/5), stacking, cap, immunity, lethal tick: PASS");
     object_type plain={0},venom={0};venom.xtra1=1;
     for(int damage=0;damage<=99;damage++){
@@ -128,6 +134,8 @@ int main(void){
          * between poison and abilities. Remove that lane for every old record
          * before truncating abilities/AI or the four .7 observations. */
         if(!current_version){
+            /* Command budgets were appended in 0.9.9.10. */
+            wp=squad_offset;
             int later_bytes=abilities_offset-player_poison_offset;
             memmove(bytes+player_poison_offset,bytes+abilities_offset,
                 wp-abilities_offset);wp-=later_bytes;
@@ -172,6 +180,8 @@ def main():
     flags = save_source[start:save_source.index("\n\n", start)]
     source = PRELUDE + (ROOT / "src/monster/monster-poison.c").read_text()
     writer = function("src/fs/save.c", "wr_monster")
+    writer = writer.replace("wr_byte(m_ptr->squad.budget_plan);",
+                            "squad_offset=wp;wr_byte(m_ptr->squad.budget_plan);")
     writer = writer.replace("wr_s16b(m_ptr->poisoned);", "poison_offset=wp;wr_s16b(m_ptr->poisoned);")
     writer = writer.replace("wr_s16b(m_ptr->player_poisoned);", "player_poison_offset=wp;wr_s16b(m_ptr->player_poisoned);")
     writer = writer.replace("wr_byte(m_ptr->vengeance);", "abilities_offset=wp;wr_byte(m_ptr->vengeance);")

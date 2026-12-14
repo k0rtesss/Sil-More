@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "achievements.h"
 #include "metarun-internal.h"
 #include "metarun/metarun-files.h"
@@ -528,16 +529,15 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
         /* Display the chosen fragment with the usual fade-in style.  */
         if (pool_sz) {
             story_type *pick = &st_info[ pool[rand_int(pool_sz)] ];
-            cptr title = st_name + pick->name;
-            cptr text  = st_text + pick->text;
-            char transition_text[256];
-            strnfmt(transition_text, sizeof(transition_text),
-                    "The hero whose mantle you took has fallen, their tale ends in shadow. "
-                    "Yet your spirit returns, for the Valar's trial is not yet complete.");
+            cptr title = ui_story_text(st_name + pick->name);
+            cptr text  = ui_story_text(st_text + pick->text);
+            cptr transition_text = ui_story_text(
+                "The hero whose mantle you took has fallen, their tale ends in shadow. "
+                "Yet your spirit returns, for the Valar's trial is not yet complete.");
 
             metarun_show_poetry_scene(title, TERM_RED, text, TERM_WHITE,
                 transition_text, TERM_L_BLUE,
-                prompt_text[PROMPT_RETURN_MIDDLE_EARTH]);
+                ui_story_text(prompt_text[PROMPT_RETURN_MIDDLE_EARTH]));
         }
 
         screen_pop_touch_pane_hidden();

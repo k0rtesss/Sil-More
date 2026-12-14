@@ -1,0 +1,616 @@
+{
+  "version": 1,
+  "language": "fi",
+  "characters": {
+    "0": {
+      "name": "Suvuton",
+      "title": "Suvuton",
+      "welcome": "Suvuton",
+      "emberfall": {
+        "name": "Sitoutumaton",
+        "title": "Sitoutumaton",
+        "welcome": "Sitoutumaton"
+      }
+    },
+    "1": {
+      "name": "Fëanor",
+      "title": "Fëanor, Tulen henki",
+      "welcome": "Nouset liekeissä, Tulen henki, silmarilien luoja. Sinun fëasi sytytti sammumattoman vihan.",
+      "description": "Fëanorin mahtava fëa paloi ilmiliekissä. Eldarin käsityöläisistä kirkkain ja ylpein joutui varjon valtaan, ja hänen kättensä luomat silmarilit sytyttivät surun ja sodan. Hänen ankara valansa sitoo pojat ikuisesti turmioon ja kaikuu murtumatta kuoleman tuolla puolen, halki tulen ja vihan, kunnes maailma tuhoutuu tai uudistuu. Mandosissa hänen levoton henkensä palaa kiivaana ja odottaa kohtalon hetkeä, jolloin Jalokivet palaavat tai sammuvat ja Ardan haavoittunut kauneus eheytyy. Tulessa ja rajattomassa murheessa taottuun perintöön jää silti ikuinen särö. Noldorin kirkkain vajosi syvimmälle. Fëanorin, Tulen hengen, kunnia ja tuho ovat yhtä liekkiä.",
+      "emberfall": {
+        "name": "Caedren",
+        "title": "Caedren, Tulen henki",
+        "welcome": "Palaat nyt hahmona Caedren. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Caedren suunnitteli sulatusuuneja ja salasi sääkoneen rakenteessa otetun vaarallisen oikotien. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "2": {
+      "name": "Fingolfin",
+      "title": "Fingolfin, noldorin suurkuningas",
+      "welcome": "Ratsastat matkaan kuin kerran Angbandin porteille, yksin, uhmakkaana ja pelottomana.",
+      "description": "Suurkuningas Fingolfin ratsasti yksin Angbandin porteille, pelottomana ja vihansa kirkastamana. Hänen uhmansa vavisutti Morgothia tämän mustalla valtaistuimella. Kuningas kaatui, mutta hänen torvensa kaikuu yhä Pohjoisen autiomailla. Katkennut miekka ja halki revitty kilpi kertovat sammumattomasta ylpeydestä ja epätoivosta. Hänen rohkeutensa kannustaa heimolaisia ja enteilee vielä raskaampia menetyksiä, kunnes kerran kirkkaammat tähdet puhkaisevat pimeyden. Fingolfin lepää Mandosissa, henki uhrauksen ja kunnian kirkastamana.",
+      "emberfall": {
+        "name": "Brennek",
+        "title": "Brennek, lasinpuhaltajien suurkuningas",
+        "welcome": "Palaat nyt hahmona Brennek. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Brennek oli aallonmurtajan kapteeni ja uhmasi valtionhoitajaa vedenottosuluilla. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "3": {
+      "name": "Finarfin",
+      "title": "Finarfin Tirionista",
+      "welcome": "Kuninkaista lempein, viimein lähdet matkaan. Viisaus on miekkasi ja parantuminen toivosi.",
+      "description": "Viisas ja lempeä Finarfin, ruhtinaista kaunein, kääntyi takaisin tuhon tieltä. Nyt hän hallitsee Valinorin hiljaisessa rauhassa ja odottaa surullisena mutta kärsivällisenä, että noldorin ja valarin väliset syvät haavat paranevat. Meren takana hänen lastensa teot tuovat aikojen saatossa kunniaa ja murhetta. Tuhon ja menetysten tuolla puolen hän aavistaa vielä toivon. Kerran heimolaisten vuodattamasta verestä koituu parannus, uudistus ja jälleennäkeminen. Hänen sydämensä kaipaa tuota kaukaista lunastuksen ja anteeksiannon hetkeä.",
+      "emberfall": {
+        "name": "Osriel",
+        "title": "Osriel Tessarasta",
+        "welcome": "Palaat nyt hahmona Osriel. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Osriel sovitteli tekoaltaan kiistoja ja piti kilpailevat työryhmät saman pöydän ääressä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "4": {
+      "name": "Maedhros",
+      "title": "Maedhros Punainen",
+      "welcome": "Vala ajaa sinua eteenpäin, perinnöttömistä vanhin. Menettämäsi käsi muistaa Thangorodrimin.",
+      "description": "Tulisieluisen Fëanorin vanhimman pojan Maedhrosin liekinpunaiset hiukset varjostavat nyt murheen uurteita. Thangorodrimin kallioille kahlehdittuna hän kärsi tuskia, jotka eivät murtaneet hänen henkeään. Hän johtaa veljiään kohti turmiota. Ylpeydessä ja kiireessä vannottu vala horjuttaa hänen jalouttaan ja pakottaa hänet hirvittäviin tekoihin. Tiellä odottaa oman heimon surma, sen päässä traaginen hulluus. Tulen ja epätoivon keskellä hän saa jälleen silmarilin, ja toivo kohtaa katkeran loppunsa. Maedhros Pitkä maksoi hengestään oikealla kädellään.",
+      "emberfall": {
+        "name": "Rethan",
+        "title": "Rethan Punainen",
+        "welcome": "Palaat nyt hahmona Rethan. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Rethan oli nosturinkuljettaja, joka selvisi nosturipukin romahduksesta ja palasi tehtäviinsä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "5": {
+      "name": "Curufin",
+      "title": "Curufin Viekas",
+      "welcome": "Kätesi on taitava ja kielesi liukas. Kuljet hiljaa, ja missä olet hymyillyt, siellä odottavat ansat.",
+      "description": "Tarkkasilmäinen ja taitavakätinen Curufin peri Fëanorin pojista eniten isänsä tulta. Hän on taitava seppä, jonka liukas kieli lietsoo eripuraa, ylpeyttä ja petosta. Hänen poikansa Celebrimbor on kerran takova vaaralliset Mahtisormukset. Kunnianhimo varjostaa Curufinin tekoja, ja maanpako tahraa nyt hänen nimeään. Kuiskauksillaan hän rikkoo eldarin ystävyyssiteitä ja punoo salaa juonia, kunnes petos kylvää tuhon siemenet. Curufin Viekas on isänsä liekin synkkä kaiku.",
+      "emberfall": {
+        "name": "Veskir",
+        "title": "Veskir Viekas",
+        "welcome": "Palaat nyt hahmona Veskir. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Veskir oli hienomekaanikko, jonka nerokkaat korjaukset palvelivat toisinaan yksityisiä juonia. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "6": {
+      "name": "Fingon",
+      "title": "Fingon Urhea",
+      "welcome": "Astut rohkeasti esiin, urhea ruhtinas, ystävä ja pelastaja synkimmällä hetkellä.",
+      "description": "Urhea ruhtinas Fingon, Fingolfinin poika, oli mahtavan Maedhrosin ystävä. Pelätyillä huipuilla hän leikkasi pelotta ystävänsä vapaaksi piinasta. Suurkuninkaana hänen urheutensa loisti vain hetken. Julma kohtalo kaatoi hänet Anfauglithin mustuneella tasangolla, missä Morgothin varjo voitti rohkeuden. Hänen tekonsa loistavat silti tähtinä hiipuvien valtakuntien yllä ja valavat toivoa. Kuolemakaan ei rikkonut ystävyyttä. Hänen henkensä varjelee etäältä heimolaisiaan ja odottaa miekan ja murheen lyömien haavojen lopullista paranemista.",
+      "emberfall": {
+        "name": "Lereth",
+        "title": "Lereth Urhea",
+        "welcome": "Palaat nyt hahmona Lereth. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Lereth oli pelastuskiipeilijä, joka palasi noutamaan loukkuun jääneitä työntekijöitä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "7": {
+      "name": "Turgon",
+      "title": "Turgon, Gondolinin valtias",
+      "welcome": "Kätketyn kaupungin kuningas, lähdet salaa matkaan. Kivi ja tähti pitävät aikeesi salassa.",
+      "description": "Salatun Gondolinin valtias Turgon rakensi valkeat muurit vuorten kehään. Hän oli ylpeä ja salaperäinen, ja kauan hänen kaunis kaupunkinsa vastusti Morgothin pahuutta. Ylpeys sinetöi sen tuhon. Turgon ei kuunnellut Ulmon aaltojen kuiskaamia varoituksia, ja petoksen sytyttämä tuli nieli tornit ja toivon. Turgon kaatui, mutta hänen sukunsa jatkuu Eärendilissä. Tämän kaukainen tähti lupaa lunastusta kaupungin särkyneiden unelmien tuolla puolen, valoisampaa hetkeä, jolloin varjot väistyvät ja tähdet loistavat jälleen.",
+      "emberfall": {
+        "name": "Darsen",
+        "title": "Darsen, Asterin laiturin valtias",
+        "welcome": "Palaat nyt hahmona Darsen. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Darsen oli kaupunkisuunnittelija ja rakensi suojia hylättyihin jäähdytystorneihin. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "8": {
+      "name": "Galadriel",
+      "title": "Galadriel, Valon valtiatar",
+      "welcome": "Kuljet hämärässä, Valon valtiatar. Katseesi näkee vaaran ja mahdin, jotka eivät ole vielä syntyneet.",
+      "description": "Finarfinin vaaleatukkainen tytär Galadriel on ylpeä maanpakolainen, ikäistään viisaampi. Hänen silmissään hohtaa tulevan aavistus, sydämessään hän kantaa menetettyjen omaisten ja kukistuneiden valtakuntien surua. Nyt hän asuu hämärässä ja tarkkailee hiljaa syveneviä varjoja. Hän tuntee vielä nousemattoman mahdin ja arvaamattoman vaaran kaukaiset kaiut. Unet näyttävät hänelle valtakunnat, joita hän on kerran muovaava, ja niiden salatun uhan. Vielä takomattomat Mahtisormukset vainoavat häntä näyissä, lupaavat kunniaa ja murhetta ja viitoittavat tietä halki surun ja toivon kohti suurta, tuntematonta kohtaloa.",
+      "emberfall": {
+        "name": "Yselle",
+        "title": "Yselle, Valon valtiatar",
+        "welcome": "Palaat nyt hahmona Yselle. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Yselle oli maanmittaaja, joka kartoitti vuorovedet vanhojen merikarttojen käytyä hyödyttömiksi. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "9": {
+      "name": "Finrod Felagund",
+      "title": "Finrod Felagund, ihmisten ystävä",
+      "welcome": "Lähdet uskollisesti vaaroihin, kuolevaisten ystävä. Laulusi kaikuu pimeyden tuolla puolen.",
+      "description": "Jalo Finrod rakensi salit Nargothrondin kauniiden kivitornien alle. Hän oli ihmisten rakastama, lempeä ja kuolemaan asti uskollinen ystävä. Pitääkseen rakkaudessa, kunniassa ja rohkeudessa vannomansa valat hän paini pimeyden kanssa kuolevaisen ystävänsä puolesta ja antoi henkensä. Häntä ei unohdeta. Hänen laulunsa kaikuu yhä mailla, joilla hänen heimolaisensa vaeltavat. Mandosin saleissa hänen kirkas henkensä katsoo kohtalon täyttymistä. Hänen tekonsa ennakoivat ystävyyttä, joka yhdistää kuolevaiset ja kuolemattomat.",
+      "emberfall": {
+        "name": "Tavren",
+        "title": "Tavren, ihmisten ystävä",
+        "welcome": "Palaat nyt hahmona Tavren. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Tavren oli kuoron teknikko ja osasi virittää vaurioituneen ohjauslinjan korvakuulolta. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "10": {
+      "name": "Glorfindel",
+      "title": "Glorfindel Kultakukan suvusta",
+      "welcome": "Nouset urheana, Gondolinin kultainen puolustaja. Rohkeutesi kaatoi balrogin.",
+      "description": "Kultatukkainen ruhtinas Glorfindel puolusti urheasti tuhoon tuomittuja Gondolinin valkeita torneja. Viimeisessä taistelussaan hän syöksi balrogin tuliseen turmioon. Hänen uhrauksensa vuorten korkeuksissa enteili uutta syntymää. Nyt kaatunut sankari odottaa Mandosin kutsua ja valarin armosta uutta elämää. Hänen on määrä palata tuomaan toivoa tulevien aikojen pimeyteen. Hänen kirkas henkensä opastaa vaarojen kätketyillä poluilla. Kerran hän nousee jälleen, alati valppaana, kuolemattoman urheuden merkkitulena.",
+      "emberfall": {
+        "name": "Eralen",
+        "title": "Eralen Kultakukan suvusta",
+        "welcome": "Palaat nyt hahmona Eralen. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Eralen oli Asterin laiturin entinen tulvantorjuntapäällikkö, jonka muistoissa evakuoinnista oli aukkoja, kun hänet kutsuttiin takaisin. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "11": {
+      "name": "Ecthelion",
+      "title": "Ecthelion Suihkulähteen suvusta",
+      "welcome": "Marssit ylpeänä, Gondolinin päällikkö. Teräsi lauloi urheasti tulta vastaan.",
+      "description": "Gondolinin urhean ruhtinaan Ecthelionin hopeamiekka lauloi kaupungin tornien alla. Hän oli rakastettu päällikkö, salatun loiston porttien jalo vartija. Hänen ankara mutta lempeä äänensä kaikui kirkkaana suihkulähteiden täyttämillä toreilla. Tarkat silmät aavistivat ylpeyden valkeiden muurien kätkemän tuhon. Hävityksen hetkellä hän on taisteleva varjoa vastaan vertaansa vailla olevalla urheudella. Kohtalo vie hänet kaksintaisteluun balrogien kauhistuttavan herran kanssa. Molemmat kaatuvat kirkkaissa liekeissä, ja teosta lauletaan aina tähtien alla särkyneiden kivien keskellä.",
+      "emberfall": {
+        "name": "Cevran",
+        "title": "Cevran Suihkulähteen suvusta",
+        "welcome": "Palaat nyt hahmona Cevran. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Cevran oli suihkulähdeinsinööri ja kamppaili pitääkseen hätäpumput käynnissä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "12": {
+      "name": "Elu Thingol",
+      "title": "Elu Thingol, Beleriandin valtias",
+      "welcome": "Hallitset viisaasti, Doriathin herra, kauneuden pauloissa ja tuhon varjossa.",
+      "description": "Harmaan hämärän kuningas Thingol, haltioista pisin, hallitsi salattua, kaunista Doriathia. Hänen viisautensa suojeli valtakuntaa lumotuissa metsissä, joihin aika ei koskenut. Silmarilin valo herätti hänen ylpeytensä, ja aarteen houkutus synkensi hänen kohtalonsa. Kuolevaisten rakkaus ja suru kietoutuivat hänen elämäänsä ja sitoivat eldarin edainiin. Jalokiviseppien työ ja kääpiöiden ahneus koituvat hänen valtakuntansa tuhoksi. Varjot kokoontuvat, mutta muisto entisestä suuruudesta vaeltaa yhä laulun kerran kirkastamissa metsissä ja enteilee halun tuomaa hävitystä, hämärääkin syvempää murhetta.",
+      "emberfall": {
+        "name": "Arveth",
+        "title": "Arveth, Murtuneiden vuorovesien valtias",
+        "welcome": "Palaat nyt hahmona Arveth. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Arveth oli ruovikkoalueen tuomari ja vartioi ainoaa kosteikkojen halki kulkevaa tietä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "13": {
+      "name": "Círdan",
+      "title": "Círdan Laivanrakentaja",
+      "welcome": "Valvot kärsivällisesti, laivanrakentaja ja toivon vaalija. Opastat tähtiä yli loputtomien merien.",
+      "description": "Hopeapartainen Círdan on länsirannikolla asuva viisas laivanrakentaja ja mestarimerenkävijä. Loputtoman surun vuorovesissä hänen kaukonäköisyytensä johdattaa väsyneet sydämet toivoon. Tarkoin silmin hän näkee murheen syvenevän ja laivojen lähtevän hämärään. Kohtalo on uskonut hänen rakennettavakseen alukset, joiden on määrä kantaa kätkettyjä tähtiä ja salaista tulta. Hän seuraa kärsivällisesti valtakuntien sortumista ja odottaa, kunnes suru väistyy. Hän näkee ennalta viimeiset matkat yli vielä varjoon ja murheeseen verhottujen merien. Näkymättömän toivon vaalijana hän ohjaa tulevat kuninkaat tuntemattomille rannoille.",
+      "emberfall": {
+        "name": "Marvek",
+        "title": "Marvek Laivanrakentaja",
+        "welcome": "Palaat nyt hahmona Marvek. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Marvek oli laivanrakentaja, joka korjasi viimeiset evakuointilautat. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "14": {
+      "name": "Mablung",
+      "title": "Mablung Raskaskäsi",
+      "welcome": "Pidät uskollisesti vahtia, Raskaskäsi, Doriathin päällikkö, järkkymättömänä keskellä surua.",
+      "description": "Urhea metsästäjä Mablung johti uskollisesti Thingolin vartioväkeä tähtien valaisemissa metsissä. Hänen keihäänsä suojasi Doriathin rajoja pimeyden kasvaessa. Hän näki ennalta onnettomuuksia, joita ei voinut estää. Tuhon todistajana hänen jalo sydämensä itki ääneti, kyyneltäkään vuodattamatta. Yhteinen murhe sitoi hänet kuolevaisiin sankareihin, joiden rinnalla hän pysyi horjumatta. Menetykset himmensivät hänen kaukonäköisyyttään, mutta silmistä loisti rohkeus keskellä epätoivoa. Hän kaatuu uskollisena, ja tummuvien puiden alla hänestä lauletaan itkuvirsiä.",
+      "emberfall": {
+        "name": "Torren",
+        "title": "Torren Raskaskäsi",
+        "welcome": "Palaat nyt hahmona Torren. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Torren oli kärsivällinen eränkävijä ja piti silmällä ulompia suojapenkereitä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "15": {
+      "name": "Lúthien",
+      "title": "Lúthien Tinúviel",
+      "welcome": "Laulat pelotta, hämärän kaunein tytär. Rakkautesi uhmasi Morgothia.",
+      "description": "Hämärän kauneimmassa tyttäressä Lúthienissa yhtyivät laulu ja tähtien valo metsän lehvien alla. Hänen äänensä uhmasi itse Morgothia, hänen kauneutensa ikuista pimeyttä. Rakkaus sitoi kuolevaisen sydämen kuolemattomaan sieluun. Siitä punoutui odottamaton kohtalo, jossa toivo ja suru muuttivat yhdessä maailman tulevaisuuden. Rakkautensa rohkaisemana hän kulki kiellettyjä teitä, luopui ajattomasta sulostaan ja valitsi omasta tahdostaan kuolevaisten osan. Eldarin valosta hän hiipui pois, mutta hänet muistetaan aina Tinúvielina, ilon ja surun yhteen kutoman Ardan laulun kirkkaimpana jalokivenä.",
+      "emberfall": {
+        "name": "Nysara",
+        "title": "Nysara",
+        "welcome": "Palaat nyt hahmona Nysara. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Nysara oli merkinantolaulaja ja oppi avaamaan huolto-ovia resonanssiäänten avulla. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "16": {
+      "name": "Voronwë",
+      "title": "Voronwë Järkkymätön",
+      "welcome": "Jatkat matkaasi, järkkymätön sanansaattaja. Kannat toivoa, josta Ulmo sinulle kuiskasi.",
+      "description": "Myrskyistä selvinnyt uskollinen merenkävijä Voronwë kantaa Ulmon kuiskaamaa toivoa. Salatun Gondolinin loiston viimeistä sanansaattajaa ohjaa näkymätön kohtalo. Hänen väsyneet silmänsä ovat jo nähneet välähdyksen tulevasta surusta. Hän aavistaa kaupungin kukistumisen ja johdattaa silti kuolevaista sankaria kohti tämän kohtaloa läpi syvenevien varjojen. Kohtalo sitoo hänen askeleitaan ja sydän on raskas, mutta järkkymätön tahto ruokkii rohkeutta. Hän täyttää Mahtien hänelle kutoman tehtävän, tuo toivoa epätoivoon ja näkee loiston hukkuvan liekkien aaltoihin.",
+      "emberfall": {
+        "name": "Delvek",
+        "title": "Delvek Järkkymätön",
+        "welcome": "Palaat nyt hahmona Delvek. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Delvek oli navigaattori ja palasi mukanaan uutisia veden alle jääneistä satamista. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "17": {
+      "name": "Beleg",
+      "title": "Beleg Vahvajousi",
+      "welcome": "Hiivit rohkeasti saaliin jäljillä, Doriathin Vahvajousi, uskollinen sydän, jolle ystävyys koituu turmioksi.",
+      "description": "Doriathin Vahvajousi Beleg oli rohkea eränkävijä, jonka nuolet lauloivat hämärässä, vaarassa olevien valtakuntien suojelija ja verrattoman uskollinen ystävä. Rakkaus ja murheellinen kohtalo sitoivat hänet kuolevaiseen toveriinsa. Edessä oli tahaton petos ja kuolemaakin syvempi suru. Pimeässä ystävän terä lävistäisi hänen jalon sydämensä ja sinetöisi hänen kohtalonsa. Hänen tekonsa valavat kuitenkin rohkeutta surunkin keskellä. Häntä kunnioitetaan aina vartijana, jonka uskollisuus loistaa kohtaloa kirkkaampana.",
+      "emberfall": {
+        "name": "Jassel",
+        "title": "Jassel Vahvajousi",
+        "welcome": "Palaat nyt hahmona Jassel. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Jassel oli vartiopäällikkö ja seurasi kadonneiden työryhmien jälkiä ruovikkojen halki. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "18": {
+      "name": "Telchar",
+      "title": "Telchar, Nogrodin seppä",
+      "welcome": "Isket vasaralla rohkeasti, tarujen seppä, ja taot kohtaloa raudasta ja tulesta.",
+      "description": "Nogrodin kuuluisan sepän Telcharin mahtava vasara takoi raudasta taruja. Hänen kättensä ihmeet liittyivät kohtalokkaisiin tekoihin kaukana kääpiöiden saleista. Hänen miekkojensa oli määrä halkoa pimeyttä ja uhmata itse kohtaloa. Pajassa kaikuivat jo enteet sankaruudesta ja murhenäytelmästä, urheudesta ja petoksesta. Yksi hänen salassa takomistaan teristä haavoittaisi kuolevaisen sankarin kädessä itse Morgothia. Aavistamaton kohtalo varjosti hänen kunniaansa, mutta niin kääpiöt kuin haltiatkin muistavat nimen, joka on kaiverrettu syvälle kiveen ja perimätietoon.",
+      "emberfall": {
+        "name": "Kavren",
+        "title": "Kavren, Dorrin linnakkeen seppä",
+        "welcome": "Palaat nyt hahmona Kavren. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Kavren oli työkaluseppämestari ja jakoi pajansa salaisuudet jokaisen opinhaluisen oppipojan kanssa. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "19": {
+      "name": "Gamil Zirak",
+      "title": "Gamil Zirak, seppien mestari",
+      "welcome": "Työskentelet herkin käsin, mestariseppä. Kätesi antavat muodon kiveen kätketyille ihmeille.",
+      "description": "Syvällä vuorten uumenissa elänyt mestariseppä Gamil Zirak oli jo taru naugrimin ruhtinaiden keskuudessa. Taitavilla käsillään hän opetti jumalaisia taitoja ja muovasi metallista kohtaloita. Maan alla hän takoi salaisuuksia, ja hänen viisautensa loisti syvässä varjossa. Tieto siirtyi seppien suvulle, jonka teot kaikuvat halki aikojen. Heidän takomansa ihmeet ja aarteet enteilivät niin loistoa kuin tuhoa. Mestarin opeissa kuiskivat vielä ajan kätkemät voimat ja vaarat. Kivisaleissa hänet muistetaan, ja hänen taitonsa kestää hävityksen ja tulen yli.",
+      "emberfall": {
+        "name": "Orvek",
+        "title": "Orvek, seppien mestari",
+        "welcome": "Palaat nyt hahmona Orvek. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Orvek oli valimon vanha opettaja ja kokeili jokaista keksintöä ennen kuin kehui sitä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "20": {
+      "name": "Naugladur",
+      "title": "Naugladur, Nogrodin valtias",
+      "welcome": "Kuljet synkkiä polkuja, kääpiökuningas. Ahneutesi sitoo petoksen ja tuhon yhteen.",
+      "description": "Rikkauksia hallitsevan ylpeän kääpiökuninkaan Naugladurin silmät synkkenivät ahneuden tulesta. Hän himoitsi silmarilin kauneutta ja punoi samalla petosta ja tuhoa. Hänen sydämessään iti katkera riita. Ahneus tahrasi kääpiöiden kunnian, ja tavoitellessaan osaa, jota ei ollut hänelle tarkoitettu, hän sitoi kohtalonsa arvaamattomaan turmioon. Hän kaatuu, ja petoksen ja vihan varjossa hänen ylpeytensä murtuu. Kunnianhimo synkentää hänen perintönsä. Kultasalit unohtavat hänet, ja nimeä kuiskataan synkin mielin, sillä ylpeyden teot tahrasivat muiston.",
+      "emberfall": {
+        "name": "Dromek",
+        "title": "Dromek, Dorrin linnakkeen valtias",
+        "welcome": "Palaat nyt hahmona Dromek. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Dromek johti tunnelikiltaa ja suojeli syvyyksien asutuksia. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "21": {
+      "name": "Kuningas Azaghal",
+      "title": "Kuningas Azaghal, Belegostin valtias",
+      "welcome": "Seisot lujana, Belegostin herra. Rohkeutesi haavoitti lohikäärmeen ylpeyttä.",
+      "description": "Belegostin mahtava kääpiöruhtinas Azaghal puolusti kivisalejaan ja uhmasi lohikäärmeitä punaisen tulen ja varjon alla. Urheus haarniskanaan hän taisteli irti päässeiden tuhoisien liekkien keskellä. Hänen kohtalonsa oli sidottu lohikäärmeen henkäykseen. Hän kaatui Glaurungin kynsissä, mutta hänen teränsä lävisti niin pedon suomut kuin sen ylpeydenkin. Kääpiöiden itkuvirret muistavat ikuisesti tuon vertaansa vailla olevan urotyön. Hänen kunniansa on uurrettu syvälle kiveen merkiksi rohkeudesta, joka uhmasi pimeyttä taistelun loppuun saakka.",
+      "emberfall": {
+        "name": "Kuningas Vrannik",
+        "title": "Kuningas Vrannik, Krevin linnakkeen valtias",
+        "welcome": "Palaat nyt hahmona Kuningas Vrannik. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Kuningas Vrannik oli kaivoksen työnjohtaja ja piti uunipedot loitolla makuusaleista. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "22": {
+      "name": "Mîm",
+      "title": "Mîm Pikkukääpiö",
+      "welcome": "Väijyt varuillasi, pikkukääpiö, katkerien salaisuuksien vartija, varjoon sidottu.",
+      "description": "Mîm Pikkukääpiö, unohdetun kansan viimeinen, asuu varjojen kätköissä. Harmaiden kukkuloiden alla koetut muinaiset vääryydet ovat jättäneet hänen sydämensä täyteen katkeruutta ja surua. Hän vartioi murheeseen sidottuja salaisuuksia, ja kaunan tummentamat silmät enteilevät petosta. Hänen kohtalonsa kutoo kärsimystä niin ystäville kuin vihollisille. Katkeruus vääristää hänen tekonsa, ja kosto herättää odottamattoman varjon. Hänen tiensä kietoutuu kuolevaisten kohtaloihin ja tuo tuhon. Häntä muistetaan säälien ja peläten, kuin rapautuvien kivien suru olisi saanut hahmon.",
+      "emberfall": {
+        "name": "Kesket",
+        "title": "Kesket, karkotettu kivenhakkaaja",
+        "welcome": "Palaat nyt hahmona Kesket. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Kesket oli karkotettu kivenhakkaaja ja kätki tarvikkeita unohdettuihin kuiluihin. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "23": {
+      "name": "Beren",
+      "title": "Beren Erchamion",
+      "welcome": "Uhmaat pimeyttä, kuolevainen sankari. Rohkeutesi turvin varastit Morgothilta silmarilin.",
+      "description": "Tähtien alla vaeltava kuolevainen sankari Beren uhmasi pimeyttä, ja hänen rakkautensa haastoi itse kohtalon. Verrattomalla rohkeudellaan hän voitti silmarilin. Hänen osanaan oli kulkea vaarallisia teitä, käsi varjossa hopeatulen sitomana. Hänen teoissaan punoutuivat yhteen murhe ja voitto, kuolevainen ja kuolematon veri. Hänestä polveutuvat salatut kuninkaat, joiden kohtalot muovaavat Ardan loppua. Hänen sydämensä oli lujasti kiinni Lúthienin sulossa, ja ajaton rakkaus voitti kuoleman. Hänen perintönsä loistaa yhä, hänen tarinansa kaikuu ikuisesti tähdissä ja lauluissa.",
+      "emberfall": {
+        "name": "Senvar",
+        "title": "Senvar Ravmekek",
+        "welcome": "Palaat nyt hahmona Senvar. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Senvar oli kuriiri, joka kulki miehitettyjen vuorovesiporttien läpi mukanaan varastettu reittikartta. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "24": {
+      "name": "Barahir",
+      "title": "Barahir, Ladrosin valtias",
+      "welcome": "Puolustat kunniaa, urhea kuolevaisten herra, ja kannat ystävyyden pimeyden tuolle puolen.",
+      "description": "Ihmisten urhea päällikkö Barahir puolusti kansaansa hävityksen keskellä. Pohjoisen pimeydessä hänen uskollinen sydämensä uhmasi Morgothin vihaa. Hän kantoi sormusta kuolevaisten ja haltioiden ikuisen ystävyyden panttina ja varjeli toivoa järkkymättömän rohkeutensa turvin keskellä epätoivoa. Hänen tekonsa ennakoivat perillisten sankaruutta ja hänen sukunsa salattua kunniaa. Jalosti hän kohtasi kuoleman. Hänen muistonsa elää liekkien ja murheen tuolla puolen, kunnian merkkitulena yön hellittämättömässä myrskyssä.",
+      "emberfall": {
+        "name": "Havren",
+        "title": "Havren, Ysslesheshin valtias",
+        "welcome": "Palaat nyt hahmona Havren. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Havren oli nostoväen kapteeni ja yhdisti hajallaan olevat asutukset toimivaksi puolustukseksi. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "25": {
+      "name": "Eärendil",
+      "title": "Eärendil Puolhaltia",
+      "welcome": "Purjehdit rohkeasti, merenkävijä. Matkasi kantaa toivon maailman yön tuolle puolen.",
+      "description": "Ennustusten merenkävijässä Eärendilissä yhdistyivät eldarin ja kuolevaisten veri. Hänen on määrä purjehtia tuntemattomilla valtamerillä ja kantaa toivoa päättymättömässä yössä. Tähtien opastama alus uhmaa pimeyttä läntisten merien takana, ja silmarilin säteilevä liekki, johon hänen kohtalonsa on sidottu, puhkaisee ikuiset varjot. Matka enteilee vapautusta ja Morgothin vallan loppua. Eärendil purjehtii ikuisesti taivaalla, kuolematon tähti maailman murheen yllä. Kirkkaimman toivon tuojan matka ratkaisee Ardan lopullisen kohtalon.",
+      "emberfall": {
+        "name": "Teralis",
+        "title": "Teralis Puolhaltia",
+        "welcome": "Palaat nyt hahmona Teralis. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Teralis oli luotsi ja etsi vartijoita huoltoväylien tulvan valtaamilta osuuksilta. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "26": {
+      "name": "Haleth",
+      "title": "Haleth, haladinin valtiatar",
+      "welcome": "Johdat väkeäsi hurjalla voimalla, haladinin kilpineito. Varjo ei ole taivuttanut henkeäsi.",
+      "description": "Ylpeä kilpineito Haleth johti urheasti metsien kansaa. Metsän varjoisissa saleissa hän uhmasi pimeyttä ja johdatti väkensä vaarojen ja menetysten halki. Murhe ei murtanut hänen henkeään. Hänessä näkyi jo se voima, jota epätoivon päivinä tarvittaisiin. Hänen päättäväisyytensä muovasi niiden kuolevaisten kohtaloa, joita yhdisti kiihkeä vapaudenrakkaus. Hänet muistetaan himmenemättömänä liekkinä, joka opetti kestämään hävityksen keskellä. Halethin nimi kaikuu ylpeänä kertomuksissa kuolevaisten uhmasta.",
+      "emberfall": {
+        "name": "Jorva",
+        "title": "Jorva, patokansan valtiatar",
+        "welcome": "Palaat nyt hahmona Jorva. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Jorva rakensi tulvavalleja ja kieltäytyi hylkäämästä eristyksiin jäänyttä yhteisöä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "27": {
+      "name": "Hador",
+      "title": "Hador Kultatukka",
+      "welcome": "Ryntäät jalosti taisteluun, kultatukkainen herra. Urheutesi muovasi kuolevaisten perintöä.",
+      "description": "Jaloa kultatukkaista Hadoria rakastettiin edainin urheimmissa suvuissa. Hänen lippunsa loisti ylpeänä taistelukentällä, hänen rohkeutensa pimeydessä. Antelias ja kiivas sydän sitoi hänet ystävyyden ja kunnian sitein eldarin ruhtinaisiin. Hän kaatuisi urheasti ja jättäisi perintönsä kulkemaan sankarien veressä. Hänen sukunsa enteili sammumatonta urheutta, surua ja tulevaa loistoa. Hänen muistoaan vaalitaan ihmisten ja haltioiden saleissa varjon valtaa uhmaten. Hador on kuolevaisten rohkeuden vertauskuva, ja hänen verensä muovaa Ardan salattua kohtaloa.",
+      "emberfall": {
+        "name": "Garven",
+        "title": "Garven Kultatukka",
+        "welcome": "Palaat nyt hahmona Garven. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Garven oli sataman komentaja ja piti kapean pengertien hallussaan koko evakuoinnin ajan. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "28": {
+      "name": "Túrin Turambar",
+      "title": "Túrin Turambar, kohtalon herra",
+      "welcome": "Kamppailet synkin mielin, traaginen sankari. Musta teräsi halkoo kohtalon ja surun.",
+      "description": "Tummatukkainen soturi Túrin on kovan kohtalon poika, varjojen vainoama kuolevainen sankari. Hänen kiiltävän musta teränsä halkoo kohtaloa hellittämättömän murheen keskellä. Ylpeyden ja surun ajamana hän uhmaa Morgothin kirousta, mutta ei pääse sen kahleista. Ystävät ja viholliset kietoutuvat samoihin traagisiin tekoihin, varjot syvenevät ja lopussa häämöttää epätoivo. Väistämätön tuho tahraa hänen sankaruutensa, muttei lannista rohkeutta. Hänen on määrä surmata niin lohikäärme kuin pimeyskin. Túrin Turambarin, kohtalon herran, muistossa kunnia ja murhe eivät koskaan eroa.",
+      "emberfall": {
+        "name": "Drennar",
+        "title": "Drennar, kohtalon herra",
+        "welcome": "Palaat nyt hahmona Drennar. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Drennar oli veteraani, jonka valinnat uunisodassa jättivät jälkeensä pitkän rivin maksamattomia velkoja. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "29": {
+      "name": "Tuor",
+      "title": "Tuor, Ulmon sanansaattaja",
+      "welcome": "Tuot viestin, Ulmon sanansaattaja. Kannat kohtalon Gondoliniin.",
+      "description": "Ulmo valitsi kuolevaisen Tuorin sanansaattajakseen. Aallot ja unien kuiskaukset johdattivat hänet Gondoliniin viemään salattua toivoa ja sytyttämään hiipuvan urheuden uudelleen. Rakkaus eldarin prinsessaan yhdisti hänen suvussaan kaksi maailmaa. Hänen kohtalonsa kietoutui eldarin loppuun ja enteili uudistusta hävityksen tuolla puolen. Gondolinin viimeisessä tulipalossa hän puolusti rohkeasti muita ja pääsi varjon otteesta. Hänestä tuli sen merenkävijän isä, jonka tähti julistaa sekä tuhoa että vapautusta. Tuorin perintö muovaa kohtaloita kauan surun päivien jälkeenkin.",
+      "emberfall": {
+        "name": "Orren",
+        "title": "Orren, Ossanin sanansaattaja",
+        "welcome": "Palaat nyt hahmona Orren. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Orren oli porttien viestijuoksija ja toi varoituksen suljetusta kaupunginosasta. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "30": {
+      "name": "Húrin",
+      "title": "Húrin Järkkymätön",
+      "welcome": "Kestät urheasti, kuolevaisten mahtavin soturi. Pimeys ei ole murtanut henkeäsi.",
+      "description": "Kuolevaisten mahtavin soturi Húrin vastusti taipumatta Morgothin pimeyttä. Anfauglithissa hänen urheudessaan kaikui rohkeus, joka ulottui kuolevaisten epätoivon tuolle puolen. Julmasti kohtaloonsa kahlehdittuna hän joutui katsomaan sukunsa ja valtakuntansa tuhoa. Hänen murheelleen ei ollut vertaa, mutta taukoamaton piina ei murtanut hänen henkeään. Katkeruudesta ja vihaisesta surusta syntyisi vielä traagisia tekoja. Ylpeänä ja murheen merkitsemänä hänet muistetaan, alati uhmakkaana sankarina. Húrin oli järkkymätön liekki, joka haastoi pimeyden katkeraan loppuun asti.",
+      "emberfall": {
+        "name": "Vardek",
+        "title": "Vardek Järkkymätön",
+        "welcome": "Palaat nyt hahmona Vardek. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Vardek oli itsepintainen puolustaja, jota pidettiin vuosia vankina vuorovesimittarien vieressä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "31": {
+      "name": "Idril",
+      "title": "Idril Celebrindal Gondolinista",
+      "welcome": "Valvot tarkkaavaisena, prinsessa. Kaukonäköisyytesi säilyttää toivon tuhon keskellä.",
+      "description": "Gondolinin hopeajalkaisen prinsessan Idrilin kauneus loisti hävityksen keskellä. Viisaus ja kaukonäköisyys johdattivat hänet salatuille poluille halki tuhon ja varjon. Hänen rakkautensa yhdisti kuolevaisen ja kuolemattoman sydämen ja loi arvaamattoman kohtalon. Se lupasi pelastusta liekeistä ja uutta toivoa epätoivon keskelle. Hänestä tuli sen merenkävijän äiti, jonka oli määrä kuljettaa kätkettyä tulta taivaalla. Pimeydessä hänen rohkeutensa valmisti hiljaa tulevaa valoa. Idril on kirkas tähti, joka johdattaa kohtalon surun yli kohti uudistusta.",
+      "emberfall": {
+        "name": "Sereth",
+        "title": "Sereth Asterin laiturilta",
+        "welcome": "Palaat nyt hahmona Sereth. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Sereth suunnitteli avustustoimia ja valmisteli pakoreitit ennen kuin neuvosto uskoi vaaran olevan todellinen. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "32": {
+      "name": "Gil Galad",
+      "title": "Gil Galad, Loistava tähti",
+      "welcome": "Hallitset lujalla kädellä, tähden lailla loistava kuningas. Rohkeutesi säteilee synkimmällä hetkellä.",
+      "description": "Tähden lailla loistava kuninkaiden perillinen Gil Galad syntyi eldarin jaloon, tuhoon tuomittuun sukuun. Hänen on määrä kantaa kruunua ensimmäisen ajan päättyessä hävityksen varjoihin. Viisaus ja urheus vahvistavat hänen sydäntään, kun hän johdattaa eloonjääneitä kaukaisille rannoille. Tuli ei ole vielä koskettanut häntä, mutta hänessä näkyy jo kuningas, joka hallitsee hiipuvien tähtien alla. Myllerryksen ja murheen keskellä syntyneen johtajan rohkeus kestää pimeyden. Hänen muistonsa loistaa vielä kauan tuhon jälkeen. Haltioiden hämärässä hänen nimeään kuiskataan toiveikkaasti.",
+      "emberfall": {
+        "name": "Zereth",
+        "title": "Zereth, Loistava tähti",
+        "welcome": "Palaat nyt hahmona Zereth. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Zereth oli nuori komentaja, joka sai perinnökseen laivastollisen vaurioituneita lauttoja. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "33": {
+      "name": "Celeborn",
+      "title": "Celeborn, Doriathin ruhtinas",
+      "welcome": "Vartioit hiljaa, viisas ruhtinas. Voimasi kestää suruakin kauemmin.",
+      "description": "Hämärän metsien jalo ruhtinas Celeborn kantaa viisaan sydämensä kätköissä surua. Hänestä on tuleva hiipuvien valtakuntien vartija vielä näkymättömien varjojen alla. Rakkaus sitoo hänet Valtiattareen, jonka viisaus muovaa tuntemattomien valtakuntien kohtaloa. Edessä on maanpakoa ja murhetta, mutta myös kestävää voimaa. Celeborn ohjaa hiljaa heimolaisiaan pimeyden läpi ja vaalii katoavaa loistoa. Hienoin säikein punottu kohtalo antaa hänen selvitä tuhosta ja nähdä tähtien himmenevän. Hiljaisen vartijan sydän kestää raskaatkin menetykset.",
+      "emberfall": {
+        "name": "Talvek",
+        "title": "Talvek, Kaisla-aitauksen ruhtinas",
+        "welcome": "Palaat nyt hahmona Talvek. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Talvek hoiti hedelmätarhojen varastoja ja säännösteli viimeisiä itämiskykyisiä siemeniä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "34": {
+      "name": "Daeron",
+      "title": "Daeron Laulaja",
+      "welcome": "Laulat murheellisena, laulaja. Valituslaulusi kaikuu halki hämärän.",
+      "description": "Daeron oli hämärän valtakunnan suurin laulaja. Hänen sävelmänsä jäivät soimaan metsiin. Salainen rakkaus muovasi lauluja ja sitoi sydämen surulliseen kaipuuseen. Hänen valituksensa kaikuu halki aikojen ja hänen äänensä kutoo alakuloista kohtaloa. Suru ajaa hänet vaeltamaan, mutta murtunein sydämin eldarin väki muistaa hänet. Hänen loputtomasta murheestaan syntynyt taiteensa enteilee maanpakoa ja yksinäisyyttä. Varjo kietoutuu ikuisesti hänen sävelmiinsä, mutta kauneus kestää menetyksen. Daeronin musiikki elää kauemmin kuin valtakunnat ja aika itse.",
+      "emberfall": {
+        "name": "Lysven",
+        "title": "Lysven Laulaja",
+        "welcome": "Palaat nyt hahmona Lysven. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Lysven oli arkistonhoitaja ja säilytti kalibrointilaulut. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "35": {
+      "name": "Melian Maia",
+      "title": "Melian Maia, Doriathin kuningatar",
+      "welcome": "Kudot loitsuja, suojeleva kuningatar. Mahtisi torjuu varjon.",
+      "description": "Kuolevaiseen hahmoon verhoutunut, jumalaisen sulokas maia Melian vartioi hämärän metsiä. Hänen lumouksensa suojeli valtakuntia Morgothin varjolta ja epätoivolta. Rakkaus sitoi hänen sydämensä haltiaruhtinas Thingoliin, ja heidän kohtalonsa kietoutuivat traagisesti yhteen. Viisaudessaan hän näki tulevan murheen mutta ei voinut vastustaa kohtalon vuorovettä. Jo hänen mahdissaan piili enne suojan murtumisesta. Tuhon lähestyessä loitsut purkautuivat ja suru syveni, mutta kauneus ei himmennyt. Melianin mahtava ja murheellinen sydän muovasi kohtaloa vaivihkaa.",
+      "emberfall": {
+        "name": "Meyra",
+        "title": "Meyra, Kaisla-aitauksen kuningatar",
+        "welcome": "Palaat nyt hahmona Meyra. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Meyra oli naamioinnin asiantuntija ja kätki asutuksen koneen aiheuttamien häiriöiden taakse. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "36": {
+      "name": "Celegorm",
+      "title": "Celegorm Metsästäjä",
+      "welcome": "Metsästät hellittämättä, tulinen ruhtinas. Ylpeytesi johtaa petokseen.",
+      "description": "Fëanorin kolmas poika Celegorm oli kiivas metsästäjä, joka kulki villeissä metsissä. Ylpeän ruhtinaan jalo kauneus kätki kunnianhimon ja viekkaat teot. Hänen koiransa uskollisuus loisti kirkkaammin kuin hänen oman sydämensä tahrattu kunnia. Jalokivien ja maineen himosta syntyvä petos antoi jo merkkejä itsestään. Armoton takaa-ajo käänsi heimolaiset toisiaan vastaan. Rakkauden ja ystävyyden pyhien siteiden rikkominen jätti ikuisen tahran hänen kohtaloonsa. Langennutta ylpeää metsästäjää muistettaessa hänen tuhoisa halunsa lankeaa varjoksi kaiken ylle.",
+      "emberfall": {
+        "name": "Casken",
+        "title": "Casken Metsästäjä",
+        "welcome": "Palaat nyt hahmona Casken. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Casken oli louhoksen metsästäjä ja pystyi seuraamaan jalanjälkiä satavan tuhkan keskellä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "37": {
+      "name": "Eöl",
+      "title": "Eöl Pimentohaltia",
+      "welcome": "Taot varjoissa, Nan Elmothin synkkä seppä. Ylpeytesi sitoo rakkauden tuhoon.",
+      "description": "Synkän metsän kätköissä asuva seppä Eöl takoi taivaalta pudonneesta raudasta vaarallisia teriä ja sitoi niihin hienovaraisia lumouksia. Hän oli ylpeä, vaitonainen ja mustasukkaisuuden vanki. Varjot kätkivät hänen sydämensä halun. Hänen tiensä kietoutui traagisesti Aredhelin tiehen ja enteili menetystä ja tuhoa. Hänen poikansa jakoi isän synkän kohtalon ja punoi turmiota salatuissa saleissa. Metsän hämärässä kuiskituissa tarinoissa muistetaan katkerasti Eöl, haltia, jonka ylpeys takoi murhenäytelmän Nan Elmothin varjoisassa lehvistössä.",
+      "emberfall": {
+        "name": "Zavrek",
+        "title": "Zavrek Pimentohaltia",
+        "welcome": "Palaat nyt hahmona Zavrek. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Zavrek oli erakkomainen seppä, joka keksi hämäräteräksen ja varjeli sen valmistuksen salaisuutta. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "38": {
+      "name": "Amrod",
+      "title": "Amrod, etelän metsästäjäkaksonen",
+      "welcome": "Astut keveästi, punatukkainen metsästäjä, valan sitoma, nopea metsän oksien alla.",
+      "description": "Amrod ja hänen kaksosveljensä olivat tulisieluisen Fëanorin nuorimmat pojat. He metsästivät metsän siimeksessä, jakoivat sydämen ja kohtalon ja seurasivat veljiään tuhon teillä. Isän armoton Vala sitoi heidät murheellisiin tekoihin. Liekinpunaiset hiukset olivat heidän sukuaan kuluttavan tulen merkki. Kirotun halun sytyttämät liekit enteilivät traagista loppua. Heidän oli määrä menehtyä turhaan takaa-ajoon, kun petos katkaisisi sukulaisuuden siteet. Muisto hiipuu kuin hiillos, ja heidän nimiään kuiskataan surullisina tähtitaivaan alla.",
+      "emberfall": {
+        "name": "Kethren",
+        "title": "Kethren, etelän metsästäjäkaksonen",
+        "welcome": "Palaat nyt hahmona Kethren. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Kethren oli suometsästäjä, joka oli tottunut taistelemaan luotettavan kumppanin rinnalla. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "39": {
+      "name": "Amras",
+      "title": "Amras, idän metsästäjäkaksonen",
+      "welcome": "Pujahdat vihreiden varjojen poluille, toinen metsästäjäkaksosista, valan ja menetyksen sitoma.",
+      "description": "Amrodin kaksoisveli Amras oli tarkkasilmäinen jäljittäjä ja metsästäjä. Veljesten sydän ja kohtalo olivat yhtä. Uskollisuus sitoi hänet veljensä lisäksi ylpeydessä ja varjossa vannottuun Valaan, jota ei voinut paeta. Erämaassa hänen tiensä seurasi surun jälkiä, ja veljen menetyksessä kuvastui jo hänen oma kohtalonsa. Metsästys päättyi kunnian sijasta kirouksen traagiseen täyttymykseen. Noldorin tuho sammutti hänen elämänsä.",
+      "emberfall": {
+        "name": "Kethra",
+        "title": "Kethra, idän metsästäjäkaksonen",
+        "welcome": "Palaat nyt hahmona Kethra. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Kethra oli toinen suometsästäjä ja osasi ajoittaa liikkeensä täydellisesti kumppaninsa tahtiin. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "40": {
+      "name": "Maglor",
+      "title": "Maglor Laulaja",
+      "welcome": "Virität harppusi, kuninkaanpoika. Laulusi surevat vuodatettua verta ja palavia rantoja.",
+      "description": "Fëanorin toinen poika Maglor oli laulajaruhtinas, jonka sointuva ääni kutoi murheen lauluksi. Vala sitoi häntä, mutta hänen sydämensä oli ylpeiden veljien sydämiä lempeämpi. Raunioiden keskellä hänen harppunsa kuiskasi surua oman heimon surmasta ja enteili yksinäistä vaellusta levottomilla rannoilla tähtien välkkyessä aalloilla. Hän tarttuisi vielä silmariliin, ja syyllisyys polttaisi hänen väsynyttä sydäntään. Yhä surullisemmiksi käyvät laulut vainoavat aaltoja maailman loppuun asti. Muistot ja katkera katumus eivät koskaan hellitä otettaan Maglorista.",
+      "emberfall": {
+        "name": "Sivren",
+        "title": "Sivren Laulaja",
+        "welcome": "Palaat nyt hahmona Sivren. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Sivren lauloi itkuvirsiä ja piti menetettyjen työryhmien nimet elossa. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "41": {
+      "name": "Caranthir",
+      "title": "Caranthir Tumma",
+      "welcome": "Käsket ankarasti, tyly ruhtinas. Kiivas luonteesi lietsoo riitoja ja pelkoa.",
+      "description": "Fëanorin neljäs poika Caranthir oli äkkipikainen itäisten avarien maiden valtias. Ankaran ruhtinaan ylpeät silmät paloivat tummien kulmien alla. Hän hallitsi rikkauksia ja kaupankäyntiä, mutta ylpeys kylvi eripuraa liittolaisten ja sukulaisten keskuuteen. Se ennakoi katkeria kiistoja ja vihassa tehtyjä tekoja tuhoisan sodan keskellä. Hän taistelisi raivokkaasti ja kaatuisi urheasti, traagisen kohtalonsa mukaisesti. Hänen levoton henkensä pysyy sidottuna isän täyttymättömään valaan. Ylpeän ruhtinaan viha kaikuu liekkien varjostaman taivaan alla.",
+      "emberfall": {
+        "name": "Vordek",
+        "title": "Vordek Tumma",
+        "welcome": "Palaat nyt hahmona Vordek. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Vordek oli muonitusmestari ja kätki yksityiset varastonsa näyttävän anteliaisuuden taakse. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "42": {
+      "name": "Gwindor",
+      "title": "Gwindor Nargothrondista",
+      "welcome": "Palaat arpien peitossa, urhea ruhtinas. Angbandin varjo on himmentänyt loistosi, muttei murtanut sinua.",
+      "description": "Nargothrondin jalo ruhtinas Gwindor oli rohkea soturi, jonka elämää varjostivat vankeus ja suru. Hänen urheutensa kirkkaus himmeni Angbandin pimeissä saleissa. Hän palasi menetysten runtelemana salaisten luolien kaupunkiin ja toi mukanaan enteen sen tuhosta. Hiljainen epätoivo lankesi hänen rakkautensa ylle. Oman kohtalonsa vankina hän pysyi uskollisena toverina, mutta ohjasi tietämättään Túrinia kohti turmiota. Gwindorin jalosta hengestä ja tappion varjoissa loistaneesta rohkeudesta lauletaan itkuvirsiä vielä kauan hävityksen jälkeen.",
+      "emberfall": {
+        "name": "Elvren",
+        "title": "Elvren Vellin altaasta",
+        "welcome": "Palaat nyt hahmona Elvren. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Elvren oli palaava vanki, joka muisti miehitetyt tunnelit liiankin hyvin. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "43": {
+      "name": "Aredhel",
+      "title": "Aredhel, Gondolinin valkea valtiatar",
+      "welcome": "Ratsastat levottomana matkaan, valkeaan puettu vaeltaja, etsimään polkuja muurien takaa.",
+      "description": "Turgonin sisar Aredhel, ylpeä valkea valtiatar, ei saanut rauhaa Gondolinin tornien alla. Seikkailunhaluinen sydän kaipasi vapautta, ja hän ratsasti halki vaarojen ja varjojen. Hänen valitsemansa tiet johtivat pimeyteen, jota hän ei nähnyt ennalta. Hämärässä metsässä hänen kohtalonsa kietoutui synkän haltiaruhtinaan kohtaloon ja enteili turmiota. Hänestä tuli silti sen sankarin äiti, jonka oli määrä uhmata pahuutta. Salatussa kaupungissa häntä surraan ja hänen tarinansa varoittaa ylpeyden vaaroista. Levoton rohkeus johdatti hänet kohti murhetta ja salattua sankaruutta.",
+      "emberfall": {
+        "name": "Perya",
+        "title": "Perya, Asterin laiturin valkea valtiatar",
+        "welcome": "Palaat nyt hahmona Perya. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Perya ratsasti polkuja pitkin ja arvosti avoimia rantoja enemmän kuin aitauksen tarjoamaa turvaa. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "44": {
+      "name": "Andreth",
+      "title": "Andreth Viisas",
+      "welcome": "Pohdit syvällisesti, kuolevainen perimätiedon vaalija. Kysymyksesi lävistävät pimeyden.",
+      "description": "Edainin viisas nainen Andreth vaali vanhaa perimätietoa ja syvää, hiljaista viisautta. Hänen salainen rakkautensa rakensi sillan haltian ja kuolevaisen surujen välille. Kuolevaisen osa himmensi hänen toivoaan, mutta hän kyseli, mitä murheen tuolla puolen odotti. Kysymykset enteilivät ihmisten syvempiä salaisuuksia, joissa kuolevaisuus ja toivo kietoutuvat yhteen. Hän neuvoi hiljaa ja puhui lempeästi totta kuolemattomien kuullen. Eldar muistavat hänet lämmöllä. Hänen kysymyksensä kaikuvat vastausta vailla, kuolevaisen surun ja toivon äänenä päättymättömissä tarinoissa.",
+      "emberfall": {
+        "name": "Sevra",
+        "title": "Sevra Viisas",
+        "welcome": "Palaat nyt hahmona Sevra. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Sevra tutki vuorovesiä sekä hintaa, joka paluukoneen pidentämästä elämästä oli maksettava. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "45": {
+      "name": "Morwen",
+      "title": "Morwen Eledhwen",
+      "welcome": "Kestät kuin graniitti, ylpeä valtiatar. Et laske katsettasi yön edessä.",
+      "description": "Dor-lóminin ylpeä valtiatar Morwen ei taipunut epätoivon varjoissa. Hän oli kiivas mutta vaitonainen äiti, joka näki tuhon kohtaavan sukuaan ja kotimaataan. Suru kätki hänen voimansa, ja julmassa pimeydessäkin järkkymätön sydän enteili traagista urheutta. Hänen suvulleen oli määrätty varjo ja tuli. Hänen ylpeytensä ja murheensa muovasivat hiljaa kirouksen alaisen sankarin kohtaloa. Tarut, joissa urheus ja suru kietoutuvat yhteen yli kuolevaisen elämän rajojen, muistavat Morwenin ylpeän sydämen ja sanattoman surun verhoaman rohkeuden.",
+      "emberfall": {
+        "name": "Mardis",
+        "title": "Mardis Drasukun",
+        "welcome": "Palaat nyt hahmona Mardis. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Mardis hoiti väestönsuojaa ja järjesti ruokaa ja vettä piirityksen aikana. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "46": {
+      "name": "Celebrimbor",
+      "title": "Celebrimbor, vasaran perillinen",
+      "welcome": "Tartut työkaluihisi, loistava seppä. Kätesi ovat taitavat ja varot ylpeyden varjoa.",
+      "description": "Fëanorin pojanpoika Celebrimbor on lahjakas seppä, jonka sydäntä ylpeys on haavoittanut vähemmän kuin hänen isoisänsä sydäntä. Hänen kätensä takovat hopeasta ja kullasta salattuja kohtaloita. Hän elää vielä nuoruuden viattomuudessa, mutta kohtalo varjostaa jokaista vasaraniskua. Tulevissa Mahtisormuksissa loisto ja vaara punoutuvat yhteen. Hänen teoissaan kaikuu suvun katkera perintö, vaikka hänen sydämensä on jalompi. Hän muovaa kohtaloita yli kuolevaisten eliniän, ja petos tahraa hänen luomansa kauneuden. Hänet muistetaan Fëanorin jälkeen suurimpana seppänä, taidon traagisena perillisenä.",
+      "emberfall": {
+        "name": "Ferrik",
+        "title": "Ferrik, vasaran perillinen",
+        "welcome": "Palaat nyt hahmona Ferrik. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Ferrik oli nuori käsityöläisten johtaja ja kokosi työkaluja uudelleen romun osista. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "47": {
+      "name": "Aegnor",
+      "title": "Aegnor Liekkisilmä",
+      "welcome": "Liekkisilmäinen ruhtinas, Dorthonionin kukkuloilla paloivat rinnassasi rakkaus ja sota. Pala jälleen.",
+      "description": "Finarfinin liekkisilmäisen neljännen pojan Aegnorin henki paloi kuin pohjoisen tulet, joita hän torjui veljensä Angrodin rinnalla Dorthonionin mäntyisillä korkeuksilla. Hän kantoi salaista haavaa. Hän rakasti viisasta, kuolevaista Andrethia, mutta näki tulevan tuhon eikä koskaan pyytänyt tätä omakseen. Kun Bragollach päästi liekkivirtansa valloilleen, hän seisoi taipumatta palavilla rinteillä, kunnes tuli vei sekä ruumiin että urheuden. Aegnorin raju liekki sammui liian pian, mutta kipinä hehkuu yhä hämärän surullisissa lauluissa.",
+      "emberfall": {
+        "name": "Tavrek",
+        "title": "Tavrek Liekkisilmä",
+        "welcome": "Palaat nyt hahmona Tavrek. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Tavrek oli ylängön vartiomies ja valvoi uuneille johtavia kulkureittejä. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "48": {
+      "name": "Angrod",
+      "title": "Angrod, pohjoisen sanansaattaja",
+      "welcome": "Pohjoisten rajamaiden vartija, toit raskaita viestejä ja valvoit vielä raskaampia öitä. Molemmista on sinulle apua syvyyksissä.",
+      "description": "Finarfinin järkkymätön kolmas poika Angrod vartioi tarkoin silmin pohjoisia rajamaita. Hänen neuvonsa yhdistivät noldorin ja sindarin erilleen ajautuneita sukuja. Hän vei Thingolin vartioituihin saleihin tiedon maanpakolaisten tulosta ja puhui suoraan oman heimon surmasta, jonka sovinnaisemmat kielet olisivat salanneet. Pitkät piiritysvuodet hän puolusti Dorthonionia Aegnorin rinnalla. Kun Bragollachin tuli ryöppysi mäntyjen ylle, hän kaatui veljensä vierelle. Sanassaan ja miekassaan luotettavan Angrodin vartio päättyi tuleen ja suruun.",
+      "emberfall": {
+        "name": "Tavrik",
+        "title": "Tavrik, pohjoisen sanansaattaja",
+        "welcome": "Palaat nyt hahmona Tavrik. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Tavrik oli toinen vartiomies ja piti varoitustulet palamassa. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "49": {
+      "name": "Orodreth",
+      "title": "Orodreth, Nargothrondin kuningas",
+      "welcome": "Varovainen Nargothrondin kuningas, harkintasi varjeli pitkään muurejasi. Nyt sen on lähdettävä mukaasi maailmalle.",
+      "description": "Finarfinin sukuun kuuluva varovainen Orodreth sai Nargothrondin kruunun, kun Finrod kuoli Sauronin kuilussa kuolevaiselle ystävälleen uskollisena. Orodreth keräsi salassa voimia ja karttoi avointa sotaa. Hän vartioi Narogin solisevien vesien alle louhittuja saleja. Túrinin ylpeys ja Glaurungin viekkaus repivät kuitenkin salaisuuden verhot. Orodreth kaatui Tumhaladin verisellä kentällä, hänen salinsa tuhottiin ja Finduilas raahattiin pimeyteen. Lohikäärmeen alla joki virtasi punaisena. Varovaisen vartijan muurit eivät voineet pidättää tuhoa.",
+      "emberfall": {
+        "name": "Orsel",
+        "title": "Orsel, Vellin altaan kuningas",
+        "welcome": "Palaat nyt hahmona Orsel. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Orsel oli varovainen hallintomies, jonka vastuulla oli alemman altaan selviytyminen. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    },
+    "50": {
+      "name": "Durin",
+      "title": "Durin Kuolematon",
+      "welcome": "Kuolematon, ensimmäisenä herännyt, seitsemän tähteä odottaa Peilijärvessä. Kivi muistaa kuninkaansa.",
+      "description": "Aulë loi Durinin, Seitsemän Isän vanhimman, salassa ennen haltioiden ja ihmisten ensimmäistä henkäystä. Hänet pantiin nukkumaan kiven alle, kunnes Ilúvatar salli hänen herätä. Ensimmäisenä kääpiöistä hän heräsi Gundabadin tähtien alla ja vaelsi mailla, joille kukaan ei ollut astunut. Kheled-zâramin syvyydessä hän näki seitsemän tähden kruunun, lupauksen elävään kallioon louhittavista saleista. Sinne hän rakensi Khazad-dûmin. Sen pylväät ulottuivat vuorten juurille ja ahjot hehkuivat mestarien työstä. Häntä kutsuttiin Kuolemattomaksi, sillä hän palasi sukunsa kautta aikakaudesta toiseen. Kivikansan isän näky Peilijärvellä synnytti valtakunnan, joka kesti kauemmin kuin veden alle vajonnut Beleriand.",
+      "emberfall": {
+        "name": "Dravik",
+        "title": "Dravik Kuolematon",
+        "welcome": "Palaat nyt hahmona Dravik. Muistikammio ei voi palauttaa jokaista muistoa, mutta harjaantuneet kätesi ovat valmiina.",
+        "description": "Dravik oli syvyyksien muurari, jonka työpajan merkeistä tuli halki aikojen säilyneen kaupungin perustamiskirja. Kartholvissa entisen elämäsi taidot voivat auttaa sinua saamaan aamunsiemenet takaisin. Matkan varrella päätökset ovat sinun."
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 
 #include "angband.h"
 #include "ui/ui-language.h"
+#include "object/object-info.h"
 #include "achievements.h"
 #include "externs.h"
 #include "log/log.h"
@@ -23,9 +24,9 @@ void spells2_prompt_label(int binding, const char* fallback, char* buf,
 }
 
 // Function declarations
-void analyze_weapon_properties(int* count, char s[][200], char t[][200], bool good[],
+void analyze_weapon_properties(int* count, char s[][200], char t[][1024], bool good[],
                               bool identify[], int slot, const char* weapon_name);
-void display_attributes(char s[][200], char t[][200], bool good[], int count);
+void display_attributes(char s[][200], char t[][1024], bool good[], int count);
 void identify_revealed_items(bool identify[]);
 
 typedef struct self_knowledge_capture
@@ -38,7 +39,7 @@ typedef struct self_knowledge_capture
 } self_knowledge_capture;
 
 static void self_knowledge_capture_free(self_knowledge_capture* capture);
-static bool self_knowledge_capture_build(char s[][200], char t[][200],
+static bool self_knowledge_capture_build(char s[][200], char t[][1024],
     bool good[], int count, self_knowledge_capture* capture);
 static bool self_knowledge_capture_reflow(self_knowledge_capture* capture,
     int width);
@@ -131,7 +132,7 @@ bool self_knowledge_display_pending(void)
     return true;
 }
 
-static bool self_knowledge_capture_render_body(char s[][200], char t[][200],
+static bool self_knowledge_capture_render_body(char s[][200], char t[][1024],
     bool good[], int count)
 {
     int term_wid = 80;
@@ -183,7 +184,7 @@ static bool self_knowledge_capture_render_body(char s[][200], char t[][200],
     return Term && line < Term->hgt - 1;
 }
 
-static bool self_knowledge_capture_build(char s[][200], char t[][200],
+static bool self_knowledge_capture_build(char s[][200], char t[][1024],
     bool good[], int count, self_knowledge_capture* capture)
 {
     term scratch;
@@ -400,7 +401,7 @@ static void self_knowledge_capture_view(self_knowledge_capture* capture)
         int page_rows;
         int dir;
         char ch;
-        char footer[96];
+        char footer[256];
 
         Term_get_size(NULL, &term_hgt);
         if (term_hgt < 3)
@@ -411,15 +412,15 @@ static void self_knowledge_capture_view(self_knowledge_capture* capture)
         if (steamdeck_controls_active())
         {
             char back_label[16];
-            char prompt_full[96];
-            char prompt_short[80];
+            char prompt_full[256];
+            char prompt_short[128];
             const char* variants[2];
 
             spells2_prompt_label(steamdeck_back_key(), "B", back_label,
                 sizeof(back_label));
             strnfmt(prompt_full, sizeof(prompt_full),
-                "D-pad scroll  %s close", back_label);
-            strnfmt(prompt_short, sizeof(prompt_short), "%s close",
+                ui_text("D-pad scroll  %s close"), back_label);
+            strnfmt(prompt_short, sizeof(prompt_short), ui_text("%s close"),
                 back_label);
             variants[0] = prompt_full;
             variants[1] = prompt_short;
@@ -429,8 +430,8 @@ static void self_knowledge_capture_view(self_knowledge_capture* capture)
         else
         {
             const char* variants[] = {
-                "Esc close  Dir scroll",
-                "Esc close"
+                ui_text("Esc close  Dir scroll"),
+                ui_text("Esc close")
             };
             terminal_prompt_pick_variant(footer, sizeof(footer), 80, false,
                 variants, N_ELEMENTS(variants));
@@ -439,7 +440,7 @@ static void self_knowledge_capture_view(self_knowledge_capture* capture)
         sdl_description_overlay_set_footer(footer, true);
         sdl_description_overlay_set_footer_gap(true);
         sdl_description_overlay_clear_footer_actions();
-        sdl_description_overlay_add_footer_action(ESCAPE, "Esc close");
+        sdl_description_overlay_add_footer_action(ESCAPE, ui_text("Esc close"));
 
         if (!sdl_description_overlay_present(capture->attrs, capture->chars,
                 NULL, NULL, capture->story, NULL, capture->width,
@@ -542,37 +543,37 @@ static void self_knowledge_capture_view(self_knowledge_capture* capture)
     ui_scroll_area_clear();
 }
 
-// Flags with descriptions
-flag_name info_flags_desc[] = {
-{"Will Affinity is at 3, and never affected by curses", UNQ, UNQ_EARENDIL},
-{ "Artefacts use 2 forge charges. Fire and light items are easier to make.", UNQ, UNQ_SMT_FEANOR },
-{ "Majesty ability is 1.5x effective", UNQ, UNQ_WIL_FIN },
-{ "Song of Staying is twice effective", UNQ, UNQ_SNG_FIN },
-{ "Song of Lórien is 1.5x effective", UNQ, UNQ_SNG_LUT },
-{ "Horns are twice effective", UNQ, UNQ_WIL_TUOR },
-{ "Song of Threshold and Gem of Warding are twice effective", UNQ, UNQ_SNG_MEL },
-{ "Can create very sharp items, easier to create sharp and accurate items", UNQ, UNQ_SMT_TELCHAR },
-{ "Using 3 forge charges can create mithril items without mithril", UNQ, UNQ_SMT_GAMIL },
-{ "All rings cost 30% less to create and ring slots are treated as major slots", UNQ, UNQ_SMT_CELEBRIMBOR },
-{ "Song of Slaying is twice effective", UNQ, UNQ_SNG_HURIN },
-{ "Song of Mastery is 1.75x effective", UNQ, UNQ_SNG_THINGOL },
-{ "Starts with all stealth skills", UNQ, UNQ_MIM },
-{ "Melee abilities are twice effective, better at one-handed combat", UNQ, UNQ_MEL_MAEDHROS },
-{ "Will abilities are twice effective, can break fate-cursed items", UNQ, UNQ_WIL_TURIN },
-{ "Song of Disguise checks add your Perception skill", UNQ, UNQ_SNG_TURGON },
-{ "Song skill is not reduced for woven minor themes", UNQ, UNQ_WOVEN_MASTER },
-{ "If you die story death counter is not increased", RHF, RHF_GIFTERU },
-{ "Deppending on the number of Silmarils retrieved there is a chance to murder your kin", RHF, RHF_KINSLAYER },
-{ "You get more complex curses", RHF, RHF_CURSE },
-{ "Can steal a Silmaril in the end", RHF, RHF_TREACHERY },
-{ "Decreased ability price", RHF, RHF_FREE },
-{ "Encounter more dangerous creatures", RHF, RHF_MOR_CURSE },
-{ "Kheled-zaram gives +30 bonus to identification", RHF, RHF_KHELED_ZARAM },
-{ "Each positive Smithing affinity level adds +1 to the attributes used for Smithing", RHF,
-    RHF_DWARVEN_SMITHING }
+/* Keep the self-knowledge report in step with the descriptions on
+ * the character sheet, including terms that change with the UI language. */
+static const flag_name info_flags_desc[] = {
+    { "Master Artisan", UNQ, UNQ_SMT_FEANOR },
+    { "Creator of Galvorn", UNQ, UNQ_SMT_EOL },
+    { "Chosen of Ulmo", UNQ, UNQ_WIL_TUOR },
+    { "Indomitable Will", UNQ, UNQ_EARENDIL },
+    { "Oromë Himself", UNQ, UNQ_WIL_FIN },
+    { "Songs of Power", UNQ, UNQ_SNG_FIN },
+    { "Elven Dance", UNQ, UNQ_SNG_LUT },
+    { "Girdle of Melian", UNQ, UNQ_SNG_MEL },
+    { "Creator of Angrist", UNQ, UNQ_SMT_TELCHAR },
+    { "Old Master", UNQ, UNQ_SMT_GAMIL },
+    { "Ring Master", UNQ, UNQ_SMT_CELEBRIMBOR },
+    { "Aure entuluva", UNQ, UNQ_SNG_HURIN },
+    { "Voice of the Girdle", UNQ, UNQ_SNG_THINGOL },
+    { "Forgotten", UNQ, UNQ_MIM },
+    { "One Handed", UNQ, UNQ_MEL_MAEDHROS },
+    { "Agarwaen", UNQ, UNQ_WIL_TURIN },
+    { "Shadow Walker", UNQ, UNQ_SNG_TURGON },
+    { "Minstrel", UNQ, UNQ_MINSTREL },
+    { "Woven Master", UNQ, UNQ_WOVEN_MASTER },
+    { "Gift of Eru", RHF, RHF_GIFTERU },
+    { "Seafarer", RHF, RHF_FREE },
+    { "Dwarven Smithing", RHF, RHF_DWARVEN_SMITHING },
+    { "Kinslayer", RHF, RHF_KINSLAYER },
+    { "Treacherous", RHF, RHF_TREACHERY },
+    { "Doom of Mandos", RHF, RHF_CURSE },
+    { "Morgoth Curse", RHF, RHF_MOR_CURSE },
+    { "Kheled-zâram", RHF, RHF_KHELED_ZARAM },
 };
-
-const size_t info_flags_desc_n = sizeof(info_flags_desc) / sizeof(info_flags_desc[0]);
 
 /*
  * Increase player's hit points by the given percentage of maximum, notice
@@ -1032,7 +1033,10 @@ static bool render_resistance_summary(const char* text)
     text_out_indent = 1;
     text_out_wrap = Term->wid - 4;
 
-    text_out_c(TERM_WHITE, prefix);
+    /* Parse the canonical list first. Translated names may contain
+     * spaces or punctuation and must not determine a resistance's color. */
+    text_out_c(TERM_WHITE, prefix == prefix_resist ? ui_text("Resists: ")
+        : prefix == prefix_vuln ? ui_text("Vulnerable: ") : ui_text("No resistance: "));
 
     const char* p = list;
     while (*p)
@@ -1046,7 +1050,15 @@ static bool render_resistance_summary(const char* text)
             if (len > cap)
                 len = cap;
             SDL_strlcpy(token, p, len + 1);
-            text_out_c(resist_color(token), token);
+            byte color = resist_color(token);
+            char* tier = strstr(token, " (x");
+            if (tier) *tier = '\0';
+            text_out_c(color, ui_text(token));
+            if (tier)
+            {
+                *tier = ' ';
+                text_out_c(color, tier);
+            }
         }
 
         if (!comma)
@@ -1082,7 +1094,7 @@ void self_knowledge(void)
     enum { MAX_ROWS = 64 + S_MAX * ABILITIES_MAX + 128 };
     typedef struct {
         char summary[MAX_ROWS][200];
-        char detail[MAX_ROWS][200];
+        char detail[MAX_ROWS][1024];
         bool good[MAX_ROWS];
     } knowledge_lines;
     knowledge_lines* lines = mem_alloc(knowledge_lines);
@@ -1092,7 +1104,7 @@ void self_knowledge(void)
         return;
     }
     char (*s)[200] = lines->summary;
-    char (*t)[200] = lines->detail;
+    char (*t)[1024] = lines->detail;
     bool* good = lines->good;
     bool identify[INVEN_TOTAL];
 
@@ -1131,22 +1143,31 @@ void self_knowledge(void)
     if (p_ptr->diseased)
     {
         disease_identify();
-        strnfmt(s[i], sizeof(s[i]), "Disease: %s",
+        bool cure_known = (p_ptr->disease_knowledge & DISEASE_KNOWN_CURE) != 0;
+        char remedies[768];
+        disease_remedy_list(remedies, sizeof(remedies),
+            cure_known ? disease_cure_name() : NULL, ui_text(" or "));
+        strnfmt(s[i], sizeof(s[i]), ui_text("Disease: %s"),
             (p_ptr->disease_knowledge & DISEASE_KNOWN_NAME)
-                ? disease_name() : "Unknown");
-        if (p_ptr->disease_knowledge & DISEASE_KNOWN_CURE)
+                ? ui_text(lore_text(disease_name())) : ui_text("Unknown"));
+
+        size_t used = 0;
+        if (!cure_known)
+            strnfcat(t[i], sizeof(t[i]), &used, "%s ", ui_text("Herb cure: Unknown."));
+        else if (disease_is_angband_plague())
         {
-            if (disease_is_angband_plague())
-                strnfmt(t[i], sizeof(t[i]),
-                    "Herb cure: Healing only. Potions of Healing or Miruvor also cure it. A cure herb replaces its usual effects and nourishment.");
-            else
-                strnfmt(t[i], sizeof(t[i]),
-                    "Cure: a herb of %s%s, or a potion of Healing or Miruvor. A cure herb replaces its usual effects and nourishment.",
-                    disease_cure_name(), p_ptr->disease_cure == SV_FOOD_HEALING
-                        ? "" : " or Healing");
+            char herb[256];
+            if (!object_kind_translated_name(herb, sizeof(herb),
+                    lookup_kind(TV_FOOD, SV_FOOD_HEALING)))
+                strnfmt(herb, sizeof(herb), "Herb of Healing");
+            strnfcat(t[i], sizeof(t[i]), &used, ui_text("Herb cure: %s only."), herb);
+            strnfcat(t[i], sizeof(t[i]), &used, " ");
         }
-        else
-            strnfmt(t[i], sizeof(t[i]), "Herb cure: Unknown. A herb of Healing cures every disease, as do potions of Healing or Miruvor. Cure herbs replace their usual effects and nourishment.");
+        strnfcat(t[i], sizeof(t[i]), &used,
+            cure_known ? ui_text("Cures: %s.") : ui_text("Remedies for all diseases: %s."), remedies);
+        strnfcat(t[i], sizeof(t[i]), &used, " %s",
+            ui_text("A healing herb restores only the attributes lost to the disease. "
+                    "It provides no nourishment or other effects when used as a cure."));
         good[i] = false;
         i++;
     }
@@ -1157,10 +1178,10 @@ void self_knowledge(void)
         for (j = 0; j < DISEASE_NAME_COUNT; j++)
             if (p_ptr->disease_immunity & (1u << j))
                 immune_count++;
-        strnfmt(s[i], sizeof(s[i]), "Disease immunity: %d/%d",
+        strnfmt(s[i], sizeof(s[i]), ui_text("Disease immunity: %d/%d"),
             immune_count, DISEASE_NAME_COUNT);
-        strnfmt(t[i], sizeof(t[i]),
-            "Cured diseases cannot infect you again during this run.");
+        strnfmt(t[i], sizeof(t[i]), "%s",
+            ui_text("Cured diseases cannot infect you again during this run."));
         good[i] = true;
         i++;
     }
@@ -1210,7 +1231,7 @@ void self_knowledge(void)
     u32b unq_bits = c_info[p_ptr->pcharacter].flags_u;
     int cand[64], n = 0;
 
-    for (size_t idx = 0; idx < info_flags_desc_n && n < 64; idx++) {
+    for (size_t idx = 0; idx < N_ELEMENTS(info_flags_desc) && n < 64; idx++) {
         const flag_name *d = &info_flags_desc[idx];
         if ((d->set == RHF && (rhf_bits & d->flag)) ||
             (d->set == UNQ && (unq_bits & d->flag))) {
@@ -1224,12 +1245,12 @@ void self_knowledge(void)
     if (show_curse) {
         int pick = active_ids[rand_int(n_active)];
         curse_type *c = &cu_info[pick];
-        cptr cname = cu_name + c->name;
-        cptr cdesc = cu_text + c->text;
-        cptr cpower = cu_text + c->power;
+        cptr cname = ui_effect_text(cu_name + c->name);
+        cptr cdesc = ui_effect_text(cu_text + c->text);
+        cptr cpower = ui_effect_text(cu_text + c->power);
 
-        strnfmt(s[i], 200, "A shadow upon you: %s", cname);
-        strnfmt(t[i], 200, "%s  %s", cdesc, cpower);
+        strnfmt(s[i], sizeof(s[i]), ui_text("A shadow upon you: %s"), cname);
+        strnfmt(t[i], sizeof(t[i]), "%s  %s", cdesc, cpower);
         good[i] = false;
         i++;
         CURSE_SEEN_SET(pick);
@@ -1238,59 +1259,57 @@ void self_knowledge(void)
     // Character traits are self-knowledge, so always show every active trait.
     for (int trait = 0; trait < n; trait++) {
         const flag_name *d = &info_flags_desc[cand[trait]];
-        strnfmt(s[i], 200, "Character trait");
-        strnfmt(t[i], 200, "%s", d->name);
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("Character trait"));
+        cptr description = d->set == RHF && d->flag == RHF_KHELED_ZARAM
+            ? ui_text("Item identification +30")
+            : character_sheet_trait_description(d->name);
+        strnfmt(t[i], sizeof(t[i]), "%s", description);
         good[i] = true;
         i++;
     }
 
     // Equipment-based traits
     if (f2 & TR2_TRAITOR) {
-        strnfmt(s[i], 80, "You feel doom hastening toward you");
-        strnfmt(t[i], 80, "(you will be betrayed)");
-        good[i] = false; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("You feel doom hastening toward you."));
+        strnfmt(t[i], sizeof(t[i]), "%s", ui_text("(you will be betrayed)"));
+        good[i++] = false;
     }
 
     if (f3 & TR3_CHEAT_DEATH) {
-        strnfmt(s[i], 80, "You are protected from serious harm");
-        strnfmt(t[i], 80, "(you will survive a killing blow)");
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("You are protected from a killing blow."));
+        good[i++] = true;
     }
 
     if (f3 & TR3_AVOID_TRAPS) {
-        strnfmt(s[i], 80, "Your feet do not trigger traps");
-        strnfmt(t[i], 80, "(does not protect from webs, roosts and pits)");
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("Your feet do not trigger traps."));
+        strnfmt(t[i], sizeof(t[i]), "%s", ui_text("(Webs, roosts and pits still affect you.)"));
+        good[i++] = true;
     }
 
     if (medic > 0) {
-        strnfmt(s[i], 80, "You gain extra health from healing items");
-        strnfmt(t[i], 80, "(%d%%)", 33 * medic);
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("You gain extra health from healing items."));
+        strnfmt(t[i], sizeof(t[i]), "(%d%%)", 33 * medic);
+        good[i++] = true;
     }
 
     if (f3 & TR3_STAND_FAST) {
-        strnfmt(s[i], 80, "You stand fast against your foes");
-        strnfmt(t[i], 80, "(you cannot be moved by enemy abilities)");
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("Enemy abilities cannot move you."));
+        good[i++] = true;
     }
 
     if (p_ptr->see_inv > 0) {
-        strnfmt(s[i], 80, "You can see invisible creatures");
-        t[i][0] = '\0';
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("You can see invisible creatures."));
+        good[i++] = true;
     }
 
     if (p_ptr->free_act > 0) {
-        strnfmt(s[i], 80, "You move freely");
-        t[i][0] = '\0';
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("You move freely."));
+        good[i++] = true;
     }
 
     if (p_ptr->regenerate > 0) {
-        strnfmt(s[i], 80, "You regenerate quickly");
-        t[i][0] = '\0';
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("You regenerate quickly."));
+        good[i++] = true;
     }
 
     {
@@ -1301,10 +1320,9 @@ void self_knowledge(void)
 
         if (p_ptr->depth == UTUMNO_DEPTH)
         {
-            strnfmt(s[i], 80, "Utumno weakens your resistance to fire and cold");
-            strnfmt(t[i], 80, "(-1 to each throughout this level)");
-            good[i] = false;
-            i++;
+            strnfmt(s[i], sizeof(s[i]), "%s",
+                ui_text("Fire and cold resistance are reduced by 1 throughout this level."));
+            good[i++] = false;
         }
 
         resist_buf[0] = '\0';
@@ -1421,133 +1439,100 @@ void self_knowledge(void)
     }
 
     // Player state information
-    if (p_ptr->pspeed < 2) {
-        strnfmt(s[i], 80, "You are moving slowly");
-        strnfmt(t[i], 80, "(speed %d)", p_ptr->pspeed);
-        good[i] = false; i++;
-    } else if (p_ptr->pspeed > 2) {
-        strnfmt(s[i], 80, "You are moving quickly");
-        strnfmt(t[i], 80, "(speed %d)", p_ptr->pspeed);
-        good[i] = true; i++;
+    if (p_ptr->pspeed != 2) {
+        strnfmt(s[i], sizeof(s[i]), "%s", p_ptr->pspeed < 2
+            ? ui_text("You are moving slowly.") : ui_text("You are moving quickly."));
+        strnfmt(t[i], sizeof(t[i]), "(%s %d)", ui_text("Speed"), p_ptr->pspeed);
+        good[i++] = p_ptr->pspeed > 2;
     }
 
     if (p_ptr->stealth_mode) {
-        strnfmt(s[i], 80, "You are moving carefully");
-        strnfmt(t[i], 80, "(+5 Stealth)");
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("You are moving carefully."));
+        strnfmt(t[i], sizeof(t[i]), "(+5 %s)", ui_text("Stealth"));
+        good[i++] = true;
     }
 
-    // Hunger effects
     if (p_ptr->hunger < 0) {
-        strnfmt(s[i], 80, "You grow hungry %sslowly", (p_ptr->hunger < -1) ? "very " : "");
-        strnfmt(t[i], 80, "(1/%d the normal rate)", int_exp(3, -p_ptr->hunger));
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", p_ptr->hunger < -1
+            ? ui_text("You grow hungry very slowly.") : ui_text("You grow hungry slowly."));
+        strnfmt(t[i], sizeof(t[i]), ui_text("(1/%d of the normal rate)"), int_exp(3, -p_ptr->hunger));
+        good[i++] = true;
     } else if (p_ptr->hunger > 0) {
-        strnfmt(s[i], 80, "You burn with a%s unnatural hunger", (p_ptr->hunger > 1) ? " most" : "n");
-        strnfmt(t[i], 80, "(%d times the normal rate)", int_exp(3, p_ptr->hunger));
-        good[i] = false; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", p_ptr->hunger > 1
+            ? ui_text("You feel an overwhelming hunger.") : ui_text("You feel an unnatural hunger."));
+        strnfmt(t[i], sizeof(t[i]), ui_text("(%d times the normal rate)"), int_exp(3, p_ptr->hunger));
+        good[i++] = false;
     }
 
-    // Status effects
-    struct { bool condition; const char* text; const char* detail; bool is_good; } status_effects[] = {
-        {p_ptr->blind, "You cannot see", "", false},
-        {p_ptr->image, "You are hallucinating", "", false},
-        {p_ptr->confused, "You are confused", "", false},
-        {p_ptr->afraid, "You are terrified", "", false},
-        {p_ptr->cut, "You are bleeding", "", false},
-        {p_ptr->poisoned, "You are poisoned", "", false},
-        {p_ptr->rage, "You are in a dark rage", "", false},
-        {0, NULL, NULL, false} // Sentinel
+    const struct { bool active; cptr label; } statuses[] = {
+        {p_ptr->blind, "Blind"},
+        {p_ptr->image, "Hallucinating"},
+        {p_ptr->confused, "Confused"},
+        {p_ptr->afraid, "Afraid"},
+        {p_ptr->cut, "Bleeding"},
+        {p_ptr->poisoned, "Poisoned"},
+        {p_ptr->rage, "Rage"},
     };
-
-    for (int idx = 0; status_effects[idx].text; idx++) {
-        if (status_effects[idx].condition) {
-            strnfmt(s[i], 80, "%s", status_effects[idx].text);
-            strnfmt(t[i], 80, "%s", status_effects[idx].detail);
-            good[i] = status_effects[idx].is_good;
-            i++;
-        }
+    for (size_t idx = 0; idx < N_ELEMENTS(statuses); ++idx) {
+        if (!statuses[idx].active) continue;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text(statuses[idx].label));
+        good[i++] = false;
     }
 
-    // Stun with special handling
     if (p_ptr->stun) {
-        strnfmt(s[i], 80, "You are %sstunned", (p_ptr->stun > 50) ? "heavily " : "");
-        strnfmt(t[i], 80, "(-%d to all skills)", (p_ptr->stun <= 50) ? 2 : 4);
-        good[i] = false; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", p_ptr->stun >= 50
+            ? ui_text("You are heavily stunned.") : ui_text("You are stunned."));
+        strnfmt(t[i], sizeof(t[i]), ui_text("(-%d to all skills)"), p_ptr->stun < 50 ? 2 : 4);
+        good[i++] = false;
     }
 
-    // Temporary stat boosts
-    struct { bool condition; const char* text; const char* detail; } temp_stats[] = {
-        {p_ptr->tmp_str, "You feel stronger", "(+3 Strength)"},
-        {p_ptr->tmp_dex, "You feel more agile", "(+3 Dexterity)"},
-        {p_ptr->tmp_con, "You feel more resilient", "(+3 Constitution)"},
-        {p_ptr->tmp_gra, "You feel more attuned to the world", "(+3 Grace)"},
-        {p_ptr->tmp_per, "Your perceptions are heightened", "(+10 Perception)"},
-        {0, NULL, NULL} // Sentinel
+    const struct { bool active; cptr text; cptr stat; int bonus; } boosts[] = {
+        {p_ptr->tmp_str, "You feel stronger.", "Strength", 3},
+        {p_ptr->tmp_dex, "You feel more agile.", "Dexterity", 3},
+        {p_ptr->tmp_con, "You feel more resilient.", "Constitution", 3},
+        {p_ptr->tmp_gra, "You feel more attuned to the world.", "Grace", 3},
+        {p_ptr->tmp_per, "You feel your perceptions sharpen.", "Perception", 10},
     };
-
-    for (int idx = 0; temp_stats[idx].text; idx++) {
-        if (temp_stats[idx].condition) {
-            strnfmt(s[i], 80, "%s", temp_stats[idx].text);
-            strnfmt(t[i], 80, "%s", temp_stats[idx].detail);
-            good[i] = true;
-            i++;
-        }
+    for (size_t idx = 0; idx < N_ELEMENTS(boosts); ++idx) {
+        if (!boosts[idx].active) continue;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text(boosts[idx].text));
+        strnfmt(t[i], sizeof(t[i]), "(%+d %s)", boosts[idx].bonus, ui_text(boosts[idx].stat));
+        good[i++] = true;
     }
 
-    // Add equipment stat modifiers
-    const char* stat_names[] = {"Strength", "Dexterity", "Constitution", "Grace"};
-    for (int stat = 0; stat < 4; stat++) {
-        if (p_ptr->stat_equip_mod[stat] != 0) {
-            strnfmt(s[i], 80, "Your %s is affected by your equipment",
-                    (stat == A_STR) ? "strength" : (stat == A_DEX) ? "dexterity" :
-                    (stat == A_CON) ? "constitution" : "grace");
-            strnfmt(t[i], 80, "(%+d %s)", p_ptr->stat_equip_mod[stat], stat_names[stat]);
-            good[i] = (p_ptr->stat_equip_mod[stat] > 0);
-            i++;
-        }
+    const struct { cptr name; int bonus; } equipment[] = {
+        {"Strength", p_ptr->stat_equip_mod[A_STR]},
+        {"Dexterity", p_ptr->stat_equip_mod[A_DEX]},
+        {"Constitution", p_ptr->stat_equip_mod[A_CON]},
+        {"Grace", p_ptr->stat_equip_mod[A_GRA]},
+        {"Melee", mel}, {"Archery", arc}, {"Stealth", stl},
+    };
+    for (size_t idx = 0; idx < N_ELEMENTS(equipment); ++idx) {
+        if (!equipment[idx].bonus) continue;
+        strnfmt(s[i], sizeof(s[i]), "%s", ui_text("Equipment modifier"));
+        strnfmt(t[i], sizeof(t[i]), "(%+d %s)", equipment[idx].bonus, ui_text(equipment[idx].name));
+        good[i++] = equipment[idx].bonus > 0;
     }
-
-    // Add skill modifiers
-    if (mel != 0) {
-        strnfmt(s[i], 80, "Your melee is affected by your equipment");
-        strnfmt(t[i], 80, "(%+d Melee)", mel);
-        good[i] = (mel > 0); i++;
-    }
-    if (arc != 0) {
-        strnfmt(s[i], 80, "Your archery is affected by your equipment");
-        strnfmt(t[i], 80, "(%+d Archery)", arc);
-        good[i] = (arc > 0); i++;
-    }
-    if (stl != 0) {
-        strnfmt(s[i], 80, "Your stealth is affected by your equipment");
-        strnfmt(t[i], 80, "(%+d Stealth)", stl);
-        good[i] = (stl > 0); i++;
-    }
-
-    // Light effects
-    if (light > 0) {
-        strnfmt(s[i], 80, "Your equipment glows with an inner light");
-        strnfmt(t[i], 80, "(%+d radius)", light);
-        good[i] = true; i++;
-    } else if (light < 0) {
-        strnfmt(s[i], 80, "Your equipment radiates an unnatural darkness");
-        strnfmt(t[i], 80, "(%+d radius)", light);
-        good[i] = false; i++;
+    if (light) {
+        strnfmt(s[i], sizeof(s[i]), "%s", light > 0
+            ? ui_text("Your equipment glows with an inner light.")
+            : ui_text("Your equipment radiates an unnatural darkness."));
+        strnfmt(t[i], sizeof(t[i]), ui_text("(%+d light radius)"), light);
+        good[i++] = light > 0;
     }
 
     // Analyze weapons and equipment for special properties
-    analyze_weapon_properties(&i, s, t, good, identify, INVEN_WIELD, "weapon");
+    analyze_weapon_properties(&i, s, t, good, identify, INVEN_WIELD, "Weapon");
     if (p_ptr->mds2 > 0) {
-        analyze_weapon_properties(&i, s, t, good, identify, INVEN_ARM, "off-hand weapon");
+        analyze_weapon_properties(&i, s, t, good, identify, INVEN_ARM, "Off-hand");
     }
-    analyze_weapon_properties(&i, s, t, good, identify, INVEN_BOW, "bow");
+    analyze_weapon_properties(&i, s, t, good, identify, INVEN_BOW, "Bow");
 
     // Add abilities from equipment
     for (j = 0; j < S_MAX; j++) {
         for (k = 0; k < ABILITIES_MAX; k++) {
             if (p_ptr->have_ability[j][k] && !p_ptr->innate_ability[j][k]) {
-                strnfmt(s[i], 80, "Your equipment grants you the ability: %s",
+                strnfmt(s[i], sizeof(s[i]), ui_text("Your equipment grants you the ability: %s"),
                         ability_display_name(&b_info[ability_index(j, k)]));
                 t[i][0] = '\0'; // No detail text
                 good[i] = true;
@@ -1565,7 +1550,7 @@ void self_knowledge(void)
 }
 
 // Helper function to analyze weapon properties
-void analyze_weapon_properties(int* count, char s[][200], char t[][200], bool good[],
+void analyze_weapon_properties(int* count, char s[][200], char t[][1024], bool good[],
                               bool identify[], int slot, const char* weapon_name)
 {
     object_type* o_ptr = &inventory[slot];
@@ -1576,105 +1561,81 @@ void analyze_weapon_properties(int* count, char s[][200], char t[][200], bool go
     object_flags4(o_ptr, &f1, &f2, &f3, &f4);
     int i = *count;
 
-    // Special attack bonuses
-    if (f1 & TR1_SHARPNESS) {
-        identify[slot] = true;
-        strnfmt(s[i], 200, "Your %s cuts easily through armour", weapon_name);
-        strnfmt(t[i], 200, "(ignore 50%% of protection)");
-        good[i] = true; i++;
+    /* The weapon label is independent of the effect sentence. In many
+     * languages "bow" and "weapon" need different articles or verb forms. */
+    cptr label = ui_text(weapon_name);
+    if (f1 & (TR1_SHARPNESS | TR1_SHARPNESS2)) {
+        strnfmt(s[i], sizeof(s[i]), "%s — %s", label, ui_text("Sharpness"));
+        strnfmt(t[i], sizeof(t[i]), ui_text("(ignores %d%% of Protection)"),
+            (f1 & TR1_SHARPNESS2) ? 100 : 50);
+        good[i++] = true;
     }
-
-    if (f1 & TR1_SHARPNESS2) {
-        identify[slot] = true;
-        strnfmt(s[i], 200, "Your %s cuts exceptionally easily through armour", weapon_name);
-        strnfmt(t[i], 200, "(ignore 100%% of protection)");
-        good[i] = true; i++;
-    }
-
     if (f1 & TR1_VAMPIRIC) {
-        identify[slot] = true;
-        strnfmt(s[i], 200, "Your %s drains life from your enemies", weapon_name);
-        strnfmt(t[i], 200, "(+7 health per kill)");
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s — %s", label, ui_text("Vampiric"));
+        strnfmt(t[i], sizeof(t[i]), ui_text("(+%d health per living enemy killed)"), 7);
+        good[i++] = true;
     }
-
     if (f3 & TR3_ACCURATE) {
-        identify[slot] = true;
-        strnfmt(s[i], 200, "Your %s %s", weapon_name,
-                (slot == INVEN_BOW) ? "fires with unerring precision" : "is unusually well balanced");
-        strnfmt(t[i], 200, "(reroll missed attacks)");
-        good[i] = true; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", label);
+        strnfmt(t[i], sizeof(t[i]), "%s", slot == INVEN_BOW
+            ? ui_text("It fires arrows with unerring precision (misses are rerolled).  ")
+            : ui_text("It is unusually well balanced (misses are rerolled).  "));
+        good[i++] = true;
     }
-
     if (f3 & TR3_CUMBERSOME) {
-        identify[slot] = true;
-        strnfmt(s[i], 200, "Your %s is cumbersome", weapon_name);
-        strnfmt(t[i], 200, "(no critical hits)");
-        good[i] = false; i++;
+        strnfmt(s[i], sizeof(s[i]), "%s", label);
+        strnfmt(t[i], sizeof(t[i]), "%s",
+            ui_text("It is cumbersome (it does not score critical hits).  "));
+        good[i++] = false;
     }
 
-    // Brand effects
-    const char* brand_names[] = {"shocks", "burns", "freezes", "poisons"};
-    u32b brand_flags[] = {TR1_BRAND_ELEC, TR1_BRAND_FIRE, TR1_BRAND_COLD, TR1_BRAND_POIS};
-
-    for (int b = 0; b < 4; b++) {
-        if (f1 & brand_flags[b]) {
-            identify[slot] = true;
-            strnfmt(s[i], 200, "Your %s %s your foes", weapon_name, brand_names[b]);
-            strnfmt(t[i], 200, "(+1 damage die)");
-            good[i] = true; i++;
-        }
-    }
-
-    // Slay effects
-    typedef struct {
-        u32b flag;
-        int flagset;
-        const char* name;
-        bool use_effective;
-    } slay_attr_t;
-
-    const slay_attr_t slays[] = {
-        { TR1_SLAY_ORC, 1, "orcs", false },
-        { TR1_SLAY_TROLL, 1, "trolls", false },
-        { TR1_SLAY_WOLF, 1, "wolves", false },
-        { TR1_SLAY_SPIDER, 1, "spiders", false },
-        { TR1_SLAY_RAUKO, 1, "raukar", false },
-        { TR1_SLAY_DRAGON, 1, "dragons", false },
-        { TR1_SLAY_UNDEAD, 1, "the undead", true },
-        { TR4_SLAY_SERPENT, 4, "serpents", false },
-        { TR4_SLAY_VAMPIRE, 4, "vampires", false },
-        { TR4_SLAY_HORROR, 4, "horrors", true },
-        { TR4_SLAY_CAT, 4, "cats", false },
-        { TR4_SLAY_GIANT, 4, "giants", false },
+    static const struct { u32b flag; cptr name; } brands[] = {
+        { TR1_BRAND_ELEC, "lightning brand" },
+        { TR1_BRAND_FIRE, "fire brand" },
+        { TR1_BRAND_COLD, "cold brand" },
+        { TR1_BRAND_POIS, "poison brand" },
     };
-
-    for (size_t sl = 0; sl < (sizeof(slays) / sizeof(slays[0])); sl++) {
-        u32b flags = (slays[sl].flagset == 4) ? f4 : f1;
-        if (flags & slays[sl].flag) {
-            identify[slot] = true;
-            strnfmt(s[i], 200, "Your %s is especially %s against %s", weapon_name,
-                    slays[sl].use_effective ? "effective" : "deadly", slays[sl].name);
-            strnfmt(t[i], 200, "(+1 damage die)");
-            good[i] = true; i++;
-        }
+    for (size_t j = 0; j < N_ELEMENTS(brands); ++j) {
+        if (!(f1 & brands[j].flag)) continue;
+        strnfmt(s[i], sizeof(s[i]), "%s — %s", label, ui_text(brands[j].name));
+        /* Poison deals delayed damage after protection, not an extra die. */
+        cptr effect = brands[j].flag == TR1_BRAND_POIS
+            ? object_venom_description()
+            : brands[j].flag == TR1_BRAND_ELEC
+                ? ui_text("(+1 damage die unless resisted)")
+                : ui_text("(+1 damage die, +2 against vulnerable foes, none if resisted)");
+        strnfmt(t[i], sizeof(t[i]), "%s", effect);
+        good[i++] = true;
     }
 
-    if (f1 & TR1_SLAY_MAN_OR_ELF) {
-        identify[slot] = true;
-        strnfmt(s[i], 80, "Your %s is especially effective against men", weapon_name);
-        strnfmt(t[i], 80, "(+1 damage die)");
-        good[i] = true; i++;
-        strnfmt(s[i], 80, "Your %s is especially effective against elves", weapon_name);
-        strnfmt(t[i], 80, "(+1 damage die)");
-        good[i] = true; i++;
+    static const struct { u32b f1, f4; cptr name; } slays[] = {
+        { TR1_SLAY_ORC, 0, "orcs" },
+        { TR1_SLAY_TROLL, 0, "trolls" },
+        { TR1_SLAY_WOLF, 0, "wolves" },
+        { TR1_SLAY_SPIDER, 0, "spiders" },
+        { TR1_SLAY_RAUKO, 0, "raukar" },
+        { TR1_SLAY_DRAGON, 0, "dragons" },
+        { TR1_SLAY_UNDEAD, 0, "undead" },
+        { 0, TR4_SLAY_SERPENT, "serpents" },
+        { 0, TR4_SLAY_VAMPIRE, "vampires" },
+        { 0, TR4_SLAY_HORROR, "horrors" },
+        { 0, TR4_SLAY_CAT, "cats" },
+        { 0, TR4_SLAY_GIANT, "giants" },
+        { TR1_SLAY_MAN_OR_ELF, 0, "men" },
+        { TR1_SLAY_MAN_OR_ELF, 0, "elves" },
+    };
+    for (size_t j = 0; j < N_ELEMENTS(slays); ++j) {
+        if (!(f1 & slays[j].f1) && !(f4 & slays[j].f4)) continue;
+        strnfmt(s[i], sizeof(s[i]), "%s — %s", label, ui_text(slays[j].name));
+        strnfmt(t[i], sizeof(t[i]), "%s", ui_text("(+1 damage die)"));
+        good[i++] = true;
     }
-
+    if (i != *count) identify[slot] = true;
     *count = i;
 }
 
 // Helper function to display attributes with scrolling.
-void display_attributes(char s[][200], char t[][200], bool good[], int count)
+void display_attributes(char s[][200], char t[][1024], bool good[], int count)
 {
     self_knowledge_capture capture;
 

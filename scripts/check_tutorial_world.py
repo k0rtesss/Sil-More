@@ -51,7 +51,8 @@ level_partition_kind level_partition_kind_for_point(int y,int x)
 big_cave_type_t level_partition_big_cave_type_for_point(int y,int x)
 { (void)y;(void)x;return cave_type; }
 int silmarils_possessed(void) { return carried_silmarils; }
-void monster_desc(char *buf,size_t size,const monster_type *m,int mode)
+int run_blessing_stack(int id) { (void)id; return 0; }
+void monster_ui_desc(char *buf,size_t size,const monster_type *m,int mode)
 { (void)mode;SDL_snprintf(buf,size,"Monster %d",m->r_idx); }
 
 static const tutorial_context *pending_context(const char *id)

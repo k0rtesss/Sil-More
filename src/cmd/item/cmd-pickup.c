@@ -498,7 +498,7 @@ bool player_channel_floor_staff(object_type* donor, int floor_o_idx)
     p_ptr->redraw |= (PR_EQUIPPY | PR_RESIST);
     p_ptr->window |= (PW_EQUIP | PW_PLAYER_0 | PW_INVEN);
     msg_format("You channel %d %s into your %s (now %d).",
-        gain_uses, ui_text(gain_uses == 1 ? "charge" : "charges"),
+        gain_uses, log_text(gain_uses == 1 ? "charge" : "charges"),
         target_name, combined_uses);
     delete_object_idx(floor_o_idx);
 
@@ -914,7 +914,7 @@ static bool confirm_oil_pickup_overflow(const object_type* o_ptr, int oil_amount
 }
 
 static void format_inventory_limit_reason(char* buf, size_t max,
-    const object_type* incoming, cptr label, int limit)
+    const object_type* incoming, cptr label, int limit, cptr (*translate)(cptr))
 {
     enum inventory_limit_group group = inven_carry_limit_group();
 
@@ -932,21 +932,21 @@ static void format_inventory_limit_reason(char* buf, size_t max,
             needed = inventory_limit_space_for_object(incoming);
         shortage = MAX(used + needed - limit, 0);
         strnfmt(buf, max,
-            ui_text("No room in %s: %d.%d/%d.%d qt used (%d.%d qt left). "
+            translate("No room in %s: %d.%d/%d.%d qt used (%d.%d qt left). "
             "Incoming needs %d.%d qt; short by %d.%d qt."),
-            ui_text(inventory_limit_group_name(group)), used / 10, used % 10,
+            translate(inventory_limit_group_name(group)), used / 10, used % 10,
             limit / 10, limit % 10, left / 10, left % 10,
             needed / 10, needed % 10, shortage / 10, shortage % 10);
     }
     else if (label)
     {
         strnfmt(buf, max,
-            ui_text("No room: you already carry the most %s you can (limit %d)."),
-            label, limit);
+            translate("No room: you already carry the most %s you can (limit %d)."),
+            translate(label), limit);
     }
     else
     {
-        SDL_strlcpy(buf, ui_text("No room: drop something to make space."), max);
+        SDL_strlcpy(buf, translate("No room: drop something to make space."), max);
     }
 }
 
@@ -971,7 +971,7 @@ static pickup_failure_result prompt_replace_light_limit_item(
         sdl_story_font_disable();
 
     if (label)
-        msg_format("You already carry %s (limit %d).", label, limit);
+        msg_format("You already carry %s (limit %d).", log_text(label), limit);
     else
         msg_print("You cannot carry any more of those.");
 
@@ -985,7 +985,7 @@ static pickup_failure_result prompt_replace_light_limit_item(
             char reason[240];
 
             format_inventory_limit_reason(reason, sizeof(reason), incoming,
-                label, limit);
+                label, limit, ui_text);
 
             msg_print("What to replace?");
             chose_replacement = open_inventory_replacement_menu(menu_group,
@@ -1517,7 +1517,7 @@ bool commit_brass_lamp_flask_replacement(int flasks_to_replace, int flask_oil)
             player_gain_lamp_oil(flask_oil, true);
         msg_format("Your lamp replaces %d %s, keeping the oil in "
             "your lamp stores.",
-            discarded, ui_text(discarded == 1 ? "oil flask" : "oil flasks"));
+            discarded, log_text(discarded == 1 ? "oil flask" : "oil flasks"));
         p_ptr->notice |= (PN_COMBINE | PN_REORDER);
         p_ptr->window |= (PW_INVEN | PW_EQUIP | PW_PLAYER_0);
     }
@@ -1948,8 +1948,8 @@ static void report_pack_limit_failure(const char* o_name, bool still)
             strnfmt(english, sizeof(english), fmt, name, status,
                 used / 10, used % 10, limit / 10, limit % 10,
                 left / 10, left % 10);
-            strnfmt(localized, sizeof(localized), localized_fmt, ui_text(name),
-                ui_text(status), used / 10, used % 10, limit / 10, limit % 10,
+            strnfmt(localized, sizeof(localized), localized_fmt, log_text(name),
+                log_text(status), used / 10, used % 10, limit / 10, limit % 10,
                 left / 10, left % 10);
             msg_print_localized(english, localized);
             return;
@@ -1958,7 +1958,7 @@ static void report_pack_limit_failure(const char* o_name, bool still)
         if (label)
         {
             /* Special message for supply weight limit */
-            if (strcmp(label, ui_text("supply weight")) == 0)
+            if (inven_carry_limit_is_supply_weight())
             {
                 msg_format("Your supply cache cannot carry any more weight (limit %d lbs).",
                            limit);
@@ -1966,10 +1966,10 @@ static void report_pack_limit_failure(const char* o_name, bool still)
             }
 
             if (still)
-                msg_format("Your pack still cannot hold more %s (limit %d).", label,
+                msg_format("Your pack still cannot hold more %s (limit %d).", log_text(label),
                            limit);
             else
-                msg_format("Your pack cannot hold more %s (limit %d).", label, limit);
+                msg_format("Your pack cannot hold more %s (limit %d).", log_text(label), limit);
             return;
         }
     }
@@ -2052,11 +2052,11 @@ static bool prompt_replace_pack_item_limit(const object_type* incoming,
     if (inven_carry_limit_group() == INV_LIMIT_PACK
         || inven_carry_limit_group() == INV_LIMIT_HARNESS)
     {
-        char reason[200];
+        char reason[512];
         int incoming_space = inventory_limit_space_for_object(incoming);
 
         format_inventory_limit_reason(reason, sizeof(reason), incoming, label,
-            limit);
+            limit, log_text);
         msg_print(reason);
 
         if (incoming_space > limit)
@@ -2074,7 +2074,7 @@ static bool prompt_replace_pack_item_limit(const object_type* incoming,
         }
     }
     else if (label)
-        msg_format("You already carry %s (limit %d).", label, limit);
+        msg_format("You already carry %s (limit %d).", log_text(label), limit);
     else
         msg_print("You cannot carry any more of those.");
 
@@ -2089,7 +2089,7 @@ static bool prompt_replace_pack_item_limit(const object_type* incoming,
             char reason[240];
 
             format_inventory_limit_reason(reason, sizeof(reason), incoming,
-                label, limit);
+                label, limit, ui_text);
 
             msg_print("What to replace?");
             chose_replacement = open_inventory_replacement_menu(menu_group,

@@ -59,7 +59,7 @@
       "description": "Špinavý zjizvený muž připoutaný ke zdi dlouhým řetězem. Zvedá hlavu a pozorně se rozhlíží.",
       "minimum": "Špinavý zjizvený muž připoutaný ke zdi dlouhým řetězem.",
       "emberfall": {
-        "description": "Dlouhý řetěz poutá horníka ke zdi. Samá špína a jizva, přesto zvedá hlavu a bystře pátrá, únava neotupila pozornost. Sleduje průchod za tebou, naslouchá, zda se nevrací dozorce."
+        "description": "Dlouhý řetěz poutá horníka ke zdi. Je celý pokrytý špínou a jizvami, přesto zvedá hlavu a bystře pátrá kolem sebe. Únava jeho pozornost neotupila. Sleduje průchod za tebou, naslouchá, zda se nevrací dozorce."
       }
     },
     "17": {
@@ -123,7 +123,7 @@
       "minimum": "Číhající tvor z bažin.",
       "emberfall": {
         "name": "Bahenní číhavec",
-        "description": "Nad stojatou vodou se rozevírají bledé prsty jako pavoučí nohy. Z opuštěných usazovacích nádrží vylezl číhavec s poklady z kostí utonulých poutníků. Kolem hladových očí slábne světlo."
+        "description": "Nad stojatou vodou se rozevírají bledé prsty jako pavoučí nohy. Z opuštěných usazovacích nádrží vylezl číhavec s poklady sebranými z kostí utonulých poutníků. Kolem hladových očí slábne světlo."
       }
     },
     "31": {
@@ -131,7 +131,7 @@
       "description": "Bystrooký skřet se zkušeně plíží temnými chodbami a vyhlíží vetřelce. Zahlédne-li tě, vřískotem varuje všechnu havěť v doslechu a vytratí se do stínů.",
       "minimum": "Plíživý skřetí zvěd.",
       "emberfall": {
-        "description": "Na každém rozcestí zvěd naslouchá s malou čepelí u těla. Zná chodby údržby i jejich zámky. Při spatření vetřelce zalehne pronikavý poplach daleko za další ohyb."
+        "description": "Na každém rozcestí zvěd naslouchá s malou čepelí u těla. Zná chodby údržby i jejich zámky. Jakmile zahlédne vetřelce, jeho pronikavý křik se ponese daleko za další zatáčku."
       }
     },
     "32": {
@@ -196,11 +196,11 @@
     },
     "52": {
       "name": "Bílý vlk",
-      "description": "Veliký bílý vlk z ledových pustin severně od Angbandu, kam se bojí i skřeti. Hustý kožich chrání před mrazem, čelisti drtí kosti.",
-      "minimum": "Veliký bílý vlk z ledových pustin severně od Angbandu, kam se bojí i skřeti.",
+      "description": "Veliký bílý vlk z ledových pustin severně od Angbandu, kam se bojí vkročit i skřeti. Hustý kožich chrání před mrazem, čelisti drtí kosti.",
+      "minimum": "Veliký bílý vlk z ledových pustin severně od Angbandu, kam se bojí vkročit i skřeti.",
       "emberfall": {
         "description": "Mohutný vlk s bílou srstí dost hustou pro otevřené severní břehy. Mráz na vousech nevadí. Drží se smečky, rozevírá čelisti k hlubokému kousnutí, až se kořist odvrátí.",
-        "minimum": "Velký bílý vlk z ledových pustin severně od pevnosti Karth, kam se bojí i skřeti."
+        "minimum": "Velký bílý vlk z ledových pustin severně od pevnosti Karth, kam se bojí vkročit i skřeti."
       }
     },
     "53": {
@@ -292,7 +292,7 @@
     },
     "75": {
       "name": "Otrhaný nemrtvý",
-      "description": "Ubohá nemrtvá bytost v cárech dávno zetlelého rubáše. Poklady z hrobu mu ukradli, v planém vzteku bloudí síněmi a chytá živé prsty, jež vysávají obratnost z těla.",
+      "description": "Ubohá nemrtvá bytost v cárech dávno zetlelého rubáše. Poklady z hrobu jí ukradli, v planém vzteku bloudí síněmi a chytá živé prsty, jež vysávají obratnost z těla.",
       "minimum": "Ubohá nemrtvá bytost v cárech dávno zetlelého rubáše.",
       "emberfall": {
         "description": "Z neklidné mrtvoly visí cáry rubáše. Hrobové dary odnesli, zůstal hněv lakomce bez pokladu. Suché prsty činí živé ruce pomalými a neobratnými, poblíž houstne nepřirozená tma."
@@ -332,7 +332,7 @@
       "minimum": "Obludná vosa větší než kterýkoli přirozený hmyz, vyšlechtěná v otrávených jámách Angbandu.",
       "emberfall": {
         "description": "Křídla obrovské vosy skřípavě bzučí. Nepředvídatelně kličkuje mezi druhy a vyráží s ostrým žihadlem. Jed mate oběti a ztěžuje orientaci.",
-        "minimum": "Obludná vosa větší než kterýkoli přirozený hmyz z otrávených jam pod pevností Karth."
+        "minimum": "Obludná vosa, větší než kterýkoli přirozený hmyz, vyšlechtěná v otrávených jámách pod pevností Karth."
       }
     },
     "84": {
@@ -403,7 +403,7 @@
       "description": "Mihotavá temnota se jako skvrna šíří síněmi, s každým soustem se množí. Zevnitř znějí tiché toužebné hlasy — šepot pohlcených, kteří vábí další k sobě do chladu.",
       "minimum": "Mihotavá temnota se jako skvrna šíří síněmi, s každým soustem se množí.",
       "emberfall": {
-        "description": "Na podlaze mihotá skvrna tmy s náznakem mnoha úst. Šepot přes šepot, hlasy splývají. Skvrna se šíří a dělí, dotyk zraňuje chladem hmatatelné tmy."
+        "description": "Na podlaze se mihotá skvrna tmy s náznakem mnoha úst. Šepot přes šepot, hlasy splývají. Skvrna se šíří a dělí, dotyk zraňuje chladem hmatatelné tmy."
       }
     },
     "102": {
@@ -458,7 +458,7 @@
       "minimum": "Duch připoutaný kouzlem k zemi nemůže odejít do Mandosových síní.",
       "emberfall": {
         "description": "V hrobce ještě docela neshnily šaty ducha. Poutá ho nedokončený obřad návratu. Kolem temnota a zpomalující slova, dotyk kalí vnitřní jas, na němž závisí hlas a odhodlání.",
-        "minimum": "Duch připoutaný kouzlem k zemi, nemůže odejít do Síně návratu."
+        "minimum": "Duch připoutaný temným kouzlem k zemi nemůže odejít do Síně návratu."
       }
     },
     "113": {
@@ -480,7 +480,7 @@
     },
     "115": {
       "name": "Uldor Prokletý",
-      "description": "Syn Ulfanga Černého vedl zradu Východňanů v Nirnaeth Arnoediad. Na vrcholu bitvy, když bylo vítězství na dosah, obrátil vojsko proti Fëanorovým synům. Zradou zničil Maedhrosovu unii a vysloužil si věčnou hanbu. Maglor ho zabil, ale kletba žije ve jménu Uldora Prokletého.",
+      "description": "Syn Ulfanga Černého vedl zradu Východňanů v Nirnaeth Arnoediad. Na vrcholu bitvy, když bylo vítězství na dosah, obrátil vojsko proti Fëanorovým synům. Zradou zničil Maedhrosův svaz a vysloužil si věčnou hanbu. Maglor ho zabil, ale kletba žije ve jménu Uldora Prokletého.",
       "minimum": "Syn Ulfanga Černého vedl zradu Východňanů v Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Varrek Prokletý",
@@ -523,7 +523,7 @@
       "minimum": "Duch větrů svedený do Morgothových služeb ještě před Sluncem.",
       "emberfall": {
         "name": "Přízrak větru",
-        "description": "Přízrak víří prach a písek do pohyblivého sloupu. Zrodil se při prasknutí tlakové komory, uchoval hněvivý úlomek příkazu stroje udržet proud vzduchu. Neviditelné rány srážejí vše v cestě, dveře se předem chvějí.",
+        "description": "Přízrak víří prach a písek do pohyblivého sloupu. Zrodil se při prasknutí tlakové komory, uchoval hněvivý úlomek příkazu stroje udržet proud vzduchu. Neviditelné rány srážejí vše v cestě, dveře se při jeho příchodu chvějí.",
         "minimum": "Duch větrů svedený do Varkeshových služeb ještě před Sluncem."
       }
     },
@@ -532,12 +532,12 @@
       "description": "Sotva se vylíhl v Morgothových ohnivých jámách, je už drak velký jako člověk. Z nozder stoupají pramínky dýmu, šupiny mají jemný lesk mládí, ale plamen dechu už sežehne maso na kost.",
       "minimum": "Čerstvě vylíhlý ohnivý drak.",
       "emberfall": {
-        "description": "Mladý ohnivý drak už má velikost člověka, šupiny si uchovaly jemný lesk. Z nozder s každým dechem kouř. Vyrostl u dolních pecí, vetřelce vítá žhavými zuby a krátkými zášlehy."
+        "description": "Mladý ohnivý drak už má velikost člověka, šupiny si uchovaly jemný lesk. S každým výdechem se mu z nozder valí kouř. Vyrostl u dolních pecí, vetřelce vítá žhavými zuby a krátkými zášlehy."
       }
     },
     "125": {
       "name": "Ulfang Černý",
-      "description": "Náčelník Východňanů křivě přísahal věrnost Fëanorovým synům, tajně placen Morgothem. Zrada v Nirnaeth Arnoediad rozbila Maedhrosovu unii a odsoudila nesčetné Eldar i Edain k smrti či otroctví. Lstivý a bezohledný, udeří při každé příležitosti.",
+      "description": "Náčelník Východňanů křivě přísahal věrnost Fëanorovým synům, tajně placen Morgothem. Zrada v Nirnaeth Arnoediad rozbila Maedhrosův svaz a odsoudila nesčetné Eldar i Edain k smrti či otroctví. Lstivý a bezohledný, udeří při každé příležitosti.",
       "minimum": "Náčelník Východňanů spolčený s Morgothem.",
       "emberfall": {
         "name": "Zarvok Černý",
@@ -578,7 +578,7 @@
       "description": "Pouhé zhoustnutí tmy, skvrna stínu pohybující se proti slabému světlu. Zevnitř hledí cosi, snad kdysi živý duch, jemuž čáry Morgothových sluhů nechaly jen zlobu a hlad. Dotyk přináší tmu, již žádný plamen nerozptýlí.",
       "minimum": "Pohyblivá skvrna stínu.",
       "emberfall": {
-        "description": "Hustší stín se pohybuje nezávisle na pochodni. Nezdařený návrat zanechal místo těla hladovou stopu prostupující dveřmi. Dotyk zraňuje tmou, jasné světlo odhaluje křehkost pozůstatku."
+        "description": "Hustší stín se pohybuje nezávisle na pochodni. Nezdařený návrat zanechal místo těla hladovou stopu prostupující zavřenými dveřmi. Dotyk zraňuje tmou, jasné světlo odhaluje křehkost pozůstatku."
       }
     },
     "134": {
@@ -601,7 +601,7 @@
     },
     "141": {
       "name": "Rubínový had",
-      "description": "Velký had s třpytivými rubínovými šupinami, příbuzný dávných ohnivých draků, sám však oheň nechrlí. Žárem jeho závitů kámen praská a kroutí se.",
+      "description": "Velký had s třpytivými rubínovými šupinami, příbuzný dávných ohnivých draků, který stejně jako oni chrlí oheň. Žárem jeho závitů kámen praská a kroutí se.",
       "minimum": "Velký had s rubínovými šupinami.",
       "emberfall": {
         "description": "Rubínové fasety kryjí široké závity pecního hada. Za zuby otevřené tlamy žhnou jiskry. Kousnutí i ohnivý výdech nesou žár rodných komor."
@@ -684,7 +684,7 @@
       "description": "Velký had s temně se lesknoucími ametystovými šupinami. Klouže síněmi v houstnoucím stínu, kdo ho v šeru zahlédne, často lituje, neboť těsně za ním kráčí tma.",
       "minimum": "Velký had s temně se lesknoucími ametystovými šupinami.",
       "emberfall": {
-        "description": "Na těžkých závitech je ametyst vidět jen při záblesku světla na plošce. Ještě před rozevřením tesáků je tlama plná tmy. Stejnou tmu nese kousnutí, zblízka je stejně nebezpečný jako dechem."
+        "description": "Na mohutných závitech se ametyst zaleskne jen tam, kde na jeho plošku dopadne světlo. Ještě než had rozevře tlamu, víří v ní tma. Stejnou tmu šíří i jeho kousnutí, takže je stejně nebezpečné jako jeho dech."
       }
     },
     "162": {
@@ -781,7 +781,7 @@
       "description": "Černý jako smola, tichý lovec Tevildova dvora se pohybuje stínem jako z něj zrozený. Neviděn a trpělivě vypouští ze tmy kruté šípy s klidnou přesností zkušeného zabijáka.",
       "minimum": "Černý kocour z Tevildova dvora.",
       "emberfall": {
-        "description": "Černý chlupatý lučištník se pohybuje ve zdánlivě prázdných stínech. Kocour patří k tichým výběrčím dvora, vysílaným pro dluhy nevymahatelné veřejně. Střílí z úkrytu, pro blízké má připravené dlouhé drápy.",
+        "description": "Černý chlupatý lučištník se pohybuje ve zdánlivě prázdných stínech. Kocour patří k tichým výběrčím dvora, vysílaným pro dluhy nevymahatelné veřejně. Střílí z úkrytu, pro každého, kdo se přiblíží, má připravené dlouhé drápy.",
         "minimum": "Černý kocour z Razzekova dvora."
       }
     },
@@ -795,7 +795,7 @@
       }
     },
     "177": {
-      "name": "Oikeroi, Tevildova stráž",
+      "name": "Oikeroi, Tevildův strážce",
       "description": "První z Tevildových družiníků přísahal bránit pána zuby i drápy. Mistr přepadů, zabil mnohé vyzyvatele Knížete koček. Jeho naprostá věrnost pramení ze strachu i temné oddanosti.",
       "minimum": "Jeden z Tevildových strážců.",
       "emberfall": {
@@ -853,7 +853,7 @@
       "minimum": "Balrog, který získal hodnost děsem i vítězstvím v bitvách.",
       "emberfall": {
         "name": "Zhavrek, démon popela a vojů",
-        "description": "Zhavrek řídil pece z ochozu signálních lamp. Stejnými krátkými jistými rozkazy řadí přeživší sluhy do boje. Hořící meč a chytlavý bič vynucují už neužitečné pokyny.",
+        "description": "Zhavrek řídil pece z ochozu signálních lamp. Stejnými krátkými jistými rozkazy řadí přeživší sluhy do boje. Hořící meč a bič zachycující zbraně vynucují už neužitečné pokyny.",
         "minimum": "Démon popela, který získal hodnost děsem i vítězstvím."
       }
     },
@@ -862,7 +862,7 @@
       "description": "Obrovský had spočívá v ledových hlubinách Angbandu od časů před prvním východem Slunce. V safírových šupinách září vnitřní mráz, vzduch krystalizuje ve třpytivé částečky. Dech zmrazí válečníka na místě i se zbrojí.",
       "minimum": "Obrovský had spočívá v ledových hlubinách Angbandu od časů před prvním východem Slunce.",
       "emberfall": {
-        "description": "Generace mrazu zmatnily podlahu kolem safírového hada. V průzračných modrých šupinách září zachycené světlo. Mrazivé kousnutí a mocný poryv ledového dechu chrání dávné doupě.",
+        "description": "Staletí mrazu zmatnily podlahu kolem safírového hada. V průzračných modrých šupinách září zachycené světlo. Mrazivé kousnutí a mocný poryv ledového dechu chrání dávné doupě.",
         "minimum": "Velký had spočívá v ledových hlubinách pevnosti Karth od časů před východem Slunce."
       }
     },
@@ -889,7 +889,7 @@
       "description": "„Hluboko, hluboko pod nejhlubšími doly trpaslíků hlodají svět bezejmenné věci…“ Jako obrovská larva se prožírá kořeny země.",
       "minimum": "Bezejmenná věc podobná obrovské larvě.",
       "emberfall": {
-        "description": "Obrovská bledá larva proniká kamenem vlněním svalů. Kyselina kryje tělo a leptá rozdrcené povrchy. Rány v měkké tkáni se zacelují, zatímco ji náhodné tunely vedou do nových komor."
+        "description": "Obrovská bledá larva proniká kamenem vlněním svalů. Kyselina kryje tělo a leptá rozdrcené povrchy. Rány v měkké tkáni se zacelují, zatímco se larva bezcílně prokousává do dalších komor."
       }
     },
     "195": {
@@ -898,7 +898,7 @@
       "minimum": "Ohnivý drak hromadící kradené poklady.",
       "emberfall": {
         "name": "Ravaz Zlatý",
-        "description": "Zlaté šupiny Ravaze poškrábaly úzké průduchy pokladnice. Mince a kování z opuštěných čtvrtí tvoří třpytivé hnízdo. Okřídlený drak ho brání plamenem a pohledem, který kalí mysl či ochromí zloděje."
+        "description": "Když se Ravaz protahoval úzkými průduchy pokladnice, poškrábal si zlaté šupiny. Z mincí a kování sesbíraných v opuštěných čtvrtích navršil třpytivé hnízdo. Okřídlený drak ho brání plamenem a pohledem, který kalí mysl či ochromí zloděje."
       }
     },
     "196": {
@@ -958,9 +958,9 @@
       "description": "Vallach byl mezi balrogy, kteří vyrazili v Dagor Bragollachu, Bitvě náhlého plamene, když z Thangorodrimu tekly ohnivé řeky. Obrovská postava v ohni a stínu letí děsivou rychlostí, ohnivá sekera kácí nepřátele, než pozvednou zbraň. Bezhlavý hněv snad jednou strhne jeho i zlatého pána ke společné záhubě.",
       "minimum": "Vallach, balrog náhlého plamene.",
       "emberfall": {
-        "name": "Verrusk, démon náhlého plamene",
+        "name": "Verrusk, démon popela a náhlého plamene",
         "description": "Verruska zachvátil výšleh, který zničil ovládání jižních pecí. Démon stále spěchá jako obsluha závodící s poruchou. Hořící sekera a odzbrojující bič razí cestu k nesplnitelnému úkolu.",
-        "minimum": "Verrusk, démon náhlého plamene."
+        "minimum": "Verrusk, démon popela a náhlého plamene."
       }
     },
     "211": {
@@ -985,7 +985,7 @@
       "description": "Prastarý upír nesmírné moci, půvabný a strašný. Snad sloužil samotné Thuringwethil před jejím pádem. Černé oči vidí kořist ve všem živém, dotyk vysává samu podstatu života.",
       "minimum": "Prastarý upír nesmírné moci, půvabný a strašný.",
       "emberfall": {
-        "description": "Pán upírů kráčí s odměřeným půvabem někoho zvyklého na poslušnost. Křídla se skládají jako slavnostní plášť, odkrývají dlouhé přesné drápy. Kousnutí vysává všechny schopnosti, oslabí i silného a bystrého protivníka."
+        "description": "Pán upírů kráčí s odměřenou grácií někoho, kdo je zvyklý, že ho ostatní poslouchají. Křídla skládá jako slavnostní plášť a odhaluje dlouhé drápy, které jen zřídka minou cíl. Jeho kousnutí oslabuje všechny vlastnosti oběti, i kdyby byla silná a bystrá."
       }
     },
     "214": {
@@ -1085,7 +1085,7 @@
       "minimum": "Upíří poselkyně Saurona a Morgotha.",
       "emberfall": {
         "name": "Nerezza, upíří poselkyně",
-        "description": "Nerezza nosila zapečetěné rozkazy mezi velíny stroje a přílivovými městy. Dosud má služební postroj křídel s železnými háky. Zdvořilost kryje hlad, nepříznivá setkání ukončí drápy a kousnutí vysávající všechny schopnosti.",
+        "description": "Nerezza nosila zapečetěné rozkazy mezi velíny stroje a přílivovými městy. Dosud má služební postroj křídel s železnými háky. Zdvořilost kryje hlad, nepříznivá setkání ukončí drápy a kousnutí vysávající všechny vlastnosti.",
         "minimum": "Upíří poselkyně Saretha a Varkeshe."
       }
     },
@@ -1095,7 +1095,7 @@
       "minimum": "Gothmog, pán balrogů, je vrchní velitel Angbandu a maršál Morgothových vojů.",
       "emberfall": {
         "name": "Korrav, vrchní velitel démonů popela",
-        "description": "Korrav řídil regentovy záchranné čety, než se staly armádou. Desetiletí u stroje ožehla jeho zbroj. Hořící zbraní a chytlavým bičem vynucuje poslední uznávaný rozkaz — držet vnitřní pevnost, ať venku přežije cokoli.",
+        "description": "Korrav řídil regentovy záchranné čety, než se staly armádou. Desetiletí u stroje ožehla jeho zbroj. Hořící zbraní a bičem, který zachycuje zbraně, vynucuje poslední uznávaný rozkaz — držet vnitřní pevnost, ať venku přežije cokoli.",
         "minimum": "Korrav, pán démonů popela, velí pevnosti Karth a Varkeshovým vojskům."
       }
     },
@@ -1161,7 +1161,7 @@
       "emberfall": {
         "name": "Ruzzak, Čelisti žízně",
         "description": "Ruzzaka vychovali ke strážení posledního východu a pronásledování uprchlíků. Obrovská tlama zeje kolem zubů mokrých jedem. V psovi vře vztek let strávených u brány, kterou mu nikdy nedovolili projít.",
-        "minimum": "Obrovský vlk u bran pevnosti Karth."
+        "minimum": "Obrovský vlk střežící brány pevnosti Karth."
       }
     },
     "260": {
@@ -1240,7 +1240,7 @@
       "minimum": "Kolem Paní hvězd se shromažďuje svit hvězd.",
       "emberfall": {
         "name": "Solen, Paní hvězd",
-        "description": "Solen uchovává hvězdné mapy inženýrů počasí, srovnává značky s nebem úzkým otvorem ve střeše. Nad prací se sbírá bledé světlo. Trpělivě si tě prohlíží, rozhoduje se, na co se zeptat nejdřív."
+        "description": "Solen uchovává dochované hvězdné mapy inženýrů počasí. Úzkým otvorem ve střeše porovnává značky na mapách s oblohou. Kolem map se soustřeďuje bledé světlo. Trpělivě si tě prohlíží a zvažuje, na co se zeptat nejdřív."
       }
     },
     "322": {
@@ -1388,7 +1388,7 @@
       "minimum": "Postava stojí stranou od zdi, její stín však splývá se všemi stíny kolem.",
       "emberfall": {
         "name": "Nurvek, strážce temných cest",
-        "description": "Nurvek udržoval temné průchody, kde záře stroje rušila jemná měření. Splývá se stíny, prochází dveřmi a obchází soupeřův kryt. Uklouzne a tma udeří z nečekaného úhlu."
+        "description": "Nurvek udržoval temné průchody, kde záře stroje rušila jemná měření. Splývá se stíny, prochází dveřmi a obchází soupeřův kryt. Vyhne se útoku a tma udeří z nečekaného úhlu."
       }
     },
     "409": {

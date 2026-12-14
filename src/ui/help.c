@@ -1330,7 +1330,11 @@ static bool help_row_translation_key(const help_row_cell_t *cells, int length, c
     bool prose = true;
     int n = 0;
     for (int i = 0; i < length; i++) {
-        if (!cells[i].use_role || cells[i].role == ROLE_KEY) prose = false;
+        /* An inline key in a sentence can move with the translation.
+         * Rows led by a binding or diagram still use separate captions. */
+        if (!cells[i].use_role
+            || (cells[i].role == ROLE_KEY && cells[0].role != ROLE_BODY))
+            prose = false;
         if (cells[i].ch != ' ' || (n && key[n - 1] != ' ')) key[n++] = cells[i].ch;
     }
     while (n && key[n - 1] == ' ') n--;
@@ -3065,7 +3069,7 @@ static void show_help_screen_legacy(int source_page, int display_page,
         {
             char key_buf[48];
 
-            help_emit_heading("Current bindings (also shown in Options > Keybinds)",
+            help_emit_heading("Current bindings (Options > Input Options > Keyboard Input)",
                 1, 2);
             for (int n = 0; n < COMMAND_PRIMARY_KEYBIND_COUNT; n++)
             {
@@ -3545,12 +3549,10 @@ static void show_help_screen_legacy(int source_page, int display_page,
         x = col;
         put_role(ROLE_UI, "- Inventory", row, x); x += 11;
         put_role(ROLE_BODY, " offers ", row, x); x += 8;
-        put_role(ROLE_GOOD, "Ready/Store", row, x); x += 11;
-        put_role(ROLE_BODY, " for gear that can use ", row, x); x += 23;
-        put_role(ROLE_TERM, "Pack", row, x); x += 4;
+        put_role(ROLE_GOOD, "Move to Harness", row, x); x += 15;
         put_role(ROLE_BODY, " or ", row, x); x += 4;
-        put_role(ROLE_TERM, "Harness", row, x); x += 7;
-        put_role(ROLE_BODY, ".", row, x);
+        put_role(ROLE_GOOD, "Store in Pack", row, x); x += 13;
+        put_role(ROLE_BODY, " for suitable gear.", row, x);
         row++;
         x = col;
         put_role(ROLE_BODY, "- If a full stack will not fit, pickup can ", row, x); x += 43;
@@ -4637,7 +4639,7 @@ void do_cmd_help(void)
                     }
                     else
                     {
-                        bell(tutorial_help_text("No reference text matches that search."));
+                        bell("No reference text matches that search.");
                     }
 
                     if (target > 0)

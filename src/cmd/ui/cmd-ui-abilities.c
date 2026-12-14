@@ -1786,52 +1786,14 @@ char* oath_name[] = {
     "Light",
 };
 
-char* oath_desc1[] = {
-    "Nothing",
-    "to leave Angband without shedding blood of Man or Elf",
-    "to leave Angband as you came, grim and silent",
-    "that none will daunt you from facing Morgoth forthwith",
-    "to craft all blades and armour by thine own hand",
-    "to face your enemy while it has the heart to fight",
-    "to bear the light of the stars and refuse all shadowed gear",
-};
-
-char* oath_desc2[] = {
-    "Nothing",
-    "attack Men or Elves",
-    "sing",
-    "go up stairs without a Silmaril",
-    "pick up weapons or armour from the ground",
-    "attack or deal damage to enemies that are fleeing in terror",
-    "wear items that dim or shroud your light",
-};
-
-char* oath_reward[] = {
-    "Nothing",
-    "+1 Grace",
-    "+1 Strength",
-    "+2 Constitution",
-    "+5 Smithing",
-    "+1 Dexterity",
-    "+1 Light Radius",
-};
-
-static const char* oath_name_short(int oath_id)
+/* Keep the English name table for stored notes and character dumps. The
+ * displayed oath, restrictions and bonuses come from the same definitions
+ * as the character creation menu. */
+static cptr oath_display_title(int oath_id)
 {
-    if (oath_id < 0 || oath_id >= (int)N_ELEMENTS(oath_name)) return "Unknown";
-    return oath_name[oath_id];
-}
-
-static const char* oath_desc2_short(int oath_id)
-{
-    if (oath_id < 0 || oath_id >= (int)N_ELEMENTS(oath_desc2)) return "";
-    return oath_desc2[oath_id];
-}
-
-static const char* oath_reward_short(int oath_id)
-{
-    if (oath_id < 0 || oath_id >= (int)N_ELEMENTS(oath_reward)) return "";
-    return oath_reward[oath_id];
+    if (oath_id <= 0 || oath_id >= (int)N_ELEMENTS(oath_name)) return "";
+    if (!z_info || !oath_info || !oath_name_text) return oath_name[oath_id];
+    return ability_story_text(oath_name_str(oath_id));
 }
 
 bool oath_invalid(int i)
@@ -1922,7 +1884,7 @@ char* oath_reward_text(int oath_id)
 
 static int oath_menu_put_wrapped(int desc_col, int row, byte attr, cptr text)
 {
-    text = lore_text(text);
+    text = ui_render_text(text);
     int old_wrap = text_out_wrap;
     int old_indent = text_out_indent;
 
@@ -1955,17 +1917,6 @@ int oath_menu(int* highlight)
     char buf[80];
     byte attr;
 
-    /* Tolkien-themed descriptions for better immersion */
-    char* oath_tolkien_desc[] = {
-        "",
-        "\"Let no blood of the Children stain thy blade in these halls of sorrow\"",
-        "\"In silence came I, and in silence shall I depart, as befits the wise\"",
-        "\"Though darkness gather and Balrogs rise, I shall not yield nor turn aside\"",
-        "\"By mine own hand shall all blades be wrought, and no other's craft shall I bear\"",
-        "\"Valor guards the fallen foe; the honorable blade stays when terror takes them\"",
-        "\"I will carry unsullied starlight, shunning the shadowed tools that would dim it\""
-    };
-
     // Clear the abilities and description area (following abilities_menu2 pattern)
     wipe_screen_from(ability_col);
     ui_menu_click_begin();
@@ -1994,7 +1945,7 @@ int oath_menu(int* highlight)
 
         // Format oath name with status indicator
         indexed_menu_entry_label(buf, sizeof(buf), visible_count,
-            oath_name_short(i));
+            oath_display_title(i));
 
         // Display in abilities column with proper spacing
         Term_putstr(ability_col, 4 + visible_count, -1, attr, buf);
@@ -2030,52 +1981,27 @@ int oath_menu(int* highlight)
 
         if (oath_invalid(oath_idx))
         {
-            // Menacing text for broken oaths
             Term_putstr(desc_col, row++, term_wid - desc_col, TERM_L_RED,
                 ui_text("OATH BROKEN"));
-            row++;
-            row = oath_menu_put_wrapped(desc_col, row, TERM_RED,
-                "\"Thy oath lies shattered, thy word worthless as dust.\"");
-            row++;
-            row = oath_menu_put_wrapped(desc_col, row, TERM_L_RED,
-                "\"No Valar shall hear thy voice, no light shall guide thy path.\"");
-            row++;
             (void)oath_menu_put_wrapped(desc_col, row, TERM_RED,
-                "Forever marked as oathbreaker in this age.");
+                ability_story_text(oath_banned_text(oath_idx)));
         }
         else
         {
-            // Tolkien-themed quote
-            char* quote = (oath_idx < (int)N_ELEMENTS(oath_tolkien_desc)) ? oath_tolkien_desc[oath_idx] : "";
-
             Term_putstr(desc_col, row++, term_wid - desc_col, TERM_YELLOW,
-                ui_text("Quote:"));
-            row = oath_menu_put_wrapped(desc_col, row, TERM_SLATE, quote);
-
-            // Oath vow
-            Term_putstr(desc_col, row++, term_wid - desc_col, TERM_WHITE,
-                ui_text("Vow:"));
+                ability_text("Vow:"));
             row = oath_menu_put_wrapped(desc_col, row, TERM_SLATE,
-                (oath_idx >= 0 && oath_idx < (int)N_ELEMENTS(oath_desc1))
-                    ? oath_desc1[oath_idx]
-                    : "");
-
-            // Restriction
-            if (row < nav_row_1)
-            {
-                Term_putstr(desc_col, row++, term_wid - desc_col, TERM_L_RED,
-                    ui_text("Restriction:"));
-                row = oath_menu_put_wrapped(desc_col, row, TERM_L_RED,
-                    oath_desc2_short(oath_idx));
-            }
-
-            // Reward
+                ability_story_text(oath_pledge(oath_idx)));
+            Term_putstr(desc_col, row++, term_wid - desc_col, TERM_L_RED,
+                ability_text("Restriction:"));
+            row = oath_menu_put_wrapped(desc_col, row, TERM_L_RED,
+                ability_story_text(oath_forbidden(oath_idx)));
             if (row < nav_row_1)
             {
                 Term_putstr(desc_col, row++, term_wid - desc_col, TERM_L_GREEN,
-                    ui_text("Reward:"));
+                    ability_text("Reward:"));
                 (void)oath_menu_put_wrapped(desc_col, row, TERM_L_GREEN,
-                    oath_reward_short(oath_idx));
+                    ability_story_text(oath_reward_text(oath_idx)));
             }
         }
 
@@ -2471,7 +2397,7 @@ static int ability_browser_summary_rows(const ability_browser_layout* layout,
     return MAX(1, used);
 }
 
-static int ability_browser_wrapped_rows(cptr text, int width)
+static int ability_browser_wrapped_rows(cptr text, int width, bool* split_word)
 {
     const char* cursor = text;
     char line[180];
@@ -2481,7 +2407,12 @@ static int ability_browser_wrapped_rows(cptr text, int width)
         return 1;
 
     while (ability_browser_wrap_next(&cursor, width, line, sizeof(line)))
+    {
+        /* wrap_next skips separators before returning the next word. */
+        if (split_word && *cursor && !isspace((unsigned char)cursor[-1]))
+            *split_word = true;
         rows++;
+    }
 
     return MAX(rows, 1);
 }
@@ -3068,7 +2999,7 @@ static void ability_desc_add_wrapped_segment(ability_browser_desc_line lines[],
 static void ability_desc_add_wrapped(ability_browser_desc_line lines[],
     int* line_count, byte attr, cptr text, int width)
 {
-    text = lore_text(text);
+    text = ui_render_text(text);
     if (!text || !text[0])
         return;
 
@@ -3219,7 +3150,7 @@ static bool ability_browser_train_skill(int skilltype)
     p_ptr->update |= (PU_BONUS | PU_MANA);
     handle_stuff();
 
-    msg_format("%s increased to %d.", ui_text(skill_names_full[skilltype]),
+    msg_format("%s increased to %d.", log_text(skill_names_full[skilltype]),
         p_ptr->skill_base[skilltype]);
     if (old_base == 0)
         sdl_quick_access_suggest_skill_shortcut(skilltype);
@@ -3674,28 +3605,32 @@ static void ability_browser_size_entry_cards(ability_browser_layout* layout,
     bool cards = column_name_w < 12
         || (get_sdl_menu_bigger_font() && layout->visible_w < 55);
     int column_rows = 1;
+    bool split_word = false;
     if (!cards)
     {
         for (int i = 0; i < count; ++i)
-            column_rows = MAX(column_rows,
-                ability_browser_wrapped_rows(entries[i].name, column_name_w));
+        {
+            int rows = ability_browser_wrapped_rows(entries[i].name,
+                column_name_w, &split_word);
+            column_rows = MAX(column_rows, rows);
+        }
     }
 
     /* A long translated word can break across a narrow name column even
      * when it fits on one line above the cost. Prefer that layout when
      * it doesn't reduce the number of visible entries. */
-    if (cards || (layout->stacked && column_rows > 1))
+    if (cards || split_word || (layout->stacked && column_rows > 1))
     {
         for (int i = 0; i < count; ++i)
         {
             char state[32], level[8], metadata[96];
             name_rows = MAX(name_rows,
-                ability_browser_wrapped_rows(entries[i].name, card_w));
+                ability_browser_wrapped_rows(entries[i].name, card_w, NULL));
             ability_browser_entry_state(state, sizeof(state), skilltype, &entries[i]);
             strnfmt(level, sizeof(level), "%d", entries[i].b_ptr->level);
             strnfmt(metadata, sizeof(metadata), ui_text("Level %s | %s"), level, state);
             metadata_rows = MAX(metadata_rows,
-                ability_browser_wrapped_rows(metadata, card_w));
+                ability_browser_wrapped_rows(metadata, card_w, NULL));
         }
         if (name_rows + metadata_rows <= MIN(column_rows, max_rows))
             cards = true;
@@ -4263,11 +4198,10 @@ static void ability_browser_add_current_blocks(
         && (p_ptr->oath_type > 0))
     {
         ability_desc_add_blank(lines, line_count);
-        strnfmt(buf, sizeof(buf), ability_text("Oath: %s"),
-            oath_name_short(p_ptr->oath_type));
+        SDL_utf8strlcpy(buf, oath_display_title(p_ptr->oath_type), sizeof(buf));
         ability_desc_add_wrapped(lines, line_count, TERM_L_BLUE, buf, width);
-        strnfmt(buf, sizeof(buf), "You have sworn not to %s.",
-            oath_desc2_short(p_ptr->oath_type));
+        strnfmt(buf, sizeof(buf), "%s %s", ability_text("Restriction:"),
+            ability_story_text(oath_forbidden(p_ptr->oath_type)));
         ability_desc_add_wrapped(lines, line_count, TERM_L_WHITE, buf, width);
 
         if (oath_invalid(p_ptr->oath_type))
@@ -4275,8 +4209,8 @@ static void ability_browser_add_current_blocks(
                 ability_text("You are an oathbreaker."), width);
         else
         {
-            strnfmt(buf, sizeof(buf), "Bonus: %s.",
-                oath_reward_short(p_ptr->oath_type));
+            strnfmt(buf, sizeof(buf), "%s %s", ability_text("Reward:"),
+                ability_story_text(oath_reward_text(p_ptr->oath_type)));
             ability_desc_add_wrapped(lines, line_count, TERM_L_GREEN, buf,
                 width);
         }
@@ -5104,8 +5038,8 @@ static bool ability_browser_activate_choice(int skilltype, int abilitynum)
             }
             else if (oathchoice > 0)
             {
-                strnfmt(gain_name, sizeof(gain_name), "%s: %s",
-                    ability_display_name(b_ptr), oath_name_short(oathchoice));
+                SDL_utf8strlcpy(gain_name, oath_display_title(oathchoice),
+                    sizeof(gain_name));
             }
             else
             {
@@ -5186,7 +5120,7 @@ static bool ability_browser_activate_choice(int skilltype, int abilitynum)
             }
 
             do_cmd_note(format("(%s: %s)", b_name + b_ptr->name,
-                oath_name_short(oathchoice)), p_ptr->depth);
+                oath_name[oathchoice]), p_ptr->depth);
         }
 
         msg_print("Ability gained.");
@@ -5630,10 +5564,8 @@ int abilities_menu2(int skilltype, int* highlight)
         else if ((skilltype == S_WIL) && (b_ptr->abilitynum == WIL_OATH)
             && (p_ptr->oath_type > 0))
         {
-            char name_buf[80];
-            strnfmt(name_buf, sizeof(name_buf), "%s: %s",
-                ability_display_name(b_ptr), oath_name_short(p_ptr->oath_type));
-            indexed_menu_entry_label(buf, sizeof(buf), i, name_buf);
+            indexed_menu_entry_label(buf, sizeof(buf), i,
+                oath_display_title(p_ptr->oath_type));
         }
         else
         {
@@ -5842,31 +5774,16 @@ int abilities_menu2(int skilltype, int* highlight)
             {
                 /* Place oath info dynamically after description text */
                 int oath_row = post_desc_row + (compact_mode ? 1 : 2);
-                Term_putstr(desc_col, oath_row, -1, TERM_WHITE, ability_text("Oath:"));
-                Term_putstr(desc_col + 6, oath_row, -1, TERM_L_BLUE,
-                    oath_name_short(p_ptr->oath_type));
-
-                /* Wrap to the active terminal width here too. */
-                text_out_wrap = ability_menu_description_wrap(desc_col);
-                text_out_indent = desc_col;
-
-                /* History */
-                Term_gotoxy(text_out_indent, oath_row + 1);
-                strnfmt(buf, 80, "You have sworn not to %s.",
-                    oath_desc2_short(p_ptr->oath_type));
-                text_out_to_screen(TERM_L_WHITE, buf);
-
-                /* Reset text_out() vars */
-                text_out_wrap = 0;
-                text_out_indent = 0;
-
+                oath_row = oath_menu_put_wrapped(desc_col, oath_row, TERM_L_BLUE,
+                    oath_display_title(p_ptr->oath_type));
+                oath_row = oath_menu_put_wrapped(desc_col, oath_row, TERM_L_WHITE,
+                    ability_story_text(oath_forbidden(p_ptr->oath_type)));
                 if (oath_invalid(p_ptr->oath_type))
-                    Term_putstr(desc_col, oath_row + 4, -1, TERM_RED,
+                    (void)oath_menu_put_wrapped(desc_col, oath_row, TERM_RED,
                         ability_text("You are an oathbreaker."));
                 else
-                    Term_putstr(desc_col, oath_row + 4, -1, TERM_WHITE,
-                        format(ability_text("Bonus: %s."),
-                            ability_text(oath_reward_short(p_ptr->oath_type))));
+                    (void)oath_menu_put_wrapped(desc_col, oath_row, TERM_L_GREEN,
+                        ability_story_text(oath_reward_text(p_ptr->oath_type)));
             }
             // if you have the unique bane special ability
             else if (p_ptr->have_ability[skilltype][b_ptr->abilitynum]

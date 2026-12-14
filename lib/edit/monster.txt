@@ -1726,7 +1726,7 @@ F:RES_FIRE | HURT_COLD
 S:SPELL_PCT_20 | POW_6
 S:BRTH_FIRE
 D:A great serpent with scales of gleaming ruby, kin to the fire-drakes
-D: of old though it breathes no flame of its own. An intense heat
+D: of old and like them able to breathe fire. An intense heat
 D: radiates from its coils, and the stone beneath it cracks and warps.
 
 

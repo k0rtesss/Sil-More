@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "metarun-internal.h"
 
 int any_curse_flag_active(u32b flag)
@@ -181,7 +182,7 @@ static u16b menu_choose_effects(cptr title, const int *offers, int count, bool b
     for (int row = 0; row < count; row++) {
         int id = offers[row];
         const curse_type *cu = &cu_info[id];
-        cptr name = blessings ? blessing_display_name(id) : cu_name + cu->name;
+        cptr name = blessings ? blessing_display_name(id) : ui_effect_text(cu_name + cu->name);
         u32b power = blessings ? cu->blessing_power : (CURSE_SEEN(id) ? cu->power : 0);
         u32b lore = blessings ? cu->blessing_text : cu->text;
         char label[160];
@@ -189,8 +190,8 @@ static u16b menu_choose_effects(cptr title, const int *offers, int count, bool b
             strnfmt(label, sizeof(label), "%c) %s", 'a' + row, name);
         else
             SDL_strlcpy(label, name, sizeof(label));
-        sdl_poetry_screen_add_choice(row, label, power ? cu_text + power : "",
-            lore ? cu_text + lore : "");
+        sdl_poetry_screen_add_choice(row, label, power ? ui_effect_text(cu_text + power) : "",
+            lore ? ui_effect_text(cu_text + lore) : "");
         if (blessings) {
             sdl_poetry_screen_set_choice_visible(row, true, blessing_choice_color(cu), TERM_L_WHITE);
             sdl_poetry_screen_set_choice_alpha(row, 255);
@@ -459,17 +460,16 @@ int choose_oath_breaking_curse_ui(int oath_id)
     /* Get oath-specific permanent message (E: field from oath.txt) */
     char* perm_msg = oath_permanent_message(oath_id);
     cptr consequence = (perm_msg && perm_msg[0])
-        ? perm_msg : "Your oath is forever broken in this age.";
+        ? ui_story_text(perm_msg) : "Your oath is forever broken in this age.";
 
     /* Show Morgoth's attention text with fade in red */
-    char intro_text[256];
-    strnfmt(intro_text, sizeof(intro_text),
-            "The breach of your sacred vow has drawn Morgoth's attention. "
-            "His malice reaches out to compound your suffering with a curse you must bear.");
+    cptr intro_text = ui_story_text(
+        "The breach of your sacred vow has drawn Morgoth's attention. "
+        "His malice reaches out to compound your suffering with a curse you must bear.");
 
-    metarun_show_poetry_scene("The Sundering of Sacred Vows", TERM_L_RED,
+    metarun_show_poetry_scene(ui_story_text("The Sundering of Sacred Vows"), TERM_L_RED,
         consequence, TERM_L_RED, intro_text, TERM_RED,
-        "[Press any key to face your judgment]");
+        ui_story_text("[Press any key to face your judgment]"));
     Term_clear();
 
     /* Let the player choose 1 curse from 3 options */

@@ -140,66 +140,9 @@ void tulkas_quest_interaction(void)
         init_texts = prepend_repeat_context(QUEST_ID_TULKAS, init_texts, &text_count, false);
 
         if (init_texts && text_count > 0) {
-            /* Substitute [monster name] and [artifact name] in the texts */
-            cptr* processed_texts = mem_alloc_array(text_count, cptr);
-            for (int i = 0; i < text_count; i++) {
-                char temp_text[1024];
-                SDL_strlcpy(temp_text, init_texts[i], sizeof(temp_text));
-
-                /* Replace [monster name] with actual monster name */
-                char* monster_pos = my_strstr(temp_text, "[monster name]");
-                if (monster_pos) {
-                    char before[512], after[512];
-                    int before_len = monster_pos - temp_text;
-                    SDL_strlcpy(before, temp_text, before_len + 1);
-                    before[before_len] = '\0';
-                    SDL_strlcpy(after, monster_pos + 14, sizeof(after)); /* 14 = strlen("[monster name]") */
-                    strnfmt(temp_text, sizeof(temp_text), "%s%s%s", before,
-                        monster_display_name(target_r_idx), after);
-                }
-
-                /* Replace [artifact name] with actual artifact name */
-                char* artifact_pos = my_strstr(temp_text, "[artifact name]");
-                if (artifact_pos) {
-                    char before[512], after[512];
-                    int before_len = artifact_pos - temp_text;
-                    SDL_strlcpy(before, temp_text, before_len + 1);
-                    before[before_len] = '\0';
-                    SDL_strlcpy(after, artifact_pos + 15, sizeof(after)); /* 15 = strlen("[artifact name]") */
-
-                    /* Get proper artifact name using object_desc */
-                    char artifact_name[120];
-                    if (a_ptr->name[0] != '\0') {
-                        /* Create a temporary object to get proper description */
-                        object_type temp_obj;
-                        object_wipe(&temp_obj);
-
-                        /* Set up the object as the artifact */
-                        s16b k_idx = lookup_kind(a_ptr->tval, a_ptr->sval);
-                        object_prep(&temp_obj, k_idx);
-                        temp_obj.name1 = prize_a_idx;
-                        temp_obj.ident |= IDENT_KNOWN;
-
-                        /* Get the full artifact description */
-                        object_desc(artifact_name, sizeof(artifact_name), &temp_obj, true, 0);
-                    } else {
-                        SDL_strlcpy(artifact_name, "a legendary weapon", sizeof(artifact_name));
-                    }
-
-                    strnfmt(temp_text, sizeof(temp_text), "%s%s%s", before, artifact_name, after);
-                }
-
-                processed_texts[i] = str_dup(temp_text);
-            }
-
-            /* Display typewriter quest dialog */
-            QUEST_PRESENT_DIALOGUE(QUEST_ID_TULKAS, false, "Quest of Tulkas the Strong", processed_texts, text_count, TERM_YELLOW, TERM_WHITE);
-
-            /* Clean up */
-            for (int i = 0; i < text_count; i++) {
-                if (processed_texts[i]) str_free((char*)processed_texts[i]);
-            }
-            mem_free_null(processed_texts);
+            quest_story_replace_tulkas(init_texts, text_count);
+            QUEST_PRESENT_DIALOGUE(QUEST_ID_TULKAS, false, "Quest of Tulkas the Strong",
+                init_texts, text_count, TERM_YELLOW, TERM_WHITE);
             free_quest_texts(init_texts, text_count);
         } else {
             /* Keep the objective available even if the narrative is missing. */

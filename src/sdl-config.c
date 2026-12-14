@@ -2146,7 +2146,9 @@ void sdl_config_load_app_options(const char* filename)
     tutorial_set_language(sdl_default_tutorial_language());
     ui_set_language("en");
     monster_set_language("en");
+    character_set_language("en");
     ability_set_language("ui");
+    log_set_language("ui");
     item_set_language("en");
     g_app_touch_tutorial_seen = false;
     g_app_mouse_tutorial_seen = false;
@@ -2201,8 +2203,12 @@ void sdl_config_load_app_options(const char* filename)
     if (cJSON_IsString(item)) ui_set_language(item->valuestring);
     item = cJSON_GetObjectItemCaseSensitive(app_options, "monsterLanguage");
     if (cJSON_IsString(item)) monster_set_language(item->valuestring);
+    item = cJSON_GetObjectItemCaseSensitive(app_options, "characterLanguage");
+    if (cJSON_IsString(item)) character_set_language(item->valuestring);
     item = cJSON_GetObjectItemCaseSensitive(app_options, "abilityLanguage");
     if (cJSON_IsString(item)) ability_set_language(item->valuestring);
+    item = cJSON_GetObjectItemCaseSensitive(app_options, "logLanguage");
+    if (cJSON_IsString(item)) log_set_language(item->valuestring);
     item = cJSON_GetObjectItemCaseSensitive(app_options, "itemLanguage");
     if (cJSON_IsString(item)) item_set_language(item->valuestring);
 
@@ -6062,7 +6068,9 @@ bool sdl_config_save(const char* filename, const struct sdl_config* config,
             cJSON_AddStringToObject(app_options, "tutorialLanguage", tutorial_language());
             cJSON_AddStringToObject(app_options, "uiLanguage", ui_preferred_language());
             cJSON_AddStringToObject(app_options, "monsterLanguage", monster_language());
+            cJSON_AddStringToObject(app_options, "characterLanguage", character_language());
             cJSON_AddStringToObject(app_options, "abilityLanguage", ability_preferred_language());
+            cJSON_AddStringToObject(app_options, "logLanguage", log_preferred_language());
             cJSON_AddStringToObject(app_options, "itemLanguage", item_language());
             cJSON_AddBoolToObject(app_options, "touchTutorialSeen",
                 g_app_touch_tutorial_seen);

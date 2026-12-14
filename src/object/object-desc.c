@@ -934,7 +934,14 @@ static const char* object_desc_curse_inscription(const object_type* o_ptr,
         return NULL;
 
     if (f3 & TR3_PERMA_CURSE)
+    {
+        /* English object_desc stays canonical. The display wrapper handles
+         * its story terms, but cannot rewrite a translated inscription. */
+        cptr alternate = "bound by the Furnace Covenant";
+        if (op_ptr && op_ptr->opt[OPT_generic] && item_translation(alternate, false))
+            return alternate;
         return "bound by the Oath of Fëanor";
+    }
 
     if (f3 & TR3_HEAVY_CURSE)
         return "heavily cursed";

@@ -49,8 +49,59 @@ static void fixture_expect_smith_text(cptr expected, int first, int end,
     assert(!*expected);
 }
 
+static void fixture_russian_browser(void)
+{
+    assert(Term->wid == 80 && Term->hgt == 24);
+    ui_set_language("ru");
+    item_set_language("ru");
+    bool saved_bigtile = use_bigtile;
+    use_bigtile = true;
+    smith_picker_entry entry = { .kind = lookup_kind(TV_SWORD, SV_STAR_IRON_GREAT_SWORD) };
+    assert(object_kind_translated_name(entry.name, sizeof(entry.name), entry.kind));
+    smith_sheet_layout sheet = smith_sheet_geometry();
+    for (int draft = 0; draft <= 1; draft++)
+    {
+        int kind = draft ? entry.kind : 0;
+        smith_sheet_begin(&sheet, true);
+        smith_picker_grid grid = smith_browser_grid(&sheet, &entry, 1, 1, kind);
+        smith_choice_layout layout = smith_sheet_choice_layout(&grid, 0, true);
+        int col = sheet.margin + layout.inset + layout.shortcut_width + layout.icon_width;
+        assert(grid.stride >= 3 && grid.visible > 1);
+        smith_picker_draw(&sheet, &grid, &entry, 1, 1, kind);
+        char expected[128];
+        strnfmt(expected, sizeof(expected), "%s%s", entry.name, draft ? ui_text("Draft") : "");
+        fixture_expect_smith_text(expected, grid.first, grid.first + grid.stride,
+            col, col + layout.text_width, 1);
+    }
+
+    /* Two action rows in Russian leave 16 rows for the work order. */
+    sheet.footer--;
+    sheet.action_rows++;
+    sheet.list_end = sheet.footer;
+    smith_sheet_begin(&sheet, true);
+    object_type sword;
+    smith_prepare_base_object(&sword, entry.kind);
+    smith_ui_detail_cost = (smithing_cost_type){ .uses = 1, .weaponsmith = true,
+        .alloy_mastery = true, .star_iron = 70 };
+    smith_ui_detail_turns = 340;
+    smith_sheet_order(&sheet, &sword, 34, false, false, SMITH_NAME_READ_ONLY);
+    int left = sheet.divider + sheet.margin, right = sheet.width - sheet.margin;
+    int start = sheet.summary + 1;
+    fixture_expect_smith_text(entry.name, start, start + 3, left + 5, right, 0);
+    char stats[128];
+    strnfmt(stats, sizeof(stats), "(-2,3d6) [+1] %s", format(ui_text("%d.%d lb"), 7, 0));
+    fixture_expect_smith_text(stats, start + 3, start + 4, left, right, 0);
+    fixture_expect_smith_text(ui_text("Costs"), start + 4, sheet.footer,
+        left, right, SMITH_CLICK_CALC);
+    assert(smith_description.active && smith_description.rows > 0);
+    puts("Russian Smithing: full picker and work order names, stats, weight and Costs target PASS");
+    use_bigtile = saved_bigtile;
+    item_set_language("en");
+}
+
 void fixture_localized_layout(void)
 {
+    fixture_russian_browser();
     assert(!Term_resize(30, 20));
     ui_set_language("bg");
     cptr label = ui_text("Change base item");

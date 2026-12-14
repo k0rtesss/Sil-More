@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "externs.h"
+#include "ui/ui-language.h"
 #include "cave/cave-bridge.h"
 #include "cave/cave-events.h"
 #include "cave/cave-water-flow.h"
@@ -225,7 +226,7 @@ void cave_event_emit(int kind, int y, int x, int volume)
      * must not hide debug events. Normal hearing and AI remain unchanged. */
     if (op_ptr->opt[OPT_show_dungeon_events])
         msg_format("[Dungeon event %lu] %s at (y=%d, x=%d), turn %ld, volume %u.",
-            (unsigned long)e->serial, event_noise(e->kind), y, x,
+            (unsigned long)e->serial, log_text(event_noise(e->kind)), y, x,
             (long)e->turn, (unsigned int)e->volume);
 }
 bool cave_event_latest(cave_world_event* event)
@@ -502,7 +503,7 @@ void cave_events_process(void)
         if (ABS(dy) <= 2 && ABS(dx) <= 2) direction = "nearby";
         else if (ABS(dy) > ABS(dx)) direction = dy < 0 ? "to the north" : "to the south";
         else direction = dx < 0 ? "to the west" : "to the east";
-        msg_format("You hear %s %s.", event_noise(e->kind), direction);
+        msg_format("You hear %s %s.", log_text(event_noise(e->kind)), log_text(direction));
         if (e->kind == CAVE_EVENT_CRACK || e->kind == CAVE_EVENT_COLLAPSE)
             sound_at(MSG_TRAP_DEADFALL, e->y, e->x);
         else if (e->kind == CAVE_EVENT_FLOOD)

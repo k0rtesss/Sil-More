@@ -40,7 +40,8 @@ def check_text(code, serial, field, value, source):
         # A translation can change the order of the clauses, never the numbers.
         assert sorted(re.findall(r"\d+", value)) == sorted(re.findall(r"\d+", source)), where
         assert value.count("%") == source.count("%"), where
-        assert sorted(re.findall(r"\d+d[0-9X]+", value)) == sorted(re.findall(r"\d+d[0-9X]+", source)), where
+        dice = r"(?:\d+|X)d(?:\d+|X)"
+        assert sorted(re.findall(dice, value)) == sorted(re.findall(dice, source)), where
         if serial in COMMANDS:
             assert value.count(COMMANDS[serial]) == 1, where
         if serial == "123":

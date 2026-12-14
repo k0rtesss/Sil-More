@@ -225,9 +225,13 @@ void display_monlist(void)
  *   0x22 --> Possessive, genderized if visable ("his") or "its"
  *   0x23 --> Reflexive, genderized if visable ("himself") or "itself"
  */
+typedef enum { MON_DESC_LOG, MON_DESC_UI, MON_DESC_KILLER } monster_desc_context;
+
 static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
-    int mode, bool canonical)
+    int mode, monster_desc_context context)
 {
+    bool canonical = context == MON_DESC_KILLER;
+    cptr (*translate)(cptr) = context == MON_DESC_UI ? ui_text : log_text;
     cptr res;
     bool seen, pron;
     int r_idx = p_ptr->image ? m_ptr->image_r_idx : m_ptr->r_idx;
@@ -321,6 +325,18 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
             res = "her";
             break;
         case 0x22:
+            /* English "her" doubles as an object pronoun. The armour
+             * and will messages need the possessive form specifically. */
+            if (!canonical)
+            {
+                cptr key = "her (possessive)";
+                cptr possessive = translate(key);
+                if (possessive != key)
+                {
+                    SDL_utf8strlcpy(desc, possessive, max);
+                    return;
+                }
+            }
             res = "her";
             break;
         case 0x23:
@@ -341,19 +357,16 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
         }
 
         /* Copy the result */
-        SDL_utf8strlcpy(desc, ui_text(res), max);
+        SDL_utf8strlcpy(desc, canonical ? res : translate(res), max);
     }
 
     /* Handle visible monsters, "reflexive" request */
     else if ((mode & 0x02) && (mode & 0x01))
     {
         /* The monster is visible, so use its gender */
-        if (r_ptr->flags1 & (RF1_FEMALE))
-            SDL_utf8strlcpy(desc, ui_text("herself"), max);
-        else if (r_ptr->flags1 & (RF1_MALE))
-            SDL_utf8strlcpy(desc, ui_text("himself"), max);
-        else
-            SDL_utf8strlcpy(desc, ui_text("itself"), max);
+        res = (r_ptr->flags1 & RF1_FEMALE) ? "herself"
+            : (r_ptr->flags1 & RF1_MALE) ? "himself" : "itself";
+        SDL_utf8strlcpy(desc, canonical ? res : translate(res), max);
     }
 
     /* Handle all other visible monster requests */
@@ -361,7 +374,8 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
     {
         cptr original = r_name + r_ptr->name;
         cptr name = canonical ? original : monster_display_name(r_idx);
-        bool english = canonical || streq(ui_language(), "en");
+        bool english = canonical
+            || streq(context == MON_DESC_UI ? ui_language() : log_language(), "en");
         cptr article = "";
         /* Translated names stand alone. Don't guess an article from their
          * first byte, or attach English articles to translated messages. */
@@ -374,20 +388,26 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
             used += SDL_utf8strlcpy(desc + used, "'s", max - used);
         if (!panel_contains(m_ptr->fy, m_ptr->fx))
             SDL_utf8strlcpy(desc + used, canonical ? " (offscreen)"
-                : ui_text(" (offscreen)"), max - used);
+                : translate(" (offscreen)"), max - used);
     }
 }
 
 void monster_desc(char* desc, size_t max, const monster_type* m_ptr, int mode)
 {
-    monster_desc_aux(desc, max, m_ptr, mode, false);
+    monster_desc_aux(desc, max, m_ptr, mode, MON_DESC_LOG);
+}
+
+/* Prompts, tooltips and tutorial subject matching keep interface grammar. */
+void monster_ui_desc(char* desc, size_t max, const monster_type* m_ptr, int mode)
+{
+    monster_desc_aux(desc, max, m_ptr, mode, MON_DESC_UI);
 }
 
 /* Preserve the cause of death stored in scores and saves in its original
  * form, including the hallucination and offscreen rules. */
 void monster_killer_desc(char* desc, size_t max, const monster_type* m_ptr)
 {
-    monster_desc_aux(desc, max, m_ptr, 0x88, true);
+    monster_desc_aux(desc, max, m_ptr, 0x88, MON_DESC_KILLER);
 }
 
 /*

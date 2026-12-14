@@ -1152,7 +1152,7 @@ void prt_status_line_compact(void)
         stun_long = ui_text("Knocked out");
         stun_short = "KO";
         stun_attr = TERM_RED;
-    } else if (p_ptr->stun > 50) {
+    } else if (p_ptr->stun >= 50) {
         stun_long = ui_text("Heavy stun");
         stun_short = "HS";
         stun_attr = TERM_ORANGE;

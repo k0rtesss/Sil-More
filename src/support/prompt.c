@@ -1064,7 +1064,8 @@ bool get_check_oath_multiline(cptr prompt)
 {
     char ch;
     int wid, h;
-    char confirm_prompt[80];
+    char confirm_prompt[192];
+    prompt = ui_story_text(prompt);
     
     /* Paranoia */
     message_flush();
@@ -1079,70 +1080,24 @@ bool get_check_oath_multiline(cptr prompt)
     cptr title = ui_text("Breaking a Sacred Oath");
     Term_putstr(MAX(0, (wid - (int)strlen(title)) / 2), 2, -1, TERM_L_RED, title);
     
-    /* Display the oath confirmation prompt with word wrapping */
-    if (prompt && prompt[0]) {
-        char* desc_ptr = (char*)prompt;
-        char line_buffer[80];
-        int row = 5;
-        int max_width = MAX(1, MIN(70, wid - 2));
-        
-        while (*desc_ptr && row < h - 4) {
-            int line_len = 0;
-            char* line_start = desc_ptr;
-            
-            /* Find the longest line that fits */
-            while (*desc_ptr && line_len < max_width) {
-                if (*desc_ptr == ' ') {
-                    /* Potential break point */
-                    if (line_len > 0 && line_len + 1 < max_width) {
-                        memcpy(line_buffer, line_start, (size_t)line_len);
-                        line_buffer[line_len] = '\0';
-                    }
-                }
-                line_len++;
-                desc_ptr++;
-            }
-            
-            /* Back up to last space if we exceeded width */
-            if (line_len >= max_width && *desc_ptr) {
-                char* word_break = desc_ptr;
-                while (word_break > line_start && *word_break != ' ')
-                    word_break--;
-                /* An unbroken token must still advance by max_width. */
-                if (word_break > line_start)
-                {
-                    line_len = (int)(word_break - line_start);
-                    desc_ptr = word_break + 1;
-                }
-            }
-            
-            /* Copy the line */
-            int actual_len = desc_ptr - line_start;
-            if (actual_len > 79) actual_len = 79;
-            memcpy(line_buffer, line_start, (size_t)actual_len);
-            line_buffer[actual_len] = '\0';
-            
-            /* Remove trailing space */
-            while (actual_len > 0 && line_buffer[actual_len - 1] == ' ') {
-                actual_len--;
-                line_buffer[actual_len] = '\0';
-            }
-            
-            /* Display centered line */
-            if (actual_len > 0) {
-                int start_col = (wid - actual_len) / 2;
-                if (start_col < 1) start_col = 1;
-                Term_putstr(start_col, row, -1, TERM_WHITE, line_buffer);
-                row++;
-            }
-            
-            /* Skip whitespace for next line */
-            while (*desc_ptr && *desc_ptr == ' ') desc_ptr++;
-            
-            if (!*desc_ptr) break;
+    /* The terminal grid stores UTF-8 bytes. Never split the final glyph of a
+     * row, including long CJK runs with no spaces. If the grid is too small
+     * for the whole warning, let the SDL question panel show the full text. */
+    cptr rest = prompt;
+    int max_width = MAX(1, MIN(70, wid - 2));
+    for (int row = 5; rest && *rest && row < h - 4; ++row) {
+        int len = utf8_safe_prefix_len(rest, max_width);
+        if (!len) break;
+        if (rest[len] && rest[len] != ' ') {
+            int split = len;
+            while (split > 0 && rest[split] != ' ') --split;
+            if (split) len = split;
         }
+        Term_putstr(MAX(1, (wid - len) / 2), row, len, TERM_WHITE, rest);
+        rest += len;
+        while (*rest == ' ') ++rest;
     }
-    
+
     /* Prompt at bottom */
     if (steamdeck_controls_active())
     {
@@ -1166,7 +1121,10 @@ bool get_check_oath_multiline(cptr prompt)
         prompt_col = 1;
     Term_putstr(prompt_col, h - 3, -1, TERM_YELLOW, confirm_prompt);
     ui_menu_click_clear_pending_hover();
-    sdl_touch_pane_begin_yes_no_prompt(ui_text("Are you certain?"));
+    if (rest && *rest)
+        sdl_touch_pane_begin_yes_no_prompt(prompt);
+    else
+        sdl_touch_pane_begin_yes_no_prompt_lower(ui_text("Are you certain?"));
     Term_fresh();
     
     /* Get an acceptable answer */

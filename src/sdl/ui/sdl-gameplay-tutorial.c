@@ -5,6 +5,7 @@
 #include "support/input.h"
 #include "ui/menu-click.h"
 #include "ui/command-reference.h"
+#include "ui/ui-language.h"
 
 /* This owner lives in the normal SDL event/present loop: it never runs a
  * nested renderer or changes the cost of the command demonstrated by a card. */
@@ -312,17 +313,25 @@ static void tutorial_build_controls(const tutorial_view *view, tutorial_controls
                 strnfmt(out->action_hint,sizeof(out->action_hint),tutorial_translate("Preview the selected item%s%s"),
                     binding[0]?": ":"",binding);
             } else SDL_strlcpy(out->action_hint,tutorial_translate("The selected item's preview is open."),sizeof(out->action_hint));
-        } else if (strstr(view->action,"ready"))
-            SDL_strlcpy(out->action_hint,tutorial_translate("Select the item, then choose Ready."),sizeof(out->action_hint));
+        } else if (strstr(view->action,"ready")) {
+            /* The tutorial and the inventory can use different languages. */
+            strnfmt(out->action_hint, sizeof(out->action_hint),
+                tutorial_translate("Select the item, then choose %s."),
+                ui_text("Move to Harness"));
+        }
         else if (strstr(view->action,"equip"))
             SDL_strlcpy(out->action_hint,tutorial_translate("Select the equipment you want to wear or wield."),sizeof(out->action_hint));
         else if (strstr(view->action,"examine"))
             SDL_strlcpy(out->action_hint,tutorial_translate("Select an item to preview."),sizeof(out->action_hint));
         else if (strstr(view->action,"use-item"))
-            SDL_strlcpy(out->action_hint,tutorial_translate("Select the required item and choose Use."),sizeof(out->action_hint));
+            strnfmt(out->action_hint, sizeof(out->action_hint),
+                tutorial_translate("Select the required item and choose %s."),
+                ui_text("Use"));
         else if (!strcmp(view->action,"change-active")
             && !strcmp(view->action_subject,"throwing"))
-            SDL_strlcpy(out->action_hint,tutorial_translate("Choose a Throwing row, then confirm the change."),sizeof(out->action_hint));
+            strnfmt(out->action_hint, sizeof(out->action_hint),
+                tutorial_translate("Choose a %s row, then confirm the change."),
+                ui_text("Throwing"));
         else SDL_strlcpy(out->action_hint,tutorial_translate("Make the requested selection in the open menu."),sizeof(out->action_hint));
     } else {
         out->command=tutorial_command(view); out->primary=out->command!=0;
@@ -492,7 +501,7 @@ static bool tutorial_anchor_rect(const tutorial_view *view, SDL_FRect *rect)
             int distance;
             char name[160];
             if (!m->r_idx || !m->ml) continue;
-            monster_desc(name,sizeof(name),m,0);
+            monster_ui_desc(name,sizeof(name),m,0);
             if (view->context.subject[0] && strcmp(name,view->context.subject)) continue;
             distance = abs(m->fy-p_ptr->py) + abs(m->fx-p_ptr->px);
             if (distance < nearest_distance && sdl_map_grid_cell_rect(m->fy,m->fx,rect)) {
@@ -752,8 +761,10 @@ void sdl_gameplay_tutorial_render(void)
         tutorial_hide_card();
         return;
     }
-    lore_copy(view.title, sizeof(view.title), view.title);
-    lore_copy(view.body, sizeof(view.body), view.body);
+    if (streq(tutorial_language(), "en")) {
+        lore_copy(view.title, sizeof(view.title), view.title);
+        lore_copy(view.body, sizeof(view.body), view.body);
+    }
     bool localized_title = tutorial_uses_localized_title();
     int body_slot = sdl_tutorial_font_slot(SDL_STORY_FONT_SLOT_TUTORIAL);
     int title_slot = localized_title

@@ -891,7 +891,7 @@ static void do_cmd_quiver_arrows(object_type* o_ptr, int item)
     p_ptr->redraw |= PR_QUIVER;
     p_ptr->window |= PW_INVEN | PW_EQUIP | PW_PLAYER_0;
     msg_format("You place %d %s in your quiver (%d/%d).", placed,
-        ui_text(placed == 1 ? "arrow" : "arrows"), player_quiver_arrow_count(),
+        log_text(placed == 1 ? "arrow" : "arrows"), player_quiver_arrow_count(),
         QUIVER_ARROW_CAPACITY);
     sound(MSG_EQUIP_BOW);
     wield_command_succeeded = true;
@@ -2054,7 +2054,7 @@ static bool do_cmd_unquiver_pack_arrow(int item)
     p_ptr->redraw |= PR_QUIVER;
     p_ptr->window |= PW_INVEN | PW_EQUIP | PW_PLAYER_0;
     msg_format("You move %d %s from your quiver to your Pack.", placed,
-        ui_text(placed == 1 ? "arrow" : "arrows"));
+        log_text(placed == 1 ? "arrow" : "arrows"));
     return true;
 }
 
@@ -2106,7 +2106,7 @@ static bool item_storage_destination_available(const object_type* o_ptr,
         strnfmt(english, sizeof(english), fmt, name, used / 10, ABS(used % 10),
             limit / 10, ABS(limit % 10), left / 10, ABS(left % 10),
             needed / 10, ABS(needed % 10));
-        strnfmt(localized, sizeof(localized), localized_fmt, ui_text(name),
+        strnfmt(localized, sizeof(localized), localized_fmt, log_text(name),
             used / 10, ABS(used % 10), limit / 10, ABS(limit % 10),
             left / 10, ABS(left % 10), needed / 10, ABS(needed % 10));
         msg_print_localized(english, localized);
@@ -3255,7 +3255,7 @@ static void report_cursed_equipped_item(int slot, bool moving)
     char english[256];
     char localized[256];
     strnfmt(english, sizeof(english), fmt, name, use);
-    strnfmt(localized, sizeof(localized), localized_fmt, name, ui_text(use));
+    strnfmt(localized, sizeof(localized), localized_fmt, name, log_text(use));
     msg_print_localized(english, localized);
 }
 
@@ -4235,31 +4235,31 @@ void do_cmd_wield(object_type* default_o_ptr, int default_item)
     if ((slot == INVEN_WIELD)
         || ((slot == INVEN_ARM) && (o_ptr->tval != TV_SHIELD)))
     {
-        act = ui_text("You are wielding");
+        act = log_text("You are wielding");
     }
     else if (slot == INVEN_BOW)
     {
-        act = ui_text("You are shooting with");
+        act = log_text("You are shooting with");
     }
     else if (slot == INVEN_LITE)
     {
-        act = ui_text("Your light source is");
+        act = log_text("Your light source is");
     }
     else if (slot == INVEN_HORN)
     {
-        act = ui_text("You are carrying");
+        act = log_text("You are carrying");
     }
     else if (slot == INVEN_QUIVER1)
     {
-        act = ui_text("In your quiver you have");
+        act = log_text("In your quiver you have");
     }
     else if (slot == INVEN_BELT)
     {
-        act = ui_text("At your belt you have");
+        act = log_text("At your belt you have");
     }
     else
     {
-        act = ui_text("You are wearing");
+        act = log_text("You are wearing");
     }
 
     /* Describe the result */
@@ -4355,7 +4355,7 @@ void do_cmd_wield(object_type* default_o_ptr, int default_item)
 
             if (oath_broken)
             {
-                msg_print("The holy light breaks the Oath of Fëanor!");
+                msg_print(lore_text("The holy light breaks the Oath of Fëanor!"));
             }
         }
     }

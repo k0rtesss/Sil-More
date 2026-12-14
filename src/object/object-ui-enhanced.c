@@ -1690,7 +1690,7 @@ void show_inven_enhanced(void)
                 {
                     if (out_is_floor[highlight_row])
                     {
-                        bell(ui_text("Cannot drop floor items!"));
+                        bell("Cannot drop floor items!");
                         continue;
                     }
                     if (!death_spectator_allow_menu_action())
@@ -1865,7 +1865,7 @@ void show_inven_enhanced(void)
                     enhanced_menu_action = ENHANCED_ACTION_DROP;
                     enhanced_inventory_selected_item = out_index[highlight_row];
                 } else {
-                    bell(ui_text("Cannot drop floor items!"));
+                    bell("Cannot drop floor items!");
                 }
             }
             break;
@@ -1880,7 +1880,7 @@ void show_inven_enhanced(void)
                 /* Letter selection is hidden/disabled only in controller UI mode. */
                 allow_letters = !controller_controls;
                 if (!allow_letters) {
-                    bell(ui_text("Use directions and Space to select items in this mode"));
+                    bell("Use directions and Space to select items in this mode");
                     break;
                 }
                 if (death_spectator_active()) {
@@ -1977,7 +1977,7 @@ void show_inven_enhanced(void)
                 }
             }
             else {
-                bell(ui_text("Invalid command!"));
+                bell("Invalid command!");
             }
             break;
         }
@@ -2550,7 +2550,7 @@ void show_equip_enhanced(void)
                 allow_letters = !controller_controls;
                 
                 if (!allow_letters) {
-                    bell(ui_text("Use directions and Space to select items in this mode"));
+                    bell("Use directions and Space to select items in this mode");
                     break;
                 }
                 if (death_spectator_active()) {
@@ -2592,7 +2592,7 @@ void show_equip_enhanced(void)
                 }
             }
             else {
-                bell(ui_text("Invalid command!"));
+                bell("Invalid command!");
             }
             break;
         }

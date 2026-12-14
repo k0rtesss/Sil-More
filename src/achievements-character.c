@@ -3,6 +3,7 @@
 #include "achievements-character.h"
 #include "achievements-lore.h"
 #include "externs.h"
+#include "ui/ui-language.h"
 
 /* These events use the same character flags as the mechanics themselves. */
 static bool has_unique(u32b flag)
@@ -68,7 +69,7 @@ void sil_achievement_character_on_start(bool first_entry)
             msg_format("Character achievement already unlocked: %s.", entry->title);
         else if (sil_achievement_difficulty_allows(id))
             msg_format("Character achievement available: %s. %s",
-                entry->title, entry->description);
+                entry->title, log_text(entry->description));
     }
     if (has_deeds) sil_achievements_show_character_deeds();
 }

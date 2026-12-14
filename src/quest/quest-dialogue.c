@@ -6,6 +6,7 @@
 #include "sdl-config.h"
 #include "quest/quest-internal.h"
 #include "ui/question.h"
+#include "ui/ui-language.h"
 
 static void quest_book_flush_paragraph(char *para, size_t *para_len)
 {
@@ -70,7 +71,7 @@ static void quest_book_add_line(cptr line, size_t line_len, char *para,
 
 static void quest_book_add_texts(cptr texts[], int total_texts)
 {
-    char para[1024];
+    char para[2048];
     size_t para_len = 0;
 
     para[0] = '\0';
@@ -122,7 +123,7 @@ static void quest_show_book(cptr title, cptr texts[], int total_texts,
     screen_save();
     screen_push_supporting_panes_hidden();
 
-    sdl_character_sheet_screen_begin_book(title);
+    sdl_character_sheet_screen_begin_book(ui_story_text(title));
     if (target_page_count < 0)
         target_page_count = sdl_touch_only_device_active() ? 4 : 3;
     sdl_character_sheet_screen_set_book_target_page_count(target_page_count);
@@ -275,7 +276,7 @@ static void quest_reward_build_book(cptr title, cptr texts[], int total_texts,
 {
     bool letters = sdl_menu_letters_enabled();
 
-    sdl_character_sheet_screen_begin_book(title);
+    sdl_character_sheet_screen_begin_book(ui_story_text(title));
     sdl_character_sheet_screen_set_book_target_page_count(0);
     quest_book_add_texts(texts, total_texts);
 
@@ -767,7 +768,7 @@ void quest_minimum_custom_dialogue(cptr title, cptr summary, cptr texts[],
             {'s', "Read story", TERM_L_BLUE, false}
         };
         restore_context_hint = sdl_question_menu_context_hint_active();
-        int choice = ui_question_ask_overlay(title, summary, options,
+        int choice = ui_question_ask_overlay(ui_story_text(title), summary, options,
             (int)N_ELEMENTS(options), UI_QUESTION_GLOBAL, UI_QUESTION_GLOBAL, 0);
         if (choice != 1)
         {
@@ -788,7 +789,7 @@ void quest_minimum_custom_dialogue(cptr title, cptr summary, cptr texts[],
 void quest_minimum_dialogue(int quest_idx, bool complete, cptr title,
     cptr texts[], int count, byte title_color, byte text_color)
 {
-    char summary[480];
+    char summary[1024];
     quest_minimum_summary(quest_idx, complete, summary, sizeof(summary));
     quest_minimum_custom_dialogue(title, summary, texts, count, title_color,
         text_color, -1);

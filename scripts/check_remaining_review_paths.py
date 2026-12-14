@@ -18,7 +18,7 @@ from check_monster_scent_save import fixture_function
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "scripts/output/remaining-review-paths"
-CASES = ("self-knowledge", "stun", "identify", "flavors", "names",
+CASES = ("self-knowledge", "localized-knowledge", "stun", "identify", "flavors", "names",
          "viewer", "rounding", "scores", "parsers", "quarks", "history")
 PARSERS = (
     ("parse_b_info", "ability_type", "ability"),
@@ -43,6 +43,9 @@ PARSERS = (
 
 TESTS = r'''
 #include "supplies.h"
+#include "ui/ui-language.h"
+#include "tutorial/tutorial.h"
+#include "fs/path.h"
 #include "ui/file-viewer.h"
 #include "score/score_io.h"
 #include "score/score_logic.h"
@@ -50,11 +53,15 @@ TESTS = r'''
 #include <limits.h>
 static int report_count;
 static char report[512][200];
+static char details[512][1024];
 static void check_parsers(void);
-void fixture_display_attributes(char s[][200], char t[][200], bool good[], int count)
+void fixture_display_attributes(char s[][200], char t[][1024], bool good[], int count)
 {
-    (void)t; (void)good; assert(count<=512); report_count=count;
-    for (int i=0;i<count;i++) SDL_strlcpy(report[i],s[i],sizeof(report[i]));
+    (void)good; assert(count<=512); report_count=count;
+    for (int i=0;i<count;i++) {
+        SDL_strlcpy(report[i],s[i],sizeof(report[i]));
+        SDL_strlcpy(details[i],t[i],sizeof(details[i]));
+    }
 }
 void __wrap_msg_print(cptr text) { (void)text; }
 static int score_views;
@@ -76,7 +83,7 @@ static void count_score_flush_error(log_Event* event)
 }
 int fixture_run_rating(int curses);
 int fixture_history_probe(void);
-int fixture_capture_tail(char s[][200], char t[][200], bool good[], int count);
+int fixture_capture_tail(char s[][200], char t[][1024], bool good[], int count);
 void fixture_score_view(const high_score* entry)
 {
     assert(score_file_active_ctx()!=score_file_global_ctx());
@@ -105,7 +112,7 @@ static void check_self_knowledge(void)
         p_ptr->have_ability[ability->skilltype][ability->abilitynum]=true;
     }
     assert(base+added>100); self_knowledge(); assert(report_count==base+added);
-    char summary[320][200], detail[320][200]; bool good[320];
+    char summary[320][200], detail[320][1024]; bool good[320];
     for(int i=0;i<320;i++) {
         SDL_strlcpy(summary[i],"A long attribute description that wraps across several display lines without dropping later entries.",sizeof(summary[i]));
         SDL_strlcpy(detail[i],"This detail keeps its colour when wrapped.",sizeof(detail[i]));
@@ -121,13 +128,93 @@ static void check_self_knowledge(void)
 static void check_stun(void)
 {
     setup();
-    for (int amount=50;amount<=51;amount++) {
+    for (int amount=49;amount<=51;amount++) {
         p_ptr->stun=amount; self_knowledge(); bool found=false;
         for (int i=0;i<report_count;i++) if (strstr(report[i],"stunned")) {
-            assert((strstr(report[i],"heavily")!=NULL)==(amount>50)); found=true;
+            assert((strstr(report[i],"heavily")!=NULL)==(amount>=50));
+            assert(strstr(details[i],amount>=50?"-4":"-2")); found=true;
         }
         assert(found);
     }
+}
+static void check_localized_knowledge(void)
+{
+    char help[1024], pref[1024];
+    assert(path_build(help,sizeof(help),ANGBAND_DIR_EDIT,"../help"));
+    assert(path_build(pref,sizeof(pref),ANGBAND_DIR_EDIT,"../pref"));
+    ANGBAND_DIR_HELP=help; ANGBAND_DIR_PREF=pref;
+    assert(lore_init());
+    size_t count;
+    const tutorial_locale *locales=tutorial_available_locales(&count);
+    setup();
+    p_ptr->diseased=100;
+    p_ptr->disease_knowledge=DISEASE_KNOWN_NAME|DISEASE_KNOWN_CURE;
+    p_ptr->disease_cure=SV_FOOD_SICKNESS;
+    p_ptr->stun=51;
+    p_ptr->hunger=-2;
+    p_ptr->tmp_dex=1;
+    for (size_t i=1; i<count; ++i) {
+        cptr code=locales[i].code;
+        ui_set_language(code);
+        item_set_language(code);
+        assert(streq(ui_language(),code) && streq(item_language(),code));
+        for (int world=0;world<2;world++) {
+            assert(lore_set_generic(world!=0));
+            int checked=0;
+            for (int id=0;id<z_info->cu_max;id++) {
+                curse_type *cu=&cu_info[id];
+                if (!cu->name) continue;
+                cptr fields[]={cu_name+cu->name,cu_text+cu->text,cu_text+cu->power,
+                    cu_name+cu->blessing_name,cu_text+cu->blessing_text,cu_text+cu->blessing_power};
+                for (int n=0;n<(cu->blessing_name?6:3);n++) {
+                    cptr value=ui_effect_text(fields[n]);
+                    if (value==lore_text(fields[n])) {
+                        fprintf(stderr,"%s missing effect #%d/%d (%s)\n",code,id,n,fields[n]);
+                        abort();
+                    }
+                    assert(*value && strlen(value)<(n%3==0?110:600));
+                    checked++;
+                }
+            }
+            assert(checked>=231);
+            for (int plague=0;plague<=1;plague++) {
+                p_ptr->disease_name=plague?DISEASE_ANGBAND_PLAGUE:1;
+                self_knowledge();
+                cptr source=plague?(world?"Karth Vault Plague":"Angband Plague"):"Ashen Ague";
+                assert(!streq(ui_text(source),source));
+                assert(strstr(report[0],ui_text(source)));
+                assert(!strstr(report[0],"Disease: "));
+                char herb[256], potion[256], extra[256];
+                assert(object_kind_translated_name(herb,sizeof(herb),383));
+                assert(object_kind_translated_name(potion,sizeof(potion),313));
+                assert(object_kind_translated_name(extra,sizeof(extra),389));
+                assert(strstr(details[0],herb) && strstr(details[0],potion));
+                assert((strstr(details[0],extra)!=NULL)==!plague);
+                assert(strstr(details[0],ui_text("A healing herb restores only the attributes lost to the disease. "
+                    "It provides no nourishment or other effects when used as a cure.")));
+                bool stunned=false;
+                for (int row=0;row<report_count;row++) {
+                    if (streq(report[row],ui_text("You are heavily stunned."))) {
+                        assert(!streq(report[row],"You are heavily stunned."));
+                        assert(strstr(details[row],"4"));
+                        stunned=true;
+                    }
+                }
+                assert(stunned);
+            }
+        }
+    }
+    /* A player can read the report in one language and identify supplies
+     * by the item names in another. */
+    ui_set_language("fr"); item_set_language("ro"); log_set_language("de");
+    self_knowledge();
+    assert(strstr(report[0],ui_text("Karth Vault Plague")));
+    assert(strstr(details[0],"Elixir de primăvară"));
+    assert(!streq(log_text("Barrow Fever"),"Barrow Fever"));
+    assert(!streq(log_text("Barrow Fever"),ui_text("Barrow Fever")));
+    ui_language_cleanup();
+    lore_cleanup();
+    printf("%zu UI languages, both worlds, diagnosis, remedy selection, status and effect text PASS\n",count-1);
 }
 static void check_identify(void)
 {
@@ -287,6 +374,7 @@ static void check_history(void)
 static void test_case(const char* name)
 {
     if(!strcmp(name,"self-knowledge"))check_self_knowledge();
+    else if(!strcmp(name,"localized-knowledge"))check_localized_knowledge();
     else if(!strcmp(name,"stun"))check_stun();
     else if(!strcmp(name,"identify"))check_identify();
     else if(!strcmp(name,"flavors"))check_flavors();
@@ -365,8 +453,8 @@ static void check_parsers(void)
     utility=out/"utility.c"
     utility.write_text((ROOT/"src/spell/spell-utility.c").read_text(encoding="utf-8").replace(
         "    display_attributes(s, t, good, i);","    fixture_display_attributes(s, t, good, i);").replace(
-        "// Function declarations","void fixture_display_attributes(char s[][200], char t[][200], bool good[], int count);\n// Function declarations")+r'''
-int fixture_capture_tail(char s[][200], char t[][200], bool good[], int count)
+        "// Function declarations","void fixture_display_attributes(char s[][200], char t[][1024], bool good[], int count);\n// Function declarations")+r'''
+int fixture_capture_tail(char s[][200], char t[][1024], bool good[], int count)
 {
     self_knowledge_capture capture={0};
     if(!self_knowledge_capture_build(s,t,good,count,&capture))return 0;

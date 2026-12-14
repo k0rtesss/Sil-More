@@ -168,7 +168,9 @@ enum {
 
 int sdl_tutorial_font_slot(int normal_slot);
 
-enum { SDL_STORY_FONT_FALLBACK_COUNT = 6 };
+/* Garamond plus one face per bundled East Asian script, in attachment order. */
+enum { SDL_STORY_FONT_FALLBACK_COUNT = 1 +
+    (SDL_STORY_FONT_SLOT_TUTORIAL_ZH - SDL_STORY_FONT_SLOT_TUTORIAL_JA + 1) };
 
 typedef struct story_font_entry {
     int pixel_height;
@@ -177,6 +179,9 @@ typedef struct story_font_entry {
     int monster_region;
     int item_region;
     int ability_region;
+    int character_region;
+    int log_region;
+    unsigned regional_faces;
     TTF_Font* font;
     TTF_Font* fallbacks[SDL_STORY_FONT_FALLBACK_COUNT];
     Uint64 last_used;
@@ -495,7 +500,7 @@ typedef enum sdl_character_sheet_context {
 /* Narrative book (quest offer/completion, etc.): a text-only book paginated
  * across N parchment pages, reusing the select_page/page-curl machinery. */
 #define SDL_BOOK_MAX_PARAS 128  /* includes achievement entries and book controls */
-#define SDL_BOOK_PARA_LEN  1024 /* longest single paragraph (re-flowed text) */
+#define SDL_BOOK_PARA_LEN  2048 /* longest single paragraph (re-flowed text) */
 #define SDL_BOOK_MAX_PAGES 128  /* allow a full page for every semantic paragraph */
 #define SDL_BOOK_MAX_CONTENTS 8 /* persistent contents links beside the leaf */
 #define SDL_CHAR_SHEET_TOOLTIP_LEN 512
@@ -536,7 +541,7 @@ typedef struct sdl_character_sheet_select_row {
  * making it pick an oversized font for the now-too-short content. */
 typedef struct sdl_character_sheet_select_detail {
     byte attr;
-    char text[512];
+    char text[1024];
     char desc[SDL_CHAR_SHEET_DETAIL_DESC_LEN]; /* Includes full starting ability effects. */
 } sdl_character_sheet_select_detail;
 
@@ -611,18 +616,18 @@ typedef struct sdl_character_sheet_screen_state {
     int select_title_power_px;
     int select_title_power_for_title_px;
     int select_title_power_for_width;
-    char select_intro[2048];   /* book mode: chronicle text (white) */
-    char select_frame_top[768];    /* book mode: framing line above (accent) */
-    char select_frame_bottom[768]; /* book mode: framing/charge below (accent) */
+    char select_intro[4096];   /* book mode: chronicle text (white) */
+    char select_frame_top[1024];    /* book mode: framing line above (accent) */
+    char select_frame_bottom[1024]; /* book mode: framing/charge below (accent) */
     char select_desc_sizing[4096]; /* description sample used for font fitting */
     /* Welcomes for the characters in the selected race, measured at the real
      * render font so every sheet in that race uses one shared band height. */
-    char select_welcome[96][160]; /* sized to match select_rows[] */
+    char select_welcome[96][512]; /* sized to match select_rows[] */
     int select_welcome_count;
     /* Lore bodies for every selectable entry.  The longest byte string is not
      * necessarily the one that wraps to the most lines, so font fitting must
      * measure every candidate at the live width. */
-    char select_desc_candidates[96][1280];
+    char select_desc_candidates[96][2048];
     int select_desc_candidate_count;
     Uint64 select_desc_candidate_hash;
     bool select_book_mode;     /* screen 1: story/explanation page, no detail */
@@ -647,7 +652,7 @@ typedef struct sdl_character_sheet_screen_state {
     /* Narrative book (context == NARRATIVE): paragraphs and actions flowed across N pages.
      * Pagination is recomputed lazily in the render path (it needs the live
      * canvas height) and mirrored into select_page_count. */
-    char narrative_title[96];
+    char narrative_title[256];
     char narrative_paras[SDL_BOOK_MAX_PARAS][SDL_BOOK_PARA_LEN];
     short narrative_icon_row[SDL_BOOK_MAX_PARAS]; /* -1: no atlas sprite */
     short narrative_icon_col[SDL_BOOK_MAX_PARAS];
@@ -1078,7 +1083,7 @@ enum {
     SDL_QUESTION_MENU_LETTER_LEN = 4,
     SDL_QUESTION_MENU_TEXT_LEN = 400,
     SDL_QUESTION_MENU_TITLE_LEN = 256,
-    SDL_QUESTION_MENU_DESC_LEN = 480
+    SDL_QUESTION_MENU_DESC_LEN = 1024
 };
 
 typedef struct sdl_question_menu_entry_state {
@@ -3490,6 +3495,7 @@ void sdl_story_font_cache_mark_config(void);
 const char* sdl_story_font_path_for_slot(int slot);
 TTF_Font* sdl_story_font_for_height(int pixel_height);
 TTF_Font* sdl_story_font_for_height_slot(int pixel_height, int slot);
+void sdl_cover_log_glyphs(TTF_Font* font, cptr text, size_t length);
 TTF_Font* sdl_story_font_for_view(const sdl_view* d);
 TTF_Font* sdl_story_font_for_view_slot(const sdl_view* d, int slot);
 TTF_Font* sdl_story_font_slot_sibling(TTF_Font* font, int slot);

@@ -38,7 +38,33 @@ def sources():
             descriptions["M" + prefix + serial] = description
     alternate = dict(json.loads((ROOT / "lib/pref/generic_lore_items.json").read_bytes())["descriptions"])
     descriptions.update({"G" + k: alternate[v] for k, v in descriptions.items() if v in alternate})
+    # English also replaces individual lore terms. Localized text bypasses
+    # that pass, so a short description mentioning one needs its own variant.
+    terms = json.loads((ROOT / "lib/pref/generic_lore.json").read_bytes())["terms"]
+    patterns = [(re.compile(r"(?<!\w)" + re.escape(src) + r"(?!\w)",
+                            0 if sensitive and sensitive[0] else re.IGNORECASE), dst)
+                for src, dst, *sensitive in terms]
+    for key, text in list(descriptions.items()):
+        if key.startswith("M") and "G" + key not in descriptions:
+            variant = text
+            for pattern, replacement in patterns:
+                variant = pattern.sub(replacement, variant)
+            if variant != text:
+                descriptions["G" + key] = variant
     return names, descriptions
+
+
+def amounts(text, code):
+    # A comma in "2,500 turns" would read as a decimal point in many
+    # languages. Compare the integer values, keeping signs and dice intact.
+    if code in ("en", "ja", "ko", "zh"):
+        separator = ","
+    elif code in ("da", "de", "nl", "ro", "tr"):
+        separator = "."
+    else:
+        separator = " "
+    text = re.sub(r"(?<=\d)" + re.escape(separator) + r"(?=\d{3}(?!\d))", "", text)
+    return re.findall(r"[+-]?\d+(?:d\d+)?", text)
 
 
 def check_catalogues():
@@ -47,7 +73,8 @@ def check_catalogues():
     assert {f.stem.split(".")[1] for f in HELP.glob("items.*.json")} == locales
     for code in sorted(locales):
         ui = json.loads((HELP / f"ui.{code}.json").read_bytes())["strings"]
-        for label in ("Item language", "Choose the language for item names and descriptions, including artefacts and special items."):
+        for label in ("Item language", "Choose the language for item names and descriptions, including artefacts and special items.",
+                      "It grants you ", "It grants you the ability: ", "It grants you the abilities: "):
             assert ui[label] and ui[label] != label, (code, label)
         path = HELP / f"items.{code}.json"
         assert path.stat().st_size <= 2 * 1024 * 1024
@@ -57,8 +84,10 @@ def check_catalogues():
         assert keys <= names.keys(), (code, keys - names.keys())
         assert descriptions.keys() <= lore.keys(), (code, descriptions.keys() - lore.keys())
         for key in ("Ring", "Amulet", "Staff", "Gem", "Horn", "Potion", "Herb", "Easter Egg",
-                    "unknown", "not identified", "cursed", "charges", "turns", "uses", "discount"):
+                    "unknown", "not identified", "cursed", "charges", "turns", "uses", "discount",
+                    "GK411", "bound by the Oath of Fëanor", "bound by the Furnace Covenant"):
             assert key in names, (code, key)
+        assert names["GK411"] != names["K411"], code
         for key, text in names.items():
             assert text and all(text.split("|")) and text.count("|") <= 2, (code, key)
             template = re.fullmatch(r"G?[AE]\d+", key) or key in ("charges", "uses", "turns", "discount")
@@ -67,20 +96,20 @@ def check_catalogues():
         for key, source in descriptions.items():
             text = lore[key]
             assert text and text != source, (code, key)
-            for pattern in (r"\[[a-z_, ]+\]|\|\|", r"[+-]?\d+(?:,\d{3}|d\d+)?"):
-                tokens = re.findall(pattern, source)
-                translated = re.findall(pattern, text)
-                if pattern.startswith(r"\["):
-                    assert translated == tokens, (code, key, tokens, translated)
-                elif tokens:
-                    assert sorted(tokens) == sorted(translated), (code, key, tokens, translated)
+            tags = r"\[[a-z_, ]+\]|\|\|"
+            assert re.findall(tags, text) == re.findall(tags, source), (code, key)
+            tokens = amounts(source, "en")
+            if tokens:
+                translated = amounts(text, code)
+                assert sorted(tokens) == sorted(translated), (code, key, tokens, translated)
             assert text.count("%") == source.count("%"), (code, key)
         # A compact rule can omit the subject or change word order. Its dice
         # and amounts must still be present in the full tooltip.
         for key, text in lore.items():
             if key.startswith("MK"):
-                for value in re.findall(r"[+-]?\d+(?:,\d{3}|d\d+)?", text):
-                    assert value in lore[key[1:]], (code, key, value)
+                full = amounts(lore[key[1:]], code)
+                for value in amounts(text, code):
+                    assert value in full, (code, key, value)
         for key, text in [*names.items(), *lore.items()]:
             assert not any(bad in text for bad in ("\ufffd", "\0", "<unk>", "▁", "⁇")), (code, key)
     print(f"{len(locales)} catalogues cover {len(keys)} names and {len(descriptions)} descriptions each.")
@@ -182,6 +211,11 @@ static void check_items(void)
     object_prep(&o, 64);
     object_desc(buf, sizeof(buf), &o, true, 0);
     assert(streq(buf, "a Longsword"));
+    object_prep(&o, 411);
+    assert(lore_set_generic(true));
+    object_desc_display(buf, sizeof(buf), &o, true, 0);
+    assert(strstr(buf, "Resinwood Torch"));
+    assert(lore_set_generic(false));
     for (size_t i = 1; i < count; ++i) {
         item_set_language(locales[i].code);
         assert(streq(item_language(), locales[i].code) && streq(ui_language(), "en"));
@@ -277,7 +311,54 @@ static void check_items(void)
         assert(strstr(details(&o), item_entry("A", 1, true)));
         assert(lore_set_generic(true));
         assert(strstr(details(&o), item_translation("GA1", true)));
+        op_ptr->opt[OPT_minimum_text_mode] = true;
+        object_prep(&o, 131);
+        o.ident = IDENT_KNOWN | IDENT_SPOIL;
+        assert(strstr(details(&o), item_translation("GMK131", true)));
+        assert(!strstr(captured, item_translation("MK131", true)));
+        assert(streq(item_entry("ME", 21, true), item_translation("GME21", true)));
+        assert(streq(item_entry("MA", 176, true), item_translation("GMA176", true)));
         assert(lore_set_generic(false));
+        assert(strstr(details(&o), item_translation("MK131", true)));
+        op_ptr->opt[OPT_minimum_text_mode] = false;
+
+        /* Look up the format before inserting the live dice and depth values.
+         * Exercise both language selectors independently of the world switch. */
+        ui_set_language(item_language());
+        object_prep(&o, 64);
+        o.ident = IDENT_KNOWN | IDENT_SPOIL | IDENT_CURSED;
+        o.skill_bonus[S_MEL] = -2;
+        o.pd = 1;
+        captured[0] = 0;
+        assert(describe_secondary(&o, TR1_MEL));
+        assert(strstr(captured, ui_text("Melee")) && strstr(captured, "2"));
+        assert(!strstr(captured, "It worsens"));
+        captured[0] = 0;
+        assert(describe_misc_magic(&o, TR2_FEAR, TR3_PERMA_CURSE,
+            TR4_DEPTH_SCALE_PS | TR4_DEEP_CALL));
+        assert(strstr(captured, ui_text("causes you to panic in combat")));
+        assert(!strstr(captured, "gains protection as") && !strstr(captured, "bears a Deep Call"));
+        assert(strstr(captured, "1d") && strstr(captured, "+3"));
+        assert(strstr(captured, format(ui_text("%d.5"), 1)));
+        assert(!strstr(captured, "It is bound by the Oath"));
+        char original[4096];
+        SDL_strlcpy(original, captured, sizeof(original));
+        assert(lore_set_generic(true));
+        captured[0] = 0;
+        assert(describe_misc_magic(&o, TR2_FEAR, TR3_PERMA_CURSE,
+            TR4_DEPTH_SCALE_PS | TR4_DEEP_CALL));
+        assert(!streq(original, captured) && !strstr(captured, "It is bound by the Furnace"));
+        assert(!strstr(captured, "Silmaril") && !strstr(captured, "Fëanor"));
+        assert(streq(item_entry("K", 411, false), item_translation("GK411", false)));
+        u32b old_flags = k_info[64].flags3;
+        k_info[64].flags3 |= TR3_PERMA_CURSE;
+        object_desc(buf, sizeof(buf), &o, false, 3);
+        assert(strstr(buf, item_translation("bound by the Furnace Covenant", false)));
+        assert(lore_set_generic(false));
+        object_desc(buf, sizeof(buf), &o, false, 3);
+        assert(strstr(buf, item_translation("bound by the Oath of Fëanor", false)));
+        k_info[64].flags3 = old_flags;
+        ui_set_language("en");
 
         object_prep(&o, 64);
         o.ident = IDENT_KNOWN;

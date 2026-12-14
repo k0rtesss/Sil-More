@@ -384,6 +384,13 @@ cptr lore_text(cptr canonical)
 
     if (rendering_localized_text || !canonical || !op_ptr || !op_ptr->opt[OPT_generic] || !catalog)
         return canonical;
+    /* These labels refer to a real key layout or to contributors. Their
+     * names do not belong to either story setting. */
+    if (strstr(canonical, "Angband keys") || strstr(canonical, "Angband-style layout")
+        || strstr(canonical, "based on Angband") || strstr(canonical, "Angband/Sil players")
+        || strstr(canonical, "Maedhros aka Carcharos")
+        || strstr(canonical, "half, Scatha and Quirk"))
+        return canonical;
     hash = lore_hash(canonical);
     /* Descriptions are authored whole fields, including mechanical prose.
      * Match before formatting, controller adaptation or markup selection.

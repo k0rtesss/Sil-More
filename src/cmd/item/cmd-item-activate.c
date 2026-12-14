@@ -325,7 +325,7 @@ static bool choose_harness_activatable(byte tval, cptr prompt, cptr none_msg,
 
     if (count == 0)
     {
-        msg_print(none_msg);
+        msg_print(log_text(none_msg));
         return false;
     }
 

@@ -125,7 +125,7 @@ static bool describe_consumable_healing(const object_type* o_ptr)
     {
         if (p_ptr->disease_knowledge & DISEASE_KNOWN_NAME)
             p_text_out(format(ui_text("It cures your %s, restoring the attributes lost to it.  "),
-                disease_name()));
+                ui_text(lore_text(disease_name()))));
         else
             p_text_out(ui_text("It cures your disease, restoring the attributes lost to it.  "));
         p_text_out(ui_text("Its usual effects and nourishment do not apply while curing this disease.  "));
@@ -307,134 +307,34 @@ static bool describe_neg_stats(const object_type* o_ptr, u32b f1)
  */
 static bool describe_secondary(const object_type* o_ptr, u32b f1)
 {
+    static const struct {
+        u32b flag;
+        int skill;
+        cptr label;
+    } modifiers[] = {
+        { TR1_MEL, S_MEL, "Melee" },
+        { TR1_ARC, S_ARC, "Archery" },
+        { TR1_STL, S_STL, "Stealth" },
+        { TR1_PER, S_PER, "Perception" },
+        { TR1_WIL, S_WIL, "Will" },
+        { TR1_SMT, S_SMT, "Smithing" },
+        { TR1_SNG, S_SNG, "Song" },
+        { TR1_TUNNEL, -1, "Tunneling" },
+        { TR1_DAMAGE_SIDES, -1, "Damage sides" },
+    };
     bool found = false;
+    for (size_t i = 0; i < N_ELEMENTS(modifiers); ++i)
+    {
+        if (!(f1 & modifiers[i].flag)) continue;
+        int skill = modifiers[i].skill;
+        int bonus = skill < 0 ? o_ptr->pval : o_ptr->skill_bonus[skill];
+        if (!bonus) continue;
 
-    if (f1 & TR1_MEL)
-    {
-        int bonus = o_ptr->skill_bonus[S_MEL];
-        if (bonus != 0)
-        {
-            p_text_out(ui_text("It "));
-            p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
-                (bonus > 0 ? ui_text("improves") : ui_text("worsens")));
-            p_text_out(ui_text(" your melee by "));
-            p_text_out_c(TERM_UMBER, format("%i", ABS(bonus)));
-            p_text_out(".  ");
-            found = true;
-        }
-    }
-    if (f1 & TR1_ARC)
-    {
-        int bonus = o_ptr->skill_bonus[S_ARC];
-        if (bonus != 0)
-        {
-            p_text_out(ui_text("It "));
-            p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
-                (bonus > 0 ? ui_text("improves") : ui_text("worsens")));
-            p_text_out(ui_text(" your archery by "));
-            p_text_out_c(TERM_UMBER, format("%i", ABS(bonus)));
-            p_text_out(".  ");
-            found = true;
-        }
-    }
-    if (f1 & TR1_STL)
-    {
-        int bonus = o_ptr->skill_bonus[S_STL];
-        if (bonus != 0)
-        {
-            p_text_out(ui_text("It "));
-            p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
-                (bonus > 0 ? ui_text("improves") : ui_text("worsens")));
-            p_text_out(ui_text(" your stealth by "));
-            p_text_out_c(TERM_UMBER, format("%i", ABS(bonus)));
-            p_text_out(".  ");
-            found = true;
-        }
-    }
-    if (f1 & TR1_PER)
-    {
-        int bonus = o_ptr->skill_bonus[S_PER];
-        if (bonus != 0)
-        {
-            p_text_out(ui_text("It "));
-            p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
-                (bonus > 0 ? ui_text("improves") : ui_text("worsens")));
-            p_text_out(ui_text(" your perception by "));
-            p_text_out_c(TERM_UMBER, format("%i", ABS(bonus)));
-            p_text_out(".  ");
-            found = true;
-        }
-    }
-    if (f1 & TR1_WIL)
-    {
-        int bonus = o_ptr->skill_bonus[S_WIL];
-        if (bonus != 0)
-        {
-            p_text_out(ui_text("It "));
-            p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
-                (bonus > 0 ? ui_text("improves") : ui_text("worsens")));
-            p_text_out(ui_text(" your will by "));
-            p_text_out_c(TERM_UMBER, format("%i", ABS(bonus)));
-            p_text_out(".  ");
-            found = true;
-        }
-    }
-    if (f1 & TR1_SMT)
-    {
-        int bonus = o_ptr->skill_bonus[S_SMT];
-        if (bonus != 0)
-        {
-            p_text_out(ui_text("It "));
-            p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
-                (bonus > 0 ? ui_text("improves") : ui_text("worsens")));
-            p_text_out(ui_text(" your smithing by "));
-            p_text_out_c(TERM_UMBER, format("%i", ABS(bonus)));
-            p_text_out(".  ");
-            found = true;
-        }
-    }
-    if (f1 & TR1_SNG)
-    {
-        int bonus = o_ptr->skill_bonus[S_SNG];
-        if (bonus != 0)
-        {
-            p_text_out(ui_text("It "));
-            p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
-                (bonus > 0 ? ui_text("improves") : ui_text("worsens")));
-            p_text_out(ui_text(" your song by "));
-            p_text_out_c(TERM_UMBER, format("%i", ABS(bonus)));
-            p_text_out(".  ");
-            found = true;
-        }
-    }
-
-    if (f1 & TR1_TUNNEL)
-    {
-        int bonus = o_ptr->pval;
-        if (bonus != 0)
-        {
-            p_text_out(ui_text("It "));
-            p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
-                (bonus > 0 ? ui_text("improves") : ui_text("worsens")));
-            p_text_out(ui_text(" your tunneling by "));
-            p_text_out_c(TERM_UMBER, format("%i", ABS(bonus)));
-            p_text_out(".  ");
-            found = true;
-        }
-    }
-    if (f1 & TR1_DAMAGE_SIDES)
-    {
-        int bonus = o_ptr->pval;
-        if (bonus != 0)
-        {
-            p_text_out(ui_text("It "));
-            p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
-                (bonus > 0 ? ui_text("improves") : ui_text("worsens")));
-            p_text_out(ui_text(" your damage sides by "));
-            p_text_out_c(TERM_UMBER, format("%i", ABS(bonus)));
-            p_text_out(".  ");
-            found = true;
-        }
+        cptr sentence = bonus > 0 ? ui_text("It improves your %s by %d.  ")
+                                  : ui_text("It worsens your %s by %d.  ");
+        p_text_out_c(bonus > 0 ? TERM_GREEN : TERM_L_RED,
+            format(sentence, ui_text(modifiers[i].label), ABS(bonus)));
+        found = true;
     }
 
     return found;
@@ -511,6 +411,14 @@ static bool describe_slay(const object_type* o_ptr, u32b f1, u32b f4)
     return ((slcnt) ? true : false);
 }
 
+cptr object_venom_description(void)
+{
+    return ui_text("Venom adds poison equal to half the damage dealt after "
+        "Protection, rounded up. Each turn, one fifth of the "
+        "remaining poison deals damage, rounded up. "
+        "Poison-resistant creatures are immune.  ");
+}
+
 /*
  * Describe elemental brands.
  */
@@ -582,10 +490,7 @@ static bool describe_brand(const object_type* o_ptr, u32b f1)
 
     /* We are done here */
     if (f1 & TR1_BRAND_POIS)
-        p_text_out(ui_text("Venom adds poison equal to half the damage dealt after "
-                   "Protection, rounded up. Each turn, one fifth of the "
-                   "remaining poison deals damage, rounded up. "
-                   "Poison-resistant creatures are immune.  "));
+        p_text_out(object_venom_description());
     return (cnt ? true : false);
 }
 
@@ -718,9 +623,7 @@ static bool describe_resist(const object_type* o_ptr, u32b f2)
     if (vn)
     {
         int i;
-        p_text_out(ui_text("It provides "));
-        p_text_out_c(TERM_L_BLUE, ui_text("resistance"));
-        p_text_out(ui_text(" to "));
+        p_text_out_c(TERM_L_BLUE, ui_text("It provides resistance to "));
         
         for (i = 0; i < vn; i++)
         {
@@ -775,9 +678,7 @@ static bool describe_vulnerability(const object_type* o_ptr, u32b f2)
     if (vn)
     {
         int i;
-        p_text_out(ui_text("It makes you more "));
-        p_text_out_c(TERM_RED, ui_text("vulnerable"));
-        p_text_out(ui_text(" to "));
+        p_text_out_c(TERM_RED, ui_text("It makes you more vulnerable to "));
         
         for (i = 0; i < vn; i++)
         {
@@ -913,7 +814,7 @@ static void format_min_depth_bonus_depths(char* buf, size_t buflen, int units)
     if (rem == 0)
         strnfmt(buf, buflen, "%d", whole);
     else if (MIN_DEPTH_BONUS_UNITS_PER_DEPTH == 2 && rem == 1)
-        strnfmt(buf, buflen, "%d.5", whole);
+        strnfmt(buf, buflen, ui_text("%d.5"), whole);
     else
         strnfmt(buf, buflen, "%d+%d/%d", whole, rem,
             MIN_DEPTH_BONUS_UNITS_PER_DEPTH);
@@ -926,8 +827,9 @@ static void format_min_depth_bonus_depths(char* buf, size_t buflen, int units)
 static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b f4)
 {
     cptr good[24], bad[14];
-    char depth_scale_desc[96];
-    char deep_call_desc[120];
+    cptr curse = NULL;
+    char depth_scale_desc[512];
+    char deep_call_desc[512];
     char deep_call_equipped_bonus[16];
     char deep_call_inventory_bonus[16];
     int gc = 0, bc = 0;
@@ -977,7 +879,7 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
     if (f4 & (TR4_DEPTH_SCALE_PS))
     {
         strnfmt(depth_scale_desc, sizeof(depth_scale_desc),
-            "gains protection as you delve deeper (currently %dd%d)",
+            ui_text("gains protection as you delve deeper (currently %dd%d)"),
             o_ptr->pd, object_effective_protection_sides(o_ptr));
         good[gc++] = depth_scale_desc;
     }
@@ -988,7 +890,7 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
     if (f4 & (TR4_SUBTLETY_THROW))
         good[gc++] = "lets you use Subtlety with thrown attacks";
     if (f4 & (TR4_BREAKS_PERMA_CURSE))
-        good[gc++] = "can break the Oath of Fëanor on your equipped items";
+        good[gc++] = lore_text("can break the Oath of Fëanor on your equipped items");
     if (f4 & (TR4_DEEP_CALL))
     {
         format_min_depth_bonus_depths(deep_call_equipped_bonus,
@@ -998,7 +900,7 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
             sizeof(deep_call_inventory_bonus),
             MIN_DEPTH_ITEM_BONUS_DEEP_CALL_INVENTORY);
         strnfmt(deep_call_desc, sizeof(deep_call_desc),
-            "bears a Deep Call, speeding min depth (+%s equipped, +%s in inventory)",
+            ui_text("bears a Deep Call, speeding min depth (+%s equipped, +%s in inventory)"),
             deep_call_equipped_bonus, deep_call_inventory_bonus);
         good[gc++] = deep_call_desc;
     }
@@ -1056,24 +958,25 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
     if (f4 & (TR4_JINX))
         bad[bc++] = "bears a jinx that sanctity can break with Curse Breaking";
 
-    /* Deal with cursed stuff */
+    /* A curse is a complete sentence. Its agreement, possessives and
+     * story-specific names cannot be recovered from "It " + "is " + a noun. */
     if (cursed_p(o_ptr))
     {
-        if (f3 & (TR3_PERMA_CURSE))
-            bad[bc++] = "bound by the Oath of Fëanor (broken by holy light); the Silmarils are calling you, speeding the minimum depth timer as if you were five levels deeper even in your inventory";
-        else if (f3 & (TR3_HEAVY_CURSE))
-            bad[bc++] = "heavily cursed";
+        if (f3 & TR3_PERMA_CURSE)
+            curse = ui_text(lore_text("It is bound by the Oath of Fëanor. Holy light can break the bond. "
+                "Even when this item is only in your inventory, the call of the Silmarils "
+                "speeds the minimum depth timer as if you were five levels deeper.  "));
+        else if (f3 & TR3_HEAVY_CURSE)
+            curse = ui_text("It is heavily cursed.  ");
         else if (object_known_p(o_ptr))
-            bad[bc++] = "cursed";
+            curse = ui_text("It is cursed.  ");
     }
 
     /* Describe */
     if (gc)
     {
-        /* Output intro */
-        p_text_out(ui_text("It "));
-        p_text_out_c(TERM_L_BLUE, ui_text("grants"));
-        p_text_out(ui_text(" you "));
+        /* Translate the clause together so pronouns can precede the verb. */
+        p_text_out_c(TERM_L_BLUE, ui_text("It grants you "));
 
         /* Output list in light blue */
         output_list_c(good, gc, TERM_L_BLUE, true);
@@ -1091,115 +994,22 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
         else
             p_text_out(ui_text("It "));
         
-        /* Check if any curse-related items */
-        bool has_curse = false;
-        int i;
-        for (i = 0; i < bc; i++)
+        for (int i = 0; i < bc; ++i)
         {
-            if (strstr(bad[i], "cursed") || strstr(bad[i], "Oath of Fëanor"))
+            if (i)
             {
-                has_curse = true;
-                break;
+                p_text_out((i == 1 && i == bc - 1) ? " " : ", ");
+                if (i == bc - 1) p_text_out(ui_text("and "));
             }
+            byte color = streq(bad[i], "causes you to panic in combat")
+                ? TERM_VIOLET : TERM_L_RED;
+            p_text_out_c(color, ui_text(bad[i]));
         }
-
-        /* Output list in red for bad effects, violet for curses */
-        if (has_curse)
-        {
-            /* Special handling for curse descriptions */
-            for (i = 0; i < bc; i++)
-            {
-                if (i != 0)
-                {
-                    p_text_out((i == 1 && i == bc - 1) ? " " : ", ");
-                    if (i == bc - 1)
-                        p_text_out(ui_text("and "));
-                }
-                
-                /* Color curse-related text in violet */
-                if (strstr(bad[i], "Oath of Fëanor"))
-                {
-                    p_text_out(ui_text("is "));
-                    p_text_out_c(TERM_VIOLET, ui_text("bound by the Oath of Fëanor"));
-                    p_text_out(ui_text(" (broken by holy light); the Silmarils are calling you, speeding the minimum depth timer as if you were five levels deeper even in your inventory"));
-                }
-                else if (strstr(bad[i], "cursed"))
-                {
-                    if (strstr(bad[i], "heavily"))
-                    {
-                        p_text_out(ui_text("is "));
-                        p_text_out_c(TERM_VIOLET, ui_text("heavily cursed"));
-                    }
-                    else
-                    {
-                        p_text_out(ui_text("is "));
-                        p_text_out_c(TERM_VIOLET, ui_text("cursed"));
-                    }
-                }
-                else
-                {
-                    /* Color darkness in dark gray/violet */
-                    if (strstr(bad[i], "darkness"))
-                    {
-                        p_text_out(ui_text("creates an unnatural "));
-                        p_text_out_c(TERM_L_DARK, ui_text("darkness"));
-                    }
-                    /* Color fear/panic in violet */
-                    else if (strstr(bad[i], "panic"))
-                    {
-                        p_text_out(ui_text("causes you to "));
-                        p_text_out_c(TERM_VIOLET, ui_text("panic"));
-                        p_text_out(ui_text(" in combat"));
-                    }
-                    /* Default red for other bad effects */
-                    else
-                    {
-                        p_text_out_c(TERM_L_RED, ui_text(bad[i]));
-                    }
-                }
-            }
-        }
-        else
-        {
-            /* No curses, handle special coloring for bad effects */
-            int i;
-            for (i = 0; i < bc; i++)
-            {
-                if (i != 0)
-                {
-                    p_text_out((i == 1 && i == bc - 1) ? " " : ", ");
-                    if (i == bc - 1)
-                        p_text_out(ui_text("and "));
-                }
-                
-                /* Color darkness in dark gray */
-                if (strstr(bad[i], "darkness"))
-                {
-                    p_text_out(ui_text("creates an unnatural "));
-                    p_text_out_c(TERM_L_DARK, ui_text("darkness"));
-                }
-                /* Color fear/panic in violet */
-                else if (strstr(bad[i], "panic"))
-                {
-                    p_text_out(ui_text("causes you to "));
-                    p_text_out_c(TERM_VIOLET, ui_text("panic"));
-                    p_text_out(ui_text(" in combat"));
-                }
-                /* Default red for other bad effects */
-                else
-                {
-                    p_text_out_c(TERM_L_RED, ui_text(bad[i]));
-                }
-            }
-        }
-
-        /* Output end */
         p_text_out(".  ");
     }
 
-    /* Set "something" */
-    if (gc || bc)
-        something = true;
+    if (curse) p_text_out_c(TERM_VIOLET, curse);
+    if (gc || bc || curse) something = true;
 
     /* Return "something" */
     return (something);
@@ -1312,7 +1122,7 @@ static bool describe_abilities(const object_type* o_ptr)
     cptr ability[8];
     static char ability_buf[8][80]; /* Static buffer for modified ability names */
     char cruel_blow_bonus[16];
-    char cruel_blow_desc[160];
+    char cruel_blow_desc[1024];
     int ac = 0;
     ability_type* b_ptr;
     int i;
@@ -1351,16 +1161,10 @@ static bool describe_abilities(const object_type* o_ptr)
     /* Describe */
     if (ac)
     {
-        /* Output intro */
-        if (ac == 1)
-            p_text_out(ui_text("It "));
-        else
-            p_text_out(ui_text("It "));
-        
-        p_text_out_c(TERM_L_BLUE, ui_text("grants"));
-        p_text_out(ui_text(" you the "));
-        p_text_out_c(TERM_L_BLUE, (ac == 1 ? ui_text("ability") : ui_text("abilities")));
-        p_text_out(": ");
+        /* Articles and noun endings depend on the number of abilities. */
+        p_text_out_c(TERM_L_BLUE, ac == 1
+            ? ui_text("It grants you the ability: ")
+            : ui_text("It grants you the abilities: "));
 
         /* Names already use the selected ability language, including English. */
         output_list_c(ability, ac, TERM_VIOLET, false);

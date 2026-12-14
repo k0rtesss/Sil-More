@@ -231,7 +231,7 @@ static int birth_keyboard_preset_choose(void)
             return selected;
         }
 
-        bell(ui_text("Illegal response to question!"));
+        bell("Illegal response to question!");
     }
 }
 

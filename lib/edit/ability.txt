@@ -128,7 +128,7 @@ N:9:Whirlwind Attack
 I:0:9:9
 P:0/4:0/6
 D:Like the whirlwind of steel that was Turgon in the defense of Vinyamar, when foes pressed in from all sides. The mightiest of the Noldor could hold a ring of enemies at bay, their blades striking in every direction with deadly arcs.
-E:Free attack on all adjacent enemies when you attack one. Requires 5 open adjacent squares. Also works with flanking or retreat attacks.
+E:Free attack on all adjacent enemies when you attack one. Requires at least 5 consecutive passable squares around you. Occupied squares count. Also works with flanking or retreat attacks.
 T:21:0:99  # Hafted
 T:22:0:99  # Polearms
 T:23:0:99  # Swords
@@ -332,7 +332,7 @@ N:47:Heavy Armour Use
 I:2:7:9
 P:2/1:2/3
 D:Bearing heavy armour as did the dwarven allies of the Noldor, clad in mail and plate forged in the great smithies of Belegost. The dwarves of the Blue Mountains were renowned for fighting unbowed beneath the weight of their war-harness, turning the sheer mass of their armour into a bulwark of protection.
-E:[1dX] extra protection vs physical damage only (not elemental attacks), where X = total armour weight / 15 lbs. +1 evasion with Mail Corslets and Hauberks.
+E:[Xd1] extra protection vs physical damage only (not elemental attacks), where X = total armour weight / 15 lbs. +1 evasion with Mail Corslets and Hauberks.
 T:37:0:99  # Mail
 T:34:0:99  # Shields
 
@@ -340,7 +340,7 @@ N:48:Riposte
 I:2:8:10
 P:2/2
 D:Riposting swiftly as Fingon did in his duels upon the plains beneath the Siege of Angband, where the High King's blade would answer every missed stroke with a punishing counter-thrust. To riposte demands patience and a keen eye, waiting for the enemy's weapon to overreach before answering with steel.
-E:Free attack when opponent misses by 10+ weapon weight (once per round).
+E:Once per round, counterattack for free if an enemy misses you by at least 10 plus your weapon's weight in pounds, rounded up.
 T:21:0:99  # Hafted
 T:22:0:99  # Polearms
 T:23:0:99  # Swords
@@ -501,7 +501,7 @@ T:19:0:99  # Bows
 N:89:Grace
 I:4:9:10
 D:Blessed as the favoured of the Valar in the Undying Lands, where Manwë's eagles bore tidings and the light of the Trees touched all things with grace beyond the measure of Middle-earth.
-D:With watchful poise, you bear a greater array of ready weapons without letting strap, scabbard, or haft encumber your movement.
+D: With watchful poise, you bear a greater array of ready weapons without letting strap, scabbard, or haft encumber your movement.
 E:+1 Grace. +6.0 qt Harness capacity.
 
 N:90:Rewire Traps
@@ -594,7 +594,7 @@ T:40:0:99  # Amulet
 N:110:Constitution
 I:5:10:12
 D:Enduring as the great pillars of Menegroth carved by the dwarves of Belegost in ages past, which stood unshaken through war and sorrow until the very ruin of Doriath.
-D:Long hardship has taught you to travel and fight beneath a fuller, more cumbersome load.
+D: Long hardship has taught you to travel and fight beneath a fuller, more cumbersome load.
 E:+1 Constitution. +6.0 qt Pack capacity.
 
 # Smithing ---------------------------------------------
@@ -646,7 +646,7 @@ N:126:Masterpiece
 I:6:6:12
 P:6/3
 D:Crafting a masterpiece that strains the very limits of skill, as the great works of the First Age were wrought only through tremendous sacrifice. The smith pours their very essence into the creation, achieving what should be impossible, though the effort leaves them diminished.
-E:Create items beyond normal difficulty limit. Drains Smithing skill per excess difficulty point. Adds half your permanent Grace to all Smithing when learned and active.
+E:Create items beyond normal difficulty limit. Each point of excess difficulty permanently costs one point of base Smithing. Adds half your permanent Grace to all Smithing when learned and active.
 T:21:8:8   # Hafted (War Hammer only)
 T:31:0:99  # Gloves
 
@@ -858,7 +858,7 @@ E:+1 Dexterity. Breaks if you sing any song.
 N:164:Oath of Iron
 I:8:4:0
 D:Forging the Oath of Iron, unyielding as the vow of Fëanor upon Taniquetil, who swore never to retreat or relent in his pursuit of the Silmarils. Those bound by this oath gain the endurance of the unyielding mountains, but must face every peril without flinching, for to flee is to break their word.
-E:+1 Constitution. Breaks if you try to ascend ordinary stairs without a Silmaril. Utumno return stairs are exempt.
+E:+1 Constitution. Breaks if you ascend ordinary stairs without a Silmaril. Utumno return stairs are exempt.
 N:165:Nienna's Gift of Mercy
 I:8:5:0
 D:Receiving the Gift of Nienna, the Vala of compassion who wept for every hurt upon the world. Her tears bring wisdom and the quiet strength of pity. Those who show mercy move more gently, their footsteps lightened by the grace of choosing restraint over slaughter.
@@ -879,6 +879,6 @@ E:+3 attack and evasion vs unique monsters. Quest reward.
 N:169:Oath of Light
 I:8:9:0
 D:Swearing the Oath of Light, dedicating yourself to the memory of the Two Trees as those faithful Noldor who kept Varda's stars burning even in the deepest darkness of Angband. You refuse any gear that would dim your radiance, and while the oath endures, your inner fire burns brighter against the encroaching shadow.
-E:+1 inner light intensity. Breaks if you equip gear that reduces your light.
+E:+1 light radius. Breaks if you equip gear that reduces your light.
 
 

@@ -986,11 +986,21 @@ static void describe_monster_movement(
         else if (r_ptr->flags1 & RF1_MALE)
             msex = 1;
 
-        text_out(format(ui_text("%^s defends %s lair but will not pursue you beyond it.  "),
-            ui_text(wd_he[msex]), ui_text(wd_his[msex])));
+        /* Translators can use a reflexive possessive, or omit it altogether.
+         * The English fallback retains the known creature's pronouns. */
+        cptr guard = "It defends its lair but will not pursue you beyond it.  ";
+        cptr translated = ui_text(guard);
+        text_out(translated != guard ? translated
+            : format("%^s defends %s lair but will not pursue you beyond it.  ",
+                wd_he[msex], wd_his[msex]));
         if (r_ptr->flags3 & RF3_DRAGON)
-            text_out(format(ui_text("%^s can follow your scent within %s lair.  "),
-                ui_text(wd_he[msex]), ui_text(wd_his[msex])));
+        {
+            cptr scent = "It can follow your scent within its lair.  ";
+            translated = ui_text(scent);
+            text_out(translated != scent ? translated
+                : format("%^s can follow your scent within %s lair.  ",
+                    wd_he[msex], wd_his[msex]));
+        }
     }
 }
 

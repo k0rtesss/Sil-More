@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "metarun-internal.h"
 
 static int popcount32(u32b value)
@@ -185,28 +186,28 @@ cptr major_blessing_name_str(int idx)
 {
     const major_blessing_type *def = major_blessing_def(idx);
     if (!def || !mb_name || !def->name) return "(unknown)";
-    return mb_name + def->name;
+    return ui_story_text(mb_name + def->name);
 }
 
 cptr major_blessing_short_desc(int idx)
 {
     const major_blessing_type *def = major_blessing_def(idx);
     if (!def || !mb_text || !def->short_desc) return NULL;
-    return mb_text + def->short_desc;
+    return ui_story_text(mb_text + def->short_desc);
 }
 
 cptr major_blessing_detail_desc(int idx)
 {
     const major_blessing_type *def = major_blessing_def(idx);
     if (!def || !mb_text || !def->detail_desc) return NULL;
-    return mb_text + def->detail_desc;
+    return ui_story_text(mb_text + def->detail_desc);
 }
 
 cptr major_blessing_unlock_msg(int idx)
 {
     const major_blessing_type *def = major_blessing_def(idx);
     if (!def || !mb_text || !def->unlock_msg) return NULL;
-    return mb_text + def->unlock_msg;
+    return ui_story_text(mb_text + def->unlock_msg);
 }
 
 int major_blessing_cost(int idx)

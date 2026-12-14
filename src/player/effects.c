@@ -409,7 +409,7 @@ void process_disease(void)
     if (p_ptr->stat_disease[stat] > -32767)
     {
         p_ptr->stat_disease[stat]--;
-        msg_format("Your disease worsens. Your %s decreases.", ui_text(names[stat]));
+        msg_format("Your disease worsens. Your %s decreases.", log_text(names[stat]));
         disease_changed();
     }
 }
@@ -1490,7 +1490,7 @@ bool set_stun(int v)
     }
 
     /* Heavy stun */
-    else if (p_ptr->stun > 50)
+    else if (p_ptr->stun >= 50)
     {
         old_aux = 2;
     }
@@ -1515,7 +1515,7 @@ bool set_stun(int v)
     }
 
     /* Heavy stun */
-    else if (v > 50)
+    else if (v >= 50)
     {
         new_aux = 2;
     }

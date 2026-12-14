@@ -31,7 +31,6 @@ parts=[function(x) for x in [
  'static bool inventory_page_use_entry(', 'static bool supply_take_category_return(',
  'static void inventory_browser_group_limit_status(', 'static void inventory_browser_weight_status(',
  'static void inventory_browser_group_status(', 'static void knowledge_reserve_status(',
- 'static void inventory_browser_reserve_status(',
  'static int supply_put_wrapped(', 'static void knowledge_draw_status(']]
 harness=r"""
 #include <assert.h>
@@ -335,8 +334,8 @@ int main(void){
    .entry_header_row=5,.entry_row=6,.entry_rows=h-11,.stacked=true};
   if(draw_w>=55){status.stacked=false;status.status_rows=1;status.status_row=h-4;
    status.list_rows=status.entry_rows=status.group_rows=h-8;status.entry_row=status.group_row=4;status.entry_header_row=2;}
-  inventory_browser_reserve_status(&status,INVENTORY_MENU_GROUP_PACK);
   char summary[384];inventory_browser_group_status(INVENTORY_MENU_GROUP_PACK,7,summary,sizeof(summary));
+  knowledge_reserve_status(&status,summary);
   assert(status.status_rows>=equipment_entry_wrapped_rows(summary,draw_w));
   assert(status.entry_rows>=1&&status.entry_row+status.entry_rows<=status.status_row);
   assert(status.status_row+status.status_rows==status.prompt_row);

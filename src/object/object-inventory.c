@@ -1550,7 +1550,7 @@ int inven_takeoff(int item, int amt)
         act = "You were wearing";
     }
 
-    act = ui_text(act);
+    act = log_text(act);
 
     /* Modify, Optimize */
     log_debug("inven_takeoff: Before decrease - item=%d (k_idx=%d, prefix=%d, suffix=%d, number=%d)",
@@ -1563,7 +1563,7 @@ int inven_takeoff(int item, int amt)
     if (discard_spent_light)
     {
         msg_format("%s %s; %s too spent to keep.", act, o_name,
-            ui_text((i_ptr->number > 1) ? "they are" : "it is"));
+            log_text((i_ptr->number > 1) ? "they are" : "it is"));
         p_ptr->redraw |= (PR_MAP | PR_LIGHT);
         p_ptr->window |= (PW_MESSAGE);
         handle_stuff();
@@ -1632,13 +1632,13 @@ int inven_takeoff(int item, int amt)
                 char localized[1024];
                 strnfmt(english, sizeof(english), fmt, name,
                     used / 10, used % 10, limit / 10, limit % 10);
-                strnfmt(localized, sizeof(localized), localized_fmt, ui_text(name),
+                strnfmt(localized, sizeof(localized), localized_fmt, log_text(name),
                     used / 10, used % 10, limit / 10, limit % 10);
                 msg_print_localized(english, localized);
             }
         }
         else if (label)
-            msg_format("Your pack cannot hold more %s (limit %d).", label, limit);
+            msg_format("Your pack cannot hold more %s (limit %d).", log_text(label), limit);
         else
             msg_print("You have no room in your pack.");
     }

@@ -9,6 +9,7 @@
 #include "fs/path.h"
 #include "ui/story_font.h"
 #include "ui/question.h"
+#include "support/utf8.h"
 
 /* Forward declarations for quest text helpers used before their definitions */
 static cptr get_quest_title(int quest_idx);
@@ -30,15 +31,10 @@ cptr* prepend_repeat_context(int quest_idx, cptr* texts, int* count, bool is_com
     cptr quest_title = get_quest_title(quest_idx);
     cptr oath_name = get_oath_name_from_id(q_ptr->oath_id);
 
-    char repeat_line[180];
-    strnfmt(repeat_line, sizeof(repeat_line),
-            is_completion
-                ? "%s honors your %s oath after %d earlier success%s."
-                : "%s returns under your %s oath; you have succeeded %d time%s before.",
-            quest_title ? quest_title : "This quest",
-            oath_name ? oath_name : "oath",
-            previous,
-            (previous == 1 ? "" : "s"));
+    char repeat_line[768];
+    strnfmt(repeat_line, sizeof(repeat_line), "%s%s - %s (%s %d)",
+        is_completion ? ui_text("Completed. ") : "", quest_title, oath_name,
+        ui_text("Previously Completed in This Tale:"), previous);
 
     cptr* new_texts = mem_alloc_array(*count + 1, cptr);
     if (!new_texts) return texts;
@@ -69,13 +65,13 @@ static cptr get_quest_title(int quest_idx)
 
     if (q_ptr->title_text && q_text) {
         log_trace("QUEST TITLE: Using title_text");
-        return lore_text(q_text + q_ptr->title_text);
+        return ui_story_text(q_text + q_ptr->title_text);
     }
 
     /* Fallback to quest name */
     if (q_ptr->name && quest_name_text) {
         log_trace("QUEST TITLE: Using quest name fallback");
-        return quest_name_text + q_ptr->name;
+        return ui_story_text(quest_name_text + q_ptr->name);
     }
 
     log_trace("QUEST TITLE: No valid text found, returning Unknown Quest");
@@ -102,11 +98,11 @@ static cptr get_quest_challenge(int quest_idx)
 
     if (q_ptr->challenge_text && q_text) {
         log_trace("QUEST CHALLENGE: Using challenge_text");
-        return lore_text(q_text + q_ptr->challenge_text);
+        return ui_story_text(q_text + q_ptr->challenge_text);
     }
 
     log_trace("QUEST CHALLENGE: No valid text found, returning default");
-    return "Face the unknown challenge";
+    return ui_text("Unknown challenge");
 }
 
 /*
@@ -114,22 +110,16 @@ static cptr get_quest_challenge(int quest_idx)
  */
 cptr get_oath_name_from_id(byte oath_id)
 {
-    if (oath_id <= 0 || oath_id >= z_info->oath_max) return "No oath";
-
-    oath_type* o_ptr = &oath_info[oath_id];
-    if (o_ptr->name) {
-        return oath_name_text + o_ptr->name;
-    }
-
-    /* Fallback to hardcoded names if oath_info not loaded */
-    switch(oath_id) {
-        case 0: return "No oath";
-        case 1: return "Mercy oath";
-        case 2: return "Silence oath";
-        case 3: return "Iron oath";
-        case 4: return "Smith oath";
-        default: return "Unknown oath";
-    }
+    static cptr fallback[] = {
+        "", "Oath of Mercy", "Oath of Silence", "Oath of Iron",
+        "Oath of the Smith", "Oath of Valour", "Oath of Light"
+    };
+    if (!oath_id) return ui_text("No oath");
+    if (oath_info && oath_name_text && z_info && oath_id < z_info->oath_max
+        && oath_info[oath_id].name)
+        return ui_story_text(oath_name_text + oath_info[oath_id].name);
+    return oath_id < N_ELEMENTS(fallback)
+        ? ui_story_text(fallback[oath_id]) : ui_text("Unknown oath");
 }
 
 /*
@@ -425,91 +415,68 @@ static void quest_status_put_main_quest(int col, int wid, int hgt, int *row)
     quest_status_put_line(col, hgt, row, TERM_WHITE, "");
 }
 
-/*
- * Simple string search function - finds needle in haystack
- * Returns pointer to first occurrence, or NULL if not found
- */
-char* my_strstr(const char* haystack, const char* needle)
-{
-    if (!haystack || !needle) return NULL;
+static cptr get_quest_reward_text(int quest_idx);
 
-    int needle_len = strlen(needle);
-    if (needle_len == 0) return (char*)haystack;
-
-    for (const char* p = haystack; *p; p++) {
-        int i;
-        for (i = 0; i < needle_len && p[i] && p[i] == needle[i]; i++);
-        if (i == needle_len) {
-            return (char*)p;
-        }
-    }
-    return NULL;
-}
-
-/*
- * Process placeholders in quest text (challenge, etc.) with actual values
- */
+/* A translated paragraph can put either token first and can be longer
+ * than the English source. Never treat a player-facing name as a format. */
 static cptr process_quest_placeholders(cptr text, int quest_idx)
 {
-    static char processed_buf[256];
+    static char expanded[2048];
+    if (!text || quest_idx != QUEST_ID_TULKAS)
+        return text ? text : "";
+    if (!strstr(text, "[monster name]") && !strstr(text, "[artifact name]"))
+        return text;
 
-    if (!text) {
-        return "";
-    }
+    cptr target = ui_text("the named foe");
+    cptr prize = ui_text("the promised artefact");
+    if (p_ptr && z_info && p_ptr->tulkas_target_r_idx > 0
+        && p_ptr->tulkas_target_r_idx < z_info->r_max && r_info && r_name)
+        target = monster_display_name(p_ptr->tulkas_target_r_idx);
+    if (strstr(text, "[artifact name]") && p_ptr && z_info
+        && p_ptr->tulkas_prize_a_idx > 0 && p_ptr->tulkas_prize_a_idx < z_info->art_max)
+        prize = get_quest_reward_text(QUEST_ID_TULKAS);
 
-    SDL_strlcpy(processed_buf, text, sizeof(processed_buf));
-
-    if (quest_idx == QUEST_ID_TULKAS) {
-        /* Replace [monster name] with actual monster name */
-        char* monster_pos = my_strstr(processed_buf, "[monster name]");
-        if (monster_pos && p_ptr->tulkas_target_r_idx > 0 && p_ptr->tulkas_target_r_idx < z_info->r_max) {
-            char before[128], after[128];
-            int before_len = monster_pos - processed_buf;
-            SDL_strlcpy(before, processed_buf, before_len + 1);
-            before[before_len] = '\0';
-            SDL_strlcpy(after, monster_pos + 14, sizeof(after)); /* 14 = strlen("[monster name]") */
-            strnfmt(processed_buf, sizeof(processed_buf), "%s%s%s", before,
-                monster_display_name(p_ptr->tulkas_target_r_idx), after);
+    size_t used = 0;
+    while (*text && used + 1 < sizeof(expanded)) {
+        cptr part;
+        size_t bytes;
+        if (prefix(text, "[monster name]")) {
+            part = target;
+            bytes = strlen(part);
+            text += strlen("[monster name]");
+        } else if (prefix(text, "[artifact name]")) {
+            part = prize;
+            bytes = strlen(part);
+            text += strlen("[artifact name]");
+        } else {
+            part = text;
+            bytes = 1 + strcspn(text + 1, "[");
+            text += bytes;
         }
-
-        /* Replace [artifact name] with actual artifact name */
-        char* artifact_pos = my_strstr(processed_buf, "[artifact name]");
-        if (artifact_pos && p_ptr->tulkas_prize_a_idx > 0 && p_ptr->tulkas_prize_a_idx < z_info->art_max) {
-            artefact_type* a_ptr = &a_info[p_ptr->tulkas_prize_a_idx];
-            char before[128], after[128];
-            int before_len = artifact_pos - processed_buf;
-            SDL_strlcpy(before, processed_buf, before_len + 1);
-            before[before_len] = '\0';
-            SDL_strlcpy(after, artifact_pos + 15, sizeof(after)); /* 15 = strlen("[artifact name]") */
-
-            /* Get proper artifact name using object_desc */
-            char artifact_name[120];
-            if (a_ptr->name[0] != '\0') {
-                /* Create a temporary object to get proper description */
-                object_type temp_obj;
-                object_wipe(&temp_obj);
-
-                /* Set up the object as the artifact */
-                s16b k_idx = lookup_kind(a_ptr->tval, a_ptr->sval);
-                if (k_idx > 0) {
-                    object_prep(&temp_obj, k_idx);
-                    temp_obj.name1 = p_ptr->tulkas_prize_a_idx;
-                    temp_obj.ident |= IDENT_KNOWN;
-
-                    /* Get the full artifact description */
-                    object_desc(artifact_name, sizeof(artifact_name), &temp_obj, true, 0);
-                } else {
-                    SDL_strlcpy(artifact_name, a_ptr->name, sizeof(artifact_name));
-                }
-            } else {
-                SDL_strlcpy(artifact_name, "a legendary weapon", sizeof(artifact_name));
-            }
-
-            strnfmt(processed_buf, sizeof(processed_buf), "%s%s%s", before, artifact_name, after);
+        if (bytes >= sizeof(expanded) - used) {
+            bytes = utf8_safe_prefix_len(part, (int)(sizeof(expanded) - used - 1));
+            memcpy(expanded + used, part, bytes);
+            used += bytes;
+            break;
         }
+        memcpy(expanded + used, part, bytes);
+        used += bytes;
     }
+    expanded[used] = '\0';
+    return expanded;
+}
 
-    return processed_buf;
+void quest_story_replace_tulkas(cptr* texts, int count)
+{
+    for (int i = 0; texts && i < count; ++i) {
+        if (!texts[i]) continue;
+        cptr expanded = process_quest_placeholders(texts[i], QUEST_ID_TULKAS);
+        if (expanded == texts[i]) continue;
+        char* copy = str_dup(expanded);
+        if (!copy) continue;
+        str_free((char*)texts[i]);
+        texts[i] = copy;
+    }
 }
 
 /*
@@ -517,10 +484,10 @@ static cptr process_quest_placeholders(cptr text, int quest_idx)
  */
 static cptr get_quest_reward_text(int quest_idx)
 {
-    static char reward_buf[200];
-    char temp_buf[100];
+    static char reward_buf[768];
+    char temp_buf[256];
 
-    if (quest_idx <= 0 || quest_idx >= z_info->quest_max) return "Unknown reward";
+    if (quest_idx <= 0 || quest_idx >= z_info->quest_max) return ui_text("Unknown reward");
 
     quest_type* q_ptr = &quest_info[quest_idx];
     reward_buf[0] = '\0';
@@ -536,12 +503,14 @@ static cptr get_quest_reward_text(int quest_idx)
             /* Set up the object as the artifact */
             s16b k_idx = lookup_kind(a_ptr->tval, a_ptr->sval);
             if (k_idx > 0) {
+                u64b saved_rng = Rand_state_export();
                 object_prep(&temp_obj, k_idx);
                 temp_obj.name1 = p_ptr->tulkas_prize_a_idx;
                 temp_obj.ident |= IDENT_KNOWN;
 
                 /* Get the full artifact description */
-                object_desc(reward_buf, sizeof(reward_buf), &temp_obj, true, 0);
+                object_desc_display(reward_buf, sizeof(reward_buf), &temp_obj, true, 0);
+                Rand_state_pop(saved_rng);
                 return reward_buf;
             } else {
                 SDL_strlcpy(reward_buf, a_ptr->name, sizeof(reward_buf));
@@ -553,65 +522,38 @@ static cptr get_quest_reward_text(int quest_idx)
     /* Varda reward description */
     if (quest_idx == QUEST_ID_VARDA) {
         if (p_ptr->varda_quest == VARDA_QUEST_REWARDED)
-            return "Quest experience and the Oath of Light";
-        SDL_strlcpy(reward_buf, "Choose one radiant artefact and unlock the Oath of Light (+1 light radius)", sizeof(reward_buf));
+            return ui_text("Quest experience and the Oath of Light");
+        SDL_strlcpy(reward_buf, ui_text("Choose one radiant artefact and unlock the Oath of Light (+1 light radius)"), sizeof(reward_buf));
         return reward_buf;
     }
 
     /* Build reward description from quest data */
     bool has_rewards = false;
 
-    /* Check stat bonuses */
-    if (q_ptr->stat_bonuses[0] || q_ptr->stat_bonuses[1] || q_ptr->stat_bonuses[2] || q_ptr->stat_bonuses[3]) {
+    for (int stat = 0; stat < A_MAX; ++stat) {
+        if (!q_ptr->stat_bonuses[stat]) continue;
+        if (has_rewards) SDL_strlcat(reward_buf, " | ", sizeof(reward_buf));
+        strnfmt(temp_buf, sizeof(temp_buf), "%+d %s", q_ptr->stat_bonuses[stat],
+            ui_text(stat_names_full[stat]));
+        SDL_strlcat(reward_buf, temp_buf, sizeof(reward_buf));
         has_rewards = true;
-        SDL_strlcat(reward_buf, "Stats: ", sizeof(reward_buf));
-
-        if (q_ptr->stat_bonuses[0]) {
-            strnfmt(temp_buf, sizeof(temp_buf), "+%d Str ", q_ptr->stat_bonuses[0]);
-            SDL_strlcat(reward_buf, temp_buf, sizeof(reward_buf));
-        }
-        if (q_ptr->stat_bonuses[1]) {
-            strnfmt(temp_buf, sizeof(temp_buf), "+%d Dex ", q_ptr->stat_bonuses[1]);
-            SDL_strlcat(reward_buf, temp_buf, sizeof(reward_buf));
-        }
-        if (q_ptr->stat_bonuses[2]) {
-            strnfmt(temp_buf, sizeof(temp_buf), "+%d Con ", q_ptr->stat_bonuses[2]);
-            SDL_strlcat(reward_buf, temp_buf, sizeof(reward_buf));
-        }
-        if (q_ptr->stat_bonuses[3]) {
-            strnfmt(temp_buf, sizeof(temp_buf), "+%d Gra ", q_ptr->stat_bonuses[3]);
-            SDL_strlcat(reward_buf, temp_buf, sizeof(reward_buf));
-        }
     }
 
-    /* Check skill bonuses */
-    if (q_ptr->skill_type && q_ptr->skill_bonus) {
-        if (has_rewards) SDL_strlcat(reward_buf, "| ", sizeof(reward_buf));
-        has_rewards = true;
-
-        /* Convert skill type to name */
-        cptr skill_name = "Unknown";
-        switch (q_ptr->skill_type) {
-            case 0: skill_name = "Melee"; break;
-            case 1: skill_name = "Archery"; break;
-            case 2: skill_name = "Evasion"; break;
-            case 3: skill_name = "Stealth"; break;
-            case 4: skill_name = "Perception"; break;
-            case 5: skill_name = "Will"; break;
-            case 6: skill_name = "Smithing"; break;
-            case 7: skill_name = "Song"; break;
-        }
-        strnfmt(temp_buf, sizeof(temp_buf), "+%d %s ", q_ptr->skill_bonus, skill_name);
+    if (q_ptr->skill_bonus && q_ptr->skill_type < S_MAX) {
+        if (has_rewards) SDL_strlcat(reward_buf, " | ", sizeof(reward_buf));
+        strnfmt(temp_buf, sizeof(temp_buf), "%+d %s", q_ptr->skill_bonus,
+            ui_text(skill_names_full[q_ptr->skill_type]));
         SDL_strlcat(reward_buf, temp_buf, sizeof(reward_buf));
+        has_rewards = true;
     }
 
     /* Check special abilities */
     if (q_ptr->ability_type && q_ptr->ability_id < ABILITIES_MAX) {
-        if (has_rewards) SDL_strlcat(reward_buf, "| ", sizeof(reward_buf));
+        if (has_rewards) SDL_strlcat(reward_buf, " | ", sizeof(reward_buf));
         has_rewards = true;
 
         /* Get ability name from ability database */
-        cptr ability_name = "Special ability";
+        cptr ability_name = ui_text("Special ability");
         if (q_ptr->ability_type == S_SPC) { /* Special abilities type */
             /* Use ability_index to find the ability and get its name */
             int idx = ability_index(S_SPC, q_ptr->ability_id);
@@ -634,7 +576,7 @@ static cptr get_quest_reward_text(int quest_idx)
     }
 
     if (!has_rewards) {
-        SDL_strlcpy(reward_buf, "Unknown reward", sizeof(reward_buf));
+        SDL_strlcpy(reward_buf, ui_text("Unknown reward"), sizeof(reward_buf));
     }
 
     return reward_buf;
@@ -684,22 +626,24 @@ static cptr quest_minimum_objective(int quest_idx, char* out, size_t size)
         }
         line = *end ? end + 1 : end;
     }
-    if (!out[0])
-        SDL_strlcpy(out, get_quest_challenge(quest_idx), size);
+    if (!out[0]) {
+        SDL_utf8strlcpy(out, get_quest_challenge(quest_idx), size);
+    } else {
+        cptr translated = ui_story_text(out);
+        if (translated != out) SDL_utf8strlcpy(out, translated, size);
+    }
 
     if (quest_idx == QUEST_ID_TULKAS)
     {
         if (p_ptr && p_ptr->tulkas_target_r_idx > 0 && z_info
             && p_ptr->tulkas_target_r_idx < z_info->r_max && r_info && r_name)
         {
-            char copy[512];
-            SDL_strlcpy(copy, process_quest_placeholders(out, quest_idx),
-                sizeof(copy));
-            SDL_strlcpy(out, copy, size);
+            cptr expanded = process_quest_placeholders(out, quest_idx);
+            if (expanded != out) SDL_utf8strlcpy(out, expanded, size);
         }
         else
         {
-            SDL_strlcpy(out, "Defeat the named target and return to Tulkas.", size);
+            SDL_utf8strlcpy(out, ui_story_text("Defeat the named target and return to Tulkas."), size);
         }
     }
     return out;
@@ -716,7 +660,7 @@ static void quest_minimum_reward(int quest_idx, char* out, size_t size)
 {
     static cptr stat_names[] = {"Str", "Dex", "Con", "Gra"};
     const quest_type* quest;
-    char part[160];
+    char part[320];
 
     if (!out || !size) return;
     out[0] = '\0';
@@ -771,7 +715,7 @@ static void quest_minimum_reward(int quest_idx, char* out, size_t size)
 
 void quest_minimum_summary(int quest_idx, bool complete, char* out, size_t size)
 {
-    char objective[512], reward[320];
+    char objective[768], reward[768];
     u64b saved_rng;
     if (!out || !size) return;
     if (!z_info || !quest_info || quest_idx <= 0 || quest_idx >= z_info->quest_max)
@@ -850,8 +794,8 @@ static cptr quest_minimum_name(int quest_idx)
 {
     if (z_info && quest_info && quest_name_text && quest_idx > 0
         && quest_idx < z_info->quest_max && quest_info[quest_idx].name)
-        return lore_text(quest_name_text + quest_info[quest_idx].name);
-    return "Quest";
+        return ui_story_text(quest_name_text + quest_info[quest_idx].name);
+    return ui_text("Quest");
 }
 
 static bool quest_status_put_minimum(int col, int wid, int hgt, int* row)
@@ -886,7 +830,7 @@ static bool quest_status_put_minimum(int col, int wid, int hgt, int* row)
         completed = quest_minimum_completed(id, state);
         rewarded = quest_minimum_rewarded(id, state) && !failed;
         status = failed ? "Failed" : rewarded ? "Reward claimed"
-            : completed ? "Complete; return for reward" : "Active";
+            : completed ? "Complete; return for reward" : ui_story_text("Active");
         strnfmt(line, sizeof(line), "%s - %s", quest_minimum_name(id), ui_text(status));
         quest_status_put_line(col, hgt, row, failed ? TERM_RED
             : completed ? TERM_L_GREEN : TERM_YELLOW, line);
@@ -934,54 +878,6 @@ static bool quest_status_put_minimum(int col, int wid, int hgt, int* row)
         }
     }
     return any;
-}
-
-static void quest_story_replace_tulkas(cptr* texts, int count)
-{
-    cptr target = "the named foe";
-    char prize[200];
-    if (p_ptr && p_ptr->tulkas_target_r_idx > 0 && z_info
-        && p_ptr->tulkas_target_r_idx < z_info->r_max && r_info && r_name)
-        target = lore_text(monster_display_name(p_ptr->tulkas_target_r_idx));
-    {
-        u64b saved_rng = Rand_state_export();
-        SDL_strlcpy(prize, p_ptr && z_info && p_ptr->tulkas_prize_a_idx > 0
-            && p_ptr->tulkas_prize_a_idx < z_info->art_max
-            ? get_quest_reward_text(QUEST_ID_TULKAS) : "the promised artefact",
-            sizeof(prize));
-        Rand_state_pop(saved_rng);
-    }
-    for (int i = 0; texts && i < count; i++)
-    {
-        cptr source = texts[i];
-        char changed[2048];
-        size_t used = 0;
-        if (!source) continue;
-        while (*source && used + 1 < sizeof(changed))
-        {
-            cptr replacement = NULL;
-            if (prefix(source, "[monster name]"))
-            {
-                replacement = target;
-                source += strlen("[monster name]");
-            }
-            else if (prefix(source, "[artifact name]"))
-            {
-                replacement = prize;
-                source += strlen("[artifact name]");
-            }
-            if (replacement)
-            {
-                size_t n = MIN(strlen(replacement), sizeof(changed) - used - 1);
-                memcpy(changed + used, replacement, n);
-                used += n;
-            }
-            else changed[used++] = *source++;
-        }
-        changed[used] = '\0';
-        str_free((char*)texts[i]);
-        texts[i] = str_dup(changed);
-    }
 }
 
 static void quest_status_show_story(void)
@@ -1041,7 +937,7 @@ static void quest_status_show_story(void)
  */
 hint_quest_page do_cmd_quest_status_page(void)
 {
-    char buf[128];
+    char buf[1024];
     int row = 0;
     int col = 0;
     bool any_quests = false;
@@ -1216,7 +1112,7 @@ hint_quest_page do_cmd_quest_status_page(void)
                 quest_status_put_wrapped(col, wid, hgt, &row, TERM_SLATE, buf);
                 break;
             case MANDOS_QUEST_ACTIVE:
-                mandos_status = "Active";
+                mandos_status = ui_story_text("Active");
                 color = TERM_WHITE;
                 quest_status_put_line(col + 2, hgt, &row, color, mandos_status);
                 quest_status_put_wrapped(col, wid, hgt, &row, TERM_SLATE, quest_challenge);
@@ -1464,7 +1360,7 @@ hint_quest_page do_cmd_quest_status_page(void)
         }
         cptr quest_title = get_quest_title(QUEST_ID_TULKAS);
         cptr oath_name = get_oath_name_from_id(quest_info[1].oath_id);
-        char status_text[150];
+        char status_text[768];
         strnfmt(status_text, sizeof(status_text), "%s - %s (x%d)", quest_title, oath_name, tulkas_completed);
         quest_status_put_wrapped(col, wid, hgt, &row, TERM_SLATE, status_text);
     }
@@ -1477,7 +1373,7 @@ hint_quest_page do_cmd_quest_status_page(void)
         }
         cptr quest_title = get_quest_title(QUEST_ID_AULE);
         cptr oath_name = get_oath_name_from_id(quest_info[2].oath_id);
-        char status_text[150];
+        char status_text[768];
         strnfmt(status_text, sizeof(status_text), "%s - %s (x%d)", quest_title, oath_name, aule_completed);
         quest_status_put_wrapped(col, wid, hgt, &row, TERM_SLATE, status_text);
     }
@@ -1490,7 +1386,7 @@ hint_quest_page do_cmd_quest_status_page(void)
         }
         cptr quest_title = get_quest_title(QUEST_ID_MANDOS);
         cptr oath_name = get_oath_name_from_id(quest_info[3].oath_id);
-        char status_text[150];
+        char status_text[768];
         strnfmt(status_text, sizeof(status_text), "%s - %s (x%d)", quest_title, oath_name, mandos_completed);
         quest_status_put_wrapped(col, wid, hgt, &row, TERM_SLATE, status_text);
     }
@@ -1503,7 +1399,7 @@ hint_quest_page do_cmd_quest_status_page(void)
         }
         cptr quest_title = get_quest_title(QUEST_ID_NIENA);
         cptr oath_name = get_oath_name_from_id(quest_info[4].oath_id);
-        char status_text[150];
+        char status_text[768];
         strnfmt(status_text, sizeof(status_text), "%s - %s (x%d)", quest_title, oath_name, niena_completed);
         quest_status_put_wrapped(col, wid, hgt, &row, TERM_SLATE, status_text);
     }
@@ -1516,7 +1412,7 @@ hint_quest_page do_cmd_quest_status_page(void)
         }
         cptr quest_title = get_quest_title(QUEST_ID_OROME);
         cptr oath_name = get_oath_name_from_id(quest_info[5].oath_id);
-        char status_text[150];
+        char status_text[768];
         strnfmt(status_text, sizeof(status_text), "%s - %s (x%d)", quest_title, oath_name, orome_completed);
         quest_status_put_wrapped(col, wid, hgt, &row, TERM_SLATE, status_text);
     }
@@ -1529,7 +1425,7 @@ hint_quest_page do_cmd_quest_status_page(void)
         }
         cptr quest_title = get_quest_title(QUEST_ID_VARDA);
         cptr oath_name = get_oath_name_from_id(quest_info[6].oath_id);
-        char status_text[150];
+        char status_text[768];
         strnfmt(status_text, sizeof(status_text), "%s - %s (x%d)", quest_title, oath_name, varda_completed);
         quest_status_put_wrapped(col, wid, hgt, &row, TERM_SLATE, status_text);
     }

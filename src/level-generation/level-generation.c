@@ -1599,48 +1599,18 @@ void generate_cave(void)
     /* Restrict quest monsters from spawning outside their quest contexts */
     get_mon_num_hook = quest_monster_spawn_okay;
 
-    // display the entry poetry
-if (playerturn == 0) {
-    char extra[4][100];
-    int idx = 0;
-
-    /* Prepare pointers */
-    const char *name = c_name + current_character_profile->name;
-    const char *alt = c_name + current_character_profile->alt_name;
-    const char *start = c_name + current_character_profile->start_string;
-
-    /* Line 1: CharacterName AltName! */
-    strnfmt(extra[idx], 100, "%s%s!", name, alt);
-    idx++;
-
-    /* Split start string (motto) at first '-' */
-    const char *dash_start = strchr(start, '-');
-    if (dash_start) {
-        size_t prefix_len = (size_t)(dash_start - start + 1);
-
-        /* Line 2: up to and including dash */
-        if (prefix_len >= sizeof(extra[idx]))
-            prefix_len = sizeof(extra[idx]) - 1;
-        memcpy(extra[idx], start, prefix_len);
-        extra[idx][prefix_len] = '\0';
-        idx++;
-        /* Line 3: remainder after dash */
-        strnfmt(extra[idx], 100, "%s", dash_start + 1);
-        idx++;
-    } else {
-        /* No dash: all in one line */
-        strnfmt(extra[idx], 100, "%s", start);
-        idx++;
+    /* The SDL story renderer wraps the whole greeting, including words with
+     * hyphens and languages that do not use spaces. */
+    if (playerturn == 0) {
+        char title[160];
+        character_format_title(title, sizeof(title), p_ptr->pcharacter, NULL);
+        SDL_strlcat(title, "!", sizeof(title));
+        const char *extra[] = {
+            title, character_display_welcome(p_ptr->pcharacter), NULL
+        };
+        sdl_story_font_set_slot(STORY_FONT_SLOT_SECONDARY);
+        pause_with_text(entry_poetry, 4, 13, extra, TERM_YELLOW);
     }
-
-    /* sentinel */
-    extra[idx][0] = '\0';
-
-    /* Display the one-time character intro with the secondary story font. */
-    sdl_story_font_set_slot(STORY_FONT_SLOT_SECONDARY);
-    pause_with_text(entry_poetry, 4, 13, extra, TERM_YELLOW);
-}
-
 
     /* Safety check: make sure cave_color is allocated */
     if (!cave_color) {

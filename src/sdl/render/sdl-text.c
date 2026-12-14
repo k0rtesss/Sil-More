@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "sdl/main-sdl-private.h"
 
 /* The viewport and scroll values may use pixels, rows or entries.  Keep the
@@ -321,7 +322,7 @@ static SDL_Texture* sdl_ui_text_texture_internal(TTF_Font* font,
 SDL_Texture* sdl_ui_text_texture(TTF_Font* font, cptr text_value,
     SDL_Color color, int* out_width, int* out_height)
 {
-    text_value = lore_text(text_value);
+    text_value = ui_render_text(text_value);
     int wrap_width = text_value && strchr(text_value, '\n') ? 0 : SDL_TEXT_SINGLE_LINE;
     return sdl_ui_text_texture_internal(font, text_value, wrap_width,
         white_ink, color, out_width, out_height);
@@ -330,7 +331,7 @@ SDL_Texture* sdl_ui_text_texture(TTF_Font* font, cptr text_value,
 SDL_Texture* sdl_ui_wrapped_text_texture(TTF_Font* font, cptr text_value,
     int wrap_width, SDL_Color color, int* out_width, int* out_height)
 {
-    text_value = lore_text(text_value);
+    text_value = ui_render_text(text_value);
     if (wrap_width < 1)
         wrap_width = 1;
     return sdl_ui_text_texture_internal(font, text_value, wrap_width,
@@ -498,8 +499,13 @@ void sdl_render_mono_utf8_glyph(TTF_Font* font, float cell_w,
     if (regional_help || !TTF_FontHasGlyph(font, SDL_StepUTF8(&p, &remaining))) {
         TTF_Font* fallback = sdl_story_font_for_height_slot(
             MAX(1, (int)cell_h), SDL_STORY_FONT_SLOT_MENU);
-        if (fallback)
+        if (fallback) {
             font = fallback;
+            if (sdl_terminal_menu_font() == SDL_MENU_FONT_MESSAGES
+                || (Term && (Term == angband_term[PANE_LOG]
+                    || Term == angband_term[PANE_ROLLS])))
+                sdl_cover_log_glyphs(font, s, (size_t)len);
+        }
     }
     memcpy(text_buf, s, (size_t)len);
     text_buf[len] = '\0';
@@ -861,6 +867,7 @@ int sdl_overlay_log_wrap(const char* msg, int max_segs, int* out_off,
         return 1;
     }
 
+    sdl_cover_log_glyphs(font, msg, (size_t)len);
     int font_h = TTF_GetFontHeight(font);
     int max_width = MAX(1, (int)(band_px * (font_h > 0 ? font_h : d->cell_h)
         / (float)d->cell_h));
@@ -922,6 +929,7 @@ static void sdl_render_overlay_log_message_row_px(sdl_view* d, TTF_Font* font,
         return;
 
     col = sdl_color_from_attr(sdl_ui_text_fg_attr(attr));
+    sdl_cover_log_glyphs(font, text, strlen(text));
     sdl_draw_story_run_px(d, font, px, y, text, col, max_w);
 }
 

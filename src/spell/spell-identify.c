@@ -1,6 +1,7 @@
 ﻿/* File: spell/spell-identify.c */
 
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "externs.h"
 #include "object/object-ui-identify.h"
 #include "log/log.h"
@@ -498,7 +499,7 @@ void do_ident_item(int item, object_type* o_ptr)
     else if (player_inventory_handle_is_equipped(item))
     {
         msg_format(
-            "%^s: %s (%c).", describe_use(item), o_name, index_to_label(item));
+            "%^s: %s (%c).", log_text(describe_use(item)), o_name, index_to_label(item));
     }
     else if (item >= 0)
     {

@@ -128,21 +128,26 @@ static void check_actual_about_blitz(void)
     SDL_strlcpy(fixture_id,"actual-blitz-setup",sizeof(fixture_id));
     blitz_setup setup={.character_mode=BLITZ_CHARACTER_RANDOM_STATS,.oaths_enabled=true,
         .blessing_count=9,.curse_count=9,.effect_mode=BLITZ_EFFECT_SELECTED_DESCR};
-    reached[0]=0;
+    const char *expected_rows[]={"Character: Random with stats","Oaths: Yes",
+        "Blessings: 9","Curses: 9","Effect picks: Selected + descriptions"};
     for(int selected=0;selected<5;selected++) {
+        reached[0]=0;
         ui_menu_click_begin();blitz_setup_draw_mobile(&setup,selected);frame();capture("blitz-setup");
-        expect(g_sdl_character_sheet_screen.select_row_count==6
-            && g_sdl_character_sheet_screen.select_rows[0].is_heading,
-            "setup loses an option or its static instructions");
+        expect(g_sdl_character_sheet_screen.select_row_count==5,
+            "setup loses an option");
         expect(!strcmp(g_sdl_character_sheet_screen.select_confirm_label,"Begin"),"setup footer starts run without Begin label");
-        const sdl_character_sheet_select_row *row=&g_sdl_character_sheet_screen.select_rows[selected+1];
-        expect(strstr(reached,row->label)!=NULL,"selected setup full value unreachable");
+        const sdl_character_sheet_select_row *row=&g_sdl_character_sheet_screen.select_rows[selected];
+        expect(!row->is_heading && row->choice==selected && !strcmp(row->label,expected_rows[selected]),
+            "setup selected row has wrong choice or value");
+        expect(strstr(reached,expected_rows[selected])!=NULL,"selected setup full value unreachable");
         bool begin_glyph=false;for(int i=0;i<record_count;i++)if(!strcmp(records[i].text,"Begin"))begin_glyph=true;
         expect(begin_glyph,"actual Begin glyph missing");
+        /* Big Font places the instructions after the selection in the
+         * scrollable list. A short landscape viewport may end at the row. */
+        if(!strstr(reached,"run."))scroll_to_end("blitz-setup-end");
+        expect(strstr(reached,"Left/right") && strstr(reached,"again") && strstr(reached,"run."),
+            "setup value-change instructions are unreachable");
     }
-    expect(strstr(reached,"Random with stats") && strstr(reached,"Selected + descriptions"),"full setup values unreachable");
-    expect(strstr(reached,"Left/right") && strstr(reached,"again") && strstr(reached,"Begin"),
-        "setup value-change instructions are not visible");
     bool clicked_begin=false;
     for(int i=0;i<g_sdl_character_sheet_screen.hit_count;i++) {
         sdl_character_sheet_hit *hit=&g_sdl_character_sheet_screen.hits[i];

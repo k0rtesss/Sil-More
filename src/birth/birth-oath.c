@@ -103,7 +103,7 @@ static void oath_add_semantic_details(int oath_id)
 
     if (oath_banned(oath_id) && oath_id > 0)
     {
-        char* banned_text = oath_banned_text(oath_id);
+        cptr banned_text = ui_story_text(oath_banned_text(oath_id));
 
         oath_add_semantic_detail_line(NULL, ui_text("OATH BROKEN"), TERM_L_RED);
         oath_add_semantic_detail_line(NULL,
@@ -116,20 +116,20 @@ static void oath_add_semantic_details(int oath_id)
 
     if (oath_id == 0)
     {
-        oath_add_semantic_detail_line(NULL, "Walk free of binding words.",
+        oath_add_semantic_detail_line(NULL, ui_story_text("No binding oath"),
             TERM_SLATE);
         oath_add_semantic_detail_line(NULL,
             ui_text("Take no oath and remain unbound by sacred vows."), TERM_SLATE);
         return;
     }
 
-    oath_add_semantic_detail_line(ui_text("Description"), oath_description(oath_id),
+    oath_add_semantic_detail_line(ui_text("Description"), ui_story_text(oath_description(oath_id)),
         TERM_SLATE);
-    oath_add_semantic_detail_line(ui_text("Pledge"), oath_pledge(oath_id),
+    oath_add_semantic_detail_line(ui_text("Pledge"), ui_story_text(oath_pledge(oath_id)),
         TERM_L_BLUE);
-    oath_add_semantic_detail_line(ui_text("Reward"), oath_reward_text(oath_id),
+    oath_add_semantic_detail_line(ui_text("Reward"), ui_story_text(oath_reward_text(oath_id)),
         TERM_L_GREEN);
-    oath_add_semantic_detail_line(ui_text("Forbidden"), oath_forbidden(oath_id),
+    oath_add_semantic_detail_line(ui_text("Forbidden"), ui_story_text(oath_forbidden(oath_id)),
         TERM_L_RED);
 }
 
@@ -186,6 +186,7 @@ NavResult select_oath(void)
             byte attr;
             char label[128];
             bool show_letter = menu_letters && !sdl_touch_only_device_active();
+            cptr name = oath_id ? ui_story_text(oath_name_str(oath_id)) : ui_text("No oath");
 
             if (oath_banned(oath_id) && oath_id > 0)
                 attr = TERM_L_RED;
@@ -196,9 +197,9 @@ NavResult select_oath(void)
 
             if (show_letter)
                 strnfmt(label, sizeof(label), "%c) %s", 'a' + i,
-                    ui_text(oath_name_str(oath_id)));
+                    name);
             else
-                SDL_strlcpy(label, ui_text(oath_name_str(oath_id)), sizeof(label));
+                SDL_strlcpy(label, name, sizeof(label));
             sdl_character_sheet_screen_add_select_row(oath_id, label, attr,
                 "");
         }

@@ -230,7 +230,7 @@ static bool supplies_menu_use_entry(supply_list_entry* entry,
         break;
     default:
         supplies_end_action();
-        bell(ui_text("Cannot use that item here!"));
+        bell("Cannot use that item here!");
         msg_print("Cannot use that item here.");
         return false;
     }
@@ -261,7 +261,7 @@ static bool supplies_menu_drop_entry(supply_list_entry* entry)
 
     if (entry->preset_idx >= 0)
     {
-        bell(ui_text("Nothing to drop here."));
+        bell("Nothing to drop here.");
         msg_print("Use c to clear a jewelry set.");
         return false;
     }
@@ -391,7 +391,7 @@ static bool supplies_menu_show_entry_description(supply_list_entry* entry,
         {
             if (!overlay)
             {
-                bell(ui_text("That jewelry set is empty."));
+                bell("That jewelry set is empty.");
                 msg_print("That jewelry set is empty.");
             }
             return false;
@@ -420,7 +420,7 @@ static bool supplies_menu_show_entry_description(supply_list_entry* entry,
 
         if (!overlay)
         {
-            bell(ui_text("That jewelry set is empty."));
+            bell("That jewelry set is empty.");
             msg_print("That jewelry set is empty.");
         }
         return false;
@@ -481,7 +481,7 @@ static bool supplies_menu_show_entry_description(supply_list_entry* entry,
 
         if (!overlay)
         {
-            bell(ui_text("You have not identified that yet."));
+            bell("You have not identified that yet.");
             msg_print("You have not identified that yet.");
         }
         return false;
@@ -489,7 +489,7 @@ static bool supplies_menu_show_entry_description(supply_list_entry* entry,
 
     if (!overlay)
     {
-        bell(ui_text("Nothing to recall."));
+        bell("Nothing to recall.");
         msg_print("Nothing to recall.");
     }
     return false;
@@ -669,11 +669,8 @@ void do_cmd_note(char* note, int what_depth)
  */
 void do_cmd_version(void)
 {
-    /* Silly message - use msg_print so message is shown immediately */
-    char verbuf[128];
-    strnfmt(verbuf, sizeof(verbuf), ui_text("You are playing %s %s.  Type '?' for more info."),
+    msg_format(log_text("You are playing %s %s.  Type '?' for more info."),
         VERSION_NAME, VERSION_STRING);
-    msg_print(verbuf);
 }
 
 /*
@@ -812,6 +809,13 @@ void do_cmd_knowledge_oaths(void)
         else
             SDL_IOprintf(fff, "%s", ui_text("Current Oath: Oath of Valorous Heart (Broken)\n\n"));
     }
+    else if (p_ptr->have_ability[S_SPC][SPC_OATH_LIGHT])
+    {
+        if (p_ptr->active_ability[S_SPC][SPC_OATH_LIGHT])
+            SDL_IOprintf(fff, "%s", ui_text("Current Oath: Oath of Light (Active)\n\n"));
+        else
+            SDL_IOprintf(fff, "%s", ui_text("Current Oath: Oath of Light (Broken)\n\n"));
+    }
     else
     {
         SDL_IOprintf(fff, "%s", ui_text("Current Oath: None\n\n"));
@@ -862,6 +866,15 @@ void do_cmd_knowledge_oaths(void)
     {
         SDL_IOprintf(fff, "%s", ui_text("  Oath of Valorous Heart: Unlocked"));
         if (oath_banned(OATH_VALOROUS))
+            SDL_IOprintf(fff, "%s", ui_text(" (Banned in this tale)"));
+        SDL_IOprintf(fff, "\n");
+        has_unlocked = true;
+    }
+
+    if (oath_unlocked(OATH_LIGHT))
+    {
+        SDL_IOprintf(fff, "%s", ui_text("  Oath of Light: Unlocked"));
+        if (oath_banned(OATH_LIGHT))
             SDL_IOprintf(fff, "%s", ui_text(" (Banned in this tale)"));
         SDL_IOprintf(fff, "\n");
         has_unlocked = true;
@@ -5425,13 +5438,14 @@ static int equipment_reserve_entry_heading(knowledge_browser_layout* layout,
 }
 
 static void equipment_draw_entry_heading(const knowledge_browser_layout* layout,
-    const equipment_entry_columns* cols, cptr heading, int rows, bool separate)
+    const equipment_entry_columns* cols, cptr heading, int rows, bool separate,
+    byte attr)
 {
     int row = layout->entry_header_row;
     int width = separate ? layout->list_w
         : cols->name_col + cols->name_w - layout->list_col;
 
-    supply_put_wrapped(layout->list_col, row, width, rows, TERM_SLATE, heading);
+    supply_put_wrapped(layout->list_col, row, width, rows, attr, heading);
     if (separate)
         row += rows;
     if (cols->show_volume)
@@ -6067,7 +6081,7 @@ static bool equipment_menu_show_entry_description(equipment_list_entry* entry,
     {
         if (!overlay)
         {
-            bell(ui_text("Nothing to recall."));
+            bell("Nothing to recall.");
             msg_print("Nothing to recall.");
         }
         return false;
@@ -7053,7 +7067,8 @@ static void knowledge_reserve_status(knowledge_browser_layout* layout, cptr text
         layout->divider_row -= reclaim;
         layout->list_row -= reclaim;
         layout->group_row -= reclaim;
-        layout->entry_header_row -= reclaim;
+        if (layout->stacked)
+            layout->entry_header_row -= reclaim;
         layout->entry_row -= reclaim;
         layout->list_rows += reclaim;
         layout->entry_rows += reclaim;
@@ -7080,16 +7095,6 @@ static void knowledge_reserve_status(knowledge_browser_layout* layout, cptr text
     layout->list_rows -= extra;
     layout->entry_rows -= extra;
     if (!layout->stacked) layout->group_rows -= extra;
-}
-
-static void inventory_browser_reserve_status(knowledge_browser_layout* layout,
-    inventory_menu_group group)
-{
-    if (!get_sdl_menu_bigger_font())
-        return;
-    char summary[384];
-    inventory_browser_group_status(group, 0, summary, sizeof(summary));
-    knowledge_reserve_status(layout, summary);
 }
 
 static int count_inventory_browser_group_entries(inventory_menu_group group)
@@ -7940,12 +7945,13 @@ static void inventory_storage_exchange_volume_status(
     else
     {
         strnfmt(buf, buflen,
-            "%s: %d exchange candidate%s. Select an item to move to %s; "
-            "the incoming item moves to %s.",
-            inventory_browser_group_text(selected_group), candidate_count,
-            candidate_count == 1 ? "" : "s",
-            inventory_limit_group_name(source_group),
-            inventory_limit_group_name(target_group));
+            "%s - %s: %d. ", inventory_browser_group_text(selected_group),
+            ui_text("Choices"), candidate_count);
+        size_t used = strlen(buf);
+        strnfcat(buf, buflen, &used,
+            ui_text("Move the incoming item to %s; the selected item moves to %s."),
+            ui_text(inventory_limit_group_name(target_group)),
+            ui_text(inventory_limit_group_name(source_group)));
     }
 }
 
@@ -8272,13 +8278,15 @@ static void inventory_replacement_volume_status(
     }
     else
     {
-        strnfmt(buf, buflen,
-            "%s: %d replacement candidate%s. %d.%d/%d.%d qt used; "
-            "incoming needs %d.%d qt; short by %d.%d qt.",
-            inventory_browser_group_text(selected_group), candidate_count,
-            (candidate_count == 1) ? "" : "s", used / 10, used % 10,
-            limit / 10, limit % 10, needed / 10, needed % 10,
-            shortage / 10, shortage % 10);
+        int left = MAX(limit - used, 0);
+        strnfmt(buf, buflen, "%s: %d. ", ui_text("Choices"), candidate_count);
+        size_t len = strlen(buf);
+        strnfcat(buf, buflen, &len,
+            ui_text("No room in %s: %d.%d/%d.%d qt used (%d.%d qt left). "
+                "Incoming needs %d.%d qt; short by %d.%d qt."),
+            inventory_browser_group_text(selected_group), used / 10, used % 10,
+            limit / 10, limit % 10, left / 10, left % 10, needed / 10,
+            needed % 10, shortage / 10, shortage % 10);
     }
 }
 
@@ -10464,7 +10472,7 @@ static int knowledge_collect_curses(int curse_idx[])
 
 static cptr knowledge_curse_display_name(int idx)
 {
-    cptr raw = cu_name + cu_info[idx].name;
+    cptr raw = ui_effect_text(cu_name + cu_info[idx].name);
 
     if (strncmp(raw, "Curse of ", 9) == 0)
         raw += 9;
@@ -10482,7 +10490,7 @@ static cptr knowledge_blessing_display_name(int idx)
 {
     if (cu_info[idx].blessing_name)
     {
-        cptr raw = cu_name + cu_info[idx].blessing_name;
+        cptr raw = ui_effect_text(cu_name + cu_info[idx].blessing_name);
 
         if (strncmp(raw, "Blessing of ", 12) == 0)
             raw += 12;
@@ -10559,12 +10567,12 @@ static void knowledge_show_curse_detail(int curse_id)
     bool steamdeck = steamdeck_controls_active();
     char accept_label[16] = "";
     curse_type* c = &cu_info[curse_id];
-    cptr cname = cu_name + c->name;
-    cptr cdesc = lore_text(cu_text + c->text);
-    cptr cpower = lore_text(cu_text + c->power);
+    cptr cname = ui_effect_text(cu_name + c->name);
+    cptr cdesc = ui_effect_text(cu_text + c->text);
+    cptr cpower = ui_effect_text(cu_text + c->power);
     cptr bname = knowledge_blessing_display_name(curse_id);
-    cptr bdesc = (c->blessing_text) ? (lore_text(cu_text + c->blessing_text)) : "";
-    cptr bpower = (c->blessing_power) ? (lore_text(cu_text + c->blessing_power)) : "";
+    cptr bdesc = (c->blessing_text) ? (ui_effect_text(cu_text + c->blessing_text)) : "";
+    cptr bpower = (c->blessing_power) ? (ui_effect_text(cu_text + c->blessing_power)) : "";
     bool has_blessing_text = bdesc && *bdesc;
     bool has_blessing_effect = bpower && *bpower;
     bool has_blessing_info = has_blessing_text || has_blessing_effect
@@ -10978,7 +10986,7 @@ void do_cmd_knowledge_browser_page(int page)
                 if (artefact_cnt > 0)
                     desc_art_fake(artefact_idx[state.entry_cur[page]]);
                 else
-                    bell(ui_text("Nothing to recall."));
+                    bell("Nothing to recall.");
                 break;
             }
 
@@ -11150,7 +11158,7 @@ void do_cmd_knowledge_browser_page(int page)
                 }
                 else
                 {
-                    bell(ui_text("Nothing to recall."));
+                    bell("Nothing to recall.");
                 }
                 break;
             }
@@ -11307,7 +11315,7 @@ void do_cmd_knowledge_browser_page(int page)
                 }
                 else
                 {
-                    bell(ui_text("Nothing to recall."));
+                    bell("Nothing to recall.");
                 }
                 break;
             }
@@ -11349,7 +11357,7 @@ void do_cmd_knowledge_browser_page(int page)
             if (curse_cnt > 0)
             {
                 curse_type* c = &cu_info[curse_idx[state.entry_cur[page]]];
-                cptr cpower = lore_text(cu_text + c->power);
+                cptr cpower = ui_effect_text(cu_text + c->power);
                 strnfmt(status, sizeof(status), ui_text("Effect: %s"),
                     (*cpower) ? cpower : ui_text("[no additional effect listed]"));
             }
@@ -11388,7 +11396,7 @@ void do_cmd_knowledge_browser_page(int page)
                 if (curse_cnt > 0)
                     knowledge_show_curse_detail(curse_idx[state.entry_cur[page]]);
                 else
-                    bell(ui_text("Nothing to recall."));
+                    bell("Nothing to recall.");
                 break;
             }
 
@@ -11755,7 +11763,7 @@ static void knowledge_init_inventory_portrait_layout(
      * more wrapped instruction/detail rows so neither string is clipped. */
     extra_top_rows = (layout->term_wid >= 55 && layout->term_hgt >= 22)
         ? 3 : 0;
-    if (portrait_header_rows > layout->header_row && extra_top_rows > 0)
+    if (portrait_header_rows > layout->header_row)
     {
         extra_top_rows = MAX(extra_top_rows,
             portrait_header_rows - layout->header_row);
@@ -11968,6 +11976,38 @@ static cptr supply_touch_row_action_text(bool desc_overlay_on,
     if (desc_overlay_on)
         return ui_text("inspect");
     return normal_action;
+}
+
+/* Keep the selected action intact when the translated navigation hint
+ * would cut through it on a phone or with a larger font. */
+static void equipment_controller_prompt(char* buf, size_t buflen, int width,
+    cptr full, cptr mid, cptr confirm, cptr action, cptr drop)
+{
+    char brief[256], actions[256], primary[128], fallback[128];
+    const char* variants[] = { full, mid, brief, actions, primary, fallback };
+
+    strnfmt(brief, sizeof(brief), ui_text("D-pad nav  [%s] %s  [%s] drop"),
+        confirm, action, drop);
+    strnfmt(actions, sizeof(actions), "[%s] %s  [%s] %s",
+        confirm, action, drop, ui_text("drop"));
+    strnfmt(primary, sizeof(primary), "[%s] %s", confirm, action);
+    strnfmt(fallback, sizeof(fallback), "[%s] %s", confirm, ui_text("use"));
+    terminal_prompt_pick_variant(buf, buflen, width, false, variants,
+        N_ELEMENTS(variants));
+}
+
+static void inventory_picker_controller_prompt(char* buf, size_t buflen,
+    int width, cptr full, cptr mid, cptr confirm, cptr back)
+{
+    char brief[192], actions[192], primary[96];
+    const char* variants[] = { full, mid, brief, actions, primary };
+
+    strnfmt(brief, sizeof(brief), ui_text("D-pad nav  [%s] select  [%s] cancel"),
+        confirm, back);
+    strnfmt(primary, sizeof(primary), "[%s] %s", confirm, ui_text("select"));
+    strnfmt(actions, sizeof(actions), "%s  [%s] %s", primary, back, ui_text("cancel"));
+    terminal_prompt_pick_variant(buf, buflen, width, false, variants,
+        N_ELEMENTS(variants));
 }
 
 static void supply_touch_row_prompt(char* buf, size_t buflen, int term_wid,
@@ -12477,6 +12517,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 knowledge_expand_entry_view(&layout);
 
             cptr heading = equipment_slot_text(selected_slot);
+            strnfmt(status_buf, sizeof(status_buf), "%s - %s: %d",
+                heading, ui_text("Choices"), equip_entry_cnt);
+            knowledge_reserve_status(&layout, status_buf);
             equipment_entry_init_columns(&layout, equip_entries, equip_entry_cnt,
                 selected_slot == EQUIPMENT_MENU_ALL, true, &entry_cols);
             bool separate_heading = layout.entry_rows > 1
@@ -12542,8 +12585,10 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             Term_erase(0, layout.header_row, 255);
             if (layout.stacked)
             {
-                Term_putstr(0, layout.header_row, layout.term_wid, TERM_SLATE,
-                    get_sdl_menu_bigger_font() ? ui_text("Slot (scroll up/down)") : ui_text("Slot"));
+                cptr label = ui_text("Slot (scroll up/down)");
+                if (!get_sdl_menu_bigger_font() || (int)strlen(label) > layout.term_wid)
+                    label = ui_text("Slot");
+                supply_put_fitted(0, layout.header_row, layout.term_wid, TERM_SLATE, label);
                 knowledge_draw_stacked_entry_divider(&layout);
             }
             else if (layout.group_w > 0)
@@ -12552,10 +12597,11 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     ui_text("Slot"));
             }
             equipment_draw_entry_heading(&layout, &entry_cols, heading,
-                heading_rows, separate_heading);
+                heading_rows, separate_heading, TERM_SLATE);
 
-            for (i = 0; i < layout.term_wid; i++)
-                Term_putch(i, layout.divider_row, TERM_L_DARK, '=');
+            if (layout.divider_row > layout.header_row)
+                for (i = 0; i < layout.term_wid; i++)
+                    Term_putch(i, layout.divider_row, TERM_L_DARK, '=');
             if (layout.divider_col >= 0)
                 for (i = 0; i < layout.list_rows; i++)
                     Term_putch(layout.divider_col, layout.list_row + i,
@@ -12589,8 +12635,6 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             if (entry_page_rows < 1)
                 entry_page_rows = 1;
 
-            strnfmt(status_buf, sizeof(status_buf), "%s - %s: %d",
-                equipment_slot_text(selected_slot), ui_text("Choices"), equip_entry_cnt);
             if (pack_combat_notice)
             {
                 knowledge_draw_status(&layout, TERM_ORANGE,
@@ -12611,10 +12655,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 char drop_label[16];
                 char back_label[16];
                 char prompt_buf[160];
-                char prompt_full[160];
-                char prompt_mid[128];
-                char prompt_short[96];
-                const char* variants[3];
+                char prompt_full[320];
+                char prompt_mid[256];
                 bool info_available;
 
                 controller_prompt_label(steamdeck_prev_page_key(), "L1",
@@ -12649,14 +12691,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                         ui_text("D-pad nav  [%s] %s  [%s] drop"),
                         confirm_label, ui_text(primary_action), drop_label);
                 }
-                strnfmt(prompt_short, sizeof(prompt_short),
-                    ui_text("D-pad nav  [%s] %s  [%s] drop"), confirm_label,
+                equipment_controller_prompt(prompt_buf, sizeof(prompt_buf),
+                    layout.term_wid, prompt_full, prompt_mid, confirm_label,
                     ui_text(primary_action), drop_label);
-                variants[0] = prompt_full;
-                variants[1] = prompt_mid;
-                variants[2] = prompt_short;
-                terminal_prompt_pick_variant(prompt_buf, sizeof(prompt_buf),
-                    layout.term_wid, false, variants, N_ELEMENTS(variants));
                 Term_putstr(0, layout.prompt_row, layout.term_wid,
                     TERM_L_DARK, prompt_buf);
                 supply_register_prompt_clicks(&layout, prompt_buf, NULL,
@@ -13132,7 +13169,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             char quiver_header[192] = "";
             char jewelry_header[192] = "";
             char picker_heading[180] = "";
-            char picker_detail[180] = "";
+            char picker_detail[384] = "";
             char primary_action[96] = "use";
             cptr delete_action = "delete";
             cptr preview_key;
@@ -13197,7 +13234,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 cptr reason = request->replacement_reason;
                 cptr operation = request->replacement_operation
                     && request->replacement_operation[0]
-                    ? request->replacement_operation : ui_text("Picking up");
+                    ? request->replacement_operation : "Picking up";
 
                 object_desc(incoming_name, sizeof(incoming_name),
                     request->replacement_incoming, true, 3);
@@ -13213,8 +13250,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                         sizeof(picker_heading));
                 }
                 strnfmt(picker_detail, sizeof(picker_detail),
-                    ui_text("%s: %s - choose one to %s"), operation, incoming_name,
-                    streq(operation, "Equipping") ? "drop" : "replace");
+                    ui_text("%s: %s - choose one to %s"), ui_text(operation), incoming_name,
+                    streq(operation, "Equipping") ? ui_text("drop") : ui_text("replace"));
             }
             else if (slot_pick_mode)
             {
@@ -13264,6 +13301,10 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 picker_header_rows =
                     supply_entry_wrapped_row_count(picker_heading, term_wid)
                     + supply_entry_wrapped_row_count(picker_detail, term_wid);
+                /* Leave room for the back target above the entry heading. */
+                if (!slot_pick_mode && get_sdl_menu_bigger_font()
+                    && get_sdl_compact_inventory_menus() && sdl_touch_only_device_active())
+                    picker_header_rows++;
             }
 
             cptr summary = "Pack, Harness, Quiver, and Jewelry Pouch items, equipment, and floor finds";
@@ -13290,10 +13331,6 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             if (preserve_layout_focus && !inventory_one_page)
                 inv_grp_cur = inventory_browser_group_index(
                     inventory_browser_entry_group(&previous_entry));
-            inventory_browser_reserve_status(&layout,
-                (inventory_one_page || slot_pick_mode) ? INVENTORY_MENU_GROUP_ALL
-                    : inventory_browser_groups[MAX(0, MIN(inv_grp_cur,
-                        INVENTORY_BROWSER_GROUP_COUNT - 1))]);
             page_summary_layout = layout;
             if (inventory_one_page && layout.list_rows > 1)
             {
@@ -13465,6 +13502,35 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     delete_action = "prise a Silmaril";
                 }
             }
+            /* Measure the actual selection and count before laying out the
+             * lists. A translated picker can need more rows than capacity. */
+            if (storage_exchange_mode || replacement_mode)
+            {
+                equipment_list_entry* selected_entry = inventory_entry_cnt > 0
+                    ? &equip_entries[inv_entry_cur] : NULL;
+                if (storage_exchange_mode)
+                    inventory_storage_exchange_volume_status(request,
+                        selected_group, selected_entry, inventory_entry_cnt,
+                        status_buf, sizeof(status_buf));
+                else
+                    inventory_replacement_volume_status(request, selected_group,
+                        selected_entry, inventory_entry_cnt, status_buf,
+                        sizeof(status_buf));
+            }
+            else if (slot_pick_mode || item_select_mode)
+            {
+                strnfmt(status_buf, sizeof(status_buf), "%s - %s: %d",
+                    inventory_browser_group_text(selected_group), ui_text("Choices"),
+                    inventory_entry_cnt);
+            }
+            else
+            {
+                inventory_browser_group_status(selected_group, inventory_choice_cnt,
+                    status_buf, sizeof(status_buf));
+                status_attr = inventory_browser_status_attr(selected_group);
+            }
+            knowledge_reserve_status(&layout, status_buf);
+
             if (preserve_touch_view)
             {
                 int max_grp_top = MAX(0,
@@ -13491,6 +13557,19 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
 
             equipment_entry_init_columns(&layout, equip_entries,
                 inventory_entry_cnt, show_source, false, &entry_cols);
+            cptr heading = storage_exchange_mode ? ui_text("Storage exchange")
+                : replacement_mode ? ui_text("Replacement candidates")
+                : slot_pick_mode ? ui_text("Destination slots")
+                : item_select_mode ? ui_text("Matching items")
+                : inventory_browser_group_text(selected_group);
+            bool separate_heading = layout.entry_rows > 1
+                && (entry_cols.show_volume || entry_cols.show_weight
+                    || entry_cols.show_source)
+                && (int)strlen(heading)
+                    > entry_cols.name_col + entry_cols.name_w - layout.list_col;
+            int heading_rows = inventory_one_page ? 0
+                : equipment_reserve_entry_heading(&layout, &entry_cols, heading,
+                    separate_heading);
             if (inventory_one_page)
             {
                 int pack_needed;
@@ -13793,60 +13872,26 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     inventory_browser_section_attr(INVENTORY_MENU_GROUP_PACK),
                     pack_header) > 1;
             }
-            else if (layout.stacked)
-            {
-                Term_putstr(0, layout.header_row, layout.term_wid, TERM_SLATE,
-                    get_sdl_menu_bigger_font() ? ui_text("Category (scroll up/down)") : ui_text("Category"));
-                knowledge_draw_stacked_entry_divider(&layout);
-                Term_putstr(0, layout.entry_header_row,
-                    entry_cols.name_col + entry_cols.name_w,
-                    ordinary_inventory
-                            && inventory_browser_group_over_limit(selected_group)
-                        ? TERM_RED : TERM_SLATE,
-                    storage_exchange_mode ? ui_text("Storage exchange")
-                    : replacement_mode ? ui_text("Replacement candidates")
-                    : item_select_mode ? ui_text("Matching items")
-                    : inventory_browser_group_text(selected_group));
-                if (entry_cols.show_volume)
-                    Term_putstr(entry_cols.volume_col, layout.entry_header_row,
-                        entry_cols.volume_w, TERM_SLATE,
-                        entry_cols.compact_units ? ui_text("V(qt)") : ui_text("Volume"));
-                if (entry_cols.show_weight)
-                    Term_putstr(entry_cols.weight_col, layout.entry_header_row,
-                        entry_cols.weight_w, TERM_SLATE,
-                        entry_cols.compact_units ? ui_text("W(lb)") : ui_text("Weight"));
-                if (entry_cols.show_source)
-                    Term_putstr(entry_cols.source_col, layout.entry_header_row,
-                        entry_cols.source_w, TERM_SLATE, ui_text("Where"));
-            }
             else
             {
-                Term_putstr(0, layout.header_row, layout.group_w, TERM_SLATE,
-                    ui_text("Category"));
-                Term_putstr(layout.list_col, layout.header_row,
-                    entry_cols.name_col + entry_cols.name_w - layout.list_col,
-                    ordinary_inventory
+                if (layout.group_w > 0)
+                {
+                    cptr label = ui_text("Category (scroll up/down)");
+                    if (!layout.stacked || !get_sdl_menu_bigger_font()
+                        || (int)strlen(label) > layout.group_w)
+                        label = ui_text("Category");
+                    supply_put_fitted(0, layout.header_row, layout.group_w,
+                        TERM_SLATE, label);
+                }
+                if (layout.stacked)
+                    knowledge_draw_stacked_entry_divider(&layout);
+                equipment_draw_entry_heading(&layout, &entry_cols, heading,
+                    heading_rows, separate_heading, ordinary_inventory
                             && inventory_browser_group_over_limit(selected_group)
-                        ? TERM_RED : TERM_SLATE,
-                    storage_exchange_mode ? ui_text("Storage exchange")
-                    : replacement_mode ? ui_text("Replacement candidates")
-                    : slot_pick_mode ? ui_text("Destination slots")
-                    : item_select_mode ? ui_text("Matching items")
-                    : inventory_browser_group_text(selected_group));
-                if (entry_cols.show_volume)
-                    Term_putstr(entry_cols.volume_col, layout.header_row,
-                        entry_cols.volume_w, TERM_SLATE,
-                        entry_cols.compact_units ? ui_text("V(qt)") : ui_text("Volume"));
-                if (entry_cols.show_weight)
-                    Term_putstr(entry_cols.weight_col, layout.header_row,
-                        entry_cols.weight_w, TERM_SLATE,
-                        entry_cols.compact_units ? ui_text("W(lb)") : ui_text("Weight"));
-                if (entry_cols.show_source)
-                    Term_putstr(entry_cols.source_col, layout.header_row,
-                        entry_cols.source_w, TERM_SLATE, ui_text("Where"));
+                        ? TERM_RED : TERM_SLATE);
             }
 
-            if (!pack_header_wrapped)
+            if (!pack_header_wrapped && layout.divider_row > layout.header_row)
                 for (i = 0; i < layout.term_wid; i++)
                     Term_putch(i, layout.divider_row, TERM_L_DARK, '=');
             if (layout.divider_col >= 0)
@@ -13972,57 +14017,6 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     entry_page_rows = 1;
             }
 
-            if (storage_exchange_mode)
-            {
-                equipment_list_entry* selected_entry =
-                    (inv_entry_cur >= 0
-                        && inv_entry_cur < inventory_entry_cnt)
-                    ? &equip_entries[inv_entry_cur]
-                    : NULL;
-
-                inventory_storage_exchange_volume_status(request,
-                    selected_group, selected_entry, inventory_entry_cnt,
-                    status_buf, sizeof(status_buf));
-            }
-            else if (replacement_mode)
-            {
-                equipment_list_entry* selected_entry =
-                    (inv_entry_cur >= 0
-                        && inv_entry_cur < inventory_entry_cnt)
-                    ? &equip_entries[inv_entry_cur]
-                    : NULL;
-
-                inventory_replacement_volume_status(request, selected_group,
-                    selected_entry, inventory_entry_cnt, status_buf,
-                    sizeof(status_buf));
-            }
-            else if (slot_pick_mode)
-            {
-                strnfmt(status_buf, sizeof(status_buf),
-                    "%s: %d destination slot%s.",
-                    inventory_browser_group_text(selected_group),
-                    inventory_entry_cnt, (inventory_entry_cnt == 1) ? "" : "s");
-            }
-            else if (item_select_mode)
-            {
-                strnfmt(status_buf, sizeof(status_buf),
-                    "%s: %d matching item%s.",
-                    inventory_browser_group_text(selected_group),
-                    inventory_entry_cnt, (inventory_entry_cnt == 1) ? "" : "s");
-            }
-            else if (inventory_one_page)
-            {
-                inventory_browser_group_status(INVENTORY_MENU_GROUP_ALL,
-                    inventory_choice_cnt, status_buf, sizeof(status_buf));
-                status_attr = inventory_browser_status_attr(
-                    INVENTORY_MENU_GROUP_ALL);
-            }
-            else
-            {
-                inventory_browser_group_status(selected_group, inventory_choice_cnt,
-                    status_buf, sizeof(status_buf));
-                status_attr = inventory_browser_status_attr(selected_group);
-            }
             if (inventory_action_notice[0])
             {
                 knowledge_draw_status(&layout, TERM_ORANGE,
@@ -14064,8 +14058,6 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     char confirm_label[16];
                     char back_label[16];
                     char prompt_full[160];
-                    char prompt_short[96];
-                    const char* variants[2];
 
                     controller_prompt_label(steamdeck_confirm_key(), "A",
                         confirm_label, sizeof(confirm_label));
@@ -14074,14 +14066,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     strnfmt(prompt_full, sizeof(prompt_full),
                         ui_text("Replace: D-pad nav  [%s] select  [%s] cancel"),
                         confirm_label, back_label);
-                    strnfmt(prompt_short, sizeof(prompt_short),
-                        ui_text("D-pad nav  [%s] select  [%s] cancel"),
-                        confirm_label, back_label);
-                    variants[0] = prompt_full;
-                    variants[1] = prompt_short;
-                    terminal_prompt_pick_variant(prompt, sizeof(prompt),
-                        layout.term_wid, false, variants,
-                        N_ELEMENTS(variants));
+                    inventory_picker_controller_prompt(prompt, sizeof(prompt),
+                        layout.term_wid, prompt_full, NULL, confirm_label, back_label);
                 }
                 else if (sdl_touch_only_device_active())
                 {
@@ -14119,8 +14105,6 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     char confirm_label[16];
                     char back_label[16];
                     char prompt_full[160];
-                    char prompt_short[96];
-                    const char* variants[2];
 
                     controller_prompt_label(steamdeck_confirm_key(), "A",
                         confirm_label, sizeof(confirm_label));
@@ -14129,14 +14113,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     strnfmt(prompt_full, sizeof(prompt_full),
                         ui_text("Place: D-pad nav  [%s] select  [%s] cancel"),
                         confirm_label, back_label);
-                    strnfmt(prompt_short, sizeof(prompt_short),
-                        ui_text("D-pad nav  [%s] select  [%s] cancel"),
-                        confirm_label, back_label);
-                    variants[0] = prompt_full;
-                    variants[1] = prompt_short;
-                    terminal_prompt_pick_variant(prompt, sizeof(prompt),
-                        layout.term_wid, false, variants,
-                        N_ELEMENTS(variants));
+                    inventory_picker_controller_prompt(prompt, sizeof(prompt),
+                        layout.term_wid, prompt_full, NULL, confirm_label, back_label);
                 }
                 else if (sdl_touch_only_device_active())
                 {
@@ -14176,8 +14154,6 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     char back_label[16];
                     char prompt_full[160];
                     char prompt_mid[128];
-                    char prompt_short[96];
-                    const char* variants[3];
                     bool info_available;
 
                     info_available = supply_controller_info_key(preview_label,
@@ -14204,15 +14180,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                             ui_text("D-pad nav  [%s] select  [%s] cancel"),
                             confirm_label, back_label);
                     }
-                    strnfmt(prompt_short, sizeof(prompt_short),
-                        ui_text("D-pad nav  [%s] select  [%s] cancel"),
-                        confirm_label, back_label);
-                    variants[0] = prompt_full;
-                    variants[1] = prompt_mid;
-                    variants[2] = prompt_short;
-                    terminal_prompt_pick_variant(prompt, sizeof(prompt),
-                        layout.term_wid, false, variants,
-                        N_ELEMENTS(variants));
+                    inventory_picker_controller_prompt(prompt, sizeof(prompt),
+                        layout.term_wid, prompt_full, prompt_mid, confirm_label, back_label);
                 }
                 else if (sdl_touch_only_device_active())
                 {
@@ -14259,10 +14228,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 char drop_label[16];
                 char back_label[16];
                 char prompt_buf[160];
-                char prompt_full[160];
-                char prompt_mid[128];
-                char prompt_short[96];
-                const char* variants[3];
+                char prompt_full[320];
+                char prompt_mid[256];
                 bool info_available;
 
                 controller_prompt_label(steamdeck_prev_page_key(), "L1",
@@ -14298,14 +14265,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                         ui_text("D-pad nav  [%s] %s  [%s] drop"),
                         confirm_label, ui_text(primary_action), drop_label);
                 }
-                strnfmt(prompt_short, sizeof(prompt_short),
-                    ui_text("D-pad nav  [%s] %s  [%s] drop"), confirm_label,
+                equipment_controller_prompt(prompt_buf, sizeof(prompt_buf),
+                    layout.term_wid, prompt_full, prompt_mid, confirm_label,
                     ui_text(primary_action), drop_label);
-                variants[0] = prompt_full;
-                variants[1] = prompt_mid;
-                variants[2] = prompt_short;
-                terminal_prompt_pick_variant(prompt_buf, sizeof(prompt_buf),
-                    layout.term_wid, false, variants, N_ELEMENTS(variants));
                 Term_putstr(0, layout.prompt_row, layout.term_wid,
                     TERM_L_DARK, prompt_buf);
                 supply_register_prompt_clicks(&layout, prompt_buf, NULL,
@@ -14526,7 +14488,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             supply_update_tutorial_preview(inventory_entry_cnt > 0,
                 overlay_cache.active, true);
             if (compact_entry_only && sdl_touch_only_device_active())
-                supply_draw_category_return(&layout, layout.tabs_row, false,
+                supply_draw_category_return(&layout,
+                    picker_heading[0] ? MAX(layout.tabs_row, layout.header_row - 1)
+                                      : layout.tabs_row, false,
                     inventory_browser_group_text(selected_group),
                     inventory_browser_group_over_limit(selected_group)
                         ? TERM_RED : TERM_SLATE);
@@ -14726,8 +14690,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 if (!found_floor)
                 {
                     bell(inventory_one_page
-                        ? ui_text("No floor item in inventory.")
-                        : ui_text("No floor item in this category."));
+                        ? "No floor item in inventory."
+                        : "No floor item in this category.");
                     continue;
                 }
                 /* Like an item letter, the floor shortcut both selects the
@@ -15870,7 +15834,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
 
             if (!found_floor)
             {
-                bell(ui_text("No floor item in this supply group."));
+                bell("No floor item in this supply group.");
                 continue;
             }
             ch = 'u';
@@ -16090,7 +16054,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                         handled = true;
                         break;
                     default:
-                        bell(ui_text("Cannot use that item here!"));
+                        bell("Cannot use that item here!");
                         break;
                     }
 
@@ -16099,7 +16063,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 }
                 else
                 {
-                    bell(ui_text("You do not have any of that item."));
+                    bell("You do not have any of that item.");
                     msg_print("You do not have any of that item.");
                 }
 
@@ -16161,7 +16125,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 }
                 else
                 {
-                    bell(ui_text("Nothing to drop here."));
+                    bell("Nothing to drop here.");
                     msg_print("Nothing to drop here.");
                 }
 
@@ -16512,7 +16476,7 @@ static void do_cmd_knowledge_normal(void)
         /* Unknown option */
         else
         {
-            bell(ui_text("Illegal command for knowledge!"));
+            bell("Illegal command for knowledge!");
         }
 
         /* Flush messages */
@@ -16669,7 +16633,7 @@ void do_cmd_knowledge(void)
         /* Unknown option */
         else
         {
-            bell(ui_text("Illegal command for knowledge!"));
+            bell("Illegal command for knowledge!");
         }
 
         /* Flush messages */

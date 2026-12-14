@@ -43,6 +43,10 @@ def recall_labels():
         if line.strip().startswith("[MON_AI_"):
             labels.update(re.findall(r'"([^"]+)"', line))
     labels.update(("Monster language", "Choose the language for monster names and descriptions.",
+                   " to %s", "her (possessive)", "%^s may attempt to ",
+                   " (one or two)", " (up to %d)",
+                   "It defends its lair but will not pursue you beyond it.  ",
+                   "It can follow your scent within its lair.  ",
                    "Full details", "Compact", " (offscreen)", "weak", "moderate", "strong"))
     return labels
 
@@ -78,6 +82,7 @@ def check(code, source, variants, labels):
     ui = load(root / f"ui.{code}.json")
     missing = labels - ui["strings"].keys() - ui["messages"].keys()
     assert not missing, (code, "missing recall labels", missing)
+    assert "You attack your foe as it slips past." in ui["messages"], code
     assert rows["51"]["name"] != source["51"]["name"], code
     assert rows["6"]["name"] == rows["260"]["name"], code
     assert rows["6"]["emberfall"]["name"] == rows["260"]["emberfall"]["name"], code
@@ -96,6 +101,77 @@ static void capture(byte color, cptr s)
 {
     (void)color;
     assert(SDL_strlcat(recall, s, sizeof(recall)) < sizeof(recall));
+}
+
+/* The SDL fixture already includes externs.h, which lacks an include guard. */
+void describe_monster_attack(int, const monster_lore *, const monster_type *);
+void describe_monster_spells(int, const monster_lore *);
+void describe_monster_drop(int, const monster_lore *);
+
+static void check_attack_phrases(void)
+{
+    monster_race saved = r_info[51];
+    monster_lore known = {0};
+    memset(r_info[51].blow, 0, sizeof(r_info[51].blow));
+    r_info[51].blow[0].method = RBM_BITE;
+    known.blows[0] = 1;
+    ui_set_language("ro");
+    recall[0] = 0;
+    r_info[51].blow[0].effect = RBE_POISON;
+    describe_monster_attack(51, &known, NULL);
+    assert(strstr(recall, "mușca pentru a te otrăvi"));
+    assert(streq(ui_text(" to "), " la ") && streq(ui_text("poison"), "otravă"));
+    ui_set_language("fr");
+    recall[0] = 0;
+    r_info[51].blow[0].effect = RBE_HURT;
+    describe_monster_attack(51, &known, NULL);
+    assert(strstr(recall, "mordre pour infliger des dégâts"));
+    ui_set_language("en");
+    recall[0] = 0;
+    describe_monster_attack(51, &known, NULL);
+    assert(strstr(recall, "bite to deal damage"));
+
+    ui_set_language("de");
+    recall[0] = 0;
+    known.flags4 = RF4_EARTHQUAKE | RF4_SHRIEK;
+    describe_monster_spells(51, &known);
+    assert(strstr(recall, "kann Folgendes versuchen: Erdbeben auslösen oder um Hilfe rufen"));
+    ui_set_language("cs");
+    known.flags1 = RF1_DROP_CHEST;
+    known.drop_item = 2;
+    recall[0] = 0;
+    describe_monster_drop(51, &known);
+    assert(strstr(recall, "truhly (1–2)"));
+    known.drop_item = 5;
+    recall[0] = 0;
+    describe_monster_drop(51, &known);
+    assert(strstr(recall, "truhly (až 5)"));
+    ui_set_language("en");
+    r_info[51].flags1 |= RF1_FEMALE;
+    r_info[51].flags2 |= RF2_TERRITORIAL;
+    r_info[51].flags3 |= RF3_DRAGON;
+    recall[0] = 0;
+    describe_monster(51, true, NULL);
+    assert(strstr(recall, "She defends her lair"));
+    ui_set_language("da");
+    recall[0] = 0;
+    describe_monster(51, true, NULL);
+    assert(strstr(recall, "Den forsvarer sin hule"));
+    assert(strstr(recall, "følge dit duftspor"));
+    monster_type sample = {0};
+    sample.r_idx = 51;
+    sample.ml = true;
+    char word[80];
+    log_set_language("sv");
+    monster_desc(word, sizeof(word), &sample, 0x21);
+    assert(streq(word, "henne"));
+    monster_desc(word, sizeof(word), &sample, 0x22);
+    assert(streq(word, "hennes"));
+    assert(streq(ui_message_text("You attack your foe as it slips past."),
+        "Du anfaller fienden när den slinker förbi."));
+    log_set_language("ui");
+    ui_set_language("en");
+    r_info[51] = saved;
 }
 
 static void check_glyphs(TTF_Font *font, cptr s, int id)
@@ -158,6 +234,7 @@ static void check_monsters(bool alternate)
     text_out_hook = capture;
     assert(streq(canonical, "Orc archer"));
     ui_set_language("en");
+    check_attack_phrases();
     tutorial_set_language("fr");
     monster_set_language("en");
     assert(lore_set_generic(alternate));

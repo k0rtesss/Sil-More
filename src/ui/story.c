@@ -206,8 +206,8 @@ static void print_story_sdl(const int* sel_idx, int start, int total,
     for (int idx = start; idx < total; idx++)
     {
         const story_type* st = &st_info[sel_idx[idx]];
-        cptr heading = st->name ? st_name + st->name : "";
-        cptr body = st->text ? st_text + st->text : "";
+        cptr heading = st->name ? ui_story_text(st_name + st->name) : "";
+        cptr body = st->text ? ui_story_text(st_text + st->text) : "";
 
         sdl_tale_screen_add_entry(heading, body);
     }

@@ -18,7 +18,7 @@
       "minimum": "Een magere, hongerige wolf, in de kennels van Angband gefokt om met de orkbenden mee te rennen.",
       "emberfall": {
         "description": "Magere flanken en een ruwe vacht verraden het harde leven van een kennelwolf. Hij volgt soldaten voor restjes en voegt zich dan bij zijn roedel om gewonde prooi met scheurende beten te belagen. Gele ogen volgen elke beweging voorbij zijn kaken.",
-        "minimum": "Een magere, hongerige wolf, in de kennels van Karth Vault gefokt om met de orkbenden mee te rennen."
+        "minimum": "Een magere, hongerige wolf, in de kennels van het Karthgewelf gefokt om met de orkbenden mee te rennen."
       }
     },
     "12": {
@@ -42,7 +42,7 @@
       "description": "Een geketende elf hakt traag in het kwarts, met lege ogen en vuil haar tot op de schouders. Op rug en armen staan de striemen van een zweep. Hij hakt stukken kwarts los en ruimt het puin op.",
       "minimum": "Een geketende elf hakt traag in het kwarts, met lege ogen en vuil haar tot op de schouders.",
       "emberfall": {
-        "description": "Een geketende elf bewerkt de kwartswand en ruimt de brokken op zonder op te kijken. Zijn haar vol steenstof verbergt zijn gezicht. Oude zweepstriemen kruisen zijn schouders onder verse blauwe plekken. Telkens als hij het houweel heft lijkt dat een nieuwe wilsinspanning te kosten."
+        "description": "Een geketende elf bewerkt de kwartswand en ruimt de brokken op zonder op te kijken. Zijn haar vol steenstof verbergt zijn gezicht. Oude zweepstriemen kruisen zijn schouders onder verse blauwe plekken. Telkens als hij het houweel heft, lijkt dat een nieuwe wilsinspanning te kosten."
       }
     },
     "15": {
@@ -96,7 +96,7 @@
       "minimum": "Mandos, hoeder van de Huizen der Doden.",
       "emberfall": {
         "name": "Nareth de Rechter",
-        "description": "Nareth beheert de Kamers van Terugroeping, waar broze kristallen het laatste getuigenis van de doden bewaren. Hij vergelijkt namen met registers gered uit overstroomde wijken. Zijn stilte heeft het gewicht van een zorgvuldig rechter die gemak noch rang een leven laat uitwissen.",
+        "description": "Nareth beheert de Kamers van Terugroeping, waar broze kristallen het laatste getuigenis van de doden bewaren. Hij vergelijkt namen met registers gered uit overstroomde wijken. Zijn stilte heeft het gewicht van een zorgvuldige rechter die gemak noch rang een leven laat uitwissen.",
         "minimum": "Nareth, hoeder van de Kamers van Terugroeping."
       }
     },
@@ -105,7 +105,7 @@
       "description": "Een armzalig wezen in flarden leer, nauwelijks bewapend maar wild van wanhoop. Deze lagere soldaten gaan de legerschare voor om de verdediging af te tasten en argelozen met hun grove klingen te belagen.",
       "minimum": "Een armzalig wezen in flarden leer, nauwelijks bewapend maar wild van wanhoop.",
       "emberfall": {
-        "description": "Flarden leer hangen om deze ondervoede schermutselaar. Gevechten om rantsoenen hebben zijn grove kling even vaak beschadigd als veldslagen. Voor beter uitgeruste troepen uit zoekt hij zwakke plekken met de wanhopige agressie van een soldaat die niemand terug verwacht."
+        "description": "Flarden leer hangen om deze ondervoede schermutselaar. Gevechten om rantsoenen hebben zijn grove kling even vaak beschadigd als veldslagen. Voor beter uitgeruste troepen uit zoekt hij zwakke plekken met de wanhopige agressie van een soldaat die niemand terugverwacht."
       }
     },
     "22": {
@@ -113,8 +113,8 @@
       "description": "Een roofvogel uit de nesten van Angband, bij orkse verkenners geliefd als rijdier en bode. Wrede ijzeren weerhaken sieren zijn klauwen en weinig van wat daar beneden beweegt ontgaat zijn scherpe ogen.",
       "minimum": "Een roofvogel uit de nesten van Angband, bij orkse verkenners geliefd als rijdier en bode.",
       "emberfall": {
-        "description": "IJzeren beslag glinstert op de haakklauwen van deze tunnelroofvogel. Grootgebracht in de ventilatietorens van Karth Vault cirkelt hij boven plekken waar zijn verzorgers moeilijk komen. De smalle kop volgt beweging beneden voor hij met spitse snavel omlaag duikt.",
-        "minimum": "Een roofvogel uit de nesten van Karth Vault, bij orkse verkenners geliefd als rijdier en bode."
+        "description": "IJzeren beslag glinstert op de haakklauwen van deze tunnelroofvogel. Grootgebracht in de ventilatietorens van het Karthgewelf cirkelt hij boven plekken waar zijn verzorgers moeilijk komen. De smalle kop volgt beweging beneden voordat hij met spitse snavel omlaagduikt.",
+        "minimum": "Een roofvogel uit de nesten van het Karthgewelf, bij orkse verkenners geliefd als rijdier en bode."
       }
     },
     "23": {
@@ -156,7 +156,7 @@
       "minimum": "Een van Morgoths grimmige spotbeelden van de Eerstgeborenen.",
       "emberfall": {
         "description": "Zwart leer, een gehavend schild en een bruikbaar zwaard kenmerken een gewone garnizoenssoldaat. Hij houdt zijn kameraden bij door deuren, over puin en kapotte overgangen. De tucht van het regiment houdt zelfs in deze verwaarloosde gang stand.",
-        "minimum": "Een van Varkesh’ grimmige spotbeelden van de Eerstgeborenen."
+        "minimum": "Een van Varkeshs grimmige spotbeelden van de Eerstgeborenen."
       }
     },
     "42": {
@@ -182,7 +182,7 @@
       "description": "Een enorme, logge spin met trossen eieren op haar rug. Haar harige kaken zijn nat van een donkere vloeistof.",
       "minimum": "Een enorme, logge spin met trossen eieren op haar rug.",
       "emberfall": {
-        "description": "Trossen eieren bedekken de rug van deze zware spin als bleke vruchten. Donker gif bevochtigt de borstelige monddelen. Als ze beweegt trillen en barsten de eieren en verspreiden de jongen zich rond hun enorme moeder."
+        "description": "Trossen eieren bedekken de rug van deze zware spin als bleke vruchten. Donker gif bevochtigt de borstelige monddelen. Als ze beweegt, trillen en barsten de eieren en verspreiden de jongen zich rond hun enorme moeder."
       }
     },
     "51": {
@@ -190,8 +190,8 @@
       "description": "Een ork die de korte boog heeft leren hanteren, een grove nabootsing van die van de Eldar. Hij schiet vanuit de veiligheid van het duister. Zijn schoten missen de gratie van de Eerstgeborenen, maar aantallen en kwaadaardigheid vergoeden zijn gebrek aan kunde.",
       "minimum": "Een ork uit Morgoths leger.",
       "emberfall": {
-        "description": "Deze schutter spant een grove korte boog met de zekerheid van lange oefening in smalle gangen. Zijn kameraden geven hem ruimte om langs hun schouders te schieten. Voor wie hem bereikt wacht een kling in de schede.",
-        "minimum": "Een ork uit Varkesh’ leger."
+        "description": "Deze schutter spant een grove korte boog met de zekerheid van lange oefening in smalle gangen. Zijn kameraden geven hem ruimte om langs hun schouders te schieten. Voor wie hem bereikt, wacht een kling in de schede.",
+        "minimum": "Een ork uit Varkeshs leger."
       }
     },
     "52": {
@@ -200,7 +200,7 @@
       "minimum": "Een grote witte wolf uit de ijswoestenij ten noorden van Angband, waar zelfs orks niet durven komen.",
       "emberfall": {
         "description": "Deze sterke wolf heeft een witte vacht dik genoeg voor de onbeschutte noordelijke oevers. De rijp op zijn snorharen deert hem niet. Hij blijft bij zijn roedel en opent kaken die diepe wonden scheuren als de prooi zich afwendt.",
-        "minimum": "Een grote witte wolf uit de ijswoestenij ten noorden van Karth Vault, waar zelfs orks niet durven komen."
+        "minimum": "Een grote witte wolf uit de ijswoestenij ten noorden van het Karthgewelf, waar zelfs orks niet durven komen."
       }
     },
     "53": {
@@ -234,7 +234,7 @@
       "minimum": "Een reusachtige zwarte spin met kaken zo scherp als zwaarden, gefokt in de donkere kuilen onder Angband.",
       "emberfall": {
         "description": "Een glanzend zwarte spin spreidt haar poten over de doorgang. Haar lange kaken sluiten als twee klingen, de sneden schoon ondanks de flarden leer die eronder klemmen. Op haar gekozen plekje wacht ze op iets stevigs genoeg om in te bijten.",
-        "minimum": "Een reusachtige zwarte spin met kaken zo scherp als zwaarden, gefokt in de donkere kuilen onder Karth Vault."
+        "minimum": "Een reusachtige zwarte spin met kaken zo scherp als zwaarden, gefokt in de donkere kuilen onder het Karthgewelf."
       }
     },
     "63": {
@@ -243,8 +243,8 @@
       "minimum": "Crebain zijn donkere kraaien die Morgoths dienaren als spionnen en verkenners fokken.",
       "emberfall": {
         "name": "Slakkenkraaien",
-        "description": "Slakkenkraaien droegen ooit linten met boodschappen tussen de gieterijen. Deze zwerm heeft een hardere taak geleerd, gangen afspeuren naar vreemden en die aankondigen met schorre kreten. Van dichtbij kunnen hun snavels verrassend diepe sneden maken.",
-        "minimum": "Slakkenkraaien zijn donkere kraaien die Varkesh’ dienaren als spionnen en verkenners fokken."
+        "description": "Slakkenkraaien droegen ooit linten met boodschappen tussen de gieterijen. Deze zwerm heeft een hardere taak gekregen. De kraaien speuren de gangen af naar vreemden en melden hun komst met schorre kreten. Van dichtbij kunnen hun snavels verrassend diepe sneden maken.",
+        "minimum": "Slakkenkraaien zijn donkere kraaien die Varkeshs dienaren als spionnen en verkenners fokken."
       }
     },
     "64": {
@@ -257,11 +257,11 @@
     },
     "71": {
       "name": "Attercop",
-      "description": "Een attercop, of gifspin zoals het volk zegt, zo groot als een jachthond en bedekt met dikke donkere borstels. Hij spint webben van dodelijke zijde om argelozen te verstrikken. In zijn bleke bolle ogen glanst een bijna bewuste honger.",
+      "description": "Een attercop, of gifspin zoals het volk zegt, zo groot als een jachthond en bedekt met dikke, donkere borstelharen. Hij spint webben van dodelijke zijde om argelozen te verstrikken. In zijn bleke bolle ogen glanst een bijna bewuste honger.",
       "minimum": "Een grote spin met donkere borstelharen.",
       "emberfall": {
         "name": "Haakspinner",
-        "description": "Borstels bedekken een haakspinner zo groot als een jachthond, op zijn bleke uitpuilende ogen na. Hij peilt de lucht voor hij draden over een waarschijnlijke toegangsweg werpt. Zijn beet kan de prooi weerloos houden tot de zijde zich erom sluit."
+        "description": "Borstelharen bedekken een haakspinner zo groot als een jachthond, op zijn bleke uitpuilende ogen na. Hij peilt de lucht voor hij draden over een waarschijnlijke toegangsweg werpt. Zijn beet kan de prooi weerloos houden tot de zijde zich erom sluit."
       }
     },
     "72": {
@@ -269,8 +269,8 @@
       "description": "Deze verwrongen doornplant, geboren uit Morgoths boosaardigheid, zuigt het licht zelf uit de lucht en laat slechts koude duisternis achter. Hij werd voor het eerst kruipend door de lichtloze zalen van Angband aangetroffen en heeft sindsdien in vele grotten wortel geschoten.",
       "minimum": "Een verwrongen gewas geboren uit Morgoths boosaardigheid.",
       "emberfall": {
-        "description": "Zwarte stengels verknopen zich onder kromme doorns. De plant heeft een verlaten leiding zo dicht begroeid dat weinig licht haar wortels bereikt. Ze blijft op haar plaats maar haar zware punten straffen iedereen binnen bereik.",
-        "minimum": "Een verwrongen gewas geboren uit Varkesh’ boosaardigheid."
+        "description": "Zwarte stengels verknopen zich onder kromme doorns. De plant heeft een verlaten leiding zo dicht overwoekerd dat weinig licht haar wortels bereikt. Ze blijft op haar plaats maar haar zware punten straffen iedereen binnen bereik.",
+        "minimum": "Een verwrongen gewas geboren uit Varkeshs boosaardigheid."
       }
     },
     "73": {
@@ -287,7 +287,7 @@
       "minimum": "Een lange trol uit de bergen ten noorden van Angband, waar Morgoths dienaren de eerste van zijn soort fokten.",
       "emberfall": {
         "description": "Een bergtrol bukt onder het plafond, zijn ruwe huid als verweerde rots. Oude wonden groeien dicht op zijn dikke armen. Hij slaat hard genoeg om een vijand terug te drijven, maar de lichtstroom in de gang doet hem terugdeinzen.",
-        "minimum": "Een lange trol uit de bergen ten noorden van Karth Vault, waar Varkesh’ dienaren de eerste van zijn soort fokten."
+        "minimum": "Een lange trol uit de bergen ten noorden van het Karthgewelf, waar Varkeshs dienaren de eerste van zijn soort fokten."
       }
     },
     "75": {
@@ -322,7 +322,7 @@
       "minimum": "Een krijger van de Oosterlingen.",
       "emberfall": {
         "name": "Oeverlandse krijger",
-        "description": "Een soldaat uit het Oeverland draagt het teken van een lichting gekocht met graan en schuldverlichting. Zijn verweerde schild is zorgvuldig vastgegespt en zijn korte kling toont veel gebruik. Hij houdt stand naast zijn kameraden, met het schild tussen vijand en lichaam.",
+        "description": "Een soldaat uit het Oeverland draagt het teken van een lichting gekocht met graan en schuldverlichting. Zijn verweerde schild is zorgvuldig vastgegespt en aan zijn korte kling is te zien hoe vaak hij die gebruikt. Hij houdt stand naast zijn kameraden, met het schild tussen vijand en lichaam.",
         "minimum": "Een krijger van de Oeverlanders."
       }
     },
@@ -332,7 +332,7 @@
       "minimum": "Een monsterlijke wesp, groter dan enig natuurlijk insect, gefokt in de vergiftigde kuilen onder Angband.",
       "emberfall": {
         "description": "De vleugels van deze enorme wesp maken een schurend gezoem. Ze zwenkt onvoorspelbaar om haar soortgenoten voor ze met scherpe angel toeschiet. Haar gif verwart slachtoffers en maakt het moeilijk hun omgeving in te schatten.",
-        "minimum": "Een monsterlijke wesp, groter dan enig natuurlijk insect, gefokt in de vergiftigde kuilen onder Karth Vault."
+        "minimum": "Een monsterlijke wesp, groter dan enig natuurlijk insect, gefokt in de vergiftigde kuilen onder het Karthgewelf."
       }
     },
     "84": {
@@ -341,17 +341,17 @@
       "minimum": "Een enorme kampioen van de orks in een dik zwart harnas, met een schild en een zwaar gekerfde bijl.",
       "emberfall": {
         "name": "Drezhak de Onvermoeibare",
-        "description": "Platen van verslagen rivalen lappen Drezhaks zware zwarte harnas op. Zijn schild en diep gekerfde bijl passen bij zijn enorme gestalte. Ooit inde hij achterstallige smidsetienden, nu beslecht hij grotere geschillen voor het garnizoen."
+        "description": "Drezhaks zware zwarte harnas is opgelapt met platen van verslagen rivalen. Zijn schild en diep gekerfde bijl passen bij zijn enorme gestalte. Ooit inde hij achterstallige smidsetienden, nu beslecht hij grotere geschillen voor het garnizoen."
       }
     },
     "85": {
-      "name": "Lug de Wanstatige",
+      "name": "Lug de Misvormde",
       "description": "Een kleine, uitzonderlijk lelijke ork, de meest verwrongen van Morgoths spotbeelden. Ondanks zijn armzalige verschijning beweegt Lug verrassend behendig en gooit hij zijn korte, brede kling van hand tot hand. Hij treft waar de wonden het diepst zijn en weinigen overleven zijn aandacht lang.",
       "minimum": "Een kleine, uitzonderlijk lelijke ork, de meest verwrongen van Morgoths spotbeelden.",
       "emberfall": {
-        "name": "Ozzek de Wanstatige",
+        "name": "Ozzek de Misvormde",
         "description": "Ozzeks kleine kromme lijf lijkt ongeschikt voor zijn brede mes tot hij beweegt. Met verontrustende precisie geeft hij de kling van hand tot hand en zoekt zachte plekken die het harnas blootlaat. De heelmeesters herkennen zijn werk aan de wreedheid van de wonden.",
-        "minimum": "Een kleine, uitzonderlijk lelijke ork, de meest verwrongen van Varkesh’ spotbeelden."
+        "minimum": "Een kleine, uitzonderlijk lelijke ork, de meest verwrongen van Varkeshs spotbeelden."
       }
     },
     "91": {
@@ -368,7 +368,7 @@
       "minimum": "Een Warg, in de kuilen van Angband gefokt om groter en sluwer te zijn dan elke gewone wolf.",
       "emberfall": {
         "description": "Groter dan een kennelwolf is dit breedgerugde jachtdier gefokt om gepantserde ruiters te dragen. Het bestudeert deuren en hindernissen met beangstigende intelligentie. De roedel geeft het vertrouwen om dichtbij te komen en met lange tanden vlees van ongedekte ledematen te scheuren.",
-        "minimum": "Een Warg, in de kuilen van Karth Vault gefokt om groter en sluwer te zijn dan elke gewone wolf."
+        "minimum": "Een Warg, in de kuilen van het Karthgewelf gefokt om groter en sluwer te zijn dan elke gewone wolf."
       }
     },
     "93": {
@@ -385,7 +385,7 @@
       "minimum": "Een slang gevormd in Morgoths duisternis, met schubben die al het licht drinken dat erop valt.",
       "emberfall": {
         "description": "De schubben van de slang slokken weerspiegelingen op, zodat alleen haar opgerichte omtrek blijft. Dichte zwarte damp stroomt tussen de tanden. Haar beet is gevaarlijk genoeg, maar de duisternis die ze uitademt bereikt ook wie zich veilig ver van haar kronkels waant.",
-        "minimum": "Een slang gevormd in Varkesh’ duisternis, met schubben die al het licht drinken dat erop valt."
+        "minimum": "Een slang gevormd in Varkeshs duisternis, met schubben die al het licht drinken dat erop valt."
       }
     },
     "95": {
@@ -395,7 +395,7 @@
       "emberfall": {
         "name": "Karzhek, Kampioen van de Orks",
         "description": "Karzhek werd kampioen nadat hij verloren soldij op muiters in de lagere werkplaatsen heroverde. Hij draagt nog de beste delen van hun harnassen, aan zijn krachtige lijf aangepast. Zijn escorte volgt korte bevelen en zijn zware wapen verklaart waarom de muiterij eindigde.",
-        "minimum": "Karzhek is door armkracht en meedogenloze sluwheid opgeklommen in Varkesh’ orklegers."
+        "minimum": "Karzhek is door armkracht en meedogenloze sluwheid opgeklommen in Varkeshs orklegers."
       }
     },
     "101": {
@@ -421,7 +421,7 @@
       "minimum": "Een boogschutter uit het leger van de Oosterlingen die Morgoth trouw heeft gezworen.",
       "emberfall": {
         "name": "Oeverlandse boogschutter",
-        "description": "De Oeverlandse schutter heeft zijn boog tegen vocht in doek gewikkeld. Zijn beheerste houding verraadt jaren wacht op lange damwegen. Een mes hangt aan zijn riem, maar zijn aandacht blijft bij de vrije lijn tussen boog en doel.",
+        "description": "De Oeverlandse schutter heeft zijn boog tegen vocht in doek gewikkeld. Zijn beheerste houding verraadt jarenlange wachtdienst op lange damwegen. Een mes hangt aan zijn riem, maar zijn aandacht blijft bij de vrije lijn tussen boog en doel.",
         "minimum": "Een boogschutter uit het leger van de Oeverlanders die Varkesh trouw heeft gezworen."
       }
     },
@@ -431,7 +431,7 @@
       "minimum": "Een vleermuis door Morgoths verderf tot een onnatuurlijke vorm verwrongen.",
       "emberfall": {
         "description": "Een ongelijke schedel en scheve vleugels geven deze vleermuis het uiterlijk van een slecht gemonteerd exemplaar. Ze vliegt veel sneller dan haar vorm doet vermoeden. Lange gebogen tanden laten slachtoffers uitgeput achter, minder bestand tegen de volgende aanval.",
-        "minimum": "Een vleermuis door Varkesh’ verderf tot een onnatuurlijke vorm verwrongen."
+        "minimum": "Een vleermuis door Varkeshs verderf tot een onnatuurlijke vorm verwrongen."
       }
     },
     "105": {
@@ -475,7 +475,7 @@
       "minimum": "Een reus uit Morgoths legers, zo hoog als drie mannen en bewapend met een enorme knots.",
       "emberfall": {
         "description": "De knots van de reus is uit een draagbalk gesneden, de oude boutgaten nog zichtbaar langs de nerf. Hij torent boven menselijke soldaten uit en draagt stenen als slingerkogels. Een verre vijand kan een rotsblok verwachten voor hij dat grote houten wapen bereikt.",
-        "minimum": "Een reus uit Varkesh’ legers, zo hoog als drie mannen en bewapend met een enorme knots."
+        "minimum": "Een reus uit Varkeshs legers, zo hoog als drie mannen en bewapend met een enorme knots."
       }
     },
     "115": {
@@ -484,7 +484,7 @@
       "minimum": "Uldor, zoon van Ulfang de Zwarte, leidde het verraad van de Oosterlingen in de Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Varrek de Vervloekte",
-        "description": "Varrek bewaakte de tolbruggen tijdens een hongersnood en leerde elke oversteek als schootsveld te zien. Hij houdt zijn escorte dichtbij en zijn boog bespannen. Zijn pijlen kunnen een reiziger verminken, wat hem tijd geeft te innen wat de wereld hem volgens hem nog schuldig is.",
+        "description": "Varrek bewaakte de tolbruggen tijdens een hongersnood en leerde elke oversteek als schootsveld te zien. Hij houdt zijn escorte dichtbij en zijn boog bespannen. Zijn pijlen kunnen een reiziger verminken, zodat hij de tijd heeft om te innen wat de wereld hem naar zijn mening nog verschuldigd is.",
         "minimum": "Varrek, zoon van Zarvok de Zwarte, leidde het verraad van de Oeverlanders in de Slag om de Gebroken Dijken."
       }
     },
@@ -514,7 +514,7 @@
       "minimum": "Een vleermuis door Morgoths macht veranderd in iets wilds en onnatuurlijks.",
       "emberfall": {
         "description": "Roetzwarte vleugels maken de vleermuis moeilijk van het gewelf te onderscheiden. Ze cirkelt door donkere gangen en hapt naar alles wat haar jachtterrein kruist. Fel licht onthult haar omtrek en doet haar terugdeinzen.",
-        "minimum": "Een vleermuis door Varkesh’ macht veranderd in iets wilds en onnatuurlijks."
+        "minimum": "Een vleermuis door Varkeshs macht veranderd in iets wilds en onnatuurlijks."
       }
     },
     "123": {
@@ -532,13 +532,13 @@
       "description": "Nauwelijks uit het ei in de vuurkuilen waar Morgoth zijn draken kweekt, is deze jonge draak al zo groot als een mens. Dunne rookslierten krullen uit zijn neusgaten en zijn schubben hebben nog de zachte glans van de jeugd. Toch kan zijn adem nu al vlees tot op het bot verschroeien.",
       "minimum": "Een pas uitgekomen vuurdraak.",
       "emberfall": {
-        "description": "De jonge vuurdraak is al zo groot als een mens, al hebben zijn schubben nog een zachte nieuwe glans. Bij elke ademhaling ontsnapt rook uit zijn neusgaten. Opgegroeid bij de lagere ovens beantwoordt hij indringers met brandende tanden en korte vlamstoten."
+        "description": "De jonge vuurdraak is al zo groot als een mens, al hebben zijn schubben nog een zachte nieuwe glans. Bij elke ademhaling ontsnapt rook uit zijn neusgaten. Opgegroeid bij de lagere ovens ontvangt hij indringers met brandende tanden en korte vlamstoten."
       }
     },
     "125": {
       "name": "Ulfang de Zwarte",
       "description": "Ulfang de Zwarte, hoofdman van de Oosterlingen, zwoer de zonen van Fëanor valselijk trouw terwijl hij heimelijk door Morgoth betaald werd. Zijn verraad in de Nirnaeth Arnoediad brak het Verbond van Maedhros en veroordeelde talloze Eldar en Edain tot de dood of slavernij. Sluw en meedogenloos slaat hij bij elke kans toe.",
-      "minimum": "Een Oosters stamhoofd in bondgenootschap met Morgoth.",
+      "minimum": "Een stamhoofd van de Oosterlingen in bondgenootschap met Morgoth.",
       "emberfall": {
         "name": "Zarvok de Zwarte",
         "description": "Zarvok bouwde zijn macht op door schulden van afgelegen Oeverlandse dorpen te kopen en bewoners daarna plaatsen in zijn gevolg aan te bieden. Hij zoekt voordeel bij elke ruil. Zijn stem verzamelt volgelingen en zijn kling straft wie achteloos binnen bereik stapt.",
@@ -551,8 +551,8 @@
       "minimum": "De Valaraukar, demonen van macht, behoren tot Morgoths machtigste en meest gevreesde dienaren.",
       "emberfall": {
         "name": "Ashvek, de minste van de asdemonen",
-        "description": "Ashvek bleef achter om op een oven te passen toen de bedieners vluchtten. Jaren hitte hebben zijn harnas met de vurige vorm eronder versmolten. Met een brandend zwaard en een zweep die wapens vangt vervult hij zijn oude taak vernietigend letterlijk.",
-        "minimum": "De asdemonen, demonen van macht, behoren tot Varkesh’ machtigste en meest gevreesde dienaren."
+        "description": "Ashvek bleef achter om op een oven te passen toen de bedieners vluchtten. Jaren hitte hebben zijn harnas met de vurige vorm eronder versmolten. Met een brandend zwaard en een zweep die wapens vangt, volgt hij zijn oude bevelen nog steeds letterlijk op, met verwoestende gevolgen.",
+        "minimum": "De asdemonen, demonen van macht, behoren tot Varkeshs machtigste en meest gevreesde dienaren."
       }
     },
     "131": {
@@ -601,10 +601,10 @@
     },
     "141": {
       "name": "Robijnslang",
-      "description": "Een grote slang met glanzende robijnen schubben, verwant aan de vuurdraken van weleer hoewel ze zelf geen vlammen ademt. Haar kronkels stralen een felle hitte uit en de steen onder haar barst en vervormt.",
+      "description": "Een grote slang met glanzende robijnen schubben, verwant aan de vuurdraken van weleer. Net als zij spuwt ze vuur. Haar kronkels stralen een felle hitte uit en de steen onder haar barst en vervormt.",
       "minimum": "Een grote slang met robijnen schubben.",
       "emberfall": {
-        "description": "Robijnrode facetten bedekken de brede kronkels van deze ovenslang. Vonken gloeien achter haar tanden als ze de bek opent. Zowel haar beet als de vlam die ze uitademt draagt de hitte van de ruimten waar ze woont."
+        "description": "Robijnrode facetten bedekken de brede kronkels van deze ovenslang. Vonken gloeien achter haar tanden als ze de bek opent. Zowel haar beet als de vlam die ze uitademt, dragen de hitte van de ruimten waar ze woont."
       }
     },
     "142": {
@@ -627,7 +627,7 @@
     },
     "145": {
       "name": "Delthaur, Balrog van de Verschrikking",
-      "description": "Sommigen noemen de Balrogs ‘Demonen van de Verschrikking’, maar geen boezemt zoveel angst in als Delthaur. Zijn aanwezigheid alleen al vervult het hart met naamloze vrees en de dapperste krijgers zijn gillend gevlucht bij zijn nadering. Vooral wie diep in de aarde graaft treft zijn haat. Misschien zullen duistere zalen hem ooit onder een nog duisterder naam gedenken, Durins Vloek.",
+      "description": "Sommigen noemen de Balrogs ‘Demonen van de Verschrikking’, maar geen boezemt zoveel angst in als Delthaur. Zijn aanwezigheid alleen al vervult het hart met naamloze vrees en de dapperste krijgers zijn gillend gevlucht bij zijn nadering. Zijn haat treft vooral wie diep in de aarde graaft. Misschien zullen duistere zalen hem ooit onder een nog duisterder naam gedenken, Durins Vloek.",
       "minimum": "Sommigen noemen de Balrogs ‘Demonen van de Verschrikking’, maar geen boezemt zoveel angst in als Delthaur.",
       "emberfall": {
         "name": "Cindrek, asdemon van de Verschrikking",
@@ -641,7 +641,7 @@
       "minimum": "Nan, de broer van Gilim, is de reus van de zomer en de zuidelijke landen.",
       "emberfall": {
         "name": "Borrath de Reus",
-        "description": "Borrath sleepte hout voor de regent reuzen voor het garnizoen wierf. Hij zwaait een zwaard bijna zo lang als een scheepsmast met de kalme kracht van een arbeider die een obstakel wegruimt. Los metselwerk levert munitie tegen wie buiten bereik van de kling blijft.",
+        "description": "Borrath sleepte hout voordat de regent reuzen voor het garnizoen wierf. Hij zwaait een zwaard bijna zo lang als een scheepsmast met de kalme kracht van een arbeider die een obstakel wegruimt. Los metselwerk levert munitie tegen wie buiten bereik van de kling blijft.",
         "minimum": "Borrath, de broer van Orrusk, is de reus van de zomer en de zuidelijke landen."
       }
     },
@@ -651,7 +651,7 @@
       "minimum": "Een trol gefokt in de diepste kuilen van Angband, waar nooit licht is doorgedrongen.",
       "emberfall": {
         "description": "Grijze huid hangt in zware plooien over de krachtige ledematen van de grotentrol. Hij knijpt zijn ogen dicht tegen het licht en half genezen littekens trekken strak als hij zijn armen heft. Hij slaat indringers opzij en bijt wat binnen bereik blijft.",
-        "minimum": "Een trol gefokt in de diepste kuilen van Karth Vault, waar nooit licht is doorgedrongen."
+        "minimum": "Een trol gefokt in de diepste kuilen van het Karthgewelf, waar nooit licht is doorgedrongen."
       }
     },
     "152": {
@@ -675,13 +675,13 @@
       "description": "Deze grote kat, een krijger aan het hof van Tevildo, loopt rechtop als een mens, al kan geen mens zijn snelheid evenaren. Zijn lange zeisvormige klauwen zijn wapens van vreselijke precisie en zijn bewegingen zijn zo sierlijk en vloeiend dat hij haast niet te volgen is.",
       "minimum": "Een grote kat en krijger aan het hof van Tevildo.",
       "emberfall": {
-        "description": "Een rechtopstaande kattenkrijger balanceert moeiteloos op zijn achterpoten, lange klauwen vrij van de grond. Deze soldaten beschermden de graanschuren voor Razzek hun compagnie tot zijn hof maakte. Hij beweegt soepel om tegenstanders heen en wisselt van plaats om zijn klauwen bij onbedekt vlees te houden.",
+        "description": "Een rechtopstaande kattenkrijger balanceert moeiteloos op zijn achterpoten, lange klauwen vrij van de grond. Deze soldaten beschermden de graanschuren voordat Razzek hun compagnie tot zijn hof maakte. Hij beweegt soepel om tegenstanders heen en wisselt van plaats om zijn klauwen bij onbedekt vlees te houden.",
         "minimum": "Een grote kat en krijger aan het hof van Razzek."
       }
     },
     "161": {
       "name": "Amethistslang",
-      "description": "Een grote slang met donker glanzende amethisten schubben. Ze trekt door de zalen gehuld in steeds diepere schaduw. Wie haar in de schemering ontwaart krijgt daar vaak spijt van, want de duisternis volgt haar op de voet.",
+      "description": "Een grote slang met donker glanzende amethisten schubben. Ze trekt door de zalen gehuld in steeds diepere schaduw. Wie haar in de schemering ontwaart, krijgt daar vaak spijt van, want de duisternis volgt haar op de voet.",
       "minimum": "Een grote slang met donker glanzende amethisten schubben.",
       "emberfall": {
         "description": "Amethist glinstert op zware kronkels, alleen zichtbaar waar licht een facet raakt. Duisternis welt in de bek van de slang op voor de tanden uiteenwijken. Haar beet draagt hetzelfde duister en maakt naderen even gevaarlijk als haar adem."
@@ -720,7 +720,7 @@
       "emberfall": {
         "name": "Murrik de Poortwachter",
         "description": "Murrik bewaakt de graanhof al sinds de poorten op een bedrijvige kade uitkwamen. Zijn grijze vacht en geduldige blik verbergen het oordeel van een wachter. Hij houdt een boog gereed achter de drempel en heeft geklauwde bedienden bij zich voor wie hem bereikt.",
-        "minimum": "Grijs en sluw waakt Murrik al sinds de eerste dagen bij de poorten van Razzek’s vesting."
+        "minimum": "Grijs en sluw waakt Murrik al sinds de eerste dagen bij de poorten van Razzeks vesting."
       }
     },
     "166": {
@@ -753,10 +753,10 @@
     },
     "172": {
       "name": "Grote weerwolf",
-      "description": "Een monsterlijke weerwolf van grote omvang en sluwheid, misschien ooit een machtig krijger voor Sauron zijn geest in wolvengedaante ving. Zijn ogen glimmen van een vreselijk verstand en van zijn tanden druipt dodelijk gif.",
+      "description": "Een monsterlijke weerwolf van grote omvang en sluwheid, misschien ooit een machtige krijger voordat Sauron zijn geest in wolvengedaante ving. Zijn ogen glimmen van een vreselijk verstand en van zijn tanden druipt dodelijk gif.",
       "minimum": "Een grote weerwolf.",
       "emberfall": {
-        "description": "Een groot wolvenlichaam beweegt met het oordeel van een ervaren vechter. De opgesloten herinnering heeft lang genoeg overleefd om de geleende ledematen te beheersen. Klauwen openen diepe wonden en grote tanden dragen gevaarlijk gif."
+        "description": "Een groot wolvenlichaam beweegt met de bedachtzaamheid van een ervaren vechter. De opgesloten herinnering heeft lang genoeg overleefd om de geleende ledematen te beheersen. Klauwen openen diepe wonden en grote tanden dragen gevaarlijk gif."
       }
     },
     "173": {
@@ -782,7 +782,7 @@
       "minimum": "Een zwarte kat van Tevildo’s hof.",
       "emberfall": {
         "description": "Een schutter met zwarte vacht beweegt waar de schaduwen leeg lijken. De kattensluipmoordenaar hoort bij de stille inners van het hof, uitgestuurd voor schulden die niet openlijk te innen zijn. Hij schiet vanuit dekking en houdt lange klauwen gereed voor wie nadert.",
-        "minimum": "Een zwarte kat van Razzek’s hof."
+        "minimum": "Een zwarte kat van Razzeks hof."
       }
     },
     "176": {
@@ -801,7 +801,7 @@
       "emberfall": {
         "name": "Keshak, Wachter van Razzek",
         "description": "Keshak klom op bij de graanwacht door een gifmenger onder het keukenpersoneel te ontdekken. Sindsdien beschermt hij Razzek van dichtbij. Hij verspilt geen beweging en wacht met gescherpte klauwen naast de heerser wiens overleven zijn beroep is geworden.",
-        "minimum": "Een van Razzek’s wachters."
+        "minimum": "Een van Razzeks wachters."
       }
     },
     "181": {
@@ -863,7 +863,7 @@
       "minimum": "Deze grote slang ligt al sinds voor de opkomst van de Zon opgerold in de bevroren diepten van Angband.",
       "emberfall": {
         "description": "Generaties vorst hebben de vloer rond deze enorme saffierslang dof gemaakt. Haar schubben blijven helder, met gevangen licht onder het blauw. Een ijzige beet en een krachtige stoot vrieslucht beschermen de kamer die ze al jaren bewoont.",
-        "minimum": "Deze grote slang ligt al sinds voor de opkomst van de Zon opgerold in de bevroren diepten van Karth Vault."
+        "minimum": "Deze grote slang ligt al sinds voor de opkomst van de Zon opgerold in de bevroren diepten van het Karthgewelf."
       }
     },
     "192": {
@@ -877,7 +877,7 @@
     },
     "193": {
       "name": "Vampier",
-      "description": "Een nachtmerrieachtig wezen uit het geslacht der vampiers, dienaren van Sauron die in het duister wonen. Zijn vleermuisvleugels dragen hem stil door de zalen en zijn beet rooft kracht en levenslust van zijn slachtoffers.",
+      "description": "Een nachtmerrieachtig wezen uit het geslacht der vampiers, dienaren van Sauron die in het duister wonen. Zijn vleermuisvleugels dragen hem stil door de zalen en zijn beet rooft kracht en levenskracht van zijn slachtoffers.",
       "minimum": "Een nachtmerrieachtig wezen uit het geslacht der vampiers, dienaren van Sauron die in het duister wonen.",
       "emberfall": {
         "description": "Een vampier glijdt op donkere leerachtige vleugels door de gang. Zijn klauwen kunnen lange wonden openen, maar zijn hongerige blik blijft op de keel gericht. De beet vermindert kracht en uithoudingsvermogen van zijn prooi.",
@@ -894,7 +894,7 @@
     },
     "195": {
       "name": "Smaug de Gouden",
-      "description": "Zelfs onder zijn hebzuchtige soortgenoten valt deze vuurdraak op door zijn gulzigheid en Smaug hamstert al schatten uit de kluizen van Morgoth zelf. Jong en ambitieus, met gouden schubben die in het donker glanzen, overziet hij alles wat hem naar zijn mening rechtens toekomt. In komende tijden kan hij iets waarlijk verschrikkelijks worden, maar nu al is hij een dodelijke vijand.",
+      "description": "Zelfs onder zijn hebzuchtige soortgenoten valt deze vuurdraak op door zijn gulzigheid en Smaug vergaart al schatten die hij uit de kluizen van Morgoth zelf heeft gestolen. Jong en ambitieus, met gouden schubben die in het donker glanzen, overziet hij alles wat hem naar zijn mening rechtens toekomt. In komende tijden kan hij iets waarlijk verschrikkelijks worden, maar nu al is hij een dodelijke vijand.",
       "minimum": "Een vuurdraak die gestolen schatten vergaart.",
       "emberfall": {
         "name": "Ravaz de Gouden",
@@ -906,9 +906,9 @@
       "description": "Maeglin, zoon van Eol de Donkere Elf en Aredhel van Gondolin, klom hoog op in de raad van koning Turgon. Maar een verboden verlangen naar Idril Celebrindal verteerde zijn hart. Toen Morgoth hem gevangennam, onthulde hij de verborgen ligging van Gondolin in ruil voor beloften van macht en Idrils hand. Zijn verraad bezegelde het lot van de mooiste elfenstad. Sindsdien is de duisternis in zijn hart alleen maar dieper geworden.",
       "minimum": "Maeglin, zoon van Eol de Donkere Elf en Aredhel van Gondolin, klom hoog op in de raad van koning Turgon.",
       "emberfall": {
-        "name": "Ossresar, Verrader van Aster Quay",
-        "description": "Ossresar ontwierp de inspectiedeuren van Aster Quay en verkocht later reservesleutels aan agenten van de regent. Hij kreeg een plaats in de vesting waar elke gang hem herinnert aan de waarde van een slot. Hij maakt precieze, wrede sneden en beantwoordt een gemiste aanval direct met een tegenstoot.",
-        "minimum": "Ossresar, zoon van Zavrek de Donkere Elf en Perya van Aster Quay, klom hoog op in de raad van koning Darsen."
+        "name": "Ossresar, Verrader van de Asterkade",
+        "description": "Ossresar ontwierp de inspectiedeuren van de Asterkade en verkocht later reservesleutels aan agenten van de regent. Hij kreeg een plaats in de vesting waar elke gang hem herinnert aan de waarde van een slot. Hij maakt precieze, wrede sneden en beantwoordt een gemiste aanval direct met een tegenstoot.",
+        "minimum": "Ossresar, zoon van Zavrek de Donkere Elf en Perya van de Asterkade, klom hoog op in de raad van koning Darsen."
       }
     },
     "201": {
@@ -950,7 +950,7 @@
       "minimum": "De stamvader van de weerwolven.",
       "emberfall": {
         "name": "Grozhak, Stamvader van de Weerwolven",
-        "description": "Grozhak was de grootste proefpersoon bij de poging getrainde wachters in jachtlichamen te binden. Hij brak de kenneldeuren open en nam de overgebleven roedel onder zijn hoede. Lange klauwen en giftanden beschermen zijn gezag en door zijn menselijke sluwheid bieden gangen geen toevlucht."
+        "description": "Grozhak was de grootste proefpersoon toen men in de vesting de geest van getrainde wachters aan de lichamen van roofdieren probeerde te binden. Hij brak de kenneldeuren open en nam de overgebleven roedel onder zijn hoede. Lange klauwen en giftanden beschermen zijn gezag en door zijn menselijke sluwheid bieden gangen geen toevlucht."
       }
     },
     "206": {
@@ -982,7 +982,7 @@
     },
     "213": {
       "name": "Vampierheer",
-      "description": "Een oeroude vampier van grote macht, sierlijk en geducht. Misschien diende hij ooit Thuringwethil zelf voor haar val. Zijn zwarte ogen zien in elk levend wezen een prooi en zijn aanraking zuigt het wezen van het leven zelf weg.",
+      "description": "Een oeroude vampier van grote macht, sierlijk en geducht. Misschien diende hij ooit Thuringwethil zelf voor haar val. Zijn zwarte ogen zien in elk levend wezen een prooi en zijn aanraking zuigt alle levenskracht weg.",
       "minimum": "Een oeroude vampier van grote macht, sierlijk en geducht.",
       "emberfall": {
         "description": "De vampierheer beweegt met de afgemeten gratie van iemand die gehoorzaamheid gewend is. Zijn vleugels plooien als een statiemantel en onthullen lange, trefzekere klauwen. Zijn beet put alle vermogens van de levenden uit en verzwakt zelfs een sterk en helder denkend slachtoffer."
@@ -999,7 +999,7 @@
     },
     "215": {
       "name": "Gostir met de Vreselijke Blik",
-      "description": "Onder de ijsdraken van het Noorden is Gostir het meest gevreesd om zijn vreselijke blik. Wie zijn ogen ontmoet zit vast als aan onzichtbare ketens, niet in staat te vluchten voor het naderende onheil. Hij mist het vuur van zijn verwanten, maar zijn hypnotiserende blik heeft meer slachtoffers geëist dan menig vuurspuwende draak.",
+      "description": "Onder de ijsdraken van het Noorden is Gostir het meest gevreesd om zijn vreselijke blik. Wie zijn blik ontmoet, zit vast als aan onzichtbare ketens, niet in staat te vluchten voor het naderende onheil. Hij mist het vuur van zijn verwanten, maar zijn hypnotiserende blik heeft meer slachtoffers geëist dan menig vuurspuwende draak.",
       "minimum": "Gostir, een ijsdraak uit het Noorden.",
       "emberfall": {
         "name": "Ozhar met de Vreselijke Blik",
@@ -1021,12 +1021,12 @@
       "minimum": "Een grote Uruloki, een vuurdraak van Angband die in eeuwen van slachting enorm en geducht is geworden.",
       "emberfall": {
         "description": "Een reusachtige vuurdraak ligt over een schat die door jaren ovenhitte zwart is geworden. Schubben als gloeiende kolen verschuiven over krachtige ledematen als hij opstaat. Hij kan een indringer met zijn blik vasthouden of in paniek brengen, gevolgd door een stortvloed van vuur en brandende tanden.",
-        "minimum": "Een grote ovendraak, een vuurdraak van Karth Vault die in eeuwen van slachting enorm en geducht is geworden."
+        "minimum": "Een grote ovendraak, een vuurdraak van het Karthgewelf die in eeuwen van slachting enorm en geducht is geworden."
       }
     },
     "223": {
       "name": "Hithrauko",
-      "description": "Een Rauko van mist en giftige lucht, een van de subtielere dienaren van Morgoth. Hij zweeft ongezien door de zalen van Angband als een sluipende damp van kwaadaardigheid. Wie hij omsluit krijgt zulke gruwelijke visioenen dat de geest als glas versplintert.",
+      "description": "Een Rauko van mist en giftige lucht, een van de subtielere dienaren van Morgoth. Hij zweeft ongezien door de zalen van Angband als een sluipende damp van kwaadaardigheid. Wie hij omsluit, krijgt zulke gruwelijke visioenen dat de geest als glas versplintert.",
       "minimum": "Een Rauko van mist.",
       "emberfall": {
         "name": "Mistgeest",
@@ -1046,12 +1046,12 @@
     },
     "225": {
       "name": "Lungorthin, Heer van de Balrogs",
-      "description": "Lungorthin, onder de Valaraukar alleen door Gothmog overtroffen, voert de wacht van Angband zelf aan. Een vlam zo fel dat de steen onder zijn voeten zwartblakert omhult zijn machtige gestalte. Zijn smeulende ogen zagen talloze helden vallen en zijn vurige adem verteerde legers. Weinigen trotseerden hem en leefden om het na te vertellen.",
+      "description": "Lungorthin, onder de Valaraukar alleen door Gothmog overtroffen, voert de wacht van Angband zelf aan. Een vlam zo fel dat de steen onder zijn voeten zwartblakert, omhult zijn machtige gestalte. Zijn smeulende ogen zagen talloze helden vallen en zijn vurige adem verteerde legers. Weinigen trotseerden hem en leefden om het na te vertellen.",
       "minimum": "Lungorthin, onder de Valaraukar alleen door Gothmog overtroffen, voert de wacht van Angband zelf aan.",
       "emberfall": {
         "name": "Kharvek, Heer van de asdemonen",
         "description": "Kharvek voert de overgebleven wacht van de vuurkamer aan. Ovenhitte golft van het enorme harnas van de asdemon en verzamelt zich in zijn keel voor ze als vuur naar buiten barst. Zijn brandende wapen en haakzweep laten een aanvaller dichtbij weinig ruimte.",
-        "minimum": "Kharvek, onder de asdemonen alleen door Korrav overtroffen, voert de wacht van Karth Vault zelf aan."
+        "minimum": "Kharvek, onder de asdemonen alleen door Korrav overtroffen, voert de wacht van het Karthgewelf zelf aan."
       }
     },
     "231": {
@@ -1067,7 +1067,7 @@
       "description": "Je hebt geen idee wat het schepsel dat naar je toe strompelt kan hebben geschapen, als schepsel het juiste woord is. Je hebt de indruk dat het zichzelf voortdurend verslindt en toch nooit kleiner wordt. Hoe zou je zoiets ooit kunnen doden?",
       "minimum": "Een onherkenbare verschrikking.",
       "emberfall": {
-        "description": "De onstuitbare verschrikking kauwt al lopend op haar eigen lichaam. Het gescheurde vlees sluit zich achter de tanden en herstelt het net verorberde volume. Haar giftige beet en de angst die om haar hangt maken het gevaarlijk de zichzelf verslindende massa te naderen."
+        "description": "De onstuitbare verschrikking kauwt al lopend op haar eigen lichaam. Het gescheurde vlees sluit zich achter de tanden en herstelt het net verorberde volume. Haar giftige beet en de angst die om haar hangt, maken het gevaarlijk de zichzelf verslindende massa te naderen."
       }
     },
     "233": {
@@ -1085,7 +1085,7 @@
       "minimum": "Een vampierbode in dienst van Sauron en Morgoth.",
       "emberfall": {
         "name": "Nerezza, de Vampierbode",
-        "description": "Nerezza bracht verzegelde bevelen over tussen de controlekamers van de machine en de getijdensteden. De vampier draagt nog het vleugeltuig met ijzeren weerhaken dat bij haar ambt hoort. Haar hoffelijkheid verbergt honger. Scherpe klauwen en een beet die elk vermogen uitput beslechten ontmoetingen die tegen haar keren.",
+        "description": "Nerezza bracht verzegelde bevelen over tussen de controlekamers van de machine en de getijdensteden. De vampier draagt nog het vleugeltuig met ijzeren weerhaken dat bij haar ambt hoort. Haar hoffelijkheid verbergt honger. Scherpe klauwen en een beet die elk vermogen uitput beslechten ontmoetingen die zich tegen haar keren.",
         "minimum": "Een vampierbode in dienst van Sareth en Varkesh."
       }
     },
@@ -1095,8 +1095,8 @@
       "minimum": "Gothmog, Heer van de Balrogs, is opperbevelhebber van Angband en maarschalk van Morgoths legers.",
       "emberfall": {
         "name": "Korrav, Opperbevelhebber van de asdemonen",
-        "description": "Korrav leidde de noodploegen van de regent voor die een leger werden. De opperkapitein van de as draagt een harnas geschroeid door tientallen jaren naast de machine. Brandend wapen en grijpende zweep handhaven het laatste bevel dat hij aanvaardt, de binnenvesting houden ongeacht wat erbuiten overleeft.",
-        "minimum": "Korrav, Heer van de asdemonen, is opperbevelhebber van Karth Vault en maarschalk van Varkesh’ legers."
+        "description": "Korrav leidde de noodploegen van de regent voordat die een leger werden. De opperkapitein van de as draagt een harnas geschroeid door tientallen jaren naast de machine. Brandend wapen en grijpende zweep handhaven het laatste bevel dat hij aanvaardt, de binnenvesting houden ongeacht wat erbuiten overleeft.",
+        "minimum": "Korrav, Heer van de asdemonen, is opperbevelhebber van het Karthgewelf en maarschalk van Varkeshs legers."
       }
     },
     "242": {
@@ -1114,17 +1114,17 @@
       "minimum": "Een grote draak die bekendstaat als de Bedrieger.",
       "emberfall": {
         "name": "Drazhul de Bedrieger",
-        "description": "Drazhul nam de afvoerkanalen voor gesmolten materiaal van de machine in en maakte hun hitte tot het hart van zijn gebied. Gouden schubben bedekken een zwaar vleugelloos lijf en achter stille ogen waakt een scherp verstand. Vuur en brandende tanden zijn geducht, maar zijn vermogen prooi te verwarren, beangstigen en binden vereist evenveel oordeel als moed."
+        "description": "Drazhul nam de afvoerkanalen voor gesmolten materiaal van de machine in en maakte hun hitte tot het hart van zijn gebied. Gouden schubben bedekken een zwaar vleugelloos lijf en achter stille ogen waakt een scherp verstand. Vuur en brandende tanden zijn geducht, maar zijn vermogen om prooien te verwarren, angst aan te jagen en te verlammen vraagt om evenveel inzicht als moed."
       }
     },
     "244": {
       "name": "Gorthaur, Dienaar van Morgoth",
-      "description": "Gorthaur de Wrede, de grootste van Morgoths dienaren, was ooit een Maia van Aulë voor Melkors macht hem verleidde. Als meester van de weerwolven en heer van Tol-in-Gaurhoth is hij een tovenaar van vreselijke macht. Hij neemt vele gedaanten aan en verschijnt nu als een grote wolf, alleen in kracht overtroffen door Draugluin. Zijn ogen branden van een kwaadaardigheid ouder dan de Zon.",
+      "description": "Gorthaur de Wrede, de grootste van Morgoths dienaren, was ooit een Maia van Aulë voordat Melkors macht hem verleidde. Als meester van de weerwolven en heer van Tol-in-Gaurhoth is hij een tovenaar van vreselijke macht. Hij neemt vele gedaanten aan en verschijnt nu als een grote wolf, alleen in kracht overtroffen door Draugluin. Zijn ogen branden van een kwaadaardigheid ouder dan de Zon.",
       "minimum": "Morgoths voornaamste dienaar, ooit een Maia van Aulë.",
       "emberfall": {
         "name": "Sareth, Dienaar van Varkesh",
-        "description": "Sareth leidde proeven met geheugenbinding voor hij zijn eigen geest overbracht in een grote jachtwolf. Giftanden en krachtige klauwen dienen nu het verstand dat het proces bedacht. Hij kan een vijand weerloos vasthouden en zijn dwingende gezang put uit de tucht die hij ooit zijn proefpersonen oplegde.",
-        "minimum": "Varkesh’ voornaamste dienaar, ooit een machinewachter van Korren."
+        "description": "Sareth leidde proeven met geheugenbinding voordat hij zijn eigen geest overbracht in een grote jachtwolf. Giftanden en krachtige klauwen dienen nu het verstand dat het proces bedacht. Hij kan een vijand weerloos vasthouden en zijn dwingende gezang put uit de tucht die hij ooit zijn proefpersonen oplegde.",
+        "minimum": "Varkeshs voornaamste dienaar, ooit een machinewachter van Korren."
       }
     },
     "245": {
@@ -1146,11 +1146,11 @@
     },
     "251": {
       "name": "Morgoth, Heer van de Duisternis",
-      "description": "Hij is Morgoth Bauglir, de Zwarte Vijand van de Wereld, de machtigste en geduchtste van alle wezens in Arda. Eens was hij Melkor, de grootste van de Ainur, maar trots en boosaardigheid hebben hem verzwakt en nu raast hij in eeuwige woede op zijn duistere troon. In zijn rechterhand draagt hij Grond, de Hamer van de Onderwereld. Op zijn ijzeren kroon branden de drie Silmarillen die zijn voorhoofd verschroeien met een pijn die hij kan verdragen noch verlichten. Hij is de bron van alle schaduw in de wereld en de vader van draken, orks en elk verderf dat de Kinderen van Ilúvatar teistert.",
+      "description": "Hij is Morgoth Bauglir, de Zwarte Vijand van de Wereld, de machtigste en geduchtste van alle wezens in Arda. Eens was hij Melkor, de grootste van de Ainur, maar trots en boosaardigheid hebben hem verzwakt en nu raast hij in eeuwige woede op zijn duistere troon. In zijn rechterhand draagt hij Grond, de Hamer van de Onderwereld. Op zijn ijzeren kroon branden de drie Silmarillen die zijn voorhoofd verschroeien met een pijn die hij noch kan verdragen noch kan verlichten. Hij is de bron van alle schaduw in de wereld en de vader van draken, orks en elk verderf dat de Kinderen van Ilúvatar teistert.",
       "minimum": "Hij is Morgoth Bauglir, de Zwarte Vijand van de Wereld, de machtigste en geduchtste van alle wezens in Arda.",
       "emberfall": {
         "name": "Varkesh, Heer van de Duisternis",
-        "description": "Varkesh bestuurde de getijdensteden met de weermachine onder Karth Vault. Toen die faalde zette hij de laatste dageraadzaden in zijn ijzeren kroon, zich vastklampend aan die energiecellen als bewijs dat zijn bewind kon voortduren. Hij grijpt Ruinmaul, een hamer gemaakt om de fundamenten van de machine te breken. Zijn slagen splijten steen, zijn bevelen binden verzet en de vesting beeft rond de heerser die haar niet wil loslaten.",
+        "description": "Varkesh bestuurde de getijdensteden met de weermachine onder het Karthgewelf. Toen die faalde, zette hij de laatste dageraadzaden in zijn ijzeren kroon, zich vastklampend aan die energiecellen als bewijs dat zijn bewind kon voortduren. Hij grijpt Ruinmaul, een hamer gemaakt om de fundamenten van de machine te breken. Zijn slagen splijten steen, zijn bevelen verlammen elk verzet en de vesting beeft rond de heerser die haar niet wil loslaten.",
         "minimum": "Hij is Varkesh, de IJzeren Regent, de Zwarte Vijand van de Wereld, de machtigste en geduchtste van alle wezens in Emberfall."
       }
     },
@@ -1161,7 +1161,7 @@
       "emberfall": {
         "name": "Ruzzak, de Kaken van de Dorst",
         "description": "Ruzzak werd grootgebracht om de laatste uitgang te bewaken en leerde iedereen te achtervolgen die hem passeert. Zijn enorme kaken gapen rond tanden nat van gif. De waakzame hond draagt de opgekropte woede van jaren bij een poort waar zijn verzorgers hem nooit doorheen lieten.",
-        "minimum": "Een reuzenwolf die de poorten van Karth Vault bewaakt."
+        "minimum": "Een reuzenwolf die de poorten van het Karthgewelf bewaakt."
       }
     },
     "260": {
@@ -1325,7 +1325,7 @@
       "minimum": "Gehuld in stralend wit verschijnt hij als een baken van hoop en kracht in deze gevallen wereld.",
       "emberfall": {
         "name": "Varkesh, Rechtmatige Heer van Emberfall",
-        "description": "In witte plechtkleding lijkt Varkesh op de gouverneur van oude hulpaffiches. Zijn beheerste blik stamt uit de jaren waarin de belofte van beheerste regen nog het vertrouwen van een stad kon winnen. De vlekkeloze stof verraadt niets van de overstroomde wijken beneden.",
+        "description": "In een wit ceremonieel gewaad lijkt Varkesh op de gouverneur van oude hulpaffiches. Zijn beheerste blik stamt uit de jaren waarin de belofte van beheerste regen nog het vertrouwen van een stad kon winnen. De vlekkeloze stof verraadt niets van de overstroomde wijken beneden.",
         "minimum": "In witte plechtkleding lijkt Varkesh op de gouverneur van oude hulpaffiches."
       }
     },
@@ -1343,7 +1343,7 @@
       "minimum": "Een gestalte met een smalle kling.",
       "emberfall": {
         "name": "Nerzek, de Bleke Kling",
-        "description": "Nerzek gaf duelles aan de koelwachters voor hun terugroepingsbanden bezweken. Rijp volgt de smalle snede van zijn kling. Hij bestudeert de handen van de tegenstander steeds aandachtiger, klaar om een overhaaste slag met koud staal te beantwoorden."
+        "description": "Nerzek leerde de koelwachters duelleren voordat hun terugroepingsbanden bezweken. Rijp volgt de smalle snede van zijn kling. Hij bestudeert de handen van de tegenstander steeds aandachtiger, klaar om een overhaaste slag met koud staal te beantwoorden."
       }
     },
     "404": {
@@ -1357,11 +1357,11 @@
     },
     "405": {
       "name": "Lhamthanc, de Gespleten Tong",
-      "description": "Bruine vleugels ontvouwen zich boven een hoop gestolen zaken. Uit zijn kaken komt geen rook, alleen een gespleten tong en een kwaadaardig gefluister. De wachters hebben deze kamer lang geleden verlaten. Wat ze hier fokten bewaakt nog steeds de deur.",
+      "description": "Bruine vleugels ontvouwen zich boven een hoop gestolen zaken. Uit zijn kaken komt geen rook, alleen een gespleten tong en een kwaadaardig gefluister. De wachters hebben deze kamer lang geleden verlaten. Wat ze hier fokten, bewaakt nog steeds de deur.",
       "minimum": "Bruine vleugels ontvouwen zich boven een hoop gestolen zaken.",
       "emberfall": {
         "name": "Veshrek, de Gespleten Tong",
-        "description": "Veshrek ontsnapte uit de fokkamers toen de verzorgers de vesting verlieten. Bruine vleugels spreiden zich boven gestolen gereedschap en een gespleten tong proeft de lucht voorbij de schat. Hij ademt geen vuur. Klauwen, tanden en een verontrustende aanwezigheid volstaan om indringers hun ontdekking te laten betreuren."
+        "description": "Veshrek ontsnapte uit de fokkamers toen de verzorgers de vesting verlieten. Bruine vleugels spreiden zich boven gestolen uitrusting en een gespleten tong proeft de lucht voorbij de schat. Hij ademt geen vuur. Klauwen, tanden en een verontrustende aanwezigheid volstaan om indringers hun ontdekking te laten betreuren."
       }
     },
     "406": {
@@ -1384,7 +1384,7 @@
     },
     "408": {
       "name": "Dúron, Hoeder van de Lichtloze Wegen",
-      "description": "De gestalte staat los van de muur en toch raakt zijn schaduw alle schaduwen eromheen. Geen vlam weerspiegelt zich in zijn gezicht. Als hij beweegt lijkt de deuropening achter hem van plaats te veranderen.",
+      "description": "De gestalte staat los van de muur en toch raakt zijn schaduw alle schaduwen eromheen. Geen vlam weerspiegelt zich in zijn gezicht. Als hij beweegt, lijkt de deuropening achter hem van plaats te veranderen.",
       "minimum": "De gestalte staat los van de muur en toch raakt zijn schaduw alle schaduwen eromheen.",
       "emberfall": {
         "name": "Nurvek, Hoeder van de Lichtloze Wegen",
@@ -1393,7 +1393,7 @@
     },
     "409": {
       "name": "Fankil, Zaaier van Tweedracht",
-      "description": "Rood en goud sieren nog altijd het donkere gewaad van de gezant. Hij spreekt over geschenken, over landen over de bergen en over de zwakte van hen die je vertrouwde. Op zijn zachte bevel draaien de wachters zich naar je toe.",
+      "description": "Rood en goud sieren nog altijd het donkere gewaad van de gezant. Hij spreekt over geschenken, over landen aan de andere kant van de bergen en over de zwakte van hen die je vertrouwde. Op zijn zachte bevel draaien de wachters zich naar je toe.",
       "minimum": "Rood en goud sieren nog altijd het donkere gewaad van de gezant.",
       "emberfall": {
         "name": "Kezhvar, Zaaier van Tweedracht",
@@ -1402,8 +1402,8 @@
     },
     "410": {
       "name": "Ondotur, de Begraven Heer",
-      "description": "Wat een gevallen zuil leek rijst op van de vloer. Stof stroomt uit holtes waar een gezicht zou kunnen zitten en onder het stof is de steen ongebroken. De wortels van de berg kreunen als hij zich omdraait.",
-      "minimum": "Wat een gevallen zuil leek rijst op van de vloer.",
+      "description": "Wat een omgevallen zuil leek, rijst op van de vloer. Stof stroomt uit holtes waar een gezicht zou kunnen zitten en onder het stof is de steen ongebroken. De wortels van de berg kreunen als hij zich omdraait.",
+      "minimum": "Wat een omgevallen zuil leek, rijst op van de vloer.",
       "emberfall": {
         "name": "Dorvakk, de Begraven Heer",
         "description": "Dorvakk werd in de fundamenten gebonden om de onderste steunen van de machine uitgelijnd te houden. Een gevallen zuil rijst op waar de begraven heer nu loopt en schudt stof van een ongebroken stenen gezicht. Muren wijken voor hem en zijn zware slagen doen de grond beven."

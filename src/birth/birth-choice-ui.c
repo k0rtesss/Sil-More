@@ -110,10 +110,10 @@ int get_player_choice(birth_menu* choices, int num, int def,
                 && sdl_character_sheet_screen_mobile_carousel_active())
             {
                 sdl_character_sheet_screen_set_select_title_detail(
-                    choices[cur].name, "", TERM_WHITE);
+                    lore_text(choices[cur].name), "", TERM_WHITE);
                 for (i = 0; i < num; i++)
                     sdl_character_sheet_screen_add_select_title_candidate(
-                        choices[i].name, "");
+                        lore_text(choices[i].name), "");
             }
             /* Book mode has no detail panel.  Avoid building the selected
              * race's unused stat/trait rows on every highlight change. */
@@ -181,7 +181,7 @@ int get_player_choice(birth_menu* choices, int num, int def,
                 }
                 if (split_hint)
                 {
-                    strnfmt(sizing_desc, sizeof(sizing_desc), "%.*s\n\n%s",
+                    SDL_snprintf(sizing_desc, sizeof(sizing_desc), "%.*s\n\n%s",
                         (int)MIN(longest_first_len, (size_t)2048),
                         longest_first, longest_body);
                     sdl_character_sheet_screen_set_select_size_hint(
@@ -297,7 +297,7 @@ int get_player_choice(birth_menu* choices, int num, int def,
                     }
 
                     if (choices[cur].ghost)
-                        bell(ui_text("Your race cannot choose that character."));
+                        bell("Your race cannot choose that character.");
                     else
                         return (cur);
                     continue;
@@ -416,7 +416,7 @@ int get_player_choice(birth_menu* choices, int num, int def,
         /* Make a choice */
         if (birth_confirm_input(c, steamdeck) || (c == '6')) {
             if (choices[cur].ghost)
-                bell(ui_text("Your race cannot choose that character."));
+                bell("Your race cannot choose that character.");
             else
             {
                 ui_menu_click_clear();
@@ -478,11 +478,11 @@ int get_player_choice(birth_menu* choices, int num, int def,
                 }
         else if ((choice > -1) && (choice < num) && choices[choice].ghost)
                 {
-                    bell(ui_text("Your race cannot choose that character."));
+                    bell("Your race cannot choose that character.");
                 }
                 else
                 {
-                    bell(ui_text("Illegal response to question!"));
+                    bell("Illegal response to question!");
                 }
             }
         }
@@ -534,7 +534,7 @@ int get_player_choice(birth_menu* choices, int num, int def,
 
         /* Invalid input */
         else
-            bell(ui_text("Illegal response to question!"));
+            bell("Illegal response to question!");
 
     }
 

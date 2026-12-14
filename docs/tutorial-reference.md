@@ -63,15 +63,20 @@ The same check accepts the other translation codes.
 
 ### Interface language
 
-**Options → Interface language** controls menus, controls, status labels and gameplay messages. Choose any of the 22 supported languages independently of tutorial and help language. The app saves the choice as `appOptions.uiLanguage` in `sil_sdl.json` and defaults to English.
+**Options → Interface language** sets the language for menus, controls and status labels. Choose any of the 22 supported languages independently of tutorial and help language. The app saves the choice as `appOptions.uiLanguage` in `sil_sdl.json` and defaults to English.
 
-The catalogues are `lib/help/ui.<language>.json`; English source strings are the fallback. Missing or invalid entries use the English source text. Message history keeps the wording recorded when each message was generated.
-
+The catalogues are `lib/help/ui.<language>.json`. Missing or invalid entries use the English source text.
 New UI packs are marked `machine-assisted` and need native-speaker review. They reuse existing terminology and reviewed navigation labels. Run `python scripts/check_ui_translation.py` to check all catalogue keys, UTF-8 text, language scripts, newlines, and ordered format arguments. The runtime rejects invalid format entries and falls back to English. Run `python scripts/check_ui_language_fonts.py --capture` for glyph coverage, language switching, terminal rendering, and desktop/touch language-picker captures. `python tools/apply_ui_translation_overrides.py --check` verifies the reviewed label overrides; omit `--check` to reapply them to the authoritative shipped catalogues.
+
+### Message log language
+
+**Options → Message log language** (`j`) sets the language of new gameplay messages. **Follow interface language** is the default for new and existing installations. Choose any of the 22 languages to keep the log independent of the interface. Monster and item names retain their own settings. History keeps the wording recorded when the message appeared.
+
+The game stores the locale code or `ui` in `appOptions.logLanguage` in `sil_sdl.json`.
 
 ### Monster language
 
-**Options → Monster language** sets the language of monster names and descriptions in both story settings. Choose any of the 22 languages independently of the interface. Learned traits, combat messages and controls use the interface language. The setting defaults to English and is saved as `appOptions.monsterLanguage` in `sil_sdl.json`.
+**Options → Monster language** sets the language of monster names and descriptions in both story settings. Choose any of the 22 languages independently of the interface. Learned traits and controls use the interface language. The setting defaults to English and is saved as `appOptions.monsterLanguage` in `sil_sdl.json`.
 
 The files `lib/help/monsters.<language>.json` use the serials from `lib/edit/monster.txt`. Each entry can include a full description, the short version for Minimum text mode and Emberfall replacements. Run `python scripts/check_monster_translation.py --runtime` after a standard build to check both settings and font coverage.
 
@@ -86,6 +91,12 @@ The app stores this choice as `appOptions.itemLanguage` in `sil_sdl.json` and de
 **Options → Ability language** controls ability names, effects and lore, including songs and broken oaths. **Follow interface language** is the default. Choose a specific language to keep it when the interface changes.
 
 The app stores the locale code or `ui` in `appOptions.abilityLanguage` in `sil_sdl.json`. The files `lib/help/abilities.<language>.json` use the serials from `lib/edit/ability.txt`. English comes from the game templates. Run `python scripts/check_ability_translations.py` to check coverage for both story settings.
+
+### Character language
+
+**Options → Character language** (`r`) controls character names, titles, greetings and stories in both story settings. Choose any of the 22 languages independently of the interface. The setting defaults to English and is saved as `appOptions.characterLanguage` in `sil_sdl.json`.
+
+The files `lib/help/characters.<language>.json` use the serials from `lib/edit/character.txt`. Each entry includes its Emberfall text. Run `python scripts/check_character_translation.py --runtime` after a standard Windows build to check both stories and English fallback.
 
 ### Lesson level
 
@@ -881,7 +892,7 @@ Priority: **28** (higher appears first).
 
 **1. Action**
 
-Open Inventory, select the staff, and choose Ready to move it to your Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.
+Open Inventory, select the staff, and choose Move to Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.
 
 Required action: `ready`; subject: `staff`.
 
@@ -921,7 +932,7 @@ Priority: **28** (higher appears first).
 
 **1. Action**
 
-Open Inventory, select the horn, and choose Ready to move it to your Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.
+Open Inventory, select the horn, and choose Move to Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.
 
 Required action: `ready`; subject: `horn`.
 
@@ -1935,7 +1946,7 @@ Priority: **40** (higher appears first).
 
 **1. Info**
 
-The Harness holds ready gear within its own volume limit. Select Ready on a suitable Pack item to move it here, or Unready to store it again. A ready weapon must also be selected in Change Active before you attack with it normally.
+The Harness holds ready gear within its own volume limit. Choose Move to Harness on a suitable Pack item to keep it ready, or Store in Pack to put it away. A ready weapon must also be selected in Change Active before you attack with it normally.
 
 Trigger: The named menu is actually opened: harness.
 
@@ -2547,7 +2558,7 @@ Priority: **65** (higher appears first).
 
 **1. Decision**
 
-Attacking one enemy can also attack all other adjacent enemies when at least five adjacent squares are open. It also works with Flanking and Controlled Retreat attacks. More surrounding enemies can remove the open space it needs.
+When you attack one enemy, you can also strike every other adjacent enemy. At least five consecutive squares around you must be passable. Squares occupied by enemies count. Flanking and Controlled Retreat can also trigger this attack.
 
 Trigger: Public ability preview or newly available ability; raw serial 9, skill 0, ability slot 9.
 
@@ -2971,7 +2982,7 @@ Priority: **65** (higher appears first).
 
 **1. Decision**
 
-Once per round, you can counterattack when an enemy misses you by at least 10 plus your weapon's weight in pounds. A lighter weapon makes the required margin smaller.
+Once per round, you can counterattack if an enemy misses you by a wide enough margin. The required margin is 10 plus your weapon's weight in pounds, rounded up. A lighter weapon makes it easier to riposte.
 
 Trigger: Public ability preview or newly available ability; raw serial 48, skill 2, ability slot 8.
 
@@ -3999,7 +4010,7 @@ Priority: **65** (higher appears first).
 
 **1. Decision**
 
-Oath of Mercy grants +1 Grace and forbids attacking or harming Men or Elves. This includes indirect harm. Read the exact oath terms before swearing it.
+Oath of Mercy grants +1 Grace. You break it by harming a visible Man or Elf, even indirectly. Read the terms before you swear it.
 
 Trigger: Public ability preview or newly available ability; raw serial 162, skill 8, ability slot 2.
 
@@ -4031,7 +4042,7 @@ Priority: **65** (higher appears first).
 
 **1. Decision**
 
-Oath of Iron grants +1 Constitution. Until you possess a Silmaril, it forbids going upstairs or leaving the depths. Prepare for a journey without retreat to shallower levels.
+Oath of Iron grants +1 Constitution. Ascending ordinary stairs without a Silmaril breaks it. The return stairs from Utumno are exempt. Plan your descent without relying on a retreat.
 
 Trigger: Public ability preview or newly available ability; raw serial 164, skill 8, ability slot 4.
 
@@ -4079,7 +4090,7 @@ Priority: **65** (higher appears first).
 
 **1. Decision**
 
-Oath of Valour grants +1 Strength. Harming fleeing enemies breaks it, including through indirect effects. A fleeing creature has lost courage; it is different from a sleeping or unwary creature.
+Oath of Valour grants +1 Strength. You break it by harming a visible fleeing enemy, even indirectly. A sleeping or unwary enemy is not necessarily fleeing.
 
 Trigger: Public ability preview or newly available ability; raw serial 167, skill 8, ability slot 7.
 
@@ -5863,7 +5874,7 @@ Priority: **34** (higher appears first).
 
 **1. Info**
 
-Grants rage for 10d4 turns: +1 Strength/Constitution, -1 Dexterity/Grace, a special melee attack and fear resistance. Rage restricts awareness and Stealth. It also supplies ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying rage or nourishment; otherwise, its normal effect applies.
+Grants rage for 10d4 turns: +1 Strength/Constitution, -1 Dexterity/Grace, a special melee attack and fear resistance. Rage restricts awareness and Stealth. It also supplies ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying rage or nourishment; otherwise, its normal effect applies.
 
 Trigger: Item kind 380 is aware and publicly encountered; no forced use.
 
@@ -5879,7 +5890,7 @@ Priority: **34** (higher appears first).
 
 **1. Info**
 
-Provides about 2,000 ordinary turns of nourishment. Actual consumption rate can change with your current modifiers. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
+Provides about 2,000 ordinary turns of nourishment. Actual consumption rate can change with your current modifiers. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
 
 Trigger: Item kind 381 is aware and publicly encountered; no forced use.
 
@@ -5895,7 +5906,7 @@ Priority: **34** (higher appears first).
 
 **1. Info**
 
-If fear protection does not prevent the effect, causes fear for 10d4 turns and speed for 5d4 turns. Preventing the fear also prevents this speed benefit. It provides ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
+If fear protection does not prevent the effect, causes fear for 10d4 turns and speed for 5d4 turns. Preventing the fear also prevents this speed benefit. It provides ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
 
 Trigger: Item kind 382 is aware and publicly encountered; no forced use.
 
@@ -5927,7 +5938,7 @@ Priority: **34** (higher appears first).
 
 **1. Info**
 
-Restores every attribute by up to 3 drained points. It also provides ordinary herb nourishment. It does not remove unrelated equipment penalties. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
+Restores every attribute by up to 3 drained points. It also provides ordinary herb nourishment. It does not remove unrelated equipment penalties. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
 
 Trigger: Item kind 384 is aware and publicly encountered; no forced use.
 
@@ -5943,7 +5954,7 @@ Priority: **34** (higher appears first).
 
 **1. Info**
 
-Reduces nourishment by about 1,000 ordinary turns, which can worsen hunger when its normal effect applies. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
+Reduces nourishment by about 1,000 ordinary turns, which can worsen hunger when its normal effect applies. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
 
 Trigger: Item kind 385 is aware and publicly encountered; no forced use.
 
@@ -5959,7 +5970,7 @@ Priority: **34** (higher appears first).
 
 **1. Info**
 
-Causes hallucination for 80d4 turns but removes blindness. This tradeoff is different from a clean sight remedy. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
+Causes hallucination for 80d4 turns but removes blindness. This tradeoff is different from a clean sight remedy. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
 
 Trigger: Item kind 386 is aware and publicly encountered; no forced use.
 
@@ -5975,7 +5986,7 @@ Priority: **34** (higher appears first).
 
 **1. Info**
 
-Can entrance you for 10d4 turns. While entranced you cannot choose ordinary actions. Save it unless you intend to accept that risk. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
+Can entrance you for 10d4 turns. While entranced you cannot choose ordinary actions. Save it unless you intend to accept that risk. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
 
 Trigger: Item kind 387 is aware and publicly encountered; no forced use.
 
@@ -5991,7 +6002,7 @@ Priority: **34** (higher appears first).
 
 **1. Info**
 
-Drains Strength by 1 and provides ordinary herb nourishment. Nourishment does not cancel its attribute drawback. If this is the cure for your current disease, it cures the disease and restores its penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
+Drains Strength by 1 and provides ordinary herb nourishment. Nourishment does not cancel its attribute drawback. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of applying the normal effect or nourishment; otherwise, its normal effect applies.
 
 Trigger: Item kind 388 is aware and publicly encountered; no forced use.
 
@@ -6007,7 +6018,7 @@ Priority: **34** (higher appears first).
 
 **1. Info**
 
-Its normal effect is to attempt to infect a healthy eater with disease: -1 Constitution on infection, then -1 to a random attribute every 150 player turns (300 with Hardiness) until cured. Rest does not cure it. A Herb of Healing or a potion of Healing or Miruvor cures every disease. Cures restore disease penalties. It provides ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and restores its penalties instead of infecting you or providing nourishment; otherwise, its normal effect applies.
+Its normal effect is to attempt to infect a healthy eater with disease: -1 Constitution on infection, then -1 to a random attribute every 150 player turns (300 with Hardiness) until cured. Rest does not cure it. A Herb of Healing or a potion of Healing or Miruvor cures every disease. Cures restore disease penalties. It provides ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of infecting you or providing nourishment; otherwise, its normal effect applies.
 
 Trigger: Item kind 389 is aware and publicly encountered; no forced use.
 
@@ -6071,7 +6082,7 @@ Priority: **32** (higher appears first).
 
 **1. Action**
 
-Open Inventory, select the throwing weapon, and choose Ready to move it to your Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.
+Open Inventory, select the throwing weapon, and choose Move to Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.
 
 Required action: `ready`; subject: `throwing`.
 
@@ -6125,7 +6136,7 @@ Priority: **32** (higher appears first).
 
 **1. Action**
 
-Open Inventory, select the bow, and choose Ready to move it to your Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.
+Open Inventory, select the bow, and choose Move to Harness. Reaching into the Pack takes three turns and attacks can interrupt it. Skip if you want to keep your current arrangement.
 
 Required action: `ready`; subject: `bow`.
 
@@ -6825,7 +6836,7 @@ Priority: **65** (higher appears first).
 
 **1. Decision**
 
-{detail} The hunt counts wolves, spiders, serpents and vampires separately. Check each live total in Quests; killing more of one group does not fill another group's requirement.
+{detail} The hunt counts wolves, spiders, serpents and vampires separately. Check the totals in Quests. Reach any one of the four targets to finish the hunt. Kills from different groups do not add together.
 
 Trigger: Quest 5 is publicly offered or accepted; only its revealed text is supplied in context.
 

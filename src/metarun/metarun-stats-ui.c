@@ -326,10 +326,10 @@ static void story_book_sdl_action_description(int choice)
         int id = choice - STORY_BOOK_REMOVE_CURSE_BASE;
         const curse_type *curse = &cu_info[id];
         if (curse->text)
-            sdl_character_sheet_screen_add_book_paragraph(lore_text(cu_text + curse->text));
+            sdl_character_sheet_screen_add_book_paragraph(ui_effect_text(cu_text + curse->text));
         if (story_book_curse_seen(id) && curse->power)
             sdl_character_sheet_screen_add_book_paragraph_colored(
-                lore_text(cu_text + curse->power), TERM_L_RED);
+                ui_effect_text(cu_text + curse->power), TERM_L_RED);
         sdl_character_sheet_screen_add_book_paragraph(
             ui_text("Permanently removes one curse stack from this tale. This does not grant a blessing stack."));
     } else if (choice >= STORY_BOOK_MAJOR_BASE) {
@@ -341,10 +341,10 @@ static void story_book_sdl_action_description(int choice)
     } else {
         const curse_type *curse = &cu_info[choice - STORY_BOOK_MINOR_BASE];
         if (curse->blessing_text)
-            sdl_character_sheet_screen_add_book_paragraph(lore_text(cu_text + curse->blessing_text));
+            sdl_character_sheet_screen_add_book_paragraph(ui_effect_text(cu_text + curse->blessing_text));
         if (curse->blessing_power)
             sdl_character_sheet_screen_add_book_paragraph_colored(
-                lore_text(cu_text + curse->blessing_power), TERM_L_GREEN);
+                ui_effect_text(cu_text + curse->blessing_power), TERM_L_GREEN);
         sdl_character_sheet_screen_add_book_paragraph(
             ui_text("Permanently adds one blessing stack to this tale."));
     }
@@ -362,10 +362,11 @@ static cptr story_book_effect_description(int id, bool blessing, bool revealed)
     u32b power = blessing ? effect->blessing_power : effect->power;
 
     if (revealed && power && lore)
-        return format("%s\n%s", cu_text + power, cu_text + lore);
+        return format("%s\n%s", ui_effect_text(cu_text + power),
+            ui_effect_text(cu_text + lore));
     if (revealed && power)
-        return cu_text + power;
-    return lore ? cu_text + lore : "";
+        return ui_effect_text(cu_text + power);
+    return lore ? ui_effect_text(cu_text + lore) : "";
 }
 
 static void story_book_sdl_add_change(story_book_sdl_state *state,
@@ -697,13 +698,13 @@ static void story_book_sdl_update(bool startup_scene,
         char desc[384];
         char power[384];
         story_book_sdl_copy_excerpt(desc, sizeof(desc),
-            curse->text ? lore_text(cu_text + curse->text) : ui_text("No description recorded."),
+            curse->text ? ui_effect_text(cu_text + curse->text) : ui_text("No description recorded."),
             300);
         strnfmt(buf, sizeof(buf), "%s\n%s",
             curse_display_name(state->selected_curse), desc);
         sdl_character_sheet_screen_add_book_paragraph_colored(buf, TERM_SLATE);
         if (story_book_curse_seen(state->selected_curse) && curse->power) {
-            story_book_sdl_copy_excerpt(power, sizeof(power), lore_text(cu_text + curse->power), 260);
+            story_book_sdl_copy_excerpt(power, sizeof(power), ui_effect_text(cu_text + curse->power), 260);
             sdl_character_sheet_screen_add_book_paragraph_colored(power, TERM_L_RED);
         } else {
             sdl_character_sheet_screen_add_book_paragraph_colored(

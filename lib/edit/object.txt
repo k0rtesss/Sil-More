@@ -2531,11 +2531,10 @@ W:5:0:5:100
 P:0:0d0:0:0d0
 A:5/75
 F:EASY_KNOW
-D:A draught that opens the inner eye, granting sight beyond
-D: the deceptions of Morgoth's servants. It restores your
-D: sight and enables you to resist blindness, resist
-D: hallucination, and see invisible creatures for 10d4
-D: turns.
+D:A draught that opens the inner eye, granting sight beyond the
+D: deceptions of Morgoth's servants. It immediately cures blindness
+D: and hallucinations. For 10d4 turns, you can see invisible
+D: creatures and resist blindness and hallucinations.
 
 
 N:321:Antidote
@@ -2580,9 +2579,11 @@ W:6:0:5:200
 P:0:0d0:0:0d0
 A:6/30
 F:EASY_KNOW
-D:A draught that quickens the sinews and fills the limbs with
-D: the vigour of youth renewed. It grants a bonus of +3 to
-D: strength for 20d4 turns, restoring strength in the process.
+D:A draught that quickens the sinews and fills the limbs with the
+D: vigour of youth renewed. If Strength is drained by at least 3
+D: points, it restores 3 immediately instead of granting a bonus.
+D: Otherwise it grants +3 Strength for 20d4 turns and restores up
+D: to 3 drained points when the bonus expires.
 
 
 N:328:Dexterity
@@ -2592,9 +2593,11 @@ W:7:0:5:200
 P:0:0d0:0:0d0
 A:7/30
 F:EASY_KNOW
-D:A draught that sharpens the reflexes and lends a dancer's
-D: grace to hand and eye. It grants a bonus of +3 to dexterity
-D: for 20d4 turns, restoring dexterity in the process.
+D:A draught that sharpens the reflexes and lends a dancer's grace
+D: to hand and eye. If Dexterity is drained by at least 3 points,
+D: it restores 3 immediately instead of granting a bonus. Otherwise
+D: it grants +3 Dexterity for 20d4 turns and restores up to 3
+D: drained points when the bonus expires.
 
 
 N:329:Constitution
@@ -2605,9 +2608,11 @@ P:0:0d0:0:0d0
 A:8/30
 F:EASY_KNOW
 D:A draught that hardens the body against weariness and hurt,
-D: steeling flesh and bone as iron is tempered in the forge.
-D: It grants a bonus of +3 to constitution for 20d4 turns,
-D: restoring constitution in the process.
+D: steeling flesh and bone as iron is tempered in the forge. If
+D: Constitution is drained by at least 3 points, it restores 3
+D: immediately instead of granting a bonus. Otherwise it grants +3
+D: Constitution for 20d4 turns and restores up to 3 drained points
+D: when the bonus expires.
 
 
 N:330:Grace
@@ -2617,10 +2622,12 @@ W:9:0:5:200
 P:0:0d0:0:0d0
 A:9/30
 F:EASY_KNOW
-D:A draught imbued with the light of elder days, that kindles
-D: the spirit and deepens the bond between the drinker and the
-D: unseen currents of the world. It grants a bonus of +3 to
-D: grace for 20d4 turns, restoring grace in the process.
+D:A draught imbued with the light of elder days, that kindles the
+D: spirit and deepens the bond between the drinker and the unseen
+D: currents of the world. If Grace is drained by at least 3 points,
+D: it restores 3 immediately instead of granting a bonus. Otherwise
+D: it grants +3 Grace for 20d4 turns and restores up to 3 drained
+D: points when the bonus expires.
 
 ##
 
@@ -2828,7 +2835,7 @@ D: even as their judgment dims. It sends you into a dark rage
 D: (+1 Str/Con, -1 Dex/Gra, special melee attack, resistance
 D: to fear) for 10d4 turns. Herbs provide nourishment for about
 D: 250 turns under normal conditions.
-D:If this is the cure for your current disease, eating it cures the
+D: If this is the cure for your current disease, eating it cures the
 D: disease and restores its disease penalties instead of applying
 D: this herb's normal effect or nourishment. Otherwise, its usual
 D: effect applies.
@@ -2847,7 +2854,7 @@ D: and green even in the deepest dark. The wanderers of
 D: Beleriand long relied upon such plants when other food could
 D: not be found. It provides nourishment for about 2,000 turns
 D: under normal conditions.
-D:If this is the cure for your current disease, eating it cures the
+D: If this is the cure for your current disease, eating it cures the
 D: disease and restores its disease penalties instead of applying
 D: this herb's normal effect or nourishment. Otherwise, its usual
 D: effect applies.
@@ -2868,7 +2875,7 @@ D: limbs find desperate swiftness. It induces fear that lasts
 D: for 10d4 turns and a burst of speed that lasts 5d4 turns.
 D: Herbs provide nourishment for about 250 turns under normal
 D: conditions.
-D:If this is the cure for your current disease, eating it cures the
+D: If this is the cure for your current disease, eating it cures the
 D: disease and restores its disease penalties instead of applying
 D: this herb's normal effect or nourishment. Otherwise, its usual
 D: effect applies.
@@ -2888,7 +2895,7 @@ D: mending what battle has broken. It halves any current
 D: bleeding and restores 11 health and 12% of your maximum
 D: health. Herbs provide nourishment for about 250 turns under
 D: normal conditions.
-D:It cures every disease, including Angband Plague, even before
+D: It cures every disease, including Angband Plague, even before
 D: diagnosis. When diseased, eating it restores the attribute
 D: points lost to disease instead of healing wounds, halving
 D: bleeding, or providing nourishment. Healing is the only herb
@@ -2909,7 +2916,7 @@ D: Elder Days, for it restores what has been diminished and
 D: renews what the Enemy's malice has drained. It restores all
 D: of your statistics by up to 3 drained points each. Herbs provide
 D: nourishment for about 250 turns under normal conditions.
-D:If this is the cure for your current disease, eating it cures the
+D: If this is the cure for your current disease, eating it cures the
 D: disease and restores its disease penalties instead of applying
 D: this herb's normal effect or nourishment. Otherwise, its usual
 D: effect applies.
@@ -2927,7 +2934,7 @@ D:A withered herb, dry and ashen, that grows in blighted soil
 D: where nothing wholesome takes root. It fills the belly with
 D: a gnawing hollowness, making you more hungry (by 1,000 turns
 D: under normal conditions).
-D:If this is the cure for your current disease, eating it cures the
+D: If this is the cure for your current disease, eating it cures the
 D: disease and restores its disease penalties instead of applying
 D: this herb's normal effect or nourishment. Otherwise, its usual
 D: effect applies.
@@ -2948,7 +2955,7 @@ D: sometimes the veil of blindness is lifted thereby. It causes
 D: you to hallucinate for 80d4 turns, but cures blindness in
 D: the process. Herbs provide nourishment for about 250 turns
 D: under normal conditions.
-D:If this is the cure for your current disease, eating it cures the
+D: If this is the cure for your current disease, eating it cures the
 D: disease and restores its disease penalties instead of applying
 D: this herb's normal effect or nourishment. Otherwise, its usual
 D: effect applies.
@@ -2967,7 +2974,7 @@ D: as though the eater were caught in one of the Enemy's lesser
 D: snares. It induces a trance that lasts for 10d4 turns. Herbs
 D: provide nourishment for about 250 turns under normal
 D: conditions.
-D:If this is the cure for your current disease, eating it cures the
+D: If this is the cure for your current disease, eating it cures the
 D: disease and restores its disease penalties instead of applying
 D: this herb's normal effect or nourishment. Otherwise, its usual
 D: effect applies.
@@ -2985,7 +2992,7 @@ D:A bitter herb that saps the body's vigour, leaving the limbs
 D: heavy and the grip uncertain. It reduces your strength by
 D: one point. Herbs provide nourishment for about 250 turns
 D: under normal conditions.
-D:If this is the cure for your current disease, eating it cures the
+D: If this is the cure for your current disease, eating it cures the
 D: disease and restores its disease penalties instead of applying
 D: this herb's normal effect or nourishment. Otherwise, its usual
 D: effect applies.
@@ -3008,7 +3015,7 @@ D: A Herb of Healing or a potion of Healing or Miruvor cures
 D: every disease. Cures restore only
 D: the attribute points lost to disease. It provides
 D: nourishment for about 250 turns under normal conditions.
-D:If this is the cure for your current disease, eating it cures the
+D: If this is the cure for your current disease, eating it cures the
 D: disease and restores its disease penalties instead of applying
 D: this herb's normal effect or nourishment. Otherwise, its usual
 D: effect applies.

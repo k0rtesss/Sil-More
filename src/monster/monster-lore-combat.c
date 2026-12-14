@@ -177,19 +177,16 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
     if (vn)
     {
         /* Intro */
-        text_out(format(ui_text("%^s may "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s may attempt to "), ui_text(wd_he[msex])));
 
         /* Normal spells */
         for (n = 0; n < m; n++)
         {
-            if (n == 0)
-                text_out(ui_text("attempt to "));
-            else if (n < m - 1)
-                text_out(", ");
-            else if (n != 1)
-                text_out(ui_text(", or "));
-            else
-                text_out(ui_text(" or "));
+            if (n > 0)
+            {
+                if (n < m - 1) text_out(", ");
+                else text_out(n == 1 ? ui_text(" or ") : ui_text(", or "));
+            }
 
             /* Dump */
             text_out_c(TERM_ORANGE, ui_text(vp[n]));
@@ -237,11 +234,6 @@ void describe_monster_drop(int r_idx, const monster_lore* l_ptr)
             text_out(format(ui_text("%^s may carry"), ui_text(wd_he[msex])));
         }
 
-        if (count == 2)
-            text_out(ui_text(" one or two"));
-        else if (!single)
-            text_out(format(ui_text(" up to %d"), count));
-
         /* Translate the article, quality and noun together. */
         if (artefact && chest)
             item = single ? " a legendary chest" : " legendary chests";
@@ -259,6 +251,12 @@ void describe_monster_drop(int r_idx, const monster_lore* l_ptr)
             item = single ? " an object" : " objects";
 
         text_out(ui_text(item));
+        /* Keep the range separate from the noun. A number in front of it
+         * can require another case, gender, classifier or plural form. */
+        if (count == 2)
+            text_out(ui_text(" (one or two)"));
+        else if (!single)
+            text_out(format(ui_text(" (up to %d)"), count));
         if (artefact)
             text_out(ui_text(", including an artefact"));
 
@@ -390,7 +388,7 @@ void describe_monster_attack(
         switch (effect)
         {
         case RBE_HURT:
-            q = "attack";
+            q = "deal damage";
             break;
         case RBE_WOUND:
             q = "wound";
@@ -425,7 +423,7 @@ void describe_monster_attack(
             break;
 
         case RBE_POISON:
-            q = "poison";
+            q = "poison you";
             break;
         case RBE_ACID:
             q = "corrode";
@@ -510,9 +508,9 @@ void describe_monster_attack(
         /* Describe the effect (if any) */
         if (q)
         {
-            /* Describe the attack type */
-            text_out(ui_text(" to "));
-            text_out_c(TERM_L_RED, ui_text(q));
+            /* An effect takes a verb, unlike the noun after "resistance to".
+             * Some languages also put the connector after the effect. */
+            text_out_c(TERM_L_RED, format(ui_text(" to %s"), ui_text(q)));
 
             /* Describe damage (if known) */
             if ((know_damage(l_ptr, m)) || lore_knows_lament_stats(l_ptr)

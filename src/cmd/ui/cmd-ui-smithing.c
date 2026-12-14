@@ -3032,7 +3032,7 @@ static void smith_sheet_choice(const smith_sheet_layout* sheet,
         ? TERM_L_WHITE : TERM_L_BLUE);
     int col = x + layout.inset;
 
-    /* Both lines of a wrapped label belong to the same entry. */
+    /* All lines of a wrapped label belong to the same entry. */
     for (int dy = 0; dy < grid->stride; dy++)
         ui_menu_click_add(id, x, row + dy, layout.width);
     if (selected) smith_ui_fill_row(x, row, layout.width, attr);
@@ -3275,6 +3275,15 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
     int text_x = x + art_cols + 1;
     int text_w = w - art_cols - 1;
     int name_row = y;
+    int measure = MIN(w, 43);
+    char use_count[40];
+    strnfmt(use_count, sizeof(use_count), "%d / %d", cost->uses, uses);
+    smith_field_text charges = { ui_text("Forge uses"),
+        smith_ui_detail_paid ? ui_text("Paid") : use_count };
+    int charge_rows = smith_sheet_field_rows(charges, measure);
+    /* Protect difficulty, charges and turns, plus a link each for the
+     * remaining costs and the description, before expanding the preview. */
+    int item_end = sheet->footer - (2 + charge_rows) - 1 - smith_description.active;
     byte name_attr = item->name1 ? TERM_YELLOW : object_has_ego(item) ? TERM_L_BLUE : TERM_WHITE;
     if (name_mode == SMITH_NAME_EDITABLE) name_attr = TERM_L_BLUE;
     if (name_mode == SMITH_NAME_FOCUSED) name_attr = TERM_UI_SELECTED + TERM_L_BLUE;
@@ -3283,17 +3292,34 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
     else
     {
         int name_rows = smith_ui_put_wrapped(text_x, y, text_w,
-            space >= 10 ? 2 : 1, name_attr, name);
+            space >= 10 ? MAX(2, item_end - y - 1) : 1, name_attr, name);
         y += MAX(1, name_rows);
     }
     if (name_mode != SMITH_NAME_READ_ONLY)
         for (int row = name_row; row < y; row++)
             ui_menu_click_add(SMITH_EDITOR_RENAME, text_x, row, text_w);
     if (space >= 6)
-        smith_ui_put_fitted(text_x, y++, text_w, TERM_L_BLUE, stats);
+    {
+        /* Reclaim the artwork columns only once we're below the image. */
+        int left = y >= name_row + art_rows && (int)strlen(stats) > text_w ? x : text_x;
+        int width = x + w - left;
+        if ((int)strlen(stats) <= width)
+            smith_ui_put_fitted(left, y++, width, TERM_L_BLUE, stats);
+        else
+        {
+            smith_field_text details = { suffix, weight_text };
+            do
+            {
+                char wrapped[180];
+                smith_field_text line = y + 1 >= item_end ? details
+                    : smith_sheet_next_field(&details, width, wrapped, sizeof(wrapped));
+                smith_sheet_field(left, y++, width, line.label, line.value,
+                    TERM_L_BLUE, TERM_L_BLUE);
+            } while (y < item_end && (*details.label || *details.value));
+        }
+    }
 
     /* Keep the core bill even in the smallest work order. */
-    int measure = MIN(w, 43);
     byte difficulty_attr = difficulty > skill ? TERM_L_RED : TERM_L_GREEN;
     byte uses_attr = !smith_ui_detail_paid && cost->uses > uses ? TERM_L_RED : TERM_YELLOW;
     if (y < sheet->footer)
@@ -3309,9 +3335,7 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
     }
     else if (y + 1 < sheet->footer)
     {
-        smith_field_text charges = { ui_text("Forge uses"),
-            smith_ui_detail_paid ? ui_text("Paid") : format("%d / %d", cost->uses, uses) };
-        int rows = smith_sheet_field_rows(charges, measure);
+        int rows = charge_rows;
         if (y + rows >= sheet->footer) rows = 1;
         for (int i = 0; i < rows; i++)
         {
@@ -3339,7 +3363,9 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
         if (label_width > measure || value_width > measure
             || y + rows + (i + 1 < n) > extra_end)
         {
-            smith_ui_put_fitted(x, y, measure, TERM_L_BLUE, ui_text("See full bill"));
+            cptr link = ui_text("See full bill");
+            if ((int)strlen(link) > measure) link = ui_text("Costs");
+            smith_ui_put_fitted(x, y, measure, TERM_L_BLUE, link);
             ui_menu_click_add(SMITH_CLICK_CALC, x, y++, measure);
             break;
         }
@@ -3535,13 +3561,8 @@ static int smith_browser_label_rows(const smith_picker_grid* grid,
         int value_width = (int)strlen(value);
         int label_width = width - value_width - (value_width > 0);
         cptr name = smith_browser_label(entries[i].name, label_width);
-        if ((int)strlen(name) <= label_width) continue;
-
-        char line[180];
-        smith_ui_wrap_next(&name, width, line, sizeof(line));
-        while (isspace((unsigned char)*name)) name++;
-        if ((int)strlen(name) > label_width) return 3;
-        rows = 2;
+        int needed = smith_sheet_field_rows((smith_field_text){ name, value }, width);
+        rows = MAX(rows, needed);
     }
     return rows;
 }
@@ -3550,17 +3571,18 @@ static smith_picker_grid smith_browser_grid(const smith_sheet_layout* sheet,
     const smith_picker_entry* entries, int count, int columns, int draft_kind)
 {
     int first = smith_sheet_list_first(sheet);
-    int max_stride = MIN(2, MAX(1, sheet->list_end - first));
+    int height = MAX(1, sheet->list_end - first);
     smith_picker_grid grid = smith_sheet_grid(sheet, count, columns, first, sheet->list_end);
     int rows = smith_browser_label_rows(&grid, entries, count, draft_kind);
-    /* Use the full list width when two columns can't show the names. */
-    if (columns > 1 && rows > max_stride)
+    /* Prefer a wider column before reserving a third line per item. */
+    if (columns > 1 && rows > MIN(2, height))
     {
         grid = smith_sheet_grid(sheet, count, 1, first, sheet->list_end);
         rows = smith_browser_label_rows(&grid, entries, count, draft_kind);
     }
-    grid.stride = MAX(grid.stride, MIN(max_stride, rows));
-    grid.visible = MAX(1, (sheet->list_end - first) / grid.stride);
+    grid.stride = MAX(grid.stride, MIN(height, rows));
+    grid.visible = height / grid.stride;
+    grid.wrap_fields = true;
     return grid;
 }
 
@@ -3798,8 +3820,8 @@ static int smith_item_browser(int* group, int* highlight, bool replace, int* kin
         if (ch == 'M' ? allow_melt : allow_reforge)
             action = (ch == 'M') ? SMT_MENU_MELT : SMT_MENU_REPAIR;
         else
-            bell(ch == 'M' ? ui_text("You cannot melt anything here.")
-                           : ui_text("You have nothing to repair or reforge."));
+            bell(ch == 'M' ? "You cannot melt anything here."
+                           : "You have nothing to repair or reforge.");
     }
     else if (count)
     {
@@ -4639,11 +4661,11 @@ static int reforge_prefix_menu(const object_type* source)
             )
         {
             if (reforge_preview_missing_ability(&previews[highlight - 1]))
-                bell(ui_text("You lack the ability for that reforge."));
+                bell("You lack the ability for that reforge.");
             else if (reforge_preview_missing_forge(&previews[highlight - 1]))
-                bell(ui_text("You need a forge with resources for that reforge."));
+                bell("You need a forge with resources for that reforge.");
             else if (!valid[highlight - 1])
-                bell(ui_text("You cannot afford that reforge."));
+                bell("You cannot afford that reforge.");
             else
             {
                 sdl_smithing_sheet_clear();
@@ -5620,7 +5642,7 @@ int artefact_ability_menu_aux(int skill, int* highlight)
         }
         else
         {
-            bell(ui_text("Invalid choice."));
+            bell("Invalid choice.");
         }
     }
 
@@ -6211,7 +6233,7 @@ static bool smith_reforge_item(void)
     screen_save();
     item_tester_hook = smith_item_tester_hook_reforge_target;
     bool selected = open_inventory_item_select_menu(USE_EQUIP | USE_INVEN,
-        ui_text("Reforge which item? "), ui_text("You have nothing to repair or reforge."), &slot);
+        ui_text("Reforge which item? "), "You have nothing to repair or reforge.", &slot);
     item_tester_hook = NULL;
     screen_load();
     ui_menu_click_clear();
@@ -6233,7 +6255,7 @@ static bool smith_reforge_item(void)
             object_copy(smith2_o_ptr, &smith2_backup);
             smith_alloy = alloy_backup;
             smith2_alloy = alloy2_backup;
-            bell(ui_text("You can only reforge items at a forge."));
+            bell("You can only reforge items at a forge.");
             return false;
         }
 
@@ -6243,7 +6265,7 @@ static bool smith_reforge_item(void)
             object_copy(smith2_o_ptr, &smith2_backup);
             smith_alloy = alloy_backup;
             smith2_alloy = alloy2_backup;
-            bell(ui_text("This forge has no resources left."));
+            bell("This forge has no resources left.");
             return false;
         }
 
@@ -6253,7 +6275,7 @@ static bool smith_reforge_item(void)
             object_copy(smith2_o_ptr, &smith2_backup);
             smith_alloy = alloy_backup;
             smith2_alloy = alloy2_backup;
-            bell(ui_text("You do not know how to reforge gear."));
+            bell("You do not know how to reforge gear.");
             return false;
         }
 
@@ -6263,7 +6285,7 @@ static bool smith_reforge_item(void)
             object_copy(smith2_o_ptr, &smith2_backup);
             smith_alloy = alloy_backup;
             smith2_alloy = alloy2_backup;
-            bell(ui_text("You cannot repair that item."));
+            bell("You cannot repair that item.");
             return false;
         }
 
@@ -6283,7 +6305,7 @@ static bool smith_reforge_item(void)
             object_copy(smith2_o_ptr, &smith2_backup);
             smith_alloy = alloy_backup;
             smith2_alloy = alloy2_backup;
-            bell(ui_text("You cannot reforge that item."));
+            bell("You cannot reforge that item.");
             return false;
         }
 
@@ -6304,7 +6326,7 @@ static bool smith_reforge_item(void)
             object_copy(smith2_o_ptr, &smith2_backup);
             smith_alloy = alloy_backup;
             smith2_alloy = alloy2_backup;
-            bell(ui_text("You cannot afford that reforge."));
+            bell("You cannot afford that reforge.");
             return false;
         }
 
@@ -6315,7 +6337,7 @@ static bool smith_reforge_item(void)
             object_copy(smith2_o_ptr, &smith2_backup);
             smith_alloy = alloy_backup;
             smith2_alloy = alloy2_backup;
-            bell(ui_text("You cannot reforge that item."));
+            bell("You cannot reforge that item.");
             return false;
         }
 
@@ -6740,13 +6762,13 @@ static bool smith_editor(smith_page page, bool death_view)
         if (focus < count && !cards[focus].enabled)
         {
             cptr hint = smith_fixed_number_note(cards[focus].number);
-            bell(hint ? hint : note[0] ? note : ui_text("This choice is unavailable for this item."));
+            bell(hint ? hint : note[0] ? note : "This choice is unavailable for this item.");
             continue;
         }
         if (focus == last && !craftable)
         {
             smith_root_note_for_choice(SMT_MENU_ACCEPT, false, note, sizeof(note));
-            bell(death_view ? ui_text("You cannot craft during this final look.") : note);
+            bell(death_view ? "You cannot craft during this final look." : note);
             continue;
         }
         bool edit_number = focus < count && cards[focus].number;
@@ -6871,7 +6893,7 @@ int smithing_menu_aux(int* highlight)
     if (ch == '\r' || ch == '\n' || ch == ' ' || ch == '6')
     {
         if (valid[*highlight - 1]) return *highlight;
-        bell(ui_text("Invalid choice."));
+        bell("Invalid choice.");
         return 0;
     }
     if (ch == '8') *highlight = actions[(index + count - 1) % count];
@@ -7035,7 +7057,7 @@ void do_cmd_smithing_screen(void)
             }
             else
             {
-                bell(ui_text("You don't have any mithril or star-iron items."));
+                bell("You don't have any mithril or star-iron items.");
             }
 
             break;

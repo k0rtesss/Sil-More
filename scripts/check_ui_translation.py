@@ -5,6 +5,7 @@ This checks structural correctness, not linguistic quality. English is the
 source fallback; the established German catalogue defines the translated scope.
 """
 import argparse
+from functools import lru_cache
 import json
 from pathlib import Path
 import re
@@ -49,11 +50,67 @@ def available_languages():
     return re.findall(r'\{"([a-z]+)",', array)
 
 
+@lru_cache(maxsize=1)
+def dungeon_message_keys():
+    """Data-driven log entries include individual parts of area descriptions."""
+    keys = set()
+    edit = ROOT / "lib/edit"
+    for row in (edit / "style.txt").read_text(encoding="utf-8-sig").splitlines():
+        match = re.match(r"^(?:S|M[12]?):\s*(?:\d+:)?(.*)", row)
+        if match:
+            keys.add(match[1].split("#", 1)[0].strip().strip('"'))
+    for row in (edit / "vault.txt").read_text(encoding="utf-8-sig").splitlines():
+        if row.startswith("M:"):
+            keys.add(row[2:].strip())
+    return keys
+
+
+@lru_cache(maxsize=1)
+def effect_sources():
+    """Names, lore and powers actually loaded from the curse template."""
+    alternate = dict(load(ROOT / "lib/pref/generic_lore_descriptions.json")["descriptions"])
+    titles = dict((src, dst) for src, dst, *_ in load(ROOT / "lib/pref/generic_lore.json")["terms"])
+    fields = {}
+    for line in (ROOT / "lib/edit/curses.txt").read_text(encoding="utf-8-sig").splitlines():
+        if line.startswith("N:"):
+            _, idx, name = line.split(":", 2)
+            fields[idx, "N"] = name
+        elif line.startswith(("B:", "D:", "P:", "E:", "H:")):
+            key = idx, line[0]
+            fields[key] = fields.get(key, "") + line[2:]
+    result = {}
+    for (idx, field), value in fields.items():
+        result[value] = field
+        if field in ("D", "E"):
+            result[alternate[value]] = field
+        elif field in ("N", "B"):
+            for name in ("Angband", "Morgoth"):
+                if name in value:
+                    result[value.replace(name, titles[name])] = field
+    return result
+
+
+def check_effects(code, effects):
+    sources = effect_sources()
+    assert effects.keys() == sources.keys(), (code, effects.keys() ^ sources.keys())
+    for source, field in sources.items():
+        text = effects[source]
+        assert text and text == text.strip() and "\ufffd" not in text, (code, source)
+        assert len(text.encode("utf-8")) < (110 if field in ("N", "B") else 600), (code, source)
+        if field in ("D", "E"):
+            assert source != text, (code, "untranslated effect description", source)
+        if field in ("P", "H"):
+            numbers = r"[+-]?\d+"
+            assert sorted(re.findall(numbers, source)) == sorted(re.findall(numbers, text)), (code, source, text)
+            assert source.count("%") == text.count("%"), (code, source, text)
+
+
 def check(code, catalogue, reference):
     assert catalogue["version"] == 1, code
     if code != "de":
         assert catalogue["language"] == code, (code, "language metadata")
     assert catalogue["strings"].keys().isdisjoint(catalogue["messages"]), code
+    check_effects(code, catalogue["effects"])
     for key in welcome_translation_keys():
         assert key in catalogue["strings"], (code, "missing welcome translation", key)
         assert catalogue["strings"][key] != key, (code, "untranslated welcome text", key)
@@ -65,6 +122,19 @@ def check(code, catalogue, reference):
         assert key in catalogue["strings"], (code, "missing interface label", key)
     cave = "In the natural caves here, torch and lamp drink their fuel twice as fast."
     assert catalogue["messages"].get(cave) not in (None, cave), (code, "cave warning")
+    missing = dungeon_message_keys() - catalogue["messages"].keys()
+    assert not missing, (code, "missing dungeon log entries", sorted(missing)[:5])
+    for key in ("Message log language", "Choose the language for new messages in the game log.",
+                "Choose the language for menus, controls, and status text.", "Follow interface language"):
+        assert catalogue["strings"].get(key) not in (None, key), (code, "log setting", key)
+    # These messages reach the printer through variables or composed arguments.
+    # Losing a key in every locale would otherwise pass comparison with German.
+    for key in ("%^s holds its ground.", "%^s yields to %s.", "%^s dies of poisoning.",
+                "The %s shatters!", "You are unable to break the quartz with your %s.",
+                "You have freed a Silmaril!", "Choose a foe to challenge with your contest.",
+                "The thrall speaks of %d ancient %s.", "There is a strange tension in the air.",
+                "Achievement unlocked: %s", "Lamp oil stored: %d/%d turns."):
+        assert catalogue["messages"].get(key) not in (None, key), (code, "log message", key)
     # The 12-byte HUD field has six bytes left after a value like 41/41
     # and its separator. Longer abbreviations used to fall back to English.
     for key in ("Hth", "Vce"):
@@ -82,7 +152,13 @@ def check(code, catalogue, reference):
                   "Weapon", "Arrows", "Rename", "Enabled"):
         assert catalogue["strings"][label] != label, (code, "untranslated UI label", label)
     unchanged = 0
-    for group in ("strings", "messages"):
+    variants = catalogue["emberfall"]
+    assert variants.keys() <= (catalogue["strings"].keys() | catalogue["messages"].keys())
+    for key in ("You have freed a Silmaril!", "Morgoth", "Main Quest: The Silmaril"):
+        assert key in variants and variants[key] != catalogue["strings"].get(
+            key, catalogue["messages"].get(key)), (code, key)
+    groups = ("strings", "messages", "narrative", "emberfall")
+    for group in groups:
         entries = catalogue[group]
         assert entries.keys() == reference[group].keys(), (
             code, group, "missing", reference[group].keys() - entries.keys(),
@@ -97,7 +173,16 @@ def check(code, catalogue, reference):
             assert "<unk>" not in text, (*where, "unconverted token")
             for artifact in ("Wikipedia", "Wayback Machine"):
                 assert artifact not in text or artifact in source, (*where, "model artifact")
-            if group != "strings" or source not in LITERAL_PERCENT_DESCRIPTIONS:
+            if group == "narrative":
+                markers = r"\[(?:newpage|highlight|monster name|artifact name)\]|[+-]?\d+"
+                assert sorted(re.findall(markers, source)) == sorted(re.findall(markers, text)), where
+                if source.startswith("[Press any key"):
+                    assert text.startswith("[") and text.endswith("]"), where
+                for a, b in zip(source.split("\n"), text.split("\n"), strict=True):
+                    if a in ("", "[highlight]", "[newpage]"):
+                        assert a == b, (*where, "page markers and blank lines")
+                    assert len(b.encode()) < 2048, (*where, "paragraph too long")
+            elif source not in LITERAL_PERCENT_DESCRIPTIONS:
                 tokens = FORMATS.findall(text)
                 assert tokens == FORMATS.findall(source), (*where, "format tokens", tokens)
                 assert all(not token.endswith("n") for token in tokens), (*where, "unsafe format")
@@ -110,7 +195,7 @@ def check(code, catalogue, reference):
                           and not unicodedata.name(ch, "").startswith(allowed)}
             assert not unexpected, (*where, "wrong script", sorted(unexpected))
             unchanged += text == source
-    count = sum(len(catalogue[group]) for group in ("strings", "messages"))
+    count = sum(len(catalogue[group]) for group in groups)
     assert unchanged < count // 10, (code, "too many unchanged source entries", unchanged)
     print(f"{code}: PASS; {count} entries; {unchanged} unchanged labels/names")
 

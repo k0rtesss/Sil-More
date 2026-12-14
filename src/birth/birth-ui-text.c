@@ -161,7 +161,7 @@ bool birth_confirm_unspent_stat_points(int points_left, bool steamdeck)
         if (key == 'n' || key == 'N' || key == ESCAPE)
             break;
 
-        bell(ui_text("Confirm or cancel the stat warning."));
+        bell("Confirm or cancel the stat warning.");
     }
 
     sdl_touch_pane_end_yes_no_prompt();

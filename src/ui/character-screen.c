@@ -723,7 +723,7 @@ void display_player_xtra_info(int mode)
         text_out_wrap   = term_wid - 1;  /* Leave 1 column margin */
         text_out_indent = 1;
         Term_gotoxy(text_out_indent, history_first_row);
-        text_out_to_screen(history_attr, p_ptr->history);
+        text_out_to_screen(history_attr, character_display_history());
     }
     text_out_wrap   = 0;
     text_out_indent = 0;
@@ -954,7 +954,7 @@ static void tutorial_prompt_label(int binding, const char* fallback, char* out,
 static void display_player_misc_info(void)
 {
     /* Name */
-    char name[40];
+    char name[512];
     int wid = 80;
     int hgt = 24;
     int col = 20;
@@ -965,10 +965,11 @@ static void display_player_misc_info(void)
     
     if (p_ptr->oaths_broken) {
         /* Show "the Oathbreaker" in red if any oath is broken */
-        strnfmt(name, sizeof(name), ui_text("%s the Oathbreaker"), op_ptr->full_name);
+        strnfmt(name, sizeof(name), ui_text("%s the Oathbreaker"),
+            character_display_name(p_ptr->pcharacter, op_ptr->full_name));
     } else {
         /* Normal display with character title */
-        strnfmt(name, sizeof(name), "%s%s", op_ptr->full_name, c_name + current_character_profile->alt_name);
+        character_format_title(name, sizeof(name), p_ptr->pcharacter, op_ptr->full_name);
     }
 
     Term_get_size(&wid, &hgt);
@@ -1571,7 +1572,7 @@ static int display_player_compact_history_line_count(int wrap_col, int indent)
      * If these diverge, the birth compact sheet can incorrectly keep the
      * top summary block and clip long biographies such as Glorfindel's.
      */
-    return display_player_compact_wrapped_line_count(p_ptr->history, indent,
+    return display_player_compact_wrapped_line_count(character_display_history(), indent,
         wrap_col);
 }
 
@@ -1687,7 +1688,7 @@ static void display_player_compact_history_column(int row_start, int col, int wr
     if (story_character_enabled())
         sdl_story_font_enable();
 
-    (void)display_player_compact_wrapped_offset(p_ptr->history, row_start, col,
+    (void)display_player_compact_wrapped_offset(character_display_history(), row_start, col,
         wrap_col, row_limit, skip_lines, TERM_WHITE);
 
     if (story_character_enabled())

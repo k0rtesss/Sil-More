@@ -68,7 +68,7 @@ bool monster_poison_tick(int m_idx)
 
     /* The ordinary damage route preserves Morgoth's transition and drops. */
     bool dead = mon_take_hit(m_idx, damage,
-        seen ? " dies of poisoning." : "",
+        seen ? "%^s dies of poisoning." : "",
         (damage >= m_ptr->hp && player_damage > 0) ? -1 : 0);
     if (dead && potion_damage > 0)
         sil_achievements_on_event(SIL_ACH_FOR_EXTERNAL_USE_ONLY);

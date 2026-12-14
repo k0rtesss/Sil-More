@@ -1219,8 +1219,8 @@ s32b adjusted_mon_exp(const monster_race* r_ptr, bool kill)
  *
  * We return true if the monster has been killed (and deleted).
  *
- * We announce monster death (using an optional "death message"
- * if given, and a otherwise a generic killed/destroyed message).
+ * A nonempty note is a game-authored format with one monster name.
+ * An empty note suppresses the message. NULL uses the generic message.
  *
  * Only "physical attacks" can induce the "You have slain" message.
  * Missile and Spell attacks will induce the "dies" message, or
@@ -1294,7 +1294,7 @@ bool mon_take_hit(int m_idx, int dam, cptr note, int who)
             else
             {
                 message_format_at(m_ptr->fy, m_ptr->fx, MSG_KILL,
-                    m_ptr->r_idx, "%^s%s", m_name, note);
+                    m_ptr->r_idx, note, m_name);
             }
         }
 

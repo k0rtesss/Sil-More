@@ -692,7 +692,7 @@ void do_cmd_fletchery(void)
         int produced_total = amount * arrows_per;
 
         msg_format("You carve %d +3 %s from %s.", produced_total,
-            ui_text(produced_total == 1 ? "arrow" : "arrows"), source_name);
+            log_text(produced_total == 1 ? "arrow" : "arrows"), source_name);
 
         /* Remove the raw materials */
         if (from_floor)

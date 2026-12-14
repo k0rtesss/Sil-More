@@ -390,7 +390,7 @@ static bool project_floor_objects(int y, int x, int typ, s16b first_o_idx)
             if (hates_acid(o_ptr))
             {
                 do_kill = true;
-                note_kill = (plural ? " melt!" : " melts!");
+                note_kill = (plural ? "The %s melt!" : "The %s melts!");
                 if (f3 & (TR3_IGNORE_ACID))
                     ignore = true;
             }
@@ -403,7 +403,7 @@ static bool project_floor_objects(int y, int x, int typ, s16b first_o_idx)
             if (hates_elec(o_ptr))
             {
                 do_kill = true;
-                note_kill = (plural ? " are destroyed!" : " is destroyed!");
+                note_kill = (plural ? "The %s are destroyed!" : "The %s is destroyed!");
                 if (f3 & (TR3_IGNORE_ELEC))
                     ignore = true;
             }
@@ -416,7 +416,7 @@ static bool project_floor_objects(int y, int x, int typ, s16b first_o_idx)
             if (hates_fire(o_ptr))
             {
                 do_kill = true;
-                note_kill = (plural ? " burn up!" : " burns up!");
+                note_kill = (plural ? "The %s burn up!" : "The %s burns up!");
                 if (f3 & (TR3_IGNORE_FIRE))
                     ignore = true;
             }
@@ -447,7 +447,7 @@ static bool project_floor_objects(int y, int x, int typ, s16b first_o_idx)
 
             if (hates_cold(o_ptr))
             {
-                note_kill = (plural ? " shatter!" : " shatters!");
+                note_kill = (plural ? "The %s shatter!" : "The %s shatters!");
                 do_kill = true;
                 if (f3 & (TR3_IGNORE_COLD))
                     ignore = true;
@@ -461,7 +461,7 @@ static bool project_floor_objects(int y, int x, int typ, s16b first_o_idx)
         {
             if (hates_cold(o_ptr))
             {
-                note_kill = (plural ? " shatter!" : " shatters!");
+                note_kill = (plural ? "The %s shatter!" : "The %s shatters!");
                 do_kill = true;
             }
             break;
@@ -536,7 +536,7 @@ static bool project_floor_objects(int y, int x, int typ, s16b first_o_idx)
                 /* Describe if needed */
                 if (o_ptr->marked && note_kill)
                 {
-                    msg_format("The %s%s", o_name, note_kill);
+                    msg_format(note_kill, o_name);
                 }
 
                 if (o_ptr->tval == TV_CHEST && o_ptr->pval && (typ != GF_SOUND)
@@ -597,7 +597,7 @@ bool project_o(int who, int y, int x, int dd, int ds, int dif, int typ)
  * may result in a dereference of an invalid pointer.  XXX XXX XXX
  *
  * In this function, "result" messages are postponed until the end, where
- * the "note" string is appended to the monster name, if not NULL.  So,
+ * the "note" template receives the monster name, if not NULL.  So,
  * to make a spell have "no effect" just set "note" to NULL.  You should
  * also set "notice" to false, or the player will learn what the spell does.
  *
@@ -668,7 +668,7 @@ bool project_m(
     cptr note = NULL;
 
     /* Assume a default death */
-    cptr note_dies = " dies.";
+    cptr note_dies = "%^s dies.";
 
     /* Unused parameter*/
     (void)flg;
@@ -702,7 +702,7 @@ bool project_m(
     if (monster_nonliving(r_ptr))
     {
         /* Special note at death */
-        note_dies = " is destroyed.";
+        note_dies = "%^s is destroyed.";
     }
 
     /* Monster goes active */
@@ -730,7 +730,7 @@ bool project_m(
             obvious = true;
         if (r_ptr->flags3 & (RF3_RES_ELEC))
         {
-            note = " resists.";
+            note = "%^s resists.";
             dam = 0;
             if (seen)
                 l_ptr->flags3 |= (RF3_RES_ELEC);
@@ -745,14 +745,14 @@ bool project_m(
             obvious = true;
         if (r_ptr->flags3 & (RF3_RES_FIRE))
         {
-            note = " resists.";
+            note = "%^s resists.";
             dam = 0;
             if (seen)
                 l_ptr->flags3 |= (RF3_RES_FIRE);
         }
         if (r_ptr->flags3 & (RF3_HURT_FIRE))
         {
-            note = " is badly hurt.";
+            note = "%^s is badly hurt.";
             dam *= 2;
             if (seen)
                 l_ptr->flags3 |= (RF3_HURT_FIRE);
@@ -767,14 +767,14 @@ bool project_m(
             obvious = true;
         if (r_ptr->flags3 & (RF3_RES_COLD))
         {
-            note = " resists.";
+            note = "%^s resists.";
             dam = 0;
             if (seen)
                 l_ptr->flags3 |= (RF3_RES_COLD);
         }
         if (r_ptr->flags3 & (RF3_HURT_COLD))
         {
-            note = " is badly hurt.";
+            note = "%^s is badly hurt.";
             dam *= 2;
             if (seen)
                 l_ptr->flags3 |= (RF3_HURT_COLD);
@@ -789,7 +789,7 @@ bool project_m(
             obvious = true;
         if (r_ptr->flags3 & (RF3_RES_POIS))
         {
-            note = " resists.";
+            note = "%^s resists.";
             dam = 0;
             if (seen)
                 l_ptr->flags3 |= (RF3_RES_POIS);
@@ -803,7 +803,7 @@ bool project_m(
                 m_ptr->potion_poisoned = MIN(m_ptr->player_poisoned,
                     m_ptr->potion_poisoned
                         + MAX(0, m_ptr->player_poisoned - previous_player_poison));
-            note = " is poisoned.";
+            note = "%^s is poisoned.";
         }
         /* Poison projections build the same delayed counter as weapons. */
         dam = 0;
@@ -868,7 +868,7 @@ bool project_m(
 
         /* Message */
         else
-            note = " looks healthier.";
+            note = "%^s looks healthier.";
 
         // doesn't alert sleeping monsters
         if (m_ptr->alertness < ALERTNESS_UNWARY)
@@ -919,7 +919,7 @@ bool project_m(
         }
         else
         {
-            note = " is unaffected!";
+            note = "%^s is unaffected!";
             obvious = false;
             if ((seen) && (r_ptr->flags3 & (RF3_NO_SLOW)))
                 l_ptr->flags3 |= (RF3_NO_SLOW);
@@ -957,7 +957,7 @@ bool project_m(
         }
         else
         {
-            note = " is unaffected!";
+            note = "%^s is unaffected!";
             obvious = false;
             if ((seen) && (r_ptr->flags3 & (RF3_NO_SLEEP)))
                 l_ptr->flags3 |= (RF3_NO_SLEEP);
@@ -994,7 +994,7 @@ bool project_m(
         }
         else
         {
-            note = " is unaffected!";
+            note = "%^s is unaffected!";
             obvious = false;
             if ((seen) && (r_ptr->flags3 & (RF3_NO_CONF)))
                 l_ptr->flags3 |= (RF3_NO_CONF);
@@ -1107,7 +1107,7 @@ bool project_m(
                             
                             /* Message for visible monsters */
                             if (seen)
-                                note = " is seared by radiant light!";
+                                note = "%^s is seared by radiant light!";
                         }
                         else
                         {
@@ -1115,7 +1115,7 @@ bool project_m(
                             
                             /* Stunned but no damage */
                             if (seen)
-                                note = " cringes from the light!";
+                                note = "%^s cringes from the light!";
                         }
                     }
                     else if (result > 0)
@@ -1124,7 +1124,7 @@ bool project_m(
                         dam = 0;
                         
                         if (seen)
-                            note = " cringes from the light!";
+                            note = "%^s cringes from the light!";
                     }
                     else
                     {
@@ -1132,7 +1132,7 @@ bool project_m(
                         dam = 0;
                         
                         if (seen)
-                            note = " resists the light!";
+                            note = "%^s resists the light!";
                     }
                 }
                 else
@@ -1163,7 +1163,7 @@ bool project_m(
         if ((r_ptr->flags4 & (RF4_BRTH_DARK)) || (r_ptr->flags3 & (RF3_UNDEAD))
             || (r_ptr->light < 0))
         {
-            note = " resists.";
+            note = "%^s resists.";
             dam = 0;
         }
         break;
@@ -1188,14 +1188,14 @@ bool project_m(
                 > 0)
             {
                 /* Cute little message */
-                note = " partly shatters!";
-                note_dies = " shatters!";
+                note = "%^s partly shatters!";
+                note_dies = "%^s shatters!";
             }
 
             // Will check fails
             else
             {
-                note = " resists!";
+                note = "%^s resists!";
 
                 /* No damage */
                 dam = 0;
@@ -1256,7 +1256,7 @@ bool project_m(
             alerting = false;
 
             /* No obvious effect */
-            note = " is unaffected!";
+            note = "%^s is unaffected!";
             obvious = false;
 
             if ((seen) && (r_ptr->flags3 & (RF3_NO_FEAR)))
@@ -1313,7 +1313,7 @@ bool project_m(
     else if (do_poly && (dieroll(90) > r_ptr->level))
     {
         /* Default -- assume no polymorph */
-        note = " is unaffected!";
+        note = "%^s is unaffected!";
 
         /* Pick a "new" monster race */
         tmp = poly_r_idx(m_ptr);
@@ -1326,7 +1326,7 @@ bool project_m(
                 obvious = true;
 
             /* Monster polymorphs */
-            note = " changes!";
+            note = "%^s changes!";
 
             /* Turn off the damage */
             dam = 0;
@@ -1358,7 +1358,7 @@ bool project_m(
                 obvious = true;
 
             /* Message */
-            note = " disappears!";
+            note = "%^s disappears!";
 
             /* Teleport */
             teleport_away(cave_m_idx[y][x], do_dist);
@@ -1378,9 +1378,9 @@ bool project_m(
 
         /* Get confused */
         if (m_ptr->stunned)
-            note = " is more dazed.";
+            note = "%^s is more dazed.";
         else
-            note = " is dazed.";
+            note = "%^s is dazed.";
 
         /*some creatures are resistant to stunning*/
         if (monster_race_is_vala(m_ptr->r_idx) || (r_ptr->flags3 & RF3_NO_STUN))
@@ -1389,7 +1389,7 @@ bool project_m(
             if (seen)
                 l_ptr->flags3 |= (RF3_NO_STUN);
 
-            note = " is unaffected!";
+            note = "%^s is unaffected!";
         }
 
         /* Apply stun */
@@ -1411,15 +1411,15 @@ bool project_m(
         if (monster_race_is_vala(m_ptr->r_idx))
         {
             monster_clear_vala_state(m_ptr);
-            note = " is unaffected!";
+            note = "%^s is unaffected!";
         }
         else
         {
             /* Generate message */
             if (m_ptr->confused)
-                note = " looks more confused.";
+                note = "%^s looks more confused.";
             else
-                note = " looks confused.";
+                note = "%^s looks confused.";
 
             tmp = m_ptr->confused + do_conf;
 
@@ -1523,7 +1523,7 @@ bool project_m(
             {
                 /* dump the note*/
                 if (!suppress_message)
-                    msg_format("%^s%s", m_name, note);
+                    msg_format(note, m_name);
             }
 
             else
@@ -1543,7 +1543,7 @@ bool project_m(
             {
                 /* dump the note*/
                 if (!suppress_message)
-                    msg_format("%^s%s", m_name, note);
+                    msg_format(note, m_name);
             }
 
             /* Hack -- Pain message */
@@ -1609,7 +1609,7 @@ bool project_m(
             if (note && seen)
             {
                 if (!suppress_message)
-                    msg_format("%^s%s", m_name, note);
+                    msg_format(note, m_name);
             }
 
             /* Hack -- Pain message */

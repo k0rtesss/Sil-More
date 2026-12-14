@@ -14,7 +14,7 @@ void bell(cptr reason)
 
     if (character_generated && reason)
     {
-        message_add(ui_message_text(reason), MSG_BELL);
+        message_add(log_text(reason), MSG_BELL);
 
         /* Window stuff */
         p_ptr->window |= (PW_MESSAGE);

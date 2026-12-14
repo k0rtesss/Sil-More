@@ -113,7 +113,7 @@ SET(afraid) SET(rage) SET(food) SET(fast) SET(cut) SET(blind) SET(image)
 SET(entranced) SET(stun) SET(confused) SET(poisoned) SET(tmp_per)
 SET(tim_invis) SET(oppose_fire) SET(oppose_cold) SET(tmp_str) SET(tmp_dex)
 SET(tmp_con) SET(tmp_gra) SET(slow)
-static cptr desc_stat_neg[]={"weak","awkward","sickly","drained"};
+cptr log_text(cptr text) {return text;}
 static void skeleton_note_maybe_show(byte s,int y,int x) {(void)s;(void)y;(void)x;}
 static void prep_skeleton_food(object_type *o,byte s) {(void)o;(void)s;assert(false);}
 static bool prep_skeleton_light(object_type *o) {(void)o;assert(false);return false;}
@@ -416,7 +416,10 @@ int main(void) {identity_and_diagnosis();progression();consumables();exposure();
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     caller_result = caller_source_guards()
-    implementation = "\n".join(function(path, name) for path, names in [
+    spell_text = (ROOT / "src/spell/spell-utility.c").read_text(encoding="utf-8")
+    start = spell_text.index("static const cptr stat_restore_messages[")
+    implementation = spell_text[start:spell_text.index("};", start) + 2] + "\n"
+    implementation += "\n".join(function(path, name) for path, names in [
         ("src/player/effects.c", ["disease_name", "disease_is_angband_plague", "disease_cure_name", "disease_assign_identity", "disease_identify", "disease_herb_matches", "disease_changed", "infect_disease", "cure_disease", "process_disease"]),
         ("src/player/player-skills.c", ["calc_stats"]),
         ("src/spell/spell-damage.c", ["res_stat"]),

@@ -146,6 +146,17 @@ static errr terminal_extra(int action, int value)
     }
     if (*input_sequence == ESCAPE && (expected_name || expected_status)) {
         char row[256], heading[160];
+        if (checking_language && Term->wid == 80) {
+            check_utf8_rows();
+            if (streq(ui_language(), "uk")) {
+                /* The first entry also appears in the description. Check
+                 * the next two names in the side-by-side list itself. */
+                assert(screen_contains(ability_display_name(
+                    &b_info[ability_index(S_MEL, MEL_FINESSE)])));
+                assert(screen_contains(ability_display_name(
+                    &b_info[ability_index(S_MEL, MEL_KNOCK_BACK)])));
+            }
+        }
         if (expected_name)
             strnfmt(heading, sizeof(heading), checking_language ? "%s" : "%s:", expected_name);
         for (int y = 0; y < Term->hgt; y++) {
@@ -275,8 +286,20 @@ static void check_touch_localization(void)
     size_t locale_count;
     const tutorial_locale* locales = tutorial_available_locales(&locale_count);
 
-    touch = true;
     p_ptr->skill_base[S_MEL] = 20;
+    checking_language = true;
+    assert(Term_resize(80, 24) == 0);
+    for (size_t i = 0; i < locale_count; ++i) {
+        ui_set_language(locales[i].code);
+        for (int big = 0; big < 2; ++big) {
+            config.menu_bigger_font[SDL_MENU_FONT_ABILITIES] = big;
+            browse("\033", ability_display_name(&b_info[ability_index(S_MEL, MEL_POWER)]));
+        }
+    }
+    checking_language = false;
+    printf("Desktop Abilities: %zu locales, 80x24, both font modes PASS.\n", locale_count);
+
+    touch = true;
     for (size_t i = 0; i < locale_count; ++i) {
         active_locale = locales[i].code;
         ui_set_language(active_locale);

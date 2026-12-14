@@ -391,14 +391,14 @@ static bool outmatched(const monster_type* m, const monster_type* rival)
         && r_info[rival->r_idx].level >= r->level + 4;
 }
 
-static void social_message(monster_type* m, const monster_type* n, const char* verb)
+static void social_message(monster_type* m, const monster_type* n, const char* format)
 {
     if (m->ml && n->ml)
     {
         char a[80], b[80];
         monster_desc(a, sizeof(a), m, 0);
         monster_desc(b, sizeof(b), n, 0);
-        msg_format("%^s %s %s.", a, verb, b);
+        msg_format(format, a, b);
     }
     p_ptr->window |= PW_MONLIST | PW_MONSTER;
 }
@@ -410,7 +410,8 @@ static void withdraw(monster_type* m, int threat, bool yield)
     m->social_state = MON_SOCIAL_AVOID;
     m->social_focus = threat;
     m->social_timer = MON_SOCIAL_RESPONSE_ACTIONS;
-    social_message(m, &mon_list[threat], yield ? "yields to" : "backs away from");
+    social_message(m, &mon_list[threat],
+        yield ? "%^s yields to %s." : "%^s backs away from %s.");
 }
 
 /* Paid movement away from the observed threat, without a player-centred flow.
@@ -487,7 +488,7 @@ static bool witness(monster_type* m)
         && r->level >= MAX(r_info[a->r_idx].level, r_info[b->r_idx].level)
         && m->hp * 2 > m->maxhp && m->stance != STANCE_FLEEING)
     {
-        social_message(m, a, "orders an end to the quarrel involving");
+        social_message(m, a, "%^s orders an end to the quarrel involving %s.");
         end_dispute(a);
         m->social_cooldown = MON_SOCIAL_COOLDOWN;
         return true;
@@ -503,7 +504,7 @@ static bool witness(monster_type* m)
             m->social_state = MON_SOCIAL_HELP;
             m->social_focus = enemy; m->social_ally = ally;
             m->social_timer = MON_SOCIAL_RESPONSE_ACTIONS;
-            social_message(m, &mon_list[ally], "moves to defend");
+            social_message(m, &mon_list[ally], "%^s moves to defend %s.");
             return true;
         }
         if (outmatched(m, &mon_list[enemy])) { withdraw(m, enemy, false); return retreat(m); }
@@ -593,9 +594,9 @@ bool monster_social_turn(monster_type* m)
                 monster_type* rival = &mon_list[m->social_rival];
                 m->social_state = rival->social_state = MON_SOCIAL_FIGHT;
                 m->social_timer = rival->social_timer = MON_SOCIAL_DISPUTE_ACTIONS;
-                social_message(m, rival, "accepts the challenge from");
+                social_message(m, rival, "%^s accepts the challenge from %s.");
             }
-            else social_message(m, n, "stands up to");
+            else social_message(m, n, "%^s stands up to %s.");
             return true;
         }
         if (m->social_state == MON_SOCIAL_FIGHT && !--m->social_timer)
@@ -634,7 +635,7 @@ bool monster_social_turn(monster_type* m)
         if (!one_in_(QUARREL_ONE_IN)) break;
         if (!monster_social_start_feud(social_index(m), idx)) break;
         cave_event_emit(CAVE_EVENT_FIGHT, m->fy, m->fx, 12);
-        social_message(m, n, "challenges");
+        social_message(m, n, "%^s challenges %s.");
         return true;
     }
     return false;

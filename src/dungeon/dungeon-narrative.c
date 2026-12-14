@@ -111,7 +111,7 @@ static void set_active_narrative_banner(cptr text, bool skip_next_decay)
 {
     byte turns = narrative_banner_turn_setting();
 
-    SDL_strlcpy(g_active_partition_banner_text, text,
+    SDL_utf8strlcpy(g_active_partition_banner_text, text,
         sizeof(g_active_partition_banner_text));
     g_active_partition_banner_consumes_input = (turns == 0);
     g_active_partition_banner_skip_next_decay = skip_next_decay;
@@ -193,19 +193,29 @@ static const char* big_cave_elemental_text(void)
     }
 }
 
-static void append_narrative_piece(char* buf, size_t size, const char* text)
+/* Translate each authored fragment before joining it. Banners follow the
+ * interface, while recall and log messages follow the log preference. */
+static cptr narrative_fragment(cptr text, bool for_log)
 {
-    text = lore_text(text);
+    cptr translated = for_log ? ui_message_text(text) : ui_text(text);
+    return translated != text ? translated : lore_text(text);
+}
+
+static void append_narrative_piece(char* buf, size_t size, const char* text,
+    bool for_log)
+{
+    text = narrative_fragment(text, for_log);
     if (!text || !text[0])
         return;
 
     if (buf[0])
         SDL_strlcat(buf, " ", size);
-    SDL_strlcat(buf, text, size);
+    size_t used = strlen(buf);
+    SDL_utf8strlcpy(buf + used, text, size - used);
 }
 
 static void build_partition_narrative_text(int old_sidx, int new_sidx,
-    level_partition_kind kind, char* buf, size_t size)
+    level_partition_kind kind, char* buf, size_t size, bool for_log)
 {
     const char* structural = partition_structural_text(kind);
     bool is_transition;
@@ -216,19 +226,19 @@ static void build_partition_narrative_text(int old_sidx, int new_sidx,
 
     if (structural)
     {
-        append_narrative_piece(buf, size, structural);
+        append_narrative_piece(buf, size, structural, for_log);
         if (kind == LEVEL_PART_BIG_CAVE)
         {
             const char* elem = big_cave_elemental_text();
             if (elem)
-                append_narrative_piece(buf, size, elem);
+                append_narrative_piece(buf, size, elem, for_log);
         }
     }
 
     if (is_small_cave_partition_kind(kind))
     {
         append_narrative_piece(buf, size,
-            "The air grows close and frowsty in a cramped cave.");
+            "The air grows close and frowsty in a cramped cave.", for_log);
     }
 
     is_transition = (old_sidx >= 0 && old_sidx != new_sidx);
@@ -238,25 +248,27 @@ static void build_partition_narrative_text(int old_sidx, int new_sidx,
         const char* new_s = styles_get_style_short_desc(new_sidx);
         if (old_s && new_s)
         {
-            char transition_buf[256];
+            char transition_buf[512];
             int tmpl = rand_int(NUM_TRANSITION_TEMPLATES);
-            strnfmt(transition_buf, sizeof(transition_buf),
-                transition_templates[tmpl], old_s, new_s);
-            append_narrative_piece(buf, size, transition_buf);
+            cptr fmt = narrative_fragment(transition_templates[tmpl], for_log);
+            old_s = narrative_fragment(old_s, for_log);
+            new_s = narrative_fragment(new_s, for_log);
+            strnfmt(transition_buf, sizeof(transition_buf), fmt, old_s, new_s);
+            append_narrative_piece(buf, size, transition_buf, false);
         }
         else
         {
             const char* m1 = styles_get_style_m1(new_sidx);
-            append_narrative_piece(buf, size, m1);
+            append_narrative_piece(buf, size, m1, for_log);
         }
     }
     else
     {
         const char* m1 = styles_get_style_m1(new_sidx);
-        append_narrative_piece(buf, size, m1);
+        append_narrative_piece(buf, size, m1, for_log);
     }
 
-    append_narrative_piece(buf, size, styles_get_style_m2(new_sidx));
+    append_narrative_piece(buf, size, styles_get_style_m2(new_sidx), for_log);
 }
 
 static void display_narrative_text(cptr text, int narrative_mode,
@@ -302,7 +314,7 @@ static void display_narrative_text(cptr text, int narrative_mode,
         Term_fresh();
     }
 
-    set_active_narrative_banner(text, command_transition);
+    set_active_narrative_banner(ui_text(text), command_transition);
     sdl_narrative_banner_show(line_delay || banner_with_delay, command_transition);
 }
 
@@ -311,7 +323,7 @@ static void display_partition_narrative(int old_sidx, int new_sidx,
 {
     char buf[1024];
 
-    build_partition_narrative_text(old_sidx, new_sidx, kind, buf, sizeof(buf));
+    build_partition_narrative_text(old_sidx, new_sidx, kind, buf, sizeof(buf), true);
     display_narrative_text(buf, PARTITION_NARRATIVE_MESSAGE, false);
 }
 
@@ -320,7 +332,7 @@ void display_partition_narrative_banner(int old_sidx, int new_sidx,
 {
     char buf[1024];
 
-    build_partition_narrative_text(old_sidx, new_sidx, kind, buf, sizeof(buf));
+    build_partition_narrative_text(old_sidx, new_sidx, kind, buf, sizeof(buf), false);
     /* Discovery and description can be issued by separate callbacks during
      * the same entry. Keep the discovery up while staging the description. */
     if (buf[0] && discovery_banner_entry.active && active_narrative_banner_visible()
@@ -552,7 +564,7 @@ static void queue_message_recall_only(cptr text)
         return;
 
     if (character_generated && p_ptr && !p_ptr->is_dead)
-        message_add(text, MSG_GENERIC);
+        message_add(ui_message_text(text), MSG_GENERIC);
 
     if (!p_ptr)
         return;
@@ -597,7 +609,7 @@ void handle_partition_entry(bool force_message, int narrative_mode)
     {
         cptr message = partition_entry_message(kind);
         cptr popup_name = partition_popup_name(kind);
-        queue_message_recall_only(ui_message_text(message));
+        queue_message_recall_only(message);
         if (popup_name)
             sdl_popup_notification_show(popup_name);
     }

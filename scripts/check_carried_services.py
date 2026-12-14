@@ -34,8 +34,8 @@ void __wrap_quest_typewriter_menu_pages(cptr title, cptr texts[], int count,
     assert(expect_plague_dialog && count==1 && pages==1);
     assert(strstr(title,"Thrall"));
     assert(strstr(texts[0],"I cannot cure Angband Plague"));
-    assert(strstr(texts[0],"herb of Healing"));
-    assert(strstr(texts[0],"potion of Healing"));
+    assert(strstr(texts[0],"Herb of Healing"));
+    assert(strstr(texts[0],"Potion of Healing"));
     assert(strstr(texts[0],"Miruvor"));
     assert(strstr(texts[0],"another gift"));
     plague_dialogs++;

@@ -241,10 +241,10 @@ void print_story_intro(void)
         return;
     }
     sdl_tale_screen_set_manuscript(true);
-    /* Alternate lore maps the English passages in sdl_tale_screen_add_entry. */
+    /* The interface catalogue selects the translated setting before layout.
+     * English and missing entries still use the renderer's lore fallback. */
     for (int i = 0; i < total; i++)
-        sdl_tale_screen_add_entry("", op_ptr && op_ptr->opt[OPT_generic]
-            ? intro_texts[i] : ui_text(intro_texts[i]));
+        sdl_tale_screen_add_entry("", ui_text(intro_texts[i]));
 
     /* Reserve the writing prompt before counting entries on the first page. */
     story_intro_prompt_text(STORY_INTRO_PROMPT_WRITING, prompt, sizeof(prompt));

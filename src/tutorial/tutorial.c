@@ -108,13 +108,27 @@ void tutorial_set_language(const char *language)
     ++revision;
 }
 
+/* Story-specific fields are sparse. Read them at display time, including
+ * when switching the story or language with a tutorial already open. */
+static const cJSON *tutorial_field(const cJSON *pack, const char *group,
+    const char *key)
+{
+    if (op_ptr && op_ptr->opt[OPT_generic]) {
+        const cJSON *story = cJSON_GetObjectItemCaseSensitive(pack, "emberfall");
+        const cJSON *field = cJSON_GetObjectItemCaseSensitive(
+            cJSON_GetObjectItemCaseSensitive(story, group), key);
+        if (cJSON_IsString(field) && field->valuestring[0]) return field;
+    }
+    return cJSON_GetObjectItemCaseSensitive(
+        cJSON_GetObjectItemCaseSensitive(pack, group), key);
+}
+
 static const char *translate_string(const char *group, const char *english)
 {
     const cJSON *value;
     if (!english || !language_index) return english ? english : "";
     ensure_catalogue();
-    value = cJSON_GetObjectItemCaseSensitive(
-        cJSON_GetObjectItemCaseSensitive(translations[language_index], group), english);
+    value = tutorial_field(translations[language_index], group, english);
     return cJSON_IsString(value) && value->valuestring[0]
         ? value->valuestring : english;
 }
@@ -124,8 +138,7 @@ static const char *reference_text(const char *group, const char *english)
 {
     if (!english || !language_index) return english ? english : "";
     ensure_catalogue();
-    const cJSON *entries = cJSON_GetObjectItemCaseSensitive(references[language_index], group);
-    const cJSON *value = cJSON_GetObjectItemCaseSensitive(entries, english);
+    const cJSON *value = tutorial_field(references[language_index], group, english);
     return cJSON_IsString(value) && value->valuestring[0] ? value->valuestring : english;
 }
 
@@ -876,7 +889,9 @@ static const char *context_translation(const char *english, char *out, size_t si
             memcpy(values[count], start, length); values[count++][length] = '\0';
         }
         if (!matched || *p || *input) continue;
-        p = pattern->valuestring;
+        const cJSON *selected = tutorial_field(translations[language_index],
+            "patterns", pattern->string);
+        p = cJSON_IsString(selected) ? selected->valuestring : pattern->valuestring;
         int index = 0;
         out[0] = '\0';
         while (*p) {
@@ -934,8 +949,18 @@ static void fill_view(tutorial_view *view, int index, int step_index,
     const char *title = json_string(localized, "title");
     const cJSON *text = cJSON_GetArrayItem(
         cJSON_GetObjectItemCaseSensitive(localized, "steps"), step_index);
+    if (op_ptr && op_ptr->opt[OPT_generic]) {
+        const cJSON *story = cJSON_GetObjectItemCaseSensitive(localized, "emberfall");
+        const char *other_title = json_string(story, "title");
+        const cJSON *other_step = cJSON_GetArrayItem(
+            cJSON_GetObjectItemCaseSensitive(story, "steps"), step_index);
+        if (other_title && *other_title && strlen(other_title) < sizeof(view->title))
+            title = other_title;
+        if (cJSON_IsString(other_step) && other_step->valuestring[0]
+            && strlen(other_step->valuestring) < 3072) text = other_step;
+    }
     SDL_strlcpy(view->title, title && *title && strlen(title) < sizeof(view->title)
-        ? title : lesson->title, sizeof(view->title));
+        ? title : lore_text(lesson->title), sizeof(view->title));
     render_text(view->body, sizeof(view->body),
         cJSON_IsString(text) && text->valuestring[0] && strlen(text->valuestring) < 3072
             ? text->valuestring : lore_text(step->text), context);

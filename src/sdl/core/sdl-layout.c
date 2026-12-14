@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "sdl/main-sdl-private.h"
+#include "support/utf8.h"
 #include "supplies.h"
 #include "ui/question.h"
 
@@ -1917,11 +1918,17 @@ bool sdl_left_panel_compact_row_span_for_term(const term* t,
         text_end--;
     if (label_cols <= 0 || text_end <= text_start)
         return false;
+    /* A terminal stores the initial in byte cells. Render the entire
+     * character but reserve only its displayed width before the number. */
+    cptr label = scr->c[source_row];
+    int bytes = utf8_sequence_len_n(label, label_cols);
+    int cells = utf8_display_width_n(label, bytes);
+    if (bytes <= 0 || cells <= 0) return false;
     *out = (sdl_left_panel_compact_light_span){
-        .icon_cols = 1,
+        .icon_cols = bytes,
         .text_start = text_start,
         .text_width = text_end - text_start,
-        .packed_width = 1 + text_end - text_start,
+        .packed_width = cells + text_end - text_start,
     };
     return true;
 }

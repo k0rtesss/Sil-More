@@ -81,6 +81,11 @@ def main():
         elif line.startswith("C:") and current in (1, 5):
             prompts[current] = line[2:]
     cases = []
+    # The terminal stores bytes. Exercise breaks in the middle of unspaced
+    # multi-byte words, including a CJK line that fits no whole next glyph.
+    for phrase in ("誓いを破りますか", "Вы уверены", "Vei încălca jurământul"):
+        text = phrase * 5 + "?"
+        cases.append(f'ask({json.dumps(text, ensure_ascii=False)}, "?", 34, 24, ESCAPE, false);')
     for oath, tail in ((1, "OathofMercy?"), (5, "ValorousHeart?")):
         for width, height in ((80, 24), (32, 18)):
             for key, result in (("'y'", "true"), ("'n'", "false"), ("ESCAPE", "false")):

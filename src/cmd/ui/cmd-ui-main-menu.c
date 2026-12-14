@@ -1306,7 +1306,7 @@ static void log_history_entry_search_text(const log_history_entry* entry,
 {
     if (entry->kind == LOG_HISTORY_ENTRY_MESSAGE)
     {
-        SDL_strlcpy(out, message_str(entry->message_age), out_sz);
+        SDL_utf8strlcpy(out, message_str(entry->message_age), out_sz);
     }
     else
     {
@@ -1365,7 +1365,7 @@ static void log_history_wrapped_entry_text(int filter, int idx, char* out,
     {
         s16b age = log_history_entries[idx].message_age;
 
-        SDL_strlcpy(out, message_str(age), out_sz);
+        SDL_utf8strlcpy(out, message_str(age), out_sz);
         *attr = message_color(age);
         return;
     }
@@ -1409,7 +1409,7 @@ static bool log_history_wrap_next(cptr* cursor, int width, char* line,
 
 static int log_history_wrapped_entry_rows(int filter, int idx, int width)
 {
-    char text[256];
+    char text[1024];
     byte attr;
 
     log_history_wrapped_entry_text(filter, idx, text, sizeof(text), &attr);
@@ -1418,7 +1418,7 @@ static int log_history_wrapped_entry_rows(int filter, int idx, int width)
             || log_history_entries[idx].kind != LOG_HISTORY_ENTRY_COMBAT))
         return count_wrapped_lines(text, width, 0);
     cptr cursor = text;
-    char line[256];
+    char line[1024];
     int rows = 0;
     bool combat = filter != LOG_HISTORY_FILTER_NOTES
         && log_history_entries[idx].kind == LOG_HISTORY_ENTRY_COMBAT;
@@ -1440,7 +1440,7 @@ static void log_history_draw_wrapped_text(int row, int width, byte attr,
     while (highlight && highlight[0])
     {
         cptr match = strstr(cursor, highlight);
-        char prefix[256];
+        char prefix[1024];
         int prefix_len;
 
         if (!match)
@@ -1661,7 +1661,7 @@ static void log_history_draw_wrapped_slice(int row, int width, byte attr,
         return;
     }
     cptr cursor = text;
-    char line[256];
+    char line[1024];
     int index = 0, drawn = 0;
     while (drawn < max_rows
         && log_history_wrap_next(&cursor, width, line, sizeof(line), false))
@@ -1709,14 +1709,14 @@ static void do_cmd_start_blitz(void)
 
     if (run_mode_is_blitz())
     {
-        msg_print(ui_text("You are already playing a Blitz run."));
+        msg_print(log_text("You are already playing a Blitz run."));
         return;
     }
 
     if (!p_ptr || !p_ptr->playing || p_ptr->is_dead
         || death_spectator_active())
     {
-        msg_print(ui_text("You cannot start a Blitz run right now."));
+        msg_print(log_text("You cannot start a Blitz run right now."));
         return;
     }
 
@@ -3544,7 +3544,7 @@ void do_cmd_messages_with_filter(int initial_filter)
         /* Dump log entries */
         for (j = 0; (i + j < n); j++)
         {
-            char wrapped_text[256];
+            char wrapped_text[1024];
             byte wrapped_attr;
             int wrapped_rows = log_history_wrapped_entry_rows(filter,
                 i + j, wid);
@@ -3823,7 +3823,7 @@ void do_cmd_messages_with_filter(int initial_filter)
             /* Scan log entries */
             for (z = i + 1; z < n; z++)
             {
-                char search_text[160];
+                char search_text[1024];
 
                 if (notes_mode)
                 {

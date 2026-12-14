@@ -18,7 +18,8 @@ OUT = ROOT / "scripts/output/birth-selection-response"
 
 HELPERS = r'''
 #include <SDL3_image/SDL_image.h>
-typedef struct birth_menu { bool ghost; cptr name; cptr text; } birth_menu;
+#include "ui/ui-language.h"
+typedef struct birth_menu { bool ghost; cptr name; cptr text; int template_id; } birth_menu;
 typedef struct birth_select_page {
     cptr title, frame_top, intro, frame_bottom;
     cptr *group_headings;
@@ -29,6 +30,7 @@ extern int get_player_choice(birth_menu*, int, int, void (*)(birth_menu),
     const birth_select_page*);
 
 static bool driving, minimum_birth_driving;
+static bool localized_hero;
 static int minimum_birth_stage;
 static int click_stage, stale_presents, presented, changed_frames;
 static cptr expected_description;
@@ -43,6 +45,22 @@ void __wrap_sdl_present_if_needed(sdl_view* view)
     __real_sdl_present_if_needed(view);
     if (!painting) return;
     presented++;
+    if (localized_hero && sdl_character_sheet_screen_active()) {
+        const sdl_character_sheet_screen_state* screen = &g_sdl_character_sheet_screen;
+        char title[128], description[2560];
+        int id = p_ptr->pcharacter;
+        character_format_title(title, sizeof(title), id, NULL);
+        SDL_snprintf(description, sizeof(description), "%s\n\n%s",
+            character_display_welcome(id), character_display_description(id));
+        assert(streq(screen->select_focus_title, title));
+        assert(streq(screen->select_description, description));
+        assert(streq(screen->select_rows[screen->selected_index].label,
+            character_display_name(id, NULL)));
+        assert(screen->select_detail_count >= A_MAX && screen->hit_count);
+        localized_hero = false;
+        assert(!Term_keypress('\r'));
+        return;
+    }
     if (minimum_birth_driving && sdl_character_sheet_screen_active()) {
         const sdl_character_sheet_screen_state* screen = &g_sdl_character_sheet_screen;
         bool race = !strcmp(screen->select_title, "Choose Race");
@@ -141,6 +159,24 @@ static void minimum_birth_case(void)
     puts("Minimum text birth: race then hero, no story or lore, stats and hit targets visible: PASS");
 }
 
+static void translated_birth_case(cptr code, int race, int hero, bool alternate)
+{
+    assert(lore_set_generic(alternate));
+    character_set_language(code);
+    p_ptr->prace = race;
+    p_ptr->pcharacter = hero;
+    assert(!streq(character_display_name(hero, NULL), c_name + c_info[hero].name));
+    if (streq(code, "ru")) assert(strlen(character_display_description(hero)) > 1023);
+    localized_hero = true;
+    assert(character_creation_resume_character() == NAV_OK);
+    assert(!localized_hero && p_ptr->pcharacter == hero);
+    assert(current_character_profile == &c_info[hero]);
+    assert(streq(c_name + c_info[4].name, "Maedhros"));
+    character_set_language("en");
+    assert(lore_set_generic(false));
+    printf("%s hero selection with English UI preserves template identity: PASS\n", code);
+}
+
 static void settings_case(void)
 {
     ui_menu_click_begin();
@@ -209,6 +245,9 @@ CASES = r'''
     selection_case(true);
     selection_case(false);
     minimum_birth_case();
+    translated_birth_case("ja", 0, 4, false);
+    translated_birth_case("ru", 0, 1, false);
+    translated_birth_case("es", 4, 21, true);
     settings_case();
     pointer_only_case();
     sdl_control_shutdown();

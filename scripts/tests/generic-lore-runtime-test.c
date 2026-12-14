@@ -2,6 +2,7 @@
 #include "sdl/main-sdl-private.h"
 #include "init/init2-internal.h"
 #include <assert.h>
+#include "cJSON.h"
 
 static term test_term;
 static cptr settings_keys;
@@ -203,11 +204,120 @@ int main(int argc, char** argv)
     check_generic_ui();
     check_minimum_text_ui();
     check_minimum_quests_and_monsters();
-    check_generic_quest_ui();
+    check_generic_quest_ui(false);
     check_generic_help_ui();
     char tutorials[1024];
     assert(path_build(tutorials, sizeof(tutorials), argv[1], "../help/tutorials.json"));
     check_generic_tutorial_ui(tutorials);
+    char help[1024];
+    assert(path_build(help, sizeof(help), argv[1], "../help"));
+    ANGBAND_DIR_HELP = help;
+    size_t count;
+    const tutorial_locale* locales = tutorial_available_locales(&count);
+    random_state = Rand_state_export();
+    int variants_checked = 0;
+    for (size_t lang = 1; lang < count; ++lang) {
+        ui_set_language(locales[lang].code);
+        assert(streq(ui_language(), locales[lang].code));
+        p_ptr->tulkas_target_r_idx = 51;
+        p_ptr->tulkas_prize_a_idx = 1;
+        monster_set_language(locales[lang].code);
+        item_set_language(locales[lang].code);
+        check_generic_quest_ui(true);
+        char filename[1024], path[1024];
+        strnfmt(filename, sizeof(filename), "ui.%s.json", locales[lang].code);
+        assert(path_build(path, sizeof(path), help, filename));
+        char* bytes = SDL_LoadFile(path, NULL);
+        cJSON* doc = cJSON_Parse(bytes);
+        SDL_free(bytes);
+        assert(doc);
+        cJSON* alternate = cJSON_GetObjectItemCaseSensitive(doc, "emberfall");
+        cJSON* messages = cJSON_GetObjectItemCaseSensitive(doc, "messages");
+        cJSON* strings = cJSON_GetObjectItemCaseSensitive(doc, "strings");
+        cJSON* entry;
+        assert(cJSON_IsObject(alternate));
+        log_set_language("en");
+        for (int setting = 0; setting < 2; ++setting) {
+            assert(lore_set_generic(setting != 0));
+            cJSON_ArrayForEach(entry, alternate) {
+                cptr key = entry->string;
+                cJSON* base = cJSON_GetObjectItemCaseSensitive(messages, key);
+                bool msg = base != NULL;
+                if (!base) base = cJSON_GetObjectItemCaseSensitive(strings, key);
+                assert(base);
+                cptr expected = setting ? entry->valuestring : base->valuestring;
+                assert(streq(ui_text(key), expected));
+                assert(streq(ui_render_text(ui_text(key)), expected));
+                assert(ui_message_text(key) == key);
+                log_set_language(locales[lang].code);
+                assert(streq(ui_message_text(key), msg ? expected : key));
+                log_set_language("en");
+                ++variants_checked;
+            }
+            for (int i = OATH_MERCY; i <= OATH_LIGHT; ++i) {
+                cptr fields[] = { oath_description(i), oath_pledge(i),
+                    oath_forbidden(i), oath_reward_text(i), oath_confirmation_prompt(i),
+                    oath_permanent_message(i), oath_death_message(i), oath_banned_text(i) };
+                for (size_t j = 0; j < N_ELEMENTS(fields); ++j) {
+                    cptr value = ui_story_text(fields[j]);
+                    assert(value && *value && strcmp(value, lore_text(fields[j])));
+                    assert(strlen(value) < 1024);
+                }
+            }
+            for (int i = 0; i < z_info->mb_max; ++i) {
+                if (!mb_info[i].detail_desc) continue;
+                cptr fields[] = { mb_text + mb_info[i].detail_desc,
+                    mb_text + mb_info[i].short_desc, mb_text + mb_info[i].unlock_msg };
+                for (size_t j = 0; j < N_ELEMENTS(fields); ++j)
+                    assert(strcmp(ui_story_text(fields[j]), lore_text(fields[j])));
+            }
+            for (int i = 0; i < z_info->st_max; ++i) {
+                if (!st_info[i].text) continue;
+                cptr raw = st_text + st_info[i].text;
+                assert(strcmp(ui_story_text(raw), lore_text(raw)));
+                assert(strlen(ui_story_text(raw)) < 2048);
+            }
+            for (int i = 0; i < z_info->p_max; ++i) {
+                if (!p_info[i].text) continue;
+                cptr raw = p_text + p_info[i].text;
+                assert(strcmp(ui_story_text(raw), lore_text(raw)));
+                assert(strlen(ui_story_text(raw)) < 2048);
+            }
+            for (int i = 1; i < z_info->quest_max; ++i) {
+                if (!quest_info[i].challenge_text) continue;
+                cptr raw = q_text + quest_info[i].challenge_text;
+                assert(strcmp(ui_story_text(raw), lore_text(raw)));
+                char summary[1024];
+                quest_minimum_summary(i, false, summary, sizeof(summary));
+                assert(summary[0] && !strstr(summary, "[monster name]"));
+                assert(strlen(summary) < sizeof(summary) - 1);
+                assert(!strstr(summary, "return to ") && !strstr(summary, "before any creature"));
+                assert(!strstr(summary, "leaving that level"));
+            }
+        }
+        cJSON_Delete(doc);
+    }
+    ui_set_language("en");
+    log_set_language("ro");
+    assert(streq(ui_text("Morgoth"), "Varkesh"));
+    assert(streq(ui_text("None"), "None"));
+    assert(streq(ui_text("Angband keys"), "Angband keys"));
+    cptr log_line = ui_message_text("%^s is dazed.");
+    assert(strstr(log_line, "este") && streq(ui_render_text(log_line), log_line));
+    ui_set_language("fi");
+    assert(streq(ui_render_text("Armon vala"), "Armon vala"));
+    ui_set_language("nl");
+    assert(streq(ui_render_text("op de grond"), "op de grond"));
+    log_set_language("ui");
+    monster_set_language("en");
+    item_set_language("en");
+    assert(random_state == Rand_state_export());
+    printf("UI and independent log selections: %d setting lookups PASS\n",
+        variants_checked);
+    printf("Translated stories, lineages, quests, oaths and blessings in both settings: %zu locales PASS\n",
+        count - 1);
+    ui_set_language("en");
+    ui_language_cleanup();
     lore_cleanup();
     term_nuke(&test_term);
     SDL_Quit();

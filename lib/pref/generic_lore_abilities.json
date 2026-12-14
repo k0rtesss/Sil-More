@@ -79,8 +79,8 @@
       "A broad maintenance landing offers space that a narrow tunnel cannot. You use that room to turn through the surrounding threats, bringing the blade past each guard in a continuous sweep."
     ],
     [
-      "Free attack on all adjacent enemies when you attack one. Requires 5 open adjacent squares. Also works with flanking or retreat attacks.",
-      "Attacking one adjacent enemy grants a free attack against every adjacent enemy, provided 5 adjacent squares are open. Flanking attacks and retreat attacks can trigger it too."
+      "Free attack on all adjacent enemies when you attack one. Requires at least 5 consecutive passable squares around you. Occupied squares count. Also works with flanking or retreat attacks.",
+      "Attacking one adjacent enemy grants a free attack against every adjacent enemy, provided at least 5 consecutive squares around you are passable. Squares occupied by enemies count. Flanking attacks and retreat attacks can trigger it too."
     ],
     [
       "Commanding the battlefield as did the captains of the Union of Maedhros, who held their ground with such authority that no foe dared move freely in their presence. Any servant of Morgoth who tried to slip past the watchful blade of a Noldorin captain earned a swift and punishing stroke.",
@@ -279,16 +279,16 @@
       "Armorers taught the guard to let a harness receive a blow along its strongest surfaces. You carry its weight without surrendering all freedom to turn, making mass serve protection rather than merely burdening you."
     ],
     [
-      "[1dX] extra protection vs physical damage only (not elemental attacks), where X = total armour weight / 15 lbs. +1 evasion with Mail Corslets and Hauberks.",
-      "Gain [1dX] additional protection against physical damage, with X = total armour weight / 15 lbs. This protection does not apply to elemental attacks. Mail Corslets and Hauberks also grant +1 evasion."
+      "[Xd1] extra protection vs physical damage only (not elemental attacks), where X = total armour weight / 15 lbs. +1 evasion with Mail Corslets and Hauberks.",
+      "Gain [Xd1] additional protection against physical damage, with X = total armour weight / 15 lbs. This protection does not apply to elemental attacks. Mail Corslets and Hauberks also grant +1 evasion."
     ],
     [
       "Riposting swiftly as Fingon did in his duels upon the plains beneath the Siege of Angband, where the High King's blade would answer every missed stroke with a punishing counter-thrust. To riposte demands patience and a keen eye, waiting for the enemy's weapon to overreach before answering with steel.",
       "A missed stroke leaves a weapon extended beyond the position that guards its owner. You wait for that overreach and send your answer through the opening it creates."
     ],
     [
-      "Free attack when opponent misses by 10+ weapon weight (once per round).",
-      "Once per round, gain a free attack when an opponent misses you by 10+ weapon weight."
+      "Once per round, counterattack for free if an enemy misses you by at least 10 plus your weapon's weight in pounds, rounded up.",
+      "If an opponent misses you by at least 10 plus the weight of your weapon in pounds, rounded up, you may strike back for free once per round."
     ],
     [
       "Executing a controlled retreat like the ordered withdrawal of the rearguard of Gondolin during the city's fall. Turgon's captains did not flee blindly but gave ground in good order, each warrior turning to deliver a parting blow before stepping back, buying time with disciplined defiance.",
@@ -427,7 +427,7 @@
       "Gain +1 attack for each previous kill of the same monster type, to a maximum of Perception/2."
     ],
     [
-      "Blessed as the favoured of the Valar in the Undying Lands, where Manwë's eagles bore tidings and the light of the Trees touched all things with grace beyond the measure of Middle-earth.With watchful poise, you bear a greater array of ready weapons without letting strap, scabbard, or haft encumber your movement.",
+      "Blessed as the favoured of the Valar in the Undying Lands, where Manwë's eagles bore tidings and the light of the Trees touched all things with grace beyond the measure of Middle-earth. With watchful poise, you bear a greater array of ready weapons without letting strap, scabbard, or haft encumber your movement.",
       "Sorting a crowded harness without looking has trained a quiet coordination of hand and attention. You can keep more gear ready while preserving that ease."
     ],
     [
@@ -523,7 +523,7 @@
       "Lower enemy morale by half the difference between your Will and the enemy's Will."
     ],
     [
-      "Enduring as the great pillars of Menegroth carved by the dwarves of Belegost in ages past, which stood unshaken through war and sorrow until the very ruin of Doriath.Long hardship has taught you to travel and fight beneath a fuller, more cumbersome load.",
+      "Enduring as the great pillars of Menegroth carved by the dwarves of Belegost in ages past, which stood unshaken through war and sorrow until the very ruin of Doriath. Long hardship has taught you to travel and fight beneath a fuller, more cumbersome load.",
       "Long repairs beneath a loaded pack have strengthened your endurance. You can sustain the work of travel and combat with a larger burden."
     ],
     [
@@ -583,8 +583,8 @@
       "A masterwork asks more than a familiar process can comfortably give. You can force a difficult design into being, at the expense of some of the skill that made the attempt possible."
     ],
     [
-      "Create items beyond normal difficulty limit. Drains Smithing skill per excess difficulty point. Adds half your permanent Grace to all Smithing when learned and active.",
-      "You may forge items above your normal difficulty limit. Each point of excess difficulty drains Smithing skill. Once learned and active, this ability adds half your permanent Grace to all Smithing."
+      "Create items beyond normal difficulty limit. Each point of excess difficulty permanently costs one point of base Smithing. Adds half your permanent Grace to all Smithing when learned and active.",
+      "You may forge items above your normal difficulty limit. Permanently spend one point of base Smithing for each point above the limit. Once learned and active, this ability adds half your permanent Grace to all Smithing."
     ],
     [
       "Inspired as by the touch of Varda Elentari upon the works of the Eldar, whose blessing hallowed the greatest creations of the Noldor in the years before the Darkening.",
@@ -803,8 +803,8 @@
       "The descent covenant binds your return to the recovery of a power cell. You accept greater endurance on the condition that ordinary upward routes cannot become an empty-handed retreat."
     ],
     [
-      "+1 Constitution. Breaks if you try to ascend ordinary stairs without a Silmaril. Utumno return stairs are exempt.",
-      "Gain +1 Constitution. Attempting to ascend ordinary stairs without a dawnseed breaks the oath. Return stairs from the Sunken Works are exempt."
+      "+1 Constitution. Breaks if you ascend ordinary stairs without a Silmaril. Utumno return stairs are exempt.",
+      "Gain +1 Constitution. Ascending ordinary stairs without a dawnseed breaks the oath. Return stairs from the Sunken Works are exempt."
     ],
     [
       "Receiving the Gift of Nienna, the Vala of compassion who wept for every hurt upon the world. Her tears bring wisdom and the quiet strength of pity. Those who show mercy move more gently, their footsteps lightened by the grace of choosing restraint over slaughter.",
@@ -843,8 +843,8 @@
       "You bind yourself to carry a clear signal through the deep. The covenant brightens your own radiance, but rejects equipment that would deliberately obscure it."
     ],
     [
-      "+1 inner light intensity. Breaks if you equip gear that reduces your light.",
-      "Gain +1 inner light intensity. Equipping gear that lowers your light breaks this oath."
+      "+1 light radius. Breaks if you equip gear that reduces your light.",
+      "Gain +1 light radius. Equipping gear that lowers your light breaks this oath."
     ]
   ]
 }

@@ -640,7 +640,7 @@
       "I take on no binding obligation."
     ],
     [
-      "None",
+      "No actions forbidden",
       "No prohibited actions"
     ],
     [
@@ -704,8 +704,8 @@
       "I will enter and leave Karth Vault without speaking or singing."
     ],
     [
-      "Sing any song or make any vocal utterance",
-      "Singing or making a vocal utterance"
+      "The vow forbids using your voice. Singing any song breaks it.",
+      "You promise not to use your voice. Singing any song breaks this promise."
     ],
     [
       "+1 Dexterity—Stoic fortitude and inner resilience",
@@ -748,8 +748,8 @@
       "I will keep descending toward Varkesh and will not ascend before I possess a dawnseed."
     ],
     [
-      "Go up stairs or flee the depths without possessing a Silmaril",
-      "Ascending stairs or escaping the depths without a dawnseed"
+      "Go up ordinary stairs or flee the depths without a Silmaril. The return stairs from Utumno are exempt.",
+      "Ascending ordinary stairs or leaving the depths without a dawnseed. The return stairs from the Sunken Works are exempt."
     ],
     [
       "+1 Constitution—Unbreakable fortitude and endurance",
@@ -1013,7 +1013,7 @@
     ],
     [
       "As the last of your chosen prey was slain, far off the Valaróma sounded again in triumph, and the note of it ran through the deeps like a clean wind; and Oromë appeared before you upon his white steed, his eyes bright with approval and with the gladness of a hunt well ended.\n\n\"A mighty hunt!\" he said. \"The foul things of the dark have learned your name, and learned to dread it. You have the eye of a true hunter, and a spirit that does not quail before the beasts of night, however many or however terrible they come against you.\"\n\n\"This is a service of more worth than you may know. Every brood you have broken is a shadow lifted from the lands above, where folk you will never meet shall sleep a little safer for your labour here in the dark.\"\n\n\"For this, receive the Hunter's Insight as my gift: with every mighty foe you overcome hereafter, your understanding of its fell nature shall deepen, until the very strength of your enemies reveals its own weakness to your keen and practised eye.\"\n\n\"And know this also: you have let your deeds speak where lesser folk spend only words. Such resolve makes you worthy to swear the Oath of Silence, should you choose that hard and honoured path in some life yet to come.\"",
-      "Veylan's tracking station reaches the required tally and closes the hunt. The patrol map is quieter than when the work began.\n\n\"You kept a difficult task in mind through a long journey,\" he says. \"That is the part of hunting a trophy cannot show.\"\n\nThe station releases the surviving patrol lessons, including the discipline of the Warden.\n\nThe completed record also opens the oath of silent travel. You may choose that obligation on a later descent.\n\n\"There will always be another track. Decide which one deserves your attention, and give that work the patience it needs.\""
+      "Veylan's tracking station reaches the required tally and closes the hunt. The patrol map is quieter than when the work began.\n\n\"You kept a difficult task in mind through a long journey,\" he says. \"That is the part of hunting a trophy cannot show.\"\n\nThe station releases the surviving patrol lessons, including one that teaches the Unique Bane ability.\n\nThe completed record also opens the oath of silent travel. You may choose that obligation on a later descent.\n\n\"There will always be another track. Decide which one deserves your attention, and give that work the patience it needs.\""
     ],
     [
       "The Star-kindler bids you cleanse the shadows",
@@ -1028,8 +1028,8 @@
       "A narrow beam catches the dust ahead. Solen's record appears at an optical station built to route light through chambers that never saw the open sky.\n\nA branch of that circuit has been seized. Its custodian cannot restore the connection while the stronghold around it remains occupied.\n\n\"The loss is small on the plans and immense to anyone trying to find a way through those halls,\" Solen says. \"We need that light back in service.\"\n\n[newpage]\n\nThe display identifies Ashvek and his bastion on the first level you reach after 500 ft. \"Find him there and end his occupation of the circuit.\"\n\n[highlight]\n\"His followers gather around the stolen apparatus. Break his hold on the bastion so the light can be recovered.\"\n\n[highlight]\nThe station shows the available rewards. \"Complete the task, and choose a gift from these circuits. You may also undertake the promise to refuse equipment that dims your light.\""
     ],
     [
-      "A great hush fell as the last shadow guttered and failed; and then a light welled up from among the broken stones and rose shining into the air, like a long-held breath released at last. The voice of Varda returned, distant and clear as starlight upon still and waiting water.\n\n\"It is done,\" she said. \"The stolen light is free, and the bastion of Duruin is emptied of its whispers and its dread. You have struck a blow against the darkness that even the Enemy shall feel, far off in his iron crown; and small though it seem to you, no evil thing will think it small.\"\n\n\"You went down into the deepest dark to set a light free, and asked nothing first. That is a deed after my own heart, and it shall not go unrewarded, nor unremembered.\"\n\n\"Choose now one lamp of my blessing, and bear it with you through the long night that yet lies ahead. But if you would keep its radiance undimmed, then swear the Oath of Light, and shun thereafter all shadowed and unhallowed gear; for my gifts endure only in the hearts that remain true to them.\"",
-      "The occupation of the bastion is over. A light returns to the recovered circuit, and Solen's station confirms that it can answer again.\n\n\"The line is clear,\" the recording says. \"A chamber that was cut off can once more be reached by light.\"\n\nThe reward circuits unlock in acknowledgment of the completed task. Their stored gifts are ready for your choice.\n\n\"Choose the light you can use. If you take the Light oath, keep its path clear of gear that would dim it.\""
+      "A great hush fell as the last shadow guttered and failed; and then a light welled up from among the broken stones and rose shining into the air, like a long-held breath released at last. The voice of Varda returned, distant and clear as starlight upon still and waiting water.\n\n\"It is done,\" she said. \"The stolen light is free, and the bastion of Duruin is emptied of its whispers and its dread. You have struck a blow against the darkness that even the Enemy shall feel, far off in his iron crown; and small though it seem to you, no evil thing will think it small.\"\n\n\"You went down into the deepest dark to set a light free, and asked nothing first. That is a deed after my own heart, and it shall not go unrewarded, nor unremembered.\"\n\n\"If a lamp of my blessing remains, choose one now, and bear it with you through the long night that yet lies ahead. If you would keep the freed light undimmed, then swear the Oath of Light, and shun thereafter all shadowed and unhallowed gear; for my gifts endure only in the hearts that remain true to them.\"",
+      "The occupation of the bastion is over. A light returns to the recovered circuit, and Solen's station confirms that it can answer again.\n\n\"The line is clear,\" the recording says. \"A chamber that was cut off can once more be reached by light.\"\n\nSolen's station records your deed. You entered the dark to free the light without asking what you would receive in return.\n\n\"If any of the lamps remain, choose one to carry through the long night ahead. To keep the light you freed undimmed, swear the Oath of Light and shun gear that would dim it.\""
     ],
     [
       "You are one of several children",

@@ -34,8 +34,6 @@ __MAIN_MENU_IMPLEMENTATION__
 
 static player_type test_player;
 player_type *p_ptr=&test_player;
-static player_other test_options;
-player_other *op_ptr=&test_options;
 static maxima test_maxima;
 maxima *z_info=&test_maxima;
 static ability_type test_abilities[1];
@@ -146,7 +144,7 @@ enum inventory_limit_group inventory_limit_group_for_object(const object_type *i
 bool object_can_choose_pack_or_harness(const object_type *item) { (void)item;return true; }
 bool inventory_type_slot_available(const object_type *item,bool record) { (void)item;(void)record;return true; }
 s16b wield_slot(const object_type *item) { (void)item;return INVEN_BODY; }
-void monster_desc(char *buf,size_t size,const monster_type *m,int mode)
+void monster_ui_desc(char *buf,size_t size,const monster_type *m,int mode)
 { (void)mode; SDL_snprintf(buf,size,"Monster %d",m->r_idx); }
 void msg_print(cptr message) { (void)message; }
 s16b character_xtra;

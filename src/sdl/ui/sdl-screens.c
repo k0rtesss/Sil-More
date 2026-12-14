@@ -122,7 +122,7 @@ static sdl_poetry_sequence_layout_state g_sdl_poetry_sequence_layout;
 
 enum {
     SDL_PAUSE_TEXT_MAX_LINES = 64,
-    SDL_PAUSE_TEXT_LINE_LEN = 256
+    SDL_PAUSE_TEXT_LINE_LEN = 512
 };
 
 typedef struct sdl_pause_text_line {
@@ -477,10 +477,10 @@ void sdl_welcome_screen_hide(void)
 void sdl_poetry_screen_begin(cptr title, cptr body, cptr transition,
     cptr prompt)
 {
-    title = lore_text(title);
-    body = lore_text(body);
-    transition = lore_text(transition);
-    prompt = lore_text(prompt);
+    title = ui_render_text(title);
+    body = ui_render_text(body);
+    transition = ui_render_text(transition);
+    prompt = ui_render_text(prompt);
     if (!sdl_welcome_screen_available())
         return;
 
@@ -509,7 +509,7 @@ void sdl_poetry_screen_begin(cptr title, cptr body, cptr transition,
 
 void sdl_poetry_screen_begin_choices(cptr title)
 {
-    title = lore_text(title);
+    title = ui_render_text(title);
     sdl_poetry_screen_begin(title, "", "", "");
     if (!g_sdl_poetry_screen.active)
         return;
@@ -520,14 +520,14 @@ void sdl_poetry_screen_begin_choices(cptr title)
 
 void sdl_poetry_screen_begin_blocks(cptr title, cptr prompt)
 {
-    title = lore_text(title);
-    prompt = lore_text(prompt);
+    title = ui_render_text(title);
+    prompt = ui_render_text(prompt);
     sdl_poetry_screen_begin(title, "", "", prompt);
 }
 
 int sdl_poetry_screen_add_block(cptr text, byte attr)
 {
-    text = lore_text(text);
+    text = ui_render_text(text);
     sdl_poetry_block_state* block;
     int index;
 
@@ -584,9 +584,9 @@ void sdl_poetry_screen_set_block_attr(int block, byte attr)
 
 void sdl_poetry_screen_add_choice(int choice, cptr label, cptr effect, cptr body)
 {
-    label = lore_text(label);
-    effect = lore_text(effect);
-    body = lore_text(body);
+    label = ui_render_text(label);
+    effect = ui_render_text(effect);
+    body = ui_render_text(body);
     sdl_poetry_choice_state* item;
 
     if (!g_sdl_poetry_screen.active
@@ -671,7 +671,7 @@ void sdl_poetry_screen_set_choice_alpha(int choice, byte alpha)
 
 void sdl_poetry_screen_set_prompt(cptr prompt, bool visible)
 {
-    prompt = lore_text(prompt);
+    prompt = ui_render_text(prompt);
     if (!g_sdl_poetry_screen.active)
         return;
 
@@ -852,7 +852,6 @@ bool sdl_pause_text_screen_begin(void)
 
 void sdl_pause_text_screen_add_line(cptr text, byte attr, int indent)
 {
-    text = lore_text(text);
     sdl_pause_text_line* line;
 
     if (!g_sdl_pause_text_screen.active
@@ -896,7 +895,7 @@ bool sdl_pause_text_screen_active(void)
 
 bool sdl_tale_screen_begin(cptr title)
 {
-    title = lore_text(title);
+    title = ui_render_text(title);
     if (!sdl_welcome_screen_available())
         return false;
 
@@ -914,8 +913,8 @@ bool sdl_tale_screen_begin(cptr title)
 
 void sdl_tale_screen_add_entry(cptr heading, cptr body)
 {
-    heading = lore_text(heading);
-    body = lore_text(body);
+    heading = ui_render_text(heading);
+    body = ui_render_text(body);
     sdl_tale_entry* entry;
 
     if (!g_sdl_tale_screen.active
@@ -1193,7 +1192,7 @@ static cptr sdl_welcome_display_text(const sdl_welcome_intro_line* line)
         text++;
     /* Resolve alternate lore first. Localize whole stanzas, leaving the
      * original epigraph, attribution and game name as published. */
-    text = lore_text(text);
+    text = ui_render_text(text);
     if (line->role == SDL_WELCOME_LINE_SUBTITLE
         || sdl_welcome_line_is_main_paragraph(line->role))
         return ui_text(text);
@@ -2800,6 +2799,11 @@ int sdl_char_sheet_wrap_text(TTF_Font* font, cptr text, float max_w,
     int line_count = 0;
     bool split_oversized_words = (g_sdl_tale_screen.active && g_sdl_tale_screen.manuscript)
         || g_sdl_character_sheet_screen.select_menu_style
+        || (!streq(character_language(), "en")
+            && (g_sdl_pause_text_screen.active
+                || g_sdl_character_sheet_screen.context == SDL_CHARACTER_SHEET_BIRTH_SELECT
+                || g_sdl_character_sheet_screen.context == SDL_CHARACTER_SHEET_BIRTH_PREVIEW
+                || g_sdl_character_sheet_screen.context == SDL_CHARACTER_SHEET_LIVE))
         || (g_sdl_character_sheet_screen.context == SDL_CHARACTER_SHEET_NARRATIVE
             && g_sdl_character_sheet_screen.narrative_icon_book);
 
@@ -2844,20 +2848,20 @@ int sdl_char_sheet_wrap_text(TTF_Font* font, cptr text, float max_w,
             p++;
 
         word_len = (size_t)(p - word_start);
-        if (word_len >= sizeof(word))
-            word_len = sizeof(word) - 1;
-        memcpy(word, word_start, word_len);
-        word[word_len] = '\0';
-
-        if (!word[0])
+        if (!word_len)
             continue;
+        if (word_len < sizeof(word)) {
+            memcpy(word, word_start, word_len);
+            word[word_len] = '\0';
+        }
 
-        /* These layouts retain the selected font. Keep space-free text,
-         * including CJK labels, within the row at UTF-8 character boundaries. */
-        if (split_oversized_words
-            && sdl_char_sheet_text_width(font, word) > (int)max_w)
+        /* A complete paragraph in Japanese or Chinese can be one word.
+         * Wrap directly from the source span so a scratch buffer boundary
+         * neither drops the tail nor inserts a space into the text. */
+        if (word_len >= sizeof(word) || (split_oversized_words
+                && sdl_char_sheet_text_width(font, word) > (int)max_w))
         {
-            const char* remaining = word;
+            const char* remaining = word_start;
             if (current[0])
             {
                 if (line_count < max_lines && lines)
@@ -2866,21 +2870,22 @@ int sdl_char_sheet_wrap_text(TTF_Font* font, cptr text, float max_w,
                 if (lines && max_lines > 0 && line_count >= max_lines)
                     return line_count;
             }
-            while (*remaining)
+            while (remaining < p)
             {
                 size_t bytes = 0;
                 size_t last_break = 0;
-                while (remaining[bytes])
+                while (remaining + bytes < p)
                 {
-                    size_t next = bytes + 1;
-                    while (((unsigned char)remaining[next] & 0xc0) == 0x80)
-                        next++;
+                    size_t next = bytes + utf8_sequence_len(remaining + bytes);
+                    if (next >= sizeof(candidate))
+                        break;
                     memcpy(candidate, remaining, next);
                     candidate[next] = '\0';
                     if (bytes && sdl_char_sheet_text_width(font, candidate) > (int)max_w)
                         break;
                     bytes = next;
-                    if (!remaining[bytes] || !sdl_char_sheet_closing_punctuation(remaining + bytes))
+                    if (remaining + bytes == p
+                        || !sdl_char_sheet_closing_punctuation(remaining + bytes))
                         last_break = bytes;
                 }
                 if (last_break)
@@ -2888,7 +2893,7 @@ int sdl_char_sheet_wrap_text(TTF_Font* font, cptr text, float max_w,
                 memcpy(current, remaining, bytes);
                 current[bytes] = '\0';
                 remaining += bytes;
-                if (*remaining)
+                if (remaining < p)
                 {
                     if (line_count < max_lines && lines)
                         SDL_strlcpy(lines[line_count], current, SDL_CHAR_SHEET_TEXT_LEN);
@@ -2906,8 +2911,9 @@ int sdl_char_sheet_wrap_text(TTF_Font* font, cptr text, float max_w,
             continue;
         }
 
-        strnfmt(candidate, sizeof(candidate), "%s %s", current, word);
-        overflow = sdl_char_sheet_text_width(font, candidate) > (int)max_w;
+        overflow = SDL_snprintf(candidate, sizeof(candidate), "%s %s", current, word)
+                >= (int)sizeof(candidate)
+            || sdl_char_sheet_text_width(font, candidate) > (int)max_w;
         if (overflow)
         {
             if (line_count < max_lines && lines)
@@ -3218,7 +3224,7 @@ static bool sdl_char_sheet_wrap_menu_rows(void)
 
 void sdl_char_sheet_add_hit(SDL_FRect rect, int choice, cptr desc, byte attr)
 {
-    desc = lore_text(desc);
+    desc = ui_render_text(desc);
     sdl_character_sheet_hit* hit;
 
     if (!sdl_char_sheet_choice_is_valid(choice))
@@ -3581,8 +3587,8 @@ static void sdl_char_sheet_add_trait_line(sdl_char_sheet_line* lines,
 void sdl_char_sheet_add_line(sdl_char_sheet_line* lines, int* count,
     int max_count, cptr text, byte attr, int choice, cptr desc)
 {
-    text = lore_text(text);
-    desc = lore_text(desc);
+    text = ui_render_text(text);
+    desc = ui_render_text(desc);
     sdl_char_sheet_line* line;
 
     if (!lines || !count || *count >= max_count || !text || !text[0])
@@ -3845,8 +3851,6 @@ int sdl_char_sheet_collect_traits(sdl_char_sheet_line* lines,
 
 void sdl_char_sheet_title(char* out, size_t outsz)
 {
-    cptr alt_name = "";
-
     if (!out || outsz == 0)
         return;
 
@@ -3854,15 +3858,11 @@ void sdl_char_sheet_title(char* out, size_t outsz)
     if (!p_ptr || !op_ptr)
         return;
 
-    if (current_character_profile)
-        alt_name = c_name + current_character_profile->alt_name;
-    else if (c_info)
-        alt_name = c_name + c_info[p_ptr->pcharacter].alt_name;
-
     if (p_ptr->oaths_broken)
-        strnfmt(out, outsz, ui_text("%s the Oathbreaker"), op_ptr->full_name);
+        strnfmt(out, outsz, ui_text("%s the Oathbreaker"),
+            character_display_name(p_ptr->pcharacter, op_ptr->full_name));
     else
-        strnfmt(out, outsz, "%s%s", op_ptr->full_name, alt_name);
+        character_format_title(out, outsz, p_ptr->pcharacter, op_ptr->full_name);
 }
 
 void sdl_char_sheet_draw_heading(TTF_Font* font, cptr heading,
@@ -5239,6 +5239,21 @@ static void sdl_debug_sheet_render(const SDL_Rect* canvas)
             (width - longest * action_cols) / (action_cols - 1)));
     }
     float action_w = (width - action_gap * (action_cols - 1)) / action_cols;
+    TTF_Font* action_font = font;
+    if (live && landscape && !sdl_handheld_ui_active())
+    {
+        /* Keep the four desktop shortcuts on one line. Splitting a word
+         * across rows also takes a full row away from the character sheet. */
+        int px = font_px;
+        for (size_t i = 0; i < N_ELEMENTS(action_labels); ++i)
+            px = sdl_ui_fitted_font_px(ui_text(action_labels[i]),
+                SDL_STORY_FONT_SLOT_DEFAULT, px, action_w - 4.0f, line_h, false);
+        if (px < font_px)
+        {
+            TTF_Font* fitted = sdl_story_font_for_height_slot(px, SDL_STORY_FONT_SLOT_DEFAULT);
+            if (fitted) action_font = fitted;
+        }
+    }
     float action_h = MAX(44.0f, font_h * (short_window ? 1.15f : 1.4f));
     if (sdl_handheld_ui_active())
         action_h = MAX(action_h, (float)sdl_ui_min_tap_px());
@@ -5247,7 +5262,7 @@ static void sdl_debug_sheet_render(const SDL_Rect* canvas)
         for (int i = 0; i < 4; i++)
         {
             int text_h = 0;
-            if (TTF_GetStringSizeWrapped(font, ui_text(action_labels[i]), 0,
+            if (TTF_GetStringSizeWrapped(action_font, ui_text(action_labels[i]), 0,
                     MAX(1, (int)action_w), NULL, &text_h))
                 action_h = MAX(action_h, (float)text_h);
         }
@@ -5282,11 +5297,12 @@ static void sdl_debug_sheet_render(const SDL_Rect* canvas)
         if (section == 0)
         {
             char name[128];
-            char text[160];
             sdl_char_sheet_title(name, sizeof(name));
-            strnfmt(text, sizeof(text), "%s\t%s", ui_text("Name"), name);
-            sdl_char_sheet_add_line(entries, &count, SDL_CHAR_SHEET_MAX_LINES,
-                text, TERM_L_BLUE, -1, "");
+            /* The title already belongs to the selected story. */
+            entries[0] = (sdl_char_sheet_line){ .attr = TERM_L_BLUE, .choice = -1 };
+            strnfmt(entries[0].text, sizeof(entries[0].text), "%s\t%s",
+                ui_text("Name"), name);
+            count = 1;
             count += sdl_char_sheet_collect_vitals(entries + count,
                 SDL_CHAR_SHEET_MAX_LINES - count, true, NULL);
         }
@@ -5297,8 +5313,16 @@ static void sdl_debug_sheet_render(const SDL_Rect* canvas)
         else if (section == 3)
             count = sdl_char_sheet_collect_traits(entries, SDL_CHAR_SHEET_MAX_LINES);
         else if (p_ptr->history[0])
-            sdl_char_sheet_add_line(entries, &count, SDL_CHAR_SHEET_MAX_LINES,
-                p_ptr->history, TERM_WHITE, -1, "");
+        {
+            /* Biographies can exceed one table entry in UTF-8. Let the
+             * pager consume the original text one wrapped row at a time. */
+            int start = g_debug_sheet_row_count;
+            sdl_debug_sheet_wrap(value_font, character_display_history(),
+                TERM_WHITE, layout->width, 0.0f);
+            for (int i = start; i < g_debug_sheet_row_count; i++)
+                g_debug_sheet_rows[i].secondary_font = true;
+            continue;
+        }
 
         if (section == 1 || section == 2)
             sdl_debug_sheet_table_layout(font, value_font, section, layout, gap);
@@ -5569,7 +5593,7 @@ static void sdl_debug_sheet_render(const SDL_Rect* canvas)
             SDL_FRect rect = { x + (i % action_cols) * (action_w + action_gap),
                 footer_y - actions_h + (i / action_cols) * action_h,
                 action_w, action_h };
-            (void)sdl_char_sheet_draw_button_text(font, ui_text(action_labels[i]), TERM_WHITE, &rect);
+            (void)sdl_char_sheet_draw_button_text(action_font, ui_text(action_labels[i]), TERM_WHITE, &rect);
             sdl_char_sheet_add_hit(rect, choices[i], "", TERM_WHITE);
         }
     }
@@ -6567,7 +6591,7 @@ void sdl_tale_screen_set_typewriter_entry(int active_entry,
 
 void sdl_tale_screen_set_prompt(cptr prompt, bool visible, bool final)
 {
-    prompt = lore_text(prompt);
+    prompt = ui_render_text(prompt);
     if (!g_sdl_tale_screen.active)
         return;
     SDL_strlcpy(g_sdl_tale_screen.prompt, prompt ? prompt : "",
@@ -14086,6 +14110,14 @@ static int sdl_char_sheet_collect_intro_breaks(cptr intro, size_t* breaks,
         {
             pos = i + 1;
         }
+        /* CJK sentence terminators need no following ASCII space. */
+        else if (i + 3 <= len && (ch == 0xe3 || ch == 0xef)
+            && (!memcmp(intro + i, "\xe3\x80\x82", 3)
+                || !memcmp(intro + i, "\xef\xbc\x81", 3)
+                || !memcmp(intro + i, "\xef\xbc\x9f", 3)))
+        {
+            pos = i + 3;
+        }
         else if (ch == '\n' && (i + 1 < len) && intro[i + 1] == '\n')
         {
             pos = i;
@@ -14142,7 +14174,7 @@ static bool sdl_char_sheet_split_intro_two_pages_balanced(cptr intro,
 
     for (int i = 0; i < break_count; i++)
     {
-        char one[2048];
+        char one[sizeof(g_sdl_character_sheet_screen.select_intro)];
         cptr two;
         int l0;
         int l1;
@@ -14227,7 +14259,7 @@ static bool sdl_char_sheet_split_intro_four_pages_balanced(cptr intro,
      * retaining the same boundaries and scoring as the exhaustive search. */
     for (int a = 0; a < break_count; a++)
     {
-        char slice[2048];
+        char slice[sizeof(g_sdl_character_sheet_screen.select_intro)];
         cptr suffix = sdl_char_sheet_skip_story_ws(intro + breaks[a]);
 
         sdl_char_sheet_copy_story_slice(intro, breaks[a], slice,
@@ -14319,9 +14351,9 @@ static bool sdl_char_sheet_book_story_pages_fit(int px, float content_w,
     int ft;
     int in;
     int fb;
-    char intro_first[2048];
-    char intro_second[2048];
-    char intro_third[2048];
+    char intro_first[sizeof(g_sdl_character_sheet_screen.select_intro)];
+    char intro_second[sizeof(g_sdl_character_sheet_screen.select_intro)];
+    char intro_third[sizeof(g_sdl_character_sheet_screen.select_intro)];
     cptr intro_fourth = "";
     cptr intro_desktop_second = "";
     bool desktop_split_intro;
@@ -15437,9 +15469,9 @@ void sdl_char_sheet_render_book_page(int page, float canvas_h,
         && g_sdl_character_sheet_screen.select_page_count >= 3;
     bool split_intro = false;
     bool desktop_split_intro = false;
-    char intro_first[2048];
-    char intro_second[2048];
-    char intro_third[2048];
+    char intro_first[sizeof(g_sdl_character_sheet_screen.select_intro)];
+    char intro_second[sizeof(g_sdl_character_sheet_screen.select_intro)];
+    char intro_third[sizeof(g_sdl_character_sheet_screen.select_intro)];
     cptr intro_fourth = "";
     cptr intro_desktop_second = "";
     float region_h = (region_bottom > top_y) ? (region_bottom - top_y) : 1.0f;
@@ -16530,7 +16562,7 @@ static void sdl_character_sheet_screen_render_content(
     sdl_char_sheet_line trait_lines[SDL_CHAR_SHEET_MAX_LINES];
     int vital_count;
     int trait_count;
-    char title[128];
+    char title[512];
     cptr title_suffix;
     byte title_attr;
 #if SIL_SDL_MOBILE_BUILD
@@ -16670,7 +16702,7 @@ static void sdl_character_sheet_screen_render_content(
      * sdl_char_sheet_render_columns (it fills the height left beneath them);
      * the birth/assign screens pass an empty description to hide it entirely.
      */
-    history = (p_ptr && p_ptr->history[0]) ? p_ptr->history : "";
+    history = character_display_history();
     top_y = title_y + title_h + gap;
     region_bottom = prompt_y - gap;
     top_h = (region_bottom > top_y) ? (region_bottom - top_y) : 1.0f;
@@ -18144,7 +18176,7 @@ void sdl_character_sheet_screen_begin_birth_preview(void)
 void sdl_character_sheet_screen_add_live_item(int choice, int kind, int skill,
     int value_kind, cptr source_label, cptr desc)
 {
-    desc = lore_text(desc);
+    desc = ui_render_text(desc);
     sdl_character_sheet_live_item* item;
 
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_LIVE
@@ -18273,7 +18305,7 @@ void sdl_character_sheet_screen_set_font_menu(enum sdl_menu_font menu)
 
 void sdl_character_sheet_screen_begin_select(int focus_choice, cptr title)
 {
-    title = lore_text(title);
+    title = ui_render_text(title);
     if (!g_state.window || !g_state.renderer)
         return;
 
@@ -18349,7 +18381,7 @@ void sdl_character_sheet_screen_set_select_menu_style(bool enabled)
 
 void sdl_character_sheet_screen_set_select_confirm_label(cptr label)
 {
-    label = lore_text(label);
+    label = ui_render_text(label);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
 
@@ -18375,7 +18407,7 @@ static void sdl_character_sheet_narrative_layout_changed(void)
 
 void sdl_character_sheet_screen_begin_book_update(cptr title, bool keep_view)
 {
-    title = lore_text(title);
+    title = ui_render_text(title);
     if (!g_state.window || !g_state.renderer)
         return;
 
@@ -18463,7 +18495,7 @@ void sdl_character_sheet_screen_set_book_terminal_style(bool enabled)
 
 void sdl_character_sheet_screen_add_book_paragraph(cptr text)
 {
-    text = lore_text(text);
+    text = ui_render_text(text);
     int n;
 
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_NARRATIVE)
@@ -18871,7 +18903,7 @@ static void sdl_char_sheet_draw_story_lamp(float x, float y, float w,
 void sdl_character_sheet_screen_add_book_paragraph_colored(cptr text,
     int attr)
 {
-    text = lore_text(text);
+    text = ui_render_text(text);
     int before = g_sdl_character_sheet_screen.narrative_para_count;
 
     sdl_character_sheet_screen_add_book_paragraph(text);
@@ -18897,7 +18929,7 @@ void sdl_character_sheet_screen_begin_page_turn(int dir)
 /* Add an accent-coloured, pointer-focusable action to a narrative page. */
 void sdl_character_sheet_screen_add_book_action(cptr text, int choice)
 {
-    text = lore_text(text);
+    text = ui_render_text(text);
     sdl_character_sheet_screen_add_book_action_colored(text, choice,
         TERM_L_BLUE);
 }
@@ -18933,7 +18965,7 @@ void sdl_character_sheet_screen_add_book_action_described(cptr text, int choice,
 void sdl_character_sheet_screen_add_book_contents(cptr label, int choice,
     int page)
 {
-    label = lore_text(label);
+    label = ui_render_text(label);
     int n;
 
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_NARRATIVE
@@ -18994,7 +19026,7 @@ void sdl_character_sheet_screen_set_book_quit_button(bool enabled)
 
 void sdl_character_sheet_screen_set_book_close_label(cptr label)
 {
-    label = lore_text(label);
+    label = ui_render_text(label);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_NARRATIVE)
         return;
     SDL_strlcpy(g_sdl_character_sheet_screen.narrative_close_label,
@@ -19083,8 +19115,8 @@ void sdl_character_sheet_screen_anchor_book_choice(int choice)
 void sdl_character_sheet_screen_add_select_row(int choice, cptr label,
     int attr, cptr desc)
 {
-    label = lore_text(label);
-    desc = lore_text(desc);
+    label = ui_render_text(label);
+    desc = ui_render_text(desc);
     sdl_character_sheet_select_row* row;
 
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
@@ -19145,7 +19177,7 @@ void sdl_character_sheet_screen_set_last_select_row_confirmable(
 /* Book mode: a non-selectable heading/blurb row (e.g. "The Noldor ..."). */
 void sdl_character_sheet_screen_add_select_heading(cptr label)
 {
-    label = lore_text(label);
+    label = ui_render_text(label);
     sdl_character_sheet_select_row* row;
 
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
@@ -19173,7 +19205,7 @@ void sdl_character_sheet_screen_add_select_heading(cptr label)
  * story/explanation layout (no detail panel, no hover pop-ups). */
 void sdl_character_sheet_screen_set_select_intro(cptr text)
 {
-    text = lore_text(text);
+    text = ui_render_text(text);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
     SDL_strlcpy(g_sdl_character_sheet_screen.select_intro, text ? text : "",
@@ -19254,8 +19286,8 @@ bool sdl_character_sheet_screen_page_turning(void)
  * the second-person "trial" voice that brackets the historical text. */
 void sdl_character_sheet_screen_set_select_frame(cptr top, cptr bottom)
 {
-    top = lore_text(top);
-    bottom = lore_text(bottom);
+    top = ui_render_text(top);
+    bottom = ui_render_text(bottom);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
     SDL_strlcpy(g_sdl_character_sheet_screen.select_frame_top, top ? top : "",
@@ -19268,8 +19300,8 @@ void sdl_character_sheet_screen_set_select_frame(cptr top, cptr bottom)
 void sdl_character_sheet_screen_set_select_title_detail(cptr title,
     cptr suffix, int suffix_attr)
 {
-    title = lore_text(title);
-    suffix = lore_text(suffix);
+    /* Birth supplies a complete title for the chosen story and language. */
+    suffix = ui_render_text(suffix);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
 
@@ -19285,8 +19317,7 @@ void sdl_character_sheet_screen_set_select_title_detail(cptr title,
 void sdl_character_sheet_screen_add_select_title_candidate(cptr title,
     cptr suffix)
 {
-    title = lore_text(title);
-    suffix = lore_text(suffix);
+    suffix = ui_render_text(suffix);
     sdl_character_sheet_title_candidate* candidate;
 
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
@@ -19310,7 +19341,7 @@ void sdl_character_sheet_screen_add_select_title_candidate(cptr title,
 
 void sdl_character_sheet_screen_begin_select_rating_summary(cptr title)
 {
-    title = lore_text(title);
+    title = ui_render_text(title);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
 
@@ -19323,7 +19354,7 @@ void sdl_character_sheet_screen_begin_select_rating_summary(cptr title)
 void sdl_character_sheet_screen_add_select_rating(cptr group, cptr stars,
     int count, int attr, cptr desc)
 {
-    desc = lore_text(desc);
+    desc = ui_render_text(desc);
     sdl_character_sheet_select_rating* row;
 
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
@@ -19348,8 +19379,8 @@ void sdl_character_sheet_screen_add_select_rating(cptr group, cptr stars,
 void sdl_character_sheet_screen_add_select_detail(cptr text, int attr,
     cptr desc)
 {
-    text = lore_text(text);
-    desc = lore_text(desc);
+    text = ui_render_text(text);
+    desc = ui_render_text(desc);
     sdl_character_sheet_select_detail* d;
 
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
@@ -19420,7 +19451,7 @@ void sdl_character_sheet_screen_set_select_size_hint(cptr longest_desc)
 
 void sdl_character_sheet_screen_add_select_description_candidate(cptr text)
 {
-    text = lore_text(text);
+    text = ui_render_text(text);
     int idx;
     const unsigned char* p;
     Uint64 hash;
@@ -19460,9 +19491,11 @@ void sdl_character_sheet_screen_add_select_description_candidate(cptr text)
  * selection feeds only the characters belonging to the selected race. */
 void sdl_character_sheet_screen_add_select_welcome(cptr text)
 {
-    text = lore_text(text);
+    /* The character catalogue has already selected the story. Applying
+     * English lore substitutions again can replace ordinary translated
+     * words, such as Spanish "minas". */
     int idx = g_sdl_character_sheet_screen.select_welcome_count;
-    char first[160];
+    char first[512];
     cptr body;
     bool split;
 
@@ -19483,13 +19516,14 @@ void sdl_character_sheet_screen_add_select_welcome(cptr text)
     SDL_strlcpy(g_sdl_character_sheet_screen.select_welcome[idx], first,
         sizeof(g_sdl_character_sheet_screen.select_welcome[idx]));
     g_sdl_character_sheet_screen.select_welcome_count = idx + 1;
-    sdl_character_sheet_screen_add_select_description_candidate(
+    lore_output_localized(sdl_character_sheet_screen_add_select_description_candidate,
         body ? body : "");
 }
 
 void sdl_character_sheet_screen_set_select_description(cptr text)
 {
-    text = lore_text(text);
+    if (!g_sdl_character_sheet_screen.select_welcome_count)
+        text = ui_render_text(text);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
     SDL_strlcpy(g_sdl_character_sheet_screen.select_description,

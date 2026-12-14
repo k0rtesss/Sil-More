@@ -1209,8 +1209,8 @@ static void elemental_format_item_message(char* text, size_t size,
         if (localized_fmt != fmt)
         {
             fmt = localized_fmt;
-            owner_fmt = ui_text(owner_fmt);
-            action = ui_text(action);
+            owner_fmt = log_text(owner_fmt);
+            action = log_text(action);
         }
     }
 

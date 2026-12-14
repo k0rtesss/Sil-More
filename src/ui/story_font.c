@@ -4,6 +4,7 @@
 #include "../externs.h"
 #include "../log/log.h"
 #include "story_font.h"
+#include "ui/ui-language.h"
 #include "../support/utf8.h"
 
 static int story_font_cell_width(void)
@@ -162,7 +163,7 @@ void story_font_term_pop(story_font_term_state* prev)
 
 void text_out_to_screen_story(byte a, cptr str)
 {
-    str = lore_text(str);
+    str = ui_render_text(str);
     int x, y;
     int wid, h;
     int wrap_cols;
@@ -299,7 +300,7 @@ static int overlay_row_width(int row, int width, bool story)
  * cells for monospace text. */
 static void text_out_to_screen_overlay(byte a, cptr str, bool story)
 {
-    str = lore_text(str);
+    str = ui_render_text(str);
     if (!str)
         return;
     int x, y;

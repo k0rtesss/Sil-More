@@ -17,7 +17,7 @@ def typedef(source,name):
  return re.search(r'typedef struct '+name+r'\s*\{.*?\} '+name+r';',source,re.S).group(0)
 types=typedef(A,'ability_browser_skill_tab')+typedef(A,'ability_browser_layout')+typedef(A,'ability_browser_entry')
 types+=typedef(S,'smithing_cost_type')+typedef(S,'smith_bill_line')
-for name in ('smith_sheet_layout','smith_picker_grid','smith_choice_layout','smith_sheet_action'):
+for name in ('smith_sheet_layout','smith_picker_grid','smith_choice_layout','smith_sheet_action','smith_field_text'):
  types+=re.search(r'typedef struct \{[^{}]*\} '+name+r';', S).group(0)
 parts=[function(A,m) for m in ['static int ability_browser_wrap_take(',
  'static bool ability_browser_wrap_next(', 'static int ability_browser_summary_width(',
@@ -31,7 +31,8 @@ parts=[function(A,m) for m in ['static int ability_browser_wrap_take(',
 parts += [function(S,m) for m in ['static int smith_bill_extras(',
  'static int smith_complete_bill(', 'static void smith_ui_fit_text(',
  'static void smith_ui_draw_fitted(', 'static void smith_ui_put_fitted(',
- 'static bool smith_ui_wrap_next(', 'static smith_choice_layout smith_sheet_choice_layout(',
+ 'static bool smith_ui_wrap_next(', 'static smith_field_text smith_sheet_next_field(',
+ 'static smith_choice_layout smith_sheet_choice_layout(',
  'static void smith_sheet_field(', 'static void smith_sheet_choice(',
  'static int smith_sheet_control_width(', 'static int smith_sheet_actions_in_row(',
  'static void smith_sheet_draw_action_row(', 'static void smith_sheet_actions(']]

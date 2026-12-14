@@ -21,8 +21,10 @@ static void check_manuscript(void)
     int seen=0;
     for(int e=0;e<total;e++) {
         const char *text=s->entries[e].body;
-        fixture_assert(strcmp(text,ui_text(intro_texts[e]))==0);
-        fixture_assert(!strcmp(ui_language(),"en") || strcmp(text,intro_texts[e])!=0);
+        bool english = streq(ui_language(), "en");
+        cptr source = lore_text(intro_texts[e]);
+        fixture_assert(streq(text, english ? source : ui_text(intro_texts[e])));
+        fixture_assert(english || !streq(text, source));
         /* Wrapping consumes whitespace but must preserve every other byte. */
         for(int i=0;i<s->layout_line_count;i++) {
             const sdl_tale_layout_line *line=&s->layout_lines[i];
@@ -84,16 +86,24 @@ static void localized_manuscripts(void)
     ANGBAND_DIR_HELP=SDL_getenv("SIL_WELCOME_HELP");
     ANGBAND_DIR_XTRA=SDL_getenv("SIL_WELCOME_XTRA");
     fixture_touch_only=SIL_SDL_MOBILE_BUILD;
+    char pref[1024];
+    fixture_assert(path_build(pref,sizeof(pref),ANGBAND_DIR_HELP,"../pref"));
+    ANGBAND_DIR_PREF=pref;
     for(size_t n=0;n<count;n++) {
         ui_set_language(locales[n].code);
-        for(int big=0;big<2;big++) {
-            config.bigger_font=big;
-            for(int m=0;m<SDL_MENU_FONT_COUNT;m++) config.menu_bigger_font[m]=big;
-            strnfmt(fixture_id,sizeof(fixture_id),"prologue-%s-%d",ui_language(),big);
-            check_manuscript();
+        for(int setting=0;setting<2;setting++) {
+            fixture_assert(lore_set_generic(setting!=0));
+            for(int big=0;big<2;big++) {
+                config.bigger_font=big;
+                for(int m=0;m<SDL_MENU_FONT_COUNT;m++) config.menu_bigger_font[m]=big;
+                strnfmt(fixture_id,sizeof(fixture_id),"prologue-%s-%d-%d",
+                    ui_language(),setting,big);
+                check_manuscript();
+            }
         }
     }
-    printf("Prologue %dx%d: %zu languages, normal and large text PASS\n",
+    lore_cleanup();
+    printf("Prologue %dx%d: %zu languages, both settings, normal and large text PASS\n",
         fixture_width,fixture_height,count);
 }
 '''

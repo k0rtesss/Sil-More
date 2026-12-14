@@ -8,7 +8,7 @@
       "minimum": "Przed tobą stoi Nienna, Pani Litości, opłakująca każdą ranę Ardy.",
       "emberfall": {
         "name": "Ilyra, Pani Litości",
-        "description": "Ilyra zapisuje imiona topielców w księdze oprawnej w żaglowe płótno. Ocaleni z miast przypływu przynoszą nad cichą wodę straty zbyt bolesne, by je wypowiedzieć. Słucha cierpliwie, mimo ciężaru tylu opowieści zachowała dobroć.",
+        "description": "Ilyra zapisuje imiona topielców w księdze oprawnej w żaglowe płótno. Ocaleni z miast przypływu przynoszą nad spokojną wodę ból po stracie, o której nie potrafią mówić. Słucha cierpliwie, mimo ciężaru tylu opowieści zachowała dobroć.",
         "minimum": "Przed tobą Ilyra, Pani Litości, opłakująca każdą ranę Emberfall."
       }
     },
@@ -30,7 +30,7 @@
       }
     },
     "13": {
-      "name": "Złamany niewolnik ludzki",
+      "name": "Przygnębiony niewolnik z rodu ludzi",
       "description": "Brudny, pokryty bliznami człowiek w samej przepasce biodrowej. Na szyi ma metalową obrożę. Powłóczy nogami po kopalni, pod okiem nadzorców kruszy kwarc i uprząta gruz.",
       "minimum": "Brudny, pokryty bliznami człowiek w samej przepasce biodrowej.",
       "emberfall": {
@@ -38,7 +38,7 @@
       }
     },
     "14": {
-      "name": "Złamany niewolnik elficki",
+      "name": "Przygnębiony elf w niewoli",
       "description": "Skuty elf powoli kuje kwarc, brudne włosy zwisają do ramion, wzrok ma pusty. Na plecach i rękach ślady bata. Odłupuje kwarc i usuwa gruz.",
       "minimum": "Skuty elf powoli kuje kwarc, brudne włosy zwisają do ramion, wzrok ma pusty.",
       "emberfall": {
@@ -55,7 +55,7 @@
       }
     },
     "16": {
-      "name": "Czujny niewolnik ludzki",
+      "name": "Czujny niewolnik z rodu ludzi",
       "description": "Brudny, pokryty bliznami człowiek przykuty długim łańcuchem do ściany. Unosi głowę i czujnie się rozgląda.",
       "minimum": "Brudny, pokryty bliznami człowiek przykuty długim łańcuchem do ściany.",
       "emberfall": {
@@ -63,7 +63,7 @@
       }
     },
     "17": {
-      "name": "Czujny niewolnik elficki",
+      "name": "Czujny elf w niewoli",
       "description": "Kuli się tu skuty elf z brudnymi włosami do ramion. Na szlachetnej twarzy zaschła krew. Nie spuszcza z ciebie oczu.",
       "minimum": "Kuli się tu skuty elf z brudnymi włosami do ramion.",
       "emberfall": {
@@ -217,7 +217,7 @@
       "minimum": "Wódz orków budzący grozę wśród swoich.",
       "emberfall": {
         "name": "Urzhek Rzeźnik",
-        "description": "Urzhek prowadził rzeźnię kuchni twierdzy, stamtąd zabrał tasak na pułkowe zawody. Krwawe zwycięstwa dały mu kapitaństwo. Żołnierze spieszą na wezwanie, widzieli, co ciemne od krwi ostrze robi z wybranymi ofiarami."
+        "description": "Urzhek prowadził rzeźnię kuchni twierdzy, stamtąd zabrał tasak na pułkowe zawody. Krwawe zwycięstwa dały mu kapitaństwo. Żołnierze spieszą na wezwanie, bo widzieli, co ciemne od krwi ostrze robi z wybranymi ofiarami."
       }
     },
     "61": {
@@ -266,11 +266,11 @@
     },
     "72": {
       "name": "Nocny cierń",
-      "description": "Pokurcz zrodzony ze złości Morgotha wysysa światło z powietrza, pozostawiając zimny mrok. Pierwsze pędy odkryto w ciemnych salach Angbandu, dziś korzenie przenikają wiele jaskiń.",
-      "minimum": "Pokurcz zrodzony ze złości Morgotha.",
+      "description": "Poskręcany pęd zrodzony ze złośliwości Morgotha wysysa światło z powietrza, pozostawiając zimny mrok. Pierwsze pędy odkryto w ciemnych salach Angbandu, dziś korzenie przenikają wiele jaskiń.",
+      "minimum": "Poskręcany pęd zrodzony ze złośliwości Morgotha.",
       "emberfall": {
         "description": "Pod haczykowatymi cierniami plączą się czarne łodygi. Nieużywana rura zarosła tak gęsto, że światło ledwie dociera do korzeni. Roślina nie ruszy z miejsca, ale ciężkie kolce karzą każdego w zasięgu.",
-        "minimum": "Pokurcz zrodzony ze złości Varkesha."
+        "minimum": "Poskręcany pęd zrodzony ze złośliwości Varkesha."
       }
     },
     "73": {
@@ -332,7 +332,7 @@
       "minimum": "Potworna osa większa od każdego zwykłego owada, wyhodowana w zatrutych jamach Angbandu.",
       "emberfall": {
         "description": "Skrzydła ogromnej osy wydają zgrzytliwy brzęk. Skręca nieprzewidywalnie wśród swoich, zanim rzuci się z ostrym żądłem. Jad dezorientuje ofiary i utrudnia ocenę otoczenia.",
-        "minimum": "Potworna osa większa od każdego zwykłego owada z zatrutych jam pod twierdzą Karth."
+        "minimum": "Potworna osa, większa od każdego zwykłego owada, wyhodowana w zatrutych jamach pod twierdzą Karth."
       }
     },
     "84": {
@@ -400,7 +400,7 @@
     },
     "101": {
       "name": "Szepczący cień",
-      "description": "Migoczący mrok rozlewa się plamą po salach, mnożąc się przy żerowaniu. Ze środka dobiegają ciche, tęskne głosy — szepty pochłoniętych, wabiących innych do siebie na chłód.",
+      "description": "Migoczący mrok rozlewa się plamą po salach, mnożąc się przy żerowaniu. Ze środka dobiegają ciche, tęskne głosy — szepty pochłoniętych, wabiących innych do siebie w lodowaty chłód.",
       "minimum": "Migoczący mrok rozlewa się plamą po salach, mnożąc się przy żerowaniu.",
       "emberfall": {
         "description": "Na podłodze migocze plama mroku o zarysach wielu ust. Szept nakłada się na szept, głosy zlewają się w jedno. Plama dzieli się, rosnąc, dotyk rani chłodem namacalnej ciemności."
@@ -430,7 +430,7 @@
       "description": "Nietoperz zniekształcony przez zepsucie Morgotha wbrew naturze. Z potwornej głowy sterczą długie zakrzywione kły wysysające siłę z przebitego ciała. Zdumiewająco szybki mimo kalectwa.",
       "minimum": "Nietoperz zniekształcony przez zepsucie Morgotha wbrew naturze.",
       "emberfall": {
-        "description": "Krzywa czaszka i skrzydła upodabniają nietoperza do źle złożonego okazu. Lata znacznie szybciej, niż wygląda. Długie zakrzywione kły wyczerpują ofiarę, osłabiając ją przed kolejnym ciosem.",
+        "description": "Krzywa czaszka i skrzydła upodabniają nietoperza do źle złożonego okazu. Lata znacznie szybciej, niż sugeruje jego wygląd. Długie zakrzywione kły wyczerpują ofiarę, osłabiając ją przed kolejnym ciosem.",
         "minimum": "Nietoperz zniekształcony przez zepsucie Varkesha."
       }
     },
@@ -490,8 +490,8 @@
     },
     "117": {
       "name": "Brodda, pan ludzi Wschodu",
-      "description": "Okrutny Easterling władał żelazną ręką Dor-lóminem po Nirnaeth Arnoediad. Gnębił lud domu Húrina. Przepowiedziano mu śmierć od ostrza Túrina, lecz los się zmienił. Mroczna moc nadal więzi tu jego ducha.",
-      "minimum": "Okrutny Easterling władał żelazną ręką Dor-lóminem po Nirnaeth Arnoediad.",
+      "description": "Okrutny człowiek ze Wschodu władał żelazną ręką Dor-lóminem po Nirnaeth Arnoediad. Gnębił lud domu Húrina. Przepowiedziano mu śmierć od ostrza Túrina, lecz los się zmienił. Mroczna moc nadal więzi tu jego ducha.",
+      "minimum": "Okrutny człowiek ze Wschodu władał żelazną ręką Dor-lóminem po Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Borruk, pan brzegów",
         "description": "Borruk posiadał księgi dłużników trzech okręgów kanału. Po nieudanym powrocie w gnijącym ciele pilnuje zapieczętowanych rachunków. Dotyk odbiera kondycję i siłę, rozkazy spowalniają żywych lub unieruchamiają przy półkach.",
@@ -578,7 +578,7 @@
       "description": "Zaledwie zgęstnienie mroku, plama cienia sunąca pod prąd słabego światła. Ze środka patrzy coś, może niegdyś żywy duch, któremu czary sług Morgotha zostawiły tylko złość i głód. Dotyk niesie ciemność, której nie rozproszy żaden płomień.",
       "minimum": "Ruchoma plama cienia.",
       "emberfall": {
-        "description": "Gęstsza plama cienia porusza się niezależnie od pochodni. Nieudany powrót zostawił zamiast ciała głodny ślad przenikający drzwi. Dotyk rani mrokiem, jasne światło odsłania kruchość pozostałości."
+        "description": "Gęstsza plama cienia porusza się niezależnie od pochodni. Nieudany powrót zostawił zamiast ciała głodny ślad przenikający przez zamknięte drzwi. Dotyk rani mrokiem, jasne światło odsłania kruchość pozostałości."
       }
     },
     "134": {
@@ -601,7 +601,7 @@
     },
     "141": {
       "name": "Rubinowy wąż",
-      "description": "Wielki wąż o lśniącej rubinowej łusce, krewny dawnych smoków ognistych, choć sam nie zieje ogniem. Od żaru jego splotów kamień pęka i się wygina.",
+      "description": "Wielki wąż o lśniącej rubinowej łusce, krewny dawnych smoków ognistych, podobnie jak one zieje ogniem. Od żaru jego splotów kamień pęka i się wygina.",
       "minimum": "Wielki wąż o rubinowej łusce.",
       "emberfall": {
         "description": "Rubinowe fasety okrywają szerokie sploty piecowego węża. Za zębami otwartego pyska żarzą się iskry. Ukąszenie i ognisty wydech niosą żar rodzinnych komór."
@@ -627,7 +627,7 @@
     },
     "145": {
       "name": "Delthaur, Balrog Grozy",
-      "description": "Balrogów zwano „demonami grozy”, ale żaden nie budzi lęku jak Delthaur. Sama obecność napełnia serce bezimienną trwogą, najdzielniejsi uciekają z krzykiem. Najbardziej nienawidzi drążących głębiny ziemi, a mroczne sale mogą kiedyś zapamiętać go pod mroczniejszym imieniem — Zguba Durina.",
+      "description": "Balrogów zwano „demonami grozy”, ale żaden nie budzi lęku jak Delthaur. Sama obecność napełnia serce bezimienną trwogą, najdzielniejsi uciekają z krzykiem. Najbardziej nienawidzi tych, którzy drążą korytarze w głębi ziemi, a mroczne sale mogą kiedyś zapamiętać go pod mroczniejszym imieniem — Zguba Durina.",
       "minimum": "Balrogów zwano „demonami grozy”, ale żaden nie budzi lęku jak Delthaur.",
       "emberfall": {
         "name": "Cindrek, demon popiołu i grozy",
@@ -684,7 +684,7 @@
       "description": "Wielki wąż o łuskach z ciemnym blaskiem ametystu. Sunie przez sale w gęstniejącym cieniu, kto dostrzeże go w półmroku, często tego żałuje, bo tuż za nim idzie ciemność.",
       "minimum": "Wielki wąż o łuskach z ciemnym blaskiem ametystu.",
       "emberfall": {
-        "description": "Na ciężkich splotach ametyst widać tylko w błysku na fasetce. Nim kły się rozsuną, w paszczy wzbiera mrok. Ukąszenie niesie ten sam mrok, podejście grozi równie mocno jak oddech."
+        "description": "Na potężnych splotach węża ametyst połyskuje tylko tam, gdzie na fasetę pada światło. Nim wąż rozewrze szczęki, w jego paszczy wzbiera mrok. Ukąszenie niesie ten sam mrok i jest równie groźne jak oddech węża."
       }
     },
     "162": {
@@ -862,7 +862,7 @@
       "description": "Wielki wąż spoczywa w lodowych głębinach Angbandu od czasów sprzed pierwszego wschodu Słońca. W szafirowych łuskach lśni wewnętrzny szron, powietrze krystalizuje w iskry. Oddech zamraża wojownika na miejscu wraz ze zbroją.",
       "minimum": "Wielki wąż spoczywa w lodowych głębinach Angbandu od czasów sprzed pierwszego wschodu Słońca.",
       "emberfall": {
-        "description": "Pokolenia szronu zmatowiły podłogę wokół szafirowego węża. W przezroczystych niebieskich łuskach migocze uwięzione światło. Mroźne ukąszenie i potężny lodowy wydech chronią dawne legowisko.",
+        "description": "Wieki mrozu zmatowiły podłogę wokół szafirowego węża. W przezroczystych niebieskich łuskach migocze uwięzione światło. Mroźne ukąszenie i potężny lodowy wydech chronią dawne legowisko.",
         "minimum": "Wielki wąż spoczywa w lodowych głębinach twierdzy Karth od czasów sprzed wschodu Słońca."
       }
     },
@@ -880,16 +880,16 @@
       "description": "Koszmarna istota z rodu wampirów, sług Saurona żyjących w mroku. Nietoperze skrzydła bezszelestnie niosą ją przez sale, ukąszenie wysysa siłę i żywotność.",
       "minimum": "Koszmarna istota z rodu wampirów, sług Saurona żyjących w mroku.",
       "emberfall": {
-        "description": "Korytarzem sunie wampir na ciemnych skórzastych skrzydłach. Pazury otwierają długie rany, głodny wzrok tkwi w gardle. Ukąszenie odbiera siłę i kondycję.",
+        "description": "Korytarzem sunie wampir na ciemnych skórzastych skrzydłach. Pazury otwierają długie rany, wygłodniałe spojrzenie spoczywa na gardle ofiary. Ukąszenie odbiera siłę i kondycję.",
         "minimum": "Koszmarna istota z rodu wampirów, sług Saretha żyjących w mroku."
       }
     },
     "194": {
       "name": "Bezimienna istota",
-      "description": "„Głęboko, głęboko pod najdalszymi kopalniami krasnoludów bezimienne istoty podgryzają świat…” Niczym olbrzymia larwa przeżera się przez korzenie ziemi.",
+      "description": "„Głęboko, głęboko pod najgłębszymi kopalniami krasnoludów bezimienne istoty podgryzają świat…” Niczym olbrzymia larwa przeżera się przez korzenie ziemi.",
       "minimum": "Bezimienna istota podobna do olbrzymiej larwy.",
       "emberfall": {
-        "description": "Olbrzymia blada larwa przebija kamień falą mięśni. Kwas pokrywa ciało i trawi zgniecione powierzchnie. Rany miękkiej tkanki zamykają się, gdy przypadkowe tunele prowadzą do nowych komór."
+        "description": "Olbrzymia blada larwa przebija kamień falą mięśni. Kwas pokrywa ciało i trawi zgniecione powierzchnie. Rany miękkiej tkanki zamykają się, gdy larwa na oślep drąży tunele do kolejnych komór."
       }
     },
     "195": {
@@ -898,7 +898,7 @@
       "minimum": "Smok ognisty gromadzący skradzione skarby.",
       "emberfall": {
         "name": "Ravaz Złoty",
-        "description": "Złote łuski Ravaza porysowały ciasne otwory skarbca. Monety i okucia z opuszczonych dzielnic piętrzą się w lśniącym gnieździe. Skrzydlaty smok broni go ogniem i wzrokiem mącącym myśl lub obezwładniającym złodzieja."
+        "description": "Złote łuski Ravaza noszą rysy po przeciskaniu się przez ciasne otwory wentylacyjne skarbca. Z monet i okuć zebranych w opuszczonych dzielnicach usypał lśniące gniazdo. Skrzydlaty smok broni go ogniem i spojrzeniem, które mąci myśli lub obezwładnia złodzieja."
       }
     },
     "196": {
@@ -916,7 +916,7 @@
       "description": "Wygrzewał się w piecach Angbandu od młodości świata i wyrósł ogromny, rubinowe łuski jakby płonęły od środka. Dym snuje się z nozdrzy, od żaru aż boli oddychanie.",
       "minimum": "Pradawny wąż o rubinowej łusce.",
       "emberfall": {
-        "description": "Dym znaczy szczeliny między żarzącymi się rubinowymi łuskami. Latami przy kanałach pieców wąż rósł w żarze, którego unikają inni. Palący zgryz i głębokie wydechy ognia utrudniają podejście do splotów."
+        "description": "Dym znaczy szczeliny między żarzącymi się rubinowymi łuskami. Latami przy kanałach pieców wąż rósł w żarze, którego unikają inni. Palące ukąszenie i głębokie wydechy ognia utrudniają podejście do splotów."
       }
     },
     "202": {
@@ -958,9 +958,9 @@
       "description": "Vallach był wśród Balrogów, które runęły do ataku w Dagor Bragollach, Bitwie Nagłego Płomienia, gdy z Thangorodrimu popłynęły rzeki ognia. Ogromny kształt w ogniu i cieniu mknie zastraszająco szybko, ognistym toporem ścina wrogów, nim wzniosą broń. Niepohamowany gniew może kiedyś ponieść jego i złotego pana ku wspólnej zgubie.",
       "minimum": "Vallach, Balrog Nagłego Płomienia.",
       "emberfall": {
-        "name": "Verrusk, demon Nagłego Płomienia",
+        "name": "Verrusk, demon popiołu i Nagłego Płomienia",
         "description": "Verruska pochłonęła fala ognia, która zniszczyła sterowanie południowych pieców. Demon wciąż się spieszy jak operator ścigający awarię. Płonący topór i rozbrajający bicz torują drogę do niewykonalnego zadania.",
-        "minimum": "Verrusk, demon Nagłego Płomienia."
+        "minimum": "Verrusk, demon popiołu i Nagłego Płomienia."
       }
     },
     "211": {
@@ -985,7 +985,7 @@
       "description": "Pradawny wampir wielkiej mocy, pełen gracji i grozy. Być może służył samej Thuringwethil przed jej upadkiem. Czarne oczy widzą zdobycz we wszystkim, co żyje, dotyk wysysa samą istotę życia.",
       "minimum": "Pradawny wampir wielkiej mocy, pełen gracji i grozy.",
       "emberfall": {
-        "description": "Władca wampirów porusza się z wyważonym wdziękiem kogoś nawykłego do posłuchu. Skrzydła składają się jak odświętny płaszcz, odsłaniając długie celne pazury. Ukąszenie wysysa wszystkie zdolności, osłabia nawet silnych i bystrych."
+        "description": "Władca wampirów porusza się z wyważonym wdziękiem kogoś nawykłego do posłuchu. Skrzydła składają się jak odświętny płaszcz, odsłaniając długie pazury, które rzadko chybiają. Ukąszenie osłabia wszystkie cechy ofiary, choćby miała silne ciało i jasny umysł."
       }
     },
     "214": {
@@ -1003,7 +1003,7 @@
       "minimum": "Gostir, zimny smok z Północy.",
       "emberfall": {
         "name": "Ozhar, Straszliwe Spojrzenie",
-        "description": "Ozhar nauczył się obserwować drzwi składów z komnaty przy zbiorniku chłodzącym. Ledwie drgnie, póki nie spotka spojrzenia obcego. Wzrok miesza, przeraża i więzi zdobycz, dając pazurom i zębom czas zakończyć spotkanie.",
+        "description": "Ozhar nauczył się obserwować drzwi składów z komnaty przy zbiorniku chłodzącym. Ledwie drgnie, póki nie spotka spojrzenia obcego. Jego spojrzenie dezorientuje, przeraża i więzi zdobycz, dając pazurom i zębom czas zakończyć spotkanie.",
         "minimum": "Ozhar, zimny smok z Północy."
       }
     },
@@ -1030,13 +1030,13 @@
       "minimum": "Rauko mgły.",
       "emberfall": {
         "name": "Upiór mgły",
-        "description": "Upiór przenika drzwi bez widocznego ciała. Zrodzony z uszkodzonego zabezpieczenia pary, nadal niesie niebezpieczny osad komory. Niewidzialny prąd zalewa ofiary wyrazistymi, mylącymi wizjami.",
+        "description": "Bezcielesny upiór mgły przenika przez zamknięte drzwi. Zrodzony z uszkodzonego zabezpieczenia pary, nadal niesie niebezpieczny osad komory. Niewidzialny prąd zalewa ofiary wyrazistymi, mylącymi wizjami.",
         "minimum": "Upiór mgły."
       }
     },
     "224": {
       "name": "Szeloba, Pajęczyca Mroku",
-      "description": "Ostatnia i najpotężniejsza córka Ungolianty, Tkaczki Mroku, odziedziczyła nienasycony głód światła. Mrok gęstnieje w jej legowisku, bo wypija blask i tka zeń sieci cienia. Wielka i straszna wyrosła w głębinach Angbandu, mniejsze pająki drżąc składają jej hołd.",
+      "description": "Ostatnia i najpotężniejsza córka Ungolianty, Tkaczki Mroku, odziedziczyła nienasycony głód światła. Mrok gęstnieje w jej legowisku, bo wypija blask i tka zeń sieci cienia. Wielka i straszna wyrosła w głębinach Angbandu, mniejsze pająki drżą i składają jej hołd.",
       "minimum": "Potworna pajęczyca, córka Ungolianty.",
       "emberfall": {
         "name": "Trevethor, Pajęczyca Mroku",
@@ -1085,7 +1085,7 @@
       "minimum": "Wampirza posłanka Saurona i Morgotha.",
       "emberfall": {
         "name": "Nerezza, wampirza posłanka",
-        "description": "Nerezza nosiła zapieczętowane rozkazy między sterowniami maszyny a miastami przypływu. Wciąż ma służbową uprząż skrzydeł z żelaznymi kolcami. Uprzejmość kryje głód, złe spotkania kończą pazury i ukąszenie wysysające wszystkie zdolności.",
+        "description": "Nerezza nosiła zapieczętowane rozkazy między sterowniami maszyny a miastami przypływu. Wciąż ma służbową uprząż skrzydeł z żelaznymi kolcami. Uprzejmość kryje głód, złe spotkania kończą pazury i ukąszenie wysysające wszystkie cechy.",
         "minimum": "Wampirza posłanka Saretha i Varkesha."
       }
     },
@@ -1161,7 +1161,7 @@
       "emberfall": {
         "name": "Ruzzak, Szczęki Pragnienia",
         "description": "Ruzzaka wychowano do pilnowania ostatniego wyjścia i ścigania tych, którzy przemkną. Potężna paszcza rozwiera się wokół mokrych od jadu zębów. W psie wzbiera wściekłość lat spędzonych przy bramie, której nie pozwalano mu przekroczyć.",
-        "minimum": "Olbrzymi wilk u bram twierdzy Karth."
+        "minimum": "Olbrzymi wilk strzegący bram twierdzy Karth."
       }
     },
     "260": {
@@ -1240,7 +1240,7 @@
       "minimum": "Blask gwiazd gromadzi się wokół Pani Gwiazd.",
       "emberfall": {
         "name": "Solen, Pani Gwiazd",
-        "description": "Solen przechowuje ocalałe mapy gwiazd inżynierów pogody, porównuje znaki z niebem przez szczelinę dachu. Blady blask zbiera się nad pracą. Cierpliwie cię ogląda, wybierając pierwsze pytanie."
+        "description": "Solen przechowuje ocalałe mapy gwiazd sporządzone przez inżynierów pogody. Przez wąski otwór w dachu porównuje oznaczenia na mapach z układem gwiazd. Nad mapami zbiera się blady blask. Cierpliwie ci się przygląda, zastanawiając się, o co zapytać najpierw."
       }
     },
     "322": {
@@ -1343,7 +1343,7 @@
       "minimum": "Postać z wąskim ostrzem.",
       "emberfall": {
         "name": "Nerzek, Blade Ostrze",
-        "description": "Nerzek uczył strażników chłodzenia pojedynków, zanim zerwały się więzy powrotu. Szron podąża za wąskim ostrzem. Coraz baczniej śledzi ręce wroga, gotów odpowiedzieć zimną stalą na pochopny cios."
+        "description": "Nerzek uczył sztuki pojedynku strażników komór chłodzących, zanim zerwały się więzy powrotu. Szron podąża za wąskim ostrzem. Coraz baczniej śledzi ręce wroga, gotów odpowiedzieć zimną stalą na pochopny cios."
       }
     },
     "404": {

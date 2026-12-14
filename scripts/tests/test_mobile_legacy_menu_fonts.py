@@ -43,7 +43,7 @@ parts += [function(knowledge,x) for x in ['static void knowledge_init_layout(',
     'static void knowledge_touch_scroll_region(', 'static void knowledge_begin_split_touch_scroll_areas(',
     'static void inventory_browser_group_status(',
     'static bool supply_take_category_return(', 'static void supply_draw_category_return(',
-    'static void inventory_browser_reserve_status(',
+    'static void knowledge_reserve_status(',
     'static bool supply_touch_preview_entry_select_only(',
     'static cptr supply_browser_page_text(', 'static supply_menu_page supply_browser_turn_page(',
     'static int supply_browser_page_tab_col(', 'static int supply_browser_page_token_width(',
@@ -65,7 +65,7 @@ types=declaration('src/cmd/ui/cmd-ui-internal.h',r'struct knowledge_browser_layo
 types+='\ntypedef struct knowledge_browser_layout knowledge_browser_layout;\n'
 types+=declaration(abilities,r'typedef struct ability_browser_skill_tab\s*\{.*?\} ability_browser_skill_tab;')
 types+=declaration(abilities,r'typedef struct ability_browser_layout\s*\{.*?\} ability_browser_layout;')
-types+='\n'+declaration(smithing,r'typedef struct \{\s*int width, margin, tabs, body, footer;.*?\} smith_sheet_layout;')
+types+='\n'+declaration(smithing,r'typedef struct \{\s*int width, margin, tabs, body, footer, action_rows;.*?\} smith_sheet_layout;')
 harness=r"""
 #include <assert.h>
 #include <stdbool.h>
@@ -302,14 +302,16 @@ int main(void) {
   if(Term->wid<55){
    assert(k.status_rows==2);char status[384];Term_clear();
    knowledge_browser_layout footer=k;
-   inventory_browser_reserve_status(&footer,INVENTORY_MENU_GROUP_PACK);
    inventory_browser_group_status(INVENTORY_MENU_GROUP_PACK,0,status,sizeof(status));
+   knowledge_reserve_status(&footer,status);
    knowledge_draw_status(&footer,1,status);
-   assert(strstr(screen[footer.status_row],"Volume 0.0/26.0 qt; 26.0"));
+   const char *volume="Volume 0.0/26.0 qt; 26.0 Available";
+   assert(!strcmp(screen[footer.status_row],strlen(volume)>Term->wid?"V(qt) 0.0/26.0 (+26.0)":volume));
    assert(strstr(screen[footer.prompt_row-1],"Weight 8.3/172.8 lb"));
    assert(footer.entry_rows>=1);
    inventory_browser_group_status(INVENTORY_MENU_GROUP_HARNESS,1,status,sizeof(status));
-   assert(strstr(status,"1.3/21.0 qt")&&strstr(status,"8.3/172.8 lb"));
+   assert(strstr(status,strlen(volume)>Term->wid?"V(qt) 1.3/21.0 (+19.7)":"Volume 1.3/21.0 qt; 19.7 Available"));
+   assert(strstr(status,"8.3/172.8 lb"));
    inventory_browser_group_status(INVENTORY_MENU_GROUP_QUIVER,1,status,sizeof(status));
    assert(strstr(status,"Arrows 23/48 (25 free)")&&strstr(status,"Weight 8.3/172.8 lb"));
   }
@@ -325,7 +327,8 @@ int main(void) {
   ability_browser_layout a;ability_browser_init_layout(&a,19,"A long skill summary that must not consume the body viewport",8,7);
   assert(a.ability_rows>=1&&a.desc_rows>=1);
   assert(a.ability_col+a.ability_w<=Term->wid&&a.desc_col+a.desc_w<=Term->wid);
-  assert(a.desc_row+a.desc_rows<=a.status_row&&a.prompt_row<Term->hgt-reserved_rows);
+  /* The touch-only browser uses a one-past-end prompt boundary. */
+  assert(a.desc_row+a.desc_rows<=a.status_row&&a.prompt_row==Term->hgt-reserved_rows);
   if(Term->hgt<=18)assert(a.summary_rows==1&&a.skill_rows==1);
   if(Term->wid<60)assert(a.stacked);
   Term_clear();ability_browser_draw_skill_summary(&a,8,7,-1);

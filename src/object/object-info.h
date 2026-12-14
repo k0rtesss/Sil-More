@@ -15,6 +15,7 @@ typedef struct object_info_screen_action
 #endif
 
 bool object_info_out(const object_type* o_ptr);
+cptr object_venom_description(void);
 /* Describe the mechanics of a known design, optionally restricted to a
  * subset of its flags. Abilities come from the supplied object. */
 void object_info_effect_text(const object_type* o_ptr, const u32b mask[4],

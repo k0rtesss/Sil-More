@@ -136,10 +136,17 @@ static void check_translated_descriptions(void)
             if (!oath) continue;
             ability_browser_entry entry = special_entry(definition->abilitynum);
             p_ptr->oaths_broken = (byte)(1U << (oath - 1));
-            for (int dead = 0; dead < 2; ++dead) {
+            for (int variant = 0; variant < 4; ++variant) {
+                bool dead = (variant & 1) != 0;
+                assert(lore_set_generic(variant >= 2));
                 p_ptr->is_dead = dead;
                 cptr message = ability_broken_oath_text(definition, oath, dead);
-                assert(!streq(message, dead ? oath_death_message(oath) : oath_permanent_message(oath)));
+                cptr source = dead ? oath_death_message(oath) : oath_permanent_message(oath);
+                assert(!streq(message, lore_text(source)));
+                assert(streq(message, ability_story_text(source)));
+                assert(streq(ui_story_text(source), lore_text(source)));
+                assert(!streq(ability_story_text(oath_reward_text(oath)),
+                    lore_text(oath_reward_text(oath))));
                 ability_browser_desc_line lines[ABILITY_BROWSER_DESC_MAX_LINES];
                 int n = ability_browser_build_description(S_SPC, &entry, lines, 100);
                 char start[32];
@@ -147,6 +154,7 @@ static void check_translated_descriptions(void)
                 strnfmt(start, sizeof(start), "%.*s", bytes, message);
                 assert(description_has(lines, n, start));
             }
+            assert(lore_set_generic(false));
         }
         p_ptr->is_dead = false;
     }
@@ -165,10 +173,10 @@ def main():
     browser = browser.replace('#include "externs.h"\n', "", 1)
     init = ENGINE_FIXTURE[ENGINE_FIXTURE.index("int main(int argc,char** argv)"):]
     init = init[:init.index("    check_templates();")].replace(
-        "assert(argc==3);", "assert(argc==4); ANGBAND_DIR_HELP=argv[3];")
+        "assert(argc==3);", "assert(argc==5); ANGBAND_DIR_HELP=argv[3];")
     source = OUT / "check.c"
     source.write_text(prefix + browser + "\n" + CHECKS + init +
-                      "    check_oaths(); check_translated_descriptions(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
+                      "    ANGBAND_DIR_PREF=argv[4]; check_oaths(); check_translated_descriptions(); lore_cleanup(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
     objects = shlex.split((BUILD / "CMakeFiles/sil-more.dir/objects1.rsp").read_text())
     response = OUT / "objects.rsp"
     response.write_text("\n".join('"' + obj + '"' for obj in objects
@@ -185,7 +193,7 @@ def main():
                     "-Wl,--wrap=controller_prompt_label_no_sticks", "-o", str(exe)],
                    cwd=BUILD, env=env, check=True)
     with tempfile.TemporaryDirectory(prefix="fixture-", dir=OUT) as state:
-        subprocess.run([str(exe), str(ROOT / "lib/edit"), state, str(ROOT / "lib/help")], cwd=state,
+        subprocess.run([str(exe), str(ROOT / "lib/edit"), state, str(ROOT / "lib/help"), str(ROOT / "lib/pref")], cwd=state,
                        env=env, check=True, timeout=15)
 
 

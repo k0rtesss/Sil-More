@@ -267,9 +267,7 @@ static void birth_add_character_title_candidates(void)
         if (!birth_character_is_set(character))
             continue;
 
-        strnfmt(pretty_name, sizeof(pretty_name), "%s%s",
-            c_name + c_info[character].name,
-            c_name + c_info[character].alt_name);
+        character_format_title(pretty_name, sizeof(pretty_name), character, NULL);
         SDL_strlcpy(display_name, pretty_name, sizeof(display_name));
 
 #if defined(__ANDROID__) || defined(SIL_IOS)
@@ -344,7 +342,7 @@ static void birth_select_emit_detail(int race, int character, bool affinities_va
 
     if (character >= 0)
     {
-        char pretty_name[40];
+        char pretty_name[128];
         char title_stars[64];
         char stars[16];
         byte star_attr;
@@ -375,9 +373,7 @@ static void birth_select_emit_detail(int race, int character, bool affinities_va
             power_counts[0], star_attr, ui_text("Weak heroes still alive."));
 #endif
 
-        strnfmt(pretty_name, sizeof(pretty_name), "%s%s",
-            c_name + c_info[character].name,
-            c_name + c_info[character].alt_name);
+        character_format_title(pretty_name, sizeof(pretty_name), character, NULL);
 
 #if defined(__ANDROID__) || defined(SIL_IOS)
         birth_format_character_power(c_info[character].power, true,
@@ -404,7 +400,7 @@ static void birth_select_emit_detail(int race, int character, bool affinities_va
 #if defined(__ANDROID__) || defined(SIL_IOS)
         if (birth_character_is_dead(character))
         {
-            char fallen_name[48];
+            char fallen_name[128];
 
             strnfmt(fallen_name, sizeof(fallen_name), "%s %s",
                 BIRTH_FALLEN_MARK, pretty_name);
@@ -472,14 +468,7 @@ static void birth_select_emit_detail(int race, int character, bool affinities_va
  */
 static void race_aux_hook(birth_menu choice)
 {
-    for (int race = 0; race < z_info->p_max; race++)
-    {
-        if (streq(choice.name, p_name + p_info[race].name))
-        {
-            birth_select_emit_detail(race, -1, false);
-            return;
-        }
-    }
+    birth_select_emit_detail(choice.template_id, -1, false);
 }
 
 /*
@@ -510,26 +499,27 @@ static bool get_player_race(bool open_on_choice_page)
 
     for (i = 0; i < num; i++)
     {
-        menu[i].name = p_name + p_info[i].name;
+        menu[i].name = ui_story_text(p_name + p_info[i].name);
+        menu[i].template_id = i;
         menu[i].ghost = false;
-        menu[i].text = minimum_text_mode ? "" : p_text + p_info[i].text;
+        menu[i].text = minimum_text_mode ? "" : ui_story_text(p_text + p_info[i].text);
         headings[i] = NULL;
     }
 
     /* Group headings: Noldor (its lineages), then the other peoples. */
     if (num > 0)
         headings[0] =
-            "The Noldor \xe2\x80\x94 exiled High Elves "
-            "of three royal houses, whose names you may take:";
+            ui_story_text("The Noldor \xe2\x80\x94 exiled High Elves "
+            "of three royal houses, whose names you may take:");
     if (noldor_count > 0 && noldor_count < num)
-        headings[noldor_count] = "The other free peoples of Beleriand:";
+        headings[noldor_count] = ui_story_text("The other free peoples of Beleriand:");
 
     {
         birth_select_page page = {
-            "The War of the Jewels",   /* title */
-            birth_frame_top,           /* framing line above (accent) */
-            birth_intro_lore,          /* chronicle (white) */
-            birth_frame_bottom,        /* framing/charge below (accent) */
+            ui_story_text("The War of the Jewels"),
+            ui_story_text(birth_frame_top),
+            ui_story_text(birth_intro_lore),
+            ui_story_text(birth_frame_bottom),
             headings,
             0, 0, 0,
             open_on_choice_page        /* back from character -> list page */
@@ -585,14 +575,7 @@ bool birth_character_is_set(int bit) {
 
 static void character_aux_hook(birth_menu choice)
 {
-    for (int character = 0; character < z_info->c_max; character++)
-    {
-        if (streq(choice.name, c_name + c_info[character].name))
-        {
-            birth_select_emit_detail(p_ptr->prace, character, false);
-            return;
-        }
-    }
+    birth_select_emit_detail(p_ptr->prace, choice.template_id, false);
 }
 
 static bool get_character_profile(void)
@@ -605,7 +588,7 @@ static bool get_character_profile(void)
     int max_trait_rows = 0;
     birth_menu* character_menu;
     /* Per-row "welcome + chronicle" text, kept alive for get_player_choice. */
-    static char character_desc_buf[48][1280];
+    static char character_desc_buf[48][2560];
 
     int no_character_flags = 1;
     for (int idx = 0; idx < FLAG_WORDS; ++idx) {
@@ -634,8 +617,8 @@ static bool get_character_profile(void)
         /* Analyze */
         if (birth_character_is_set(i))
         {
-            cptr welcome = c_name + c_info[i].start_string;
-            cptr lore = c_text + c_info[i].text;
+            cptr welcome = minimum_text_mode ? "" : character_display_welcome(i);
+            cptr lore = minimum_text_mode ? "" : character_display_description(i);
             int trait_rows = collect_character_trait_lines(p_ptr->prace, i,
                 false, NULL, 0, NULL);
             int ability_rows = collect_character_starting_abilities(i, NULL,
@@ -649,20 +632,18 @@ static bool get_character_profile(void)
             if (trait_rows > max_trait_rows)
                 max_trait_rows = trait_rows;
 
-            character_menu[character].name = c_name + c_info[i].name;
+            character_menu[character].template_id = i;
+            character_menu[character].name = character_display_name(i, NULL);
             if (minimum_text_mode)
             {
                 character_menu[character].text = "";
             }
             else if (character < (int)N_ELEMENTS(character_desc_buf))
             {
-                if (welcome && welcome[0])
-                    strnfmt(character_desc_buf[character],
-                        sizeof(character_desc_buf[character]), "%s\n\n%s",
-                        welcome, lore);
-                else
-                    strnfmt(character_desc_buf[character],
-                        sizeof(character_desc_buf[character]), "%s", lore);
+                /* strnfmt limits each argument to 1023 bytes. */
+                SDL_snprintf(character_desc_buf[character],
+                    sizeof(character_desc_buf[character]), "%s%s%s",
+                    welcome, welcome[0] ? "\n\n" : "", lore);
                 character_menu[character].text = character_desc_buf[character];
             }
             else
@@ -678,7 +659,7 @@ static bool get_character_profile(void)
     screen_push_touch_pane_hidden();
     {
         birth_select_page page = {
-            "Whose fate will you carry?", /* title (the borrowing voice) */
+            ui_text("Whose fate will you carry?"),
             NULL, NULL, NULL,             /* not book mode: keep the detail panel */
             NULL,
             0, 0, 0,
@@ -702,34 +683,18 @@ static bool get_character_profile(void)
         return (false);
     }
 
-    /* Get character from choice number */
-    character = 0;
-    for (i = 0; i < z_info->c_max; i++)
+    /* A localized label is never a gameplay or save identifier. */
+    i = character_menu[character_choice].template_id;
+    if (i != p_ptr->pcharacter)
     {
-        if (birth_character_is_set(i))
-        {
-            if (character_choice == character)
-            {
-                // if different character to last time, then wipe the history, age,
-                // height, weight
-                if (i != p_ptr->pcharacter)
-                {
-                    int j;
-
-                    p_ptr->history[0] = '\0';
-                    p_ptr->age = 0;
-                    p_ptr->ht = 0;
-                    p_ptr->wt = 0;
-                    for (j = 0; j < A_MAX; j++)
-                    {
-                        p_ptr->stat_base[j] = 0;
-                    }
-                }
-                p_ptr->pcharacter = i;
-            }
-            character++;
-        }
+        p_ptr->history[0] = '\0';
+        p_ptr->age = 0;
+        p_ptr->ht = 0;
+        p_ptr->wt = 0;
+        for (int j = 0; j < A_MAX; j++)
+            p_ptr->stat_base[j] = 0;
     }
+    p_ptr->pcharacter = i;
 
     /* Cache the selected character template */
     current_character_profile = &c_info[p_ptr->pcharacter];

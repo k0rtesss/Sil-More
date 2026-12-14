@@ -1680,8 +1680,12 @@ static void sdl_touch_thumb_render_button(const SDL_FRect* rect,
             char long_label[64];
             sdl_touch_context_label_for_binding(long_binding, long_label,
                 sizeof(long_label));
-            SDL_strlcat(label, "\n", sizeof(label));
-            SDL_strlcat(label, long_label, sizeof(label));
+            /* The catalogue contains individual actions, not every pair
+             * of configurable tap and hold bindings. */
+            char pair[256];
+            strnfmt(pair, sizeof(pair), "%s\n%s", ui_text(label), ui_text(long_label));
+            sdl_touch_pane_draw_button_text_scaled(rect, pair, NULL, text, 0, 0);
+            return;
         }
         sdl_touch_pane_draw_button_text_scaled(rect, label, NULL, text, 0, 0);
         return;

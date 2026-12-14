@@ -9,6 +9,7 @@
 #include "melee/melee-movement.h"
 #include "melee/melee-movement-internal.h"
 #include "melee/melee-util.h"
+#include "ui/ui-language.h"
 
 void warning_message(monster_type* m_ptr)
 {
@@ -191,8 +192,6 @@ void monster_exchange_places(monster_type* m_ptr)
     if (!monster_routine_allows(m_ptr, p_ptr->py, p_ptr->px)) return;
     monster_lore* l_ptr = &l_list[m_ptr->r_idx];
     char m_name1[80];
-    char m_name2[80];
-    char m_name3[80];
 
     int y = m_ptr->fy;
     int x = m_ptr->fx;
@@ -200,8 +199,6 @@ void monster_exchange_places(monster_type* m_ptr)
     bool seen = m_ptr->ml;
 
     monster_desc(m_name1, sizeof(m_name1), m_ptr, 0);
-    monster_desc(m_name2, sizeof(m_name2), m_ptr, 0x21);
-    monster_desc(m_name3, sizeof(m_name3), m_ptr, 0x20);
 
     /* Message */
     msg_format("%^s exchanges places with you.", m_name1);
@@ -243,9 +240,19 @@ void monster_exchange_places(monster_type* m_ptr)
         }
         else
         {
-            // this might be the most complicated auto-grammatical message in the
-            // game...
-            msg_format("You attack %s as %s slips past.", m_name2, m_name3);
+            /* Keep the English log wording. Other languages may need an
+             * entirely different construction for the two pronouns. */
+            cptr key = "You attack your foe as it slips past.";
+            cptr translated = ui_message_text(key);
+            if (translated != key)
+                msg_print_localized(key, translated);
+            else
+            {
+                char object[80], subject[80];
+                monster_desc(object, sizeof(object), m_ptr, 0x21);
+                monster_desc(subject, sizeof(subject), m_ptr, 0x20);
+                msg_format("You attack %s as %s slips past.", object, subject);
+            }
             py_attack_aux(m_ptr->fy, m_ptr->fx, ATT_OPPORTUNITY);
         }
     }

@@ -306,8 +306,8 @@ static bool blessing_remove_curse(char *result_msg, size_t msg_size, byte *resul
             int stacks = CURSE_CURSE_STACK(id);
             int option_line = line;
             /* Display curse name and stacks */
-            char buf[128];
-            char padded[96];
+            char buf[384];
+            char padded[256];
             metarun_display_pad(padded, sizeof padded,
                                 curse_display_name(id), 28);
             if (!menu_letters)
@@ -322,7 +322,7 @@ static bool blessing_remove_curse(char *result_msg, size_t msg_size, byte *resul
 
                 /* Always show description (D:) with wrapping */
                 if (c->text) {
-                    cptr desc = lore_text(cu_text + c->text);
+                    cptr desc = ui_effect_text(cu_text + c->text);
                     Term_gotoxy(6, line);
                     text_out_c(TERM_L_WHITE, desc);
                     line += count_wrapped_lines(desc, wrap_width, 6);
@@ -333,7 +333,7 @@ static bool blessing_remove_curse(char *result_msg, size_t msg_size, byte *resul
                 log_debug("blessing_remove_curse: curse %d (%s) seen=%d power=%d",
                           id, curse_display_name(id), is_seen, (c->power != 0));
                 if (is_seen && c->power) {
-                    cptr power = lore_text(cu_text + c->power);
+                    cptr power = ui_effect_text(cu_text + c->power);
                     Term_gotoxy(6, line);
                     text_out_c(TERM_SLATE, power);
                     line += count_wrapped_lines(power, wrap_width, 6);
@@ -409,10 +409,10 @@ static bool blessing_remove_curse(char *result_msg, size_t msg_size, byte *resul
             if (idx >= 0 && idx < count) {
                 choice = idx;
             } else {
-                bell(ui_text("Invalid selection."));
+                bell("Invalid selection.");
             }
         } else {
-            bell(ui_text("Invalid selection."));
+            bell("Invalid selection.");
         }
     }
 
@@ -608,11 +608,11 @@ static bool blessing_gain_minor(char *result_msg, size_t msg_size, byte *result_
 
                 /* Show both poetic description (E:) and mechanical effect (H:) for selected item */
                 if (c->blessing_text) {
-                    cptr desc = lore_text(cu_text + c->blessing_text);
+                    cptr desc = ui_effect_text(cu_text + c->blessing_text);
                     Term_putstr(6, line++, -1, TERM_L_WHITE, desc);
                 }
                 if (c->blessing_power) {
-                    cptr power = lore_text(cu_text + c->blessing_power);
+                    cptr power = ui_effect_text(cu_text + c->blessing_power);
                     Term_putstr(6, line++, -1, TERM_L_GREEN, power);
                 }
             } else {
@@ -683,10 +683,10 @@ static bool blessing_gain_minor(char *result_msg, size_t msg_size, byte *result_
             if (idx >= 0 && idx < picks) {
                 choice = idx;
             } else {
-                bell(ui_text("Invalid selection."));
+                bell("Invalid selection.");
             }
         } else {
-            bell(ui_text("Invalid selection."));
+            bell("Invalid selection.");
         }
     }
 
@@ -950,7 +950,7 @@ static bool blessing_unlock_major(char *result_msg, size_t msg_size, byte *resul
                 if (lowered == options[i].key) {
                     int cost = major_blessing_cost(options[i].idx);
                     if (cost > available) {
-                        bell(ui_text("Not enough blessing points for that covenant."));
+                        bell("Not enough blessing points for that covenant.");
                         choice_idx = -2; /* Special marker for unaffordable */
                         break;
                     }
@@ -967,7 +967,7 @@ static bool blessing_unlock_major(char *result_msg, size_t msg_size, byte *resul
         }
 
         if (choice_idx < 0) {
-            bell(ui_text("Invalid selection."));
+            bell("Invalid selection.");
             continue;
         }
 
@@ -996,7 +996,7 @@ void open_blessing_exchange(void)
 {
     bool done = false;
     int selected = 0;  /* Track highlighted option: 0=remove curse, 1=minor blessing, 2=major blessing */
-    char status_msg[256] = "";
+    char status_msg[1024] = "";
     byte status_attr = TERM_WHITE;
     bool clear_status_on_next_key = false;
     bool steamdeck = steamdeck_controls_active();
@@ -1206,7 +1206,7 @@ void open_blessing_exchange(void)
         }
 
         if (!menu_letters && !selected_from_confirm) {
-            bell(ui_text("Use navigation and confirm to select in this mode."));
+            bell("Use navigation and confirm to select in this mode.");
             continue;
         }
 
@@ -1255,7 +1255,7 @@ void open_blessing_exchange(void)
             }
             break;
         default:
-            bell(ui_text("Unrecognised option."));
+            bell("Unrecognised option.");
             break;
         }
     }

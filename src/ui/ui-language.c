@@ -22,8 +22,12 @@ typedef struct ui_catalogue {
     cJSON *document;
     ui_catalogue_index strings;
     ui_catalogue_index messages;
+    ui_catalogue_index effects;
+    ui_catalogue_index narrative;
+    ui_catalogue_index emberfall;
     bool attempted;
     serial_catalogue monsters;
+    serial_catalogue characters;
     serial_catalogue abilities;
     cJSON *items;
     ui_catalogue_index item_names;
@@ -39,7 +43,9 @@ static size_t language_index;
 static size_t preferred_language_index;
 /* Explicit English is index zero. Older configurations follow the UI. */
 static size_t ability_language_index = SIZE_MAX;
+static size_t log_language_index = SIZE_MAX;
 static size_t monster_language_index;
+static size_t character_language_index;
 static size_t item_language_index;
 static ui_catalogue *catalogues;
 
@@ -137,8 +143,14 @@ static void clear_catalogue(ui_catalogue *catalogue)
 {
     free(catalogue->strings.entries);
     free(catalogue->messages.entries);
+    free(catalogue->effects.entries);
+    free(catalogue->narrative.entries);
+    free(catalogue->emberfall.entries);
     catalogue->strings = (ui_catalogue_index){0};
     catalogue->messages = (ui_catalogue_index){0};
+    catalogue->effects = (ui_catalogue_index){0};
+    catalogue->narrative = (ui_catalogue_index){0};
+    catalogue->emberfall = (ui_catalogue_index){0};
     cJSON_Delete(catalogue->document);
     catalogue->document = NULL;
 }
@@ -177,6 +189,17 @@ static cJSON *read_catalogue(const char *group, const char *code)
     return document;
 }
 
+static void index_optional(ui_catalogue_index *index, const cJSON *document,
+    const char *group, const char *code, catalogue_format format)
+{
+    const cJSON *entries = cJSON_GetObjectItemCaseSensitive(document, group);
+    if (entries && !index_catalogue(index, entries, code, format)) {
+        free(index->entries);
+        *index = (ui_catalogue_index){0};
+        log_warn("Could not load %s translations for locale '%s'", group, code);
+    }
+}
+
 static const ui_catalogue *load_catalogue(size_t index)
 {
     ui_catalogue *catalogue = catalogue_for(index);
@@ -191,6 +214,12 @@ static const ui_catalogue *load_catalogue(size_t index)
             cJSON_GetObjectItemCaseSensitive(document, "messages"), code, MESSAGE_FORMAT)) {
         clear_catalogue(catalogue);
         log_warn("Could not load UI translations for locale '%s'", code);
+    } else {
+        /* Percentages in authored prose are literal. UI and log variants
+         * can be printf templates, and must match their canonical formats. */
+        index_optional(&catalogue->effects, document, "effects", code, PLAIN_TEXT);
+        index_optional(&catalogue->narrative, document, "narrative", code, PLAIN_TEXT);
+        index_optional(&catalogue->emberfall, document, "emberfall", code, UI_FORMAT);
     }
     return catalogue;
 }
@@ -293,6 +322,100 @@ static void load_serials(serial_catalogue *catalogue, const char *group_name,
     }
 }
 
+const char *character_language(void)
+{
+    size_t count;
+    return tutorial_available_locales(&count)[character_language_index].code;
+}
+
+void character_set_language(const char *code)
+{
+    size_t next = find_language_index(code);
+    if (next == character_language_index) return;
+    character_language_index = next;
+#ifdef USE_SDL
+    sdl_ui_language_changed();
+#endif
+}
+
+static bool character_exists(int id)
+{
+    return z_info && c_info && c_name && id >= 0 && id < z_info->c_max;
+}
+
+static const char *character_field(int id, const char *field)
+{
+    if (!character_language_index || !character_exists(id)) return NULL;
+    ui_catalogue *catalogue = catalogue_for(character_language_index);
+    if (!catalogue) return NULL;
+    serial_catalogue *characters = &catalogue->characters;
+    if (!characters->attempted)
+        load_serials(characters, "characters", character_language(), z_info->c_max);
+    if ((size_t)id >= characters->count) return NULL;
+    const cJSON *entry = characters->entries[id];
+    if (op_ptr && op_ptr->opt[OPT_generic])
+        entry = cJSON_GetObjectItemCaseSensitive(entry, "emberfall");
+    const cJSON *value = cJSON_GetObjectItemCaseSensitive(entry, field);
+    return cJSON_IsString(value) && value->valuestring[0] ? value->valuestring : NULL;
+}
+
+const char *character_display_name(int id, const char *saved_name)
+{
+    if (!character_exists(id)) return saved_name ? saved_name : "";
+    const char *canonical = c_name + c_info[id].name;
+    if (saved_name && !streq(saved_name, canonical)) return saved_name;
+    const char *name = character_field(id, "name");
+    return name ? name : lore_text(canonical);
+}
+
+void character_format_title(char *out, size_t size, int id, const char *saved_name)
+{
+    if (!character_exists(id)) {
+        SDL_strlcpy(out, saved_name ? saved_name : "", size);
+        return;
+    }
+    const char *name = c_name + c_info[id].name;
+    if (!saved_name || streq(saved_name, name)) {
+        const char *title = character_field(id, "title");
+        if (title) {
+            SDL_strlcpy(out, title, size);
+            return;
+        }
+    }
+    const char *suffix = c_name + c_info[id].alt_name;
+    char english[256];
+    strnfmt(english, sizeof(english), "%s%s", saved_name ? saved_name : name,
+        streq(name, suffix) ? "" : suffix);
+    SDL_strlcpy(out, lore_text(english), size);
+}
+
+const char *character_display_welcome(int id)
+{
+    const char *text = character_field(id, "welcome");
+    if (text) return text;
+    return character_exists(id) ? lore_text(c_name + c_info[id].start_string) : "";
+}
+
+const char *character_display_description(int id)
+{
+    const char *text = character_field(id, "description");
+    if (text) return text;
+    return character_exists(id) && c_text ? lore_text(c_text + c_info[id].text) : "";
+}
+
+const char *character_display_history(void)
+{
+    if (!p_ptr || !p_ptr->history[0]) return "";
+    int id = p_ptr->pcharacter;
+    /* Birth stores a bounded copy of the English text. Recognize that copy
+     * even if it was truncated, but leave custom and legacy histories alone. */
+    if (character_exists(id) && c_text
+        && !strncmp(p_ptr->history, c_text + c_info[id].text,
+            sizeof(p_ptr->history) - 1))
+        return character_display_description(id);
+    return p_ptr->history;
+}
+
 static const char *monster_field(int r_idx, const char *field)
 {
     if (!monster_language_index || !z_info || r_idx <= 0) return NULL;
@@ -318,7 +441,7 @@ static const char *monster_field(int r_idx, const char *field)
 const char *monster_display_name(int r_idx)
 {
     const char *name = monster_field(r_idx, "name");
-    return name ? name : r_name + r_info[r_idx].name;
+    return name ? name : lore_text(r_name + r_info[r_idx].name);
 }
 
 const char *monster_translated_description(int r_idx, bool minimum)
@@ -404,8 +527,9 @@ const char *ability_display_lore(const ability_type *ability)
 
 const char *ability_broken_oath_text(const ability_type *ability, int oath_id, bool dead)
 {
-    return dead ? ability_field(ability, "death", oath_death_message(oath_id))
-                : ability_field(ability, "broken", oath_permanent_message(oath_id));
+    cptr source = dead ? oath_death_message(oath_id) : oath_permanent_message(oath_id);
+    if (op_ptr && op_ptr->opt[OPT_generic]) return ability_story_text(source);
+    return ability_field(ability, dead ? "death" : "broken", source);
 }
 
 const char *item_language(void)
@@ -475,11 +599,47 @@ const char *item_text(const char *english)
     return text ? text : english;
 }
 
+void disease_remedy_list(char *out, size_t size, cptr specific, cptr conjunction)
+{
+    /* No identification or inventory lookup. The diagnosis reveals the
+     * remedy, not which unidentified stack contains it. */
+    const struct { int type, subtype; cptr name; } remedies[] = {
+        { TV_FOOD, p_ptr->disease_cure, specific },
+        { TV_FOOD, SV_FOOD_HEALING, "Herb of Healing" },
+        { TV_POTION, SV_POTION_HEALING, "Potion of Healing" },
+        { TV_POTION, SV_POTION_MIRUVOR, "Miruvor" },
+    };
+    if (!out || !size) return;
+    out[0] = '\0';
+    size_t used = 0;
+    for (size_t i = 0; i < N_ELEMENTS(remedies); ++i) {
+        if (!i && (!specific || p_ptr->disease_cure >= DISEASE_HERB_COUNT
+                || p_ptr->disease_cure == SV_FOOD_HEALING
+                || disease_is_angband_plague()))
+            continue;
+        if (used) strnfcat(out, size, &used, "%s",
+            i + 1 == N_ELEMENTS(remedies) ? conjunction : ", ");
+        char name[256];
+        int k = lookup_kind(remedies[i].type, remedies[i].subtype);
+        if (!k || !object_kind_translated_name(name, sizeof(name), k)) {
+            if (!i) strnfmt(name, sizeof(name), "Herb of %s", specific);
+            else strnfmt(name, sizeof(name), "%s", lore_text(remedies[i].name));
+        }
+        strnfcat(out, size, &used, "%s", name);
+    }
+}
+
 static const char *catalogue_text(size_t index, const char *english)
 {
     if (!english || !*english) return english;
     const ui_catalogue *catalogue = load_catalogue(index);
-    if (!catalogue) return english;
+    /* Resolve English at the template boundary too. A translated log or
+     * independent character language can share the same rendering surface. */
+    if (!catalogue) return lore_text(english);
+    if (op_ptr && op_ptr->opt[OPT_generic]) {
+        const char *variant = find_text(&catalogue->emberfall, english);
+        if (variant != english) return variant;
+    }
     const char *text = find_text(&catalogue->strings, english);
     return text == english ? find_text(&catalogue->messages, english) : text;
 }
@@ -489,16 +649,102 @@ const char *ui_text(const char *english)
     return catalogue_text(language_index, english);
 }
 
+static const char *catalogue_story(size_t index, const char *english)
+{
+    if (!english || !*english) return english;
+    const char *story = lore_text(english);
+    const ui_catalogue *catalogue = load_catalogue(index);
+    return catalogue ? find_text(&catalogue->narrative, story) : story;
+}
+
+const char *ui_story_text(const char *english)
+{
+    return catalogue_story(language_index, english);
+}
+
+const char *ability_story_text(const char *english)
+{
+    return catalogue_story(active_ability_language(), english);
+}
+
+/* At this point text may be a reflowed line, a formatted message, or a
+ * mixture of independently selected languages. Never run English name
+ * substitutions on such fragments. Keep the English fallback for complete
+ * authored fields and for the original all-English rendering path. */
+const char *ui_render_text(const char *text)
+{
+    if (!text || !*text || !op_ptr || !op_ptr->opt[OPT_generic]) return text;
+    if (language_index || monster_language_index || character_language_index
+        || item_language_index || active_ability_language()
+        || (log_language_index != SIZE_MAX && log_language_index)
+        || !streq(tutorial_language(), "en"))
+        return lore_has_description(text) ? lore_text(text) : text;
+    return lore_text(text);
+}
+
+const char *ui_effect_text(const char *english)
+{
+    if (!english || !*english) return english;
+    const char *story = lore_text(english);
+    const ui_catalogue *catalogue = load_catalogue(language_index);
+    if (!catalogue) return story;
+    const char *text = find_text(&catalogue->effects, story);
+    if (text != story || story == english) return text;
+    /* Mechanical effects are shared even when the English variant
+     * expresses the same modifier differently. */
+    text = find_text(&catalogue->effects, english);
+    return text != english ? text : story;
+}
+
 const char *ability_text(const char *english)
 {
     return catalogue_text(active_ability_language(), english);
 }
 
+static size_t active_log_language(void)
+{
+    return log_language_index == SIZE_MAX ? language_index : log_language_index;
+}
+
+const char *log_language(void)
+{
+    size_t count;
+    return tutorial_available_locales(&count)[active_log_language()].code;
+}
+
+const char *log_preferred_language(void)
+{
+    return log_language_index == SIZE_MAX ? "ui" : log_language();
+}
+
+void log_set_language(const char *code)
+{
+    size_t next = code && streq(code, "ui") ? SIZE_MAX : find_language_index(code);
+    if (next == log_language_index) return;
+    log_language_index = next;
+#ifdef USE_SDL
+    sdl_ui_language_changed();
+#endif
+}
+
+/* Explicit fragments may share UI labels. Automatic message translation
+ * stays restricted to the messages table to avoid translating user text. */
+const char *log_text(const char *english)
+{
+    return catalogue_text(active_log_language(), english);
+}
+
 const char *ui_message_text(const char *english)
 {
     if (!english || !*english) return english;
-    const ui_catalogue *catalogue = load_catalogue(language_index);
-    return catalogue ? find_text(&catalogue->messages, english) : english;
+    const ui_catalogue *catalogue = load_catalogue(active_log_language());
+    if (!catalogue) return english;
+    const char *text = find_text(&catalogue->messages, english);
+    if (text != english && op_ptr && op_ptr->opt[OPT_generic]) {
+        const char *variant = find_text(&catalogue->emberfall, english);
+        if (variant != english) return variant;
+    }
+    return text;
 }
 
 void ui_language_cleanup(void)
@@ -511,6 +757,8 @@ void ui_language_cleanup(void)
         clear_items(&catalogues[i]);
         free(catalogues[i].monsters.entries);
         cJSON_Delete(catalogues[i].monsters.document);
+        free(catalogues[i].characters.entries);
+        cJSON_Delete(catalogues[i].characters.document);
         free(catalogues[i].abilities.entries);
         cJSON_Delete(catalogues[i].abilities.document);
     }

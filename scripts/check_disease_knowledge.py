@@ -33,7 +33,14 @@ static void p_text_out_c(byte color,cptr s) {(void)color;p_text_out(s);}
 int consumable_healing_points(const object_type *item) {
     ++healing_previews;return item->sval==SV_FOOD_HEALING?20:0;
 }
-static char s[100][200], t[100][200];
+/* The catalogue-independent fixture exercises English fallback names. */
+cptr ui_text(cptr key) {return key;}
+cptr lore_text(cptr key) {return key;}
+s16b lookup_kind(int type, int subtype) {(void)type;(void)subtype;return 0;}
+bool object_kind_translated_name(char *name, size_t size, int kind) {
+    (void)name;(void)size;(void)kind;return false;
+}
+static char s[100][200], t[100][1024];
 static bool good[100];
 '''
 
@@ -43,16 +50,16 @@ int main(void) {
     p_ptr->diseased=100;p_ptr->disease_name=1;p_ptr->disease_cure=SV_FOOD_HEALING;
     rolls[0]=1;assert(rows()==1 && calls==1);
     assert(!strcmp(s[0],"Disease: Unknown") && strstr(t[0],"Herb cure: Unknown"));
-    assert(strstr(t[0],"herb of Healing cures every disease") && !good[0]);
+    assert(strstr(t[0],"Remedies for all diseases: Herb of Healing") && !good[0]);
     calls=0;rolls[0]=0;rolls[1]=1;assert(rows()==1 && calls==2);
     assert(strstr(s[0],disease_name()) && strstr(t[0],"Herb cure: Unknown"));
     calls=0;rolls[0]=1;assert(rows()==1 && calls==1);
     assert(strstr(s[0],disease_name()) && strstr(t[0],"Herb cure: Unknown"));
     calls=0;rolls[0]=0;assert(rows()==1 && calls==1);
-    assert(strstr(t[0],"Cure: a herb of Healing") && strstr(t[0],"usual effects"));
+    assert(strstr(t[0],"Cures: Herb of Healing") && strstr(t[0],"no nourishment or other effects"));
     calls=0;assert(rows()==1 && !calls);
     p_ptr->disease_knowledge=0;p_ptr->active_ability[S_PER][PER_ALCHEMY]=true;
-    assert(rows()==1 && !calls && strstr(t[0],"Cure: a herb of Healing"));
+    assert(rows()==1 && !calls && strstr(t[0],"Cures: Herb of Healing"));
     object_type herb={.k_idx=1,.tval=TV_FOOD,.sval=SV_FOOD_HEALING,.number=1};
     assert(!describe_consumable_healing(&herb) && !output[0] && !healing_previews);
     kinds[1].aware=true;
@@ -73,7 +80,7 @@ int main(void) {
             assert(rows()==1 && !calls && strstr(s[0],disease_name()));
             assert(strstr(t[0],disease_cure_name()) && strlen(t[0])<sizeof(t[0])-1);
             if(name==DISEASE_ANGBAND_PLAGUE)
-                assert(strstr(t[0],"Herb cure: Healing only") && strstr(t[0],"Miruvor"));
+                assert(strstr(t[0],"Herb cure: Herb of Healing only") && strstr(t[0],"Miruvor"));
             else
                 assert(strstr(t[0],"Healing") && strstr(t[0],"Miruvor"));
             output[0]=0;assert(describe_consumable_healing(&herb));
@@ -105,7 +112,7 @@ def main():
                         ["disease_name", "disease_is_angband_plague", "disease_cure_name", "disease_identify", "disease_herb_matches"])
     rows = "static int rows(void) {int i=0,j;\n" + menu + "\nreturn i;\n}\n"
     source = OUT / "check.c"
-    source.write_text(PRELUDE + helpers + rows
+    source.write_text(PRELUDE + helpers + function("src/ui/ui-language.c", "disease_remedy_list") + rows
                       + function("src/object/object-info.c", "describe_consumable_healing")
                       + TESTS, encoding="utf-8")
     env = os.environ.copy()

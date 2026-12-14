@@ -943,7 +943,7 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
                 else
                 {
                     /* Get the monster name ("a kobold") */
-                    monster_desc(m_name, sizeof(m_name), m_ptr, 0x08);
+                    monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0x08);
                 }
 
                 /* Hack -- track this monster race */

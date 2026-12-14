@@ -37,6 +37,14 @@ def check(language, locale, english, keys):
     assert locale["version"] == 1 and locale["language"] == language
     assert set(locale["lessons"]) == {lesson["id"] for lesson in english["lessons"]}
     placeholders = lambda text: sorted(re.findall(r"\{[^}]*\}", text))
+    story = dict(json.loads((ROOT / "lib/pref/generic_lore_help.json").read_bytes())["descriptions"])
+    titles = {
+        "status.song_elbereth_effect", "menu.halls", "tale.silmaril", "tale.escape",
+        "monster.rf4_noldorbane", "monster.rf4_sindarbane"}
+    titles.update(f"ability.{i}.preview" for i in (140, 154, 160, 161, 165))
+    titles.update(f"effect.{i}" for i in (313, 316, 401))
+    titles.update(f"terrain.{i}" for i in range(76, 80))
+    titles.update(f"quest.{i}" for i in range(1, 7))
     count = 0
     for lesson in english["lessons"]:
         translated = locale["lessons"][lesson["id"]]
@@ -44,6 +52,24 @@ def check(language, locale, english, keys):
         assert translated["title"].strip() and len(translated["title"].encode("utf-8")) < 320
         assert not BAD_TEXT.search(translated["title"]), (language, lesson["id"])
         check_alphabet(language, translated["title"], lesson["id"])
+        alt = translated.get("emberfall", {})
+        if lesson["id"] in titles:
+            title = alt["title"]
+            assert title.strip() and len(title.encode("utf-8")) < 320, (language, lesson["id"])
+            check_alphabet(language, title, lesson["id"])
+        if "steps" in alt:
+            assert len(alt["steps"]) == len(lesson["steps"]), (language, lesson["id"])
+        for i, step in enumerate(lesson["steps"]):
+            if step["text"] not in story:
+                continue
+            text = alt["steps"][i]
+            where = (language, lesson["id"], i, "Emberfall")
+            source = story[step["text"]]
+            assert text and text != source and not BAD_TEXT.search(text), where
+            assert len(text.encode("utf-8")) < 3072, where
+            check_alphabet(language, text, where)
+            assert placeholders(text) == placeholders(source), where
+            assert sorted(DICE.findall(text)) == sorted(DICE.findall(source)), where
         assert len(translated["steps"]) == len(lesson["steps"]), lesson["id"]
         for source, text in zip(lesson["steps"], translated["steps"]):
             assert text.strip(), lesson["id"]
@@ -65,9 +91,12 @@ def check(language, locale, english, keys):
             count += 1
     for group in ("strings", "patterns"):
         assert set(locale[group]) == keys[group], (language, group)
-        for source, text in locale[group].items():
+        extra = locale["emberfall"][group]
+        assert extra.keys() <= locale[group].keys(), (language, group)
+        for source, text in (*locale[group].items(), *extra.items()):
             formats = lambda value: re.findall(r"%(?:%|[+\-.\d]*[dsuf])", value)
             assert formats(source) == formats(text), source
+            assert source.count("%dd%d") == text.count("%dd%d"), (language, source, "damage dice")
             assert text.strip() and not BAD_TEXT.search(text), source
             check_alphabet(language, text, source)
     print(f"{language} tutorial catalogue: PASS ({len(locale['lessons'])} lessons, {count} pages)")
@@ -93,15 +122,35 @@ def main():
     tags = re.compile(r"</?[atyngvru]>|</>")
     for code, locale in locales.items():
         check(code, locale, english, keys)
+        for hint in ("Select the item, then choose %s.", "Select the required item and choose %s.",
+                     "Choose a %s row, then confirm the change."):
+            assert hint in locale["strings"], (code, "menu hint", hint)
         reference = references[code]
         assert reference["version"] == 1 and reference["language"] == code
+        ui = json.loads((help_dir / f"ui.{code}.json").read_text(encoding="utf-8"))["strings"]
+        active = "- Tab chooses among equipped/Harness gear; ready Pack weapons first."
+        assert "Tab" in reference["help"][active], (code, "active gear shortcut")
+        bindings = "Current bindings (Options > Input Options > Keyboard Input)"
+        for menu in ("Options", "Input Options", "Keyboard Input"):
+            assert ui[menu] in reference["help"][bindings], (code, "keyboard menu", menu)
+        for action in ("Move to Harness", "Store in Pack"):
+            label = ui[action]
+            for lesson in english["lessons"]:
+                for step, text in zip(lesson["steps"], locale["lessons"][lesson["id"]]["steps"]):
+                    if action in step["text"]:
+                        assert label in text, (code, lesson["id"], "inventory command", label)
+            help_line = "- Inventory offers Move to Harness or Store in Pack for suitable gear."
+            assert label in reference["help"][help_line], (code, "inventory help", label)
         device = {**reference.get("device", {}), **locale.get("device", {})}
         assert set(reference["help"]) == expected_help, (code, "help pages")
         assert set(device) == expected_device, (code, "device tutorials")
         for source, translated in reference["help"].items():
             binding = HELP_KEY_BINDING.search(source)
             assert not binding or binding[0] in translated, (code, source, "keyboard shortcut")
-        for source, translated in (*reference["help"].items(), *device.items()):
+        themed = reference["emberfall"]["help"]
+        assert themed.keys() == references["ru"]["emberfall"]["help"].keys(), code
+        assert themed.keys() <= reference["help"].keys(), code
+        for source, translated in (*reference["help"].items(), *themed.items(), *device.items()):
             check_alphabet(code, translated, source, source)
             assert translated.strip() and not BAD_TEXT.search(translated), (code, source)
             assert "▁" not in translated and "<unk>" not in translated, (code, source, "unconverted text")

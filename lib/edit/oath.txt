@@ -24,7 +24,7 @@ O:0:None
 T:No binding oath
 D:You have taken no oath and are free to act as you choose.
 P:I swear no binding words.
-F:None
+F:No actions forbidden
 R:Freedom of choice
 S:0:0:0:0
 
@@ -50,7 +50,7 @@ O:2:Oath of Silence
 T:To maintain grim silence
 D:A vow of absolute silence, taken by those who would enter and leave Angband as they came—wordless and grim. This oath embodies the stoic determination of proven warriors.
 P:I swear to leave Angband as I came, grim and silent, speaking no word and raising no song in these dark halls.
-F:Sing any song or make any vocal utterance
+F:The vow forbids using your voice. Singing any song breaks it.
 R:+1 Dexterity—Stoic fortitude and inner resilience
 A:8:3
 S:0:1:0:0
@@ -67,7 +67,7 @@ O:3:Oath of Iron
 T:To face Morgoth with unwavering courage
 D:An oath of absolute resolve, sworn by those who will not be turned aside from their purpose by any force or fear. You pledge to face even the Dark Lord himself.
 P:I swear that none will daunt me from facing Morgoth forthwith, and I shall not flee upward until a Silmaril is won.
-F:Go up stairs or flee the depths without possessing a Silmaril
+F:Go up ordinary stairs or flee the depths without a Silmaril. The return stairs from Utumno are exempt.
 R:+1 Constitution—Unbreakable fortitude and endurance
 A:8:4
 S:0:0:1:0  

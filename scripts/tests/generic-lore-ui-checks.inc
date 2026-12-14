@@ -57,7 +57,8 @@ static void check_generic_ui(void)
                 for (size_t field = 0; field < N_ELEMENTS(offsets); ++field) {
                     char adapted[8192], expected[8192];
                     cptr raw = b_text + offsets[field];
-                    cptr display = ability_menu_controller_text(raw, adapted, sizeof(adapted));
+                    /* The browser selects the story before adapting key labels. */
+                    cptr display = ability_menu_controller_text(lore_text(raw), adapted, sizeof(adapted));
                     assert(strcmp(raw, display));
                     if (!controller)
                         assert(!strcmp(display, lore_text(raw)));
@@ -142,7 +143,9 @@ static void check_generic_ui(void)
     printf("Actual item UI: %d base kinds and %d egos select rewritten variants before formatting PASS\n", kinds, egos);
 }
 
-static void check_generic_quest_ui(void)
+extern void quest_story_replace_tulkas(cptr* texts, int count);
+
+static void check_generic_quest_ui(bool localized)
 {
     int fields = 0;
     for (int generic = 0; generic < 2; ++generic) {
@@ -151,7 +154,9 @@ static void check_generic_quest_ui(void)
             u32b offsets[] = { quest_info[i].init_text, quest_info[i].completion_text };
             for (int field = 0; field < 2; ++field) {
                 if (!offsets[field]) continue;
-                cptr expected = lore_text(q_text + offsets[field]);
+                cptr raw = q_text + offsets[field];
+                cptr expected = localized ? ui_story_text(raw) : lore_text(raw);
+                if (localized) assert(strcmp(expected, lore_text(raw)));
                 int count = 0;
                 cptr* texts = field ? extract_quest_completion_texts(i, &count)
                                    : extract_quest_init_texts(i, &count);
@@ -159,19 +164,27 @@ static void check_generic_quest_ui(void)
                 for (int line = 0; line < count; ++line) {
                     cptr newline = strchr(expected, '\n');
                     size_t length = newline ? (size_t)(newline - expected) : strlen(expected);
+                    assert(length < SDL_BOOK_PARA_LEN);
                     assert(strlen(texts[line]) == length);
                     assert(!strncmp(texts[line], expected, length));
                     expected += length + (newline != NULL);
-                    mem_free((void*)texts[line]);
                 }
                 assert(!*expected);
-                mem_free(texts);
+                if (localized && i == QUEST_ID_TULKAS) {
+                    quest_story_replace_tulkas(texts, count);
+                    for (int line = 0; line < count; ++line) {
+                        assert(!strstr(texts[line], "[monster name]"));
+                        assert(!strstr(texts[line], "[artifact name]"));
+                        assert(strlen(texts[line]) < SDL_BOOK_PARA_LEN);
+                    }
+                }
+                free_quest_texts(texts, count);
                 ++fields;
             }
         }
     }
     assert(lore_set_generic(true));
-    printf("Actual quest UI: %d on/off introductions/completions preserve every paragraph and marker PASS\n", fields);
+    if (!localized) printf("Actual quest UI: %d on/off introductions/completions preserve every paragraph and marker PASS\n", fields);
 }
 
 static void check_generic_help_ui(void)
@@ -277,7 +290,7 @@ static void check_minimum_text_ui(void)
             SDL_strlcat(joined, " ", sizeof(joined));
         }
         generic_normalize(joined, normalized, sizeof(normalized));
-        generic_normalize(ability_menu_controller_text(b_text + ability->effect,
+        generic_normalize(ability_menu_controller_text(lore_text(b_text + ability->effect),
             adapted, sizeof(adapted)), expected, sizeof(expected));
         if (!strstr(normalized, expected)) {
             fprintf(stderr, "Missing minimum-text ability effect %d: %s\n", i, expected);

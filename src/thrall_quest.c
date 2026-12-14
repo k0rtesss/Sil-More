@@ -496,33 +496,21 @@ static void thrall_text_to_prompt_desc(cptr src, char* dst, size_t dstsz)
     dst[di] = '\0';
 }
 
-static void thrall_print_collapsed_message(cptr text)
-{
-    char msg_buf[512];
-
-    thrall_text_to_prompt_desc(text, msg_buf, sizeof(msg_buf));
-    msg_print(msg_buf);
-}
-
-static void show_thrall_dialog(monster_type* m_ptr, const char* fmt_text,
+static void show_thrall_text(monster_type* m_ptr, cptr text,
     bool full_story)
 {
-    char text_buf[2048];
-    cptr texts[1];
+    cptr texts[] = { text };
     cptr title;
     byte title_color;
 
-    format_thrall_quest_text(m_ptr, lore_text(fmt_text), text_buf, sizeof(text_buf));
-    texts[0] = text_buf;
-
     if (m_ptr->r_idx == R_IDX_ALERT_ELF_THRALL)
     {
-        title = "An Elven Thrall";
+        title = ui_text("An Elven Thrall");
         title_color = TERM_L_BLUE;
     }
     else
     {
-        title = "A Human Thrall";
+        title = ui_text("A Human Thrall");
         title_color = TERM_YELLOW;
     }
 
@@ -541,6 +529,14 @@ static void show_thrall_dialog(monster_type* m_ptr, const char* fmt_text,
     }
     else
         quest_typewriter_menu_pages(title, texts, 1, title_color, TERM_WHITE, 1);
+}
+
+static void show_thrall_dialog(monster_type* m_ptr, const char* fmt_text,
+    bool full_story)
+{
+    char text_buf[2048];
+    format_thrall_quest_text(m_ptr, lore_text(fmt_text), text_buf, sizeof(text_buf));
+    show_thrall_text(m_ptr, text_buf, full_story);
 }
 
 #define THRALL_TEXT_VARIANTS 6
@@ -580,8 +576,7 @@ void thrall_quest_show_request_story(monster_type* m_ptr)
 static void thrall_thanks_dialog(monster_type* m_ptr)
 {
     int variant = rand_int(THRALL_TEXT_VARIANTS);
-    char text_buf[1024];
-    char msg_buf[220];
+    char msg_buf[1024];
     cptr text;
 
     if (m_ptr->r_idx == R_IDX_ALERT_ELF_THRALL)
@@ -594,8 +589,7 @@ static void thrall_thanks_dialog(monster_type* m_ptr)
         msg_print("The thrall thanks you.");
         return;
     }
-    format_thrall_quest_text(m_ptr, text, text_buf, sizeof(text_buf));
-    thrall_text_to_prompt_desc(text_buf, msg_buf, sizeof(msg_buf));
+    thrall_text_to_prompt_desc(text, msg_buf, sizeof(msg_buf));
     msg_print(msg_buf);
 }
 
@@ -1591,7 +1585,6 @@ static int count_elven_identify_targets(void)
 static bool identify_elven_carried_items(void)
 {
     int hidden_count = count_elven_identify_targets();
-    char dialog_text[512];
 
     if (hidden_count <= 0)
         return false;
@@ -1624,11 +1617,9 @@ static bool identify_elven_carried_items(void)
             ident(o_ptr);
     }
 
-    strnfmt(dialog_text, sizeof(dialog_text),
-        "The elven thrall names old scents, colors, and hidden virtues with a memory no darkness has wholly broken.\n\n"
+    msg_print(
+        "The elven thrall names old scents, colors, and hidden virtues with a memory no darkness has wholly broken. "
         "Your carried potions, gems, and herbs are revealed.");
-
-    thrall_print_collapsed_message(dialog_text);
 
     return true;
 }
@@ -1744,7 +1735,6 @@ bool upgrade_broken_item(int slot)
 {
     char old_name[80];
     char new_name[80];
-    char dialog_text[1024];
 
     if (!repair_damaged_item_internal(
             slot, old_name, sizeof(old_name), new_name, sizeof(new_name)))
@@ -1752,13 +1742,11 @@ bool upgrade_broken_item(int slot)
         return false;
     }
 
-    strnfmt(dialog_text, sizeof(dialog_text),
-        "The thrall takes %s in scarred hands, and his fingers move with an old, half-forgotten surety.\n\n"
-        "He murmurs words under his breath, and a pale light kindles along the metal...\n\n"
+    msg_format(
+        "The thrall takes %s in scarred hands, and his fingers move with an old, half-forgotten surety. "
+        "He murmurs words under his breath, and a pale light kindles along the metal... "
         "It is remade as %s!",
         old_name, new_name);
-
-    thrall_print_collapsed_message(dialog_text);
 
     return true;
 }
@@ -1812,7 +1800,6 @@ static bool sanctify_item(int slot)
     bool removed_curse = false;
     bool removed_jinx = false;
     char o_name[80];
-    char dialog_text[1024];
 
     if (!o_ptr || !o_ptr->k_idx)
         return false;
@@ -1841,34 +1828,32 @@ static bool sanctify_item(int slot)
 
     if (removed_curse && removed_jinx)
     {
-        strnfmt(dialog_text, sizeof(dialog_text),
-            "The elven thrall lays gentle hands upon %s, and a clear light runs through it.\n\n"
+        msg_format(
+            "The elven thrall lays gentle hands upon %s, and a clear light runs through it. "
             "Its curse is lifted, and every jinx upon it is wholly broken.",
             o_name);
     }
     else if (removed_curse)
     {
-        strnfmt(dialog_text, sizeof(dialog_text),
-            "The elven thrall murmurs words of ancient grace over %s.\n\n"
+        msg_format(
+            "The elven thrall murmurs words of ancient grace over %s. "
             "Its curse is lifted.",
             o_name);
     }
     else if (had_curse)
     {
-        strnfmt(dialog_text, sizeof(dialog_text),
-            "The elven thrall studies %s in silence, and a pale brightness strips one layer of malice away.\n\n"
+        msg_format(
+            "The elven thrall studies %s in silence, and a pale brightness strips one layer of malice away. "
             "Its jinx is broken, but the deeper curse remains.",
             o_name);
     }
     else
     {
-        strnfmt(dialog_text, sizeof(dialog_text),
-            "The elven thrall breathes softly over %s, and the spite laid upon it unravels.\n\n"
+        msg_format(
+            "The elven thrall breathes softly over %s, and the spite laid upon it unravels. "
             "Its jinx is wholly broken.",
             o_name);
     }
-
-    thrall_print_collapsed_message(dialog_text);
 
     return true;
 }
@@ -1950,7 +1935,7 @@ bool reveal_random_artifact(void)
     }
 
     msg_format("The thrall speaks of %d ancient %s.",
-        reveal_count, reveal_count == 1 ? "thing" : "things");
+        reveal_count, log_text(reveal_count == 1 ? "thing" : "things"));
     for (i = 0; i < reveal_count; i++)
         msg_format("You learn of %s.", o_names[i]);
     msg_print("These names will remain known to later heroes in this tale.");
@@ -1973,13 +1958,12 @@ static bool thrall_diagnose_disease(void)
         return false;
 
     p_ptr->disease_knowledge = DISEASE_KNOWN_NAME | DISEASE_KNOWN_CURE;
-    msg_format("The thrall recognises your illness as %s.", disease_name());
-    if (disease_is_angband_plague())
-        msg_print("\"Healing is the only herb that cures this plague. Potions of Healing or Miruvor also cure it.\"");
-    else
-        msg_format("\"A herb of %s%s, or a potion of Healing or Miruvor, will cure it.\"",
-            disease_cure_name(), p_ptr->disease_cure == SV_FOOD_HEALING
-                ? "" : " or Healing");
+    msg_format("The thrall recognises your illness as %s.",
+        log_text(lore_text(disease_name())));
+    char remedies[768];
+    disease_remedy_list(remedies, sizeof(remedies), disease_cure_name(),
+        log_text(" or "));
+    msg_format("“These remedies will cure you: %s.”", remedies);
     msg_print("\"A cure herb restores the attributes lost to disease; its usual effects and nourishment do not apply.\"");
     return true;
 }
@@ -2211,10 +2195,13 @@ static bool offer_thrall_reward(monster_type* m_ptr, bool pending_reward)
         case THRALL_REWARD_CURE_HERB:
             if (p_ptr->diseased && disease_is_angband_plague())
             {
-                show_thrall_dialog(m_ptr,
-                    "\"I cannot cure Angband Plague. I have no herb potent enough for it.\"\n\n"
-                    "\"You must find a herb of Healing, a potion of Healing, or Miruvor. "
-                    "I can still offer you another gift.\"", true);
+                char remedies[768], text[2048];
+                disease_remedy_list(remedies, sizeof(remedies), NULL, ui_text(" or "));
+                strnfmt(text, sizeof(text),
+                    ui_text("\"I cannot cure %s. I have no herb potent enough for it.\"\n\n"
+                        "\"You must find one of these remedies: %s. I can still offer you another gift.\""),
+                    ui_text(lore_text(disease_name())), remedies);
+                show_thrall_text(m_ptr, text, true);
                 break;
             }
             if (thrall_provide_cure_herb())

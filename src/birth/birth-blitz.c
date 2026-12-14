@@ -341,7 +341,7 @@ NavResult blitz_character_creation(void)
 
 static cptr blitz_curse_name_str(int id)
 {
-    cptr raw = cu_name + cu_info[id].name;
+    cptr raw = ui_effect_text(cu_name + cu_info[id].name);
     if (strncmp(raw, "Curse of ", 9) == 0)
         raw += 9;
     return raw;
@@ -351,7 +351,7 @@ static cptr blitz_blessing_name_str(int id)
 {
     if (cu_info[id].blessing_name)
     {
-        cptr raw = cu_name + cu_info[id].blessing_name;
+        cptr raw = ui_effect_text(cu_name + cu_info[id].blessing_name);
         if (strncmp(raw, "Blessing of ", 12) == 0)
             raw += 12;
         return raw;
@@ -525,11 +525,11 @@ static void blitz_add_effect_details(int id, bool blessing,
     cu = &cu_info[id];
     name = blessing ? blitz_blessing_name_str(id) : blitz_curse_name_str(id);
     desc = blessing
-        ? (cu->blessing_text ? lore_text(cu_text + cu->blessing_text) : "")
-        : (cu->text ? lore_text(cu_text + cu->text) : "");
+        ? (cu->blessing_text ? ui_effect_text(cu_text + cu->blessing_text) : "")
+        : (cu->text ? ui_effect_text(cu_text + cu->text) : "");
     power = blessing
-        ? (cu->blessing_power ? lore_text(cu_text + cu->blessing_power) : "")
-        : (cu->power ? lore_text(cu_text + cu->power) : "");
+        ? (cu->blessing_power ? ui_effect_text(cu_text + cu->blessing_power) : "")
+        : (cu->power ? ui_effect_text(cu_text + cu->power) : "");
     /* Blitz curse mechanics are always visible, even before a curse is picked.
      * The optional description mode still controls blessing previews. */
     reveal_power = (!blessing || show_effects) && power && power[0];

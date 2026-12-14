@@ -65,6 +65,13 @@ bool tutorial_game_select_language(void)
     return true;
 }
 const char *tutorial_translate(const char *text) { return text; }
+const char *ui_text(const char *text)
+{
+    if (!strcmp(text, "Move to Harness")) return "Pasar al tahalí";
+    if (!strcmp(text, "Use")) return "Usar";
+    if (!strcmp(text, "Throwing")) return "Lanzamientos";
+    return text;
+}
 
 void set_sdl_gameplay_tutorial_mode(tutorial_mode mode);
 bool save_pane_config_to_json(void) { ++config_saves; return true; }
@@ -358,7 +365,13 @@ int main(void)
         character_icky=1;
         tutorial_build_controls(&current,&labels,false);
         assert(!labels.primary && !labels.command);
-        assert(strstr(labels.action_hint,"Choose a Throwing row"));
+        assert(strstr(labels.action_hint,"Choose a Lanzamientos row"));
+        show(false,"use-item","staff");
+        tutorial_build_controls(&current,&labels,false);
+        assert(!strcmp(labels.action_hint,"Select the required item and choose Usar."));
+        show(false,"ready","staff");
+        tutorial_build_controls(&current,&labels,false);
+        assert(!strcmp(labels.action_hint,"Select the item, then choose Pasar al tahalí."));
         character_icky=0;
         show(false,"examine","");
         tutorial_last_input=TUTORIAL_INPUT_KEYBOARD;

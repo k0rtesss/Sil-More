@@ -352,13 +352,13 @@ static void object_choice_inspect(const object_choice_entry* entry)
 
     if (inventory_item_is_supply_summary(entry->item))
     {
-        bell(ui_text("Open supplies to inspect a specific item."));
+        bell("Open supplies to inspect a specific item.");
         return;
     }
 
     if (!entry->o_ptr || !entry->o_ptr->k_idx)
     {
-        bell(ui_text("There is nothing to inspect."));
+        bell("There is nothing to inspect.");
         return;
     }
 
@@ -585,7 +585,7 @@ bool object_choice_overlay(cptr title, cptr desc,
             break;
 
         default:
-            bell(ui_text("Illegal item choice!"));
+            bell("Illegal item choice!");
             break;
         }
     }
@@ -744,7 +744,7 @@ bool object_item_select_overlay(int mode, cptr reason, cptr none_msg,
     {
         inventory_menu_set_include_equip(old_include_equip);
         if (none_msg)
-            msg_print(none_msg);
+            msg_print(log_text(none_msg));
         entries = mem_free(entries);
         return false;
     }
@@ -1750,7 +1750,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
 
                     if (!legal_channel || !get_item_okay(clicked_item))
                     {
-                        bell(ui_text("Illegal object choice (click)!"));
+                        bell("Illegal object choice (click)!");
                         continue;
                     }
 
@@ -1874,7 +1874,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                 }
                 else
                 {
-                    bell(ui_text("Cannot switch item selector!"));
+                    bell("Cannot switch item selector!");
                     break;
                 }
             }
@@ -1897,7 +1897,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             /* No toggle allowed */
             else
             {
-                bell(ui_text("Cannot switch item selector!"));
+                bell("Cannot switch item selector!");
                 break;
             }
 
@@ -1922,7 +1922,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             /* Paranoia */
             if (!allow_floor)
             {
-                bell(ui_text("Cannot select floor!"));
+                bell("Cannot select floor!");
                 break;
             }
 
@@ -1984,12 +1984,12 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                 }
                 else
                 {
-                    bell(ui_text("Nothing is selected to examine."));
+                    bell("Nothing is selected to examine.");
                 }
             }
             else
             {
-                bell(ui_text("No highlighted item to examine."));
+                bell("No highlighted item to examine.");
             }
 
             break;
@@ -2106,7 +2106,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             /* Validate the item */
             if (!item_found)
             {
-                bell(ui_text("No valid items found."));
+                bell("No valid items found.");
                 break;
             }
 
@@ -2136,7 +2136,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                 } else if (p_ptr->command_wrk == (USE_FLOOR) && highlight_row < vis_floor_cnt) {
                     int obj_idx = floor_list[vis_floor[highlight_row]]; k = 0 - obj_idx; }
                 else { break; }
-                if (!get_item_okay(k)) { bell(ui_text("Illegal object choice (highlight)!")); break; }
+                if (!get_item_okay(k)) { bell("Illegal object choice (highlight)!"); break; }
                 if (!get_item_allow(k)) { done = true; break; }
                 (*cp)=k; item=true; done=true; break; }
 
@@ -2145,7 +2145,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             {
                 if (vis_inven_cnt != 1)
                 {
-                    bell(ui_text("Illegal object choice (default)!"));
+                    bell("Illegal object choice (default)!");
                     break;
                 }
 
@@ -2157,7 +2157,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             {
                 if (e1 != e2)
                 {
-                    bell(ui_text("Illegal object choice (default)!"));
+                    bell("Illegal object choice (default)!");
                     break;
                 }
 
@@ -2169,7 +2169,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             {
                 if (f1 != f2)
                 {
-                    bell(ui_text("Illegal object choice (default)!"));
+                    bell("Illegal object choice (default)!");
                     break;
                 }
 
@@ -2179,7 +2179,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             /* Validate the item */
             if (!get_item_okay(k))
             {
-                bell(ui_text("Illegal object choice (default)!"));
+                bell("Illegal object choice (default)!");
                 break;
             }
 
@@ -2217,7 +2217,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                     else break; 
                     
                     if (!get_item_okay(k)) { 
-                        bell(ui_text("Illegal object choice (highlight)!"));
+                        bell("Illegal object choice (highlight)!");
                         break; 
                     } 
                     if (!get_item_allow(k)) { 
@@ -2233,7 +2233,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
 
             if (steamdeck_controls_active() && isalpha((unsigned char)which))
             {
-                bell(ui_text("Use D-pad and confirm to select items in this mode."));
+                bell("Use D-pad and confirm to select items in this mode.");
                 break;
             }
 
@@ -2250,7 +2250,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
 
                 if (k < 0)
                 {
-                    bell(ui_text("Illegal object choice (inven)!"));
+                    bell("Illegal object choice (inven)!");
                     break;
                 }
             }
@@ -2262,7 +2262,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
 
                 if (k < 0)
                 {
-                    bell(ui_text("Illegal object choice (equip)!"));
+                    bell("Illegal object choice (equip)!");
                     break;
                 }
             }
@@ -2274,7 +2274,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
 
                 if (k < 0 || k >= floor_num)
                 {
-                    bell(ui_text("Illegal object choice (floor)!"));
+                    bell("Illegal object choice (floor)!");
                     break;
                 }
 
@@ -2285,7 +2285,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             /* Validate the item */
             if (!get_item_okay(k))
             {
-                bell(ui_text("Illegal object choice (normal)!"));
+                bell("Illegal object choice (normal)!");
                 break;
             }
 
@@ -2367,7 +2367,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
 
     /* Warning if needed */
     if (oops && str)
-        msg_print(str);
+        msg_print(log_text(str));
 
 #ifdef ALLOW_REPEAT
 

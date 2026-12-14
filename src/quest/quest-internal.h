@@ -14,7 +14,7 @@ int get_quest_oath_id(int quest_idx);
 cptr get_oath_name_from_id(byte oath_id);
 cptr* prepend_repeat_context(
     int quest_idx, cptr* texts, int* count, bool is_completion);
-char* my_strstr(const char* haystack, const char* needle);
+void quest_story_replace_tulkas(cptr* texts, int count);
 void display_wrapped_text(
     int col, int* row, cptr text, byte color, int max_width);
 void quest_minimum_summary(int quest_idx, bool complete, char* out, size_t size);

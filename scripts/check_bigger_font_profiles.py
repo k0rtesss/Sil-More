@@ -304,6 +304,20 @@ static void check_bottom_center_stack(void) {
     printf("Big-font Bottom Center %dx%d: Combat before/after Quick Access, 1/2 rows, fixed/Stretch, unchanged by successor and stable across frames PASS\n",width,height);
 }
 static void check_compact_combat_states(void) {
+    /* A UTF-8 initial may occupy more source bytes than rendered cells. */
+    char *labels[16] = {0};
+    term_win scr = {.c=labels};
+    term t = {.wid=12, .hgt=ROW_SP+1};
+    sdl_left_panel_compact_light_span span;
+    labels[ROW_HP] = "Živ   41/41";
+    labels[ROW_SP] = "声    41:41";
+    assert(sdl_left_panel_compact_row_span_for_term(&t,&scr,ROW_HP,&span));
+    assert(span.icon_cols==2 && span.packed_width==6 && span.text_start==7);
+    assert(sdl_left_panel_compact_row_span_for_term(&t,&scr,ROW_SP,&span));
+    assert(span.icon_cols==3 && span.packed_width==7 && span.text_start==7);
+    labels[ROW_SP] = "Гол 41:41";
+    assert(sdl_left_panel_compact_row_span_for_term(&t,&scr,ROW_SP,&span));
+    assert(span.icon_cols==2 && span.packed_width==6 && span.text_start==7);
     sdl_view *view=&g_views[PANE_MAIN];
     SDL_Rect saved_rect=view->rect;
     int saved_cols=view->cols;
@@ -634,7 +648,7 @@ def main():
     mobile_sources = ["src/sdl/core/sdl-state.c", "src/sdl/core/sdl-layout.c",
                       "src/sdl/config/sdl-settings.c", "src/sdl/render/sdl-fonts.c",
                       "src/sdl-config.c", "src/sdl/input/sdl-touch-controls.c",
-                      "src/sdl/ui/sdl-panes.c"]
+                      "src/sdl/ui/sdl-panes.c", "src/sdl/ui/sdl-main-menu.c"]
     objects = shlex.split((BUILD / "CMakeFiles/sil-more.dir/objects1.rsp").read_text())
     excluded = tuple("/" + p + ".obj" for p in mobile_sources) + ("/src/main.c.obj",)
     response = OUT / "objects.rsp"

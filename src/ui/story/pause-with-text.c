@@ -94,7 +94,7 @@ static void pause_with_text_semantic_add(cptr text, byte attr,
 /* Preserve source lines, colours, and relative indentation as semantic data;
  * the SDL canvas owns font sizing, wrapping, and rendering. */
 static void pause_with_text_sdl(const char desc[][100], int row, int col,
-    const char extra[][100], byte extra_attr)
+    const char *const extra[], byte extra_attr)
 {
     int line_count = 0;
     int origin_col = col;
@@ -115,7 +115,7 @@ static void pause_with_text_sdl(const char desc[][100], int row, int col,
 
     if (extra)
     {
-        while (extra[n_extra][0])
+        while (extra[n_extra] && extra[n_extra][0])
             n_extra++;
         origin_col = banner_col;
 
@@ -142,7 +142,9 @@ static void pause_with_text_sdl(const char desc[][100], int row, int col,
     {
         byte attr = TERM_WHITE;
 
-        pause_with_text_semantic_add(desc[i], attr, col - origin_col,
+        /* The hero banner above is already localized. Only the original
+         * narrative lines still need the active story's substitutions. */
+        pause_with_text_semantic_add(lore_text(desc[i]), attr, col - origin_col,
             &line_count);
     }
 
@@ -164,7 +166,7 @@ static void pause_with_text_sdl(const char desc[][100], int row, int col,
 }
 
 void pause_with_text(const char desc[][100], int row, int col,
-    const char extra[][100], byte extra_attr)
+    const char *const extra[], byte extra_attr)
 {
     pause_with_text_sdl(desc, row, col, extra, extra_attr);
 }

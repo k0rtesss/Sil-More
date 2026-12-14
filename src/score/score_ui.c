@@ -619,6 +619,31 @@ static void run_detail_text_view_init(run_detail_text_view* view, int first_row,
     view->term_wid = (term_wid < 1) ? 80 : term_wid;
 }
 
+/* Terminal cells hold UTF-8 bytes. Keep each sequence intact and prefer
+ * breaking at a word boundary. The same iterator measures and draws rows. */
+static bool run_detail_next_line(cptr* cursor, int width, char* line, size_t size)
+{
+    cptr start = *cursor;
+    if (!start || !*start) return false;
+    int limit = MIN(width, (int)size - 1);
+    int end = utf8_safe_prefix_len(start, limit);
+    if (!end) return false;
+    cptr newline = memchr(start, '\n', end);
+    if (newline) end = (int)(newline - start);
+    else if (start[end] && start[end] != ' ' && start[end] != '\n') {
+        int split = end;
+        while (split > 0 && start[split] != ' ') --split;
+        if (split) end = split;
+    }
+    memcpy(line, start, end);
+    line[end] = '\0';
+    start += end;
+    while (*start == ' ') ++start;
+    if (*start == '\n') ++start;
+    *cursor = start;
+    return true;
+}
+
 static void run_detail_text_view_put(run_detail_text_view* view, byte attr,
                                      const char* text)
 {
@@ -634,13 +659,13 @@ static void run_detail_text_view_put(run_detail_text_view* view, byte attr,
     }
 #endif
 
-    relative_row = view->logical_row - view->scroll_top;
-    if (relative_row >= 0 && relative_row < view->visible_rows) {
-        Term_putstr(0, view->first_row + relative_row, view->term_wid, attr,
-            text ? text : "");
+    char line[256];
+    while (run_detail_next_line(&text, view->term_wid, line, sizeof(line))) {
+        relative_row = view->logical_row - view->scroll_top;
+        if (relative_row >= 0 && relative_row < view->visible_rows)
+            Term_putstr(0, view->first_row + relative_row, -1, attr, line);
+        view->logical_row++;
     }
-
-    view->logical_row++;
 }
 
 static int run_detail_text_view_row_y(const run_detail_text_view* view)
@@ -845,8 +870,7 @@ static void score_ui_build_halls_card(const high_score* entry, int place,
     if (entry && z_info && c_info && c_name
         && character >= 0 && character < z_info->c_max)
     {
-        strnfmt(name, name_len, "%s%s", hero,
-            c_name + c_info[character].alt_name);
+        character_format_title(name, name_len, character, hero);
     }
     else
         SDL_strlcpy(name, hero, name_len);
@@ -1043,7 +1067,7 @@ static char display_scores_pages(const high_score* entries, int count,
             bool is_highlight = (idx == *highlight_index);
             byte attr = score_entry_color(&entries[idx], false);
             char rank[16];
-            char name[64];
+            char name[128];
             char score[32];
             char outcome[256];
             char details[256];
@@ -1112,7 +1136,7 @@ static char display_scores_pages(const high_score* entries, int count,
                         continue;
                     sdl_halls_screen_hide();
                     if (!show_run_history_detail_for_score(&entries[*highlight_index]))
-                        bell(ui_text("No run history is available for that character."));
+                        bell("No run history is available for that character.");
                     continue;
                 }
 
@@ -1183,7 +1207,7 @@ static char display_scores_pages(const high_score* entries, int count,
             if (*highlight_index > 0)
                 (*highlight_index)--;
             else
-                bell(ui_text("Already at top entry."));
+                bell("Already at top entry.");
             break;
 
         case '2':
@@ -1195,7 +1219,7 @@ static char display_scores_pages(const high_score* entries, int count,
             if (*highlight_index + 1 < count)
                 (*highlight_index)++;
             else
-                bell(ui_text("Already at last entry."));
+                bell("Already at last entry.");
             break;
 
         case '3':
@@ -1209,7 +1233,7 @@ static char display_scores_pages(const high_score* entries, int count,
                 *highlight_index = start_index;
             }
             else
-                bell(ui_text("Already at last page."));
+                bell("Already at last page.");
             break;
 
         case '4':
@@ -1228,7 +1252,7 @@ static char display_scores_pages(const high_score* entries, int count,
                 *highlight_index = start_index;
             }
             else
-                bell(ui_text("Already at first page."));
+                bell("Already at first page.");
             break;
 
         case ' ':
@@ -1240,7 +1264,7 @@ static char display_scores_pages(const high_score* entries, int count,
 #endif
             sdl_halls_screen_hide();
             if (!show_run_history_detail_for_score(&entries[*highlight_index]))
-                bell(ui_text("No run history is available for that character."));
+                bell("No run history is available for that character.");
             break;
 
         default:
@@ -1550,7 +1574,7 @@ static const char* run_history_race_name(byte idx)
 {
     if (!p_info || !p_name || !z_info || idx >= z_info->p_max)
         return ui_text("<unknown>");
-    return p_name + p_info[idx].name;
+    return ui_story_text(p_name + p_info[idx].name);
 }
 static const char* run_history_monster_name(u16b r_idx)
 {
@@ -1923,7 +1947,7 @@ static void run_history_show_native_list(run_history_entry* entries, int count)
             run_history_format_timestamp(rec->completed_utc, true, date, sizeof(date));
             strnfmt(card, sizeof(card),
                 ui_text("%s\n%s | %s\nDepth: %d ft | Rating: %d\nSilmarils: %u\n%s"),
-                rec->player_name[0] ? rec->player_name
+                rec->player_name[0] ? character_display_name(rec->character_id, rec->player_name)
                     : (rec->savefile_hint[0] ? rec->savefile_hint : ui_text("Unknown hero")),
                 date, score_run_status_label(rec->status), rec->exit_depth * 50,
                 entries[i].rating, (unsigned)rec->silmarils,
@@ -2068,7 +2092,7 @@ static run_history_columns run_history_layout(int width, int status_width,
     c.player = c.sils + (sils ? sils + 1 : 0);
     if (!c.compact)
         c.fate = c.player + 1 + MIN(width - c.player - fate - 1,
-            MAX(player, MIN(18, (width - c.player) / 3)));
+            MAX(player, MIN(24, (width - c.player) / 2)));
     return c;
 }
 
@@ -2086,7 +2110,7 @@ void do_cmd_run_history(void)
     run_history_entry entries[RUN_HISTORY_MAX];
     int count = collect_run_history(entries, RUN_HISTORY_MAX);
     if (count <= 0) {
-        msg_print(ui_text("No run history is available."));
+        msg_print(log_text("No run history is available."));
         return;
     }
 #if SIL_SDL_MOBILE_BUILD
@@ -2212,9 +2236,9 @@ void do_cmd_run_history(void)
             char date[16];
             run_history_format_timestamp(rec->completed_utc, false, date, sizeof(date));
 
-            char player[21];
+            char player[96];
             if (rec->player_name[0]) {
-                SDL_strlcpy(player, rec->player_name, sizeof(player));
+                SDL_strlcpy(player, character_display_name(rec->character_id, rec->player_name), sizeof(player));
             } else if (rec->savefile_hint[0]) {
                 SDL_strlcpy(player, rec->savefile_hint, sizeof(player));
             } else {
@@ -2247,11 +2271,14 @@ void do_cmd_run_history(void)
             if (compact) {
                 char summary[160], summary_fit[160];
                 run_history_build_summary(player, rec, summary, sizeof(summary));
+                if ((int)strlen(summary) > term_wid - c.player
+                    && rec->status == SCORE_RECORD_ALIVE)
+                    SDL_strlcpy(summary, player, sizeof(summary));
                 truncate_with_ellipsis(summary, summary_fit, sizeof(summary_fit),
                     term_wid - c.player);
                 score_ui_put_fit(row_color, summary_fit, row_y, c.player, term_wid);
             } else {
-                char cause[160], player_fit[32];
+                char cause[160], player_fit[96];
                 truncate_preserving_words(player, player_fit,
                     sizeof(player_fit), c.fate - c.player - 1);
                 Term_putstr(c.player, row_y, -1, row_color, player_fit);
@@ -2427,7 +2454,7 @@ void do_cmd_run_history(void)
                 if (highlight >= count)
                     highlight = count - 1;
             } else {
-                bell(ui_text("Already at last page."));
+                bell("Already at last page.");
             }
             break;
 
@@ -2446,7 +2473,7 @@ void do_cmd_run_history(void)
                 if (highlight < page_offset)
                     highlight = page_offset;
             } else {
-                bell(ui_text("Already at first page."));
+                bell("Already at first page.");
             }
             break;
 
@@ -2458,7 +2485,7 @@ void do_cmd_run_history(void)
                 if (highlight < page_offset)
                     page_offset = (highlight / rows) * rows;
             } else {
-                bell(ui_text("Already at top entry."));
+                bell("Already at top entry.");
             }
             break;
 
@@ -2470,7 +2497,7 @@ void do_cmd_run_history(void)
                 if (highlight >= page_offset + rows)
                     page_offset = (highlight / rows) * rows;
             } else {
-                bell(ui_text("Already at last entry."));
+                bell("Already at last entry.");
             }
             break;
 
@@ -2584,6 +2611,13 @@ static void run_history_draw_panel_tabs(run_detail_panel active,
     int term_wid = 80;
     int term_hgt = 24;
     score_ui_get_term_size(&term_wid, &term_hgt);
+    int hint_width = term_wid;
+#ifdef USE_SDL
+    /* The floating font controls can cover both header rows. Choose the
+     * tab set and its click targets using the unobstructed space. */
+    hint_width = sdl_menu_font_button_available_columns(1, term_wid);
+    term_wid = sdl_menu_font_button_available_columns(0, term_wid);
+#endif
     int full = 0;
     for (int i = 0; i < RUN_PANEL_COUNT; i++)
         full += (int)strlen(ui_text(run_detail_panel_names[i])) + 3;
@@ -2621,7 +2655,7 @@ static void run_history_draw_panel_tabs(run_detail_panel active,
             col, 0, utf8_display_width_n(buffer, bytes));
         col += bytes + 1;
     }
-    score_ui_put_fit(TERM_L_DARK, ui_text("Left/Right change views"), 1, 0, term_wid);
+    score_ui_put_fit(TERM_L_DARK, ui_text("Left/Right change views"), 1, 0, hint_width);
     ui_menu_click_add_text_token(RUN_DETAIL_CLICK_PREV_PANEL, 0, 1,
         ui_text("Left/Right change views"), ui_text("Left"));
     ui_menu_click_add_text_token(RUN_DETAIL_CLICK_NEXT_PANEL, 0, 1,
@@ -2914,91 +2948,105 @@ static int run_history_draw_general_panel(const score_record_v1* rec,
     return view.logical_row;
 }
 
+static cptr run_history_stat_label(const score_run_detail_block* details, bool skill, int i)
+{
+    if (skill) {
+        int id = details->skills[i].skill_index;
+        return id < S_MAX ? ui_text(skill_names_full[id]) : ui_text("Unknown skill");
+    }
+    int id = details->stats[i].stat_index;
+    return id < A_MAX ? ui_text(stat_names_full[id]) : ui_text("Unknown stat");
+}
+
+static cptr run_history_stat_summary(const score_run_detail_block* details, bool skill, int i)
+{
+    cptr label = run_history_stat_label(details, skill, i);
+    if (skill) {
+        const score_run_skill_v1* entry = &details->skills[i];
+        return format(ui_text("%s\nBase: %d | Current: %d\nStat bonus: %d | Item/other bonus: %d"),
+            label, entry->base, entry->current, entry->stat_bonus, entry->item_bonus);
+    }
+    const score_run_stat_v1* entry = &details->stats[i];
+    return format(ui_text("%s\nBase: %d | Drain: %d | Current: %d"),
+        label, entry->base, entry->drain, entry->current);
+}
+
 static int run_history_draw_stats_panel(const score_run_detail_block* details,
                                         int scroll_top,
                                         int term_hgt,
                                         int term_wid)
 {
-    const int stat_base_col = 14;
-    const int stat_drain_col = 22;
-    const int stat_current_col = 30;
-    const int skill_base_col = 18;
-    const int skill_current_col = 28;
-    const int skill_stat_col = 38;
-    const int skill_other_col = 46;
     run_detail_text_view view;
-
     run_detail_text_view_init(&view, 3, run_history_detail_body_rows(term_hgt, 3),
         scroll_top, term_wid);
 
-    if (!details->stats || details->stats_count == 0) {
-        run_detail_text_view_put(&view, TERM_L_DARK,
-            ui_text("No stat data recorded for this run."));
-        run_detail_text_view_blank(&view);
-    } else {
-        int y;
-
-        run_detail_text_view_put(&view, TERM_L_BLUE, ui_text("=== Stats ==="));
-        y = run_detail_text_view_row_y(&view);
-        if (y >= 0) {
-            c_prt(TERM_L_UMBER, ui_text("Stat"), y, 0);
-            c_prt(TERM_L_UMBER, ui_text("Base"), y, stat_base_col);
-            c_prt(TERM_L_UMBER, ui_text("Drain"), y, stat_drain_col);
-            c_prt(TERM_L_UMBER, ui_text("Current"), y, stat_current_col);
+    for (int skill = 0; skill <= 1; ++skill) {
+        int count = skill ? (details->skills ? details->skills_count : 0)
+                          : (details->stats ? details->stats_count : 0);
+        if (skill) run_detail_text_view_blank(&view);
+        if (!count) {
+            run_detail_text_view_put(&view, TERM_L_DARK, skill
+                ? ui_text("No skill data recorded for this run.")
+                : ui_text("No stat data recorded for this run."));
+            continue;
         }
-        run_detail_text_view_advance(&view);
-        for (u16b i = 0; i < details->stats_count; i++) {
-            const score_run_stat_v1* entry = &details->stats[i];
-            const char* label = (entry->stat_index < A_MAX)
-                ? ui_text(stat_names_full[entry->stat_index]) : ui_text("<unknown>");
-            y = run_detail_text_view_row_y(&view);
-            if (y >= 0) {
-                c_prt(TERM_L_WHITE, label, y, 0);
-                c_prt(TERM_L_WHITE, format("%5d", entry->base), y,
-                    stat_base_col);
-                c_prt(TERM_L_WHITE, format("%5d", entry->drain), y,
-                    stat_drain_col);
-                c_prt(TERM_L_WHITE, format("%7d", entry->current), y,
-                    stat_current_col);
-            }
+        run_detail_text_view_put(&view, TERM_L_BLUE,
+            skill ? ui_text("=== Skills ===") : ui_text("=== Stats ==="));
+        cptr headings[] = { skill ? ui_text("Skill") : ui_text("Stat"),
+            ui_text("Base"), skill ? ui_text("Current") : ui_text("Drain"),
+            skill ? ui_text("Stat") : ui_text("Current"), ui_text("Other") };
+        int columns = skill ? 5 : 4;
+        int widths[5] = {0};
+        /* A signed 16-bit score fits in six characters, including its sign. */
+        for (int j = 0; j < columns; ++j)
+            widths[j] = MAX(j ? 6 : 0, (int)strlen(headings[j]));
+        for (int i = 0; i < count; ++i) {
+            cptr label = run_history_stat_label(details, skill, i);
+            widths[0] = MAX(widths[0], (int)strlen(label));
+        }
+        int needed = columns - 1;
+        for (int j = 0; j < columns; ++j) needed += widths[j];
+        if (needed > term_wid) {
+            for (int i = 0; i < count; ++i)
+                run_detail_text_view_put(&view, TERM_L_WHITE,
+                    run_history_stat_summary(details, skill, i));
+            continue;
+        }
+        for (int i = -1; i < count; ++i) {
+            int y = run_detail_text_view_row_y(&view);
             run_detail_text_view_advance(&view);
-        }
-        run_detail_text_view_blank(&view);
-    }
-
-    if (!details->skills || details->skills_count == 0) {
-        run_detail_text_view_put(&view, TERM_L_DARK,
-            ui_text("No skill data recorded for this run."));
-    } else {
-        int y;
-
-        run_detail_text_view_put(&view, TERM_L_BLUE, ui_text("=== Skills ==="));
-        y = run_detail_text_view_row_y(&view);
-        if (y >= 0) {
-            c_prt(TERM_L_UMBER, ui_text("Skill"), y, 0);
-            c_prt(TERM_L_UMBER, ui_text("Base"), y, skill_base_col);
-            c_prt(TERM_L_UMBER, ui_text("Current"), y, skill_current_col);
-            c_prt(TERM_L_UMBER, ui_text("Stat"), y, skill_stat_col);
-            c_prt(TERM_L_UMBER, ui_text("Other"), y, skill_other_col);
-        }
-        run_detail_text_view_advance(&view);
-        for (u16b i = 0; i < details->skills_count; i++) {
-            const score_run_skill_v1* entry = &details->skills[i];
-            const char* label = (entry->skill_index < S_MAX)
-                ? ui_text(skill_names_full[entry->skill_index]) : ui_text("<unknown>");
-            y = run_detail_text_view_row_y(&view);
-            if (y >= 0) {
-                c_prt(TERM_L_WHITE, label, y, 0);
-                c_prt(TERM_L_WHITE, format("%5d", entry->base), y,
-                    skill_base_col);
-                c_prt(TERM_L_WHITE, format("%7d", entry->current), y,
-                    skill_current_col);
-                c_prt(TERM_L_WHITE, format("%5d", entry->stat_bonus), y,
-                    skill_stat_col);
-                c_prt(TERM_L_WHITE, format("%5d", entry->item_bonus), y,
-                    skill_other_col);
+            if (y < 0) continue;
+            int values[4] = {0};
+            if (i >= 0 && skill) {
+                const score_run_skill_v1* e = &details->skills[i];
+                values[0] = e->base;
+                values[1] = e->current;
+                values[2] = e->stat_bonus;
+                values[3] = e->item_bonus;
+            } else if (i >= 0) {
+                const score_run_stat_v1* e = &details->stats[i];
+                values[0] = e->base;
+                values[1] = e->drain;
+                values[2] = e->current;
             }
-            run_detail_text_view_advance(&view);
+            int x = 0;
+            for (int j = 0; j < columns; ++j) {
+                cptr cell = i < 0 ? headings[j] : !j
+                    ? run_history_stat_label(details, skill, i)
+                    : format("%d", values[j-1]);
+                /* The terminal stores multibyte headings in byte cells,
+                 * but SDL draws their glyphs closer together. Align numbers
+                 * with the visible end of each heading. */
+                int pad = 0;
+                if (j) {
+                    int bytes = (int)strlen(headings[j]);
+                    int visible = utf8_display_width_n(headings[j], bytes);
+                    pad = widths[j] - bytes;
+                    if (i >= 0) pad = MAX(0, pad + visible - (int)strlen(cell));
+                }
+                Term_putstr(x + pad, y, -1, i < 0 ? TERM_L_UMBER : TERM_L_WHITE, cell);
+                x += widths[j] + 1;
+            }
         }
     }
 
@@ -3129,86 +3177,78 @@ static const char* run_history_format_depth_label(const score_run_milestone_v1* 
     return buffer;
 }
 
-static int run_history_draw_abilities_panel(const score_run_detail_block* details,
-                                            run_detail_list_state* state,
-                                            int term_hgt)
+static void run_history_timeline_text(const score_run_detail_block* details,
+    run_detail_panel panel, int i, char* card, size_t size)
 {
-    int total = details->ability_count;
-    int rows = run_history_detail_body_rows(term_hgt, 5);
-
-    if (total <= 0) {
-        c_prt(TERM_L_DARK, ui_text("No ability timeline recorded for this run."), 3, 0);
-        return rows;
-    }
-
-    run_history_clamp_list_state(state, rows, total);
-
-    c_prt(TERM_L_BLUE, format(ui_text("=== Abilities Acquired (%d total) ==="), total), 2, 0);
-    c_prt(TERM_L_UMBER, ui_text("Seq  Turn     Depth    Ability"), 4, 0);
-
-    for (int row = 0; row < rows; row++) {
-        int idx = state->top + row;
-        if (idx >= total)
-            break;
-        const score_run_ability_v1* entry = &details->abilities[idx];
-        const char* skill = (entry->skill_index < S_MAX)
-            ? ui_text(skill_names_full[entry->skill_index]) : ui_text("<unknown skill>");
-        const char* ability_name = ui_text("<unknown ability>");
-        if (entry->skill_index < S_MAX && entry->ability_index < ABILITIES_MAX) {
-            ability_type* b_ptr = &b_info[ability_index(entry->skill_index, entry->ability_index)];
-            if (b_ptr && b_ptr->name && b_name)
-                ability_name = ability_display_name(b_ptr);
+    if (panel == RUN_PANEL_ABILITIES) {
+        const score_run_ability_v1* item = &details->abilities[i];
+        cptr ability = ui_text("Unknown ability");
+        cptr skill = item->skill_index < S_MAX ? ui_text(skill_names_full[item->skill_index]) : ui_text("Unknown skill");
+        if (b_info && b_name && item->skill_index < S_MAX && item->ability_index < ABILITIES_MAX) {
+            ability_type* definition = &b_info[ability_index(item->skill_index, item->ability_index)];
+            if (definition->name) ability = ability_display_name(definition);
         }
-        byte color = (idx == state->highlight) ? TERM_L_GREEN : TERM_L_WHITE;
-        char depth_buf[16];
-        strnfmt(depth_buf, sizeof(depth_buf), ui_text("%5d ft"), entry->depth * 50);
-        ui_menu_click_add_full_row(idx, 5 + row);
-        c_prt(color,
-            format("%3u  %7lu  %-7s  %s - %s",
-                entry->order,
-                (unsigned long)entry->player_turn,
-                depth_buf,
-                skill,
-                ability_name),
-            5 + row, 0);
+        strnfmt(card, size, ui_text("%s - %s\nSequence: %u | Turn: %lu\nDepth: %d ft"),
+            skill, ability, item->order, (unsigned long)item->player_turn, item->depth * 50);
+    } else {
+        const score_run_milestone_v1* item = &details->milestones[i];
+        char depth[64];
+        strnfmt(card, size, ui_text("%s\nTurn: %lu | Depth: %s"),
+            item->note[0] ? item->note : ui_text("No note"), (unsigned long)item->player_turn,
+            run_history_format_depth_label(item, depth, sizeof(depth)));
     }
-
-    return rows;
 }
 
-static int run_history_draw_milestones_panel(const score_run_detail_block* details,
-                                             run_detail_list_state* state,
-                                             int term_hgt)
+static void run_history_empty_panel(cptr message, int term_hgt)
 {
-    int total = details->milestone_count;
-    int rows = run_history_detail_body_rows(term_hgt, 5);
+    run_detail_text_view view;
+    run_detail_text_view_init(&view, 3, run_history_detail_body_rows(term_hgt, 3), 0, Term->wid);
+    run_detail_text_view_put(&view, TERM_L_DARK, message);
+}
 
-    if (total <= 0 || !details->milestones) {
-        c_prt(TERM_L_DARK, ui_text("No milestone log recorded for this run."), 3, 0);
-        return rows;
+/* Timeline entries use the same translated fields as the phone view.
+ * Count records for navigation, but register every physical line for clicks. */
+static int run_history_draw_timeline(const score_run_detail_block* details,
+    run_detail_panel panel, run_detail_list_state* state, int term_hgt)
+{
+    bool abilities = panel == RUN_PANEL_ABILITIES;
+    int total = abilities ? details->ability_count : details->milestone_count;
+    int height = run_history_detail_body_rows(term_hgt, 4);
+    if (!total || (abilities ? !details->abilities : !details->milestones)) {
+        run_history_empty_panel(abilities
+            ? ui_text("No ability timeline recorded for this run.")
+            : ui_text("No milestone log recorded for this run."), term_hgt);
+        return height;
     }
 
+    char card[512], line[256];
+    int width = Term->wid - 1;
+    int stride = 1;
+    for (int i = 0; i < total; ++i) {
+        run_history_timeline_text(details, panel, i, card, sizeof(card));
+        cptr cursor = card;
+        int lines = 0;
+        while (run_detail_next_line(&cursor, width, line, sizeof(line))) ++lines;
+        stride = MAX(stride, lines);
+    }
+    int rows = MAX(1, height / stride);
     run_history_clamp_list_state(state, rows, total);
-    c_prt(TERM_L_BLUE, ui_text("=== Milestones ==="), 2, 0);
-    c_prt(TERM_L_UMBER, ui_text("Turn      Depth    Note"), 4, 0);
-
-    for (int row = 0; row < rows; row++) {
-        int idx = state->top + row;
-        if (idx >= total)
-            break;
-        const score_run_milestone_v1* entry = &details->milestones[idx];
-        char depth_buf[16];
-        const char* depth = run_history_format_depth_label(entry, depth_buf, sizeof(depth_buf));
-        byte color = (idx == state->highlight) ? TERM_L_GREEN : TERM_L_WHITE;
-        ui_menu_click_add_full_row(idx, 5 + row);
-        c_prt(color,
-            format("%7lu  %-8s  %-60.60s",
-                (unsigned long)entry->player_turn,
-                depth,
-                entry->note[0] ? entry->note : ui_text("(no note)")),
-            5 + row, 0);
+    cptr title = abilities ? format(ui_text("=== Abilities Acquired (%d total) ==="), total)
+                           : ui_text("=== Milestones ===");
+    c_prt(TERM_L_BLUE, (int)strlen(title) <= width ? title
+        : ui_text(run_detail_panel_names[panel]), 2, 0);
+    for (int row = 0; row < rows && state->top + row < total; ++row) {
+        int i = state->top + row;
+        run_history_timeline_text(details, panel, i, card, sizeof(card));
+        cptr cursor = card;
+        for (int j = 0; j < stride && row * stride + j < height; ++j) {
+            int y = 4 + row * stride + j;
+            ui_menu_click_add_full_row(i, y);
+            if (run_detail_next_line(&cursor, width, line, sizeof(line)))
+                Term_putstr(0, y, -1, i == state->highlight ? TERM_L_GREEN
+                    : j ? TERM_SLATE : TERM_L_WHITE, line);
+        }
     }
-
     return rows;
 }
 
@@ -3226,7 +3266,7 @@ static void run_history_examine_artefact(const score_run_detail_block* details,
     if (run_history_prepare_artefact_object(entry, &fake_obj)) {
         object_info_screen(&fake_obj);
     } else {
-        bell(ui_text("Artefact information not available."));
+        bell("Artefact information not available.");
     }
 }
 
@@ -3252,7 +3292,7 @@ static void run_history_examine_monster(const score_run_detail_block* details,
         (void)screen_roff(r_idx, NULL);
         screen_load();
     } else {
-        bell(ui_text("Monster information not available."));
+        bell("Monster information not available.");
     }
 }
 
@@ -3266,7 +3306,7 @@ static int run_history_draw_artefact_panel(const score_run_detail_block* details
     int rows = run_history_detail_body_rows(term_hgt, 5);
 
     if (total <= 0 || !details->artefacts) {
-        c_prt(TERM_L_DARK, ui_text("No artefact data recorded for this run."), 3, 0);
+        run_history_empty_panel(ui_text("No artefact data recorded for this run."), term_hgt);
         return rows;
     }
 
@@ -3325,9 +3365,9 @@ static int run_history_draw_monster_panel(const score_run_detail_block* details,
     if (total <= 0 || !entries) {
         mem_free(entries);
         if (group == RUN_MON_GROUP_UNIQUES)
-            c_prt(TERM_L_DARK, ui_text("No unique monsters are defined."), 3, 0);
+            run_history_empty_panel(ui_text("No unique monsters are defined."), term_hgt);
         else
-            c_prt(TERM_L_DARK, ui_text("No monster encounters were tracked for this run."), 3, 0);
+            run_history_empty_panel(ui_text("No monster encounters were tracked for this run."), term_hgt);
         return rows;
     }
 
@@ -3335,15 +3375,22 @@ static int run_history_draw_monster_panel(const score_run_detail_block* details,
 
     score_ui_get_term_size(&term_wid, NULL);
 
-    c_prt(TERM_L_BLUE,
-          format(ui_text("=== %s (%d total, %s) ==="),
-                 (group == RUN_MON_GROUP_UNIQUES)
-                     ? ui_text("Unique Monsters") : ui_text("Monster Encounters"),
-                 total, run_history_monster_sort_label(group, sort_mode)),
-          2, 0);
-    c_prt(TERM_L_DARK,
-          format(ui_text("Group: %s  (G to change)"),
-                 ui_text(run_history_monster_group_labels[group])), 3, 0);
+    cptr title = group == RUN_MON_GROUP_UNIQUES
+        ? ui_text("Unique Monsters") : ui_text("Monster Encounters");
+    cptr sort = run_history_monster_sort_label(group, sort_mode);
+    char heading[256];
+    strnfmt(heading, sizeof(heading), ui_text("=== %s (%d total, %s) ==="),
+        title, total, sort);
+    bool compact_heading = (int)strlen(heading) > term_wid;
+    if (compact_heading)
+        strnfmt(heading, sizeof(heading), "%s (%d)", title, total);
+    c_prt(TERM_L_BLUE, (int)strlen(heading) <= term_wid ? heading
+        : ui_text("Monsters"), 2, 0);
+    strnfmt(heading, sizeof(heading), ui_text("Group: %s  (G to change)"),
+        ui_text(run_history_monster_group_labels[group]));
+    if (compact_heading || (int)strlen(heading) > term_wid)
+        strnfmt(heading, sizeof(heading), "%s: %s", ui_text("Sort"), sort);
+    c_prt(TERM_L_DARK, (int)strlen(heading) <= term_wid ? heading : sort, 3, 0);
     int seen_width = MAX(5, (int)strlen(ui_text("Seen")));
     int slain_width = MAX(5, (int)strlen(ui_text("Slain")));
     int count_budget = MAX(10, term_wid - 16);
@@ -3463,18 +3510,12 @@ static void run_history_native_stats(const score_run_detail_block* details)
     score_ui_native_text(TERM_L_BLUE, ui_text("Stats"));
     if (!details->stats_count) score_ui_native_text(TERM_SLATE, ui_text("No stat data recorded."));
     for (int i = 0; details->stats && i < details->stats_count; i++) {
-        const score_run_stat_v1* stat = &details->stats[i];
-        score_ui_native_text(TERM_WHITE, format(ui_text("%s\nBase: %d | Drain: %d | Current: %d"),
-            stat->stat_index < A_MAX ? ui_text(stat_names_full[stat->stat_index]) : ui_text("Unknown stat"),
-            stat->base, stat->drain, stat->current));
+        score_ui_native_text(TERM_WHITE, run_history_stat_summary(details, false, i));
     }
     score_ui_native_text(TERM_L_BLUE, ui_text("Skills"));
     if (!details->skills_count) score_ui_native_text(TERM_SLATE, ui_text("No skill data recorded."));
     for (int i = 0; details->skills && i < details->skills_count; i++) {
-        const score_run_skill_v1* skill = &details->skills[i];
-        score_ui_native_text(TERM_WHITE, format(ui_text("%s\nBase: %d | Current: %d\nStat bonus: %d | Item/other bonus: %d"),
-            skill->skill_index < S_MAX ? ui_text(skill_names_full[skill->skill_index]) : ui_text("Unknown skill"),
-            skill->base, skill->current, skill->stat_bonus, skill->item_bonus));
+        score_ui_native_text(TERM_WHITE, run_history_stat_summary(details, true, i));
     }
 }
 
@@ -3488,23 +3529,9 @@ static void run_history_native_records(const score_run_detail_block* details,
         monsters = run_history_build_monster_rows(details, group, sort, &total);
     if (!total) score_ui_native_text(TERM_SLATE, ui_text("No records available in this section."));
     for (int i = first; i < end; i++) {
-        char card[256];
-        if (panel == RUN_PANEL_ABILITIES) {
-            const score_run_ability_v1* item = &details->abilities[i];
-            cptr ability = ui_text("Unknown ability");
-            cptr skill = item->skill_index < S_MAX ? ui_text(skill_names_full[item->skill_index]) : ui_text("Unknown skill");
-            if (b_info && b_name && item->skill_index < S_MAX && item->ability_index < ABILITIES_MAX) {
-                ability_type* definition = &b_info[ability_index(item->skill_index, item->ability_index)];
-                if (definition->name) ability = ability_display_name(definition);
-            }
-            strnfmt(card, sizeof(card), ui_text("%s - %s\nSequence: %u | Turn: %lu\nDepth: %d ft"),
-                skill, ability, item->order, (unsigned long)item->player_turn, item->depth * 50);
-        } else if (panel == RUN_PANEL_MILESTONES) {
-            const score_run_milestone_v1* item = &details->milestones[i];
-            char depth[16];
-            strnfmt(card, sizeof(card), ui_text("%s\nTurn: %lu | Depth: %s"),
-                item->note[0] ? item->note : ui_text("No note"), (unsigned long)item->player_turn,
-                run_history_format_depth_label(item, depth, sizeof(depth)));
+        char card[512];
+        if (panel == RUN_PANEL_ABILITIES || panel == RUN_PANEL_MILESTONES) {
+            run_history_timeline_text(details, panel, i, card, sizeof(card));
         } else if (panel == RUN_PANEL_ARTEFACTS) {
             const score_run_artefact_v1* item = &details->artefacts[i];
             object_type object;
@@ -3655,9 +3682,9 @@ static void run_history_show_detail(const run_history_entry* entry)
             log_warn("run_history: unable to hydrate live detail payload");
     }
 
-    char player[33];
+    char player[96];
     if (rec->player_name[0]) {
-        SDL_strlcpy(player, rec->player_name, sizeof(player));
+        SDL_strlcpy(player, character_display_name(rec->character_id, rec->player_name), sizeof(player));
     } else if (rec->savefile_hint[0]) {
         SDL_strlcpy(player, rec->savefile_hint, sizeof(player));
     } else {
@@ -3778,27 +3805,27 @@ static void run_history_show_detail(const run_history_entry* entry)
             enable_scroll_area = true;
             break;
         case RUN_PANEL_ABILITIES:
-            ability_rows = run_history_draw_abilities_panel(&details, &view.abilities, term_hgt);
+            ability_rows = run_history_draw_timeline(&details, panel, &view.abilities, term_hgt);
             footer = steamdeck
                 ? ui_text("D-pad navigate/view  [%s] back")
                 : ui_text("Dir navigate/view  Esc back");
             active_list_rows = ability_rows;
             active_list_total = run_history_detail_panel_total(&details, panel,
                 view.monster_group);
-            scroll_first_row = 5;
-            scroll_rows = ability_rows;
+            scroll_first_row = 4;
+            scroll_rows = run_history_detail_body_rows(term_hgt, 4);
             enable_scroll_area = active_list_total > 0;
             break;
         case RUN_PANEL_MILESTONES:
-            milestone_rows = run_history_draw_milestones_panel(&details, &view.milestones, term_hgt);
+            milestone_rows = run_history_draw_timeline(&details, panel, &view.milestones, term_hgt);
             footer = steamdeck
                 ? ui_text("D-pad navigate/view  [%s] back")
                 : ui_text("Dir navigate/view  Esc back");
             active_list_rows = milestone_rows;
             active_list_total = run_history_detail_panel_total(&details, panel,
                 view.monster_group);
-            scroll_first_row = 5;
-            scroll_rows = milestone_rows;
+            scroll_first_row = 4;
+            scroll_rows = run_history_detail_body_rows(term_hgt, 4);
             enable_scroll_area = active_list_total > 0;
             break;
         case RUN_PANEL_ARTEFACTS:
@@ -3850,23 +3877,40 @@ static void run_history_show_detail(const run_history_entry* entry)
                 SDL_strlcpy(footer_buf, footer, sizeof(footer_buf));
             }
 
-            score_ui_put_fit(TERM_L_DARK, footer_buf, term_hgt - 2, 0,
-                term_wid);
-            ui_menu_click_add_text_token(RUN_DETAIL_CLICK_PREV_PANEL, 0,
-                term_hgt - 2, footer_buf, ui_text("Left"));
-            ui_menu_click_add_text_token(RUN_DETAIL_CLICK_NEXT_PANEL, 0,
-                term_hgt - 2, footer_buf, ui_text("Right"));
-            ui_menu_click_add_text_token(RUN_DETAIL_CLICK_BACK, 0,
-                term_hgt - 2, footer_buf, ui_text("back"));
-            if (panel == RUN_PANEL_ARTEFACTS || panel == RUN_PANEL_MONSTERS) {
-                ui_menu_click_add_text_token(RUN_DETAIL_CLICK_INSPECT, 0,
-                    term_hgt - 2, footer_buf, ui_text("inspect"));
+            /* Prefer the gap between shortcuts over a space between a
+             * key and its verb when the entire prompt fits on two rows. */
+            if ((int)strlen(footer_buf) > term_wid) {
+                char* split = NULL;
+                for (char* gap = strstr(footer_buf, "  "); gap && gap - footer_buf <= term_wid;
+                     gap = strstr(gap + 2, "  ")) {
+                    if ((int)strlen(gap + 2) <= term_wid) split = gap;
+                }
+                if (split) {
+                    *split = '\n';
+                    memmove(split + 1, split + 2, strlen(split + 2) + 1);
+                }
             }
-            if (panel == RUN_PANEL_MONSTERS) {
-                ui_menu_click_add_text_token(RUN_DETAIL_CLICK_SORT, 0,
-                    term_hgt - 2, footer_buf, ui_text("sort"));
-                ui_menu_click_add_text_token(RUN_DETAIL_CLICK_GROUP, 0,
-                    term_hgt - 2, footer_buf, ui_text("group"));
+            cptr cursor = footer_buf;
+            char line[256];
+            for (int y = term_hgt - 2; y < term_hgt
+                && run_detail_next_line(&cursor, term_wid, line, sizeof(line)); ++y) {
+                score_ui_put_fit(TERM_L_DARK, line, y, 0, term_wid);
+                ui_menu_click_add_text_token(RUN_DETAIL_CLICK_PREV_PANEL, 0,
+                    y, line, ui_text("Left"));
+                ui_menu_click_add_text_token(RUN_DETAIL_CLICK_NEXT_PANEL, 0,
+                    y, line, ui_text("Right"));
+                ui_menu_click_add_text_token(RUN_DETAIL_CLICK_BACK, 0,
+                    y, line, ui_text("back"));
+                if (panel == RUN_PANEL_ARTEFACTS || panel == RUN_PANEL_MONSTERS) {
+                    ui_menu_click_add_text_token(RUN_DETAIL_CLICK_INSPECT, 0,
+                        y, line, ui_text("inspect"));
+                }
+                if (panel == RUN_PANEL_MONSTERS) {
+                    ui_menu_click_add_text_token(RUN_DETAIL_CLICK_SORT, 0,
+                        y, line, ui_text("sort"));
+                    ui_menu_click_add_text_token(RUN_DETAIL_CLICK_GROUP, 0,
+                        y, line, ui_text("group"));
+                }
             }
         }
 
@@ -4089,7 +4133,7 @@ static void run_history_show_detail(const run_history_entry* entry)
                 break;
             }
             if (!handled)
-                bell(ui_text("Unknown command."));
+                bell("Unknown command.");
             break;
         }
         }

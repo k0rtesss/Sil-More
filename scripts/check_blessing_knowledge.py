@@ -337,6 +337,10 @@ static void check_persistence(void) {
     metarun old;
     CHECK(file && SDL_ReadIO(file, &header, sizeof(header)) == sizeof(header));
     CHECK(SDL_ReadIO(file, &old, sizeof(old)) == sizeof(old));
+    /* The seed occupied reserved bytes until 0.9.9.17. */
+    header.version_major = 0;
+    header.version_minor = 9;
+    header.version_patch = 9;
     header.version_extra = 16;
     old.last_played = 1750000000;
     old.next_blessing_seed = 0xDEADBEEF; /* Previously unused bytes. */

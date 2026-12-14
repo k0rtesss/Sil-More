@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "metarun-internal.h"
 
 void metarun_prompt_label(int binding, const char* fallback, char* buf, size_t buflen)
@@ -378,7 +379,7 @@ void wait_for_keypress_with_prompt(cptr prompt)
 
 cptr curse_display_name(int idx)
 {
-    cptr raw = cu_name + cu_info[idx].name;
+    cptr raw = ui_effect_text(cu_name + cu_info[idx].name);
     /* Strip common prefixes for cleaner display */
     if (strncmp(raw, "Curse of ", 9) == 0) raw += 9;
     else if (strncmp(raw, "Burden of ", 10) == 0) raw += 10;
@@ -390,7 +391,7 @@ cptr curse_display_name(int idx)
 cptr blessing_display_name(int idx)
 {
     if (cu_info[idx].blessing_name) {
-        cptr raw = cu_name + cu_info[idx].blessing_name;
+        cptr raw = ui_effect_text(cu_name + cu_info[idx].blessing_name);
         /* Strip "Blessing of " prefix for consistency */
         if (strncmp(raw, "Blessing of ", 12) == 0) raw += 12;
         return raw;

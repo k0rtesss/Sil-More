@@ -95,6 +95,8 @@ HARNESS = r'''
 #include <stdio.h>
 
 static metarun test_tale;
+static player_other options_body;
+player_other *op_ptr = &options_body;
 static bool test_blitz;
 cptr ANGBAND_DIR_HELP = ".";
 cptr lore_text(cptr text) { return text; } /* Archive tests use the default theme. */

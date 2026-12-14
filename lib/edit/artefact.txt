@@ -2799,7 +2799,7 @@ F:STR | UNLIGHT EVIL_ITEM | MIN_DEPTH_SPEED
 B:0/2
 D:Brutal gauntlets forged in Angband for the orc-chieftain Gorgdaz, who led
 D: Morgoth's host against the newly-arrived Noldor. He fell in the Dagor-
-D: nuin-Giliath, the Battle under Stars, when Fëanor's fury drove the orcs
+D:nuin-Giliath, the Battle under Stars, when Fëanor's fury drove the orcs
 D: back to the very gates of Angband. The gauntlets are heavy with black
 D: iron and malice, crushing anything in their grasp, and they swallow light
 D: as if hungering for the darkness of the pits where they were forged.

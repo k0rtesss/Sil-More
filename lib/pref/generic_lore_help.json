@@ -91,16 +91,16 @@
       "Korren's Forge replaces Masterpiece with a more efficient quest reward. For work above your normal smithing limit, pay 1 base Smithing per 2 excess difficulty points, rounding the cost upward. The work may exceed that normal limit by up to twice your base Smithing. Once you have this reward, the less efficient Masterpiece rule no longer applies."
     ],
     [
-      "Oath of Mercy grants +1 Grace and forbids attacking or harming Men or Elves. This includes indirect harm. Read the exact oath terms before swearing it.",
-      "Read the Oath of Mercy's exact terms before committing. It gives +1 Grace, but prohibits attacking or harming Men or Elves, including harm delivered indirectly."
+      "Oath of Mercy grants +1 Grace. You break it by harming a visible Man or Elf, even indirectly. Read the terms before you swear it.",
+      "Before swearing the Oath of Mercy, read its terms. It grants +1 Grace and breaks if you harm a visible Man or Elf, even indirectly."
     ],
     [
       "Oath of Silence grants +1 Dexterity. Singing breaks it. Plan around other ways to use your skills and resources before accepting the oath.",
       "Before choosing Oath of Silence, consider how you will use your other skills and resources without song. The oath gives +1 Dexterity and is broken by singing."
     ],
     [
-      "Oath of Iron grants +1 Constitution. Until you possess a Silmaril, it forbids going upstairs or leaving the depths. Prepare for a journey without retreat to shallower levels.",
-      "Oath of Iron gives +1 Constitution in exchange for a descent without an empty-handed retreat. Until you have a dawnseed, you cannot go upstairs or leave the depths. Plan to continue without returning to shallower levels."
+      "Oath of Iron grants +1 Constitution. Ascending ordinary stairs without a Silmaril breaks it. The return stairs from Utumno are exempt. Plan your descent without relying on a retreat.",
+      "Oath of Iron grants +1 Constitution. Going up ordinary stairs without a dawnseed breaks it. The return stairs from the Sunken Works are exempt. Prepare to descend without retreating."
     ],
     [
       "Nienna's Gift grants up to +10 Stealth according to the share of seen non-unique creatures you have spared. For example, sparing half gives +5. The result rounds up; before seeing any, the bonus is 0. Check the current count and bonus in the character view.",
@@ -111,8 +111,8 @@
       "Bring equipment you made yourself before choosing Oath of the Smith. The oath adds +5 Smithing, but bars you from picking up, wielding, or wearing weapons or armour made by anyone else. Check item actions carefully while it is in force."
     ],
     [
-      "Oath of Valour grants +1 Strength. Harming fleeing enemies breaks it, including through indirect effects. A fleeing creature has lost courage; it is different from a sleeping or unwary creature.",
-      "Oath of Valour gives +1 Strength, but any harm to fleeing enemies breaks it, even through indirect effects. A fleeing creature has lost courage; sleeping and unwary creatures are different states."
+      "Oath of Valour grants +1 Strength. You break it by harming a visible fleeing enemy, even indirectly. A sleeping or unwary enemy is not necessarily fleeing.",
+      "Oath of Valour grants +1 Strength. Even indirect harm to a visible fleeing enemy breaks the oath. Sleeping or unwary enemies need not be fleeing."
     ],
     [
       "Unique Bane is a quest reward granting +3 Attack and Evasion against unique monsters.",
@@ -171,8 +171,8 @@
       "{detail} Reach the downward stair without killing, then follow the instructions for receiving your reward before you leave. Avoid any effect that could take a life, including automatic follow-up attacks. Leaving this level before the reward is received abandons the trial."
     ],
     [
-      "{detail} The hunt counts wolves, spiders, serpents and vampires separately. Check each live total in Quests; killing more of one group does not fill another group's requirement.",
-      "{detail} Track this hunt's totals in Quests. Wolves, spiders, serpents, and vampires have separate counts: extra kills in one category cannot satisfy another category's requirement."
+      "{detail} The hunt counts wolves, spiders, serpents and vampires separately. Check the totals in Quests. Reach any one of the four targets to finish the hunt. Kills from different groups do not add together.",
+      "{detail} Track the hunt in Quests. Wolves, spiders, serpents and vampires each have a separate count. Reach any one of the four targets. Kills from different groups do not add together."
     ],
     [
       "{detail} Check Quests for the revealed destination. Varda's trial is on the first level you reach after 500 ft; slay Duruin before leaving that level or the quest is lost. Plan your descent before entering it; unexplored locations remain unknown.",
@@ -276,7 +276,7 @@
     ],
     [
       "{detail} Exposure rolls one of eight diseases; a disease you have cured cannot infect you again for this run. A Herb of Healing cures every disease, even before diagnosis. Angband Plague has no other herbal cure. Other diseases also have a random cure herb. Potions of Healing or Miruvor cure every disease. Disease immediately lowers Constitution by 1, then lowers a random attribute by 1 every 150 player turns (300 with Hardiness), including rest. Hardiness halves infection chances. A Gem of Self Knowledge with Alchemy reveals the name and cure herb. Without Alchemy, each use has a 50% chance to identify the name, then a 50% chance to identify the cure once the name is known. Human and elven thralls can fully diagnose disease as a quest reward. For diseases other than Angband Plague, they can instead diagnose it and give you one matching cure herb to eat. Discoveries and immunity are saved. A cure restores disease penalties and grants immunity. A cure herb replaces its normal effects and nourishment; other herbs act normally.",
-      "{detail} Each exposure chooses one of eight diseases; immunity blocks a disease already cured in this run. A medicinal Healing herb cures any disease before or after diagnosis. The fortress plague has no other herbal cure; other diseases also have an assigned cure herb. Potions of Healing and spring cordial cure every disease. Infection removes 1 Constitution immediately and 1 random attribute every 150 player turns, including rest (300 with Hardiness). Hardiness halves infection chances. Alchemy lets a Gem of Self Knowledge reveal both the name and cure. Without Alchemy, each use has a 50% chance to learn the name, then a 50% chance to learn the cure once the name is known. Human and elven captives can fully diagnose disease as a quest reward; except for the fortress plague, they can instead diagnose it and supply one matching herb. Diagnosis and immunity are saved. Curing restores disease penalties and grants immunity. A cure herb replaces its ordinary effects and nourishment; other herbs work normally."
+      "{detail} Each exposure chooses one of eight diseases; immunity blocks a disease already cured in this run. A medicinal Healing herb cures any disease before or after diagnosis. The fortress plague has no other herbal cure; other diseases also have an assigned cure herb. Potions of Healing and spring cordial cure every disease. Infection removes 1 Constitution immediately and 1 random attribute every 150 player turns, including rest (300 with Hardiness). Hardiness halves infection chances. Alchemy lets a Gem of Self Knowledge reveal both the name and cure. Without Alchemy, each use has a 50% chance to learn the name, then a 50% chance to learn the cure once the name is known. Human and elven captives can fully diagnose disease as a quest reward; except for the fortress plague, they can instead diagnose it and supply one matching herb. Diagnosis and immunity are saved. Curing restores attribute points lost to disease and grants immunity. A cure herb replaces its ordinary effects and nourishment; other herbs work normally."
     ],
     [
       "A Herb of Healing cures every disease, restores the attribute points it took, and grants immunity for this run. Angband Plague requires Healing if you use a herb; other diseases also respond to their assigned cure herb. Potions of Healing or Miruvor cure every disease. A cure herb replaces its normal effects and nourishment. A known remedy is available now. Skip if you prefer another action.",
@@ -292,11 +292,11 @@
     ],
     [
       "When healthy, halves bleeding and heals 11 + floor(12% of maximum Health), increased by Medicine equipment, and provides ordinary herb nourishment. When diseased, cures every disease and restores its attribute penalties instead of healing wounds, halving bleeding, or providing nourishment. Works before diagnosis. Healing is the only herb that cures Angband Plague; potions of Healing or Miruvor also cure it.",
-      "While healthy, these medicinal leaves halve bleeding, heal 11 + floor(12% of maximum Health), improved by Medicine equipment, and provide ordinary herb nourishment. While diseased, they instead cure any disease and restore its attribute penalties, without healing wounds, halving bleeding or providing nourishment. They work before diagnosis. No other herb cures the fortress plague; potions of Healing or spring cordial also cure it."
+      "While healthy, these medicinal leaves halve bleeding, heal 11 + floor(12% of maximum Health), improved by Medicine equipment, and provide ordinary herb nourishment. While diseased, they instead cure any disease and restore the attribute points lost to it, without healing wounds, halving bleeding or providing nourishment. They work before diagnosis. No other herb cures the fortress plague; potions of Healing or spring cordial also cure it."
     ],
     [
-      "Its normal effect is to attempt to infect a healthy eater with disease: -1 Constitution on infection, then -1 to a random attribute every 150 player turns (300 with Hardiness) until cured. Rest does not cure it. A Herb of Healing or a potion of Healing or Miruvor cures every disease. Cures restore disease penalties. It provides ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and restores its penalties instead of infecting you or providing nourishment; otherwise, its normal effect applies.",
-      "Normally, these unhealthy leaves attempt to infect a healthy eater. Infection removes 1 Constitution immediately, then 1 random attribute every 150 player turns (300 with Hardiness) until cured. Rest does not cure disease. A medicinal Healing herb, a potion of Healing or spring cordial cures any disease and restores its attribute penalties. The leaves normally provide ordinary herb nourishment. If they are the assigned cure for your current disease, they instead cure it and restore its penalties, without infecting or nourishing you; otherwise their normal effects apply."
+      "Its normal effect is to attempt to infect a healthy eater with disease: -1 Constitution on infection, then -1 to a random attribute every 150 player turns (300 with Hardiness) until cured. Rest does not cure it. A Herb of Healing or a potion of Healing or Miruvor cures every disease. Cures restore disease penalties. It provides ordinary herb nourishment. If this is the cure for your current disease, it cures the disease and removes its attribute penalties instead of infecting you or providing nourishment; otherwise, its normal effect applies.",
+      "These leaves normally nourish you like other herbs, but if you are healthy they can make you ill. You lose 1 Constitution on infection and then 1 point from a random attribute every 150 player turns (300 with Hardiness) until cured. Rest does not cure disease. A Healing herb, a potion of Healing or spring cordial cures any disease and restores the attribute points it took. If these leaves are the remedy for your current illness, they cure it and restore those points instead of infecting or feeding you."
     ],
     [
       "Provides about 2,000 ordinary turns of nourishment, with a 20% base chance of disease exposure: -1 Constitution on infection, then -1 to a random attribute every 150 player turns (300 with Hardiness). Rest does not cure it. A Herb of Healing or a potion of Healing or Miruvor cures every disease.",
@@ -307,7 +307,7 @@
       "Rest consumes turns to recover. Poison, bleeding and starvation block normal Health regeneration; singing blocks Voice regeneration. Disease keeps progressing during rest. A medicinal Healing herb, a potion of Healing or spring cordial cures any disease. Other cure herbs work except against the fortress plague."
     ],
     [
-      "- A Herb of Healing cures every disease and restores its penalties, leaving unrelated drain unchanged.",
+      "- A Herb of Healing cures every disease and removes its attribute penalties, leaving unrelated drain unchanged.",
       "- Medicinal Healing leaves cure any disease and restore only the attribute losses caused by that disease."
     ],
     [
@@ -325,6 +325,10 @@
     [
       "- Other herbs act normally. Healing cures disease even before its name or other cure herb is known.",
       "- Unmatched herbs retain their usual effects. Medicinal Healing leaves cure disease even when its name and assigned cure are unknown."
+    ],
+    [
+      "Choose an item or improvement to see its difficulty, your capacity, and the costs. Smithing adds half your permanent Dexterity and half your permanent Grace. Permanent attributes include base stats and unconditional learned stat abilities; equipment, temporary effects, stat drain, songs and conditional bonuses do not affect those values. Learned, active crafting abilities and masteries add further bonuses to every recipe. Naugrim add each positive Smithing affinity level to the attributes used here. Add the bonuses together and round down once. Smithing skill bonuses from equipment still apply.",
+      "Choose a design or improvement to compare its difficulty with your Smithing capacity and check the costs. Add half your permanent Dexterity and half your permanent Grace. These values include base attributes and unconditional bonuses from learned abilities. Equipment, temporary effects, attribute drain, songs and conditional bonuses do not change them. Learned crafting abilities and masteries add bonuses to every recipe while active. Deep Masons add each positive level of Smithing affinity to each attribute used. Sum the bonuses before rounding down. Equipment can still increase the Smithing skill itself."
     ]
   ]
 }

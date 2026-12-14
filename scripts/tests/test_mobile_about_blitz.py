@@ -128,6 +128,7 @@ static int Term_flush(void){return 0;}
 '''
 glue=r'''
 static cptr ui_text(cptr text){return text;}
+static cptr log_text(cptr text){return text;}
 static int utf8_sequence_len(cptr text)
 {
     unsigned char first = (unsigned char)*text;

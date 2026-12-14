@@ -1797,8 +1797,6 @@ void sdl_touch_pane_draw_arrow(const SDL_FRect* rect, int binding, SDL_Color col
 static void sdl_touch_pane_draw_readable_label(const SDL_FRect* rect,
     cptr label, SDL_Color color, int font_px)
 {
-    TTF_Font* font = sdl_story_font_for_height_slot(font_px,
-        SDL_STORY_FONT_SLOT_MENU);
     int width = 0;
     int height = 0;
     float available_w = MAX(1.0f, rect->w - 12.0f);
@@ -1806,6 +1804,21 @@ static void sdl_touch_pane_draw_readable_label(const SDL_FRect* rect,
     TTF_HorizontalAlignment previous_alignment;
     SDL_Texture* texture;
 
+    /* Fit each action on its own line. A wrapped measurement alone can
+     * leave the last letter of a long word on a line by itself. */
+    cptr separator = label ? strchr(label, '\n') : NULL;
+    if (separator) {
+        char first[256];
+        SDL_strlcpy(first, label, MIN(sizeof(first), (size_t)(separator - label) + 1));
+        font_px = sdl_ui_fitted_font_px(first, SDL_STORY_FONT_SLOT_MENU,
+            font_px, available_w, available_h / 2, false);
+        font_px = sdl_ui_fitted_font_px(separator + 1, SDL_STORY_FONT_SLOT_MENU,
+            font_px, available_w, available_h / 2, false);
+        font_px = sdl_ui_fitted_font_px(label, SDL_STORY_FONT_SLOT_MENU,
+            font_px, available_w, available_h, true);
+    }
+    TTF_Font* font = sdl_story_font_for_height_slot(font_px,
+        SDL_STORY_FONT_SLOT_MENU);
     if (!font)
         return;
     /* Center each wrapped line as well as the block.  Restore the shared font

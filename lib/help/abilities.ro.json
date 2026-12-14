@@ -5,22 +5,22 @@
     "0": {
       "name": "Putere",
       "effect": "+1 față la fiecare zar de daune în lupta corp la corp. Pragul de bază al loviturilor critice crește cu 1.",
-      "lore": "În Beleriand, noldorii lui Fingolfin doborau orci și troli deopotrivă. Loviturile lor spărgeau scuturi și despicau coifuri, lăsând puțin loc măiestriei subtile a spadei.",
+      "lore": "În marile bătălii din Beleriand, puternicii războinici noldori ai lui Fingolfin doborau orci și troli deopotrivă. Loviturile lor spărgeau scuturi și despicau coifuri, lăsând puțin loc măiestriei subtile a spadei.",
       "emberfall": {
-        "lore": "Tăind prin stive de fier vechi, străjerii turnătoriei au învățat să-și pună toată greutatea în lovitură, chiar dacă tăișul se lasă apoi greu îndrumat."
+        "lore": "Tăind prin stive de fier vechi, străjerii turnătoriei au învățat să-și pună toată greutatea în fiecare lovitură. Același avânt străpunge apărarea unui adversar viu, dar lasă puțin loc pentru a schimba unghiul tăișului."
       }
     },
     "1": {
       "name": "Finețe",
       "effect": "Pragul de bază al loviturilor critice în lupta corp la corp scade de la 7 la 5.",
-      "lore": "Pe câmpia Anfauglith, Fingolfin dansa în fața buzduganului lui Morgoth. Veacuri de antrenament în Tărâmul Binecuvântat călăuzeau sabia Ringil prin fiecare crăpătură a coroanei de fier.",
+      "lore": "Deprinzi grația spadasinilor de odinioară. Pe câmpia Anfauglith, în luptă dreaptă, Fingolfin dansa în fața buzduganului lui Morgoth. Veacuri de antrenament în Tărâmul Binecuvântat călăuzeau sabia Ringil prin fiecare crăpătură a coroanei de fier.",
       "emberfall": {
-        "lore": "Creta de pe sabia de antrenament înseamnă pe plăcile armurii locurile înguste prin care ar fi pătruns tăișul."
+        "lore": "Creta de pe sabia de antrenament înseamnă pe plăcile armurii locurile înguste prin care ar fi pătruns tăișul. Înveți să lași acele dâre subțiri de cretă fără să izbești plăcile în plin."
       }
     },
     "2": {
       "name": "Împingere",
-      "effect": "În lupta corp la corp poți împinge inamicul înapoi cu o casetă, sau cu două dacă stă cu picioarele pe gheață. Se confruntă Forța ta cu Constituția lui.",
+      "effect": "În lupta corp la corp poți împinge inamicul înapoi cu un pătrat sau cu două dacă stă cu picioarele pe gheață. Se confruntă Forța ta cu Constituția lui.",
       "lore": "La Nirnaeth Arnoediad, Huor și Húrin au răzbit prin rândurile orcilor. În fața șarjei tunătoare a căpeteniilor edainilor, dușmanii se dădeau înapoi poticnindu-se.",
       "emberfall": {
         "lore": "Pe platformele de descărcare, un dușman pe care îl dezechilibrezi și îl împingi înapoi poate pierde lupta înaintea următoarei lovituri."
@@ -28,16 +28,16 @@
     },
     "3": {
       "name": "Aruncare",
-      "effect": "+1 la atac cu armele de aruncat. Penalizările de distanță se înjumătățesc, iar loviturile critice prin aruncare sunt mai ușor de dat. Aceste arme ocupă cu 20% mai puțin loc în harnașament. Poți arunca rapid pumnalele din harnașament dacă nu ai echipată o armă de luptă corp la corp sau dacă arma activă este una de luptă corp la corp de o mână ori de o mână și jumătate, o armă de aruncat sau un arc scurt. Înainte de următoarea acțiune, prima schimbare a armei active este gratuită între arme de aruncat. Cu Străjer poți și să treci de la lupta corp la corp la aruncare sau invers, ori să schimbi arma de luptă corp la corp. Cu Versatilitate poți trece de la arc la aruncare sau invers, ori schimba arcul. Cu ambele aptitudini e permisă orice schimbare.",
+      "effect": "+1 la atac cu armele de aruncat. Penalizările de distanță se înjumătățesc, iar loviturile critice prin aruncare sunt mai ușor de dat. Aceste arme ocupă cu 20% mai puțin loc în harnașament. Poți arunca rapid pumnalele din harnașament dacă nu ai echipată o armă de luptă corp la corp sau dacă arma activă este una de luptă corp la corp de o mână ori de o mână și jumătate, o armă de aruncat sau un arc scurt. Înainte de următoarea acțiune, prima schimbare a armei active este gratuită între arme de aruncat. Cu Străjer poți și să treci de la lupta corp la corp la aruncare sau invers, ori să schimbi arma de luptă corp la corp. Cu Versatilitate poți trece de la arc la aruncare sau invers, ori schimba arcul. Cu ambele abilități, prima schimbare este gratuită indiferent de arme.",
       "lore": "La hotarele Doriathului, străjerii sindari ai lui Thingol doborau de departe intrușii cu sulițele, înainte ca aceștia să ajungă sub copacii fermecați din Neldoreth.",
       "emberfall": {
-        "lore": "Iscoadele de pe chei țineau lamele și sulițele la îndemâna ambelor mâini, unind aruncarea, scoaterea și schimbarea armei într-o singură mișcare."
+        "lore": "Iscoadele de pe chei țineau lamele scurte și sulițele de aruncat la îndemâna ambelor mâini, unind aruncarea, scoaterea și schimbarea armei într-o singură mișcare îndelung exersată."
       }
     },
     "4": {
       "name": "Măiestria armelor de prăjină",
       "effect": "+2 la atac cu armele de prăjină când e activă lupta corp la corp. Când aștepți (z/5) sau treci de la lupta la distanță la cea corp la corp, pregătești arma de prăjină pentru atacuri gratuite împotriva inamicilor care înaintează.",
-      "lore": "La căderea Gondolinului, Cetatea Ascunsă, sulițașii lui Turgon au apărat podurile și strâmtorile, proptindu-și sulițele lungi în calea balrogilor și a orcilor lor robi.",
+      "lore": "La căderea Gondolinului, Cetatea Ascunsă, sulițașii lui Turgon au apărat podurile și strâmtorile, proptindu-și sulițele lungi în calea șarjei balrogilor și a orcilor înrobiți de ei.",
       "emberfall": {
         "lore": "O suliță lungă închide un coridor de serviciu ca o poartă dacă ții vârful neclintit și lași dușmanul să se arunce în el."
       }
@@ -45,22 +45,22 @@
     "5": {
       "name": "Șarjă",
       "effect": "+3 la Forță și Dexteritate dacă ataci imediat după ce ai înaintat spre țintă.",
-      "lore": "La Dagor Aglareb, călăreții noldori ai lui Fingolfin au coborât din Hithlum peste câmpiile din Ard-galen. Nimic nu oprea iureșul lor.",
+      "lore": "La Dagor Aglareb, călăreții noldori ai lui Fingolfin au coborât din Hithlum peste câmpiile din Ard-galen. Nimic nu oprea iureșul lor. În fiecare lovitură se uneau viteza și furia călărețului.",
       "emberfall": {
-        "lore": "Primul pas alege linia atacului, al doilea îți poartă trupul odată cu arma în lovitură."
+        "lore": "Primul pas alege linia atacului, al doilea îți poartă trupul odată cu arma în lovitură. Înveți să lovești chiar când ajungi la dușman, fără să te mai oprești ca să iei avânt."
       }
     },
     "6": {
       "name": "Atac în lanț",
       "effect": "După ce ucizi un inamic, continui atacul asupra următorului inamic alăturat.",
-      "lore": "În codrii din Brethil, Beleg Cúthalion secera orcii fără răgaz. Ca eroii Primului Ev, purta avântul fiecărei lovituri în cea următoare.",
+      "lore": "În codrii din Brethil, Beleg Cúthalion secera orcii fără răgaz. Ca eroii Primului Ev, purta avântul fiecărei lovituri în cea următoare. Nu zăbovea să savureze izbânda, iar în urma lui rămâneau șiruri de dușmani căzuți.",
       "emberfall": {
         "lore": "În coridorul ticsit, prelungești lovitura prin golul pe care dușmanul căzut îl deschide pentru o clipă."
       }
     },
     "7": {
       "name": "Străpungere",
-      "effect": "Poți străpunge un adversar ca să lovești inamicul din spatele lui. Numai cu arme de prăjină și spade de două mâini.",
+      "effect": "Poți străpunge un adversar ca să lovești inamicul din spatele lui. Numai cu arme de prăjină și spade grele.",
       "lore": "Pe câmpiile în flăcări de la Dagor Bragollach, dușmanii erau atât de înghesuiți încât noldorii străpungeau câte doi dintr-o singură împunsătură de suliță.",
       "emberfall": {
         "lore": "În ușa înțesată de dușmani, o împunsătură lungă trece prin primul rând și ajunge la al doilea."
@@ -71,21 +71,21 @@
       "effect": "Dacă mânuiești o armă de o mână și ai cealaltă mână liberă, pragul de bază al loviturilor critice corp la corp scade cu 2.",
       "lore": "În peșterile răsunătoare din Nargothrond, pe malul Narogului, spadasinii păstrau o mână liberă. Prin fente iscusite găseau cea mai mică breșă.",
       "emberfall": {
-        "lore": "Mâna liberă îți ține cumpăna și ascunde mișcarea abia simțită care vestește împunsătura."
+        "lore": "Mâna liberă îți ține cumpăna și ascunde mișcarea abia simțită care vestește împunsătura. O singură lamă devine astfel un instrument de precizie, cu o menire proprie și în afara perechii."
       }
     },
     "9": {
       "name": "Atac în vârtej",
-      "effect": "Când ataci un inamic alăturat, primești un atac gratuit asupra tuturor inamicilor alăturați. Ai nevoie de 5 casete libere în jur. Funcționează și la atacurile din flanc sau în retragere.",
-      "lore": "Apărând Vinyamarul, Turgon s-a prefăcut într-un vârtej de oțel. Arcurile ucigașe ale spadei țineau la distanță întregul cerc de dușmani.",
+      "effect": "Când ataci un inamic alăturat, primești un atac gratuit asupra tuturor inamicilor alăturați. În jurul tău trebuie să existe cel puțin 5 pătrate consecutive cu teren practicabil. Se numără și pătratele ocupate. Funcționează și la atacurile din flanc sau în retragere.",
+      "lore": "Apărând Vinyamarul, încolțit din toate părțile, Turgon s-a prefăcut într-un vârtej de oțel. Cei mai puternici dintre noldori puteau ține la distanță un întreg cerc de dușmani, descriind cu spadele arcuri ucigașe în toate direcțiile.",
       "emberfall": {
-        "lore": "Un palier larg de serviciu îți dă loc să treci de gărzile tuturor cu o singură rotire a lamei."
+        "lore": "Pe un palier larg de serviciu ai loc să te întorci, așa cum n-ai putea într-un tunel îngust. Dintr-o singură mișcare continuă, lama ta trece de apărarea fiecărui dușman care te înconjoară."
       }
     },
     "10": {
       "name": "Zonă de control",
-      "effect": "Dacă nu te-ai mișcat în tura trecută, primești un atac gratuit când un adversar trece de pe o casetă de lângă tine pe alta tot de lângă tine.",
-      "lore": "Căpeteniile Uniunii lui Maedhros nu cedau o palmă de pământ. Orice slugă a lui Morgoth care încerca să se strecoare pe lângă ele le simțea îndată oțelul.",
+      "effect": "Dacă nu te-ai mișcat în tura trecută, primești un atac gratuit când un adversar trece de pe un pătrat de lângă tine pe altul aflat tot lângă tine.",
+      "lore": "Căpeteniile Uniunii lui Maedhros își țineau poziția cu atâta autoritate încât niciun dușman nu îndrăznea să se miște în voie pe lângă acești noldori. Orice slugă a lui Morgoth care încerca să se strecoare pe lângă ele le simțea îndată oțelul.",
       "emberfall": {
         "lore": "La răspântie ghicești drumul dușmanului și-l lovești în trecere fără să te clintești."
       }
@@ -93,17 +93,17 @@
     "11": {
       "name": "Lovitură năprasnică",
       "effect": "Primul atac corp la corp cu o armă de două mâini provoacă daune maxime. Apoi ai nevoie de o tură să-ți revii.",
-      "lore": "La fântânile Gondolinului, Ecthelion i-a dat lovitura de moarte lui Gothmog, stăpânul balrogilor. Strânge-ți la fel puterea în ambele mâini ca să frângi scuturi și voințe.",
+      "lore": "La fântânile Gondolinului, Ecthelion i-a dat lovitura de moarte lui Gothmog, stăpânul balrogilor. Ținând o armă grea cu ambele mâini, îți aduni toată puterea într-o singură lovitură, în stare să sfărâme scuturi și să frângă voința celor mai puternici dușmani.",
       "emberfall": {
-        "lore": "De la cei care bat piloni ai deprins ritmul loviturii cu ambele mâini și al răgazului de după ea."
+        "lore": "Cei care înfig piloni își pun toată forța într-o singură lovitură de sus în jos și își trag sufletul înainte de a ridica iar barosul. Păstrezi același ritm când mânuiești o armă cu ambele mâini."
       }
     },
     "12": {
       "name": "Luptă cu două arme",
       "effect": "Ține o armă de o mână în mâna secundară pentru un atac suplimentar cu -3 la Forță și Dexteritate.",
-      "lore": "La vânătoare în Ossiriand, gemenii lui Fëanor, Amrod și Amras, mânuiau câte două săbii. O artă rară printre eldari, care cerea deopotrivă putere și îndemânare.",
+      "lore": "La vânătoare în Ossiriand, gemenii lui Fëanor, Amrod și Amras, mânuiau câte două săbii. Această artă rară printre eldari cerea îndemânare pentru a lovi cu mâna secundară și forță pentru a conduce ambele lame în toiul luptei.",
       "emberfall": {
-        "lore": "Fiecare armă bate până la altă depărtare, dar mâinile se potrivesc în ritm ca mâna mai slabă să profite de breșa deschisă de cea mai puternică."
+        "lore": "Cu două arme scurte, judeci separat distanța pentru fiecare, dar le mânuiești în același ritm. Îți antrenezi mâna mai slabă să găsească o breșă cât timp mâna mai puternică îl ține ocupat pe dușman."
       }
     },
     "13": {
@@ -111,7 +111,7 @@
       "effect": "Atac corp la corp suplimentar cu -3 la Forță și Dexteritate. Înainte de următoarea acțiune, prima schimbare a armei active este gratuită între arme de luptă corp la corp.",
       "lore": "La căderea Gondolinului, niciun ochi de muritor nu putea urmări sabia lui Glorfindel în lupta cu balrogul. Fiecare lovitură pierdea în putere ce câștiga în iuțeală.",
       "emberfall": {
-        "lore": "Loviturile scurte te lasă să ataci din nou sau să schimbi unealta fără să pierzi ritmul."
+        "lore": "Renunți la încercarea de a încheia fiecare schimb de lovituri dintr-o singură izbitură. Loviturile scurte te lasă să ataci din nou sau să schimbi unealta fără să pierzi ritmul."
       }
     },
     "14": {
@@ -119,13 +119,13 @@
       "effect": "+1 la Forță.",
       "lore": "Sub lumina celor Doi Copaci, jurămintele din Tirion i-au întărit pe fiii lui Fëanor. Veacuri de război în Beleriand le-au călit brațele.",
       "emberfall": {
-        "lore": "Trăgând cabluri ude și ridicând zăvoare înțepenite de ecluză ți-ai întărit tot trupul."
+        "lore": "Trăgând cabluri ude și ridicând zăvoare înțepenite de ecluză ți-ai întărit tot trupul. Munca de zi cu zi îți dă acum mai multă stabilitate la fiecare mișcare grea."
       }
     },
     "15": {
       "name": "Străjer",
       "effect": "Dacă valoarea de bază la Luptă corp la corp o depășește pe cea la Tir cu arcul, adaugi jumătate din diferență la Tir cu arcul. Cu Versatilitate, bonusul devine o treime din valoarea de bază la Luptă corp la corp, rotunjită în sus. Valoarea de bază cuprinde doar punctele investite, fără atribute și alte bonusuri. Înainte de următoarea acțiune, prima schimbare a armei active este gratuită de la lupta corp la corp la arc. Cu Aruncare poți și să treci de la lupta corp la corp la aruncare sau invers, ori să schimbi arma de luptă corp la corp. Cu Versatilitate poți schimba și arma de luptă corp la corp sau arcul.",
-      "lore": "La hotarul Brâului lui Melian, Beleg Arc Puternic conducea străjerii Doriathului. Sub umbra frunzișului, același ochi deprins cu lupta îi călăuzea sabia și săgeata.",
+      "lore": "La hotarul Brâului lui Melian, Beleg Arc Puternic conducea străjerii Doriathului, care patrulau pe sub crengile umbroase, înarmați cu arcuri și săbii. Beleg era la fel de temut cu sabia ca și cu arcul său mare. Mâna deprinsă cu încleștarea oțelului nu-i tremura pe coardă, iar ochiul care citea fiecare mișcare a dușmanului îi călăuzea la fel de sigur și săgeata, și sabia.",
       "emberfall": {
         "lore": "Străjerul nu știe cât se va apropia primejdia, așa că lasă deprinderea sabiei să-i îndrume săgeata în depărtare."
       }
@@ -135,23 +135,23 @@
       "effect": "După o tură în care ți-ai pregătit arma de luptă corp la corp sau ai așteptat, aruncă o suliță sau o secure de mână din harnașament într-un inamic alăturat în timp ce îl lovești corp la corp. Aruncă zarurile separat pentru fiecare atac împotriva Eschivei, adună daunele atacurilor reușite, apoi aruncă o singură dată pentru protecție. Arma de luptă corp la corp rămâne activă.",
       "lore": "Cu sabia pregătită, lovești tocmai când sulița sau securea îți zboară din mână. Dușmanul n-are timp să pareze ambele lovituri.",
       "emberfall": {
-        "lore": "Cu o armă pregătită și cealaltă cumpănită în palmă, faci ca aruncarea și lovitura să ajungă deodată."
+        "lore": "Cu o armă pregătită și cealaltă cumpănită în palmă, faci ca aruncarea și lovitura să ajungă deodată. Dușmanul e silit să se apere de amândouă în aceeași clipă."
       }
     },
     "20": {
       "name": "Debandadă",
       "effect": "+5 la Dexteritate când tragi în monștrii care fug.",
-      "lore": "După Dagor Aglareb, Bătălia Glorioasă, arcașii lui Angrod și Aegnor din Dorthonion au făcut să plouă cu moarte peste orcii fugari ai lui Morgoth.",
+      "lore": "După Dagor Aglareb, Bătălia Glorioasă, arcașii lui Angrod și Aegnor din Dorthonion au făcut să plouă cu moarte peste orcii fugari ai lui Morgoth. Îi urmăreau cu salve de săgeți, căci un dușman care fuge e o țintă ușoară pentru un ochi deprins.",
       "emberfall": {
-        "lore": "Fiecare pas grăbit al prăzii fugare îți arată încotro să îndrepți arcul."
+        "lore": "Fiecare pas grăbit al prăzii fugare îți arată încotro să îndrepți arcul. Îi urmărești mișcarea fără să țintești locul pe care l-a părăsit deja."
       }
     },
     "21": {
       "name": "Fabricarea săgeților",
       "effect": "Folosește '-' pentru a îmbunătăți săgețile până la +3 fără a le schimba afixele (o tură pentru fiecare). Cioplește 3 săgeți dintr-o torță sau 6 dintr-un toiag. Săgețile nelegate ocupă cu 20% mai puțin loc în rucsac.",
-      "lore": "În Ossiriand, laiquendii ciopleau răbdători săgeți din mesteacăn și frasin cu fibra dreaptă, împănându-le cu pene culese pe malul Gelionului.",
+      "lore": "Elfii Verzi din Ossiriand, laiquendii, erau vestiți pentru săgețile lor. Alegeau din pădurile lor mesteceni și frasini cu fibra dreaptă, ciopleau cu răbdare fiecare săgeată și îi prindeau pene culese pe malurile Gelionului.",
       "emberfall": {
-        "lore": "Fără să aștepte provizii, schimburile de pază scoteau tije din unelte de lemn și îmbunătățeau săgețile păstrându-le tratamentul."
+        "lore": "Când li se goleau tolbele, străjerii veniți la schimb nu puteau aștepta să sosească următorul car cu provizii. Poți recupera tije din unelte obișnuite de lemn și poți îmbunătăți săgețile fără să le modifici tratamentul aplicat anterior."
       }
     },
     "22": {
@@ -159,7 +159,7 @@
       "effect": "Dacă tragi într-un monstru alăturat, acesta nu primește un atac de oportunitate. Ceilalți inamici alăturați aflați în alertă încă te pot ataca. Poți activa un scut rotund împreună cu un arc scurt.",
       "lore": "Când piticii din Nogrod au pustiit Menegrothul, elfii din Cele O Mie de Peșteri trăgeau de aproape înainte să cadă prima lovitură.",
       "emberfall": {
-        "lore": "Pe puntea aglomerată a bacului înveți să tragi de aproape cu un scut mic pregătit lângă arc."
+        "lore": "Pe puntea aglomerată a bacului, adesea e mai primejdios să lași arcul în jos decât să tragi. Înveți să tragi de aproape cu un scut mic pregătit lângă arc."
       }
     },
     "23": {
@@ -173,15 +173,15 @@
     "24": {
       "name": "Ambuscadă",
       "effect": "Un zar suplimentar de daune critice când nimerești cu săgeți monștri neatenți sau adormiți.",
-      "lore": "În Brâul lui Melian, arcașii lui Thingol pândeau nemișcați între rădăcini de fag și pietre cu mușchi. Parcă pădurea însăși slobozea săgețile.",
+      "lore": "În Brâul lui Melian, arcașii lui Thingol pândeau nemișcați între rădăcini de fag și pietre cu mușchi. Așteptau să se apropie dușmanii nebănuitori și abia atunci trăgeau. Parcă pădurea însăși slobozea săgețile.",
       "emberfall": {
-        "lore": "O pradă adormită sau nebănuitoare îți lasă timp să alegi unde s-o rănești."
+        "lore": "Pregătești săgeata cât timp ținta încă se crede în siguranță. Somnul sau o clipă de neatenție îți dă timp să alegi un loc vulnerabil pe care l-ai rata dacă te-ai grăbi."
       }
     },
     "25": {
       "name": "Versatilitate",
       "effect": "Dacă valoarea de bază la Tir cu arcul o depășește pe cea la Luptă corp la corp, adaugi jumătate din diferență la Luptă corp la corp. Cu Străjer, bonusul devine o treime din valoarea de bază la Tir cu arcul, rotunjită în sus. Valoarea de bază cuprinde doar punctele investite, fără atribute și alte bonusuri. Înainte de următoarea acțiune, prima schimbare a armei active este gratuită de la arc la lupta corp la corp. Cu Aruncare poți și să treci de la arc la aruncare sau invers, ori să schimbi arcul. Cu Străjer poți schimba și arma de luptă corp la corp sau arcul.",
-      "lore": "În pădurile din Nargothrond, Túrin Turambar purta arcul cel mare al lui Beleg și sabia neagră Gurthang. Ochiul de arcaș îi dădea siguranță brațului de spadasin.",
+      "lore": "În pădurile din Nargothrond, Túrin Turambar purta arcul cel mare al lui Beleg și sabia neagră Gurthang. Ca marii războinici ai Primului Ev, nu disprețuia nicio armă. Ochiul de arcaș îi dădea siguranță brațului de spadasin.",
       "emberfall": {
         "lore": "Distanța judecată prin cătarea arcului călăuzește și sabia pe care o scoți înaintând."
       }
@@ -189,7 +189,7 @@
     "26": {
       "name": "Săgeată schiloditoare",
       "effect": "Loviturile critice pot încetini temporar monștrii (nivelul loviturii critice contra Voinței monstrului).",
-      "lore": "La Dagor-nuin-Giliath, Bătălia de sub Stele, săgețile oștenilor lui Fëanor au rănit picioarele și tendoanele slujitorilor lui Morgoth, pradă ușoară pentru săbiile din urmă.",
+      "lore": "La Dagor-nuin-Giliath, Bătălia de sub Stele, oastea lui Fëanor a atacat pentru prima dată armatele lui Morgoth. Săgețile arcașilor au lovit picioarele și tendoanele dușmanilor. Șchiopătând, aceștia au devenit o pradă ușoară pentru săbiile din urmă.",
       "emberfall": {
         "lore": "Vânătorii din cariere ținteau încheieturile care poartă greutatea trupului ca să încetinească urmărirea."
       }
@@ -215,15 +215,15 @@
       "effect": "Dacă te-ai mișcat în tura trecută și porți doar armură ușoară, o tragere cu arcul costă jumătate de tură. Înainte de următoarea acțiune, prima schimbare a armei active este gratuită între arcuri.",
       "lore": "În fața unei oști mai mari, arcașii din Dorthonion se retrăgeau fără platoșe grele. Fiecare pas câștiga o bătaie de inimă cât să se întoarcă și să tragă.",
       "emberfall": {
-        "lore": "Pe deversoarele descoperite, iscoada potrivește arcul din mers și trage când pune piciorul jos."
+        "lore": "Pe deversoarele descoperite, iscoada nu-și poate îngădui să se oprească pentru o luptă lungă. Îți potrivești arcul din mers, tragi când pui piciorul jos și te pregătești să pornești iar."
       }
     },
     "40": {
       "name": "Eschivare",
       "effect": "+3 la Eschivă dacă te-ai mișcat în tura trecută. Funcționează numai dacă porți doar armură ușoară.",
-      "lore": "În codrii din Ossiriand, laiquendii se strecurau printre gheare și săbii ca vântul prin frunze. O armură grea le-ar fi răpit această grație.",
+      "lore": "În codrii din Ossiriand, laiquendii se strecurau printre gheare și săbii ca vântul prin frunze. Elfii Verzi nu rămâneau nicio clipă locului, ferindu-se de loviturile dușmanilor mai înceți. O armură grea le-ar fi răpit această grație.",
       "emberfall": {
-        "lore": "Plăcile de antrenament se leagănă neregulat și te învață să lași fiecare lovitură să cadă în gol."
+        "lore": "Plăcile de antrenament se leagănă neregulat și te învață să îți muți mereu greutatea, astfel încât fiecare lovitură să cadă în locul pe care tocmai l-ai părăsit."
       }
     },
     "41": {
@@ -231,7 +231,7 @@
       "effect": "Protecția scutului se dublează dacă nu te-ai mișcat în tura trecută.",
       "lore": "În limanurile din Falas, falathrimii lui Círdan și-au înfipt picioarele în pământ. Valurile oștirii lui Morgoth se spărgeau de zidul de fier al scuturilor lor.",
       "emberfall": {
-        "lore": "În fața mulțimii năvalnice, te proptești bine și lași scutul să preia apăsarea."
+        "lore": "În fața mulțimii năvalnice, te proptești bine și lași scutul să preia apăsarea, fără să-l miști după fiecare lovitură."
       }
     },
     "42": {
@@ -245,22 +245,22 @@
     "43": {
       "name": "Luptă în învălmășeală",
       "effect": "Înjumătățește bonusul pe care îl primesc inamicii când te înconjoară.",
-      "lore": "La Nirnaeth Arnoediad, Bătălia Lacrimilor Nenumărate, veteranii au întors îmbulzeala împotriva celor care îi încercuiau.",
+      "lore": "La Nirnaeth Arnoediad, Bătălia Lacrimilor Nenumărate, veteranii au învățat să se miște și să lupte în înghesuială, întorcând îmbulzeala împotriva celor care îi încercuiau.",
       "emberfall": {
-        "lore": "Ține un atacator în calea altuia și mulțimea își va pierde avantajul numărului."
+        "lore": "O mulțime înghesuită nu luptă ca un singur om. Ții un atacator în calea altuia, reducând astfel avantajul numeric al celor care te înconjoară."
       }
     },
     "44": {
       "name": "Sărituri",
       "effect": "Poți sări peste prăpăstii și capcane dacă ai înaintat spre ele în tura trecută. Nu funcționează pentru locurile de cuibărit și pânzele de păianjen.",
-      "lore": "Fugind din Dorthonion după Dagor Bragollach, Beren a sărit peste prăpăstii. Avântul te duce departe, dar îndrăzneala singură nu biruie orice piedică.",
+      "lore": "Fugind din Dorthonion după Dagor Bragollach, Beren a sărit peste prăpăstii. Cu avânt, un războinic sprinten poate trece peste primejdii care l-ar prinde în capcană pe unul mai șovăielnic, dar îndrăzneala singură nu biruie orice piedică.",
       "emberfall": {
-        "lore": "Pe pasarelele rupte, meșterii au învățat să măsoare saltul și să-și potrivească pasul înainte de margine."
+        "lore": "Pe pasarelele rupte, meșterii au învățat să măsoare saltul și să-și potrivească pasul înainte de margine. Cu pasul bine potrivit, treci dintr-un salt peste primejdie."
       }
     },
     "45": {
       "name": "Sprint",
-      "effect": "Viteza crește după ce alergi aproximativ în aceeași direcție cel puțin 3 casete dacă porți doar armură ușoară sau cel puțin 4 în celelalte cazuri.",
+      "effect": "Viteza crește după ce alergi aproximativ în aceeași direcție cel puțin 3 pătrate dacă porți doar armură ușoară sau cel puțin 4 în celelalte cazuri.",
       "lore": "Solii Beleriandului alergau fără răgaz din Hithlum până în Nargothrond. Odată găsit ritmul, fiecare pas sporea iuțeala neobosită a Întâilor Născuți.",
       "emberfall": {
         "lore": "Pe un drum liber, pasul care îl urmează firesc pe cel dinainte te poartă mai iute decât multe porniri grăbite."
@@ -268,23 +268,23 @@
     },
     "46": {
       "name": "Flancare",
-      "effect": "Atac gratuit asupra unui adversar când treci de pe o casetă de lângă el pe alta tot de lângă el. Funcționează numai dacă porți doar armură ușoară.",
+      "effect": "Atac gratuit asupra unui adversar când treci de pe un pătrat de lângă el pe altul aflat tot lângă el. Funcționează numai dacă porți doar armură ușoară.",
       "lore": "La apus de Doriath, proscrișii lui Túrin dădeau ocol prăzii. În ambuscadele lor, loviturile veneau din partea cea mai neașteptată.",
       "emberfall": {
-        "lore": "Echipamentul ușor lasă sabia să urmeze pasul care te strecoară pieziș pe lângă garda dușmanului."
+        "lore": "În loc să te retragi drept înapoi, te miști în lateral, încă la îndemâna adversarului. Echipamentul ușor lasă sabia să urmeze pasul care te strecoară pieziș pe lângă garda dușmanului."
       }
     },
     "47": {
       "name": "Folosirea armurii grele",
-      "effect": "[1dX] protecție suplimentară împotriva daunelor fizice. Nu se aplică atacurilor elementare. X = greutatea totală a armurii în livre / 15. +1 la Eschivă cu platoșe de zale și cămăși lungi de zale.",
+      "effect": "[Xd1] protecție suplimentară împotriva daunelor fizice. Nu se aplică atacurilor elementare. X = greutatea totală a armurii în livre / 15. +1 la Eschivă cu platoșe de zale și cămăși de zale.",
       "lore": "Aliați ai noldorilor, piticii din Munții Albaștri purtau fără să se încovoaie zalele și plăcile din Belegost. Însăși greutatea lor devenea pavăză.",
       "emberfall": {
-        "lore": "Armurierii te-au învățat să primești loviturile pe suprafețele cele mai trainice fără să-ți pierzi libertatea de a te întoarce."
+        "lore": "Armurierii te-au învățat să primești loviturile pe suprafețele cele mai trainice fără să-ți pierzi libertatea de a te întoarce. Astfel, greutatea armurii te apără în loc să fie doar o povară."
       }
     },
     "48": {
       "name": "Ripostă",
-      "effect": "Atac gratuit când adversarul ratează cu o marjă de cel puțin 10 + greutatea armei (o dată pe rundă).",
+      "effect": "O dată pe rundă, contraataci gratuit dacă adversarul ratează cu o marjă de cel puțin 10 + greutatea armei tale în livre, rotunjită în sus.",
       "lore": "La asediul Angbandului, Marele Rege Fingon aștepta răbdător ca potrivnicul să se întindă prea mult. Sabia răspundea fulgerător fiecărei lovituri ratate.",
       "emberfall": {
         "lore": "Când lovitura se întinde prea departe, lama iese din gardă și deschide calea ripostei."
@@ -303,7 +303,7 @@
       "effect": "+1 la Dexteritate.",
       "lore": "În poienile înstelate din Neldoreth, Lúthien dansa lin ca apele Esgalduinului, cu o grație fără seamăn printre elfi și muritori.",
       "emberfall": {
-        "lore": "Exercițiile de echilibru pe șinele înguste de inspecție ți-au făcut pasul iute și sigur."
+        "lore": "Exercițiile de echilibru pe șinele înguste de inspecție ți-au făcut pasul iute și sigur. Trupul îți urmează hotărârile cu mai puține mișcări de prisos."
       }
     },
     "60": {
@@ -311,7 +311,7 @@
       "effect": "Înjumătățește bonusul de detectare al inamicilor treji, dar neatenți, care te au în câmpul vizual.",
       "lore": "Ca să pătrundă în Angband, Beren și Lúthien au luat chipul vârcolacului Draugluin și al vampiriței cu aripi de liliac Thuringwethil. O bună deghizare înșală privirea neatentă.",
       "emberfall": {
-        "lore": "În atelierele de jos, cine pare ocupat și își ascunde graba trece drept un lucrător oarecare."
+        "lore": "În atelierele de jos, un lucrător care pare ocupat își are locul aproape oriunde. Îți ascunzi graba și îți estompezi silueta, iar un străjer neatent își închipuie singur că ești acolo cu treabă."
       }
     },
     "61": {
@@ -324,10 +324,10 @@
     },
     "62": {
       "name": "Lovitură crudă",
-      "effect": "Loviturile critice pot deruta monștrii (nivelul loviturii critice contra Voinței monstrului). Dacă un obiect echipat îți conferă această aptitudine, el grăbește creșterea adâncimii minime la fel de mult ca Chemarea adâncurilor, chiar și cu aptitudinea dezactivată.",
+      "effect": "Loviturile critice pot deruta monștrii (nivelul loviturii critice contra Voinței monstrului). Dacă un obiect echipat îți conferă această abilitate, el accelerează cronometrul adâncimii minime la fel de mult ca Chemarea adâncurilor, chiar și cu abilitatea dezactivată.",
       "lore": "În gropile din Thangorodrim, slugile lui Morgoth au deprins artele întunecate ale durerii. O lovitură la nerv sau la încheietură tulbură simțurile.",
       "emberfall": {
-        "lore": "Temnicerii însemnau cu o grijă înfricoșătoare locurile unde durerea împrăștie gândurile, iar uneltele lor te mână cu o grabă sumbră."
+        "lore": "Temnicerii însemnau cu o grijă înfricoșătoare locurile unde durerea împrăștie gândurile, iar uneltele în care a rămas acea știință te pot mâna cu o grabă sumbră."
       }
     },
     "63": {
@@ -335,7 +335,7 @@
       "effect": "Folosește 'X' pentru a face schimb de locuri cu un inamic alăturat. Acesta primește un atac gratuit când treci pe lângă el.",
       "lore": "În Marca lui Maedhros, iscoadele se strecurau pe lângă dușman și, într-o clipă de îndrăzneală, schimbau locul cu el, lăsându-l cu spatele.",
       "emberfall": {
-        "lore": "Un pas hotărât prin golul de lângă dușman vă schimbă locurile, dar te aduce în bătaia armei lui."
+        "lore": "Un pas hotărât în lateral prin golul de lângă dușman îți poate permite să schimbi locul cu el. Riști însă să treci chiar prin bătaia armei lui."
       }
     },
     "64": {
@@ -349,7 +349,7 @@
     "65": {
       "name": "Dispariție",
       "effect": "În afara câmpului vizual al inamicilor, +10 la Furișare pentru a-i face să lase garda jos.",
-      "lore": "După prăpădul de la Nirnaeth Arnoediad, supraviețuitorii poporului lui Haleth s-au topit în codrii din Brethil. Odată feriți de priviri, încremeneau de le pierdeau urma și cei mai iscusiți vânători.",
+      "lore": "După prăpădul de la Nirnaeth Arnoediad, supraviețuitorii poporului lui Haleth s-au topit în codrii din Brethil. Odată feriți de priviri, rămâneau atât de nemișcați, încât până și cei mai iscusiți vânători le pierdeau urma și renunțau la urmărire.",
       "emberfall": {
         "lore": "Odată ieșit din vedere, rupe ritmul fugii, ține-ți răsuflarea și lasă îndoiala să-l cuprindă pe urmăritor."
       }
@@ -364,15 +364,15 @@
     },
     "80": {
       "name": "Învățare rapidă",
-      "effect": "Poți învăța aptitudini avansate fără a îndeplini cerințele prealabile. Mic bonus la identificarea obiectelor.",
-      "lore": "În Gondolin, Cetatea Ascunsă, înțelepții păstrau știința noldorilor. Pasiunea pentru toate artele le dezvăluia legături care altora le scăpau.",
+      "effect": "Poți învăța abilități avansate fără a îndeplini cerințele prealabile. Mic bonus la identificarea obiectelor.",
+      "lore": "În Gondolin, Cetatea Ascunsă, înțelepții păstrau știința noldorilor. Studiind cu nesaț toate artele și științele, deprindeau repede discipline noi și descopereau legături care altora le scăpau.",
       "emberfall": {
-        "lore": "Manualele de urgență rămase te învață să legi procedee necunoscute și să recunoști rostul unei unelte."
+        "lore": "Însemnările tehnice păstrate erau destinate lucrătorilor nevoiți să învețe în plină criză. Poți face rapid legătura între procedee necunoscute și recunoști detaliul util al unei unelte abia găsite."
       }
     },
     "81": {
       "name": "Atac concentrat",
-      "effect": "Bonus de +Percepție/2 la atac dacă ai sărit peste tura trecută.",
+      "effect": "Bonus de +Percepție/2 la atac dacă ai așteptat în tura precedentă.",
       "lore": "Ca șoimul care dă roată peste Ard-galen, războinicii înțelepți ai Primului Ev așteptau nemișcați până zăreau breșa pe care graba o ascunde.",
       "emberfall": {
         "lore": "Un răgaz să privești umerii, picioarele și înclinarea armei dă siguranță loviturii următoare."
@@ -381,7 +381,7 @@
     "82": {
       "name": "Simțuri ascuțite",
       "effect": "Vezi inamicii aflați imediat dincolo de marginea zonei luminate. +5 la depistarea creaturilor invizibile.",
-      "lore": "De pe culmile Crissaegrimului, vulturii cei mari ai lui Manwë iscodeau tărâmul lui Morgoth. Nu le scăpa nicio umbră la marginea luminii, nicio sclipire de vrajă.",
+      "lore": "De pe culmile Crissaegrimului, vulturii cei mari ai lui Manwë iscodeau tărâmul lui Morgoth. Nu le scăpa nicio umbră la marginea luminii torței, nicio licărire a unei făpturi ascunse prin vrajă.",
       "emberfall": {
         "lore": "La hotarul nesigur al luminii, un tremur abia zărit dă de gol un trup ascuns."
       }
@@ -389,31 +389,31 @@
     "83": {
       "name": "Concentrare",
       "effect": "+1 la atac pentru fiecare rundă consecutivă în care ataci același inamic (maximum Percepție/2).",
-      "lore": "Fëanor nu și-a ridicat privirea de la Silmarili până n-au fost desăvârșiți. Urmărește astfel un singur dușman și fiecare lovitură îi va dezvălui altă slăbiciune.",
+      "lore": "Fëanor nu și-a ridicat privirea de la Silmarili până n-au fost desăvârșiți. Urmărește astfel un singur dușman și fiecare lovitură îi va dezvălui altă slăbiciune, făcând-o pe următoarea mai sigură.",
       "emberfall": {
         "lore": "Fiecare schimb de lovituri cu același potrivnic îi dezvăluie mai bine ritmul și îți sporește precizia."
       }
     },
     "84": {
       "name": "Alchimie",
-      "effect": "Identifici automat ierburi, poțiuni, toiege și cornuri. Când suferi de o boală, o nestemată a cunoașterii de sine îți arată numele bolii și iarba de leac. Poți arunca rapid poțiunile cu efect la aruncare, stropind caseta de impact și toate casetele alăturate. +50% la raza de acțiune a nestematelor dezvăluirii, inamicilor și comorilor.",
-      "lore": "În Tirion, la lumina lui Laurelin, înțelepții noldori cercetau ierburi și minerale. O privire le dezvăluia taina elixirelor, o vibrație pe cea a cristalelor fermecate.",
+      "effect": "Identifici automat ierburi, poțiuni, toiege și cornuri. Când suferi de o boală, o nestemată de autocunoaștere îți arată numele bolii și iarba de leac. Poți arunca rapid poțiunile cu efect la aruncare, stropind pătratul de impact și toate pătratele alăturate. +50% la raza de acțiune a nestematelor de revelații, de detectare a dușmanilor și de comori.",
+      "lore": "În Tirion, la lumina lui Laurelin, înțelepții noldori cercetau ierburi și minerale. Această știință le dezvăluia dintr-o privire rostul elixirelor și al pulberilor și le punea mintea în armonie cu vibrațiile cristalelor fermecate.",
       "emberfall": {
-        "lore": "Chimistul de teren recunoaște leacurile după preparare și cunoaște țesuturi infectate, amestecuri volatile și cristale de sondare."
+        "lore": "Chimistul de teren recunoaște leacurile după felul în care sunt preparate, fără să citească eticheta. Cunoștințele tale se extind la țesuturile infectate, amestecurile volatile și cristalele folosite pentru a cerceta sălile mașinilor."
       }
     },
     "85": {
       "name": "Nimicitor",
-      "effect": "Bonus la toate testele de pricepere împotriva unui tip de inamic ales. Bonusul crește cu fiecare inamic de acel tip ucis.",
+      "effect": "Bonus la toate probele de deprinderi împotriva unui tip de inamic ales. Bonusul crește odată cu numărul de inamici de acel tip uciși.",
       "lore": "Fingon a fost năpasta orcilor din Dor-lómin, iar Túrin a slugilor lui Morgoth. Fiecare întâlnire mai dezvăluia un obicei, o slăbiciune.",
       "emberfall": {
-        "lore": "Însemni unde privește prada, cum se întoarce și ce o face să șovăie și îți verifici notițele la fiecare întâlnire."
+        "lore": "Studiezi cu răbdare un singur fel de dușman. Însemni unde privește, cum se întoarce și ce o face să șovăie și îți verifici și completezi notițele la fiecare întâlnire."
       }
     },
     "86": {
       "name": "Istețime",
       "effect": "Când suferi o lovitură critică, fă un test de Percepție împotriva Percepției atacatorului pentru a anula toate daunele critice.",
-      "lore": "Pe Tol-in-Gaurhoth, Finrod Felagund a văzut dincolo de măștile lui Sauron. Ghicește astfel rostul loviturii și rana adâncă va fi o zgârietură.",
+      "lore": "Pe Tol-in-Gaurhoth, Finrod Felagund a văzut dincolo de măștile lui Sauron. Cu aceeași agerime, poți citi intenția dușmanului și te poți feri în ultima clipă, scăpând cu o zgârietură în locul unei răni adânci.",
       "emberfall": {
         "lore": "Cu o clipă înainte de impact, citești gândul atacatorului și zădărnicești partea cea mai primejdioasă a loviturii."
       }
@@ -421,7 +421,7 @@
     "87": {
       "name": "Rezonanță",
       "effect": "Detectezi în fiecare tură inamicii pe care nu-i vezi. La identificare, Percepția contează dublu, iar Grația contează în continuare o singură dată.",
-      "lore": "Melian din neamul Maiar asculta șoaptele Brâului ei din jurul Doriathului. Totul vibrează, de la pasul nevăzut la sunetul firav al unei vrăji.",
+      "lore": "Melian din neamul Maiar asculta șoaptele Brâului ei din jurul Doriathului. Totul vibrează, de la pasul unui dușman nevăzut la sunetul firav al unei vrăji.",
       "emberfall": {
         "lore": "În galeriile de inspecție, pasul răsună mai departe decât glasul, iar indicii la fel de fine dau în vileag firea unui obiect."
       }
@@ -431,13 +431,13 @@
       "effect": "+1 la atac pentru fiecare monstru de același tip ucis anterior (maximum Percepție/2).",
       "lore": "Celegorm a călărit cu Oromë Vânătorul în Valinor, apoi a vânat cu Huan în Himlad. Fiecare pradă îl învăța să o cunoască mai bine pe următoarea.",
       "emberfall": {
-        "lore": "Prima vânătoare îți arată ce poate face fiara, celelalte când o va face."
+        "lore": "Prima vânătoare îți arată ce poate face fiara, celelalte când o va face. Amintirea fiecărei prăzi doborâte te ajută să țintești mai bine următoarea lovitură."
       }
     },
     "89": {
       "name": "Grație",
       "effect": "+1 la Grație. +6,0 qt la capacitatea harnașamentului.",
-      "lore": "În Ținuturile Nemuritoare, vulturii lui Manwë aduceau vești, iar Copacii răspândeau harul valarilor. Nici cureaua, nici teaca nu-ți stingheresc armele pregătite.",
+      "lore": "Asemenea celor iubiți de valari în Ținuturile Nemuritoare, primești o binecuvântare. Acolo, vulturii lui Manwë purtau vești, iar lumina Copacilor învăluia totul într-un har fără seamăn în Pământul de Mijloc. Cu mișcări atente și sigure, porți mai multe arme gata de folosire fără ca vreo curea, teacă sau coadă de armă să te stânjenească.",
       "emberfall": {
         "lore": "Orânduind harnașamentul pe nevăzute, ți-ai potrivit mâinile cu gândul și poți ține mai multe lucruri la îndemână."
       }
@@ -445,14 +445,14 @@
     "90": {
       "name": "Modificarea capcanelor",
       "effect": "Când dezamorsezi o capcană potrivită, îi modifici mecanismul. Nu te mai rănește, dar monștrii care trec peste ea o pot declanșa. Cu cât marja de reușită e mai mare, cu atât le va fi mai greu inamicilor să observe sau să anuleze modificarea.",
-      "lore": "Noldorii întorceau cursele Dușmanului împotriva lui. Cine știe să amuțească un mecanism îi poate reda glasul și hotărî pe cine să cruțe.",
+      "lore": "Noldorii întorceau cursele Dușmanului împotriva lui. Cine știe să amuțească un mecanism îi poate reda glasul și hotărî pe cine să cruțe. Capcana cruță mâna care îi știe taina și îi trădează pe cei care o cred neschimbată.",
       "emberfall": {
         "lore": "Schimbă ce recunoaște mașinăria drept țintă și piesele ei primejdioase vor lucra pentru tine."
       }
     },
     "100": {
       "name": "Ruperea blestemelor",
-      "effect": "Rupi blestemele când scoți obiectul echipat. Bonus mare la identificarea obiectelor, mai ales a celor blestemate. Nestematele sfințeniei pot înlătura proprietățile aducătoare de ghinion.",
+      "effect": "Rupi blestemele când scoți obiectul echipat. Bonus mare la identificarea obiectelor, mai ales a celor blestemate. Nestematele de sfințenie pot înlătura anumite proprietăți speciale afectate de descântece nefaste.",
       "lore": "Voința cu care unii noldori s-au împotrivit Judecății lui Mandos rupe vrăjile slugilor lui Morgoth și dezvăluie firea lucrurilor pângărite.",
       "emberfall": {
         "lore": "Recunoști urzeala blestemului, o destrami când scoți obiectul și cureți stricăciunea mai adâncă printr-o nestemată."
@@ -463,12 +463,12 @@
       "effect": "Identifici automat toiege și cornuri. Costul în Voce al cornurilor se înjumătățește. Poți canaliza încărcături fără riscuri.",
       "lore": "În Valinor, maiarii i-au învățat pe eldari să îndrume curgerea vrăjilor. Astfel toiegele și cornurile își dau puterea fără descărcări nestăvilite.",
       "emberfall": {
-        "lore": "Un canal supraîncărcat îl seacă și pe cel care-l folosește, dar tu știi să-i sorbi puterea fără primejdie."
+        "lore": "Un canal supraîncărcat îl poate secătui pe cel care-l folosește la fel de ușor cum își consumă încărcătura. Înveți să extragi puterea din toiege și cornuri fără să te expui acestui pericol ascuns."
       }
     },
     "102": {
       "name": "Forță la ananghie",
-      "effect": "La 50% HP sau mai puțin, +1 la Forță, Dexteritate și Grație. La 25% HP sau mai puțin, +3 la toate trei.",
+      "effect": "La cel mult 50% din PV, primești +1 la Forță, Dexteritate și Grație. La cel mult 25% din PV, bonusul crește la +3 pentru fiecare.",
       "lore": "În Nan Dungortheb, încolțit de odraslele lui Ungoliant, Beren nu s-a lăsat pradă deznădejdii. La marginea prăpastiei, rănitul găsește puteri, sprinteneală și hotărâre nebănuite.",
       "emberfall": {
         "lore": "Când seacă rezervele, durerea adună puterea, iuțeala și limpezimea gândului în slujba supraviețuirii."
@@ -477,7 +477,7 @@
     "103": {
       "name": "Înfricoșător",
       "effect": "Când ucizi un inamic în lupta corp la corp, îi sperii pe toți inamicii vizibili. Rănile tale nu le influențează moralul.",
-      "lore": "Singur, Fingolfin a străbătut Anfauglithul până la porțile Angbandului. Mânia lui a pus pe fugă oștile lui Morgoth și nici rănile nu le-au redat curajul.",
+      "lore": "Călărind singur, Fingolfin a străbătut Anfauglithul până la porțile Angbandului. Mânia lui a pus pe fugă oștile lui Morgoth. Când un asemenea războinic doboară un dușman, spaima îi cuprinde pe toți cei de față și nici rănile lui nu le redau curajul.",
       "emberfall": {
         "lore": "O lovitură de moarte dată cu hotărâre le taie privitorilor orice curaj le-ar fi putut da rănile tale."
       }
@@ -487,23 +487,23 @@
       "effect": "+2 la intensitatea luminii în raza ta de iluminare, fără a mări raza.",
       "lore": "Așa cum Silmarilii păstrau strălucirea celor Doi Copaci, noldorii din Tărâmul Binecuvântat purtau în ei lumina Valinorului care risipea bezna.",
       "emberfall": {
-        "lore": "Între două întoarceri, registrul de rechemare păstrează o încărcătură cu care întețești lumina lămpii."
+        "lore": "Între două întoarceri, registrul de rechemare păstrează o încărcătură slabă. Înveți să o aduci la suprafață și să luminezi mai puternic locurile la care ajunge deja lumina lămpii tale."
       }
     },
     "105": {
       "name": "Neînfricat",
-      "effect": "Reziști la frică, derută, amețeală și halucinații. Foamea crește cu 1/3 din viteza obișnuită.",
-      "lore": "Húrin Thalion l-a înfruntat fățiș pe Morgoth și a îndurat neclintit douăzeci și opt de ani de chin pe Thangorodrim. Asemenea voință sprijină trupul și apără mintea.",
+      "effect": "Reziști la frică, confuzie, amețeală și halucinații. Ritmul în care ți se face foame scade la 1/3 din cel obișnuit.",
+      "lore": "Dintre toți seniorii oamenilor, doar Húrin Thalion l-a înfruntat fățiș pe Morgoth și a îndurat neclintit douăzeci și opt de ani de chin pe Thangorodrim. Asemenea voință susține trupul dincolo de limitele obișnuite și apără mintea de groază și confuzie.",
       "emberfall": {
-        "lore": "Repetând până la instinct pașii de urgență, poți acționa în ciuda fricii, dezorientării și nevoilor trupului."
+        "lore": "Exersând procedurile de urgență până îți intră în reflex, poți acționa în ciuda fricii, dezorientării și nevoilor trupului."
       }
     },
     "106": {
       "name": "Jurământ",
       "effect": "Depune un jurământ solemn pentru a primi o răsplată. Încălcarea lui are urmări.",
-      "lore": "Pe Taniquetil, Fëanor și fiii săi i-au luat martori pe Manwë și Varda și au chemat asupra lor bezna veșnică dacă și-ar călca vorba. Un asemenea jurământ întărește sau nimicește.",
+      "lore": "Pe Taniquetil, Fëanor și fiii săi i-au luat martori pe Manwë și Varda și au chemat asupra lor bezna veșnică dacă și-ar călca vorba. Un asemenea jurământ îi întărește pe cei ce îl țin și îi nimicește pe cei ce îl încalcă.",
       "emberfall": {
-        "lore": "Păzitorii consemnează legământul care leagă ajutorul lor de purtarea ta în adâncuri și prețul încălcării lui."
+        "lore": "Păzitorii nu îți pot urmări fiecare hotărâre în adâncuri. Legământul scris leagă ajutorul lor de purtarea promisă și stabilește prețul pe care îl plătești dacă îți încalci cuvântul."
       }
     },
     "107": {
@@ -517,7 +517,7 @@
     "108": {
       "name": "Răzbunare",
       "effect": "+1 zar de daune la următoarea lovitură reușită corp la corp după ce suferi daune în lupta corp la corp. Nu se cumulează.",
-      "lore": "După fratricidul de la Alqualondë și arderea corăbiilor la Losgar, furia i-a împins pe noldori peste Ghețurile Scrâșnitoare. Așa hrănește durerea lovitura răzbunării.",
+      "lore": "După fratricidul de la Alqualondë și arderea corăbiilor la Losgar, furia i-a împins pe noldori peste Ghețurile Scrâșnitoare. Tot astfel, când ești rănit, durerea arzătoare și setea de răzbunare dau ripostei tale o putere cumplită.",
       "emberfall": {
         "lore": "Lovitura primită îți arată cât s-a apropiat dușmanul și șocul ei dă putere răspunsului tău imediat."
       }
@@ -533,14 +533,14 @@
     "110": {
       "name": "Constituție",
       "effect": "+1 la Constituție. +6,0 qt la capacitatea rucsacului.",
-      "lore": "Stâlpii din Menegroth, ciopliți de piticii din Belegost, au rezistat până la pieirea Doriathului. Greutățile te-au învățat să mergi și să lupți cu o povară mai mare.",
+      "lore": "Stâlpii din Menegroth, ciopliți de piticii din Belegost, au rămas neclintiți în vremuri de război și durere până la pieirea Doriathului. Greutățile te-au învățat să mergi și să lupți cu o povară mai mare.",
       "emberfall": {
         "lore": "Reparațiile îndelungi cu rucsacul plin în spate ți-au dat tăria să porți mai mult la drum și în luptă."
       }
     },
     "120": {
       "name": "Făurar de arme",
-      "effect": "Făurești arme la forjă. Mic bonus la identificarea armelor. Odată învățată și activată, această aptitudine adaugă jumătate din valoarea permanentă a atributului Dexteritate la toate lucrările de Fierărie.",
+      "effect": "Făurești arme la forjă. Mic bonus la identificarea armelor. Dacă ai învățat această abilitate și o menții activă, la capacitatea ta de făurire se adaugă jumătate din valoarea permanentă a atributului Dexteritate pentru orice proiect.",
       "lore": "Meșterii din Nogrod au făurit Angrist, cuțitul lui Curufin care tăia fierul ca pe lemnul verde. Cine făurește o armă o cunoaște dintr-o privire.",
       "emberfall": {
         "lore": "De la metalul brut până la lama cumpănită, fiecare pas te învață să citești lucrătura altui fierar."
@@ -548,23 +548,23 @@
     },
     "121": {
       "name": "Făurar de armuri",
-      "effect": "Făurești armuri la forjă. Mic bonus la identificarea armurilor. Odată învățată și activată, această aptitudine adaugă jumătate din valoarea permanentă a atributului Forță la toate lucrările de Fierărie.",
-      "lore": "Piticii din Belegost au făurit Coiful Dragonului din Dor-lómin pentru Azaghâl, ale cărui zale au înfruntat focul lui Glaurung. Armurierul judecă la pipăit fiecare za și placă.",
+      "effect": "Făurești armuri la forjă. Mic bonus la identificarea armurilor. Dacă ai învățat această abilitate și o menții activă, la capacitatea ta de făurire se adaugă jumătate din valoarea permanentă a atributului Forță pentru orice proiect.",
+      "lore": "Piticii din Belegost au făurit Coiful Dragonului din Dor-lómin pentru Azaghâl, ale cărui zale au înfruntat focul lui Glaurung. Făurind armuri, înveți cum preia fiecare za și fiecare placă forța loviturii. O atingere îți dezvăluie calitatea oricărei armuri.",
       "emberfall": {
         "lore": "Armura cedează la îmbinări, iar făurirea ei te învață să împarți șocul și să recunoști lucrătura bună."
       }
     },
     "122": {
       "name": "Bijutier",
-      "effect": "Creezi inele, amulete, cornuri și surse de lumină și le identifici automat. Mic bonus la identificarea bijuteriilor. Odată învățată și activată, această aptitudine adaugă jumătate din valoarea permanentă a atributului Grație la toate lucrările de Fierărie.",
+      "effect": "Creezi inele, amulete, cornuri și surse de lumină și le identifici automat. Mic bonus la identificarea bijuteriilor. Dacă ai învățat această abilitate și o menții activă, la capacitatea ta de făurire se adaugă jumătate din valoarea permanentă a atributului Grație pentru orice proiect.",
       "lore": "În atelierele tainice din Nargothrond, noldorii au făurit Nauglamírul. Bijutierul recunoaște îndată podoabe, cristale și vase purtătoare de lumină.",
       "emberfall": {
-        "lore": "Monturile fine îndrumă puterea instrumentelor portabile, de la pietrele încastrate până la vasele de lumină și glas."
+        "lore": "Monturile fine reglează curgerea energiei prin instrumentele portabile ale mașinăriei. Înveți să încastrezi pietre, să modelezi inele și să dai formă vaselor purtătoare de lumină sau de glas."
       }
     },
     "123": {
       "name": "Fermecare",
-      "effect": "Creezi obiecte {speciale} și determini farmecele de pe obiecte. Mic bonus la identificare. Odată învățată și activată, această aptitudine adaugă jumătate din valoarea permanentă a atributului Grație la toate lucrările de Fierărie.",
+      "effect": "Creezi obiecte {speciale} și recunoști farmecele de pe obiecte. Mic bonus la identificare. Dacă ai învățat această abilitate și o menții activă, la capacitatea ta de făurire se adaugă jumătate din valoarea permanentă a atributului Grație pentru orice proiect.",
       "lore": "Ca Telchar din Nogrod, cel mai mare fierar al piticilor, întrețeși putere în însăși materia lucrurilor și deslușești vrăjile ascunse în lucrările altora.",
       "emberfall": {
         "lore": "Un șir precis de materiale și semne dă însușiri noi lucrurilor de rând și se poate citi și în lucrarea altuia."
@@ -572,15 +572,15 @@
     },
     "124": {
       "name": "Pricepere",
-      "effect": "Înjumătățește timpul de făurire. Fierăria nu mai costă experiență sau puncte de atribut. Odată învățată și activată, această aptitudine adaugă jumătate din valoarea permanentă a atributului Dexteritate la toate lucrările de Fierărie.",
+      "effect": "Înjumătățește timpul de făurire. Fierăria nu mai costă experiență sau puncte de atribut. Dacă ai învățat această abilitate și o menții activă, la capacitatea ta de făurire se adaugă jumătate din valoarea permanentă a atributului Dexteritate pentru orice proiect.",
       "lore": "Curufin, cel mai îndemânatic dintre fiii lui Fëanor, modela metalul cu o ușurință aproape nepăsătoare. Îi ajungeau clipe acolo unde alții trudeau ore.",
       "emberfall": {
-        "lore": "Pregătind fiecare pas înainte să încingi metalul, scutești îndreptări, timp și trudă."
+        "lore": "Dacă pregătești fiecare pas înainte să încingi metalul, eviți corecturile inutile și munca repetată. Astfel economisești timp și reduci sacrificiul pe care îl cere făurirea."
       }
     },
     "125": {
       "name": "Meșteșug iscusit",
-      "effect": "Creezi artefacte cu însușiri alese în detaliu. Bonus mare la identificarea obiectelor. Odată învățată și activată, această aptitudine adaugă jumătate din valoarea permanentă a atributului Grație la toate lucrările de Fierărie.",
+      "effect": "Creezi artefacte cu însușiri alese în detaliu. Bonus mare la identificarea obiectelor. Dacă ai învățat această abilitate și o menții activă, la capacitatea ta de făurire se adaugă jumătate din valoarea permanentă a atributului Grație pentru orice proiect.",
       "lore": "În Tărâmul Binecuvântat, Fëanor a făurit neasemuiții Silmarili și pietrele palantíri. O asemenea măiestrie dezvăluie taina oricărei lucrări și dă naștere unor opere unice.",
       "emberfall": {
         "lore": "Cele mai bune tratate te învață principii prin care poți crea un artefact unic fără să repeți un model de atelier."
@@ -588,7 +588,7 @@
     },
     "126": {
       "name": "Capodoperă",
-      "effect": "Creezi obiecte peste limita obișnuită de dificultate. Fiecare punct de dificultate în plus îți scade priceperea la Fierărie. Odată învățată și activată, această aptitudine adaugă jumătate din valoarea permanentă a atributului Grație la toate lucrările de Fierărie.",
+      "effect": "Creezi obiecte peste limita obișnuită de dificultate. Pentru fiecare punct de dificultate peste limită pierzi definitiv un punct de bază la Fierărie. Dacă ai învățat această abilitate și o menții activă, la capacitatea ta de făurire se adaugă jumătate din valoarea permanentă a atributului Grație pentru orice proiect.",
       "lore": "Ca maeștrii Primului Ev, fierarul toarnă în lucrare o parte din ființa lui. Imposibilul prinde chip, dar meșterul iese slăbit.",
       "emberfall": {
         "lore": "Un proiect care depășește metodele obișnuite te costă o parte din priceperea ce-l face posibil."
@@ -609,7 +609,7 @@
         "effect": "Poți alia arme și armuri cu argint luminos sau fier stelar fără costuri suplimentare. Poți făuri echipament din argint luminos sau fier stelar.",
         "lore": "În metalul topit înveți să încorporezi argint luminos și fier stelar fără să le pierzi însușirile."
       },
-      "lore": "În Primul Ev, piticii din Munții Albaștri păzeau cu strășnicie taina unirii oțelului de rând cu însușirile mithrilului sau ale fierului stelar."
+      "lore": "În Primul Ev, piticii din Munții Albaștri păzeau cu strășnicie taina unirii oțelului de rând cu însușirile mithrilului sau ale fierului stelar. Armele astfel făurite aveau însușiri pe care cele obișnuite nu le aveau."
     },
     "129": {
       "name": "Refăurire",
@@ -624,22 +624,22 @@
       "effect": "Pune inamicii pe fugă și le scade Voința cu Cântec/5.",
       "emberfall": {
         "name": "Cântecul lui Solen",
-        "lore": "Tonurile tot mai înalte ale vechii alarme de evacuare dau dușmanului de înțeles că trecerea e pierdută și trebuie să fugă."
+        "lore": "Dai alarma de evacuare codificată în vechile însemnări despre semnale. Tonurile ei tot mai înalte dau dușmanului de înțeles că trecerea e pierdută și trebuie să fugă."
       },
-      "lore": "Pe melodia Baladei lui Leithian, în care Lúthien chema stelele, o cânți pe Varda, Regina Stelelor. În Angband, numele ei punea pe fugă slugile lui Morgoth, amintindu-le de lumina lepădată."
+      "lore": "Pe melodia Baladei Leithian, în care Lúthien chema stelele, înalți un imn către Varda, Regina Stelelor. În adâncurile Angbandului nu era cuvânt mai temut decât numele ei. Doar auzindu-l, slugile lui Morgoth fugeau, căci nu puteau îndura amintirea luminii sfinte de care se lepădaseră."
     },
     "141": {
       "name": "Cântecul provocării",
       "effect": "Scade Voința și Furișarea inamicilor cu câte Cântec/5. Îi înfurie și îi face să atace nesăbuit.",
       "lore": "Glasul tău reia provocarea aruncată de Fingolfin lui Morgoth la porțile Angbandului. Dușmanii se reped orbește, ca lupii înnebuniți de cornul vânătorului.",
       "emberfall": {
-        "lore": "Ritmul aspru cu care echipele se înfruntau peste vuietul puțului stârnește un răspuns nesăbuit."
+        "lore": "Ritmul aspru cu care echipele se înfruntau peste vuietul puțului îi face pe dușmani să uite de prudență și de ascunziș și îi îndeamnă să răspundă nesăbuit."
       }
     },
     "142": {
       "name": "Cântecul adâncurilor",
       "effect": "Dezvăluie treptat coridoarele și încăperile din jur, pornind din zonele explorate.",
-      "lore": "Înțelepții elfi din Nargothrond au preluat cântările adânci ale piticilor din Nogrod și Belegost. Acelor sunete joase piatra le destăinuie căile ei tainice.",
+      "lore": "Înțelepții elfi din Nargothrond au preluat cântările adânci ale piticilor din Nogrod și Belegost din Munții Albaștri. Acelor sunete joase piatra le destăinuie căile ei tainice.",
       "emberfall": {
         "lore": "Ecoul vechiului cântec de sondare a conductelor goale desenează o hartă ce se extinde dinspre trecerile cunoscute."
       }
@@ -647,9 +647,9 @@
     "143": {
       "name": "Cântecul libertății",
       "effect": "Dezvăluie uși ascunse, dezamorsează capcane și înlătură molozul. Te apără de efectele de încetinire.",
-      "lore": "În duelul cântărilor cu Sauron pe Tol-in-Gaurhoth, Finrod Felagund a cântat lanțurile rupte, vântul slobod pe Marea Apuseană și păsările deasupra turnurilor temniței.",
+      "lore": "În duelul cântărilor cu Sauron pe Tol-in-Gaurhoth, Finrod Felagund a cântat despre cursele ocolite, lanțurile rupte, vântul slobod pe Marea Apuseană și păsările deasupra turnurilor temniței.",
       "emberfall": {
-        "lore": "Vechea comandă de întreținere rostită de tine desface închizători ascunse și înfruntă puterile care te țin pe loc."
+        "lore": "O secvență de întreținere comandă desprinderea clemelor și înlăturarea obstacolelor. Purtată de glasul tău, vechea comandă desface închizători ascunse și înfruntă puterile care te țin pe loc."
       }
     },
     "144": {
@@ -663,7 +663,7 @@
     "145": {
       "name": "Cântecul opririi sângerării",
       "effect": "Oprește imediat sângerarea și grăbește mult vindecarea naturală.",
-      "lore": "În Tol Galen, insula verde de pe Adurant, Beren și Lúthien au trăit în pace după întoarcerea din moarte. Doinele blânde ale elfilor închideau răni și înviorau trupuri ostenite.",
+      "lore": "Pe Tol Galen, insula verde de pe Adurant, Beren și Lúthien au trăit în pace după întoarcerea din moarte. Cântările line de jale ale elfilor închideau răni și înviorau trupuri ostenite.",
       "emberfall": {
         "lore": "Pulsul statornic al cântecelor infirmeriei călăuzește trupul de la rana proaspătă la vindecarea înceată."
       }
@@ -671,33 +671,33 @@
     "146": {
       "name": "Cântecul pragurilor",
       "effect": "Ușile închise se pecetluiesc și devin bariere care țin piept inamicilor.",
-      "lore": "La sfatul lui Thingol, Finrod a ridicat porțile din Nargothrond ca să apere intrarea tainică de pe râu. Glasul tău pecetluiește ușile ca zăvoarele de fier ale piticilor.",
+      "lore": "La sfatul lui Thingol, Finrod a ridicat porțile din Nargothrond ca să apere intrarea tainică de pe râu. Cânți despre praguri apărate de vrăji. Glasul tău pecetluiește ușile închise în timpul cântecului la fel de strâns ca zăvoarele de fier ale piticilor.",
       "emberfall": {
         "lore": "Semnalul de urgență pentru suprapresiune ține ușa închisă cât timp ții nota."
       }
     },
     "147": {
       "name": "Cântecul Copacilor",
-      "effect": "+1 la raza de iluminare la un Cântec de 0–5, +2 la 6–11, +3 la 12–18 și așa mai departe. Creaturile întunericului pot fi amețite sau rănite (contra Voinței).",
+      "effect": "+1 la raza de iluminare când valoarea la Cântec este 0–5, +2 la 6–11, +3 la 12–18 și așa mai departe. Creaturile întunericului pot fi amețite sau rănite (contra Voinței).",
       "lore": "În Valinor se împleteau argintul lui Telperion și aurul lui Laurelin. Morgoth și Ungoliant au nimicit cei Doi Copaci, dar lumina lor trăiește în cântec și arde făpturile beznei.",
       "emberfall": {
-        "lore": "Melodia de reglare a lămpilor lărgește cercul de lumină și chinuie făpturile întunericului."
+        "lore": "Cântecul de reglare a lămpilor răspândește lumina înmagazinată pe o arie mai largă. Pe măsură ce îl stăpânești mai bine, strălucirea tot mai puternică le provoacă durere făpturilor care depind de întuneric."
       }
     },
     "148": {
       "name": "Teme împletite",
       "effect": "Cânți o temă secundară pe lângă cântecul principal, folosind jumătate din valoarea ta la Cântec.",
-      "lore": "Ca ainurii în Marea Muzică dinaintea Lumii, Daeron, cel mai mare bard din Doriath, împletea melodii. Două glasuri se sprijină într-o singură țesătură de sunete.",
+      "lore": "Ca ainurii în Marea Muzică dinaintea Lumii, Daeron, cel mai mare bard din Doriath, împletea melodii. La fel, un cântăreț iscusit poate susține un al doilea cântec sub cel dintâi, iar cele două melodii se întăresc una pe alta.",
       "emberfall": {
-        "lore": "Două semnale de întreținere împart aceeași linie dacă cel mai încet își păstrează ritmul sub melodia principală."
+        "lore": "Două semnale de întreținere împart aceeași linie dacă cel mai slab își păstrează ritmul sub melodia principală, fără ca vreunul să se piardă în zgomot."
       }
     },
     "149": {
       "name": "Cântecul măcelului",
-      "effect": "Loviturile critice corp la corp ucid inamicul dacă acesta mai are cel mult de 2 ori valoarea ta de Cântec în HP.",
-      "lore": "La Nirnaeth Arnoediad, fiii lui Hador au cântat luptând până la moarte ca să apere retragerea lui Turgon. Imnul pecetluiește soarta celui rănit grav în ritmul lui.",
+      "effect": "Loviturile critice corp la corp ucid inamicul dacă acesta mai are cel mult de 2 ori valoarea ta de Cântec în puncte de viață.",
+      "lore": "Imnul amintește de cântările războinicilor edain la Nirnaeth Arnoediad, când fiii lui Hador cântau luptând până la moarte ca să apere retragerea lui Turgon. Cântecul poartă în el puterea neînduplecată a morții. O rană grea, dată în ritmul său, pecetluiește soarta celui lovit.",
       "emberfall": {
-        "lore": "Ritmul luptei potrivește lovitura cu clipa când garda slăbește și face ca o rană adâncă să fie ultima."
+        "lore": "Acest ritm de luptă potrivește fiecare lovitură cu clipa în care slăbește apărarea adversarului. O rană destul de adâncă, dată în ritmul cântecului, îi este fatală."
       }
     },
     "150": {
@@ -705,21 +705,21 @@
       "effect": "Fă un test de Cântec în fiecare tură pentru a dezvălui monștrii și obiectele din apropiere. +1d5 la identificarea obiectelor dezvăluite, purtate sau echipate.",
       "lore": "Pe Tol-in-Gaurhoth, Sauron a cântat ca să dea trădarea în vileag. Îi întorci notele pătrunzătoare împotriva beznei și smulgi umbrei tainele ei.",
       "emberfall": {
-        "lore": "Semnalul de căutare se întoarce din încăperi cu ecouri diferite, dezvăluind locul și firea trupurilor și lucrurilor."
+        "lore": "Trimiți un semnal de căutare prin încăperile din jur și îi asculți ecourile. Trupurile în mișcare și obiectele făurite răspund diferit, dezvăluind unde se află și cum sunt alcătuite."
       }
     },
     "151": {
       "name": "Cântec elfesc",
-      "effect": "+1 la Grație. +1 la Eschivă la un Cântec de 0–7, +2 la 8–15, +3 la 16–24 și așa mai departe.",
+      "effect": "+1 la Grație. +1 la Eschivă când valoarea la Cântec este 0–7, +2 la 8–15, +3 la 16–24 și așa mai departe.",
       "lore": "În bocetele pentru fratricidul de la Alqualondë se împletesc durerea și frumusețea. Cânți țărmurile Valinorului și apele înstelate din Eldamar, învăluit în harul Zilelor de Odinioară.",
       "emberfall": {
-        "lore": "Melodia lină a exercițiilor de echilibru dă mișcărilor siguranța unui ritm cunoscut."
+        "lore": "Melodia lină a exercițiilor de echilibru dă mișcărilor, fără să le îngrădească, siguranța unui ritm cunoscut."
       }
     },
     "152": {
       "name": "Cântecul statorniciei",
       "effect": "+Cântec/2 la Voință. [2d2] protecție împotriva tuturor daunelor.",
-      "lore": "În fața lui Sauron, Finrod Felagund a cântat încrederea nezdruncinată și tăria unui turn în picioare. Glasul i-a ținut piept valului de beznă ca zidurile Gondolinului.",
+      "lore": "În fața lui Sauron, Finrod Felagund a cântat încrederea nezdruncinată și tăria unui turn neclintit. Glasul i-a ținut piept valului de beznă ca zidurile Gondolinului.",
       "emberfall": {
         "lore": "Ritmul care ținea echipele laolaltă sub zguduiturile unei pompe defecte îți întărește mintea și îți apără trupul."
       }
@@ -727,7 +727,7 @@
     "153": {
       "name": "Cântecul deghizării",
       "effect": "Inamicii vigilenți te iau drept unul de-ai lor. În fiecare rundă, Cântecul tău se confruntă cu Percepția și Voința lor, cu -1 pentru fiecare inamic care știe că ești acolo.",
-      "lore": "Sub chipul lui Thuringwethil, Lúthien a trecut porțile Angbandului și a păcălit până și lupii lui Sauron. Cântecul tău țese aceeași amăgire, pe care ochii vigilenți o pot străpunge.",
+      "lore": "Sub chipul lui Thuringwethil, Lúthien a trecut porțile Angbandului fără să fie oprită. Până și lupii lui Sauron au luat-o drept una de-a lor. Cântecul tău țese aceeași amăgire, pe care ochii vigilenți o pot străpunge.",
       "emberfall": {
         "lore": "Ritmul cunoscut al unei echipe te face să pari de-al lor, dar fiecare privitor îngreunează înșelătoria."
       }
@@ -737,9 +737,9 @@
       "effect": "Adoarme treptat adversarii din apropiere.",
       "emberfall": {
         "name": "Cântecul lui Nareth",
-        "lore": "Melodia răstimpului de odihnă tocește treptat vigilența până când somnul devine mai ușor decât veghea."
+        "lore": "Melodia răstimpului de odihnă tocește treptat vigilența inamicilor din apropiere. Îi menții ritmul domol până când le e mai ușor să adoarmă decât să rămână treji."
       },
-      "lore": "Lúthien l-a adormit pe Morgoth pe tronul de fier, sub povara Silmarililor. Ca grădinile lui Lórien din Valinor, cântecul tău de leagăn șterge grijile într-un somn adânc."
+      "lore": "Lúthien l-a adormit pe Morgoth pe tronul de fier, sub povara Silmarililor din coroană. Ca grădinile lui Lórien din Valinor, cântecul tău de leagăn șterge grijile și îi cuprinde pe toți cei ce îl aud într-o toropeală grea, căreia nu i se pot împotrivi."
     },
     "155": {
       "name": "Cântecul sfărâmării",
@@ -752,7 +752,7 @@
     "156": {
       "name": "Cântecul stăpânirii",
       "effect": "Poate copleși mintea inamicilor, împiedicându-i să se miște sau să acționeze.",
-      "lore": "Morgoth își supunea slugile prin cântec, iar Lúthien l-a biruit până și pe Stăpânul Lupilor. Glasul tău leagă voința celor mai slabi și le oprește mișcările.",
+      "lore": "Morgoth își supunea slugile prin cântec. Dar această putere poate sluji și unor țeluri mai nobile. Prin glasul ei, Lúthien l-a biruit până și pe Stăpânul Lupilor. Glasul tău leagă voința celor mai slabi și îi împiedică să acționeze.",
       "emberfall": {
         "lore": "O poruncă străbate orice alt gând și răpește minții care cedează libertatea de a se mișca sau de a acționa."
       }
@@ -775,15 +775,15 @@
     },
     "159": {
       "name": "Cântec de jale",
-      "effect": "Reduce permanent sănătatea, daunele și hotărârea țintei.",
+      "effect": "Reduce permanent viața țintei, daunele pe care le provoacă și hotărârea ei.",
       "lore": "Din lacrimile Niennei pentru Arda rănită și din Noldolantë a lui Maglor pentru cei căzuți aduni jalea veacurilor. Povara ei strivește duhul dușmanului și-i seacă puterile.",
       "emberfall": {
-        "lore": "Melodia coborâtoare amintește de truda fără alinare și apasă trupul și voința mult după ultima notă."
+        "lore": "Melodia coborâtoare amintește de truda fără alinare și apasă trupul și voința dușmanului ales mult după ultima notă."
       }
     },
     "160": {
       "name": "Judecata lui Mandos",
-      "effect": "Imunitate la frică, halucinații, transă, furie, amețeală și derută. Răsplată de misiune.",
+      "effect": "Imunitate la frică, halucinații, transă, furie, amețeală și confuzie. Răsplată de misiune.",
       "emberfall": {
         "name": "Datoria întoarcerii",
         "lore": "Însemnarea regăsită a păzitorilor statornicește în tine un ritm pe care nici panica, nici dezorientarea, nici simțirile impuse nu-l pot clinti."
@@ -792,50 +792,50 @@
     },
     "161": {
       "name": "Forja lui Aulë",
-      "effect": "Poți depăși valoarea efectivă la Fierărie cu până la dublul valorii de bază. Fiecare 2 puncte de dificultate în plus costă 1 punct de Fierărie de bază. Costul se rotunjește în sus. Înlocuiește Capodoperă. Răsplată de misiune.",
+      "effect": "Poți depăși valoarea efectivă la Fierărie cu până la dublul valorii de bază. Pentru fiecare grup de 2 puncte de dificultate peste limită plătești 1 punct de Fierărie de bază. Costul se rotunjește în sus. Înlocuiește abilitatea „Capodoperă”. Răsplată de misiune.",
       "emberfall": {
-        "name": "Fierăria lui Korren",
-        "lore": "Îndrumările precise din registrul marii forje îngăduie o lucrare neobișnuită cu prețul unei părți din învățătura ta."
+        "name": "Forja lui Korren",
+        "lore": "Îndrumările precise din registrul marii forje îngăduie o lucrare care depășește limitele de siguranță obișnuite cu prețul unei părți din învățătura ta."
       },
       "lore": "Aulë Fierarul, cel mai mare meșter dintre valari, a modelat Arda și i-a făurit în taină pe pitici sub munți. Focul său înalță meșteșugul muritorilor dincolo de hotarele obișnuite."
     },
     "162": {
       "name": "Jurământul milei",
       "effect": "+1 la Grație. Încalci jurământul dacă rănești un Om sau un Elf vizibil.",
-      "lore": "În Nargothrond, Finrod Felagund s-a împrietenit cu Beren, cinstind legătura popoarelor libere. Un har blând însoțește pe cine jură să cruțe Oamenii și Elfii până rănește pe unul dintre ei.",
+      "lore": "În Nargothrond, Finrod Felagund s-a împrietenit cu Beren, cinstind legătura popoarelor libere. Un har blând îl însoțește pe cel ce jură să cruțe oamenii și elfii. E de ajuns să rănească un singur om sau elf pentru ca jurământul să se frângă.",
       "emberfall": {
         "lore": "Legământul de ajutor pune viața înaintea victoriei grabnice și te sprijină doar cât îi cruți pe cei ocrotiți."
       },
-      "broken": "Mila ta e acum un ecou batjocoritor, iar jurământul ți-e frânt pe vecie.",
-      "death": "După moartea ta, va rămâne amintirea că ai jurat milă și ai ales cruzimea."
+      "broken": "Ecoul milei tale a ajuns o batjocură. Jurământul milei ți-e frânt pe vecie, mărturie a îndurării de care te-ai lepădat în acest veac.",
+      "death": "Ai plecat din lume, dar amintirea ultimelor tale fapte rămâne. Vei fi pomenit ca unul care a jurat milă, dar a ales cruzimea."
     },
     "163": {
       "name": "Jurământul tăcerii",
       "effect": "+1 la Dexteritate. Încalci jurământul dacă intonezi orice cântec.",
       "lore": "Războinicii străbăteau Beleriandul fără tânguire sau cântec, cruțându-și puterile în tăcere. Asemenea disciplină călește trupul și cere glasului să tacă.",
       "emberfall": {
-        "lore": "Făgăduiești să treci prin ateliere fără a-ți amesteca glasul cu semnalele și mișcările ți se ascut câtă vreme nu cânți."
+        "lore": "Făgăduiești să treci prin ateliere fără a-ți amesteca glasul cu semnalele care se întretaie. Această disciplină îți face mișcările mai precise, dar orice cântec încalcă promisiunea."
       },
-      "broken": "Un singur sunet a înecat tăcerea promisă și ți-a frânt jurământul pe vecie.",
-      "death": "Povestea ta se încheie într-un sunet gol și lasă amintirea unei hotărâri la fel de trecătoare ca un cuvânt."
+      "broken": "Un singur sunet îneacă liniștea adâncă pe care ai jurat s-o păstrezi. Jurământul tăcerii ți-e frânt pe vecie, pierdut într-o clipă de slăbiciune a acestui veac.",
+      "death": "Ai plecat din lume, iar povestea ți s-a încheiat cu un sunet gol în locul unei fapte. Vei fi pomenit ca unul a cărui hotărâre a fost trecătoare ca o vorbă rostită."
     },
     "164": {
       "name": "Jurământul fierului",
-      "effect": "+1 la Constituție. Încalci jurământul dacă încerci să urci o scară obișnuită fără un Silmaril. Scările de întoarcere din Utumno fac excepție.",
+      "effect": "+1 la Constituție. Încalci jurământul dacă urci o scară obișnuită fără un Silmaril. Scările de întoarcere din Utumno fac excepție.",
       "emberfall": {
-        "effect": "+1 la Constituție. Încalci jurământul dacă încerci să urci o scară obișnuită fără o sămânță a zorilor. Scările de întoarcere din Atelierele Scufundate fac excepție.",
+        "effect": "+1 la Constituție. Încalci jurământul dacă urci o scară obișnuită fără o sămânță a zorilor. Scările de întoarcere din Atelierele Scufundate fac excepție.",
         "lore": "Legământul coborârii îți sporește rezistența cu condiția să recuperezi o celulă de energie înainte de a urca pe căile obișnuite."
       },
-      "lore": "Pe Taniquetil, Fëanor a jurat să nu dea înapoi în căutarea Silmarililor. Fierul dă tăria munților, dar fuga încalcă vorba dată.",
-      "broken": "Ai fugit de soartă, ți-ai părăsit țelul măreț și ai frânt pe vecie jurământul fierului.",
-      "death": "După moartea ta, lumea își va aminti fuga și voința care ți-a șovăit la ultima încercare."
+      "lore": "Pe Taniquetil, Fëanor a jurat să nu dea înapoi în căutarea Silmarililor. Jurământul fierului îți dă tăria munților, dar fuga încalcă vorba dată.",
+      "broken": "Ți-ai părăsit mărețul țel. Jurământul fierului ți-e sfărâmat pe vecie, dovadă că în acest veac ai ales fuga în locul sorții.",
+      "death": "Ai părăsit lumea fugind de măreața ta soartă. Lumea își va aminti nu de puterea ta, ci de voința care ți-a lipsit la ultima încercare."
     },
     "165": {
       "name": "Darul milei Niennei",
       "effect": "Până la +10 la Furișare după proporția monștrilor cruțați, calculată ca 10 × (văzuți - uciși) / văzuți. Răsplată de misiune.",
       "emberfall": {
-        "name": "Darul îndurării de la Ilyra",
-        "lore": "Registrul de ajutor numără și viețile cruțate, iar cumpătarea îți face pasul mai tăcut printre făpturile adâncurilor."
+        "name": "Darul milei de la Ilyra",
+        "lore": "Registrul de ajutor numără atât viețile cruțate, cât și primejdiile învinse, iar cumpătarea îți face pasul mai tăcut printre făpturile adâncurilor."
       },
       "lore": "Nienna, Vala milei, plânge fiecare rană a lumii. Lacrimile ei aduc înțelepciune și puterea blândă a îndurării, ușurând pașii celui care cruță o viață."
     },
@@ -846,36 +846,36 @@
       "emberfall": {
         "lore": "La coborâre te bizui pe lucrătura ta și legământul îți sprijină meșteșugul cât lași pe loc armele și armurile altora."
       },
-      "broken": "Pentru înlesnirea trecătoare a muncii altuia ți-ai lepădat meșteșugul și ai frânt pe vecie jurământul fierarului.",
-      "death": "După moartea ta, lumea își va aminti fierarul care s-a înarmat din munca altuia, pierzându-și încrederea în propriile mâini."
+      "broken": "Ai lepădat încrederea în tine pentru înlesnirea trecătoare a muncii altuia. Jurământul fierarului ți-e frânt pe vecie, mărturie a meșteșugului pe care l-ai părăsit în acest veac.",
+      "death": "Ai plecat din lume înarmat cu meșteșugul altuia în locul propriei măiestrii. Vei fi pomenit ca un fierar care și-a pierdut încrederea în propriile mâini."
     },
     "167": {
       "name": "Jurământul inimii viteze",
       "effect": "+1 la Forță. Încalci jurământul dacă rănești un inamic vizibil care fuge.",
       "lore": "La Nirnaeth, Húrin Thalion a luptat fără cruțare, dar cinstea eroului îi interzice să lovească fugarii. Brațul îi e astfel mai puternic împotriva celor ce înfruntă lupta.",
       "emberfall": {
-        "lore": "Făgăduiești să înfrunți împotrivirea și să cruți fugarii chiar și în pragul unei victorii ușoare."
+        "lore": "Făgăduiești să înfrunți împotrivirea și să cruți fugarii chiar și în pragul unei victorii ușoare. Cât timp îți ții cuvântul, puterea ta în luptă are un țel limpede."
       },
-      "broken": "Alegând cruzimea și lepădând cinstea războinicului, ai frânt pe vecie jurământul inimii viteze.",
-      "death": "După moartea ta, numele îți va purta rușinea de a-i fi doborât pe cei care fugeau îngroziți de puterea ta."
+      "broken": "Ai ales fapta unei brute în locul onoarei de războinic. Jurământul inimii viteze ți-e frânt pe vecie, mărturie a vitejiei de care te-ai lepădat în acest veac.",
+      "death": "Ai plecat din lume lăsând în urmă o poveste pătată. Vei fi pomenit ca un războinic fără onoare, care îi dobora pe cei ce fugeau înspăimântați de puterea lui."
     },
     "168": {
-      "name": "Nimicitor de unici",
+      "name": "Nimicitor de monștri unici",
       "effect": "+3 la atac și la Eschivă împotriva monștrilor unici. Răsplată de misiune.",
       "lore": "Înainte de a-l înfrunta pe Carcharoth la porțile Angbandului, Beren a cercetat obiceiurile celui mai puternic lup. În fața unui dușman unic, cunoașterea e o lamă ascuțită.",
       "emberfall": {
-        "lore": "Un păzitor deschide dosarele primejdiilor care au învins alte echipe, iar obiceiurile lor îți îndrumă atacul și apărarea."
+        "lore": "Un păzitor îți dă acces la dosarele adversarilor unici care au învins echipele de dinaintea ta. Le cunoști acum îndeajuns de bine obiceiurile neobișnuite ca să știi cum să ataci și cum să te aperi."
       }
     },
     "169": {
       "name": "Jurământul luminii",
-      "effect": "+1 la intensitatea luminii lăuntrice. Încalci jurământul dacă echipezi un obiect care îți slăbește lumina.",
+      "effect": "+1 la raza de iluminare. Încalci jurământul dacă echipezi un obiect care îți slăbește lumina.",
       "lore": "Credincioși celor Doi Copaci, noldorii păstrau aprinse stelele Vardei chiar și în bezna Angbandului. Leapădă tot ce îți întunecă strălucirea și focul lăuntric va crește.",
       "emberfall": {
         "lore": "Juri să porți un semnal limpede în adâncuri și legământul îți întețește lumina câtă vreme echipamentul n-o umbrește."
       },
-      "broken": "Mâna ta a înăbușit flacăra pe care juraseși s-o păzești și a frânt pe vecie jurământul luminii.",
-      "death": "La moarte, lumina ți s-a stins în umbră și lumea își va aminti că ai lepădat darul luminii stelelor."
+      "broken": "Ai înăbușit cu mâna ta flacăra pe care ai jurat să o păzești. Jurământul luminii ți-e frânt pe vecie, mărturie a strălucirii pe care ai lepădat-o în acest veac.",
+      "death": "Ai plecat din lume cu lumina stinsă de umbră. Vei fi pomenit ca unul care a purtat darul luminii stelelor și apoi l-a aruncat."
     }
   }
 }

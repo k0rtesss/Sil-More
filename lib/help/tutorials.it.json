@@ -9,7 +9,14 @@
         "Prima di combattere, cerca un’arma e un’armatura adatte. Leggi la descrizione di ogni oggetto prima di usarlo o equipaggiarlo. Lo zaino (Pack) serve a riporre gli oggetti. Il cinturone (Harness) li tiene a portata di mano. Attacchi con l’arma attiva.",
         "Su terreno libero avanzi di una casella nella direzione scelta. Muoversi richiede tempo e le creature vicine possono agire. Controlla che la casella di arrivo sia libera da nemici, trappole e terreno pericoloso. Premi «Continua» per tornare al gioco e scegliere la prossima azione."
       ],
-      "source_sha256": "54bb70a24ff744c624e83c6bfdfd5d523d6f8de9853aadd150069bdb8ada90fe"
+      "source_sha256": "54bb70a24ff744c624e83c6bfdfd5d523d6f8de9853aadd150069bdb8ada90fe",
+      "emberfall": {
+        "steps": [
+          "Benvenuto a Emberfall. Recupera un seme dell’alba nella Cripta di Karth e portalo fuori. Esamina con calma ciò che ti circonda. Mentre leggi, il tempo si ferma. «Continua» apre la pagina successiva. «Salta lezione» chiude questa lezione. In «Modalità» puoi scegliere tra Disattivato, Normale ed Esteso.",
+          null,
+          null
+        ]
+      }
     },
     "combat.first_monster": {
       "title": "Una creatura in vista",
@@ -30,7 +37,7 @@
       "title": "Leggere l’esito di un attacco",
       "steps": [
         "{detail} Ciascuna parte tira un dado a venti facce. Il tuo attacco più il tiro deve superare la Schivata del bersaglio più il suo tiro. In caso di parità manchi il bersaglio. A parità di valori colpisci poco meno di una volta su due.",
-        "Se colpisci, tira i dadi dei danni e sottrai il tiro di protezione del bersaglio. L’armatura può assorbire tutto il danno. Per esempio, 8 danni contro 3 di protezione fanno perdere 5 punti vita. Trovi i tiri nel registro di combattimento.",
+        "Se colpisci, tira i dadi dei danni e sottrai il tiro di protezione del bersaglio. L’armatura può assorbire tutto il danno. Per esempio, 8 danni contro 3 di protezione fanno perdere 5 punti vita. Trovi i tiri nella cronologia del combattimento.",
         "Superare di molto la Schivata può aggiungere dadi di danno critico. Le armi leggere richiedono un margine minore. Un’arma da mischia da 3 lb ottiene normalmente un dado in più con un margine di 10 e due con 20. «Finezza» (Finesse) porta le soglie a 8 e 16."
       ],
       "source_sha256": "3ddcbbdc1e71dca2e3e61992b6ae4ef1221633525d5d566eb4064343e9e90e12"
@@ -45,14 +52,14 @@
     "combat.fleeing": {
       "title": "Un nemico in fuga",
       "steps": [
-        "{subject} sta fuggendo. Puoi approfittarne per riprenderti o allontanarti. Inseguire può condurti verso altri nemici, e chi fugge può ritrovare il coraggio. Il giuramento di valore (Oath of Valour) vieta di ferire i nemici in fuga."
+        "{subject} sta fuggendo. Puoi approfittarne per riprenderti o allontanarti. Inseguire può condurti verso altri nemici, e chi fugge può ritrovare il coraggio. Il Giuramento del cuore valoroso (Oath of Valour) vieta di ferire i nemici in fuga."
       ],
       "source_sha256": "ecafd5cbcc2652396f39cde70f7d57eaa9467bc4d758cd51559a4d714f6c778a"
     },
     "combat.surrounded": {
       "title": "Più nemici adiacenti",
       "steps": [
-        "Più nemici ti sono accanto e ricevono un bonus all’attacco perché ti circondano. Una porta o un passaggio stretto limita quanti possono raggiungerti insieme. «Combattere in inferiorità» dimezza il loro bonus di accerchiamento."
+        "Più nemici ti sono accanto e ricevono un bonus all’attacco perché ti circondano. Una porta o un passaggio stretto limita quanti possono raggiungerti insieme. «Lotta nella calca» dimezza il loro bonus di accerchiamento."
       ],
       "source_sha256": "c3f14764b74a8ed09db31b7acc094e111e88869d43a24fccb3e82d6d121e85ab"
     },
@@ -144,7 +151,7 @@
     "item.description.gem": {
       "title": "Esaminare una gemma",
       "steps": [
-        "{subject}. {detail} Le gemme sono monouso. Leggi l’effetto e le indicazioni sul bersaglio se noti. Se l’effetto è ignoto, potresti vedere solo aspetto, peso in lb e volume in qt. Puoi identificarla in seguito. Leggere la scheda non la consuma."
+        "{subject}. {detail} Le gemme sono monouso. Leggi l’effetto e le indicazioni sul bersaglio se noti. Se l’effetto è ignoto, potresti vedere solo aspetto, peso in lb e volume in qt. Puoi conservarla per identificarla in seguito. Leggere la scheda non la consuma."
       ],
       "source_sha256": "71871131368b39a94ca61bdde73f8f9ea43340622d42db479569e0a7e1c95cfc"
     },
@@ -293,7 +300,12 @@
       "steps": [
         "Mithril e ferro stellare sono materiali da forgia. Conservali se vuoi forgiare o migliorare equipaggiamento. Ti servono anche una forgia, le abilità adatte e un livello sufficiente di Arte della forgia. L’anteprima del progetto indica i materiali e gli altri costi."
       ],
-      "source_sha256": "ca053c617dfb9d33bc694f018094db2d1c40387e12dd3d5c0a685e0e14188584"
+      "source_sha256": "ca053c617dfb9d33bc694f018094db2d1c40387e12dd3d5c0a685e0e14188584",
+      "emberfall": {
+        "steps": [
+          "Argento luminoso e ferro stellare sono materiali da forgia. Conservali se vuoi forgiare o migliorare l’equipaggiamento. Ti servono anche una forgia, le abilità adatte e un livello sufficiente di Arte della forgia. L’anteprima del progetto indica i materiali e gli altri costi."
+        ]
+      }
     },
     "world.chest": {
       "title": "Aprire i forzieri",
@@ -335,13 +347,13 @@
       "steps": [
         "Apri l’inventario, seleziona il bastone e scegli «Sposta nel cinturone». Accedere allo zaino richiede tre turni e un attacco può interrompere l’azione. Salta la lezione per lasciare il bastone dov’è."
       ],
-      "source_sha256": "6d9ae83430825c2768a4ecb135e730cda5c495dafd875172e486ff4ec59317db"
+      "source_sha256": "1ab86a14cd06b4e0cbc891c00ed465492357527f35c575032cfe437b25478449"
     },
     "item.staff.use": {
       "title": "Usare un bastone identificato",
       "steps": [
         "Questo bastone identificato è pronto e ha cariche sufficienti per il suo effetto. {detail} Salta la lezione se preferisci conservare le cariche.",
-        "Usa una volta il bastone identificato e scegli un bersaglio se richiesto. L’uso completato conclude l’esercizio. Per conservare la carica, annulla la scelta o seleziona «Salta lezione»."
+        "Usa una volta il bastone identificato e scegli un bersaglio se richiesto. L’esercizio termina quando hai usato il bastone. Per conservare la carica, annulla la scelta o seleziona «Salta lezione»."
       ],
       "source_sha256": "e7c2f9e8f846b7f24472e03f429853f020291720fefda11aa8447a1eb9009833"
     },
@@ -350,7 +362,7 @@
       "steps": [
         "Apri l’inventario, seleziona il corno e scegli «Sposta nel cinturone». Accedere allo zaino richiede tre turni e un attacco può interrompere l’azione. Salta la lezione per lasciare il corno dov’è."
       ],
-      "source_sha256": "69939b5719d6b60428c241c381ab39de389314983d498a6e4c2afbaad51cf6ab"
+      "source_sha256": "ee4a2a75b0ebcbce0b71d755ffafcee91855ec1b776f49c798456cc0566a4799"
     },
     "item.horn.use": {
       "title": "Suonare un corno identificato",
@@ -370,7 +382,7 @@
     "identification.item": {
       "title": "Una scoperta su un oggetto",
       "steps": [
-        "{detail} Apri la descrizione aggiornata dell'oggetto per vedere cosa hai scoperto. Scoprire una proprietà non significa necessariamente che tutte le altre siano note."
+        "{detail} Apri la descrizione aggiornata dell’oggetto per vedere cosa hai scoperto. Scoprire una proprietà non significa necessariamente che tutte le altre siano note."
       ],
       "source_sha256": "1b2428804534af98ea578cd823f3f41ba9f5c9e672a21649f15ef37a7c7c7f8e"
     },
@@ -391,58 +403,98 @@
     "status.diseased": {
       "title": "Malattia",
       "steps": [
-        "{detail} In caso di esposizione si sorteggia una tra otto malattie. Dopo averla curata non puoi contrarla di nuovo nella stessa partita. Un’erba di guarigione cura qualsiasi malattia, anche prima della diagnosi. È l’unica erba efficace contro la peste di Angband. Per ogni altra malattia si sorteggia anche un’erba curativa specifica. Anche una pozione di guarigione o il Miruvor cura ogni malattia. L’infezione toglie subito 1 punto di costituzione, poi 1 punto a un attributo casuale ogni 150 turni del giocatore, compresi quelli di riposo (300 con «Tempra»). «Tempra» (Hardiness) dimezza anche il rischio d’infezione. Con «Alchimia» (Alchemy), una gemma della conoscenza di sé rivela il nome della malattia e l’erba curativa. Senza «Alchimia», ogni uso ha il 50 % di probabilità di rivelare il nome. Una volta noto il nome, ogni uso ha il 50 % di probabilità di rivelare l’erba. I prigionieri umani ed elfi possono offrirti una diagnosi completa come ricompensa di missione. Per tutte le malattie tranne la peste di Angband, possono invece diagnosticare la malattia e darti un’erba adatta da mangiare. Scoperte e immunità vengono salvate. La guarigione annulla le penalità della malattia e ti rende immune. Se un’erba guarisce la malattia, la cura sostituisce gli effetti e il nutrimento abituali. Le altre erbe agiscono normalmente."
+        "{detail} In caso di esposizione si sorteggia una tra otto malattie. Dopo averla curata non puoi contrarla di nuovo nella stessa partita. Un’erba della guarigione cura qualsiasi malattia, anche prima della diagnosi. È l’unica erba efficace contro la peste di Angband. Per ogni altra malattia si sorteggia anche un’erba curativa specifica. Anche una pozione di guarigione o il Miruvor cura ogni malattia. L’infezione toglie subito 1 punto di costituzione, poi 1 punto a un attributo casuale ogni 150 turni del giocatore, compresi quelli di riposo (300 con «Tempra»). «Tempra» (Hardiness) dimezza anche il rischio d’infezione. Con «Alchimia» (Alchemy), una gemma della conoscenza di sé rivela il nome della malattia e l’erba curativa. Senza «Alchimia», ogni uso ha il 50 % di probabilità di rivelare il nome. Una volta noto il nome, ogni uso ha il 50 % di probabilità di rivelare l’erba. I prigionieri umani ed elfi possono offrirti una diagnosi completa come ricompensa di missione. Per tutte le malattie tranne la peste di Angband, possono invece diagnosticare la malattia e darti un’erba adatta da mangiare. Scoperte e immunità vengono salvate. La guarigione annulla le penalità della malattia e ti rende immune. Se un’erba guarisce la malattia, la cura sostituisce gli effetti e il nutrimento abituali. Le altre erbe agiscono normalmente."
       ],
-      "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494"
+      "source_sha256": "f69e479dbfbf5105e334b545ae909112394825bedc565b0fad516b9b57f33494",
+      "emberfall": {
+        "steps": [
+          "{detail} In caso di esposizione si sorteggia una tra otto malattie. Dopo averla curata non puoi contrarla di nuovo nella stessa partita. Un’erba della guarigione cura qualsiasi malattia, anche prima della diagnosi. È l’unica erba efficace contro la peste della fortezza. Per ogni altra malattia si sorteggia anche un’erba curativa specifica. Anche una pozione della guarigione o l’elisir di primavera cura ogni malattia. L’infezione toglie subito 1 punto di costituzione, poi 1 punto a un attributo casuale ogni 150 turni del giocatore, compresi quelli di riposo (300 con «Tempra»). «Tempra» dimezza anche il rischio d’infezione. Con «Alchimia», una gemma della conoscenza di sé rivela il nome della malattia e l’erba curativa. Senza «Alchimia», ogni uso ha il 50% di probabilità di rivelare il nome. Una volta noto il nome, ogni uso ha il 50% di probabilità di rivelare l’erba. I prigionieri umani ed elfi possono offrirti una diagnosi completa come ricompensa di missione. Per tutte le malattie tranne la peste della fortezza, possono invece diagnosticare la malattia e darti un’erba adatta da mangiare. Diagnosi e immunità vengono salvate. La guarigione restituisce i punti attributo persi a causa della malattia e ti rende immune. Se un’erba guarisce la malattia, la cura sostituisce gli effetti e il nutrimento abituali. Le altre erbe agiscono normalmente."
+        ]
+      }
     },
     "status.poisoned": {
       "title": "Avvelenamento",
       "steps": [
         "{detail} Il veleno infligge danni nel tempo e blocca la normale rigenerazione dei punti vita. Al prossimo intervallo perderai punti vita pari a un quinto dell’intensità attuale del veleno, arrotondato per eccesso. Un antidoto o il Miruvor elimina il veleno. Potresti aver ancora bisogno di cure."
       ],
-      "source_sha256": "a49e8cb65de33a0c2f35a4abc5852bcb7c69c57f5d27e6d74e0671b126a49928"
+      "source_sha256": "a49e8cb65de33a0c2f35a4abc5852bcb7c69c57f5d27e6d74e0671b126a49928",
+      "emberfall": {
+        "steps": [
+          "{detail} Il veleno infligge danni nel tempo e blocca la normale rigenerazione dei punti vita. Al prossimo intervallo perderai punti vita pari a un quinto dell’intensità attuale del veleno, arrotondato per eccesso. Un antidoto o l’elisir di primavera elimina il veleno. Potresti dover curare a parte i punti vita già persi."
+        ]
+      }
     },
     "status.cut": {
       "title": "Sanguinamento",
       "steps": [
-        "{detail} Il sanguinamento infligge danni nel tempo e blocca la normale rigenerazione dei punti vita. Al prossimo intervallo perderai punti vita pari a un quinto della sua intensità attuale, arrotondato per eccesso. Un’erba di guarigione, una pozione di guarigione o il Miruvor dimezza il sanguinamento. Il «Canto emostatico» (Song of Staunching) lo ferma quando ha effetto."
+        "{detail} Il sanguinamento infligge danni nel tempo e blocca la normale rigenerazione dei punti vita. Al prossimo intervallo perderai punti vita pari a un quinto della sua intensità attuale, arrotondato per eccesso. Un’erba della guarigione, una pozione di guarigione o il Miruvor dimezza il sanguinamento. Il «Canto emostatico» (Song of Staunching) lo ferma quando ha effetto."
       ],
-      "source_sha256": "8d58c7eb4486bb4e5e87df5c41298c08dd3dce15f08ecb42fd5e3f2d4c2985ab"
+      "source_sha256": "8d58c7eb4486bb4e5e87df5c41298c08dd3dce15f08ecb42fd5e3f2d4c2985ab",
+      "emberfall": {
+        "steps": [
+          "{detail} Il sanguinamento infligge danni nel tempo e blocca la normale rigenerazione dei punti vita. Al prossimo intervallo perderai punti vita pari a un quinto della sua intensità attuale, arrotondato per eccesso. Un’erba della guarigione, una pozione della guarigione o l’elisir di primavera dimezza il sanguinamento. Il «Canto emostatico» lo ferma quando ha effetto."
+        ]
+      }
     },
     "status.stun": {
       "title": "Stordimento",
       "steps": [
-        "{detail} Lo stordimento riduce tutte le competenze di 2 punti, o di 4 se l’intensità è almeno 50. Oltre 100 perdi i sensi e non puoi agire. Una pozione di chiarezza (Clarity) o il Miruvor elimina lo stordimento. Usa il rimedio finché puoi agire."
+        "{detail} Lo stordimento riduce tutte le competenze di 2 punti, o di 4 se l’intensità è almeno 50. Oltre 100 perdi i sensi e non puoi agire. Una pozione della lucidità (Clarity) o il Miruvor elimina lo stordimento. Usa il rimedio finché puoi agire."
       ],
-      "source_sha256": "3e8b128e72352e22428e57ba9475c2566409c7796684a4e1c19e379bd193140f"
+      "source_sha256": "3e8b128e72352e22428e57ba9475c2566409c7796684a4e1c19e379bd193140f",
+      "emberfall": {
+        "steps": [
+          "{detail} Lo stordimento riduce tutte le competenze di 2 punti, o di 4 se l’intensità è almeno 50. Oltre 100 perdi i sensi e non puoi agire. Una pozione della lucidità o l’elisir di primavera elimina lo stordimento. Usa il rimedio finché puoi agire."
+        ]
+      }
     },
     "status.afraid": {
       "title": "Paura",
       "steps": [
         "La paura impedisce di attaccare normalmente in mischia e di mirare bene a distanza. Se puoi, ritirati o usa un rimedio noto contro la paura. Il Miruvor o il liquore orchesco (Orcish Liquor) elimina la paura. Il liquore orchesco può anche stordirti."
       ],
-      "source_sha256": "e843801085e0bbe0b55dd5c47c3c7ed165e3fa81c40b1ca468f19d7ae5f1537a"
+      "source_sha256": "e843801085e0bbe0b55dd5c47c3c7ed165e3fa81c40b1ca468f19d7ae5f1537a",
+      "emberfall": {
+        "steps": [
+          "La paura impedisce di attaccare normalmente in mischia e di mirare bene a distanza. Se puoi, ritirati o usa un rimedio identificato contro la paura. L’elisir di primavera o il liquore orchesco elimina la paura. Il liquore orchesco può anche stordirti."
+        ]
+      }
     },
     "status.confused": {
       "title": "Confusione",
       "steps": [
-        "La confusione rende inaffidabili movimenti e mira. Una pozione di chiarezza (Clarity) o il Miruvor la elimina. Scegli con cura: mentre sei confuso, la direzione che indichi può farti compiere un’altra azione."
+        "La confusione rende inaffidabili movimenti e mira. Una pozione della lucidità (Clarity) o il Miruvor la elimina. Scegli con cura: mentre sei confuso, la direzione che indichi può farti compiere un’altra azione."
       ],
-      "source_sha256": "03a63156cd7a570b94fb83b8f75df6d441b1ebf8aceb7b044c6aaf1dbcf53bf3"
+      "source_sha256": "03a63156cd7a570b94fb83b8f75df6d441b1ebf8aceb7b044c6aaf1dbcf53bf3",
+      "emberfall": {
+        "steps": [
+          "La confusione rende inaffidabili movimenti e mira. Una pozione della lucidità o l’elisir di primavera la elimina. Scegli con cura: mentre sei confuso, la direzione che indichi può farti compiere un’altra azione."
+        ]
+      }
     },
     "status.blind": {
       "title": "Cecità",
       "steps": [
-        "Non riesci a vedere. Le caselle che ricordi non indicano dove si trovano le creature ora. Una pozione di vera vista (True Sight) o il Miruvor cura la cecità. Rifornire una lanterna non ti farà tornare la vista."
+        "Non riesci a vedere. Le caselle che ricordi non indicano dove si trovano le creature ora. Una pozione della vista veritiera (True Sight) o il Miruvor cura la cecità. Rifornire una lanterna non ti farà tornare la vista."
       ],
-      "source_sha256": "b7eb71f15bd956da8ebecb215425fdf65e62ee70b6a6aaa66a241e1502c48f37"
+      "source_sha256": "b7eb71f15bd956da8ebecb215425fdf65e62ee70b6a6aaa66a241e1502c48f37",
+      "emberfall": {
+        "steps": [
+          "Non riesci a vedere. Le caselle che ricordi non indicano dove si trovano le creature ora. Una pozione della vista veritiera o l’elisir di primavera cura la cecità. Rifornire una lanterna non ti farà tornare la vista."
+        ]
+      }
     },
     "status.image": {
       "title": "Allucinazioni",
       "steps": [
-        "Le allucinazioni possono alterare i nomi e le forme di creature e oggetti. Una pozione di chiarezza, una pozione di vera vista o il Miruvor elimina questo effetto. Diffida di nomi e forme finché dura."
+        "Le allucinazioni possono alterare i nomi e le forme di creature e oggetti. Una pozione della lucidità, una pozione della vista veritiera o il Miruvor elimina questo effetto. Diffida di nomi e forme finché dura."
       ],
-      "source_sha256": "5c87a12214d30b2b8854cc45697cd6b7a0ae37fe8419f0c42deb32b6340aad6f"
+      "source_sha256": "5c87a12214d30b2b8854cc45697cd6b7a0ae37fe8419f0c42deb32b6340aad6f",
+      "emberfall": {
+        "steps": [
+          "Le allucinazioni possono alterare i nomi e le forme di creature e oggetti. Una pozione della lucidità, una pozione della vista veritiera o l’elisir di primavera elimina questo effetto. Diffida di nomi e forme finché dura."
+        ]
+      }
     },
     "status.entranced": {
       "title": "Trance",
@@ -468,70 +520,70 @@
     "status.rage": {
       "title": "Furia",
       "steps": [
-        "La furia conferisce +1 a forza e costituzione, −1 a destrezza e grazia, resistenza alla paura e un attacco speciale in mischia. Ti accorgi meno di ciò che accade intorno a te e non puoi passare in modalità furtiva. Una pozione di chiarezza (Clarity) pone fine alla furia."
+        "La furia conferisce +1 a forza e costituzione, −1 a destrezza e grazia, resistenza alla paura e un attacco speciale in mischia. Ti accorgi meno di ciò che accade intorno a te e non puoi passare in modalità furtiva. Una pozione della lucidità (Clarity) pone fine alla furia."
       ],
       "source_sha256": "b71354e1749cf204ec194a78b4db5cb5e32e79b2bcbe0b2a874b3070a28d3483"
     },
     "status.darkened": {
       "title": "La tua luce si affievolisce",
       "steps": [
-        "La tua luce è stata ridotta a causa di un effetto. Questo diminuisce l'illuminazione, anche se la tua lampada ha ancora carburante. Controlla lo stato «Luce affievolita» e la visibilità circostante; il solo rifornimento non rimuove questo effetto."
+        "La tua luce è stata ridotta a causa di un effetto. Questo diminuisce l’illuminazione, anche se la tua lampada ha ancora combustibile. Controlla lo stato «Luce affievolita» e la visibilità circostante; il solo rifornimento non rimuove questo effetto."
       ],
       "source_sha256": "6d2b01c076d77e9092e837f67a0755600238cf63fb9059b5aeaa3db309b2e54f"
     },
     "status.tmp_str": {
       "title": "Forza temporanea",
       "steps": [
-        "La forza temporanea aumenta i danni in mischia e a distanza entro i limiti dovuti al peso dell’arma e protegge la forza dalle perdite di punti normali finché dura. Consulta il dettaglio dell’attributo per vedere il bonus e le perdite già subite."
+        "La forza temporanea aumenta i danni in mischia e a distanza entro i limiti dovuti al peso dell’arma e protegge la forza dalle normali perdite di punti finché dura. Consulta il dettaglio dell’attributo per vedere il bonus e le perdite già subite."
       ],
       "source_sha256": "cd8490aca638815fd0177cfd0026400d7d777e9f234e76353e767a9c901f7d3f"
     },
     "status.tmp_dex": {
       "title": "Destrezza temporanea",
       "steps": [
-        "La destrezza temporanea migliora le competenze che dipendono dalla destrezza e la protegge dalle perdite di punti normali. Il bonus termina con l’effetto."
+        "La destrezza temporanea migliora le competenze che dipendono dalla destrezza e la protegge dalle normali perdite di punti. Il bonus termina con l’effetto."
       ],
       "source_sha256": "a683798cc3f109bdf83461bb175b81b14ae999278f8869318765239d3c05f2cf"
     },
     "status.tmp_con": {
       "title": "Costituzione temporanea",
       "steps": [
-        "La costituzione temporanea aumenta i punti vita massimi e protegge la costituzione dalle perdite di punti normali finché dura. Controlla i punti vita attuali e massimi, soprattutto prima che il bonus finisca."
+        "La costituzione temporanea aumenta i punti vita massimi e protegge la costituzione dalle normali perdite di punti finché dura. Controlla i punti vita attuali e massimi, soprattutto prima che il bonus finisca."
       ],
       "source_sha256": "4550d35e2c333e03cf132b1093dfa8464616e8a3ed0513b226d9a149ce89ba9b"
     },
     "status.tmp_gra": {
       "title": "Grazia temporanea",
       "steps": [
-        "La grazia temporanea migliora le competenze che dipendono dalla grazia e aumenta i punti voce massimi. Finché dura, protegge anche la grazia dalle perdite di punti normali. La riserva massima di voce torna al valore precedente quando il bonus termina."
+        "La grazia temporanea migliora le competenze che dipendono dalla grazia e aumenta i punti voce massimi. Finché dura, protegge anche la grazia dalle normali perdite di punti. La riserva massima di voce torna al valore precedente quando il bonus termina."
       ],
       "source_sha256": "ddf3c5c9474e1297f41131bd1bbc6db1afd5e7a4c24f88c0a41c30894c25a7c1"
     },
     "status.tmp_per": {
       "title": "Percezione temporanea",
       "steps": [
-        "La percezione temporanea aumenta la competenza percezione di 10 punti. Aiuta a individuare creature, accorgerti dei pericoli e superare altre prove di percezione finché dura."
+        "Ottieni un bonus temporaneo di 10 punti a Percezione. Aiuta a individuare creature, accorgerti dei pericoli e superare altre prove di percezione finché dura."
       ],
       "source_sha256": "099c7274621ee9b0dfcd5d8dae8e605cd311db96744fefae6552132cf6b32f53"
     },
     "status.tim_invis": {
-      "title": "Vera vista",
+      "title": "Vista veritiera",
       "steps": [
-        "Vera vista (True Sight) aiuta a individuare creature invisibili e conferisce resistenza alla cecità e alle allucinazioni. La scoperta di nemici invisibili è ancora soggetta a prove di rilevamento, gittata e linea di vista."
+        "Vista veritiera (True Sight) aiuta a individuare creature invisibili e conferisce resistenza alla cecità e alle allucinazioni. La scoperta di nemici invisibili è ancora soggetta a prove di rilevamento, gittata e linea di vista."
       ],
       "source_sha256": "f97de24e619e45788f3482c7fbcb9e085f9f9534d04629026c2befb968955705"
     },
     "status.oppose_fire": {
       "title": "Resistenza temporanea al fuoco",
       "steps": [
-        "La resistenza temporanea al fuoco aggiunge un livello di resistenza al fuoco. Riduce i danni causati dal fuoco mentre è attiva. Verifica la tua resistenza totale: una vulnerabilità e una grotta di fuoco possono compensare un livello."
+        "La resistenza temporanea al fuoco aggiunge un livello di resistenza al fuoco. Riduce i danni causati dal fuoco mentre è attiva. Verifica la tua resistenza totale: una vulnerabilità e una grotta di fuoco possono annullare un livello ciascuna."
       ],
       "source_sha256": "242288949b36425685fb95428f1c117d8dbee93bca8dda448878487d91ba9c99"
     },
     "status.oppose_cold": {
       "title": "Resistenza temporanea al freddo",
       "steps": [
-        "La resistenza temporanea al freddo aggiunge un livello di resistenza al freddo. Riduce i danni causati dal freddo mentre è attiva. Controlla la tua resistenza totale: una vulnerabilità e una grotta di ghiaccio possono compensare un livello."
+        "La resistenza temporanea al freddo aggiunge un livello di resistenza al freddo. Riduce i danni causati dal freddo mentre è attiva. Controlla la tua resistenza totale: una vulnerabilità e una grotta di ghiaccio possono annullare un livello ciascuna."
       ],
       "source_sha256": "df7468de84c57cbd5177a4ca9cb41d90ce2145b41cfc3ed6796db64f60f6c5df"
     },
@@ -554,12 +606,18 @@
       "steps": [
         "{detail} Un canto ha lasciato un effetto temporaneo di Elbereth. Controlla il dettaglio delle competenze e il tuo stato attuale. L’eco può restare attiva anche cambiando canto."
       ],
-      "source_sha256": "5340a8b51c56253d3e61191bff126b0b5937eb7db8648dd73812044576e0c0a1"
+      "source_sha256": "5340a8b51c56253d3e61191bff126b0b5937eb7db8648dd73812044576e0c0a1",
+      "emberfall": {
+        "steps": [
+          "{detail} Un canto precedente ha lasciato un effetto temporaneo di Solen. Controlla il tuo stato e il dettaglio delle competenze per vedere cosa resta attivo. L’effetto residuo può essere diverso da quello del canto selezionato."
+        ],
+        "title": "Eco di Solen"
+      }
     },
     "status.health": {
       "title": "Pochi punti vita",
       "steps": [
-        "{detail} La tua vita ha raggiunto il livello di allarme impostato nelle Impostazioni. Considera l'utilizzo di un oggetto curativo noto o una strategia di ritirata prima di subire un altro colpo. Se sei anche avvelenato o sanguinante, verifica se l'oggetto scelto cura quella condizione."
+        "{detail} La tua vita ha raggiunto il livello di allarme impostato nelle Impostazioni. Valuta se usare un oggetto curativo noto o ritirarti prima di subire un altro colpo. Se sei anche avvelenato o sanguinante, verifica se l’oggetto scelto cura quella condizione."
       ],
       "source_sha256": "1ddff8638e4cac03a2b1328180b0f7bd51b92c188d463740d728307254af6f09"
     },
@@ -568,7 +626,12 @@
       "steps": [
         "{detail} Consumi punti voce cantando e suonando i corni. Li recuperi quando non canti. Una pozione della voce (Voice) o il Miruvor ripristina l’intera riserva. Esgalduin restituisce un quarto dei punti voce massimi."
       ],
-      "source_sha256": "567b6e2a6c12ddae043e149fefda01e56b903b9138acdb2078cc363ec7c2126c"
+      "source_sha256": "567b6e2a6c12ddae043e149fefda01e56b903b9138acdb2078cc363ec7c2126c",
+      "emberfall": {
+        "steps": [
+          "{detail} Consumi punti voce cantando e suonando i corni. Li recuperi quando non canti. Una pozione della voce o l’elisir di primavera ripristina l’intera riserva. Il vino di canna restituisce un quarto dei punti voce massimi."
+        ]
+      }
     },
     "status.hungry": {
       "title": "Fame",
@@ -594,10 +657,16 @@
     "status.diseased.remedy": {
       "title": "Un rimedio per la malattia",
       "steps": [
-        "L’erba di guarigione cura ogni malattia, restituisce i punti attributo persi e ti rende immune alla malattia curata per questa avventura. È l’unica erba efficace contro la peste di Angband. Le altre malattie hanno anche un’erba specifica. Le pozioni di guarigione e il Miruvor curano ogni malattia. L’erba che guarisce sostituisce i suoi normali effetti e il nutrimento con la cura. Hai a disposizione un rimedio noto. Puoi saltare la lezione se preferisci agire diversamente.",
+        "L’erba della guarigione cura ogni malattia, restituisce i punti attributo persi e ti rende immune alla malattia curata per questa avventura. È l’unica erba efficace contro la peste di Angband. Le altre malattie hanno anche un’erba specifica. Le pozioni di guarigione e il Miruvor curano ogni malattia. L’erba che cura la malattia non ti nutre e non produce i suoi effetti abituali. Hai a disposizione un rimedio noto. Puoi saltare la lezione se preferisci agire diversamente.",
         "Scegli e usa un rimedio noto per la malattia. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
-      "source_sha256": "5363c28a60e34d7e05c72c43ac547e21f45e088c3807bf6a5804c16f44ed2878"
+      "source_sha256": "5363c28a60e34d7e05c72c43ac547e21f45e088c3807bf6a5804c16f44ed2878",
+      "emberfall": {
+        "steps": [
+          "L’erba della guarigione cura ogni malattia, restituisce i punti attributo persi a causa di quella malattia e ti rende immune alla malattia curata per questa avventura. È l’unica erba efficace contro la peste della fortezza. Le altre malattie hanno anche un’erba specifica. Le pozioni della guarigione e l’elisir di primavera curano ogni malattia. L’erba che cura la malattia non ti nutre e non produce i suoi effetti abituali. Hai a disposizione un rimedio identificato. Puoi saltare la lezione se preferisci agire diversamente.",
+          null
+        ]
+      }
     },
     "status.poisoned.remedy": {
       "title": "Un rimedio per il veleno",
@@ -605,23 +674,41 @@
         "Un antidoto o il Miruvor elimina il veleno, che smette quindi di infliggere danni. Potresti ancora aver bisogno di recuperare i punti vita persi. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
         "Scegli e usa un rimedio noto per il veleno. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
-      "source_sha256": "96a906a513605513cf12de2663cc72073619ce7fbc9814da2e3e04a0c08de8d8"
+      "source_sha256": "96a906a513605513cf12de2663cc72073619ce7fbc9814da2e3e04a0c08de8d8",
+      "emberfall": {
+        "steps": [
+          "Un antidoto o l’elisir di primavera elimina il veleno, che smette quindi di infliggere danni. Potresti ancora aver bisogno di recuperare i punti vita persi. Hai un rimedio identificato a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+          null
+        ]
+      }
     },
     "status.cut.remedy": {
       "title": "Un rimedio per il sanguinamento",
       "steps": [
-        "Un’erba o una pozione di guarigione, o il Miruvor, ripristina la vita e dimezza il sanguinamento attuale. Controlla poi quanto ne rimane. Hai a disposizione un rimedio noto. Puoi saltare la lezione se preferisci agire diversamente.",
+        "Un’erba o una pozione della guarigione, o il Miruvor, ripristina la vita e dimezza il sanguinamento attuale. Controlla poi quanto ne rimane. Hai a disposizione un rimedio noto. Puoi saltare la lezione se preferisci agire diversamente.",
         "Scegli e usa un rimedio noto per il sanguinamento. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
-      "source_sha256": "a8c56d6696d2ded707d13bf672f0cb0913f6ccbf366020682e5f60cea8bfc515"
+      "source_sha256": "a8c56d6696d2ded707d13bf672f0cb0913f6ccbf366020682e5f60cea8bfc515",
+      "emberfall": {
+        "steps": [
+          "Puoi usare un’erba della guarigione, una pozione della guarigione o l’elisir di primavera per recuperare punti vita e dimezzare il sanguinamento attuale. Controlla poi quanto ne rimane. Hai a disposizione un rimedio identificato. Puoi saltare la lezione se preferisci agire diversamente.",
+          null
+        ]
+      }
     },
     "status.stun.remedy": {
       "title": "Un rimedio per lo stordimento",
       "steps": [
-        "Una pozione di chiarezza o il Miruvor elimina lo stordimento. Usa il rimedio prima che l’intensità superi 100 e tu non possa più agire. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+        "Una pozione della lucidità o il Miruvor elimina lo stordimento. Usa il rimedio prima che l’intensità superi 100 e tu non possa più agire. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
         "Scegli e usa un rimedio noto per lo stordimento. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
-      "source_sha256": "18181847a5e8a867708062895c09a3a1844f3c9172f5a94521ff50341d9ea350"
+      "source_sha256": "18181847a5e8a867708062895c09a3a1844f3c9172f5a94521ff50341d9ea350",
+      "emberfall": {
+        "steps": [
+          "Una pozione della lucidità o l’elisir di primavera elimina lo stordimento. Usa il rimedio prima che l’intensità superi 100 e tu non possa più agire. Hai un rimedio identificato a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+          null
+        ]
+      }
     },
     "status.afraid.remedy": {
       "title": "Un rimedio per la paura",
@@ -629,36 +716,60 @@
         "Il Miruvor o il liquore orchesco elimina la paura. Il liquore può anche stordirti. Confronta le alternative. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
         "Scegli e usa un rimedio noto per la paura. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
-      "source_sha256": "5d3bc7fa647d11187cd6ee53e1d101ed6e4c6a7e2db407158888e8f421d269e2"
+      "source_sha256": "5d3bc7fa647d11187cd6ee53e1d101ed6e4c6a7e2db407158888e8f421d269e2",
+      "emberfall": {
+        "steps": [
+          "L’elisir di primavera o il liquore orchesco elimina la paura. Il liquore può anche stordirti. Tieni conto di questo rischio quando scegli. Hai un rimedio identificato a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+          null
+        ]
+      }
     },
     "status.confused.remedy": {
       "title": "Un rimedio per la confusione",
       "steps": [
-        "Una pozione di chiarezza o il Miruvor elimina la confusione. Potrai di nuovo muoverti e mirare con precisione. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+        "Una pozione della lucidità o il Miruvor elimina la confusione. Potrai di nuovo muoverti e mirare con precisione. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
         "Scegli e usa un rimedio noto per la confusione. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
-      "source_sha256": "198f65748a79b6afd4c2477c4db8d6dda16d2d24a56fa37f15b691ca1c4ddce3"
+      "source_sha256": "198f65748a79b6afd4c2477c4db8d6dda16d2d24a56fa37f15b691ca1c4ddce3",
+      "emberfall": {
+        "steps": [
+          "Una pozione della lucidità o l’elisir di primavera elimina la confusione. Potrai di nuovo muoverti e mirare con precisione. Hai un rimedio identificato a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+          null
+        ]
+      }
     },
     "status.blind.remedy": {
       "title": "Un rimedio per la cecità",
       "steps": [
-        "Una pozione di vera vista o il Miruvor cura la cecità. Vera vista protegge anche temporaneamente la vista. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+        "Una pozione della vista veritiera o il Miruvor cura la cecità. La prima protegge anche la vista per qualche tempo. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
         "Scegli e usa un rimedio noto per la cecità. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
-      "source_sha256": "8cf220b7233b2a4118a814483cf2a74306a7fc5cf517a2a71988563b1f04ec66"
+      "source_sha256": "8cf220b7233b2a4118a814483cf2a74306a7fc5cf517a2a71988563b1f04ec66",
+      "emberfall": {
+        "steps": [
+          "Una pozione della vista veritiera o l’elisir di primavera cura la cecità. La prima protegge anche la vista per qualche tempo. Hai un rimedio identificato a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+          null
+        ]
+      }
     },
     "status.image.remedy": {
       "title": "Un rimedio per le allucinazioni",
       "steps": [
-        "Una pozione di chiarezza, una pozione di vera vista o il Miruvor elimina le allucinazioni. Creature e oggetti tornano ad avere nomi e forme attendibili. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+        "Una pozione della lucidità, una pozione della vista veritiera o il Miruvor elimina le allucinazioni. Creature e oggetti tornano ad avere nomi e forme attendibili. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
         "Scegli e usa un rimedio noto per le allucinazioni. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
-      "source_sha256": "65e247ee63349edd0ff42da8cd1252fee2bcca192a2a78ef13eb7de09e5ef32b"
+      "source_sha256": "65e247ee63349edd0ff42da8cd1252fee2bcca192a2a78ef13eb7de09e5ef32b",
+      "emberfall": {
+        "steps": [
+          "Una pozione della lucidità, una pozione della vista veritiera o l’elisir di primavera elimina le allucinazioni. Creature e oggetti tornano ad avere nomi e forme attendibili. Hai un rimedio identificato a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+          null
+        ]
+      }
     },
     "status.rage.remedy": {
       "title": "Un rimedio per la furia",
       "steps": [
-        "Chiarezza pone fine alla furia. Perderai sia i bonus agli attributi sia le restrizioni. Hai a disposizione un rimedio noto. Puoi saltare la lezione se preferisci agire diversamente.",
+        "Una pozione della lucidità pone fine alla furia. Perderai sia i bonus agli attributi sia le restrizioni. Hai a disposizione un rimedio noto. Puoi saltare la lezione se preferisci agire diversamente.",
         "Scegli e usa un rimedio noto per la furia. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
       "source_sha256": "b4bc96d6829d21c3cf76637627a43b9cf5d7190ed42fe0a3dd07baa8c0ddd948"
@@ -675,9 +786,15 @@
       "title": "Recuperare voce",
       "steps": [
         "Una pozione della voce o il Miruvor ripristina tutta la voce. Esgalduin ne restituisce un quarto del massimo. Smetti di cantare per permettere la normale rigenerazione. Hai a disposizione un rimedio noto. Puoi saltare la lezione se preferisci agire diversamente.",
-        "Scegli e usa un rimedio noto per la scarsità di voce. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
+        "Scegli e usa un rimedio noto per recuperare punti voce. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
-      "source_sha256": "a3561a5b2b9bb2b77869f8157a3e14c57e6fb9aaabf8e348a8aeded4d742d546"
+      "source_sha256": "a3561a5b2b9bb2b77869f8157a3e14c57e6fb9aaabf8e348a8aeded4d742d546",
+      "emberfall": {
+        "steps": [
+          "Una pozione della voce o l’elisir di primavera ripristina tutta la voce. Il vino di canna ne restituisce un quarto del massimo. Smetti di cantare per permettere la normale rigenerazione. Hai a disposizione un rimedio identificato. Puoi saltare la lezione se preferisci agire diversamente.",
+          null
+        ]
+      }
     },
     "status.hunger.remedy": {
       "title": "Saziare la fame",
@@ -690,7 +807,7 @@
     "status.drain.remedy": {
       "title": "Ripristinare gli attributi",
       "steps": [
-        "Un’erba di ristoro (Restoration) restituisce fino a 3 punti persi per ogni attributo. Le pozioni di attributo fanno recuperare punti solo a certe condizioni. Leggi la descrizione prima di scegliere. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
+        "Un’erba del ripristino (Restoration) restituisce fino a 3 punti persi per ogni attributo. Le pozioni di attributo fanno recuperare punti solo a certe condizioni. Leggi la descrizione prima di scegliere. Hai un rimedio noto a disposizione. Puoi saltare la lezione se preferisci fare altro.",
         "Scegli e usa un rimedio noto per la perdita di attributi. Usare un oggetto adatto completa l’esercizio. Per conservarlo annulla la selezione o scegli «Salta lezione»."
       ],
       "source_sha256": "5aea5434829a72ca53d3170d1bd31eebb55aaa5c375da9b135e151a5b51c4b67"
@@ -698,28 +815,28 @@
     "status.drain0": {
       "title": "Perdita di forza",
       "steps": [
-        "{detail} Hai perso punti di forza. Un’erba di ristoro recupera fino a 3 punti persi per ogni attributo. Se hai perso almeno 3 punti di forza, la pozione corrispondente ne restituisce subito 3. Altrimenti concede un bonus temporaneo e ripristina fino a 3 punti alla scadenza. Per eliminare le penalità di una malattia devi curarla."
+        "{detail} Hai perso punti di forza. Un’erba del ripristino recupera fino a 3 punti persi per ogni attributo. Se hai perso almeno 3 punti di forza, la pozione corrispondente ne restituisce subito 3. Altrimenti concede un bonus temporaneo e ripristina fino a 3 punti alla scadenza. Per eliminare le penalità di una malattia devi curarla."
       ],
       "source_sha256": "668a7a18dabd2130c4328bbeabb4d5aeadf5e00167d010a81691ab8fe1ce9a03"
     },
     "status.drain1": {
       "title": "Perdita di destrezza",
       "steps": [
-        "{detail} Hai perso punti di destrezza. Un’erba di ristoro recupera fino a 3 punti persi per ogni attributo. Se hai perso almeno 3 punti di destrezza, la pozione corrispondente ne restituisce subito 3. Altrimenti concede un bonus temporaneo e ripristina fino a 3 punti alla scadenza. Per eliminare le penalità di una malattia devi curarla."
+        "{detail} Hai perso punti di destrezza. Un’erba del ripristino recupera fino a 3 punti persi per ogni attributo. Se hai perso almeno 3 punti di destrezza, la pozione corrispondente ne restituisce subito 3. Altrimenti concede un bonus temporaneo e ripristina fino a 3 punti alla scadenza. Per eliminare le penalità di una malattia devi curarla."
       ],
       "source_sha256": "3b388bcbd3f7f582fdb94af020e1c717de7d2545c514ce328d79e59ed8f0941f"
     },
     "status.drain2": {
       "title": "Perdita di costituzione",
       "steps": [
-        "{detail} Hai perso punti di costituzione. Un’erba di ristoro recupera fino a 3 punti persi per ogni attributo. Se hai perso almeno 3 punti di costituzione, la pozione corrispondente ne restituisce subito 3. Altrimenti concede un bonus temporaneo e ripristina fino a 3 punti alla scadenza. Per eliminare le penalità di una malattia devi curarla."
+        "{detail} Hai perso punti di costituzione. Un’erba del ripristino recupera fino a 3 punti persi per ogni attributo. Se hai perso almeno 3 punti di costituzione, la pozione corrispondente ne restituisce subito 3. Altrimenti concede un bonus temporaneo e ripristina fino a 3 punti alla scadenza. Per eliminare le penalità di una malattia devi curarla."
       ],
       "source_sha256": "7dd396725a4aabc7655e143a87ae98297c6165fc1eab0e5371daa0474f055f85"
     },
     "status.drain3": {
       "title": "Perdita di grazia",
       "steps": [
-        "{detail} Hai perso punti di grazia. Un’erba di ristoro recupera fino a 3 punti persi per ogni attributo. Se hai perso almeno 3 punti di grazia, la pozione corrispondente ne restituisce subito 3. Altrimenti concede un bonus temporaneo e ripristina fino a 3 punti alla scadenza. Per eliminare le penalità di una malattia devi curarla."
+        "{detail} Hai perso punti di grazia. Un’erba del ripristino recupera fino a 3 punti persi per ogni attributo. Se hai perso almeno 3 punti di grazia, la pozione corrispondente ne restituisce subito 3. Altrimenti concede un bonus temporaneo e ripristina fino a 3 punti alla scadenza. Per eliminare le penalità di una malattia devi curarla."
       ],
       "source_sha256": "c06a08be58da6760f957ebd6afd3e1e477604f30dd7dfad74c4b74d255e61e69"
     },
@@ -770,7 +887,7 @@
       "steps": [
         "Il cinturone tiene l’equipaggiamento a portata di mano e ha un proprio limite di volume. Usa «Sposta nel cinturone» su un oggetto idoneo nello zaino e «Riponi nello zaino» per rimetterlo al suo posto. Prima di attaccare normalmente con un’arma pronta, selezionala in «Cambia arma attiva»."
       ],
-      "source_sha256": "23cb4a9a0a6d5812faf908f8c385549e6e1636fbf5a3f609129d3a751eb9ae3f"
+      "source_sha256": "c0cf06a666a7bbfd235b730ce5fdd19e24affa8e67b82de8a3ee4959ef9a5aec"
     },
     "menu.quiver": {
       "title": "La faretra (Quiver)",
@@ -817,28 +934,33 @@
     "menu.jewelry-sets": {
       "title": "Set di gioielli",
       "steps": [
-        "Salva le combinazioni di anelli e amuleti per diverse situazioni. Prima di equipaggiare un set, controlla gli oggetti e le modifiche proposte. La mancanza di oggetti, le maledizioni e i costi di modifica dell'equipaggiamento continuano ad applicarsi."
+        "Salva le combinazioni di anelli e amuleti per diverse situazioni. Prima di equipaggiare un set, controlla gli oggetti e le modifiche proposte. Tieni conto degli oggetti mancanti, delle maledizioni e del costo del cambio di equipaggiamento."
       ],
       "source_sha256": "f56e269e074b2bd5c655f4a79a340e5d38d19178a6cf7548a524ab251454fda7"
     },
     "menu.targeting": {
       "title": "Scegliere un bersaglio",
       "steps": [
-        "Scegli un bersaglio o una direzione e verifica la linea di tiro. Muri, gittata e la tua condizione attuale possono influenzare il colpo. Conferma per lanciare l'attacco, oppure annulla per scegliere un'altra azione."
+        "Scegli un bersaglio o una direzione e verifica la linea di tiro. Muri, gittata e la tua condizione attuale possono influenzare il colpo. Conferma per lanciare l’attacco, oppure annulla per scegliere un’altra azione."
       ],
       "source_sha256": "12d1f1cd25960e0bb84c06dba4e73407a6935aa607f7071609e5172738d034da"
     },
     "menu.rest": {
       "title": "Riposare",
       "steps": [
-        "Il riposo fa passare turni fino all’obiettivo scelto o a un’interruzione. I nemici agiscono e il tempo della profondità minima avanza. Puoi recuperare vita e voce. Veleno, sanguinamento e inedia bloccano la normale rigenerazione della vita, mentre cantare blocca quella della voce. La malattia progredisce durante il riposo: curala prima di una lunga sosta. Erba o pozione di guarigione e Miruvor curano ogni malattia. Le altre erbe adatte funzionano tranne contro la peste di Angband."
+        "Il riposo fa passare turni fino all’obiettivo scelto o a un’interruzione. I nemici agiscono e il contatore della profondità minima avanza. Puoi recuperare vita e voce. Veleno, sanguinamento e inedia bloccano la normale rigenerazione della vita, mentre cantare blocca quella della voce. La malattia progredisce durante il riposo: curala prima di una lunga sosta. Erba o pozione della guarigione e Miruvor curano ogni malattia. Le altre erbe adatte funzionano tranne contro la peste di Angband."
       ],
-      "source_sha256": "48361d6b13ed427ac05f0eb6518c0c8d1f43ec1ccfe1f336e9612a63f49ab8cc"
+      "source_sha256": "48361d6b13ed427ac05f0eb6518c0c8d1f43ec1ccfe1f336e9612a63f49ab8cc",
+      "emberfall": {
+        "steps": [
+          "Il riposo fa passare turni fino all’obiettivo scelto o a un’interruzione. I nemici agiscono e il contatore della profondità minima avanza. Puoi recuperare vita e voce. Veleno, sanguinamento e inedia bloccano la normale rigenerazione della vita, mentre cantare blocca quella della voce. La malattia progredisce durante il riposo: curala prima di una lunga sosta. L’erba della guarigione, la pozione della guarigione e l’elisir di primavera curano ogni malattia. Le altre erbe adatte funzionano tranne contro la peste della fortezza."
+        ]
+      }
     },
     "menu.main-menu": {
       "title": "Il menu di gioco",
       "steps": [
-        "Questo menu apre le pagine relative al personaggio, all'equipaggiamento, alle conoscenze, alle impostazioni e alla gestione del gioco. Consultare le pagine non consuma turni. Azioni come equipaggiare un oggetto o iniziare un periodo di riposo consumano il tempo di gioco normale."
+        "Questo menu apre le pagine relative al personaggio, all’equipaggiamento, alle conoscenze, alle impostazioni e alla gestione del gioco. Consultare le pagine non consuma turni. Azioni come equipaggiare un oggetto o iniziare un periodo di riposo consumano il tempo di gioco normale."
       ],
       "source_sha256": "7abbf187bc4c5dcfe302dfed92a94c08980d31b3171010dee6eb825575f7903b"
     },
@@ -859,7 +981,7 @@
     "menu.knowledge-artefacts": {
       "title": "Conoscenza dei manufatti",
       "steps": [
-        "Consulta i manufatti scoperti in questa saga e le loro proprietà note. Leggi anche gli svantaggi e le abilità concesse. Il tuo eroe attuale potrebbe non possedere un manufatto registrato."
+        "Consulta i manufatti scoperti in questa saga e le loro proprietà note. Controlla i bonus, gli svantaggi e le abilità conferite. Il tuo eroe attuale potrebbe non possedere un manufatto registrato."
       ],
       "source_sha256": "dd7c234391bd97625ffb1c2ebfb4bbbd1210958def7daa68d6436cb99c5b110d"
     },
@@ -878,16 +1000,21 @@
       "source_sha256": "c5140e73f8e94d00306e531d7cb6ea00415bcbb13d04889d66037ee81c3401f5"
     },
     "menu.smithing": {
-      "title": "Forgia",
+      "title": "Arte della forgia",
       "steps": [
         "Scegli un oggetto o un miglioramento per vederne difficoltà e costi e conoscere la tua capacità di forgiatura. Il calcolo aggiunge metà della tua destrezza permanente e metà della tua grazia permanente. Gli attributi permanenti comprendono i valori base e i bonus incondizionati delle abilità di attributo apprese. Equipaggiamento, effetti temporanei, perdite di attributi, canti e bonus condizionali non cambiano questi valori. Le abilità e maestrie di forgiatura apprese e attive aggiungono altri bonus a ogni progetto. Per i Naugrim, il livello di affinità con l’Arte della forgia, se positivo, si somma a ciascun attributo usato qui. Somma tutti i bonus e arrotonda per difetto una sola volta. I bonus dell’equipaggiamento all’Arte della forgia continuano ad applicarsi."
       ],
-      "source_sha256": "68f4d01a2a0ca06f009e07def51c22357ba694c4bca28eab64e4f1a2af40f895"
+      "source_sha256": "68f4d01a2a0ca06f009e07def51c22357ba694c4bca28eab64e4f1a2af40f895",
+      "emberfall": {
+        "steps": [
+          "Scegli un oggetto o un miglioramento per vederne difficoltà e costi e conoscere la tua capacità di forgiatura. Il calcolo aggiunge metà della tua destrezza permanente e metà della tua grazia permanente. Gli attributi permanenti comprendono i valori base e i bonus incondizionati delle abilità di attributo apprese. Equipaggiamento, effetti temporanei, perdite di attributi, canti e bonus condizionali non cambiano questi valori. Le abilità e maestrie di forgiatura apprese e attive aggiungono altri bonus a ogni progetto. Per i Muratori delle Profondità, il livello di affinità con l’Arte della forgia, se positivo, si somma a ciascun attributo usato qui. Somma tutti i bonus e arrotonda per difetto una sola volta. I bonus dell’equipaggiamento all’Arte della forgia continuano ad applicarsi."
+        ]
+      }
     },
     "menu.nearby-monsters": {
       "title": "Creature nelle vicinanze",
       "steps": [
-        "Seleziona una delle creature elencate per visualizzare la sua descrizione e la sua posizione. Utilizza l'elenco per verificare le minacce di cui sei attualmente a conoscenza; non rivela le creature nascoste."
+        "Seleziona una delle creature elencate per visualizzare la sua descrizione e la sua posizione. Utilizza l’elenco per verificare le minacce di cui sei attualmente a conoscenza; non rivela le creature nascoste."
       ],
       "source_sha256": "209adf8871387af0da4300881164b5eef023184648481d14c41cb823dc39474d"
     },
@@ -920,7 +1047,7 @@
       "source_sha256": "db3959d8128e9d02bccac6b91ad0523c1dd1b08992d47ad41d6c9e4b0aed0ca5"
     },
     "menu.combat-history": {
-      "title": "Registro di combattimento",
+      "title": "Cronologia del combattimento",
       "steps": [
         "Consulta i tiri di attacco e Schivata, i dadi di danno, la protezione e gli effetti. Un attacco mancato non infligge danni. La protezione può assorbire del tutto anche un colpo riuscito. Dadi critici, bonus elementali e bonus contro certe creature sono riportati separatamente."
       ],
@@ -959,10 +1086,13 @@
       "steps": [
         "Consulta risultati e punteggi degli eroi registrati nelle loro saghe. Sono registrazioni del passato: leggerle non riprende la partita di quell’eroe."
       ],
-      "source_sha256": "8de211fa8ce5d74a02da8dd4f46cc452d8cb150ab2219f2629d276611afdef3c"
+      "source_sha256": "8de211fa8ce5d74a02da8dd4f46cc452d8cb150ab2219f2629d276611afdef3c",
+      "emberfall": {
+        "title": "Camere del Richiamo"
+      }
     },
     "menu.help": {
-      "title": "Guida di gioco",
+      "title": "Guida al gioco",
       "steps": [
         "La guida spiega le meccaniche e i comandi del gioco. Nell’archivio puoi rileggere le lezioni incontrate o saltate. Consultare queste sezioni non costa tempo di gioco."
       ],
@@ -1014,7 +1144,7 @@
     "ability.6.preview": {
       "title": "Attacco a catena (Follow-Through)",
       "steps": [
-        "Dopo aver sconfitto un nemico in combattimento ravvicinato, puoi continuare l'attacco verso un altro nemico adiacente. Considera i bersagli nelle vicinanze e il tuo giuramento prima di avviare una sequenza di attacchi."
+        "Dopo aver sconfitto un nemico in combattimento ravvicinato, puoi continuare l’attacco verso un altro nemico adiacente. Considera i bersagli nelle vicinanze e il tuo giuramento prima di avviare una sequenza di attacchi."
       ],
       "source_sha256": "967a901f21cca9391d8ba8153999dd4812fcf97015240574e13fa53c507763df"
     },
@@ -1035,9 +1165,9 @@
     "ability.9.preview": {
       "title": "Attacco turbinante (Whirlwind Attack)",
       "steps": [
-        "Quando attacchi un nemico, puoi colpire anche tutti gli altri nemici adiacenti se almeno cinque caselle adiacenti sono libere. Funziona anche con gli attacchi di «Attacco sul fianco» (Flanking) e «Ritirata controllata» (Controlled Retreat). Troppi nemici attorno a te possono occupare lo spazio necessario."
+        "Quando attacchi un nemico, puoi attaccare anche tutti gli altri nemici adiacenti se almeno cinque caselle consecutive attorno a te sono percorribili. Contano anche le caselle occupate da nemici. Vale anche per gli attacchi di «Attacco sul fianco» e «Ritirata controllata»."
       ],
-      "source_sha256": "2d2c591ef4896393dcb7606ecc70c25fefce48ce51043ba37e90970672a756d7"
+      "source_sha256": "f2bad74f9291b6eb4b32d87eff603af0ecf116254d686917119601c05cbd8e30"
     },
     "ability.10.preview": {
       "title": "Zona di controllo (Zone of Control)",
@@ -1085,14 +1215,14 @@
     "ability.16.preview": {
       "title": "Lancio possente (Power Throw)",
       "steps": [
-        "Dopo un turno di attesa o di preparazione dell’arma da mischia, puoi lanciare una lancia o un’accetta dal cinturone contro un nemico adiacente mentre lo colpisci in mischia. Risolvi i due attacchi separatamente contro la Schivata, somma i danni dei colpi riusciti e tira la protezione una sola volta. L’arma da mischia resta attiva."
+        "Dopo un turno di attesa o di preparazione dell’arma da mischia, puoi scagliare una lancia o un’accetta dal cinturone contro un nemico adiacente mentre lo colpisci in mischia. Risolvi i due attacchi separatamente contro la Schivata, somma i danni dei colpi riusciti e tira la protezione una sola volta. L’arma da mischia resta attiva."
       ],
       "source_sha256": "2cd156e91f84b252398b21033159276f973303929066473e826d737625964b0c"
     },
     "ability.20.preview": {
       "title": "Rotta (Rout)",
       "steps": [
-        "Ottieni +5 a destrezza quando tiri contro nemici in fuga. Prima controlla il tuo giuramento. Il giuramento di valore (Oath of Valour) vieta di danneggiarli."
+        "Ottieni +5 a destrezza quando tiri contro nemici in fuga. Prima controlla il tuo giuramento. Il Giuramento del cuore valoroso (Oath of Valour) vieta di danneggiarli."
       ],
       "source_sha256": "438830917961ee81cae51b71f3e97927999d2715d2f4c6272fe08d72313c482f"
     },
@@ -1135,14 +1265,14 @@
     "ability.26.preview": {
       "title": "Tiro menomante (Crippling Shot)",
       "steps": [
-        "Un colpo critico con una freccia può rallentare il bersaglio, e il livello critico viene confrontato con la sua Volontà. Un colpo critico non garantisce l'effetto di rallentamento."
+        "Un colpo critico con una freccia può rallentare il bersaglio, e il livello critico viene confrontato con la sua Volontà. Un colpo critico non garantisce l’effetto di rallentamento."
       ],
       "source_sha256": "49d949257e1818b8b6ecc363d44a12c23ee0cc9b90036880fc1baad80a4aab6f"
     },
     "ability.27.preview": {
       "title": "Grandine mortale (Deadly Hail)",
       "steps": [
-        "Dopo aver ucciso un nemico con una freccia, le frecce infliggono il doppio danno nel tuo turno successivo. L'opportunità è breve, quindi controlla il tuo prossimo bersaglio prima di utilizzare quel turno."
+        "Dopo aver ucciso un nemico con una freccia, le frecce infliggono il doppio danno nel tuo turno successivo. L’opportunità è breve, quindi controlla il tuo prossimo bersaglio prima di utilizzare quel turno."
       ],
       "source_sha256": "688082c4453581d5cb25b6a10d4d630e2039c2e2188952d6db1f4be8f6f7c766"
     },
@@ -1191,7 +1321,7 @@
     "ability.44.preview": {
       "title": "Salto (Leaping)",
       "steps": [
-        "Se nel turno precedente ti sei mosso verso un varco o una trappola, puoi scavalcarli con «Salto». Controlla prima la casella di atterraggio. Puoi saltare sopra acqua, lava, ghiaccio e acido velenoso. La lava ti brucia anche durante il salto. Non puoi scavalcare così nidi o ragnatele."
+        "Se nel turno precedente ti sei mosso verso un varco o una trappola, puoi scavalcarli con «Salto». Controlla prima la casella di atterraggio. Puoi saltare sopra acqua, lava, ghiaccio e acido velenoso. La lava ti brucia anche durante il salto. Non puoi scavalcare così posatoi o ragnatele."
       ],
       "source_sha256": "2cbe715e7c5c192cb5a92a0b1b0d0ebfb91fdb4bd572d08730454df8274f8d1b"
     },
@@ -1212,16 +1342,16 @@
     "ability.47.preview": {
       "title": "Uso dell’armatura pesante (Heavy Armour Use)",
       "steps": [
-        "Ottieni 1 punto fisso di protezione fisica per ogni 15 lb complete di armatura indossata. Per esempio, 30 lb danno 2 di protezione. Xd1 indica un valore fisso, mentre 1dX è casuale. Il bonus non protegge dai danni elementali. Corsaletti di maglia e usberghi ottengono anche +1 alla Schivata."
+        "Ottieni 1 punto fisso di protezione fisica per ogni 15 lb complete di armatura indossata. Per esempio, 30 lb danno 2 di protezione. Xd1 indica un valore fisso, mentre 1dX è casuale. Il bonus non protegge dai danni elementali. Corpetti di maglia e usberghi ottengono anche +1 alla Schivata."
       ],
       "source_sha256": "11057b387f5b19e255f07c668019df843b6537cd0c4b165d2d04342a8047d334"
     },
     "ability.48.preview": {
       "title": "Risposta (Riposte)",
       "steps": [
-        "Una volta per round puoi contrattaccare se il tuo tiro di Schivata supera il tiro di attacco del nemico di almeno 10 più il peso della tua arma in libbre. Quanto più leggera è l’arma, tanto minore è il margine richiesto."
+        "Una volta per round puoi contrattaccare se un nemico ti manca con un margine sufficiente. Il margine richiesto è 10 più il peso della tua arma in libbre, arrotondato per eccesso. Un’arma più leggera facilita il contrattacco."
       ],
-      "source_sha256": "8e8902a1ee8c120da2b461403ea47e685de3a43b9728984bdbd55eb50978fdc7"
+      "source_sha256": "67869e13e76555513a85feb98095448e398f5dabbb93d9f51138dc78cce1eca2"
     },
     "ability.49.preview": {
       "title": "Ritirata controllata (Controlled Retreat)",
@@ -1268,7 +1398,7 @@
     "ability.64.preview": {
       "title": "Opportunista (Opportunist)",
       "steps": [
-        "Esegui un attacco corpo a corpo gratuito quando un nemico nelle tue immediate vicinanze si allontana. Un ritiro del nemico può diventare un'opportunità per attaccare, nel rispetto delle normali regole di attacco."
+        "Esegui un attacco corpo a corpo gratuito quando un nemico nelle tue immediate vicinanze si allontana. Un ritiro del nemico può diventare un’opportunità per attaccare, nel rispetto delle normali regole di attacco."
       ],
       "source_sha256": "8da287cf9ee71a0869c8fcddad6ebcfb6d3c0bc63f264d872ed90089ab9d3b3e"
     },
@@ -1296,7 +1426,7 @@
     "ability.81.preview": {
       "title": "Attacco mirato (Focused attack)",
       "steps": [
-        "Dopo aver aspettato un turno, ottieni un bonus all'attacco pari a metà della tua Percezione nel prossimo attacco valido. Utilizza questo momento di pausa per prepararti mentre il nemico si avvicina."
+        "Dopo aver aspettato un turno, ottieni un bonus all’attacco pari a metà della tua Percezione nel prossimo attacco valido. Utilizza questo momento di pausa per prepararti mentre il nemico si avvicina."
       ],
       "source_sha256": "3b873ae5f95fd5b50ea094b5031aa6c326b69dfd83872e3330750dacb4687cc7"
     },
@@ -1317,7 +1447,7 @@
     "ability.84.preview": {
       "title": "Alchimia (Alchemy)",
       "steps": [
-        "Identifica automaticamente erbe, pozioni, bastoni e corni. Se sei malato, una gemma della conoscenza di sé rivela la malattia e l’erba curativa. Le pozioni con un effetto al lancio si possono lanciare rapidamente e colpiscono la casella d’impatto e tutte quelle adiacenti. Le gemme di rivelazione, nemici e tesori guadagnano il 50 % di gittata."
+        "Identifica automaticamente erbe, pozioni, bastoni e corni. Se sei malato, una gemma della conoscenza di sé rivela la malattia e l’erba curativa. Le pozioni con un effetto al lancio si possono lanciare rapidamente e colpiscono la casella d’impatto e tutte quelle adiacenti. Le gemme delle rivelazioni, dei nemici e dei tesori guadagnano il 50 % di gittata."
       ],
       "source_sha256": "6233a61c84c16220f39efc944a19cb897281e867d7f155ce3c90437d55f3b235"
     },
@@ -1345,7 +1475,7 @@
     "ability.88.preview": {
       "title": "Maestro cacciatore (Master Hunter)",
       "steps": [
-        "Ottieni +1 all’attacco per ogni mostro dello stesso tipo che hai già ucciso, fino a un massimo pari a metà della tua percezione. Le uccisioni si contano separatamente per ogni tipo di mostro."
+        "Ottieni +1 all’attacco per ogni mostro della stessa specie che hai già ucciso, fino a un massimo pari a metà della tua percezione. Le uccisioni si contano separatamente per ogni specie di mostro."
       ],
       "source_sha256": "a94bc5cc6c4a0953ecccc6c2e9f451cb7978ba17d147bc82e9aaff684bbd7419"
     },
@@ -1359,14 +1489,14 @@
     "ability.90.preview": {
       "title": "Modifica delle trappole (Rewire Traps)",
       "steps": [
-        "Quando tenti di disinnescare una trappola adatta, ne modifichi il meccanismo: smette di danneggiare te, e i mostri che la attraversano potrebbero innescare il suo funzionamento modificato. Maggiore è il margine che ottieni nel tentativo, più difficile sarà per i nemici notare o annullare la modifica."
+        "Quando disinneschi una trappola adatta, ne modifichi il meccanismo. Non può più ferirti, ma i mostri che la attraversano possono farla scattare. Più ampio è il margine di successo, più sarà difficile per i nemici accorgersi della modifica o annullarla."
       ],
       "source_sha256": "d2d212c13d156a22748cc1a0969615835c449d76e813b9e5431d88dce0073c28"
     },
     "ability.100.preview": {
       "title": "Spezzare le maledizioni (Curse Breaking)",
       "steps": [
-        "Quando rimuovi un oggetto, ne spezzi le maledizioni ordinarie. Ottieni un bonus considerevole all’identificazione, in particolare degli oggetti maledetti. Le gemme della santità (Gems of Sanctity) possono anche rimuovere certe proprietà speciali maledette."
+        "Quando rimuovi un oggetto, ne spezzi le maledizioni ordinarie. Ottieni un bonus considerevole all’identificazione, in particolare degli oggetti maledetti. Le gemme della santità (Gems of Sanctity) possono anche rimuovere certe proprietà speciali colpite da malefici."
       ],
       "source_sha256": "344ae6b5aa841ef6d9138e785ec0722b46710f0cbb5a244360a2952bb8c496c3"
     },
@@ -1501,7 +1631,12 @@
       "steps": [
         "Permette di forgiare equipaggiamento in mithril o ferro stellare oppure di farne una lega con armi e armature adatte. Creare una lega non aumenta la difficoltà, ma richiede comunque il metallo."
       ],
-      "source_sha256": "e73f37484b771f0db93bd7c2547e8101d7e0061308d484bf89db9bcef085ae48"
+      "source_sha256": "e73f37484b771f0db93bd7c2547e8101d7e0061308d484bf89db9bcef085ae48",
+      "emberfall": {
+        "steps": [
+          "Puoi forgiare equipaggiamento d’argento luminoso o di ferro stellare oppure usare uno dei due metalli per creare leghe con armi e armature adatte. La lega non aumenta la difficoltà, ma devi comunque fornire il metallo."
+        ]
+      }
     },
     "ability.129.preview": {
       "title": "Riforgiatura (Reforging)",
@@ -1515,7 +1650,10 @@
       "steps": [
         "Spinge i nemici vicini alla fuga e riduce la loro volontà di un quinto del tuo valore effettivo di canto. I bersagli possono resistere alla paura."
       ],
-      "source_sha256": "0752acd975e21aded48c27e11b1f22c29d027df99459419db23d4311c4336f59"
+      "source_sha256": "0752acd975e21aded48c27e11b1f22c29d027df99459419db23d4311c4336f59",
+      "emberfall": {
+        "title": "Canto di Solen"
+      }
     },
     "ability.141.preview": {
       "title": "Canto della sfida (Song of Challenge)",
@@ -1613,12 +1751,15 @@
       "steps": [
         "Le prove contrapposte di canto rendono gradualmente assonnati i nemici vicini. Possono resistere e potrebbero ancora agire prima di addormentarsi."
       ],
-      "source_sha256": "28a01cf7a4340c3587086be7ced7f65cd0ba75d220be74356f19d86dbf2748ad"
+      "source_sha256": "28a01cf7a4340c3587086be7ced7f65cd0ba75d220be74356f19d86dbf2748ad",
+      "emberfall": {
+        "title": "Canto di Nareth"
+      }
     },
     "ability.155.preview": {
       "title": "Canto della frantumazione (Song of Shattering)",
       "steps": [
-        "Prova a distruggere le armi e l'armatura del nemico, indebolendo i suoi attacchi e la sua difesa. Questo effetto funziona anche contro i corpi di pietra e viene contrastato dalla Volontà."
+        "Prova a distruggere le armi e l’armatura del nemico, indebolendo i suoi attacchi e la sua difesa. Questo effetto funziona anche contro i corpi di pietra e viene contrastato dalla Volontà."
       ],
       "source_sha256": "27f013bced07ae7f1ff00c81850cf406d334c233431235583d425a7b7a912c72"
     },
@@ -1639,7 +1780,7 @@
     "ability.158.preview": {
       "title": "Canto della contesa (Song of Contest)",
       "steps": [
-        "Sfida un nemico idoneo a una serie di tiri contrapposti. Vincere riduce permanentemente la sua volontà, la furtività, la Schivata e i dadi di armatura. Perdere ti sottrae 1 punto da un attributo casuale. A duello concluso il canto termina e non puoi cantare per 10 turni. Non puoi ripetere lo stesso duello concluso contro quel nemico."
+        "Sfida un nemico idoneo a una serie di tiri contrapposti. Vincere riduce permanentemente la sua volontà, la furtività, la Schivata e i dadi di armatura. Perdere ti sottrae 1 punto da un attributo casuale. A duello concluso il canto termina e non puoi cantare per 10 turni. Una volta terminato, non puoi ripetere il duello con lo stesso nemico."
       ],
       "source_sha256": "9730351df8c4f42feec466ff1f50102621aed2a145802f88f4cc38d24cb784ac"
     },
@@ -1655,82 +1796,135 @@
       "steps": [
         "La Sentenza di Mandos è una ricompensa di missione che ti rende immune a paura, allucinazioni, trance, furia, stordimento e confusione."
       ],
-      "source_sha256": "48b323dd71972cd95ac6ed9f81c5b5489b2f3ace5cb01b8aa9d86d2e38a59f0a"
+      "source_sha256": "48b323dd71972cd95ac6ed9f81c5b5489b2f3ace5cb01b8aa9d86d2e38a59f0a",
+      "emberfall": {
+        "steps": [
+          "Il Debito del richiamo è una ricompensa di missione che ti rende immune a paura, allucinazioni, trance, furia, stordimento e confusione."
+        ],
+        "title": "Debito del richiamo"
+      }
     },
     "ability.161.preview": {
       "title": "Forgia di Aulë (Aulë's Forge)",
       "steps": [
         "La forgia di Aulë migliora «Capolavoro» (Masterpiece). Oltre il limite normale spendi 1 punto base di Arte della forgia ogni 2 punti di difficoltà in eccesso, arrotondando il costo per eccesso. Puoi superare il limite normale di una quantità pari al massimo al doppio del tuo valore base di Arte della forgia. Questa ricompensa di missione sostituisce la regola meno efficiente di «Capolavoro»."
       ],
-      "source_sha256": "73e041c63c309b895644d6db95b2b25a9023c9653a4b62f00e2410f0900dcef0"
+      "source_sha256": "73e041c63c309b895644d6db95b2b25a9023c9653a4b62f00e2410f0900dcef0",
+      "emberfall": {
+        "steps": [
+          "La Forgia di Korren sostituisce «Capolavoro» con una ricompensa di missione più efficiente. Oltre il limite normale spendi 1 punto base di Arte della forgia ogni 2 punti di difficoltà in eccesso, arrotondando il costo per eccesso. Puoi superare il limite normale di una quantità pari al massimo al doppio del tuo valore base di Arte della forgia. Questa ricompensa di missione sostituisce la regola meno efficiente di «Capolavoro»."
+        ],
+        "title": "Forgia di Korren"
+      }
     },
     "ability.162.preview": {
       "title": "Giuramento di pietà (Oath of Mercy)",
       "steps": [
-        "Conferisce +1 a grazia e vieta di attaccare o danneggiare uomini o elfi, anche indirettamente. Leggi le condizioni precise prima di giurare."
+        "Giuramento di pietà — +1 a Grazia. Infrangi il giuramento se ferisci un Uomo o un Elfo visibile. Contano anche i danni indiretti. Leggi le condizioni prima di prestare giuramento."
       ],
-      "source_sha256": "c0b72e2afd5cf5ff8115e9aa6304f046ba49e8e39260bd5aa76e394314d22d3d"
+      "source_sha256": "6519f0966e5ff52e5affdbcb2708e348c4ece386fc92704eda1fae103fd9cc3c",
+      "emberfall": {
+        "steps": [
+          "Giuramento di pietà — +1 a Grazia. Infrangi il giuramento se ferisci un Uomo o un Elfo visibile. Contano anche i danni indiretti. Leggi le condizioni prima di prestare giuramento."
+        ]
+      }
     },
     "ability.163.preview": {
       "title": "Giuramento del silenzio (Oath of Silence)",
       "steps": [
-        "Conferisce +1 a destrezza. Cantare infrange il giuramento. Prima di accettarlo, valuta altri modi di usare competenze e risorse."
+        "Il Giuramento del silenzio conferisce +1 a destrezza. Cantare infrange il giuramento. Prima di accettarlo, valuta altri modi di usare competenze e risorse."
       ],
-      "source_sha256": "e16bea3eff20dd14895494eb05c5796a319e422edd7ea64eb79eb7c4969c485c"
+      "source_sha256": "e16bea3eff20dd14895494eb05c5796a319e422edd7ea64eb79eb7c4969c485c",
+      "emberfall": {
+        "steps": [
+          "Il Giuramento del silenzio conferisce +1 a destrezza. Cantare infrange il giuramento. Prima di accettarlo, pensa a come usare le altre competenze e risorse senza cantare."
+        ]
+      }
     },
     "ability.164.preview": {
       "title": "Giuramento del ferro (Oath of Iron)",
       "steps": [
-        "Conferisce +1 a costituzione. Finché non possiedi un Silmaril, vieta di salire le scale o lasciare le profondità. Preparati a scendere senza ritirarti ai livelli superiori."
+        "Giuramento del ferro — +1 a Costituzione. Infrangi il giuramento se sali scale normali senza un Silmaril. Fanno eccezione le scale di ritorno da Utumno. Preparati a scendere senza ritirarti verso i livelli superiori."
       ],
-      "source_sha256": "e5e6fb83fed7e75135c37d6104ad72e8a5f14ff61596078a8d1517200c426c4d"
+      "source_sha256": "4df9507d7c5b3699c76a43401e5d0bf885bb8c77b7444e4612b40c71c7506a2f",
+      "emberfall": {
+        "steps": [
+          "Giuramento del ferro — +1 a Costituzione. Infrangi il giuramento se sali scale normali senza un seme dell’alba. Fanno eccezione le scale di ritorno dalle Officine Sommerse. Preparati a scendere senza ritirarti verso i livelli superiori."
+        ]
+      }
     },
     "ability.165.preview": {
       "title": "Dono di pietà di Nienna (Nienna's Gift of Mercy)",
       "steps": [
         "Il dono di Nienna conferisce fino a +10 alla furtività in base alla quota di creature non uniche avvistate che hai risparmiato. Risparmiarne metà dà +5. Il risultato si arrotonda per eccesso. Il bonus resta a 0 finché non avvisti una creatura non unica. Controlla il conteggio e il bonus nella scheda del personaggio."
       ],
-      "source_sha256": "e0dc7fc90a3c85cfd31ec40b61562f4e8df03dc976710860c6af30bb6ef7d337"
+      "source_sha256": "e0dc7fc90a3c85cfd31ec40b61562f4e8df03dc976710860c6af30bb6ef7d337",
+      "emberfall": {
+        "steps": [
+          "Il Dono di pietà di Ilyra conferisce fino a +10 alla furtività in base alla quota di creature non uniche avvistate che hai risparmiato. Risparmiarne metà dà +5. Il risultato si arrotonda per eccesso. Il bonus resta a 0 finché non avvisti una creatura non unica. Controlla il conteggio e il bonus nella scheda del personaggio."
+        ],
+        "title": "Dono di pietà di Ilyra"
+      }
     },
     "ability.166.preview": {
       "title": "Giuramento del fabbro (Oath of the Smith)",
       "steps": [
-        "Conferisce +5 ad Arte della forgia. Vieta di raccogliere, impugnare o indossare armi o armature create da altri. Prepara il tuo equipaggiamento e leggi bene le azioni degli oggetti prima di giurare."
+        "Il Giuramento del fabbro conferisce +5 ad Arte della forgia. Vieta di raccogliere, impugnare o indossare armi o armature create da altri. Prepara il tuo equipaggiamento e leggi bene le azioni degli oggetti prima di giurare."
       ],
-      "source_sha256": "853a73a76f31b6e5127e9cdd6c34487eab0a50e903aec587237c356a6f8a36e2"
+      "source_sha256": "853a73a76f31b6e5127e9cdd6c34487eab0a50e903aec587237c356a6f8a36e2",
+      "emberfall": {
+        "steps": [
+          "Il Giuramento del fabbro conferisce +5 ad Arte della forgia. Vieta di raccogliere, impugnare o indossare armi o armature create da altri. Prima di giurare, porta con te l’equipaggiamento che hai fabbricato di persona. Finché il giuramento è in vigore, controlla bene le azioni disponibili per ogni oggetto."
+        ]
+      }
     },
     "ability.167.preview": {
       "title": "Giuramento del cuore valoroso (Oath of the Valorous Heart)",
       "steps": [
-        "Conferisce +1 a forza. Ferire nemici in fuga infrange il giuramento, anche con effetti indiretti. Chi fugge ha perso il coraggio. Una creatura addormentata o ignara si trova in uno stato diverso."
+        "Giuramento del cuore valoroso — +1 a Forza. Infrangi il giuramento se ferisci un nemico visibile in fuga. Contano anche i danni indiretti. Un nemico addormentato o ignaro non è necessariamente in fuga."
       ],
-      "source_sha256": "f3071003df0138a6d1d4f3df1de8edaf7b49a465feb2da6cfb17c5f70234de64"
+      "source_sha256": "8a2e61557966ebcd42069965971474cb7c969edf5b6757b02747f10be9415031",
+      "emberfall": {
+        "steps": [
+          "Giuramento del cuore valoroso — +1 a Forza. Infrangi il giuramento se ferisci un nemico visibile in fuga. Contano anche i danni indiretti. Un nemico addormentato o ignaro non è necessariamente in fuga."
+        ]
+      }
     },
     "ability.168.preview": {
       "title": "Flagello dei mostri unici (Unique Bane)",
       "steps": [
-        "Questa ricompensa di missione conferisce +3 all’Attacco e alla Schivata contro i mostri unici."
+        "«Flagello dei mostri unici» è una ricompensa di missione che conferisce +3 all’Attacco e alla Schivata contro i mostri unici."
       ],
-      "source_sha256": "7728322adef949cf30432a1132b80af92924a9dcfcd601c61292c4cd2740979a"
+      "source_sha256": "7728322adef949cf30432a1132b80af92924a9dcfcd601c61292c4cd2740979a",
+      "emberfall": {
+        "steps": [
+          "«Flagello dei mostri unici» è una ricompensa di missione che conferisce +3 all’Attacco e alla Schivata contro i mostri unici."
+        ]
+      }
     },
     "ability.169.preview": {
       "title": "Giuramento della luce (Oath of Light)",
       "steps": [
-        "Conferisce +1 al raggio d’illuminazione finché rispetti il giuramento. Equipaggiare oggetti con «oscurità» (Darkness) o «oscuramento» (Unlight) lo infrange. Controlla le proprietà note prima di cambiare equipaggiamento."
+        "Il Giuramento della luce conferisce +1 al raggio d’illuminazione finché rispetti il giuramento. Equipaggiare oggetti con «oscurità» (Darkness) o «oscuramento» (Unlight) lo infrange. Controlla le proprietà note prima di cambiare equipaggiamento."
       ],
-      "source_sha256": "c9a4d7d659127b2dff89039fbc41d6eda2359b1ca81d90ef52667d679cecae3b"
+      "source_sha256": "c9a4d7d659127b2dff89039fbc41d6eda2359b1ca81d90ef52667d679cecae3b",
+      "emberfall": {
+        "steps": [
+          "Il Giuramento della luce conferisce +1 al raggio d’illuminazione finché rispetti il giuramento. Equipaggiare oggetti con «oscurità» o «oscuramento» lo infrange. Controlla le proprietà note prima di cambiare equipaggiamento."
+        ]
+      }
     },
     "terrain.2": {
-      "title": "Voragine",
+      "title": "Abisso",
       "steps": [
-        "Cadere in una voragine può ferirti gravemente e farti precipitare a un livello più profondo. Aggirala se puoi. Per saltare servono rincorsa e una casella sicura di atterraggio. Entrare a piedi nella voragine ti fa cadere."
+        "Cadere in un abisso può ferirti gravemente e farti precipitare a un livello più profondo. Aggiralo se puoi. Per saltare servono rincorsa e una casella sicura di atterraggio. Entrare a piedi nell’abisso ti fa cadere."
       ],
       "source_sha256": "eec2b7b6624ad4b85b5902e7934c0156ecd34d60355507b5f55087d1e42ac7df"
     },
     "terrain.3": {
-      "title": "Glifo protettivo",
+      "title": "Glifo di protezione",
       "steps": [
-        "Un glifo protettivo rende più difficile ai nemici attraversare la casella. Può difendere una porta, ma gli avversari possono forzarlo. Mantieni una via di ritirata."
+        "Un glifo di protezione rende più difficile ai nemici attraversare la casella. Può difendere una porta, ma gli avversari possono forzarlo. Mantieni una via di ritirata."
       ],
       "source_sha256": "79d00cc01136bb067f627d9f941135c31fd67f11ed34e7964d2fc283a8821cc8"
     },
@@ -1744,7 +1938,7 @@
     "terrain.5": {
       "title": "Porta sfondata",
       "steps": [
-        "Una porta rotta non può essere chiusa normalmente. Se hai bisogno di limitare l'avanzata di nemici, cerca un'altra porta o un passaggio stretto."
+        "Una porta rotta non può essere chiusa normalmente. Se hai bisogno di limitare l’avanzata di nemici, cerca un’altra porta o un passaggio stretto."
       ],
       "source_sha256": "34bb414ff5e1125e245fd11eaec6629a86f96c18883c918e902a698190bf36db"
     },
@@ -1786,7 +1980,7 @@
     "terrain.17": {
       "title": "Fossa",
       "steps": [
-        "Cadere in una fossa può ferirti. Risalire richiede tempo e ti espone ai nemici. Se il salto è possibile, puoi superarla senza entrarci."
+        "Cadere in una fossa può ferirti. Risalire richiede tempo e può esporti ai nemici. Se il salto è possibile, puoi superarla senza entrarci."
       ],
       "source_sha256": "144961b579f778e8625fff52036ce68997e408429d8e1c16c392ee010db592ab"
     },
@@ -1828,9 +2022,14 @@
     "terrain.23": {
       "title": "Trappola abbagliante",
       "steps": [
-        "Il lampo può accecarti. La trappola rimane attiva anche dopo che l’hai scoperta. Aggirala o controlla se puoi disinnescarla. Se resti accecato, Vera vista (True Sight) o Miruvor possono curare la cecità."
+        "Il lampo può accecarti. La trappola rimane attiva anche dopo che l’hai scoperta. Aggirala o controlla se puoi disinnescarla. Se resti accecato, Vista veritiera (True Sight) o Miruvor possono curare la cecità."
       ],
-      "source_sha256": "dd163498cb739969a99298ad8f769d35e93955193e2c43e4f9cca5f74827332f"
+      "source_sha256": "dd163498cb739969a99298ad8f769d35e93955193e2c43e4f9cca5f74827332f",
+      "emberfall": {
+        "steps": [
+          "Una trappola abbagliante può accecarti. La trappola rimane attiva anche dopo che l’hai scoperta. Aggirala o controlla se puoi disinnescarla. Se resti accecato, una pozione della vista veritiera o l’elisir di primavera possono curare la cecità."
+        ]
+      }
     },
     "terrain.24": {
       "title": "Campo di triboli",
@@ -1863,14 +2062,14 @@
     "terrain.28": {
       "title": "Macchia scolorita",
       "steps": [
-        "Questa macchia segnala una casella sospetta con una trappola. Controlla le azioni disponibili prima di metterci piede. La trappola resta pericolosa dopo che l’hai scoperta."
+        "Questa macchia segnala una casella sospetta con una trappola. Esamina le azioni disponibili ed evita di mettere alla prova la trappola calpestandola. La trappola resta pericolosa dopo che l’hai scoperta."
       ],
       "source_sha256": "c0e45d10c17a7f83bccd0c641f2e0ba3f2c55eb1d899e7978ae1d39c03701341"
     },
     "terrain.29": {
       "title": "Trappola di prigionia",
       "steps": [
-        "Una trappola di prigionia può creare barriere intorno a te e attirare l'attenzione. Controlla le uscite vicine prima di avvicinarti, oppure utilizza un percorso alternativo."
+        "Una trappola di prigionia può creare barriere intorno a te e attirare l’attenzione. Controlla le uscite vicine prima di avvicinarti, oppure utilizza un percorso alternativo."
       ],
       "source_sha256": "38ef3b814caadff031740cc202dc072fb84fc4d555c3a9a19edec885164a84b2"
     },
@@ -1998,12 +2197,17 @@
       "steps": [
         "I cristalli visibili distinguono una vena di quarzo da un muro danneggiato. Spezzarla libera una gemma. Le vene profonde possono anche dare mithril. Solo le voragini di meteorite possono dare ferro stellare. Servono un attrezzo con valore di scavo almeno 2 e almeno 2 di forza. Un colpo normale incrina il quarzo intatto, uno forte lo frantuma. Rimuovere le macerie richiede un’altra azione."
       ],
-      "source_sha256": "10026f3472c861b2bcd48dc84d0544cc5cfc716bd0493bf8f9975b3157b4aee8"
+      "source_sha256": "10026f3472c861b2bcd48dc84d0544cc5cfc716bd0493bf8f9975b3157b4aee8",
+      "emberfall": {
+        "steps": [
+          "I cristalli visibili distinguono una vena di quarzo da un muro danneggiato. Spezzarla libera una gemma. Le vene profonde possono anche dare argento luminoso. Solo le voragini di meteorite possono dare ferro stellare. Per scavare, sia il valore di scavo dell’attrezzo sia la tua Forza devono essere almeno pari a 2. Un colpo normale incrina il quarzo intatto, uno forte lo frantuma. Rimuovere le macerie richiede un’altra azione."
+        ]
+      }
     },
     "terrain.104": {
       "title": "Muro danneggiato",
       "steps": [
-        "Un muro danneggiato è di pietra o muratura fratturata. Abbatterlo lascia soltanto macerie, senza gemme né metallo. Bastano un attrezzo con valore di scavo 2 e Forza 2. L’erosione può indebolire i muri intatti prima del crollo."
+        "Un muro danneggiato è di pietra o muratura fratturata, senza quarzo. Abbatterlo lascia soltanto macerie, senza gemme né metallo. Bastano un attrezzo con valore di scavo 2 e Forza 2. L’erosione può indebolire i muri intatti prima del crollo."
       ],
       "source_sha256": "02058b278e6b29a35010f4d02992c8114ad68939c28e028e4a6ae80181770a98"
     },
@@ -2110,28 +2314,52 @@
       "steps": [
         "La forgia Orodruth ha esaurito gli utilizzi disponibili. Per fabbricare un altro oggetto, cerca una forgia ancora utilizzabile."
       ],
-      "source_sha256": "edbc7e92425bff67d1112063f045831df5fd4c45ed44b2826575c0ae82933a0a"
+      "source_sha256": "edbc7e92425bff67d1112063f045831df5fd4c45ed44b2826575c0ae82933a0a",
+      "emberfall": {
+        "steps": [
+          "La forgia delle Fornaci Nere ha esaurito gli utilizzi disponibili e non può più produrre oggetti. Per fabbricare un altro oggetto, cerca una forgia ancora utilizzabile."
+        ],
+        "title": "Forgia delle Fornaci Nere esaurita"
+      }
     },
     "terrain.77": {
       "title": "Forgia Orodruth",
       "steps": [
         "La forgia Orodruth ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
-      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
+      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d",
+      "emberfall": {
+        "title": "Forgia delle Fornaci Nere",
+        "steps": [
+          "La forgia delle Fornaci Nere ha un numero limitato di utilizzi. Prima di usarne uno, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Arte della forgia e puoi tentare di creare oggetti più difficili."
+        ]
+      }
     },
     "terrain.78": {
       "title": "Forgia Orodruth",
       "steps": [
         "La forgia Orodruth ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
-      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
+      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d",
+      "emberfall": {
+        "title": "Forgia delle Fornaci Nere",
+        "steps": [
+          "La forgia delle Fornaci Nere ha un numero limitato di utilizzi. Prima di usarne uno, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Arte della forgia e puoi tentare di creare oggetti più difficili."
+        ]
+      }
     },
     "terrain.79": {
       "title": "Forgia Orodruth",
       "steps": [
         "La forgia Orodruth ha un numero limitato di utilizzi. Prima di spenderli, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Arte della forgia e puoi creare oggetti più difficili."
       ],
-      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d"
+      "source_sha256": "e0777eee03de8accdafc1c8bec0c7ee2cfc3b53ba7f52e0d1a0261411694da0d",
+      "emberfall": {
+        "steps": [
+          "La forgia delle Fornaci Nere ha un numero limitato di utilizzi. Prima di usarne uno, controlla quanti ne restano e consulta il progetto di forgiatura. Mentre lavori qui, ottieni +7 al valore effettivo di Arte della forgia e puoi tentare di creare oggetti più difficili."
+        ],
+        "title": "Forgia delle Fornaci Nere"
+      }
     },
     "terrain.80": {
       "title": "Scala in salita",
@@ -2165,9 +2393,15 @@
       "title": "Acqua bassa",
       "steps": [
         "Entrare nell’acqua bassa, attraversarla o uscirne costa il 50 % di tempo di movimento in più. Gli spruzzi danno -3 alla furtività. Stare fermi non aggiunge costi di movimento. L’acqua interrompe la tua scia odorosa, ma i nemici possono ancora vederti o sentirti.",
-        "Se sei sano, ogni volta che entri a piedi in una casella d’acqua hai un rischio base d’infezione dello 0,5 %, prima di applicare immunità o Tempra (Hardiness). Restare fermo non provoca altri tiri d’infezione. Un salto riuscito evita il contatto e gli spruzzi, anche se l’atterraggio fa rumore. La malattia progredisce anche durante il riposo. Un’erba di guarigione, una pozione di guarigione o il Miruvor curano ogni malattia. Le altre erbe curative funzionano tranne che contro la peste di Angband."
+        "Se sei sano, ogni volta che entri a piedi in una casella d’acqua hai un rischio base di esposizione a una malattia dello 0,5 %, prima di applicare immunità o Tempra (Hardiness). Restare fermo non provoca altri tiri d’infezione. Un salto riuscito evita il contatto e gli spruzzi, anche se l’atterraggio fa rumore. La malattia progredisce anche durante il riposo. Un’erba della guarigione, una pozione di guarigione o il Miruvor curano ogni malattia. Le altre erbe curative funzionano tranne che contro la peste di Angband."
       ],
-      "source_sha256": "2db23b5559af8e90b15007a978cd514300ea076fe79efbe2e2467d404d8349cd"
+      "source_sha256": "2db23b5559af8e90b15007a978cd514300ea076fe79efbe2e2467d404d8349cd",
+      "emberfall": {
+        "steps": [
+          null,
+          "Se sei sano, ogni volta che entri a piedi in una casella d’acqua hai un rischio base di esposizione a una malattia dello 0,5%, prima di applicare immunità o Tempra. Restare fermo non provoca altri tiri d’infezione. Un salto riuscito evita il contatto e gli spruzzi, anche se l’atterraggio fa rumore. La malattia progredisce anche durante il riposo. Un’erba della guarigione, una pozione della guarigione o l’elisir di primavera curano ogni malattia. Le altre erbe curative funzionano tranne che contro la peste della fortezza."
+        ]
+      }
     },
     "effect.191": {
       "title": "Prigionia — effetto noto",
@@ -2193,21 +2427,21 @@
     "effect.195": {
       "title": "Santità — effetto noto",
       "steps": [
-        "Toglie le maledizioni a un oggetto idoneo che scegli dall’equipaggiamento, dallo zaino o dal suolo. Con Spezzare le maledizioni (Curse Breaking) puoi anche rimuovere certi affissi maledetti. Scegli un oggetto idoneo prima di confermare."
+        "Toglie le maledizioni a un oggetto idoneo che scegli dall’equipaggiamento, dallo zaino o dal suolo. Con Spezzare le maledizioni (Curse Breaking) puoi anche rimuovere certi affissi colpiti da malefici. Scegli un oggetto idoneo prima di confermare."
       ],
       "source_sha256": "82e3896ecc5380406dcb901f685290b3fcea005d594053720688e7b7cd6afc86"
     },
     "effect.196": {
       "title": "Comprensione — effetto noto",
       "steps": [
-        "Identifica un oggetto scelto. Annullare la selezione non consuma l'utilizzo. L'effetto si applica all'oggetto scelto."
+        "Identifica solo l’oggetto scelto. Se annulli la selezione, conservi la gemma."
       ],
       "source_sha256": "242bacff484909f2eb3c12f066cdb0064277cef48f62b5bb2746761a95744908"
     },
     "effect.197": {
       "title": "Rivelazioni — effetto noto",
       "steps": [
-        "Rivela il terreno in un raggio di 10 caselle più il tuo valore di Volontà. Alchimia aumenta del 50 % la portata di una gemma di rivelazione. Le creature possono restare nascoste anche dopo che il terreno appare sulla mappa."
+        "Rivela il terreno in un raggio di 10 caselle più il tuo valore di Volontà. Alchimia aumenta del 50 % la portata di una gemma delle rivelazioni. Le creature possono restare nascoste anche dopo che il terreno appare sulla mappa."
       ],
       "source_sha256": "18d5b32c15e3d38d689fdc1cb7bafc3b77474f5dac2b28cefe42ec5e5403d97e"
     },
@@ -2221,12 +2455,12 @@
     "effect.199": {
       "title": "Nemici — effetto noto",
       "steps": [
-        "Individua le creature in un raggio di 10 caselle più il tuo valore di Volontà. Alchimia aumenta del 50 % la portata di una gemma dei nemici. La rilevazione rivela la loro presenza. Gli attacchi e i tratti si scoprono a parte."
+        "Individua le creature in un raggio di 10 caselle più il tuo valore di Volontà. Alchimia aumenta del 50 % la portata di una gemma dei nemici. Ne avverti la presenza. Gli attacchi e i tratti si scoprono a parte."
       ],
       "source_sha256": "9572b0f07e58ba2cf7c28f8098eb64fb19e89632770d16eb66af249c55c2ff0c"
     },
     "effect.200": {
-      "title": "Sopore — effetto noto",
+      "title": "Sonno — effetto noto",
       "steps": [
         "Cerca di assopire i mostri nella tua linea di vista. Alcuni possono resistere e continuare ad agire."
       ],
@@ -2247,9 +2481,9 @@
       "source_sha256": "adec9e4419373baff8729413fe7595c008d82b5605b5264000412888a248a1b5"
     },
     "effect.203": {
-      "title": "Protezione — effetto noto",
+      "title": "Difesa — effetto noto",
       "steps": [
-        "Crea un glifo protettivo su una casella idonea. Il glifo ostacola il passaggio dei nemici, che possono comunque attraversarlo."
+        "Crea un glifo di protezione su una casella idonea. Il glifo ostacola il passaggio dei nemici, che possono comunque attraversarlo."
       ],
       "source_sha256": "2f758a07b2b4ce2cfd82bc811244fd4730053ff1563ecc372e78d1264e4fbed8"
     },
@@ -2263,7 +2497,7 @@
     "effect.206": {
       "title": "Ricarica — effetto noto",
       "steps": [
-        "Restituisce cariche al bastone scelto. Con Canalizzazione una gemma di ricarica ripristina il doppio delle cariche. Controlla il bastone e le cariche prima di confermare. Annullare la scelta conserva l’uso."
+        "Restituisce cariche al bastone scelto. Con Canalizzazione una gemma di ricarica ripristina il doppio delle cariche. Controlla il bastone e le cariche prima di confermare. Se annulli la selezione, conservi la gemma."
       ],
       "source_sha256": "db7ddfb309237c6d514aa04dd4d2b14acac8ceb5c9d1ff4f86436b68cf2b0565"
     },
@@ -2296,23 +2530,23 @@
       "source_sha256": "385f438915e5e82f78c12c25618464aaa315573859c92dbb0a4bab83b7fc24db"
     },
     "effect.242": {
-      "title": "Forza — effetto noto",
+      "title": "Potenza — effetto noto",
       "steps": [
         "Cerca di respingere e stordire i nemici. Anche se un ostacolo impedisce lo spostamento, il bersaglio può barcollare e restare stordito. Mira con attenzione. L’onda d’urto consuma Voce, fa molto rumore e può spingere i nemici su caselle pericolose."
       ],
       "source_sha256": "1faf5ef561a9c7eddf63e4a0a16e19da5aa3fd82398f2bdde7f2b44c586357d6"
     },
     "effect.243": {
-      "title": "Deflagrazione — effetto noto",
+      "title": "Distruzione — effetto noto",
       "steps": [
         "Può frantumare la pietra. Con i normali comandi di mira, scegli una direzione sulla mappa, verso l’alto o verso il basso. Controlla l’area e il costo prima di usare questo effetto distruttivo."
       ],
       "source_sha256": "038c4ebb15fe0d6896a9117c0c332939692f889ad6c2fecc83718fcfaeb23bba"
     },
     "effect.250": {
-      "title": "Avvertimento — effetto noto",
+      "title": "Allarme — effetto noto",
       "steps": [
-        "Lancia un forte allarme e sfida i nemici vicini. Attira l’attenzione. Usa questo corno solo se ti serve il suo effetto."
+        "Lancia un forte allarme e sfida i nemici vicini. Attira l’attenzione. Non usarlo solo perché un altro corno ti sarebbe stato utile."
       ],
       "source_sha256": "09312e0b004da28833632d383e0a8a344c3ade5029977b3c1c06091b11ca9612"
     },
@@ -2321,12 +2555,15 @@
       "steps": [
         "Il Miruvor rimuove stordimento, confusione, allucinazioni, avvelenamento, cecità e paura. Dimezza il sanguinamento. Ripristina tutta la Voce e restituisce 20 punti vita più il 20 % della vita massima, arrotondato per difetto. L’equipaggiamento con la proprietà Medicina può aumentare la guarigione. Cura le malattie e restituisce i punti attributo persi per la malattia. Le perdite dovute ad altre cause restano."
       ],
-      "source_sha256": "bec68ce42cf64555ac77518fc192aa6bf1c9749192e762c3b52be0019701fb95"
+      "source_sha256": "bec68ce42cf64555ac77518fc192aa6bf1c9749192e762c3b52be0019701fb95",
+      "emberfall": {
+        "title": "Elisir di primavera — effetto noto"
+      }
     },
     "effect.315": {
       "title": "Liquore orchesco — effetto noto",
       "steps": [
-        "Elimina la paura e restituisce 6 punti vita più l’8 % della vita massima, arrotondato per difetto. Può aggiungere 2d4 punti di stordimento, secondo la tua protezione. L’equipaggiamento con la proprietà Medicina può aumentare la guarigione. Tieni conto del rischio anche se hai bisogno di curarti."
+        "Elimina la paura e restituisce 6 punti vita più l’8 % della vita massima, arrotondato per difetto. Può aggiungere 2d4 punti di stordimento, in base alla tua protezione dallo stordimento. L’equipaggiamento con la proprietà Medicina può aumentare la guarigione. Tieni conto del rischio anche se hai bisogno di curarti."
       ],
       "source_sha256": "9aee6e2cc935abc8f891d1c1b9305ebe47398296845d5606b225b5b2a3f94e50"
     },
@@ -2335,10 +2572,13 @@
       "steps": [
         "Conferisce +10 alla percezione per 20d4 turni e ripristina un quarto della voce massima. Il bonus è temporaneo."
       ],
-      "source_sha256": "338719897c1da45fdd1d2fa81dfb82f49c657a7c6ee3e1212677806619524171"
+      "source_sha256": "338719897c1da45fdd1d2fa81dfb82f49c657a7c6ee3e1212677806619524171",
+      "emberfall": {
+        "title": "Vino di canna — effetto noto"
+      }
     },
     "effect.317": {
-      "title": "Chiarezza — effetto noto",
+      "title": "Lucidità — effetto noto",
       "steps": [
         "Rimuove stordimento, confusione e allucinazioni, e pone fine alla furia. Cura questi stati senza restituire punti vita."
       ],
@@ -2359,7 +2599,7 @@
       "source_sha256": "6d943cd4adcc3508197cf6be4cc845905901c01f3990f2d532dd65b8b6fa1672"
     },
     "effect.320": {
-      "title": "Vera vista — effetto noto",
+      "title": "Vista veritiera — effetto noto",
       "steps": [
         "Cura cecità e allucinazioni. Per 10d4 turni ricevi resistenza a entrambe e individui più facilmente le creature invisibili."
       ],
@@ -2389,28 +2629,28 @@
     "effect.327": {
       "title": "Forza — effetto noto",
       "steps": [
-        "Controlla quanti punti di forza hai perso. Se ne mancano almeno 3, la pozione ne restituisce subito 3. Altrimenti conferisce +3 a forza per 20d4 turni e, alla scadenza, ripristina fino a 3 punti persi."
+        "Controlla quanti punti di forza hai perso. Se ne mancano almeno 3, la pozione ne restituisce subito 3 senza concedere il bonus temporaneo. Altrimenti conferisce +3 a forza per 20d4 turni e, alla scadenza, ripristina fino a 3 punti persi."
       ],
       "source_sha256": "5edeeab1fbdd03e00295e1fa2cd8c81b216e07b9452e0923769e8b07d7fc05a6"
     },
     "effect.328": {
       "title": "Destrezza — effetto noto",
       "steps": [
-        "Controlla quanti punti di destrezza hai perso. Se ne mancano almeno 3, la pozione ne restituisce subito 3. Altrimenti conferisce +3 a destrezza per 20d4 turni e, alla scadenza, ripristina fino a 3 punti persi."
+        "Controlla quanti punti di destrezza hai perso. Se ne mancano almeno 3, la pozione ne restituisce subito 3 senza concedere il bonus temporaneo. Altrimenti conferisce +3 a destrezza per 20d4 turni e, alla scadenza, ripristina fino a 3 punti persi."
       ],
       "source_sha256": "d9c5e303c75e3df4c79f6685c279cc6a0f83c64d2036c32c87151ecc62891fad"
     },
     "effect.329": {
       "title": "Costituzione — effetto noto",
       "steps": [
-        "Controlla quanti punti di costituzione hai perso. Se ne mancano almeno 3, la pozione ne restituisce subito 3. Altrimenti conferisce +3 a costituzione per 20d4 turni e, alla scadenza, ripristina fino a 3 punti persi."
+        "Controlla quanti punti di costituzione hai perso. Se ne mancano almeno 3, la pozione ne restituisce subito 3 senza concedere il bonus temporaneo. Altrimenti conferisce +3 a costituzione per 20d4 turni e, alla scadenza, ripristina fino a 3 punti persi."
       ],
       "source_sha256": "7e7c544659380baf745ee7e3926ca9471a1be95556c174f47f466a217bcab59d"
     },
     "effect.330": {
       "title": "Grazia — effetto noto",
       "steps": [
-        "Controlla quanti punti di grazia hai perso. Se ne mancano almeno 3, la pozione ne restituisce subito 3. Altrimenti conferisce +3 a grazia per 20d4 turni e, alla scadenza, ripristina fino a 3 punti persi."
+        "Controlla quanti punti di grazia hai perso. Se ne mancano almeno 3, la pozione ne restituisce subito 3 senza concedere il bonus temporaneo. Altrimenti conferisce +3 a grazia per 20d4 turni e, alla scadenza, ripristina fino a 3 punti persi."
       ],
       "source_sha256": "116d947c14644f40a14568a84830c7996c7acdb8eb11555011d5e8eb742f8cac"
     },
@@ -2450,14 +2690,14 @@
       "source_sha256": "c93dd419d6ff793212ec70420ed3f3e20ddb600f9ab1afe142ccc5e4f9692568"
     },
     "effect.350": {
-      "title": "Distacco — effetto noto",
+      "title": "Distacco spirituale — effetto noto",
       "steps": [
-        "Sottrae 1 punto di grazia. Il ristoro o un effetto di ripristino adatto permette di recuperarlo."
+        "Sottrae 1 punto di grazia. Un’erba del ripristino o un effetto di ripristino adatto permette di recuperarlo."
       ],
       "source_sha256": "52f2fbb538b3346caf3603db555eedc54a2175ca1168b419873694660af67467"
     },
     "effect.380": {
-      "title": "Furia — effetto noto",
+      "title": "Ira — effetto noto",
       "steps": [
         "Concede furia per 10d4 turni: +1 a forza e costituzione, -1 a destrezza e grazia, un attacco speciale in mischia e resistenza alla paura. La furia limita la consapevolezza dell’ambiente e la furtività. L’erba nutre normalmente. Se l’erba è il rimedio per la tua malattia attuale, la cura e annulla le sue penalità al posto dei normali effetti e del nutrimento. Altrimenti agisce come al solito."
       ],
@@ -2480,12 +2720,17 @@
     "effect.383": {
       "title": "Guarigione — effetto noto",
       "steps": [
-        "Se sei sano, l’erba dimezza il sanguinamento, nutre e restituisce 11 punti vita più il 12 % della vita massima, arrotondato per difetto. L’equipaggiamento con la proprietà Medicina può aumentare la guarigione. Se sei malato, invece cura qualsiasi malattia e restituisce i punti attributo persi, anche prima della diagnosi. In quel caso non guarisce le ferite, non dimezza il sanguinamento e non nutre. È l’unica erba efficace contro la peste di Angband. Anche una pozione di guarigione o il Miruvor possono curarla."
+        "Se sei sano, l’erba dimezza il sanguinamento, nutre e restituisce 11 punti vita più il 12 % della vita massima, arrotondato per difetto. L’equipaggiamento con la proprietà Medicina può aumentare la guarigione. Se sei malato, invece cura qualsiasi malattia e restituisce i punti attributo persi, anche prima della diagnosi. In quel caso non guarisce le ferite, non dimezza il sanguinamento e non nutre. È l’unica erba efficace contro la peste di Angband. Anche una pozione della guarigione o il Miruvor possono curarla."
       ],
-      "source_sha256": "c842f0dcca620c50b19116bae3aff1bfebd980e2cda284a7fb6a75a3f15f3142"
+      "source_sha256": "c842f0dcca620c50b19116bae3aff1bfebd980e2cda284a7fb6a75a3f15f3142",
+      "emberfall": {
+        "steps": [
+          "Se sei sano, queste foglie medicinali dimezzano il sanguinamento, nutrono come le altre erbe e ripristinano 11 punti vita più il 12% della vita massima, arrotondato per difetto. L’equipaggiamento con la proprietà Medicina può aumentare la guarigione. Se sei malato, invece, curano qualsiasi malattia e restituiscono i punti attributo persi per quella malattia, anche prima della diagnosi. In quel caso non guariscono le ferite, non dimezzano il sanguinamento e non nutrono. Nessun’altra erba è efficace contro la peste della fortezza. Anche una pozione della guarigione o l’elisir di primavera possono curarla."
+        ]
+      }
     },
     "effect.384": {
-      "title": "Ristoro — effetto noto",
+      "title": "Ripristino — effetto noto",
       "steps": [
         "Restituisce fino a 3 punti persi per ogni attributo e nutre normalmente. Non elimina le penalità dell’equipaggiamento. Se l’erba è il rimedio per la tua malattia attuale, la cura e annulla le sue penalità al posto dei normali effetti e del nutrimento. Altrimenti agisce come al solito."
       ],
@@ -2522,9 +2767,14 @@
     "effect.389": {
       "title": "Malattia — effetto noto",
       "steps": [
-        "Un personaggio sano che mangia quest’erba rischia di ammalarsi. All’infezione perde 1 punto di Costituzione e poi 1 punto di un attributo casuale ogni 150 turni del giocatore (300 con Tempra) fino alla guarigione. Il riposo non cura la malattia. Un’erba di guarigione, una pozione di guarigione o il Miruvor curano qualsiasi malattia e restituiscono i punti attributo persi. L’erba normalmente nutre. Se è il rimedio per la tua malattia attuale, la cura e restituisce i punti persi, senza infettarti né nutrirti."
+        "Un personaggio sano che mangia quest’erba rischia di ammalarsi. All’infezione perde 1 punto di Costituzione e poi 1 punto di un attributo casuale ogni 150 turni del giocatore (300 con Tempra) fino alla guarigione. Il riposo non cura la malattia. Un’erba della guarigione, una pozione di guarigione o il Miruvor curano qualsiasi malattia e restituiscono i punti attributo persi. L’erba normalmente nutre. Se è il rimedio per la tua malattia attuale, la cura e restituisce i punti persi, senza infettarti né nutrirti."
       ],
-      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56"
+      "source_sha256": "190a08e63ab18161914603f21009ecc6221863598d0b4d7deb95968cab584a56",
+      "emberfall": {
+        "steps": [
+          "Un personaggio sano che mangia quest’erba rischia di ammalarsi. All’infezione perde 1 punto di Costituzione e poi 1 punto di un attributo casuale ogni 150 turni del giocatore (300 con Tempra) fino alla guarigione. Il riposo non cura la malattia. Un’erba della guarigione, una pozione della guarigione o l’elisir di primavera curano qualsiasi malattia e restituiscono i punti attributo persi. L’erba normalmente nutre. Se è il rimedio per la tua malattia attuale, la cura e restituisce i punti persi, senza infettarti né nutrirti."
+        ]
+      }
     },
     "effect.399": {
       "title": "Pezzo di pane nero — effetto noto",
@@ -2536,23 +2786,31 @@
     "effect.400": {
       "title": "Striscia di carne secca — effetto noto",
       "steps": [
-        "Nutre per circa 2000 turni normali. Il rischio base d’infezione è del 20 %. All’infezione perdi 1 punto di Costituzione e poi 1 punto di un attributo casuale ogni 150 turni del giocatore (300 con Tempra). Il riposo non cura la malattia. Un’erba di guarigione, una pozione di guarigione o il Miruvor curano qualsiasi malattia."
+        "Nutre per circa 2000 turni normali. Il rischio di base di esposizione alla malattia è del 20 %. Se ti ammali, perdi 1 punto di Costituzione e poi 1 punto di un attributo casuale ogni 150 turni del giocatore (300 con Tempra). Il riposo non cura la malattia. Un’erba della guarigione, una pozione di guarigione o il Miruvor curano qualsiasi malattia."
       ],
-      "source_sha256": "60fb6ef370957c5bc80e489c5fc13dd8ee188e68604c3b1f8dd221f43c9335c1"
+      "source_sha256": "60fb6ef370957c5bc80e489c5fc13dd8ee188e68604c3b1f8dd221f43c9335c1",
+      "emberfall": {
+        "steps": [
+          "Queste provviste ti nutrono per circa 2.000 turni normali. Il rischio di base di esposizione alla malattia è del 20%. Se ti ammali, perdi 1 punto di Costituzione e poi 1 punto di un attributo casuale ogni 150 turni del giocatore (300 con Tempra). Il riposo non cura la malattia. Un’erba della guarigione, una pozione della guarigione o l’elisir di primavera curano qualsiasi malattia."
+        ]
+      }
     },
     "effect.401": {
       "title": "Frammento di lembas — effetto noto",
       "steps": [
         "Nutre per circa 3000 turni normali e restituisce 1 punto perso di grazia."
       ],
-      "source_sha256": "c3fbee491d23938b05e2e4a9ba57ca6294c4ce5acd6c9cfae44b0e4f4afb0bff"
+      "source_sha256": "c3fbee491d23938b05e2e4a9ba57ca6294c4ce5acd6c9cfae44b0e4f4afb0bff",
+      "emberfall": {
+        "title": "Pezzo di cialda da viaggio — effetto noto"
+      }
     },
     "item.throwing.ready": {
       "title": "Preparare un’arma da lancio",
       "steps": [
         "Apri l’inventario, seleziona l’arma da lancio e scegli «Sposta nel cinturone». Frugare nello zaino richiede tre turni e un attacco può interromperti. Salta la lezione per mantenere la disposizione attuale."
       ],
-      "source_sha256": "cf3c627074fa43b9156e7d81f269029871f96de54eaa12d6893d5e5b85324ae4"
+      "source_sha256": "1c86505ee7721c202bb89ec7df1d46b9e35a73c99fec08af1d82ecea1fa43ecf"
     },
     "item.throwing.active": {
       "title": "Attivare un’arma da lancio",
@@ -2573,7 +2831,7 @@
       "steps": [
         "Apri l’inventario, seleziona l’arco e scegli «Sposta nel cinturone». Frugare nello zaino richiede tre turni e un attacco può interromperti. Salta la lezione per mantenere la disposizione attuale."
       ],
-      "source_sha256": "feb12c8654451c767dba1e16c5f5e5c1fe28c572a6bd249b9546b019e8bf3369"
+      "source_sha256": "0fa84479241e24f90e60af51d8903bf694748fb4f7d120eab3d1032b1e9f4596"
     },
     "item.bow.active": {
       "title": "Attivare un arco",
@@ -2676,7 +2934,7 @@
     "world.forge": {
       "title": "Alla forgia",
       "steps": [
-        "Una forgia ha un numero limitato di utilizzi. Quando ti trovi presso la forgia, apri il menu di forgiatura (Smithing) per controllare gli oggetti che puoi creare e il loro costo. Prima di confermare, l’anteprima mostra difficoltà, materiali, tempo e impieghi della forgia necessari. A forgia esaurita, non puoi fabbricare altri oggetti."
+        "Una forgia ha un numero limitato di utilizzi. Quando ti trovi presso la forgia, apri il menu «Arte della forgia» (Smithing) per controllare gli oggetti che puoi creare e il loro costo. Prima di confermare, l’anteprima mostra difficoltà, materiali, tempo e impieghi della forgia necessari. A forgia esaurita, non puoi fabbricare altri oggetti."
       ],
       "source_sha256": "bfad51b7c10cba58b6c689df417a9a2593120603b70bcb227b89f338f4f25828"
     },
@@ -2755,14 +3013,26 @@
       "steps": [
         "{detail} Hai ottenuto un Silmaril. Controlla la missione principale e prepara una via di fuga da Angband. Per completare la fuga, devi raggiungere la superficie con il Silmaril."
       ],
-      "source_sha256": "9f8860d7b3bbac6bd37d1f6987650c9b04437d1da18b5ffcc0c6d90d1ea89cd1"
+      "source_sha256": "9f8860d7b3bbac6bd37d1f6987650c9b04437d1da18b5ffcc0c6d90d1ea89cd1",
+      "emberfall": {
+        "steps": [
+          "{detail} Hai ottenuto un seme dell’alba. Controlla la missione principale e prepara una via di fuga dalla Cripta di Karth. Per completare la fuga, devi raggiungere la superficie con il seme dell’alba."
+        ],
+        "title": "Un seme dell’alba"
+      }
     },
     "tale.escape": {
       "title": "Fuggire da Angband",
       "steps": [
         "{detail} Sei riuscito a fuggire. Controlla i Silmaril recuperati, il punteggio e l’obiettivo rimasto nella saga. La spedizione di questo eroe è finita, ma la saga può proseguire con un altro."
       ],
-      "source_sha256": "6cba4415ef3e1ea47b38cf3486a4704b6f1b144baf0f43c95122ee658cce1f8b"
+      "source_sha256": "6cba4415ef3e1ea47b38cf3486a4704b6f1b144baf0f43c95122ee658cce1f8b",
+      "emberfall": {
+        "steps": [
+          "{detail} Sei riuscito a fuggire. Controlla i semi dell’alba recuperati, il punteggio e l’obiettivo rimasto nella saga. La spedizione di questo eroe è finita, ma la saga può proseguire con un altro."
+        ],
+        "title": "Fuggire dalla Cripta di Karth"
+      }
     },
     "tale.death": {
       "title": "Un eroe è caduto",
@@ -2790,7 +3060,12 @@
       "steps": [
         "{detail} Le caverne naturali hanno percorsi irregolari e lunghe linee di vista. Individua uscite e ripari prima di avvicinarti ai nemici. Al suolo trovi soprattutto provviste, ma puoi trovare anche gemme e, a certe profondità, mithril."
       ],
-      "source_sha256": "ad27e2bd211eda12cf2dfa3b81404546eecba3cffff9325ade79f32477586c72"
+      "source_sha256": "ad27e2bd211eda12cf2dfa3b81404546eecba3cffff9325ade79f32477586c72",
+      "emberfall": {
+        "steps": [
+          "{detail} Prima di attraversare una caverna naturale, individua le uscite e i ripari. I percorsi irregolari e le lunghe linee di vista possono esporti ai nemici. Al suolo trovi soprattutto provviste, ma puoi trovare anche gemme e, a certe profondità, argento luminoso."
+        ]
+      }
     },
     "world.partition.3": {
       "title": "Sale in rovina",
@@ -2807,7 +3082,7 @@
       "source_sha256": "6a8e92396417cc8516de5c98afb86fa631b33d6090abdb369bfbb9ccbd64eaee"
     },
     "world.partition.5": {
-      "title": "Regione delle voragini",
+      "title": "Regione degli abissi",
       "steps": [
         "{detail} Le voragini dividono questa zona. Una caduta può ferirti e farti precipitare più in basso. Prima di muoverti, controlla gli attraversamenti e i requisiti per saltare. Cerca equipaggiamento caduto vicino ai bordi, ma evita di combattere sui ponti stretti. A certe profondità puoi trovare ferro stellare."
       ],
@@ -2818,7 +3093,12 @@
       "steps": [
         "{detail} Una grande caverna offre lunghe linee di vista e molte vie di accesso. Anche i nemici lontani possono scorgerti. Cerca riparo e lascia spazio per ritirarti. Il bottino è vario, ma provviste e gemme sono più comuni che nelle sale ordinarie. A certe profondità puoi trovare mithril."
       ],
-      "source_sha256": "7e56c95f05dc717d5ba40cdee0312ff99634545c177353681d8c6280bcb3d7c6"
+      "source_sha256": "7e56c95f05dc717d5ba40cdee0312ff99634545c177353681d8c6280bcb3d7c6",
+      "emberfall": {
+        "steps": [
+          "{detail} Una grande caverna offre lunghe linee di vista e molte vie di accesso. Anche i nemici lontani possono scorgerti. Cerca riparo e lascia spazio per ritirarti. Il bottino è vario, ma provviste e gemme sono più comuni che nelle sale ordinarie. A certe profondità puoi trovare argento luminoso."
+        ]
+      }
     },
     "world.partition.fire": {
       "title": "Caverna del fuoco",
@@ -2846,42 +3126,78 @@
       "steps": [
         "{detail} Caccia la creatura indicata in «Missioni», poi torna da Tulkas per la ricompensa. Controlla gli attacchi noti della creatura prima di affrontarla."
       ],
-      "source_sha256": "122273fe7ed2b38312b361b2f5607c8b838595b2cc4905172a1b8532c3d6f2ad"
+      "source_sha256": "122273fe7ed2b38312b361b2f5607c8b838595b2cc4905172a1b8532c3d6f2ad",
+      "emberfall": {
+        "steps": [
+          "{detail} Cerca in «Missioni» il bersaglio indicato da Drevan e controllane gli attacchi noti prima di avvicinarti. Uccidi quella creatura, poi torna da Drevan per ricevere la ricompensa."
+        ],
+        "title": "Drevan il Forte"
+      }
     },
     "quest.2": {
       "title": "Aulë il Fabbro",
       "steps": [
         "{detail} Forgia un’opera che soddisfi i requisiti attuali di Aulë, poi ritira la ricompensa. Leggi l’obiettivo e il progetto prima di spendere materiali. Se lasci il livello prima di ricevere la ricompensa, abbandoni la missione."
       ],
-      "source_sha256": "4a57218cb48c385ecaa5c1f64a58c52a285cfdfd9dec6591958f371a3a2295f5"
+      "source_sha256": "4a57218cb48c385ecaa5c1f64a58c52a285cfdfd9dec6591958f371a3a2295f5",
+      "emberfall": {
+        "steps": [
+          "{detail} Forgia un’opera che soddisfi i requisiti attuali di Korren, poi ritira la ricompensa. Leggi l’obiettivo e il progetto prima di spendere materiali. Se lasci il livello prima di ricevere la ricompensa, abbandoni la missione."
+        ],
+        "title": "Korren il Fabbro"
+      }
     },
     "quest.3": {
       "title": "Mandos il Giudice",
       "steps": [
         "{detail} Porta a termine l’incarico di Mandos relativo allo spirito incatenato e ritira la ricompensa. Controlla l’obiettivo esatto in «Missioni». Se lasci il livello prima di ricevere la ricompensa, abbandoni la missione."
       ],
-      "source_sha256": "a5e15e78f02946cbd295ae422bad111088902f615f8033c7085d13be31677443"
+      "source_sha256": "a5e15e78f02946cbd295ae422bad111088902f615f8033c7085d13be31677443",
+      "emberfall": {
+        "steps": [
+          "{detail} Controlla in «Missioni» l’obiettivo esatto dell’incarico di Nareth riguardante la registrazione vincolata. Raggiungi l’obiettivo e ritira qui la ricompensa. Se lasci il livello prima di riceverla, abbandoni la missione."
+        ],
+        "title": "Nareth il Giudice"
+      }
     },
     "quest.4": {
-      "title": "Nienna, signora della pietà",
+      "title": "Nienna, Signora della Pietà",
       "steps": [
         "{detail} Trova la scala in discesa senza uccidere nessuno. Prima di partire, segui le istruzioni per ricevere la ricompensa. Evita gli effetti che possono uccidere, compresi gli attacchi aggiuntivi automatici. Se lasci il livello prima di ricevere la ricompensa, abbandoni la prova."
       ],
-      "source_sha256": "54fceb5f8fb865850d9e2c767b5fd0e8b2bc8fe8cc8f57cb3e7b881c304ebeea"
+      "source_sha256": "54fceb5f8fb865850d9e2c767b5fd0e8b2bc8fe8cc8f57cb3e7b881c304ebeea",
+      "emberfall": {
+        "steps": [
+          "{detail} Raggiungi la scala in discesa senza uccidere nessuno. Prima di partire, segui le istruzioni per ricevere la ricompensa. Evita gli effetti che possono uccidere, compresi gli attacchi aggiuntivi automatici. Se lasci il livello prima di ricevere la ricompensa, abbandoni la prova."
+        ],
+        "title": "Ilyra, Signora della Pietà"
+      }
     },
     "quest.5": {
       "title": "Oromë, il Grande Cacciatore",
       "steps": [
-        "{detail} La caccia conta separatamente lupi, ragni, serpenti e vampiri. Controlla ciascun totale in «Missioni». Abbattere più creature di un gruppo non soddisfa la quota di un altro."
+        "{detail} La caccia conta separatamente lupi, ragni, serpenti e vampiri. Controlla ciascun totale in «Missioni». Per completare la caccia basta raggiungere uno dei quattro obiettivi. Le uccisioni di gruppi diversi non si sommano."
       ],
-      "source_sha256": "fa30aed71e692886518c943a0091fe1a01f7a3b8d3f5a37a03037c447a10c3e5"
+      "source_sha256": "6b19e62b1e06e7e5672a1faffbda1f7eafd022f961c845e413bb7df840ea3765",
+      "emberfall": {
+        "steps": [
+          "{detail} La caccia conta separatamente lupi, ragni, serpenti e vampiri. Controlla ciascun totale in «Missioni». Per completare la caccia basta raggiungere uno dei quattro obiettivi. Le uccisioni di gruppi diversi non si sommano."
+        ],
+        "title": "Veylan, il Grande Cacciatore"
+      }
     },
     "quest.6": {
-      "title": "Varda, signora delle stelle",
+      "title": "Varda, Signora delle Stelle",
       "steps": [
         "{detail} Consulta la destinazione rivelata in «Missioni». La prova di Varda si svolge nel primo livello che raggiungi oltre i 500 piedi. Uccidi Duruin prima di lasciare il livello o perderai la missione. Pianifica la discesa prima di entrare. I luoghi inesplorati restano ignoti."
       ],
-      "source_sha256": "9dc0677bf69588ffd86ce8f9bdc9305838915f2e0d6f341e01b209c27f575bc2"
+      "source_sha256": "9dc0677bf69588ffd86ce8f9bdc9305838915f2e0d6f341e01b209c27f575bc2",
+      "emberfall": {
+        "steps": [
+          "{detail} Prima di scendere consulta la destinazione rivelata in «Missioni». La prova di Solen si svolge nel primo livello che raggiungi oltre i 500 piedi. Uccidi Ashvek prima di lasciare il livello o perderai la missione. Pianifica la discesa prima di entrare. I luoghi inesplorati restano ignoti."
+        ],
+        "title": "Solen, Signora delle Stelle"
+      }
     },
     "monster.rf1_rand_25": {
       "title": "Movimento imprevedibile",
@@ -2893,7 +3209,7 @@
     "monster.rf1_rand_50": {
       "title": "Movimento irregolare",
       "steps": [
-        "Questa creatura spesso compie movimenti casuali. Può comunque attaccare e utilizzare le sue abilità; lascia spazio a un'azione inaspettata."
+        "Questa creatura spesso compie movimenti casuali. Può comunque attaccare e utilizzare le sue abilità; lascia spazio a un passo imprevisto."
       ],
       "source_sha256": "5c8ad37e505821eda4aacd4d822188e12d88caa713f590716130d5584545bd5f"
     },
@@ -2921,7 +3237,7 @@
     "monster.rf1_never_move": {
       "title": "Una creatura immobile",
       "steps": [
-        "Questa creatura non si muove normalmente. Controlla la portata dei suoi attacchi prima di avvicinarti; può comunque rappresentare una minaccia per le caselle entro il raggio d'azione."
+        "Questa creatura non si muove normalmente. Controlla la portata dei suoi attacchi prima di avvicinarti; può comunque rappresentare una minaccia per le caselle entro il raggio d’azione."
       ],
       "source_sha256": "9f8cd2a93917c7b1fb28611d6efdbfc0d3863ec8225936fa9581f3829c1efc0e"
     },
@@ -2970,14 +3286,14 @@
     "monster.rf2_short_sighted": {
       "title": "Una creatura miope",
       "steps": [
-        "Questa creatura ti rileva solo a distanza ravvicinata, grazie alle sue normali capacità di percezione. Mantieni una certa distanza quando vuoi passare inosservato."
+        "Questa creatura ti rileva solo a distanza ravvicinata, grazie alle normali prove di percezione. Mantieni una certa distanza quando vuoi passare inosservato."
       ],
       "source_sha256": "623267627f93d4215e2ffa603adeca25bce9bd49726b680c146ff8e4e785c730"
     },
     "monster.rf2_invisible": {
       "title": "Una creatura invisibile",
       "steps": [
-        "Questa creatura è difficile da vedere normalmente. Vera vista (True Sight) o un effetto di individuazione possono aiutarti a trovarla. Prima di attaccare, verifica che tu possa prenderla di mira."
+        "Questa creatura è difficile da vedere normalmente. Vista veritiera (True Sight) o un effetto di individuazione possono aiutarti a trovarla. Prima di attaccare, verifica che tu possa prenderla di mira."
       ],
       "source_sha256": "9ef9a4e436b599b672d43a9a54700866298d9d820702d2d3501c33c2036bb6de"
     },
@@ -2991,12 +3307,17 @@
     "monster.rf2_cruel_blow": {
       "title": "Colpo crudele nemico",
       "steps": [
-        "Un forte colpo critico di questa creatura può confonderti. Controlla i tuoi stati dopo il colpo. Chiarezza o Miruvor possono curare la confusione."
+        "Un forte colpo critico di questa creatura può confonderti. Controlla i tuoi stati dopo il colpo. Una pozione della lucidità o il Miruvor possono curare la confusione."
       ],
-      "source_sha256": "523e83275f65565b987b2c7458caeb84b9932a3bd474e3c18cd8a24bde1bad3a"
+      "source_sha256": "523e83275f65565b987b2c7458caeb84b9932a3bd474e3c18cd8a24bde1bad3a",
+      "emberfall": {
+        "steps": [
+          "Un forte colpo critico di questa creatura può confonderti. Controlla i tuoi stati dopo il colpo. Una pozione della lucidità o l’elisir di primavera possono curare la confusione."
+        ]
+      }
     },
     "monster.rf2_exchange_places": {
-      "title": "Un nemico che scambia posto",
+      "title": "Scambio di posizione del nemico",
       "steps": [
         "Questa creatura può scambiare posizione in combattimento. Un passaggio può aprirsi o chiudersi all’improvviso. Ricontrolla le posizioni dopo che la creatura si è mossa."
       ],
@@ -3012,19 +3333,19 @@
     "monster.rf2_regenerate": {
       "title": "Rigenerazione del nemico",
       "steps": [
-        "Questa creatura recupera la sua vita molto rapidamente. Lunghi periodi di inattività possono annullare i danni che hai inflitto, quindi presta attenzione al suo stato quando riprendi l'attacco."
+        "Questa creatura recupera punti vita molto rapidamente. Lunghi periodi di inattività possono annullare i danni che hai inflitto, quindi presta attenzione al suo stato quando riprendi l’attacco."
       ],
       "source_sha256": "0bc8ca6f49fc57329ad6750bd34c712ae549e2396cbf0e04d6d384e779700838"
     },
     "monster.rf2_riposte": {
-      "title": "Contrattacco del nemico",
+      "title": "Risposta del nemico",
       "steps": [
-        "Un attacco in mischia che manca di molto può dare a questo nemico un contrattacco senza costi. Prima di insistere, migliora la precisione o prova un’altra tattica."
+        "Un attacco in mischia che manca di molto il bersaglio può dare a questo nemico un contrattacco senza costi. Prima di insistere, migliora la precisione o prova un’altra tattica."
       ],
       "source_sha256": "42195097f73446a03e26dc7c69eece2159b74a321c0528eb6a918cb014128d21"
     },
     "monster.rf2_flanking": {
-      "title": "Attacco del nemico sul fianco",
+      "title": "Attacco sul fianco del nemico",
       "steps": [
         "Questo nemico può colpirti in mischia mentre si sposta da una casella adiacente a un’altra casella adiacente."
       ],
@@ -3061,14 +3382,14 @@
     "monster.rf2_open_door": {
       "title": "Aprire le porte",
       "steps": [
-        "Questa creatura può aprire le porte. Chiuderne una può interrompere la visuale o guadagnare tempo, ma non rappresenta una barriera permanente."
+        "Questa creatura può aprire le porte. Chiuderne una può interrompere la visuale o farti guadagnare tempo, ma non rappresenta una barriera permanente."
       ],
       "source_sha256": "73797a20fd74a0c803f36446d724edf1299b88cc23aa57593ce830b3865359a9"
     },
     "monster.rf2_bash_door": {
       "title": "Sfondare le porte",
       "steps": [
-        "Questa creatura è in grado di distruggere le porte. Presta attenzione al momento in cui la barriera cede e mantieni sempre un'altra via di fuga pronta."
+        "Questa creatura è in grado di distruggere le porte. Presta attenzione al momento in cui la barriera cede e mantieni sempre un’altra via di fuga pronta."
       ],
       "source_sha256": "4d9d9e0b4b575fcec619bbae714cf59bd13fbb46560d6bfb2801d929f2567ee3"
     },
@@ -3103,7 +3424,7 @@
     "monster.rf2_take_item": {
       "title": "Raccogliere oggetti da terra",
       "steps": [
-        "Questa creatura può raccogliere oggetti presenti sul pavimento. Valuta se è sicuro raccogliere qualcosa di utile prima che raggiunga l'oggetto."
+        "Questa creatura può raccogliere oggetti presenti sul pavimento. Valuta se è sicuro raccogliere qualcosa di utile prima che raggiunga l’oggetto."
       ],
       "source_sha256": "217cd8d5a875d079d6f2488ae7be98c66e1d39515c20d20983bcf916b257e8a1"
     },
@@ -3138,7 +3459,7 @@
     "monster.rf2_knock_back": {
       "title": "Spinta del nemico",
       "steps": [
-        "Questo nemico può respingerti. Se sei a terra sul ghiaccio, puoi scivolare fino a due caselle. Evita di avere voragini, lava, trappole o altri pericoli alle spalle."
+        "Questo nemico può respingerti. Se hai i piedi sul ghiaccio, puoi scivolare fino a due caselle. Evita di avere voragini, lava, trappole o altri pericoli alle spalle."
       ],
       "source_sha256": "e51362d918f50a7e4a807c90430045f01e8e0e145bf563d6d6d6d96f21638ac8"
     },
@@ -3320,12 +3641,12 @@
     "monster.rf4_earthquake": {
       "title": "Terremoti",
       "steps": [
-        "Questa creatura può causare un terremoto. Il terreno e i percorsi disponibili possono cambiare; controlla nuovamente la mappa dopo l'evento."
+        "Questa creatura può causare un terremoto. Il terreno e i percorsi disponibili possono cambiare; controlla nuovamente la mappa dopo l’evento."
       ],
       "source_sha256": "b5cb23fbeed95adf1c5896b42227cb7bc98f5b33bf5962cfba856f53dc730461"
     },
     "monster.rf4_shriek": {
-      "title": "Richiamo di aiuto",
+      "title": "Richiesta d’aiuto",
       "steps": [
         "Questa creatura può urlare per chiedere aiuto. Il rumore può allertare altri nemici. Una creatura attualmente sola nella visuale potrebbe presto ricevere aiuto."
       ],
@@ -3341,7 +3662,7 @@
     "monster.rf4_darkness": {
       "title": "Creare oscurità",
       "steps": [
-        "Questa creatura può oscurare l'area circostante. Verifica di nuovo cosa è attualmente visibile; il terreno che ricordi non è prova che i nemici siano rimasti nello stesso punto."
+        "Questa creatura può oscurare l’area circostante. Verifica di nuovo cosa è attualmente visibile; il terreno che ricordi non è prova che i nemici siano rimasti nello stesso punto."
       ],
       "source_sha256": "797fced2443dc1bf66a5f104dca9cfb06be850d19a56798fc204be83245b97c1"
     },
@@ -3353,7 +3674,7 @@
       "source_sha256": "8d94c125347ed16c9c7b4dbfebf3b3165582f1cf6832fff4d4474dba407aec0d"
     },
     "monster.rf4_scare": {
-      "title": "Incanti di paura",
+      "title": "Causare paura",
       "steps": [
         "Questa creatura può spaventarti. La paura ostacola il combattimento in mischia e la mira a distanza. Se ne subisci l’effetto, controlla se hai un rimedio noto."
       ],
@@ -3411,7 +3732,7 @@
     "monster.rf4_sng_oaths": {
       "title": "Canto di giuramento nemico",
       "steps": [
-        "Il Canto dei giuramenti (Song of Oaths) del nemico può evocare gli spettri dei giuramenti (Oathwraiths). Finché canta, possono arrivare altri inseguitori. Il Canto del silenzio (Song of Silence) indebolisce il canto di evocazione."
+        "Il Canto dei giuramenti (Song of Oaths) del nemico può evocare gli spettri spergiuri (Oathwraiths). Finché canta, possono arrivare altri inseguitori. Il Canto del silenzio (Song of Silence) indebolisce il canto di evocazione."
       ],
       "source_sha256": "3e4461156bb9b54750ff75d3fd8d545e635a5db81aba2f4a1ad604276b0a074a"
     },
@@ -3448,14 +3769,26 @@
       "steps": [
         "Questa creatura ha un bonus di Flagello (Bane) contro i Noldor. Se il tuo eroe è un Noldo, la creatura può avere un vantaggio nei tiri contrapposti pertinenti."
       ],
-      "source_sha256": "cb2be9440af4cac1e0bb9ef562f200a96b06a189b8926d3daa10789adc58b200"
+      "source_sha256": "cb2be9440af4cac1e0bb9ef562f200a96b06a189b8926d3daa10789adc58b200",
+      "emberfall": {
+        "steps": [
+          "Il Flagello di questa creatura colpisce i Vetrai. Se il tuo eroe è un Vetraio, la creatura può avere un vantaggio nelle prove contrapposte delle competenze pertinenti."
+        ],
+        "title": "Flagello dei Vetrai"
+      }
     },
     "monster.rf4_sindarbane": {
       "title": "Flagello dei Sindar",
       "steps": [
         "Questa creatura ha un bonus di Flagello (Bane) contro i Sindar. Se il tuo eroe è un Sinda, la creatura può avere un vantaggio nei tiri contrapposti pertinenti."
       ],
-      "source_sha256": "edd9c491f0fdf05784e9491c5b3b6f36a78f7402f0a42c98056b86f0feea26d4"
+      "source_sha256": "edd9c491f0fdf05784e9491c5b3b6f36a78f7402f0a42c98056b86f0feea26d4",
+      "emberfall": {
+        "steps": [
+          "Il Flagello di questa creatura colpisce i Viandanti dei Canneti. Se il tuo eroe è un Viandante dei Canneti, la creatura può avere un vantaggio nelle prove contrapposte delle competenze pertinenti."
+        ],
+        "title": "Flagello dei Viandanti dei Canneti"
+      }
     },
     "monster.rf3_orc": {
       "title": "Gli orchi",
@@ -3558,9 +3891,14 @@
     "status.heavy_stun": {
       "title": "Stordimento grave",
       "steps": [
-        "La gravità dello stordimento è di almeno 50, quindi tutte le competenze sono ridotte di 4 punti. Sopra 100 perdi la capacità di agire. Chiarezza o Miruvor possono rimuovere lo stordimento finché riesci ancora a usare un oggetto."
+        "La gravità dello stordimento è di almeno 50, quindi tutte le competenze sono ridotte di 4 punti. Sopra 100 perdi la capacità di agire. Una pozione della lucidità o il Miruvor possono rimuovere lo stordimento finché riesci ancora a usare un oggetto."
       ],
-      "source_sha256": "d2041d74ca364183b6ff7819e6677204dd809860e3c181ad8a93fff4c4ed47c5"
+      "source_sha256": "d2041d74ca364183b6ff7819e6677204dd809860e3c181ad8a93fff4c4ed47c5",
+      "emberfall": {
+        "steps": [
+          "La gravità dello stordimento è di almeno 50, quindi tutte le competenze sono ridotte di 4 punti. Sopra 100 perdi la capacità di agire. Una pozione della lucidità o l’elisir di primavera possono rimuovere lo stordimento finché riesci ancora a usare un oggetto."
+        ]
+      }
     },
     "status.knocked_out": {
       "title": "Perdita dei sensi",
@@ -3614,7 +3952,7 @@
     "status.skip_next_turn": {
       "title": "Un turno per riprendersi",
       "steps": [
-        "L'ultima azione che hai compiuto o un effetto richiede un turno di recupero. «Colpo devastante» è un esempio. Devi aspettare quel turno di recupero prima di scegliere un'altra azione normale."
+        "L’ultima azione che hai compiuto o un effetto richiede un turno di recupero. «Colpo devastante» è un esempio. Devi aspettare quel turno di recupero prima di scegliere un’altra azione normale."
       ],
       "source_sha256": "c8f54490a8427df866de57ca92c465ab6c2aaebd56552aa202b3344340c09c57"
     },
@@ -3649,28 +3987,28 @@
     "status.power_throw": {
       "title": "Lancio possente pronto",
       "steps": [
-        "Il lancio possente è pronto. Scaglia una lancia o un’accetta dal cinturone contro un nemico adiacente mentre lo colpisci in mischia. Risolvi gli attacchi separatamente e somma i danni dei colpi riusciti prima di un unico tiro di protezione. L’arma da mischia resta attiva."
+        "Il lancio possente è pronto. Scaglia una lancia o un’accetta dal cinturone contro un nemico adiacente mentre lo colpisci in mischia. I due attacchi hanno tiri separati. I danni dei colpi riusciti si sommano prima di un unico tiro di protezione. L’arma da mischia resta attiva."
       ],
       "source_sha256": "17ce483ef21345b672af7ad50d9eb16456d8ba4e308ac4ec00c4ab084b3c0689"
     },
     "status.singing": {
       "title": "Stai cantando",
       "steps": [
-        "Stai intonando il canto indicato e, se mostrato, un tema secondario. Cantare consuma Voce e la Voce non si rigenera mentre canti. Quando l’effetto non ti serve più, interrompilo dal menu dei canti (Songs)."
+        "Stai intonando il canto indicato e, se mostrato, un tema secondario. Cantare consuma Voce nel tempo e la Voce non si rigenera mentre canti. Quando l’effetto non ti serve più, interrompilo dal menu dei canti (Songs)."
       ],
       "source_sha256": "65e95be5e4d1f22df220ef758c5d490f52c09559966ed87323f7d95df80e0590"
     },
     "status.in_pit": {
       "title": "In una fossa",
       "steps": [
-        "Sei in una fossa. Attacco e Schivata sono dimezzati. Tentare di uscire ti fa provare ad arrampicarti. Se fallisci, puoi perdere un turno. Controlla prima i punti vita e i nemici vicini."
+        "Sei in una fossa. Attacco e Schivata sono dimezzati. Per uscire devi arrampicarti. Se fallisci, puoi perdere un turno. Controlla prima i punti vita e i nemici vicini."
       ],
       "source_sha256": "67cc68c91d08c99218e67462dde72d884d15f082eff377fa7319791149b17125"
     },
     "status.in_web": {
       "title": "Intrappolato in una ragnatela",
       "steps": [
-        "Sei intrappolato in una ragnatela. Attacco e Schivata sono dimezzati. Tentare di muoverti ti fa lottare per liberarti, e possono volerci più turni. Saltare non ti libera."
+        "Sei intrappolato in una ragnatela. Attacco e Schivata sono dimezzati. Quando cerchi di muoverti, ti dibatti per liberarti. Possono volerci diversi turni. L’abilità «Salto» non ti libera."
       ],
       "source_sha256": "5b65f78dbfb6506f585e4120482886592597cecbed32c5e2139445ad01664129"
     },
@@ -3705,37 +4043,52 @@
     "status.fletching": {
       "title": "Fabbricazione di frecce in corso",
       "steps": [
-        "La creazione delle frecce è in corso. Ogni freccia completata utilizza il tempo e i materiali normali. Se l'attività viene interrotta, verifica quante frecce sono state prodotte prima di riprendere."
+        "La creazione delle frecce è in corso. Ogni freccia completata utilizza il tempo e i materiali normali. Se l’attività viene interrotta, verifica quante frecce sono state prodotte prima di riprendere."
       ],
       "source_sha256": "32022799cacdb22a8b253a032c0efcf49d4f7d15cf07f28ef9d922134c897ce8"
     },
     "status.resting": {
       "title": "Riposo",
       "steps": [
-        "Riposare fa passare i turni e ti permette di rimetterti. Avvelenamento, sanguinamento e inedia bloccano il normale recupero dei punti vita. Cantare blocca il recupero della Voce. La malattia progredisce anche durante il riposo. Un’erba di guarigione, una pozione di guarigione o il Miruvor curano ogni malattia. Le altre erbe curative funzionano tranne che contro la peste di Angband."
+        "Riposare fa passare i turni e ti permette di rimetterti. Avvelenamento, sanguinamento e inedia bloccano il normale recupero dei punti vita. Cantare blocca il recupero della Voce. La malattia progredisce anche durante il riposo. Un’erba della guarigione, una pozione di guarigione o il Miruvor curano ogni malattia. Le altre erbe curative funzionano tranne che contro la peste di Angband."
       ],
-      "source_sha256": "2e05a83e26def8abcc657381564d7cacd226d6a587f91268150abd1510644a01"
+      "source_sha256": "2e05a83e26def8abcc657381564d7cacd226d6a587f91268150abd1510644a01",
+      "emberfall": {
+        "steps": [
+          "Riposare fa passare i turni e ti permette di rimetterti. Avvelenamento, sanguinamento e inedia bloccano il normale recupero dei punti vita. Cantare blocca il recupero della Voce. La malattia progredisce anche durante il riposo. Un’erba della guarigione, una pozione della guarigione o l’elisir di primavera curano ogni malattia. Le altre erbe curative funzionano tranne che contro la peste della fortezza."
+        ]
+      }
     },
     "status.repeat": {
       "title": "Ripetizione di un comando",
       "steps": [
-        "L'ultima azione che hai eseguito è impostata per ripetersi. Ogni ripetizione impiega il tempo normale, quindi i nemici possono agire. Annullala quando la situazione cambia."
+        "L’ultimo comando è impostato per ripetersi. Ogni ripetizione impiega il tempo normale, quindi i nemici possono agire. Annullalo quando la situazione cambia."
       ],
       "source_sha256": "4d793090f7ad5525a734b7c1ab863a629e2a431bb6615d98e53c064659d7d1a4"
     },
     "status.mortal_wound": {
       "title": "Ferita mortale",
       "steps": [
-        "La gravità del sanguinamento supera 100. La prossima volta che ti fa danno, perderai più di 20 punti vita. La normale rigenerazione della vita è bloccata. Le erbe e le pozioni di guarigione e il Miruvor dimezzano il sanguinamento. Dopo un solo utilizzo può restare grave. Il Canto emostatico (Song of Staunching) può fermarlo."
+        "La gravità del sanguinamento supera 100. La prossima volta che subirai danni per il sanguinamento, perderai più di 20 punti vita. La normale rigenerazione della vita è bloccata. Le erbe e le pozioni della guarigione e il Miruvor dimezzano il sanguinamento. Dopo un solo utilizzo può restare grave. Il Canto emostatico (Song of Staunching) può fermarlo."
       ],
-      "source_sha256": "370482ddbd5cbf9d9f8399bc06251a5fab7aa37101b2af66c277c9548e8ab654"
+      "source_sha256": "370482ddbd5cbf9d9f8399bc06251a5fab7aa37101b2af66c277c9548e8ab654",
+      "emberfall": {
+        "steps": [
+          "La gravità del sanguinamento supera 100. La prossima volta che subirai danni per il sanguinamento, perderai più di 20 punti vita. La normale rigenerazione della vita è bloccata. Le erbe e le pozioni della guarigione e l’elisir di primavera dimezzano il sanguinamento. Dopo un solo utilizzo può restare grave. Il Canto emostatico può fermarlo."
+        ]
+      }
     },
     "status.on_the_run": {
       "title": "In fuga",
       "steps": [
         "Stai fuggendo con un Silmaril. Controlla l’obiettivo principale e la via verso la superficie. Questa è la fase di fuga della spedizione. La corsa automatica si attiva con un altro comando di movimento."
       ],
-      "source_sha256": "8d255d5e83981dccf22808e24c16ca108c0fe9669b1f0949ba498715a335ce9b"
+      "source_sha256": "8d255d5e83981dccf22808e24c16ca108c0fe9669b1f0949ba498715a335ce9b",
+      "emberfall": {
+        "steps": [
+          "Stai fuggendo con un seme dell’alba. Controlla l’obiettivo principale e la via verso la superficie. Questa è la fase di fuga della spedizione. La corsa automatica si attiva con un altro comando di movimento."
+        ]
+      }
     },
     "combat.stealth": {
       "title": "Avvicinarsi in silenzio",
@@ -3755,7 +4108,7 @@
     "world.lava": {
       "title": "Stare lontani dalla lava",
       "steps": [
-        "La lava è letale. Il contatto a terra senza sufficiente resistenza effettiva al fuoco ti uccide all’istante. Anche resistendo, subisci gravi danni entrando e restando sul posto. Anche saltare provoca ustioni. Controlla il rischio della casella prima di attraversare."
+        "La lava è letale. Se ci metti piede senza sufficiente resistenza effettiva al fuoco, muori all’istante. Anche resistendo, subisci gravi danni entrando e restando sul posto. Anche saltare provoca ustioni. Controlla il rischio della casella prima di attraversare."
       ],
       "source_sha256": "9c3e4f0b5e6dfcd8ac68f1cda3fc30f9366b021c108c21a70e9b58b16d186954"
     },
@@ -3777,7 +4130,7 @@
     "terrain.103": {
       "title": "Muro illusorio",
       "steps": [
-        "Un muro illusorio sembra di pietra, ma puoi attraversarlo. I mostri continuano a trattarlo come un muro. La luce fa svanire il travestimento. Esaminalo prima di usarlo come riparo o barriera."
+        "Un muro illusorio sembra di pietra, ma puoi attraversarlo. I mostri continuano a trattarlo come un muro. La luce fa svanire l’illusione. Esaminalo prima di usarlo come riparo o barriera."
       ],
       "source_sha256": "e9ccea6cc7e87ce1ced741aaf8c3ee972aad14f24f3c636ae5942a7dd12ea02f"
     },
@@ -3799,7 +4152,7 @@
       "title": "Lava fusa",
       "steps": [
         "Il contatto a terra con la lava ti uccide all’istante se la resistenza effettiva al fuoco su quella casella non è positiva. Con uno, due o tre livelli netti di resistenza perdi rispettivamente 40, 30 o 24 punti vita per esposizione. L’armatura non riduce questi danni. Le caverne del fuoco e la vulnerabilità possono annullare livelli di resistenza.",
-        "La lava infligge danni entrando e nei turni successivi trascorsi sul posto. Durante un salto hai un livello di resistenza in più in aria, ma la traversata provoca comunque ustioni. Controlla i danni previsti a destinazione. Un salto interrotto può lasciarti nella lava."
+        "La lava infligge danni quando ci entri e a ogni turno che vi trascorri. Durante un salto hai un livello di resistenza in più in aria, ma la traversata provoca comunque ustioni. Controlla i danni previsti a destinazione. Un salto interrotto può lasciarti nella lava."
       ],
       "source_sha256": "d71e4c32a40ddc622c57e14148a6c076284868e179c6243834e5c45a36fa7040"
     },
@@ -3817,7 +4170,13 @@
         "Il contatto con l’acido velenoso aggiunge 8 punti di avvelenamento prima di applicare la resistenza e la Protezione pertinente. Le caverne velenose possono aggravare l’esposizione riducendo la resistenza. Ricevi una dose quando entri e a ogni turno trascorso nell’acido, anche se riposi o usi un oggetto.",
         "Il veleno infligge danni nel tempo e impedisce il normale recupero dei punti vita. Esci dall’acido prima di usare un Antidoto o il Miruvor, altrimenti una nuova dose potrebbe avvelenarti di nuovo. Un attraversamento riuscito in volo evita il contatto."
       ],
-      "source_sha256": "813aef6738ff3a354f8a1e2ffcda2e83c54df32ab705f872d75c3476e4015e7c"
+      "source_sha256": "813aef6738ff3a354f8a1e2ffcda2e83c54df32ab705f872d75c3476e4015e7c",
+      "emberfall": {
+        "steps": [
+          null,
+          "Il veleno infligge danni nel tempo e impedisce il normale recupero dei punti vita. Raggiungi un terreno pulito prima di usare un antidoto o l’elisir di primavera, altrimenti una nuova esposizione potrebbe avvelenarti di nuovo. Un attraversamento riuscito in volo evita il contatto."
+        ]
+      }
     },
     "terrain.88": {
       "title": "Ponti",
@@ -3834,14 +4193,14 @@
       "source_sha256": "d0b494450f4449488622240da432edb3fff37deb02d33d11330ecfd676df4f17"
     },
     "terrain.90": {
-      "title": "Ponte sulla voragine (orizzontale)",
+      "title": "Ponte sull’abisso (orizzontale)",
       "steps": [
         "Un ponte offre un passaggio asciutto sopra acqua, voragini, lava, acido velenoso o ghiaccio. Segui il piano di calpestio visibile fino all’altra sponda. Sul ponte eviti gli effetti di contatto del terreno. Se ne scendi, metti piede sul terreno che vedi sotto e accanto al ponte."
       ],
       "source_sha256": "b7d7bd3eee38000eb6c4bbeeec64c099c0debdb7448a2283fed41d5f97f3621d"
     },
     "terrain.91": {
-      "title": "Ponte sulla voragine (verticale)",
+      "title": "Ponte sull’abisso (verticale)",
       "steps": [
         "Un ponte offre un passaggio asciutto sopra acqua, voragini, lava, acido velenoso o ghiaccio. Segui il piano di calpestio visibile fino all’altra sponda. Sul ponte eviti gli effetti di contatto del terreno. Se ne scendi, metti piede sul terreno che vedi sotto e accanto al ponte."
       ],
@@ -3907,7 +4266,7 @@
       "title": "Acqua profonda",
       "steps": [
         "Entrare in acqua profonda, attraversarla o uscirne costa quattro volte l’energia di movimento normale. Sott’acqua non puoi attaccare. Pianifica la via verso la terraferma prima di entrare. Un ponte permette di attraversare all’asciutto.",
-        "Gli spruzzi mentre nuoti danno -3 alla Furtività. Se sei sano, ogni volta che entri in una casella d’acqua corri un rischio base d’infezione dello 0,5 %, prima di applicare immunità o Tempra (Hardiness). Restare fermo non aggiunge penalità di movimento o tiri d’infezione. Puoi attaccare solo quando hai ritrovato un appoggio sicuro."
+        "Gli spruzzi mentre nuoti danno -3 alla Furtività. Se sei sano, ogni volta che entri in una casella d’acqua corri un rischio di base di esposizione alla malattia dello 0,5 %, prima di applicare immunità o Tempra (Hardiness). Restare fermo non aggiunge penalità di movimento o tiri d’infezione. Puoi attaccare solo quando hai ritrovato un appoggio sicuro."
       ],
       "source_sha256": "c331749fe6aedf1c8db6da3ec67ee1d26b863d86956dfb50b1178d8198b45612"
     },
@@ -3915,7 +4274,7 @@
       "title": "Trappola di allagamento",
       "steps": [
         "La trappola crea una casella d’acqua bassa sotto i tuoi piedi. Dopo ciascuna delle tue prossime due azioni completate allaga il successivo anello raggiungibile: fino a otto caselle, poi fino a sedici. Non attraversa i muri, ma distrugge le porte sul percorso e le sostituisce con acqua. Le varianti acide rilasciano acido. Alla seconda azione il centro di un allagamento d’acqua diventa profondo: muoversi costa quattro volte l’energia normale e non puoi attaccare.",
-        "Esamina la trappola scoperta prima di calpestarla. Aggirala oppure controlla l’azione per disinnescarla («Disinnesca») e il rischio di fallimento. Se l’allagamento è già iniziato, dirigiti verso la terraferma. Consultare i menu non fa avanzare l’allagamento. Aspettare o compiere un’altra azione sì."
+        "Esamina la trappola scoperta prima di calpestarla. Aggirala oppure controlla l’azione per disinnescarla («Disinnesca») e i relativi rischi. Se l’allagamento è già iniziato, dirigiti verso la terraferma. Consultare i menu non fa avanzare l’allagamento. Aspettare o compiere un’altra azione sì."
       ],
       "source_sha256": "41409581ae9e8d74d038b1711f8dd9dafa5e7afb23e44f7e00cc8c7c982a0be6"
     },
@@ -3946,11 +4305,11 @@
     "Preview item": "Esamina oggetto",
     "Preview the selected item%s%s": "Esamina l’oggetto selezionato%s%s",
     "The selected item's preview is open.": "La scheda dell’oggetto selezionato è aperta.",
-    "Select the item, then choose Ready.": "Seleziona l’oggetto e scegli «Sposta nel cinturone».",
+    "Select the item, then choose %s.": "Seleziona l’oggetto e scegli «%s».",
     "Select the equipment you want to wear or wield.": "Seleziona l’arma da impugnare o l’equipaggiamento da indossare.",
     "Select an item to preview.": "Seleziona un oggetto da esaminare.",
-    "Select the required item and choose Use.": "Seleziona l’oggetto richiesto e scegli «Usa» (Use).",
-    "Choose a Throwing row, then confirm the change.": "Scegli una riga «Lancio», poi conferma il cambio.",
+    "Select the required item and choose %s.": "Seleziona l’oggetto richiesto e scegli «%s».",
+    "Choose a %s row, then confirm the change.": "Scegli una riga «%s», poi conferma il cambio.",
     "Make the requested selection in the open menu.": "Effettua la scelta richiesta nel menu aperto.",
     "Throw active weapon": "Lancia l’arma attiva",
     "Attack": "Attacca",
@@ -3984,7 +4343,7 @@
     "Getting started & menus": "Primi passi e menu",
     "Combat": "Combattimento",
     "Items & equipment": "Oggetti ed equipaggiamento",
-    "Carrying & storage": "Trasporto e scorte",
+    "Carrying & storage": "Trasporto e sistemazione degli oggetti",
     "Skills & abilities": "Competenze e abilità",
     "Exploration": "Esplorazione",
     "Terrain & traps": "Terreno e trappole",
@@ -4006,13 +4365,13 @@
     "Back to topics": "Torna agli argomenti",
     "Tutorial cards: %s": "Schede del tutorial: %s",
     "Page %d of %d. Select a card to read it again. Escape returns to topics.": "Pagina %d di %d. Scegli una scheda da rileggere. Premi Esc per tornare agli argomenti.",
-    "Tutorials are deferred for this older character. Choose Disabled, Normal or Extended; mode changes apply to your next new character. Extended includes all lessons. Revealed tutorial cards remain available to read.": "Questo personaggio proviene da una versione precedente. La modalità scelta varrà per il prossimo personaggio. Puoi scegliere Disattivato, Normale o Esteso. Esteso comprende tutte le lezioni. Le schede già scoperte restano consultabili.",
+    "Tutorials are deferred for this older character. Choose Disabled, Normal or Extended; mode changes apply to your next new character. Extended includes all lessons. Revealed tutorial cards remain available to read.": "I tutorial sono sospesi per questo personaggio di una versione precedente. La modalità scelta varrà per il prossimo personaggio. Puoi scegliere Disattivato, Normale o Esteso. Esteso comprende tutte le lezioni. Le schede già scoperte restano consultabili.",
     "Choose Disabled, Normal or Extended. Normal teaches core controls and survival; Extended adds detailed mechanics. Lessons are remembered across heroes in this Tale. Reading is free; guided actions keep their normal costs.": "Scegli Disattivato, Normale o Esteso. Normale insegna i comandi principali e come sopravvivere. Esteso approfondisce le meccaniche di gioco. Gli eroi della saga condividono i progressi delle lezioni. Leggere non costa turni. Le azioni guidate mantengono il costo abituale.",
     "Gameplay tutorial mode": "Modalità del tutorial",
     "Choose tutorial mode: %s": "Scegli modalità: %s",
     "Reset tutorials for this Tale": "Azzera le lezioni della saga",
     "Gameplay tutorials": "Tutorial di gioco",
-    "Tutorials are deferred for this older character. Mode changes and reset apply to your next new character. Choose Disabled, Normal or Extended; Extended includes all lessons. Revealed tutorial cards remain available to read.": "Questo personaggio proviene da una versione precedente. Il cambio di modalità o l’azzeramento delle lezioni avrà effetto dal prossimo personaggio. Scegli Disattivato, Normale o Esteso. Esteso comprende tutte le lezioni. Le schede già scoperte restano consultabili.",
+    "Tutorials are deferred for this older character. Mode changes and reset apply to your next new character. Choose Disabled, Normal or Extended; Extended includes all lessons. Revealed tutorial cards remain available to read.": "I tutorial sono sospesi per questo personaggio di una versione precedente. Il cambio di modalità o l’azzeramento delle lezioni avrà effetto dal prossimo personaggio. Scegli Disattivato, Normale o Esteso. Esteso comprende tutte le lezioni. Le schede già scoperte restano consultabili.",
     "Reset this Tale's lesson history": "Azzera la cronologia delle lezioni della saga",
     "Cancel": "Annulla",
     "Reset tutorials": "Azzera lezioni",
@@ -4040,7 +4399,7 @@
     "A truce is active. Consider which actions will break it.": "È in vigore una tregua. Considera quali azioni la infrangerebbero.",
     "The truce has ended. Nearby foes can act normally.": "La tregua è finita. I nemici vicini possono agire normalmente.",
     "This hero's escape has ended the expedition. Review the recovered Silmarils and the Tale's remaining objective.": "La fuga di questo eroe ha concluso la spedizione. Controlla i Silmaril recuperati e l’obiettivo rimasto nella saga.",
-    "This hero's run has ended. Review the cause of death and combat history before choosing the next hero in this Tale.": "L’avventura di questo eroe è finita. Consulta la causa della morte e il registro di combattimento prima di scegliere il prossimo eroe della saga.",
+    "This hero's run has ended. Review the cause of death and combat history before choosing the next hero in this Tale.": "L’avventura di questo eroe è finita. Consulta la causa della morte e la cronologia del combattimento prima di scegliere il prossimo eroe della saga.",
     "Strength": "Forza",
     "Dexterity": "Destrezza",
     "Constitution": "Costituzione",
@@ -4067,7 +4426,7 @@
   "patterns": {
     "Examine %s to read its known properties and handling requirements.": "Esamina %s per conoscere le proprietà già scoperte e i requisiti per l’uso.",
     "Attack %d + roll %d = %d; Evasion %d + roll %d = %d. No damage roll followed this contest.": "Attacco %d + tiro %d = %d. Schivata %d + tiro %d = %d. Non è stato effettuato alcun tiro di danno.",
-    "Attack total %d; Evasion total %d. Damage rolled %d; Protection rolled %d (%d%% applies). The combat history keeps the complete result.": "Attacco totale: %d. Schivata totale: %d. Tiro di danno: %d. Tiro di protezione: %d (si applica il %d%%). Il risultato completo è nel registro di combattimento.",
+    "Attack total %d; Evasion total %d. Damage rolled %d; Protection rolled %d (%d%% applies). The combat history keeps the complete result.": "Attacco totale: %d. Schivata totale: %d. Tiro di danno: %d. Tiro di protezione: %d (si applica il %d%%). Il risultato completo è nella cronologia del combattimento.",
     "Your hit margin was %d with a %.1f lb weapon, adding %d critical dice. Damage now rolls %dd%d before Protection.": "Con un margine di %d e un’arma da %.1f lb, il critico aggiunge %d dadi. Prima della protezione, il danno è di %dd%d.",
     "Sound this known horn toward a hostile target. It costs %d Voice and makes a loud noise.": "Suona questo corno identificato in direzione di un nemico. Costa %d punti voce e fa molto rumore.",
     "Severity %d; at this value the next damage tick is %d Health.": "Gravità: %d. A questo livello, la prossima volta che l’effetto infligge danni perderai %d punti vita.",
@@ -4081,5 +4440,15 @@
     "Arrows: %d. Current free Quiver space: %d.": "Frecce: %d. Posti liberi nella faretra: %d.",
     "Challenge echo %d. A song has left a temporary effect. Read your current skill breakdown.": "Eco della sfida %d. Un canto ha lasciato un effetto temporaneo. Consulta il dettaglio delle competenze.",
     "Elbereth echo %d. A song has left a temporary effect. Read your current skill breakdown.": "Eco di Elbereth %d. Un canto ha lasciato un effetto temporaneo. Consulta il dettaglio delle competenze."
+  },
+  "emberfall": {
+    "strings": {
+      "You now carry an additional Silmaril. Read the current escape objective and consequences.": "Ora porti con te un altro seme dell’alba. Consulta l’obiettivo attuale della fuga e le sue conseguenze.",
+      "This hero's escape has ended the expedition. Review the recovered Silmarils and the Tale's remaining objective.": "La fuga di questo eroe ha concluso la spedizione. Controlla i semi dell’alba recuperati e l’obiettivo ancora da raggiungere nella saga.",
+      "Elbereth echo": "Eco di Solen"
+    },
+    "patterns": {
+      "Elbereth echo %d. A song has left a temporary effect. Read your current skill breakdown.": "Eco di Solen %d. Un canto ha lasciato un effetto temporaneo. Consulta il dettaglio delle competenze."
+    }
   }
 }

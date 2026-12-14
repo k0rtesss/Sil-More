@@ -1299,7 +1299,7 @@ static bool sdl_render_left_panel_pane_from_cells_with_metrics(
                         atlas_cell_h, mono_font);
                     sdl_render_left_panel_source_row_cells(view, source_term,
                         scr, source_row, span.text_start, span.text_width,
-                        output_col + span.icon_cols + (config.bigger_font ? 0 : 1),
+                        output_col + span.packed_width - span.text_width,
                         output_row,
                         content_x, content_y, metrics.cell_w, metrics.cell_h,
                         font_atlas, atlas_cell_w, atlas_cell_h, mono_font);

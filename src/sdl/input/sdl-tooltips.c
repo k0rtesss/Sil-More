@@ -517,6 +517,9 @@ bool sdl_object_tooltip_feature_name(int y, int x, cptr* out_name)
     if (!name || !name[0])
         return false;
 
+    /* Localize the visible feature only, so disguised terrain stays disguised. */
+    name = ui_text(name);
+
     /* A trap the player has rewired is shown as such. */
     if (FEAT_IS_TRAP(feat)
         && cave_rewired[y][x])
@@ -585,7 +588,7 @@ bool sdl_object_tooltip_format_grid(int y, int x, char* out,
         cptr state_label = "Morale";
         byte morale_attr = TERM_WHITE;
 
-        monster_desc(m_name, sizeof(m_name), m_ptr, 0x08);
+        monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0x08);
         sdl_object_tooltip_monster_morale_text(m_ptr, morale_text,
             sizeof(morale_text), &morale_attr);
         /* The shared status text shows awareness before a creature is alert,

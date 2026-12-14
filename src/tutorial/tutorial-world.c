@@ -182,7 +182,7 @@ static void observe_monsters(void)
         /* Refresh already queued subjects as well as the one new offer. */
         if ((int)j == selected || status == TUTORIAL_IN_PROGRESS) {
             char name[160];
-            monster_desc(name,sizeof(name),subjects[j],0);
+            monster_ui_desc(name,sizeof(name),subjects[j],0);
             world_observe_at(id,"monster",name,
                 "This trait is already known about the visible creature. Inspect its recall before choosing your next action.",
                 subjects[j]->fy,subjects[j]->fx);
