@@ -255,7 +255,8 @@ static void check_every_locale(void)
         assert(play(sequence, N_ELEMENTS(sequence)) && saves == 1);
         sdl_config_load_app_options(settings_path);
         expect_settings(code, code, TUTORIAL_MODE_EXTENDED, false, false, true);
-        const char* content = streq(code, "ru") ? code : "en";
+        const char* content = (streq(code, "ru") || streq(code, "uk") || streq(code, "bg"))
+            ? code : "en";
         assert(streq(monster_language(), content));
         assert(streq(character_language(), content));
         assert(streq(item_language(), content));

@@ -859,7 +859,9 @@ static void describe_monster_movement(
             text_out_c(TERM_L_BLUE, ui_text(" undead"));
         if (kind)
             text_out_c(TERM_L_BLUE, kind);
-        else
+        /* These translations already supply the noun before the parenthetical
+         * type, so an unclassified undead needs no second "creature". */
+        else if (!language_is_cyrillic(ui_language()))
             text_out(ui_text(" creature"));
     }
 

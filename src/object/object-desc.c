@@ -807,8 +807,8 @@ static bool object_translated_name(char* buf, size_t max, const object_type* o_p
         return false;
     /* A counted common noun follows the numeral in lower case. Do this
      * before attaching any authored or player-provided artefact name. */
-    if (pref && o_ptr->number != 1 && !o_ptr->name1 && streq(item_language(), "ru"))
-        utf8_russian_initial_case(name, false);
+    if (pref && o_ptr->number != 1 && !o_ptr->name1 && language_is_cyrillic(item_language()))
+        utf8_cyrillic_initial_case(name, false);
 
     if (type && flavor)
     {

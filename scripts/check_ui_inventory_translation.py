@@ -19,7 +19,7 @@ INSPECT = r'''
 static int browser_height = 40, row_reserve;
 static bool phone, portrait, big, equipped, saw_item, saw_title, saw_row_click, saw_tab_targets;
 static bool saw_choices;
-static bool saw_russian_space_label;
+static bool saw_local_space_label;
 static bool saw_local_bow_slot;
 static char frame[256][256];
 
@@ -98,11 +98,13 @@ static void inspect_browser(void)
             if (strchr(row, '['))
                 assert(strrchr(row, ']') && strrchr(row, '[') < strrchr(row, ']'));
         }
-        if (streq(ui_language(), "ru") && equipped && browser_width == 45
+        if (language_is_cyrillic(ui_language()) && equipped && browser_width == 45
             && y == browser_height - row_reserve - 1)
             assert(strstr(row, ui_text("Change setup")));
         saw_title |= strstr(row, local_title) != NULL;
-        saw_russian_space_label |= strstr(row, "свободно") != NULL;
+        const char *free_space = streq(ui_language(), "uk") ? "вільно"
+            : streq(ui_language(), "bg") ? "остават" : "свободно";
+        saw_local_space_label |= strstr(row, free_space) != NULL;
         saw_local_bow_slot |= strstr(row, ui_text("Bow")) != NULL;
         const char *entry = strstr(row, item);
         if (entry && y < Term->hgt - row_reserve - 1) {
@@ -149,7 +151,7 @@ static void check_locales(cptr output)
                 picker = page == 2;
                 saw_choices = false;
                 saw_item = saw_title = saw_row_click = saw_tab_targets = false;
-                saw_russian_space_label = false;
+                saw_local_space_label = false;
                 saw_local_bow_slot = false;
                 printf("%s %s %s at %dx%d: ", languages[l], big ? "Big" : "Normal",
                     picker ? "Picker" : equipped ? "Equipped" : "Inventory",
@@ -165,8 +167,8 @@ static void check_locales(cptr output)
                 assert(saw_title && saw_item && saw_row_click);
                 assert(!picker || saw_choices);
                 assert(phone || saw_tab_targets);
-                if (!big && !picker && browser_width == 45 && streq(languages[l], "ru"))
-                    assert(equipped ? saw_local_bow_slot : saw_russian_space_label);
+                if (!big && !picker && browser_width == 45 && language_is_cyrillic(languages[l]))
+                    assert(equipped ? saw_local_bow_slot : saw_local_space_label);
                 char path[2048];
                 strnfmt(path, sizeof(path), "%s/%s-%s-%dx%d%s.txt", output,
                     languages[l], picker ? "picker" : equipped ? "equipped" : "inventory",

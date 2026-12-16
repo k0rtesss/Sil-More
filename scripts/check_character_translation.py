@@ -35,7 +35,7 @@ def check_catalogues():
                 names.add(row["name"])
                 assert row["name"] in row["title"], (code, serial)
                 limits = {"name": 96, "title": 88, "welcome": 512}
-                if code == "ru":
+                if code in ("ru", "uk"):
                     limits["genitive"] = 96
                 if serial != "0":
                     limits["description"] = 2048
@@ -97,13 +97,16 @@ static void check_profiles(void)
                 sdl_char_sheet_title(actual, sizeof(actual));
                 assert(streq(actual, title) && strstr(title, display));
                 assert(streq(character_display_name(id, "Custom"), "Custom"));
-                if (streq(character_language(), "ru")) {
+                if (language_is_cyrillic(character_language())) {
                     char stored[128], actual_owner[128];
                     strnfmt(stored, sizeof(stored), "of %s", name);
-                    item_set_language("ru");
+                    item_set_language(character_language());
                     character_forged_name(actual_owner, sizeof(actual_owner), stored);
                     assert(*actual_owner && !prefix(actual_owner, "of "));
-                    if (id == 38) assert(streq(actual_owner, alternate ? "Кетрена" : "Амрода"));
+                    if (streq(character_language(), "bg"))
+                        assert(prefix(actual_owner, "на ") && streq(actual_owner + strlen("на "), display));
+                    else if (id == 38)
+                        assert(streq(actual_owner, alternate ? "Кетрена" : "Амрода"));
                     character_forged_name(actual_owner, sizeof(actual_owner), "of Dawn");
                     assert(streq(actual_owner, "of Dawn"));
                     item_set_language("de");

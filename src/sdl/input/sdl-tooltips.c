@@ -2014,9 +2014,10 @@ bool sdl_description_overlay_footer_action_label(int key, char* buf,
     {
         label = token + 2;
     }
-    else if (key == ' ' && strncmp(token, "Space", 5) == 0)
+    else if (key == ' ')
     {
-        label = token + 5;
+        cptr action = ui_space_action_label(token);
+        if (action) label = action;
     }
     else if (key == ESCAPE && strncmp(token, "Esc", 3) == 0)
     {

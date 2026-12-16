@@ -1,4 +1,4 @@
-"""Replay archived English clues through the game, in both story settings."""
+"""Replay English clues in every Cyrillic language and both story settings."""
 
 import json
 import os
@@ -13,18 +13,30 @@ from check_monster_scent_save import fixture_function
 OUT = ROOT / "scripts/output/russian-hints"
 
 
-def examples():
+def examples(code):
     edit = ROOT / "lib/edit"
-    pack = json.loads((ROOT / "lib/help/ui.ru.json").read_bytes())
+    pack = json.loads((ROOT / f"lib/help/ui.{code}.json").read_bytes())
     variants = dict(json.loads((ROOT / "lib/pref/generic_lore_environment.json").read_bytes())
                     ["descriptions"])
     english = dict(DIST="some distance (14 to 28 squares)", DIR="to the north-east",
                    SITE="a hidden cache", SITE_CAP="A hidden cache", ART="a pair of boots",
                    ART_CAP="A sword", UNIQUE_TYPE="dragon", SIZEWORD="vast",
                    PART="natural caves", MITHRIL=" or mithril")
-    russian = dict(DIST="поодаль (от 14 до 28 клеток)", DIR="к северо-востоку",
-                   SITE="тайник", SITE_CAP="тайник", ART="пара сапог", ART_CAP="меч",
-                   UNIQUE_TYPE="дракон", SIZEWORD="огромный", PART="естественные пещеры")
+    translated = {
+        "ru": dict(DIST="поодаль (от 14 до 28 клеток)", DIR="к северо-востоку",
+                   SITE="тайник", ART="пара сапог", ART_CAP="меч", UNIQUE_TYPE="дракон",
+                   SIZEWORD="огромный", PART="естественные пещеры"),
+        "uk": dict(DIST="віддалік (від 14 до 28 клітинок)", DIR="на північний схід",
+                   SITE="схованка", ART="пара чобіт", ART_CAP="меч", UNIQUE_TYPE="дракон",
+                   SIZEWORD="величезний", PART="природні печери"),
+        "bg": dict(DIST="по-нататък (от 14 до 28 клетки)", DIR="на североизток",
+                   SITE="тайник", ART="чифт ботуши", ART_CAP="меч", UNIQUE_TYPE="дракон",
+                   SIZEWORD="огромен", PART="естествени пещери"),
+    }[code]
+    translated["SITE_CAP"] = translated["SITE"]
+    metals = {"ru": (" или мифрил", " или светлое серебро"),
+              "uk": (" або мітрил", " або світле срібло"),
+              "bg": (" или митрил", " или светлосребро")}[code]
     templates = []
     for path in ("skeleton_note.txt", "vault.txt"):
         for line in (edit / path).read_text(encoding="utf-8-sig").splitlines():
@@ -34,8 +46,8 @@ def examples():
         for metal in (True, False) if "{MITHRIL}" in source else (True,):
             canonical = source.format(**(english if metal else dict(english, MITHRIL="")))
             expected = []
-            for key, suffix in ((source, " или мифрил"), (variants[source], " или светлое серебро")):
-                expected.append(pack["narrative"][key].format(**russian, MITHRIL=suffix if metal else ""))
+            for key, suffix in zip((source, variants[source]), metals, strict=True):
+                expected.append(pack["narrative"][key].format(**translated, MITHRIL=suffix if metal else ""))
             yield (canonical, *expected)
 
 
@@ -44,7 +56,7 @@ CHECK = r'''
 static void check_clues(void)
 {
     assert(init_skeleton_note_info() == 0 && lore_init());
-    ui_set_language("ru");
+    ui_set_language(language);
     log_set_language("en");
     for (int generic = 0; generic <= 1; ++generic)
     {
@@ -69,19 +81,20 @@ static void check_clues(void)
     ui_set_language("en");
     hint_text_for_current_platform(saved, text, sizeof(text));
     assert(streq(text, saved));
-    printf("%zu archived clue cases in both worlds and English roundtrip PASS\n", N_ELEMENTS(clues));
+    printf("%s: %zu archived clue cases in both worlds and English roundtrip PASS\n",
+        language, N_ELEMENTS(clues));
 }
 '''
 
 
-def main():
+def check_language(language):
     OUT.mkdir(parents=True, exist_ok=True)
     prefix = HARNESS[:HARNESS.index("static const char* guids[]")] + fixture_function("terminal_extra")
     init = HARNESS[HARNESS.index("int main(int argc,char** argv)"):HARNESS.index("    check_templates();")]
     init = init.replace("assert(argc==3);", "assert(argc==5);")
     cases = ",\n".join("{" + ", ".join(json.dumps(t, ensure_ascii=False) for t in case) + "}"
-                       for case in examples())
-    code = (prefix + "\nstatic cptr clues[][3] = {\n" + cases + "\n};\n" + CHECK + init
+                       for case in examples(language))
+    code = (prefix + f'\nstatic cptr language = "{language}";' + "\nstatic cptr clues[][3] = {\n" + cases + "\n};\n" + CHECK + init
             + "    ANGBAND_DIR_HELP=argv[3]; ANGBAND_DIR_PREF=argv[4];\n"
             + "    check_clues(); ui_language_cleanup(); lore_cleanup(); SDL_Quit(); return 0;\n}\n")
     cmake = BUILD / "CMakeFiles/sil-more.dir"
@@ -104,4 +117,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    for language in ("ru", "uk", "bg"):
+        check_language(language)

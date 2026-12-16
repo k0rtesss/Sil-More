@@ -14,7 +14,7 @@ viewer = (ROOT / "src/ui/file-viewer.c").read_text()
 utf8 = (ROOT / "src/support/utf8.c").read_text()
 utf8 = "\n".join(line for line in utf8.splitlines() if not line.startswith("#include"))
 case = (ROOT / "src/support/utf8.h").read_text()
-utf8 += "\n" + case[case.index("static inline void utf8_russian_initial_case"):case.index("#endif")]
+utf8 += "\n" + case[case.index("static inline void utf8_cyrillic_initial_case"):case.index("#endif")]
 helpers = viewer[viewer.index("static void string_lower"):viewer.index("static void file_viewer_prompt_label")]
 functions = viewer[viewer.index("typedef struct file_viewer_redraw"):]
 harness = r"""
@@ -150,6 +150,9 @@ int main(void) {
     reset("&\033",10,8);show_file("viewer.txt","Test",0);
     assert(highlighted==4&&!strcmp(runs[2],"ТестЁЖслов")&&!strcmp(runs[3],"о"));
     assert(!viewer_grid);
+    answer="ґєіїѝ";write_file("аҐЄІЇЍб\n");
+    reset("&\033",10,8);show_file("viewer.txt","Test",0);
+    assert(highlighted==1&&!strcmp(runs[2],"аҐЄІЇЍб"));
     grid_available=false;
     big=true;
 

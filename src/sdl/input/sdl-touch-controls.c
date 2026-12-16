@@ -696,7 +696,7 @@ static bool sdl_touch_thumb_space_action(
     if (strcmp(ctx, "Pick Up") == 0 || strcmp(ctx, "Pack") == 0
         || strcmp(ctx, "Harness") == 0 || strcmp(ctx, "Supplies") == 0
         || strcmp(ctx, "Jewelry") == 0
-        || strncmp(ctx, "Items (", 7) == 0)
+        || key == CMD_CONTEXT_FLOOR_ACTION)
     {
         return false;
     }
@@ -6587,7 +6587,7 @@ static void sdl_touch_top_panel_description_for_binding(int binding,
         else if (context_binding == 'u')
             strnfmt(buf, buflen,
                 ui_text("%s: perform the available action for the item on your square."),
-                label);
+                ui_text(label));
         else
             strnfmt(buf, buflen,
                 ui_text("%s: show details for the item on your square."), ui_text(label));

@@ -31,6 +31,7 @@ static char apex_path[4096], meta_path[4096];
 static char fixture_root[4096];
 static bool fail_remove, fail_launch;
 
+cptr ui_text(cptr text) { return text; }
 void quit(cptr message) { assert(!message); exit(0); }
 void log_log(int level, const char* file, int line, const char* fmt, ...) {}
 

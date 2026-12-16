@@ -6559,15 +6559,16 @@ static void smith_format_artifice_count(char* out, size_t size, smith_artifice_c
     bool ability, bool compact)
 {
     int total = count.available;
+    bool three_forms = streq(ui_language(), "ru") || streq(ui_language(), "uk");
     if (compact)
         strnfmt(out, size, "%d / %d", count.added, total);
-    else if (streq(ui_language(), "ru") && (total % 10 == 0 || total % 10 >= 5
+    else if (three_forms && (total % 10 == 0 || total % 10 >= 5
         || (total % 100 >= 11 && total % 100 <= 14)))
         strnfmt(out, size, ability ? ui_text("%d / %d abilities") : ui_text("%d / %d properties"),
             count.added, total);
     else
     {
-        bool singular = streq(ui_language(), "ru") ? total % 10 == 1 : total == 1;
+        bool singular = three_forms ? total % 10 == 1 : total == 1;
         cptr unit = ability ? (singular ? ui_text(" ability") : ui_text(" abilities"))
                             : (singular ? ui_text(" property") : ui_text(" properties"));
         strnfmt(out, size, "%d / %d%s", count.added, total, unit);

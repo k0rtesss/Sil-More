@@ -2847,10 +2847,10 @@ static void object_info_controller_action_token(char* buf, size_t size,
         button = "<X>";
         label = token + 2;
     }
-    else if (action->key == ' ' && token && strncmp(token, "Space ", 6) == 0)
+    else if (action->key == ' ')
     {
         button = "<A>";
-        label = token + 6;
+        label = ui_space_action_label(token);
     }
     else if (action->key == ESCAPE && token && strncmp(token, "Esc ", 4) == 0)
     {

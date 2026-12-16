@@ -3,6 +3,7 @@
 #include "supplies.h"
 #include "log/perf.h"
 #include "support/screen.h"
+#include "support/utf8.h"
 #include "ui/ui-language.h"
 
 typedef struct {
@@ -1267,7 +1268,8 @@ static int sdl_left_panel_source_rows_for_render(
 
 static void sdl_combat_overlay_render_jewelry_preset_row(int panel_cols,
     int dest_row, const SDL_Rect* content, int cell_w, int cell_h,
-    SDL_Texture* font_atlas, int atlas_cell_w, int atlas_cell_h);
+    SDL_Texture* font_atlas, int atlas_cell_w, int atlas_cell_h,
+    TTF_Font* mono_font);
 
 static bool sdl_render_left_panel_pane_from_cells_with_metrics(
     const sdl_view* view, const SDL_FRect* dst_left,
@@ -1387,7 +1389,7 @@ static bool sdl_render_left_panel_pane_from_cells_with_metrics(
                 sdl_combat_overlay_render_jewelry_preset_row(
                     metrics.compact_widths[i], output_row, &content,
                     metrics.cell_w, metrics.cell_h, font_atlas,
-                    atlas_cell_w, atlas_cell_h);
+                    atlas_cell_w, atlas_cell_h, mono_font);
                 continue;
             }
 
@@ -1463,16 +1465,15 @@ bool sdl_render_left_panel_pane_from_cells(const sdl_view* view,
 
 static void sdl_combat_overlay_render_jewelry_preset_row(int panel_cols,
     int dest_row, const SDL_Rect* content, int cell_w, int cell_h,
-    SDL_Texture* font_atlas, int atlas_cell_w, int atlas_cell_h)
+    SDL_Texture* font_atlas, int atlas_cell_w, int atlas_cell_h,
+    TTF_Font* mono_font)
 {
     char full_label[JEWELRY_PRESET_NAME_MAX + 16];
-    char label[PANE_COMBAT_OVERLAY_COLS + 1];
     const object_type* ring;
     int preset = sdl_combat_overlay_jewelry_preset_label(full_label,
         sizeof(full_label));
     int icon_cols;
     int text_cols;
-    size_t copy_size;
 
     /* Presets exist, but none matches the currently equipped jewelry. */
     if (preset < 0 || panel_cols <= 0 || !content)
@@ -1502,12 +1503,21 @@ static void sdl_combat_overlay_render_jewelry_preset_row(int panel_cols,
     text_cols = panel_cols - icon_cols;
     if (text_cols <= 0)
         return;
-    copy_size = MIN(sizeof(label), (size_t)text_cols + 1);
-    SDL_strlcpy(label, full_label, copy_size);
-    sdl_render_mono_text_scaled(font_atlas, atlas_cell_w, atlas_cell_h,
-        (float)cell_w, (float)cell_h, (float)content->x,
-        (float)content->y, icon_cols, dest_row, strlen(label), label,
-        sdl_color_from_attr(TERM_L_GREEN));
+    /* Both the generated label and a player's custom name can be UTF-8.
+     * Reserve cells for the ring, then draw only complete glyphs that fit. */
+    int bytes = 0;
+    while (full_label[bytes]) {
+        int len = utf8_sequence_len(full_label + bytes);
+        if (len <= 0) break;
+        int cells = utf8_display_width_n(full_label + bytes, len);
+        if (cells > text_cols) break;
+        text_cols -= cells;
+        bytes += len;
+    }
+    sdl_render_mono_utf8_text_cells_at(font_atlas, atlas_cell_w,
+        atlas_cell_h, mono_font, (float)cell_w, (float)cell_h,
+        (float)content->x, (float)content->y, icon_cols, dest_row, bytes,
+        full_label, sdl_color_from_attr(TERM_L_GREEN));
 }
 
 void sdl_combat_overlay_pane_render(void)
@@ -1620,7 +1630,7 @@ void sdl_combat_overlay_pane_render(void)
         if (source_row == PANE_COMBAT_OVERLAY_JEWELRY_PRESET_ROW) {
             sdl_combat_overlay_render_jewelry_preset_row(panel_cols, dest_row,
                 &content, cell_w, cell_h, font_atlas, atlas_cell_w,
-                atlas_cell_h);
+                atlas_cell_h, mono_font);
             continue;
         }
 

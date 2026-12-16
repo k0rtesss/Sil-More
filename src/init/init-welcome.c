@@ -131,10 +131,10 @@ bool show_welcome_setup(void)
     if (complete) {
         ui_set_language(ui_language());
         if (use_shared_language) tutorial_set_language(ui_language());
-        /* Apply the complete Russian set only on initial setup. Reopening
+        /* Apply the full Cyrillic language selection only on initial setup. Reopening
          * Game Setup must preserve separately chosen content languages.
          * Abilities and the log already follow the interface by default. */
-        if (!sdl_config_welcome_complete() && streq(ui_language(), "ru")) {
+        if (!sdl_config_welcome_complete() && language_is_cyrillic(ui_language())) {
             monster_set_language(ui_language());
             character_set_language(ui_language());
             item_set_language(ui_language());

@@ -12,22 +12,20 @@ OUT = ROOT / "scripts/output/pickup-destination-preview"
 HARNESS = r'''
 #include "angband.h"
 #include <assert.h>
-#include <stdarg.h>
 #include "sdl/ui/sdl-question-menu.c"
 static object_type test_dropped;
 
-static s16b test_drop_near(object_type* object, int chance, int y, int x)
+static bool test_drop_objects_near(const object_type* objects, int count,
+    int excluded_floor_item)
 {
-    (void)chance;
-    (void)y;
-    (void)x;
-    object_copy(&test_dropped, object);
-    return 1;
+    assert(count == 1 && excluded_floor_item == 1);
+    object_copy(&test_dropped, &objects[0]);
+    return true;
 }
 
-#define drop_near test_drop_near
+#define drop_objects_near test_drop_objects_near
 #include "cmd/item/cmd-item-core.c"
-#undef drop_near
+#undef drop_objects_near
 #include "ui/question.c"
 
 static object_type held[INVEN_TOTAL];
@@ -39,18 +37,6 @@ static byte test_cave_feat[8][MAX_DUNGEON_WID];
 static s16b test_cave_objects[8][MAX_DUNGEON_WID];
 static s16b test_cave_monsters[8][MAX_DUNGEON_WID];
 static int skeleton_searches, chest_opens;
-static bool stored_message, wielded_message;
-void __wrap_msg_format(cptr fmt, ...)
-{
-    char text[512];
-    va_list ap;
-    va_start(ap, fmt);
-    vsnprintf(text, sizeof(text), fmt, ap);
-    va_end(ap);
-    if (strstr(text, "You stored ")) stored_message = true;
-    if (strstr(text, "You were wielding ")) wielded_message = true;
-    msg_print(text);
-}
 void __wrap_do_cmd_search_skeleton(int y, int x, s16b o_idx)
 {
     assert(y==p_ptr->py && x==p_ptr->px && o_idx==1);
@@ -91,6 +77,67 @@ static void clear_items(void)
     player_carried_extra_reset_store();
     player_quiver_reset_store();
     memset(p_ptr->active_ability, 0, sizeof(p_ptr->active_ability));
+}
+
+static void check_localized_pickup(const object_type* incoming,
+    const char* destination, const char* pack, const char* empty)
+{
+    floor_context_action actions[FLOOR_CONTEXT_MAX_ACTIONS];
+    pickup_destination_preview preview = {0};
+    bool arrows = incoming->tval == TV_ARROW;
+    o_list[1] = *incoming;
+    o_list[1].iy = p_ptr->py;
+    o_list[1].ix = p_ptr->px;
+    int count = floor_context_collect_item_actions(-1, false, false,
+        actions, N_ELEMENTS(actions));
+    for (int i = 0; i < count; ++i) {
+        floor_context_action* action = &actions[i];
+        if (!floor_context_is_pickup_destination(action->kind)) continue;
+        bool is_pack = action->kind == FLOOR_CONTEXT_ACTION_PACK;
+        const char* name = is_pack ? pack : destination;
+        assert(streq(action->label, is_pack ? "Pack" : arrows ? "Quiver" : "Harness"));
+        assert(action->key == (is_pack ? 'g' : arrows ? 'v' : 'h'));
+        assert(action->token[0] == action->key && action->token[1] == ' ');
+        assert(streq(action->token + 2, name));
+        int row = floor_context_pickup_preview_destination(&preview, action, incoming);
+        assert(prefix(preview.labels[row], name));
+        if (arrows && is_pack) {
+            const char* summary = strchr(preview.labels[row], '\n');
+            assert(summary && strstr(summary, "0") && !strstr(summary, "Pack"));
+            assert(strstr(summary, streq(ui_language(), "uk") ? "стріл" : "стрел"));
+        }
+        assert(streq(preview.labels[row + 1], empty));
+        assert(preview.options[row + 1].disabled);
+    }
+    assert(preview.count == 4);
+    assert(preview.actions[0] != preview.actions[2]);
+}
+
+static void check_localized_exchange(const char* harness, const char* pack)
+{
+    const char* key = "You move %s to your %s and %s to your %s.";
+    const char* translated = ui_message_text(key);
+    assert(!streq(key, translated) && !streq(ui_text(key), translated));
+    for (int mode = 0; mode < 3; ++mode) {
+        /* Partial stack, whole stack, and whole equipped item. */
+        int slot = mode == 2 ? INVEN_WIELD : 1;
+        clear_items();
+        held[0] = item(2, mode == 0 ? 2 : 1, OBJECT_STORAGE_PACK, 4);
+        /* Vary the count so the log does not collapse repeated exchanges. */
+        held[slot] = item(2, mode + 1, OBJECT_STORAGE_HARNESS, 3);
+        held[slot].att = 1;
+        p_ptr->inven_cnt = mode == 2 ? 1 : 2;
+        p_ptr->equip_cnt = mode == 2 ? 1 : 0;
+        object_type moved = item(2, 1, OBJECT_STORAGE_HARNESS, 4);
+        char incoming[120], outgoing[120], expected[512];
+        object_desc(incoming, sizeof(incoming), &moved, true, 3);
+        object_desc(outgoing, sizeof(outgoing), &held[slot], true, 3);
+        strnfmt(expected, sizeof(expected), translated, incoming, harness, outgoing, pack);
+        character_generated = true;
+        assert(do_cmd_move_item_to_storage_exchange(0, OBJECT_STORAGE_HARNESS, slot, 1));
+        character_generated = false;
+        assert(streq(message_str(0), expected));
+    }
 }
 
 static void render_preview(pickup_destination_preview* preview, int width,
@@ -269,7 +316,10 @@ int main(void)
     held[0] = item(3, 1, OBJECT_STORAGE_HARNESS, 70);
     p_ptr->equip_cnt = 1;
     p_ptr->inven_cnt = 1;
-    assert(drop_equipped_harness_replacement_item(INVEN_ARM, 1));
+    int replaced_slot = INVEN_ARM;
+    object_type replaced_item = held[replaced_slot];
+    wield_replacements plan = { &replaced_slot, &replaced_item, 1 };
+    assert(commit_floor_wield_replacements(&plan, -1));
     assert(!held[INVEN_ARM].k_idx);
     assert(held[0].k_idx && held[0].number == 1);
     assert(test_dropped.k_idx && test_dropped.number == 1);
@@ -374,11 +424,19 @@ int main(void)
         assert(do_cmd_move_item_to_storage(INVEN_WIELD, OBJECT_STORAGE_PACK));
         assert(player_pack_action_pending() && p_ptr->energy_use == 100);
         assert(held[INVEN_WIELD].number == 2);
-        stored_message = wielded_message = false;
+        character_generated = true;
+        int previous_messages = message_num();
+        bool stored_message = false, wielded_message = false;
         player_pack_action_process();
         assert(player_pack_action_pending() && held[INVEN_WIELD].number == 2);
         player_pack_action_process();
         assert(!player_pack_action_pending() && !held[INVEN_WIELD].k_idx);
+        character_generated = false;
+        for (int age = 0; age < message_num() - previous_messages; ++age) {
+            const char* text = message_str(age);
+            if (strstr(text, "You stored ")) stored_message = true;
+            if (strstr(text, "You were wielding ")) wielded_message = true;
+        }
         assert(mode == 0 ? wielded_message : stored_message);
         assert(mode == 0 ? !stored_message : !wielded_message);
         assert(p_ptr->equip_cnt == 0);
@@ -491,6 +549,21 @@ int main(void)
     assert(floor_items[1].number==1 && !held[0].k_idx);
     puts("PASS: Cancelling interact-here pickup spends no turn and keeps the floor item.");
 
+    ANGBAND_DIR_HELP = "lib/help";
+    clear_items();
+    ui_set_language("uk");
+    log_set_language("bg");
+    check_localized_pickup(&arrows, "Сагайдак", "Рюкзак", "Немає стріл");
+    check_localized_pickup(&dagger, "Перев’язь", "Рюкзак", "Порожньо");
+    check_localized_exchange("Тактически колан", "Раница");
+    clear_items();
+    ui_set_language("bg");
+    log_set_language("uk");
+    check_localized_pickup(&arrows, "Колчан", "Раница", "Няма стрели");
+    check_localized_pickup(&dagger, "Тактически колан", "Раница", "Празно");
+    check_localized_exchange("Перев’язь", "Рюкзак");
+    puts("PASS: Ukrainian and Bulgarian pickup previews and independent exchange logs.");
+
     return 0;
 }
 '''
@@ -531,7 +604,6 @@ def main():
         "-O0", "-g", "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source),
         "@" + str(response), "@CMakeFiles/sil-more.dir/linkLibs.rsp",
         "-Wl,--wrap=do_cmd_search_skeleton", "-Wl,--wrap=do_cmd_open_chest",
-        "-Wl,--wrap=msg_format",
         "-o", str(exe)], cwd=BUILD, env=env, check=True)
     subprocess.run([str(exe)], cwd=ROOT, env=env, check=True, timeout=30)
 

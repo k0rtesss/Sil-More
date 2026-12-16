@@ -2,7 +2,7 @@
 """Validate UI catalogue coverage and formatting for every selectable locale.
 
 English is the source fallback. German defines the shared baseline. Check
-the Russian pack against the game sources as well as that baseline.
+the Cyrillic packs against the game sources as well as that baseline.
 """
 import argparse
 import codecs
@@ -110,7 +110,7 @@ def check_effects(code, effects):
             assert source.count("%") == text.count("%"), (code, source, text)
 
 
-def check_russian_sources(catalogue):
+def check_cyrillic_sources(code, catalogue):
     """Catch missing English keys even if every other pack lacks them."""
     messages = catalogue["messages"]
     labels = catalogue["strings"] | messages
@@ -132,7 +132,7 @@ def check_russian_sources(catalogue):
                 continue
             table = story if "story" in function else (
                 messages if function in {"msg_print", "msg_format", "ui_message_text"} else labels)
-            assert key in table, ("ru", path.name, function, key)
+            assert key in table, (code, path.name, function, key)
 
     # These are data-driven. Neither call-site scanning nor comparing keys
     # across languages covers newly added deeds, terrain and archived clues.
@@ -141,19 +141,38 @@ def check_russian_sources(catalogue):
     assert deeds
     for title, description in deeds:
         for key in (title, description):
-            assert key in labels and labels[key] != key, ("ru", "achievement", key)
+            assert key in labels and labels[key] != key, (code, "achievement", key)
+    # Menu labels from data tables reach ui_text through a variable.
+    for filename, table in (("sdl-config.c", "menu_font_labels"),
+                            ("cmd/ui/cmd-ui-knowledge.c", "monster_group_text"),
+                            ("cmd/ui/cmd-ui-knowledge.c", "object_group_text")):
+        source = (ROOT / "src" / filename).read_text(encoding="utf-8")
+        array = re.search(rf"\b{table}\s*\[.*?\]\s*=\s*\{{([^}}]+)\}}", source, re.S)
+        assert array, (filename, table)
+        for key in re.findall(r'"([^"]+)"', array[1]):
+            assert key in labels, (code, filename, table, key)
+    for key in ("Normal", "Darkness", "(pick)"):
+        assert labels.get(key) not in (None, key), (code, "indirect label", key)
+    # The touch pane renders two lines. Settings, the binding warning and
+    # the illustrated tutorial all identify that same button.
+    confirm = labels["Confirm (pick)"]
+    assert confirm == f"{labels['Confirm']} {labels['(pick)']}", (code, confirm)
+    assert confirm in labels["Bind Confirm (pick) to another main-panel button first."], code
+    device = load(ROOT / f"lib/help/reference.{code}.json")["device"]
+    assert device["(pick)"] == labels["(pick)"], (code, "touch pane", "(pick)")
+
     edit = ROOT / "lib/edit"
     for line in (edit / "terrain.txt").read_text(encoding="utf-8-sig").splitlines():
         if line.startswith("N:"):
             key = line.split(":", 2)[2].strip()
-            assert key == "unused" or key in labels, ("ru", "terrain", key)
+            assert key == "unused" or key in labels, (code, "terrain", key)
     alternate = dict(load(ROOT / "lib/pref/generic_lore_environment.json")["descriptions"])
     for name in ("skeleton_note", "vault"):
         for row in (edit / f"{name}.txt").read_text(encoding="utf-8-sig").splitlines():
             if row.startswith(("M:", "C:", "O:") if name == "skeleton_note" else "H:"):
                 for key in row.split(":", {"H": 1, "M": 4}.get(row[0], 3))[-1].split("||"):
                     for text in (key, alternate[key]):
-                        assert text in story and story[text] != text, ("ru", name, text)
+                        assert text in story and story[text] != text, (code, name, text)
 
 
 def check(code, catalogue, reference):
@@ -162,8 +181,15 @@ def check(code, catalogue, reference):
         assert catalogue["language"] == code, (code, "language metadata")
     assert catalogue["strings"].keys().isdisjoint(catalogue["messages"]), code
     check_effects(code, catalogue["effects"])
-    if code == "ru":
-        check_russian_sources(catalogue)
+    if code in ("ru", "uk", "bg"):
+        check_cyrillic_sources(code, catalogue)
+        # Indirect formats and alternate story variants may have no literal
+        # call site. Preserve the additional coverage of the completed packs.
+        if code != "ru":
+            russian = load(ROOT / "lib/help/ui.ru.json")
+            for section in ("strings", "messages", "narrative", "emberfall"):
+                gaps = russian[section].keys() - catalogue[section].keys()
+                assert not gaps, (code, section, "missing Cyrillic entries", sorted(gaps)[:5])
     for key in welcome_translation_keys():
         assert key in catalogue["strings"], (code, "missing welcome translation", key)
         assert catalogue["strings"][key] != key, (code, "untranslated welcome text", key)

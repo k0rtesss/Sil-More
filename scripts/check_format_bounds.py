@@ -52,6 +52,8 @@ int main(void)
     assert(strcmp(output, "  Орк Ярость Ёж волк") == 0);
     strnfmt(output, sizeof(output), "%^s %^s %^s", "Моргот", "жар", "影");
     assert(strcmp(output, "Моргот Жар 影") == 0);
+    strnfmt(output, sizeof(output), "%^s %^s %^s %^s %^s", "ґанок", "є", "і", "їжак", "ѝ");
+    assert(strcmp(output, "Ґанок Є І Їжак Ѝ") == 0);
     puts("Formatter zero-capacity, wide numeric fields, canaries, extensions and append: PASS");
     return 0;
 }

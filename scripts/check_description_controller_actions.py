@@ -120,6 +120,25 @@ static void checks(void)
         pointer_action("самоцвет",'i');
         pointer_action("<B> ",ESCAPE);
     }
+    const char *languages[] = {"ru", "uk", "bg"};
+    for (unsigned i=0;i<N_ELEMENTS(languages);i++) {
+        char pickup[64], close[64], footer[160], label[80];
+        ui_set_language(languages[i]);
+        strnfmt(pickup,sizeof(pickup),ui_text("Space %s"),ui_text("Pack"));
+        strnfmt(close,sizeof(close),"Esc %s",ui_text("Close"));
+        strnfmt(footer,sizeof(footer),"%s  %s",pickup,close);
+        object_info_screen_action translated[]={{' ',pickup},{ESCAPE,close}};
+        config.input_ui_mode=SDL_INPUT_UI_MODE_PLATFORM;
+        fixture_footer(footer,translated,2);
+        assert(sdl_description_overlay_footer_action_label(' ',label,sizeof(label)));
+        assert(streq(label,ui_text("Pack")));
+        pointer_action(pickup,' ');
+        config.input_ui_mode=SDL_INPUT_UI_MODE_CONTROLLER;
+        fixture_footer(footer,translated,2);
+        assert(sdl_description_overlay_footer_action_label(' ',label,sizeof(label)));
+        assert(streq(label,ui_text("Pack")));
+        pointer_action("<A> ",' ');pointer_action("<B> ",ESCAPE);
+    }
     ui_set_language("en");
     /* A stale footer cannot turn a different modal's confirm into pickup. */
     fixture_footer("Space Pick Up",&all[1],1);

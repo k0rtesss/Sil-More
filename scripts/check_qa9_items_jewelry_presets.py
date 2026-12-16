@@ -14,6 +14,8 @@ OUT = ROOT / 'scripts/output/qa9-items-jewelry-presets'
 
 CHECKS = r'''
 #include "ui/question.h"
+#include "ui/ui-language.h"
+int sdl_combat_overlay_jewelry_preset_label(char *label, size_t size);
 #include "init/init2-internal.h"
 #undef assert
 #define assert(expr) do { if (!(expr)) { fprintf(stderr,"Assertion failed: %s line %d\n",#expr,__LINE__); exit(1); } } while (0)
@@ -57,6 +59,19 @@ static void check_presets(void)
     prep(&inventory[INVEN_RIGHT],TV_RING,SV_RING_SECRETS);
     prep(&inventory[INVEN_NECK],TV_AMULET,SV_AMULET_REGENERATION);
     assert(jewelry_preset_store_current(0));
+    const char *languages[] = { "ru", "uk", "bg", "en" };
+    const char *labels[] = { "Набор 1", "Набір 1", "Комплект 1", "Set 1" };
+    for (size_t i = 0; i < N_ELEMENTS(languages); ++i) {
+        char label[JEWELRY_PRESET_NAME_MAX + 16];
+        ui_set_language(languages[i]);
+        assert(sdl_combat_overlay_jewelry_preset_label(label, sizeof(label)) == 0);
+        assert(streq(label, labels[i]));
+        assert(jewelry_preset_set_name(0, "Сяйво"));
+        assert(sdl_combat_overlay_jewelry_preset_label(label, sizeof(label)) == 0);
+        assert(streq(label, "1:Сяйво"));
+        assert(jewelry_preset_set_name(0, ""));
+    }
+    puts("Localized jewelry overlay and custom set names PASS.");
     object_copy(&inventory[0],&inventory[INVEN_LEFT]);
     object_copy(&inventory[1],&inventory[INVEN_RIGHT]);
     object_copy(&inventory[2],&inventory[INVEN_NECK]);
@@ -137,11 +152,12 @@ def main():
     prefix = ENGINE_FIXTURE[:ENGINE_FIXTURE.index('static const char* guids[]')]
     prefix += fixture_function('terminal_extra') + '\n'
     init = ENGINE_FIXTURE[ENGINE_FIXTURE.index('int main(int argc,char** argv)'):]
-    init = init[:init.index('    check_templates();')]
+    init = init[:init.index('    check_templates();')].replace('assert(argc==3);', 'assert(argc==4);')
     source = OUT / 'check.c'
     source.write_text(prefix + CHECKS + init +
+                      '    ANGBAND_DIR_HELP=argv[3];\n'
                       '    assert(init_flavor_info()==0); flavor_init();\n'
-                      '    check_presets(); check_expandable_preset(); SDL_Quit(); return 0;\n}\n',
+                      '    check_presets(); check_expandable_preset(); ui_language_cleanup(); SDL_Quit(); return 0;\n}\n',
                       encoding='utf-8')
     sources = ('src/cmd/item/cmd-item-core.c', 'src/object/object-place.c')
     excluded = ('/src/main.c.obj', *(f'/{path}.obj' for path in sources))
@@ -163,7 +179,7 @@ def main():
                     '-Wl,--wrap=tutorial_game_action_allowed', '-Wl,--wrap=ui_question_ask',
                     '-o', str(exe)], cwd=BUILD, env=env, check=True)
     with tempfile.TemporaryDirectory(prefix='fixture-', dir=OUT) as state:
-        subprocess.run([str(exe), str(ROOT / 'lib/edit'), state], cwd=state,
+        subprocess.run([str(exe), str(ROOT / 'lib/edit'), state, str(ROOT / 'lib/help')], cwd=state,
                        env=env, check=True, timeout=15)
 
 

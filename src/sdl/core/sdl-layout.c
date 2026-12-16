@@ -2006,7 +2006,8 @@ void sdl_left_panel_compact_metrics_for_view(const sdl_view* view,
             const object_type* ring = preset >= 0
                 ? jewelry_preset_object(preset, JEWELRY_PRESET_SLOT_LEFT)
                 : NULL;
-            width = (int)strlen(label) + (ring && ring->k_idx ? 2 : 0);
+            width = utf8_display_width_n(label, (int)strlen(label))
+                + (ring && ring->k_idx ? 2 : 0);
         }
         /* Empty light/weapon rows and unmatched jewelry presets need no space. */
         if (row_mode && config.bigger_font && width <= 0
@@ -2460,7 +2461,7 @@ int sdl_combat_overlay_jewelry_preset_label(char* label, size_t size)
             if (name && name[0])
                 strnfmt(label, size, "%d:%s", preset + 1, name);
             else
-                strnfmt(label, size, "Set %d", preset + 1);
+                strnfmt(label, size, ui_text("Set %d"), preset + 1);
             return preset;
         }
     }

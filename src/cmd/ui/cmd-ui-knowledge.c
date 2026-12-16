@@ -1269,9 +1269,9 @@ static object_type* supply_entry_display_object(const supply_list_entry* entry,
         o_ptr = fake;
     }
 
-    /* The quantity has its own column (or metadata row). A Russian
-     * label without a preceding numeral uses the dictionary form. */
-    if ((entry->single_item_display || streq(item_language(), "ru"))
+    /* The quantity has its own column (or metadata row). Use the
+     * dictionary form for a Cyrillic label without a preceding numeral. */
+    if ((entry->single_item_display || language_is_cyrillic(item_language()))
         && o_ptr && fake && o_ptr->k_idx && o_ptr->number > 1)
     {
         if (o_ptr != fake)
@@ -10962,7 +10962,7 @@ void do_cmd_knowledge_browser_page(int page)
             {
                 selected_artefact = artefact_idx[state.entry_cur[page]];
                 strnfmt(status, sizeof(status), ui_text("%d artefact%s in %s."),
-                    artefact_cnt, (artefact_cnt == 1 || streq(ui_language(), "ru")) ? "" : "s",
+                    artefact_cnt, (artefact_cnt == 1 || language_is_cyrillic(ui_language())) ? "" : "s",
                     ui_text(object_group_text[artefact_grp_idx[state.group_cur[page]]]));
             }
             else
@@ -11120,14 +11120,14 @@ void do_cmd_knowledge_browser_page(int page)
                 if ((obj->type == OBJ_NORMAL) && k_info[obj->idx].aware)
                 {
                     strnfmt(status, sizeof(status), ui_text("%d object%s in %s. Recall available."),
-                        object_cnt, (object_cnt == 1 || streq(ui_language(), "ru")) ? "" : "s",
+                        object_cnt, (object_cnt == 1 || language_is_cyrillic(ui_language())) ? "" : "s",
                         ui_text(object_group_text[object_grp_idx[state.group_cur[page]]]));
                 }
                 else
                 {
                     strnfmt(status, sizeof(status),
                         ui_text("%d object%s in %s. Recall works for identified base items."),
-                        object_cnt, (object_cnt == 1 || streq(ui_language(), "ru")) ? "" : "s",
+                        object_cnt, (object_cnt == 1 || language_is_cyrillic(ui_language())) ? "" : "s",
                         ui_text(object_group_text[object_grp_idx[state.group_cur[page]]]));
                 }
             }

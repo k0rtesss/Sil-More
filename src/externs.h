@@ -906,7 +906,7 @@ typedef struct floor_context_action
     int key;
     byte attr;
     char label[32];
-    char token[40];
+    char token[64];
 } floor_context_action;
 
 extern int floor_context_collect_item_actions(int floor_item,

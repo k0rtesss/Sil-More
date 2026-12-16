@@ -95,7 +95,7 @@ def check(language, locale, english, keys):
             count += 1
     for group in ("strings", "patterns"):
         expected = keys[group]
-        if group == "strings" and (language == "ru" or ATTACK_SUMMARY in locale[group]):
+        if group == "strings" and (language in ("ru", "uk", "bg") or ATTACK_SUMMARY in locale[group]):
             # The first-attack fallback can precede a detailed roll. Other
             # locales still use the English summary until their packs add it.
             expected = expected | {ATTACK_SUMMARY}
@@ -122,7 +122,13 @@ def main():
     keys["strings"].remove(ATTACK_SUMMARY)
     references = {code: json.loads((help_dir / f"reference.{code}.json").read_text(encoding="utf-8"))
                   for code in LANGUAGES}
-    expected_help = set(references["ru"]["help"])
+    # Cyrillic packs additionally localize individual colored phrases and
+    # keyboard-only captions. Every language must retain the shared rows.
+    shared_help = set(references["de"]["help"])
+    cyrillic_help = set(references["ru"]["help"])
+    assert shared_help <= cyrillic_help
+    assert {"Inventory Browser", "use / equip", "preview details", "15 Silmarils",
+            "does not create a checkpoint", "critical dice"} <= cyrillic_help
     expected_device = set(references["ru"]["device"]) | set(locales["ru"].get("device", {}))
     string_literal = r'"(?:\\.|[^"\\])*"'
     for path in ("src/birth/birth-skills.c", "src/sdl/input/sdl-touch-tutorial.c"):
@@ -154,13 +160,15 @@ def main():
             help_line = "- Inventory offers Move to Harness or Store in Pack for suitable gear."
             assert label in reference["help"][help_line], (code, "inventory help", label)
         device = {**reference.get("device", {}), **locale.get("device", {})}
+        cyrillic = code in ("ru", "uk", "bg")
+        expected_help = cyrillic_help if cyrillic else shared_help
         assert set(reference["help"]) == expected_help, (code, "help pages")
         assert set(device) == expected_device, (code, "device tutorials")
         for source, translated in reference["help"].items():
             binding = HELP_KEY_BINDING.search(source)
             assert not binding or binding[0] in translated, (code, source, "keyboard shortcut")
         themed = reference["emberfall"]["help"]
-        assert themed.keys() == references["ru"]["emberfall"]["help"].keys(), code
+        assert themed.keys() == references["ru" if cyrillic else "de"]["emberfall"]["help"].keys(), code
         assert themed.keys() <= reference["help"].keys(), code
         for source, translated in (*reference["help"].items(), *themed.items(), *device.items()):
             check_alphabet(code, translated, source, source)

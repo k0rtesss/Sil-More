@@ -6,6 +6,7 @@
 /* The interface uses the same supported locales as tutorials and help, with
  * its own preference. Unsupported codes select English. */
 const char *ui_language(void);
+bool language_is_cyrillic(const char *code);
 const char *ui_preferred_language(void);
 void ui_set_language(const char *code);
 void ui_preview_language(const char *code);
@@ -68,6 +69,8 @@ void disease_remedy_list(char *out, size_t size, const char *specific,
  * before formatting so names, bindings, and other arguments stay intact.
  * Translated strings remain valid until ui_language_cleanup(). */
 const char *ui_text(const char *english);
+/* Strip the printed Space key from a floor action for touch/controller UI. */
+const char *ui_space_action_label(const char *token);
 /* For final rendering only. Canonical template lookups still use lore_text. */
 const char *ui_render_text(const char *text);
 /* Plain text from curses.txt, including the selected world's lore. */

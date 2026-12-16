@@ -16,7 +16,7 @@ static void capitalize_initial(char* text)
     if (*p < 0x80)
         *p = (unsigned char)toupper(*p);
     else
-        utf8_russian_initial_case((char*)p, true);
+        utf8_cyrillic_initial_case((char*)p, true);
 }
 
 /*

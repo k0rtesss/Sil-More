@@ -25,7 +25,7 @@ static void string_lower(char* buf)
         if ((unsigned char)*s < 0x80)
             *s = tolower((unsigned char)*s);
         else
-            utf8_russian_initial_case(s, false);
+            utf8_cyrillic_initial_case(s, false);
     }
 }
 

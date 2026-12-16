@@ -1,6 +1,7 @@
 #include "angband.h"
 #include "externs.h"
 #include "game/progress-reset.h"
+#include "ui/ui-language.h"
 #include "fs/path.h"
 #include "log/log.h"
 #include <SDL3/SDL.h>
@@ -450,25 +451,26 @@ bool sil_progress_reset_request_restart(char* error, size_t error_size)
         || !reset_same_path(apex, reset_runtime_apex)
         )
     {
-        SDL_strlcpy(error, "Reset is unavailable with custom progress directories. "
-            "Relaunch the app with its normal directories and try again.", error_size);
+        SDL_utf8strlcpy(error, ui_text("Reset is unavailable with custom progress directories. "
+            "Relaunch the app with its normal directories and try again."), error_size);
         return false;
     }
     if (!reset_check_roots() || !reset_write_marker("pending\n"))
     {
-        strnfmt(error, error_size, "Could not prepare the reset: %s", SDL_GetError());
+        strnfmt(error, error_size, ui_text("Could not prepare the reset: %s"), SDL_GetError());
         return false;
     }
     reset_restarting = true;
     if (!reset_launch_app())
     {
-        strnfmt(error, error_size, "Could not restart the app: %s", SDL_GetError());
+        strnfmt(error, error_size, ui_text("Could not restart the app: %s"), SDL_GetError());
         reset_restarting = false;
         /* Preserve any previous opt-out from importing legacy install saves. */
         bool cancelled = reset_skip_import ? reset_write_marker("complete\n")
             : SDL_RemovePath(reset_marker);
         if (!cancelled)
-            SDL_strlcat(error, " The reset remains queued. Reopen the app to finish it.", error_size);
+            SDL_strlcat(error, ui_text(" The reset remains queued. Reopen the app to finish it."),
+                error_size);
         return false;
     }
     quit(NULL);

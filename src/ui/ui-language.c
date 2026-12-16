@@ -242,6 +242,11 @@ static const char *find_text(const ui_catalogue_index *index, const char *englis
     return english;
 }
 
+bool language_is_cyrillic(const char *code)
+{
+    return streq(code, "ru") || streq(code, "uk") || streq(code, "bg");
+}
+
 const char *ui_language(void)
 {
     size_t count;
@@ -376,12 +381,17 @@ const char *character_display_name(int id, const char *saved_name)
  * in its original form so changing languages never renames an artefact. */
 void character_forged_name(char *out, size_t size, const char *stored)
 {
-    if (p_ptr && op_ptr && streq(item_language(), "ru")
+    if (p_ptr && op_ptr && language_is_cyrillic(item_language())
         && prefix(stored, "of ") && streq(stored + 3, op_ptr->full_name))
     {
         int id = p_ptr->pcharacter;
+        if (streq(item_language(), "bg"))
+        {
+            strnfmt(out, size, "на %s", character_display_name(id, op_ptr->full_name));
+            return;
+        }
         if (character_exists(id) && streq(op_ptr->full_name, c_name + c_info[id].name)
-            && streq(character_language(), "ru"))
+            && streq(character_language(), item_language()))
         {
             const char *owner = character_field(id, "genitive");
             if (owner)
@@ -676,6 +686,17 @@ static const char *catalogue_text(size_t index, const char *english)
 const char *ui_text(const char *english)
 {
     return catalogue_text(language_index, english);
+}
+
+const char *ui_space_action_label(const char *token)
+{
+    if (!token) return NULL;
+    if (prefix(token, "Space ")) return token + strlen("Space ");
+    const char *pattern = ui_text("Space %s");
+    const char *slot = strstr(pattern, "%s");
+    if (!slot || slot == pattern || slot[2]) return NULL;
+    size_t prefix_size = (size_t)(slot - pattern);
+    return !strncmp(token, pattern, prefix_size) ? token + prefix_size : NULL;
 }
 
 static const char *catalogue_story(size_t index, const char *english)

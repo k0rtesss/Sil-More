@@ -418,7 +418,10 @@ static bool floor_context_add_action(floor_context_action actions[],
     action->kind = kind;
     action->key = key;
     action->attr = attr;
-    SDL_strlcpy(action->label, label, sizeof(action->label));
+    /* Action labels also identify the command for touch routing. Translate
+     * only the visible token, keeping the lookup key intact. */
+    SDL_utf8strlcpy(action->label, label, sizeof(action->label));
+    label = ui_text(label);
     if (key == ESCAPE)
         strnfmt(action->token, sizeof(action->token), "Esc %s", label);
     else if (key == ' ')
@@ -717,13 +720,14 @@ static bool floor_context_primary_popup_action(int floor_item,
 static int choose_arrow_move_quantity(const object_type* o_ptr,
     cptr destination, int maximum, bool partial_fit)
 {
-    char o_name[80];
-    char prompt[192];
+    char o_name[256];
+    char prompt[512];
 
     if (!o_ptr || !o_ptr->k_idx || o_ptr->number <= 0 || maximum <= 0)
         return 0;
 
     maximum = MIN(maximum, o_ptr->number);
+    destination = ui_text(destination);
     object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
     if (partial_fit)
     {
@@ -769,7 +773,7 @@ static bool replace_quiver_arrows(int requested, int item)
             entry_slots[count] = i;
             object_choice_entry_make(&entries[count], handles[i], candidate,
                 label, handles[i] == player_quiver_selected_arrow_slot()
-                    ? ui_text("Active") : "Quiver");
+                    ? ui_text("Active") : ui_text("Quiver"));
             count++;
         }
 
@@ -1037,7 +1041,7 @@ bool do_cmd_context_square_action_popup(void)
                 cptr pickup_name = object_can_store_directly_in_pack(o_ptr)
                     ? "Pack" : "Pick Up";
 
-                sdl_question_menu_add_button('g', pickup_name,
+                sdl_question_menu_add_button('g', ui_text(pickup_name),
                     streq(pickup_name, "Pack")
                         ? TERM_L_BLUE : TERM_L_WHITE);
             }
@@ -1045,7 +1049,7 @@ bool do_cmd_context_square_action_popup(void)
     }
     else
     {
-        sdl_question_menu_add_button(' ', context_label, TERM_L_WHITE);
+        sdl_question_menu_add_button(' ', ui_text(context_label), TERM_L_WHITE);
     }
 
     sdl_question_menu_finish();
@@ -1222,7 +1226,8 @@ bool touch_shortcut_context_action(int binding, bool description_open,
     int key = binding;
     int floor_interaction = 0;
     const char* name = NULL;
-    char context_name[32];
+    char context_name[64];
+    floor_context_action selected;
     environment_bridge_job bridge_job;
 
     if (!character_dungeon || !p_ptr || !p_ptr->playing || p_ptr->is_dead)
@@ -1231,7 +1236,6 @@ bool touch_shortcut_context_action(int binding, bool description_open,
     if (binding == ' ') {
         if (description_open) {
             int floor_item = first_floor_item_under_player();
-            floor_context_action selected;
 
             key = ' ';
             if (!floor_item)
@@ -1313,7 +1317,6 @@ bool touch_shortcut_context_action(int binding, bool description_open,
         name = ui_text("Go Down");
     } else if (binding == 'u') {
         int floor_item = first_floor_item_under_player();
-        floor_context_action selected;
 
         if (description_open && floor_item != 0
             && floor_context_primary_popup_action(floor_item, &selected))
@@ -1332,7 +1335,6 @@ bool touch_shortcut_context_action(int binding, bool description_open,
         key = 'x';
         if (description_open) {
             int floor_item = first_floor_item_under_player();
-            floor_context_action selected;
 
             if (floor_item != 0
                 && floor_context_primary_popup_action(floor_item, &selected))
@@ -1354,7 +1356,7 @@ bool touch_shortcut_context_action(int binding, bool description_open,
     if (out_key)
         *out_key = key;
     if (label && label_len)
-        strnfmt(label, label_len, "%s", name);
+        SDL_utf8strlcpy(label, name, label_len);
     return true;
 }
 
@@ -2337,7 +2339,7 @@ bool do_cmd_move_item_to_storage_exchange(int item, byte target_storage,
         source_name = source_storage == OBJECT_STORAGE_HARNESS
             ? "Harness" : "Pack";
         msg_format("You move %s to your %s and %s to your %s.",
-            incoming_name, target_name, outgoing_name, source_name);
+            incoming_name, log_text(target_name), outgoing_name, log_text(source_name));
 
         p_ptr->notice |= PN_COMBINE | PN_REORDER;
         p_ptr->update |= PU_BONUS;
@@ -2384,7 +2386,7 @@ bool do_cmd_move_item_to_storage_exchange(int item, byte target_storage,
 
         tutorial_game_action_done("ready", &incoming_copy);
         msg_format("You move %s to your %s and %s to your %s.",
-            incoming_name, "Harness", outgoing_name, "Pack");
+            incoming_name, log_text("Harness"), outgoing_name, log_text("Pack"));
 
         p_ptr->notice |= PN_COMBINE | PN_REORDER;
         p_ptr->update |= PU_BONUS;
@@ -2418,7 +2420,7 @@ bool do_cmd_move_item_to_storage_exchange(int item, byte target_storage,
     source_name = source_storage == OBJECT_STORAGE_HARNESS
         ? "Harness" : "Pack";
     msg_format("You move %s to your %s and %s to your %s.", incoming_name,
-        target_name, outgoing_name, source_name);
+        log_text(target_name), outgoing_name, log_text(source_name));
 
     p_ptr->notice |= PN_COMBINE | PN_REORDER;
     p_ptr->update |= PU_BONUS;

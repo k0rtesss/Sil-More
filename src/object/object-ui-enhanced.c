@@ -823,7 +823,7 @@ comparisons_done:
             {
                 context_action->key = 'x';
                 strnfmt(context_action->token, sizeof(context_action->token),
-                    "x %s", context_action->label);
+                    "x %s", ui_text(context_action->label));
             }
             else if (description_floor_action_is_pickup(context_action->kind))
             {
@@ -832,11 +832,10 @@ comparisons_done:
 
                 context_action->kind = FLOOR_CONTEXT_ACTION_PICKUP_CONTEXT;
                 context_action->key = ' ';
-                if (pickup_count > 1)
-                    SDL_strlcpy(context_action->label, ui_text("Pick Up..."),
-                        sizeof(context_action->label));
+                cptr pickup = pickup_count > 1 ? ui_text("Pick Up...")
+                    : ui_text(context_action->label);
                 strnfmt(context_action->token, sizeof(context_action->token),
-                    ui_text("Space %s"), context_action->label);
+                    ui_text("Space %s"), pickup);
                 pickup_added = true;
             }
 

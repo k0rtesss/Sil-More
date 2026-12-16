@@ -8497,7 +8497,7 @@ static SDL_FRect sdl_char_sheet_icon_book_footer_rect(TTF_Font* font,
 static bool sdl_char_sheet_chronicle(void);
 
 /* Compact controls have fixed space even when the reading text uses Big Font. */
-static TTF_Font* sdl_char_sheet_fit_book_control(TTF_Font* font, cptr label,
+static TTF_Font* sdl_char_sheet_fit_compact_control(TTF_Font* font, cptr label,
     int slot, float width, float height)
 {
     int text_w = 0, text_h = 0;
@@ -8581,7 +8581,7 @@ static void sdl_char_sheet_draw_book_page_controls(TTF_Font* prompt_font,
                 SDL_RenderRect(g_state.renderer, &rect);
                 cptr label = ui_text(labels[i]);
                 TTF_Font* font = (chronicle || icon_book)
-                    ? sdl_char_sheet_fit_book_control(prompt_font, label,
+                    ? sdl_char_sheet_fit_compact_control(prompt_font, label,
                         g_sdl_character_sheet_prompt_slot, rect.w - gap, rect.h)
                     : prompt_font;
                 sdl_char_sheet_draw_button_text(font, label,
@@ -8614,7 +8614,7 @@ static void sdl_char_sheet_draw_book_page_controls(TTF_Font* prompt_font,
                 prompt_y, content_w * fractions[i], prompt_h };
             cptr label = ui_text(labels[i]);
             rect = sdl_char_sheet_icon_book_footer_rect(prompt_font, label, rect);
-            TTF_Font* font = sdl_char_sheet_fit_book_control(prompt_font, label,
+            TTF_Font* font = sdl_char_sheet_fit_compact_control(prompt_font, label,
                 g_sdl_character_sheet_prompt_slot, rect.w, rect.h);
             sdl_char_sheet_draw_button_text(font, label,
                 i == 1 ? TERM_L_GREEN : TERM_L_BLUE, &rect);
@@ -8921,7 +8921,7 @@ static void sdl_char_sheet_draw_book_page_controls(TTF_Font* prompt_font,
         }
         if (chronicle)
         {
-            close_font = sdl_char_sheet_fit_book_control(close_font, label,
+            close_font = sdl_char_sheet_fit_compact_control(close_font, label,
                 g_sdl_character_sheet_prompt_slot, cw, close_h);
             (void)sdl_char_sheet_draw_button_text(close_font, label, a, &r);
         }
@@ -9610,7 +9610,10 @@ void sdl_char_sheet_draw_menu_row(TTF_Font* font, cptr text, byte attr,
                 border.b, border.a);
             SDL_RenderRect(g_state.renderer, &btn);
 
-            drawn = sdl_char_sheet_draw_button_text(btn_font, ui_text("Reset"),
+            cptr reset = ui_text("Reset");
+            btn_font = sdl_char_sheet_fit_compact_control(btn_font, reset,
+                SDL_STORY_FONT_SLOT_MENU, label_rect.w, label_rect.h);
+            drawn = sdl_char_sheet_draw_button_text(btn_font, reset,
                 reset_hover ? TERM_DARK : TERM_L_WHITE, &label_rect);
             (void)drawn;
 
@@ -15674,13 +15677,16 @@ void sdl_char_sheet_render_book_page(int page, float canvas_h,
             int px = sdl_menu_role_font_px(SDL_UI_FONT_CONTROL);
             TTF_Font* font = sdl_story_font_for_height_slot(px, SDL_STORY_FONT_SLOT_MENU);
             int w = 0, h = 0;
-            TTF_GetStringSizeWrapped(font,"Chapters",0,MAX(1,(int)width),&w,&h);
+            cptr chapters = ui_text("Chapters");
+            TTF_GetStringSizeWrapped(font, chapters, 0, MAX(1, (int)width), &w, &h);
             SDL_FRect rect = { x,top_y,width,MAX((float)sdl_ui_min_tap_px(),h + sdl_ui_density_scale()*8) };
             SDL_SetRenderDrawColor(g_state.renderer,20,28,36,255);
             SDL_RenderFillRect(g_state.renderer,&rect);
             SDL_SetRenderDrawColor(g_state.renderer,90,103,111,255);
             SDL_RenderRect(g_state.renderer,&rect);
-            sdl_char_sheet_draw_button_text(font,"Chapters",TERM_L_BLUE,&rect);
+            font = sdl_char_sheet_fit_compact_control(font, chapters,
+                SDL_STORY_FONT_SLOT_MENU, rect.w, rect.h);
+            sdl_char_sheet_draw_button_text(font, chapters, TERM_L_BLUE, &rect);
             g_sdl_character_sheet_screen.narrative_contents_body_px = sdl_menu_role_font_px(SDL_UI_FONT_BODY);
             if (register_hits)
                 sdl_char_sheet_add_select_button_hit(rect,SDL_CHAR_SHEET_CONTENTS_PICKER);
@@ -18715,7 +18721,7 @@ static void sdl_char_sheet_draw_story_lamp(float x, float y, float w,
                 counter_box.y, help_w, counter_box.h };
         }
     }
-    TTF_Font* counter_font = sdl_char_sheet_fit_book_control(label_font, counter,
+    TTF_Font* counter_font = sdl_char_sheet_fit_compact_control(label_font, counter,
         SDL_STORY_FONT_SLOT_NARRATIVE, counter_box.w, counter_box.h);
     bottom = MIN(y + h * 0.800f, counter_box.y - h * 0.04f);
     vessel_h = MAX(1.0f, bottom - top);
@@ -18891,7 +18897,7 @@ static void sdl_char_sheet_draw_story_lamp(float x, float y, float w,
     if (choice >= 0) {
         byte attr = g_sdl_character_sheet_screen.hover_choice == choice
             ? TERM_WHITE : TERM_L_GREEN;
-        TTF_Font* help_font = sdl_char_sheet_fit_book_control(label_font, help,
+        TTF_Font* help_font = sdl_char_sheet_fit_compact_control(label_font, help,
             SDL_STORY_FONT_SLOT_NARRATIVE, help_box.w, help_box.h);
 
         (void)sdl_char_sheet_draw_button_text(help_font, help, attr, &help_box);

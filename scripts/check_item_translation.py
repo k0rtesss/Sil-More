@@ -255,11 +255,16 @@ static void check_items(void)
         o.number = 22;
         object_desc(buf, sizeof(buf), &o, true, 0);
         assert(prefix(buf, "22 "));
-        if (streq(locales[i].code, "ru")) {
-            assert(streq(buf, "22 стрелы"));
+        if (streq(locales[i].code, "ru") || streq(locales[i].code, "uk") || streq(locales[i].code, "bg")) {
             const int counts[] = {1, 2, 5, 11, 12, 14, 21, 24, 25};
-            const char *names[] = {"Стрела", "2 стрелы", "5 стрел", "11 стрел", "12 стрел",
-                                   "14 стрел", "21 стрела", "24 стрелы", "25 стрел"};
+            const char *ru[] = {"Стрела", "2 стрелы", "5 стрел", "11 стрел", "12 стрел",
+                                "14 стрел", "21 стрела", "24 стрелы", "25 стрел"};
+            const char *uk[] = {"Стріла", "2 стріли", "5 стріл", "11 стріл", "12 стріл",
+                                "14 стріл", "21 стріла", "24 стріли", "25 стріл"};
+            const char *bg[] = {"Стрела", "2 стрели", "5 стрели", "11 стрели", "12 стрели",
+                                "14 стрели", "21 стрели", "24 стрели", "25 стрели"};
+            const char **names = streq(locales[i].code, "uk") ? uk :
+                                 streq(locales[i].code, "bg") ? bg : ru;
             for (size_t j = 0; j < N_ELEMENTS(counts); ++j) {
                 o.number = counts[j];
                 object_desc(buf, sizeof(buf), &o, true, 0);
