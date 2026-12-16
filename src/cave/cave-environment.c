@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "externs.h"
+#include "ui/ui-language.h"
 #include "cave/cave-environment.h"
 #include "cave/cave-events.h"
 #include "cave/cave-bridge.h"
@@ -959,18 +960,28 @@ bool cave_environment_describe(int y,int x,char* text,size_t size)
     text[0]='\0';
     if(!state.ready||!in_bounds_fully(y,x)||!(cave_info[y][x]&CAVE_SEEN))return false;
     environment_cell* c=&cells[y][x];
-    if(c->pending_feat)strnfmt(text,size,"Unstable: %s",c->pending_feat==FEAT_CHASM?"the ground is splitting":
-        c->pending_feat==FEAT_RUBBLE?"stone is crumbling":
-        (c->pending_feat==FEAT_DAMAGED_WALL||c->pending_feat==FEAT_CRACKED_QUARTZ)?"cracks are spreading":c->pending_feat==FEAT_LAVA?"lava is rising":"a flood is approaching");
-    else if(c->flags&ENV_BRIDGE)strnfmt(text,size,"%s crossing: %s%s",c->material==ENV_BRIDGE_WOOD?"Wooden":"Stone",
-        !c->integrity?"destroyed":c->integrity<=25?"failing":c->integrity<100?"damaged":"sound",c->work?" (repairs underway)":"");
-    else if(c->flags&ENV_FLOOR_ICE)strnfmt(text,size,"Frozen coating over solid ground");
-    else if(cave_feat[y][x]==FEAT_RUBBLE&&c->due)
-        strnfmt(text,size,"Loose rubble is gradually clearing at the exposed edge");
-    else if(cave_feat[y][x]==FEAT_FLOOR&&(c->flags&ENV_DEPOSIT)&&c->owner
-        &&sources[c->owner-1].feature==FEAT_LAVA&&liquid(c->base_feat)!=FEAT_LAVA)
-        strnfmt(text,size,"Cooled lava crust; renewed flow can cover it again");
-    else if(c->work)strnfmt(text,size,"A crossing is being built");
+    if (c->pending_feat) {
+        cptr warning = c->pending_feat == FEAT_CHASM ? "the ground is splitting"
+            : c->pending_feat == FEAT_RUBBLE ? "stone is crumbling"
+            : (c->pending_feat == FEAT_DAMAGED_WALL || c->pending_feat == FEAT_CRACKED_QUARTZ)
+                ? "cracks are spreading"
+            : c->pending_feat == FEAT_LAVA ? "lava is rising" : "a flood is approaching";
+        strnfmt(text, size, ui_text("Unstable: %s"), ui_text(warning));
+    } else if (c->flags & ENV_BRIDGE) {
+        cptr condition = !c->integrity ? "destroyed" : c->integrity <= 25
+            ? "failing" : c->integrity < 100 ? "damaged" : "sound";
+        strnfmt(text, size, ui_text("%s crossing: %s%s"),
+            ui_text(c->material == ENV_BRIDGE_WOOD ? "Wooden" : "Stone"),
+            ui_text(condition), c->work ? ui_text(" (repairs underway)") : "");
+    } else if (c->flags & ENV_FLOOR_ICE)
+        SDL_utf8strlcpy(text, ui_text("Frozen coating over solid ground"), size);
+    else if (cave_feat[y][x] == FEAT_RUBBLE && c->due)
+        SDL_utf8strlcpy(text, ui_text("Loose rubble is gradually clearing at the exposed edge"), size);
+    else if (cave_feat[y][x] == FEAT_FLOOR && (c->flags & ENV_DEPOSIT) && c->owner
+        && sources[c->owner - 1].feature == FEAT_LAVA && liquid(c->base_feat) != FEAT_LAVA)
+        SDL_utf8strlcpy(text, ui_text("Cooled lava crust; renewed flow can cover it again"), size);
+    else if (c->work)
+        SDL_utf8strlcpy(text, ui_text("A crossing is being built"), size);
     return text[0]!='\0';
 }
 

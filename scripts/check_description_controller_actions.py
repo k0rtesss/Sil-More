@@ -18,8 +18,11 @@ HARNESS = r'''
 #include "angband.h"
 #include <assert.h>
 #include "object/object-info.h"
+#include "support/utf8.h"
+#include "ui/ui-language.h"
 #include "sdl/input/sdl-gamepad.c"
 void fixture_footer(cptr footer,const object_info_screen_action* actions,int count);
+void fixture_identify(char *buf,size_t size,int count);
 bool __wrap_sdl_overlay_pane_anchor_rect(int pane,SDL_Rect* rect)
 { (void)pane;*rect=(SDL_Rect){0,0,1024,768};return true; }
 static void expect(int key)
@@ -40,7 +43,7 @@ static void pointer_action(cptr token,int key)
     cptr text=sdl_description_overlay_footer_text(&g_description_overlay);
     cptr pos=strstr(text,token);assert(pos);
     TTF_Font* font=sdl_story_font_for_height_slot(layout.cell_h,STORY_FONT_SLOT_SECONDARY);
-    float advance=(float)(pos-text)*layout.cell_w;
+    float advance=(float)utf8_display_width_n(text,(int)(pos-text))*layout.cell_w;
     assert(!font); /* Exercise production monospace fallback hit testing. */
     float x=layout.text_x+advance+1,y=layout.footer_y+layout.cell_h/2;
     assert(sdl_description_overlay_footer_action_at(x,y)==key);
@@ -99,6 +102,25 @@ static void checks(void)
     }
     fixture_footer(NULL,NULL,0);button(SDL_GAMEPAD_BUTTON_SOUTH);expect('\r');expect(0);
     assert(strstr(sdl_description_overlay_footer_text(&g_description_overlay),"<B> Close"));
+    /* A Cyrillic action can exceed 32 bytes. Both the text and the following
+     * button must still be clickable at their visible cell positions. */
+    ui_set_language("ru");
+    const int gems[]={1,22,999,1000};
+    for (unsigned i=0;i<N_ELEMENTS(gems);i++) {
+        char id[SDL_DESCRIPTION_OVERLAY_ACTION_TOKEN_LEN],footer[160],label[80];
+        fixture_identify(id,sizeof(id),gems[i]);
+        assert(strstr(id,"Опознать")&&strstr(id,"самоцвет"));
+        assert(strstr(id,gems[i]>999?"999+":format("%d",gems[i])));
+        assert(strlen(id)>31 && id[strlen(id)-1]==')');
+        object_info_screen_action translated[]={{'i',id},{ESCAPE,ui_text("Esc close")}};
+        strnfmt(footer,sizeof(footer),"%s  %s",id,translated[1].token);
+        fixture_footer(footer,translated,2);
+        assert(sdl_description_overlay_footer_action_label('i',label,sizeof(label)));
+        assert(!strcmp(label,id+2));
+        pointer_action("самоцвет",'i');
+        pointer_action("<B> ",ESCAPE);
+    }
+    ui_set_language("en");
     /* A stale footer cannot turn a different modal's confirm into pickup. */
     fixture_footer("Space Pick Up",&all[1],1);
     g_description_overlay.interactive=false;button(SDL_GAMEPAD_BUTTON_SOUTH);expect('\r');
@@ -107,11 +129,12 @@ static void checks(void)
     assert(turn==old_turn&&playerturn==old_player_turn);
     puts("Description real SDL dispatch: all action combinations/remaps/modifiers, keyboard Return, footer/touch labels and pointer semantic IDs PASS");
 }
-int main(void)
+int main(int argc,char **argv)
 {
+    assert(argc==2);ANGBAND_DIR_HELP=argv[1];
     setbuf(stdout,NULL);log_set_quiet(true);assert(SDL_Init(SDL_INIT_EVENTS));assert(TTF_Init());
     term t;assert(!term_init(&t,80,24,256));Term_activate(&t);term_screen=&t;
-    checks();term_nuke(&t);TTF_Quit();SDL_Quit();return 0;
+    checks();ui_language_cleanup();term_nuke(&t);TTF_Quit();SDL_Quit();return 0;
 }
 '''
 
@@ -130,7 +153,10 @@ def main():
     (OUT/'gamepad.c').write_text(gamepad,encoding='utf-8')
     (OUT/'check.c').write_text(HARNESS.replace('#include "sdl/input/sdl-gamepad.c"','#include "gamepad.c"'),encoding='utf-8')
     info=(ROOT/'src/object/object-info.c').read_text()
-    (OUT/'info.c').write_text(info+'\nvoid fixture_footer(cptr f,const object_info_screen_action* a,int n){object_info_configure_footer(f,a,n);}\n',encoding='utf-8')
+    (OUT/'info.c').write_text(info+'''
+void fixture_footer(cptr f,const object_info_screen_action* a,int n){object_info_configure_footer(f,a,n);}
+void fixture_identify(char *buf,size_t size,int n){object_info_understanding_action_token(buf,size,n);}
+''',encoding='utf-8')
     cmake=BUILD/'CMakeFiles/sil-more.dir'
     objects=shlex.split((cmake/'objects1.rsp').read_text())
     exclude=('/src/main.c.obj','/src/sdl/input/sdl-gamepad.c.obj','/src/object/object-info.c.obj','/src/sdl/input/sdl-tooltips.c.obj','/src/sdl/core/sdl-events.c.obj')
@@ -143,6 +169,6 @@ def main():
         '@CMakeFiles/sil-more.dir/includes_C.rsp',str(OUT/'check.c'),str(OUT/'info.c'),str(ROOT/'src/sdl/input/sdl-tooltips.c'),str(ROOT/'src/sdl/core/sdl-events.c'),
         '@'+str(OUT/'objects.rsp'),'@CMakeFiles/sil-more.dir/linkLibs.rsp',
         '-Wl,--wrap=sdl_overlay_pane_anchor_rect','-o',str(exe)],cwd=BUILD,env=env,check=True)
-    subprocess.run([str(exe)],cwd=OUT,env=env,check=True,timeout=20)
+    subprocess.run([str(exe),str(ROOT/'lib/help')],cwd=OUT,env=env,check=True,timeout=20)
 
 if __name__=='__main__':main()

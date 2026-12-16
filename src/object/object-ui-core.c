@@ -959,7 +959,7 @@ cptr mention_use(int i)
             || i == INVEN_STAFF || i == INVEN_HORN)
         && !player_equipment_slot_counts_as_equipped(i))
     {
-        return "Harness";
+        return ui_text("Harness");
     }
 
     /* Examine the location */
@@ -984,7 +984,7 @@ cptr mention_use(int i)
         p = ui_text("Around neck");
         break;
     case INVEN_LITE:
-        p = "Light";
+        p = ui_text("Light");
         break;
     case INVEN_BODY:
         p = ui_text("On body");
@@ -1005,13 +1005,13 @@ cptr mention_use(int i)
         p = ui_text("On feet");
         break;
     case INVEN_QUIVER1:
-        p = "Quiver";
+        p = ui_text("Quiver");
         break;
     case INVEN_BELT:
         p = ui_text("Belt");
         break;
     case INVEN_HORN:
-        p = "Horn";
+        p = ui_text("Horn");
         break;
     default:
         p = ui_text("In pack");
@@ -1356,7 +1356,7 @@ void display_inven(void)
         if (o_ptr->weight)
         {
             int wgt = o_ptr->weight * o_ptr->number;
-            sprintf(tmp_val, "%3d.%1d lb", wgt / 10, wgt % 10);
+            strnfmt(tmp_val, sizeof(tmp_val), ui_text("%3d.%1d lb"), wgt / 10, wgt % 10);
             if (use_story_font)
                 story_print_text_grid(i, col, 8, attr, tmp_val);
             else
@@ -1508,7 +1508,7 @@ void display_equip(void)
         if (o_ptr->weight)
         {
             int wgt = o_ptr->weight * o_ptr->number;
-            sprintf(tmp_val, "%3d.%1d lb ", wgt / 10, wgt % 10);
+            strnfmt(tmp_val, sizeof(tmp_val), ui_text("%3d.%1d lb "), wgt / 10, wgt % 10);
             if ((i >= INVEN_BODY) && (i <= INVEN_FEET))
             {
                 if (use_story_font)
@@ -2069,7 +2069,7 @@ void draw_equipment_story_rows(int col, int entry_count, int* out_index,
         {
             int wgt = o_ptr->weight * o_ptr->number;
             char weight_buf[16];
-            strnfmt(weight_buf, sizeof(weight_buf), "%2d.%1d lb", wgt / 10, wgt % 10);
+            strnfmt(weight_buf, sizeof(weight_buf), ui_text("%2d.%1d lb"), wgt / 10, wgt % 10);
             int weight_width = label_col - weight_col;
             if (weight_width < 1)
                 weight_width = 1;
@@ -2315,7 +2315,7 @@ void show_inven(void)
             {
                 int wgt = is_supply_summary ? supplies_limit_weight()
                     : (cur_obj->weight * cur_obj->number);
-                strnfmt(weight_buf, sizeof(weight_buf), "%2d.%1d lb", wgt / 10, wgt % 10);
+                strnfmt(weight_buf, sizeof(weight_buf), ui_text("%2d.%1d lb"), wgt / 10, wgt % 10);
                 weight_ptr = weight_buf;
             }
 
@@ -2368,7 +2368,7 @@ void show_inven(void)
                 wgt = supplies_limit_weight();
             else
                 wgt = cur_obj->weight * cur_obj->number;
-            sprintf(tmp_val, "%3d.%1d lb", wgt / 10, wgt % 10);
+            strnfmt(tmp_val, sizeof(tmp_val), ui_text("%3d.%1d lb"), wgt / 10, wgt % 10);
             c_put_str(out_color[entry], tmp_val, j + 1, weight_col);
         }
 
@@ -2486,7 +2486,7 @@ void display_supplies(void)
             int wgt = o_ptr->weight * MAX(o_ptr->number, 1);
             char weight_buf[16];
 
-            strnfmt(weight_buf, sizeof(weight_buf), "%2d.%1d lb",
+            strnfmt(weight_buf, sizeof(weight_buf), ui_text("%2d.%1d lb"),
                 wgt / 10, wgt % 10);
             Term_putstr(weight_col, row, term_wid - weight_col,
                 attr, weight_buf);
@@ -2644,7 +2644,7 @@ void show_equip(void)
         if (show_weights && o_ptr->weight)
         {
             int wgt = o_ptr->weight * o_ptr->number;
-            sprintf(weight_buf, "%2d.%1d lb", wgt / 10, wgt % 10);
+            strnfmt(weight_buf, sizeof(weight_buf), ui_text("%2d.%1d lb"), wgt / 10, wgt % 10);
             weight_ptr = weight_buf;
 
             if ((i >= INVEN_BODY) && (i <= INVEN_FEET))
@@ -2857,7 +2857,7 @@ void show_floor(const int* floor_list, int floor_num, int scroll_offset)
         if (show_weights)
         {
             int wgt = o_ptr->weight * o_ptr->number;
-            sprintf(tmp_val, "%3d.%1d lb", wgt / 10, wgt % 10);
+            strnfmt(tmp_val, sizeof(tmp_val), ui_text("%3d.%1d lb"), wgt / 10, wgt % 10);
             c_put_str(out_color[entry], tmp_val, j + 1, weight_col);
         }
 

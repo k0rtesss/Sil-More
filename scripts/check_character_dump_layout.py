@@ -14,6 +14,7 @@ HARNESS = r'''
 #include "angband.h"
 #include "init/init2-internal.h"
 #include "ui/character-dump.h"
+#include "ui/ui-language.h"
 #include "fs/path.h"
 #include "log/log.h"
 #include "externs.h"
@@ -40,7 +41,7 @@ static void squeeze(char* dest, const char* src)
 int main(int argc, char** argv)
 {
     term caller;
-    assert(argc == 3);
+    assert(argc == 5);
     setbuf(stdout, NULL);
     log_set_quiet(true);
     assert(SDL_Init(SDL_INIT_EVENTS));
@@ -110,6 +111,73 @@ int main(int argc, char** argv)
         printf("Character export %s %dx%d: full header, attributes, skills and biography; caller state preserved PASS\n",
             dead ? "dead" : "alive", width, height);
     }
+    ANGBAND_DIR_HELP = argv[3];
+    ANGBAND_DIR_PREF = argv[4];
+    assert(lore_init());
+    ui_set_language("ru"); item_set_language("ru");
+    monster_set_language("ru"); character_set_language("ru");
+    p_ptr->innate_ability[S_MEL][MEL_POWER] = true;
+    p_ptr->innate_ability[S_WIL][WIL_OATH] = true;
+    p_ptr->oath_type = OATH_MERCY;
+    p_ptr->oaths_broken = OATH_MERCY_FLAG;
+    p_ptr->is_dead = true;
+    op_ptr->opt[OPT_birth_ironman] = true;
+    l_list[11].pkills = l_list[11].psights = 1;
+    SDL_strlcpy(notes_buffer,"Export Hero of the Fëanorians\nEntered Angband on 3 Mar 2026\n"
+        "\n   Turn     Depth   Note\n\n", sizeof(notes_buffer));
+    do_cmd_note("(Power)", 1);
+    do_cmd_note("(Wolf-Bane)", 1);
+    do_cmd_note("(Oath: Mercy)", 2);
+    do_cmd_note("Broke your oath", 0);
+    do_cmd_note("Slain by a Wolf (offscreen) (while hallucinating).", 15);
+    do_cmd_note("Died on 03 March 2026.", 15);
+    do_cmd_note("Varda sent me to destroy Duruin and cleanse his bastion.", 15);
+    do_cmd_note("Found The Longsword 'Orcrist' (from 350 ft)", 9);
+    do_cmd_note("Made Нагрудник  4.2 lb", 9);
+    do_cmd_note("Entered Morgoth's throne room", 20);
+    do_cmd_note("Encountered Nienna, Lady of Pity", 15);
+    do_cmd_note("Inventory", 15);
+    do_cmd_note("Entered my own note, please keep it.", 1);
+    do_cmd_note("Сверхдлинноесловобезпробеловкотороенельзяразрыватьпосерединебуквы", 5);
+    message_add("You die.", MSG_DEATH);
+    a_info[64].cur_num = a_info[64].found_num = 1;
+    k_info[64].everseen = false;
+    do_cmd_note("Длинная заметка игрока с числами 100% и собственными именами. КОНЕЦ", 15);
+    assert(strstr(notes_buffer, "Broke your oath") && strstr(notes_buffer, "Gates"));
+    char *original = SDL_strdup(notes_buffer);
+    for (int generic=0;generic<2;generic++) {
+        assert(lore_set_generic(generic));
+        char* journal = character_notes_display();
+        assert(journal && strstr(journal, "КОНЕЦ") && strstr(journal, "100%"));
+        assert(strstr(journal, "Дата гибели — 3 марта 2026."));
+        assert(strstr(journal, "Волк (вне экрана) (во время галлюцинаций)"));
+        assert(strstr(journal, generic ? "Солен" : "Варда"));
+        assert(strstr(journal, generic ? "Варкеша" : "Моргота"));
+        assert(strstr(journal, generic ? "Клык пролома" : "Оркрист"));
+        assert(strstr(journal, generic ? "Илира" : "Ниэнна"));
+        assert(strstr(journal,"Нагрудник  4,2") && strstr(journal,"Inventory"));
+        assert(strstr(journal, "Клятва милосердия"));
+        assert(strstr(journal, "Погибель (Волк)"));
+        assert(strstr(journal, "Entered my own note, please keep it."));
+        assert(strstr(journal, "Сверхдлинноесловобезпробеловкотороенельзяразрыватьпосерединебуквы"));
+        assert(strstr(journal, "(Мощь)") && strstr(journal, "Клятва нарушена"));
+        assert(!strcmp(original, notes_buffer));
+        SDL_free(journal);
+        char *name = generic ? "export-ru-emberfall.txt" : "export-ru.txt";
+        u64b saved_state = Rand_state_export();
+        assert(file_character(name, false) == 0);
+        assert(!k_info[64].everseen && Rand_state_export() == saved_state);
+        assert(!strcmp(original, notes_buffer) && Term==&caller);
+    }
+    assert(lore_set_generic(false));
+    item_set_language("en"); monster_set_language("en"); ability_set_language("en");
+    char *mixed = character_notes_display();
+    assert(mixed && strstr(mixed,"(Power)") && strstr(mixed,"(Oath: Mercy)"));
+    assert(strstr(mixed,"Причина гибели — Wolf (вне экрана)"));
+    assert(strstr(mixed,"Находка — The Longsword 'Orcrist'"));
+    assert(!strcmp(original,notes_buffer));
+    SDL_free(mixed);
+    SDL_free(original); ui_language_cleanup(); lore_cleanup();
     Term_activate(NULL); term_nuke(&caller); SDL_Quit();
     return 0;
 }
@@ -135,10 +203,21 @@ def main():
                     '@CMakeFiles/sil-more.dir/linkLibs.rsp', '-Wl,--wrap=get_sdl_config_path',
                     '-o', str(exe)], cwd=BUILD, env=env, check=True)
     with tempfile.TemporaryDirectory(prefix='profile-', dir=OUT) as private:
-        subprocess.run([str(exe), str(ROOT / 'lib/edit'), private],
+        subprocess.run([str(exe), str(ROOT / 'lib/edit'), private,
+                        str(ROOT / 'lib/help'), str(ROOT / 'lib/pref')],
                        cwd=private, env=env, check=True, timeout=45)
         for export in Path(private).glob('export-*.txt'):
             (OUT / export.name).write_bytes(export.read_bytes())
+            text = export.read_text(encoding="utf-8")
+            if export.name.startswith('export-ru'):
+                for phrase in ('Отчёт о герое', 'Ближний бой', 'Внимательность',
+                               'Кузнечное дело', 'телосложение', '44/61',
+                               '[Последние сообщения]', '[Враги]',
+                               '[Способности]', '[Заметки]', '[Инвентарь]', '[Испытания]',
+                               'КОНЕЦ', 'Волк', 'Вы погибли.', '(найден)', 'EXPORT_HISTORY_END'):
+                    assert phrase in text, (export, phrase)
+                assert 'Character Dump' not in text and 'Slain by' not in text
+                print(f"{export.name}: translated stats, notes and death report in valid UTF-8 PASS")
 
 
 if __name__ == '__main__':

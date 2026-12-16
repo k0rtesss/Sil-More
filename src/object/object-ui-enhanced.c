@@ -212,7 +212,7 @@ static bool enhanced_menu_format_prompt(char* out, size_t out_size,
                 ui_text("Space %s  Right details  Left drop"), action);
             strnfmt(short_form, sizeof(short_form),
                 ui_text("Space %s  Details  Drop"), action);
-            strnfmt(tiny, sizeof(tiny), "Space %s", action);
+            strnfmt(tiny, sizeof(tiny), ui_text("Space %s"), action);
         }
     }
 
@@ -836,7 +836,7 @@ comparisons_done:
                     SDL_strlcpy(context_action->label, ui_text("Pick Up..."),
                         sizeof(context_action->label));
                 strnfmt(context_action->token, sizeof(context_action->token),
-                    "Space %s", context_action->label);
+                    ui_text("Space %s"), context_action->label);
                 pickup_added = true;
             }
 
@@ -1417,7 +1417,7 @@ void show_inven_enhanced(void)
                     wgt = supplies_limit_weight();
                 else if (line_obj)
                     wgt = line_obj->weight * line_obj->number;
-                strnfmt(tmp_val, sizeof(tmp_val), "%2d.%1d lb", wgt / 10, wgt % 10);
+                strnfmt(tmp_val, sizeof(tmp_val), ui_text("%2d.%1d lb"), wgt / 10, wgt % 10);
                 if (use_story_font)
                 {
                     int weight_width = label_col - weight_col;
@@ -1527,7 +1527,7 @@ void show_inven_enhanced(void)
                     {
                         if (compare_has_weight[idx])
                         {
-                            strnfmt(tmp_val, sizeof(tmp_val), "%2d.%1d lb", compare_weight[idx] / 10, compare_weight[idx] % 10);
+                            strnfmt(tmp_val, sizeof(tmp_val), ui_text("%2d.%1d lb"), compare_weight[idx] / 10, compare_weight[idx] % 10);
                             if (use_story_font)
                             {
                                 int compare_weight_width = label_col - weight_col;
@@ -2202,7 +2202,7 @@ void show_equip_enhanced(void)
                     story_print_text_grid(divider_row, weight_col, 8,
                         TERM_L_DARK, "--------");
                 }
-                strnfmt(tmp_val, sizeof(tmp_val), "armour: %3d.%1d lb",
+                strnfmt(tmp_val, sizeof(tmp_val), ui_text("armour: %3d.%1d lb"),
                     armour_weight / 10, armour_weight % 10);
                 log_debug("show_equip_enhanced: Armour weight text: '%s'", tmp_val);
                 if (text_row >= 0)
@@ -2291,7 +2291,7 @@ void show_equip_enhanced(void)
                 if (show_weights && o_ptr->weight)
                 {
                     int wgt = o_ptr->weight * o_ptr->number;
-                    sprintf(tmp_val, "%3d.%1d lb", wgt / 10, wgt % 10);
+                    strnfmt(tmp_val, sizeof(tmp_val), ui_text("%3d.%1d lb"), wgt / 10, wgt % 10);
                     c_put_str(line_attr, tmp_val, display_row, weight_col);
                 }
                 
@@ -2299,7 +2299,7 @@ void show_equip_enhanced(void)
                 {
                     /* Account for potential tile offset when calculating note position */
                     int note_col = text_col + (int)strlen(out_desc[highlight_index]);
-                    c_put_str(TERM_L_DARK, " (belt; keeps passive bonuses)",
+                    c_put_str(TERM_L_DARK, ui_text(" (belt; keeps passive bonuses)"),
                         display_row, note_col);
                 }
 

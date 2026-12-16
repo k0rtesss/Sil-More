@@ -10,6 +10,24 @@
 #include "item_set.h"
 #include "ui/status/status-internal.h"
 
+/* Fixed terminal fields store UTF-8 bytes, including those drawn with the
+ * story font. Use the compact translation before a label reaches its neighbour. */
+static cptr status_field_label(cptr full, cptr short_key, size_t width)
+{
+    cptr label = ui_text(full);
+    if (strlen(label) <= width)
+        return label;
+    cptr compact = ui_text(short_key);
+    return compact != short_key && strlen(compact) <= width ? compact : label;
+}
+
+/* Starving, stunned and stealth all use "St" in English. */
+static cptr status_st_abbreviation(cptr key)
+{
+    cptr label = ui_text(key);
+    return label != key ? label : ui_text("St");
+}
+
 /*
  * Prints player's current song (if any)
  */
@@ -101,6 +119,8 @@ void prt_depth(void)
         strnfmt(depths, sizeof(depths), ui_text("%d ft"), p_ptr->depth * 50);
     }
     depths[utf8_safe_prefix_len(depths, (int)strlen(depths))] = '\0';
+    if (Term && (int)strlen(depths) > Term->wid - COL_DEPTH)
+        strnfmt(depths, sizeof(depths), "%d'", p_ptr->depth * 50);
 
     /* Get color of level based on feeling  -JSV- */
     if ((p_ptr->depth) && (do_feeling))
@@ -153,20 +173,22 @@ void prt_hunger(void)
         return;
     }
 
+    Term_erase(COL_HUNGRY, ROW_HUNGRY, 8);
     sdl_story_font_enable();
 
     /* Fainting / Starving */
     if (p_ptr->food < PY_FOOD_STARVE)
     {
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_HUNGRY, 8, TERM_RED), ui_text("Starving"), ROW_HUNGRY, COL_HUNGRY);
+            COL_HUNGRY, 8, TERM_RED), status_field_label("Starving", "St (starving)", 8),
+            ROW_HUNGRY, COL_HUNGRY);
     }
 
     /* Weak */
     else if (p_ptr->food < PY_FOOD_WEAK)
     {
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_HUNGRY, 8, TERM_ORANGE), ui_text("Weak    "), ROW_HUNGRY,
+            COL_HUNGRY, 8, TERM_ORANGE), status_field_label("Weak    ", "Wk", 8), ROW_HUNGRY,
             COL_HUNGRY);
     }
 
@@ -174,7 +196,7 @@ void prt_hunger(void)
     else if (p_ptr->food < PY_FOOD_ALERT)
     {
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_HUNGRY, 8, TERM_YELLOW), ui_text("Hungry  "), ROW_HUNGRY,
+            COL_HUNGRY, 8, TERM_YELLOW), status_field_label("Hungry  ", "Hu", 8), ROW_HUNGRY,
             COL_HUNGRY);
     }
 
@@ -190,14 +212,14 @@ void prt_hunger(void)
     else if (p_ptr->food < PY_FOOD_MAX)
     {
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_HUNGRY, 8, TERM_L_GREEN), ui_text("Full    "), ROW_HUNGRY,
+            COL_HUNGRY, 8, TERM_L_GREEN), status_field_label("Full    ", "Fu", 8), ROW_HUNGRY,
             COL_HUNGRY);
     }
 
     else
     {
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_HUNGRY, 8, TERM_GREEN), ui_text("Full    "), ROW_HUNGRY,
+            COL_HUNGRY, 8, TERM_GREEN), status_field_label("Full    ", "Fu", 8), ROW_HUNGRY,
             COL_HUNGRY);
     }
 
@@ -220,7 +242,8 @@ void prt_blind(void)
     if (p_ptr->blind)
     {
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_BLIND, 5, TERM_ORANGE), "Blind", ROW_BLIND, COL_BLIND);
+            COL_BLIND, 5, TERM_ORANGE), status_field_label("Blind", "Bl", 5),
+            ROW_BLIND, COL_BLIND);
     }
     else
     {
@@ -248,7 +271,7 @@ void prt_confused(void)
     {
         sdl_story_font_enable();
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_CONFUSED, 8, TERM_ORANGE), ui_text("Confused"), ROW_CONFUSED,
+            COL_CONFUSED, 8, TERM_ORANGE), status_field_label("Confused", "Cn", 8), ROW_CONFUSED,
             COL_CONFUSED);
         sdl_story_font_disable();
     }
@@ -272,7 +295,7 @@ void prt_afraid(void)
     {
         sdl_story_font_enable();
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_AFRAID, 6, TERM_ORANGE), ui_text("Afraid"), ROW_AFRAID,
+            COL_AFRAID, 6, TERM_ORANGE), status_field_label("Afraid", "Af", 6), ROW_AFRAID,
             COL_AFRAID);
         sdl_story_font_disable();
     }
@@ -327,13 +350,13 @@ void prt_cut(void)
     if (c > 100)
     {
         sdl_story_font_enable();
-        c_put_str(TERM_RED, ui_text("Mortal wound"), r, COL_CUT);
+        c_put_str(TERM_RED, status_field_label("Mortal wound", "MW", 12), r, COL_CUT);
         sdl_story_font_disable();
     }
     else if (c > 20)
     {
         sdl_story_font_enable();
-        c_put_str(TERM_RED, ui_text("Bleeding"), r, COL_CUT);
+        c_put_str(TERM_RED, status_field_label("Bleeding", "Bld", 8), r, COL_CUT);
         sdl_story_font_disable();
         sprintf(num_buf, " %-2d", c);
         c_put_str(TERM_RED, num_buf, r, COL_CUT + 8);
@@ -341,7 +364,7 @@ void prt_cut(void)
     else if (c > 0)
     {
         sdl_story_font_enable();
-        c_put_str(TERM_L_RED, ui_text("Bleeding"), r, COL_CUT);
+        c_put_str(TERM_L_RED, status_field_label("Bleeding", "Bld", 8), r, COL_CUT);
         sdl_story_font_disable();
         sprintf(num_buf, " %-2d", c);
         c_put_str(TERM_L_RED, num_buf, r, COL_CUT + 8);
@@ -386,7 +409,7 @@ void prt_poisoned(void)
     if (p > 20)
     {
         sdl_story_font_enable();
-        c_put_str(TERM_L_GREEN, ui_text("Poisoned"), ROW_POISONED, COL_POISONED);
+        c_put_str(TERM_L_GREEN, status_field_label("Poisoned", "Poi", 8), ROW_POISONED, COL_POISONED);
         sdl_story_font_disable();
         sprintf(num_buf, " %-3d", p);
         c_put_str(TERM_L_GREEN, num_buf, ROW_POISONED, COL_POISONED + 8);
@@ -394,7 +417,7 @@ void prt_poisoned(void)
     else if (p > 0)
     {
         sdl_story_font_enable();
-        c_put_str(TERM_GREEN, ui_text("Poisoned"), ROW_POISONED, COL_POISONED);
+        c_put_str(TERM_GREEN, status_field_label("Poisoned", "Poi", 8), ROW_POISONED, COL_POISONED);
         sdl_story_font_disable();
         sprintf(num_buf, " %-3d", p);
         c_put_str(TERM_GREEN, num_buf, ROW_POISONED, COL_POISONED + 8);
@@ -499,7 +522,7 @@ void prt_state(void)
     else if (p_ptr->diseased)
     {
         attr = TERM_ORANGE;
-        SDL_strlcpy(text, ui_text("Diseased"), sizeof(text));
+        SDL_strlcpy(text, status_field_label("Diseased", "Dis", STATUS_STATE_WIDTH), sizeof(text));
     }
 
     /* Stealth mode */
@@ -551,21 +574,21 @@ void prt_speed(void)
     if (i > 2)
     {
         attr = TERM_L_GREEN;
-        SDL_strlcpy(buf, ui_text("Fast"), sizeof(buf));
+        SDL_strlcpy(buf, status_field_label("Fast", "Fa", 5), sizeof(buf));
     }
 
     /* Very slow */
     else if (i < 1)
     {
         attr = TERM_ORANGE;
-        SDL_strlcpy(buf, ui_text("VSlow"), sizeof(buf));
+        SDL_strlcpy(buf, status_field_label("VSlow", "VS", 5), sizeof(buf));
     }
 
     /* Slow */
     else if (i < 2)
     {
         attr = TERM_ORANGE;
-        SDL_strlcpy(buf, ui_text("Slow"), sizeof(buf));
+        SDL_strlcpy(buf, status_field_label("Slow", "Sl", 5), sizeof(buf));
     }
 
     /* Clear the area first (story font has variable widths) */
@@ -602,6 +625,8 @@ static const char* partition_abbrev_for_point(int y, int x)
     }
 }
 
+static const char* status_partition_short(const char* long_label);
+
 void prt_partition(void)
 {
     if (ui_status_system_compact())
@@ -616,7 +641,8 @@ void prt_partition(void)
     /* Clear the area first (story font has variable widths) */
     Term_erase(COL_PARTITION, ROW_PARTITION, 5);
 
-    const char* label = ui_text(partition_abbrev_for_point(p_ptr->py, p_ptr->px));
+    cptr key = partition_abbrev_for_point(p_ptr->py, p_ptr->px);
+    cptr label = status_field_label(key, status_partition_short(key), 5);
     if (!label[0])
         return;
 
@@ -644,21 +670,21 @@ void prt_terrain(void)
     {
         sdl_story_font_enable();
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_TERRAIN, 3, TERM_ORANGE), ui_text("Pit"), ROW_TERRAIN, COL_TERRAIN);
+            COL_TERRAIN, 5, TERM_ORANGE), status_field_label("Pit", "Pt", 5), ROW_TERRAIN, COL_TERRAIN);
         sdl_story_font_disable();
     }
     else if (cave_feat[p_ptr->py][p_ptr->px] == FEAT_TRAP_WEB)
     {
         sdl_story_font_enable();
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_TERRAIN, 3, TERM_ORANGE), ui_text("Web"), ROW_TERRAIN, COL_TERRAIN);
+            COL_TERRAIN, 5, TERM_ORANGE), status_field_label("Web", "Wb", 5), ROW_TERRAIN, COL_TERRAIN);
         sdl_story_font_disable();
     }
     else if (cave_feat[p_ptr->py][p_ptr->px] == FEAT_SUNLIGHT)
     {
         sdl_story_font_enable();
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_TERRAIN, 3, TERM_YELLOW), ui_text("Sun"), ROW_TERRAIN, COL_TERRAIN);
+            COL_TERRAIN, 5, TERM_YELLOW), status_field_label("Sun", "Sn", 5), ROW_TERRAIN, COL_TERRAIN);
         sdl_story_font_disable();
     }
 
@@ -689,7 +715,7 @@ void prt_cut_poisoned_compact(void)
         if (c > 100)
         {
             cut_attr = TERM_RED;
-            SDL_strlcpy(cut_buf, "MW", sizeof(cut_buf));
+            SDL_strlcpy(cut_buf, ui_text("MW"), sizeof(cut_buf));
         }
         else
         {
@@ -697,8 +723,12 @@ void prt_cut_poisoned_compact(void)
         }
 
         int len = (int)strlen(cut_buf);
-        if (x + len > col + width)
-            len = (col + width) - x;
+        if (p > 0 && c <= 100 && len > width / 2)
+        {
+            strnfmt(cut_buf, sizeof(cut_buf), ui_text("B%d"), c);
+            len = (int)strlen(cut_buf);
+        }
+        len = utf8_safe_prefix_len(cut_buf, MIN(len, col + width - x));
         if (len > 0)
             Term_putstr(x, row, len, cut_attr, cut_buf);
         x += len;
@@ -717,7 +747,10 @@ void prt_cut_poisoned_compact(void)
         strnfmt(pois_buf, sizeof(pois_buf), ui_text("Poi:%d"), p);
         int len = (int)strlen(pois_buf);
         if (x + len > col + width)
-            len = (col + width) - x;
+        {
+            strnfmt(pois_buf, sizeof(pois_buf), ui_text("P%d"), p);
+            len = utf8_safe_prefix_len(pois_buf, col + width - x);
+        }
         if (len > 0)
             Term_putstr(x, row, len, pois_attr, pois_buf);
     }
@@ -740,21 +773,21 @@ void prt_stun(void)
     {
         sdl_story_font_enable();
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_STUN, 11, TERM_RED), ui_text("Knocked out"), ROW_STUN, COL_STUN);
+            COL_STUN, 11, TERM_RED), status_field_label("Knocked out", "KO", 11), ROW_STUN, COL_STUN);
         sdl_story_font_disable();
     }
     else if (s > 50)
     {
         sdl_story_font_enable();
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_STUN, 10, TERM_ORANGE), ui_text("Heavy stun"), ROW_STUN, COL_STUN);
+            COL_STUN, 10, TERM_ORANGE), status_field_label("Heavy stun", "HS", 11), ROW_STUN, COL_STUN);
         sdl_story_font_disable();
     }
     else if (s)
     {
         sdl_story_font_enable();
         c_put_str(status_touch_zone_attr(SDL_STATUS_CLICK_MAIN_MENU,
-            COL_STUN, 4, TERM_ORANGE), ui_text("Stun"), ROW_STUN, COL_STUN);
+            COL_STUN, 4, TERM_ORANGE), status_field_label("Stun", "St (stun)", 11), ROW_STUN, COL_STUN);
         sdl_story_font_disable();
     }
 }
@@ -853,14 +886,14 @@ bool status_state_text(char* out_long, size_t out_long_sz,
     if (p_ptr->smithing)
     {
         SDL_strlcpy(out_long, ui_text("Smithing"), out_long_sz);
-        SDL_strlcpy(out_short, "Sm", out_short_sz);
+        SDL_strlcpy(out_short, ui_text("Sm"), out_short_sz);
         return true;
     }
 
     if (p_ptr->fletching)
     {
         SDL_strlcpy(out_long, ui_text("Fletching"), out_long_sz);
-        SDL_strlcpy(out_short, "Fl", out_short_sz);
+        SDL_strlcpy(out_short, ui_text("Fl"), out_short_sz);
         return true;
     }
 
@@ -869,7 +902,7 @@ bool status_state_text(char* out_long, size_t out_long_sz,
         if (out_attr)
             *out_attr = TERM_RED;
         SDL_strlcpy(out_long, ui_text("Rage"), out_long_sz);
-        SDL_strlcpy(out_short, "Rg", out_short_sz);
+        SDL_strlcpy(out_short, ui_text("Rg"), out_short_sz);
         return true;
     }
 
@@ -879,7 +912,7 @@ bool status_state_text(char* out_long, size_t out_long_sz,
         if (n == -1)
         {
             SDL_strlcpy(out_long, ui_text("Rest*"), out_long_sz);
-            SDL_strlcpy(out_short, "R*", out_short_sz);
+            SDL_strlcpy(out_short, ui_text("R*"), out_short_sz);
         }
         else if (n == -2)
         {
@@ -894,7 +927,7 @@ bool status_state_text(char* out_long, size_t out_long_sz,
         else
         {
             strnfmt(out_long, out_long_sz, ui_text("Rest %d"), n);
-            strnfmt(out_short, out_short_sz, "R%d", n);
+            strnfmt(out_short, out_short_sz, ui_text("R%d"), n);
         }
         return true;
     }
@@ -902,7 +935,7 @@ bool status_state_text(char* out_long, size_t out_long_sz,
     if (p_ptr->command_rep)
     {
         strnfmt(out_long, out_long_sz, ui_text("Repeat %d"), p_ptr->command_rep);
-        strnfmt(out_short, out_short_sz, "Rp%d", p_ptr->command_rep);
+        strnfmt(out_short, out_short_sz, ui_text("Rp%d"), p_ptr->command_rep);
         return true;
     }
 
@@ -965,7 +998,8 @@ static bool status_line_span_blank(int row, int col, int width)
 
 void prt_status_line_main_menu_hint(bool compact_centered)
 {
-    const char* label = ui_text(STATUS_MAIN_MENU_HINT);
+    cptr label = compact_centered ? ui_text(STATUS_MAIN_MENU_HINT)
+        : status_field_label(STATUS_MAIN_MENU_HINT, "Menu", STATUS_STATE_WIDTH);
     int len = (int)strlen(label);
     int row = ROW_STATE;
     int col = COL_STATE;
@@ -1126,17 +1160,17 @@ void prt_status_line_compact(void)
 
     if (p_ptr->food < PY_FOOD_STARVE) {
         hunger_long = ui_text("Starving");
-        hunger_short = ui_text("St");
+        hunger_short = status_st_abbreviation("St (starving)");
         hunger_attr = TERM_RED;
         hunger_required = true;
     } else if (p_ptr->food < PY_FOOD_WEAK) {
         hunger_long = ui_text("Weak");
-        hunger_short = "Wk";
+        hunger_short = ui_text("Wk");
         hunger_attr = TERM_ORANGE;
         hunger_required = true;
     } else if (p_ptr->food < PY_FOOD_ALERT) {
         hunger_long = ui_text("Hungry");
-        hunger_short = "Hu";
+        hunger_short = ui_text("Hu");
         hunger_attr = TERM_YELLOW;
         hunger_required = true;
     } else if (p_ptr->food >= PY_FOOD_FULL) {
@@ -1150,15 +1184,15 @@ void prt_status_line_compact(void)
     byte stun_attr = TERM_WHITE;
     if (p_ptr->stun > 100) {
         stun_long = ui_text("Knocked out");
-        stun_short = "KO";
+        stun_short = ui_text("KO");
         stun_attr = TERM_RED;
     } else if (p_ptr->stun >= 50) {
         stun_long = ui_text("Heavy stun");
-        stun_short = "HS";
+        stun_short = ui_text("HS");
         stun_attr = TERM_ORANGE;
     } else if (p_ptr->stun) {
         stun_long = ui_text("Stun");
-        stun_short = ui_text("St");
+        stun_short = status_st_abbreviation("St (stun)");
         stun_attr = TERM_ORANGE;
     }
 
@@ -1176,15 +1210,15 @@ void prt_status_line_compact(void)
     {
         if (p_ptr->cut > 100) {
             SDL_strlcpy(cut_long, ui_text("Mortal"), sizeof(cut_long));
-            SDL_strlcpy(cut_short, "MW", sizeof(cut_short));
+            SDL_strlcpy(cut_short, ui_text("MW"), sizeof(cut_short));
             cut_attr = TERM_RED;
         } else if (p_ptr->cut > 20) {
             strnfmt(cut_long, sizeof(cut_long), ui_text("Bleed %d"), p_ptr->cut);
-            strnfmt(cut_short, sizeof(cut_short), "B%d", p_ptr->cut);
+            strnfmt(cut_short, sizeof(cut_short), ui_text("B%d"), p_ptr->cut);
             cut_attr = TERM_RED;
         } else if (p_ptr->cut > 0) {
             strnfmt(cut_long, sizeof(cut_long), ui_text("Bleed %d"), p_ptr->cut);
-            strnfmt(cut_short, sizeof(cut_short), "B%d", p_ptr->cut);
+            strnfmt(cut_short, sizeof(cut_short), ui_text("B%d"), p_ptr->cut);
             cut_attr = TERM_L_RED;
         }
     }
@@ -1196,11 +1230,11 @@ void prt_status_line_compact(void)
     {
         if (p_ptr->poisoned > 20) {
             strnfmt(pois_long, sizeof(pois_long), ui_text("Poison %d"), p_ptr->poisoned);
-            strnfmt(pois_short, sizeof(pois_short), "P%d", p_ptr->poisoned);
+            strnfmt(pois_short, sizeof(pois_short), ui_text("P%d"), p_ptr->poisoned);
             pois_attr = TERM_L_GREEN;
         } else if (p_ptr->poisoned > 0) {
             strnfmt(pois_long, sizeof(pois_long), ui_text("Poison %d"), p_ptr->poisoned);
-            strnfmt(pois_short, sizeof(pois_short), "P%d", p_ptr->poisoned);
+            strnfmt(pois_short, sizeof(pois_short), ui_text("P%d"), p_ptr->poisoned);
             pois_attr = TERM_GREEN;
         }
     }
@@ -1215,11 +1249,11 @@ void prt_status_line_compact(void)
         speed_attr = TERM_L_GREEN;
     } else if (movement_speed < 1) {
         speed_long = ui_text("Very slow");
-        speed_short = "VS";
+        speed_short = ui_text("VS");
         speed_attr = TERM_ORANGE;
     } else if (movement_speed < 2) {
         speed_long = ui_text("Slow");
-        speed_short = "Sl";
+        speed_short = ui_text("Sl");
         speed_attr = TERM_ORANGE;
     }
 
@@ -1228,13 +1262,13 @@ void prt_status_line_compact(void)
     byte terrain_attr = TERM_ORANGE;
     if (cave_pit_bold(p_ptr->py, p_ptr->px)) {
         terrain_long = ui_text("Pit");
-        terrain_short = "Pt";
+        terrain_short = ui_text("Pt");
     } else if (cave_feat[p_ptr->py][p_ptr->px] == FEAT_TRAP_WEB) {
         terrain_long = ui_text("Web");
-        terrain_short = "Wb";
+        terrain_short = ui_text("Wb");
     } else if (cave_feat[p_ptr->py][p_ptr->px] == FEAT_SUNLIGHT) {
         terrain_long = ui_text("Sun");
-        terrain_short = "Sn";
+        terrain_short = ui_text("Sn");
         terrain_attr = TERM_YELLOW;
     }
 

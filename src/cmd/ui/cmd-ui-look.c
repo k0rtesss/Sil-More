@@ -622,7 +622,7 @@ static void unified_look_print_controller_prompt(
     char zoom_in_compact[32];
     char zoom_out_compact[32];
     cptr obj_action = compact_look_layout ? ui_text("View") : ui_text("Objects");
-    cptr mode_action = cursor_mode ? "Cursor" : ui_text("Pan");
+    cptr mode_action = cursor_mode ? ui_text("Cursor") : ui_text("Pan");
 
     unified_look_prompt_label(steamdeck_prev_page_key(), "L1", prev_label,
         sizeof(prev_label));
@@ -646,8 +646,8 @@ static void unified_look_print_controller_prompt(
     strnfmt(obj_full, sizeof(obj_full), "%s %s", obj_label, obj_action);
     strnfmt(mode_full, sizeof(mode_full), "%s %s", mode_label, mode_action);
     strnfmt(back_full, sizeof(back_full), ui_text("%s Back"), back_label);
-    SDL_strlcpy(zoom_in_full, "Zoom +", sizeof(zoom_in_full));
-    SDL_strlcpy(zoom_out_full, "Zoom -", sizeof(zoom_out_full));
+    SDL_strlcpy(zoom_in_full, ui_text("Zoom +"), sizeof(zoom_in_full));
+    SDL_strlcpy(zoom_out_full, ui_text("Zoom -"), sizeof(zoom_out_full));
     strnfmt(prev_compact, sizeof(prev_compact), ui_text("%s Prv"), prev_label);
     strnfmt(next_compact, sizeof(next_compact), ui_text("%s Nxt"), next_label);
     strnfmt(exam_compact, sizeof(exam_compact), ui_text("%s Ex"), exam_label);
@@ -657,8 +657,8 @@ static void unified_look_print_controller_prompt(
     strnfmt(mode_compact, sizeof(mode_compact), "%s %s", mode_label,
         cursor_mode ? ui_text("Cur") : ui_text("Pan"));
     strnfmt(back_compact, sizeof(back_compact), ui_text("%s Bk"), back_label);
-    SDL_strlcpy(zoom_in_compact, "Z+", sizeof(zoom_in_compact));
-    SDL_strlcpy(zoom_out_compact, "Z-", sizeof(zoom_out_compact));
+    SDL_strlcpy(zoom_in_compact, ui_text("Z+"), sizeof(zoom_in_compact));
+    SDL_strlcpy(zoom_out_compact, ui_text("Z-"), sizeof(zoom_out_compact));
 
     {
         unified_look_prompt_button buttons[UNIFIED_LOOK_PROMPT_MAX_BUTTONS];
@@ -706,7 +706,7 @@ static void unified_look_print_touch_prompt(bool compact_look_layout,
     strnfmt(display_full, sizeof(display_full), "%s", display_action);
     strnfmt(display_compact, sizeof(display_compact), "%s",
         compact_look_layout ? ui_text("View") : ui_text("Disp"));
-    strnfmt(mode_full, sizeof(mode_full), "%s", cursor_mode ? "Cursor" : ui_text("Pan"));
+    strnfmt(mode_full, sizeof(mode_full), "%s", cursor_mode ? ui_text("Cursor") : ui_text("Pan"));
     strnfmt(mode_compact, sizeof(mode_compact), "%s",
         cursor_mode ? ui_text("Cur") : ui_text("Pan"));
 
@@ -730,18 +730,18 @@ static void unified_look_print_touch_prompt(bool compact_look_layout,
         if (extended)
         {
             buttons[count++] = (unified_look_prompt_button)
-                { 'm', ui_text("Monsters"), "Mon", "Mon", "Mon" };
+                { 'm', ui_text("Monsters"), ui_text("Mon"), ui_text("Mon"), ui_text("Mon") };
             buttons[count++] = (unified_look_prompt_button)
                 { 'o', ui_text("Objects"), ui_text("Obj"), ui_text("Obj"), ui_text("Obj") };
             buttons[count++] = (unified_look_prompt_button)
-                { 'T', "Top 5", "Top 5", "Top", "Top" };
+                { 'T', ui_text("Top 5"), ui_text("Top 5"), ui_text("Top"), ui_text("Top") };
         }
         buttons[count++] = (unified_look_prompt_button)
             { 's', mode_full, mode_full, mode_compact, mode_compact };
         buttons[count++] = (unified_look_prompt_button)
-            { '+', "Zoom +", "Zoom +", "Z+", "Z+" };
+            { '+', ui_text("Zoom +"), ui_text("Zoom +"), ui_text("Z+"), ui_text("Z+") };
         buttons[count++] = (unified_look_prompt_button)
-            { '-', "Zoom -", "Zoom -", "Z-", "Z-" };
+            { '-', ui_text("Zoom -"), ui_text("Zoom -"), ui_text("Z-"), ui_text("Z-") };
         buttons[count++] = (unified_look_prompt_button)
             { ESCAPE, ui_text("Back"), ui_text("Back"), ui_text("Back"), ui_text("Back") };
 
@@ -764,9 +764,9 @@ static void unified_look_print_keyboard_prompt(bool cursor_mode,
         int count = 0;
 
         buttons[count++] = (unified_look_prompt_button)
-            { '\t', ui_text("Tab Next"), ui_text("Tab Next"), "Tab N", "Tab" };
+            { '\t', ui_text("Tab Next"), ui_text("Tab Next"), ui_text("Tab N"), "Tab" };
         buttons[count++] = (unified_look_prompt_button)
-            { 'q', ui_text("q Prev"), ui_text("q Prev"), "q P", "q" };
+            { 'q', ui_text("q Prev"), ui_text("q Prev"), ui_text("q P"), "q" };
         buttons[count++] = (unified_look_prompt_button)
             { ' ', ui_text("Space Exam"), ui_text("Sp Exam"), ui_text("Sp Ex"), ui_text("Sp") };
         buttons[count++] = (unified_look_prompt_button)
@@ -776,19 +776,19 @@ static void unified_look_print_keyboard_prompt(bool cursor_mode,
         buttons[count++] = (unified_look_prompt_button)
             { 'l', ui_text("l Display"), ui_text("l Disp"), ui_text("l Dsp"), "l" };
         buttons[count++] = (unified_look_prompt_button)
-            { 'm', ui_text("m Monsters"), "m Mon", "m Mon", "m" };
+            { 'm', ui_text("m Monsters"), ui_text("m Mon"), ui_text("m Mon"), "m" };
         buttons[count++] = (unified_look_prompt_button)
             { 'o', ui_text("o Objects"), ui_text("o Obj"), ui_text("o Obj"), "o" };
         buttons[count++] = (unified_look_prompt_button)
-            { 'T', "T Top5", "T Top", "T Top", "T" };
+            { 'T', ui_text("T Top5"), ui_text("T Top"), ui_text("T Top"), "T" };
         buttons[count++] = (unified_look_prompt_button)
-            { 's', cursor_mode ? "s Cursor" : ui_text("s Pan"),
-                cursor_mode ? "s Cursor" : ui_text("s Pan"),
+            { 's', cursor_mode ? ui_text("s Cursor") : ui_text("s Pan"),
+                cursor_mode ? ui_text("s Cursor") : ui_text("s Pan"),
                 cursor_mode ? ui_text("s Cur") : ui_text("s Pan"), "s" };
         buttons[count++] = (unified_look_prompt_button)
-            { '+', "+ Zoom", "+ Zoom", "+ Zm", "+" };
+            { '+', ui_text("+ Zoom"), ui_text("+ Zoom"), ui_text("+ Zm"), "+" };
         buttons[count++] = (unified_look_prompt_button)
-            { '-', "- Zoom", "- Zoom", "- Zm", "-" };
+            { '-', ui_text("- Zoom"), ui_text("- Zoom"), ui_text("- Zm"), "-" };
         buttons[count++] = (unified_look_prompt_button)
             { ESCAPE, ui_text("Esc Back"), ui_text("Esc Back"), "Esc", "Esc" };
 
@@ -2932,7 +2932,7 @@ void do_cmd_query_symbol(void)
 {
     int i, n, r_idx;
     char sym, query;
-    char buf[128];
+    char buf[256];
 
     bool all = false;
     bool uniq = false;
@@ -2958,21 +2958,22 @@ void do_cmd_query_symbol(void)
     if (sym == KTRL('A'))
     {
         all = true;
-        SDL_strlcpy(buf, "Full monster list.", sizeof(buf));
+        SDL_utf8strlcpy(buf, ui_text("Full monster list."), sizeof(buf));
     }
     else if (sym == KTRL('U'))
     {
         all = uniq = true;
-        SDL_strlcpy(buf, "Unique monster list.", sizeof(buf));
+        SDL_utf8strlcpy(buf, ui_text("Unique monster list."), sizeof(buf));
     }
     else if (sym == KTRL('N'))
     {
         all = norm = true;
-        SDL_strlcpy(buf, "Non-unique monster list.", sizeof(buf));
+        SDL_utf8strlcpy(buf, ui_text("Non-unique monster list."), sizeof(buf));
     }
     else if (ident_info[i])
     {
-        strnfmt(buf, sizeof(buf), "%c - %s.", sym, ident_info[i] + 2);
+        SDL_utf8strlcpy(buf, format("%c - %s.", sym, ui_text(ident_info[i] + 2)),
+            sizeof(buf));
     }
     else
     {
@@ -3025,7 +3026,15 @@ void do_cmd_query_symbol(void)
     if (steamdeck_controls_active())
         prt(ui_text("<A> recall   <X> sort kills   <Y> sort level   <B> back"), 0, 0);
     else
-        put_str(ui_text("Recall details? (k/p/y/n): "), 0, 40);
+    {
+        cptr hint = ui_text("Recall details? (k/p/y/n): ");
+        /* A translated description may extend past the old column 40. */
+        int col = MAX(40, (int)strlen(buf) + 1);
+        if (Term && col + (int)strlen(hint) > Term->wid)
+            prt(hint, 0, 0);
+        else
+            put_str(hint, 0, col);
+    }
 
     /* Query */
     query = inkey();

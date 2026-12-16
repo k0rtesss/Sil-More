@@ -16,6 +16,7 @@ OUT = ROOT / "scripts/output/minimum-thrall-journal"
 CHECKS = r'''
 #include "thrall_quest.h"
 #include "ui/menu-click.h"
+#include "ui/ui-language.h"
 /* UI HELPERS */
 static int input_stage, input_kind, story_count, story_buttons;
 void __real_sdl_hint_quest_menu_add_button(int choice, cptr label, byte attr);
@@ -58,6 +59,11 @@ static void tests(void)
     assert(thrall_quest_collect(entries, 4) == 1 && entries[0] == 1);
     thrall_quest_format_goal(&mon_list[1], goal, sizeof(goal), false);
     assert(strstr(goal, "Objective:") && strstr(goal, "Reward: 75 XP"));
+    ui_set_language("ru");
+    thrall_quest_format_goal(&mon_list[1], goal, sizeof(goal), false);
+    assert(strstr(goal, "флягу масла") && strstr(goal, "пленному человеку"));
+    assert(strstr(goal, "75 опыта") && !strstr(goal, "XP"));
+    ui_set_language("en");
     mon_list[1].thrall_quest_completed = THRALL_QUEST_STATE_REWARD_PENDING;
     thrall_quest_format_goal(&mon_list[1], goal, sizeof(goal), false);
     assert(strstr(goal, "75 XP received") && strstr(goal, "return"));

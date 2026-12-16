@@ -78,9 +78,26 @@ bool confirm_enter_morgoth_hall(void)
     prompt_row = MAX(body_row + 1, hgt - 8);
     Term_clear();
 
-    /* Title */
+    /* A narrow Term may have room for the English warning but not its
+     * UTF-8 bytes. In that case the measured yes/no panel owns the whole
+     * warning. Keep the same confirmation keys in either presentation. */
+    cptr title = ui_text("The Iron Gates of Angband");
+    bool panel = (int)strlen(title) >= wid;
+    for (int i = 0; text[i]; ++i)
+        if ((int)strlen(ui_text(text[i])) >= wid)
+            panel = true;
+    char warning[1536];
+    if (panel)
     {
-        const char* title = "The Iron Gates of Angband";
+        strnfmt(warning, sizeof(warning), "%s\n\n%s %s\n\n%s %s\n\n%s", title,
+            ui_text(text_wide[0]), ui_text(text_wide[1]),
+            ui_text(text_wide[3]), ui_text(text_wide[4]),
+            ui_text("Enter Morgoth's hall?"));
+    }
+
+    /* Title */
+    if (!panel)
+    {
         int col = (wid - (int)strlen(title)) / 2;
         if (col < 1)
             col = 1;
@@ -88,11 +105,12 @@ bool confirm_enter_morgoth_hall(void)
     }
 
     /* Body */
+    if (!panel)
     {
         int row = body_row;
         for (int i = 0; text[i] && row < hgt - 5; ++i)
         {
-            const char* line = text[i];
+            const char* line = ui_text(text[i]);
             if (!line[0])
             {
                 row++;
@@ -125,23 +143,27 @@ bool confirm_enter_morgoth_hall(void)
                 confirm_label, sizeof(confirm_label));
             morgoth_prompt_controller_label(steamdeck_back_key(), "B",
                 back_label, sizeof(back_label));
-            strnfmt(prompt, sizeof(prompt), "Enter Morgoth's hall? [%s/%s]",
+            strnfmt(prompt, sizeof(prompt), ui_text("Enter Morgoth's hall? [%s/%s]"),
                 confirm_label, back_label);
         }
         else
         {
-            SDL_strlcpy(prompt, portable_controls_active()
+            SDL_utf8strlcpy(prompt, ui_text(portable_controls_active()
                     ? "Enter Morgoth's hall? [y/n/sp]"
-                    : "Enter Morgoth's hall? [y/n]",
+                    : "Enter Morgoth's hall? [y/n]"),
                 sizeof(prompt));
         }
 
         int col = (wid - (int)strlen(prompt)) / 2;
         if (col < 1)
             col = 1;
-        Term_putstr(col, prompt_row, -1, TERM_YELLOW, prompt);
+        if (!panel)
+            Term_putstr(col, prompt_row, -1, TERM_YELLOW, prompt);
     }
-    sdl_touch_pane_begin_yes_no_prompt_lower(ui_text("Enter Morgoth's hall?"));
+    if (panel)
+        sdl_touch_pane_begin_yes_no_prompt(warning);
+    else
+        sdl_touch_pane_begin_yes_no_prompt_lower(ui_text("Enter Morgoth's hall?"));
     Term_fresh();
 
     /* Get an acceptable answer */

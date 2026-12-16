@@ -971,7 +971,7 @@ bool do_cmd_context_square_action_popup(void)
         cptr feature_name = f_name + f_info[
             cave_feat[p_ptr->py][p_ptr->px]].name;
 
-        strnfmt(title, sizeof(title), "%^s", feature_name);
+        strnfmt(title, sizeof(title), "%^s", ui_text(feature_name));
     }
     else if (bridge_repairable)
     {

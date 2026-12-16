@@ -389,9 +389,9 @@ bool sdl_status_line_partition_label_at_col(int row, int col)
     }
 
     return sdl_screen_segment_col_hits_ci(Term, row, 0, Term->wid, col,
-               long_label)
+               ui_text(long_label))
         || sdl_screen_segment_col_hits_ci(Term, row, 0, Term->wid, col,
-               short_label);
+               ui_text(short_label));
 }
 
 bool sdl_status_line_song_label_at_col(int row, int col)
@@ -402,7 +402,7 @@ bool sdl_status_line_song_label_at_col(int row, int col)
     if (!Term || !p_ptr)
         return false;
     if (sdl_screen_segment_col_hits_ci(Term, row, 0, Term->wid, col,
-        "Singing"))
+        ui_text("Singing")))
     {
         return true;
     }
@@ -452,9 +452,9 @@ bool sdl_status_line_view_label_at_col(int row, int col)
         return false;
 
     return sdl_screen_segment_col_hits_ci(Term, row, 0, Term->wid, col,
-            "View")
+            ui_text("View"))
         || sdl_screen_segment_col_hits_ci(Term, row, 0, Term->wid, col,
-            "Vw");
+            ui_text("Vw"));
 }
 
 bool sdl_status_line_touch_zone_selected(int action, int col, int width)
@@ -681,16 +681,16 @@ void sdl_status_line_set_controller_focus(int encoded_status)
     switch (action)
     {
     case SDL_STATUS_CLICK_MAIN_MENU:
-        prompt = "[A] Open Main Menu. [B] Back.";
+        prompt = ui_text("[A] Open Main Menu. [B] Back.");
         break;
     case SDL_STATUS_CLICK_SONG:
-        prompt = "[A] Open Song Menu. [B] Back.";
+        prompt = ui_text("[A] Open Song Menu. [B] Back.");
         break;
     case SDL_STATUS_CLICK_MAP:
-        prompt = "[A] Open Map. [B] Back.";
+        prompt = ui_text("[A] Open Map. [B] Back.");
         break;
     case SDL_STATUS_CLICK_VIEW:
-        prompt = "[A] Open Look. [B] Back.";
+        prompt = ui_text("[A] Open Look. [B] Back.");
         break;
     default:
         break;
@@ -3101,11 +3101,11 @@ bool sdl_minimap_handle_gamepad_axis(const SDL_GamepadAxisEvent* ev)
 static cptr sdl_minimap_wrapped_prompt(void)
 {
     if (steamdeck_controls_active())
-        return "D-pad: pan   L1/R1: zoom\nY: hints   A/B: close";
+        return ui_text("D-pad: pan   L1/R1: zoom\nY: hints   A/B: close");
     if (sdl_touch_only_device_active())
         return format("+/- %s   ◇ %s   × %s", ui_text("Map Zoom"),
             ui_text("Hints"), ui_text("Close"));
-    return "Drag/arrows: pan   +/-/wheel: zoom\nH: hints   Esc: close";
+    return ui_text("Drag/arrows: pan   +/-/wheel: zoom\nH: hints   Esc: close");
 }
 
 static TTF_Font* sdl_minimap_prompt_font(const sdl_view* d)
@@ -3141,7 +3141,10 @@ void sdl_minimap_layout_controls(const sdl_view* d, int canvas_w,
     if (!g_minimap.active || !d || canvas_w <= 0 || canvas_h <= 0)
         return;
 
-    if (get_sdl_menu_bigger_font() || sdl_touch_only_device_active()) {
+    /* The compact ASCII prompt below assumes one byte per cell. Measure
+     * translated prompts with the same font that will draw them. */
+    if (get_sdl_menu_bigger_font() || sdl_touch_only_device_active()
+        || !streq(ui_language(), "en")) {
         TTF_Font* font = sdl_minimap_prompt_font(d);
         float pad = sdl_minimap_prompt_padding();
         int text_h = 0;
@@ -3914,32 +3917,32 @@ cptr sdl_character_panel_click_tooltip_text(int click_action, bool touch)
     switch (click_action)
     {
     case SDL_PANEL_CLICK_CHARACTER:
-        return touch ? "Tap: open character details."
-                     : "Click: open character details.";
+        return touch ? ui_text("Tap: open character details.")
+                     : ui_text("Click: open character details.");
     case SDL_PANEL_CLICK_SONG:
-        return touch ? "Tap: open the song menu."
-                     : "Click: open the song menu.";
+        return touch ? ui_text("Tap: open the song menu.")
+                     : ui_text("Click: open the song menu.");
     case SDL_PANEL_CLICK_SUPPLIES_LIGHTS:
-        return touch ? "Tap: open supplies for lights."
-                     : "Click: open supplies for lights.";
+        return touch ? ui_text("Tap: open supplies for lights.")
+                     : ui_text("Click: open supplies for lights.");
     case SDL_PANEL_CLICK_SKILL_DISTRIBUTION:
-        return touch ? "Tap: spend experience."
-                     : "Click: spend experience.";
+        return touch ? ui_text("Tap: spend experience.")
+                     : ui_text("Click: spend experience.");
     case SDL_PANEL_CLICK_INVENTORY:
-        return touch ? "Tap: open inventory."
-                     : "Click: open inventory.";
+        return touch ? ui_text("Tap: open inventory.")
+                     : ui_text("Click: open inventory.");
     case SDL_PANEL_CLICK_ABILITIES:
-        return touch ? "Tap: open abilities."
-                     : "Click: open abilities.";
+        return touch ? ui_text("Tap: open abilities.")
+                     : ui_text("Click: open abilities.");
     case SDL_PANEL_CLICK_SMITHING:
-        return touch ? "Tap: open smithing."
-                     : "Click: open smithing.";
+        return touch ? ui_text("Tap: open smithing.")
+                     : ui_text("Click: open smithing.");
     case SDL_PANEL_CLICK_EQUIPMENT:
-        return touch ? "Tap: open equipment."
-                     : "Click: open equipment.";
+        return touch ? ui_text("Tap: open equipment.")
+                     : ui_text("Click: open equipment.");
     case SDL_PANEL_CLICK_COMPACT:
-        return touch ? "Tap: collapse to compact panel."
-                     : "Click: collapse to compact panel.";
+        return touch ? ui_text("Tap: collapse to compact panel.")
+                     : ui_text("Click: collapse to compact panel.");
     default:
         return NULL;
     }
@@ -3954,8 +3957,8 @@ cptr sdl_character_panel_attack_tooltip_text(int attack_mode, bool quiver_only,
     if (quiver_only)
     {
         if (attack_mode == SDL_POINTER_ATTACK_RANGED_1)
-            return touch ? "Tap: select the quiver for ranged attacks."
-                         : "Click: select the quiver for ranged attacks.";
+            return touch ? ui_text("Tap: select the quiver for ranged attacks.")
+                         : ui_text("Click: select the quiver for ranged attacks.");
         return NULL;
     }
 
@@ -3966,9 +3969,9 @@ cptr sdl_character_panel_attack_tooltip_text(int attack_mode, bool quiver_only,
     case SDL_POINTER_ATTACK_RANGED_2:
         player_active_weapon_name(active_weapon, sizeof(active_weapon));
         strnfmt(text, sizeof(text),
-            "%s: change active weapon.\n"
-            "Current active weapon: %s.",
-            touch ? "Tap" : "Click", active_weapon);
+            ui_text("%s: change active weapon.\n"
+            "Current active weapon: %s."),
+            touch ? ui_text("Tap") : ui_text("Click"), active_weapon);
         return text;
     default:
         return NULL;
@@ -4345,7 +4348,7 @@ void sdl_combat_overlay_set_controller_jewelry_focus(bool focused)
     }
 
     (void)sdl_object_tooltip_show_text_at_rect(&rect,
-        "[A] Open Jewelry Presets. [B] Back.", false);
+        ui_text("[A] Open Jewelry Presets. [B] Back."), false);
 }
 
 int sdl_character_panel_collect_controller_focus_targets(
@@ -4487,33 +4490,33 @@ void sdl_character_panel_set_controller_focus(int click_action)
     switch (click_action)
     {
     case SDL_PANEL_CLICK_CHARACTER:
-        prompt = "[A] Open Character Details. [B] Back.";
+        prompt = ui_text("[A] Open Character Details. [B] Back.");
         break;
     case SDL_PANEL_CLICK_SONG:
-        prompt = "[A] Open Song Menu. [B] Back.";
+        prompt = ui_text("[A] Open Song Menu. [B] Back.");
         break;
     case SDL_PANEL_CLICK_SUPPLIES_LIGHTS:
-        prompt = "[A] Open Light Supplies. [B] Back.";
+        prompt = ui_text("[A] Open Light Supplies. [B] Back.");
         break;
     case SDL_PANEL_CLICK_SKILL_DISTRIBUTION:
-        prompt = "[A] Spend Experience. [B] Back.";
+        prompt = ui_text("[A] Spend Experience. [B] Back.");
         break;
     case SDL_PANEL_CLICK_COMPACT:
         prompt = sdl_left_panel_pane_collapsed()
-            ? "[A] Expand character pane. [B] Back."
-            : "[A] Collapse character pane. [B] Back.";
+            ? ui_text("[A] Expand character pane. [B] Back.")
+            : ui_text("[A] Collapse character pane. [B] Back.");
         break;
     case SDL_PANEL_CLICK_ABILITIES:
-        prompt = "[A] Open Abilities. [B] Back.";
+        prompt = ui_text("[A] Open Abilities. [B] Back.");
         break;
     case SDL_PANEL_CLICK_INVENTORY:
-        prompt = "[A] Open Inventory. [B] Back.";
+        prompt = ui_text("[A] Open Inventory. [B] Back.");
         break;
     case SDL_PANEL_CLICK_EQUIPMENT:
-        prompt = "[A] Open Equipment. [B] Back.";
+        prompt = ui_text("[A] Open Equipment. [B] Back.");
         break;
     case SDL_PANEL_CLICK_SMITHING:
-        prompt = "[A] Open Smithing. [B] Back.";
+        prompt = ui_text("[A] Open Smithing. [B] Back.");
         break;
     default:
         click_action = SDL_PANEL_CLICK_NONE;
@@ -4630,7 +4633,7 @@ void sdl_character_panel_set_controller_attack_focus(int encoded_attack)
     if (quiver)
     {
         SDL_strlcpy(prompt,
-            "[A] Choose active quiver ammunition. [B] Back.",
+            ui_text("[A] Choose active quiver ammunition. [B] Back."),
             sizeof(prompt));
     }
     else
@@ -4639,8 +4642,8 @@ void sdl_character_panel_set_controller_attack_focus(int encoded_attack)
 
         player_active_weapon_name(active_weapon, sizeof(active_weapon));
         strnfmt(prompt, sizeof(prompt),
-            "[A] Change active weapon. [B] Back.\n"
-            "Current active weapon: %s.", active_weapon);
+            ui_text("[A] Change active weapon. [B] Back.\n"
+            "Current active weapon: %s."), active_weapon);
     }
 
     sdl_main_screen_touch_zone_selection_set(SDL_STATUS_CLICK_NONE, -1,

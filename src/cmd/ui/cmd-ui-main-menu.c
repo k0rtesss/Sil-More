@@ -22,6 +22,7 @@ extern struct sound_config g_sound_config;
 #include "ui/story_font.h"
 #include "ui/question.h"
 #include "ui/ui-language.h"
+#include "ui/character-dump.h"
 #include "thrall_quest.h"
 
 #define MAIN_MENU_LABEL_WIDTH 21
@@ -475,7 +476,7 @@ static void main_menu_about_semantic_build(const main_menu_about_line* lines)
     sdl_character_sheet_screen_set_book_full_width(true);
     sdl_character_sheet_screen_set_book_terminal_style(true);
     sdl_character_sheet_screen_set_book_close_button(true);
-    sdl_character_sheet_screen_set_book_close_label("Back");
+    sdl_character_sheet_screen_set_book_close_label(ui_text("Back"));
     for (int i = 0; lines[i].text; ++i)
     {
         char blank[] = " ";
@@ -747,13 +748,14 @@ about_font_redraw:
 
         controller_prompt_label(steamdeck_back_key(), "B", back_label,
             sizeof(back_label));
-        strnfmt(prompt_buf, sizeof(prompt_buf), "[%s] return", back_label);
+        SDL_utf8strlcpy(prompt_buf, format(ui_text("[%s] return"), back_label),
+            sizeof(prompt_buf));
         Term_putstr(text_indent, row, -1, TERM_L_WHITE, prompt_buf);
     }
     else
     {
         Term_putstr(text_indent, row, -1, TERM_L_WHITE,
-            "[Press any key to return]");
+            ui_text("[Press any key to return]"));
     }
     Term_fresh();
 
@@ -1045,14 +1047,13 @@ static log_history_note_line log_history_note_lines[LOG_HISTORY_MAX_NOTE_LINES];
  * Split the player's notes file into displayable lines in chronological order
  * (the character header first, then notes oldest-to-newest).  Unlike the
  * message/combat log this is read top-down like a document, so the lines are
- * kept in buffer order.  They point straight into notes_buffer, which is only
- * mutated when a note is added (never while this viewer is open).
+ * kept in buffer order. The viewer owns its localized copy until closed.
  */
-static int log_history_collect_notes(void)
+static int log_history_collect_notes(cptr journal)
 {
     int count = 0;
-    const char* line = notes_buffer;
-    const char* p = notes_buffer;
+    const char* line = journal ? journal : notes_buffer;
+    const char* p = line;
 
     for (;; p++)
     {
@@ -2101,7 +2102,7 @@ static void hint_message_open_map_at(int y, int x)
     do_cmd_view_map();
 }
 
-static const char* hint_message_title(int index)
+static const char* hint_message_saved_title(int index)
 {
     byte line_count = hint_messages_message_line_count(index);
     for (int li = 0; li < line_count; ++li)
@@ -2112,6 +2113,19 @@ static const char* hint_message_title(int index)
     }
 
     return "";
+}
+
+static cptr hint_message_title(int index)
+{
+    cptr saved = hint_message_saved_title(index);
+    if (!prefix(saved, "Hint: ")) return ui_text(saved);
+    cptr first = saved + strlen("Hint: ");
+    cptr next = strstr(first, " & ");
+    if (!next)
+        return format(ui_text("Hint: %s"), ui_story_text(first));
+    char part[100];
+    SDL_strlcpy(part, first, MIN(sizeof(part), (size_t)(next - first) + 1));
+    return format(ui_text("Hint: %s & %s"), ui_story_text(part), ui_story_text(next + 3));
 }
 
 static bool hint_message_is_skeleton_body_separator(const char* line)
@@ -2126,7 +2140,7 @@ static void hint_message_body_text(int index, char* out, size_t out_sz)
 {
     byte line_count = hint_messages_message_line_count(index);
     bool skipped_title = false;
-    char platform_text[1024];
+    char platform_text[2048];
 
     if (!out || out_sz == 0)
         return;
@@ -2250,7 +2264,7 @@ static bool skeleton_tip_text_by_index(int index, char* buf, size_t buf_sz)
 
 static hint_message_action skeleton_tip_show(int index)
 {
-    char tip_text[512];
+    char tip_text[1024];
     char ch;
     hint_message_action action = HINT_MESSAGE_ACTION_NONE;
 
@@ -2313,7 +2327,7 @@ static hint_message_action hint_message_show_internal(int index, int* source_y, 
     bool standalone)
 {
     char ch;
-    char body_text[768];
+    char body_text[2048];
     hint_message_meta meta;
     byte stored_line_count;
     hint_message_action action = HINT_MESSAGE_ACTION_NONE;
@@ -2327,8 +2341,8 @@ static hint_message_action hint_message_show_internal(int index, int* source_y, 
 
     hint_messages_message_meta(index, &meta);
     hint_message_body_text(index, body_text, sizeof(body_text));
-    tutorial = SDL_strcasestr(hint_message_title(index), "Survival Tip")
-        || SDL_strcasestr(hint_message_title(index), "Tutorial");
+    tutorial = SDL_strcasestr(hint_message_saved_title(index), "Survival Tip")
+        || SDL_strcasestr(hint_message_saved_title(index), "Tutorial");
     if (standalone)
         screen_save();
 
@@ -2534,11 +2548,11 @@ static void hint_message_pixel_list_text(int index, char* out,
         if (cue > 0)
             SDL_strlcat(out, "; ", out_sz);
         if (meta.cue_dists[cue][0])
-            SDL_strlcat(out, meta.cue_dists[cue], out_sz);
+            SDL_strlcat(out, hint_message_value(meta.cue_dists[cue]), out_sz);
         if (meta.cue_dists[cue][0] && meta.cue_dirs[cue][0])
             SDL_strlcat(out, " ", out_sz);
         if (meta.cue_dirs[cue][0])
-            SDL_strlcat(out, meta.cue_dirs[cue], out_sz);
+            SDL_strlcat(out, ui_text(meta.cue_dirs[cue]), out_sz);
     }
     SDL_strlcat(out, "]", out_sz);
 }
@@ -2972,7 +2986,7 @@ static int thrall_quest_collect(s16b entries[], int limit)
 static cptr thrall_quest_giver_name(const monster_type* m_ptr)
 {
     return (m_ptr && m_ptr->r_idx == R_IDX_ALERT_ELF_THRALL)
-        ? "elven thrall" : "human thrall";
+        ? ui_text("elven thrall") : ui_text("human thrall");
 }
 
 static void thrall_quest_format_goal(const monster_type* m_ptr, char* buf,
@@ -2985,7 +2999,7 @@ static void thrall_quest_format_goal(const monster_type* m_ptr, char* buf,
         return;
     if (!m_ptr)
     {
-        SDL_strlcpy(buf, "The thrall quest is no longer available.", buflen);
+        SDL_strlcpy(buf, ui_text("The thrall quest is no longer available."), buflen);
         return;
     }
 
@@ -2995,31 +3009,31 @@ static void thrall_quest_format_goal(const monster_type* m_ptr, char* buf,
     if (minimum_text_mode
         && m_ptr->thrall_quest_completed == THRALL_QUEST_STATE_REWARDED)
     {
-        strnfmt(buf, buflen, "Completed. Reward: %d XP and a chosen service.",
+        strnfmt(buf, buflen, ui_text("Completed. Reward: %d XP and a chosen service."),
             THRALL_QUEST_COMPLETION_EXP);
     }
     else if (m_ptr->thrall_quest_completed == THRALL_QUEST_STATE_REWARD_PENDING)
     {
         if (minimum_text_mode)
             strnfmt(buf, buflen,
-                "Completed. Reward: %d XP received; return to the %s for a service.",
+                ui_text("Completed. Reward: %d XP received; return to the %s for a service."),
                 THRALL_QUEST_COMPLETION_EXP, giver);
         else
             strnfmt(buf, buflen,
-                "Return to the %s and choose the aid he will grant you.", giver);
+                ui_text("Return to the %s and choose the aid he will grant you."), giver);
     }
     else
     {
         if (minimum_text_mode)
             strnfmt(buf, buflen,
-                "Objective: Give %s to the %s. Reward: %d XP and a chosen service.",
+                ui_text("Objective: Give %s to the %s. Reward: %d XP and a chosen service."),
                 item, giver, THRALL_QUEST_COMPLETION_EXP);
         else
-            strnfmt(buf, buflen, "Bring %s to the %s.", item, giver);
+            strnfmt(buf, buflen, ui_text("Bring %s to the %s."), item, giver);
         if (include_inventory_status
             && player_has_thrall_quest_item(m_ptr->thrall_quest_item) >= 0)
         {
-            SDL_strlcat(buf, " You carry the requested item.", buflen);
+            SDL_strlcat(buf, ui_text(" You carry the requested item."), buflen);
         }
     }
 }
@@ -3040,9 +3054,9 @@ static hint_message_action thrall_quest_show_internal(int m_idx,
     if (!m_ptr->r_idx || !is_alert_thrall(m_ptr))
         return HINT_MESSAGE_ACTION_NONE;
 
-    strnfmt(title, sizeof(title), "Thrall Quest: %s",
+    strnfmt(title, sizeof(title), ui_text("Thrall Quest: %s"),
         m_ptr->r_idx == R_IDX_ALERT_ELF_THRALL
-            ? "Elven Thrall" : "Human Thrall");
+            ? ui_text("Elven Thrall") : ui_text("Human Thrall"));
     thrall_quest_format_goal(m_ptr, goal, sizeof(goal), true);
 
     while (true)
@@ -3054,7 +3068,7 @@ static hint_message_action thrall_quest_show_internal(int m_idx,
             title, true, true, 0);
         sdl_hint_quest_menu_add_contextual_block(goal, TERM_WHITE, 0, 0);
         sdl_hint_quest_menu_add_contextual_block(
-            "Location: on this dungeon level. Use Look or Map to find the thrall.",
+            ui_text("Location: on this dungeon level. Use Look or Map to find the thrall."),
             TERM_SLATE, 0, 0);
         hint_message_add_button(HINT_MESSAGE_CLICK_CONTINUE,
             "Continue", TERM_L_WHITE);
@@ -3445,6 +3459,7 @@ void do_cmd_messages_with_filter(int initial_filter)
     char shower[80];
     char finder[80];
     int filter = log_history_clamp_filter(initial_filter);
+    char* journal = NULL;
     int hover_filter = -1;
     int entry_line_top = 0;
 
@@ -3509,7 +3524,10 @@ void do_cmd_messages_with_filter(int initial_filter)
         bool notes_mode = (filter == LOG_HISTORY_FILTER_NOTES);
 
         if (notes_mode)
-            n = log_history_collect_notes();
+        {
+            if (!journal) journal = character_notes_display();
+            n = log_history_collect_notes(journal);
+        }
         else
             n = log_history_collect_entries(log_history_entries,
                 LOG_HISTORY_MAX_ENTRIES, filter);
@@ -3939,6 +3957,7 @@ void do_cmd_messages_with_filter(int initial_filter)
     ui_scroll_area_clear();
     ui_menu_click_clear();
 
+    SDL_free(journal);
     /* Load screen */
     sdl_pop_terminal_menu_scale();
     screen_pop_supporting_panes_hidden();

@@ -1,6 +1,7 @@
 ﻿/* File: player/player-song-duels.c */
 
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "achievements.h"
 #include "externs.h"
 #include "player/player-song-internal.h"
@@ -199,7 +200,7 @@ static void song_duel_damage_dice_summary(
     }
 
     if (!any)
-        SDL_strlcpy(buf, "none", buf_size);
+        SDL_utf8strlcpy(buf, log_text("none"), buf_size);
 }
 
 void song_duel_learn_target_stats(monster_type* m_ptr, int song)

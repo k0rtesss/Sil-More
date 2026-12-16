@@ -66,10 +66,10 @@ void sil_achievement_character_on_start(bool first_entry)
         has_deeds = true;
         const sil_achievement_definition* entry = sil_achievement_get(id);
         if (sil_achievement_unlocked_at(id))
-            msg_format("Character achievement already unlocked: %s.", entry->title);
+            msg_format("Character achievement already unlocked: %s.", log_text(entry->title));
         else if (sil_achievement_difficulty_allows(id))
             msg_format("Character achievement available: %s. %s",
-                entry->title, log_text(entry->description));
+                log_text(entry->title), log_text(entry->description));
     }
     if (has_deeds) sil_achievements_show_character_deeds();
 }

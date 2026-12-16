@@ -3,6 +3,7 @@
 #include "supplies.h"
 #include "log/perf.h"
 #include "support/screen.h"
+#include "ui/ui-language.h"
 
 typedef struct {
     bool valid;
@@ -13,6 +14,102 @@ typedef struct {
 
 static left_panel_render_cache g_left_panel_render_cache;
 
+/* The terminal stores one byte per cell. Keep a copy of menu labels that
+ * need more bytes than cells and render them on the same mono grid. The
+ * underlying terminal still owns selection fills, dividers and hit areas. */
+typedef struct {
+    int col, row;
+    byte attr;
+    char text[256];
+} menu_grid_run;
+
+static struct {
+    menu_grid_run* runs;
+    int count, capacity, modal_depth;
+} menu_grid_text;
+
+bool sdl_menu_grid_text_reset(bool enabled)
+{
+    const sdl_view* view = &g_views[PANE_MAIN];
+    if (menu_grid_text.count)
+        g_state.need_present = true;
+    menu_grid_text.count = 0;
+    if (!enabled || !view->term_ready || Term != &view->t || !view->canvas)
+    {
+        SDL_free(menu_grid_text.runs);
+        menu_grid_text.runs = NULL;
+        menu_grid_text.capacity = 0;
+        return false;
+    }
+
+    /* A row may contain a name, state, and several colored spans. Reserve
+     * the usual case once per page and grow for unusually dense rows. */
+    int capacity = 4 * view->rows + S_MAX;
+    if (capacity > menu_grid_text.capacity)
+    {
+        menu_grid_run* runs = SDL_realloc(menu_grid_text.runs,
+            (size_t)capacity * sizeof(*runs));
+        if (!runs)
+            return false;
+        menu_grid_text.runs = runs;
+        menu_grid_text.capacity = capacity;
+    }
+    menu_grid_text.modal_depth = character_icky;
+    return true;
+}
+
+bool sdl_menu_grid_text_add(int col, int row, byte attr, cptr text)
+{
+    if (!menu_grid_text.runs || !text || strlen(text) >= sizeof(menu_grid_text.runs[0].text))
+        return false;
+    if (menu_grid_text.count >= menu_grid_text.capacity)
+    {
+        int capacity = menu_grid_text.capacity * 2;
+        menu_grid_run* runs = SDL_realloc(menu_grid_text.runs,
+            (size_t)capacity * sizeof(*runs));
+        if (!runs)
+            return false;
+        menu_grid_text.runs = runs;
+        menu_grid_text.capacity = capacity;
+    }
+    menu_grid_run* run = &menu_grid_text.runs[menu_grid_text.count++];
+    run->col = col;
+    run->row = row;
+    run->attr = attr;
+    SDL_strlcpy(run->text, text, sizeof(run->text));
+    g_state.need_present = true;
+    return true;
+}
+
+static bool sdl_smithing_backdrop(int depth);
+
+static void sdl_render_menu_grid_text(const sdl_view* view)
+{
+    if (!menu_grid_text.count || (menu_grid_text.modal_depth != character_icky
+            && !sdl_smithing_backdrop(menu_grid_text.modal_depth)))
+        return;
+    cptr path = config.monospace_font[0] ? config.monospace_font
+        : "lib/xtra/font/VictorMono-Medium.ttf";
+    TTF_Font* font = sdl_acquire_mono_font_cells(path, view->cell_w, view->cell_h);
+    if (!font)
+        return;
+    for (int i = 0; i < menu_grid_text.count; ++i)
+    {
+        const menu_grid_run* run = &menu_grid_text.runs[i];
+        SDL_FRect rect;
+        int bytes = (int)strlen(run->text);
+        int cells = utf8_display_width_n(run->text, bytes);
+        if (!sdl_main_cell_rect(run->col, run->row, cells, 1, &rect)
+            || rect.w < cells * view->cell_w)
+            continue;
+        sdl_render_mono_utf8_text_cells_at(view->font_atlas,
+            view->font_atlas_cell_w > 0 ? view->font_atlas_cell_w : view->cell_w,
+            view->font_atlas_cell_h > 0 ? view->font_atlas_cell_h : view->cell_h,
+            font, (float)view->cell_w, (float)view->cell_h, rect.x, rect.y,
+            0, 0, bytes, run->text, sdl_color_from_attr(sdl_ui_text_fg_attr(run->attr)));
+    }
+}
+
 static struct {
     bool active;
     int modal_depth;
@@ -22,6 +119,15 @@ static struct {
     int summary_row;
     int footer_row;
 } smithing_sheet;
+
+/* A native popup can push a screen without repainting the terminal.
+ * The forge's text and artwork still belong to that visible background. */
+static bool sdl_smithing_backdrop(int depth)
+{
+    return smithing_sheet.active && depth == smithing_sheet.modal_depth
+        && depth < character_icky
+        && (sdl_question_menu_is_active() || g_description_overlay.active);
+}
 
 static struct {
     SDL_Rect cells;
@@ -86,7 +192,8 @@ static TTF_Font* sdl_smithing_face(int px, int height)
 static bool sdl_smithing_blank(const term_win* scr, int col, int row)
 {
     const SDL_Rect* art = &smithing_artwork.cells;
-    if (smithing_artwork.modal_depth == character_icky &&
+    if ((smithing_artwork.modal_depth == character_icky
+            || sdl_smithing_backdrop(smithing_artwork.modal_depth)) &&
         col >= art->x && col < art->x + art->w &&
         row >= art->y && row < art->y + art->h)
         return false;
@@ -111,8 +218,8 @@ static void sdl_smithing_replace_ink(const sdl_view* view, int row,
 static void sdl_render_smithing_title(const sdl_view* view, int cols, int rows,
     float x, float y)
 {
-    const char title[] = "Smithing";
-    const int length = sizeof(title) - 1;
+    cptr title = ui_text("Smithing");
+    const int length = (int)strlen(title);
     const int col = cols >= 72 ? 3 : 2;
     const int row = rows >= 19 ? 1 : 0;
     const term_win* scr = view->t.old;
@@ -217,7 +324,8 @@ static bool sdl_render_smithing_sheet(const sdl_view* view, int cols, int rows)
     int footer = smithing_sheet.footer_row;
     SDL_BlendMode previous_blend;
 
-    if (!smithing_sheet.active || smithing_sheet.modal_depth != character_icky
+    if (!smithing_sheet.active || (smithing_sheet.modal_depth != character_icky
+            && !sdl_smithing_backdrop(smithing_sheet.modal_depth))
         || tabs < 0 || tabs >= body || body > footer || footer >= rows)
         return false;
 
@@ -291,7 +399,8 @@ static void sdl_render_smithing_artwork(const sdl_view* view, int cols, int rows
     SDL_FRect dst;
 
     /* A nested terminal popup owns its screen while the editor waits for input. */
-    if (side <= 0 || character_icky != smithing_artwork.modal_depth
+    if (side <= 0 || (character_icky != smithing_artwork.modal_depth
+            && !sdl_smithing_backdrop(smithing_artwork.modal_depth))
         || graphics_are_ascii() || cells->x + cells->w > cols
         || cells->y + cells->h > rows)
     {
@@ -2154,6 +2263,8 @@ static bool sdl_render_current_window_contents(void)
                 sdl_render_smithing_artwork(view, visual_cols, visual_rows);
             if (!sheet_visible)
                 (void)sdl_render_saved_screen_left_panel_backdrop(view);
+            if (!hide_main_menu_overlays)
+                sdl_render_menu_grid_text(view);
         }
     }
 

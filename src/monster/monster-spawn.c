@@ -2,6 +2,7 @@
 
 #include "monster-internal.h"
 #include "monster/monster-routine.h"
+#include "ui/ui-language.h"
 
 static bool prepare_orcish_liquor(object_type* liquor)
 {
@@ -840,6 +841,42 @@ static bool monster_groups_allowed_at(int y, int x)
     return level_partition_kind_for_point(y, x) == LEVEL_PART_ROOMY;
 }
 
+/* Direction changes the verb in some languages. Translate the whole arrival
+ * before adding the displacement, and keep the original English log for matching. */
+static void report_stair_arrival(cptr name, bool group, bool ascending,
+    bool displaced, int y, int x)
+{
+    cptr arrival = group
+        ? (ascending ? "A group of enemies come up the stair"
+                     : "A group of enemies come down the stair")
+        : (ascending ? "%^s comes up the stair" : "%^s comes down the stair");
+    char english[1024], translated[1024], original[256], local[256];
+    char who[80] = "";
+    strnfmt(original, sizeof(original), arrival, name);
+    strnfmt(local, sizeof(local), ui_message_text(arrival), name);
+
+    cptr fmt = "%s!";
+    if (displaced)
+    {
+        fmt = "%s, forcing %s out of the way!";
+        if (p_ptr->py == y && p_ptr->px == x)
+        {
+            cptr player_fmt = "%s, forcing you out of the way!";
+            /* Older catalogues only have the shared displacement template. */
+            if (ui_message_text(player_fmt) != player_fmt)
+                fmt = player_fmt;
+            else
+                SDL_strlcpy(who, "you", sizeof(who));
+        }
+        else
+            monster_desc(who, sizeof(who), &mon_list[cave_m_idx[y][x]], 0x88);
+    }
+
+    strnfmt(english, sizeof(english), fmt, original, who);
+    strnfmt(translated, sizeof(translated), ui_message_text(fmt), local, who);
+    msg_print_localized(english, translated);
+}
+
 /*
  * Attempt to allocate a random monster (or group) in the dungeon.
  *
@@ -855,10 +892,8 @@ bool alloc_monster(bool on_stairs, bool force_undead)
     int attempts_left = 1000;
     int tries = 0;
     int original_monster_level = monster_level;
-    char dir[5];
+    bool ascending = false;
     char m_name[80];
-    char who[80];
-    char message[240];
     bool displaced = false;
     bool give_up = false;
     bool placed = false;
@@ -955,25 +990,25 @@ bool alloc_monster(bool on_stairs, bool force_undead)
                 case FEAT_LESS_SHAFT:
                 {
                     monster_level -= 2;
-                    sprintf(dir, "down");
+                    ascending = false;
                     break;
                 }
                 case FEAT_LESS:
                 {
                     monster_level -= 1;
-                    sprintf(dir, "down");
+                    ascending = false;
                     break;
                 }
                 case FEAT_MORE:
                 {
                     monster_level += 1;
-                    sprintf(dir, "up");
+                    ascending = true;
                     break;
                 }
                 case FEAT_MORE_SHAFT:
                 {
                     monster_level += 2;
-                    sprintf(dir, "up");
+                    ascending = true;
                     break;
                 }
                 }
@@ -1013,37 +1048,9 @@ bool alloc_monster(bool on_stairs, bool force_undead)
             {
                 monster_desc(m_name, sizeof(m_name), m_ptr, 0x88);
 
-                if (r_ptr->flags1
-                    & (RF1_FRIEND | RF1_FRIENDS | RF1_ESCORT | RF1_ESCORTS))
-                {
-                    SDL_strlcpy(message,
-                        format("A group of enemies come %s the stair", dir),
-                        240);
-                }
-                else
-                {
-                    SDL_strlcpy(message,
-                        format("%^s comes %s the stair", m_name, dir), 240);
-                }
-
-                if (displaced)
-                {
-                    if ((p_ptr->py == y) && (p_ptr->px == x))
-                    {
-                        SDL_strlcpy(who, "you", 80);
-                    }
-                    else
-                    {
-                        monster_desc(who, sizeof(who),
-                            &mon_list[cave_m_idx[y][x]], 0x88);
-                    }
-
-                    msg_format("%s, forcing %s out of the way!", message, who);
-                }
-                else
-                {
-                    msg_format("%s!", message);
-                }
+                bool group = (r_ptr->flags1
+                    & (RF1_FRIEND | RF1_FRIENDS | RF1_ESCORT | RF1_ESCORTS)) != 0;
+                report_stair_arrival(m_name, group, ascending, displaced, y, x);
             }
 
             if (m_ptr->ml)

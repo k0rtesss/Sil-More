@@ -8,7 +8,35 @@
 #include "metarun.h"
 #include "sdl-config.h"
 #include "supplies.h"
+#include "ui/ui-language.h"
 #include <math.h>
+
+/* Song subjects belong to the log language. Keep the original subject in
+ * the English message used for matching, and the singer's chosen name in both. */
+static void report_monster_song(bool visible, int dist, cptr name, cptr subject)
+{
+    char english[1024], translated[1024];
+    if (visible)
+    {
+        cptr fmt = "%^s sings of %s.";
+        strnfmt(english, sizeof(english), fmt, name, subject);
+        strnfmt(translated, sizeof(translated), ui_message_text(fmt), name,
+            ui_message_text(subject));
+    }
+    else if (dist <= 20)
+    {
+        cptr fmt = "You hear a song of %s.";
+        strnfmt(english, sizeof(english), fmt, subject);
+        strnfmt(translated, sizeof(translated), ui_message_text(fmt),
+            ui_message_text(subject));
+    }
+    else
+    {
+        if (dist <= 30) msg_print("You hear singing in the distance.");
+        return;
+    }
+    msg_print_localized(english, translated);
+}
 
 void song_of_binding(monster_type* m_ptr)
 {
@@ -63,12 +91,7 @@ void song_of_binding(monster_type* m_ptr)
             description = "binding";
         }
 
-        if (m_ptr->ml)
-            msg_format("%^s sings of %s.", m_name, description);
-        else if (dist <= 20)
-            msg_format("You hear a song of %s.", description);
-        else if (dist <= 30)
-            msg_print("You hear singing in the distance.");
+        report_monster_song(m_ptr->ml, dist, m_name, description);
 
         // disturb if message printed
         if (m_ptr->ml || (dist <= 30))
@@ -231,12 +254,7 @@ void song_of_piercing(monster_type* m_ptr)
             description = "piercing";
         }
 
-        if (m_ptr->ml)
-            msg_format("%^s sings of %s.", m_name, description);
-        else if (dist <= 20)
-            msg_format("You hear a song of %s.", description);
-        else if (dist <= 30)
-            msg_print("You hear singing in the distance.");
+        report_monster_song(m_ptr->ml, dist, m_name, description);
 
         // disturb if message printed
         if (m_ptr->ml || (dist <= 30))
@@ -328,12 +346,7 @@ void song_of_oaths(monster_type* m_ptr)
             description = "oaths";
         }
 
-        if (m_ptr->ml)
-            msg_format("%^s sings of %s.", m_name, description);
-        else if (dist <= 20)
-            msg_format("You hear a song of %s.", description);
-        else if (dist <= 30)
-            msg_print("You hear singing in the distance.");
+        report_monster_song(m_ptr->ml, dist, m_name, description);
 
         // Disturb if message printed
         if (m_ptr->ml || (dist <= 30))

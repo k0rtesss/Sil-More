@@ -60,6 +60,14 @@ static int footer_ink_height(SDL_Surface *surface, SDL_Rect box, bool reference)
 
 static void check_crowded_smithing_footer(void)
 {
+    /* A 32-byte buffer used to lose the last Cyrillic character before
+     * the fitting code even saw the string. */
+    ui_menu_click_begin();
+    ui_menu_click_add_touch_button(600, "Скрыть информацию", TERM_DARK);
+    sdl_touch_menu_button_layout_entry preview[SDL_TOUCH_MENU_BUTTON_MAX];
+    fixture_assert(sdl_touch_menu_button_layout(preview, N_ELEMENTS(preview)) == 1);
+    fixture_assert(!strcmp(preview[0].label, "Скрыть информацию"));
+    ui_menu_click_clear();
     static const cptr labels[] = {"Переплавить", "Перековать", "Затраты",
         "Спроектировать", "Выход"};
     ui_menu_click_begin();

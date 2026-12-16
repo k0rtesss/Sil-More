@@ -4,6 +4,7 @@
 #include "support/input.h"
 #include "support/movement-input.h"
 #include "ui/targeting/targeting-internal.h"
+#include "ui/ui-language.h"
 
 /*
  * Interactive map-grid selection used by fire/throw/aim commands and
@@ -38,24 +39,33 @@ static int aim_select_prompt_row(void)
     return row;
 }
 
+/* SDL stores 32 bytes per prompt variant. Keep the physical control label
+ * unchanged and truncate the translated action only at a UTF-8 boundary. */
+enum { AIM_PROMPT_SIZE = 32 };
+
+static void aim_prompt_action(char* dst, cptr key, cptr action)
+{
+    SDL_utf8strlcpy(dst, format("%s %s", key, ui_text(action)), AIM_PROMPT_SIZE);
+}
+
 static void aim_select_show_prompt(bool manual, bool allow_vertical,
     bool location_mode, cptr action)
 {
     char fire_label[24];
     char cancel_label[24];
     char manual_label[24];
-    char fire_full[40];
-    char cancel_full[40];
-    char manual_full[40];
+    char fire_full[AIM_PROMPT_SIZE];
+    char cancel_full[AIM_PROMPT_SIZE];
+    char manual_full[AIM_PROMPT_SIZE];
     char prev_label[24];
     char next_label[24];
-    char prev_full[40];
-    char next_full[40];
-    char prev_short[32];
-    char next_short[32];
-    char up_full[40];
+    char prev_full[AIM_PROMPT_SIZE];
+    char next_full[AIM_PROMPT_SIZE];
+    char prev_short[AIM_PROMPT_SIZE];
+    char next_short[AIM_PROMPT_SIZE];
+    char up_full[AIM_PROMPT_SIZE];
     char up_tiny[24];
-    char down_full[40];
+    char down_full[AIM_PROMPT_SIZE];
     char down_tiny[24];
     char up_key = aim_select_up_key();
     cptr action_verb = "Fire";
@@ -76,9 +86,8 @@ static void aim_select_show_prompt(bool manual, bool allow_vertical,
             target_prompt_label(ESCAPE, "Esc", cancel_label,
                 sizeof(cancel_label));
         }
-        strnfmt(fire_full, sizeof(fire_full), "%s %s", fire_label,
-            action ? action : "Select");
-        strnfmt(cancel_full, sizeof(cancel_full), "%s Cancel", cancel_label);
+        aim_prompt_action(fire_full, fire_label, action ? action : "Select");
+        aim_prompt_action(cancel_full, cancel_label, "Cancel");
 
         sdl_unified_look_prompt_begin(aim_select_prompt_row());
         sdl_unified_look_prompt_add('t', fire_full,
@@ -112,13 +121,10 @@ static void aim_select_show_prompt(bool manual, bool allow_vertical,
                 && player_active_weapon_kind()
                     == PLAYER_ACTIVE_WEAPON_KIND_THROWING)))
         action_verb = "Throw";
-    strnfmt(fire_full, sizeof(fire_full), "%s %s", fire_label, action_verb);
-    strnfmt(cancel_full, sizeof(cancel_full), "%s Cancel", cancel_label);
-    strnfmt(manual_full, sizeof(manual_full), "%s %s", manual_label,
-        manual ? "Targets" : "Manual");
-    strnfmt(up_full, sizeof(up_full), "%c Up", up_key);
+    aim_prompt_action(fire_full, fire_label, action_verb);
+    aim_prompt_action(cancel_full, cancel_label, "Cancel");
+    aim_prompt_action(manual_full, manual_label, manual ? "Targets" : "Manual");
     strnfmt(up_tiny, sizeof(up_tiny), "%c", up_key);
-    SDL_strlcpy(down_full, "d Down", sizeof(down_full));
     SDL_strlcpy(down_tiny, "d", sizeof(down_tiny));
     if (allow_vertical && steamdeck_controls_active())
     {
@@ -126,8 +132,6 @@ static void aim_select_show_prompt(bool manual, bool allow_vertical,
             sizeof(up_tiny));
         target_prompt_label(steamdeck_info_key(), "View", down_tiny,
             sizeof(down_tiny));
-        strnfmt(up_full, sizeof(up_full), "%s Up", up_tiny);
-        strnfmt(down_full, sizeof(down_full), "%s Down", down_tiny);
     }
 
     sdl_unified_look_prompt_begin(aim_select_prompt_row());
@@ -141,10 +145,10 @@ static void aim_select_show_prompt(bool manual, bool allow_vertical,
             sizeof(prev_label));
         target_prompt_label(steamdeck_next_page_key(), "R1", next_label,
             sizeof(next_label));
-        strnfmt(prev_full, sizeof(prev_full), "%s Prev target", prev_label);
-        strnfmt(next_full, sizeof(next_full), "%s Next target", next_label);
-        strnfmt(prev_short, sizeof(prev_short), "%s Prev", prev_label);
-        strnfmt(next_short, sizeof(next_short), "%s Next", next_label);
+        aim_prompt_action(prev_full, prev_label, "Prev target");
+        aim_prompt_action(next_full, next_label, "Next target");
+        aim_prompt_action(prev_short, prev_label, "Prev");
+        aim_prompt_action(next_short, next_label, "Next");
         sdl_unified_look_prompt_add('-', prev_full, prev_full,
             prev_short, prev_label);
         sdl_unified_look_prompt_add('+', next_full, next_full,
@@ -152,6 +156,8 @@ static void aim_select_show_prompt(bool manual, bool allow_vertical,
     }
     if (allow_vertical)
     {
+        aim_prompt_action(up_full, up_tiny, "Up");
+        aim_prompt_action(down_full, down_tiny, "Down");
         sdl_unified_look_prompt_add(up_key, up_full, up_full, up_full,
             up_tiny);
         sdl_unified_look_prompt_add('d', down_full, down_full, down_full,

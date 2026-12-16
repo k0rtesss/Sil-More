@@ -1435,6 +1435,154 @@ static void hint_text_replace_all(const char* src, const char* from,
         SDL_strlcat(out, cursor, out_sz);
 }
 
+static cptr skeleton_note_fallback_template(skeleton_hint_kind hint)
+{
+    switch (hint)
+    {
+    case SKEL_HINT_GREAT_VAULT:
+        return "A gate of black stone stands {DIST} {DIR}; the warding is unbroken.";
+    case SKEL_HINT_VAULT_ARTIFACT:
+        return "{ART_CAP} lies in {SITE} {DIST} {DIR}.";
+    case SKEL_HINT_STAIRS:
+        return "The {SITE} lies {DIST} {DIR}.";
+    case SKEL_HINT_PARTITION_PRESENCE:
+        return "Beware {PART} {DIST} {DIR}; {PART_HAZARD}.";
+    case SKEL_HINT_PART_LABYRINTH:
+        return "A maze of hewn stone lies {DIST} {DIR}; its turns will unmake your bearings.";
+    case SKEL_HINT_PART_CHASM:
+        return "There is a chasm {DIST} {DIR}. The dark below drinks both light and courage.";
+    case SKEL_HINT_PART_CAVE:
+        return "A great cavern opens {DIST} {DIR}. Sound carries far, and there is little cover.";
+    case SKEL_HINT_PART_CAVE_ICE:
+        return "A great ice cavern lies {DIST} {DIR}. The cold bites, and the floor is slick.";
+    case SKEL_HINT_PART_CAVE_FIRE:
+        return "A cavern of fire lies {DIST} {DIR}. The air burns and smoke chokes.";
+    case SKEL_HINT_PART_CAVE_POIS:
+        return "A cavern of poisonous vapours lies {DIST} {DIR}. The reek clings low and stings the lungs.";
+    case SKEL_HINT_FORGE:
+        return "Smoke and hammer-sound: the {SITE} lies {DIST} {DIR}.";
+    case SKEL_HINT_UNIQUE_MONSTER:
+        return "A {UNIQUE_TYPE} walks these halls {DIST} {DIR}. Hide or flee.";
+    case SKEL_HINT_TIP:
+        return "Bones clutch a faded scrap of text.";
+    case SKEL_HINT_LEVEL_SIZE:
+        return "This place is {SIZEWORD}; do not expect a short road to anywhere.";
+    case SKEL_HINT_QUEST:
+        return "A power stirs in these deeps; I saw {SITE} {DIST} {DIR}.";
+    default:
+        return "Bones clutch a faded scrap of text.";
+    }
+}
+
+static const char* skeleton_note_body_separator(byte sval);
+
+/* Distance bands are part of old save files. Never infer a new band from
+ * today's map or the player's current position. */
+cptr hint_message_value(cptr value)
+{
+    int low, high;
+    if (!value || !*value) return "";
+    if (sscanf(value, "a short way (less than %d squares)", &low) == 1)
+        return format(ui_text("a short way (less than %d squares)"), low);
+    if (sscanf(value, "some distance (%d to %d squares)", &low, &high) == 2)
+        return format(ui_text("some distance (%d to %d squares)"), low, high);
+    if (sscanf(value, "a long way (%d to %d squares)", &low, &high) == 2)
+        return format(ui_text("a long way (%d to %d squares)"), low, high);
+    if (sscanf(value, "a very long way (more than %d squares)", &low) == 1)
+        return format(ui_text("a very long way (more than %d squares)"), low);
+
+    /* Initial articles can be capitalized by {SITE_CAP} and {ART_CAP}. */
+    char normalized[256];
+    SDL_utf8strlcpy(normalized, value, sizeof(normalized));
+    normalized[0] = (char)SDL_tolower((unsigned char)normalized[0]);
+    if (prefix(normalized, "a cache within "))
+        return format(ui_text("a cache within %s"), ui_text(value + strlen("a cache within ")));
+    cptr display = ui_text(normalized);
+    /* Clue nouns are nominative. A thrall requesting the same object
+     * may use an accusative form in the general interface catalogue. */
+    if (display == normalized || prefix(normalized, "a pair of "))
+        display = ui_story_text(normalized);
+    return display == normalized ? lore_text(value) : display;
+}
+
+static cptr hint_match_sentence(char* dest, size_t size, cptr text, cptr pattern)
+{
+    if (!pattern || !*pattern || (*pattern != *text && *pattern != '{'))
+        return NULL;
+    return lore_translate_template(dest, size, text, pattern,
+        ui_story_text(pattern), hint_message_value);
+}
+
+/* Reassemble wrapped canonical save lines before translating. A new hint,
+ * an old save and the tutorial index all use the same authored templates. */
+static cptr hint_match_archive(char* dest, size_t size, cptr text)
+{
+    cptr end;
+    static const byte roles[] = {SV_SKELETON_ELF, SV_SKELETON_HUMAN, SV_SKELETON_ORC, SV_SKELETON_NOTE_ANY};
+    for (size_t i = 0; i < N_ELEMENTS(roles); ++i)
+    {
+        byte role = roles[i];
+        if ((end = hint_match_sentence(dest, size, text, skeleton_note_body_separator(role)))
+            || (end = hint_match_sentence(dest, size, text, skeleton_note_fallback_opening(role)))
+            || (end = hint_match_sentence(dest, size, text, skeleton_note_fallback_signoff(role))))
+            return end;
+    }
+    if (z_info && skeleton_note_info && skeleton_note_text)
+    {
+        for (int i = 0; i < z_info->skeleton_note_max; ++i)
+        {
+            const skeleton_note_template* note = &skeleton_note_info[i];
+            if (note->text && (end = hint_match_sentence(dest, size, text,
+                    skeleton_note_text + note->text)))
+                return end;
+            if (note->extra_text && (end = hint_match_sentence(dest, size, text,
+                    skeleton_note_text + note->extra_text)))
+                return end;
+        }
+    }
+    if (z_info && v_info && v_text)
+    {
+        for (int i = 0; i < z_info->v_max; ++i)
+            if (v_info[i].skeleton_hint && (end = hint_match_sentence(dest, size,
+                    text, v_text + v_info[i].skeleton_hint)))
+                return end;
+    }
+    for (int i = SKEL_HINT_NONE; i < SKEL_HINT_MAX; ++i)
+        if ((end = hint_match_sentence(dest, size, text,
+                skeleton_note_fallback_template((skeleton_hint_kind)i))))
+            return end;
+    return NULL;
+}
+
+static void hint_localized_copy(char* dest, size_t size, cptr src)
+{
+    if (streq(ui_language(), "en"))
+    {
+        lore_prose_copy(dest, size, src);
+        return;
+    }
+    size_t used = 0;
+    dest[0] = '\0';
+    while (*src && used + 1 < size)
+    {
+        if (SDL_isspace((unsigned char)*src))
+        {
+            dest[used++] = *src++;
+            dest[used] = '\0';
+            continue;
+        }
+        cptr next = hint_match_archive(dest + used, size - used, src);
+        if (!next)
+        {
+            /* Unrecognized legacy text is still the player's original clue. */
+            lore_prose_copy(dest + used, size - used, src);
+            break;
+        }
+        used += strlen(dest + used);
+        src = next;
+    }
+}
+
 void hint_text_for_current_platform(const char* src, char* out,
     size_t out_sz)
 {
@@ -1446,10 +1594,10 @@ void hint_text_for_current_platform(const char* src, char* out,
     if (!out || out_sz == 0)
         return;
 
-    lore_prose_copy(current, sizeof(current), src ? src : "");
+    hint_localized_copy(current, sizeof(current), src ? src : "");
     if (!touch && !controller)
     {
-        SDL_strlcpy(out, current, out_sz);
+        SDL_utf8strlcpy(out, current, out_sz);
         return;
     }
 
@@ -1458,12 +1606,12 @@ void hint_text_for_current_platform(const char* src, char* out,
         const hint_platform_text_rule* rule = &hint_platform_text_rules[i];
         const char* replacement = touch ? rule->touch : rule->controller;
 
-        hint_text_replace_all(current, rule->keyboard, replacement, replaced,
+        hint_text_replace_all(current, ui_story_text(rule->keyboard), ui_story_text(replacement), replaced,
             sizeof(replaced));
         SDL_strlcpy(current, replaced, sizeof(current));
     }
 
-    SDL_strlcpy(out, current, out_sz);
+    SDL_utf8strlcpy(out, current, out_sz);
 }
 
 void hint_messages_message_meta(int index, hint_message_meta* out)
@@ -1591,7 +1739,7 @@ static void hint_messages_filtered_title(int index, char* out, size_t out_sz)
 
         hint_messages_trim_copy(segment, part, sizeof(part));
         if (part[0] && !hint_messages_title_part_is_tutorial(part))
-            hint_messages_append_part(out, out_sz, part);
+            hint_messages_append_part(out, out_sz, ui_story_text(part));
 
         segment = next;
     }
@@ -1663,8 +1811,8 @@ static void hint_messages_format_cues(const hint_message_meta* meta, char* out,
 
     for (int cue = 0; cue < meta->cue_count; ++cue)
     {
-        const char* dist = meta->cue_dists[cue];
-        const char* dir = meta->cue_dirs[cue];
+        const char* dist = hint_message_value(meta->cue_dists[cue]);
+        const char* dir = ui_text(meta->cue_dirs[cue]);
 
         if ((!dist || !dist[0]) && (!dir || !dir[0]))
             continue;
@@ -1689,9 +1837,8 @@ static void hint_messages_format_cues(const hint_message_meta* meta, char* out,
 bool hint_messages_short_tip(int index, char* out, size_t out_sz)
 {
     hint_message_meta meta;
-    char title[96];
-    char cues[128];
-    char platform_text[512];
+    char title[512];
+    char cues[320];
 
     if (!out || out_sz == 0)
         return false;
@@ -1706,13 +1853,22 @@ bool hint_messages_short_tip(int index, char* out, size_t out_sz)
     hint_messages_format_cues(&meta, cues, sizeof(cues));
     if (!title[0])
     {
-        char body[96];
-
+        char body[1024];
         hint_messages_first_body_line(index, body, sizeof(body));
+        if (hint_messages_first_title_is_tutorial(index))
+        {
+            char full[1600] = "";
+            for (int i = 1; i < hint_messages_message_line_count(index); ++i)
+            {
+                if (full[0]) SDL_strlcat(full, " ", sizeof(full));
+                SDL_strlcat(full, hint_messages_message_line(index, i), sizeof(full));
+            }
+            hint_text_for_current_platform(full, body, sizeof(body));
+        }
         if (body[0])
         {
             if (hint_messages_first_title_is_tutorial(index))
-                strnfmt(title, sizeof(title), "Survival Tip: %s", body);
+                strnfmt(title, sizeof(title), ui_text("Survival Tip: %s"), body);
             else
                 strnfmt(title, sizeof(title), "%s", body);
         }
@@ -1728,8 +1884,7 @@ bool hint_messages_short_tip(int index, char* out, size_t out_sz)
     else
         strnfmt(out, out_sz, "%s", cues);
 
-    hint_text_for_current_platform(out, platform_text, sizeof(platform_text));
-    SDL_strlcpy(out, platform_text, out_sz);
+
     return out[0] != '\0';
 }
 
@@ -4326,59 +4481,7 @@ static void skeleton_note_maybe_show(byte sval, int skel_y, int skel_x)
         }
 
         if (!tpl)
-        {
-            switch (hint)
-            {
-            case SKEL_HINT_GREAT_VAULT:
-                tpl = "A gate of black stone stands {DIST} {DIR}; the warding is unbroken.";
-                break;
-            case SKEL_HINT_VAULT_ARTIFACT:
-                tpl = "{ART_CAP} lies in {SITE} {DIST} {DIR}.";
-                break;
-            case SKEL_HINT_STAIRS:
-                tpl = "The {SITE} lies {DIST} {DIR}.";
-                break;
-            case SKEL_HINT_PARTITION_PRESENCE:
-                tpl = "Beware {PART} {DIST} {DIR}; {PART_HAZARD}.";
-                break;
-            case SKEL_HINT_PART_LABYRINTH:
-                tpl = "A maze of hewn stone lies {DIST} {DIR}; its turns will unmake your bearings.";
-                break;
-            case SKEL_HINT_PART_CHASM:
-                tpl = "There is a chasm {DIST} {DIR}. The dark below drinks both light and courage.";
-                break;
-            case SKEL_HINT_PART_CAVE:
-                tpl = "A great cavern opens {DIST} {DIR}. Sound carries far, and there is little cover.";
-                break;
-            case SKEL_HINT_PART_CAVE_ICE:
-                tpl = "A great ice cavern lies {DIST} {DIR}. The cold bites, and the floor is slick.";
-                break;
-            case SKEL_HINT_PART_CAVE_FIRE:
-                tpl = "A cavern of fire lies {DIST} {DIR}. The air burns and smoke chokes.";
-                break;
-            case SKEL_HINT_PART_CAVE_POIS:
-                tpl = "A cavern of poisonous vapours lies {DIST} {DIR}. The reek clings low and stings the lungs.";
-                break;
-            case SKEL_HINT_FORGE:
-                tpl = "Smoke and hammer-sound: the {SITE} lies {DIST} {DIR}.";
-                break;
-            case SKEL_HINT_UNIQUE_MONSTER:
-                tpl = "A {UNIQUE_TYPE} walks these halls {DIST} {DIR}. Hide or flee.";
-                break;
-            case SKEL_HINT_TIP:
-                tpl = "Bones clutch a faded scrap of text.";
-                break;
-            case SKEL_HINT_LEVEL_SIZE:
-                tpl = "This place is {SIZEWORD}; do not expect a short road to anywhere.";
-                break;
-            case SKEL_HINT_QUEST:
-                tpl = "A power stirs in these deeps; I saw {SITE} {DIST} {DIR}.";
-                break;
-            default:
-                tpl = "Bones clutch a faded scrap of text.";
-                break;
-            }
-        }
+            tpl = skeleton_note_fallback_template(hint);
 
         if (hint == SKEL_HINT_TIP && extra_tpl && extra_tpl[0])
         {
@@ -4830,7 +4933,7 @@ static void chest_desc_append(char* desc, size_t desc_size, cptr text)
 
     if (desc[0])
         SDL_strlcat(desc, " ", desc_size);
-    SDL_strlcat(desc, text, desc_size);
+    SDL_strlcat(desc, ui_text(text), desc_size);
 }
 
 static int chest_condition_penalty(void)
@@ -4885,7 +4988,7 @@ static void chest_trap_effect_desc(char* buf, size_t buf_size,
     int level = ABS(o_ptr->pval);
     int bonus = level / 6;
     int needle_skill = 2 + level / 4;
-    char part[192];
+    char part[320];
 
     buf[0] = '\0';
 
@@ -4895,42 +4998,42 @@ static void chest_trap_effect_desc(char* buf, size_t buf_size,
     if (trap & CHEST_GAS_STUN)
     {
         strnfmt(part, sizeof(part),
-            "Acrid smoke: %dd4 damage and 30d4 turns of stun.", 3 + bonus);
+            ui_text("Acrid smoke: %dd4 damage and 30d4 turns of stun."), 3 + bonus);
         CHEST_EFFECT_ADD(part);
     }
     if (trap & CHEST_GAS_POISON)
     {
         strnfmt(part, sizeof(part),
-            "Poison gas: %dd4 pure poison damage.", 10 + bonus * 2);
+            ui_text("Poison gas: %dd4 pure poison damage."), 10 + bonus * 2);
         CHEST_EFFECT_ADD(part);
     }
     if (trap & CHEST_NEEDLE_HALLU)
     {
         strnfmt(part, sizeof(part),
-            "Hallucinatory needle: attack %d vs Dexterity; 80d4 turns of "
-            "hallucination.",
+            ui_text("Hallucinatory needle: attack %d vs Dexterity; 80d4 turns of "
+            "hallucination."),
             needle_skill);
         CHEST_EFFECT_ADD(part);
     }
     if (trap & CHEST_NEEDLE_ENTRANCE)
     {
         strnfmt(part, sizeof(part),
-            "Entrancing needle: attack %d vs Dexterity; 10d4 turns of "
-            "entrancement.",
+            ui_text("Entrancing needle: attack %d vs Dexterity; 10d4 turns of "
+            "entrancement."),
             needle_skill);
         CHEST_EFFECT_ADD(part);
     }
     if (trap & CHEST_NEEDLE_LOSE_STR)
     {
         strnfmt(part, sizeof(part),
-            "Weakening needle: attack %d vs Dexterity; drains Strength.",
+            ui_text("Weakening needle: attack %d vs Dexterity; drains Strength."),
             needle_skill);
         CHEST_EFFECT_ADD(part);
     }
     if (trap & CHEST_FLAME)
     {
         strnfmt(part, sizeof(part),
-            "Flame trap: %dd4 pure fire damage.", 10 + bonus * 2);
+            ui_text("Flame trap: %dd4 pure fire damage."), 10 + bonus * 2);
         CHEST_EFFECT_ADD(part);
     }
 #undef CHEST_EFFECT_ADD
@@ -4989,9 +5092,9 @@ static bool do_cmd_chest_minigame(int y, int x, s16b o_idx)
     bool pause_before_prompt = false;
     byte trap;
     char title[96];
-    char desc[1024];
+    char desc[3072];
     char line[240];
-    char effects[480];
+    char effects[1536];
     char previous[240];
     char look_label[96];
     char disarm_label[96];

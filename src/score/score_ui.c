@@ -2,6 +2,7 @@
 
 #include "angband.h"
 #include "ui/ui-language.h"
+#include "ui/character-dump.h"
 #include "externs.h"
 #include "fs/path.h"
 #include "log/log.h"
@@ -711,15 +712,18 @@ static void score_ui_halls_date(const high_score* entry, char* out,
         when++;
     if (*when == '@' && strlen(when) == 9)
     {
-        char month[4];
+        char month[4], date[32];
 
         strnfmt(month, sizeof(month), "%.2s", when + 5);
         atomonth(atoi(month), month);
-        strnfmt(out, out_len, "%d %.3s %.4s", atoi(when + 7), month,
+        strnfmt(date, sizeof(date), "%d %.3s %.4s", atoi(when + 7), month,
             when + 1);
+        if (!character_note_date(out, out_len, date))
+            SDL_strlcpy(out, date, out_len);
         return;
     }
-    SDL_strlcpy(out, when, out_len);
+    if (!character_note_date(out, out_len, when))
+        SDL_utf8strlcpy(out, when, out_len);
 }
 
 static void score_ui_append_points_factor(char* out, size_t out_len,
@@ -896,14 +900,18 @@ static void score_ui_build_halls_card(const high_score* entry, int place,
     else if (alive)
         SDL_strlcpy(outcome, ui_text("Lives still, deep within Angband's vaults."),
             outcome_len);
-    else if (morgoth)
-        strnfmt(outcome, outcome_len,
-            ui_text("Victorious over Morgoth's illusion; fate: %s."),
-            (entry && entry->how[0]) ? entry->how : ui_text("unknown"));
     else
-        strnfmt(outcome, outcome_len, ui_text("Slain by %s at %s ft."),
-            (entry && entry->how[0]) ? entry->how : ui_text("an unknown doom"),
-            depth_commas);
+    {
+        char cause[512];
+        character_death_cause(cause, sizeof(cause), entry && entry->how[0]
+            ? entry->how : morgoth ? "unknown" : "an unknown doom");
+        if (morgoth)
+            strnfmt(outcome, outcome_len,
+                ui_text("Victorious over Morgoth's illusion; fate: %s."), cause);
+        else
+            strnfmt(outcome, outcome_len, ui_text("Slain by %s at %s ft."),
+                cause, depth_commas);
+    }
 
     if (date[0])
         strnfmt(details, details_len,
@@ -1627,7 +1635,11 @@ static cptr run_history_fate(const score_record_v1* rec)
             if (name != original) return name;
         }
     }
-    return rec->cause_of_death;
+    /* Translate the recorded wording, including non-monster deaths and
+     * offscreen/hallucination qualifiers, without exposing unseen attackers. */
+    static char display[512];
+    character_death_cause(display, sizeof(display), rec->cause_of_death);
+    return display;
 }
 
 static void run_history_build_summary(const char* player,
@@ -1943,7 +1955,7 @@ static void run_history_show_native_list(run_history_entry* entries, int count)
         sdl_question_menu_set_scroll_offset_target(&scroll, follow_highlight);
         for (int i = 0; i < count; i++) {
             const score_record_v1* rec = &entries[i].record;
-            char date[32], card[256];
+            char date[32], card[512];
             run_history_format_timestamp(rec->completed_utc, true, date, sizeof(date));
             strnfmt(card, sizeof(card),
                 ui_text("%s\n%s | %s\nDepth: %d ft | Rating: %d\nSilmarils: %u\n%s"),
@@ -3165,7 +3177,11 @@ static const char* run_history_format_depth_label(const score_run_milestone_v1* 
                                                   char* buffer, size_t len)
 {
     if (entry->depth_label[0]) {
-        SDL_strlcpy(buffer, entry->depth_label, len);
+        if (suffix(entry->depth_label, " ft"))
+            strnfmt(buffer, len, ui_text("%s ft"), format("%.*s",
+                (int)strlen(entry->depth_label) - 3, entry->depth_label));
+        else
+            SDL_utf8strlcpy(buffer, ui_text(entry->depth_label), len);
         return buffer;
     }
     int feet = entry->depth * 50;
@@ -3191,11 +3207,33 @@ static void run_history_timeline_text(const score_run_detail_block* details,
         strnfmt(card, size, ui_text("%s - %s\nSequence: %u | Turn: %lu\nDepth: %d ft"),
             skill, ability, item->order, (unsigned long)item->player_turn, item->depth * 50);
     } else {
-        const score_run_milestone_v1* item = &details->milestones[i];
-        char depth[64];
+        score_run_milestone_v1 item = details->milestones[i];
+        char depth[64], note[1024];
+        item.note[sizeof(item.note) - 1] = '\0';
+        item.depth_label[sizeof(item.depth_label) - 1] = '\0';
+        cptr event = item.note;
+        /* Older milestone parsers mistook three leading spaces in the
+         * padded depth column for the separator before the event. */
+        if (!item.depth_label[0] && !item.depth)
+        {
+            cptr split = strstr(event, "   ");
+            if (split && split - event < (int)sizeof(item.depth_label))
+            {
+                char label[sizeof(item.depth_label)];
+                strnfmt(label, sizeof(label), "%.*s", (int)(split - event), event);
+                if (suffix(label, " ft") || streq(label, "Gates")
+                    || streq(label, "Chest") || streq(label, "Skeleton"))
+                {
+                    SDL_strlcpy(item.depth_label, label, sizeof(item.depth_label));
+                    event = split + 3;
+                }
+            }
+        }
+        character_note_format(note, sizeof(note), event);
         strnfmt(card, size, ui_text("%s\nTurn: %lu | Depth: %s"),
-            item->note[0] ? item->note : ui_text("No note"), (unsigned long)item->player_turn,
-            run_history_format_depth_label(item, depth, sizeof(depth)));
+            note[0] ? note : ui_text("No note"), (unsigned long)item.player_turn,
+            run_history_format_depth_label(&item, depth, sizeof(depth)));
+        card[utf8_safe_prefix_len(card, (int)strlen(card))] = '\0';
     }
 }
 

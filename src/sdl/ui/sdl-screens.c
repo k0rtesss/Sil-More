@@ -3,6 +3,7 @@
 #include "sdl/main-sdl-private.h"
 #include "metarun.h"
 #include "ui/character-screen.h"
+#include "ui/menu-click.h"
 #include "ui/question.h"
 
 enum {
@@ -1190,13 +1191,13 @@ static cptr sdl_welcome_display_text(const sdl_welcome_intro_line* line)
         return "";
     while (*text == ' ' || *text == '\t')
         text++;
-    /* Resolve alternate lore first. Localize whole stanzas, leaving the
-     * original epigraph, attribution and game name as published. */
-    text = ui_render_text(text);
+    /* Keep the title artwork. Look up whole stanzas before line wrapping. */
+    if (line->role == SDL_WELCOME_LINE_TITLE)
+        return ui_render_text(text);
     if (line->role == SDL_WELCOME_LINE_SUBTITLE
         || sdl_welcome_line_is_main_paragraph(line->role))
         return ui_text(text);
-    return text;
+    return ui_story_text(text);
 }
 
 void sdl_lore_changed(void)
@@ -5877,7 +5878,7 @@ static void sdl_standalone_pager_finish(TTF_Font* font, const SDL_Rect* canvas)
         bool enabled = i ? g_sdl_standalone_pager.offset < g_sdl_standalone_pager.maximum
                          : g_sdl_standalone_pager.offset > 0;
         (void)sdl_char_sheet_draw_text(font, steamdeck_controls_active()
-                ? (i ? "<RB> Next" : "<LB> Prev") : (i ? "Next >" : "< Prev"),
+                ? (i ? ui_text("<RB> Next") : ui_text("<LB> Prev")) : (i ? ui_text("Next >") : ui_text("< Prev")),
             enabled ? TERM_WHITE : TERM_SLATE,
             rect.x, rect.y, rect.w, rect.h, true);
     }
@@ -6925,8 +6926,10 @@ static void sdl_poetry_choice_screen_render(const SDL_Rect* canvas_override)
     if (SDL_HasRectIntersectionFloat(&title_ink, &font_button))
         y = font_button.y + font_button.h + pad * 0.5f;
     float bottom = (float)(canvas.y + canvas.h) - MIN(sdl_welcome_bottom_margin(&canvas), (float)body_px);
-    char cancel[48] = "Cancel", confirm[48] = "Confirm";
-    char progress[112];
+    char cancel[96], confirm[96];
+    SDL_utf8strlcpy(cancel, ui_text("Cancel"), sizeof(cancel));
+    SDL_utf8strlcpy(confirm, ui_text("Confirm"), sizeof(confirm));
+    char progress[192];
 
     SDL_SetRenderClipRect(g_state.renderer, NULL);
     SDL_SetRenderDrawBlendMode(g_state.renderer, SDL_BLENDMODE_BLEND);
@@ -6944,15 +6947,15 @@ static void sdl_poetry_choice_screen_render(const SDL_Rect* canvas_override)
             sdl_gamepad_ui_prompt_label(steamdeck_confirm_key(), "A", toggle, sizeof(toggle));
             sdl_gamepad_ui_prompt_label(steamdeck_secondary_key(), "Y", accept, sizeof(accept));
             sdl_gamepad_ui_prompt_label(steamdeck_back_key(), "B", back, sizeof(back));
-            strnfmt(hint, sizeof(hint), "   [%s] select", toggle);
-            strnfmt(confirm, sizeof(confirm), "[%s] Confirm", accept);
-            strnfmt(cancel, sizeof(cancel), "[%s] Cancel", back);
+            strnfmt(hint, sizeof(hint), ui_text("   [%s] select"), toggle);
+            strnfmt(confirm, sizeof(confirm), ui_text("[%s] Confirm"), accept);
+            strnfmt(cancel, sizeof(cancel), ui_text("[%s] Cancel"), back);
         } else if (!touch) {
-            SDL_strlcpy(hint, "   Space to select", sizeof(hint));
-            SDL_strlcpy(confirm, "[Enter] Confirm", sizeof(confirm));
-            SDL_strlcpy(cancel, "[Esc] Cancel", sizeof(cancel));
+            SDL_strlcpy(hint, ui_text("   Space to select"), sizeof(hint));
+            SDL_strlcpy(confirm, ui_text("[Enter] Confirm"), sizeof(confirm));
+            SDL_strlcpy(cancel, ui_text("[Esc] Cancel"), sizeof(cancel));
         }
-        strnfmt(progress, sizeof(progress), "Choose %d of %d  ·  %d selected%s",
+        strnfmt(progress, sizeof(progress), ui_text("Choose %d of %d  ·  %d selected%s"),
             screen->selection_limit, screen->choice_count, screen->selected_count, hint);
         float progress_h = sdl_welcome_complete_text_h(control, progress, width, line_h);
         (void)sdl_welcome_draw_text_box(control, progress, TERM_L_WHITE,
@@ -7956,7 +7959,7 @@ typedef struct sdl_touch_menu_button_layout_entry
     SDL_FRect rect;
     int choice;
     byte attr;
-    char label[32];
+    char label[UI_MENU_TOUCH_LABEL_SIZE];
 } sdl_touch_menu_button_layout_entry;
 
 static float sdl_touch_menu_action_height(float content_h)
@@ -8092,7 +8095,7 @@ static int sdl_touch_menu_button_layout_normal(
 
         buttons[count].choice = choice;
         buttons[count].attr = attr;
-        SDL_strlcpy(buttons[count].label, ui_text(label), sizeof(buttons[count].label));
+        SDL_utf8strlcpy(buttons[count].label, ui_text(label), sizeof(buttons[count].label));
         count++;
     }
 
@@ -8246,7 +8249,7 @@ static int sdl_touch_menu_button_layout(
 
         buttons[count].choice = choice;
         buttons[count].attr = attr;
-        SDL_strlcpy(buttons[count].label, ui_text(label), sizeof(buttons[count].label));
+        SDL_utf8strlcpy(buttons[count].label, ui_text(label), sizeof(buttons[count].label));
         count++;
     }
 
@@ -8272,7 +8275,7 @@ static int sdl_touch_menu_button_layout(
         float longest_word = 0;
         cptr at = buttons[i].label;
         while (*at) {
-            char word[32];
+            char word[UI_MENU_TOUCH_LABEL_SIZE];
             int len = 0;
             while (*at && *at != ' ' && len < (int)sizeof(word)-1)
                 word[len++] = *at++;
@@ -8932,8 +8935,8 @@ static void sdl_char_sheet_draw_book_page_controls(TTF_Font* prompt_font,
             TTF_Font* line_font = sdl_story_font_for_height_slot(line_px,
                 SDL_STORY_FONT_SLOT_DEFAULT);
             float line_h = close_h * 0.5f;
-            cptr first_line = jump_to_last_page ? "Jump to" : "Create";
-            cptr second_line = jump_to_last_page ? "last page" : "character";
+            cptr first_line = jump_to_last_page ? ui_text("Jump to") : ui_text("Create");
+            cptr second_line = jump_to_last_page ? ui_text("last page") : ui_text("character");
 
             if (!line_font)
                 line_font = prompt_font;
@@ -9623,22 +9626,22 @@ static void sdl_char_sheet_dynamic_menu_headings(char* list, size_t list_sz,
 {
     cptr title = g_sdl_character_sheet_screen.select_title;
 
-    SDL_strlcpy(list, "Choices", list_sz);
-    SDL_strlcpy(detail, "Details", detail_sz);
+    SDL_strlcpy(list, ui_text("Choices"), list_sz);
+    SDL_strlcpy(detail, ui_text("Details"), detail_sz);
     if (title && strstr(title, "Oath"))
     {
-        SDL_strlcpy(list, "Available Oaths", list_sz);
-        SDL_strlcpy(detail, "Oath Details", detail_sz);
+        SDL_strlcpy(list, ui_text("Available Oaths"), list_sz);
+        SDL_strlcpy(detail, ui_text("Oath Details"), detail_sz);
     }
     else if (title && strstr(title, "Blessing"))
     {
-        SDL_strlcpy(list, "Available Blessings", list_sz);
-        SDL_strlcpy(detail, "Blessing Details", detail_sz);
+        SDL_strlcpy(list, ui_text("Available Blessings"), list_sz);
+        SDL_strlcpy(detail, ui_text("Blessing Details"), detail_sz);
     }
     else if (title && strstr(title, "Curse"))
     {
-        SDL_strlcpy(list, "Available Curses", list_sz);
-        SDL_strlcpy(detail, "Curse Details", detail_sz);
+        SDL_strlcpy(list, ui_text("Available Curses"), list_sz);
+        SDL_strlcpy(detail, ui_text("Curse Details"), detail_sz);
     }
 }
 

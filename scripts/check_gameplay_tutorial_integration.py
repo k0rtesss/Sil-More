@@ -1385,6 +1385,7 @@ def check_browser_preview_routes():
 
 DESCRIPTION_STUBS = r'''
 #include "object/object-info.h"
+cptr ui_text(cptr english) { return english; }
 #define OBJECT_INFO_MAX_ACTIONS 8
 #define OBJECT_INFO_UNDERSTANDING_KEY 'i'
 __CAPTURE_TYPE__

@@ -134,25 +134,25 @@ static void interaction_roll_render_overlay(cptr actor_label, cptr title, cptr a
     int x, const skill_roll_details* roll, int skill_die, int difficulty_die,
     bool final, bool blocking, int timeout_ms)
 {
-    char line[96];
-    char result[96];
+    char line[192];
+    char result[192];
     int skill_total = skill_die + roll->skill;
     int difficulty_total = difficulty_die + roll->difficulty;
     int margin = skill_total - difficulty_total;
 
-    sdl_question_menu_begin(title);
+    sdl_question_menu_begin(ui_text(title));
     if ((y >= 0) && (x >= 0))
         sdl_question_menu_set_anchor_grid(y, x);
     sdl_question_menu_set_desc(final ? ui_text("Final throw") : ui_text("Throwing..."));
 
-    sdl_question_menu_add_text(action, final ? TERM_L_WHITE : TERM_L_BLUE);
+    sdl_question_menu_add_text(ui_text(action), final ? TERM_L_WHITE : TERM_L_BLUE);
 
     interaction_roll_format_total(
         line, sizeof(line), actor_label, skill_die, roll->skill_sides, roll->skill);
     sdl_question_menu_add_text(line, TERM_WHITE);
 
     interaction_roll_format_total(
-        line, sizeof(line), "Difficulty", difficulty_die,
+        line, sizeof(line), ui_text("Difficulty"), difficulty_die,
         roll->difficulty_sides, roll->difficulty);
     sdl_question_menu_add_text(line, TERM_WHITE);
 
@@ -160,38 +160,38 @@ static void interaction_roll_render_overlay(cptr actor_label, cptr title, cptr a
     {
         if (roll->result > 0)
         {
-            strnfmt(result, sizeof(result), "Result     success by %d",
+            strnfmt(result, sizeof(result), ui_text("Result     success by %d"),
                 roll->result);
             sdl_question_menu_add_text(result, TERM_L_GREEN);
         }
         else if (roll->result == 0)
         {
-            sdl_question_menu_add_text("Result     failure (tie)", TERM_L_RED);
+            sdl_question_menu_add_text(ui_text("Result     failure (tie)"), TERM_L_RED);
         }
         else
         {
-            strnfmt(result, sizeof(result), "Result     failure by %d",
+            strnfmt(result, sizeof(result), ui_text("Result     failure by %d"),
                 ABS(roll->result));
             sdl_question_menu_add_text(result, TERM_L_RED);
         }
 
         if (roll->skill_curse_active)
         {
-            strnfmt(line, sizeof(line), "Curse      lower player die kept (%d/%d)",
+            strnfmt(line, sizeof(line), ui_text("Curse      lower player die kept (%d/%d)"),
                 roll->skill_die_primary, roll->skill_die_alt);
             sdl_question_menu_add_text(line, TERM_SLATE);
         }
         else if (roll->difficulty_curse_active)
         {
             strnfmt(line, sizeof(line),
-                "Curse      lower difficulty die kept (%d/%d)",
+                ui_text("Curse      lower difficulty die kept (%d/%d)"),
                 roll->difficulty_die_primary, roll->difficulty_die_alt);
             sdl_question_menu_add_text(line, TERM_SLATE);
         }
     }
     else
     {
-        strnfmt(result, sizeof(result), "Margin     %+d", margin);
+        strnfmt(result, sizeof(result), ui_text("Margin     %+d"), margin);
         sdl_question_menu_add_text(result, TERM_SLATE);
     }
 
@@ -211,20 +211,20 @@ static void interaction_roll_render_overlay(cptr actor_label, cptr title, cptr a
 
 static void interaction_roll_add_final_result(const skill_roll_details* roll)
 {
-    char line[96];
+    char line[192];
 
     if (roll->result > 0)
     {
-        strnfmt(line, sizeof(line), "Result     success by %d", roll->result);
+        strnfmt(line, sizeof(line), ui_text("Result     success by %d"), roll->result);
         sdl_question_menu_add_text(line, TERM_L_GREEN);
     }
     else if (roll->result == 0)
     {
-        sdl_question_menu_add_text("Result     failure (tie)", TERM_L_RED);
+        sdl_question_menu_add_text(ui_text("Result     failure (tie)"), TERM_L_RED);
     }
     else
     {
-        strnfmt(line, sizeof(line), "Result     failure by %d",
+        strnfmt(line, sizeof(line), ui_text("Result     failure by %d"),
             ABS(roll->result));
         sdl_question_menu_add_text(line, TERM_L_RED);
     }
@@ -233,13 +233,13 @@ static void interaction_roll_add_final_result(const skill_roll_details* roll)
 static void interaction_roll_add_final_throw(cptr label,
     const skill_roll_details* roll)
 {
-    char line[96];
+    char line[192];
 
-    sdl_question_menu_add_text(label, TERM_L_WHITE);
-    interaction_roll_format_total(line, sizeof(line), "You", roll->skill_die,
+    sdl_question_menu_add_text(ui_text(label), TERM_L_WHITE);
+    interaction_roll_format_total(line, sizeof(line), ui_text("You"), roll->skill_die,
         roll->skill_sides, roll->skill);
     sdl_question_menu_add_text(line, TERM_WHITE);
-    interaction_roll_format_total(line, sizeof(line), "Difficulty",
+    interaction_roll_format_total(line, sizeof(line), ui_text("Difficulty"),
         roll->difficulty_die, roll->difficulty_sides, roll->difficulty);
     sdl_question_menu_add_text(line, TERM_WHITE);
     interaction_roll_add_final_result(roll);
@@ -254,7 +254,7 @@ void show_interaction_skill_roll_pair(cptr title, int y, int x,
     if (!Term || character_icky || !first || !second)
         return;
 
-    sdl_question_menu_begin(title);
+    sdl_question_menu_begin(ui_text(title));
     if ((y >= 0) && (x >= 0))
         sdl_question_menu_set_anchor_grid(y, x);
     sdl_question_menu_set_desc(ui_text("Final throws"));
@@ -278,13 +278,13 @@ void show_interaction_skill_roll_status(cptr title, int y, int x,
     if (!Term || character_icky || !roll || !status)
         return;
 
-    sdl_question_menu_begin(title);
+    sdl_question_menu_begin(ui_text(title));
     if ((y >= 0) && (x >= 0))
         sdl_question_menu_set_anchor_grid(y, x);
     sdl_question_menu_set_desc(ui_text("Final throw"));
 
     interaction_roll_add_final_throw(roll_label, roll);
-    sdl_question_menu_add_text(status, status_attr);
+    sdl_question_menu_add_text(ui_text(status), status_attr);
 
     sdl_question_menu_finish();
     sdl_question_menu_set_blocking_input(false);
@@ -340,7 +340,7 @@ static int show_interaction_skill_roll_animation_actor_sided(
 
     /* Pending view updates may change whether the actor is visible. */
     if (actor == PLAYER)
-        SDL_strlcpy(actor_label, "You", sizeof(actor_label));
+        SDL_strlcpy(actor_label, ui_text("You"), sizeof(actor_label));
     else
         monster_ui_desc(actor_label, sizeof(actor_label), actor, 0);
 
@@ -597,7 +597,7 @@ static int door_minigame_question(int y, int x)
     int choice;
     int power = cave_feat[y][x] - FEAT_DOOR_HEAD;
     bool stuck = power >= 0x08;
-    char desc[768];
+    char desc[2048];
     char lockpick_label[160];
     char bash_label[96];
 
@@ -613,7 +613,7 @@ static int door_minigame_question(int y, int x)
          * successful retry cannot leave a stale extra open command behind. */
         if (p_ptr->command_new == 'o')
             p_ptr->command_new = 0;
-        SDL_strlcpy(desc, door_retry.previous, sizeof(desc));
+        SDL_strlcpy(desc, ui_text(door_retry.previous), sizeof(desc));
         SDL_strlcat(desc, " ", sizeof(desc));
     }
     else
@@ -1166,7 +1166,7 @@ static bool get_interact_dir(cptr prompt, bool (*test)(int y, int x),
         return true;
     }
 
-    if (!get_grid_choice_dir(prompt, ys, xs, dirs, count, dp))
+    if (!get_grid_choice_dir(ui_text(prompt), ys, xs, dirs, count, dp))
         return false;
 
 #ifdef ALLOW_REPEAT
@@ -1450,7 +1450,7 @@ static void grid_question_append(char* buf, size_t buflen, cptr text)
         return;
     if (buf[0])
         SDL_strlcat(buf, " ", buflen);
-    SDL_strlcat(buf, text, buflen);
+    SDL_strlcat(buf, ui_text(text), buflen);
 }
 
 /*
@@ -1543,9 +1543,9 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
     int choice;
     s16b chest_o_idx;
     bool step_choice[6];
-    char title[80];
-    char desc[768];
-    char line[160];
+    char title[256];
+    char desc[2048];
+    char line[512];
     char disarm_label[96];
     environment_bridge_job bridge_job;
     bool bridge_repairable;
@@ -1665,9 +1665,9 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
             /* Stuck door: bashing is the only way through */
             SDL_strlcpy(title, "Stuck door", sizeof(title));
             strnfmt(desc, sizeof(desc),
-                "The door is stuck fast (jam %d). It cannot be opened "
+                ui_text("The door is stuck fast (jam %d). It cannot be opened "
                 "normally: it must be forced with your shoulder, and the "
-                "crash will carry. Bashing tests your Strength.",
+                "crash will carry. Bashing tests your Strength."),
                 bash_power);
             GRID_Q_ADD('b', 'b', "Bash it open", TERM_ORANGE);
         }
@@ -1676,9 +1676,9 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
             /* Locked door */
             SDL_strlcpy(title, "Locked door", sizeof(title));
             strnfmt(desc, sizeof(desc),
-                "The door is locked (lock difficulty %d). Picking the lock "
+                ui_text("The door is locked (lock difficulty %d). Picking the lock "
                 "quietly tests your Perception; bashing it down tests your "
-                "Strength and makes a great noise.",
+                "Strength and makes a great noise."),
                 power + DOOR_LOCKPICK_BASE_DIFFICULTY);
             GRID_Q_ADD('o', 'o', "Pick the lock", TERM_ORANGE);
             GRID_Q_ADD('b', 'b', "Bash it open", TERM_ORANGE);
@@ -1689,9 +1689,9 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
             SDL_strlcpy(title, warded ? "Warded door" : "Closed door",
                 sizeof(title));
             SDL_strlcpy(desc,
-                "A closed door, and it is not locked. Opening it is quiet; "
+                ui_text("A closed door, and it is not locked. Opening it is quiet; "
                 "bashing it down is fast but loud, and may break the door "
-                "for good.",
+                "for good."),
                 sizeof(desc));
             if (warded)
             {
@@ -1708,17 +1708,17 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
     {
         int power = 0;
         bool disarmable = trap_disarm_power(feat, &power);
-        cptr name = (f_name + f_info[feat].name);
+        cptr name = ui_text(f_name + f_info[feat].name);
         bool rewired = (cave_rewired[y][x] != 0);
         bool can_rewire = (!rewired && disarmable
             && p_ptr->active_ability[S_PER][PER_REWIRE_TRAPS]
             && trap_is_rewireable(feat));
 
         if (rewired)
-            strnfmt(title, sizeof(title), "%^s (rewired)", name);
+            strnfmt(title, sizeof(title), ui_text("%^s (rewired)"), name);
         else
             strnfmt(title, sizeof(title), "%^s", name);
-        SDL_strlcpy(desc, trap_flavor_text(feat), sizeof(desc));
+        SDL_strlcpy(desc, ui_text(trap_flavor_text(feat)), sizeof(desc));
 
         if (rewired)
         {
@@ -1729,7 +1729,7 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
         }
         else if (can_rewire)
         {
-            strnfmt(disarm_label, sizeof(disarm_label), "Rewire: %d%%",
+            strnfmt(disarm_label, sizeof(disarm_label), ui_text("Rewire: %d%%"),
                 player_skill_check_success_percent(trap_disarm_score(),
                     trap_disarm_difficulty(power), 10, 10));
             grid_question_append(desc, sizeof(desc),
@@ -1750,7 +1750,7 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
         }
         else
         {
-            strnfmt(line, sizeof(line), "The %s cannot be disarmed.", name);
+            strnfmt(line, sizeof(line), ui_text("The %s cannot be disarmed."), name);
             grid_question_append(desc, sizeof(desc), line);
         }
 
@@ -1769,8 +1769,8 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
         {
             SDL_strlcpy(title, "Unbreakable wall", sizeof(title));
             SDL_strlcpy(desc,
-                "This wall has stood since the delving of the fortress; no "
-                "tool you could carry will bite on it.",
+                ui_text("This wall has stood since the delving of the fortress; no "
+                "tool you could carry will bite on it."),
                 sizeof(desc));
             GRID_Q_ADD(0, 0, "Never mind", TERM_SLATE);
         }
@@ -1781,8 +1781,8 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
                 difficulty = TUNNEL_DIFFICULTY_RUBBLE;
                 SDL_strlcpy(title, "Pile of rubble", sizeof(title));
                 SDL_strlcpy(desc,
-                    "Broken rock blocks the way. It is the easiest of "
-                    "obstacles to dig through (difficulty 1).",
+                    ui_text("Broken rock blocks the way. It is the easiest of "
+                    "obstacles to dig through (difficulty 1)."),
                     sizeof(desc));
             }
             else if (FEAT_IS_QUARTZ(feat))
@@ -1791,19 +1791,19 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
                 SDL_strlcpy(title, feat == FEAT_CRACKED_QUARTZ
                     ? "Cracked quartz vein" : "Quartz vein", sizeof(title));
                 SDL_strlcpy(desc,
-                    "Milky crystals seam the rock (digging difficulty 2). "
+                    ui_text("Milky crystals seam the rock (digging difficulty 2). "
                     "Breaking the vein releases a gem. Deep veins may also "
                     "yield mithril; only meteorite chasms hold star iron. "
                     "A strong strike can shatter intact stone at once; "
-                    "otherwise it cracks first.", sizeof(desc));
+                    "otherwise it cracks first."), sizeof(desc));
             }
             else if (feat == FEAT_DAMAGED_WALL)
             {
                 difficulty = TUNNEL_DIFFICULTY_DAMAGED;
                 SDL_strlcpy(title, "Damaged wall", sizeof(title));
-                SDL_strlcpy(desc, "Fractured stone or crumbling masonry "
+                SDL_strlcpy(desc, ui_text("Fractured stone or crumbling masonry "
                     "(digging difficulty 2). Breaking it leaves rubble, "
-                    "without mineral rewards.", sizeof(desc));
+                    "without mineral rewards."), sizeof(desc));
             }
             else
             {
@@ -1811,8 +1811,8 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
                 difficulty = TUNNEL_DIFFICULTY_GRANITE;
                 SDL_strlcpy(title, "Granite wall", sizeof(title));
                 SDL_strlcpy(desc,
-                    "Solid granite (digging difficulty 3). An ordinary strike "
-                    "damages it; a strong strike reduces it to rubble.",
+                    ui_text("Solid granite (digging difficulty 3). An ordinary strike "
+                    "damages it; a strong strike reduces it to rubble."),
                     sizeof(desc));
             }
 
@@ -1826,21 +1826,21 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
                 if (can_tunnel)
                 {
                     strnfmt(line, sizeof(line),
-                        "Your %s (digging %d) is up to the task, though the "
-                        "noise will carry.",
+                        ui_text("Your %s (digging %d) is up to the task, though the "
+                        "noise will carry."),
                         o_name, digging_score);
                 }
                 else if (digging_score >= difficulty)
                 {
                     strnfmt(line, sizeof(line),
-                        "Your %s (digging %d) could bite here, but you lack "
-                        "the Strength (%d needed).",
+                        ui_text("Your %s (digging %d) could bite here, but you lack "
+                        "the Strength (%d needed)."),
                         o_name, digging_score, difficulty);
                 }
                 else
                 {
                     strnfmt(line, sizeof(line),
-                        "Your %s (digging %d) is not up to it.", o_name,
+                        ui_text("Your %s (digging %d) is not up to it."), o_name,
                         digging_score);
                 }
                 grid_question_append(desc, sizeof(desc), line);
@@ -1876,7 +1876,7 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
         }
         else
         {
-            SDL_strlcpy(desc, "A closed chest.", sizeof(desc));
+            SDL_strlcpy(desc, ui_text("A closed chest."), sizeof(desc));
             if (grid_is_known_trapped_chest(y, x))
             {
                 grid_question_append(desc, sizeof(desc),
@@ -1920,7 +1920,7 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
         if (!cave_environment_describe(y, x, desc, sizeof(desc)))
         {
             SDL_strlcpy(desc,
-                "A constructed crossing over dangerous terrain.",
+                ui_text("A constructed crossing over dangerous terrain."),
                 sizeof(desc));
         }
         if (bridge_repairable)
@@ -2301,7 +2301,7 @@ static bool do_cmd_tunnel_aux(int y, int x)
 
             /* Get an item */
             if (!open_inventory_item_select_menu(USE_INVEN,
-                    "Use which digger? ",
+                    ui_text("Use which digger? "),
                     "You are not carrying a shovel or mattock.", &item))
             {
                 /* Choosing a tool has not attempted any digging. Both
@@ -2720,7 +2720,7 @@ bool do_cmd_disarm_aux(int y, int x)
         return (false);
 
     /* Get the trap name */
-    name = (f_name + f_info[cave_feat[y][x]].name);
+    name = log_text(f_name + f_info[cave_feat[y][x]].name);
 
     /* Get the score in favour (=perception), including trap mastery. */
     score = trap_disarm_score();

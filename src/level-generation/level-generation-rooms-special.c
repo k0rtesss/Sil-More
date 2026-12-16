@@ -1,6 +1,7 @@
 /* File: level-generation-rooms-special.c */
 
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "level-generation/level-generation-internal.h"
 #include "level-generation/level-generation-landmarks.h"
 
@@ -309,7 +310,7 @@ bool build_type7(int y0, int x0)
         return false;
     /* Message */
     if (cheat_room)
-        msg_format("LV (%s).", v_name + v_ptr->name);
+        msg_format("LV (%s).", log_text(v_name + v_ptr->name));
 
     return true;
 }
@@ -435,7 +436,7 @@ bool place_type8_vault(int y0, int x0, vault_type* v_ptr, s16b v_idx)
     }
 
     if (cheat_room)
-        msg_format("GV (%s).", v_name + v_ptr->name);
+        msg_format("GV (%s).", log_text(v_name + v_ptr->name));
 
     if (mark_g_vault(placed_y, placed_x, v_ptr->hgt, v_ptr->wid))
     {

@@ -6,6 +6,7 @@
  * are included in all such copies.  Other copyrights may also apply.
  */
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "game/progress-reset.h"
 #include "cloud-saves.h"
 #include "score/score_entry.h"
@@ -396,7 +397,7 @@ errr score_entry_enter(high_score* the_score)
     /* No score file */
     if (!highscore_fd)
     {
-        Term_putstr(15, 8, -1, TERM_L_DARK, "(no high score file found)");
+        Term_putstr(15, 8, -1, TERM_L_DARK, ui_text("(no high score file found)"));
         return (0);
     }
 
@@ -404,7 +405,7 @@ errr score_entry_enter(high_score* the_score)
     /* Wizard-mode pre-empts scoring */
     if (p_ptr->noscore & 0x000F)
     {
-        Term_putstr(15, 8, -1, TERM_L_DARK, "(no high score for wizards)");
+        Term_putstr(15, 8, -1, TERM_L_DARK, ui_text("(no high score for wizards)"));
         score_idx = -1;
         return (0);
     }
@@ -413,7 +414,7 @@ errr score_entry_enter(high_score* the_score)
     /* Hack -- Interupted */
     if (!p_ptr->escaped && streq(p_ptr->died_from, "Interrupting"))
     {
-        Term_putstr(15, 8, -1, TERM_L_DARK, "(no high score when interrupted)");
+        Term_putstr(15, 8, -1, TERM_L_DARK, ui_text("(no high score when interrupted)"));
         score_idx = -1;
         return (0);
     }
@@ -429,7 +430,7 @@ errr score_entry_enter(high_score* the_score)
         if (!op_ptr->opt[j])
             continue;
 
-        Term_putstr(15, 8, -1, TERM_L_DARK, "(no high score when cheating)");
+        Term_putstr(15, 8, -1, TERM_L_DARK, ui_text("(no high score when cheating)"));
         score_idx = -1;
         return (0);
     }
@@ -437,7 +438,7 @@ errr score_entry_enter(high_score* the_score)
     // People who cheated death are not scored
     if (p_ptr->noscore & 0x0001)
     {
-        Term_putstr(15, 8, -1, TERM_L_DARK, "(no high score when cheating)");
+        Term_putstr(15, 8, -1, TERM_L_DARK, ui_text("(no high score when cheating)"));
         score_idx = -1;
         return (0);
     }

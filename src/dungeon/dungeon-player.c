@@ -1,6 +1,7 @@
 /* File: dungeon/dungeon-player.c */
 
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "achievements.h"
 #include "achievements-lore.h"
 #include "cave/cave-flood.h"
@@ -747,7 +748,7 @@ void process_player(void)
 
                 /* Describe the object */
                 object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
-                strnfmt(out_val, sizeof(out_val), "Pick up %s? ", o_name);
+                strnfmt(out_val, sizeof(out_val), ui_text("Pick up %s? "), o_name);
             }
 
 #if !defined(__ANDROID__) && !defined(SIL_IOS)

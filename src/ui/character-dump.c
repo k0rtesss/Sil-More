@@ -8,6 +8,8 @@
 #include "angband.h"
 #include "ui/ui-language.h"
 #include "ui/character-dump.h"
+#include "ui/character-screen.h"
+#include "support/utf8.h"
 #include "score/score_entry.h"
 #include "score/score_logic.h"
 #include "fs/io_sdl.h"
@@ -15,23 +17,416 @@
 #include "externs.h"
 #include <stdio.h>
 #include <string.h>
+
+/* The save journal has no record IDs. Translate only recognisable game
+ * entries, leaving free-form player text and unfamiliar old entries intact. */
+static cptr journal_monster(cptr name)
+{
+    cptr bare = prefix(name, "an ") ? name + 3 : prefix(name, "a ") ? name + 2 : name;
+    for (int i = 1; z_info && r_info && r_name && i < z_info->r_max; ++i)
+    {
+        if (!r_info[i].name || !streq(bare, r_name + r_info[i].name))
+            continue;
+        if (streq(monster_language(), "en") && streq(ui_language(), "en"))
+            return lore_text(name);
+        return monster_display_name(i);
+    }
+    return NULL;
+}
+
+void character_death_cause(char* out, size_t size, cptr cause)
+{
+    char name[256];
+    SDL_utf8strlcpy(name, cause, sizeof(name));
+    cptr hallucination = " (while hallucinating)", offscreen = " (offscreen)";
+    bool hallucinating = suffix(name, hallucination);
+    if (hallucinating) name[strlen(name) - strlen(hallucination)] = '\0';
+    bool distant = suffix(name, offscreen);
+    if (distant) name[strlen(name) - strlen(offscreen)] = '\0';
+    cptr monster = journal_monster(name);
+    char display[512];
+    strnfmt(display, sizeof(display), "%s%s", monster ? monster : ui_text(name),
+        distant ? ui_text(offscreen) : "");
+    if (hallucinating)
+        strnfmt(out, size, ui_text("%s (while hallucinating)"), display);
+    else
+        SDL_utf8strlcpy(out, display, size);
+}
+
+bool character_note_date(char* out, size_t size, cptr date)
+{
+    static cptr const months[] = { "January", "February", "March", "April",
+        "May", "June", "July", "August", "September", "October", "November", "December" };
+    int day, year, used = 0;
+    char month[24];
+    if (sscanf(date, "%2d %23s %4d%n", &day, month, &year, &used) != 3 || date[used])
+        return false;
+    for (size_t i = 0; i < N_ELEMENTS(months); ++i)
+    {
+        if (!streq(month, months[i]) && !(strlen(month) == 3 && prefix(months[i], month)))
+            continue;
+        cptr translated = ui_text(months[i]);
+        if (translated == months[i]) return false;
+        strnfmt(out, size, "%d %s %d", day, translated, year);
+        return true;
+    }
+    return false;
+}
+
+static void journal_oath(char* out, size_t size, const ability_type* ability, int id)
+{
+    if (streq(ability_language(), "en"))
+        strnfmt(out, size, "%s: %s", ability_display_name(ability), oath_name[id]);
+    else
+        SDL_utf8strlcpy(out, ability_story_text(oath_name_str(id)), size);
+}
+
+static bool journal_ability(char* out, size_t size, cptr note)
+{
+    if (!z_info || !b_info || !b_name || note[0] != '(' || !suffix(note, ")"))
+        return false;
+    for (int i = 0; i < z_info->b_max; ++i)
+    {
+        const ability_type* ability = &b_info[i];
+        if (!ability->name) continue;
+        cptr name = b_name + ability->name;
+        if (streq(note, format("(%s)", name)))
+        {
+            strnfmt(out, size, "(%s)", ability_display_name(ability));
+            return true;
+        }
+        if (ability->skilltype == S_PER && ability->abilitynum == PER_BANE
+            && suffix(note, format("-%s)", name)))
+        {
+            /* A history record may belong to a different hero. */
+            char label[256], target[96];
+            int n = (int)strlen(note) - (int)strlen(name) - 3;
+            if (n <= 0 || n >= (int)sizeof(target)) continue;
+            strnfmt(target, sizeof(target), "%.*s", n, note + 1);
+            ability_format_bane(label, sizeof(label), ability, target);
+            strnfmt(out, size, "(%s)", label);
+            return true;
+        }
+        if (ability->skilltype == S_WIL && ability->abilitynum == WIL_OATH)
+        {
+            for (int id = OATH_MERCY; id <= OATH_LIGHT; ++id)
+            {
+                if (!streq(note, format("(%s: %s)", name, oath_name[id]))) continue;
+                char label[256];
+                journal_oath(label, sizeof(label), ability, id);
+                strnfmt(out, size, "(%s)", label);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+/* Old journals store the rendered artefact name, not a serial. Match the
+ * full English name, including its kind, since several owners have more
+ * than one artefact. Never regenerate a random or player-forged name. */
+static cptr journal_artefact(char* out, size_t size, cptr name, bool owner_only)
+{
+    if (adult_rand_artefacts || !z_info || !a_info || !k_info || !k_name)
+        return name;
+    for (int id = 1; id < z_info->art_norm_max; ++id)
+    {
+        const artefact_type* art = &a_info[id];
+        if (!art->name[0] || !suffix(name, art->name)) continue;
+        if (owner_only)
+        {
+            if (!streq(name, art->name)) continue;
+            /* The reward note stores only the name suffix. Multiple items
+             * can belong to the same person, so do not infer a base kind. */
+            cptr pattern = item_entry("A", id, false);
+            if (!pattern) return lore_text(name);
+            cptr slot = strchr(pattern, '#');
+            if (!slot) return name;
+            strnfmt(out, size, "%.*s%s", (int)(slot - pattern), pattern,
+                slot + 1 + strspn(slot + 1, " "));
+            size_t len = strlen(out);
+            while (len && out[len - 1] == ' ') out[--len] = '\0';
+            return out;
+        }
+        int k = lookup_kind(art->tval, art->sval);
+        if (!k || !k_info[k].name) continue;
+        cptr base = k_name + k_info[k].name;
+        if (prefix(base, "& ")) base += 2;
+        char english[256];
+        size_t n = 0;
+        for (; *base && n + 1 < sizeof(english); ++base)
+            if (*base != '~') english[n++] = *base;
+        strnfmt(english + n, sizeof(english) - n, " %s", art->name);
+        if (!streq(prefix(name, "The ") ? name + 4 : name, english)) continue;
+        object_type obj = { 0 };
+        obj.k_idx = k;
+        obj.tval = art->tval;
+        obj.sval = art->sval;
+        obj.name1 = id;
+        obj.number = 1;
+        bool seen = k_info[k].everseen;
+        object_desc_spoil(out, size, &obj, true, 0);
+        k_info[k].everseen = seen;
+        return out;
+    }
+    return name;
+}
+
+void character_note_format(char* out, size_t size, cptr note)
+{
+    static cptr const fixed[] = {
+        "You returned empty handed.",
+        "You brought back a Silmaril from Morgoth's crown!",
+        "You brought back two Silmarils from Morgoth's crown!",
+        "You brought back all three Silmarils from Morgoth's crown!",
+        "You brought back so many Silmarils that people should be suspicious!",
+        "You kept your oath to the very end.",
+        "You passed from the world, but the stain of a faithless heart remains. You will be remembered not for your deeds, but as a shameful Oathbreaker.",
+        "The Valar hail your impossible triumph and pour out their blessing.",
+        "Fell through a crumbling stair", "Broke your oath", "Fell into a chasm",
+        "Fell through a false floor", "Fell through the floor with a horn blast.",
+        "Destroyed one of Morgoth's forges", "Entered the forge 'Orodruth'",
+        "Heard the summons of the Dark Lord", "Cut a Silmaril from Morgoth's crown",
+        "Varda unlocked the Oath of Light.",
+        "Failed Varda's quest by leaving Duruin's Bastion behind.",
+        "Varda sent me to destroy Duruin and cleanse his bastion.",
+        "Aulë has challenged me to use his forge to create an item."
+    };
+    for (size_t i = 0; i < N_ELEMENTS(fixed); ++i)
+    {
+        /* Previous journals cut notes at 119 bytes. The separately saved
+         * milestone record has a 95-byte text field. */
+        if (streq(note, fixed[i]) || ((strlen(note) == 119 || strlen(note) == 95)
+            && prefix(fixed[i], note)))
+        {
+            SDL_utf8strlcpy(out, ui_text(fixed[i]), size);
+            return;
+        }
+    }
+    if (oath_info && oath_name_text && z_info && prefix(note, "You "))
+    {
+        for (int id = OATH_MERCY; id <= OATH_LIGHT; ++id)
+        {
+            cptr death = oath_death_message(id);
+            if (death && *death && (streq(note, death)
+                    || ((strlen(note) == 119 || strlen(note) == 95) && prefix(death, note))))
+            {
+                SDL_utf8strlcpy(out, ability_story_text(death), size);
+                return;
+            }
+        }
+    }
+    if (journal_ability(out, size, note)) return;
+
+    static cptr const patterns[] = {
+        "Slain by %s.", "Died on %s.", "You escaped the Iron Hells on %s.",
+        "On %s you broke the illusion binding Morgoth to his throne.",
+        "Encountered %s", "Destroyed %s", "Slew %s", "Entered %s",
+        "Left without entering %s", "Challenge: %s", "Dark Lord's summons drained %s",
+        "Varda blessed me with the radiant artefact %s and unlocked the Oath of Light."
+    };
+    for (size_t i = 0; i < N_ELEMENTS(patterns); ++i)
+    {
+        cptr pattern = patterns[i];
+        cptr slot = strstr(pattern, "%s");
+        size_t start = (size_t)(slot - pattern);
+        size_t end = strlen(slot + 2);
+        if (strncmp(note, pattern, start) || strlen(note) <= start + end
+            || !suffix(note, slot + 2))
+            continue;
+        char arg[512], translated[512];
+        strnfmt(arg, sizeof(arg), "%.*s", (int)(strlen(note) - start - end), note + start);
+        cptr value = arg;
+        if (prefix(pattern, "Slain by "))
+        {
+            character_death_cause(translated, sizeof(translated), arg);
+            value = translated;
+        }
+        else if (prefix(pattern, "Died on ") || prefix(pattern, "You escaped ")
+            || prefix(pattern, "On "))
+        {
+            if (character_note_date(translated, sizeof(translated), arg)) value = translated;
+        }
+        else if (prefix(pattern, "Encountered ") || prefix(pattern, "Destroyed ")
+            || prefix(pattern, "Slew "))
+        {
+            cptr monster = journal_monster(arg);
+            if (monster) value = monster;
+        }
+        else if (prefix(pattern, "Varda "))
+            value = journal_artefact(translated, sizeof(translated), arg, true);
+        else
+        {
+            value = ui_text(arg);
+            if (value == arg && !streq(ui_language(), "en")) break;
+        }
+        strnfmt(out, size, ui_text(pattern), value);
+        return;
+    }
+    if (prefix(note, "Found "))
+    {
+        char name[512], translated[512];
+        SDL_utf8strlcpy(name, note + 6, sizeof(name));
+        char* from = strstr(name, " (from ");
+        int depth, consumed = 0;
+        if (from && sscanf(from, " (from %d ft)%n", &depth, &consumed) == 1
+            && consumed > 0 && !from[consumed])
+        {
+            *from = '\0';
+            strnfmt(out, size, ui_text("Found %s (from %d ft)"),
+                journal_artefact(translated, sizeof(translated), name, false), depth);
+        }
+        else
+            strnfmt(out, size, ui_text("Found %s"),
+                journal_artefact(translated, sizeof(translated), name, false));
+        return;
+    }
+    if (prefix(note, "Made ") && suffix(note, " lb"))
+    {
+        cptr weight = strrchr(note, '.');
+        if (weight)
+        {
+            while (weight > note + 5 && weight[-1] >= '0' && weight[-1] <= '9')
+                --weight;
+            int whole, fraction, used = 0;
+            if (weight > note + 7 && weight[-1] == ' ' && weight[-2] == ' '
+                && sscanf(weight, "%8d.%1d lb%n", &whole, &fraction, &used) == 2
+                && used > 0 && !weight[used])
+            {
+                strnfmt(out, size, ui_text("Made %s  %d.%d lb"),
+                    format("%.*s", (int)(weight - note - 7), note + 5), whole, fraction);
+                return;
+            }
+        }
+    }
+    /* No automatic event matched. Player notes may contain '%' and names. */
+    SDL_utf8strlcpy(out, note, size);
+}
+
+static void journal_line(char* out, size_t size, cptr line, bool first)
+{
+    cptr start = "Entered Angband on ";
+    if (prefix(line, start))
+    {
+        char date[96];
+        cptr raw = line + strlen(start);
+        strnfmt(out, size, ui_text("Entered Angband on %s"),
+            character_note_date(date, sizeof(date), raw) ? date : raw);
+        return;
+    }
+    if (first && p_info && p_name && z_info)
+    {
+        for (int race = 0; race < z_info->p_max; ++race)
+        {
+            if (!p_info[race].name) continue;
+            cptr race_name = p_name + p_info[race].name;
+            cptr ending = format(" of the %s", race_name);
+            if (!suffix(line, ending)) continue;
+            char player[256];
+            strnfmt(player, sizeof(player), "%.*s", (int)(strlen(line) - strlen(ending)), line);
+            strnfmt(out, size, ui_text("%s of the %s"),
+                character_display_name(p_ptr->pcharacter, player), ui_story_text(race_name));
+            return;
+        }
+    }
+    if (streq(line, "   Turn     Depth   Note"))
+    {
+        SDL_utf8strlcpy(out, ui_text("   Turn     Depth   Note"), size);
+        return;
+    }
+
+    /* A saved entry starts with the turn, two spaces, a padded depth and
+     * three spaces. Older saves can have a translated depth label. */
+    cptr turn_start = line + strspn(line, " ");
+    cptr after_turn = turn_start + strspn(turn_start, "0123456789,");
+    if (turn_start != after_turn && prefix(after_turn, "  "))
+    {
+        cptr field = after_turn + strspn(after_turn, " ");
+        cptr end = strstr(field, "   ");
+        if (end && end - field < 48)
+        {
+            char depth[48], display[96], body[1536];
+            strnfmt(depth, sizeof(depth), "%.*s", (int)(end - field), field);
+            if (suffix(depth, " ft"))
+            {
+                depth[strlen(depth) - 3] = '\0';
+                strnfmt(display, sizeof(display), ui_text("%s ft"), depth);
+            }
+            else SDL_utf8strlcpy(display, ui_text(depth), sizeof(display));
+            character_note_format(body, sizeof(body), end + 3);
+            strnfmt(out, size, "%.*s  %*s%s   %s", (int)(after_turn - line), line,
+                MAX(0, 8 - utf8_display_width_n(display, (int)strlen(display))), "", display, body);
+            return;
+        }
+    }
+    SDL_utf8strlcpy(out, line, size);
+}
+
+char* character_notes_display(void)
+{
+    if (streq(ui_language(), "en") && streq(ability_language(), "en")
+        && streq(monster_language(), "en") && streq(character_language(), "en")
+        && streq(item_language(), "en"))
+        return SDL_strdup(lore_text(notes_buffer));
+
+    size_t capacity = strlen(notes_buffer) + 1, used = 0;
+    char* result = SDL_malloc(capacity);
+    if (!result) return NULL;
+    result[0] = '\0';
+    for (cptr cursor = notes_buffer; *cursor;)
+    {
+        bool first = cursor == notes_buffer;
+        char line[1024] = "", display[2048];
+        /* Reassemble legacy hard wraps before matching a game event.
+         * The writer keeps the separating space or hyphen on the first row. */
+        for (;;)
+        {
+            size_t length = strcspn(cursor, "\n");
+            size_t offset = strlen(line);
+            size_t take = MIN(length, sizeof(line) - offset - 1);
+            memcpy(line + offset, cursor, take);
+            line[offset + take] = '\0';
+            cursor += length;
+            if (*cursor) ++cursor;
+            if (!prefix(cursor, "                    ")) break;
+            cursor += 20;
+        }
+        /* Older writers added a space after the last wrapped word. */
+        size_t length = strlen(line);
+        if (length && line[length - 1] == ' ') line[length - 1] = '\0';
+        journal_line(display, sizeof(display), line, first);
+        length = strlen(display);
+        if (used + length + 2 > capacity)
+        {
+            capacity = MAX(capacity * 2, used + length + 2);
+            char* next = SDL_realloc(result, capacity);
+            if (!next)
+            {
+                SDL_free(result);
+                return NULL;
+            }
+            result = next;
+        }
+        memcpy(result + used, display, length);
+        used += length;
+        result[used++] = '\n';
+        result[used] = '\0';
+    }
+    return result;
+}
+
 static char mini_screenshot_char[7][7];
 static byte mini_screenshot_attr[7][7];
 
 errr file_character(cptr name, bool full)
 {
-    int i, x, y;
-
-    byte a;
-
-#define SDL_IOprintf lore_dump_printf
-    char c;
+    int i;
 
     SDL_IOStream* fd;
 
     SDL_IOStream* fff = NULL;
 
-    char o_name[80];
+    char o_name[1024];
 
     char buf[1024];
     bool has_effective_equipment = false;
@@ -57,13 +452,13 @@ errr file_character(cptr name, bool full)
     /* Existing file */
     if (fd)
     {
-        char out_val[160];
+        char out_val[1280];
 
         /* Close the file */
         sdl_fclose(fd);
 
         /* Build query */
-        strnfmt(out_val, sizeof(out_val), "Replace existing file %s? ", buf);
+        strnfmt(out_val, sizeof(out_val), ui_text("Replace existing file %s? "), buf);
 
         /* Ask */
         if (get_check(out_val))
@@ -78,56 +473,71 @@ errr file_character(cptr name, bool full)
     if (!fff)
         return (-1);
 
+    void (*old_hook)(byte, cptr) = text_out_hook;
+    void (*old_flags)(const object_type*, u32b*, u32b*, u32b*) = object_info_out_flags;
+    SDL_IOStream* old_file = text_out_file;
+    int old_wrap = text_out_wrap, old_indent = text_out_indent;
     text_out_hook = text_out_to_file;
     text_out_file = fff;
 
     /* Begin dump */
-    SDL_IOprintf(fff, "  [%s %s Character Dump]\n\n", VERSION_NAME, VERSION_STRING);
+    SDL_IOprintf(fff, "  [%s %s %s]\n\n", lore_text(VERSION_NAME), VERSION_STRING,
+        ui_text("Character Dump"));
 
-    /* Export a complete sheet independently of the current phone viewport.
-     * The name and first attribute occupy rows 0 and 1, and history may
-     * extend beyond the visible screen.  Keep the caller's screen intact. */
-    term dump_term;
-    term* caller_term = Term;
-    int last_row = 0;
-    term_init(&dump_term, 80, 255, 16);
-    Term_activate(&dump_term);
-    display_player(0);
-
-    for (y = 0; y < dump_term.hgt; y++)
+    if (!streq(ui_language(), "en") || !streq(ability_language(), "en")
+        || !streq(character_language(), "en") || utf8_has_non_ascii(op_ptr->full_name)
+        || utf8_has_non_ascii(p_ptr->history))
+        character_sheet_export(fff);
+    else
     {
-        for (x = 0; x < dump_term.wid; x++)
-        {
-            if (dump_term.scr->c[y][x] != ' ')
-                last_row = y;
-        }
-    }
+        int x, y;
+        byte a;
+        char c;
+        /* Export a complete sheet independently of the current phone viewport.
+         * The name and first attribute occupy rows 0 and 1, and history may
+         * extend beyond the visible screen.  Keep the caller's screen intact. */
+        term dump_term;
+        term* caller_term = Term;
+        int last_row = 0;
+        term_init(&dump_term, 80, 255, 16);
+        Term_activate(&dump_term);
+        display_player(0);
 
-    for (y = 0; y <= last_row; y++)
-    {
-        /* Dump each row */
-        for (x = 0; x < dump_term.wid; x++)
+        for (y = 0; y < dump_term.hgt; y++)
         {
-            /* Get the attr/char */
-            (void)(Term_what(x, y, &a, &c));
-
-            /* Dump it */
-            buf[x] = c;
+            for (x = 0; x < dump_term.wid; x++)
+            {
+                if (dump_term.scr->c[y][x] != ' ')
+                    last_row = y;
+            }
         }
 
-        /* Back up over spaces */
-        while ((x > 0) && (buf[x - 1] == ' '))
-            --x;
+        for (y = 0; y <= last_row; y++)
+        {
+            /* Dump each row */
+            for (x = 0; x < dump_term.wid; x++)
+            {
+                /* Get the attr/char */
+                (void)(Term_what(x, y, &a, &c));
 
-        /* Terminate */
-        buf[x] = '\0';
+                /* Dump it */
+                buf[x] = c;
+            }
 
-        /* End the row */
-        SDL_IOprintf(fff, "%s\n", buf);
+            /* Back up over spaces */
+            while ((x > 0) && (buf[x - 1] == ' '))
+                --x;
+
+            /* Terminate */
+            buf[x] = '\0';
+
+            /* End the row */
+            SDL_IOprintf(fff, "%s\n", buf);
+        }
+
+        Term_activate(caller_term);
+        term_nuke(&dump_term);
     }
-
-    Term_activate(caller_term);
-    term_nuke(&dump_term);
 
     /* If dead, dump last messages and a mini screenshot */
     if (p_ptr->is_dead)
@@ -137,14 +547,14 @@ errr file_character(cptr name, bool full)
         i = message_num();
         if (i > 15)
             i = 15;
-        SDL_IOprintf(fff, "\n  [Last Messages]\n\n");
+        SDL_IOprintf(fff, "\n  [%s]\n\n", ui_text("Last Messages"));
         while (i-- > 0)
         {
-            SDL_IOprintf(fff, "> %s\n", message_str((s16b)i));
+            SDL_IOprintf(fff, "> %s\n", log_text(message_str((s16b)i)));
         }
         SDL_IOprintf(fff, "\n");
 
-        SDL_IOprintf(fff, "\n  [Screenshot]\n\n");
+        SDL_IOprintf(fff, "\n  [%s]\n\n", ui_text("Screenshot"));
 
         // simple screenshot for those who died in Angband
         if (!p_ptr->escaped)
@@ -154,7 +564,8 @@ errr file_character(cptr name, bool full)
                 SDL_IOprintf(fff, "  ");
                 for (x = 0; x <= 6; x++)
                 {
-                    SDL_IOprintf(fff, "%c", mini_screenshot_char[y][x]);
+                    unsigned char cell = (unsigned char)mini_screenshot_char[y][x];
+                    SDL_IOprintf(fff, "%c", cell >= 32 && cell < 127 ? cell : ' ');
                 }
                 SDL_IOprintf(fff, "\n");
             }
@@ -188,7 +599,7 @@ errr file_character(cptr name, bool full)
     /* Dump the equipment */
     if (has_effective_equipment)
     {
-        SDL_IOprintf(fff, "\n  [Equipment]\n\n");
+        SDL_IOprintf(fff, "\n  [%s]\n\n", ui_text("Equipment"));
         for (i = INVEN_WIELD; i < INVEN_TOTAL; i++)
         {
             object_type* o_ptr = &inventory[i];
@@ -198,7 +609,7 @@ errr file_character(cptr name, bool full)
             {
                 continue;
             }
-            object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+            object_desc_display(o_name, sizeof(o_name), o_ptr, true, 3);
 
             /* Display the weight if needed */
             if (o_ptr->weight
@@ -209,7 +620,7 @@ errr file_character(cptr name, bool full)
                 int wgt = o_ptr->weight * o_ptr->number;
                 char wgt_buf[80];
 
-                sprintf(wgt_buf, " %d.%1d lb", wgt / 10, wgt % 10);
+                strnfmt(wgt_buf, sizeof(wgt_buf), ui_text(" %d.%1d lb"), wgt / 10, wgt % 10);
                 SDL_strlcat(o_name, wgt_buf, sizeof(o_name));
             }
 
@@ -223,12 +634,12 @@ errr file_character(cptr name, bool full)
 
     if (player_quiver_store_entry_count() > 0)
     {
-        SDL_IOprintf(fff, "  [Quiver: %d/%d arrows]\n\n",
-            player_quiver_arrow_count(), QUIVER_ARROW_CAPACITY);
+        SDL_IOprintf(fff, "  [%s]\n\n", format(ui_text("Quiver: %d/%d arrows"),
+            player_quiver_arrow_count(), QUIVER_ARROW_CAPACITY));
         for (i = 0; i < player_quiver_store_entry_count(); i++)
         {
             object_type* o_ptr = player_quiver_store_entry_at(i);
-            object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+            object_desc_display(o_name, sizeof(o_name), o_ptr, true, 3);
             SDL_IOprintf(fff, "%c) %s\n", I2A(i), o_name);
             identify_random_gen(o_ptr);
         }
@@ -236,12 +647,12 @@ errr file_character(cptr name, bool full)
     }
 
     /* Dump the inventory */
-    SDL_IOprintf(fff, "  [Inventory]\n\n");
+    SDL_IOprintf(fff, "  [%s]\n\n", ui_text("Inventory"));
     for (i = 0; i < player_pack_entry_count(); i++)
     {
         object_type* o_ptr = player_pack_entry_at(i);
 
-        object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+        object_desc_display(o_name, sizeof(o_name), o_ptr, true, 3);
 
         /* Display the weight if needed */
         if (o_ptr->weight
@@ -252,7 +663,7 @@ errr file_character(cptr name, bool full)
             int wgt = o_ptr->weight * o_ptr->number;
             char wgt_buf[80];
 
-            sprintf(wgt_buf, " %d.%1d lb", wgt / 10, wgt % 10);
+            strnfmt(wgt_buf, sizeof(wgt_buf), ui_text(" %d.%1d lb"), wgt / 10, wgt % 10);
             SDL_strlcat(o_name, wgt_buf, sizeof(o_name));
         }
 
@@ -263,7 +674,7 @@ errr file_character(cptr name, bool full)
     }
 
     // Dump abilities.
-    SDL_IOprintf(fff, "\n\n  [Abilities]\n\n");
+    SDL_IOprintf(fff, "\n\n  [%s]\n\n", ui_text("Abilities"));
     for (i = 0; i < z_info->b_max; i++)
     {
         b_ptr = &b_info[i];
@@ -283,19 +694,17 @@ errr file_character(cptr name, bool full)
             else if (b_ptr->skilltype == S_WIL && b_ptr->abilitynum == WIL_OATH
                 && p_ptr->oath_type > 0)
             {
-                if (oath_invalid(p_ptr->oath_type))
-                    SDL_IOprintf(fff, "%s: %s (Broken)\n", ability_display_name(b_ptr),
-                        oath_name[p_ptr->oath_type]);
-                else
-                    SDL_IOprintf(fff, "%s: %s\n", ability_display_name(b_ptr),
-                        oath_name[p_ptr->oath_type]);
+                char label[256];
+                journal_oath(label, sizeof(label), b_ptr, p_ptr->oath_type);
+                SDL_IOprintf(fff, "%s%s\n", label,
+                    oath_invalid(p_ptr->oath_type) ? ui_text(" (Broken)") : "");
             }
             else
                 SDL_IOprintf(fff, "%s\n", ability_display_name(b_ptr));
         }
     }
 
-    SDL_IOprintf(fff, "\n\n  [Enemies]\n\n");
+    SDL_IOprintf(fff, "\n\n  [%s]\n\n", ui_text("Enemies"));
 
     for (i = 1; i < z_info->r_max - 1; i++)
     {
@@ -310,7 +719,7 @@ errr file_character(cptr name, bool full)
         if (r_ptr->flags1 & (RF1_UNIQUE))
         {
             /* Print a message */
-            SDL_IOprintf(fff, "  %-7s %s \n", l_ptr->pkills ? "(slain)" : "(seen)",
+            SDL_IOprintf(fff, "  %-7s %s \n", ui_text(l_ptr->pkills ? "(slain)" : "(seen)"),
                 monster_display_name(i));
         }
         else
@@ -324,13 +733,12 @@ errr file_character(cptr name, bool full)
     // Dump found artefacts if dead.
     if (p_ptr->is_dead)
     {
-        SDL_IOprintf(fff, "\n\n  [Artefacts]\n\n");
+        SDL_IOprintf(fff, "\n\n  [%s]\n\n", ui_text("Artefacts"));
 
         // Just go to the end of the normal artefacts list, don't also grab
         // forged artefacts.
         for (i = 0; i < z_info->art_norm_max; i++)
         {
-            char o_name[120];
             artefact_type* a_ptr;
             object_type* o_ptr;
             object_type object_type_body;
@@ -340,18 +748,25 @@ errr file_character(cptr name, bool full)
             if (a_ptr->cur_num == 0)
                 continue;
 
-            make_fake_artefact(o_ptr, i);
+            u64b saved_state = Rand_state_export();
+            bool made = make_fake_artefact(o_ptr, i);
+            Rand_state_pop(saved_state);
+            if (!made) continue;
+            bool seen = k_info[o_ptr->k_idx].everseen;
             object_desc_spoil(o_name, sizeof(o_name), o_ptr, true, 0);
+            k_info[o_ptr->k_idx].everseen = seen;
 
             SDL_IOprintf(
-                fff, "%s %s\n", o_name, a_ptr->found_num > 0 ? "(found)" : "");
+                fff, "%s %s\n", lore_text(o_name), a_ptr->found_num > 0 ? ui_text("(found)") : "");
         }
     }
 
-    SDL_IOprintf(fff, "\n\n  [Notes]\n\n");
+    SDL_IOprintf(fff, "\n\n  [%s]\n\n", ui_text("Notes"));
 
     /* Translate whole notes for export; the saved journal stays canonical. */
-    SDL_IOprintf(fff, "%s", notes_buffer);
+    char* journal = character_notes_display();
+    SDL_IOprintf(fff, "%s", journal ? journal : notes_buffer);
+    SDL_free(journal);
 
     SDL_IOprintf(fff, "\n");
 
@@ -367,14 +782,14 @@ errr file_character(cptr name, bool full)
     if (challenges)
     {
         /* Dump options */
-        SDL_IOprintf(fff, "  [Challenges]\n\n");
+        SDL_IOprintf(fff, "  [%s]\n\n", ui_text("Challenges"));
 
         /* Dump options */
         for (i = OPT_BIRTH; i < OPT_CHEAT; i++)
         {
             if (option_desc[i] && op_ptr->opt[i])
             {
-                SDL_IOprintf(fff, "%-45s\n", option_desc[i]);
+                SDL_IOprintf(fff, "%-45s\n", ui_text(option_desc[i]));
             }
         }
     }
@@ -384,12 +799,16 @@ errr file_character(cptr name, bool full)
 
     // display a "score"
     create_score(&the_score);
-    SDL_IOprintf(fff, "  ['Score' %.9d]\n\n", score_points(&the_score));
+    SDL_IOprintf(fff, "  ['%s' %.9d]\n\n", ui_text("Score"), score_points(&the_score));
 
     /* Close it */
     sdl_fclose(fff);
 
-#undef SDL_IOprintf
+    text_out_file = old_file;
+    text_out_hook = old_hook;
+    object_info_out_flags = old_flags;
+    text_out_wrap = old_wrap;
+    text_out_indent = old_indent;
 
     /* Success */
     return (0);

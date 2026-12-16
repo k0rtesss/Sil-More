@@ -71,6 +71,7 @@ enum { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT = 1,
 #define N_ELEMENTS(x) (sizeof(x) / sizeof((x)[0]))
 #define log_warn(...) ((void)0)
 #define log_info(...) ((void)0)
+#define ui_text(text) (text)
 static struct { void *window; } g_state;
 static int g_startup_device_class = SDL_STARTUP_DEVICE_MOBILE_TOUCH;
 static bool tablet, show_ok = true;

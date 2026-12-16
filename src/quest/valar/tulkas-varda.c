@@ -148,14 +148,14 @@ void tulkas_quest_interaction(void)
             /* Keep the objective available even if the narrative is missing. */
             if (minimum_text_mode)
             {
-                cptr fallback[] = {"The quest story is unavailable."};
+                cptr fallback[] = {ui_text("The quest story is unavailable.")};
                 QUEST_PRESENT_DIALOGUE(QUEST_ID_TULKAS, false,
                     "Quest of Tulkas the Strong", fallback, 1, TERM_YELLOW, TERM_WHITE);
             }
             else
                 msg_print("Tulkas the Strong speaks of a great quest, but the words are lost in thunder.");
         }
-        sdl_popup_notification_show("New quest added");
+        sdl_popup_notification_show(ui_text("New quest added"));
     }
     else if (p_ptr->tulkas_quest == TULKAS_QUEST_COMPLETE)
     {
@@ -208,8 +208,8 @@ void tulkas_quest_interaction(void)
         } else {
             /* Fallback to simple message if text extraction fails */
             cptr fallback_texts[] = {
-                "Tulkas appears with a great laugh of triumph!",
-                "'Well fought, warrior! You have proven your valor in battle.'"
+                ui_story_text("Tulkas appears with a great laugh of triumph!"),
+                ui_story_text("'Well fought, warrior! You have proven your valor in battle.'")
             };
             QUEST_PRESENT_DIALOGUE(QUEST_ID_TULKAS, true, "Quest Complete: Tulkas Rewards Your Valor", fallback_texts, 2, TERM_L_GREEN, TERM_WHITE);
         }
@@ -492,9 +492,9 @@ static void describe_varda_choice(int a_idx, char* buf, size_t buf_len)
         temp_obj.ident |= IDENT_KNOWN;
         object_desc(buf, buf_len, &temp_obj, true, 0);
     } else if (a_ptr->name[0] != '\0') {
-        SDL_strlcpy(buf, a_ptr->name, buf_len);
+        SDL_utf8strlcpy(buf, lore_text(a_ptr->name), buf_len);
     } else {
-        SDL_strlcpy(buf, "a radiant artefact", buf_len);
+        SDL_utf8strlcpy(buf, ui_text("a radiant artefact"), buf_len);
     }
 }
 
@@ -526,7 +526,7 @@ static int prompt_varda_reward_choice_menu(const int* choices,
         text_count = 0;
     }
     return quest_reward_book_choice("Starlight Triumph", completion_texts,
-        text_count, "Choose your radiant gift:", choices, labels, NULL,
+        text_count, ui_text("Choose your radiant gift:"), choices, labels, NULL,
         choice_count, 0, inspect_varda_reward);
 }
 
@@ -744,14 +744,14 @@ void varda_quest_interaction(void)
             free_quest_texts(init_texts, text_count);
         } else {
             cptr fallback[] = {
-                "Varda's voice is clear as starlight:",
-                "\"Seek Duruin's bastion of shadow and break it open to the Sun.\""
+                ui_story_text("Varda's voice is clear as starlight:"),
+                ui_story_text("\"Seek Duruin's bastion of shadow and break it open to the Sun.\"")
             };
             QUEST_PRESENT_DIALOGUE(QUEST_ID_VARDA, false, "Varda, Lady of the Stars", fallback, 2, TERM_WHITE, TERM_L_BLUE);
         }
 
         do_cmd_note("Varda sent me to destroy Duruin and cleanse his bastion.", p_ptr->depth);
-        sdl_popup_notification_show("New quest added");
+        sdl_popup_notification_show(ui_text("New quest added"));
         return;
     }
 
@@ -771,8 +771,8 @@ void varda_quest_interaction(void)
 
         /* Fallback texts if quest data not available */
         cptr fallback[] = {
-            "Varda inclines her head in silent approval:",
-            "\"The stolen light is free. Its blessing will follow you.\""
+            ui_story_text("Varda inclines her head in silent approval:"),
+            ui_story_text("\"The stolen light is free. Its blessing will follow you.\"")
         };
         cptr* texts_to_use = (completion_texts && completion_count > 0) ? completion_texts : fallback;
         int text_count = (completion_texts && completion_count > 0) ? completion_count : 2;

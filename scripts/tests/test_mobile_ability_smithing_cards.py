@@ -29,7 +29,8 @@ parts=[function(A,m) for m in ['static int ability_browser_wrap_take(',
  'static cptr ability_browser_state_heading(', 'static void ability_browser_size_entry_cards(',
  'static void ability_browser_draw_ability_list(']]
 parts += [function(S,m) for m in ['static int smith_bill_extras(',
- 'static int smith_complete_bill(', 'static void smith_ui_fit_text(',
+ 'static int smith_complete_bill(', 'static int smith_text_width(',
+ 'static int smith_text_prefix(', 'static void smith_ui_fit_text(',
  'static void smith_ui_draw_fitted(', 'static void smith_ui_put_fitted(',
  'static bool smith_ui_wrap_next(', 'static smith_field_text smith_sheet_next_field(',
  'static smith_choice_layout smith_sheet_choice_layout(',
@@ -83,12 +84,13 @@ static void draw_supply_icon(int x,int y,const object_type*obj){(void)x;(void)y;
 #define SMITH_BILL_EXTRAS_MAX 15
 static int height=30,reserved=2,click_id[64],click_rows[64],click_count;
 static int touch_id[8],touch_count;
-static bool portrait=true,touch,touch_exit;
+static bool portrait=true,touch,touch_exit,smith_grid_text,ability_browser_grid_text;
 static char screen[40][31];
 static byte ink[40][30];
 static int strnfmt(char*s,size_t n,cptr f,...) {va_list a;va_start(a,f);int r=vsnprintf(s,n,f,a);va_end(a);return r;}
 static cptr format(cptr f,...) {static char s[1024];va_list a;va_start(a,f);vsnprintf(s,sizeof(s),f,a);va_end(a);return s;}
 static int utf8_sequence_len_n(cptr s,int n){return n&&*s?1:0;}
+static int utf8_sequence_len(cptr s){return utf8_sequence_len_n(s,1);}
 static int utf8_safe_prefix_len(cptr s,int n){return MIN(n,(int)strlen(s));}
 static int utf8_display_width_n(cptr s,int n){return n;}
 static int ability_browser_cell_width_n(cptr s,int n){return n;}

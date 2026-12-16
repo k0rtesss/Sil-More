@@ -17,10 +17,12 @@ header=(ROOT/'src/cmd/ui/cmd-ui-internal.h').read_text()
 def struct(name):return re.search(r'struct '+name+r'\s*\{.*?\};',header,re.S).group(0)+'\ntypedef struct '+name+' '+name+';\n'
 types=struct('knowledge_browser_layout')+struct('supply_list_columns')
 types+=re.search(r'typedef struct equipment_entry_columns\s*\{.*?\} equipment_entry_columns;',SOURCE,re.S).group(0)
+types+=re.search(r'typedef struct equipment_entry_selection\s*\{.*?\} equipment_entry_selection;',SOURCE,re.S).group(0)
 parts=[function(x) for x in [
  'static byte get_supply_item_base_color(', 'static double supply_color_luminance(',
  'static byte get_supply_item_color(',
- 'static int equipment_entry_wrap_take(', 'static bool equipment_entry_wrap_next(',
+ 'static int supply_text_width_n(', 'static int supply_text_width(',
+    'static int equipment_entry_wrap_take(', 'static bool equipment_entry_wrap_next(',
  'static int equipment_entry_wrapped_rows(', 'static int supply_entry_wrapped_row_count(',
  'static void equipment_entry_init_columns(', 'static void supply_init_columns(',
  'static bool equipment_entry_volume_text(', 'static bool equipment_entry_display_values(',
@@ -121,6 +123,7 @@ static int strnfmt(char *s,size_t n,cptr f,...) {va_list a;va_start(a,f);int r=v
 static void strnfcat(char *s,size_t n,size_t *used,cptr f,...) {va_list a;va_start(a,f);vsnprintf(s+*used,n-*used,f,a);va_end(a);*used=strlen(s);}
 static size_t cat(char *s,cptr a,size_t n) {size_t len=strlen(s);if(len<n)snprintf(s+len,n-len,"%s",a);return strlen(s);}
 #define SDL_strlcpy(d,s,n) snprintf(d,n,"%s",s)
+static bool supply_grid_text;
 static int utf8_sequence_len_n(cptr s,int n){return n&&*s?1:0;}
 static int utf8_display_width_n(cptr s,int n){return n;}
 static int utf8_safe_prefix_len(cptr s,int n){return n;}
@@ -211,9 +214,9 @@ int main(void){
  knowledge_browser_layout k={.term_wid=30,.term_hgt=32,.list_col=0,.list_w=30,.entry_rows=20};
  equipment_list_entry sword={.item_idx=7,.equip_idx=0,.supply_idx=-1,.equipped=true,.active=true,.source="Active",
   .obj={.k_idx=1,.tval=3,.weight=20,.number=1,.volume=13,.name="Shortsword (+0,1d7) [+1]"}};
- equipment_entry_columns e;equipment_entry_init_columns(&k,&sword,1,false,false,&e);
+ equipment_entry_columns e;equipment_entry_init_columns(&k,&sword,1,false,false,true,&e);
  assert(e.name_w==28&&!e.show_volume&&!e.show_weight&&!e.show_source&&e.inline_metadata);
- clear();int rows=0;assert(display_equipment_slot_entries_wrapped(&k,0,20,&sword,1,0,0,0,&e,&rows)==1);
+ clear();int rows=0;assert(display_equipment_slot_entries_wrapped(&k,0,20,&sword,1,0,0,0,&e,&rows,NULL)==1);
  assert(rows==3);char text[4096];all_text(text,sizeof(text),rows);
  assert(strstr(text,"Shortsword")&&strstr(text,"(+0,1d7)")&&strstr(text,"[+1]")&&strstr(text,"[active]"));
  assert(strstr(text,"1.3 qt")&&strstr(text,"2.0 lb")&&hit_count==3);
@@ -223,12 +226,12 @@ int main(void){
  equipment_list_entry stored=sword;stored.equip_idx=INVEN_ARM;
  stored.equipped=false;stored.active=false;stored.source="Harness (stored)";
  inventory[INVEN_ARM].k_idx=1;
- equipment_entry_init_columns(&k,&stored,1,false,false,&e);clear();
- display_equipment_slot_entries_wrapped(&k,0,20,&stored,1,0,0,0,&e,&rows);
+ equipment_entry_init_columns(&k,&stored,1,false,false,true,&e);clear();
+ display_equipment_slot_entries_wrapped(&k,0,20,&stored,1,0,0,0,&e,&rows,NULL);
  all_text(text,sizeof(text),rows);
  assert(strstr(text,"[stored on Harness]")&&hit_count==rows);
- equipment_entry_init_columns(&k,&stored,1,true,true,&e);clear();
- display_equipment_slot_entries_wrapped(&k,0,20,&stored,1,0,0,0,&e,&rows);
+ equipment_entry_init_columns(&k,&stored,1,true,true,true,&e);clear();
+ display_equipment_slot_entries_wrapped(&k,0,20,&stored,1,0,0,0,&e,&rows,NULL);
  all_text(text,sizeof(text),rows);
  assert(strstr(text,"Harness")&&strstr(text,"(stored)")&&hit_count==rows);
 
@@ -236,19 +239,19 @@ int main(void){
  equipment_list_entry long_item={.item_idx=-7,.equip_idx=-1,.supply_idx=-1,.floor_idx=7,.source="Floor",
   .obj={.k_idx=2,.tval=3,.weight=40,.number=1,.volume=20,
    .name="Clawed Set of Gauntlets of the Torturer [+0,1d2] <-2> {cursed}"}};
- equipment_entry_init_columns(&k,&long_item,1,false,false,&e);clear();
- display_equipment_slot_entries_wrapped(&k,0,20,&long_item,1,0,0,1,&e,&rows);all_text(text,sizeof(text),rows);
+ equipment_entry_init_columns(&k,&long_item,1,false,false,true,&e);clear();
+ display_equipment_slot_entries_wrapped(&k,0,20,&long_item,1,0,0,1,&e,&rows,NULL);all_text(text,sizeof(text),rows);
  assert(rows<=5&&strstr(text,"-) a Clawed Set of")&&strstr(text,"Gauntlets of the Torturer"));
  assert(strstr(text,"[+0,1d2]")&&strstr(text,"<-2>")&&strstr(text,"{cursed}")&&strstr(text,"[floor]"));
  assert(strstr(text,"2.0 qt")&&strstr(text,"4.0 lb"));
  /* Equipped mode carries its location in the metadata, never another side column. */
- sword.obj.number=7;sword.obj.volume=91;equipment_entry_init_columns(&k,&sword,1,true,true,&e);clear();
- display_equipment_slot_entries_wrapped(&k,0,20,&sword,1,0,0,1,&e,&rows);all_text(text,sizeof(text),rows);
+ sword.obj.number=7;sword.obj.volume=91;equipment_entry_init_columns(&k,&sword,1,true,true,true,&e);clear();
+ display_equipment_slot_entries_wrapped(&k,0,20,&sword,1,0,0,1,&e,&rows,NULL);all_text(text,sizeof(text),rows);
  assert(strstr(text,"x7")&&strstr(text,"9.1 qt")&&strstr(text,"14.0 lb")&&strstr(text,"Active"));
 
  equipment_list_entry empty={.equip_idx=2,.show_empty_slot=true,.source="L ring"};
- equipment_entry_init_columns(&k,&empty,1,true,true,&e);clear();
- display_equipment_slot_entries_wrapped(&k,0,20,&empty,1,0,0,0,&e,&rows);
+ equipment_entry_init_columns(&k,&empty,1,true,true,true,&e);clear();
+ display_equipment_slot_entries_wrapped(&k,0,20,&empty,1,0,0,0,&e,&rows,NULL);
  all_text(text,sizeof(text),rows);assert(rows==1&&strstr(text,"(empty) L ring"));
  /* Desktop Big Font can lend the blank measurement columns to a placeholder.
   * The item row count, click target and location column must still agree. */
@@ -259,7 +262,7 @@ int main(void){
  empty.source="Long localized equipment slot name";
  assert(equipment_entry_name_width(&e,&sword.obj)==12);
  assert(equipment_entry_display_rows(&empty,0,&e)==1);
- clear();display_equipment_slot_entries_wrapped(&k,0,20,&empty,1,0,0,0,&e,&rows);
+ clear();display_equipment_slot_entries_wrapped(&k,0,20,&empty,1,0,0,0,&e,&rows,NULL);
  assert(rows==1&&hit_count==1&&strstr(screen[0],"(empty slot)"));
  assert(!strncmp(screen[0]+34,empty.source,strlen(empty.source)));
  translated=false;
@@ -270,9 +273,11 @@ int main(void){
  equipment_list_entry mixed[]={long_item,sword};
  for(int big=0;big<2;big++){
   bigger=big;draw_w=Term->wid=k.term_wid=k.list_w=big?30:44;
-  equipment_entry_init_columns(&k,mixed,2,false,false,&e);e.entry_index_base=7;
+  equipment_entry_init_columns(&k,mixed,2,false,false,true,&e);e.entry_index_base=7;
   for(int top=0;top<2;top++){
-   clear();int visible=display_equipment_slot_entries_wrapped(&k,3,20,mixed,2,top,top,1,&e,&rows);
+   equipment_entry_selection selected={0};
+   clear();int visible=display_equipment_slot_entries_wrapped(&k,3,20,mixed,2,1,top,1,&e,&rows,&selected);
+   assert(selected.rows>1&&selected.row==3+rows-selected.rows);
    assert(visible==2-top&&rows>visible&&hit_count==rows);
    int painted_entry=top-1;
    for(int i=0;i<rows;i++){
@@ -280,6 +285,7 @@ int main(void){
     assert(painted_entry>=top&&painted_entry<2);
     assert(hit_rows[i]==3+i&&hit_cols[i]==0&&hit_widths[i]==draw_w);
     assert(hits[i]==SUPPLY_CLICK_ENTRY_BASE+7+painted_entry);
+    assert((hit_rows[i]>=selected.row)==(painted_entry==1));
    }
    assert(painted_entry==1);
   }

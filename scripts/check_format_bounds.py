@@ -48,6 +48,10 @@ int main(void)
     strnfcat(output, sizeof(output), &count, "%s", "tail");
     assert(strcmp(output, "  Dragon fli -4 1234567890 % tail") == 0);
     assert(count == strlen(output));
+    strnfmt(output, sizeof(output), "%^s %^s %^s %s", "  орк", "ярость", "ёж", "волк");
+    assert(strcmp(output, "  Орк Ярость Ёж волк") == 0);
+    strnfmt(output, sizeof(output), "%^s %^s %^s", "Моргот", "жар", "影");
+    assert(strcmp(output, "Моргот Жар 影") == 0);
     puts("Formatter zero-capacity, wide numeric fields, canaries, extensions and append: PASS");
     return 0;
 }

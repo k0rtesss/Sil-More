@@ -7,6 +7,8 @@
 #define UI_MENU_CLICK_SECONDARY 2
 #define UI_MENU_CLICK_HOVER 3
 #define UI_MENU_CLICK_WAKE_KEY KTRL('\\')
+/* UTF-8 bytes, shared by the action registry and its measured SDL layout. */
+#define UI_MENU_TOUCH_LABEL_SIZE 128
 
 void ui_menu_click_clear(void);
 void ui_menu_click_begin(void);

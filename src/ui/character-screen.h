@@ -26,6 +26,8 @@ void display_player_xtra_info(int mode);
 void display_player_standard_layout_set(int skill_row, int history_row);
 void display_player_standard_layout_clear(void);
 void display_player(int mode);
+struct SDL_IOStream;
+void character_sheet_export(struct SDL_IOStream* file);
 void display_player_compact_set_scroll(int scroll);
 int display_player_compact_get_max_scroll(void);
 void display_player_compact_stats_skills_highlighted(int selected_skill);

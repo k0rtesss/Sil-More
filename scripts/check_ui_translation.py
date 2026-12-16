@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Validate UI catalogue coverage and formatting for every selectable locale.
 
-This checks structural correctness, not linguistic quality. English is the
-source fallback; the established German catalogue defines the translated scope.
+English is the source fallback. German defines the shared baseline. Check
+the Russian pack against the game sources as well as that baseline.
 """
 import argparse
+import codecs
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -22,6 +23,10 @@ LITERAL_PERCENT_DESCRIPTIONS = {
     "Enlarge gameplay UI text by 50%. Each menu keeps its own font choice.",
     "Enlarge this menu's text by 50%. You can also tap B in its corner.",
     "More stairs (50% more; double max)",
+    "Succeed at a skill check with a success chance of 10% or less.",
+    "melting ice: grounded -2 attack and -2 Evasion; 20% break chance; may become deep water away from ground; cold reinforces it",
+    "The Open anyway percentage is only the chance to pick the lock. If the lock is picked, the trap triggers with 100% certainty, then the chest opens.",
+    "Slippery footing gives grounded creatures -2 attack and -2 Evasion. Movement costs normally. Each grounded entry or later turn on this ice has a 20% chance to break it into water. Flying monsters and successful leaps avoid breaking it. Near dry ground it becomes shallow water; deep water is possible only with water or ice on all eight neighboring squares, at least two tiles from ground. Deep water prevents attacks and costs four times normal movement energy. Fire also melts this ice; cold reinforces it into solid ice.",
     "Rings cost 30 percent less to create and ring slots are treated as major slots.",
 }
 SCRIPTS = {
@@ -105,12 +110,60 @@ def check_effects(code, effects):
             assert source.count("%") == text.count("%"), (code, source, text)
 
 
+def check_russian_sources(catalogue):
+    """Catch missing English keys even if every other pack lacks them."""
+    messages = catalogue["messages"]
+    labels = catalogue["strings"] | messages
+    story = catalogue["narrative"]
+    # Remove comments without treating URLs or quotes inside strings as C.
+    lexer = re.compile(r'''(?P<comment>//[^\n]*|/\*.*?\*/)|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)+' ''',
+                       re.S | re.X)
+    calls = re.compile(
+        r'\b(ui_text|log_text|ability_text|ui_story_text|ability_story_text|log_story_text|'
+        r'ui_message_text|msg_print|msg_format|sdl_popup_notification_show|get_check)'
+        r'\(\s*((?:"(?:[^"\\]|\\.)*"\s*)+)[,)]')
+    for path in (ROOT / "src").rglob("*.c"):
+        source = path.read_text(encoding="utf-8-sig")
+        source = lexer.sub(lambda m: " " if m["comment"] else m[0], source)
+        for function, literal in calls.findall(source):
+            joined = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', literal))
+            key = codecs.escape_decode(joined.encode())[0].decode()
+            if not re.search(r"[a-zA-Z]{2}", key) or key in {"Enter", "Esc", "Alt+", "Meta+"}:
+                continue
+            table = story if "story" in function else (
+                messages if function in {"msg_print", "msg_format", "ui_message_text"} else labels)
+            assert key in table, ("ru", path.name, function, key)
+
+    # These are data-driven. Neither call-site scanning nor comparing keys
+    # across languages covers newly added deeds, terrain and archived clues.
+    source = (ROOT / "src/achievements.c").read_text(encoding="utf-8")
+    deeds = re.findall(r'\{\s*"[A-Z0-9_]+",\s*"([^"]+)",\s*"([^"]+)",\s*(?:true|false)', source)
+    assert deeds
+    for title, description in deeds:
+        for key in (title, description):
+            assert key in labels and labels[key] != key, ("ru", "achievement", key)
+    edit = ROOT / "lib/edit"
+    for line in (edit / "terrain.txt").read_text(encoding="utf-8-sig").splitlines():
+        if line.startswith("N:"):
+            key = line.split(":", 2)[2].strip()
+            assert key == "unused" or key in labels, ("ru", "terrain", key)
+    alternate = dict(load(ROOT / "lib/pref/generic_lore_environment.json")["descriptions"])
+    for name in ("skeleton_note", "vault"):
+        for row in (edit / f"{name}.txt").read_text(encoding="utf-8-sig").splitlines():
+            if row.startswith(("M:", "C:", "O:") if name == "skeleton_note" else "H:"):
+                for key in row.split(":", {"H": 1, "M": 4}.get(row[0], 3))[-1].split("||"):
+                    for text in (key, alternate[key]):
+                        assert text in story and story[text] != text, ("ru", name, text)
+
+
 def check(code, catalogue, reference):
     assert catalogue["version"] == 1, code
     if code != "de":
         assert catalogue["language"] == code, (code, "language metadata")
     assert catalogue["strings"].keys().isdisjoint(catalogue["messages"]), code
     check_effects(code, catalogue["effects"])
+    if code == "ru":
+        check_russian_sources(catalogue)
     for key in welcome_translation_keys():
         assert key in catalogue["strings"], (code, "missing welcome translation", key)
         assert catalogue["strings"][key] != key, (code, "untranslated welcome text", key)
@@ -160,9 +213,10 @@ def check(code, catalogue, reference):
     groups = ("strings", "messages", "narrative", "emberfall")
     for group in groups:
         entries = catalogue[group]
-        assert entries.keys() == reference[group].keys(), (
-            code, group, "missing", reference[group].keys() - entries.keys(),
-            "extra", entries.keys() - reference[group].keys())
+        # A locale may cover additional English source strings before the
+        # rest catch up. Require every shared key and check all extra values.
+        assert reference[group].keys() <= entries.keys(), (
+            code, group, "missing", reference[group].keys() - entries.keys())
         for source, text in entries.items():
             where = (code, group, source)
             assert isinstance(text, str) and text.strip(), (*where, "empty translation")
@@ -174,15 +228,17 @@ def check(code, catalogue, reference):
             for artifact in ("Wikipedia", "Wayback Machine"):
                 assert artifact not in text or artifact in source, (*where, "model artifact")
             if group == "narrative":
-                markers = r"\[(?:newpage|highlight|monster name|artifact name)\]|[+-]?\d+"
-                assert sorted(re.findall(markers, source)) == sorted(re.findall(markers, text)), where
+                markers = r"\[(?:newpage|highlight|monster name|artifact name)\]|\{[A-Z_]+\}|[+-]?\d+"
+                # The hyphens in a 1-in-6 probability are not minus signs.
+                english = re.sub(r"(\d)-in-(\d)", r"\1 in \2", source)
+                assert sorted(re.findall(markers, english)) == sorted(re.findall(markers, text)), where
                 if source.startswith("[Press any key"):
                     assert text.startswith("[") and text.endswith("]"), where
                 for a, b in zip(source.split("\n"), text.split("\n"), strict=True):
                     if a in ("", "[highlight]", "[newpage]"):
                         assert a == b, (*where, "page markers and blank lines")
                     assert len(b.encode()) < 2048, (*where, "paragraph too long")
-            elif source not in LITERAL_PERCENT_DESCRIPTIONS:
+            if source not in LITERAL_PERCENT_DESCRIPTIONS:
                 tokens = FORMATS.findall(text)
                 assert tokens == FORMATS.findall(source), (*where, "format tokens", tokens)
                 assert all(not token.endswith("n") for token in tokens), (*where, "unsafe format")

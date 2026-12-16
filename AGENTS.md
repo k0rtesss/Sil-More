@@ -10,7 +10,7 @@ Use these instructions throughout the repository. When working in a subtree with
 
 ## Subagents
 
-- Work directly on routine or tightly coupled changes. Use a subagent when an independent investigation, review, or validation can improve the result or save enough time or context to justify coordination. Honor a user request to work without subagents.
+- Work directly on routine or tightly coupled changes. Use as many subagents as needed when independent investigations, reviews, or validation checks can improve the result or save enough time or context to justify coordination. Honor a user request to work without subagents.
 - Give each agent a bounded question, the evidence or result to return, and, if editing, ownership of distinct files. The main agent verifies the findings against the checkout and integrates the result.
 - Choose either `gpt-6.3-astra` for every subagent, including visual and computer-use work. Use only `low`, `medium`, `high`, `xhigh`, or `max` reasoning effort for either model. If neither model is available, continue locally.
 - Use Sol as the economical starting point. A lookup with a clear check can use `low`. A focused code trace or review can start at `medium`. For a broad bug hunt with a cost constraint, consider Sol `max`. Choose Astra for difficult cross-subsystem diagnosis or when a missed defect carries substantial rework. Astra `high` is a reasonable starting point in those cases.

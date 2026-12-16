@@ -383,7 +383,7 @@ static const sdl_tooltip_semantic_rule sdl_tooltip_semantic_rules[] = {
 
 static bool sdl_tooltip_semantic_word_char(char ch)
 {
-    return isalnum((unsigned char)ch) || ch == '_' || ch == '-';
+    return (unsigned char)ch >= 0x80 || isalnum((unsigned char)ch) || ch == '_' || ch == '-';
 }
 
 static void sdl_object_tooltip_semantic_attrs(cptr text, byte* attrs,
@@ -394,6 +394,9 @@ static void sdl_object_tooltip_semantic_attrs(cptr text, byte* attrs,
     if (!text || !attrs || attrs_len == 0)
         return;
 
+    cptr phrases[N_ELEMENTS(sdl_tooltip_semantic_rules)];
+    for (size_t i = 0; i < N_ELEMENTS(phrases); ++i)
+        phrases[i] = ui_text(sdl_tooltip_semantic_rules[i].phrase);
     text_len = MIN(strlen(text), attrs_len);
     for (size_t pos = 0; pos < text_len; )
     {
@@ -404,13 +407,13 @@ static void sdl_object_tooltip_semantic_attrs(cptr text, byte* attrs,
         {
             const sdl_tooltip_semantic_rule* rule
                 = &sdl_tooltip_semantic_rules[i];
-            size_t len = strlen(rule->phrase);
+            size_t len = strlen(phrases[i]);
 
             if (len <= best_len || pos + len > text_len)
                 continue;
             if (pos > 0 && sdl_tooltip_semantic_word_char(text[pos - 1]))
                 continue;
-            if (SDL_strncasecmp(text + pos, rule->phrase, len) != 0)
+            if (SDL_strncasecmp(text + pos, phrases[i], len) != 0)
                 continue;
             if (pos + len < text_len
                 && sdl_tooltip_semantic_word_char(text[pos + len]))
@@ -491,23 +494,23 @@ bool sdl_object_tooltip_feature_name(int y, int x, cptr* out_name)
         name = "solid ice: grounded -2 attack and -2 Evasion; normal movement; fire melts it";
     else if (feat == FEAT_POISON)
     {
-        static char poison_name[180];
+        static char poison_name[512];
         strnfmt(poison_name, sizeof(poison_name),
-            "Poisonous acid (up to %d stacks/contact before poison protection; successful leaps avoid contact)",
+            ui_text("Poisonous acid (up to %d stacks/contact before poison protection; successful leaps avoid contact)"),
             player_poison_terrain_dose_at(y, x));
         name = poison_name;
     }
     else if (feat == FEAT_LAVA)
     {
-        static char lava_name[180];
+        static char lava_name[512];
         int damage = player_lava_damage_at(y, x, false);
         if (damage < 0)
             strnfmt(lava_name, sizeof(lava_name),
-                "molten lava: instant death; jumping heat %d damage; emits light",
+                ui_text("molten lava: instant death; jumping heat %d damage; emits light"),
                 player_lava_damage_at(y, x, true));
         else
             strnfmt(lava_name, sizeof(lava_name),
-                "molten lava: %d damage on entry/turn; jumping heat %d; emits light",
+                ui_text("molten lava: %d damage on entry/turn; jumping heat %d; emits light"),
                 damage, player_lava_damage_at(y, x, true));
         name = lava_name;
     }
@@ -524,8 +527,8 @@ bool sdl_object_tooltip_feature_name(int y, int x, cptr* out_name)
     if (FEAT_IS_TRAP(feat)
         && cave_rewired[y][x])
     {
-        static char rewired_buf[80];
-        strnfmt(rewired_buf, sizeof(rewired_buf), "%s (rewired)", name);
+        static char rewired_buf[256];
+        strnfmt(rewired_buf, sizeof(rewired_buf), ui_text("%s (rewired)"), name);
         name = rewired_buf;
     }
 
@@ -583,8 +586,8 @@ bool sdl_object_tooltip_format_grid(int y, int x, char* out,
         monster_type* m_ptr = &mon_list[m_idx];
         char m_name[80];
         char hp_bar[10];
-        char morale_text[24];
-        char state_prefix[24];
+        char morale_text[96];
+        char state_prefix[96];
         cptr state_label = "Morale";
         byte morale_attr = TERM_WHITE;
 
@@ -597,7 +600,7 @@ bool sdl_object_tooltip_format_grid(int y, int x, char* out,
             state_label = "Awareness";
         else if (r_info[m_ptr->r_idx].flags2 & RF2_MINDLESS)
             state_label = "State";
-        strnfmt(state_prefix, sizeof(state_prefix), "%s: ", state_label);
+        strnfmt(state_prefix, sizeof(state_prefix), "%s: ", ui_text(state_label));
         sdl_object_tooltip_append_part(buf, buflen, attrs, m_name,
             TERM_WHITE);
         if (monster_health_bar_allowed(m_ptr) && m_ptr->maxhp > 0) {
@@ -605,7 +608,7 @@ bool sdl_object_tooltip_format_grid(int y, int x, char* out,
                 SDL_strlcpy(hp_bar, "--------", sizeof(hp_bar));
             else
                 monster_health_bar_text(m_ptr, hp_bar, sizeof(hp_bar), 8);
-            sdl_object_tooltip_append_text(buf, buflen, attrs, " [HP: ",
+            sdl_object_tooltip_append_text(buf, buflen, attrs, ui_text(" [HP: "),
                 TERM_WHITE);
             sdl_object_tooltip_append_text(buf, buflen, attrs,
                 hp_bar[0] ? hp_bar : "-",
@@ -656,7 +659,7 @@ bool sdl_object_tooltip_format_grid(int y, int x, char* out,
         if (object_count > 2) {
             char more[32];
 
-            strnfmt(more, sizeof(more), "+%d more", object_count - 2);
+            strnfmt(more, sizeof(more), ui_text("+%d more"), object_count - 2);
             sdl_object_tooltip_append_part(buf, buflen, attrs, more,
                 TERM_WHITE);
         }
@@ -672,7 +675,7 @@ bool sdl_object_tooltip_format_grid(int y, int x, char* out,
     if (aim_selection)
         return buf[0] != '\0';
 
-    char environment[120];
+    char environment[256];
     if (cave_environment_describe(y, x, environment, sizeof(environment)))
         sdl_object_tooltip_append_part(buf, buflen, attrs, environment,
             TERM_YELLOW);
@@ -1399,13 +1402,14 @@ void sdl_object_tooltip_render(void)
         if (styled_monster_health_bars)
         {
             int m_idx = 0;
-            cptr hp_label = strstr(g_object_tooltip.text, "[HP: ");
+            cptr marker = ui_text(" [HP: ");
+            cptr hp_label = strstr(g_object_tooltip.text, marker);
 
             if (hp_label && sdl_mouse_grid_has_visible_monster(
                     g_object_tooltip.map_y, g_object_tooltip.map_x, &m_idx))
             {
                 tooltip_monster = &mon_list[m_idx];
-                health_start = (int)(hp_label - g_object_tooltip.text) + 5;
+                health_start = (int)(hp_label - g_object_tooltip.text) + (int)strlen(marker);
                 health_end = health_start + 8;
             }
         }
@@ -2356,9 +2360,7 @@ bool sdl_description_overlay_layout(description_overlay_layout* out)
     if (overlay->interactive && !actions_use_touch_dock)
     {
         cptr footer_text = sdl_description_overlay_footer_text(overlay);
-        footer_cols = (int)strlen(footer_text);
-        if (!overlay->footer_text[0])
-            footer_cols = utf8_display_width_n(footer_text, footer_cols);
+        footer_cols = utf8_display_width_n(footer_text, (int)strlen(footer_text));
     }
 
     footer_forced = overlay->interactive && !actions_use_touch_dock
@@ -2842,6 +2844,15 @@ static float sdl_description_overlay_render_story_run(TTF_Font* font,
     return advance_w;
 }
 
+static void sdl_description_overlay_scroll_label(char* buf, size_t size,
+    const description_overlay_layout* layout)
+{
+    buf[0] = '\0';
+    if (layout->max_scroll > 0)
+        strnfmt(buf, size, "%d/%d", layout->scroll + 1,
+            g_description_overlay.height - layout->fixed_rows);
+}
+
 static int sdl_description_overlay_fit_footer(TTF_Font* font,
     const description_overlay_layout* layout, cptr text, cptr scroll)
 {
@@ -3261,78 +3272,42 @@ void sdl_description_overlay_render(void)
     {
         char scroll_buf[32] = "";
         cptr footer_text = sdl_description_overlay_footer_text(overlay);
-        /* The command row uses the secondary story font (storyfont2), matching
-         * the menu/log UI; glyphs are snapped per-cell so footer hover/column
-         * hit-testing stays aligned with the monospace layout. */
+        /* Text and action ranges use UTF-8 byte offsets. Layout and pointer
+         * positions use measured glyph advances or terminal cell widths. */
         TTF_Font* footer_font = sdl_description_overlay_story_font(
             layout.cell_h, STORY_FONT_SLOT_SECONDARY);
-        if (layout.max_scroll > 0)
-            strnfmt(scroll_buf, sizeof(scroll_buf), "%d/%d",
-                layout.scroll + 1, overlay->height - layout.fixed_rows);
+        sdl_description_overlay_scroll_label(scroll_buf, sizeof(scroll_buf), &layout);
 
         if (overlay->interactive
             && !sdl_description_overlay_actions_use_touch_dock(overlay))
         {
-            int len = (int)strlen(footer_text);
-
-            if (len > layout.visible_cols)
-                len = layout.visible_cols;
-
-            if (!overlay->footer_text[0])
+            int len = sdl_description_overlay_fit_footer(footer_font,
+                &layout, footer_text, scroll_buf);
+            float px = layout.text_x;
+            for (int start = 0; start < len;)
             {
-                len = sdl_description_overlay_fit_footer(footer_font,
-                    &layout, footer_text, scroll_buf);
+                bool hot = sdl_description_overlay_token_matches_hover(
+                    overlay, footer_text, start);
+                byte attr = hot ? TERM_L_BLUE : TERM_SLATE;
+                int end = start + 1;
+                while (end < len && sdl_description_overlay_token_matches_hover(
+                        overlay, footer_text, end) == hot)
+                    end++;
                 if (footer_font)
-                    sdl_description_overlay_render_story_run(footer_font,
-                        layout.text_x, layout.footer_y, (float)layout.cell_h,
-                        footer_text, len, TERM_SLATE);
-                else
-                    sdl_description_overlay_render_mono_label(atlas, atlas_cell_w,
-                        atlas_cell_h, &layout, footer_text, len, layout.text_x,
-                        layout.footer_y, TERM_SLATE);
-            }
-            else if (footer_font)
-            {
-                /* Proportional: draw contiguous runs that share a hover state
-                 * as whole words, advancing by the measured pixel width. */
-                float px = layout.text_x;
-                int col = 0;
-
-                while (col < len)
                 {
-                    bool hot = sdl_description_overlay_token_matches_hover(
-                        overlay, footer_text, col);
-                    int run_end = col + 1;
-
-                    while (run_end < len
-                        && sdl_description_overlay_token_matches_hover(
-                               overlay, footer_text, run_end) == hot)
-                    {
-                        run_end++;
-                    }
-
                     px += sdl_description_overlay_render_story_run(footer_font,
                         px, layout.footer_y, (float)layout.cell_h,
-                        footer_text + col, run_end - col,
-                        hot ? TERM_L_BLUE : TERM_SLATE);
-                    col = run_end;
+                        footer_text + start, end - start, attr);
                 }
-            }
-            else
-            {
-                for (int col = 0; col < len; col++)
+                else
                 {
-                    byte attr = sdl_description_overlay_token_matches_hover(
-                        overlay, footer_text, col)
-                        ? TERM_L_BLUE
-                        : TERM_SLATE;
-
-                    sdl_description_overlay_render_char(atlas, atlas_cell_w,
-                        atlas_cell_h, (float)layout.cell_w,
-                        (float)layout.cell_h,
-                        layout.text_x + (float)col * (float)layout.cell_w,
-                        layout.footer_y, attr, footer_text[col]);
+                    sdl_description_overlay_render_mono_label(atlas, atlas_cell_w,
+                        atlas_cell_h, &layout, footer_text + start, end - start,
+                        px, layout.footer_y, attr);
+                    px += utf8_display_width_n(footer_text + start,
+                        end - start) * layout.cell_w;
                 }
+                start = end;
             }
         }
         if (scroll_buf[0])
@@ -3555,36 +3530,28 @@ int sdl_description_overlay_footer_action_at(float x, float y)
         TTF_Font* footer_font = sdl_description_overlay_story_font(
             layout.cell_h, STORY_FONT_SLOT_SECONDARY);
 
-        if (footer_font)
+        char scroll[32];
+        sdl_description_overlay_scroll_label(scroll, sizeof(scroll), &layout);
+        int len = sdl_description_overlay_fit_footer(footer_font,
+            &layout, footer_text, scroll);
+        float relx = x - layout.text_x;
+        col = 0;
+        while (col < len)
         {
-            int len = (int)strlen(footer_text);
-            float relx = x - layout.text_x;
-
-            if (len > layout.visible_cols)
-                len = layout.visible_cols;
-
-            /* Accumulate by prefix width from the string start so kerning is
-             * accounted for the same way the render measures whole runs. */
-            col = -1;
-            for (int i = 0; i < len; i++)
-            {
-                float end_px = sdl_description_overlay_run_advance(footer_font,
-                    (float)layout.cell_h, footer_text, i + 1);
-                if (relx < end_px)
-                {
-                    col = i;
-                    break;
-                }
-            }
-            if (col < 0)
+            int bytes = utf8_sequence_len_n(footer_text + col, len - col);
+            if (bytes <= 0)
                 return 0;
+            int next = col + bytes;
+            float end_px = footer_font
+                ? sdl_description_overlay_run_advance(footer_font,
+                    (float)layout.cell_h, footer_text, next)
+                : (float)(utf8_display_width_n(footer_text, next) * layout.cell_w);
+            if (relx < end_px)
+                break;
+            col = next;
         }
-        else
-        {
-            col = (int)((x - layout.text_x) / (float)layout.cell_w);
-            if (col < 0 || col >= layout.visible_cols)
-                return 0;
-        }
+        if (col == len)
+            return 0;
     }
 
     for (int i = 0; i < overlay->footer_action_count; i++)

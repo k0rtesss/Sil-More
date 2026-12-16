@@ -76,9 +76,39 @@ size_t strnfmt(char *out, size_t size, cptr fmt, ...)
 }
 bool path_build(char *out, size_t size, cptr base, cptr name)
 { return snprintf(out, size, "%s/%s", base, name) < (int)size; }
-void msg_print(cptr text) { assert(strstr(text, "Achievement unlocked:")); ++messages; }
+/* The popup and the log can be in different languages. The production
+ * message formatter translates its own template, but not its arguments. */
+static bool localized;
+cptr ui_text(cptr text)
+{
+    if (!localized) return text;
+    if (!strcmp(text, "Achievement unlocked: %s")) return "Popup: %s";
+    if (!strcmp(text, "The Road Goes Ever On")) return "UI road";
+    if (!strcmp(text, "This adventure: %u/7 Balrogs.")) return "UI progress: %u/7";
+    if (!strcmp(text, "Duruin")) return "UI creature";
+    return text;
+}
+cptr ui_story_text(cptr text) { return text; }
+cptr log_text(cptr text)
+{
+    return localized && !strcmp(text, "The Road Goes Ever On") ? "Log road" : text;
+}
+void msg_format(cptr fmt, ...)
+{
+    assert(!strcmp(fmt, "Achievement unlocked: %s"));
+    va_list args;
+    va_start(args, fmt);
+    cptr title = va_arg(args, cptr);
+    va_end(args);
+    assert(title[0] && (!localized || !strcmp(title, "Log road")));
+    ++messages;
+}
 void sdl_popup_notification_show(cptr text)
-{ assert(strstr(text, "Achievement unlocked:")); ++notifications; }
+{
+    if (localized) assert(!strcmp(text, "Popup: UI road"));
+    else assert(strstr(text, "Achievement unlocked:"));
+    ++notifications;
+}
 void sil_play_games_sync(const uint64_t* masks) { submitted = masks[0]; submitted_upper = masks[1]; ++syncs; }
 uint64_t sil_play_games_unlocked(unsigned word) { return word == 0 ? remote : word == 1 ? remote_upper : 0; }
 #ifdef SIL_STEAMWORKS
@@ -153,7 +183,15 @@ static void earn_all(void)
     blocked_games();
     sil_achievements_on_depth(1); assert(!sil_achievements_mask(0));
     sil_achievements_on_depth(2); assert(!sil_achievements_mask(0));
+    localized = true;
     sil_achievements_on_depth(3); assert(sil_achievements_mask(0) == ROAD_BIT);
+    char progress_text[512];
+    assert(sil_achievement_progress_text(SIL_ACH_AT_MOST_SEVEN,
+        progress_text, sizeof(progress_text)));
+    assert(strstr(progress_text, "UI progress: 0/7\n[ ] UI creature"));
+    assert(!strcmp(sil_achievement_get(SIL_ACH_THE_ROAD_GOES_EVER_ON)->title,
+        "The Road Goes Ever On"));
+    localized = false;
     assert(notifications == 1 && messages == 1);
     sil_achievements_on_depth(3); assert(notifications == 1 && messages == 1);
     sil_achievements_on_escape(0); assert(sil_achievements_mask(0) == ROAD_BIT);

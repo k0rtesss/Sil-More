@@ -51,39 +51,15 @@ static void nearby_monster_status_suffix(monster_type* m_ptr, char* text,
 void write_direction_from_player_to_buffer(
     int y, int x, char* buffer, int buffer_size)
 {
-    bool north, south, east, west;
-    int buffer_offset = 0;
-
-    if (buffer_size < 10)
-        return;
-
-    north = p_ptr->py > y;
-    south = p_ptr->py < y;
-    east = p_ptr->px < x;
-    west = p_ptr->px > x;
-
-    if (north)
-    {
-        strncpy(buffer, "north", 6);
-        strcpy(buffer, "north");
-        buffer_offset += 5;
-    }
-    else if (south)
-    {
-        strncpy(buffer, "south", 6);
-        buffer_offset += 5;
-    }
-
-    if (east)
-    {
-        strncpy(buffer + buffer_offset, "east", 5);
-        buffer_offset += 4;
-    }
-    else if (west)
-    {
-        strncpy(buffer + buffer_offset, "west", 5);
-        buffer_offset += 4;
-    }
+    static const char* const directions[3][3] = {
+        { "northwest", "north", "northeast" },
+        { "west", "", "east" },
+        { "southwest", "south", "southeast" }
+    };
+    if (!buffer || buffer_size <= 0) return;
+    int row = y < p_ptr->py ? 0 : y > p_ptr->py ? 2 : 1;
+    int col = x < p_ptr->px ? 0 : x > p_ptr->px ? 2 : 1;
+    SDL_utf8strlcpy(buffer, ui_text(directions[row][col]), (size_t)buffer_size);
 }
 
 #define MAX_VIEW_LINES 50
@@ -95,9 +71,9 @@ struct view_monster_data_line
     char monster_character;
     int monster_color;
     int alert_color;
-    char direction[12];
+    char direction[32];
     char name[80];
-    char stance[20];
+    char stance[64];
 };
 
 typedef struct view_object_data_line view_object_data_line;
@@ -107,7 +83,7 @@ struct view_object_data_line
     char object_character;
     int object_color;
     int name_color;
-    char direction[12];
+    char direction[32];
     char name[80];
 };
 
@@ -310,7 +286,7 @@ void show_nearby_objects(bool line_of_sight_only)
             = distance(p_ptr->py, p_ptr->px, temp_y[i], temp_x[i]);
 
         if (strlen(lines[j].direction) == 0)
-            SDL_strlcpy(lines[j].direction, ui_text("underfoot"), sizeof(lines[j].direction));
+            SDL_utf8strlcpy(lines[j].direction, ui_text("underfoot"), sizeof(lines[j].direction));
 
         longest_direction_length = MAX(longest_direction_length,
             (int)strlen(lines[j].direction));
@@ -1378,7 +1354,7 @@ static cptr unified_sidebar_object_filter_tag(int group_filter)
 {
     switch (group_filter)
     {
-    case LOOK_GROUP_ARTIFACT:   return "ART";
+    case LOOK_GROUP_ARTIFACT:   return ui_text("ART");
     case LOOK_GROUP_WEAPON:     return ui_text("WEAP");
     case LOOK_GROUP_ARMOUR:     return ui_text("ARM");
     case LOOK_GROUP_JEWELRY:    return ui_text("JEWL");
@@ -1802,7 +1778,7 @@ void show_unified_sidebar(unified_look_state* state)
         const char* filter_tag = ui_text("ALL");
         switch (state->object_group_filter)
         {
-        case LOOK_GROUP_ARTIFACT:   filter_tag = "ART"; break;
+        case LOOK_GROUP_ARTIFACT:   filter_tag = ui_text("ART"); break;
         case LOOK_GROUP_WEAPON:     filter_tag = ui_text("WEAP"); break;
         case LOOK_GROUP_ARMOUR:     filter_tag = ui_text("ARM"); break;
         case LOOK_GROUP_JEWELRY:    filter_tag = ui_text("JEWL"); break;

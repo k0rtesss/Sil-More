@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "sdl/main-sdl-private.h"
 
 bool sdl_player_map_rect(int y, int x, SDL_FRect* out_rect)
@@ -283,9 +284,9 @@ void sdl_player_action_menu_add_entry(player_action_menu_entry* entries,
     entry = &entries[*count];
     entry->kind = kind;
     entry->command = command;
-    entry->label = label;
-    entry->description = sdl_player_action_menu_description_for_kind(kind);
-    entry->fallback = sdl_player_action_menu_fallback_for_kind(kind);
+    entry->label = ui_text(label);
+    entry->description = ui_text(sdl_player_action_menu_description_for_kind(kind));
+    entry->fallback = ui_text(sdl_player_action_menu_fallback_for_kind(kind));
     sdl_player_action_menu_tile_for_kind(kind, &entry->tile_attr,
         &entry->tile_char);
     entry->rect = (SDL_FRect) { 0 };

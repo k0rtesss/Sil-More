@@ -805,6 +805,10 @@ static bool object_translated_name(char* buf, size_t max, const object_type* o_p
     char name[768];
     if (!item_noun(name, sizeof(name), forms, o_ptr->number))
         return false;
+    /* A counted common noun follows the numeral in lower case. Do this
+     * before attaching any authored or player-provided artefact name. */
+    if (pref && o_ptr->number != 1 && !o_ptr->name1 && streq(item_language(), "ru"))
+        utf8_russian_initial_case(name, false);
 
     if (type && flavor)
     {
@@ -834,9 +838,15 @@ static bool object_translated_name(char* buf, size_t max, const object_type* o_p
                 ? item_entry("A", id, false) : NULL;
             if (!item_insert(name, sizeof(name), pattern, name))
             {
-                /* Random and player-forged artefacts keep their actual name. */
                 SDL_strlcat(name, " ", sizeof(name));
-                SDL_strlcat(name, a_info[id].name, sizeof(name));
+                if (id >= z_info->art_rand_max && id < z_info->art_self_made_max)
+                {
+                    char suffix[128];
+                    character_forged_name(suffix, sizeof(suffix), a_info[id].name);
+                    SDL_strlcat(name, suffix, sizeof(name));
+                }
+                else
+                    SDL_strlcat(name, a_info[id].name, sizeof(name));
             }
         }
         else if (object_ego_suffix(o_ptr) && !object_special_translated_name(

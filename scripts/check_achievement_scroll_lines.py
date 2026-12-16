@@ -25,9 +25,9 @@ def function(marker):
     return SOURCE[start:end]
 
 
-renderer = function("static void sdl_char_sheet_draw_visible_icon_book_text(")
+renderer = function("static void sdl_char_sheet_draw_visible_book_text(")
 target = function("static int sdl_char_sheet_icon_book_scroll_target(")
-assert "sdl_char_sheet_draw_visible_icon_book_text(body_font," in SOURCE
+assert "sdl_char_sheet_draw_visible_book_text(body_font," in SOURCE
 assert "sdl_character_sheet_icon_book_scroll_target(" in function(
     "bool sdl_character_sheet_screen_scroll_book(")
 assert "sdl_char_sheet_icon_book_scroll_target(" in function(
@@ -97,9 +97,9 @@ int main(void)
         expected_bottom=expected_top+(int)(viewport+0.5f);
         for (;;) {
             int before=painted;
-            sdl_char_sheet_draw_visible_icon_book_text(&font,"A|B|C",1,0,
+            sdl_char_sheet_draw_visible_book_text(&font,"A|B|C",1,0,
                 top-scroll,200,lh,expected_top,expected_bottom);
-            sdl_char_sheet_draw_visible_icon_book_text(&font,"D|E|F|G",1,0,
+            sdl_char_sheet_draw_visible_book_text(&font,"D|E|F|G",1,0,
                 top+3*lh+gap-scroll,200,lh,expected_top,expected_bottom);
             if (painted==before)
                 fprintf(stderr,"empty viewport=%.2f scroll=%d max=%d\n",viewport,scroll,max_scroll);
@@ -120,14 +120,14 @@ int main(void)
         }
         /* An in-between drag cannot paint a clipped line at either edge. */
         seen=painted=0;
-        sdl_char_sheet_draw_visible_icon_book_text(&font,"A|B|C",1,0,
+        sdl_char_sheet_draw_visible_book_text(&font,"A|B|C",1,0,
             top-lh/2,200,lh,expected_top,expected_bottom);
         int midway=(int)(lh/2);
         int snapped=sdl_char_sheet_icon_book_scroll_target(counts,0,2,lh,gap,
             midway,max_scroll,0);
         assert(snapped==0 || snapped==(int)lh);
         seen=painted=0;
-        sdl_char_sheet_draw_visible_icon_book_text(&font,"A|B|C",1,0,
+        sdl_char_sheet_draw_visible_book_text(&font,"A|B|C",1,0,
             top-snapped,200,lh,expected_top,expected_bottom);
         assert(painted>0);
         assert(sdl_char_sheet_icon_book_scroll_target(counts,0,2,lh,gap,

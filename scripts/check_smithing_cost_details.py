@@ -59,11 +59,43 @@ static void fixture_russian_browser(void)
     smith_picker_entry entry = { .kind = lookup_kind(TV_SWORD, SV_STAR_IRON_GREAT_SWORD) };
     assert(object_kind_translated_name(entry.name, sizeof(entry.name), entry.kind));
     smith_sheet_layout sheet = smith_sheet_geometry();
+    /* A 45-cell phone display used to go from a full single-column list
+     * to a scrolling two-column one after previewing the long sword. */
+    smith_picker_entry* entries = mem_alloc_array(z_info->k_max, smith_picker_entry);
+    int total = smith_browser_entries(CAT_WEAPON, entries);
+    smith_sheet_layout portrait = { .width = 45, .margin = 2, .body = 5,
+        .heading_rows = 1, .list_width = 41, .list_end = 26 };
+    smith_grid_text = true;
+    smith_picker_grid phone = smith_browser_grid(&portrait, entries, total, 2);
+    assert(total == 20 && phone.columns == 1 && phone.stride == 1 && phone.visible >= total);
+    bool found_long = false;
+    for (int i = 0; i < total; ++i)
+    {
+        int width = smith_sheet_choice_layout(&phone, i, true).text_width;
+        if (entries[i].kind == entry.kind)
+        {
+            found_long = true;
+            assert(smith_text_width(entries[i].name) <= width);
+            assert(smith_sheet_field_rows((smith_field_text){ entries[i].name,
+                ui_text("Draft") }, width) > phone.stride);
+        }
+    }
+    assert(found_long);
+    char amount[80];
+    smith_format_artifice_count(amount, sizeof(amount), (smith_artifice_count){ 0, 8 }, false, false);
+    assert(!strcmp(amount, "0 / 8 свойств"));
+    smith_format_artifice_count(amount, sizeof(amount), (smith_artifice_count){ 1, 13 }, true, false);
+    assert(!strcmp(amount, "1 / 13 способностей"));
+    smith_format_artifice_count(amount, sizeof(amount), (smith_artifice_count){ 1, 3 }, true, false);
+    assert(!strcmp(amount, "1 / 3 способности"));
+    assert(!strcmp(ui_text("Regeneration"), "Регенерация"));
+    smith_grid_text = false;
+    mem_free(entries);
     for (int draft = 0; draft <= 1; draft++)
     {
         int kind = draft ? entry.kind : 0;
         smith_sheet_begin(&sheet, true);
-        smith_picker_grid grid = smith_browser_grid(&sheet, &entry, 1, 1, kind);
+        smith_picker_grid grid = smith_browser_grid(&sheet, &entry, 1, 1);
         smith_choice_layout layout = smith_sheet_choice_layout(&grid, 0, true);
         int col = sheet.margin + layout.inset + layout.shortcut_width + layout.icon_width;
         assert(grid.stride >= 3 && grid.visible > 1);
@@ -91,7 +123,7 @@ static void fixture_russian_browser(void)
     char stats[128];
     strnfmt(stats, sizeof(stats), "(-2,3d6) [+1] %s", format(ui_text("%d.%d lb"), 7, 0));
     fixture_expect_smith_text(stats, start + 3, start + 4, left, right, 0);
-    fixture_expect_smith_text(ui_text("Costs"), start + 4, sheet.footer,
+    fixture_expect_smith_text(ui_text("See full bill"), start + 4, sheet.footer,
         left, right, SMITH_CLICK_CALC);
     assert(smith_description.active && smith_description.rows > 0);
     puts("Russian Smithing: full picker and work order names, stats, weight and Costs target PASS");
@@ -953,7 +985,7 @@ static void editor_checks(void)
         { "Jewellery", 0, true, .also = "Draft" },
         { "Armour", 0, true, .missing = "Dagger" },
         { "Weapons", 0, true, .also = "Robe" },
-        { "Shortsword", 0, true, .base_sval = SV_SHORT_SWORD },
+        { "Shortsword", '\r', .base_sval = SV_SHORT_SWORD, .row_color = TERM_UI_SELECTED + TERM_L_BLUE },
         { "Attack", ESCAPE, false, DRAFT_PLAIN, 1 },
         { "Dagger", 'a', .base_sval = SV_DAGGER },
         { "Simple", ESCAPE, .also = "Dagger" },
@@ -1083,16 +1115,16 @@ static void editor_checks(void)
         { "Mattock", 0, true },
         { "Tunneling", '[', .row_value = "+2 (Fixed)", .tunneling = 2 },
         { "Melee powers", 0, true },
-        { "Tunneling Bonus", '-', .row_value = "+2", .effect = "your tunneling by 2",
+        { "Tunneling Bonus", '-', .row_value = "+2", .effect = "your Tunneling by 2",
             .missing = "Toggle" },
         { "Edit", 0, true, .also = "Tunneling Bonus" },
         { "+3", 0, true, .also = "Choose Tunneling", .tunneling = 2 },
-        { "Tunneling Bonus", ESCAPE, .row_value = "+3", .effect = "your tunneling by 3",
+        { "Tunneling Bonus", ESCAPE, .row_value = "+3", .effect = "your Tunneling by 3",
             .tunneling = 3, .also = "Strength" },
         { "Melee powers", ']', .tunneling = 3 },
         { "Tunneling", 0, true, .row_value = "+3", .tunneling = 3 },
         { "Choose Tunneling", '6', .tunneling = 3 },
-        { "Choose Tunneling", ESCAPE, .effect = "your tunneling by 4", .tunneling = 3 },
+        { "Choose Tunneling", ESCAPE, .effect = "your Tunneling by 4", .tunneling = 3 },
         { "Tunneling", ESCAPE, .row_value = "+3", .tunneling = 3 },
         { "Choose base item", ESCAPE },
         { 0 },
@@ -1101,10 +1133,10 @@ static void editor_checks(void)
         { "Dagger", 0, true },
         { "Simple", '[' },
         { "Melee powers", 0, true },
-        { "Add", 0, true, .effect = "your tunneling by 1" },
+        { "Add", 0, true, .effect = "your Tunneling by 1" },
         { "Tunneling Bonus", 0, .row_value = "+1", .tunneling = 1 },
         { "Remove", 0, true },
-        { "Tunneling Bonus", ESCAPE, .effect = "your tunneling by 1", .no_tunneling = true },
+        { "Tunneling Bonus", ESCAPE, .effect = "your Tunneling by 1", .no_tunneling = true },
         { "Melee powers", ESCAPE },
         { "Choose base item", ESCAPE },
         { 0 },
@@ -1114,7 +1146,7 @@ static void editor_checks(void)
         { "Tunneling", ']', .row_value = "+2 (Fixed)", .tunneling = 2 },
         { "Suffix", 0, true },
         { "of the Stone-hewers", 0, true },
-        { "of the Stone-hewers", 0, true, .effect = "your tunneling by 3", .tunneling = 2 },
+        { "of the Stone-hewers", 0, true, .effect = "your Tunneling by 3", .tunneling = 2 },
         { "Suffix", '[', .row_value = "of the Stone-hewers", .tunneling = 3, .suffix = 51 },
         { "Tunneling", ESCAPE, .row_value = "+3 (Fixed)", .tunneling = 3 },
         { "Choose base item", ESCAPE },
@@ -1169,7 +1201,9 @@ static void editor_checks(void)
         { "Dagger", '8', .base_sval = SV_DAGGER },
         { "Arrow", 0, true, .missing = "Dagger" },
         { "Simple", ESCAPE },
-        { "Arrow", ESCAPE, .missing = "Dagger" },
+        { "Arrow", ']', .missing = "Dagger", .row_color = TERM_UI_SELECTED + TERM_L_BLUE },
+        { "Robe", '[', .missing_choice = "Arrow" },
+        { "Arrow", ESCAPE, .missing = "Dagger", .row_color = TERM_UI_SELECTED + TERM_L_BLUE },
         { 0 },
     };
     const editor_step touch_scroll_steps[] = {
@@ -1180,7 +1214,9 @@ static void editor_checks(void)
         { "Costs", 0, true },
         { "Back", 0, true, .also = "Arrows", .report_bill = true },
         { "Simple", ESCAPE },
-        { "Arrow", ESCAPE, .missing = "Dagger" },
+        { "Armour", 0, true, .also = "Arrow", .missing_choice = "Dagger" },
+        { "Weapons", 0, true, .also = "Robe" },
+        { "Arrow", ESCAPE, .missing_choice = "Dagger", .row_color = TERM_UI_SELECTED + TERM_L_BLUE },
         { 0 },
     };
     const editor_step touch_actions[] = {

@@ -8,6 +8,7 @@
 #include "support/movement-input.h"
 #include "ui/menu-click.h"
 #include "ui/targeting/targeting-internal.h"
+#include "ui/ui-language.h"
 
 static void look_prt(bool use_story_font, cptr text, int row, int col)
 {
@@ -21,49 +22,48 @@ static void look_prt(bool use_story_font, cptr text, int row, int col)
     }
 }
 
-/*
- * Monster health description.
- */
+static void look_add_status(char* buf, size_t max, cptr status)
+{
+    size_t used = strlen(buf);
+    cptr separator = used ? ", " : "(";
+    /* Leave room for the closing parenthesis, space and terminator. */
+    if (used + strlen(separator) + strlen(status) + 3 > max)
+        return;
+    SDL_strlcat(buf, separator, max);
+    SDL_strlcat(buf, status, max);
+}
+
+/* Monster health description. */
 static void look_mon_desc(char* buf, size_t max, int m_idx)
 {
     monster_type* m_ptr = &mon_list[m_idx];
 
-    // start the string empty
-    SDL_strlcpy(buf, "(", max);
+    if (!max) return;
+    buf[0] = '\0';
 
     if (p_ptr->wizard)
     {
         if (m_ptr->alertness < ALERTNESS_UNWARY)
-            SDL_strlcat(buf, format("asleep (%d), ", m_ptr->alertness), max);
+            look_add_status(buf, max, format(ui_text("asleep (%d)"), m_ptr->alertness));
         else if (m_ptr->alertness < ALERTNESS_ALERT)
-            SDL_strlcat(buf, format("unwary (%d), ", m_ptr->alertness), max);
+            look_add_status(buf, max, format(ui_text("unwary (%d)"), m_ptr->alertness));
         else
-            SDL_strlcat(buf, format("alert (%d), ", m_ptr->alertness), max);
+            look_add_status(buf, max, format(ui_text("alert (%d)"), m_ptr->alertness));
     }
 
     if (m_ptr->confused)
-        SDL_strlcat(buf, "confused, ", max);
+        look_add_status(buf, max, ui_text("confused"));
     if (m_ptr->stunned)
-        SDL_strlcat(buf, "stunned, ", max);
+        look_add_status(buf, max, ui_text("stunned"));
     if (m_ptr->poisoned)
-        SDL_strlcat(buf, format("poisoned (%d), ", m_ptr->poisoned), max);
+        look_add_status(buf, max, format(ui_text("poisoned (%d)"), m_ptr->poisoned));
     if ((m_ptr->slowed) && (!m_ptr->hasted))
-        SDL_strlcat(buf, "slowed, ", max);
+        look_add_status(buf, max, ui_text("slowed"));
     if ((!m_ptr->slowed) && (m_ptr->hasted))
-        SDL_strlcat(buf, "hasted, ", max);
+        look_add_status(buf, max, ui_text("hasted"));
 
-    // If nothing is going to be written, wipe the string
-    if (strlen(buf) == 1)
-    {
-        buf[0] = '\0';
-    }
-    // Otherwise finish it
-    else
-    {
-        // trim the final ", " first
-        buf[strlen(buf) - 2] = '\0';
+    if (buf[0])
         SDL_strlcat(buf, ") ", max);
-    }
 }
 
 /*
@@ -855,6 +855,18 @@ static char targeting_inkey(int mode)
     return query;
 }
 
+/* Translate the whole lead-in ("He is carrying ", "You are on ", etc.)
+ * so a noun can stand in its display form. Only English needs an article. */
+static void target_grid_description(char* buf, size_t size, cptr subject,
+    cptr relation, cptr article, cptr name)
+{
+    char lead[64];
+    strnfmt(lead, sizeof(lead), "%s%s", subject, relation);
+    cptr intro = ui_text(lead);
+    SDL_utf8strlcpy(buf, format("%s%s%s", intro, intro == lead ? article : "",
+        name), size);
+}
+
 static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool use_story_font)
 {
     s16b this_o_idx, next_o_idx = 0;
@@ -869,14 +881,13 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
 
     int query;
 
-    char out_val[256];
+    char out_val[2048];
+    char description[768];
 
     /* Repeat forever */
     while (1)
     {
-        char more[8];
-        // reset the 'more' buffer
-        strnfmt(more, 1, "");
+        cptr more = "";
 
         /* Paranoia */
         query = ' ';
@@ -904,7 +915,7 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
         {
             /* Display a message */
             strnfmt(out_val, sizeof(out_val),
-                "What you see is not to be believed.  [%s]", info);
+                ui_text("What you see is not to be believed.  [%s]"), info);
 
             look_prt(use_story_font, out_val, 0, 0);
             move_cursor_relative(y, x);
@@ -938,7 +949,7 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
 
                 if (p_ptr->rage)
                 {
-                    SDL_strlcpy(m_name, "an enemy", sizeof(m_name));
+                    SDL_utf8strlcpy(m_name, ui_text("an enemy"), sizeof(m_name));
                 }
                 else
                 {
@@ -979,7 +990,7 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
                     else
                     {
                         /* Describe the monster, unless a mimic */
-                        char buf[80];
+                        char buf[256];
 
                         look_mon_desc(buf, sizeof(buf), cave_m_idx[y][x]);
 
@@ -1012,22 +1023,24 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
 
                         if (show_more)
                         {
-                            strnfmt(more, 8, "-more- ");
+                            more = ui_text("-more- ");
                         }
 
                         /* Describe, and prompt for recall */
+                        target_grid_description(description, sizeof(description),
+                            s1, s2, s3, m_name);
                         if (p_ptr->wizard)
                         {
                             strnfmt(out_val, sizeof(out_val),
-                                "%s%s%s%s %s%s [(r)ecall, %s] (%d:%d)", s1, s2,
-                                s3, m_name, buf, more, info, y, x);
+                                ui_text("%s %s%s [(r)ecall, %s] (%d:%d)"),
+                                description, buf, more, info, y, x);
                         }
 
                         else
                         {
                             strnfmt(out_val, sizeof(out_val),
-                                "%s%s%s%s %s%s [(r)ecall, %s]", s1, s2, s3,
-                                m_name, buf, more, info);
+                                ui_text("%s %s%s [(r)ecall, %s]"),
+                                description, buf, more, info);
                         }
 
                         look_prt(use_story_font, out_val, 0, 0);
@@ -1075,7 +1088,7 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
                 for (this_o_idx = m_ptr->hold_o_idx; this_o_idx;
                      this_o_idx = next_o_idx)
                 {
-                    char o_name[80];
+                    char o_name[512];
 
                     object_type* o_ptr;
 
@@ -1095,16 +1108,18 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
                     object_desc_display(o_name, sizeof(o_name), o_ptr, true, 3);
 
                     /* Describe the object */
+                    target_grid_description(description, sizeof(description),
+                        s1, s2, s3, o_name);
                     if (p_ptr->wizard)
                     {
                         strnfmt(out_val, sizeof(out_val),
-                            "%s%s%s%s %s [%s] (%d:%d)", s1, s2, s3, o_name,
+                            "%s %s [%s] (%d:%d)", description,
                             more, info, y, x);
                     }
                     else
                     {
-                        strnfmt(out_val, sizeof(out_val), "%s%s%s%s %s [%s]",
-                            s1, s2, s3, o_name, more, info);
+                        strnfmt(out_val, sizeof(out_val), "%s %s [%s]",
+                            description, more, info);
                     }
 
                     look_prt(use_story_font, out_val, 0, 0);
@@ -1167,7 +1182,7 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
                 /* Describe it */
                 if (object_is_visible(o_ptr) && grid_info_is_available(y, x))
                 {
-                    char o_name[80];
+                    char o_name[512];
 
                     /* Not boring */
                     boring = false;
@@ -1176,16 +1191,18 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
                     object_desc_display(o_name, sizeof(o_name), o_ptr, true, 3);
 
                     /* Describe the object */
+                    target_grid_description(description, sizeof(description),
+                        s1, s2, s3, o_name);
                     if (p_ptr->wizard)
                     {
                         strnfmt(out_val, sizeof(out_val),
-                            "%s%s%s%s %s [%s] (%d:%d)", s1, s2, s3, o_name,
+                            "%s %s [%s] (%d:%d)", description,
                             more, info, y, x);
                     }
                     else
                     {
-                        strnfmt(out_val, sizeof(out_val), "%s%s%s%s %s [%s]",
-                            s1, s2, s3, o_name, more, info);
+                        strnfmt(out_val, sizeof(out_val), "%s %s [%s]",
+                            description, more, info);
                     }
 
                     look_prt(use_story_font, out_val, 0, 0);
@@ -1233,17 +1250,17 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
         /* Terrain feature if needed */
         if (boring || !cave_floorlike_bold(y, x))
         {
-            cptr name = f_name + f_info[feat].name;
-            char name_buf[80];
+            cptr name = ui_text(f_name + f_info[feat].name);
+            char name_buf[512];
 
             /* Hack -- handle unknown grids */
             if (feat == FEAT_NONE)
-                name = "unknown square";
+                name = ui_text("unknown square");
 
             /* Note a trap the player has rewired to catch monsters */
             else if (cave_rewired[y][x] && FEAT_IS_TRAP(feat))
             {
-                strnfmt(name_buf, sizeof(name_buf), "%s (rewired)", name);
+                strnfmt(name_buf, sizeof(name_buf), ui_text("%s (rewired)"), name);
                 name = name_buf;
             }
 
@@ -1266,34 +1283,37 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
 
             if (FEAT_IS_BRIDGE(feat))
             {
-                strnfmt(name_buf, sizeof(name_buf), "%s (dry crossing)", name);
+                strnfmt(name_buf, sizeof(name_buf), ui_text("%s (dry crossing)"), name);
                 name = name_buf;
             }
             else if (feat == FEAT_WATER)
             {
                 s3 = "";
-                name = "shallow water (move 150%, splash -3 Stealth, no scent)";
+                name = ui_text("shallow water (move 150%, splash -3 Stealth, no scent)");
             }
             else if (feat == FEAT_DEEP_WATER)
             {
                 s3 = "";
-                name = "deep water (move 400%; cannot attack while submerged)";
+                name = ui_text("deep water (move 400%; cannot attack while submerged)");
             }
             else if (feat == FEAT_MELTING_ICE)
             {
                 s3 = "";
-                name = "melting ice (grounded: -2 attack, -2 Evasion; 20% break chance)";
+                strnfmt(name_buf, sizeof(name_buf),
+                    ui_text("melting ice (grounded: -2 attack, -2 Evasion; %d%% break chance)"),
+                    20);
+                name = name_buf;
             }
             else if (FEAT_IS_ICE(feat))
             {
                 s3 = "";
-                name = "solid ice (grounded: -2 attack, -2 Evasion; fire melts it)";
+                name = ui_text("solid ice (grounded: -2 attack, -2 Evasion; fire melts it)");
             }
             else if (feat == FEAT_POISON)
             {
                 s3 = "";
                 strnfmt(name_buf, sizeof(name_buf),
-                    "poisonous acid (up to %d stacks/contact before poison protection; leap avoids)",
+                    ui_text("poisonous acid (up to %d stacks/contact before poison protection; leap avoids)"),
                     player_poison_terrain_dose_at(y, x));
                 name = name_buf;
             }
@@ -1303,24 +1323,24 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
                 s3 = "";
                 if (damage < 0)
                     strnfmt(name_buf, sizeof(name_buf),
-                        "molten lava (instant death; jump heat %d)", player_lava_damage_at(y, x, true));
+                        ui_text("molten lava (instant death; jump heat %d)"), player_lava_damage_at(y, x, true));
                 else
                     strnfmt(name_buf, sizeof(name_buf),
-                        "molten lava (%d damage/turn; jump heat %d)", damage, player_lava_damage_at(y, x, true));
+                        ui_text("molten lava (%d damage/turn; jump heat %d)"), damage, player_lava_damage_at(y, x, true));
                 name = name_buf;
             }
 
             /* Display a message */
+            target_grid_description(description, sizeof(description), s1, s2, s3, name);
             if (p_ptr->wizard)
             {
                 strnfmt(out_val, sizeof(out_val),
-                    "%s%s%s%s (%d) %s [%s] (%d:%d)", s1, s2, s3, name,
+                    "%s (%d) %s [%s] (%d:%d)", description,
                     cave_feat[y][x], more, info, y, x);
             }
             else
             {
-                strnfmt(out_val, sizeof(out_val), "%s%s%s%s %s [%s]", s1, s2,
-                    s3, name, more, info);
+                strnfmt(out_val, sizeof(out_val), "%s %s [%s]", description, more, info);
             }
 
             look_prt(use_story_font, out_val, 0, 0);
@@ -1522,13 +1542,14 @@ void target_prompt_label(int binding, cptr fallback, char* buf, size_t buflen)
 
     sdl_gamepad_ui_prompt_label(binding, fallback, buf, buflen);
     if (!buf[0] || streq(buf, "(unbound)") || streq(buf, "Multiple"))
-        SDL_strlcpy(buf, fallback ? fallback : "", buflen);
+        SDL_utf8strlcpy(buf, fallback ? fallback : "", buflen);
+    buf[utf8_safe_prefix_len(buf, (int)strlen(buf))] = '\0';
 }
 
 static void target_mode_prompt(
     char* info, size_t info_len, bool valid_target, bool manual_mode)
 {
-    cptr toggle_name = manual_mode ? "auto" : "manual";
+    cptr toggle_name = ui_text(manual_mode ? "auto" : "manual");
 
     if (!info || !info_len)
         return;
@@ -1548,13 +1569,13 @@ static void target_mode_prompt(
 
         if (valid_target)
         {
-            strnfmt(info, info_len, "%s=target, %s=%s, %s=cancel, <dir>",
-                confirm_label, toggle_label, toggle_name, back_label);
+            SDL_utf8strlcpy(info, format(ui_text("%s=target, %s=%s, %s=cancel, <dir>"),
+                confirm_label, toggle_label, toggle_name, back_label), info_len);
         }
         else
         {
-            strnfmt(info, info_len, "%s=%s, %s=cancel, <dir>",
-                toggle_label, toggle_name, back_label);
+            SDL_utf8strlcpy(info, format(ui_text("%s=%s, %s=cancel, <dir>"),
+                toggle_label, toggle_name, back_label), info_len);
         }
 
         return;
@@ -1562,12 +1583,12 @@ static void target_mode_prompt(
 
     if (valid_target)
     {
-        strnfmt(info, info_len, "Space=target, (s)%s, <dir>",
-            toggle_name);
+        SDL_utf8strlcpy(info, format(ui_text("Space=target, (s)%s, <dir>"),
+            toggle_name), info_len);
     }
     else
     {
-        strnfmt(info, info_len, "(s)%s, <dir>", toggle_name);
+        SDL_utf8strlcpy(info, format(ui_text("(s)%s, <dir>"), toggle_name), info_len);
     }
 }
 
@@ -1596,7 +1617,7 @@ bool target_set_interactive(int mode, int range)
 
     int query;
 
-    char info[80];
+    char info[256];
 
     bool use_story_look = story_look_enabled() && (mode & TARGET_LOOK);
 
@@ -2007,8 +2028,8 @@ bool target_set_interactive(int mode, int range)
             x2 = x;
 
             // prepare the relevant prompt
-            SDL_strlcpy(info,
-                "Space/Tab, Ctrl+W water, Ctrl+F ice, dir", sizeof(info));
+            SDL_utf8strlcpy(info,
+                ui_text("Space/Tab, Ctrl+W water, Ctrl+F ice, dir"), sizeof(info));
 
             /* Describe and Prompt (enable "TARGET_LOOK") */
             query = target_set_interactive_aux(y, x, mode | TARGET_LOOK, info, use_story_look);

@@ -460,8 +460,9 @@ static void format_thrall_quest_text(monster_type* m_ptr, const char* fmt_text,
     if (!text_buf || !buflen)
         return;
 
-    /* Format the text with item name */
-    strnfmt(text_buf, buflen, fmt_text, item_name, reason);
+    /* Each world has its own paragraphs. Resolve the whole speech and its
+     * reason before inserting the requested item. */
+    strnfmt(text_buf, buflen, ui_story_text(fmt_text), item_name, ui_story_text(reason));
 }
 
 static void thrall_text_to_prompt_desc(cptr src, char* dst, size_t dstsz)
@@ -519,9 +520,9 @@ static void show_thrall_text(monster_type* m_ptr, cptr text,
      * instead of distributing individual sentences across three pages. */
     if (minimum_text_mode && !full_story)
     {
-        char summary[240];
+        char summary[512];
         strnfmt(summary, sizeof(summary),
-            "Objective: Give %s. Reward: %d XP and a choice of available services.",
+            ui_text("Objective: Give %s. Reward: %d XP and a choice of available services."),
             get_thrall_quest_item_name(m_ptr->thrall_quest_item),
             THRALL_QUEST_COMPLETION_EXP);
         quest_minimum_custom_dialogue(title, summary, texts, 1,
@@ -535,7 +536,7 @@ static void show_thrall_dialog(monster_type* m_ptr, const char* fmt_text,
     bool full_story)
 {
     char text_buf[2048];
-    format_thrall_quest_text(m_ptr, lore_text(fmt_text), text_buf, sizeof(text_buf));
+    format_thrall_quest_text(m_ptr, fmt_text, text_buf, sizeof(text_buf));
     show_thrall_text(m_ptr, text_buf, full_story);
 }
 
@@ -589,7 +590,7 @@ static void thrall_thanks_dialog(monster_type* m_ptr)
         msg_print("The thrall thanks you.");
         return;
     }
-    thrall_text_to_prompt_desc(text, msg_buf, sizeof(msg_buf));
+    thrall_text_to_prompt_desc(log_story_text(text), msg_buf, sizeof(msg_buf));
     msg_print(msg_buf);
 }
 
@@ -597,14 +598,14 @@ static void thrall_pre_give_desc(monster_type* m_ptr, char* desc,
     size_t desc_sz)
 {
     int variant = rand_int(THRALL_TEXT_VARIANTS);
-    char text_buf[1024];
+    char text_buf[2048];
     cptr text;
 
     if (!desc || !desc_sz)
         return;
     if (minimum_text_mode)
     {
-        strnfmt(desc, desc_sz, "Give %s for %d XP and a choice of available services.",
+        strnfmt(desc, desc_sz, ui_text("Give %s for %d XP and a choice of available services."),
             get_thrall_quest_item_name(m_ptr->thrall_quest_item),
             THRALL_QUEST_COMPLETION_EXP);
         return;
@@ -615,15 +616,15 @@ static void thrall_pre_give_desc(monster_type* m_ptr, char* desc,
     else
         text = human_pre_give_texts[variant];
 
-    format_thrall_quest_text(m_ptr, lore_text(text), text_buf, sizeof(text_buf));
+    format_thrall_quest_text(m_ptr, text, text_buf, sizeof(text_buf));
     thrall_text_to_prompt_desc(text_buf, desc, desc_sz);
 }
 
 static int thrall_give_item_question(monster_type* m_ptr, cptr prompt_desc)
 {
     ui_question_option options[2];
-    char title[80];
-    char desc[160];
+    char title[256];
+    char desc[256];
     cptr desc_to_use;
     cptr item_name;
 
@@ -725,7 +726,7 @@ void init_thrall_quest(monster_type* m_ptr)
 /*
  * Get the name of the item the thrall wants
  */
-cptr get_thrall_quest_item_name(byte quest_item)
+static cptr thrall_quest_item_key(byte quest_item)
 {
     switch (quest_item)
     {
@@ -747,6 +748,11 @@ cptr get_thrall_quest_item_name(byte quest_item)
         case THRALL_QUEST_LEMBAS:             return "a fragment of lembas";
         default:                             return "something";
     }
+}
+
+cptr get_thrall_quest_item_name(byte quest_item)
+{
+    return ui_text(thrall_quest_item_key(quest_item));
 }
 
 /*
@@ -902,8 +908,8 @@ static bool choose_thrall_quest_item(monster_type* m_ptr, int* out_slot)
     object_choice_entry* entries;
     int count;
     int selected = -1;
-    char title[80];
-    char desc[160];
+    char title[256];
+    char desc[512];
     cptr item_name;
 
     if (!m_ptr || !out_slot)
@@ -927,9 +933,9 @@ static bool choose_thrall_quest_item(monster_type* m_ptr, int* out_slot)
     }
 
     item_name = get_thrall_quest_item_name(m_ptr->thrall_quest_item);
-    SDL_strlcpy(title, "Give which item?", sizeof(title));
+    SDL_utf8strlcpy(title, ui_text("Give which item?"), sizeof(title));
     strnfmt(desc, sizeof(desc),
-        "Choose which matching item to give to the thrall (%s).", item_name);
+        ui_text("Choose which matching item to give to the thrall (%s)."), item_name);
 
     if (!object_choice_overlay(title, desc, entries, count, 0, &selected))
     {
@@ -1317,7 +1323,7 @@ static bool choose_broken_item_to_upgrade(int* out_slot)
     item_tester_hook = item_tester_hook_broken_item;
 
     if (!open_inventory_item_select_menu(USE_EQUIP | USE_INVEN,
-            "Repair which item? ", "You have nothing broken to mend.", &slot))
+            ui_text("Repair which item? "), "You have nothing broken to mend.", &slot))
     {
         item_tester_hook = NULL;
         return false;
@@ -1472,7 +1478,7 @@ static bool choose_item_to_sanctify(int* out_slot)
     item_tester_hook = item_tester_hook_sanctifiable_item;
 
     if (!open_inventory_item_select_menu(USE_EQUIP | USE_INVEN,
-            "Sanctify which item? ",
+            ui_text("Sanctify which item? "),
             "You have nothing fit for sanctification.", &slot))
     {
         item_tester_hook = NULL;
@@ -1930,7 +1936,7 @@ bool reveal_random_artifact(void)
             object_desc(o_names[i], sizeof(o_names[i]), &temp_obj, true, 0);
         else
             SDL_strlcpy(o_names[i],
-                a_ptr->name[0] ? a_ptr->name : "a nameless artefact",
+                a_ptr->name[0] ? lore_text(a_ptr->name) : log_text("a nameless artefact"),
                 sizeof(o_names[i]));
     }
 
@@ -2036,8 +2042,8 @@ static int choose_thrall_reward(monster_type* m_ptr, bool pending_reward)
     cptr disabled_reasons[7];
     int option_count = 0;
     int default_index = -1;
-    char title[80];
-    char desc[240];
+    char title[256];
+    char desc[768];
 
     if (!m_ptr)
         return THRALL_REWARD_LATER;
@@ -2335,13 +2341,13 @@ bool handle_thrall_interaction(monster_type* m_ptr)
     if (item_slot >= 0)
     {
         /* Player has the item - offer to give it */
-        char prompt_desc[480];
+        char prompt_desc[2048];
 
         /* If multiple matching items are carried or equipped, let the player
          * decide which one the thrall receives. */
         if (!choose_thrall_quest_item(m_ptr, &item_slot)) {
             if (showed_request)
-                sdl_popup_notification_show("New thrall quest added");
+                sdl_popup_notification_show(ui_text("New thrall quest added"));
             return true;
         }
 
@@ -2367,11 +2373,11 @@ bool handle_thrall_interaction(monster_type* m_ptr)
         /* Player doesn't have the item - remind without reopening the book. */
         if (!showed_request)
             msg_format("%^s waits for %s.", m_name,
-                get_thrall_quest_item_name(m_ptr->thrall_quest_item));
+                log_text(thrall_quest_item_key(m_ptr->thrall_quest_item)));
     }
 
     if (showed_request)
-        sdl_popup_notification_show("New thrall quest added");
+        sdl_popup_notification_show(ui_text("New thrall quest added"));
 
     return true;
 }

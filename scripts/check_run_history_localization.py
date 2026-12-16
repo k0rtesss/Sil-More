@@ -126,6 +126,26 @@ int main(int argc, char **argv)
     score_record_v1 live = {.status=SCORE_RECORD_ALIVE};
     SDL_strlcpy(live.cause_of_death, "(alive and well)", sizeof(live.cause_of_death));
     write_db();
+    ui_set_language("ru");
+    score_record_v1 fallen = {.status=SCORE_RECORD_DEAD};
+    SDL_strlcpy(fallen.cause_of_death, "a fatal wound", sizeof(fallen.cause_of_death));
+    assert(streq(run_history_fate(&fallen), "смертельная рана"));
+    assert(streq(fallen.cause_of_death, "a fatal wound"));
+    high_score sample = {0};
+    SDL_strlcpy(sample.day, "@20260312", sizeof(sample.day));
+    char date[64], card[512];
+    score_ui_halls_date(&sample,date,sizeof(date));
+    assert(streq(date, "12 марта 2026"));
+    score_run_milestone_v1 notes[] = {
+        {.depth_label="750 ft", .note="Fell into a chasm"},
+        {.note="Gates   Broke your oath"}
+    };
+    score_run_detail_block journal = {.milestones=notes, .milestone_count=2};
+    run_history_timeline_text(&journal,RUN_PANEL_MILESTONES,0,card,sizeof(card));
+    assert(strstr(card,"Падение в пропасть") && strstr(card,"750 фут."));
+    run_history_timeline_text(&journal,RUN_PANEL_MILESTONES,1,card,sizeof(card));
+    assert(strstr(card,"Клятва нарушена") && strstr(card,"Врата"));
+    assert(streq(notes[1].note,"Gates   Broke your oath"));
     size_t count;
     const tutorial_locale *locales = tutorial_available_locales(&count);
     int widths[] = {30, 40, 48, 68, 70, 80, 96, 120};

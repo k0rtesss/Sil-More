@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 
 #include "blitz.h"
 #include "externs.h"
@@ -185,18 +186,18 @@ void blitz_runtime_restore(const int8_t* stacks, u64b seen)
 
 static void blitz_present_end_summary(byte sil_count)
 {
-    char result_line[64];
+    char result_line[128];
 
     screen_save();
     if (sil_count == 1)
-        SDL_strlcpy(result_line, "1 Silmaril was stolen.", sizeof(result_line));
+        SDL_strlcpy(result_line, ui_text("1 Silmaril was stolen."), sizeof(result_line));
     else
-        strnfmt(result_line, sizeof(result_line), "%u Silmarils were stolen.",
+        strnfmt(result_line, sizeof(result_line), ui_text("%u Silmarils were stolen."),
             (unsigned)sil_count);
 
-    metarun_show_poetry_scene("Blitz Result", TERM_YELLOW,
+    metarun_show_poetry_scene(ui_text("Blitz Result"), TERM_YELLOW,
         result_line, TERM_L_WHITE, "", TERM_L_BLUE,
-        "[Press any key to continue]");
+        ui_text("[Press any key to continue]"));
     screen_load();
 }
 

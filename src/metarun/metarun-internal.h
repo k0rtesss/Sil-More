@@ -76,9 +76,6 @@ void metarun_prompt_label(int binding, const char *fallback, char *buf, size_t b
 int metarun_term_width(void);
 char metarun_inkey_hidden(void);
 void metarun_wait_hidden(void);
-void print_heading_fade(cptr title, byte final_attr);
-bool print_paragraph_fade(cptr txt, byte final_attr, int row);
-void wait_for_keypress_with_prompt(cptr prompt);
 cptr curse_display_name(int idx);
 cptr blessing_display_name(int idx);
 cptr metarun_display_pad(char *buf, size_t size, cptr name, int cols);

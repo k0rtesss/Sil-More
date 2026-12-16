@@ -69,7 +69,10 @@ size_t strnfmt(char *out,size_t size,cptr fmt,...)
 }
 bool path_build(char *out,size_t size,cptr base,cptr name)
 { return snprintf(out,size,"%s/%s",base,name)<(int)size; }
-void msg_print(cptr text) { assert(strstr(text,"Achievement unlocked:")); }
+cptr ui_text(cptr text) { return text; }
+cptr ui_story_text(cptr text) { return text; }
+cptr log_text(cptr text) { return text; }
+void msg_format(cptr fmt, ...) { assert(!strcmp(fmt,"Achievement unlocked: %s")); }
 void sdl_popup_notification_show(cptr text)
 { assert(strstr(text,"Achievement unlocked:"));++notices; }
 static bool earned(int id) { return sil_achievement_unlocked_at(id)!=0; }

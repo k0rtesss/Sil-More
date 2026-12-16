@@ -29,6 +29,7 @@
 #include "score/score_runs.h"
 #include "scorefile.h"
 #include "ui/question.h"
+#include "ui/ui-language.h"
 #include <ctype.h>
 #include <errno.h>
 #include <stdio.h>
@@ -60,7 +61,7 @@ bool autoload_recovery_quit_requested(void)
 static autoload_recovery_action autoload_prompt_unavailable_save(
     const char* who)
 {
-    char desc[768];
+    char desc[1536];
     ui_question_option options[] = {
         { 'd', "Mark the character dead and continue", TERM_L_RED, false },
         { 'q', "Keep everything unchanged and quit", TERM_WHITE, false },
@@ -68,13 +69,13 @@ static autoload_recovery_action autoload_prompt_unavailable_save(
             false },
     };
 
-    strnfmt(desc, sizeof(desc),
+    strnfmt(desc, sizeof(desc), ui_text(
         "The score ledger says %s is alive, but the character's save is "
         "missing or unreadable. This can be caused by a game bug or by "
         "save-file tampering. Sil-More can detect common save manipulation "
         "patterns; please do not replace, rename, or alter save files. "
-        "Choose Quit if you want to try repairing the save first.",
-        (who && who[0]) ? who : "this character");
+        "Choose Quit if you want to try repairing the save first."),
+        (who && who[0]) ? who : ui_text("this character"));
 
     int choice = ui_question_ask_overlay("Character save unavailable", desc,
         options, N_ELEMENTS(options), UI_QUESTION_GLOBAL,
@@ -87,18 +88,18 @@ static autoload_recovery_action autoload_prompt_unavailable_save(
 static autoload_recovery_action autoload_prompt_older_save(const char* who,
     u32b loaded_turns, u32b recorded_turns)
 {
-    char desc[768];
+    char desc[1536];
     ui_question_option options[] = {
         { 'd', "Mark the character dead", TERM_L_RED, false },
         { 'p', "Proceed with the older save", TERM_ORANGE, false },
     };
 
-    strnfmt(desc, sizeof(desc),
+    strnfmt(desc, sizeof(desc), ui_text(
         "The save for %s is older than the last recorded run state "
         "(save turn %lu; recorded turn %lu). Replacing a current save with "
         "a backup is a detectable cheating pattern. Please do not swap or "
-        "roll back save files. A game bug can also cause this mismatch.",
-        (who && who[0]) ? who : "this character",
+        "roll back save files. A game bug can also cause this mismatch."),
+        (who && who[0]) ? who : ui_text("this character"),
         (unsigned long)loaded_turns, (unsigned long)recorded_turns);
 
     int choice = ui_question_ask_overlay("Older save detected", desc,
@@ -111,16 +112,16 @@ static autoload_recovery_action autoload_prompt_older_save(const char* who,
 
 static void autoload_report_resolution_failure(const char* who)
 {
-    char desc[512];
+    char desc[1024];
     ui_question_option options[] = {
         { 'q', "Quit without making further changes", TERM_WHITE, false },
     };
 
-    strnfmt(desc, sizeof(desc),
+    strnfmt(desc, sizeof(desc), ui_text(
         "Sil-More could not safely update the recovery records for %s. "
         "The game will quit so the score and save files are not changed "
-        "again. Check log.txt before retrying.",
-        (who && who[0]) ? who : "this character");
+        "again. Check log.txt before retrying."),
+        (who && who[0]) ? who : ui_text("this character"));
     (void)ui_question_ask_overlay("Recovery could not be completed", desc,
         options, N_ELEMENTS(options), UI_QUESTION_GLOBAL,
         UI_QUESTION_GLOBAL, 0);
@@ -1230,7 +1231,7 @@ void backup_and_clear_saves(void)
     struct tm *timeinfo;
 
     /* Display progress message to user */
-    prt("[Creating save file backup folder...]", 0, 0);
+    prt(ui_text("[Creating save file backup folder...]"), 0, 0);
     Term_fresh();
 
     log_info("Found save files to backup and clear");
@@ -1336,7 +1337,7 @@ void backup_and_clear_saves(void)
 
     if (files_moved > 0) {
         log_info("Save backup completed successfully: %s (%d files moved)", backup_folder, files_moved);
-        prt("[Save files moved to backup folder]", 0, 0);
+        prt(ui_text("[Save files moved to backup folder]"), 0, 0);
         Term_fresh();
     } else {
         log_info("No files found to move to backup");

@@ -1387,6 +1387,89 @@ static int collect_character_trait_lines(character_trait_line* out, int out_max)
     return total;
 }
 
+/* The old text export copies an 80-byte terminal row. Localized labels can
+ * cross the fixed numeric columns, leaving half a glyph on either side.
+ * Output the same values directly when variable-length text is needed. */
+void character_sheet_export(SDL_IOStream* file)
+{
+    char title[512], value[96], bar[40];
+    if (p_ptr->oaths_broken)
+        strnfmt(title, sizeof(title), ui_text("%s the Oathbreaker"),
+            character_display_name(p_ptr->pcharacter, op_ptr->full_name));
+    else
+        character_format_title(title, sizeof(title), p_ptr->pcharacter, op_ptr->full_name);
+    SDL_IOprintf(file, "%s\n\n", title);
+    SDL_IOprintf(file, "%s  %ld/%ld\n", ui_text("Exp"),
+        (long)p_ptr->new_exp, (long)p_ptr->exp);
+    int current = p_ptr->total_weight, maximum = weight_limit();
+    SDL_IOprintf(file, "%s  ", ui_text("Burden"));
+    SDL_IOprintf(file, ui_text("%d.%d/%d.%d lb"), current / 10, current % 10,
+        maximum / 10, maximum % 10);
+    if (turn > 0)
+    {
+        SDL_IOprintf(file, "\n%s  ", ui_text("Depth c/m"));
+        SDL_IOprintf(file, ui_text("%d/%d ft"), p_ptr->depth * 50, min_depth() * 50);
+        if (format_min_depth_progress_bar(bar, sizeof(bar), LINEW20))
+            SDL_IOprintf(file, "  %s", bar);
+    }
+    format_deep_call_value(value, sizeof(value), LINEW20);
+    SDL_IOprintf(file, "\n%s  %s\n", ui_text("Deep Call"), value);
+    SDL_IOprintf(file, "%s  %ld\n", ui_text("Turn"), (long)playerturn);
+    SDL_IOprintf(file, "%s  %d\n", ui_text("Light"), p_ptr->cur_light);
+    SDL_IOprintf(file, "%s  (%+d,%dd%d)\n", ui_text("Melee"),
+        p_ptr->skill_use[S_MEL], p_ptr->mdd, p_ptr->mds);
+    if (p_ptr->active_ability[S_MEL][MEL_RAPID_ATTACK])
+        SDL_IOprintf(file, "%s  (%+d,%dd%d)\n", ui_text("Melee x2"),
+            p_ptr->skill_use[S_MEL], p_ptr->mdd, p_ptr->mds);
+    if (p_ptr->mds2 > 0)
+        SDL_IOprintf(file, "%s  (%+d,%dd%d)\n", ui_text("Offhand"),
+            p_ptr->skill_use[S_MEL] + p_ptr->offhand_mel_mod, p_ptr->mdd2, p_ptr->mds2);
+    SDL_IOprintf(file, "%s  (%+d,%dd%d)\n", ui_text("Bows"),
+        p_ptr->skill_use[S_ARC], p_ptr->add, p_ptr->ads);
+    SDL_IOprintf(file, "%s  [%+d,%d-%d]\n", ui_text("Armor"),
+        p_ptr->skill_use[S_EVN], p_min(GF_HURT, true), p_max(GF_HURT, true));
+    SDL_IOprintf(file, "%s  %d/%d\n", ui_text("Health"), p_ptr->chp, p_ptr->mhp);
+    SDL_IOprintf(file, "%s  %d/%d\n", ui_text("Voice"), p_ptr->csp, p_ptr->msp);
+    if (p_ptr->song1 != SNG_NOTHING)
+        SDL_IOprintf(file, "%s  %s\n", ui_text("Song"), character_sheet_song_name(p_ptr->song1));
+    if (p_ptr->song2 != SNG_NOTHING)
+        SDL_IOprintf(file, "%s  %s\n", ui_text("Theme"), character_sheet_song_name(p_ptr->song2));
+
+    SDL_IOprintf(file, "\n  [%s]\n\n", ui_text("Attributes"));
+    for (int i = 0; i < A_MAX; ++i)
+    {
+        SDL_IOprintf(file, "%s  %d = %d", ui_text(stat_names_full[i]),
+            p_ptr->stat_use[i], p_ptr->stat_base[i]);
+        if (p_ptr->stat_equip_mod[i])
+            SDL_IOprintf(file, " %+d", p_ptr->stat_equip_mod[i]);
+        int penalty = p_ptr->stat_drain[i] + p_ptr->stat_disease[i];
+        if (penalty) SDL_IOprintf(file, " %+d", penalty);
+        if (p_ptr->stat_misc_mod[i])
+            SDL_IOprintf(file, " %+d", p_ptr->stat_misc_mod[i]);
+        SDL_IOprintf(file, "\n");
+    }
+    SDL_IOprintf(file, "\n  [%s]\n\n", ui_text("Skills"));
+    for (int i = 0; i < S_MAX; ++i)
+    {
+        if (i == S_SPC) continue;
+        SDL_IOprintf(file, "%s  %d = %d", ui_text(skill_names_full[i]),
+            p_ptr->skill_use[i], p_ptr->skill_base[i]);
+        if (p_ptr->skill_stat_mod[i])
+            SDL_IOprintf(file, " %+d", p_ptr->skill_stat_mod[i]);
+        if (p_ptr->skill_equip_mod[i])
+            SDL_IOprintf(file, " %+d", p_ptr->skill_equip_mod[i]);
+        if (p_ptr->skill_misc_mod[i])
+            SDL_IOprintf(file, " %+d", p_ptr->skill_misc_mod[i]);
+        SDL_IOprintf(file, "\n");
+    }
+    character_trait_line traits[96];
+    int count = collect_character_trait_lines(traits, N_ELEMENTS(traits));
+    if (count) SDL_IOprintf(file, "\n  [%s]\n\n", ui_text("Traits"));
+    for (int i = 0; i < count; ++i)
+        SDL_IOprintf(file, "%s\n", traits[i].txt);
+    SDL_IOprintf(file, "\n%s\n", character_display_history());
+}
+
 static int display_player_compact_traits_block(int row_start, int col, int row_limit,
     int skip_lines)
 {

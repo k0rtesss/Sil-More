@@ -176,7 +176,7 @@ static void output_list(cptr list[], int n)
     if (n < 0)
     {
         n = -n;
-        conjunction = "or ";
+        conjunction = ui_text("or ");
     }
 
     for (i = 0; i < n; i++)
@@ -201,7 +201,7 @@ static void output_list_c(cptr list[], int n, byte attr, bool translate)
     if (n < 0)
     {
         n = -n;
-        conjunction = "or ";
+        conjunction = ui_text("or ");
     }
 
     for (i = 0; i < n; i++)
@@ -2247,7 +2247,7 @@ void object_info_item_header_out(const object_type* o_ptr)
         int volume = object_info_inventory_volume(o_ptr);
         if (volume > 0)
             text_out_c(TERM_L_UMBER,
-                format(" %d.%d qt", volume / 10, volume % 10));
+                format(ui_text(" %d.%d qt"), volume / 10, volume % 10));
     }
 
     /* Show weight information */
@@ -2256,10 +2256,10 @@ void object_info_item_header_out(const object_type* o_ptr)
         int total_weight = o_ptr->weight * o_ptr->number;
         int each_weight = o_ptr->weight;
         if (o_ptr->number > 1) {
-            strnfmt(weight_buf, sizeof(weight_buf), " %3d.%1d lb (%d.%1d lb each)",
+            strnfmt(weight_buf, sizeof(weight_buf), ui_text(" %3d.%1d lb (%d.%1d lb each)"),
                 total_weight / 10, total_weight % 10, each_weight / 10, each_weight % 10);
         } else {
-            strnfmt(weight_buf, sizeof(weight_buf), " %3d.%1d lb", total_weight / 10, total_weight % 10);
+            strnfmt(weight_buf, sizeof(weight_buf), ui_text(" %3d.%1d lb"), total_weight / 10, total_weight % 10);
         }
         text_out_c(TERM_L_UMBER, weight_buf);
     }
@@ -2823,15 +2823,15 @@ static void object_info_understanding_action_token(char* buf, size_t buflen,
 
     if (count == 1)
     {
-        strnfmt(buf, buflen, "i Identify (1 gem)");
+        SDL_strlcpy(buf, ui_text("i Identify (1 gem)"), buflen);
     }
     else if (count > 999)
     {
-        strnfmt(buf, buflen, "i Identify (999+ gems)");
+        SDL_strlcpy(buf, ui_text("i Identify (999+ gems)"), buflen);
     }
     else
     {
-        strnfmt(buf, buflen, "i Identify (%d gems)", count);
+        strnfmt(buf, buflen, ui_text("i Identify (%d gems)"), count);
     }
 }
 
@@ -2890,7 +2890,7 @@ static void object_info_configure_footer(cptr footer,
             }
             if (matched >= 0)
             {
-                char token[32];
+                char token[64];
                 object_info_controller_action_token(token, sizeof(token),
                     &actions[matched]);
                 SDL_strlcat(controller_footer, token,
@@ -2914,7 +2914,7 @@ static void object_info_configure_footer(cptr footer,
 
     for (int i = 0; i < action_count; i++)
     {
-        char token[32];
+        char token[64];
         if (controller)
             object_info_controller_action_token(token, sizeof(token),
                 &actions[i]);
@@ -3045,7 +3045,7 @@ char object_info_screen_multi_with_actions(const object_type** objects,
     object_info_screen_capture comparison = { 0 };
     object_info_screen_action effective_actions[OBJECT_INFO_MAX_ACTIONS];
     char effective_footer[160];
-    char understanding_token[32];
+    char understanding_token[64];
     bool have_capture = false;
     bool use_understanding = false;
     char result = 0;

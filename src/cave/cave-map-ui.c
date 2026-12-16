@@ -867,7 +867,7 @@ void do_cmd_view_map(void)
 {
     int cy = 0;
     int cx = 0;
-    cptr prompt = "Hit any key to continue";
+    cptr prompt = ui_text("Hit any key to continue");
 
     if (!p_ptr->is_dead && g_labyrinth_view_active)
     {
@@ -981,7 +981,7 @@ void do_cmd_view_map(void)
     }
 
     /* Show the prompt */
-    put_str(prompt, Term->hgt - 1, Term->wid / 2 - strlen(prompt) / 2);
+    put_str(prompt, Term->hgt - 1, MAX(0, Term->wid / 2 - (int)strlen(prompt) / 2));
 
     /* Hilite the player */
     Term_gotoxy(cx, cy);

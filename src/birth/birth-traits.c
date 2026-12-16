@@ -209,7 +209,7 @@ void birth_format_ability_hint(int skill, int ability, char* buf,
     /* A translated effect can exceed strnfmt's single-argument buffer. */
     strnfmt(buf, buflen, "%s (%s): ", ability_display_name(b_ptr),
         ui_text(skill_names_full[skill]));
-    SDL_strlcat(buf, description && *description ? description : "Starting ability.", buflen);
+    SDL_strlcat(buf, description && *description ? description : ui_text("Starting ability."), buflen);
     buf[utf8_safe_prefix_len(buf, (int)strlen(buf))] = '\0';
 }
 

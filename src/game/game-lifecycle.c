@@ -26,6 +26,7 @@
 #include "ui/character-screen.h"
 #include "ui/story.h"
 #include "ui/story_font.h"
+#include "ui/ui-language.h"
 #include "externs.h"
 #include <stdio.h>
 #include <string.h>
@@ -283,7 +284,7 @@ void do_cmd_save_game(void)
         sil_cloud_saves_checkpoint();
 
         if (!save_game_quietly && p_ptr->playing && !p_ptr->leaving)
-            sdl_popup_notification_show("Saved");
+            sdl_popup_notification_show(ui_text("Saved"));
     }
 
     /* Save failed (oops) */

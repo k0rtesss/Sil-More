@@ -283,21 +283,21 @@ static void quest_reward_build_book(cptr title, cptr texts[], int total_texts,
     if (total_texts > 0)
         sdl_character_sheet_screen_break_book_page();
     sdl_character_sheet_screen_add_book_paragraph_colored(
-        (prompt && prompt[0]) ? prompt : "Choose your reward:", TERM_L_BLUE);
+        (prompt && prompt[0]) ? ui_text(prompt) : ui_text("Choose your reward:"), TERM_L_BLUE);
     if (can_inspect)
         sdl_character_sheet_screen_add_book_paragraph_colored(
-            "Press X or ? to inspect the highlighted reward.", TERM_SLATE);
+            ui_text("Press X or ? to inspect the highlighted reward."), TERM_SLATE);
     for (int i = 0; i < choice_count; i++)
     {
         char line[256];
-        cptr label = (labels && labels[i]) ? labels[i] : "Reward";
+        cptr label = (labels && labels[i]) ? labels[i] : ui_text("Reward");
 
         if (letters)
             strnfmt(line, sizeof(line), "%c) %s%s", 'a' + i, label,
-                (enabled && !enabled[i]) ? " (unavailable)" : "");
+                (enabled && !enabled[i]) ? ui_text(" (unavailable)") : "");
         else
             strnfmt(line, sizeof(line), "%s%s", label,
-                (enabled && !enabled[i]) ? " (unavailable)" : "");
+                (enabled && !enabled[i]) ? ui_text(" (unavailable)") : "");
 
         if (!enabled || enabled[i])
             sdl_character_sheet_screen_add_book_action_colored(line, i,
@@ -307,7 +307,7 @@ static void quest_reward_build_book(cptr title, cptr texts[], int total_texts,
                 TERM_L_DARK);
     }
     sdl_character_sheet_screen_set_book_close_button(true);
-    sdl_character_sheet_screen_set_book_close_label("Choose later");
+    sdl_character_sheet_screen_set_book_close_label(ui_text("Choose later"));
     sdl_character_sheet_screen_commit_book();
     sdl_character_sheet_screen_set_book_focus(selection);
 }

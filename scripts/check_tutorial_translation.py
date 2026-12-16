@@ -17,6 +17,10 @@ CJK_SCRIPTS = {
 DICE = re.compile(r"(?<![a-z0-9])(?:\d+d(?:\d+|X)|Xd1)(?![a-z0-9])", re.ASCII | re.IGNORECASE)
 BAD_TEXT = re.compile(r"[\ufffd\u2047▁]|\?{3}")
 HELP_KEY_BINDING = re.compile(r"\(\^?[!-~]\)$")
+ATTACK_SUMMARY = (
+    "Attack + d20 must exceed Evasion + d20; ties miss. "
+    "On a hit, Protection is rolled and subtracted from damage."
+)
 
 
 def source_hash(lesson):
@@ -90,7 +94,14 @@ def check(language, locale, english, keys):
             assert not BAD_TEXT.search(text), (language, lesson["id"])
             count += 1
     for group in ("strings", "patterns"):
-        assert set(locale[group]) == keys[group], (language, group)
+        expected = keys[group]
+        if group == "strings" and (language == "ru" or ATTACK_SUMMARY in locale[group]):
+            # The first-attack fallback can precede a detailed roll. Other
+            # locales still use the English summary until their packs add it.
+            expected = expected | {ATTACK_SUMMARY}
+            summary = locale[group][ATTACK_SUMMARY]
+            assert summary != ATTACK_SUMMARY and summary.count("d20") == 2, language
+        assert set(locale[group]) == expected, (language, group)
         extra = locale["emberfall"][group]
         assert extra.keys() <= locale[group].keys(), (language, group)
         for source, text in (*locale[group].items(), *extra.items()):
@@ -108,6 +119,7 @@ def main():
     locales = {code: json.loads((help_dir / f"tutorials.{code}.json").read_text(encoding="utf-8"))
                for code in LANGUAGES}
     keys = {group: set(locales["ru"][group]) for group in ("strings", "patterns")}
+    keys["strings"].remove(ATTACK_SUMMARY)
     references = {code: json.loads((help_dir / f"reference.{code}.json").read_text(encoding="utf-8"))
                   for code in LANGUAGES}
     expected_help = set(references["ru"]["help"])

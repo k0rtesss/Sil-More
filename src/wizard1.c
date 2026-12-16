@@ -15,6 +15,7 @@
 #include "fs/path.h"
 #include "log/log.h"
 #include "ui/colors.h"
+#include "ui/question.h"
 
 #ifdef ALLOW_SPOILERS
 
@@ -993,6 +994,14 @@ static void spoil_mon_info(cptr fname)
 void do_cmd_spoilers(void)
 {
     char ch;
+    cptr title = ui_text("Create a spoiler file.");
+    cptr labels[] = {
+        ui_text("(1) Object List (obj-list.txt)"),
+        ui_text("(2) Full Artefact Info (art-info.txt)"),
+        ui_text("(3) Monster List (mon-list.txt)"),
+        ui_text("(4) Full Monster Info (mon-info.txt)"),
+        ui_text("(5) Monster Stat Spreadsheet (mon-ss.txt)")
+    };
 
     /* Save screen */
     screen_save();
@@ -1003,21 +1012,37 @@ void do_cmd_spoilers(void)
         /* Clear screen */
         Term_clear();
 
-        /* Info */
-        prt(ui_text("Create a spoiler file."), 2, 0);
-
-        /* Prompt for a file */
-        prt(ui_text("(1) Object List (obj-list.txt)"), 5, 5);
-        prt(ui_text("(2) Full Artefact Info (art-info.txt)"), 6, 5);
-        prt(ui_text("(3) Monster List (mon-list.txt)"), 7, 5);
-        prt(ui_text("(4) Full Monster Info (mon-info.txt)"), 8, 5);
-        prt("(5) Monster Stat Spreadsheet (mon-ss.txt)", 9, 5);
-
-        /* Prompt */
-        prt(ui_text("Command: "), 13, 0);
-
-        /* Get a choice */
-        ch = inkey();
+        /* The terminal grid stores bytes. Let the question overlay wrap
+         * long translated choices without losing their file extensions. */
+        int width, height;
+        Term_get_size(&width, &height);
+        bool compact = height <= 13 || (int)strlen(title) > width;
+        for (int i = 0; i < (int)N_ELEMENTS(labels); i++)
+            if ((int)strlen(labels[i]) > width - 5)
+                compact = true;
+        if (compact)
+        {
+            ui_question_option options[N_ELEMENTS(labels)];
+            for (int i = 0; i < (int)N_ELEMENTS(labels); i++)
+            {
+                cptr label = labels[i];
+                char key = (char)('1' + i);
+                if (label[0] == '(' && label[1] == key && label[2] == ')' && label[3] == ' ')
+                    label += 4;
+                options[i] = (ui_question_option){ key, label, TERM_WHITE, false };
+            }
+            int choice = ui_question_ask(title, NULL, options, N_ELEMENTS(options),
+                UI_QUESTION_GLOBAL, UI_QUESTION_GLOBAL, 0);
+            ch = choice < 0 ? ESCAPE : options[choice].key;
+        }
+        else
+        {
+            prt(title, 2, 0);
+            for (int i = 0; i < (int)N_ELEMENTS(labels); i++)
+                prt(labels[i], 5 + i, 5);
+            prt(ui_text("Command: "), 13, 0);
+            ch = inkey();
+        }
 
         /* Escape */
         if (ch == ESCAPE)

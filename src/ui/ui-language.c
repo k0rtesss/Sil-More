@@ -104,6 +104,10 @@ static bool uses_literal_percent(const char *source)
     return streq(source, "Enlarge gameplay UI text by 50%. Each menu keeps its own font choice.")
         || streq(source, "Enlarge this menu's text by 50%. You can also tap B in its corner.")
         || streq(source, "More stairs (50% more; double max)")
+        || streq(source, "Succeed at a skill check with a success chance of 10% or less.")
+        || streq(source, "melting ice: grounded -2 attack and -2 Evasion; 20% break chance; may become deep water away from ground; cold reinforces it")
+        || streq(source, "The Open anyway percentage is only the chance to pick the lock. If the lock is picked, the trap triggers with 100% certainty, then the chest opens.")
+        || streq(source, "Slippery footing gives grounded creatures -2 attack and -2 Evasion. Movement costs normally. Each grounded entry or later turn on this ice has a 20% chance to break it into water. Flying monsters and successful leaps avoid breaking it. Near dry ground it becomes shallow water; deep water is possible only with water or ice on all eight neighboring squares, at least two tiles from ground. Deep water prevents attacks and costs four times normal movement energy. Fire also melts this ice; cold reinforces it into solid ice.")
         || streq(source, "Rings cost 30 percent less to create and ring slots are treated as major slots.");
 }
 
@@ -215,10 +219,10 @@ static const ui_catalogue *load_catalogue(size_t index)
         clear_catalogue(catalogue);
         log_warn("Could not load UI translations for locale '%s'", code);
     } else {
-        /* Percentages in authored prose are literal. UI and log variants
-         * can be printf templates, and must match their canonical formats. */
+        /* Effect percentages are literal. Scenes can contain printf templates
+         * too, so validate those against the selected world's source. */
         index_optional(&catalogue->effects, document, "effects", code, PLAIN_TEXT);
-        index_optional(&catalogue->narrative, document, "narrative", code, PLAIN_TEXT);
+        index_optional(&catalogue->narrative, document, "narrative", code, UI_FORMAT);
         index_optional(&catalogue->emberfall, document, "emberfall", code, UI_FORMAT);
     }
     return catalogue;
@@ -366,6 +370,31 @@ const char *character_display_name(int id, const char *saved_name)
     if (saved_name && !streq(saved_name, canonical)) return saved_name;
     const char *name = character_field(id, "name");
     return name ? name : lore_text(canonical);
+}
+
+/* Only the forge's default "of <hero>" is a template. Keep the saved suffix
+ * in its original form so changing languages never renames an artefact. */
+void character_forged_name(char *out, size_t size, const char *stored)
+{
+    if (p_ptr && op_ptr && streq(item_language(), "ru")
+        && prefix(stored, "of ") && streq(stored + 3, op_ptr->full_name))
+    {
+        int id = p_ptr->pcharacter;
+        if (character_exists(id) && streq(op_ptr->full_name, c_name + c_info[id].name)
+            && streq(character_language(), "ru"))
+        {
+            const char *owner = character_field(id, "genitive");
+            if (owner)
+            {
+                SDL_utf8strlcpy(out, owner, size);
+                return;
+            }
+        }
+        /* There is no reliable declension for a custom character name. */
+        strnfmt(out, size, "«%s»", character_display_name(id, op_ptr->full_name));
+        return;
+    }
+    SDL_utf8strlcpy(out, stored, size);
 }
 
 void character_format_title(char *out, size_t size, int id, const char *saved_name)
@@ -732,6 +761,11 @@ void log_set_language(const char *code)
 const char *log_text(const char *english)
 {
     return catalogue_text(active_log_language(), english);
+}
+
+const char *log_story_text(const char *english)
+{
+    return catalogue_story(active_log_language(), english);
 }
 
 const char *ui_message_text(const char *english)

@@ -131,6 +131,14 @@ bool show_welcome_setup(void)
     if (complete) {
         ui_set_language(ui_language());
         if (use_shared_language) tutorial_set_language(ui_language());
+        /* Apply the complete Russian set only on initial setup. Reopening
+         * Game Setup must preserve separately chosen content languages.
+         * Abilities and the log already follow the interface by default. */
+        if (!sdl_config_welcome_complete() && streq(ui_language(), "ru")) {
+            monster_set_language(ui_language());
+            character_set_language(ui_language());
+            item_set_language(ui_language());
+        }
         op_ptr->opt[OPT_minimum_text_mode] = less_text;
         op_ptr->opt[OPT_load_blitz_by_default] = prefer_blitz;
         sdl_config_mark_welcome_complete();

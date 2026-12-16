@@ -1059,7 +1059,7 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
         {RF3_HURT_FIRE, "fire"}, {RF3_HURT_COLD, "cold"}
     };
     static const compact_monster_flag immunities[] = {
-        {RF3_NO_SLOW, "slow"}, {RF3_NO_STUN, "stun"},
+        {RF3_NO_SLOW, "slowing"}, {RF3_NO_STUN, "stunning"},
         {RF3_NO_FEAR, "fear"}, {RF3_NO_CONF, "confusion"},
         {RF3_NO_SLEEP, "sleep"}
     };

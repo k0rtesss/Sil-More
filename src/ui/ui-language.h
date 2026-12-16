@@ -46,6 +46,7 @@ const char *monster_translated_description(int r_idx, bool minimum);
 const char *character_language(void);
 void character_set_language(const char *code);
 const char *character_display_name(int id, const char *saved_name);
+void character_forged_name(char *out, size_t size, const char *stored);
 void character_format_title(char *out, size_t size, int id, const char *saved_name);
 const char *character_display_welcome(int id);
 const char *character_display_description(int id);
@@ -73,6 +74,7 @@ const char *ui_render_text(const char *text);
 const char *ui_effect_text(const char *english);
 /* Whole narrative fields. Select the story before expanding game tokens. */
 const char *ui_story_text(const char *english);
+const char *log_story_text(const char *english);
 const char *ability_story_text(const char *english);
 
 /* Only gameplay message templates participate in automatic log translation. */

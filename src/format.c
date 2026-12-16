@@ -1,11 +1,23 @@
 /* File: format.c */
 
 #include "format.h"
+#include "support/utf8.h"
 
 #include <SDL3/SDL.h>
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
+
+/* %^ works on the first non-space character. */
+static void capitalize_initial(char* text)
+{
+    unsigned char* p = (unsigned char*)text;
+    while (*p && *p < 0x80 && isspace(*p)) ++p;
+    if (*p < 0x80)
+        *p = (unsigned char)toupper(*p);
+    else
+        utf8_russian_initial_case((char*)p, true);
+}
 
 /*
  * Lower-level formatter that supports Angband-specific extensions like "%^"
@@ -165,18 +177,7 @@ size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp)
             return 0;
         }
 
-        if (do_xtra)
-        {
-            for (q = 0; tmp[q]; q++)
-            {
-                if (!isspace((unsigned char)tmp[q]))
-                {
-                    if (islower((unsigned char)tmp[q]))
-                        tmp[q] = toupper((unsigned char)tmp[q]);
-                    break;
-                }
-            }
-        }
+        if (do_xtra) capitalize_initial(tmp);
 
         for (q = 0; tmp[q]; q++)
         {

@@ -1745,7 +1745,11 @@ static void legacy_supply_append_count(char* buf, size_t len, bool* first,
     if (!*first)
         SDL_strlcat(buf, ", ", len);
 
-    strnfmt(part, sizeof(part), "%d %s", count,
+    /* A translated count label lets the noun stand alone in languages
+     * with more than two plural forms. Keep older migration logs unchanged. */
+    cptr count_label = "Quantity %d (%s)";
+    cptr fmt = ui_message_text(count_label);
+    strnfmt(part, sizeof(part), fmt == count_label ? "%d %s" : fmt, count,
         log_text(legacy_supply_kind_name(kind, count)));
     SDL_strlcat(buf, part, len);
     *first = false;

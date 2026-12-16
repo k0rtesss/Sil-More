@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "sdl/main-sdl-private.h"
+#include "ui/ui-language.h"
 
 void get_sdl_config_info(char* buf, size_t size)
 {
@@ -824,8 +825,8 @@ void sdl_show_interface_settings_reset_notice(void)
     SDL_MessageBoxData messagebox = {
         .flags = SDL_MESSAGEBOX_INFORMATION,
         .window = g_state.window,
-        .title = "Interface Settings Reset",
-        .message = "Due to major interface changes, all interface settings were reset to defaults.",
+        .title = ui_text("Interface Settings Reset"),
+        .message = ui_text("Due to major interface changes, all interface settings were reset to defaults."),
         .numbuttons = 1,
         .buttons = &button,
         .colorScheme = NULL,
@@ -3157,7 +3158,7 @@ void sdl_touch_pane_begin_yes_no_prompt_impl(cptr prompt,
     size_t len;
 
     SDL_strlcpy(g_touch_pane_yes_no_prompt_text,
-        (prompt && prompt[0]) ? prompt : "Are you sure?",
+        (prompt && prompt[0]) ? prompt : ui_text("Are you sure?"),
         sizeof(g_touch_pane_yes_no_prompt_text));
     len = strlen(g_touch_pane_yes_no_prompt_text);
     while (len > 0
@@ -3216,7 +3217,7 @@ cptr get_sdl_touch_pane_slot_name(int index)
 {
     if (index < 0 || index >= SDL_TOUCH_PANE_BUTTON_COUNT)
         return "";
-    return g_touch_pane_slots[index].slot_name;
+    return ui_text(g_touch_pane_slots[index].slot_name);
 }
 
 void get_sdl_touch_pane_button_label(int index, char* buf, size_t buflen)
@@ -3243,6 +3244,20 @@ void get_sdl_touch_pane_button_label_for_panel(int panel, int index, char* buf, 
     }
 
     sdl_touch_pane_base_label_for_slot(panel, index, buf, buflen);
+    if (index >= 0 && index < SDL_TOUCH_PANE_BUTTON_COUNT && buf && buflen)
+    {
+        /* Never localize the player's own button captions. */
+        cptr custom = panel == SDL_TOUCH_PANE_PANEL_SECOND
+            ? config.touch_pane_second_labels[index] : config.touch_pane_labels[index];
+        if (!custom[0] && !(panel == SDL_TOUCH_PANE_PANEL_SECOND
+            && sdl_touch_pane_raw_binding_for_panel(panel, index) == TOUCH_PANE_BIND_INHERIT
+            && config.touch_pane_labels[index][0]))
+        {
+            cptr translated = ui_text(buf);
+            if (translated != buf)
+                SDL_utf8strlcpy(buf, translated, buflen);
+        }
+    }
 }
 
 void set_sdl_touch_pane_button_label_for_panel(int panel, int index, cptr label)
@@ -3293,11 +3308,10 @@ void get_sdl_touch_pane_panel_name(int panel, char* buf, size_t buflen)
         return;
 
     sdl_touch_pane_load_default_bindings();
-    if (config.touch_pane_panel_names[panel][0]) {
-        SDL_strlcpy(buf, config.touch_pane_panel_names[panel], buflen);
-    } else {
-        SDL_strlcpy(buf, g_default_touch_pane_panel_names[panel], buflen);
-    }
+    cptr name = config.touch_pane_panel_names[panel];
+    cptr default_name = g_default_touch_pane_panel_names[panel];
+    SDL_utf8strlcpy(buf, !name[0] || streq(name, default_name)
+        ? ui_text(default_name) : name, buflen);
 }
 
 void set_sdl_touch_pane_panel_name(int panel, cptr name)

@@ -1405,8 +1405,7 @@ void calc_stance(monster_type* m_ptr)
     if (stance != m_ptr->stance)
     {
         char m_name[80];
-        char buf[160];
-        bool message = false;
+        cptr message = NULL;
 
         /* Get the monster name */
         monster_desc(m_name, sizeof(m_name), m_ptr, 0);
@@ -1419,28 +1418,12 @@ void calc_stance(monster_type* m_ptr)
             m_ptr->tmp_morale += 60;
             calc_morale(m_ptr);
 
-            if (!p_ptr->truce)
-                sprintf(buf, "turns to fight!");
-            else
-                sprintf(buf, "recovers its composure.");
-
-            message = true;
+            message = p_ptr->truce ? "%^s recovers its composure."
+                                   : "%^s turns to fight!";
 
             break;
         }
         case STANCE_CONFIDENT:
-        {
-            if (stance == STANCE_FLEEING)
-            {
-                // give the monster a temporary 'break' penalty to its morale
-                m_ptr->tmp_morale -= 60;
-                calc_morale(m_ptr);
-
-                sprintf(buf, "flees in terror!");
-                message = true;
-            }
-            break;
-        }
         case STANCE_AGGRESSIVE:
         {
             if (stance == STANCE_FLEEING)
@@ -1449,8 +1432,7 @@ void calc_stance(monster_type* m_ptr)
                 m_ptr->tmp_morale -= 60;
                 calc_morale(m_ptr);
 
-                sprintf(buf, "flees in terror!");
-                message = true;
+                message = "%^s flees in terror!";
             }
             break;
         }
@@ -1459,7 +1441,7 @@ void calc_stance(monster_type* m_ptr)
         // Inform player of visible changes
         if (message && m_ptr->ml && !(r_ptr->flags1 & (RF1_NEVER_MOVE)))
         {
-            msg_format("%^s %s", m_name, buf);
+            msg_format(message, m_name);
         }
 
         // force recalculation of range if stance changes

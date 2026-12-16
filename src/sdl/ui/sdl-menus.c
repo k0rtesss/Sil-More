@@ -2125,8 +2125,8 @@ void sdl_touch_pane_render_reset_prompt(void)
     SDL_RenderRect(g_state.renderer, &rect);
     sdl_touch_pane_draw_button_text(&rect, ui_text("Reset touch controls to defaults?"),
         steamdeck_controls_active()
-            ? "[A] Reset. [B] Cancel."
-            : "Confirm: Pick/Enter. Cancel: Esc.", text);
+            ? ui_text("[A] Reset. [B] Cancel.")
+            : ui_text("Confirm: Pick/Enter. Cancel: Esc."), text);
 }
 
 void sdl_touch_pane_render_yes_no_prompt(void)

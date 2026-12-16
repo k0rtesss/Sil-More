@@ -15,7 +15,7 @@ enum {
     SDL_HINT_QUEST_MAX_TEXT_RUNS = 256,
     SDL_HINT_QUEST_CONTEXT_CACHE_MAX = 96,
     SDL_HINT_QUEST_CONTEXT_CACHE_PIXEL_BUDGET = 8 * 1024 * 1024,
-    SDL_HINT_QUEST_TEXT_LEN = 768,
+    SDL_HINT_QUEST_TEXT_LEN = 2048,
     SDL_HINT_QUEST_LABEL_LEN = 128,
     SDL_HINT_QUEST_PAGE_TURN_MS = 850
 };
@@ -426,7 +426,8 @@ static const sdl_hint_quest_context_rule sdl_hint_quest_context_rules[] = {
 
 static bool sdl_hint_quest_context_word_char(char ch)
 {
-    return isalnum((unsigned char)ch) || ch == '_' || ch == '-';
+    return (unsigned char)ch >= 0x80 || isalnum((unsigned char)ch)
+        || ch == '_' || ch == '-';
 }
 
 static void sdl_hint_quest_context_attrs(cptr text, byte base_attr,
@@ -439,6 +440,12 @@ static void sdl_hint_quest_context_attrs(cptr text, byte base_attr,
     text_len = MIN(strlen(text), attrs_len);
     SDL_memset(attrs, base_attr, attrs_len);
 
+    /* Resolve terms once per block rather than once per byte. Keep the
+     * English spelling when no local vocabulary is available. */
+    cptr phrases[N_ELEMENTS(sdl_hint_quest_context_rules)];
+    for (size_t i = 0; i < N_ELEMENTS(phrases); ++i)
+        phrases[i] = ui_text(sdl_hint_quest_context_rules[i].phrase);
+
     for (size_t pos = 0; pos < text_len; )
     {
         size_t best_len = 0;
@@ -449,7 +456,7 @@ static void sdl_hint_quest_context_attrs(cptr text, byte base_attr,
         {
             const sdl_hint_quest_context_rule* rule
                 = &sdl_hint_quest_context_rules[i];
-            size_t len = strlen(rule->phrase);
+            size_t len = strlen(phrases[i]);
 
             if (len <= best_len || pos + len > text_len)
                 continue;
@@ -458,7 +465,7 @@ static void sdl_hint_quest_context_attrs(cptr text, byte base_attr,
             {
                 continue;
             }
-            if (SDL_strncasecmp(text + pos, rule->phrase, len) != 0)
+            if (SDL_strncasecmp(text + pos, phrases[i], len) != 0)
                 continue;
             if (pos + len < text_len
                 && sdl_hint_quest_context_word_char(text[pos + len]))
@@ -839,14 +846,10 @@ static int sdl_hint_quest_body_px(const SDL_Rect* screen)
     short_side = (float)MIN(screen->w, screen->h);
     portrait = screen->h > screen->w;
 
-    /* Match the readability-first Tale Statistics scale.  Portrait needs a
-     * little more of the short side because the narrow measure makes the same
-     * nominal type look smaller; long lists already scroll safely. */
-    px = (int)(short_side * (portrait ? 0.108f : 0.090f) + 0.5f);
-    if (px < 44)
-        px = 44;
-    if (px > 72)
-        px = 72;
+    /* The title, tabs, section and footer all scale with the body. Leave
+     * enough room for a multi-line clue on a short desktop window. */
+    px = (int)(short_side * (portrait ? 0.055f : 0.038f) + 0.5f);
+    px = MAX(18, MIN(px, 44));
     return sdl_menu_font_px(px);
 }
 

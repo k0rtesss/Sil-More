@@ -1219,7 +1219,7 @@ void prt_light(void)
 
     if (infinite)
     {
-        SDL_strlcpy(buf, "inf", sizeof(buf));
+        SDL_utf8strlcpy(buf, ui_text("inf"), sizeof(buf));
     }
     else
     {
@@ -1556,7 +1556,7 @@ int hidden_left_panel_build_lines(hidden_overlay_line* lines, int max_lines)
         {
             int old_count = count;
             hidden_left_panel_add_line(lines, &count, max_lines, TERM_SLATE,
-                "Torch");
+                ui_text("Torch"));
             if (count > old_count)
                 lines[count - 1].click_action = SDL_PANEL_CLICK_SUPPLIES_LIGHTS;
         }
@@ -1702,16 +1702,16 @@ int hidden_left_panel_build_lines(hidden_overlay_line* lines, int max_lines)
     {
         if (p_ptr->cut > 100)
         {
-            hidden_left_panel_add_line(lines, &count, max_lines, TERM_RED, "MW !!!");
+            hidden_left_panel_add_line(lines, &count, max_lines, TERM_RED, ui_text("MW !!!"));
         }
         else if (p_ptr->cut > 20)
         {
-            strnfmt(buf, sizeof(buf), "BL %3d", MIN(p_ptr->cut, 999));
+            strnfmt(buf, sizeof(buf), ui_text("BL %3d"), MIN(p_ptr->cut, 999));
             hidden_left_panel_add_line(lines, &count, max_lines, TERM_RED, buf);
         }
         else if (p_ptr->cut > 0)
         {
-            strnfmt(buf, sizeof(buf), "BL %3d", MIN(p_ptr->cut, 999));
+            strnfmt(buf, sizeof(buf), ui_text("BL %3d"), MIN(p_ptr->cut, 999));
             hidden_left_panel_add_line(lines, &count, max_lines, TERM_L_RED, buf);
         }
 

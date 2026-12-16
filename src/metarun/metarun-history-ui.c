@@ -63,8 +63,9 @@ void list_metaruns(void)
             win_goal = runtype_info[m->type].win_con ? runtype_info[m->type].win_con : WINCON_SILMARILS;
         }
 
-        char res = (m->silmarils >= win_goal) ? 'W' :
-                   (m->deaths >= death_limit) ? 'L' : ' ';
+        char result[32];
+        cptr res = (m->silmarils >= win_goal) ? ui_text("Win") :
+                   (m->deaths >= death_limit) ? ui_text("Loss") : "";
         char date[16];
         strftime(date, sizeof date, "%Y-%m-%d",
                  localtime((time_t*)&m->last_played));
@@ -73,16 +74,17 @@ void list_metaruns(void)
         char marker = (idx == current_run) ? '*' : ' ';
 
         c_put_str(attr,
-                  format("%c%08u %8lu   %2d   %2d   %c   %s",
+                  format("%c%08u %8lu   %2d   %2d  %s %s",
                          marker,
                          (unsigned)m->id,
                          (unsigned long)m->score,
-                         m->silmarils, m->deaths, res, date),
+                         m->silmarils, m->deaths,
+                         metarun_display_pad(result, sizeof(result), res, 4), date),
                   row++, 2);
 
         if (row >= footer_row && i+1 < metarun_max) {   /* page break */
             if (steamdeck) {
-                char hint_buf[64];
+                char hint_buf[160];
                 strnfmt(hint_buf, sizeof(hint_buf), ui_text("[more - press %s]"), accept_label);
                 c_put_str(TERM_L_DARK, hint_buf, footer_row, 2);
             } else if (sdl_touch_only_device_active()) {
@@ -106,7 +108,7 @@ void list_metaruns(void)
 
     order = mem_free(order);
     if (steamdeck) {
-        char hint_buf[64];
+        char hint_buf[160];
         strnfmt(hint_buf, sizeof(hint_buf), ui_text("Press %s to return."), accept_label);
         c_put_str(TERM_L_DARK, hint_buf, MIN(row + 1, footer_row), 2);
     } else if (sdl_touch_only_device_active()) {

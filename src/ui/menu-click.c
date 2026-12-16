@@ -40,7 +40,7 @@ typedef struct ui_menu_touch_button_entry
 {
     int choice;
     byte attr;
-    char label[32];
+    char label[UI_MENU_TOUCH_LABEL_SIZE];
 } ui_menu_touch_button_entry;
 
 static ui_menu_click_entry ui_menu_click_entries[UI_MENU_CLICK_MAX_ENTRIES];
@@ -163,7 +163,7 @@ void ui_menu_click_add_touch_button(int choice, cptr label, byte attr)
     entry = &ui_menu_touch_buttons[ui_menu_touch_button_count++];
     entry->choice = choice;
     entry->attr = attr;
-    SDL_strlcpy(entry->label, label, sizeof(entry->label));
+    SDL_utf8strlcpy(entry->label, label, sizeof(entry->label));
 }
 
 int ui_menu_click_touch_button_count(void)

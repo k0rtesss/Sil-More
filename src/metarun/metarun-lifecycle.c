@@ -27,8 +27,10 @@ static const char *prompt_text[] = {
     "[Press any key to return to Middle-earth]"
 };
 
-static void wait_prompt(prompt_t id) {         /* tiny wrapper */
-    wait_for_keypress_with_prompt(prompt_text[id]);
+static cptr run_prompt(prompt_t id)
+{
+    return id == PROMPT_RETURN_MIDDLE_EARTH
+        ? ui_story_text(prompt_text[id]) : ui_text(prompt_text[id]);
 }
 
 typedef struct run_scene_block {
@@ -56,7 +58,7 @@ static void show_run_scene(cptr title, byte title_attr,
     }
 
     Term_clear();
-    metarun_show_poetry_blocks(title, title_attr, texts, attrs,
+    metarun_show_poetry_blocks(ui_story_text(title), title_attr, texts, attrs,
         outcome_reveals, block_count, prompt, hold_ms, wait_for_key,
         immediate, fast_forward);
 }
@@ -65,15 +67,17 @@ static void show_run_summary_screen(int final_sils,
     bool treachery_occurred, bool kinslaying_occurred, cptr prompt,
     int hold_ms, bool wait_for_key, bool* fast_forward)
 {
-    char summary[256];
+    char summary[512];
     run_scene_block block;
 
     strnfmt(summary, sizeof(summary),
-        "Your legend is written: %d Silmaril%s claimed, %s, %s.",
-        final_sils, (final_sils == 1) ? "" : "s",
-        treachery_occurred ? "tainted by treachery" : "pure of heart",
-        kinslaying_occurred ? "stained by kinslaying"
-                            : "with honour intact");
+        ui_story_text(final_sils == 1
+            ? "Your legend is written: %d Silmaril claimed, %s, %s."
+            : "Your legend is written: %d Silmarils claimed, %s, %s."),
+        final_sils,
+        ui_story_text(treachery_occurred ? "tainted by treachery" : "pure of heart"),
+        ui_story_text(kinslaying_occurred ? "stained by kinslaying"
+                                          : "with honour intact"));
 
     block.text = summary;
     block.attr = TERM_L_GREEN;
@@ -85,13 +89,14 @@ static void show_run_summary_screen(int final_sils,
 static void show_run_binding_screen(int chosen_count, const int chosen[4],
     bool* fast_forward)
 {
-    char text[4][128];
+    char text[4][512];
     run_scene_block blocks[4];
 
     chosen_count = MIN(chosen_count, (int)N_ELEMENTS(blocks));
     for (int i = 0; i < chosen_count; i++)
     {
-        strnfmt(text[i], sizeof(text[i]), "The curse of %s binds your fate.",
+        strnfmt(text[i], sizeof(text[i]),
+            ui_story_text("The curse of %s binds your fate."),
             curse_display_name(chosen[i]));
         blocks[i].text = text[i];
         blocks[i].attr = TERM_RED;
@@ -100,7 +105,7 @@ static void show_run_binding_screen(int chosen_count, const int chosen[4],
     if (chosen_count > 0)
     {
         show_run_scene("The Binding of Fate", TERM_L_RED, blocks,
-            chosen_count, prompt_text[PROMPT_CONTINUE_TALE], 0, true,
+            chosen_count, run_prompt(PROMPT_CONTINUE_TALE), 0, true,
             false, fast_forward);
     }
 }
@@ -124,12 +129,12 @@ static void show_run_victory_screen(int sil_count, bool allow_treachery,
     bool* fast_forward)
 {
     run_scene_block block = {
-        run_victory_text(sil_count), TERM_WHITE, false
+        ui_story_text(run_victory_text(sil_count)), TERM_WHITE, false
     };
 
     show_run_scene("Victory Amid Shadow", TERM_YELLOW, &block, 1,
-        allow_treachery ? prompt_text[PROMPT_FACE_TEMPTATION]
-                         : prompt_text[PROMPT_CONTINUE_GENERIC],
+        allow_treachery ? run_prompt(PROMPT_FACE_TEMPTATION)
+                         : run_prompt(PROMPT_CONTINUE_GENERIC),
         0, true, false, fast_forward);
 }
 
@@ -160,20 +165,20 @@ static void show_run_treachery_screen(int sil_count, const bool failed[3],
 
     for (int i = 0; i < count; i++)
     {
-        blocks[i].text = run_treachery_text(i, failed[i]);
+        blocks[i].text = ui_story_text(run_treachery_text(i, failed[i]));
         blocks[i].attr = failed[i] ? TERM_RED : TERM_L_GREEN;
         blocks[i].outcome_colour_reveal = true;
     }
     if (stolen > 0 && count < (int)N_ELEMENTS(blocks))
     {
-        blocks[count].text = shadow_text;
+        blocks[count].text = ui_story_text(shadow_text);
         blocks[count].attr = TERM_L_DARK;
         blocks[count].outcome_colour_reveal = false;
         count++;
     }
 
     show_run_scene("Temptation of Treachery", TERM_L_UMBER, blocks, count,
-        prompt_text[PROMPT_CONTINUE_GENERIC], 0, true, false,
+        run_prompt(PROMPT_CONTINUE_GENERIC), 0, true, false,
         fast_forward);
 }
 
@@ -200,14 +205,14 @@ static void show_run_weight_screen(int sil_count, int final_sils,
     bool treachery_occurred, bool allow_kinslay, bool* fast_forward)
 {
     run_scene_block block = {
-        run_weight_text(sil_count, final_sils, treachery_occurred),
+        ui_story_text(run_weight_text(sil_count, final_sils, treachery_occurred)),
         treachery_occurred ? TERM_RED : TERM_L_WHITE,
         false
     };
 
     show_run_scene("The Weight of Victory", TERM_L_BLUE, &block, 1,
-        allow_kinslay ? prompt_text[PROMPT_FACE_ECHOES]
-                      : prompt_text[PROMPT_CONCLUDE_TALE],
+        allow_kinslay ? run_prompt(PROMPT_FACE_ECHOES)
+                      : run_prompt(PROMPT_CONCLUDE_TALE),
         0, true, false, fast_forward);
 }
 
@@ -238,7 +243,7 @@ static void show_run_kinslaying_screen(int sil_count, const bool failed[3],
 
     for (int i = 0; i < MIN(sil_count, 3); i++)
     {
-        blocks[count].text = run_kinslaying_text(i, failed[i]);
+        blocks[count].text = ui_story_text(run_kinslaying_text(i, failed[i]));
         blocks[count].attr = failed[i] ? TERM_RED : TERM_L_GREEN;
         blocks[count].outcome_colour_reveal = true;
         count++;
@@ -247,43 +252,45 @@ static void show_run_kinslaying_screen(int sil_count, const bool failed[3],
     }
     if (kinslaying_occurred && count < (int)N_ELEMENTS(blocks))
     {
-        blocks[count].text = doom_text;
+        blocks[count].text = ui_story_text(doom_text);
         blocks[count].attr = TERM_L_DARK;
         blocks[count].outcome_colour_reveal = false;
         count++;
     }
 
     show_run_scene("Echoes of Kinslaying", TERM_L_RED, blocks, count,
-        prompt_text[PROMPT_CONCLUDE_TALE], 0, true, false, fast_forward);
+        run_prompt(PROMPT_CONCLUDE_TALE), 0, true, false, fast_forward);
 }
 
 static void show_run_price_screen(int victims, bool* fast_forward)
 {
-    char text[128];
+    char text[512];
     run_scene_block block;
 
     strnfmt(text, sizeof(text),
-        "Your kinslaying echoes through time. %d innocent%s will fall by your hand...",
-        victims, (victims == 1) ? "" : "s");
+        ui_story_text(victims == 1
+            ? "Your kinslaying echoes through time. %d innocent will fall by your hand..."
+            : "Your kinslaying echoes through time. %d innocents will fall by your hand..."),
+        victims);
     block.text = text;
     block.attr = TERM_RED;
     block.outcome_colour_reveal = false;
     show_run_scene("The Price of Blood", TERM_RED, &block, 1,
-        prompt_text[PROMPT_WITNESS_CONSEQUENCES], 0, true, true,
+        run_prompt(PROMPT_WITNESS_CONSEQUENCES), 0, true, true,
         fast_forward);
 }
 
 static void show_run_blood_demanded_screen(cptr fallen_names[], int count,
     bool* fast_forward)
 {
-    char text[3][96];
+    char text[3][512];
     run_scene_block blocks[3];
 
     count = MIN(count, (int)N_ELEMENTS(blocks));
     for (int i = 0; i < count; i++)
     {
         strnfmt(text[i], sizeof(text[i]),
-            "A hero %s has fallen beneath your blade.", fallen_names[i]);
+            ui_story_text("A hero %s has fallen beneath your blade."), fallen_names[i]);
         blocks[i].text = text[i];
         blocks[i].attr = TERM_RED;
         blocks[i].outcome_colour_reveal = false;
@@ -291,7 +298,7 @@ static void show_run_blood_demanded_screen(cptr fallen_names[], int count,
     if (count > 0)
     {
         show_run_scene("Blood Is Demanded", TERM_RED, blocks, count,
-            prompt_text[PROMPT_RETURN_MIDDLE_EARTH], 0, true,
+            run_prompt(PROMPT_RETURN_MIDDLE_EARTH), 0, true,
             true, fast_forward);
     }
 }
@@ -346,11 +353,11 @@ void metarun_debug_show_run_summary(int silmarils, int stolen_silmarils,
     }
 
     show_run_summary_screen(final_sils, stolen_silmarils > 0,
-        kinslaying_occurred, prompt_text[PROMPT_RETURN_MIDDLE_EARTH],
+        kinslaying_occurred, run_prompt(PROMPT_RETURN_MIDDLE_EARTH),
         3000, !kinslaying_occurred, &fast_forward);
     if (kinslaying_occurred)
     {
-        cptr preview_names[1] = { "of a former tale" };
+        cptr preview_names[1] = { ui_story_text("of a former tale") };
 
         show_run_price_screen(1, &fast_forward);
         show_run_blood_demanded_screen(preview_names, 1, &fast_forward);
@@ -437,22 +444,19 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
     if (morgoth_victory)
     {
         log_info("Metarun: Morgoth victory branch (sil_count=%d)", sil_count);
+        /* Let the poetry renderer wrap each translated paragraph. Fixed
+         * terminal rows can overwrite the end of the preceding paragraph. */
+        const run_scene_block blocks[] = {
+            { ui_story_text("The illusion of Morgoth lies shattered at your feet."),
+              TERM_WHITE, false },
+            { ui_story_text("From Valinor, the Valar proclaim your impossible triumph and pour out their blessing."),
+              TERM_L_BLUE, false },
+            { ui_story_text("Though the true Dark Enemy waits beyond this trial, three Silmarils are counted to your name."),
+              TERM_L_BLUE, false }
+        };
         screen_save();
-        Term_clear();
-
-        print_heading_fade("Beyond Fate", TERM_YELLOW);
-        print_paragraph_fade(
-            "The illusion of Morgoth lies shattered at your feet.",
-            TERM_WHITE, 4);
-        print_paragraph_fade(
-            "From Valinor, the Valar proclaim your impossible triumph and pour out their blessing.",
-            TERM_L_BLUE, 7);
-        print_paragraph_fade(
-            "Though the true Dark Enemy waits beyond this trial, three Silmarils are counted to your name.",
-            TERM_L_BLUE, 10);
-
-        wait_prompt(PROMPT_CONTINUE_TALE);
-
+        show_run_scene("Beyond Fate", TERM_YELLOW, blocks, N_ELEMENTS(blocks),
+            run_prompt(PROMPT_CONTINUE_TALE), 0, true, false, &fast_forward);
         screen_load();
 
         byte awarded = (sil_count < 3) ? 3 : sil_count;
@@ -537,7 +541,7 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
 
             metarun_show_poetry_scene(title, TERM_RED, text, TERM_WHITE,
                 transition_text, TERM_L_BLUE,
-                ui_story_text(prompt_text[PROMPT_RETURN_MIDDLE_EARTH]));
+                run_prompt(PROMPT_RETURN_MIDDLE_EARTH));
         }
 
         screen_pop_touch_pane_hidden();
@@ -658,7 +662,7 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
 
     show_run_summary_screen(final_sils, treachery_occurred,
         kinslaying_victims > 0,
-        prompt_text[PROMPT_RETURN_MIDDLE_EARTH], 3000,
+        run_prompt(PROMPT_RETURN_MIDDLE_EARTH), 3000,
         !has_post_summary_scene, &fast_forward);
 
     /* ============================================================= */
@@ -671,7 +675,7 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
     /*  SCENE 8-bis: actual executions with cinematic feedback       */
     /* ------------------------------------------------------------- */
     if (has_post_summary_scene) {
-        char fallen_names[3][32];
+        char fallen_names[3][160];
         cptr fallen_name_ptrs[3];
         int fallen_count = 0;
 
@@ -684,6 +688,14 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
 
             metarun_increment_deaths();
             log_info("Metarun: kinslaying victim counted as death (%u total)", (unsigned)metar.deaths);
+            /* The score ledger keeps the canonical roster name. Only
+             * resolve the independent character language for this scene. */
+            for (int id = 0; id < z_info->c_max; ++id) {
+                if (c_info[id].name && streq(character, c_name + c_info[id].name)) {
+                    character = character_display_name(id, character);
+                    break;
+                }
+            }
             SDL_strlcpy(fallen_names[fallen_count], character,
                 sizeof(fallen_names[fallen_count]));
             fallen_name_ptrs[fallen_count] = fallen_names[fallen_count];
@@ -746,7 +758,7 @@ static void report_tale_rollover_failure(void)
 static void show_run_result_screen(bool victory, int alive,
     int required_survivors, int win_goal, cptr prompt)
 {
-    char body[256];
+    char body[1024];
     cptr note = "";
     byte title_attr = victory ? TERM_YELLOW : TERM_RED;
     byte body_attr = victory ? TERM_L_GREEN : TERM_WHITE;
@@ -754,23 +766,26 @@ static void show_run_result_screen(bool victory, int alive,
     if (victory)
     {
         strnfmt(body, sizeof(body),
-            "%d Silmarils reclaimed from Morgoth's crown! "
+            ui_story_text("%d Silmarils reclaimed from Morgoth's crown! "
             "Hope kindles anew; your long trial approaches its end. "
             "Yet one final ordeal awaits: your ultimate destiny, "
-            "as your true self faces the Last Trial.", win_goal);
-        note = "(This final trial is yet to be implemented.)";
+            "as your true self faces the Last Trial."), win_goal);
+        note = ui_story_text("(This final trial is yet to be implemented.)");
     }
     else
     {
         strnfmt(body, sizeof(body),
-            "Only %d hero%s remain, yet %d must endure to reclaim the remaining Silmarils. "
-            "This tale falls into shadow; begin anew to kindle hope once more.",
-            alive, (alive == 1) ? "" : "es", required_survivors);
+            ui_story_text(alive == 1
+                ? "Only %d hero remains, yet %d must endure to reclaim the remaining Silmarils. "
+                  "This tale falls into shadow; begin anew to kindle hope once more."
+                : "Only %d heroes remain, yet %d must endure to reclaim the remaining Silmarils. "
+                  "This tale falls into shadow; begin anew to kindle hope once more."),
+            alive, required_survivors);
     }
 
     screen_save();
-    metarun_show_poetry_scene("The Trial's End", title_attr, body,
-        body_attr, note, TERM_L_DARK, prompt);
+    metarun_show_poetry_scene(ui_story_text("The Trial's End"), title_attr, body,
+        body_attr, note, TERM_L_DARK, ui_text(prompt));
     screen_load();
 }
 

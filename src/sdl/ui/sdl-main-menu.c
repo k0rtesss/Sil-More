@@ -6,7 +6,7 @@
 #include "ui/question.h"
 
 enum {
-    SDL_POPUP_NOTIFICATION_TEXT_LEN = 96,
+    SDL_POPUP_NOTIFICATION_TEXT_LEN = 384,
     SDL_POPUP_NOTIFICATION_PHASE_FADE_IN = 0,
     SDL_POPUP_NOTIFICATION_PHASE_HOLD,
     SDL_POPUP_NOTIFICATION_PHASE_FADE_OUT,
@@ -111,7 +111,7 @@ void sdl_popup_notification_show(cptr text)
     memset(&g_popup_notification, 0, sizeof(g_popup_notification));
     g_popup_notification.active = true;
     g_popup_notification.phase = SDL_POPUP_NOTIFICATION_PHASE_FADE_IN;
-    SDL_strlcpy(g_popup_notification.text, text,
+    SDL_utf8strlcpy(g_popup_notification.text, text,
         sizeof(g_popup_notification.text));
     g_popup_notification.fade_in_end_ns = now_ns + fade_ns;
     g_popup_notification.hold_end_ns =

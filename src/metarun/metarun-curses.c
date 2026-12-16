@@ -177,7 +177,7 @@ static u16b menu_choose_effects(cptr title, const int *offers, int count, bool b
     Term_clear();
     sdl_poetry_screen_begin_choices(title);
     if (!sdl_poetry_screen_active())
-        quit("Mandatory SDL effect menu renderer is unavailable");
+        quit(ui_text("Mandatory SDL effect menu renderer is unavailable"));
 
     for (int row = 0; row < count; row++) {
         int id = offers[row];
@@ -215,15 +215,17 @@ static u16b menu_choose_effects(cptr title, const int *offers, int count, bool b
             }
             if (row + 1 < count) Term_xtra(TERM_XTRA_DELAY, 1000);
         }
-        char prompt[96];
+        char prompt[160];
         if (steamdeck) {
             char accept[16], back[16];
             metarun_prompt_label(steamdeck_confirm_key(), "A", accept, sizeof(accept));
             metarun_prompt_label(steamdeck_back_key(), "B", back, sizeof(back));
-            strnfmt(prompt, sizeof(prompt), "D-pad navigate  [%s] accept  [%s] cancel", accept, back);
+            strnfmt(prompt, sizeof(prompt),
+                ui_text("D-pad navigate  [%s] accept  [%s] cancel"), accept, back);
         } else {
-            SDL_strlcpy(prompt, sdl_touch_only_device_active() ? "Tap the highlighted curse to accept"
-                : letters ? "Arrows navigate  Enter accept  Letter selects" : "Arrows navigate  Enter accept",
+            SDL_strlcpy(prompt, ui_text(sdl_touch_only_device_active()
+                ? "Tap the highlighted curse to accept"
+                : letters ? "Arrows navigate  Enter accept  Letter selects" : "Arrows navigate  Enter accept"),
                 sizeof(prompt));
         }
         sdl_poetry_screen_set_prompt(prompt, true);
@@ -307,8 +309,10 @@ static u16b menu_choose_effects(cptr title, const int *offers, int count, bool b
 static int menu_choose_one_curse_aux(int n, bool force_menu)
 {
     int pick[CURSE_MENU_LINES];
-    char title[96];
-    const char *ordinals[] = { "a", "the second", "the third", "the fourth" };
+    static const cptr titles[] = {
+        "Choose a curse", "Choose the second curse",
+        "Choose the third curse", "Choose the fourth curse"
+    };
 
     bool automatic = !force_menu && any_curse_flag_active(CUR_NOCHOICE);
     int count = roll_curse_offers(pick, automatic ? 1 : CURSE_MENU_LINES);
@@ -318,9 +322,8 @@ static int menu_choose_one_curse_aux(int n, bool force_menu)
     }
     if (automatic) return pick[0];
 
-    strnfmt(title, sizeof(title), "Choose %s curse",
-        ordinals[(n >= 0 && n < (int)N_ELEMENTS(ordinals)) ? n : 0]);
-    u16b choice = menu_choose_effects(title, pick, count, false);
+    cptr title = titles[(n >= 0 && n < (int)N_ELEMENTS(titles)) ? n : 0];
+    u16b choice = menu_choose_effects(ui_text(title), pick, count, false);
     for (int row = 0; row < count; row++)
         if (choice & (1U << row)) return pick[row];
     return -1;
@@ -354,7 +357,7 @@ u64b metarun_choose_run_blessings(void)
 {
     int offers[RUN_BLESSING_OFFER_COUNT];
     if (!run_blessing_offers(&metar, offers)) return 0;
-    u16b marked = menu_choose_effects(RUN_BLESSING_MODE_NAME " (Easy)",
+    u16b marked = menu_choose_effects(ui_text(RUN_BLESSING_MODE_NAME " (Easy)"),
         offers, RUN_BLESSING_OFFER_COUNT, true);
     u64b chosen = 0;
     for (int row = 0; row < RUN_BLESSING_OFFER_COUNT; row++)
@@ -397,17 +400,19 @@ static int choose_escape_curses_ui_aux(int n, int out[4], bool preview)
     screen_push_supporting_panes_hidden();
     Term_clear();
 
-    char intro_text[512];
-    strnfmt(intro_text, sizeof(intro_text),
-            "The Valar watch silently as Morgoth's malice reaches out from shadow-"
-            "Your triumph has drawn his wrath. His dark will twists fate, "
-            "forcing upon you the final choice-%s curse%s you must bear.",
-            (n == 1) ? "a" : (n == 2) ? "two" : (n == 3) ? "three" : "four",
-            (n == 1) ? "" : "s");
+    static const cptr counts[] = {
+        "a curse", "two curses", "three curses", "four curses"
+    };
+    char intro_text[1024];
+    strnfmt(intro_text, sizeof(intro_text), ui_story_text(
+        "The Valar watch silently as Morgoth's malice reaches out from shadow. "
+        "Your triumph has drawn his wrath. His dark will twists fate, "
+        "forcing upon you the final choice. You must bear %s."),
+        ui_story_text(counts[(n >= 1 && n <= (int)N_ELEMENTS(counts)) ? n - 1 : 3]));
 
-    metarun_show_poetry_scene("The Valar's Judgment", TERM_L_BLUE,
+    metarun_show_poetry_scene(ui_story_text("Judgment of the Valar"), TERM_L_BLUE,
         intro_text, TERM_L_WHITE, "", TERM_SLATE,
-        "[Press any key to face your destiny]");
+        ui_text("[Press any key to face your destiny]"));
     Term_clear();
 
     for (int i = 0; i < n; i++)
@@ -460,7 +465,7 @@ int choose_oath_breaking_curse_ui(int oath_id)
     /* Get oath-specific permanent message (E: field from oath.txt) */
     char* perm_msg = oath_permanent_message(oath_id);
     cptr consequence = (perm_msg && perm_msg[0])
-        ? ui_story_text(perm_msg) : "Your oath is forever broken in this age.";
+        ? ui_story_text(perm_msg) : ui_story_text("Your oath is forever broken in this age.");
 
     /* Show Morgoth's attention text with fade in red */
     cptr intro_text = ui_story_text(

@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "achievements.h"
 #include "cave/cave-fixtures.h"
 #include "cave/cave.h"
@@ -2762,7 +2763,7 @@ static void sdl_minimap_draw_hint_destination_label(const char* label,
     const float pad_x = 3.0f;
     const float pad_y = 2.0f;
 
-    if (get_sdl_bigger_font() && g_minimap.active) {
+    if ((get_sdl_bigger_font() || !streq(ui_language(), "en")) && g_minimap.active) {
         sdl_minimap_draw_large_text_box(label, anchor_x, anchor_y, exact,
             accent, SDL_UI_FONT_META);
         return;
@@ -2873,7 +2874,7 @@ void sdl_minimap_draw_hint_destinations(const SDL_FRect* map_dst, int min_y,
             && label_count < SDL_HINT_DESTINATION_LABEL_MAX)
         {
             labels[label_count++] = (sdl_hint_destination_pending_label){
-                sdl_minimap_hint_destination_label(destination),
+                ui_text(sdl_minimap_hint_destination_label(destination)),
                 label_x, label_y, false, accent
             };
         }
@@ -3154,7 +3155,7 @@ static void sdl_minimap_draw_stair_selections(const SDL_FRect* map_dst,
 void sdl_minimap_draw_focus_tip(sdl_view* d, int canvas_w, int canvas_h,
     const SDL_FRect* map_dst, int min_y, int min_x, int max_y, int max_x)
 {
-    char tip[160];
+    char tip[1024];
     char display[160];
     int map_rows;
     int map_cols;
@@ -3201,7 +3202,7 @@ void sdl_minimap_draw_focus_tip(sdl_view* d, int canvas_w, int canvas_h,
     anchor_y = map_dst->y + ((float)(g_minimap.focus_y - min_y) + 0.5f)
         * grid_h;
 
-    if (get_sdl_bigger_font()) {
+    if (get_sdl_bigger_font() || !streq(ui_language(), "en")) {
         sdl_minimap_draw_large_text_box(tip, anchor_x, anchor_y, true,
             (SDL_Color){80, 245, 130, 255}, SDL_UI_FONT_BODY);
         return;

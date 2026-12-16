@@ -6,6 +6,7 @@
 #include "metarun.h"
 #include "sdl-config.h"
 #include "quest/quest-internal.h"
+#include "ui/ui-language.h"
 
 /*
  * Count hostile monsters in Mandos vault area using proper vault boundaries
@@ -156,15 +157,15 @@ void aule_quest_interaction(void)
         } else {
             /* Fallback to simple message if text extraction fails */
             cptr fallback_texts[] = {
-                "Aulë speaks in a voice like hammer on anvil:",
-                "'Find my forge and create something worthy of my attention.'"
+                ui_story_text("Aulë speaks in a voice like hammer on anvil:"),
+                ui_story_text("'Find my forge and create something worthy of my attention.'")
             };
             QUEST_PRESENT_DIALOGUE(QUEST_ID_AULE, false, "Aulë the Smith", fallback_texts, 2, TERM_YELLOW, TERM_WHITE);
         }
 
         /* Mark in the notes */
         do_cmd_note("Aulë has challenged me to use his forge to create an item.", p_ptr->depth);
-        sdl_popup_notification_show("New quest added");
+        sdl_popup_notification_show(ui_text("New quest added"));
         return;
     }
 
@@ -184,8 +185,8 @@ void aule_quest_interaction(void)
         } else {
             /* Fallback to simple message if text extraction fails */
             cptr fallback_texts[] = {
-                "Aulë nods with satisfaction:",
-                "'Well done! Your skill at the forge shows promise.'"
+                ui_story_text("Aulë nods with satisfaction:"),
+                ui_story_text("'Well done! Your skill at the forge shows promise.'")
             };
             QUEST_PRESENT_DIALOGUE(QUEST_ID_AULE, true, "Quest Complete!", fallback_texts, 2, TERM_L_GREEN, TERM_WHITE);
         }
@@ -303,14 +304,14 @@ void mandos_quest_interaction(void)
         } else {
             /* Fallback to simple message if text extraction fails */
             cptr fallback_texts[] = {
-                "Mandos speaks with the authority of the Valar:",
-                "'Slay Brodda the Easterling and prove your worth.'"
+                ui_story_text("Mandos speaks with the authority of the Valar:"),
+                ui_story_text("'Slay Brodda the Easterling and prove your worth.'")
             };
             QUEST_PRESENT_DIALOGUE(QUEST_ID_MANDOS, false, "Mandos the Doomsman", fallback_texts, 2, TERM_L_DARK, TERM_WHITE);
         }
 
         log_trace("Mandos quest activated - player must slay Brodda");
-        sdl_popup_notification_show("New quest added");
+        sdl_popup_notification_show(ui_text("New quest added"));
     }
     else if (p_ptr->mandos_quest == MANDOS_QUEST_ACTIVE)
     {
@@ -330,8 +331,8 @@ void mandos_quest_interaction(void)
             } else {
                 /* Fallback to simple message if text extraction fails */
                 cptr fallback_texts[] = {
-                    "Mandos nods with solemn approval:",
-                    "'Justice has been served. The path forward opens.'"
+                    ui_story_text("Mandos nods with solemn approval:"),
+                    ui_story_text("'Justice has been served. The path forward opens.'")
                 };
                 QUEST_PRESENT_DIALOGUE(QUEST_ID_MANDOS, true, "Justice Served", fallback_texts, 2, TERM_L_GREEN, TERM_WHITE);
             }
@@ -363,8 +364,8 @@ void mandos_quest_interaction(void)
         } else {
             /* Fallback to simple message if text extraction fails */
             cptr fallback_texts[] = {
-                "Mandos acknowledges you with respect:",
-                "'Accept the gift of my protection from mortal fears.'"
+                ui_story_text("Mandos acknowledges you with respect:"),
+                ui_story_text("'Accept the gift of my protection from mortal fears.'")
             };
             QUEST_PRESENT_DIALOGUE(QUEST_ID_MANDOS, true, "Quest Reward", fallback_texts, 2, TERM_L_GREEN, TERM_WHITE);
         }
@@ -522,7 +523,7 @@ void check_orome_quest_completion(void)
             p_ptr->orome_quest = OROME_QUEST_SUCCESS;
 
             msg_format("The hunt is complete! You have slain %d %s, proving your prowess!",
-                       kill_count, monster_name);
+                       kill_count, log_text(monster_name));
             msg_print("Oromë the Huntsman will be pleased with your mastery.");
             msg_print("Seek him out to claim your reward - the knowledge of Unique Bane!");
 
@@ -576,8 +577,8 @@ void niena_quest_interaction(void)
         } else {
             /* Fallback to simple message if text extraction fails */
             cptr fallback_texts[] = {
-                "Nienna, Lady of Pity, speaks with a voice full of sorrow and hope:",
-                "'Show mercy to the creatures here and find the downward path.'"
+                ui_story_text("Nienna, Lady of Pity, speaks with a voice full of sorrow and hope:"),
+                ui_story_text("'Show mercy to the creatures here and find the downward path.'")
             };
             QUEST_PRESENT_DIALOGUE(QUEST_ID_NIENA, false, "Nienna, Lady of Pity", fallback_texts, 2, TERM_L_BLUE, TERM_WHITE);
         }
@@ -615,7 +616,7 @@ void niena_quest_interaction(void)
 
         log_trace("Nienna quest started - all stairs revealed, monsters_seen=%d, monsters_killed=%d",
                  p_ptr->niena_monsters_seen, p_ptr->niena_monsters_killed);
-        sdl_popup_notification_show("New quest added");
+        sdl_popup_notification_show(ui_text("New quest added"));
     }
     else if (p_ptr->niena_quest == NIENA_QUEST_SUCCESS)
     {
@@ -641,8 +642,8 @@ void niena_quest_interaction(void)
             } else {
                 /* Fallback to simple message if text extraction fails */
                 cptr fallback_texts[] = {
-                    "Nienna appears with tears of joy in her eyes!",
-                    "'You have shown that true strength lies in restraint.'"
+                    ui_story_text("Nienna appears with tears of joy in her eyes!"),
+                    ui_story_text("'You have shown that true strength lies in restraint.'")
                 };
                 QUEST_PRESENT_DIALOGUE(QUEST_ID_NIENA, true, "Nienna, Lady of Pity", fallback_texts, 2, TERM_L_BLUE, TERM_WHITE);
             }
@@ -665,8 +666,8 @@ void niena_quest_interaction(void)
             } else {
                 /* Fallback to simple message if text extraction fails */
                 cptr fallback_texts[] = {
-                    "Nienna appears, her expression neutral.",
-                    "'You have completed the task, though perhaps not as I hoped.'"
+                    ui_story_text("Nienna appears, her expression neutral."),
+                    ui_story_text("'You have completed the task, though perhaps not as I hoped.'")
                 };
                 QUEST_PRESENT_DIALOGUE(QUEST_ID_NIENA, true, "Nienna, Lady of Pity", fallback_texts, 2, TERM_L_BLUE, TERM_WHITE);
             }
@@ -825,8 +826,8 @@ void orome_quest_interaction(void)
         } else {
             /* Fallback to simple message if text extraction fails */
             cptr fallback_texts[] = {
-                "Oromë the Huntsman regards you with keen eyes:",
-                "'Prove your skill as a hunter. The dark creatures multiply.'"
+                ui_story_text("Oromë the Huntsman regards you with keen eyes:"),
+                ui_story_text("'Prove your skill as a hunter. The dark creatures multiply.'")
             };
             QUEST_PRESENT_DIALOGUE(QUEST_ID_OROME, false, "Oromë the Huntsman", fallback_texts, 2, TERM_GREEN, TERM_WHITE);
         }
@@ -851,7 +852,7 @@ void orome_quest_interaction(void)
         msg_print("Oromë fades into the wild, but his presence lingers in your soul.");
 
         log_trace("Oromë quest started - any kindred total qualifies, depth=%d", p_ptr->depth);
-        sdl_popup_notification_show("New quest added");
+        sdl_popup_notification_show(ui_text("New quest added"));
     }
     else if (p_ptr->orome_quest == OROME_QUEST_SUCCESS)
     {
@@ -868,8 +869,8 @@ void orome_quest_interaction(void)
         } else {
             /* Fallback to simple message if text extraction fails */
             cptr fallback_texts[] = {
-                "Oromë appears with a proud smile!",
-                "'You have proven yourself a true hunter of the wild.'"
+                ui_story_text("Oromë appears with a proud smile!"),
+                ui_story_text("'You have proven yourself a true hunter of the wild.'")
             };
             QUEST_PRESENT_DIALOGUE(QUEST_ID_OROME, true, "Oromë the Huntsman", fallback_texts, 2, TERM_GREEN, TERM_WHITE);
         }

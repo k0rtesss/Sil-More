@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "externs.h"
 #include "log/log.h"
 #include "player/killer.h"
@@ -144,7 +145,7 @@ static void pause_with_text_sdl(const char desc[][100], int row, int col,
 
         /* The hero banner above is already localized. Only the original
          * narrative lines still need the active story's substitutions. */
-        pause_with_text_semantic_add(lore_text(desc[i]), attr, col - origin_col,
+        pause_with_text_semantic_add(ui_story_text(desc[i]), attr, col - origin_col,
             &line_count);
     }
 

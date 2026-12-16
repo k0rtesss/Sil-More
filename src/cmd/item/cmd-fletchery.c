@@ -262,8 +262,8 @@ static bool choose_fletchery_supply_torch(int* out_sval)
 {
     int wooden = count_fletchery_supply_torches(SV_LIGHT_TORCH);
     int mallorn = count_fletchery_supply_torches(SV_LIGHT_MALLORN);
-    char wooden_label[40];
-    char mallorn_label[40];
+    char wooden_label[96];
+    char mallorn_label[96];
     ui_question_option options[2];
     int choice;
 
@@ -288,8 +288,8 @@ static bool choose_fletchery_supply_torch(int* out_sval)
         return true;
     }
 
-    strnfmt(wooden_label, sizeof(wooden_label), "Wooden torches (%d)", wooden);
-    strnfmt(mallorn_label, sizeof(mallorn_label), "Mallorn torches (%d)",
+    strnfmt(wooden_label, sizeof(wooden_label), ui_text("Wooden torches (%d)"), wooden);
+    strnfmt(mallorn_label, sizeof(mallorn_label), ui_text("Mallorn torches (%d)"),
         mallorn);
     options[0]
         = (ui_question_option){ 'w', wooden_label, TERM_L_WHITE, false };

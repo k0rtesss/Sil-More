@@ -8,6 +8,7 @@
 #include "support/input.h"
 #include "support/movement-input.h"
 #include "ui/targeting/targeting-internal.h"
+#include "ui/ui-language.h"
 
 /*
  * Takes a delta coordinates and returns a direction.
@@ -289,7 +290,7 @@ static bool get_aim_dir_aux(int* dp, int range, bool allow_vertical)
 
 bool get_aim_dir(int* dp, int range)
 {
-    tutorial_game_menu("targeting", "Select a direction or a known target. Confirm commits the intended action; cancel returns without choosing a target.");
+    tutorial_game_menu("targeting", ui_text("Select a direction or a known target. Confirm commits the intended action; cancel returns without choosing a target."));
     return get_aim_dir_aux(dp, range, false);
 }
 
@@ -548,7 +549,7 @@ bool get_rep_dir(int* dp)
             count++;
         }
 
-        if (!get_grid_choice_dir("Which direction?", ys, xs, dirs, count,
+        if (!get_grid_choice_dir(ui_text("Which direction?"), ys, xs, dirs, count,
                 &dir))
         {
             dir = 0;

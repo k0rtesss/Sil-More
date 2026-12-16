@@ -7,6 +7,7 @@
  */
 #include "angband.h"
 #include "ui/file-viewer.h"
+#include "ui/ui-language.h"
 #include "ui/menu-click.h"
 #include "fs/io_sdl.h"
 #include "externs.h"
@@ -18,18 +19,72 @@
 #include <string.h>
 static void string_lower(char* buf)
 {
-    char* s;
-
-    /* Lowercase the string */
-    for (s = buf; *s != 0; s++)
-        *s = tolower((unsigned char)*s);
+    /* Search offsets refer back to the original UTF-8 bytes. */
+    for (char* s = buf; *s; s += utf8_sequence_len(s))
+    {
+        if ((unsigned char)*s < 0x80)
+            *s = tolower((unsigned char)*s);
+        else
+            utf8_russian_initial_case(s, false);
+    }
 }
 
-/* Term_putstr uses byte-sized cells.  Keep complete UTF-8 sequences together
- * and prefer word boundaries, without dropping whitespace or line tails. */
+enum { FILE_VIEWER_RUN_SIZE = 256 };
+static bool viewer_grid;
+
+static void file_viewer_grid_reset(bool enabled)
+{
+#ifdef USE_SDL
+    if (enabled || viewer_grid)
+        viewer_grid = sdl_menu_grid_text_reset(enabled);
+#else
+    (void)enabled;
+#endif
+}
+
+/* The SDL grid accepts a bounded UTF-8 run. A plain terminal needs one
+ * cell per byte. Keep search offsets in bytes for both renderers. */
+static void file_viewer_put(int row, cptr line, int begin, int end, byte attr)
+{
+    if (end <= begin)
+        return;
+    int col = begin;
+#ifdef USE_SDL
+    if (viewer_grid)
+    {
+        col = utf8_display_width_n(line, begin);
+        if (end - begin < FILE_VIEWER_RUN_SIZE
+            && utf8_has_non_ascii_n(line + begin, end - begin))
+        {
+            char run[FILE_VIEWER_RUN_SIZE];
+            memcpy(run, line + begin, end - begin);
+            run[end - begin] = '\0';
+            if (sdl_menu_grid_text_add(col, row, attr, run))
+                return;
+        }
+    }
+#endif
+    Term_putstr(col, row, end - begin, attr, line + begin);
+}
+
+/* Prefer word boundaries without dropping whitespace or line tails. */
 static int file_viewer_wrap_length(cptr text, int length, int width)
 {
-    int fit = utf8_safe_prefix_len(text, MIN(length, MAX(1, width)));
+    int fit = 0;
+    if (viewer_grid)
+    {
+        int remaining = MAX(1, width);
+        while (fit < length)
+        {
+            int n = utf8_sequence_len_n(text + fit, length - fit);
+            if (!n || fit + n >= FILE_VIEWER_RUN_SIZE) break;
+            remaining -= utf8_display_width_n(text + fit, n);
+            if (remaining < 0) break;
+            fit += n;
+        }
+    }
+    else
+        fit = utf8_safe_prefix_len(text, MIN(length, MAX(1, width)));
     int word_end = 0;
 
     if (fit == 0 && length > 0)
@@ -98,12 +153,12 @@ static void file_viewer_draw_prompt(int row, int wid, bool large_file)
     if (sdl_touch_only_device_active())
     {
         const char* large_variants[] = {
-            "Swipe or tap to scroll, tap away to close",
-            "Swipe to scroll, tap away to close",
-            "Tap away to close"
+            ui_text("Swipe or tap to scroll, tap away to close"),
+            ui_text("Swipe to scroll, tap away to close"),
+            ui_text("Tap away to close")
         };
         const char* small_variants[] = {
-            "Tap away to close"
+            ui_text("Tap away to close")
         };
 
         terminal_prompt_pick_variant(prompt, sizeof(prompt), wid - 2, false,
@@ -133,14 +188,14 @@ static void file_viewer_draw_prompt(int row, int wid, bool large_file)
         if (large_file)
         {
             strnfmt(prompt_full, sizeof(prompt_full),
-                "D-pad scroll  %s/%s page  %s next  %s exit",
+                ui_text("D-pad scroll  %s/%s page  %s next  %s exit"),
                 prev_label, next_label, confirm_label, back_label);
             strnfmt(prompt_short, sizeof(prompt_short),
-                "%s/%s page  %s exit", prev_label, next_label, back_label);
+                ui_text("%s/%s page  %s exit"), prev_label, next_label, back_label);
         }
         else
         {
-            strnfmt(prompt_full, sizeof(prompt_full), "%s exit", back_label);
+            strnfmt(prompt_full, sizeof(prompt_full), ui_text("%s exit"), back_label);
             SDL_strlcpy(prompt_short, prompt_full, sizeof(prompt_short));
         }
 
@@ -152,12 +207,12 @@ static void file_viewer_draw_prompt(int row, int wid, bool large_file)
     else
     {
         const char* small_variants[] = {
-            "Esc exit"
+            ui_text("Esc exit")
         };
         const char* large_variants[] = {
-            "Esc exit  Space page  Dir scroll",
-            "Esc exit  Space page",
-            "Esc exit"
+            ui_text("Esc exit  Space page  Dir scroll"),
+            ui_text("Esc exit  Space page"),
+            ui_text("Esc exit")
         };
 
         terminal_prompt_pick_variant(prompt, sizeof(prompt), wid - 2, false,
@@ -343,10 +398,11 @@ static bool show_buffer_normal(cptr main_buffer, int line)
 
 static bool show_buffer_sized(cptr main_buffer, int line)
 {
-    if (!get_sdl_menu_bigger_font())
-        return show_buffer_normal(main_buffer, line);
     if (!main_buffer)
         return false;
+    if (!get_sdl_menu_bigger_font() && !utf8_has_non_ascii(main_buffer))
+        return show_buffer_normal(main_buffer, line);
+    file_viewer_grid_reset(true);
     int dir;
     char ch;
     int wid, hgt;
@@ -372,6 +428,7 @@ static bool show_buffer_sized(cptr main_buffer, int line)
         int next = 0;
         int row = 0;
         Term_clear();
+        file_viewer_grid_reset(viewer_grid);
         line = MAX(0, MIN(line, size - page_rows));
 
         for (cursor = main_buffer; *cursor && row < page_rows;)
@@ -385,7 +442,7 @@ static bool show_buffer_sized(cptr main_buffer, int line)
                 int count = file_viewer_wrap_length(segment, remaining, wid);
                 if (next++ >= line)
                 {
-                    Term_putstr(0, row + 2, count, TERM_WHITE, segment);
+                    file_viewer_put(row + 2, segment, 0, count, TERM_WHITE);
                     ++row;
                 }
                 segment += count;
@@ -482,8 +539,12 @@ static bool show_buffer_sized(cptr main_buffer, int line)
  *
  * Allow the user to "save" the current file.  XXX XXX XXX
  */
+static bool show_file_sized(cptr name, cptr what, int line);
+
 static bool show_file_normal(cptr name, cptr what, int line)
 {
+    cptr original_name = name;
+    int original_line = line;
     int i, k, n;
 
     char ch;
@@ -649,6 +710,14 @@ static bool show_file_normal(cptr name, cptr what, int line)
             continue;
         }
 
+        /* Generated reports can exceed a normal page too. Preserve the
+         * original filename, tag and starting line when switching viewers. */
+        if ((int)strlen(buf) > wid)
+        {
+            sdl_fclose(fff);
+            return show_file_sized(original_name, what, original_line);
+        }
+
         /* Count the "real" lines */
         next++;
     }
@@ -761,7 +830,7 @@ static bool show_file_normal(cptr name, cptr what, int line)
         /* Hack -- failed search */
         if (find)
         {
-            bell("Search string not found!");
+            bell(ui_text("Search string not found!"));
             line = back;
             find = NULL;
             continue;
@@ -778,8 +847,8 @@ static bool show_file_normal(cptr name, cptr what, int line)
             /* Wait for it */
             {
                 const char* variants[] = {
-                    "Number select  Esc exit",
-                    "Esc exit"
+                    ui_text("Number select  Esc exit"),
+                    ui_text("Esc exit")
                 };
                 terminal_prompt_put_variant(0, hgt - 1, wid, TERM_SLATE,
                     false, variants, N_ELEMENTS(variants));
@@ -822,7 +891,7 @@ static bool show_file_normal(cptr name, cptr what, int line)
         if (ch == '&')
         {
             /* Get "shower" */
-            (void)get_string_panel("Highlight text", shower,
+            (void)get_string_panel(ui_text("Highlight text"), shower,
                 sizeof(shower));
 
             /* Make the "shower" lowercase */
@@ -834,7 +903,7 @@ static bool show_file_normal(cptr name, cptr what, int line)
         if (ch == '/')
         {
             /* Get "finder" */
-            if (get_string_panel("Find text", finder, sizeof(finder)))
+            if (get_string_panel(ui_text("Find text"), finder, sizeof(finder)))
             {
                 /* Find it */
                 find = finder;
@@ -855,7 +924,7 @@ static bool show_file_normal(cptr name, cptr what, int line)
         {
             char tmp[80];
             SDL_strlcpy(tmp, "0", sizeof(tmp));
-            if (get_string_panel("Go to line", tmp, sizeof(tmp)))
+            if (get_string_panel(ui_text("Go to line"), tmp, sizeof(tmp)))
             {
                 line = atoi(tmp);
             }
@@ -925,8 +994,7 @@ static bool show_file_normal(cptr name, cptr what, int line)
 
 static bool show_file_sized(cptr name, cptr what, int line)
 {
-    if (!get_sdl_menu_bigger_font())
-        return show_file_normal(name, what, line);
+    file_viewer_grid_reset(true);
     int i, k, n;
 
     char ch;
@@ -1120,6 +1188,7 @@ static bool show_file_sized(cptr name, cptr what, int line)
         if (line < 0)
             line = 0;
 
+        file_viewer_grid_reset(viewer_grid);
         /* Restart for each page so a continuation row can be the first row.
          * Keep source text intact for search and highlight across wrap points. */
         sdl_fclose(fff);
@@ -1172,7 +1241,7 @@ static bool show_file_sized(cptr name, cptr what, int line)
                 }
                 if (!i)
                     line = current;
-                Term_putstr(0, i + 2, count, TERM_WHITE, buf + offset);
+                int drawn = 0;
 
                 if (shower[0])
                 {
@@ -1184,11 +1253,17 @@ static bool show_file_sized(cptr name, cptr what, int line)
                         int end = MIN(offset + count,
                             (int)(match - lc_buf) + match_len);
                         if (end > begin)
-                            Term_putstr(begin - offset, i + 2, end - begin,
-                                TERM_YELLOW, buf + begin);
+                        {
+                            file_viewer_put(i + 2, buf + offset, drawn,
+                                begin - offset, TERM_WHITE);
+                            file_viewer_put(i + 2, buf + offset, begin - offset,
+                                end - offset, TERM_YELLOW);
+                            drawn = end - offset;
+                        }
                         match += match_len;
                     }
                 }
+                file_viewer_put(i + 2, buf + offset, drawn, count, TERM_WHITE);
                 ++i;
                 offset += count;
             } while (offset < length && i < page_rows);
@@ -1197,7 +1272,7 @@ static bool show_file_sized(cptr name, cptr what, int line)
         /* Hack -- failed search */
         if (find)
         {
-            bell("Search string not found!");
+            bell(ui_text("Search string not found!"));
             line = back;
             find = NULL;
             continue;
@@ -1214,8 +1289,8 @@ static bool show_file_sized(cptr name, cptr what, int line)
             /* Wait for it */
             {
                 const char* variants[] = {
-                    "Number select  Esc exit",
-                    "Esc exit"
+                    ui_text("Number select  Esc exit"),
+                    ui_text("Esc exit")
                 };
                 terminal_prompt_put_variant(0, hgt - 1, wid, TERM_SLATE,
                     false, variants, N_ELEMENTS(variants));
@@ -1263,7 +1338,7 @@ static bool show_file_sized(cptr name, cptr what, int line)
         if (ch == '&')
         {
             /* Get "shower" */
-            (void)get_string_panel("Highlight text", shower,
+            (void)get_string_panel(ui_text("Highlight text"), shower,
                 sizeof(shower));
 
             /* Make the "shower" lowercase */
@@ -1275,7 +1350,7 @@ static bool show_file_sized(cptr name, cptr what, int line)
         if (ch == '/')
         {
             /* Get "finder" */
-            if (get_string_panel("Find text", finder, sizeof(finder)))
+            if (get_string_panel(ui_text("Find text"), finder, sizeof(finder)))
             {
                 /* Find it */
                 find = finder;
@@ -1296,7 +1371,7 @@ static bool show_file_sized(cptr name, cptr what, int line)
         {
             char tmp[80];
             SDL_strlcpy(tmp, "0", sizeof(tmp));
-            if (get_string_panel("Go to line", tmp, sizeof(tmp)))
+            if (get_string_panel(ui_text("Go to line"), tmp, sizeof(tmp)))
             {
                 line = file_viewer_source_row(path, MAX(0, atoi(tmp)), wid);
             }
@@ -1369,7 +1444,7 @@ static bool show_file_sized(cptr name, cptr what, int line)
 /* Preserve the caller's reading surface when a viewer opens inside a menu. */
 bool show_buffer(cptr main_buffer, int line)
 {
-    main_buffer = lore_text(main_buffer);
+    main_buffer = ui_render_text(main_buffer);
     enum sdl_menu_font menu = sdl_terminal_menu_font();
     sdl_push_terminal_menu_scale_for(menu == SDL_MENU_FONT_NONE ? SDL_MENU_FONT_HELP : menu);
     file_viewer_redraw redraw = { false, line };
@@ -1379,6 +1454,7 @@ bool show_buffer(cptr main_buffer, int line)
     do {
         redraw.restart = false;
         result = show_buffer_sized(main_buffer, line);
+        file_viewer_grid_reset(false);
         line = redraw.line;
     } while (redraw.restart);
     current_viewer_redraw = previous;
@@ -1396,7 +1472,9 @@ bool show_file(cptr name, cptr what, int line)
     bool result;
     do {
         redraw.restart = false;
-        result = show_file_sized(name, what, line);
+        result = get_sdl_menu_bigger_font() ? show_file_sized(name, what, line)
+                                            : show_file_normal(name, what, line);
+        file_viewer_grid_reset(false);
         line = redraw.line;
     } while (redraw.restart);
     current_viewer_redraw = previous;

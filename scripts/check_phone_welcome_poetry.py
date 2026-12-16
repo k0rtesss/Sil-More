@@ -94,7 +94,8 @@ static void localized_welcome(void)
                 const sdl_welcome_intro_line *line=lines[i].source;
                 cptr text=sdl_welcome_display_text(line);
                 bool localized=line->role==SDL_WELCOME_LINE_SUBTITLE
-                    || line->role==SDL_WELCOME_LINE_BODY || line->role==SDL_WELCOME_LINE_ACTION;
+                    || line->role==SDL_WELCOME_LINE_BODY || line->role==SDL_WELCOME_LINE_ACTION
+                    || (streq(ui_language(),"ru") && line->role!=SDL_WELCOME_LINE_TITLE);
                 fixture_assert((strcmp(text,line->text)!=0)==localized);
                 int w,h;
                 fixture_assert(TTF_GetStringSizeWrapped(lines[i].font,text,0,0,&w,&h));

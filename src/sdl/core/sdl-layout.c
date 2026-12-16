@@ -3,6 +3,7 @@
 #include "support/utf8.h"
 #include "supplies.h"
 #include "ui/question.h"
+#include "ui/ui-language.h"
 
 static term g_left_panel_source_term;
 static bool g_left_panel_source_term_ready = false;
@@ -5999,19 +6000,19 @@ void sdl_format_layout_recovery_message(const char* reason,
 
     if (recovery->mode_changed && recovery->scale_changed) {
         strnfmt(buf, buflen,
-            "%s: switched to %s terminal layout and reduced main view scale from %d to %d to keep the window usable.",
-            prefix, sdl_min_terminal_mode_name(recovery->new_mode),
+            ui_text("%s: switched to %s terminal layout and reduced main view scale from %d to %d to keep the window usable."),
+            ui_text(prefix), ui_text(sdl_min_terminal_mode_name(recovery->new_mode)),
             recovery->old_scale, recovery->new_scale);
     } else if (recovery->mode_changed) {
         strnfmt(buf, buflen,
-            "%s: switched from %s to %s terminal layout to fit the current window.",
-            prefix, sdl_min_terminal_mode_name(recovery->old_mode),
-            sdl_min_terminal_mode_name(recovery->new_mode));
+            ui_text("%s: switched from %s to %s terminal layout to fit the current window."),
+            ui_text(prefix), ui_text(sdl_min_terminal_mode_name(recovery->old_mode)),
+            ui_text(sdl_min_terminal_mode_name(recovery->new_mode)));
     } else if (recovery->scale_changed) {
         strnfmt(buf, buflen,
-            "%s: reduced main view scale from %d to %d to keep the %s terminal visible.",
-            prefix, recovery->old_scale, recovery->new_scale,
-            sdl_min_terminal_mode_name(recovery->new_mode));
+            ui_text("%s: reduced main view scale from %d to %d to keep the %s terminal visible."),
+            ui_text(prefix), recovery->old_scale, recovery->new_scale,
+            ui_text(sdl_min_terminal_mode_name(recovery->new_mode)));
     }
 }
 
@@ -6022,7 +6023,7 @@ void sdl_append_issue_line(char* buf, size_t buflen, const char* line)
 
     if (buf[0])
         SDL_strlcat(buf, "\n", buflen);
-    SDL_strlcat(buf, line, buflen);
+    SDL_strlcat(buf, ui_text(line), buflen);
 }
 
 bool sdl_recover_layout_for_current_window(const char* reason,
@@ -6122,15 +6123,15 @@ bool sdl_prompt_reset_sdl_defaults(const char* issue_summary,
     };
     SDL_MessageBoxButtonData buttons[] = {
         { SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT,
-            SDL_STARTUP_KEEP_RECOVERED, "Keep Recovered Settings" },
+            SDL_STARTUP_KEEP_RECOVERED, ui_text("Keep Recovered Settings") },
         { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT,
-            SDL_STARTUP_LOAD_DEFAULTS, "Load Defaults" },
+            SDL_STARTUP_LOAD_DEFAULTS, ui_text("Load Defaults") },
     };
-    char message[SDL_STARTUP_ISSUE_MAX + 256];
+    char message[SDL_STARTUP_ISSUE_MAX + 512];
     SDL_MessageBoxData messagebox = {
         .flags = SDL_MESSAGEBOX_WARNING | SDL_MESSAGEBOX_BUTTONS_LEFT_TO_RIGHT,
         .window = g_state.window,
-        .title = "SDL Config Recovery",
+        .title = ui_text("SDL Config Recovery"),
         .message = message,
         .numbuttons = (int)(sizeof(buttons) / sizeof(buttons[0])),
         .buttons = buttons,
@@ -6142,7 +6143,7 @@ bool sdl_prompt_reset_sdl_defaults(const char* issue_summary,
         return false;
 
     strnfmt(message, sizeof(message),
-        "Sil-more adjusted your SDL settings so the game can start:\n\n%s\n\nLoad default SDL settings now? You can keep the recovered settings and change them later from General Settings.",
+        ui_text("Sil-more adjusted your SDL settings so the game can start:\n\n%s\n\nLoad default SDL settings now? You can keep the recovered settings and change them later from General Settings."),
         issue_summary);
 
     if (!SDL_ShowMessageBox(&messagebox, &button_id)) {
@@ -6183,26 +6184,26 @@ bool sdl_prompt_mobile_startup_portrait_mode(void)
             SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT
                 | SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT,
             SDL_STARTUP_ORIENTATION_LANDSCAPE,
-            "Landscape",
+            ui_text("Landscape"),
         },
         {
             0,
             SDL_STARTUP_ORIENTATION_PORTRAIT,
-            "Portrait",
+            ui_text("Portrait"),
         },
     };
     SDL_MessageBoxData messagebox = {
         .flags = SDL_MESSAGEBOX_INFORMATION
             | SDL_MESSAGEBOX_BUTTONS_LEFT_TO_RIGHT,
         .window = g_state.window,
-        .title = "Choose Orientation",
-        .message =
+        .title = ui_text("Choose Orientation"),
+        .message = ui_text(
             "Choose how Sil-More should use your screen.\n\n"
             "Portrait is recommended for a more book-style appearance and "
             "one-handed movement.\n"
             "Landscape offers more traditional two-handed gameplay.\n\n"
             "You can change this later in Options > Display and Layout > "
-            "Orientation.",
+            "Orientation."),
         .numbuttons = (int)(sizeof(buttons) / sizeof(buttons[0])),
         .buttons = buttons,
         .colorScheme = NULL,
@@ -6234,14 +6235,14 @@ bool sdl_prompt_mobile_startup_bigger_font(void)
     SDL_MessageBoxButtonData buttons[] = {
         {SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT
             | SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT,
-            NORMAL_FONT, "Normal font (recommended)"},
-        {0, BIG_FONT, "Big font"},
+            NORMAL_FONT, ui_text("Normal font (recommended)")},
+        {0, BIG_FONT, ui_text("Big font")},
     };
     SDL_MessageBoxData messagebox = {
         .flags = SDL_MESSAGEBOX_INFORMATION | SDL_MESSAGEBOX_BUTTONS_LEFT_TO_RIGHT,
         .window = g_state.window,
-        .title = "Choose Font Size",
-        .message = "Normal font is recommended for a more beautiful game.\n\n"
+        .title = ui_text("Choose Font Size"),
+        .message = ui_text("Normal font is recommended for a more beautiful game.\n\n"
             "Big font makes the game less beautiful, but can help if smaller "
             "text is difficult for you to read.\n\n"
             "You can always change this in Options > Text Options > "
@@ -6250,7 +6251,7 @@ bool sdl_prompt_mobile_startup_bigger_font(void)
             "Big font shows a B button in menu corners. Tap B to switch "
             "that menu between normal and big text in real time. "
             "Normal font starts with B hidden. You can turn B on or off "
-            "in the same Big Font settings.",
+            "in the same Big Font settings."),
         .numbuttons = N_ELEMENTS(buttons),
         .buttons = buttons,
     };
@@ -6274,12 +6275,20 @@ static bool sdl_startup_input_text(SDL_Renderer* renderer, TTF_Font* font,
     const char* text, float x, float y)
 {
     SDL_Color color = {235, 235, 235, 255};
-    SDL_Surface* surface = TTF_RenderText_Blended(font, text, 0, color);
+    SDL_Surface* surface = TTF_RenderText_Blended(font, ui_text(text), 0, color);
     if (!surface)
         return false;
     SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
     SDL_FRect rect = {SDL_roundf(x), SDL_roundf(y),
         (float)surface->w, (float)surface->h};
+    /* Localized labels share the startup dialog's 640px logical viewport. */
+    if (rect.w > 640.0f - 2.0f * x)
+    {
+        float scale = (640.0f - 2.0f * x) / rect.w;
+        rect.y += rect.h * (1.0f - scale) / 2.0f;
+        rect.w *= scale;
+        rect.h *= scale;
+    }
     SDL_DestroySurface(surface);
     if (!texture)
         return false;
@@ -6308,7 +6317,7 @@ sdl_startup_device_class sdl_prompt_desktop_startup_input_device(
     bool failed = false;
 
     *remember_choice = false;
-    if (!SDL_CreateWindowAndRenderer("Choose Input", 640, 304,
+    if (!SDL_CreateWindowAndRenderer(ui_text("Choose Input"), 640, 304,
             SDL_WINDOW_HIGH_PIXEL_DENSITY, &window, &renderer))
         goto failure;
     if (!SDL_SetRenderLogicalPresentation(renderer, 640, 304,

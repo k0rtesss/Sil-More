@@ -2221,7 +2221,7 @@ extern void do_cmd_options_aux(int page, cptr info)
             }
             else if (page == INTERFACE_PAGE && opt[i] >= IFACE_PANE_ROW_BASE)
             {
-                char value_str[32];
+                char value_str[80];
                 const struct iface_pane_row* prow =
                     &pane_rows[opt[i] - IFACE_PANE_ROW_BASE];
 
@@ -2394,7 +2394,7 @@ extern void do_cmd_options_aux(int page, cptr info)
             else if (opt[i] == OPT_running_delay)
             {
                 char value_str[32];
-                strnfmt(value_str, sizeof(value_str), "%d ms",
+                strnfmt(value_str, sizeof(value_str), ui_text("%d ms"),
                     op_ptr->running_delay_ms);
                 option_menu_format_line(buf, sizeof(buf), option_menu_label(opt[i]),
                     value_str);
@@ -3493,8 +3493,8 @@ static void format_font_size_value(char* buf, size_t buflen, int raw, int effect
         return;
     }
 
-    strnfmt(long_buf, sizeof(long_buf), "auto (%d)", effective);
-    strnfmt(medium_buf, sizeof(medium_buf), "auto %d", effective);
+    strnfmt(long_buf, sizeof(long_buf), ui_text("auto (%d)"), effective);
+    strnfmt(medium_buf, sizeof(medium_buf), ui_text("auto %d"), effective);
     strnfmt(short_buf, sizeof(short_buf), "a%d", effective);
     settings_ui_fit_text(buf, buflen,
         settings_ui_pick_label(max_chars, long_buf, medium_buf, short_buf),
@@ -4901,7 +4901,7 @@ static void do_cmd_supporting_pane_font_editor(bool* settings_changed)
                 settings_ui_format_field(font_field, sizeof(font_field), font_value,
                     i == sel);
                 strnfmt(label_buf, sizeof(label_buf), "%s %s", type_label,
-                    enabled ? "on" : "off");
+                    ui_text(enabled ? "on" : "off"));
                 settings_ui_format_pair_line(line_buf, sizeof(line_buf), label_buf,
                     font_field, row_width, 6);
                 {
@@ -4916,14 +4916,14 @@ static void do_cmd_supporting_pane_font_editor(bool* settings_changed)
             }
 
             {
-                char fdesc[160];
+                char fdesc[320];
                 enum pane_type ftype =
                     (enum pane_type)get_sdl_pane_type(pane_indices[sel]);
 
                 strnfmt(fdesc, sizeof(fdesc),
-                    "Font size for the %s pane. Left/Right adjusts it; 0 (or "
-                    "the row's Reset) uses the automatic size.",
-                    pane_type_name(ftype));
+                    ui_text("Font size for the %s pane. Left/Right adjusts it; 0 (or "
+                    "the row's Reset) uses the automatic size."),
+                    ui_text(pane_type_name(ftype)));
                 sdl_character_sheet_screen_set_select_description(fdesc);
                 sdl_character_sheet_screen_commit_select(sel);
             }
@@ -5385,7 +5385,7 @@ static void iface_format_ms_value(char* buf, size_t buflen, int ms)
     if (ms < 0)
         ms = 0;
     tenths = (ms + 50) / 100;
-    strnfmt(buf, buflen, "%d.%ds", tenths / 10, tenths % 10);
+    strnfmt(buf, buflen, ui_text("%d.%ds"), tenths / 10, tenths % 10);
 }
 
 static cptr iface_pane_row_label(const struct iface_pane_row* row)
@@ -5558,8 +5558,8 @@ static void iface_pane_row_value(const struct iface_pane_row* row, char* buf,
         break;
     case IFACE_PANE_FIELD_PLACEMENT:
         strnfmt(buf, buflen, "%s %d",
-            pane_placement_display_name(
-                (enum pane_placement)get_sdl_pane_where(idx)),
+            ui_text(pane_placement_display_name(
+                (enum pane_placement)get_sdl_pane_where(idx))),
             get_sdl_pane_stack_order(idx));
         break;
     case IFACE_PANE_FIELD_FONT:
@@ -5776,7 +5776,7 @@ static bool iface_pane_row_pick_value(const struct iface_pane_row* row,
                 choices[count].value = placements[i]
                     * IFACE_PANE_PLACEMENT_ORDER_STRIDE + order;
                 strnfmt(labels[count], sizeof(labels[count]), "%s %d",
-                    pane_placement_display_name(placements[i]), order);
+                    ui_text(pane_placement_display_name(placements[i])), order);
                 choices[count].label = labels[count];
                 count++;
             }
@@ -6613,14 +6613,14 @@ static void do_cmd_supporting_pane_layout_editor(bool* settings_changed)
             bool where_locked = supporting_pane_where_locked(idx);
             bool left_panel = (type == PANE_LEFT_PANEL);
             byte a = (i == sel) ? TERM_L_BLUE : (enabled ? TERM_WHITE : TERM_SLATE);
-            char type_buf[24];
+            char type_buf[64];
             char enabled_field[12];
-            char where_field[24];
+            char where_field[64];
             char rows_value[16];
             char rows_field[20];
             char cols_value[16];
             char cols_field[20];
-            char line_buf[128];
+            char line_buf[192];
             const char* type_label = settings_ui_pick_label(MAX(8, row_width / 3),
                 pane_type_name(type), pane_type_name(type), pane_type_short_name(type));
             const char* where_label = settings_ui_pick_label(MAX(4, row_width / 4),
@@ -6631,7 +6631,7 @@ static void do_cmd_supporting_pane_layout_editor(bool* settings_changed)
             settings_ui_fit_text(type_buf, sizeof(type_buf), type_label,
                 MAX(4, row_width / 3));
             settings_ui_format_field(enabled_field, sizeof(enabled_field),
-                enabled ? "on" : "off",
+                ui_text(enabled ? "on" : "off"),
                 !enabled_locked && i == sel && field == 0);
             settings_ui_format_field(where_field, sizeof(where_field), where_label,
                 !where_locked && i == sel && field == 1);
@@ -6662,7 +6662,7 @@ static void do_cmd_supporting_pane_layout_editor(bool* settings_changed)
                 strnfmt(line_buf, sizeof(line_buf), "%s %s %s",
                     type_buf, where_field, enabled_field);
             else
-                strnfmt(line_buf, sizeof(line_buf), "%s %s %s r%s c%s",
+                strnfmt(line_buf, sizeof(line_buf), ui_text("%s %s %s r%s c%s"),
                     type_buf, where_field, enabled_field, rows_field,
                     cols_field);
             settings_semantic_add_row(i, line_buf, a);
@@ -7054,12 +7054,12 @@ static void touch_pane_action_label_for_panel(int panel, int binding, char* buf,
     }
 
     if (binding == GAMEPAD_BIND_SHIFT) {
-        char panel_name[SDL_TOUCH_PANE_LABEL_LEN];
+        char panel_name[96];
         get_sdl_touch_pane_panel_name((panel == SDL_TOUCH_PANE_PANEL_SECOND)
                 ? SDL_TOUCH_PANE_PANEL_MAIN
                 : SDL_TOUCH_PANE_PANEL_SECOND,
             panel_name, sizeof(panel_name));
-        strnfmt(buf, buflen, "Switch to %s", panel_name);
+        strnfmt(buf, buflen, ui_text("Switch to %s"), panel_name);
         return;
     }
 
@@ -8186,9 +8186,9 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
         for (int i = 0; i < total_rows; i++)
         {
             char action_buf[80];
-            char label_buf[SDL_TOUCH_PANE_LABEL_LEN];
-            char left_buf[64];
-            char line_buf[128];
+            char label_buf[96];
+            char left_buf[144];
+            char line_buf[SDL_SELECT_ROW_LABEL_LEN];
             byte a = (i == highlight) ? TERM_L_BLUE : TERM_WHITE;
 
             int button_index = touch_pane_row_button_index(i);
@@ -8210,9 +8210,9 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
                     get_sdl_touch_pane_slot_name(button_index));
 
             settings_ui_format_pair_line(line_buf, sizeof(line_buf), left_buf,
-                action_buf, row_width, 14);
+                ui_text(action_buf), row_width, 14);
             {
-                char semantic_line[160];
+                char semantic_line[SDL_SELECT_ROW_LABEL_LEN];
 
                 settings_semantic_line_from_menu_line(semantic_line,
                     sizeof(semantic_line), line_buf);
@@ -8223,8 +8223,8 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
         }
 
         {
-            char panel_name[SDL_TOUCH_PANE_LABEL_LEN];
-            char info_buf[96];
+            char panel_name[96];
+            char info_buf[SDL_SELECT_ROW_LABEL_LEN];
 
             get_sdl_touch_pane_panel_name(panel, panel_name, sizeof(panel_name));
             strnfmt(info_buf, sizeof(info_buf), ui_text("Editing %s panel%s"),
@@ -8417,8 +8417,8 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
             const int* choices;
             int picked;
             int current;
-            char panel_name[SDL_TOUCH_PANE_LABEL_LEN];
-            char title[96];
+            char panel_name[96];
+            char title[160];
 
             if (button_index < 0)
                 break;
@@ -8452,13 +8452,13 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
         case 'l':
         case 'L':
         {
-            char prompt[96];
-            char prompt_long[96];
-            char prompt_medium[96];
-            char prompt_short[64];
-            char current_label[SDL_TOUCH_PANE_LABEL_LEN];
+            char prompt[192];
+            char prompt_long[192];
+            char prompt_medium[192];
+            char prompt_short[96];
+            char current_label[96];
             char new_label[SDL_TOUCH_PANE_LABEL_LEN];
-            char current_buf[96];
+            char current_buf[192];
             int button_index;
 
             button_index = touch_pane_row_button_index(highlight);
@@ -8469,17 +8469,17 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
 
             get_sdl_touch_pane_button_label_for_panel(panel, button_index, current_label, sizeof(current_label));
             strnfmt(prompt_long, sizeof(prompt_long),
-                "New label for %s (blank = use key label): ",
+                ui_text("New label for %s (blank = use key label): "),
                 get_sdl_touch_pane_slot_name(button_index));
             strnfmt(prompt_medium, sizeof(prompt_medium),
-                "New label for %s (blank = default): ",
+                ui_text("New label for %s (blank = default): "),
                 get_sdl_touch_pane_slot_name(button_index));
-            strnfmt(prompt_short, sizeof(prompt_short), "Label for %s: ",
+            strnfmt(prompt_short, sizeof(prompt_short), ui_text("Label for %s: "),
                 get_sdl_touch_pane_slot_name(button_index));
             strnfmt(prompt, sizeof(prompt), "%s",
                 settings_ui_pick_label(settings_ui_line_width(0),
                     prompt_long, prompt_medium, prompt_short));
-            strnfmt(current_buf, sizeof(current_buf), "Current label: %s", current_label);
+            strnfmt(current_buf, sizeof(current_buf), ui_text("Current label: %s"), current_label);
             settings_ui_put_fitted(4, 2, TERM_SLATE, current_buf);
             new_label[0] = '\0';
             settings_semantic_menu_hide();
@@ -8502,10 +8502,10 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
         case 'h':
         case 'H':
         {
-            char prompt[96];
-            char current_name[SDL_TOUCH_PANE_LABEL_LEN];
+            char prompt[192];
+            char current_name[96];
             char new_name[SDL_TOUCH_PANE_LABEL_LEN];
-            char current_buf[96];
+            char current_buf[192];
 
             get_sdl_touch_pane_panel_name(panel, current_name, sizeof(current_name));
             strnfmt(prompt, sizeof(prompt), "%s",
@@ -8513,7 +8513,7 @@ static void do_cmd_touch_pane_button_editor(bool* settings_changed)
                     "Name for current panel (blank = default): ",
                     "Panel name (blank = default): ",
                     "Panel name: "));
-            strnfmt(current_buf, sizeof(current_buf), "Current panel name: %s", current_name);
+            strnfmt(current_buf, sizeof(current_buf), ui_text("Current panel name: %s"), current_name);
             settings_ui_put_fitted(4, 2, TERM_SLATE, current_buf);
             new_name[0] = '\0';
             settings_semantic_menu_hide();
@@ -8594,7 +8594,7 @@ static void do_cmd_touch_top_widget_button_editor(bool* settings_changed)
         {
             char action_buf[80];
             char button_buf[32];
-            char line_buf[128];
+            char line_buf[SDL_SELECT_ROW_LABEL_LEN];
             byte a = (i == highlight) ? TERM_L_BLUE : TERM_WHITE;
             cptr label = button_buf;
             int slot = i;
@@ -8610,9 +8610,9 @@ static void do_cmd_touch_top_widget_button_editor(bool* settings_changed)
             strnfmt(button_buf, sizeof(button_buf), ui_text("Quick Access %d"),
                 slot + 1);
             settings_ui_format_pair_line(line_buf, sizeof(line_buf),
-                label, action_buf, row_width, 24);
+                label, ui_text(action_buf), row_width, 24);
             {
-                char semantic_line[160];
+                char semantic_line[SDL_SELECT_ROW_LABEL_LEN];
 
                 settings_semantic_line_from_menu_line(semantic_line,
                     sizeof(semantic_line), line_buf);
@@ -8624,7 +8624,7 @@ static void do_cmd_touch_top_widget_button_editor(bool* settings_changed)
 
         settings_semantic_add_pair_row(SETTINGS_CLICK_QUICK_ACCESS_ADD_CELL,
             ui_text("Add Cell"), total_rows >= SDL_TOUCH_TOP_PANEL_CELL_COUNT_MAX
-                ? "Max" : "+1",
+                ? ui_text("Max") : "+1",
             total_rows >= SDL_TOUCH_TOP_PANEL_CELL_COUNT_MAX
                 ? TERM_SLATE : TERM_UMBER);
         settings_semantic_add_pair_row(SETTINGS_CLICK_RESET_SELECTED,
@@ -8795,7 +8795,7 @@ static void do_cmd_touch_thumb_button_editor(bool* settings_changed)
         for (int i = 0; i < total_rows; i++)
         {
             char action_buf[80];
-            char line_buf[128];
+            char line_buf[SDL_SELECT_ROW_LABEL_LEN];
             const char* label;
             byte a = (i == highlight) ? TERM_L_BLUE : TERM_WHITE;
 
@@ -8815,9 +8815,9 @@ static void do_cmd_touch_thumb_button_editor(bool* settings_changed)
             }
 
             settings_ui_format_pair_line(line_buf, sizeof(line_buf),
-                label, action_buf, row_width, 24);
+                ui_text(label), ui_text(action_buf), row_width, 24);
             {
-                char semantic_line[160];
+                char semantic_line[SDL_SELECT_ROW_LABEL_LEN];
 
                 settings_semantic_line_from_menu_line(semantic_line,
                     sizeof(semantic_line), line_buf);
@@ -8998,7 +8998,7 @@ static void do_cmd_touch_button_settings(bool* settings_changed)
         settings_semantic_menu_begin("Touch Buttons Config", highlight);
 
         for (int i = 0; i < TOUCH_BUTTON_MENU_COUNT; i++) {
-            char line_buf[128];
+            char line_buf[SDL_SELECT_ROW_LABEL_LEN];
             byte a = (i == highlight) ? TERM_L_BLUE : TERM_WHITE;
 
             settings_ui_fit_text(line_buf, sizeof(line_buf), ui_text(labels[i]), row_width);
@@ -9122,7 +9122,7 @@ static void do_cmd_touch_profile_settings(bool* settings_changed)
         for (int i = 0; i < (int)N_ELEMENTS(profiles); i++)
         {
             char action_buf[32];
-            char line_buf[128];
+            char line_buf[SDL_SELECT_ROW_LABEL_LEN];
             byte a = (i == highlight) ? TERM_L_BLUE : TERM_WHITE;
 
             SDL_strlcpy(action_buf,
@@ -9131,7 +9131,7 @@ static void do_cmd_touch_profile_settings(bool* settings_changed)
             settings_ui_format_pair_line(line_buf, sizeof(line_buf),
                 ui_text(touch_profile_label(profiles[i])), ui_text(action_buf), row_width, 10);
             {
-                char semantic_line[160];
+                char semantic_line[SDL_SELECT_ROW_LABEL_LEN];
 
                 settings_semantic_line_from_menu_line(semantic_line,
                     sizeof(semantic_line), line_buf);
@@ -9425,7 +9425,7 @@ static void do_cmd_touch_control_settings(bool* settings_changed)
         for (int i = 0; i < total_rows; i++)
         {
             char action_buf[80];
-            char line_buf[128];
+            char line_buf[SDL_SELECT_ROW_LABEL_LEN];
             byte a = (i == highlight) ? TERM_L_BLUE : TERM_WHITE;
 
             if (i == TOUCH_CONTROL_PANE_ENABLED) {
@@ -9482,7 +9482,7 @@ static void do_cmd_touch_control_settings(bool* settings_changed)
             settings_ui_format_pair_line(line_buf, sizeof(line_buf),
                 ui_text(touch_control_row_name(i)), ui_text(action_buf), row_width, 24);
             {
-                char semantic_line[160];
+                char semantic_line[SDL_SELECT_ROW_LABEL_LEN];
 
                 settings_semantic_line_from_menu_line(semantic_line,
                     sizeof(semantic_line), line_buf);
@@ -12121,7 +12121,12 @@ static void controller_combo_binding_short_label(int modifier_type,
 
 static const char* controller_gamepad_button_label(int button)
 {
-    return sdl_gamepad_button_label(button);
+    cptr label = sdl_gamepad_button_label(button);
+    /* These are printed PlayStation button names, not menu commands. */
+    if (sdl_gamepad_playstation_prompts()
+        && (button == SDL_GAMEPAD_BUTTON_START || button == SDL_GAMEPAD_BUTTON_BACK))
+        return label;
+    return ui_text(label);
 }
 
 static int controller_dpad_diagonal_delay_count(void)
@@ -12185,12 +12190,12 @@ static void controller_adjust_setting(int setting_id, int delta)
 
 static const char* controller_gamepad_button_short_label(int button)
 {
-    return sdl_gamepad_button_short_label(button);
+    return ui_text(sdl_gamepad_button_short_label(button));
 }
 
 static const char* controller_gamepad_trigger_label(int index)
 {
-    return sdl_gamepad_trigger_label(index);
+    return ui_text(sdl_gamepad_trigger_label(index));
 }
 
 static const char* controller_gamepad_trigger_short_label(int index)
@@ -12201,12 +12206,12 @@ static const char* controller_gamepad_trigger_short_label(int index)
 static const char* controller_gamepad_stick_dir_label(int type, int dir,
     bool short_label)
 {
-    return sdl_gamepad_stick_dir_label(type, dir, short_label);
+    return ui_text(sdl_gamepad_stick_dir_label(type, dir, short_label));
 }
 
 static const char* controller_gamepad_combo_label(void)
 {
-    return sdl_gamepad_playstation_prompts() ? "L1+R1 Combo" : "LB+RB Combo";
+    return ui_text(sdl_gamepad_playstation_prompts() ? "L1+R1 Combo" : "LB+RB Combo");
 }
 
 static void controller_binding_label_ex(int type, int id, char* buf,
@@ -12665,8 +12670,8 @@ static int controller_combo_action_binding_count(int binding, int* out_modifier_
 static void controller_combo_binding_label(int modifier_type, int modifier_id,
     int type, int id, char* buf, size_t buflen)
 {
-    char mod_buf[48];
-    char base_buf[48];
+    char mod_buf[80];
+    char base_buf[80];
 
     if (!buf || !buflen)
         return;
@@ -12696,7 +12701,7 @@ static void controller_action_binding_label(int binding, char* buf, size_t bufle
     if (!buf || !buflen)
         return;
 
-    char binding_buf[48];
+    char binding_buf[160];
     int type = 0;
     int id = 0;
     int mod_type = 0;
@@ -12709,7 +12714,7 @@ static void controller_action_binding_label(int binding, char* buf, size_t bufle
     int total_count = direct_count + combo_count;
 
     if (total_count <= 0) {
-        SDL_strlcpy(buf, "(unbound)", buflen);
+        SDL_strlcpy(buf, ui_text("(unbound)"), buflen);
     } else if (total_count == 1 && direct_count == 1) {
         controller_binding_label(type, id, buf, buflen);
     } else if (total_count == 1) {
@@ -12937,11 +12942,11 @@ static void controller_entry_value(const controller_entry* entry, char* buf, siz
         } else if (entry->id == CONTROLLER_SETTING_LEFT_DELAY
             || entry->id == CONTROLLER_SETTING_RIGHT_DELAY) {
             int stick = entry->id == CONTROLLER_SETTING_LEFT_DELAY ? 0 : 1;
-            strnfmt(buf, buflen, "%d ms", get_sdl_gamepad_stick_delay_ms(stick));
+            strnfmt(buf, buflen, ui_text("%d ms"), get_sdl_gamepad_stick_delay_ms(stick));
         } else if (entry->id == CONTROLLER_SETTING_DPAD_DIAGONAL_DELAY) {
             int delay = get_sdl_gamepad_dpad_diagonal_delay_ms();
 
-            strnfmt(buf, buflen, "%d ms", delay);
+            strnfmt(buf, buflen, ui_text("%d ms"), delay);
         } else {
             SDL_strlcpy(buf, "(unknown)", buflen);
         }
@@ -13288,9 +13293,9 @@ void do_cmd_controller_settings(void)
     screen_save();
 
     while (!done) {
-        char value_buf[64];
+        char value_buf[160];
         char detail_value_buf[512];
-        char line_buf[128];
+        char line_buf[256];
         bool steamdeck = steamdeck_controls_active();
         int row_width;
 
@@ -13306,10 +13311,11 @@ void do_cmd_controller_settings(void)
         for (int i = 0; i < entry_count; i++) {
             controller_entry_value(&entries[i], value_buf, sizeof(value_buf));
             settings_ui_format_pair_line(line_buf, sizeof(line_buf), ui_text(entries[i].label),
-                ui_text(value_buf), row_width, 12);
+                entries[i].type == CONTROLLER_ENTRY_ACTION ? value_buf : ui_text(value_buf),
+                row_width, 12);
 
             {
-                char semantic_line[160];
+                char semantic_line[256];
 
                 settings_semantic_line_from_menu_line(semantic_line,
                     sizeof(semantic_line), line_buf);
@@ -13507,10 +13513,10 @@ void do_cmd_controller_settings(void)
             } else if (entry->type == CONTROLLER_ENTRY_CYCLE) {
                 controller_adjust_setting(entry->id, 1);
             } else {
-                char prompt[80];
-                char prompt_long[96];
-                char prompt_medium[80];
-                char prompt_short[64];
+                char prompt[320];
+                char prompt_long[320];
+                char prompt_medium[224];
+                char prompt_short[160];
                 int cap_type = 0;
                 int cap_id = 0;
                 int cap_modifier = GAMEPAD_BIND_NONE;

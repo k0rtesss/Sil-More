@@ -70,7 +70,7 @@ static int debug_overlay_choose_index(cptr title, cptr desc,
 {
     int page = 0;
     int page_count;
-    cptr base_desc = desc;
+    cptr base_desc = ui_text(desc);
 
     if (!entries || count <= 0)
         return -1;
@@ -102,7 +102,7 @@ static int debug_overlay_choose_index(cptr title, cptr desc,
         if (page_count > 1 && page > 0)
         {
             strnfmt(nav_labels[0], sizeof(nav_labels[0]),
-                "Previous page (%d/%d)", page, page_count);
+                ui_text("Previous page (%d/%d)"), page, page_count);
             options[option_count].key = '<';
             options[option_count].label = nav_labels[0];
             options[option_count].attr = TERM_SLATE;
@@ -114,7 +114,7 @@ static int debug_overlay_choose_index(cptr title, cptr desc,
         if (page_count > 1 && page + 1 < page_count)
         {
             strnfmt(nav_labels[1], sizeof(nav_labels[1]),
-                "Next page (%d/%d)", page + 2, page_count);
+                ui_text("Next page (%d/%d)"), page + 2, page_count);
             options[option_count].key = '>';
             options[option_count].label = nav_labels[1];
             options[option_count].attr = TERM_SLATE;
@@ -127,12 +127,12 @@ static int debug_overlay_choose_index(cptr title, cptr desc,
         {
             if (base_desc && base_desc[0])
             {
-                strnfmt(page_desc, sizeof(page_desc), "%s Page %d of %d.",
+                strnfmt(page_desc, sizeof(page_desc), ui_text("%s Page %d of %d."),
                     base_desc, page + 1, page_count);
             }
             else
             {
-                strnfmt(page_desc, sizeof(page_desc), "Page %d of %d.",
+                strnfmt(page_desc, sizeof(page_desc), ui_text("Page %d of %d."),
                     page + 1, page_count);
             }
             desc = page_desc;
@@ -217,7 +217,7 @@ static long debug_overlay_clamp_long(long value, long min, long max)
 static void debug_overlay_number_draw(cptr title, cptr desc, long current,
     long initial, long min, long max, cptr entry)
 {
-    char line[96];
+    char line[160];
     char desc_buf[480];
     bool has_max = (max >= min);
 
@@ -226,24 +226,25 @@ static void debug_overlay_number_draw(cptr title, cptr desc, long current,
     ui_menu_click_set_outside_cancel_enabled(true);
     ui_menu_click_set_touch_category(SDL_TOUCH_MENU_CATEGORY_OTHER);
 
-    sdl_question_menu_begin(title);
+    sdl_question_menu_begin(ui_text(title));
+    desc = ui_text(desc);
 
     if (has_max)
     {
-        strnfmt(desc_buf, sizeof(desc_buf), "%s%sRange: %ld to %ld.",
+        strnfmt(desc_buf, sizeof(desc_buf), ui_text("%s%sRange: %ld to %ld."),
             desc && desc[0] ? desc : "",
             desc && desc[0] ? " " : "", min, max);
     }
     else
     {
-        strnfmt(desc_buf, sizeof(desc_buf), "%s%sMinimum: %ld.",
+        strnfmt(desc_buf, sizeof(desc_buf), ui_text("%s%sMinimum: %ld."),
             desc && desc[0] ? desc : "",
             desc && desc[0] ? " " : "", min);
     }
     sdl_question_menu_set_desc(desc_buf);
 
-    strnfmt(line, sizeof(line), "Set to %s%ld",
-        entry && entry[0] && !streq(entry, "-") ? "typed " : "", current);
+    strnfmt(line, sizeof(line), ui_text("Set to %s%ld"),
+        entry && entry[0] && !streq(entry, "-") ? ui_text("typed ") : "", current);
     sdl_question_menu_add_entry(DEBUG_NUMBER_ACCEPT, "", line, TERM_L_BLUE);
 
     sdl_question_menu_add_entry(DEBUG_NUMBER_PLUS_1, "+)", "+1",
@@ -259,7 +260,7 @@ static void debug_overlay_number_draw(cptr title, cptr desc, long current,
     sdl_question_menu_add_entry(DEBUG_NUMBER_MINUS_100, "", "-100",
         TERM_L_WHITE);
 
-    strnfmt(line, sizeof(line), "Reset to %ld", initial);
+    strnfmt(line, sizeof(line), ui_text("Reset to %ld"), initial);
     sdl_question_menu_add_entry(DEBUG_NUMBER_DEFAULT, "r)", line,
         TERM_SLATE);
     sdl_question_menu_add_entry(DEBUG_NUMBER_CANCEL, "", ui_text("Cancel"),
@@ -496,6 +497,14 @@ static bool debug_overlay_arg_or_long(cptr title, cptr desc, long initial,
     return debug_overlay_get_long(title, desc, initial, min, max, out);
 }
 
+/* Preserve the numeric ID, even for long translated names. */
+#define DEBUG_CHOICE_LABEL_BYTES 384
+static void debug_overlay_name_id(char* label, cptr name, int id)
+{
+    int bytes = utf8_safe_prefix_len(name, DEBUG_CHOICE_LABEL_BYTES - 16);
+    strnfmt(label, DEBUG_CHOICE_LABEL_BYTES, "%.*s (%d)", bytes, name, id);
+}
+
 static int debug_overlay_choose_artefact(void)
 {
     debug_menu_entry* entries;
@@ -509,7 +518,7 @@ static int debug_overlay_choose_artefact(void)
         return 0;
 
     entries = mem_alloc_array(z_info->art_max, debug_menu_entry);
-    labels = mem_alloc_array(z_info->art_max * 96, char);
+    labels = mem_alloc_array(z_info->art_max * DEBUG_CHOICE_LABEL_BYTES, char);
     indices = mem_alloc_array(z_info->art_max, int);
     if (!entries || !labels || !indices)
     {
@@ -528,9 +537,24 @@ static int debug_overlay_choose_artefact(void)
         if (a_ptr->tval + a_ptr->sval == 0)
             continue;
 
-        char* label = labels + (count * 96);
-
-        strnfmt(label, 96, "%s (%d)", a_ptr->name, i);
+        char* label = labels + count * DEBUG_CHOICE_LABEL_BYTES;
+        /* This chooser names the artefact, not its base item. Strip the
+         * catalogue's noun slot without constructing an item or rolling RNG. */
+        cptr pattern = !adult_rand_artefacts && i < z_info->art_norm_max
+            ? item_entry("A", i, false) : NULL;
+        cptr slot = pattern ? strchr(pattern, '#') : NULL;
+        char translated[512];
+        cptr name = a_ptr->name;
+        if (slot)
+        {
+            strnfmt(translated, sizeof(translated), "%.*s%s",
+                (int)(slot - pattern), pattern, slot + 1 + strspn(slot + 1, " "));
+            size_t len = strlen(translated);
+            while (len && translated[len - 1] == ' ')
+                translated[--len] = '\0';
+            if (len) name = translated;
+        }
+        debug_overlay_name_id(label, name, i);
         entries[count].key = 0;
         entries[count].command = 0;
         entries[count].label = label;
@@ -564,7 +588,7 @@ static int debug_overlay_choose_monster_race(void)
         return 0;
 
     entries = mem_alloc_array(z_info->r_max, debug_menu_entry);
-    labels = mem_alloc_array(z_info->r_max * 96, char);
+    labels = mem_alloc_array(z_info->r_max * DEBUG_CHOICE_LABEL_BYTES, char);
     indices = mem_alloc_array(z_info->r_max, int);
     if (!entries || !labels || !indices)
     {
@@ -581,9 +605,8 @@ static int debug_overlay_choose_monster_race(void)
         if (!r_ptr->name)
             continue;
 
-        char* label = labels + (count * 96);
-
-        strnfmt(label, 96, "%s (%d)", monster_display_name(i), i);
+        char* label = labels + count * DEBUG_CHOICE_LABEL_BYTES;
+        debug_overlay_name_id(label, monster_display_name(i), i);
         entries[count].key = 0;
         entries[count].command = 0;
         entries[count].label = label;
@@ -908,7 +931,7 @@ static void do_cmd_wiz_last_event(void)
     teleport_player_to(best_y, best_x);
     target_set_monster(0);
     msg_format("You teleport %s dungeon event %lu at (y=%d, x=%d).",
-        best_distance ? "near" : "to", (unsigned long)event.serial,
+        log_text(best_distance ? "near" : "to"), (unsigned long)event.serial,
         event.y, event.x);
 }
 
@@ -1143,7 +1166,7 @@ static int wiz_create_itemtype(void)
     cptr tval_desc;
     debug_menu_entry type_entries[60];
     debug_menu_entry kind_entries[60];
-    char kind_labels[60][80];
+    char kind_labels[60][DEBUG_CHOICE_LABEL_BYTES];
     int choice[60];
 
     /* Choose the base object type. */
@@ -1178,7 +1201,9 @@ static int wiz_create_itemtype(void)
                 continue;
 
             /* Get the "name" of object "i" */
-            strip_name(kind_labels[num], i);
+            if (!object_kind_translated_name(kind_labels[num],
+                    sizeof(kind_labels[num]), i))
+                strip_name(kind_labels[num], i);
 
             /* Remember the object index */
             choice[num] = i;
@@ -1191,7 +1216,7 @@ static int wiz_create_itemtype(void)
         }
     }
 
-    num = debug_overlay_choose_index(format("Create %s", tval_desc), NULL,
+    num = debug_overlay_choose_index(format(ui_text("Create %s"), ui_text(tval_desc)), NULL,
         kind_entries, num);
     if (num < 0)
         return (0);
@@ -1403,7 +1428,7 @@ static void wiz_statistics(object_type* o_ptr)
         }
 
         /* Let us know what we are doing */
-        msg_format("Creating a lot of %s items. Base level = %d.", quality,
+        msg_format("Creating a lot of %s items. Base level = %d.", log_text(quality),
             p_ptr->depth);
         message_flush();
 
@@ -1429,8 +1454,20 @@ static void wiz_statistics(object_type* o_ptr)
                     break;
                 }
 
-                /* Dump the stats */
-                prt(format(q, i, matches, better, worse, other), 0, 0);
+                /* The item description starts on row 2. Split the live
+                 * counters if a translated line exceeds the byte grid. */
+                int width;
+                Term_get_size(&width, NULL);
+                cptr stats = format(ui_text(q), i, matches, better, worse, other);
+                if ((int)strlen(stats) <= width)
+                {
+                    prt(stats, 0, 0);
+                }
+                else
+                {
+                    prt(format(ui_text("Rolls %ld, =%ld"), i, matches), 0, 0);
+                    prt(format(ui_text("+%ld -%ld other %ld"), better, worse, other), 1, 0);
+                }
                 Term_fresh();
             }
 
@@ -1535,8 +1572,8 @@ static void do_cmd_wiz_play(void)
     bool changed = false;
 
     /* Get an item */
-    q = "Play with which object? ";
-    s = "You have nothing to play with.";
+    q = ui_text("Play with which object? ");
+    s = log_text("You have nothing to play with.");
     bool old_expand = inventory_menu_set_expand_supplies(true);
     bool selected = open_inventory_item_select_menu(
         USE_EQUIP | USE_INVEN | USE_FLOOR, q, s, &item);
@@ -2775,17 +2812,17 @@ static void do_cmd_debug_orome_status(void)
     quest_type *q_ptr = &quest_info[5]; /* Oromë is quest 5 */
 
     /* Show Oromë quest state */
-    strnfmt(buf, sizeof(buf), "Oromë Quest Status: %d (0=NOT_STARTED, 1=GIVEN, 2=ACTIVE, 3=COMPLETE, 4=REWARDED)",
+    strnfmt(buf, sizeof(buf), log_text("Oromë Quest Status: %d (0=NOT_STARTED, 1=GIVEN, 2=ACTIVE, 3=COMPLETE, 4=REWARDED)"),
             p_ptr->orome_quest);
     msg_print(buf);
 
     /* Show current depth */
-    strnfmt(buf, sizeof(buf), "Current depth: %d (Oromë depth range: %d-%d)",
+    strnfmt(buf, sizeof(buf), log_text("Current depth: %d (Oromë depth range: %d-%d)"),
             p_ptr->depth, q_ptr->depth_min, q_ptr->depth_max);
     msg_print(buf);
 
     /* Show formula details */
-    strnfmt(buf, sizeof(buf), "Formula type: %d (4=LINEAR_INTERPOLATE), params=[%.3f, %.3f, %.3f, %.3f]",
+    strnfmt(buf, sizeof(buf), log_text("Formula type: %d (4=LINEAR_INTERPOLATE), params=[%.3f, %.3f, %.3f, %.3f]"),
             q_ptr->formula_type,
             q_ptr->formula_params[0], q_ptr->formula_params[1],
             q_ptr->formula_params[2], q_ptr->formula_params[3]);
@@ -2802,7 +2839,7 @@ static void do_cmd_debug_orome_status(void)
     msg_print("Triggering quest lottery manually...");
     debug_run_quest_roulette();
     int winner = debug_get_quest_lottery_winner();
-    strnfmt(buf, sizeof(buf), "Quest lottery result: %d (0=none, 1=Tulkas, 4=Nienna, 5=Oromë)", winner);
+    strnfmt(buf, sizeof(buf), log_text("Quest lottery result: %d (0=none, 1=Tulkas, 4=Nienna, 5=Oromë)"), winner);
     msg_print(buf);
 }
 
@@ -2858,10 +2895,10 @@ static cptr debug_quest_name(int quest_idx)
     quest_type* q_ptr;
 
     if (!z_info || !quest_info || !quest_name_text)
-        return "Unknown Quest";
+        return ui_text("Unknown Quest");
 
     if (quest_idx <= 0 || quest_idx >= z_info->quest_max)
-        return "Unknown Quest";
+        return ui_text("Unknown Quest");
 
     q_ptr = &quest_info[quest_idx];
 
@@ -2871,14 +2908,14 @@ static cptr debug_quest_name(int quest_idx)
     if (q_ptr->title_text && q_text)
         return q_text + q_ptr->title_text;
 
-    return "Unknown Quest";
+    return ui_text("Unknown Quest");
 }
 
 static void do_cmd_debug_show_quest_text(int quest_idx, bool completion)
 {
     int text_count = 0;
     cptr* texts;
-    char title[160];
+    char title[512];
 
     texts = completion
         ? extract_quest_completion_texts(quest_idx, &text_count)
@@ -2887,13 +2924,13 @@ static void do_cmd_debug_show_quest_text(int quest_idx, bool completion)
     if (!texts || text_count <= 0)
     {
         msg_format("Quest %d has no %s text.", quest_idx,
-            completion ? "completion" : "intro");
+            log_text(completion ? "completion" : "intro"));
         free_quest_texts(texts, text_count);
         return;
     }
 
-    strnfmt(title, sizeof(title), "Quest %d %s: %s", quest_idx,
-        completion ? "Completion" : "Intro", debug_quest_name(quest_idx));
+    strnfmt(title, sizeof(title), ui_text("Quest %d %s: %s"), quest_idx,
+        ui_text(completion ? "Completion" : "Intro"), ui_story_text(debug_quest_name(quest_idx)));
 
     quest_typewriter_menu(title, texts, text_count,
         completion ? TERM_L_GREEN : TERM_YELLOW, TERM_WHITE);

@@ -185,7 +185,7 @@ const major_blessing_type *major_blessing_def(int idx)
 cptr major_blessing_name_str(int idx)
 {
     const major_blessing_type *def = major_blessing_def(idx);
-    if (!def || !mb_name || !def->name) return "(unknown)";
+    if (!def || !mb_name || !def->name) return ui_text("(unknown)");
     return ui_story_text(mb_name + def->name);
 }
 

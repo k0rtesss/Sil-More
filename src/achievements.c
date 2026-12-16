@@ -503,8 +503,10 @@ static void unlock_achievement(int id, bool announce)
     log_info("Achievement unlocked: %s", catalogue[id].key);
     if (announce)
     {
-        char text[160];
-        strnfmt(text, sizeof(text), "Achievement unlocked: %s", catalogue[id].title);
+        /* Popups follow the interface, even when the log has its own language. */
+        char text[384];
+        strnfmt(text, sizeof(text), ui_text("Achievement unlocked: %s"),
+            ui_text(catalogue[id].title));
         msg_format("Achievement unlocked: %s", log_text(catalogue[id].title));
         sdl_popup_notification_show(text);
     }
@@ -847,20 +849,20 @@ bool sil_achievement_progress_text(int id, char* out, size_t size)
     if (!p_ptr || !character_generated || !p_ptr->playing || p_ptr->is_dead)
         return false;
     if (!sil_achievement_difficulty_allows(id)) {
-        strnfmt(out, size, "Unavailable during %s.", RUN_BLESSING_MODE_NAME);
+        strnfmt(out, size, ui_text("Unavailable during %s."), ui_story_text(RUN_BLESSING_MODE_NAME));
         return true;
     }
     switch (id)
     {
         case SIL_ACH_AT_MOST_SEVEN:
-            strnfmt(out, size, "This adventure: %u/7 Balrogs.",
+            strnfmt(out, size, ui_text("This adventure: %u/7 Balrogs."),
                 achievement_bit_count(p_ptr->achievement_balrogs));
             for (unsigned i = 0; i < N_ELEMENTS(achievement_balrogs); ++i)
             {
                 size_t used = strlen(out);
                 strnfmt(out + used, size - used, "\n[%s] %s",
                     p_ptr->achievement_balrogs & (1u << i) ? "x" : " ",
-                    achievement_balrogs[i].name);
+                    ui_text(achievement_balrogs[i].name));
             }
             return true;
         case SIL_ACH_THREE_UNTOUCHED:
@@ -868,42 +870,44 @@ bool sil_achievement_progress_text(int id, char* out, size_t size)
             unsigned count = 0;
             for (int i = 0; i < 3; ++i)
                 if (p_ptr->achievement_artefact_rings[i]) ++count;
-            strnfmt(out, size, "This adventure: %u/3 artefact rings forged.", count);
+            strnfmt(out, size, ui_text("This adventure: %u/3 artefact rings forged."), count);
             return true;
         }
         case SIL_ACH_SEVEN_TIMES_HE_CRIED:
-            strnfmt(out, size, "This adventure: %u/7 damaging blows with Ringil.",
+            strnfmt(out, size, ui_text("This adventure: %u/7 damaging blows with Ringil."),
                 (unsigned)p_ptr->achievement_ringil_wounds);
             return true;
         case SIL_ACH_NO_STEPS_REQUIRED:
-            strnfmt(out, size, "%s",
+            strnfmt(out, size, "%s", ui_text(
                 !(p_ptr->achievement_flags & SIL_ACH_RUN_STARTED)
                     ? "Route tracking is unavailable for this adventure."
                     : p_ptr->achievement_flags & SIL_ACH_RUN_CHASM_SHAFT_ROUTE
-                        ? "This adventure: route intact." : "This adventure: route broken.");
+                        ? "This adventure: route intact." : "This adventure: route broken."));
             return true;
         case SIL_ACH_THE_QUIET_ROAD:
-            strnfmt(out, size, "%s", !(p_ptr->achievement_flags & SIL_ACH_RUN_STARTED)
+            strnfmt(out, size, "%s", ui_text(!(p_ptr->achievement_flags & SIL_ACH_RUN_STARTED)
                 ? "Kill history is unavailable for this adventure."
                 : p_ptr->achievement_kills ? "This adventure: a creature has been killed."
-                    : "This adventure: no creatures killed.");
+                    : "This adventure: no creatures killed."));
             return true;
         case SIL_ACH_WORD_UNBROKEN:
-            strnfmt(out, size, "%s", !p_ptr->oath_type ? "No oath chosen."
+            strnfmt(out, size, "%s", ui_text(!p_ptr->oath_type ? "No oath chosen."
                 : oath_invalid(p_ptr->oath_type) ? "This adventure: oath broken."
-                    : "This adventure: oath unbroken.");
+                    : "This adventure: oath unbroken."));
             return true;
         case SIL_ACH_A_MAP_OF_THE_IRON_HELLS:
         {
             unsigned mask = (p_ptr->achievement_discovery_flags
                 & SIL_ACH_DISC_REGIONS) >> SIL_ACH_DISC_REGIONS_SHIFT;
             static const char* const names[] = { "Labyrinth", "Chasm", "Ice", "Fire", "Poison" };
-            strnfmt(out, size, "This run: %u/5 regions.", achievement_bit_count(mask));
+            strnfmt(out, size, ui_text("This run: %u/5 regions."), achievement_bit_count(mask));
             for (unsigned i = 0; i < N_ELEMENTS(names); ++i)
             {
                 size_t used = strlen(out);
                 strnfmt(out + used, size - used, "\n[%s] %s",
-                    mask & (1u << i) ? "x" : " ", names[i]);
+                    mask & (1u << i) ? "x" : " ",
+                    /* The region is an element, not the ranged attack command. */
+                    streq(names[i], "Fire") ? ui_story_text(names[i]) : ui_text(names[i]));
             }
             return true;
         }
@@ -914,7 +918,7 @@ bool sil_achievement_progress_text(int id, char* out, size_t size)
             unsigned count = 0;
             for (const cJSON* item = tale ? tale->child : NULL; item; item = item->next)
                 if (cJSON_IsTrue(item)) ++count;
-            strnfmt(out, size, "This Tale: %u/2 different characters have completed adventures.",
+            strnfmt(out, size, ui_text("This Tale: %u/2 different characters have completed adventures."),
                 MIN(count, 2u));
             return true;
         }

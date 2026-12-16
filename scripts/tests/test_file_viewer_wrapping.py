@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 viewer = (ROOT / "src/ui/file-viewer.c").read_text()
 utf8 = (ROOT / "src/support/utf8.c").read_text()
 utf8 = "\n".join(line for line in utf8.splitlines() if not line.startswith("#include"))
+case = (ROOT / "src/support/utf8.h").read_text()
+utf8 += "\n" + case[case.index("static inline void utf8_russian_initial_case"):case.index("#endif")]
 helpers = viewer[viewer.index("static void string_lower"):viewer.index("static void file_viewer_prompt_label")]
 functions = viewer[viewer.index("typedef struct file_viewer_redraw"):]
 harness = r"""
@@ -41,6 +43,9 @@ typedef FILE SDL_IOStream;
 #define log_debug(...) ((void)0)
 #define log_warn(...) ((void)0)
 #define SDL_strlcpy(d,s,n) snprintf(d,n,"%s",s)
+#define ui_text(s) (s)
+#define ui_render_text(s) (s)
+#define lore_copy(d,n,s) ((void)0)
 #define sdl_fopen fopen
 #define sdl_fclose fclose
 #define streq(a,b) (!strcmp(a,b))
@@ -49,8 +54,24 @@ static int width=12,height=8,frame=-1,errors=0;
 static char screens[1024][32][128];
 static byte colors[1024][32][128];
 static const char *keys,*answer="";
-/* Reflow belongs to big font; normal UI has a historical pixel comparison. */
-static bool get_sdl_menu_bigger_font(void) {return true;}
+/* Use a plain terminal first, then simulate the SDL display-cell grid. */
+static bool big=true;
+#define USE_SDL
+static bool grid_available;
+static char runs[32][128];
+static int highlighted;
+static bool sdl_menu_grid_text_reset(bool enabled) {
+    if(enabled) {memset(runs,0,sizeof(runs));highlighted=-1;}
+    return enabled && grid_available;
+}
+static bool sdl_menu_grid_text_add(int x,int y,byte attr,cptr text) {
+    assert(x>=0&&x<width&&y>=0&&y<height);
+    if(attr==TERM_YELLOW) highlighted=x;
+    assert(strlen(runs[y])+strlen(text)<sizeof(runs[y]));
+    strcat(runs[y],text);
+    return true;
+}
+static bool get_sdl_menu_bigger_font(void) {return big;}
 enum sdl_menu_font {SDL_MENU_FONT_NONE=-1,SDL_MENU_FONT_HELP};
 static enum sdl_menu_font sdl_terminal_menu_font(void) {return SDL_MENU_FONT_NONE;}
 static void sdl_push_terminal_menu_scale_for(enum sdl_menu_font menu) {}
@@ -116,6 +137,21 @@ int main(void) {
     assert(file_viewer_wrapped_rows(text,length,12)==rows);
     reset("3\033",12,6);show_buffer("\nlast",0);
     assert(!screens[0][2][0] && !strcmp(screens[1][2],"last"));
+    big=false;
+    reset("33\033",10,6);show_buffer("АБВГДЕЖЗИЙКОНЕЦ",0);
+    assert(!strcmp(screens[2][2],"КОНЕЦ"));
+    write_file("АБВГДЕЖЗИЙКОНЕЦ\n");
+    reset("33\033",10,6);show_file("viewer.txt","Test",0);
+    assert(!strcmp(screens[2][2],"КОНЕЦ"));
+    grid_available=true;
+    reset("\033",10,8);show_file("viewer.txt","Test",0);
+    assert(!strcmp(runs[2],"АБВГДЕЖЗИЙ")&&!strcmp(runs[3],"КОНЕЦ"));
+    answer="ёж";write_file("ТестЁЖслово\n");
+    reset("&\033",10,8);show_file("viewer.txt","Test",0);
+    assert(highlighted==4&&!strcmp(runs[2],"ТестЁЖслов")&&!strcmp(runs[3],"о"));
+    assert(!viewer_grid);
+    grid_available=false;
+    big=true;
 
     /* File tails and a match beyond the old visible width are reachable. */
     write_file("abcdefghijklmnopqrstuvwxTAIL\n");
@@ -162,6 +198,6 @@ with tempfile.TemporaryDirectory(prefix="sil-file-viewer-test-") as folder:
     folder = Path(folder)
     source = folder / "test.c"
     executable = folder / ("test.exe" if os.name == "nt" else "test")
-    source.write_text(harness + utf8 + helpers + functions + main)
+    source.write_text(harness + utf8 + helpers + functions + main,encoding="utf-8")
     subprocess.run([cc, "-std=c17", str(source), "-o", str(executable)], check=True, env=env)
     subprocess.run([str(executable)], cwd=folder, check=True, env=env)

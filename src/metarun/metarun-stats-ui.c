@@ -471,7 +471,7 @@ static void story_book_sdl_update(bool startup_scene,
     story_book_sdl_state *state, int restore_page, bool keep_view)
 {
     char buf[1024];
-    char line[256];
+    char line[1024];
     const char *difficulty = ui_text("Unknown");
     int win_goal = WINCON_SILMARILS;
     int required_survivors;
@@ -488,7 +488,7 @@ static void story_book_sdl_update(bool startup_scene,
     sdl_character_sheet_screen_set_book_quit_button(true);
     u64b run_blessings = startup_scene ? state->run_blessings : metarun_run_blessings(p_ptr);
     if (startup_scene) {
-        sdl_character_sheet_screen_set_book_close_label("Create character");
+        sdl_character_sheet_screen_set_book_close_label(ui_text("Create character"));
     }
 
     sdl_character_sheet_screen_add_book_contents(ui_text("I. Statistics"),
@@ -683,7 +683,7 @@ static void story_book_sdl_update(bool startup_scene,
         for (int i = state->curse_offset; i < end; i++) {
             int id = curse_ids[i];
             int stacks = story_book_curse_get(id);
-            char suffix[32] = "";
+            char suffix[96] = "";
             if (stacks > 0)
                 strnfmt(suffix, sizeof(suffix), ui_text(" (active x%d)"), stacks);
             strnfmt(line, sizeof(line), "%c %s%s",
@@ -917,7 +917,7 @@ static void story_book_sdl_toggle_easy(story_book_sdl_state *state)
         return;
     }
 
-    char description[1024];
+    char description[2048];
     const ui_question_option options[] = {
         { 'y', ui_text("Accept Nienna's Mercy"), TERM_L_GREEN, false },
         { 'n', ui_text("Keep current difficulty"), TERM_WHITE, false },

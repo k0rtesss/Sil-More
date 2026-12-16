@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "sdl/main-sdl-private.h"
 
 bool sdl_pointer_attack_mode_is_ranged(int mode)
@@ -201,7 +202,7 @@ void sdl_pointer_attack_set_mode(int mode)
         sdl_enqueue_bypassed_command(CMD_ACTIVE_WEAPON_MODE);
     }
     else
-        msg_format("%s pointer mode.", sdl_pointer_attack_mode_name(mode));
+        msg_format("%s pointer mode.", log_text(sdl_pointer_attack_mode_name(mode)));
     sdl_pointer_attack_refresh_mode_display(true);
 }
 
@@ -501,11 +502,11 @@ cptr sdl_pointer_attack_blocked_message(int mode, int kind)
     if (kind == SDL_POINTER_ATTACK_TARGET_LOCATION
         || sdl_pointer_attack_mode_is_ranged(mode))
     {
-        return "No clear shot.";
+        return ui_text("No clear shot.");
     }
     if (kind == SDL_POINTER_ATTACK_TARGET_ALTER)
-        return "No adjacent action.";
-    return "No adjacent melee target.";
+        return ui_text("No adjacent action.");
+    return ui_text("No adjacent melee target.");
 }
 
 bool sdl_pointer_attack_update_hover_grid(int map_y, int map_x,

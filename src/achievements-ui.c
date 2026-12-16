@@ -38,7 +38,7 @@ static bool platform_achievements_available(void)
 static void show_platform_achievements(void)
 {
     if (!sil_steamworks_show_achievements() && !sil_play_games_show() && !sil_game_center_show())
-        sdl_popup_notification_show("Platform achievements are currently unavailable.");
+        sdl_popup_notification_show(ui_text("Platform achievements are currently unavailable."));
 }
 
 static void build_achievement_book(int page, bool character_only)
@@ -47,7 +47,7 @@ static void build_achievement_book(int page, bool character_only)
     sdl_character_sheet_screen_begin_book(ui_text(character_only
         ? "Character achievements" : "Achievements"));
     sdl_character_sheet_screen_set_book_close_button(true);
-    sdl_character_sheet_screen_set_book_close_label(character_only ? "Done" : "Back");
+    sdl_character_sheet_screen_set_book_close_label(ui_text(character_only ? "Done" : "Back"));
     if (!character_only)
     {
         int earned = 0;
@@ -108,7 +108,7 @@ static void build_achievement_book(int page, bool character_only)
          * normal pagination and scrolling preserve the chosen readable font. */
         size_t used = strlen(text);
         strnfmt(text + used, sizeof(text) - used, "\n%s", ui_text(entry->description));
-        char progress[256];
+        char progress[512];
         if (!unlocked && revealed
             && sil_achievement_progress_text(i, progress, sizeof(progress)))
         {
@@ -133,7 +133,7 @@ static void build_achievement_book(int page, bool character_only)
     else
     {
         sdl_character_sheet_screen_add_book_paragraph_colored(
-            "Debug, cheat and practice games do not count.", TERM_SLATE);
+            ui_text("Debug, cheat and practice games do not count."), TERM_SLATE);
         cptr label = ui_text(show_hidden_requirements
             ? "Hide hidden requirements" : "Show hidden requirements");
         strnfmt(text, sizeof(text), "%s%s", label,
@@ -142,7 +142,7 @@ static void build_achievement_book(int page, bool character_only)
     }
     if (!sil_achievements_saved())
         sdl_character_sheet_screen_add_book_paragraph_colored(
-            "Some achievement progress could not be saved on this device.", TERM_L_RED);
+            ui_text("Some achievement progress could not be saved on this device."), TERM_L_RED);
     if (!character_only && platform_achievements_available())
     {
         char key[24];
@@ -150,12 +150,12 @@ static void build_achievement_book(int page, bool character_only)
             controller_prompt_label(steamdeck_secondary_key(), "Y", key, sizeof(key));
         else
             SDL_strlcpy(key, "P", sizeof(key));
-        strnfmt(text, sizeof(text), "%s achievements [%s]",
+        strnfmt(text, sizeof(text), ui_text("%s achievements [%s]"),
             sil_steamworks_active() ? "Steam" : sil_play_games_available()
                 ? "Google Play" : "Game Center", key);
         sdl_character_sheet_screen_add_book_action(text, 1);
         sdl_character_sheet_screen_add_book_paragraph_colored(
-            "Offline unlocks sync when platform services are available.", TERM_SLATE);
+            ui_text("Offline unlocks sync when platform services are available."), TERM_SLATE);
     }
     sdl_character_sheet_screen_commit_book();
     sdl_character_sheet_screen_set_book_page(page);

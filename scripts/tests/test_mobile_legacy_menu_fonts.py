@@ -31,7 +31,8 @@ parts += [function(settings,x) for x in ['int sdl_terminal_menu_font_px(',
     'static void sdl_push_terminal_menu_scale_value(',
     'void sdl_push_terminal_menu_scale_for(',
     'void sdl_push_terminal_menu_scale(', 'void sdl_pop_terminal_menu_scale(']]
-parts += [function(knowledge,x) for x in ['static int equipment_entry_wrap_take(',
+parts += [function(knowledge,x) for x in ['static int supply_text_width_n(', 'static int supply_text_width(',
+    'static int equipment_entry_wrap_take(',
     'static bool equipment_entry_wrap_next(', 'static int equipment_entry_wrapped_rows(',
     'static int supply_put_wrapped(',
     'static void knowledge_draw_status(']]
@@ -196,6 +197,7 @@ static void ui_scroll_area_set_offset_target(int *top,int max) {
 #define SDL_memcpy memcpy
 #define ABS(x) abs(x)
 #define streq(a,b) (!strcmp(a,b))
+static bool supply_grid_text;
 static int utf8_sequence_len_n(cptr text,int len) {return len>0&&*text ? 1:0;}
 static int utf8_display_width_n(cptr text,int len) {return len;}
 static int utf8_safe_prefix_len(cptr text,int len) {return len;}

@@ -35,7 +35,7 @@ extern struct sound_config g_sound_config;
 #define ABILITY_MENU_CLICK_ABILITY_BASE 2000
 #define ABILITY_MENU_SWITCH_SKILL_BASE (ABILITIES_MAX + 10)
 #define ABILITY_BROWSER_DESC_MAX_LINES 512
-#define ABILITY_BROWSER_DESC_LINE_LEN 160
+#define ABILITY_BROWSER_DESC_LINE_LEN 256
 
 static bool ability_menu_use_compact_layout(void)
 {
@@ -85,7 +85,7 @@ static int ability_menu_click_width(int text_col, int next_col, cptr label)
 
 static void ability_menu_put_exit_button(void)
 {
-    cptr label = "[Exit]";
+    cptr label = ui_text("[Exit]");
     int len = (int)strlen(label);
     int wid = Term ? Term->wid : 80;
     int col;
@@ -100,7 +100,7 @@ static void ability_menu_put_exit_button(void)
     Term_putstr(col, 0, -1, TERM_WHITE, label);
     ui_menu_click_add(ABILITY_MENU_CLICK_EXIT, col, 0, len);
     ui_menu_click_add_text_token(ABILITY_MENU_CLICK_EXIT, col, 0, label,
-        "Exit");
+        ui_text("Exit"));
 }
 
 int abilities_in_skill(int skilltype);
@@ -166,9 +166,9 @@ static void ability_menu_format_amount_line(char* buf, size_t buflen,
     cptr long_label, cptr short_label, int need, int have, int max_width)
 {
     if (max_width <= 30)
-        strnfmt(buf, buflen, "%s %d / %d", short_label, need, have);
+        strnfmt(buf, buflen, "%s %d / %d", ui_text(short_label), need, have);
     else
-        strnfmt(buf, buflen, ui_text("%d %s (you have %d)"), need, long_label, have);
+        strnfmt(buf, buflen, ui_text("%d %s (you have %d)"), need, ui_text(long_label), have);
 }
 
 static void ability_menu_append_text(char* out, size_t outsz, size_t* cur,
@@ -1669,11 +1669,11 @@ int bane_menu(int* highlight)
             }
             else if (sdl_touch_only_device_active())
             {
-                SDL_strlcpy(prompt, "Tap Back to exit", sizeof(prompt));
+                SDL_utf8strlcpy(prompt, ui_text("Tap Back to exit"), sizeof(prompt));
             }
             else
             {
-                SDL_strlcpy(prompt, "Enter Select  Esc Back",
+                SDL_utf8strlcpy(prompt, ui_text("Enter Select  Esc Back"),
                     sizeof(prompt));
             }
 
@@ -2025,11 +2025,11 @@ int oath_menu(int* highlight)
             }
             else if (sdl_touch_only_device_active())
             {
-                SDL_strlcpy(prompt, "Tap Back to exit", sizeof(prompt));
+                SDL_utf8strlcpy(prompt, ui_text("Tap Back to exit"), sizeof(prompt));
             }
             else
             {
-                SDL_strlcpy(prompt, "Enter Select  Esc Back",
+                SDL_utf8strlcpy(prompt, ui_text("Enter Select  Esc Back"),
                     sizeof(prompt));
             }
 
@@ -2196,6 +2196,8 @@ typedef struct ability_browser_desc_line
     char text[ABILITY_BROWSER_DESC_LINE_LEN];
 } ability_browser_desc_line;
 
+static bool ability_browser_grid_text;
+
 static int ability_browser_cell_width_n(cptr text, int bytes)
 {
     int safe_len;
@@ -2210,17 +2212,20 @@ static int ability_browser_cell_width_n(cptr text, int bytes)
     if (safe_len <= 0)
         return 0;
 
+    if (ability_browser_grid_text)
+        return utf8_display_width_n(text, safe_len);
+
     if (sdl_is_story_font_enabled() && !sdl_is_story_font_grid())
     {
         cell_width = sdl_get_cell_width();
         pixel_width = sdl_story_font_text_width(text, safe_len);
         if (cell_width > 0 && pixel_width > 0)
-            return (pixel_width + cell_width - 1) / cell_width;
+            return MAX(safe_len, (pixel_width + cell_width - 1) / cell_width);
     }
 
     display_width = utf8_display_width_n(text, safe_len);
 
-    return MAX(display_width, 1);
+    return MAX(display_width, safe_len);
 }
 
 static int ability_browser_utf8_prefix_len(cptr text, int max_cols)
@@ -2269,8 +2274,8 @@ static void ability_browser_fit_text(char* buf, size_t buflen, cptr text,
     }
 
     len = strlen(text);
-    display_width = utf8_display_width_n(text, (int)len);
-    if (len <= (size_t)width && display_width <= width)
+    display_width = ability_browser_cell_width_n(text, (int)len);
+    if (display_width <= width)
     {
         if (len < buflen)
         {
@@ -2300,8 +2305,7 @@ static void ability_browser_fit_text(char* buf, size_t buflen, cptr text,
 
     {
         int copy_len = ability_browser_utf8_prefix_len(text, width - 1);
-        copy_len = utf8_safe_prefix_len(text,
-            MIN(copy_len, MIN(width - 1, (int)buflen - 2)));
+        copy_len = utf8_safe_prefix_len(text, MIN(copy_len, (int)buflen - 2));
 
         SDL_memcpy(buf, text, (size_t)copy_len);
         buf[copy_len] = '\0';
@@ -2329,6 +2333,11 @@ static void ability_browser_put_fitted(int col, int row, int width, byte attr,
         width = term_wid - col;
 
     ability_browser_fit_text(fitted, sizeof(fitted), text, width);
+#ifdef USE_SDL
+    if (ability_browser_grid_text && utf8_has_non_ascii(fitted)
+        && sdl_menu_grid_text_add(col, row, attr, fitted))
+        return;
+#endif
     Term_putstr(col, row, width, attr, fitted);
 }
 
@@ -2458,8 +2467,7 @@ static int ability_browser_build_skill_tokens(ability_browser_skill_tab tabs[],
             ability_browser_skill_trait_suffix(skill));
         bytes = (int)strlen(tab->text);
         cells = ability_browser_cell_width_n(tab->text, bytes);
-        /* Term stores UTF-8 bytes even when SDL renders fewer cells. */
-        tab->width = MAX(bytes, cells);
+        tab->width = cells;
         total_width += tab->width;
     }
 
@@ -2835,8 +2843,7 @@ static int ability_browser_wrap_take(cptr text, int max_bytes, int max_cols)
         int char_len = utf8_sequence_len_n(text + bytes, remaining);
         int char_width;
 
-        /* Term_putstr also needs a grid cell for each byte. */
-        if (char_len <= 0 || char_len > remaining || bytes + char_len > max_cols)
+        if (char_len <= 0 || char_len > remaining)
             break;
 
         char_width = ability_browser_cell_width_n(text + bytes, char_len);
@@ -2853,7 +2860,9 @@ static int ability_browser_wrap_take(cptr text, int max_bytes, int max_cols)
             break;
     }
 
-    if (bytes >= max_bytes || text[bytes] == '\0' || text[bytes] == '\n'
+    /* A byte budget may end halfway through a word on a wide UTF-8 row.
+     * Only the end of the actual paragraph counts as a word boundary. */
+    if (text[bytes] == '\0' || text[bytes] == '\n'
         || text[bytes] == ' ' || text[bytes] == '\t')
         return bytes;
     if (last_space > 0)
@@ -2883,8 +2892,8 @@ static bool ability_browser_wrap_next(cptr* cursor, int width, char* line,
         return false;
     }
 
-    take = ability_browser_wrap_take(p, (int)strlen(p),
-        MIN(width, (int)line_len - 1));
+    take = ability_browser_wrap_take(p,
+        utf8_safe_prefix_len(p, (int)line_len - 1), width);
     if (take <= 0)
         return false;
     copy_len = take;
@@ -2956,7 +2965,8 @@ static void ability_desc_add_wrapped_segment(ability_browser_desc_line lines[],
             while (p[paragraph_len] && p[paragraph_len] != '\n')
                 paragraph_len++;
 
-            take = ability_browser_wrap_take(p, paragraph_len, max_width);
+            take = ability_browser_wrap_take(p, utf8_safe_prefix_len(p,
+                MIN(paragraph_len, (int)sizeof(line) - 1)), max_width);
             log_debug("ABILITY_WRAP take paragraph_bytes=%d take=%d max_width=%d preview='%.100s'",
                 paragraph_len, take, max_width, p);
             if (take <= 0)
@@ -3082,15 +3092,15 @@ static void ability_browser_build_summary(int skilltype, char* summary,
 
     if (skilltype >= 0 && skilltype < S_MAX && skilltype != S_SPC)
     {
-        strnfmt(next_skill, sizeof(next_skill), "%d XP",
+        strnfmt(next_skill, sizeof(next_skill), ui_text("%d XP"),
             ability_browser_next_skill_cost(skilltype));
-        strnfmt(ability_price, sizeof(ability_price), "%d XP",
+        strnfmt(ability_price, sizeof(ability_price), ui_text("%d XP"),
             ability_purchase_exp_cost(skilltype));
     }
     else
     {
         SDL_strlcpy(next_skill, ui_text("granted"), sizeof(next_skill));
-        SDL_strlcpy(ability_price, "n/a", sizeof(ability_price));
+        SDL_strlcpy(ability_price, ui_text("n/a"), sizeof(ability_price));
     }
 
     strnfmt(summary, summary_len,
@@ -3216,7 +3226,7 @@ static void ability_browser_draw_skill_summary(
         const ability_browser_skill_tab* tab = &layout->skill_tabs[skill];
         byte attr = ability_browser_skill_attr(skill, skill == skill_hover);
 
-        Term_putstr(tab->col, tab->row, -1, attr, tab->text);
+        ability_browser_put_fitted(tab->col, tab->row, tab->width, attr, tab->text);
         ui_menu_click_add(ABILITY_MENU_CLICK_SKILL_BASE + skill,
             tab->col, tab->row, tab->width);
     }
@@ -3547,7 +3557,7 @@ static void ability_browser_entry_state(char* buf, size_t buflen,
     }
 
     if (prereqs(skilltype, abilitynum))
-        strnfmt(buf, buflen, "%d XP", ability_purchase_exp_cost(skilltype));
+        strnfmt(buf, buflen, ui_text("%d XP"), ability_purchase_exp_cost(skilltype));
     else
         SDL_strlcpy(buf, ui_text("locked"), buflen);
 }
@@ -3589,19 +3599,43 @@ static void ability_browser_size_entry_cards(ability_browser_layout* layout,
     int name_rows = 1;
     int metadata_rows = 1;
     cptr heading = ui_text("Lvl Ability                       State");
-    layout->ability_state_w = MAX(8, (int)strlen(ability_browser_state_heading(heading)));
+    cptr state_heading = ability_browser_state_heading(heading);
+    layout->ability_state_w = MAX(8, ability_browser_cell_width_n(
+        state_heading, (int)strlen(state_heading)));
     layout->ability_name_rows = 0;
     for (int i = 0; i < count; ++i)
     {
         char state[32];
         ability_browser_entry_state(state, sizeof(state), skilltype, &entries[i]);
-        layout->ability_state_w = MAX(layout->ability_state_w, (int)strlen(state));
+        layout->ability_state_w = MAX(layout->ability_state_w,
+            ability_browser_cell_width_n(state, (int)strlen(state)));
     }
 
     if (max_rows < 2)
         return;
 
     int column_name_w = MAX(1, card_w - 5 - layout->ability_state_w);
+    /* One long name otherwise doubles every row. Borrow a few spare cells
+     * from the description before reserving a second line for every entry. */
+    if (!layout->stacked && ability_browser_grid_text && layout->desc_w > 44)
+    {
+        int extra = 0;
+        for (int i = 0; i < count; ++i)
+        {
+            int width = ability_browser_cell_width_n(entries[i].name,
+                (int)strlen(entries[i].name));
+            extra = MAX(extra, width - column_name_w);
+        }
+        if (extra > 0 && extra <= MIN(10, layout->desc_w - 44))
+        {
+            layout->ability_w += extra;
+            layout->ability_divider_col += extra;
+            layout->desc_col += extra;
+            layout->desc_w -= extra;
+            card_w += extra;
+            column_name_w += extra;
+        }
+    }
     bool cards = column_name_w < 12
         || (get_sdl_menu_bigger_font() && layout->visible_w < 55);
     int column_rows = 1;
@@ -3686,9 +3720,9 @@ static void ability_browser_draw_ability_list(
 
         while (heading_bytes > 0 && heading[heading_bytes - 1] == ' ')
             --heading_bytes;
-        if (heading_bytes <= heading_w)
-            Term_putstr(layout->ability_col, layout->header_row, heading_bytes,
-                TERM_SLATE, heading);
+        if (ability_browser_cell_width_n(heading, heading_bytes) <= heading_w)
+            ability_browser_put_fitted(layout->ability_col, layout->header_row,
+                heading_w, TERM_SLATE, format("%.*s", heading_bytes, heading));
         else
             ability_browser_put_fitted(layout->ability_col, layout->header_row,
                 heading_w, TERM_SLATE, ui_text("Abilities"));
@@ -4268,7 +4302,7 @@ static int ability_browser_build_description(int skilltype,
     cptr restriction = player_ability_restriction(skilltype, b_ptr->abilitynum);
     if (restriction)
     {
-        SDL_strlcpy(status, restriction, sizeof(status));
+        SDL_utf8strlcpy(status, ui_text(restriction), sizeof(status));
     }
     else if (p_ptr->have_ability[skilltype][b_ptr->abilitynum])
     {
@@ -4373,7 +4407,7 @@ static int ability_browser_build_description(int skilltype,
 
 static bool ability_browser_word_boundary(char ch)
 {
-    return (ch == '\0') || !isalnum((unsigned char)ch);
+    return (unsigned char)ch < 0x80 && !isalnum((unsigned char)ch);
 }
 
 static bool ability_browser_phrase_matches_exact(cptr line, int offset,
@@ -4535,12 +4569,12 @@ static void ability_browser_draw_colored_text_line_ex(int col, int row,
 
     ability_browser_fit_text(fitted, sizeof(fitted), text, width);
 
-    /* Colored fragments start at their byte positions in the terminal.
-     * Keep multibyte prose together so the renderer can space its glyphs. */
+    /* The terminal fallback addresses bytes. The SDL grid can position
+     * translated words, highlighted values and skill names by display cell. */
     fitted_len = (int)strlen(fitted);
-    if (utf8_has_non_ascii_n(fitted, fitted_len))
+    if (!ability_browser_grid_text && utf8_has_non_ascii_n(fitted, fitted_len))
     {
-        Term_putstr(col, row, fitted_len, base_attr, fitted);
+        ability_browser_put_fitted(col, row, width, base_attr, fitted);
         return;
     }
 
@@ -4549,7 +4583,7 @@ static void ability_browser_draw_colored_text_line_ex(int col, int row,
     while (fitted[offset] && display_cursor < display_limit)
     {
         byte attr = base_attr;
-        int write_col = col + offset;
+        int write_col = display_cursor;
         int byte_room;
         int remaining_bytes;
         int run_len;
@@ -4570,11 +4604,21 @@ static void ability_browser_draw_colored_text_line_ex(int col, int row,
         {
             run_len = utf8_sequence_len_n(fitted + offset, remaining_bytes);
             attr = base_attr;
+            while (run_len > 0 && run_len < remaining_bytes)
+            {
+                byte next_attr;
+                int next = offset + run_len;
+                if (ability_browser_highlight_match(fitted, next, &next_attr, color_skills))
+                    break;
+                int size = utf8_sequence_len_n(fitted + next, fitted_len - next);
+                if (size <= 0) break;
+                run_len += size;
+            }
         }
 
         if (run_len <= 0)
             break;
-        if (run_len > byte_room)
+        if (!ability_browser_grid_text && run_len > byte_room)
             run_len = utf8_safe_prefix_len(fitted + offset, byte_room);
         if (run_len <= 0)
             break;
@@ -4583,7 +4627,15 @@ static void ability_browser_draw_colored_text_line_ex(int col, int row,
         if (run_width > 0 && display_cursor + run_width > display_limit)
             break;
 
-        Term_putstr(write_col, row, run_len, attr, fitted + offset);
+        if (ability_browser_grid_text && utf8_has_non_ascii_n(fitted + offset, run_len))
+        {
+            char run[ABILITY_BROWSER_DESC_LINE_LEN];
+            memcpy(run, fitted + offset, (size_t)run_len);
+            run[run_len] = '\0';
+            ability_browser_put_fitted(write_col, row, run_width, attr, run);
+        }
+        else
+            Term_putstr(write_col, row, run_len, attr, fitted + offset);
         display_cursor += run_width;
         offset += run_len;
     }
@@ -4627,8 +4679,7 @@ static void ability_browser_draw_description(
             MIN(desc_top + content_rows, line_count), line_count);
         int heading_bytes = (int)strlen(heading);
         int counter_bytes = (int)strlen(counter);
-        int heading_w = MAX(heading_bytes,
-            ability_browser_cell_width_n(heading, heading_bytes));
+        int heading_w = ability_browser_cell_width_n(heading, heading_bytes);
 
         if (heading_w + counter_bytes < layout->desc_w)
             ability_browser_put_fitted(
@@ -4699,9 +4750,6 @@ static void ability_browser_draw_summary(const ability_browser_layout* layout,
             continue;
         }
         line_end = line_start + strlen(line);
-        ability_browser_draw_colored_text_line_ex(layout->visible_col, row,
-            width, TERM_WHITE, line, false);
-
         if (train_start && train_end && line_end > train_start
             && line_start < train_end)
         {
@@ -4713,24 +4761,36 @@ static void ability_browser_draw_summary(const ability_browser_layout* layout,
                 : train_end;
             int prefix_bytes = (int)(segment_start - line_start);
             int segment_bytes = (int)(segment_end - segment_start);
-            int segment_w = MAX(segment_bytes,
-                ability_browser_cell_width_n(segment_start, segment_bytes));
-            int segment_col = layout->visible_col + prefix_bytes;
+            int prefix_w = ability_browser_cell_width_n(line, prefix_bytes);
+            int segment_w = ability_browser_cell_width_n(segment_start, segment_bytes);
+            int segment_col = layout->visible_col + prefix_w;
             byte train_attr = train_hovered
                 ? ability_browser_selected_attr(TERM_L_BLUE)
                 : TERM_L_BLUE;
 
+            /* Keep the colored price and its hit target at the same cell,
+             * even when a translated prefix uses several bytes per cell. */
+            if (prefix_w > 0)
+                ability_browser_draw_colored_text_line_ex(layout->visible_col,
+                    row, prefix_w, TERM_WHITE, format("%.*s", prefix_bytes, line), false);
             if (segment_w > 0)
             {
                 if (train_hovered)
                     ability_browser_fill_row(segment_col, row, segment_w,
                         train_attr);
-                Term_putstr(segment_col, row, segment_bytes, train_attr,
-                    segment_start);
+                ability_browser_put_fitted(segment_col, row, segment_w,
+                    train_attr, format("%.*s", segment_bytes, segment_start));
                 ui_menu_click_add_span(ABILITY_MENU_CLICK_TRAIN, segment_col,
                     row, segment_col + segment_w);
             }
+            if (line_end > segment_end)
+                ability_browser_draw_colored_text_line_ex(segment_col + segment_w,
+                    row, width - prefix_w - segment_w, TERM_WHITE,
+                    line + prefix_bytes + segment_bytes, false);
         }
+        else
+            ability_browser_draw_colored_text_line_ex(layout->visible_col, row,
+                width, TERM_WHITE, line, false);
     }
 }
 
@@ -4745,7 +4805,7 @@ static void ability_browser_draw_frame(const ability_browser_layout* layout,
     strnfmt(title, sizeof(title), ui_text("Abilities - %s"),
         (skilltype >= 0 && skilltype < S_MAX) ? ui_text(skill_names_full[skilltype])
                                               : ui_text("Skills"));
-    if (!terminal_prompt_fits(title, title_w, true))
+    if (ability_browser_cell_width_n(title, (int)strlen(title)) > title_w)
         SDL_strlcpy(title, ui_text("Abilities"), sizeof(title));
     ability_browser_put_fitted(layout->visible_col, layout->title_row, title_w,
         TERM_L_WHITE + TERM_SHADE, title);
@@ -4789,7 +4849,7 @@ static void ability_browser_register_prompt_clicks(
     ui_menu_click_add_text_token(ABILITY_MENU_CLICK_TRAIN, layout->visible_col,
         layout->prompt_row, prompt, "+");
     ui_menu_click_add_text_token(ABILITY_MENU_CLICK_TRAIN, layout->visible_col,
-        layout->prompt_row, prompt, "train");
+        layout->prompt_row, prompt, ui_text("train"));
     ui_menu_click_add_text_token(ABILITY_MENU_CLICK_NEXT_SKILL,
         layout->visible_col,
         layout->prompt_row, prompt, "Tab");
@@ -6054,6 +6114,9 @@ void do_cmd_ability_screen(void)
         ability_browser_register_touch_buttons(skilltype,
             (entry_count > 0) ? &entries[entry_cur] : NULL);
 
+#ifdef USE_SDL
+        ability_browser_grid_text = sdl_menu_grid_text_reset(true);
+#endif
         ability_browser_build_summary(skilltype, summary, sizeof(summary));
         ability_browser_init_layout(&layout, entry_count, summary,
             skill_options, skill_cur);
@@ -6177,7 +6240,7 @@ void do_cmd_ability_screen(void)
                         ui_text(skill_names_full[skilltype]),
                         ability_browser_next_skill_cost(skilltype));
                     strnfmt(status_short, sizeof(status_short),
-                        "%s | %s +1: %d XP", state,
+                        ui_text("%s | %s +1: %d XP"), state,
                         ui_text(skill_names_full[skilltype]),
                         ability_browser_next_skill_cost(skilltype));
                     terminal_prompt_pick_variant(status, sizeof(status),
@@ -6429,6 +6492,9 @@ void do_cmd_ability_screen(void)
     (void)Term_set_extra_cursor(false, 0, 0, false);
     ui_menu_click_clear();
     ui_scroll_area_clear();
+#ifdef USE_SDL
+    ability_browser_grid_text = sdl_menu_grid_text_reset(false);
+#endif
     sdl_pop_terminal_menu_scale();
     sdl_screen_back_gesture_end();
     screen_pop_touch_pane_hidden();

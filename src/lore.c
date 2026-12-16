@@ -606,7 +606,7 @@ static void lore_prose_append(char* dest, size_t size, size_t* used,
 }
 
 static void lore_prose_expand(char* dest, size_t size, size_t* used,
-    cptr target, const lore_capture* captures, int count)
+    cptr target, const lore_capture* captures, int count, cptr (*render_value)(cptr))
 {
     while (*target && *used + 1 < size) {
         cptr close = *target == '{' ? strchr(target, '}') : NULL;
@@ -624,13 +624,29 @@ static void lore_prose_expand(char* dest, size_t size, size_t* used,
             char value[LORE_CAPTURE_BYTES];
             memcpy(value, captures[slot].text, captures[slot].length);
             value[captures[slot].length] = '\0';
-            cptr display = lore_text(value);
+            cptr display = render_value(value);
             lore_prose_append(dest, size, used, display, strlen(display));
             target = close + 1;
         } else {
             lore_prose_append(dest, size, used, target++, 1);
         }
     }
+}
+
+cptr lore_translate_template(char* dest, size_t size, cptr text,
+    cptr pattern, cptr translation, cptr (*render_value)(cptr))
+{
+    lore_capture captures[LORE_CAPTURE_MAX];
+    int count = 0, budget = 2048;
+    size_t used = 0;
+    cptr end = NULL;
+    if (!size || !pattern || !*pattern || !translation
+        || !lore_prose_match(pattern, text, captures, &count, &budget, &end)
+        || end == text || (*end && !SDL_isspace((unsigned char)*end)))
+        return NULL;
+    dest[0] = '\0';
+    lore_prose_expand(dest, size, &used, translation, captures, count, render_value);
+    return end;
 }
 
 void lore_prose_copy(char* dest, size_t size, cptr canonical)
@@ -676,7 +692,7 @@ void lore_prose_copy(char* dest, size_t size, cptr canonical)
             }
         }
         if (match) {
-            lore_prose_expand(dest, size, &used, match->to, captures, count);
+            lore_prose_expand(dest, size, &used, match->to, captures, count, lore_text);
             at = end;
         } else {
             const lore_rule* rule = lore_match(canonical, at);

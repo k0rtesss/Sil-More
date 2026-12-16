@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "ui/ui-language.h"
 #include "externs.h"
 #include "item_set.h"
 #include "log/log.h"
@@ -329,12 +330,12 @@ static void show_morgoth_call_drain_screen(int stat,
 {
     char lines[10][100];
     int n = 0;
-    cptr stat_name = morgoth_call_stat_name(stat);
+    cptr stat_name = ui_text(morgoth_call_stat_name(stat));
 
     strnfmt(lines[n++], sizeof(lines[0]),
         "Again the Dark Lord's summons rose.");
     strnfmt(lines[n++], sizeof(lines[0]),
-        "His hand sought your %s.", stat_name);
+        ui_story_text("His hand sought your %s."), stat_name);
 
     if (result == MORGOTH_CALL_DRAIN_TURIN)
     {
@@ -355,7 +356,7 @@ static void show_morgoth_call_drain_screen(int stat,
         strnfmt(lines[n++], sizeof(lines[0]),
             "The toll was taken in silence.");
         strnfmt(lines[n++], sizeof(lines[0]),
-            "  Your %s was diminished by the malice of the throne.",
+            ui_story_text("  Your %s was diminished by the malice of the throne."),
             stat_name);
     }
 

@@ -1,5 +1,7 @@
 #include "angband.h"
 #include "ui/ui-language.h"
+#include "ui/character-dump.h"
+#include "support/utf8.h"
 #include "tutorial/tutorial-game.h"
 #include "sdl-config.h"
 #include "sound-config.h"
@@ -532,12 +534,11 @@ static cptr supply_group_browser_text(int group)
 
 void do_cmd_note(char* note, int what_depth)
 {
-    char buf[120];
+    char buf[768];
     char turn_string[16];
 
-    int length, length_info;
     char info_note[40];
-    char depths[10];
+    char depths[16];
 
     /* Default */
     SDL_strlcpy(buf, "", sizeof(buf));
@@ -550,7 +551,7 @@ void do_cmd_note(char* note, int what_depth)
     }
     else
     {
-        SDL_strlcpy(buf, note, sizeof(buf));
+        SDL_utf8strlcpy(buf, note, sizeof(buf));
     }
 
     /* Ignore empty notes */
@@ -565,20 +566,21 @@ void do_cmd_note(char* note, int what_depth)
      */
     if (what_depth == 0)
     {
-        SDL_strlcpy(depths, ui_text("   Gates"), sizeof(depths));
+        SDL_strlcpy(depths, "   Gates", sizeof(depths));
     }
     else if (what_depth == CHEST_LEVEL)
     {
-        SDL_strlcpy(depths, ui_text("   Chest"), sizeof(depths));
+        SDL_strlcpy(depths, "   Chest", sizeof(depths));
     }
     else if (what_depth == SKELETON_LEVEL)
     {
-        SDL_strlcpy(depths, ui_text("   Skeleton"), sizeof(depths));
+        SDL_strlcpy(depths, "   Skeleton", sizeof(depths));
     }
     else
     {
-        comma_number(depths, what_depth * 50);
-        strnfmt(depths, sizeof(depths), "%5s ft", depths);
+        char number[16];
+        comma_number(number, what_depth * 50);
+        strnfmt(depths, sizeof(depths), "%5s ft", number);
     }
 
     comma_number(turn_string, playerturn);
@@ -586,81 +588,32 @@ void do_cmd_note(char* note, int what_depth)
     /* Make preliminary part of note */
     strnfmt(info_note, sizeof(info_note), "%7s  %s   ", turn_string, depths);
 
-    /*write the info note*/
-    SDL_strlcat(notes_buffer, info_note, sizeof(notes_buffer));
-
-    /*get the length of the notes*/
-    length_info = strlen(info_note);
-    length = strlen(buf);
-
-    /*break up long notes*/
-    if ((length + length_info) > LINEWRAP)
+    /* Preserve complete UTF-8 characters and the legacy continuation indent.
+     * Save only whole rows, so a full journal cannot end inside a glyph. */
+    size_t used = strlen(notes_buffer);
+    int width = LINEWRAP - (int)strlen(info_note);
+    for (cptr cursor = buf; *cursor;)
     {
-        bool keep_going = true;
-        int startpoint = 0;
-        int endpoint, n;
-
-        while (keep_going)
+        int length = (int)strlen(cursor);
+        int take = utf8_safe_prefix_len(cursor, MIN(length, width));
+        if (take <= 0) break;
+        if (take < length)
         {
-            /*don't print more than the set linewrap amount*/
-            endpoint = startpoint + LINEWRAP - strlen(info_note) + 1;
-
-            /*find a breaking point*/
-            while (true)
-            {
-                /*are we at the end of the line?*/
-                if (endpoint >= length)
-                {
-                    /*print to the end*/
-                    endpoint = length;
-                    keep_going = false;
-                    break;
-                }
-
-                /* Mark the most recent space or dash in the string */
-                else if ((buf[endpoint] == ' ') || (buf[endpoint] == '-'))
-                    break;
-
-                /*no spaces in the line, so break in the middle of text*/
-                else if (endpoint == startpoint)
-                {
-                    endpoint = startpoint + LINEWRAP - strlen(info_note) + 1;
-                    break;
-                }
-
-                /* check previous char */
-                endpoint--;
-            }
-
-            /*make a continued note if applicable*/
-            if (startpoint)
-                SDL_strlcat(
-                    notes_buffer, "                    ", sizeof(notes_buffer));
-
-            /* Write that line to file */
-            for (n = startpoint; n <= endpoint; n++)
-            {
-                char ch;
-
-                /* Ensure the character is printable */
-                ch = (isprint(buf[n]) ? buf[n] : ' ');
-
-                /* Write out the character */
-                SDL_strlcat(notes_buffer, format("%c", ch), sizeof(notes_buffer));
-            }
-
-            /*break the line*/
-            SDL_strlcat(notes_buffer, "\n", sizeof(notes_buffer));
-
-            /*prepare for the next line*/
-            startpoint = endpoint + 1;
+            int split = take;
+            while (split > 0 && cursor[split - 1] != ' ' && cursor[split - 1] != '-')
+                --split;
+            if (split) take = split;
         }
-    }
-
-    /* Add note to buffer */
-    else
-    {
-        SDL_strlcat(notes_buffer, format("%s\n", buf), sizeof(notes_buffer));
+        cptr indent = cursor == buf ? info_note : "                    ";
+        size_t indent_len = strlen(indent);
+        if (used + indent_len + take + 2 > sizeof(notes_buffer)) break;
+        memcpy(notes_buffer + used, indent, indent_len);
+        used += indent_len;
+        memcpy(notes_buffer + used, cursor, take);
+        used += take;
+        notes_buffer[used++] = '\n';
+        notes_buffer[used] = '\0';
+        cursor += take;
     }
 }
 
@@ -744,13 +697,18 @@ void ghost_challenge(void)
     }
 
     msg_format("%^s, the %^s %s", ghost_name, monster_display_name(r_ghost),
-        do_cmd_challenge_text[rand_int(14)]);
+        log_text(do_cmd_challenge_text[rand_int(14)]));
 
     message_flush();
 }
 
 /*display the notes file*/
-void do_cmd_knowledge_notes(void) { show_buffer(notes_buffer, 0); }
+void do_cmd_knowledge_notes(void)
+{
+    char* journal = character_notes_display();
+    show_buffer(journal ? journal : notes_buffer, 0);
+    SDL_free(journal);
+}
 
 /*
  * Display oath status information
@@ -1201,12 +1159,14 @@ static void describe_supply_group_status(int group_idx, int term_wid,
     }
 }
 
+static int supply_text_width(cptr text);
+
 static void build_supply_weight_summary(char* buf, size_t buflen, int term_wid,
     int used_weight, int max_weight, int light_weight, int light_item_weight,
     int light_oil_weight, int lamp_oil, int lamp_capacity, int oil_slots,
     int oil_slot_capacity)
 {
-    char temp[128];
+    char temp[256];
 
     if (!buf || buflen == 0)
         return;
@@ -1222,7 +1182,7 @@ static void build_supply_weight_summary(char* buf, size_t buflen, int term_wid,
         light_item_weight / 10, light_item_weight % 10,
         light_oil_weight / 10, light_oil_weight % 10,
         lamp_oil, lamp_capacity, oil_slots, oil_slot_capacity);
-    if ((int)strlen(temp) <= term_wid)
+    if (supply_text_width(temp) <= term_wid)
     {
         SDL_strlcpy(buf, temp, buflen);
         return;
@@ -1236,7 +1196,7 @@ static void build_supply_weight_summary(char* buf, size_t buflen, int term_wid,
         light_item_weight / 10, light_item_weight % 10,
         light_oil_weight / 10, light_oil_weight % 10,
         lamp_oil, lamp_capacity, oil_slots, oil_slot_capacity);
-    if ((int)strlen(temp) <= term_wid)
+    if (supply_text_width(temp) <= term_wid)
     {
         SDL_strlcpy(buf, temp, buflen);
         return;
@@ -1250,7 +1210,7 @@ static void build_supply_weight_summary(char* buf, size_t buflen, int term_wid,
         light_item_weight / 10, light_item_weight % 10,
         light_oil_weight / 10, light_oil_weight % 10,
         lamp_oil, lamp_capacity, oil_slots, oil_slot_capacity);
-    if ((int)strlen(temp) <= term_wid)
+    if (supply_text_width(temp) <= term_wid)
     {
         SDL_strlcpy(buf, temp, buflen);
         return;
@@ -1261,13 +1221,13 @@ static void build_supply_weight_summary(char* buf, size_t buflen, int term_wid,
         max_weight / 10, max_weight % 10,
         light_weight / 10, light_weight % 10,
         lamp_oil, lamp_capacity);
-    if ((int)strlen(temp) <= term_wid)
+    if (supply_text_width(temp) <= term_wid)
     {
         SDL_strlcpy(buf, temp, buflen);
         return;
     }
 
-    strnfmt(temp, sizeof(temp), "S %d.%1d/%d.%1d  L %d.%1d  O %d/%d",
+    strnfmt(temp, sizeof(temp), ui_text("S %d.%1d/%d.%1d  L %d.%1d  O %d/%d"),
         used_weight / 10, used_weight % 10,
         max_weight / 10, max_weight % 10,
         light_weight / 10, light_weight % 10,
@@ -1309,10 +1269,13 @@ static object_type* supply_entry_display_object(const supply_list_entry* entry,
         o_ptr = fake;
     }
 
-    if (entry->single_item_display && o_ptr && fake && o_ptr->k_idx
-        && o_ptr->number > 1)
+    /* The quantity has its own column (or metadata row). A Russian
+     * label without a preceding numeral uses the dictionary form. */
+    if ((entry->single_item_display || streq(item_language(), "ru"))
+        && o_ptr && fake && o_ptr->k_idx && o_ptr->number > 1)
     {
-        object_copy(fake, o_ptr);
+        if (o_ptr != fake)
+            object_copy(fake, o_ptr);
         fake->number = 1;
         o_ptr = fake;
     }
@@ -1515,7 +1478,6 @@ static void jewelry_preset_append_object_name(char* buf, size_t buflen,
         SDL_strlcat(buf, " | ", buflen);
 
     SDL_strlcat(buf, label, buflen);
-    SDL_strlcat(buf, ": ", buflen);
 
     if (!o_ptr || !o_ptr->k_idx)
     {
@@ -1548,11 +1510,11 @@ static void jewelry_preset_summary(char* buf, size_t buflen, int preset)
         return;
     }
 
-    jewelry_preset_append_object_name(details, sizeof(details), "L",
+    jewelry_preset_append_object_name(details, sizeof(details), ui_text("L: "),
         jewelry_preset_object(preset, JEWELRY_PRESET_SLOT_LEFT));
-    jewelry_preset_append_object_name(details, sizeof(details), "R",
+    jewelry_preset_append_object_name(details, sizeof(details), ui_text("R: "),
         jewelry_preset_object(preset, JEWELRY_PRESET_SLOT_RIGHT));
-    jewelry_preset_append_object_name(details, sizeof(details), "N",
+    jewelry_preset_append_object_name(details, sizeof(details), ui_text("N: "),
         jewelry_preset_object(preset, JEWELRY_PRESET_SLOT_NECK));
     if (name && name[0])
         strnfmt(buf, buflen, "%s: %s", name, details);
@@ -1681,9 +1643,9 @@ static void jewelry_preset_display_line(char* buf, size_t buflen, int preset,
     {
         switch (line)
         {
-        case 1: strnfmt(buf, buflen, "L: %s", left); break;
-        case 2: strnfmt(buf, buflen, "R: %s", right); break;
-        case 3: strnfmt(buf, buflen, "N: %s", neck); break;
+        case 1: strnfmt(buf, buflen, "%s%s", ui_text("L: "), left); break;
+        case 2: strnfmt(buf, buflen, "%s%s", ui_text("R: "), right); break;
+        case 3: strnfmt(buf, buflen, "%s%s", ui_text("N: "), neck); break;
         default: break;
         }
         return;
@@ -1692,30 +1654,47 @@ static void jewelry_preset_display_line(char* buf, size_t buflen, int preset,
     if (rows_per_entry <= 1)
     {
         if (line == 0)
-            strnfmt(buf, buflen, "L: %s | R: %s | N: %s", left, right, neck);
+            strnfmt(buf, buflen, "%s%s | %s%s | %s%s", ui_text("L: "), left,
+                ui_text("R: "), right, ui_text("N: "), neck);
         return;
     }
 
     if (rows_per_entry == 2)
     {
         if (line == 0)
-            strnfmt(buf, buflen, "L: %s | R: %s", left, right);
+            strnfmt(buf, buflen, "%s%s | %s%s", ui_text("L: "), left,
+                ui_text("R: "), right);
         else if (line == 1)
-            strnfmt(buf, buflen, "N: %s", neck);
+            strnfmt(buf, buflen, "%s%s", ui_text("N: "), neck);
         return;
     }
 
     switch (line)
     {
-    case 0: strnfmt(buf, buflen, "L: %s", left); break;
-    case 1: strnfmt(buf, buflen, "R: %s", right); break;
-    case 2: strnfmt(buf, buflen, "N: %s", neck); break;
+    case 0: strnfmt(buf, buflen, "%s%s", ui_text("L: "), left); break;
+    case 1: strnfmt(buf, buflen, "%s%s", ui_text("R: "), right); break;
+    case 2: strnfmt(buf, buflen, "%s%s", ui_text("N: "), neck); break;
     default: break;
     }
 }
 
 static bool equipment_entry_wrap_next(cptr* cursor, int width, char* line,
     size_t line_len);
+static void supply_browser_fill_row(int col, int row, int width, byte attr);
+
+/* Terminal cells hold bytes. Only measure in display cells while the SDL
+ * menu grid is available to draw the complete UTF-8 runs on this page. */
+static bool supply_grid_text;
+
+static int supply_text_width_n(cptr text, int bytes)
+{
+    return supply_grid_text ? utf8_display_width_n(text, bytes) : bytes;
+}
+
+static int supply_text_width(cptr text)
+{
+    return text ? supply_text_width_n(text, (int)strlen(text)) : 0;
+}
 
 static void supply_put_fitted(int col, int row, int width, byte attr, cptr text)
 {
@@ -1741,6 +1720,15 @@ static void supply_put_fitted(int col, int row, int width, byte attr, cptr text)
         return;
 
     settings_ui_fit_text(fitted, sizeof(fitted), text, width);
+#ifdef USE_SDL
+    if (supply_grid_text && utf8_has_non_ascii(fitted)
+        && sdl_menu_grid_text_add(col, row, attr, fitted))
+    {
+        /* Remove any divider beneath the run, retaining the selection. */
+        supply_browser_fill_row(col, row, supply_text_width(fitted), attr);
+        return;
+    }
+#endif
     Term_putstr(col, row, width, attr, fitted);
 }
 
@@ -2105,6 +2093,25 @@ static void supply_init_columns(const knowledge_browser_layout* layout,
         cols->name_w = 1;
 }
 
+static void supply_draw_column_labels(const supply_list_columns* cols, int row, cptr name)
+{
+    if (cols->show_sym)
+    {
+        cptr symbol = ui_text("Symbol");
+        char initial[8];
+        SDL_utf8strlcpy(initial, symbol, utf8_sequence_len(symbol) + 1);
+        supply_put_fitted(cols->sym_hdr_col, row, use_bigtile ? 2 : 1,
+            TERM_SLATE, initial);
+    }
+    supply_put_fitted(cols->name_col, row, cols->name_w, TERM_SLATE, name);
+    if (cols->show_weight)
+        supply_put_fitted(cols->weight_col, row, 5, TERM_SLATE, ui_text("Wt"));
+    if (cols->show_turns)
+        supply_put_fitted(cols->turns_col, row, 5, TERM_SLATE, ui_text("Turns"));
+    if (cols->show_qty)
+        supply_put_fitted(cols->qty_col, row, 3, TERM_SLATE, ui_text("Qty"));
+}
+
 static int supply_max_name_len(int current_group, supply_list_entry entries[],
     int entry_cnt, bool compact_names)
 {
@@ -2126,7 +2133,7 @@ static int supply_max_name_len(int current_group, supply_list_entry entries[],
                 continue;
 
             jewelry_preset_summary(name, sizeof(name), entry->preset_idx);
-            len = (int)strlen(name);
+            len = supply_text_width(name);
             if (len > max_len)
                 max_len = len;
             continue;
@@ -2142,7 +2149,7 @@ static int supply_max_name_len(int current_group, supply_list_entry entries[],
 
         supply_entry_display_name(name, sizeof(name), entry, o_ptr,
             current_group, compact_names);
-        len = (int)strlen(name);
+        len = supply_text_width(name);
         if (current_group == SUPPLY_GROUP_SUPPLY && entry->supply_idx >= 0)
             len += 3;
         if (len > max_len)
@@ -3009,7 +3016,7 @@ static int supply_browser_selection_width(int start_col, int text_col,
     int text_w, cptr text, int max_w)
 {
     int prefix_w = text_col - start_col;
-    int text_len = text ? (int)strlen(text) : 0;
+    int text_len = supply_text_width(text);
     int width;
 
     if (prefix_w < 0)
@@ -3045,7 +3052,7 @@ static void supply_entry_append_metadata(const supply_list_entry* entry,
 {
     char metadata[96];
     int turns = supply_entry_turns(entry, o_ptr);
-    strnfmt(metadata, sizeof(metadata), "\nx%d | %d.%d lb", entry->total,
+    strnfmt(metadata, sizeof(metadata), ui_text("\nx%d | %d.%d lb"), entry->total,
         o_ptr->weight / 10, ABS(o_ptr->weight % 10));
     if (current_group == SUPPLY_GROUP_LIGHTS
         || current_group == SUPPLY_GROUP_SUPPLY)
@@ -3426,7 +3433,7 @@ static int display_supply_list_wrapped(
         {
             char cell_buf[16];
 
-            strnfmt(cell_buf, sizeof(cell_buf), "%d.%1d",
+            strnfmt(cell_buf, sizeof(cell_buf), ui_text("%d.%1d"),
                 o_ptr->weight / 10, o_ptr->weight % 10);
             Term_putstr(cols->weight_col, row + used_rows, 5, base_attr,
                 cell_buf);
@@ -3691,11 +3698,11 @@ static int display_supply_list(const knowledge_browser_layout* layout, int row,
         if (cols->show_sym)
             draw_supply_icon(cols->sym_col, y, o_ptr);
 
-        Term_putstr(cols->name_col, y, cols->name_w, attr, display_name);
+        supply_put_fitted(cols->name_col, y, cols->name_w, attr, display_name);
 
         if (cols->show_weight)
         {
-            strnfmt(cell_buf, sizeof(cell_buf), "%d.%1d",
+            strnfmt(cell_buf, sizeof(cell_buf), ui_text("%d.%1d"),
                 o_ptr->weight / 10, o_ptr->weight % 10);
             Term_putstr(cols->weight_col, y, 5, base_attr, cell_buf);
         }
@@ -3913,7 +3920,7 @@ static int supply_browser_page_tab_col(int page)
 
     for (int i = SUPPLY_MENU_PAGE_EQUIPPED; i < page; i++)
     {
-        col += (int)strlen(supply_browser_page_text(i)) + 2;
+        col += supply_text_width(supply_browser_page_text(i)) + 2;
         if (i != SUPPLY_MENU_PAGE_SUPPLIES)
             col++;
     }
@@ -3923,7 +3930,7 @@ static int supply_browser_page_tab_col(int page)
 
 static int supply_browser_page_token_width(int page)
 {
-    return (int)strlen(supply_browser_page_text(page)) + 2;
+    return supply_text_width(supply_browser_page_text(page)) + 2;
 }
 
 static byte supply_browser_page_tab_attr(int page, int selected_page,
@@ -3964,7 +3971,7 @@ static bool supply_page_tabs_need_paging(const knowledge_browser_layout* layout)
 
 static int supply_paged_next_tab_col(int page, int width)
 {
-    return MIN((int)strlen(supply_browser_page_text(page)) + 3, width - 1);
+    return MIN(supply_text_width(supply_browser_page_text(page)) + 3, width - 1);
 }
 
 static int supply_page_summary_row(const knowledge_browser_layout* layout)
@@ -3990,7 +3997,7 @@ static bool supply_page_summary_lines(const knowledge_browser_layout* layout,
         if (!equipment_entry_wrap_next(&cursor, width, line, sizeof(line)))
             return false;
         if (draw)
-            Term_putstr(0, row, width, attr, line);
+            supply_put_fitted(0, row, width, attr, line);
     }
     return !*cursor;
 }
@@ -4087,7 +4094,7 @@ static void supply_draw_page_header(const knowledge_browser_layout* layout,
         cptr label = supply_browser_page_text(i);
         bool selected = (i == page);
         byte attr = supply_browser_page_tab_attr(i, page, hover_page);
-        char token[32];
+        char token[128];
         int token_width;
 
         if (selected)
@@ -4095,8 +4102,8 @@ static void supply_draw_page_header(const knowledge_browser_layout* layout,
         else
             strnfmt(token, sizeof(token), " %s ", label);
 
-        token_width = (int)strlen(token);
-        Term_putstr(col, layout->title_row, token_width, attr, token);
+        token_width = supply_text_width(token);
+        supply_put_fitted(col, layout->title_row, token_width, attr, token);
         col += token_width;
         if (i != SUPPLY_MENU_PAGE_SUPPLIES)
         {
@@ -4110,7 +4117,7 @@ static void supply_draw_page_header(const knowledge_browser_layout* layout,
         supply_put_wrapped(0, layout->tabs_row, layout->term_wid, 2,
             TERM_L_WHITE + TERM_SHADE, ui_text(title));
     }
-    else if (title && title[0] && col + 3 + (int)strlen(ui_text(title)) <= width)
+    else if (title && title[0] && col + 3 + supply_text_width(ui_text(title)) <= width)
     {
         Term_putstr(col, layout->title_row, 3, TERM_L_DARK, " - ");
         col += 3;
@@ -5307,17 +5314,17 @@ typedef struct equipment_entry_columns
 
 static void equipment_entry_init_columns(const knowledge_browser_layout* layout,
     equipment_list_entry entries[], int entry_cnt, bool show_source, bool equipped,
-    equipment_entry_columns* cols)
+    bool show_headings, equipment_entry_columns* cols)
 {
     const bool compact_units = sdl_mobile_portrait_layout_active();
-    cptr volume_heading = ui_text(compact_units ? "V(qt)" : "Volume");
-    cptr weight_heading = ui_text(compact_units ? "W(lb)" : "Weight");
-    /* Term_putstr budgets one cell per UTF-8 byte in both browsers. */
-    int volume_w = MAX(compact_units ? 5 : 8, (int)strlen(volume_heading));
-    int weight_w = MAX(compact_units ? 5 : 8, (int)strlen(weight_heading));
+    /* The combined inventory page only prints numbers in these columns. */
+    cptr volume_heading = show_headings ? ui_text(compact_units ? "V(qt)" : "Volume") : NULL;
+    cptr weight_heading = show_headings ? ui_text(compact_units ? "W(lb)" : "Weight") : NULL;
+    int volume_w = MAX(compact_units ? 5 : 8, supply_text_width(volume_heading));
+    int weight_w = MAX(compact_units ? 5 : 8, supply_text_width(weight_heading));
     int sym_w = use_bigtile ? 2 : 1;
     const int min_name_w = 12;
-    const int where_w = show_source ? (int)strlen(ui_text("Where")) : 0;
+    const int where_w = show_source ? supply_text_width(ui_text("Where")) : 0;
     int list_right;
     int right_edge;
 
@@ -5375,7 +5382,7 @@ static void equipment_entry_init_columns(const knowledge_browser_layout* layout,
                 for (cptr word = source; *word;)
                 {
                     size_t bytes = strcspn(word, " \t\n");
-                    if (bytes > (size_t)max_source_w)
+                    if (supply_text_width_n(word, (int)bytes) > max_source_w)
                     {
                         cols->name_w = entry_width;
                         cols->inline_metadata = true;
@@ -5392,7 +5399,7 @@ static void equipment_entry_init_columns(const knowledge_browser_layout* layout,
                 cptr newline = strchr(line, '\n');
                 int len = newline ? (int)(newline - line) : (int)strlen(line);
 
-                width = MAX(width, len);
+                width = MAX(width, supply_text_width_n(line, len));
                 if (!newline)
                     break;
                 line = newline + 1;
@@ -5449,28 +5456,30 @@ static void equipment_draw_entry_heading(const knowledge_browser_layout* layout,
     if (separate)
         row += rows;
     if (cols->show_volume)
-        Term_putstr(cols->volume_col, row, cols->volume_w, TERM_SLATE,
+        supply_put_fitted(cols->volume_col, row, cols->volume_w, TERM_SLATE,
             ui_text(cols->compact_units ? "V(qt)" : "Volume"));
     if (cols->show_weight)
-        Term_putstr(cols->weight_col, row, cols->weight_w, TERM_SLATE,
+        supply_put_fitted(cols->weight_col, row, cols->weight_w, TERM_SLATE,
             ui_text(cols->compact_units ? "W(lb)" : "Weight"));
     if (cols->show_source)
-        Term_putstr(cols->source_col, row, cols->source_w, TERM_SLATE,
+        supply_put_fitted(cols->source_col, row, cols->source_w, TERM_SLATE,
             ui_text("Where"));
 }
 
 static int equipment_entry_wrap_take(cptr text, int text_bytes, int width)
 {
     int bytes = 0;
+    int cells = 0;
     int last_space = -1;
 
-    /* The terminal allocates a grid cell per UTF-8 byte. Wrap on that
-     * same limit so drawing the line cannot discard words before advancing. */
-    while (bytes < width && bytes < text_bytes && text[bytes] != '\n')
+    while (bytes < text_bytes && text[bytes] != '\n')
     {
         int char_len = utf8_sequence_len_n(text + bytes, text_bytes - bytes);
 
-        if (char_len <= 0 || bytes + char_len > width)
+        if (char_len <= 0)
+            break;
+        cells += supply_text_width_n(text + bytes, char_len);
+        if (cells > width)
             break;
         if (text[bytes] == ' ' || text[bytes] == '\t')
             last_space = bytes;
@@ -5505,8 +5514,8 @@ static bool equipment_entry_wrap_next(cptr* cursor, int width, char* line,
     }
 
     remaining = (int)strlen(p);
-    if ((size_t)width >= line_len)
-        width = (int)line_len - 1;
+    if ((size_t)remaining >= line_len)
+        remaining = utf8_safe_prefix_len(p, (int)line_len - 1);
     take = equipment_entry_wrap_take(p, remaining, width);
     if (take <= 0)
         return false;
@@ -5561,7 +5570,7 @@ static bool equipment_entry_volume_text(const object_type* o_ptr,
     if (volume <= 0)
         return false;
 
-    strnfmt(buf, buflen, show_units ? "%3d.%1d qt" : "%3d.%1d",
+    strnfmt(buf, buflen, show_units ? ui_text("%3d.%1d qt") : ui_text("%3d.%1d"),
         volume / 10, volume % 10);
     return true;
 }
@@ -5571,7 +5580,7 @@ static bool equipment_entry_display_values(equipment_list_entry* entry,
     object_type** display_obj, byte* base_attr)
 {
     object_type* o_ptr;
-    char name[160];
+    char name[240];
     char label_prefix[8];
 
     if (!entry || !display_name || display_name_len == 0 || !display_obj
@@ -5701,7 +5710,7 @@ static bool equipment_entry_wrapped_values(equipment_list_entry* entry,
         strnfcat(metadata, sizeof(metadata), &used, "%s | ", value);
     }
     int weight = o_ptr->weight * MAX(o_ptr->number, 1);
-    strnfcat(metadata, sizeof(metadata), &used, "%d.%d lb",
+    strnfcat(metadata, sizeof(metadata), &used, ui_text("%d.%d lb"),
         weight / 10, ABS(weight % 10));
     if (cols->inline_source)
     {
@@ -5864,11 +5873,19 @@ static void equipment_entry_adjust_top(equipment_list_entry entries[],
         *entry_top = max_top;
 }
 
+/* One page can draw four separate lists. Retain the selected item's actual
+ * terminal rows across all of them for the cursor and preview placement. */
+typedef struct equipment_entry_selection
+{
+    int row;
+    int rows;
+} equipment_entry_selection;
+
 static int display_equipment_slot_entries_wrapped(
     const knowledge_browser_layout* layout, int row, int available_rows,
     equipment_list_entry entries[], int entry_cnt, int entry_cur,
     int entry_top, int column, const equipment_entry_columns* cols,
-    int* rendered_rows)
+    int* rendered_rows, equipment_entry_selection* selection)
 {
     int used_rows = 0;
     int visible_entries = 0;
@@ -5913,6 +5930,11 @@ static int display_equipment_slot_entries_wrapped(
             display_rows = available_rows - used_rows;
 
         selected = (column == 1 && idx == entry_cur);
+        if (selected && selection)
+        {
+            selection->row = row + used_rows;
+            selection->rows = display_rows;
+        }
         attr = selected ? supply_browser_selected_attr(base_attr) : base_attr;
         cursor = display_name;
         if (cols->show_source)
@@ -5965,7 +5987,7 @@ static int display_equipment_slot_entries_wrapped(
             char weight_buf[16];
 
             strnfmt(weight_buf, sizeof(weight_buf),
-                cols->compact_units ? "%3d.%1d" : "%3d.%1d lb",
+                cols->compact_units ? ui_text("%3d.%1d") : ui_text("%3d.%1d lb"),
                 wgt / 10, wgt % 10);
             supply_put_fitted(cols->weight_col, row + used_rows,
                 cols->weight_w, base_attr, weight_buf);
@@ -6808,7 +6830,7 @@ static void inventory_browser_weight_status(char* buf, size_t buflen)
     if (maximum < 0)
         maximum = 0;
 
-    strnfmt(buf, buflen, "%ld.%ld/%ld.%ld lb",
+    strnfmt(buf, buflen, ui_text("%ld.%ld/%ld.%ld lb"),
         carried / 10L, carried % 10L, maximum / 10L, maximum % 10L);
 }
 
@@ -6987,8 +7009,8 @@ static void inventory_browser_group_status(inventory_menu_group group,
                     ABS(remaining) % 10, remaining >= 0 ? ui_text("Available") : ui_text("over"));
                 /* Short portrait layouts can have just three status rows.
                  * Keep capacity, savings and weight on one line each. */
-                if ((int)strlen(buf) > Term->wid)
-                    strnfmt(buf, buflen, "%s %d.%d/%d.%d (%c%d.%d)",
+                if (supply_text_width(buf) > Term->wid)
+                    strnfmt(buf, buflen, ui_text("%s %d.%d/%d.%d (%c%d.%d)"),
                         ui_text("V(qt)"), used / 10, ABS(used % 10),
                         limit / 10, ABS(limit % 10), remaining < 0 ? '-' : '+',
                         ABS(remaining) / 10, ABS(remaining) % 10);
@@ -6998,8 +7020,8 @@ static void inventory_browser_group_status(inventory_menu_group group,
                     char savings[160];
                     strnfmt(savings, sizeof(savings),
                         ui_text("\nCarriage saves %d.%d qt"), saved / 10, saved % 10);
-                    if ((int)strlen(savings) > Term->wid + 1)
-                        strnfmt(savings, sizeof(savings), "\n%s -%d.%d qt",
+                    if (supply_text_width(savings) > Term->wid + 1)
+                        strnfmt(savings, sizeof(savings), ui_text("\n%s -%d.%d qt"),
                             ui_text("Carriage"), saved / 10, saved % 10);
                     strnfcat(buf, buflen, &used_text, "%s", savings);
                 }
@@ -9263,8 +9285,8 @@ static int knowledge_place_tabs(const knowledge_browser_layout* layout,
     {
         cptr label = sdl_touch_only_device_active()
             ? knowledge_page_name(i) : knowledge_tab_label(i);
-        /* Terminal and click spans share the grid's UTF-8 byte positions. */
-        int width = (int)strlen(label);
+        /* Use the same display width for the label and its click target. */
+        int width = supply_text_width(label);
 
         while (col + width > knowledge_tab_row_width(layout, row)
             && row < last_row)
@@ -9307,7 +9329,7 @@ static void knowledge_draw_frame(const knowledge_browser_layout* layout, int pag
     bool has_groups, cptr list_label, const knowledge_tab tabs[4])
 {
     int i;
-    char title[64];
+    char title[160];
     char page_buf[16];
 
     Term_clear();
@@ -9318,14 +9340,14 @@ static void knowledge_draw_frame(const knowledge_browser_layout* layout, int pag
     int page_w = (int)strlen(page_buf);
 
     strnfmt(title, sizeof(title), ui_text("Known lore - %s"), knowledge_page_name(page));
-    if ((int)strlen(title) > title_w - page_w - 1)
+    if (supply_text_width(title) > title_w - page_w - 1)
         SDL_utf8strlcpy(title, knowledge_page_name(page), sizeof(title));
-    if ((int)strlen(title) > title_w)
+    if (supply_text_width(title) > title_w)
         SDL_utf8strlcpy(title, knowledge_tab_label(page), sizeof(title));
-    if ((int)strlen(title) + page_w + 1 <= title_w)
+    if (supply_text_width(title) + page_w + 1 <= title_w)
     {
         title_w -= page_w + 1;
-        Term_putstr(title_w + 1, layout->title_row, page_w, TERM_SLATE,
+        supply_put_fitted(title_w + 1, layout->title_row, page_w, TERM_SLATE,
             page_buf);
     }
     supply_put_fitted(0, layout->title_row, title_w, TERM_L_WHITE + TERM_SHADE,
@@ -9334,26 +9356,26 @@ static void knowledge_draw_frame(const knowledge_browser_layout* layout, int pag
     for (i = 0; i < 4; i++)
     {
         if (tabs[i].width > 0)
-            Term_putstr(tabs[i].col, tabs[i].row, tabs[i].width,
+            supply_put_fitted(tabs[i].col, tabs[i].row, tabs[i].width,
                 (i == page) ? TERM_L_BLUE : TERM_SLATE, tabs[i].label);
     }
 
     Term_erase(0, layout->header_row, 255);
     if (has_groups && layout->stacked)
     {
-        Term_putstr(layout->group_col, layout->header_row, layout->group_w,
+        supply_put_fitted(layout->group_col, layout->header_row, layout->group_w,
             TERM_SLATE, ui_text("Group"));
     }
     else if (has_groups)
     {
-        Term_putstr(layout->group_col, layout->header_row, layout->group_w,
+        supply_put_fitted(layout->group_col, layout->header_row, layout->group_w,
             TERM_SLATE, ui_text("Group"));
-        Term_putstr(layout->list_col, layout->header_row, layout->list_w,
+        supply_put_fitted(layout->list_col, layout->header_row, layout->list_w,
             TERM_SLATE, list_label);
     }
     else
     {
-        Term_putstr(0, layout->header_row, layout->term_wid, TERM_SLATE,
+        supply_put_fitted(0, layout->header_row, layout->term_wid, TERM_SLATE,
             list_label);
     }
 
@@ -9364,13 +9386,13 @@ static void knowledge_draw_frame(const knowledge_browser_layout* layout, int pag
 
     if (has_groups && layout->stacked)
     {
-        int label_len = MIN((int)strlen(list_label), layout->term_wid);
+        int label_len = MIN(supply_text_width(list_label), layout->term_wid);
 
         for (i = 0; i < layout->term_wid; i++)
             Term_putch(i, layout->entry_header_row, TERM_L_DARK, '=');
         if (label_len > 0)
         {
-            Term_putstr(0, layout->entry_header_row, label_len, TERM_SLATE,
+            supply_put_fitted(0, layout->entry_header_row, label_len, TERM_SLATE,
                 list_label);
         }
     }
@@ -9498,7 +9520,7 @@ static int knowledge_selection_width(const knowledge_browser_layout* layout,
     int text_col, int text_w, cptr text)
 {
     int prefix_w;
-    int text_len = text ? (int)strlen(text) : 0;
+    int text_len = supply_text_width(text);
     int width;
 
     if (!layout)
@@ -9828,7 +9850,7 @@ static void knowledge_display_groups(const knowledge_browser_layout* layout,
 
         if (idx == grp_cur)
         {
-            int selection_w = MIN((int)strlen(ui_text(group_text[grp_idx[idx]])),
+            int selection_w = MIN(supply_text_width(ui_text(group_text[grp_idx[idx]])),
                 layout->group_w);
             if (selection_w < 1)
                 selection_w = 1;
@@ -9836,7 +9858,7 @@ static void knowledge_display_groups(const knowledge_browser_layout* layout,
                 knowledge_selected_attr(TERM_WHITE));
         }
 
-        Term_putstr(layout->group_col, y, layout->group_w,
+        supply_put_fitted(layout->group_col, y, layout->group_w,
             (idx == grp_cur) ? knowledge_selected_attr(TERM_WHITE) : TERM_WHITE,
             ui_text(group_text[grp_idx[idx]]));
     }
@@ -10140,7 +10162,7 @@ static int knowledge_max_artefact_name_len(int artefact_idx[], int artefact_cnt)
         object_wipe(i_ptr);
         prepare_fake_artefact(i_ptr, artefact_idx[i]);
         object_desc(o_name, sizeof(o_name), i_ptr, true, 0);
-        len = (int)strlen(o_name);
+        len = supply_text_width(o_name);
         if (len > max_len)
             max_len = len;
     }
@@ -10160,7 +10182,7 @@ static int knowledge_max_object_name_len(object_list_entry object_idx[],
         int len;
 
         knowledge_object_display_name(buf, sizeof(buf), &object_idx[i]);
-        len = (int)strlen(buf);
+        len = supply_text_width(buf);
         if (len > max_len)
             max_len = len;
     }
@@ -10176,11 +10198,11 @@ static int knowledge_max_monster_name_len(monster_list_entry mon_idx[],
 
     for (i = 0; i < mon_cnt; i++)
     {
-        char race_name[80];
+        char race_name[192];
         int len;
 
         monster_desc_race(race_name, sizeof(race_name), mon_idx[i].r_idx);
-        len = (int)strlen(race_name);
+        len = supply_text_width(race_name);
         if (len > max_len)
             max_len = len;
     }
@@ -10213,9 +10235,9 @@ static void knowledge_display_artefacts(const knowledge_browser_layout* layout,
         int header_row = layout->stacked ? layout->entry_header_row
                                          : layout->header_row;
 
-        Term_putstr(idx_col, header_row, 3, TERM_SLATE, "Idx");
-        Term_putstr(dep_col, header_row, 3, TERM_SLATE, ui_text("Dep"));
-        Term_putstr(rar_col, header_row, 3, TERM_SLATE, ui_text("Rar"));
+        supply_put_fitted(idx_col, header_row, 3, TERM_SLATE, ui_text("Idx"));
+        supply_put_fitted(dep_col, header_row, 3, TERM_SLATE, ui_text("Dep"));
+        supply_put_fitted(rar_col, header_row, 3, TERM_SLATE, ui_text("Rar"));
     }
 
     for (i = 0; i < layout->entry_rows; i++)
@@ -10245,7 +10267,7 @@ static void knowledge_display_artefacts(const knowledge_browser_layout* layout,
         }
         knowledge_put_entry_icon(layout, row, object_attr(i_ptr),
             object_char(i_ptr));
-        Term_putstr(name_col, row, name_w, attr, o_name);
+        supply_put_fitted(name_col, row, name_w, attr, o_name);
 
         if (show_debug)
         {
@@ -10273,7 +10295,7 @@ static void knowledge_display_objects(const knowledge_browser_layout* layout,
     {
         int header_row = layout->stacked ? layout->entry_header_row
                                          : layout->header_row;
-        Term_putstr(idx_col, header_row, 3, TERM_SLATE, "Idx");
+        supply_put_fitted(idx_col, header_row, 3, TERM_SLATE, ui_text("Idx"));
     }
 
     for (i = 0; i < layout->entry_rows; i++)
@@ -10319,7 +10341,7 @@ static void knowledge_display_objects(const knowledge_browser_layout* layout,
             }
             if (has_icon)
                 knowledge_put_entry_icon(layout, row, icon_attr, icon_chr);
-            Term_putstr(text_col, row, text_w, attr, buf);
+            supply_put_fitted(text_col, row, text_w, attr, buf);
 
             if (show_idx)
                 c_prt(k_ptr->aware ? TERM_WHITE : TERM_SLATE,
@@ -10341,7 +10363,7 @@ static void knowledge_display_objects(const knowledge_browser_layout* layout,
             }
             if (has_icon)
                 knowledge_put_entry_icon(layout, row, icon_attr, icon_chr);
-            Term_putstr(text_col, row, text_w, attr, buf);
+            supply_put_fitted(text_col, row, text_w, attr, buf);
             break;
 
         case OBJ_NONE:
@@ -10412,7 +10434,7 @@ static void knowledge_display_monsters(const knowledge_browser_layout* layout,
     {
         int header_row = layout->stacked ? layout->entry_header_row
                                          : layout->header_row;
-        Term_putstr(kills_col, header_row, 5, TERM_SLATE, ui_text("Kills"));
+        supply_put_fitted(kills_col, header_row, 5, TERM_SLATE, ui_text("Kills"));
     }
 
     for (i = 0; i < layout->entry_rows; i++)
@@ -10423,7 +10445,7 @@ static void knowledge_display_monsters(const knowledge_browser_layout* layout,
         monster_race* r_ptr;
         monster_lore* l_ptr;
         byte attr;
-        char race_name[80];
+        char race_name[192];
 
         Term_erase(layout->list_col, row, 255);
 
@@ -10444,12 +10466,13 @@ static void knowledge_display_monsters(const knowledge_browser_layout* layout,
         }
 
         knowledge_put_entry_icon(layout, row, r_ptr->x_attr, r_ptr->x_char);
-        Term_putstr(name_col, row, name_w, attr, race_name);
+        supply_put_fitted(name_col, row, name_w, attr, race_name);
 
         if (show_kills)
         {
             if (r_ptr->flags1 & RF1_UNIQUE)
-                put_str((r_ptr->max_num == 0) ? ui_text(" dead") : ui_text("alive"), row, kills_col);
+                supply_put_fitted(kills_col, row, 5, TERM_WHITE,
+                    (r_ptr->max_num == 0) ? ui_text(" dead") : ui_text("alive"));
             else
                 put_str(format("%5d", l_ptr->pkills), row, kills_col);
         }
@@ -10531,7 +10554,7 @@ static void knowledge_display_curses(const knowledge_browser_layout* layout,
                 selection_w = 1;
             knowledge_fill_row(0, row, selection_w, attr);
         }
-        Term_putstr(0, row, layout->term_wid, attr,
+        supply_put_fitted(0, row, layout->term_wid, attr,
             knowledge_curse_display_name(id));
     }
 }
@@ -10830,6 +10853,10 @@ void do_cmd_knowledge_browser_page(int page)
         knowledge_tab tabs[4];
         int ch;
 
+#ifdef USE_SDL
+        supply_grid_text = sdl_menu_grid_text_reset(!streq(ui_language(), "en")
+            || !streq(item_language(), "en") || !streq(monster_language(), "en"));
+#endif
         if (tutorial_page != page) {
             tutorial_page = page;
             switch (page) {
@@ -10862,7 +10889,7 @@ void do_cmd_knowledge_browser_page(int page)
             bool single_column;
             knowledge_browser_layout draw_layout;
             knowledge_browser_layout full_layout;
-            char status[96];
+            char status[256];
             cptr list_label = ui_text("Artefact");
             int split_name_w;
             int full_name_w;
@@ -10934,9 +10961,9 @@ void do_cmd_knowledge_browser_page(int page)
             if (artefact_cnt > 0)
             {
                 selected_artefact = artefact_idx[state.entry_cur[page]];
-                strnfmt(status, sizeof(status), "%d artefact%s in %s.",
-                    artefact_cnt, (artefact_cnt == 1) ? "" : "s",
-                    object_group_text[artefact_grp_idx[state.group_cur[page]]]);
+                strnfmt(status, sizeof(status), ui_text("%d artefact%s in %s."),
+                    artefact_cnt, (artefact_cnt == 1 || streq(ui_language(), "ru")) ? "" : "s",
+                    ui_text(object_group_text[artefact_grp_idx[state.group_cur[page]]]));
             }
             else
             {
@@ -11014,7 +11041,7 @@ void do_cmd_knowledge_browser_page(int page)
             bool single_column;
             knowledge_browser_layout draw_layout;
             knowledge_browser_layout full_layout;
-            char status[112];
+            char status[256];
             cptr list_label = ui_text("Object");
             int split_name_w;
             int full_name_w;
@@ -11092,16 +11119,16 @@ void do_cmd_knowledge_browser_page(int page)
                 object_list_entry* obj = &object_idx[state.entry_cur[page]];
                 if ((obj->type == OBJ_NORMAL) && k_info[obj->idx].aware)
                 {
-                    strnfmt(status, sizeof(status), "%d object%s in %s. Recall available.",
-                        object_cnt, (object_cnt == 1) ? "" : "s",
-                        object_group_text[object_grp_idx[state.group_cur[page]]]);
+                    strnfmt(status, sizeof(status), ui_text("%d object%s in %s. Recall available."),
+                        object_cnt, (object_cnt == 1 || streq(ui_language(), "ru")) ? "" : "s",
+                        ui_text(object_group_text[object_grp_idx[state.group_cur[page]]]));
                 }
                 else
                 {
                     strnfmt(status, sizeof(status),
-                        "%d object%s in %s. Recall works for identified base items.",
-                        object_cnt, (object_cnt == 1) ? "" : "s",
-                        object_group_text[object_grp_idx[state.group_cur[page]]]);
+                        ui_text("%d object%s in %s. Recall works for identified base items."),
+                        object_cnt, (object_cnt == 1 || streq(ui_language(), "ru")) ? "" : "s",
+                        ui_text(object_group_text[object_grp_idx[state.group_cur[page]]]));
                 }
             }
             else
@@ -11187,7 +11214,7 @@ void do_cmd_knowledge_browser_page(int page)
             bool single_column;
             knowledge_browser_layout draw_layout;
             knowledge_browser_layout full_layout;
-            char status[96];
+            char status[256];
             cptr list_label = "Monsters";
             int split_name_w;
             int full_name_w;
@@ -11439,6 +11466,9 @@ void do_cmd_knowledge_browser_page(int page)
 
     hide_cursor = saved_hide_cursor;
 
+#ifdef USE_SDL
+    supply_grid_text = sdl_menu_grid_text_reset(false);
+#endif
     mem_free_null(curse_idx);
     mem_free_null(mon_idx);
     mem_free_null(object_idx);
@@ -11615,16 +11645,6 @@ static void supply_overlay_avoid_rows(
 
     sdl_description_overlay_set_avoid_term_rect(0, row, layout->term_wid,
         rows);
-}
-
-static void supply_overlay_avoid_selection(
-    const knowledge_browser_layout* layout, bool entry_column, int group_cur,
-    int group_top, int entry_cur, int entry_top, int entry_row_stride)
-{
-    if (entry_row_stride < 1)
-        entry_row_stride = 1;
-    supply_overlay_avoid_rows(layout, entry_column, group_cur, group_top,
-        (entry_cur - entry_top) * entry_row_stride, entry_row_stride);
 }
 
 /* Keep the familiar two-column browser on desktop and landscape.  On a real
@@ -12014,8 +12034,8 @@ static void supply_touch_row_prompt(char* buf, size_t buflen, int term_wid,
     bool desc_overlay_on, bool drop_click_mode, bool delete_click_mode,
     cptr normal_action)
 {
-    char full[80];
-    char compact[80];
+    char full[256];
+    char compact[256];
     const char* variants[4];
     cptr action;
 
@@ -12437,6 +12457,11 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
 
     while (!flag)
     {
+#ifdef USE_SDL
+        /* All four tabs share the same grid and hit targets in either orientation. */
+        supply_grid_text = sdl_menu_grid_text_reset(
+            !streq(ui_language(), "en") || !streq(item_language(), "en"));
+#endif
         if (page != SUPPLY_MENU_PAGE_INVENTORY)
             inv_previous_layout_known = false;
         if (page != interaction_page)
@@ -12454,6 +12479,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             supply_group_icon equip_icons[EQUIPMENT_MENU_SLOT_COUNT];
             knowledge_browser_layout layout;
             equipment_entry_columns entry_cols;
+            equipment_entry_selection selection = { 0 };
             int selected_slot;
             char status_buf[120];
             char primary_action[96] = "use";
@@ -12521,11 +12547,11 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 heading, ui_text("Choices"), equip_entry_cnt);
             knowledge_reserve_status(&layout, status_buf);
             equipment_entry_init_columns(&layout, equip_entries, equip_entry_cnt,
-                selected_slot == EQUIPMENT_MENU_ALL, true, &entry_cols);
+                selected_slot == EQUIPMENT_MENU_ALL, true, true, &entry_cols);
             bool separate_heading = layout.entry_rows > 1
                 && (entry_cols.show_volume || entry_cols.show_weight
                     || entry_cols.show_source)
-                && (int)strlen(heading)
+                && supply_text_width(heading)
                     > entry_cols.name_col + entry_cols.name_w - layout.list_col;
             int heading_rows = equipment_reserve_entry_heading(&layout,
                 &entry_cols, heading, separate_heading);
@@ -12581,19 +12607,22 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             Term_clear();
             supply_draw_page_header(&layout, page,
                 supply_browser_hover_page(), "Equipped");
-            supply_draw_page_summary(&layout, TERM_SLATE, summary);
+            /* The compact Back target replaces the first summary row. */
+            if (!(compact_entry_only && touch_only && get_sdl_menu_bigger_font()
+                    && supply_page_summary_row(&layout) == layout.tabs_row))
+                supply_draw_page_summary(&layout, TERM_SLATE, summary);
             Term_erase(0, layout.header_row, 255);
             if (layout.stacked)
             {
                 cptr label = ui_text("Slot (scroll up/down)");
-                if (!get_sdl_menu_bigger_font() || (int)strlen(label) > layout.term_wid)
+                if (!get_sdl_menu_bigger_font() || supply_text_width(label) > layout.term_wid)
                     label = ui_text("Slot");
                 supply_put_fitted(0, layout.header_row, layout.term_wid, TERM_SLATE, label);
                 knowledge_draw_stacked_entry_divider(&layout);
             }
             else if (layout.group_w > 0)
             {
-                Term_putstr(0, layout.header_row, layout.group_w, TERM_SLATE,
+                supply_put_fitted(0, layout.header_row, layout.group_w, TERM_SLATE,
                     ui_text("Slot"));
             }
             equipment_draw_entry_heading(&layout, &entry_cols, heading,
@@ -12631,7 +12660,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 layout.entry_row,
                 layout.entry_rows, equip_entries, equip_entry_cnt,
                 equip_entry_cur, equip_entry_top, equip_column, &entry_cols,
-                NULL);
+                NULL, &selection);
             if (entry_page_rows < 1)
                 entry_page_rows = 1;
 
@@ -12786,8 +12815,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
 
             if (desc_overlay_on && equip_entry_cnt)
             {
-                supply_overlay_avoid_selection(&layout, equip_column != 0,
-                    group_offset, 0, equip_entry_cur, equip_entry_top, 1);
+                supply_overlay_avoid_rows(&layout, equip_column != 0,
+                    group_offset, 0, selection.row - layout.entry_row,
+                    selection.rows);
 
                 if (supply_overlay_cache_stale(&overlay_cache, page,
                         equip_entry_cur, equip_grp_cur, layout.term_wid,
@@ -12812,7 +12842,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     layout.group_row + group_offset);
             else if (equip_entry_cnt)
                 Term_gotoxy(layout.list_col,
-                    layout.entry_row + (equip_entry_cur - equip_entry_top));
+                    selection.rows ? selection.row : layout.entry_row);
             else
                 Term_gotoxy(layout.group_col,
                     layout.group_row + group_offset);
@@ -13136,6 +13166,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             equipment_entry_columns harness_cols;
             equipment_entry_columns quiver_cols;
             equipment_entry_columns jewelry_cols;
+            equipment_entry_selection selection = { 0 };
             inventory_menu_group selected_group;
             int entry_page_rows;
             int rendered_entry_rows = 0;
@@ -13148,10 +13179,6 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             int harness_rows = 0;
             int quiver_rows = 0;
             int jewelry_rows = 0;
-            int pack_rendered_rows = 0;
-            int harness_rendered_rows = 0;
-            int quiver_rendered_rows = 0;
-            int jewelry_rendered_rows = 0;
             int max_pack_top = 0;
             int max_harness_top = 0;
             int max_quiver_top = 0;
@@ -13168,7 +13195,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             char harness_header[192] = "";
             char quiver_header[192] = "";
             char jewelry_header[192] = "";
-            char picker_heading[180] = "";
+            char picker_heading[512] = "";
             char picker_detail[384] = "";
             char primary_action[96] = "use";
             cptr delete_action = "delete";
@@ -13240,7 +13267,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     request->replacement_incoming, true, 3);
                 if (reason && reason[0])
                 {
-                    SDL_strlcpy(picker_heading, reason,
+                    SDL_utf8strlcpy(picker_heading, ui_text(reason),
                         sizeof(picker_heading));
                     picker_heading_attr = TERM_YELLOW;
                 }
@@ -13262,7 +13289,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     request->slot_pick_incoming, true, 3);
                 if (reason && reason[0])
                 {
-                    SDL_strlcpy(picker_heading, reason,
+                    SDL_utf8strlcpy(picker_heading, ui_text(reason),
                         sizeof(picker_heading));
                     picker_heading_attr = TERM_YELLOW;
                 }
@@ -13280,7 +13307,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
 
                 if (reason && reason[0])
                 {
-                    SDL_strlcpy(picker_heading, reason,
+                    SDL_utf8strlcpy(picker_heading, ui_text(reason),
                         sizeof(picker_heading));
                     picker_heading_attr = TERM_YELLOW;
                 }
@@ -13556,7 +13583,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 knowledge_expand_entry_view(&layout);
 
             equipment_entry_init_columns(&layout, equip_entries,
-                inventory_entry_cnt, show_source, false, &entry_cols);
+                inventory_entry_cnt, show_source, false, !inventory_one_page, &entry_cols);
             cptr heading = storage_exchange_mode ? ui_text("Storage exchange")
                 : replacement_mode ? ui_text("Replacement candidates")
                 : slot_pick_mode ? ui_text("Destination slots")
@@ -13565,7 +13592,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             bool separate_heading = layout.entry_rows > 1
                 && (entry_cols.show_volume || entry_cols.show_weight
                     || entry_cols.show_source)
-                && (int)strlen(heading)
+                && supply_text_width(heading)
                     > entry_cols.name_col + entry_cols.name_w - layout.list_col;
             int heading_rows = inventory_one_page ? 0
                 : equipment_reserve_entry_heading(&layout, &entry_cols, heading,
@@ -13832,12 +13859,14 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
 
             Term_clear();
+            bool category_return = compact_entry_only && touch_only
+                && get_sdl_menu_bigger_font();
             if (picker_heading[0])
             {
                 if (sdl_mobile_portrait_layout_active())
                 {
                     int row = layout.title_row;
-                    int rows = layout.header_row - row;
+                    int rows = layout.header_row - row - category_return;
                     int used = supply_put_wrapped(0, row, layout.term_wid,
                         rows, picker_heading_attr, picker_heading);
 
@@ -13850,19 +13879,20 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 {
                     supply_put_fitted(0, layout.title_row, layout.term_wid,
                         picker_heading_attr, picker_heading);
+                    int rows = layout.header_row - layout.tabs_row - category_return;
                     supply_put_wrapped(0, layout.tabs_row, layout.term_wid,
-                        MAX(1, layout.header_row - layout.tabs_row), TERM_SLATE,
-                        picker_detail);
+                        MAX(0, rows), TERM_SLATE, picker_detail);
                 }
             }
             else
             {
                 supply_draw_page_header(&layout, page,
                     supply_browser_hover_page(), "Inventory");
-                supply_draw_page_summary(inventory_one_page
-                        ? &page_summary_layout
-                        : &layout,
-                    TERM_SLATE, summary);
+                if (!category_return || supply_page_summary_row(&layout) != layout.tabs_row)
+                    supply_draw_page_summary(inventory_one_page
+                            ? &page_summary_layout
+                            : &layout,
+                        TERM_SLATE, summary);
             }
             Term_erase(0, layout.header_row, 255);
             if (inventory_one_page)
@@ -13878,7 +13908,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 {
                     cptr label = ui_text("Category (scroll up/down)");
                     if (!layout.stacked || !get_sdl_menu_bigger_font()
-                        || (int)strlen(label) > layout.group_w)
+                        || supply_text_width(label) > layout.group_w)
                         label = ui_text("Category");
                     supply_put_fitted(0, layout.header_row, layout.group_w,
                         TERM_SLATE, label);
@@ -13959,7 +13989,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     equip_entries, pack_entry_cnt,
                     pack_selected ? inv_entry_cur : 0,
                     inv_pack_top, pack_selected ? inv_column : 0, &pack_cols,
-                    &pack_rendered_rows);
+                    NULL, &selection);
                 inventory_one_page_draw_section(&layout,
                     harness_layout.entry_row, harness_header_extra,
                     INVENTORY_MENU_GROUP_HARNESS, harness_header);
@@ -13971,7 +14001,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                         equip_entries + pack_entry_cnt, harness_entry_cnt,
                         harness_cur, inv_harness_top,
                         harness_selected ? inv_column : 0, &harness_cols,
-                        &harness_rendered_rows);
+                        NULL, &selection);
                 }
 
                 inventory_one_page_draw_section(&layout,
@@ -13985,7 +14015,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                         equip_entries + pack_entry_cnt + harness_entry_cnt,
                         quiver_entry_cnt, quiver_cur, inv_quiver_top,
                         quiver_selected ? inv_column : 0, &quiver_cols,
-                        &quiver_rendered_rows);
+                        NULL, &selection);
                 }
 
                 inventory_one_page_draw_section(&layout,
@@ -14000,11 +14030,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                             + quiver_entry_cnt,
                         jewelry_entry_cnt, jewelry_cur, inv_jewelry_top,
                         jewelry_selected ? inv_column : 0, &jewelry_cols,
-                        &jewelry_rendered_rows);
+                        NULL, &selection);
                 }
-                rendered_entry_rows = pack_rendered_rows
-                    + harness_rendered_rows + quiver_rendered_rows
-                    + jewelry_rendered_rows + 9 + section_header_extra;
             }
             else
             {
@@ -14012,7 +14039,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     &layout, layout.entry_row, layout.entry_rows,
                     equip_entries, inventory_entry_cnt, inv_entry_cur,
                     inv_entry_top, inv_column, &entry_cols,
-                    &rendered_entry_rows);
+                    &rendered_entry_rows, &selection);
                 if (entry_page_rows < 1)
                     entry_page_rows = 1;
             }
@@ -14385,41 +14412,10 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
 
                 if (storage_exchange_mode || replacement_mode || slot_pick_mode)
                     supply_overlay_avoid_entries(&layout, rendered_entry_rows);
-                else if (inventory_one_page)
-                {
-                    bool pack_selected = inv_entry_cur < pack_entry_cnt;
-                    bool harness_selected = !pack_selected
-                        && inv_entry_cur < pack_entry_cnt + harness_entry_cnt;
-                    bool quiver_selected = !pack_selected && !harness_selected
-                        && inv_entry_cur < pack_entry_cnt + harness_entry_cnt
-                            + quiver_entry_cnt;
-                    const knowledge_browser_layout* selected_layout =
-                        pack_selected ? &pack_layout
-                        : harness_selected ? &harness_layout
-                        : quiver_selected ? &quiver_layout
-                        : &jewelry_layout;
-                    int selected_cur = pack_selected
-                        ? inv_entry_cur
-                        : harness_selected
-                            ? inv_entry_cur - pack_entry_cnt
-                            : quiver_selected
-                                ? inv_entry_cur - pack_entry_cnt
-                                    - harness_entry_cnt
-                                : inv_entry_cur - pack_entry_cnt
-                                    - harness_entry_cnt - quiver_entry_cnt;
-                    int selected_top = pack_selected ? inv_pack_top
-                        : harness_selected ? inv_harness_top
-                        : quiver_selected ? inv_quiver_top
-                        : inv_jewelry_top;
-
-                    supply_overlay_avoid_selection(
-                        selected_layout, true, 0, 0, selected_cur,
-                        selected_top, 1);
-                }
                 else
-                    supply_overlay_avoid_selection(&layout, inv_column != 0,
-                        inv_grp_cur, inv_grp_top, inv_entry_cur, inv_entry_top,
-                        1);
+                    supply_overlay_avoid_rows(&layout, inv_column != 0,
+                        inv_grp_cur, inv_grp_top,
+                        selection.row - layout.entry_row, selection.rows);
 
                 if (supply_overlay_cache_stale(&overlay_cache, page,
                         inv_entry_cur, (int)selected_group, layout.term_wid,
@@ -14453,34 +14449,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             if (!inv_column)
                 Term_gotoxy(layout.group_col,
                     layout.group_row + (inv_grp_cur - inv_grp_top));
-            else if (inventory_one_page && inventory_entry_cnt)
-            {
-                bool pack_selected = inv_entry_cur < pack_entry_cnt;
-                bool harness_selected = !pack_selected
-                    && inv_entry_cur < pack_entry_cnt + harness_entry_cnt;
-                bool quiver_selected = !pack_selected && !harness_selected
-                    && inv_entry_cur < pack_entry_cnt + harness_entry_cnt
-                        + quiver_entry_cnt;
-                int selected_row = pack_selected
-                    ? pack_layout.entry_row + (inv_entry_cur - inv_pack_top)
-                    : harness_selected
-                        ? harness_layout.entry_row
-                            + (inv_entry_cur - pack_entry_cnt
-                                - inv_harness_top)
-                        : quiver_selected
-                            ? quiver_layout.entry_row
-                                + (inv_entry_cur - pack_entry_cnt
-                                    - harness_entry_cnt - inv_quiver_top)
-                            : jewelry_layout.entry_row
-                                + (inv_entry_cur - pack_entry_cnt
-                                    - harness_entry_cnt - quiver_entry_cnt
-                                    - inv_jewelry_top);
-
-                Term_gotoxy(layout.list_col, selected_row);
-            }
             else if (inventory_entry_cnt)
                 Term_gotoxy(layout.list_col,
-                    layout.entry_row + (inv_entry_cur - inv_entry_top));
+                    selection.rows ? selection.row : layout.entry_row);
             else
                 Term_gotoxy(layout.group_col,
                     layout.group_row + (inv_grp_cur - inv_grp_top));
@@ -15028,7 +14999,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
         int oil_slots;
         int oil_slot_capacity;
         int max_weight;
-        char weight_buf[128];
+        char weight_buf[256];
         char status_buf[384];
         cptr status;
         int split_name_w;
@@ -15162,7 +15133,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     full_name_w, max_name_len));
         draw_layout = single_column ? full_layout : layout;
         draw_cols = single_column ? full_cols : split_cols;
-        wrap_entry_names = compact_menu || draw_layout.stacked;
+        wrap_entry_names = compact_menu || draw_layout.stacked
+            || (supply_grid_text && max_name_len > draw_cols.name_w);
         selected_entry_row_offset = 0;
         selected_entry_rows = 1;
 
@@ -15248,19 +15220,23 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             light_item_weight, light_oil_weight, lamp_oil,
             player_lamp_oil_capacity(), oil_slots, oil_slot_capacity);
 
-        list_label = layout.stacked
-            ? ui_text(supply_group_text[grp_idx[grp_cur]])
-            : ((single_column && column)
-                    ? ui_text(supply_group_text[grp_idx[grp_cur]])
-                    : "Name");
+        if (layout.stacked || (single_column && column))
+            list_label = ui_text(supply_group_text[grp_idx[grp_cur]]);
+        else
+        {
+            list_label = ui_text("Item name");
+            if (streq(list_label, "Item name"))
+                list_label = ui_text("Name");
+        }
         title_label = (page == SUPPLY_MENU_PAGE_JEWELRY)
             ? ui_text("Jewelry - Pouch and Sets")
             : ui_text("Supplies - Supply, Herbs, Food, Potions, Gems, Lights/Oil");
 
         if (grp_idx[grp_cur] == SUPPLY_GROUP_JEWELRY_PRESETS)
-            list_label = "Set";
+            list_label = ui_text("Set");
 
-        if (redraw || single_column
+        /* The SDL text runs are collected afresh even on a selection change. */
+        if (redraw || supply_grid_text || single_column
             || (single_column != prev_single_column)
             || (grp_idx[grp_cur] != prev_group)
             || (column != prev_column)
@@ -15274,53 +15250,14 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 summary[0] ? summary : weight_buf);
             Term_erase(0, draw_layout.header_row, 255);
 
+            if (draw_layout.stacked || !single_column || !column)
+                supply_put_fitted(0, draw_layout.header_row, draw_layout.group_w,
+                    TERM_SLATE, ui_text("Group"));
             if (draw_layout.stacked)
-            {
-                Term_putstr(0, draw_layout.header_row, draw_layout.term_wid,
-                    TERM_SLATE, ui_text("Group"));
                 knowledge_draw_stacked_entry_divider(&draw_layout);
-                if (draw_cols.show_sym)
-                    Term_putstr(draw_cols.sym_hdr_col,
-                        draw_layout.entry_header_row,
-                        use_bigtile ? 2 : 1, TERM_SLATE, "S");
-                Term_putstr(draw_cols.name_col,
-                    draw_layout.entry_header_row, draw_cols.name_w,
-                    TERM_SLATE, list_label);
-                if (draw_cols.show_weight)
-                    Term_putstr(draw_cols.weight_col,
-                        draw_layout.entry_header_row, 5, TERM_SLATE, ui_text("Wt"));
-                if (draw_cols.show_turns)
-                    Term_putstr(draw_cols.turns_col,
-                        draw_layout.entry_header_row, 5, TERM_SLATE, ui_text("Turns"));
-                if (draw_cols.show_qty)
-                    Term_putstr(draw_cols.qty_col,
-                        draw_layout.entry_header_row, 3, TERM_SLATE, ui_text("Qty"));
-            }
-            else if (single_column && !column)
-            {
-                Term_putstr(0, draw_layout.header_row, draw_layout.term_wid,
-                    TERM_SLATE, ui_text("Group"));
-            }
-            else
-            {
-                if (!single_column)
-                    Term_putstr(0, draw_layout.header_row, draw_layout.group_w,
-                        TERM_SLATE, ui_text("Group"));
-                if (draw_cols.show_sym)
-                    Term_putstr(draw_cols.sym_hdr_col, draw_layout.header_row,
-                        use_bigtile ? 2 : 1, TERM_SLATE, "S");
-                Term_putstr(draw_cols.name_col, draw_layout.header_row,
-                    draw_cols.name_w, TERM_SLATE, list_label);
-                if (draw_cols.show_weight)
-                    Term_putstr(draw_cols.weight_col, draw_layout.header_row, 5,
-                        TERM_SLATE, ui_text("Wt"));
-                if (draw_cols.show_turns)
-                    Term_putstr(draw_cols.turns_col, draw_layout.header_row, 5,
-                        TERM_SLATE, ui_text("Turns"));
-                if (draw_cols.show_qty)
-                    Term_putstr(draw_cols.qty_col, draw_layout.header_row, 3,
-                        TERM_SLATE, ui_text("Qty"));
-            }
+            if (draw_layout.stacked || !single_column || column)
+                supply_draw_column_labels(&draw_cols, draw_layout.stacked
+                    ? draw_layout.entry_header_row : draw_layout.header_row, list_label);
 
             for (i = 0; i < draw_layout.term_wid; i++)
                 Term_putch(i, draw_layout.divider_row, TERM_L_DARK, '=');
@@ -16234,6 +16171,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
      * screen_load() has redrawn the final gameplay scale.
      */
     sdl_present_batch_begin();
+#ifdef USE_SDL
+    supply_grid_text = sdl_menu_grid_text_reset(false);
+#endif
     sdl_pop_terminal_menu_scale();
     if (touch_description_full_anchor)
         sdl_pop_description_overlay_full_main_anchor();
@@ -16370,6 +16310,15 @@ void do_cmd_knowledge_kills(void)
 /*
  * Interact with "knowledge"
  */
+static const cptr knowledge_choices[] = {
+    "(1) Display known lore browser",
+    "(2) Display supplies overview",
+    "(3) Display names of the fallen",
+    "(4) Display kill counts",
+    "(5) Display character notes file",
+    "(6) Display oath status"
+};
+
 static void do_cmd_knowledge_normal(void)
 {
     char ch;
@@ -16394,26 +16343,28 @@ static void do_cmd_knowledge_normal(void)
         ui_menu_click_begin();
         ui_menu_click_set_hover_enabled(true);
 
-        /* Ask for a choice */
-        prt(ui_text("Display current knowledge"), 2, 0);
+        int width, height;
+        Term_get_size(&width, &height);
+        int first = height >= 13 ? 4 : 1;
+        int col = width >= 45 ? 5 : 0;
+#ifdef USE_SDL
+        supply_grid_text = sdl_menu_grid_text_reset(!streq(ui_language(), "en"));
+#endif
+        supply_put_fitted(0, first == 4 ? 2 : 0, width, TERM_WHITE,
+            ui_text("Display current knowledge"));
+        for (int i = 0; i < (int)N_ELEMENTS(knowledge_choices); ++i)
+        {
+            supply_put_fitted(col, first + i, width - col, TERM_WHITE,
+                ui_text(knowledge_choices[i]));
+            ui_menu_click_add_full_row(i + 1, first + i);
+        }
+        supply_put_fitted(0, MIN(height - 1, first + 7), width, TERM_WHITE,
+            ui_text("Command: "));
 
-        /* Give some choices */
-        prt(ui_text("(1) Display known lore browser"), 4, 5);
-        prt(ui_text("(2) Display supplies overview"), 5, 5);
-        prt(ui_text("(3) Display names of the fallen"), 6, 5);
-        prt(ui_text("(4) Display kill counts"), 7, 5);
-
-        /*allow the player to see the notes taken if that option is selected*/
-        c_put_str(TERM_WHITE, ui_text("(5) Display character notes file"), 8, 5);
-        prt(ui_text("(6) Display oath status"), 9, 5);
-        for (int i = 1; i <= 6; i++)
-            ui_menu_click_add_full_row(i, i + 3);
-
-        /* Prompt */
-        prt(ui_text("Command: "), 11, 0);
-
-        /* Prompt */
         ch = inkey();
+#ifdef USE_SDL
+        supply_grid_text = sdl_menu_grid_text_reset(false);
+#endif
         {
             int clicked_choice = 0;
             int click_action = UI_MENU_CLICK_PRIMARY;
@@ -16498,14 +16449,6 @@ void do_cmd_knowledge(void)
     }
     char ch;
     int selected_choice = 1;
-    static cptr choices[] = {
-        "(1) Display known lore browser",
-        "(2) Display supplies overview",
-        "(3) Display names of the fallen",
-        "(4) Display kill counts",
-        "(5) Display character notes file",
-        "(6) Display oath status"
-    };
 
     /* File type is "TEXT" */
     FILE_TYPE(FILE_TYPE_TEXT);
@@ -16531,8 +16474,8 @@ void do_cmd_knowledge(void)
             ui_text("Display current knowledge"));
         sdl_character_sheet_screen_set_font_menu(SDL_MENU_FONT_KNOWLEDGE);
         sdl_character_sheet_screen_set_select_menu_style(true);
-        for (int i = 0; i < (int)N_ELEMENTS(choices); ++i)
-            sdl_character_sheet_screen_add_select_row(i + 1, ui_text(choices[i]),
+        for (int i = 0; i < (int)N_ELEMENTS(knowledge_choices); ++i)
+            sdl_character_sheet_screen_add_select_row(i + 1, ui_text(knowledge_choices[i]),
                 TERM_WHITE, "");
         if (!sdl_character_sheet_screen_commit_select(selected_choice))
         {
@@ -16544,9 +16487,9 @@ void do_cmd_knowledge(void)
             first_row = hgt >= 13 ? 4 : 1;
             col = wid >= 45 ? 5 : 0;
             prt(ui_text("Display current knowledge"), 0, 0);
-            for (int i = 0; i < (int)N_ELEMENTS(choices); ++i)
+            for (int i = 0; i < (int)N_ELEMENTS(knowledge_choices); ++i)
             {
-                prt(ui_text(choices[i]), first_row + i, col);
+                prt(ui_text(knowledge_choices[i]), first_row + i, col);
                 ui_menu_click_add_full_row(i + 1, first_row + i);
             }
             prt(ui_text("Command: "), MIN(hgt - 1, first_row + 7), 0);

@@ -91,8 +91,8 @@ static int player_terrain_movement_choice(int y, int x)
     {
         int damage = player_lava_damage_at(y, x, true);
         strnfmt(desc, sizeof(desc),
-            "You can go into the molten lava, or jump over it. The leap "
-            "will still deal %d heat damage.", damage);
+            ui_text("You can go into the molten lava, or jump over it. The leap "
+            "will still deal %d heat damage."), damage);
     }
 
     choice = ui_question_ask("Choose how to cross", desc, options, 2,
@@ -158,9 +158,9 @@ static bool forge_entry_choice(int y, int x)
     int choice;
     bool can_destroy;
     bool unique = (feat >= FEAT_FORGE_UNIQUE_HEAD);
-    char desc[640];
-    char destroy_label[64];
-    char tool_status[192];
+    char desc[1536];
+    char destroy_label[128];
+    char tool_status[512];
 
     if (unique)
     {
@@ -182,7 +182,7 @@ static bool forge_entry_choice(int y, int x)
     if (!tunneling_item)
     {
         SDL_strlcpy(tool_status,
-            "You carry no weapon or tool with tunneling to break it apart.",
+            ui_text("You carry no weapon or tool with tunneling to break it apart."),
             sizeof(tool_status));
     }
     else if (digging_score < TUNNEL_DIFFICULTY_QUARTZ)
@@ -191,20 +191,20 @@ static bool forge_entry_choice(int y, int x)
 
         object_desc(o_name, sizeof(o_name), tunneling_item, false, -1);
         strnfmt(tool_status, sizeof(tool_status),
-            "Your %s has tunneling %d; destroying the forge requires %d.",
+            ui_text("Your %s has tunneling %d; destroying the forge requires %d."),
             o_name, digging_score, TUNNEL_DIFFICULTY_QUARTZ);
     }
     else if (p_ptr->stat_use[A_STR] < TUNNEL_DIFFICULTY_QUARTZ)
     {
         strnfmt(tool_status, sizeof(tool_status),
-            "Your tunneling item is suitable, but destroying the forge requires "
-            "Strength %d.",
+            ui_text("Your tunneling item is suitable, but destroying the forge requires "
+            "Strength %d."),
             TUNNEL_DIFFICULTY_QUARTZ);
     }
     else
     {
         SDL_strlcpy(tool_status,
-            "Your tunneling item and Strength are sufficient to destroy it.",
+            ui_text("Your tunneling item and Strength are sufficient to destroy it."),
             sizeof(tool_status));
     }
     can_destroy = tunneling_item
@@ -212,10 +212,10 @@ static bool forge_entry_choice(int y, int x)
         && (p_ptr->stat_use[A_STR] >= TUNNEL_DIFFICULTY_QUARTZ);
 
     strnfmt(desc, sizeof(desc),
-        "Forges such as this arm the hosts of Morgoth. You may preserve its "
+        ui_text("Forges such as this arm the hosts of Morgoth. You may preserve its "
         "fires for your own craft, or smash it so that it can serve the "
         "Enemy no more. Even an exhausted forge may be destroyed for %d "
-        "experience. %s",
+        "experience. %s"),
         FORGE_DESTROY_EXP, tool_status);
 
     options[0]
@@ -223,7 +223,7 @@ static bool forge_entry_choice(int y, int x)
             'u', "Enter and use the forge", TERM_L_GREEN, false
         };
     strnfmt(destroy_label, sizeof(destroy_label),
-        "Destroy the forge (+%d experience)", FORGE_DESTROY_EXP);
+        ui_text("Destroy the forge (+%d experience)"), FORGE_DESTROY_EXP);
     options[1] = (ui_question_option){
         'd', destroy_label, TERM_ORANGE, !can_destroy
     };
@@ -401,7 +401,7 @@ void move_player(int dir)
             }
 
             monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0);
-            strnfmt(prompt, sizeof(prompt), "Change places with %s? ", m_name);
+            strnfmt(prompt, sizeof(prompt), ui_text("Change places with %s? "), m_name);
             flush();
             if (!get_check_near(y, x, prompt))
             {
@@ -479,7 +479,7 @@ void move_player(int dir)
                             & (CAVE_MARK | CAVE_SEEN))
                         && cave_feat[y + ddy[dir]][x + ddx[dir]] != FEAT_WATER)))
             {
-                char prompt[160];
+                char prompt[512];
                 bool confirm = true;
 
                 /* A one-tile water, acid, or lava crossing can be handled in
@@ -608,7 +608,7 @@ void move_player(int dir)
                             monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0);
 
                             strnfmt(prompt, sizeof(prompt),
-                                "Are you sure you wish to leap into %s? ",
+                                ui_text("Are you sure you wish to leap into %s? "),
                                 m_name);
                         }
 
@@ -616,7 +616,7 @@ void move_player(int dir)
                             && !terrain_jump_chosen)
                         {
                             strnfmt(prompt, sizeof(prompt),
-                                "Leap over the lava? The heat will deal %d damage. ",
+                                ui_text("Leap over the lava? The heat will deal %d damage. "),
                                 player_lava_damage_at(y_mid, x_mid, true));
                         }
 
@@ -705,7 +705,7 @@ void move_player(int dir)
 
             if (cave_feat[y][x] == FEAT_LAVA)
             {
-                char prompt[160];
+                char prompt[512];
                 int damage = player_lava_damage_at(y, x, false);
                 disturb(0, 0);
                 flush();
@@ -713,7 +713,7 @@ void move_player(int dir)
                     SDL_strlcpy(prompt, "Step into molten lava? You will die immediately. ", sizeof(prompt));
                 else
                     strnfmt(prompt, sizeof(prompt),
-                        "Step into molten lava? You will take %d damage on entry and each turn here. ", damage);
+                        ui_text("Step into molten lava? You will take %d damage on entry and each turn here. "), damage);
                 if (!get_check_near(y, x, prompt))
                 {
                     p_ptr->energy_use = 0;
@@ -723,11 +723,11 @@ void move_player(int dir)
 
             if (cave_feat[y][x] == FEAT_POISON)
             {
-                char prompt[180];
+                char prompt[512];
                 disturb(0, 0);
                 flush();
                 strnfmt(prompt, sizeof(prompt),
-                    "Step into poisonous acid? Each exposure adds up to %d poison stacks after resistance, before poison protection. ",
+                    ui_text("Step into poisonous acid? Each exposure adds up to %d poison stacks after resistance, before poison protection. "),
                     player_poison_terrain_dose_at(y, x));
                 if (!get_check_near(y, x, prompt))
                 {

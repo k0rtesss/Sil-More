@@ -43,6 +43,8 @@ typedef const char* cptr;
 static FILE* fff;
 static const char* stream_path;
 static byte xor_byte;
+static byte save_output[8192];
+static size_t save_output_used, save_output_chunk_size = 1;
 static u32b v_check, x_check, v_stamp, x_stamp, load_byte_offset, save_byte_offset;
 static bool write_error, arg_wizard;
 static struct { bool is_dead; } player;
@@ -102,6 +104,10 @@ int main(int argc, char** argv)
     assert(!strcmp(notes_buffer, "First\n\nLast\n"));
     assert(load_byte_offset == length);
 
+    const char localized[] = "  1,461   750 ft   Примечание игрока (100%)\n";
+    length = save_notes(localized);
+    assert(!load_notes(length, false) && !strcmp(notes_buffer, localized));
+
     const char embedded[] = "Turn 10: " NOTES_MARK " quoted\nNext note\n";
     length = save_notes(embedded);
     assert(!load_notes(length, false));
@@ -144,7 +150,7 @@ def main():
     source = constants + "\n" + STUBS
     for path, names in (
         ("load.c", ("sf_get", "rd_byte")),
-        ("save.c", ("sf_put", "wr_byte", "wr_string")),
+        ("save.c", ("sf_flush_output", "sf_put", "wr_byte", "wr_string")),
         ("load-notes-inventory.c", ("rd_notes",)),
         ("save-notes-inventory.c", ("wr_notes",)),
     ):

@@ -1623,7 +1623,7 @@ static void sdl_touch_context_label_for_binding(int binding, char* buf,
         return;
     }
     if (binding == 'g') {
-        SDL_strlcpy(buf, "Pack / Pick Up", buflen);
+        SDL_strlcpy(buf, ui_text("Pack / Pick Up"), buflen);
         return;
     }
     /* Space/'x' adapt their name to the player's situation (stairs, item,
@@ -5184,8 +5184,8 @@ void sdl_touch_top_panel_set_controller_focus(int slot)
         {
             (void)sdl_object_tooltip_show_text_at_rect(&rect,
                 g_touch_top_panel_open
-                    ? "[A] Collapse Quick Access. [B] Back."
-                    : "[A] Expand Quick Access. [B] Back.", false);
+                    ? ui_text("[A] Collapse Quick Access. [B] Back.")
+                    : ui_text("[A] Expand Quick Access. [B] Back."), false);
         }
         return;
     }
@@ -6914,7 +6914,7 @@ static void sdl_touch_top_panel_render_tooltip(const SDL_FRect* anchor,
     if (!description[0])
         return;
     if (controller_focus)
-        SDL_strlcat(description, "\n[A] Activate. [B] Back.",
+        SDL_strlcat(description, ui_text("\n[A] Activate. [B] Back."),
             sizeof(description));
 
     screen = sdl_get_layout_screen_rect();

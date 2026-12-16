@@ -29,6 +29,7 @@ static cptr ui_text(cptr text){
  return text;
 }
 #define SDL_strlcpy(d,s,n) snprintf(d,n,"%s",s)
+#define SDL_utf8strlcpy SDL_strlcpy
 #define KTRL(c) ((c)&31)
 #define SDL_MENU_FONT_MESSAGES SDL_MENU_FONT_HELP
 #define LOG_HISTORY_FILTER_ALL 0
@@ -76,7 +77,9 @@ static void tutorial_game_menu(cptr a,cptr b){}
 static bool dismiss_active_narrative_banner(void){return false;}
 static void do_cmd_redraw(void){}
 static int log_history_clamp_filter(int i){return i;}
-static int log_history_collect_notes(void){for(int i=0;i<3;i++)log_history_note_lines[i]=(log_history_note_line){text[i],strlen(text[i])};return 3;}
+static char* character_notes_display(void){return NULL;}
+#define SDL_free(p) ((void)(p))
+static int log_history_collect_notes(cptr journal){(void)journal;for(int i=0;i<3;i++)log_history_note_lines[i]=(log_history_note_line){text[i],strlen(text[i])};return 3;}
 static int log_history_collect_entries(log_history_entry*e,int n,int f){for(int i=0;i<3;i++)e[i]=(log_history_entry){i==1?1:0,i,&roll};return 3;}
 static cptr message_str(s16b age){return text[age];}
 static byte message_color(s16b age){return TERM_WHITE;}
@@ -106,6 +109,9 @@ static int steamdeck_prev_page_key(void){return 0;}
 static int steamdeck_next_page_key(void){return 0;}
 static void controller_prompt_label(int k,cptr f,char*b,size_t n){strnfmt(b,n,"%s",f);}
 static void terminal_prompt_pick_variant(char*b,size_t n,int w,bool v,const char*const*p,size_t count){for(size_t i=0;i<count;i++)if(strlen(p[i])<=w){strnfmt(b,n,"%s",p[i]);return;}}
+static void terminal_prompt_put_variant(int x,int y,int w,byte a,bool v,const char*const*p,size_t count){
+ char buf[192]="";terminal_prompt_pick_variant(buf,sizeof(buf),w,v,p,count);prt(buf,y,x);
+}
 static void Term_set_cursor(bool b){}
 static int log_history_click_to_filter(int c){return -c-20001;}
 static int log_history_previous_filter(int f){return (f+3)%4;}

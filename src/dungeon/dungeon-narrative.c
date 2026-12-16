@@ -405,15 +405,15 @@ static cptr partition_popup_name(level_partition_kind kind)
     switch (kind)
     {
     case LEVEL_PART_ROOMY:
-        return "Rooms";
+        return ui_text("Rooms");
     case LEVEL_PART_CAVEY:
-        return "Caves";
+        return ui_text("Caves");
     case LEVEL_PART_RUINED:
-        return "Ruins";
+        return ui_text("Ruins");
     case LEVEL_PART_LABYRINTH:
-        return "Labyrinth";
+        return ui_text("Labyrinth");
     case LEVEL_PART_CHASM:
-        return "Chasm";
+        return ui_text("Chasm");
     case LEVEL_PART_BIG_CAVE:
         if (p_ptr)
         {
@@ -421,16 +421,17 @@ static cptr partition_popup_name(level_partition_kind kind)
                 p_ptr->py, p_ptr->px))
             {
             case BIG_CAVE_FIRE:
-                return "Fire";
+                /* The plain UI label "Fire" is the ranged attack command. */
+                return ui_story_text("Fire");
             case BIG_CAVE_ICE:
-                return "Cold";
+                return ui_text("Cold");
             case BIG_CAVE_POIS:
-                return "Poison";
+                return ui_text("Poison");
             default:
                 break;
             }
         }
-        return "Big Cave";
+        return ui_text("Big Cave");
     default:
         return NULL;
     }

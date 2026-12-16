@@ -154,7 +154,7 @@ static void object_choice_append_weight(char* text, size_t text_size,
     if (!show_weights || !text || text_size == 0 || weight < 0)
         return;
 
-    strnfmt(suffix, sizeof(suffix), "  %2d.%1d lb", weight / 10,
+    strnfmt(suffix, sizeof(suffix), ui_text("  %2d.%1d lb"), weight / 10,
         weight % 10);
     suffix_len = strlen(suffix);
     if (suffix_len + 1 >= text_size)
@@ -193,7 +193,7 @@ static void object_choice_append_volume(char* text, size_t text_size,
     if (volume <= 0)
         return;
 
-    strnfmt(suffix, sizeof(suffix), "  %d.%d qt", volume / 10, volume % 10);
+    strnfmt(suffix, sizeof(suffix), ui_text("  %d.%d qt"), volume / 10, volume % 10);
     suffix_len = strlen(suffix);
     if (suffix_len + 1 >= text_size)
         return;
@@ -1278,7 +1278,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                     char wbuf[16]; cptr wptr = NULL;                                \
                     if (show_weights) {                                             \
                         int wgt = supplies_limit_weight();                          \
-                        strnfmt(wbuf, sizeof(wbuf), "%2d.%1d lb", wgt / 10, wgt % 10); \
+                        strnfmt(wbuf, sizeof(wbuf), ui_text("%2d.%1d lb"), wgt / 10, wgt % 10); \
                         wptr = wbuf;                                                \
                     }                                                               \
                     story_render_inventory_entry(row + 1, col, label_col, tmp, attr, \
@@ -1291,7 +1291,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                         text_col = draw_item_tile_with_background(col, row+1,       \
                             display_obj, attr);                                     \
                     c_put_str(attr,tmp,row+1,text_col);                             \
-                    if (show_weights){ int wgt = supplies_limit_weight(); char w[16]; strnfmt(w, sizeof(w), "%2d.%1d lb", wgt / 10, wgt % 10); c_put_str(attr,w,row+1,weight_col);} \
+                    if (show_weights){ int wgt = supplies_limit_weight(); char w[16]; strnfmt(w, sizeof(w), ui_text("%2d.%1d lb"), wgt / 10, wgt % 10); c_put_str(attr,w,row+1,weight_col);} \
                     { char lab[8]; sprintf(lab, " (%c)", label); c_put_str(attr,lab,row+1,label_col); }\
                 }                                                                   \
             } else {                                                                \
@@ -1302,7 +1302,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                 DRAW_HIGHLIGHT_IF_STORY({                                           \
                     char lab[8]; sprintf(lab, "(%c)", inventory_visible_label_for_item(item_index));  \
                     char wbuf[16]; cptr wptr = NULL;                                \
-                    if (show_weights){ int wgt= o_ptr->weight*o_ptr->number; strnfmt(wbuf, sizeof(wbuf), "%2d.%1d lb", wgt / 10, wgt % 10); wptr = wbuf; } \
+                    if (show_weights){ int wgt= o_ptr->weight*o_ptr->number; strnfmt(wbuf, sizeof(wbuf), ui_text("%2d.%1d lb"), wgt / 10, wgt % 10); wptr = wbuf; } \
                     story_render_inventory_entry(row + 1, col, label_col, tmp, attr, \
                         show_weights, wptr, attr, lab, attr, (o_ptr && o_ptr->k_idx) ? o_ptr : NULL, true, highlight_story_w); \
                 })                                                                  \
@@ -1313,7 +1313,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                         text_col = draw_item_tile_with_background(col, row+1,       \
                             o_ptr, attr);                                           \
                     c_put_str(attr,tmp,row+1,text_col);                             \
-                    if (show_weights){ int wgt= o_ptr->weight*o_ptr->number; char w[16]; strnfmt(w, sizeof(w), "%2d.%1d lb", wgt / 10, wgt % 10); c_put_str(attr,w,row+1,weight_col);} \
+                    if (show_weights){ int wgt= o_ptr->weight*o_ptr->number; char w[16]; strnfmt(w, sizeof(w), ui_text("%2d.%1d lb"), wgt / 10, wgt % 10); c_put_str(attr,w,row+1,weight_col);} \
                     { char lab[8]; sprintf(lab, " (%c)", inventory_visible_label_for_item(item_index)); c_put_str(attr,lab,row+1,label_col); }\
                 }                                                                   \
             }                                                                       \
@@ -1332,7 +1332,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                   char wbuf[16]; cptr wptr = NULL;                                  \
                   if (show_weights && o_ptr->weight) {                              \
                       int wgt=o_ptr->weight*o_ptr->number;                          \
-                      sprintf(wbuf,"%2d.%1d lb",wgt/10,wgt%10);                     \
+                      strnfmt(wbuf, sizeof(wbuf), ui_text("%2d.%1d lb"),wgt/10,wgt%10);                     \
                       wptr = wbuf;                                                  \
                   }                                                                 \
                   story_render_equipment_entry(row + 1, col, item_index, usebuf, attr, tmp, attr, \
@@ -1347,7 +1347,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                           o_ptr, attr);                                             \
                   c_put_str(attr,usebuf,row+1,col);                                 \
                   c_put_str(attr,tmp,row+1,text_col);                               \
-                  if (show_weights && o_ptr->weight){ int wgt=o_ptr->weight*o_ptr->number; char w[16]; sprintf(w,"%2d.%1d lb",wgt/10,wgt%10); c_put_str(attr,w,row+1,weight_col);} \
+                  if (show_weights && o_ptr->weight){ int wgt=o_ptr->weight*o_ptr->number; char w[16]; strnfmt(w, sizeof(w), ui_text("%2d.%1d lb"),wgt/10,wgt%10); c_put_str(attr,w,row+1,weight_col);} \
                   { char lab[8]; sprintf(lab, " (%c)", index_to_label(item_index)); c_put_str(attr,lab,row+1,label_col); }\
               }                                                                     \
             }                                                                       \
@@ -1363,7 +1363,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             DRAW_HIGHLIGHT_IF_STORY({                                               \
                 char lab[8]; sprintf(lab, "(%c)", I2A(floor_slot));                \
                 char wbuf[16]; cptr wptr = NULL;                                    \
-                if (show_weights){ int wgt=o_ptr->weight*o_ptr->number; strnfmt(wbuf, sizeof(wbuf), "%2d.%1d lb", wgt / 10, wgt % 10); wptr = wbuf; } \
+                if (show_weights){ int wgt=o_ptr->weight*o_ptr->number; strnfmt(wbuf, sizeof(wbuf), ui_text("%2d.%1d lb"), wgt / 10, wgt % 10); wptr = wbuf; } \
                 story_render_inventory_entry(row + 1, col, label_col, tmp, attr,    \
                     show_weights, wptr, attr, lab, attr, o_ptr, true, highlight_story_w); \
             })                                                                      \
@@ -1372,7 +1372,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                 inventory_menu_fill_selected_span(col, label_col + 4, row+1, attr); \
                 text_col = draw_item_tile_with_background(col, row+1, o_ptr, attr); \
                 c_put_str(attr,tmp,row+1,text_col);                                 \
-                if (show_weights){ int wgt=o_ptr->weight*o_ptr->number; char w[16]; strnfmt(w, sizeof(w), "%2d.%1d lb", wgt / 10, wgt % 10); c_put_str(attr,w,row+1,weight_col);} \
+                if (show_weights){ int wgt=o_ptr->weight*o_ptr->number; char w[16]; strnfmt(w, sizeof(w), ui_text("%2d.%1d lb"), wgt / 10, wgt % 10); c_put_str(attr,w,row+1,weight_col);} \
                 { char lab[8]; sprintf(lab, " (%c)", I2A(floor_slot)); c_put_str(attr,lab,row+1,label_col); }\
             }                                                                       \
         }                                                                           \

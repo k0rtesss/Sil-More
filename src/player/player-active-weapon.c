@@ -354,7 +354,8 @@ static const char* active_weapon_mode_log_name(int mode)
 static void active_weapon_mode_prompt_name(char* buf, size_t buflen, int mode)
 {
     char weapon_name[80];
-    char arrow_name[80] = "no arrows";
+    char arrow_name[160];
+    SDL_utf8strlcpy(arrow_name, ui_text("no arrows"), sizeof(arrow_name));
     object_type* weapon_ptr = NULL;
 
     if (!buf || buflen == 0)
@@ -368,11 +369,11 @@ static void active_weapon_mode_prompt_name(char* buf, size_t buflen, int mode)
         {
             object_desc(weapon_name, sizeof(weapon_name), weapon_ptr, false,
                 4);
-            strnfmt(buf, buflen, "your melee weapon (%s)", weapon_name);
+            strnfmt(buf, buflen, ui_text("your melee weapon (%s)"), weapon_name);
         }
         else
         {
-            SDL_strlcpy(buf, "your melee weapon", buflen);
+            SDL_strlcpy(buf, ui_text("your melee weapon"), buflen);
         }
         return;
 
@@ -385,7 +386,7 @@ static void active_weapon_mode_prompt_name(char* buf, size_t buflen, int mode)
     {
         weapon_ptr = &inventory[INVEN_WIELD];
         object_desc(weapon_name, sizeof(weapon_name), weapon_ptr, false, 4);
-        strnfmt(buf, buflen, "your throwing weapon (%s)", weapon_name);
+        strnfmt(buf, buflen, ui_text("your throwing weapon (%s)"), weapon_name);
     }
     else
     {
@@ -399,13 +400,13 @@ static void active_weapon_mode_prompt_name(char* buf, size_t buflen, int mode)
         {
             object_desc(weapon_name, sizeof(weapon_name), weapon_ptr, false, 4);
             strnfmt(buf, buflen,
-                "your bow (%s) with %s, quiver %d/%d", weapon_name,
+                ui_text("your bow (%s) with %s, quiver %d/%d"), weapon_name,
                 arrow_name, player_quiver_arrow_count(),
                 QUIVER_ARROW_CAPACITY);
         }
         else
         {
-            strnfmt(buf, buflen, "your bow with %s, quiver %d/%d",
+            strnfmt(buf, buflen, ui_text("your bow with %s, quiver %d/%d"),
                 arrow_name, player_quiver_arrow_count(),
                 QUIVER_ARROW_CAPACITY);
         }
@@ -419,7 +420,8 @@ void player_active_weapon_name(char* buf, size_t buflen)
     const object_type* weapon_ptr = NULL;
     const object_type* arrow_ptr = NULL;
     char weapon_name[80] = "";
-    char arrow_name[80] = "no arrows";
+    char arrow_name[160];
+    SDL_utf8strlcpy(arrow_name, ui_text("no arrows"), sizeof(arrow_name));
 
     if (!buf || buflen == 0)
         return;
@@ -434,11 +436,11 @@ void player_active_weapon_name(char* buf, size_t buflen)
         {
             object_desc(weapon_name, sizeof(weapon_name), weapon_ptr, false,
                 4);
-            strnfmt(buf, buflen, "Melee: %s", weapon_name);
+            strnfmt(buf, buflen, ui_text("Melee: %s"), weapon_name);
         }
         else
         {
-            SDL_strlcpy(buf, "Melee", buflen);
+            SDL_strlcpy(buf, ui_text("Melee"), buflen);
         }
         return;
     }
@@ -450,11 +452,11 @@ void player_active_weapon_name(char* buf, size_t buflen)
         {
             object_desc(weapon_name, sizeof(weapon_name), weapon_ptr, false,
                 4);
-            strnfmt(buf, buflen, "Throwing: %s", weapon_name);
+            strnfmt(buf, buflen, ui_text("Throwing: %s"), weapon_name);
         }
         else
         {
-            SDL_strlcpy(buf, "Throwing", buflen);
+            SDL_strlcpy(buf, ui_text("Throwing"), buflen);
         }
         return;
     }
@@ -467,18 +469,18 @@ void player_active_weapon_name(char* buf, size_t buflen)
     if (arrow_ptr)
         object_desc(arrow_name, sizeof(arrow_name), arrow_ptr, false, 4);
     if (weapon_name[0])
-        strnfmt(buf, buflen, "Ranged: %s; %s; quiver %d/%d", weapon_name,
+        strnfmt(buf, buflen, ui_text("Ranged: %s; %s; quiver %d/%d"), weapon_name,
             arrow_name, player_quiver_arrow_count(), QUIVER_ARROW_CAPACITY);
     else
-        strnfmt(buf, buflen, "Ranged: no bow; %s; quiver %d/%d",
+        strnfmt(buf, buflen, ui_text("Ranged: no bow; %s; quiver %d/%d"),
             arrow_name, player_quiver_arrow_count(), QUIVER_ARROW_CAPACITY);
 }
 
 static bool confirm_active_weapon_switch(int new_mode)
 {
-    char target[160];
+    char target[480];
     char preview[64];
-    char prompt[260];
+    char prompt[768];
 
     msg_print("Changing the active weapon takes one turn unless an ability makes it free; inactive weapon attack, damage, evasion, and armour bonuses do not apply.");
     msg_print("This confirmation can be removed in Gameplay Options.");
@@ -486,11 +488,11 @@ static bool confirm_active_weapon_switch(int new_mode)
     if (active_weapon_mode_preview_text(new_mode, preview, sizeof(preview)))
     {
         strnfmt(prompt, sizeof(prompt),
-            "Change active weapon to %s? Expected %s. ", target, preview);
+            ui_text("Change active weapon to %s? Expected %s. "), target, preview);
     }
     else
     {
-        strnfmt(prompt, sizeof(prompt), "Change active weapon to %s? ",
+        strnfmt(prompt, sizeof(prompt), ui_text("Change active weapon to %s? "),
             target);
     }
     return get_check(prompt);
@@ -1110,7 +1112,7 @@ static void active_weapon_object_choice_name(char* buf, size_t buflen,
 
     if (!o_ptr || !o_ptr->k_idx)
     {
-        SDL_strlcpy(buf, "no bow", buflen);
+        SDL_strlcpy(buf, ui_text("no bow"), buflen);
         return;
     }
 
@@ -1167,14 +1169,14 @@ static bool add_active_weapon_choice(active_weapon_choice choices[],
         strnfmt(source_label, sizeof(source_label), "%s%s%s%s + %s",
             active_label, active ? " " : "",
             weapon_label ? weapon_label : "",
-            item == INVEN_BELT ? " (belt)" : "", shield_label);
+            item == INVEN_BELT ? ui_text(" (belt)") : "", shield_label);
     }
     else
     {
         strnfmt(source_label, sizeof(source_label), "%s%s%s%s",
             active_label, active ? " " : "",
             weapon_label ? weapon_label : "",
-            item == INVEN_BELT ? " (belt)" : "");
+            item == INVEN_BELT ? ui_text(" (belt)") : "");
     }
     if (active_weapon_choice_preview(mode, item, target_slot, arrow_item,
             shield_item, &preview))
@@ -1185,7 +1187,7 @@ static bool add_active_weapon_choice(active_weapon_choice choices[],
         if (preview.has_offhand)
         {
             strnfmt(choice->label, sizeof(choice->label),
-                "%s\t%s\t(%+d,%dd%d); off-hand (%+d,%dd%d)", role_label,
+                ui_text("%s\t%s\t(%+d,%dd%d); off-hand (%+d,%dd%d)"), role_label,
                 source_label, preview.attack, preview.dd, preview.ds,
                 preview.offhand_attack, preview.offhand_dd, preview.offhand_ds);
         }
@@ -1571,7 +1573,7 @@ static void add_two_weapon_active_weapon_choices(active_weapon_choice choices[],
         object_copy(&single_weapon, weapon);
         single_weapon.number = 1;
         object_desc(weapon_name, sizeof(weapon_name), &single_weapon, true, 3);
-        strnfmt(main_label, sizeof(main_label), "Main: %s", weapon_name);
+        strnfmt(main_label, sizeof(main_label), ui_text("Main: %s"), weapon_name);
         for (int off_index = 0; off_index < item_count; off_index++)
         {
             int offhand_item = items[off_index];

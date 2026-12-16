@@ -20,6 +20,7 @@ bool test_choose_smite(const monster_type* m, int blow, bool ordinary)
 #else
 #include "externs.h"
 #include "melee/melee-attack.h"
+#include "ui/ui-language.h"
 int test_choose_ranged(int m_idx);
 int test_choose_blow(const monster_type* m, bool ordinary);
 bool test_choose_smite(const monster_type* m, int blow, bool ordinary);
@@ -64,6 +65,11 @@ void monster_desc(char* out, size_t len, const monster_type* m, int mode)
 { (void)m; (void)mode; if (len) out[0] = 0; }
 void msg_format(cptr fmt, ...) { (void)fmt; }
 void msg_print(cptr msg) { (void)msg; }
+cptr ui_message_text(cptr english) { return english; }
+size_t strnfmt(char* buf, size_t max, cptr fmt, ...)
+{ (void)fmt; if (max) buf[0] = 0; return 0; }
+void msg_print_localized(cptr english, cptr localized)
+{ (void)english; (void)localized; }
 void disturb(int stop, int unused) { (void)stop; (void)unused; }
 void set_alertness(monster_type* m, int alertness) { m->alertness = alertness; }
 

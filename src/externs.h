@@ -1216,6 +1216,7 @@ extern s16b hint_messages_map_hgt_for_save(void);
 extern byte hint_messages_message_line_count(int index);
 extern const char* hint_messages_message_line(int index, int line);
 extern void hint_messages_message_meta(int index, hint_message_meta* out);
+extern cptr hint_message_value(cptr value);
 extern void hint_text_for_current_platform(const char* src, char* out,
     size_t out_sz);
 extern bool hint_messages_short_tip(int index, char* out, size_t out_sz);
@@ -2720,6 +2721,8 @@ extern void sdl_hint_quest_menu_prepare_leaf_turn(
 extern void sdl_hint_quest_menu_hide(void);
 extern bool sdl_hint_quest_menu_active(void);
 extern bool sdl_hint_quest_menu_scroll(int direction, bool page);
+extern bool sdl_menu_grid_text_reset(bool enabled);
+extern bool sdl_menu_grid_text_add(int col, int row, byte attr, cptr text);
 extern void sdl_smithing_sheet_set(int tabs_row, int body_row, int divider_col,
     int summary_row, int footer_row);
 extern void sdl_smithing_sheet_clear(void);

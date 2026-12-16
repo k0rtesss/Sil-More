@@ -6,6 +6,7 @@
 #include "supplies.h"
 #include "item_set.h"
 #include "ui/status/status-internal.h"
+#include "ui/ui-language.h"
 
 /*
  *  Represents the different levels of health.
@@ -89,61 +90,70 @@ bool get_alertness_text(
     monster_type* m_ptr, int text_size, char* text, int* color)
 {
     monster_race* r_ptr = &r_info[m_ptr->r_idx];
+    cptr label;
+    cptr compact;
+    char morale[16] = "";
+
+    if (!text || text_size <= 0)
+        return false;
 
     if (m_ptr->alertness < ALERTNESS_UNWARY)
     {
-        SDL_strlcpy(text, "Sleeping", text_size);
+        label = "Sleeping";
+        compact = "Asleep";
         *color = TERM_L_BLUE;
     }
     else if (m_ptr->alertness < ALERTNESS_ALERT)
     {
-        SDL_strlcpy(text, "Unwary", text_size);
+        label = "Unwary";
+        compact = "Unw.";
         *color = TERM_L_BLUE;
+    }
+    else if (r_ptr->flags2 & RF2_MINDLESS)
+    {
+        label = "Mindless";
+        compact = "Mindl.";
+        *color = TERM_L_DARK;
     }
     else
     {
-        if (r_ptr->flags2 & (RF2_MINDLESS))
+        switch (m_ptr->stance)
         {
-            SDL_strlcpy(text, "Mindless", text_size);
-            *color = TERM_L_DARK;
+        case STANCE_FLEEING:
+            label = "Fleeing";
+            compact = "Flee";
+            *color = TERM_L_RED;
+            break;
+        case STANCE_CONFIDENT:
+            label = "Confident";
+            compact = "Conf.";
+            *color = TERM_L_WHITE;
+            break;
+        case STANCE_AGGRESSIVE:
+            label = "Aggress";
+            compact = "Aggr.";
+            *color = TERM_L_WHITE;
+            break;
+        default:
+            /* A newly created monster may not have a stance yet. */
+            return false;
         }
-        else
-        {
-            char morale_buf[8];
-
-            if (m_ptr->stance == STANCE_FLEEING)
-            {
-                SDL_strlcpy(text, "Fleeing", text_size);
-                *color = TERM_L_RED;
-            }
-            else if (m_ptr->stance == STANCE_CONFIDENT)
-            {
-                SDL_strlcpy(text, "Confident", text_size);
-                *color = TERM_L_WHITE;
-            }
-            else if (m_ptr->stance == STANCE_AGGRESSIVE)
-            {
-                SDL_strlcpy(text, "Aggress", text_size);
-                *color = TERM_L_WHITE;
-            }
-
-            // sometimes (only in debugging?) we are looking at a monster before
-            // it has a stance in this case return false so we don't print the
-            // strings
-            else
-            {
-                return false;
-            }
-
-            if (m_ptr->morale >= 0)
-                sprintf(morale_buf, " %d", (m_ptr->morale + 9) / 10);
-            else
-                sprintf(morale_buf, " %d", m_ptr->morale / 10);
-
-            strncat(text, morale_buf, text_size - strlen(text));
-        }
+        strnfmt(morale, sizeof(morale), " %d", m_ptr->morale >= 0
+            ? (m_ptr->morale + 9) / 10 : m_ptr->morale / 10);
     }
 
+    /* Reserve the number before fitting the translated label. The sidebar
+     * has only twelve bytes, while tooltips can show the full description. */
+    size_t size = (size_t)text_size;
+    size_t suffix = strlen(morale);
+    cptr display = ui_text(label);
+    if (strlen(display) + suffix >= size)
+        display = ui_text(compact);
+    if (size <= suffix)
+        suffix = 0;
+    SDL_utf8strlcpy(text, display, size - suffix);
+    if (suffix)
+        SDL_strlcat(text, morale, size);
     return true;
 }
 
@@ -202,7 +212,7 @@ void health_redraw(void)
     else
     {
         int color;
-        char buf[20];
+        char buf[LEFT_PANEL_CONTENT_WID + 1];
 
         monster_type* m_ptr = &mon_list[p_ptr->health_who];
 

@@ -15,21 +15,27 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (ROOT / "src/cmd/ui/cmd-ui-knowledge.c").read_text(encoding="utf-8")
 
 
-def function(marker):
-    start = SOURCE.rindex(marker)
-    opening = SOURCE.index("{", start)
+def function(marker, source=SOURCE):
+    start = source.rindex(marker)
+    opening = source.index("{", start)
     depth, end = 1, opening + 1
     while depth:
-        depth += (SOURCE[end] == "{") - (SOURCE[end] == "}")
+        depth += (source[end] == "{") - (source[end] == "}")
         end += 1
-    return SOURCE[start:end]
+    return source[start:end]
 
 
 markers = [
     "static int browser_group_content_width(",
+    "static int supply_text_width_n(",
+    "static int supply_text_width(",
+    "static int supply_browser_selection_width(",
+    "static void supply_browser_fill_row(",
     "static int equipment_entry_wrap_take(",
     "static bool equipment_entry_wrap_next(",
+    "static int equipment_entry_wrapped_rows(",
     "static void supply_put_fitted(",
+    "static void supply_draw_column_labels(",
     "static int supply_put_wrapped(",
     "static cptr supply_browser_page_text(",
     "static supply_menu_page supply_browser_turn_page(",
@@ -52,7 +58,12 @@ markers = [
 ]
 columns = SOURCE[SOURCE.index("typedef struct equipment_entry_columns"):
                  SOURCE.index("static void equipment_entry_init_columns(")]
-production = columns + "\n".join(function(marker) for marker in markers)
+utf8 = (ROOT / "src/support/utf8.c").read_text(encoding="utf-8")
+settings = (ROOT / "src/cmd/ui/cmd-ui-settings.c").read_text(encoding="utf-8")
+production = (utf8[utf8.index("static bool utf8_is_continuation("):] + "\n"
+              + function("int settings_utf8_prefix_len(", settings) + "\n"
+              + function("void settings_ui_fit_text(", settings) + "\n"
+              + columns + "\n".join(function(marker) for marker in markers))
 
 HARNESS = r"""
 #include <assert.h>
@@ -63,6 +74,7 @@ HARNESS = r"""
 #include <string.h>
 typedef const char* cptr;
 typedef unsigned char byte;
+typedef unsigned int u32b;
 typedef enum { SUPPLY_MENU_PAGE_EQUIPPED, SUPPLY_MENU_PAGE_INVENTORY,
     SUPPLY_MENU_PAGE_JEWELRY, SUPPLY_MENU_PAGE_SUPPLIES } supply_menu_page;
 typedef struct {
@@ -71,7 +83,7 @@ typedef struct {
  bool stacked;
 } knowledge_browser_layout;
 static struct {int wid,hgt;} state={77,24},*Term=&state;
-static bool handheld,touch_only,bigger,portrait;
+static bool handheld,touch_only,bigger,portrait,supply_grid_text;
 #define USE_SDL
 #define MIN(a,b) ((a)<(b)?(a):(b))
 #define MAX(a,b) ((a)>(b)?(a):(b))
@@ -85,6 +97,9 @@ static bool handheld,touch_only,bigger,portrait;
 #define SUPPLY_CLICK_PAGE_JEWELRY 203
 #define SUPPLY_CLICK_PAGE_SUPPLIES 204
 #define SDL_memcpy memcpy
+#define SDL_memset memset
+#define SDL_utf8strlcpy(s,v,n) snprintf(s,n,"%s",v)
+#define SDL_strlcat(s,v,n) strncat(s,v,(n)-1-strlen(s))
 #define streq(a,b) (strcmp((a),(b))==0)
 static char screen[24][160];
 static int click_choice[10],click_col[10],click_width[10],click_count;
@@ -97,25 +112,33 @@ static int sdl_menu_font_button_available_columns(int row,int columns){
  return row<font_controls_rows?MIN(columns,font_controls_start):columns;
 }
 static bool use_bigtile;
+typedef struct {
+ int name_col,name_w,weight_col,turns_col,qty_col,sym_hdr_col;
+ bool show_sym,show_weight,show_turns,show_qty;
+} supply_list_columns;
 typedef struct {cptr where;} equipment_list_entry;
 static cptr equipment_entry_source_text(equipment_list_entry *entry,char *buf,size_t n){
  return entry->where;
 }
-static cptr keys[]={"Volume","Weight","V(qt)","W(lb)","Where","delete"};
+static cptr keys[]={"Volume","Weight","V(qt)","W(lb)","Where","delete",
+ "Inventory","Equipped","Jewelry","Supplies",
+ "Pack, Harness, Quiver, Jewelry; equipment and floor finds",
+ "Active gear; slots include available items","Symbol","Item name","Set",
+ "Wt","Turns","Qty","Jewelry Pouch"};
 static cptr *translations;
 static cptr ui_text(cptr text){
- if(translations)for(int i=0;i<6;i++)if(!strcmp(keys[i],text))return translations[i];
+ if(translations)for(int i=0;i<sizeof(keys)/sizeof(*keys);i++)if(!strcmp(keys[i],text))return translations[i];
  return text;
 }
-static int utf8_sequence_len_n(cptr s,int n){return n&&*s?1:0;}
-static int utf8_display_width_n(cptr s,int n){return n;}
-static int utf8_safe_prefix_len(cptr s,int n){return n;}
-static void strnfmt(char* s,size_t n,cptr fmt,...){va_list a;va_start(a,fmt);vsnprintf(s,n,fmt,a);va_end(a);}
-static void settings_ui_fit_text(char* out,size_t size,cptr text,int width){
- int n=(int)strlen(text); if(n<=width){snprintf(out,size,"%s",text);return;}
- if(width<4){snprintf(out,size,"%.*s",width,"...");return;}
- snprintf(out,size,"%.*s...",width-3,text);
+static char runs[24][256];
+static int run_x[24],run_attr[24];
+static char header_runs[160][80];
+static bool sdl_menu_grid_text_add(int col,int row,byte attr,cptr text){
+ assert(row>=0&&row<Term->hgt&&col>=0&&strlen(text)<sizeof(runs[row]));
+ if(row==6)snprintf(header_runs[col],sizeof(header_runs[col]),"%s",text);
+ run_x[row]=col;run_attr[row]=attr;strcpy(runs[row],text);return true;
 }
+static void strnfmt(char* s,size_t n,cptr fmt,...){va_list a;va_start(a,fmt);vsnprintf(s,n,fmt,a);va_end(a);}
 static void Term_erase(int col,int row,int n){
  assert(row>=0&&row<Term->hgt);if(col<0)col=0;
  for(int i=col;i<Term->wid&&i<col+n;i++)screen[row][i]=' ';
@@ -133,7 +156,7 @@ static void ui_menu_click_add(int choice,int col,int row,int width){
 """
 
 MAIN = r"""
-static void clear(void){memset(screen,' ',sizeof(screen));
+static void clear(void){memset(screen,' ',sizeof(screen));memset(runs,0,sizeof(runs));
  for(int i=0;i<24;i++)screen[i][Term->wid]='\0';click_count=0;}
 int main(void){
  cptr title="Supplies - Supply, Herbs, Food, Potions, Gems, Lights/Oil";
@@ -211,7 +234,7 @@ int main(void){
    portrait=mode&4;bigger=mode&8;
    l.term_wid=width;l.list_col=width>=60?22:0;l.list_w=width-l.list_col;
    equipment_entry_columns cols;
-   equipment_entry_init_columns(&l,&item,1,source,equipped,&cols);
+   equipment_entry_init_columns(&l,&item,1,source,equipped,true,&cols);
    assert(cols.name_w>=12);
    if(cols.inline_metadata){
     assert(cols.inline_source==source&&cols.name_col+cols.name_w==width);
@@ -235,9 +258,60 @@ int main(void){
  equipment_entry_columns narrow;
  portrait=false;bigger=true;translations=catalogs[0];
  l.term_wid=80;l.list_col=31;l.list_w=49;
- equipment_entry_init_columns(&l,&long_slot,1,true,true,&narrow);
+ equipment_entry_init_columns(&l,&long_slot,1,true,true,true,&narrow);
  assert(narrow.inline_metadata && narrow.inline_source);
  assert(narrow.name_col+narrow.name_w==80);
+ /* 720x1600 portrait with a 45-cell grid and the real Russian catalog. */
+ supply_grid_text=handheld=portrait=use_bigtile=true;bigger=false;
+ l.term_wid=Term->wid=45;l.list_col=0;l.list_w=45;l.header_row=5;
+ translations=catalogs[russian];font_controls_start=33;font_controls_rows=3;
+ for(int i=0;i<=1;i++){
+  clear();supply_draw_page_header(&l,i,-1,"");
+  supply_register_page_tabs(&l,i);
+  assert(click_count==2&&run_x[0]==2&&!strcmp(runs[0],translations[i?6:7]));
+  assert(click_col[1]==3+supply_text_width(runs[0])&&screen[0][click_col[1]]=='>');
+  supply_draw_page_summary(&l,TERM_SLATE,i?inventory:equipped);
+  char summary[512];snprintf(summary,sizeof(summary),"%s %s",runs[3],runs[4]);
+  assert(!strcmp(summary,translations[i?10:11]));
+  for(int row=3;row<=4;++row)assert(supply_text_width(runs[row])<=45);
+ }
+ equipment_entry_init_columns(&l,&item,1,false,false,false,&narrow);
+ assert(narrow.name_w==30&&narrow.volume_col==34&&narrow.weight_col==40);
+ cptr name="Короткий меч (+0,1d7) [+1]\n[активно]";
+ assert(equipment_entry_wrapped_rows(name,narrow.name_w)==2);
+ assert(supply_put_wrapped(3,7,narrow.name_w,3,14,name)==2);
+ assert(!strcmp(runs[7],"Короткий меч (+0,1d7) [+1]")&&!strcmp(runs[8],"[активно]"));
+ assert(run_attr[7]==14&&run_x[7]==3);
+ assert(supply_browser_selection_width(0,3,narrow.name_w,runs[7],45)==29);
+ assert(equipment_entry_wrapped_rows("Кольцо (гагат) (+1) {неизвестно}",narrow.name_w)==2);
+ equipment_entry_init_columns(&l,&item,1,true,true,true,&narrow);
+ assert(narrow.inline_metadata&&narrow.name_w==42);
+ assert(equipment_entry_wrapped_rows("Деревянный факел (Ходы: 999)",narrow.name_w)==1);
+ /* Hard byte caps may shorten a line, but never split or lose a glyph. */
+ char line[6];cptr cursor="Кольцо";
+ assert(equipment_entry_wrap_next(&cursor,30,line,sizeof(line))&&!strcmp(line,"Ко"));
+ assert(!strcmp(cursor,"льцо"));
+ cursor="矢矢矢";
+ assert(equipment_entry_wrap_next(&cursor,3,line,sizeof(line))&&!strcmp(line,"矢"));
+ assert(!strcmp(cursor,"矢矢"));
+ /* The same captions must fit in portrait and landscape, even when
+    three Cyrillic letters need six bytes in the quantity column. */
+ for(int w=45;w<=100;w+=55){
+  Term->wid=w;portrait=w==45;
+  supply_list_columns c={.sym_hdr_col=w==45?0:36,.name_col=w==45?2:38,
+   .name_w=24,.weight_col=w-16,.turns_col=w-10,.qty_col=w-4,
+   .show_sym=true,.show_qty=true,.show_turns=true,.show_weight=true};
+  clear();supply_draw_column_labels(&c,6,ui_text("Item name"));
+  assert(!strcmp(header_runs[c.sym_hdr_col],"С"));
+  assert(!strcmp(header_runs[c.name_col],"Название"));
+  assert(!strcmp(header_runs[c.weight_col],"Вес"));
+  assert(!strcmp(header_runs[c.turns_col],"Ходы"));
+  assert(!strcmp(header_runs[c.qty_col],"Шт."));
+  supply_draw_column_labels(&c,6,ui_text("Set"));
+  assert(!strcmp(header_runs[c.name_col],"Набор"));
+  supply_put_fitted(2,7,28,14,ui_text("Jewelry Pouch"));
+  assert(!strcmp(runs[7],"Мешочек для украшений"));
+ }
  puts("Inventory header wrapping, translated columns and tab navigation PASS");
 }
 """
@@ -250,12 +324,18 @@ if msys.exists():
 with tempfile.TemporaryDirectory(prefix="sil-mobile-headers-") as directory:
     source = Path(directory) / "test.c"
     exe = Path(directory) / ("test.exe" if os.name == "nt" else "test")
-    keys = ("Volume", "Weight", "V(qt)", "W(lb)", "Where", "delete")
+    keys = ("Volume", "Weight", "V(qt)", "W(lb)", "Where", "delete",
+            "Inventory", "Equipped", "Jewelry", "Supplies",
+            "Pack, Harness, Quiver, Jewelry; equipment and floor finds",
+            "Active gear; slots include available items", "Symbol", "Item name",
+            "Set", "Wt", "Turns", "Qty", "Jewelry Pouch")
     rows = [keys]
     for path in sorted((ROOT / "lib/help").glob("ui.??.json")):
+        if path.name == "ui.ru.json":
+            russian = len(rows)
         catalog = json.loads(path.read_text(encoding="utf-8-sig"))["strings"]
         rows.append([catalog.get(key, key) for key in keys])
-    catalogs = "static cptr catalogs[][6]={\n" + ",\n".join(
+    catalogs = f"static int russian={russian};\nstatic cptr catalogs[][{len(keys)}]={{\n" + ",\n".join(
         "{" + ",".join(json.dumps(value, ensure_ascii=False) for value in row) + "}"
         for row in rows
     ) + "};\n"
