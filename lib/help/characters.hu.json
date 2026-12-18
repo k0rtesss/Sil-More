@@ -20,8 +20,8 @@
       "emberfall": {
         "name": "Caedren",
         "title": "Caedren, a Tűz Lelke",
-        "welcome": "Caedren alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Caedren kemencéket tervezett, és eltitkolta az időjárásgép szerkezetének veszélyes egyszerűsítését. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Caedren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Caedren kemencéket tervezett, és eltitkolta az időjárásgép szerkezetének veszélyes egyszerűsítését. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "2": {
@@ -32,8 +32,8 @@
       "emberfall": {
         "name": "Brennek",
         "title": "Brennek, az üvegművesek nagykirálya",
-        "welcome": "Brennek alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Brennek a hullámtörő kapitányaként szembeszállt a régenssel a vízbeeresztő zsilipeknél. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Brennek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Brennek a hullámtörő kapitányaként szembeszállt a régenssel a vízbeeresztő zsilipeknél. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "3": {
@@ -44,20 +44,20 @@
       "emberfall": {
         "name": "Osriel",
         "title": "Osriel Tessarából",
-        "welcome": "Osriel alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Osriel a víztározó körüli vitákban közvetített, és egy asztalnál tartotta a versengő munkacsapatokat. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Osriel alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Osriel a víztározó körüli vitákban közvetített, és egy asztalnál tartotta a versengő munkacsapatokat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "4": {
       "name": "Maedhros",
       "title": "Maedhros, a Vörös",
-      "welcome": "Az Eskü hajt tovább, kitagadottak legidősebbje. Elvesztett kezed emlékszik Thangorodrimra.",
+      "welcome": "Az Eskü hajt tovább, örökségüktől megfosztottak legidősebbje. Elvesztett kezed emlékszik Thangorodrimra.",
       "description": "A tüzes szívű Fëanor legidősebb fiának lángvörös haja ma bánatos arcra vet árnyékot. Thangorodrim szikláihoz láncolva kínokat állt ki, de lelke nem tört meg. Fivéreit végzetes küldetésre vezeti. Büszkeségében elhamarkodottan tett esküje megingatja nemességét, és gyászos tettekre kényszeríti. Útján rokonvér ontása várja, a végén pedig tragikus őrület. Tűzben és kétségbeesésben újra megszerez egy szilmarilt, s reménye keserű véget ér. Magas Maedhros a jobb kezével fizetett az életéért.",
       "emberfall": {
         "name": "Rethan",
         "title": "Rethan, a Vörös",
-        "welcome": "Rethan alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Rethan darukezelő volt, aki túlélte a daruállvány összeomlását és visszatért a szolgálatba. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Rethan alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Rethan darukezelő volt, aki túlélte a daruállvány összeomlását és visszatért a szolgálatba. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "5": {
@@ -68,32 +68,32 @@
       "emberfall": {
         "name": "Veskir",
         "title": "Veskir, a Ravasz",
-        "welcome": "Veskir alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Veskir finommechanikus volt, akinek zseniális javításai olykor magánérdekű cselszövéseket szolgáltak. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Veskir alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Veskir finommechanikus volt, akinek zseniális javításai olykor önös terveket szolgáltak. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "6": {
       "name": "Fingon",
       "title": "Fingon, a Vitéz",
       "welcome": "Bátran előlépsz, vitéz herceg, barát és megmentő a legsötétebb órán.",
-      "description": "Fingolfin vitéz fia, Fingon a hatalmas Maedhros barátja volt. A rettegett csúcsokon félelem nélkül rántott kardot, hogy megszabadítsa barátját kínjaitól. Nagykirályként csak rövid ideig ragyogott vitézsége. A kegyetlen sors Anfauglith megfeketedett síkján sújtotta le, ahol Morgoth árnyéka legyőzte a bátorságot. Tettei mégis csillagként fénylenek a hanyatló birodalmak fölött, és reményt adnak. Barátságát a halál sem törte meg. Lelke messziről őrködik övéi felett, és várja, hogy a kard és a bánat ejtette sebek végre begyógyuljanak.",
+      "description": "Fingolfin vitéz fia, Fingon a hatalmas Maedhros barátja volt. A rettegett csúcsokon félelmet nem ismerve vágta le barátját a kínzó bilincsről. Nagykirályként csak rövid ideig ragyogott vitézsége. A kegyetlen sors Anfauglith megfeketedett síkján sújtotta le, ahol Morgoth árnyéka legyőzte a bátorságot. Tettei mégis csillagként fénylenek a hanyatló birodalmak fölött, és reményt adnak. Barátságát a halál sem törte meg. Lelke messziről őrködik övéi felett, és várja, hogy a kard és a bánat ejtette sebek végre begyógyuljanak.",
       "emberfall": {
         "name": "Lereth",
         "title": "Lereth, a Vitéz",
-        "welcome": "Lereth alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Lereth mentőmászóként visszament a bajba jutott munkásokért. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Lereth alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Lereth mentőmászóként visszament a bajba jutott munkásokért. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "7": {
       "name": "Turgon",
       "title": "Turgon, Gondolin ura",
-      "welcome": "A rejtett város királya, titokban indulsz útnak. Kő és csillag egyaránt őrzi titkodat.",
+      "welcome": "Rejtett város királya, titkon indulsz útnak. Kő és csillag egyaránt őrzi titkodat.",
       "description": "Turgon, a rejtett Gondolin ura a környező csúcsok ölében építette fel a fehér falakat. Büszke volt és titkolózó. Szép városa sokáig ellenállt Morgoth gonoszságának, de végül a büszkeség pecsételte meg a sorsát. Turgon nem hallgatott Ulmo hullámainak suttogó intelmére. Az árulás kegyetlen keze tüzet gyújtott, s a lángok tornyokat és reményt egyaránt elemésztettek. Turgon elesett, de vére tovább él Eärendilben. Annak távoli csillaga a város összetört álmain túl megváltást ígér, egy fényesebb órát, amikor megtörnek az árnyak, és újra ragyognak a csillagok.",
       "emberfall": {
         "name": "Darsen",
         "title": "Darsen, az Aster rakpart ura",
-        "welcome": "Darsen alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Darsen várostervezőként menedékhelyeket épített az elhagyott hűtőtornyokban. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Darsen alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Darsen várostervezőként menedékhelyeket épített az elhagyott hűtőtornyokban. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "8": {
@@ -104,8 +104,8 @@
       "emberfall": {
         "name": "Yselle",
         "title": "Yselle, a Fény Úrnője",
-        "welcome": "Yselle alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Yselle földmérőként feltérképezte az árapályt, amikor a régi hajózási térképek használhatatlanná váltak. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Yselle alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Yselle földmérőként feltérképezte az árapályt, amikor a régi hajózási térképek használhatatlanná váltak. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "9": {
@@ -116,20 +116,20 @@
       "emberfall": {
         "name": "Tavren",
         "title": "Tavren, az emberek barátja",
-        "welcome": "Tavren alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Tavren a kórus műszaki szakembereként hallás után is be tudott hangolni egy sérült vezérlővezetéket. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Tavren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Tavren a kórus műszaki szakembereként hallás után is be tudott hangolni egy sérült vezérlővezetéket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "10": {
       "name": "Glorfindel",
       "title": "Glorfindel az Aranyvirág házából",
-      "welcome": "Vitézül felkelsz, Gondolin aranyszínű védelmezője. Bátorságod leterített egy balrogot.",
+      "welcome": "Vitézül felkelsz, Gondolin aranyhajú védelmezője. Bátorságod leterített egy balrogot.",
       "description": "Glorfindel, az aranyhajú úr vitézül védte a pusztulásra ítélt Gondolin fehér tornyait. Utolsó harcában tüzes mélységbe taszított egy balrogot. A hegyek ormán hozott áldozata újjászületését ígérte. Az elesett hős most Mandos hívását várja, hogy a valák kegyelméből újra életre keljen. Vissza kell még térnie, hogy reményt hozzon a jövendő sötétségbe. Ragyogó lelke utat mutat majd a veszélyek rejtett ösvényein. Végül újra felemelkedik, örök éberségben, a halhatatlan vitézség jelzőtüzeként.",
       "emberfall": {
         "name": "Eralen",
         "title": "Eralen az Aranyvirág házából",
-        "welcome": "Eralen alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Eralen korábban az Aster rakpart árvízvédelmét vezette, és visszahívásakor csak hiányosan emlékezett a kiürítésre. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Eralen alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Eralen korábban az Aster rakpart árvízvédelmét vezette, és visszahívásakor csak hiányosan emlékezett a kiürítésre. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "11": {
@@ -140,8 +140,8 @@
       "emberfall": {
         "name": "Cevran",
         "title": "Cevran a Szökőkút házából",
-        "welcome": "Cevran alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Cevran szökőkútmérnökként azért küzdött, hogy a vészszivattyúk működésben maradjanak. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Cevran alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Cevran a szökőkutak mérnökeként azért küzdött, hogy a vészszivattyúk működésben maradjanak. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "12": {
@@ -152,8 +152,8 @@
       "emberfall": {
         "name": "Arveth",
         "title": "Arveth, a Megtört Árapály ura",
-        "welcome": "Arveth alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Arveth a nádas vidék bírájaként a lápokon átvezető egyetlen utat őrizte. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Arveth alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Arveth a nádas vidék bírájaként a lápokon átvezető egyetlen utat őrizte. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "13": {
@@ -164,8 +164,8 @@
       "emberfall": {
         "name": "Marvek",
         "title": "Marvek, a Hajóács",
-        "welcome": "Marvek alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Marvek hajóácsként megjavította a kitelepítéshez használt utolsó kompokat. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Marvek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Marvek hajóácsként megjavította a kitelepítéshez használt utolsó kompokat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "14": {
@@ -176,8 +176,8 @@
       "emberfall": {
         "name": "Torren",
         "title": "Torren, a Nehézkezű",
-        "welcome": "Torren alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Torren türelmes őrként a külső gátakat figyelte. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Torren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Torren türelmes őrként a külső gátakat figyelte. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "15": {
@@ -188,20 +188,20 @@
       "emberfall": {
         "name": "Nysara",
         "title": "Nysara",
-        "welcome": "Nysara alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Nysara jeladó énekesként megtanulta, hogyan nyissa ki rezonáló hangokkal a karbantartó ajtókat. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Nysara alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Nysara jeladó énekesként megtanulta, hogyan nyissa ki rezonáló hangokkal a szervizajtókat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "16": {
       "name": "Voronwë",
       "title": "Voronwë, a Rendíthetetlen",
-      "welcome": "Tovább jársz utadon, állhatatos hírnök. Az Ulmo által súgott reményt viszed.",
+      "welcome": "Tovább jársz utadon, állhatatos hírnök. Az Ulmo súgta reményt viszed.",
       "description": "Voronwë, a viharokat túlélt hű tengerész az Ulmo súgta reményt hozza. A rejtett Gondolin fényének utolsó hírnökét láthatatlan végzet vezérli. Fáradt szeme már megpillantotta a jövő bánatát, miközben egy halandó hőst vezet a sorsa felé. Sejti a város bukását, mégis tovább kalauzolja társát a sűrűsödő árnyak között. Szíve nehéz, lépteit köti a sors, de rendíthetetlen elszántsága bátorságot gyújt benne. Betölti az égi Hatalmak szőtte rendeltetését, reményt hoz a kétségbeesésbe, és tanúja lesz a lánghullámokban elenyésző dicsőségnek.",
       "emberfall": {
         "name": "Delvek",
         "title": "Delvek, a Rendíthetetlen",
-        "welcome": "Delvek alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Delvek navigátorként híreket hozott a víz alá került kikötőkből. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Delvek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Delvek navigátorként híreket hozott a víz alá került kikötőkből. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "17": {
@@ -212,8 +212,8 @@
       "emberfall": {
         "name": "Jassel",
         "title": "Jassel, az Erősíjú",
-        "welcome": "Jassel alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Jassel az őrség kapitányaként eltűnt munkacsapatok nyomát követte a nádasokon át. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Jassel alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Jassel az őrség kapitányaként eltűnt munkacsapatok nyomát követte a nádasokon át. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "18": {
@@ -224,32 +224,32 @@
       "emberfall": {
         "name": "Kavren",
         "title": "Kavren, Dorr várának kovácsa",
-        "welcome": "Kavren alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Kavren szerszámkészítő mester volt, aki minden tanulni vágyó inassal megosztotta műhelyének titkait. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Kavren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Kavren szerszámkészítő mester volt, aki minden tanulni vágyó inassal megosztotta műhelyének titkait. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "19": {
       "name": "Gamil Zirak",
       "title": "Gamil Zirak, a kovácsok mestere",
       "welcome": "Finom kézzel dolgozol, kovácsmester. Kezed formát ad a kőbe rejtett csodáknak.",
-      "description": "A hegyek mélyén rejtőző kovácsmester, Gamil Zirak legendának számított a naugrim nép urai között. Ügyes kezével isteni mesterségekre tanított, fémből sorsot formált. A föld alatt titkokat kovácsolt, bölcsessége a legsűrűbb árnyékban is világított. Tudását kovácsok nemzedékeire hagyta, akiknek tettei korokon át visszhangoznak. Az általuk készített csodák és kincsek pompát és pusztulást egyaránt jósoltak. Tanításaiból máig kihallatszik az idő rejtette hatalom és veszély suttogása. A kőcsarnokok emlékeznek rá, művészete túléli a bukást és a tüzet.",
+      "description": "A hegyek mélyén rejtőző kovácsmester, Gamil Zirak már életében legendává vált a naugrimok urai között. Ügyes kezével isteni mesterségekre tanított, fémből sorsot formált. A föld alatt titkokat kovácsolt, bölcsessége a legsűrűbb árnyékban is világított. Tudását kovácsok nemzedékeire hagyta, akiknek tettei korokon át visszhangoznak. Az általuk készített csodák és kincsek pompát és pusztulást egyaránt jósoltak. Tanításaiból máig kihallatszik az idő rejtette hatalom és veszély suttogása. A kőcsarnokok emlékeznek rá, művészete túléli a bukást és a tüzet.",
       "emberfall": {
         "name": "Orvek",
         "title": "Orvek, a kovácsok mestere",
-        "welcome": "Orvek alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Orvek az öntöde idős oktatójaként minden találmányt kipróbált, mielőtt megdicsérte volna. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Orvek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Orvek az öntöde idős oktatójaként minden találmányt kipróbált, mielőtt megdicsérte volna. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "20": {
       "name": "Naugladur",
       "title": "Naugladur, Nogrod ura",
-      "welcome": "Sötét utakon jársz, törpkirály. Kapzsiságod összeköti az árulást és a pusztulást.",
+      "welcome": "Sötét utakon jársz, törpkirály. Kapzsiságod árulást és pusztulást fon egybe.",
       "description": "Naugladur, a gazdag és büszke törpkirály szemét elsötétítette a kapzsiság tüze. A szilmaril szépsége után sóvárgott, s közben árulást és romlást szőtt. Szívében keserű viszály csírázott. Mohósága beszennyezte a törpök becsületét, és amikor kezét egy nem neki szánt sors után nyújtotta, váratlan pusztuláshoz kötötte a maga végzetét. El kell buknia, büszkesége szétmállik az ármány és a harag árnyékában. Tragikus becsvágya elhomályosítja örökségét. Az aranycsarnokok elfeledik, nevét komoran suttogják, emlékét gőgös tettei csúfítják el.",
       "emberfall": {
         "name": "Dromek",
         "title": "Dromek, Dorr várának ura",
-        "welcome": "Dromek alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Dromek az alagútépítők céhét vezette, és védelmezte a mélyben fekvő településeket. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Dromek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Dromek az alagútépítők céhét vezette, és védelmezte a mélyben fekvő településeket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "21": {
@@ -260,8 +260,8 @@
       "emberfall": {
         "name": "Vrannik király",
         "title": "Vrannik király, Krev várának ura",
-        "welcome": "Vrannik király alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Vrannik király bányamesterként távol tartotta a kemencék fenevadjait a hálótermektől. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Vrannik király alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Vrannik király bányamesterként távol tartotta a kemencék fenevadjait a hálótermektől. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "22": {
@@ -272,8 +272,8 @@
       "emberfall": {
         "name": "Kesket",
         "title": "Kesket, a száműzött kőműves",
-        "welcome": "Kesket alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Kesket száműzött kőművesként elfeledett aknákba rejtette a készleteket. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Kesket alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Kesket száműzött kőművesként elfeledett aknákba rejtette a készleteket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "23": {
@@ -284,8 +284,8 @@
       "emberfall": {
         "name": "Senvar",
         "title": "Senvar Ravmekek",
-        "welcome": "Senvar alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Senvar futár volt, aki lopott útvonaltérképpel kelt át a megszállt árapálykapukon. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Senvar alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Senvar futár volt, aki lopott útvonaltérképpel kelt át a megszállt árapálykapukon. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "24": {
@@ -296,8 +296,8 @@
       "emberfall": {
         "name": "Havren",
         "title": "Havren, Yssleshesh ura",
-        "welcome": "Havren alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Havren a polgárőrség kapitányaként hatékony közös védelembe szervezte a szétszórt településeket. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Havren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Havren a polgárőrség kapitányaként hatékony közös védelembe szervezte a szétszórt településeket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "25": {
@@ -308,20 +308,20 @@
       "emberfall": {
         "name": "Teralis",
         "title": "Teralis, a Féltünde",
-        "welcome": "Teralis alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Teralis révkalauzként az elárasztott karbantartó csatornaszakaszokon kereste az őrzőket. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Teralis alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Teralis révkalauzként az elárasztott karbantartó csatornaszakaszokon kereste az őrzőket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "26": {
       "name": "Haleth",
       "title": "Haleth, a Haladin népének úrnője",
-      "welcome": "Szilaj erővel vezeted népedet, a Haladin népének pajzsos szüze. Lelkedet nem hajtotta meg az árnyék.",
+      "welcome": "Szilaj erővel vezeted népedet, a haladinok pajzsos szüze. Lelkedet nem hajtotta meg az árnyék.",
       "description": "Haleth, a büszke pajzsos szűz az erdőlakó nép bátor vezére volt. A lombok árnyas csarnokaiban rendíthetetlenül dacolt a sötétséggel. Veszélyeken és veszteségeken át vezette népét, lelkét nem törte meg a gyász. Már benne megmutatkozott az erő, amelyre a kétségbeesés napjaiban szükség lesz. Elszántsága olyan halandók sorsát formálta, akiket a függetlenség szenvedélyes szeretete fűzött össze. Emléke töretlen láng, amely a romok között is kitartásra buzdít. Neve büszkén visszhangzik a halandók dacáról szóló történetekben.",
       "emberfall": {
         "name": "Jorva",
         "title": "Jorva, a Gátnép úrnője",
-        "welcome": "Jorva alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Jorva gátépítőként sem volt hajlandó magára hagyni egy külvilágtól elvágott közösséget. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Jorva alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Jorva gátépítőként nem volt hajlandó magára hagyni egy külvilágtól elvágott közösséget. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "27": {
@@ -332,8 +332,8 @@
       "emberfall": {
         "name": "Garven",
         "title": "Garven, az Aranyhajú",
-        "welcome": "Garven alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Garven kikötőparancsnokként a kiürítés végéig tartotta a keskeny töltésutat. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Garven alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Garven kikötőparancsnokként a kiürítés végéig tartotta a keskeny töltésutat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "28": {
@@ -344,8 +344,8 @@
       "emberfall": {
         "name": "Drennar",
         "title": "Drennar, a sors ura",
-        "welcome": "Drennar alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Drennar veterán volt, akinek a kemenceháborúban hozott döntései rendezetlen adósságok sorát hagyták maguk után. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Drennar alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Drennar veterán volt, akinek a kemenceháborúban hozott döntései rendezetlen adósságok sorát hagyták maguk után. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "29": {
@@ -356,8 +356,8 @@
       "emberfall": {
         "name": "Orren",
         "title": "Orren, Ossan hírnöke",
-        "welcome": "Orren alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Orren a kapuk hírvivőjeként figyelmeztetést hozott egy lezárt városnegyedből. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Orren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Orren a kapuk hírvivőjeként figyelmeztetést hozott egy lezárt városnegyedből. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "30": {
@@ -368,8 +368,8 @@
       "emberfall": {
         "name": "Vardek",
         "title": "Vardek, a Rendíthetetlen",
-        "welcome": "Vardek alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Vardek makacs védő volt, akit éveken át az árapálymérők mellett tartottak fogva. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Vardek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Vardek makacs védő volt, akit éveken át az árapálymérők mellett tartottak fogva. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "31": {
@@ -380,20 +380,20 @@
       "emberfall": {
         "name": "Sereth",
         "title": "Sereth az Aster rakpartról",
-        "welcome": "Sereth alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Sereth segélyakciókat tervezett, és már azelőtt előkészítette a menekülési útvonalakat, hogy a tanács elhitte volna a veszélyt. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Sereth alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Sereth segélyakciókat tervezett, és már azelőtt előkészítette a menekülési útvonalakat, hogy a tanács felismerte volna a veszélyt. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "32": {
       "name": "Gil Galad",
       "title": "Gil Galad, a Ragyogó Csillag",
       "welcome": "Biztos kézzel uralkodsz, csillagfényű király. Bátorságod a legsötétebb órán is ragyog.",
-      "description": "Gil Galad, a királyok csillagfényű örököse az eldák nemes, pusztulásra ítélt vérvonalából született. A romlást hozó Első Kor végének árnyai között kell majd koronát viselnie. Bölcsességtől és vitézségtől erős szívvel vezeti a megmaradtakat távoli partokra. Még nem érte tűz, de már látszik benne a halványuló csillagok jövendő királya. A zűrzavar és a gyász közepette született vezér bátorsága kitart a sötétségben. Emléke a romlás árnyán túl is korokon át ragyog. Nevét reménnyel suttogják a tündék alkonyán.",
+      "description": "Gil Galad, a királyok csillagfényű örököse az eldák nemes, pusztulásra ítélt vérvonalából született. A romlást hozó Első Kor végének árnyai között kell majd koronát viselnie. Bölcsességtől és vitézségtől erős szívvel vezeti a megmaradtakat távoli partokra. Még nem érte tűz, de már látszik benne a halványuló csillagok alatt uralkodó jövendő király. A zűrzavar és a gyász közepette született vezér bátorsága kitart a sötétségben. Emléke a romlás árnyán túl is korokon át ragyog. Nevét reménnyel suttogják a tündék alkonyán.",
       "emberfall": {
         "name": "Zereth",
         "title": "Zereth, a Ragyogó Csillag",
-        "welcome": "Zereth alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Zereth fiatal parancsnokként sérült kompokból álló flottát örökölt. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Zereth alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Zereth fiatal parancsnokként sérült kompokból álló flottát örökölt. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "33": {
@@ -404,8 +404,8 @@
       "emberfall": {
         "name": "Talvek",
         "title": "Talvek, a Nádas udvar hercege",
-        "welcome": "Talvek alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Talvek a gyümölcsösök raktárait kezelte, és fejadagokban osztotta ki az utolsó csíraképes magokat. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Talvek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Talvek a gyümölcsösök raktárait kezelte, és fejadagokban osztotta ki az utolsó csíraképes magokat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "34": {
@@ -416,20 +416,20 @@
       "emberfall": {
         "name": "Lysven",
         "title": "Lysven, a Lantos",
-        "welcome": "Lysven alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Lysven levéltárosként megőrizte a kalibráló énekeket. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Lysven alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Lysven levéltárosként megőrizte a kalibráló énekeket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "35": {
       "name": "Melian Maia",
       "title": "Melian Maia, Doriath királynéja",
       "welcome": "Varázst szősz, oltalmazó királyné. Hatalmad megvéd az árnyéktól.",
-      "description": "Melian, a halandó alakba burkolózó, isteni szépségű maia az alkonyi erdők őre volt. Varázslata országokat óvott Morgoth árnyától és a kétségbeeséstől. Szívét szerelem kötötte Thingol tündeúrhoz, sorsuk tragikusan összefonódott. Bölcsességében előre látta a gyászt, de tehetetlen volt a végzet áradatával szemben. Hatalmában már ott rejlett az oltalom bukásának előjele. Ahogy közeledett a vég, szőtt varázslatai felfeslettek és bánata elmélyült, ám szépsége mit sem halványult. Melian hatalmas és szomorú szíve észrevétlenül formálta a sorsot.",
+      "description": "Melian, a halandó alakba burkolózó, isteni szépségű maia az alkonyi erdők őre volt. Varázslata országokat óvott Morgoth árnyától és a kétségbeeséstől. Szívét szerelem kötötte Thingol tündeúrhoz, sorsuk tragikusan összefonódott. Bölcsességében előre látta a gyászt, de tehetetlen volt a végzet áradatával szemben. Hatalmában már ott rejlett az oltalom bukásának előjele. Ahogy közeledett a vég, szőtt varázslatai felfeslettek, és bánata elmélyült, ám szépsége mit sem halványult. Melian hatalmas és szomorú szíve észrevétlenül formálta a sorsot.",
       "emberfall": {
         "name": "Meyra",
         "title": "Meyra, a Nádas udvar királynéja",
-        "welcome": "Meyra alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Meyra az álcázás szakértőjeként a gép keltette zavarok mögé rejtett egy települést. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Meyra alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Meyra az álcázás szakértőjeként a gép keltette zavarok mögé rejtett egy települést. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "36": {
@@ -440,8 +440,8 @@
       "emberfall": {
         "name": "Casken",
         "title": "Casken, a Vadász",
-        "welcome": "Casken alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Casken kőbányai vadász volt, aki még a hulló hamuban is követni tudta a lábnyomokat. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Casken alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Casken kőbányai vadász volt, aki még a hulló hamuban is követni tudta a lábnyomokat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "37": {
@@ -452,8 +452,8 @@
       "emberfall": {
         "name": "Zavrek",
         "title": "Zavrek, a Sötét Tünde",
-        "welcome": "Zavrek alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Zavrek visszavonultan élő fémműves volt, aki feltalálta az alkonyacélt, és őrizte készítésének titkát. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Zavrek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Zavrek visszavonultan élő fémműves volt, aki feltalálta az alkonyacélt, és őrizte készítésének titkát. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "38": {
@@ -464,20 +464,20 @@
       "emberfall": {
         "name": "Kethren",
         "title": "Kethren, a vadászikrek déli tagja",
-        "welcome": "Kethren alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Kethren mocsári vadász volt, aki megszokta, hogy megbízható társa oldalán harcoljon. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Kethren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Kethren mocsári vadász volt, aki hozzászokott, hogy hű társa oldalán harcol. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "39": {
       "name": "Amras",
       "title": "Amras, a vadászikrek keleti tagja",
       "welcome": "Zöld árnyékú ösvényeken suhansz, a vadászikrek egyike. Eskü és veszteség köt gúzsba.",
-      "description": "Amras, Amrod ikertestvére éles szemű nyomolvasó és vadász volt. Fivérével egy szíven és egy sorson osztozott. Hűsége az ikertestvérén túl a büszkeségben és árnyékban fogadott, megkerülhetetlen Eskühöz is kötötte. Útja a vadonon át a bánat nyomát követte, testvére elvesztésében saját végzete tükröződött. Vadászata a remélt dicsőség helyett az átok tragikus beteljesülésével ért véget. Életét a noldák végzete oltotta ki.",
+      "description": "Amras, Amrod ikertestvére éles szemű nyomolvasó és vadász volt. Fivérével egy szíven és egy sorson osztozott. Hűsége az ikertestvérén túl a büszkeségben és árnyékban fogadott, elkerülhetetlen Eskühöz is kötötte. Útja a vadonon át a bánat nyomát követte, testvére elvesztésében saját végzete tükröződött. Vadászata a remélt dicsőség helyett az átok tragikus beteljesülésével ért véget. Életét a noldák végzete oltotta ki.",
       "emberfall": {
         "name": "Kethra",
         "title": "Kethra, a vadászikrek keleti tagja",
-        "welcome": "Kethra alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Kethra volt a másik mocsári vadász, aki tökéletesen össze tudta hangolni mozdulatait a társáéival. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Kethra alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Kethra volt a másik mocsári vadász, aki tökéletesen össze tudta hangolni mozdulatait a társáéival. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "40": {
@@ -488,8 +488,8 @@
       "emberfall": {
         "name": "Sivren",
         "title": "Sivren, a Lantos",
-        "welcome": "Sivren alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Sivren siratókat énekelt, és életben tartotta az odaveszett csapatok nevét. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Sivren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Sivren siratókat énekelt, és megőrizte az odaveszett csapatok tagjainak nevét. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "41": {
@@ -500,8 +500,8 @@
       "emberfall": {
         "name": "Vordek",
         "title": "Vordek, a Sötét",
-        "welcome": "Vordek alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Vordek szállásmesterként látványos bőkezűség mögé rejtette magánkészleteit. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Vordek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Vordek hadbiztosként látványos bőkezűség mögé rejtette magánkészleteit. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "42": {
@@ -512,20 +512,20 @@
       "emberfall": {
         "name": "Elvren",
         "title": "Elvren a Vell-medencéből",
-        "welcome": "Elvren alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Elvren hazatérő fogoly volt, aki túlságosan is jól emlékezett a megszállt alagutakra. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Elvren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Elvren hazatérő fogoly volt, aki túlságosan is jól emlékezett a megszállt alagutakra. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "43": {
       "name": "Aredhel",
       "title": "Aredhel, Gondolin Fehér Úrnője",
       "welcome": "Nyugtalanul kilovagolsz, fehérbe öltözött vándornő, hogy ösvényeket keress a falakon túl.",
-      "description": "Aredhel, Turgon húga, a büszke Fehér Úrnő nem lelt nyugalmat Gondolin tornyai alatt. Kalandvágyó szíve szabadságra vágyott, veszélyeken és árnyakon át lovagolt. A maga választotta utak nem sejtett sötétségbe vezettek. Az alkonyi erdőben végzete tragikusan összefonódott egy sötét tündeúréval. Mégis ő lett az anyja annak a hősnek, akinek a gonosszal kellett dacolnia. A rejtett városban gyásszal idézik fel bánatból szőtt sorsát, intő jelként a büszkeség veszélyeire. Nyughatatlan bátorsága gyászhoz és rejtett hősiességhez vezette.",
+      "description": "Aredhel, Turgon húga, a büszke Fehér Úrnő nem lelt nyugalmat Gondolin tornyai alatt. Nyughatatlan szíve szabadságra áhítozott, veszélyeken és árnyakon át lovagolt. A maga választotta utak nem sejtett sötétségbe vezettek. Az alkonyi erdőben végzete tragikusan összefonódott egy sötét tündeúréval. Mégis ő lett az anyja annak a hősnek, akinek a gonosszal kellett dacolnia. A rejtett városban gyásszal idézik fel bánatból szőtt sorsát, intő jelként a büszkeség veszélyeire. Nyughatatlan bátorsága gyászhoz és rejtett hősiességhez vezette.",
       "emberfall": {
         "name": "Perya",
         "title": "Perya, az Aster rakpart Fehér Úrnője",
-        "welcome": "Perya alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Perya az ösvényeket járó lovasként többre tartotta a nyílt partokat a kerítés nyújtotta biztonságnál. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Perya alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Perya az ösvényeket járó lovasként többre tartotta a nyílt partokat a kerítés nyújtotta biztonságnál. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "44": {
@@ -536,8 +536,8 @@
       "emberfall": {
         "name": "Sevra",
         "title": "Sevra, a Bölcs",
-        "welcome": "Sevra alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Sevra az árapály kutatójaként azt vizsgálta, milyen árat kell fizetni a visszahívó gép által meghosszabbított életért. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Sevra alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Sevra az árapály kutatójaként azt vizsgálta, milyen árat kell fizetni a visszahívó gép által meghosszabbított életért. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "45": {
@@ -548,8 +548,8 @@
       "emberfall": {
         "name": "Mardis",
         "title": "Mardis Drasukun",
-        "welcome": "Mardis alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Mardis óvóhelyet vezetett, és az ostrom alatt gondoskodott élelemről és vízről. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Mardis alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Mardis óvóhelyet vezetett, és az ostrom alatt gondoskodott élelemről és vízről. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "46": {
@@ -560,20 +560,20 @@
       "emberfall": {
         "name": "Ferrik",
         "title": "Ferrik, a kalapács örököse",
-        "welcome": "Ferrik alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Ferrik a kézművesek fiatal vezetőjeként roncsokból állított helyre szerszámokat. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Ferrik alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Ferrik a kézművesek fiatal vezetőjeként roncsokból állított helyre szerszámokat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "47": {
       "name": "Aegnor",
       "title": "Aegnor, a Lángszemű",
       "welcome": "Lángszemű herceg, Dorthonion magaslatain szerelemért és háborúért égtél. Lobbanj lángra újra.",
-      "description": "Finarfin lángszemű negyedik fiának, Aegnornak lelke úgy lobogott, mint az északi tüzek, amelyekkel fivére, Angrod oldalán dacolt Dorthonion fenyves magaslatain. Titkos sebet hordozott. Szerette a bölcs, halandó Andrethet, de látta a közelgő végzetet, és sosem kérte magának. Amikor a Bragollach lángfolyamokat szabadított el, rendületlenül állt az égő lejtőkön, s addig lobogott, míg a tűz testét és vitézségét egyaránt el nem emésztette. Aegnor vad tüze túl hamar kihunyt, de egy parazsa még izzik az alkony szomorú dalaiban.",
+      "description": "Finarfin lángszemű negyedik fiának, Aegnornak lelke úgy lobogott, mint az északi tüzek, amelyekkel fivére, Angrod oldalán dacolt Dorthonion fenyves magaslatain. Titkos sebet hordozott. Szerette a bölcs, halandó Andrethet, de látta a közelgő végzetet, és sosem kérte meg a kezét. Amikor a Bragollach lángfolyamokat szabadított el, rendületlenül állt az égő lejtőkön, s addig lobogott, míg a tűz testét és vitézségét egyaránt el nem emésztette. Aegnor vad tüze túl hamar kihunyt, de egy parazsa még izzik az alkony szomorú dalaiban.",
       "emberfall": {
         "name": "Tavrek",
         "title": "Tavrek, a Lángszemű",
-        "welcome": "Tavrek alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Tavrek felföldi őrszemként a kemencékhez vezető utakat figyelte. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Tavrek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Tavrek felföldi őrszemként a kemencékhez vezető utakat figyelte. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "48": {
@@ -584,8 +584,8 @@
       "emberfall": {
         "name": "Tavrik",
         "title": "Tavrik, Észak hírnöke",
-        "welcome": "Tavrik alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Tavrik volt a második őrszem, aki a jelzőtüzeket táplálta. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Tavrik alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Tavrik volt a második őrszem, aki a jelzőtüzeket táplálta. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "49": {
@@ -596,20 +596,20 @@
       "emberfall": {
         "name": "Orsel",
         "title": "Orsel, a Vell-medence királya",
-        "welcome": "Orsel alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Orsel óvatos tisztviselő volt, akire az alsó medence lakóinak életét bízták. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Orsel alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Orsel óvatos tisztviselő volt, akire az alsó medence lakóinak életét bízták. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     },
     "50": {
       "name": "Durin",
       "title": "Durin, a Halhatatlan",
       "welcome": "Halhatatlan, ki elsőként ébredtél, a hét csillag a Tükörtóban vár. A kő emlékszik királyára.",
-      "description": "Durint, a Hét Atya legidősebbikét Aulë titokban alkotta, mielőtt tünde vagy ember először lélegzett volna. Kő alatt aludt, amíg Ilúvatar meg nem engedte ébredését. Gundabad csillagai alatt elsőként ébredt a törpök közül, és olyan földeken vándorolt, ahol előtte még senki sem járt. Kheled-zâram mélyén hét csillagból álló koronát látott, az élő sziklába vájandó csarnokok ígéretét. Ott emelte Khazad-dûmot, melynek oszlopai a hegyek gyökeréig értek, kohói mesterek munkájától ragyogtak. Halhatatlannak nevezték, mert nemzetségében korról korra visszatért. A kő népének atyja, Durin a Tükörtónál látott jelenésből merített ihletet egy olyan királyság alapításához, amely Beleriand víz alá merülését is túlélte.",
+      "description": "Durint, a Hét Atya legidősebbikét Aulë titokban alkotta, mielőtt tünde vagy ember először lélegzett volna. Kő alatt aludt, amíg Ilúvatar meg nem engedte ébredését. Gundabad csillagai alatt elsőként ébredt a törpök közül, és olyan földeken vándorolt, ahol előtte még senki sem járt. Kheled-zâram mélyén hét csillagból álló koronát látott, az élő sziklába vájandó csarnokok ígéretét. Ott emelte Khazad-dûmot, melynek oszlopai a hegyek gyökeréig értek, kovácsműhelyei a mesterek keze alatt ragyogtak. Halhatatlannak nevezték, mert nemzetségében korról korra visszatért. A kő népének atyja, Durin a Tükörtónál látott jelenésből merített ihletet egy olyan királyság alapításához, amely Beleriand víz alá merülését is túlélte.",
       "emberfall": {
         "name": "Dravik",
         "title": "Dravik, a Halhatatlan",
-        "welcome": "Dravik alakjában térsz vissza. Az emlékkamra nem adhat vissza minden emléket, de gyakorlott kezed készen áll.",
-        "description": "Dravik a mélyben dolgozó kőműves volt, akinek műhelyjegyeiből egy időtálló város alapítólevele született. Karth erődjében az előző életedben szerzett tudásod segíthet visszaszerezni a hajnalmagokat. Útközben te hozod meg a döntéseket."
+        "welcome": "Dravik alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
+        "description": "Dravik a mélyben dolgozó kőműves volt, akinek műhelyjegyeiből egy időtálló város alapítólevele született. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
       }
     }
   }

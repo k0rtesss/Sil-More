@@ -6,6 +6,7 @@
 #include "pane.h"
 #include "supplies.h"
 #include "item_set.h"
+#include "ui/character-dump.h"
 
 /*
  * Handle "p_ptr->notice"
@@ -471,8 +472,8 @@ void update_lore_aux(object_type* o_ptr)
         {
             sil_achievements_on_artefact_found(o_ptr->name1);
             artefact_type* a_ptr = &a_info[o_ptr->name1];
-            char note[150];
-            char shorter_desc[120];
+            char note[768];
+            char shorter_desc[512];
             int new_exp;
 
             if (a_ptr->found_num == 0)
@@ -496,14 +497,16 @@ void update_lore_aux(object_type* o_ptr)
                     && (o_ptr->name1 != ART_MORGOTH_1)
                     && (o_ptr->name1 != ART_MORGOTH_0))
                 {
-                    /* Build note and write */
+                    char journal_name[512];
+                    cptr recorded = character_note_item_name(journal_name,
+                        sizeof(journal_name), o_ptr, shorter_desc, false);
                     if (o_ptr->xtra1 == p_ptr->depth)
                     {
-                        sprintf(note, "Found %s", shorter_desc);
+                        strnfmt(note, sizeof(note), "Found %s", recorded);
                     }
                     else
                     {
-                        sprintf(note, "Found %s (from %d ft)", shorter_desc,
+                        strnfmt(note, sizeof(note), "Found %s (from %d ft)", recorded,
                             o_ptr->xtra1 * 50);
                     }
 

@@ -12,6 +12,40 @@ CHECKS = r'''
 static int welcome_page;
 static int welcome_locale;
 static bool welcome_capture;
+static void check_description(const sdl_question_menu_layout_info* layout)
+{
+    TTF_Font* font = sdl_story_font_for_height_slot(layout->desc_font_px,
+        sdl_question_menu_body_slot());
+    int width = (int)((layout->description_in_list
+        ? layout->entries_rect.w : layout->desc_rect.w) + 0.5f);
+    int height = (int)(layout->description_in_list
+        ? layout->scrolling_desc_h : layout->desc_rect.h);
+    cptr source = sdl_question_menu_description();
+    const question_description_lines* lines = sdl_question_menu_desc_lines(font, width);
+    int w, h;
+    if ((!streq(ui_language(),"ja") && !streq(ui_language(),"zh"))
+        || !utf8_has_non_ascii(source)) {
+        fixture_assert(!lines);
+        fixture_assert(TTF_GetStringSizeWrapped(font,source,0,width,&w,&h));
+        fixture_assert(h == height);
+        return;
+    }
+    fixture_assert(lines && lines->height == height);
+    fixture_assert(lines == sdl_question_menu_desc_lines(font,width));
+    fixture_assert(sdl_ui_text_texture(font,lines->text,g_state.palette[TERM_L_WHITE],&w,&h));
+    fixture_assert(w <= width && h == height);
+    for (cptr p = lines->text; *p; ++p) {
+        if (*p == '\n' && *source != '\n') {
+            fixture_assert(!strchr(".,%)",p[1]) && !prefix(p+1,"。")
+                && !prefix(p+1,"、") && !prefix(p+1,"」") && !prefix(p+1,"，")
+                && !prefix(p+1,"）") && !prefix(p+1,"”"));
+            continue;
+        }
+        fixture_assert(*source && *p == *source);
+        ++source;
+    }
+    fixture_assert(!*source);
+}
 static int welcome_render(cptr title, cptr desc, const ui_question_option* options,
     int count, bool languages)
 {
@@ -31,6 +65,7 @@ static int welcome_render(cptr title, cptr desc, const ui_question_option* optio
     sdl_question_menu_layout_info layout;
     fixture_assert(sdl_question_menu_layout(&layout)); inside(layout.panel);
     fixture_assert(scroll == 0); /* Read the description before scrolling to choices. */
+    check_description(&layout);
     strnfmt(name,sizeof(name),"welcome-%s-%d-first",ui_language(),welcome_page);
     inventory_background();sdl_question_menu_render();if(welcome_capture) capture(name);
     for(int i=0;i<count;i++) {
@@ -107,6 +142,22 @@ static void check_welcome(void)
         fixture_assert(fixture_first_start_welcome());
         fixture_assert(welcome_page==5);
         fixture_assert(streq(ui_language(),locales[i].code));
+        if (streq(ui_language(),"ja") || streq(ui_language(),"zh")) {
+            cptr sample = "「標準」を選ぶ。\n\n攻撃は 2d10、成功率は 12.5%。";
+            sdl_question_menu_begin("Test");
+            sdl_question_menu_set_desc(sample);
+            TTF_Font* font = sdl_story_font_for_height_slot(24,SDL_STORY_FONT_SLOT_MENU);
+            int width;
+            fixture_assert(TTF_GetStringSize(font,"「標準」を選ぶ",0,&width,NULL));
+            const question_description_lines* lines = sdl_question_menu_desc_lines(font,width);
+            fixture_assert(lines && strstr(lines->text,"ぶ。\n\n") &&
+                strstr(lines->text,"2d10") && strstr(lines->text,"12.5%"));
+            fixture_assert(streq(sdl_question_menu_description(),sample));
+            sdl_question_menu_set_help("今度は「別の説明」です。");
+            lines = sdl_question_menu_desc_lines(font,width);
+            fixture_assert(lines && prefix(lines->text,"今度"));
+            sdl_question_menu_clear();
+        }
     }
     ui_set_language("en");tutorial_set_language("en");
 }

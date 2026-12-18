@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "support/utf8.h"
+#include <ctype.h>
 
 static bool utf8_is_continuation(unsigned char c)
 {
@@ -152,6 +153,78 @@ static bool utf8_codepoint_is_wide(u32b cp)
         || (cp >= 0xFFE0 && cp <= 0xFFE6)
         || (cp >= 0x1AFF0 && cp <= 0x1B2FF)
         || (cp >= 0x20000 && cp <= 0x3FFFD);
+}
+
+/* Test codepoints, not individual bytes, on either side of highlighted
+ * terms. Accented letters belong to a word. Japanese and Chinese nouns
+ * need no space, and Korean particles attach to the preceding noun. */
+bool utf8_is_word_char(u32b ch)
+{
+    if (ch < 0x80)
+        return isalnum((unsigned char)ch) || ch == '_' || ch == '-';
+    if ((ch >= 0x3000 && ch <= 0x30ff) || (ch >= 0x3400 && ch <= 0x9fff)
+        || (ch >= 0xac00 && ch <= 0xd7a3) || (ch >= 0xf900 && ch <= 0xfaff)
+        || (ch >= 0xff01 && ch <= 0xff65))
+        return false;
+    return ch != 0xa0 && ch != 0xab && ch != 0xbb && (ch < 0x2000 || ch > 0x206f);
+}
+
+static bool utf8_closing_mark(u32b cp)
+{
+    switch (cp)
+    {
+    case '!': case '%': case ')': case ',': case '.': case ':': case ';':
+    case '?': case ']': case '}':
+    case 0x2019: case 0x201d: case 0x2026:
+    case 0x3001: case 0x3002: case 0x3005: case 0x3009: case 0x300b:
+    case 0x300d: case 0x300f: case 0x3011: case 0x3015: case 0x3017:
+    case 0x30fb: case 0x30fc:
+    case 0xff01: case 0xff05: case 0xff09: case 0xff0c: case 0xff0e:
+    case 0xff1a: case 0xff1b: case 0xff1f: case 0xff3d: case 0xff5d:
+        return true;
+    }
+    /* Small kana stay with the preceding syllable. */
+    if (cp >= 0x30a1 && cp <= 0x30f6) cp -= 0x60;
+    return (cp >= 0x3041 && cp <= 0x3049 && (cp & 1)) || cp == 0x3063
+        || cp == 0x3083 || cp == 0x3085 || cp == 0x3087 || cp == 0x308e
+        || cp == 0x3095 || cp == 0x3096;
+}
+
+static bool utf8_opening_mark(u32b cp)
+{
+    return cp == '(' || cp == '[' || cp == '{' || cp == 0x2018 || cp == 0x201c
+        || cp == 0x3008 || cp == 0x300a || cp == 0x300c || cp == 0x300e
+        || cp == 0x3010 || cp == 0x3014 || cp == 0x3016 || cp == 0xff08
+        || cp == 0xff3b || cp == 0xff5b;
+}
+
+int utf8_wrap_boundary(cptr text, int len, int fit, int space)
+{
+    if (!text || fit <= 0 || fit >= len) return fit;
+    int best = space > 0 ? space : 0;
+    /* In a Japanese or Chinese sentence the only space can be immediately
+     * after the bullet. Allow a later break between characters, but keep
+     * bracket pairs, closing punctuation and embedded Latin words intact.
+     * Prefer word boundaries in Korean when there is a real one. */
+    for (int pos = best; pos < fit; )
+    {
+        int n;
+        u32b left = utf8_decode_codepoint_n(text + pos, len - pos, &n);
+        if (n <= 0) break;
+        pos += n;
+        if (pos > fit) break;
+        u32b right = utf8_decode_codepoint_n(text + pos, len - pos, NULL);
+        if (left == ' ' || left == '\t' || right == ' ' || right == '\t'
+            || utf8_opening_mark(left) || utf8_closing_mark(right)
+            || utf8_codepoint_is_combining(right))
+            continue;
+        if (space > 2 && ((left >= 0xac00 && left <= 0xd7a3)
+                || (right >= 0xac00 && right <= 0xd7a3)))
+            continue;
+        if (utf8_codepoint_is_wide(left) || utf8_codepoint_is_wide(right))
+            best = pos;
+    }
+    return best > 0 ? best : fit;
 }
 
 bool utf8_has_non_ascii(cptr str)

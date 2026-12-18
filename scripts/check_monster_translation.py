@@ -10,6 +10,21 @@ import unicodedata
 from check_ui_translation import available_languages, load
 
 ROOT = Path(__file__).resolve().parents[1]
+NAME_FORMS = {"definite", "indefinite"}
+LOG_NAME_LANGUAGES = {"da", "nb", "nl", "ro", "sv"}
+
+
+def common_monsters():
+    """Only non-unique races take an article in monster_desc()."""
+    common = set()
+    for line in (ROOT / "lib/edit/monster.txt").read_text(encoding="utf-8-sig").splitlines():
+        if line.startswith("N:"):
+            _, idx, name = line.split(":", 2)
+            if name != "<player>":
+                common.add(idx)
+        elif line.startswith("F:") and re.search(r"\bUNIQUE\b", line):
+            common.discard(idx)
+    return common
 
 
 def english_monsters():
@@ -56,16 +71,19 @@ def check(code, source, variants, labels):
     doc = load(root / f"monsters.{code}.json")
     assert doc["language"] == code and doc["version"] == 1, code
     rows = doc["monsters"]
+    common = common_monsters()
     assert rows.keys() == source.keys(), (code, rows.keys() ^ source.keys())
     for idx, original in source.items():
         entry = rows[idx]
         alternate = entry["emberfall"]
-        assert entry.keys() - {"emberfall"} == original.keys(), (code, idx, entry.keys())
+        forms = NAME_FORMS if code in LOG_NAME_LANGUAGES and idx in common else set()
+        assert entry.keys() - {"emberfall"} == original.keys() | forms, (code, idx, entry.keys())
         assert isinstance(alternate, dict) and alternate, (code, idx)
-        assert alternate.keys() <= original.keys(), (code, idx, alternate.keys())
+        assert alternate.keys() <= original.keys() | forms, (code, idx, alternate.keys())
         if "description" in original:
             assert "description" in alternate, (code, idx, "missing Emberfall lore")
-        assert alternate.keys() == variants[idx]["emberfall"].keys(), (code, idx)
+        alternate_forms = forms if "name" in alternate else set()
+        assert alternate.keys() == variants[idx]["emberfall"].keys() | alternate_forms, (code, idx)
         for layer in (entry, alternate):
             for field in layer.keys() - {"emberfall"}:
                 text = layer[field]
@@ -73,7 +91,7 @@ def check(code, source, variants, labels):
                 assert isinstance(text, str) and text and text == text.strip(), where
                 assert not any(unicodedata.category(c).startswith("C") or c in "\ufffd|%"
                                for c in text), where
-                if field == "name":
+                if field == "name" or field in NAME_FORMS:
                     assert len(text.encode("utf-8")) < 80, (where, text)
                 else:
                     assert text != original[field].strip(), (where, "untranslated")
@@ -93,6 +111,7 @@ def check(code, source, variants, labels):
 
 RUNTIME = r'''
 #include "ui/ui-language.h"
+#include "ui/character-dump.h"
 #include "ui/story_font.h"
 #include "tutorial/tutorial.h"
 
@@ -130,6 +149,15 @@ static void check_attack_phrases(void)
     recall[0] = 0;
     describe_monster_attack(51, &known, NULL);
     assert(strstr(recall, "bite to deal damage"));
+
+    ui_set_language("tr");
+    recall[0] = 0;
+    r_info[51].level = 4;
+    r_info[51].speed = 3;
+    r_info[51].flags1 &= ~(RF1_FORCE_DEPTH | RF1_RAND_25 | RF1_RAND_50);
+    describe_monster(51, true, NULL);
+    assert(strstr(recall, "genellikle 200 fit derinlikte görülür ve hızlı hareket eder"));
+    r_info[51] = saved;
 
     ui_set_language("de");
     recall[0] = 0;
@@ -255,6 +283,15 @@ static void check_monsters(bool alternate)
             monster_desc_race(name, sizeof(name), id);
             assert(streq(translated, name));
             check_glyphs(face, name, id);
+            if (r_info[id].flags1 & RF1_UNIQUE) {
+                char stored[256], shown[512];
+                static cptr const events[] = { "Encountered %s", "Slew %s", "Destroyed %s" };
+                for (size_t j = 0; j < N_ELEMENTS(events); ++j) {
+                    strnfmt(stored, sizeof(stored), events[j], r_name + r_info[id].name);
+                    character_note_format(shown, sizeof(shown), stored);
+                    assert(streq(shown, format(events[j], translated)));
+                }
+            }
             if (!r_info[id].text) continue;
             for (int compact = 0; compact < 2; ++compact) {
                 cptr desc = monster_translated_description(id, compact);
@@ -271,6 +308,32 @@ static void check_monsters(bool alternate)
         assert(strstr(name, monster_display_name(51)) == name);
         monster_killer_desc(killer, sizeof(killer), &sample);
         assert(streq(killer, english_killer));
+        static const struct {
+            cptr code, definite, indefinite, marsh, alternate_marsh;
+        } phrases[] = {
+            { "da", "orkbueskytten", "en orkbueskytte", "mewlippen", "slamlureren" },
+            { "nl", "de orkse boogschutter", "een orkse boogschutter", "de mewlip", "de slibloerder" },
+            { "nb", "orkebueskytteren", "en orkebueskytter", "mewlipen", "slamlureren" },
+            { "ro", "orcul arcaș", "un orc arcaș", "mewlipul", "pândarul mâlului" },
+            { "sv", "orchbågskytten", "en orchbågskytt", "mewlipen", "slamluraren" },
+        };
+        for (size_t j = 0; j < N_ELEMENTS(phrases); ++j) {
+            if (!streq(code, phrases[j].code)) continue;
+            log_set_language(code);
+            monster_desc(name, sizeof(name), &sample, 0);
+            assert(prefix(name, phrases[j].definite));
+            monster_desc(name, sizeof(name), &sample, 0x88);
+            assert(prefix(name, phrases[j].indefinite));
+            monster_ui_desc(name, sizeof(name), &sample, 0);
+            assert(prefix(name, monster_display_name(51)));
+            sample.r_idx = 23;
+            monster_desc(name, sizeof(name), &sample, 0);
+            assert(prefix(name, alternate ? phrases[j].alternate_marsh : phrases[j].marsh));
+            sample.r_idx = 51;
+            monster_killer_desc(killer, sizeof(killer), &sample);
+            assert(streq(killer, english_killer));
+            log_set_language("ui");
+        }
         monster_desc(name, sizeof(name), &sample, 0x40);
         assert(streq(name, "it"));
         p_ptr->image = 1;

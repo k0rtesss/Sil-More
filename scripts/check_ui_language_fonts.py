@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import shlex
 import subprocess
@@ -17,6 +18,8 @@ HARNESS = r'''
 #include "angband.h"
 #include "sdl/main-sdl-private.h"
 #include "sdl/ui/sdl-question-menu.c"
+#include "sdl/ui/sdl-hint-quest-menu.c"
+#include "sdl/input/sdl-tooltips.c"
 #include "tutorial/tutorial.h"
 #include "ui/menu-click.h"
 #include "ui/ui-language.h"
@@ -61,6 +64,7 @@ static Uint64 cell_pixels(sdl_view *view, cptr glyph, bool expect_ink,
     assert(pixels);
     Uint64 hash = 1;
     int bright = 0;
+    int first_ink_column = area.w;
     int last_ink_column = -1;
     for (int y = 0; y < pixels->h; y++) {
         for (int x = 0; x < pixels->w; x++) {
@@ -68,6 +72,8 @@ static Uint64 cell_pixels(sdl_view *view, cptr glyph, bool expect_ink,
             assert(SDL_ReadSurfacePixel(pixels, x, y, &r, &g, &b, &a));
             if (r || g || b) {
                 bright++;
+                if (x < first_ink_column)
+                    first_ink_column = x;
                 if (x > last_ink_column)
                     last_ink_column = x;
             }
@@ -83,6 +89,11 @@ static Uint64 cell_pixels(sdl_view *view, cptr glyph, bool expect_ink,
     if (expect_wide) {
         assert(last_ink_column >= view->cell_w
             && "East Asian glyph was squeezed into one cell");
+        /* Dense example characters should use most of their em square
+         * without intruding into the neighbouring cell pair. */
+        int ink_width = last_ink_column - first_ink_column + 1;
+        assert(ink_width * 3 >= 2 * view->cell_h && first_ink_column > 0
+            && last_ink_column + 1 < area.w);
     }
     return hash;
 }
@@ -186,6 +197,46 @@ static void check_sample(sdl_view *view, cptr code, cptr label, cptr glyph)
         ui_set_language(code);
         assert(localized == cell_pixels(view, glyph, true, true));
     }
+}
+
+/* A small-cap i must retain its dot in Turkish. Checking only that a
+ * glyph exists misses fonts which draw i and dotless ı identically. */
+static bool has_dot(TTF_Font *font, const char *letter)
+{
+    SDL_Surface *surface = TTF_RenderText_Blended(font, letter, 0,
+        (SDL_Color){255, 255, 255, 255});
+    assert(surface);
+    int last = -1;
+    bool gap = false;
+    for (int y = 0; y < surface->h; ++y) {
+        for (int x = 0; x < surface->w; ++x) {
+            Uint8 r, g, b, a;
+            assert(SDL_ReadSurfacePixel(surface, x, y, &r, &g, &b, &a));
+            if (!a) continue;
+            if (last >= 0 && y > last + 1) gap = true;
+            last = y;
+            break;
+        }
+    }
+    SDL_DestroySurface(surface);
+    return gap;
+}
+
+static void check_turkish_titles(void)
+{
+    ui_set_language("en");
+    TTF_Font *english = sdl_story_font_for_height(40);
+    bool english_dot = has_dot(english, "i");
+    ui_set_language("tr");
+    TTF_Font *turkish = sdl_story_font_for_height(40);
+    assert(has_dot(turkish, "i") && !has_dot(turkish, "ı"));
+    ui_set_language("en");
+    assert(has_dot(sdl_story_font_for_height(40), "i") == english_dot);
+    tutorial_set_language("tr");
+    TTF_Font *title = sdl_story_font_for_height_slot(40, SDL_STORY_FONT_SLOT_TUTORIAL_LOCALIZED_TITLE);
+    assert(has_dot(title, "i") && !has_dot(title, "ı"));
+    tutorial_set_language("en");
+    puts("Turkish dotted and dotless i in small caps and independent lesson titles PASS");
 }
 
 static void check_picker(void)
@@ -312,7 +363,7 @@ static void capture_pickers(cptr out_dir)
     }
 }
 
-static int check_log_catalogue(cptr code)
+static int check_runtime_catalogue(cptr code)
 {
     char name[80];
     strnfmt(name, sizeof(name), "lib/help/ui.%s.json", code);
@@ -327,8 +378,142 @@ static int check_log_catalogue(cptr code)
         assert(streq(ui_message_text(entry->string), entry->valuestring));
         ++total;
     }
+    /* A JSON entry can be present yet fail the C formatter's validation,
+     * leaving an English fallback. Exercise the actual dispatch tables. */
+    player_other options = {0};
+    player_other *saved = op_ptr;
+    op_ptr = &options;
+    ui_set_language(code);
+    const struct {
+        cptr section;
+        cptr (*lookup)(cptr);
+    } groups[] = {
+        {"strings", ui_text}, {"effects", ui_effect_text},
+        {"narrative", ui_story_text}, {"emberfall", ui_text}
+    };
+    int checked = 0;
+    for (size_t i = 0; i < N_ELEMENTS(groups); ++i) {
+        options.opt[OPT_generic] = streq(groups[i].section, "emberfall");
+        cJSON *group = cJSON_GetObjectItemCaseSensitive(document, groups[i].section);
+        assert(cJSON_IsObject(group));
+        cJSON_ArrayForEach(entry, group) {
+            cptr value = groups[i].lookup(entry->string);
+            if (!streq(value, entry->valuestring))
+                fprintf(stderr, "%s %s: %s resolved as %s\n", code,
+                    groups[i].section, entry->string, value);
+            assert(streq(value, entry->valuestring));
+            ++checked;
+        }
+    }
+    op_ptr = saved;
+    ui_set_language("en");
+    printf("%s: %d interface, effect, story and alternate lookups matched\n", code, checked);
     cJSON_Delete(document);
     return total;
+}
+
+static void check_hint_terms(cptr code)
+{
+    if (language_is_cjk(code)) {
+        int actions[] = { SDL_PANEL_CLICK_INVENTORY, SDL_PANEL_CLICK_EQUIPMENT,
+            SDL_PANEL_CLICK_CHARACTER, SDL_PANEL_CLICK_SMITHING, SDL_PANEL_CLICK_ABILITIES,
+            SDL_PANEL_CLICK_SONG, SDL_PANEL_CLICK_SUPPLIES_LIGHTS, SDL_PANEL_CLICK_COMPACT };
+        for (size_t i = 0; i < N_ELEMENTS(actions); i++) {
+            for (int touch = 0; touch <= 1; ++touch) {
+                byte attrs[512];
+                SDL_memset(attrs, TERM_WHITE, sizeof(attrs));
+                cptr text = sdl_character_panel_click_tooltip_text(actions[i], touch);
+                assert(text && strlen(text) < sizeof(attrs));
+                sdl_object_tooltip_semantic_attrs(text, attrs, sizeof(attrs));
+                assert(memchr(attrs, TERM_L_BLUE, strlen(text)));
+                assert(memchr(attrs, TERM_UMBER, strlen(text)));
+                for (int k = 1; text[k]; ++k)
+                    if (((unsigned char)text[k] & 0xc0) == 0x80)
+                        assert(attrs[k] == attrs[k-1]);
+            }
+        }
+    }
+    if (language_is_cjk(code)) {
+        cptr sample = streq(code, "ja") ? "5. 近くにいる怪物には気をつけよう。"
+            : streq(code, "ko") ? "5. 근처의 괴물이 당신을 눈치챌 수 있습니다."
+            : "5. 留意附近的怪物，不要掉以轻心。";
+        byte attrs[128];
+        sdl_hint_quest_text_run runs[64];
+        TTF_Font *font = sdl_story_font_for_height(24);
+        int lines = 0;
+        sdl_hint_quest_context_attrs(sample, TERM_WHITE, attrs, sizeof(attrs));
+        float width = 0;
+        int count = sdl_hint_quest_layout_text_runs(font, sample, attrs, 145,
+            runs, N_ELEMENTS(runs), &lines, &width);
+        int end = 0, first_end = 0;
+        for (int i = 0; i < count; ++i) {
+            assert(runs[i].start == end && runs[i].len > 0);
+            assert(utf8_safe_prefix_len(sample + end, runs[i].len) == runs[i].len);
+            end += runs[i].len;
+            if (!runs[i].line) first_end = end;
+        }
+        assert(first_end > 3 && lines > 1 && end == (int)strlen(sample));
+        assert(width <= 146);
+    }
+    size_t variants = 0;
+    for (size_t i = 0; i < N_ELEMENTS(sdl_hint_quest_context_rules); ++i) {
+        const sdl_hint_quest_context_rule *rule = &sdl_hint_quest_context_rules[i];
+        cptr form = ui_hint_terms(rule->phrase);
+        while (form && *form) {
+            size_t len = strcspn(form, "|");
+            char phrase[256], sample[300];
+            byte attrs[sizeof(sample)];
+            assert(len && len < sizeof(phrase));
+            memcpy(phrase, form, len);
+            phrase[len] = '\0';
+            strnfmt(sample, sizeof(sample), "«%s»", phrase);
+            sdl_hint_quest_context_attrs(sample, TERM_WHITE, attrs, sizeof(attrs));
+            for (size_t j = 0; j < strlen(sample); ++j) {
+                byte expected = (j < strlen("«") || j >= strlen("«") + len)
+                    ? TERM_WHITE : rule->attr;
+                if (attrs[j] != expected)
+                    fprintf(stderr, "%s: highlight %s (%s) at byte %zu\n", code, phrase, rule->phrase, j);
+                assert(attrs[j] == expected);
+            }
+            strnfmt(sample, sizeof(sample), "é%sé", phrase);
+            sdl_hint_quest_context_attrs(sample, TERM_WHITE, attrs, sizeof(attrs));
+            assert(attrs[strlen("é")] == TERM_WHITE);
+            ++variants;
+            if (!form[len]) break;
+            form += len + 1;
+        }
+    }
+    if (!variants) return;
+    static const char *tips[] = { /* HINT_FIXTURES */ };
+    for (size_t i = 0; i < N_ELEMENTS(tips); ++i) {
+        cptr text = ui_story_text(tips[i]);
+        assert(!streq(text, tips[i]));
+        byte attrs[SDL_HINT_QUEST_TEXT_LEN];
+        bool expected[256] = {false}, seen[256] = {false};
+        ui_set_language("en");
+        assert(strlen(tips[i]) < sizeof(attrs));
+        sdl_hint_quest_context_attrs(tips[i], TERM_WHITE, attrs, sizeof(attrs));
+        for (size_t j = 0; tips[i][j]; ++j)
+            expected[attrs[j]] = true;
+        ui_set_language(code);
+        assert(strlen(text) < sizeof(attrs));
+        sdl_hint_quest_context_attrs(text, TERM_WHITE, attrs, sizeof(attrs));
+        for (size_t j = 0; text[j]; ++j) {
+            if (((unsigned char)text[j] & 0xc0) == 0x80)
+                assert(j && attrs[j] == attrs[j-1]);
+            seen[attrs[j]] = true;
+        }
+        /* Translation can join or split words. Preserve every category of
+         * emphasis, including a separate warning and benefit in one tip. */
+        for (int color = 0; color < 256; ++color) {
+            if (color == TERM_WHITE || !expected[color]) continue;
+            if (!seen[color])
+                fprintf(stderr, "%s: missing colour %d in %s\n", code, color, text);
+            assert(seen[color]);
+        }
+    }
+    printf("%s: %zu inflected forms and %zu survival tips highlighted\n",
+        code, variants, N_ELEMENTS(tips));
 }
 
 static int check_catalogues(cptr path)
@@ -354,7 +539,7 @@ static int check_catalogues(cptr path)
             ability_set_language("ui");
             log_set_language(code);
             assert(streq(log_language(), code));
-            log_entries += check_log_catalogue(code);
+            log_entries += check_runtime_catalogue(code);
         } else if (prefix(code, "monsters.")) {
             code += strlen("monsters.");
             ui_set_language("en");
@@ -382,6 +567,7 @@ static int check_catalogues(cptr path)
             ability_set_language("ui");
             ui_set_language(code);
             assert(streq(ui_language(), code));
+            check_hint_terms(code);
         }
         tutorial_set_language(streq(code, "ja") ? "zh" : "ja");
         for (int slot = 0; slot < STORY_FONT_SLOTS; slot++)
@@ -440,6 +626,7 @@ int main(int argc, char **argv)
     Term_activate(&view->t);
     term_screen = Term;
     sdl_set_present_suppressed(true);
+    check_turkish_titles();
     check_sample(view, "ro", "Inițializare și opțiuni", "Ș");
     check_sample(view, "uk", "Спорядження й зброя", "Ї");
     check_sample(view, "ja", "持ち物と装備", "持");
@@ -494,6 +681,20 @@ def serial_repertoire(path, group):
                            for ch in value if not ch.isspace()}))
 
 
+def guide_repertoire(code):
+    def chars(value):
+        if isinstance(value, dict):
+            for entry in value.values():
+                yield from chars(entry)
+        elif isinstance(value, list):
+            for entry in value:
+                yield from chars(entry)
+        elif isinstance(value, str):
+            yield from (ch for ch in value if not ch.isspace())
+    return "".join(sorted({ch for guide in ("reference", "tutorials")
+        for ch in chars(json.loads((ROOT / f"lib/help/{guide}.{code}.json").read_bytes()))}))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     checks = parser.add_mutually_exclusive_group()
@@ -503,12 +704,27 @@ def main():
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     source = OUT / "check.c"
-    source.write_text(HARNESS, encoding="utf-8")
+    # Exercise the actual renderer on both settings' authored tips. The
+    # English reference decides which tips are expected to contain a colour.
+    template = (ROOT / "lib/edit/skeleton_note.txt").read_text(encoding="utf-8-sig")
+    variants = dict(json.loads((ROOT / "lib/pref/generic_lore_environment.json")
+                               .read_bytes())["descriptions"])
+    rules = (ROOT / "src/sdl/ui/sdl-hint-quest-menu.c").read_text(encoding="utf-8")
+    rules = rules.split("sdl_hint_quest_context_rules[] = {")[1].split("};")[0]
+    terms = re.findall(r'\{ "([^"]+)", TERM_', rules)
+    pattern = re.compile(r"(?<![\w-])(?:" + "|".join(map(re.escape, terms)) + r")(?![\w-])", re.I)
+    tips = [line.split(":", 4)[-1].strip() for line in template.splitlines()
+            if line.startswith("M:") and ":TIP:" in line]
+    fixtures = [json.dumps(text, ensure_ascii=False) for tip in tips
+                for text in (tip, variants[tip]) if pattern.search(text)]
+    assert fixtures
+    source.write_text(HARNESS.replace("/* HINT_FIXTURES */", ",\n".join(fixtures)), encoding="utf-8")
     objects = shlex.split((BUILD / "CMakeFiles/sil-more.dir/objects1.rsp").read_text())
     response = OUT / "objects.rsp"
     sources = ("src/z-term.c", "src/sdl/render/sdl-text.c", "src/sdl/render/sdl-present.c",
                "src/sdl/render/sdl-fonts.c")
     excluded = ("/src/main.c.obj", "/src/sdl/ui/sdl-question-menu.c.obj",
+                "/src/sdl/ui/sdl-hint-quest-menu.c.obj", "/src/sdl/input/sdl-tooltips.c.obj",
                 *(f"/{unit}.obj" for unit in sources))
     response.write_text("\n".join(f'"{obj}"' for obj in objects
                                   if not obj.endswith(excluded)), encoding="utf-8")
@@ -525,7 +741,8 @@ def main():
                     "-o", str(exe)],
                    cwd=BUILD, env=env, check=True)
     locales = () if args.samples_only else args.language or LANGUAGES
-    repertoires = {code: repertoire(ROOT / f"lib/help/ui.{code}.json") for code in locales}
+    repertoires = {code: repertoire(ROOT / f"lib/help/ui.{code}.json") + guide_repertoire(code)
+                   for code in locales}
     repertoires.update({f"messages.{code}": repertoire(
         ROOT / f"lib/help/ui.{code}.json", ("messages", "emberfall")) for code in locales})
     repertoires.update({f"items.{code}": repertoire(

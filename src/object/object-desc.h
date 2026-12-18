@@ -8,6 +8,11 @@
 void strip_name(char* buf, int k_idx);
 bool object_kind_translated_name(char* buf, size_t max, int k_idx);
 bool object_special_translated_name(char* buf, size_t max, int e_idx, cptr base);
+void object_append_forged_name(char* name, size_t size, int k_idx, cptr stored);
+void object_append_forged_name_for(char* name, size_t size, int k_idx, cptr stored,
+    int hero_id, cptr hero_name);
+void object_counted_name(char* buf, size_t max, const object_type* obj, cptr name);
+void object_desc_journal(char* buf, size_t max, const object_type* o_ptr, bool forged);
 void object_desc(char* buf, size_t max, const object_type* o_ptr, int pref,
     int mode);
 void object_desc_without_fuel(char* buf, size_t max, const object_type* o_ptr);

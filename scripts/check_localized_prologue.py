@@ -5,6 +5,29 @@ import check_phone_welcome_poetry as welcome
 
 
 CHECK = r'''
+/* The first summons has three stanzas. Blank rows must leave the final
+ * warning reachable when pause_with_text() walks the sentinel array. */
+static void check_summons(void)
+{
+    SUMMONS_LINES
+    fixture_assert(sdl_pause_text_screen_begin());
+    int line_count = 0, col = 8, origin_col = 8;
+    const char (*desc)[100] = lines;
+    SUMMONS_RENDER
+    fixture_assert(line_count == 8 && g_sdl_pause_text_screen.line_count == line_count);
+    for (int i = 0; i < line_count; ++i) {
+        cptr shown = g_sdl_pause_text_screen.lines[i].text;
+        if (i == 2 || i == 5) { fixture_assert(!*shown); continue; }
+        cptr expected = ui_story_text(desc[i]);
+        fixture_assert(*shown && streq(shown, expected + strspn(expected, " ")));
+        if (!streq(ui_language(), "en")) fixture_assert(!streq(expected, desc[i]));
+    }
+    sdl_pause_text_screen_set_visible_lines(line_count);
+    SDL_Rect canvas = {0, 0, fixture_width, fixture_height};
+    sdl_pause_text_screen_render_canvas(&canvas);
+    sdl_pause_text_screen_hide();
+}
+
 static void check_manuscript(void)
 {
     sdl_tale_screen_state *s=&g_sdl_tale_screen;
@@ -99,6 +122,7 @@ static void localized_manuscripts(void)
                 strnfmt(fixture_id,sizeof(fixture_id),"prologue-%s-%d-%d",
                     ui_language(),setting,big);
                 check_manuscript();
+                check_summons();
             }
         }
     }
@@ -119,7 +143,15 @@ def main():
     prefix += source[source.index("enum story_intro_prompt"):source.index("static bool story_intro_back_key")]
     prefix += source[source.index("static void story_intro_prompt_label"):source.index("static int story_intro_poll_input")]
     prefix += source[source.index("static void story_intro_prompt_text"):source.index("static int story_intro_wait_for_key")]
+    call = (welcome.ROOT / "src/cmd/movement/cmd-depth-bonus.c").read_text(encoding="utf-8")
+    call = call.split("static void show_morgoth_call_first_screen(void)", 1)[1]
+    lines = call[call.index("const char lines"):call.index("pause_with_text(lines")]
+    pause = (welcome.ROOT / "src/ui/story/pause-with-text.c").read_text(encoding="utf-8")
+    prefix += pause[pause.index("static void pause_with_text_semantic_add"):
+                    pause.index("static void pause_with_text_sdl")]
+    render = pause[pause.index("for (int i = 0; desc &&"):pause.index("sdl_pause_text_screen_set_visible_lines(0)")]
     check = prefix + passages + CHECK.replace("OPEN_PROLOGUE", opening.replace("return;", "fixture_assert(false);"))
+    check = check.replace("SUMMONS_LINES", lines).replace("SUMMONS_RENDER", render)
     welcome.HARNESS = welcome.HARNESS.replace("static void localized_welcome(void)", check +
         "\nstatic void localized_welcome(void)").replace("localized_welcome();", "localized_manuscripts();")
     welcome.OUT = welcome.ROOT / "scripts/output/localized-prologue"

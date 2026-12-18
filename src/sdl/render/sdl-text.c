@@ -1,6 +1,26 @@
 #include "angband.h"
+#include "support/utf8.h"
 #include "ui/ui-language.h"
 #include "sdl/main-sdl-private.h"
+
+/* Measure the original paragraph, never an already clipped copy of a word.
+ * The first glyph must make progress even in a very narrow column. */
+int sdl_story_line_bytes(TTF_Font* font, cptr text, int len, int width, int byte_limit)
+{
+    int limit = utf8_safe_prefix_len(text, MIN(len, byte_limit));
+    if (limit <= 0) return 0;
+    size_t fit = limit;
+    if (font && width > 0 && !TTF_MeasureString(font, text, limit, width, NULL, &fit))
+        return 0;
+    int take = fit ? (int)fit : utf8_sequence_len_n(text, limit);
+    if (take < len && text[take] != ' ' && text[take] != '\t') {
+        int space = take;
+        while (space && text[space - 1] != ' ' && text[space - 1] != '\t')
+            --space;
+        take = utf8_wrap_boundary(text, len, take, space);
+    }
+    return take;
+}
 
 /* The viewport and scroll values may use pixels, rows or entries.  Keep the
  * rail visible at either end so it also advertises that dragging is possible. */
@@ -55,6 +75,7 @@ enum {
     SDL_UI_TEXT_CACHE_MAX = 256,
     SDL_UI_TEXT_CACHE_PIXEL_BUDGET = 8 * 1024 * 1024,
     SDL_TEXT_SINGLE_LINE = -1,
+    SDL_TEXT_WIDE_GLYPH = -2,
 };
 static const SDL_Color white_ink = {255, 255, 255, 255};
 
@@ -69,6 +90,7 @@ typedef struct sdl_ui_text_cache_entry {
     SDL_Texture* texture;
     int width;
     int height;
+    int glyph_margin;
     Uint64 last_used;
 } sdl_ui_text_cache_entry;
 
@@ -195,6 +217,26 @@ static sdl_ui_text_cache_entry* sdl_ui_text_cache_oldest_valid(void)
     return oldest;
 }
 
+/* Regional fonts leave room for leading above and below the em square.
+ * Terminal rows already supply the line spacing. For one wide character,
+ * remove only transparent rows on both sides, keeping the baseline and
+ * the glyph's natural aspect ratio. Scan once when caching the texture. */
+static int sdl_wide_glyph_margin(const SDL_Surface* surface)
+{
+    int limit = (surface->h - surface->w - MAX(2, surface->w / 7)) / 2;
+    if (limit <= 0 || SDL_MUSTLOCK(surface)) return 0;
+    const SDL_PixelFormatDetails* fmt = SDL_GetPixelFormatDetails(surface->format);
+    if (!fmt || fmt->bytes_per_pixel != 4 || !fmt->Amask) return 0;
+    const Uint8* pixels = surface->pixels;
+    for (int y = 0; y < limit; ++y) {
+        const Uint32* top = (const Uint32*)(pixels + y * surface->pitch);
+        const Uint32* bottom = (const Uint32*)(pixels + (surface->h - y - 1) * surface->pitch);
+        for (int x = 0; x < surface->w; ++x)
+            if ((top[x] | bottom[x]) & fmt->Amask) return y;
+    }
+    return limit;
+}
+
 static SDL_Texture* sdl_ui_text_texture_internal(TTF_Font* font,
     cptr text_value, int wrap_width, SDL_Color ink, SDL_Color tint,
     int* out_width, int* out_height)
@@ -242,7 +284,7 @@ static SDL_Texture* sdl_ui_text_texture_internal(TTF_Font* font,
         if (out_width)
             *out_width = entry->width;
         if (out_height)
-            *out_height = entry->height;
+            *out_height = entry->height - 2 * entry->glyph_margin;
         return entry->texture;
     }
 
@@ -306,6 +348,7 @@ static SDL_Texture* sdl_ui_text_texture_internal(TTF_Font* font,
     victim->texture = texture;
     victim->width = surface->w;
     victim->height = surface->h;
+    victim->glyph_margin = wrap_width == SDL_TEXT_WIDE_GLYPH ? sdl_wide_glyph_margin(surface) : 0;
     victim->last_used = ++g_ui_text_cache_clock;
     g_ui_text_cache_pixels += pixels;
     SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
@@ -314,7 +357,7 @@ static SDL_Texture* sdl_ui_text_texture_internal(TTF_Font* font,
     if (out_width)
         *out_width = surface->w;
     if (out_height)
-        *out_height = surface->h;
+        *out_height = surface->h - 2 * victim->glyph_margin;
     SDL_DestroySurface(surface);
     return texture;
 }
@@ -512,7 +555,8 @@ void sdl_render_mono_utf8_glyph(TTF_Font* font, float cell_w,
 
     /* Let SDL_ttf color the glyph so a color font keeps its intrinsic ink. */
     SDL_Texture* texture = sdl_ui_text_texture_internal(font, text_buf,
-        SDL_TEXT_SINGLE_LINE, col, white_ink, &width, &height);
+        cell_span == 2 ? SDL_TEXT_WIDE_GLYPH : SDL_TEXT_SINGLE_LINE,
+        col, white_ink, &width, &height);
     if (!texture)
         return;
 
@@ -536,7 +580,8 @@ void sdl_render_mono_utf8_glyph(TTF_Font* font, float cell_w,
         origin_y + (float)y * cell_h + (cell_h - render_h) * 0.5f,
         render_w, render_h
     };
-    SDL_RenderTexture(g_state.renderer, texture, NULL, &dst);
+    SDL_FRect source = { 0, (texture->h - height) * 0.5f, (float)width, (float)height };
+    SDL_RenderTexture(g_state.renderer, texture, height < texture->h ? &source : NULL, &dst);
 }
 
 void sdl_render_mono_utf8_text_cells_at(SDL_Texture* atlas,
@@ -885,12 +930,14 @@ int sdl_overlay_log_wrap(const char* msg, int max_segs, int* out_off,
 
         if (take < remain)
         {
+            int space = 0;
             for (int k = take; k > 0; --k) {
                 if (msg[pos + k - 1] == ' ') {
-                    take = k;
+                    space = k;
                     break;
                 }
             }
+            take = utf8_wrap_boundary(msg + pos, remain, take, space);
         }
 
         out_off[n] = pos;

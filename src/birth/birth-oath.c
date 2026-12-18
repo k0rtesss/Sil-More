@@ -104,13 +104,14 @@ static void oath_add_semantic_details(int oath_id)
     if (oath_banned(oath_id) && oath_id > 0)
     {
         cptr banned_text = ui_story_text(oath_banned_text(oath_id));
+        if (!banned_text || !banned_text[0])
+        {
+            cptr fallback = "Thy oath lies shattered, and thy name is marked in shame for this age.";
+            banned_text = ui_story_text(fallback);
+        }
 
         oath_add_semantic_detail_line(NULL, ui_text("OATH BROKEN"), TERM_L_RED);
-        oath_add_semantic_detail_line(NULL,
-            (banned_text && banned_text[0])
-                ? banned_text
-                : "Thy oath lies shattered, and thy name is marked in shame for this age.",
-            TERM_RED);
+        oath_add_semantic_detail_line(NULL, banned_text, TERM_RED);
         return;
     }
 

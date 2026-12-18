@@ -26,6 +26,9 @@ typedef struct sdl_hint_quest_block {
     int indent;
     int choice;
     bool contextual;
+    TTF_Font* measured_font;
+    int measured_width;
+    int measured_height;
 } sdl_hint_quest_block;
 
 typedef struct sdl_hint_quest_text_run {
@@ -42,6 +45,7 @@ typedef struct sdl_hint_quest_context_cache_entry {
     SDL_Renderer* renderer;
     int wrap_width;
     byte base_attr;
+    bool contextual;
     char text[SDL_HINT_QUEST_TEXT_LEN];
     SDL_Texture* texture;
     int width;
@@ -161,6 +165,8 @@ static void sdl_hint_quest_context_cache_entry_clear(
 
 void sdl_hint_quest_context_cache_clear(void)
 {
+    for (int i = 0; i < g_hint_quest.block_count; ++i)
+        g_hint_quest.blocks[i].measured_font = NULL;
     for (int i = 0; i < SDL_HINT_QUEST_CONTEXT_CACHE_MAX; ++i)
     {
         sdl_hint_quest_context_cache_entry_clear(
@@ -424,12 +430,6 @@ static const sdl_hint_quest_context_rule sdl_hint_quest_context_rules[] = {
     { "Map", TERM_UMBER },
 };
 
-static bool sdl_hint_quest_context_word_char(char ch)
-{
-    return (unsigned char)ch >= 0x80 || isalnum((unsigned char)ch)
-        || ch == '_' || ch == '-';
-}
-
 static void sdl_hint_quest_context_attrs(cptr text, byte base_attr,
     byte attrs[], size_t attrs_len)
 {
@@ -442,39 +442,59 @@ static void sdl_hint_quest_context_attrs(cptr text, byte base_attr,
 
     /* Resolve terms once per block rather than once per byte. Keep the
      * English spelling when no local vocabulary is available. */
-    cptr phrases[N_ELEMENTS(sdl_hint_quest_context_rules)];
-    for (size_t i = 0; i < N_ELEMENTS(phrases); ++i)
-        phrases[i] = ui_text(sdl_hint_quest_context_rules[i].phrase);
+    typedef struct { cptr text; size_t len; byte attr; } hint_term;
+    hint_term phrases[N_ELEMENTS(sdl_hint_quest_context_rules) + 256];
+    size_t count = 0;
+    for (size_t i = 0; i < N_ELEMENTS(sdl_hint_quest_context_rules); ++i)
+    {
+        const sdl_hint_quest_context_rule* rule = &sdl_hint_quest_context_rules[i];
+        cptr label = ui_text(rule->phrase);
+        phrases[count++] = (hint_term){ label, strlen(label), rule->attr };
+    }
+
+    /* Whole forms keep case endings and articles the same colour as the
+     * noun. Never use a partial word or change the text being displayed. */
+    for (size_t i = 0; i < N_ELEMENTS(sdl_hint_quest_context_rules); ++i)
+    {
+        const sdl_hint_quest_context_rule* rule = &sdl_hint_quest_context_rules[i];
+        cptr form = ui_hint_terms(rule->phrase);
+        while (form && *form && count < N_ELEMENTS(phrases))
+        {
+            size_t len = strcspn(form, "|");
+            if (len) phrases[count++] = (hint_term){ form, len, rule->attr };
+            if (!form[len]) break;
+            form += len + 1;
+        }
+    }
 
     for (size_t pos = 0; pos < text_len; )
     {
         size_t best_len = 0;
         byte best_attr = base_attr;
 
-        for (int i = 0;
-             i < (int)N_ELEMENTS(sdl_hint_quest_context_rules); ++i)
+        cptr before = text + pos;
+        if (((unsigned char)text[pos] & 0xc0) == 0x80 ||
+            (pos && utf8_is_word_char(SDL_StepBackUTF8(text, &before))))
         {
-            const sdl_hint_quest_context_rule* rule
-                = &sdl_hint_quest_context_rules[i];
-            size_t len = strlen(phrases[i]);
+            ++pos;
+            continue;
+        }
+        for (size_t i = 0; i < count; ++i)
+        {
+            size_t len = phrases[i].len;
 
             if (len <= best_len || pos + len > text_len)
                 continue;
-            if (pos > 0
-                && sdl_hint_quest_context_word_char(text[pos - 1]))
-            {
+            if (SDL_strncasecmp(text + pos, phrases[i].text, len) != 0)
                 continue;
-            }
-            if (SDL_strncasecmp(text + pos, phrases[i], len) != 0)
-                continue;
-            if (pos + len < text_len
-                && sdl_hint_quest_context_word_char(text[pos + len]))
+            cptr after = text + pos + len;
+            if (pos + len < text_len && utf8_is_word_char(SDL_StepUTF8(&after, NULL)))
             {
                 continue;
             }
 
             best_len = len;
-            best_attr = rule->attr;
+            best_attr = phrases[i].attr;
         }
 
         if (best_len > 0)
@@ -543,7 +563,12 @@ static int sdl_hint_quest_layout_text_runs(TTF_Font* font, cptr text,
             continue;
         token_w = sdl_hint_quest_measure_text(font, text + token_start,
             token_len);
-        if (!is_space && line_w > 0.0f && line_w + token_w > max_w)
+        /* In a numbered Japanese or Chinese hint the text after "5. "
+         * can be one long token. Fill the space beside the number first. */
+        bool split_here = !is_space && line_w > 0.0f && line_w + token_w > max_w
+            && (streq(ui_language(), "ja") || streq(ui_language(), "zh"))
+            && utf8_has_non_ascii_n(text + token_start, token_len);
+        if (!is_space && !split_here && line_w > 0.0f && line_w + token_w > max_w)
         {
             widest = MAX(widest, line_w);
             line++;
@@ -553,7 +578,7 @@ static int sdl_hint_quest_layout_text_runs(TTF_Font* font, cptr text,
         /* Preserve the native wrapped-text behaviour on very narrow portrait
          * layouts, where a term such as "one-and-a-half-handed" can be wider
          * than the whole reading column. */
-        if (!is_space && token_w > max_w)
+        if (!is_space && (token_w > max_w || split_here))
         {
             int offset = 0;
 
@@ -563,14 +588,23 @@ static int sdl_hint_quest_layout_text_runs(TTF_Font* font, cptr text,
                 int fit_w = 0;
                 int chunk_end;
 
-                if (!TTF_MeasureString(font,
-                        text + token_start + offset,
-                        (size_t)(token_len - offset), (int)max_w,
+                int available = (int)(max_w - line_w);
+                cptr remaining = text + token_start + offset;
+                if (available <= 0 || !TTF_MeasureString(font,
+                        remaining, (size_t)(token_len - offset), available,
                         &fit_w, &fit_len)
                     || fit_len < 1)
                 {
-                    fit_len = (size_t)(token_len - offset);
+                    if (line_w > 0.0f)
+                    {
+                        line++;
+                        line_w = 0.0f;
+                        continue;
+                    }
+                    fit_len = (size_t)utf8_sequence_len_n(remaining, token_len - offset);
                 }
+                fit_len = (size_t)utf8_wrap_boundary(remaining, token_len - offset,
+                    (int)fit_len, 0);
                 chunk_end = token_start + offset + (int)fit_len;
                 for (int sub = token_start + offset;
                      sub < chunk_end && run_count < max_runs; )
@@ -651,7 +685,7 @@ static int sdl_hint_quest_layout_text_runs(TTF_Font* font, cptr text,
 
 static SDL_Texture* sdl_hint_quest_context_texture(TTF_Font* font,
     const sdl_hint_quest_block* block, int wrap_width, int* out_width,
-    int* out_height)
+    int* out_height, bool measure_only)
 {
     byte attrs[SDL_HINT_QUEST_TEXT_LEN];
     sdl_hint_quest_text_run runs[SDL_HINT_QUEST_MAX_TEXT_RUNS];
@@ -690,6 +724,7 @@ static SDL_Texture* sdl_hint_quest_context_texture(TTF_Font* font,
             || entry->renderer != g_state.renderer
             || entry->wrap_width != wrap_width
             || entry->base_attr != block->attr
+            || entry->contextual != block->contextual
             || !streq(entry->text, block->text))
         {
             continue;
@@ -702,8 +737,10 @@ static SDL_Texture* sdl_hint_quest_context_texture(TTF_Font* font,
         return entry->texture;
     }
 
-    sdl_hint_quest_context_attrs(block->text, block->attr, attrs,
-        sizeof(attrs));
+    if (block->contextual)
+        sdl_hint_quest_context_attrs(block->text, block->attr, attrs, sizeof(attrs));
+    else
+        SDL_memset(attrs, block->attr, sizeof(attrs));
     run_count = sdl_hint_quest_layout_text_runs(font, block->text, attrs,
         (float)wrap_width, runs, N_ELEMENTS(runs), &line_count, &text_w);
     line_h = TTF_GetFontHeight(font);
@@ -711,6 +748,12 @@ static SDL_Texture* sdl_hint_quest_context_texture(TTF_Font* font,
         line_h = 1;
     texture_w = MAX(1, (int)(text_w + 0.999f));
     texture_h = MAX(1, line_count * line_h);
+    if (measure_only)
+    {
+        if (out_width) *out_width = texture_w;
+        if (out_height) *out_height = texture_h;
+        return NULL;
+    }
 
     texture = SDL_CreateTexture(g_state.renderer, SDL_PIXELFORMAT_RGBA8888,
         SDL_TEXTUREACCESS_TARGET, texture_w, texture_h);
@@ -794,6 +837,7 @@ static SDL_Texture* sdl_hint_quest_context_texture(TTF_Font* font,
     entry->renderer = g_state.renderer;
     entry->wrap_width = wrap_width;
     entry->base_attr = block->attr;
+    entry->contextual = block->contextual;
     SDL_strlcpy(entry->text, block->text, sizeof(entry->text));
     entry->texture = texture;
     entry->width = texture_w;
@@ -808,7 +852,7 @@ static SDL_Texture* sdl_hint_quest_context_texture(TTF_Font* font,
 }
 
 static void sdl_hint_quest_draw_contextual_text(TTF_Font* font,
-    const sdl_hint_quest_block* block, const SDL_FRect* rect)
+    const sdl_hint_quest_block* block, const SDL_FRect* rect, bool focused)
 {
     SDL_Texture* texture;
     SDL_FRect dst;
@@ -818,11 +862,14 @@ static void sdl_hint_quest_draw_contextual_text(TTF_Font* font,
     if (!rect || rect->w <= 0.0f)
         return;
     texture = sdl_hint_quest_context_texture(font, block,
-        MAX(1, (int)(rect->w + 0.5f)), &width, &height);
+        MAX(1, (int)(rect->w + 0.5f)), &width, &height, false);
     if (!texture || width < 1 || height < 1)
         return;
     dst = (SDL_FRect){ rect->x, rect->y, (float)width, (float)height };
+    /* Reuse identical line breaks on a white selection background. */
+    if (focused) SDL_SetTextureColorMod(texture, 0, 0, 0);
     sdl_ui_render_text_texture(texture, NULL, &dst);
+    if (focused) SDL_SetTextureColorMod(texture, 255, 255, 255);
 }
 
 static int sdl_hint_quest_body_px(const SDL_Rect* screen)
@@ -1220,7 +1267,7 @@ static bool sdl_hint_quest_render_page_turn(void)
 }
 
 static float sdl_hint_quest_block_height(TTF_Font* font,
-    const sdl_hint_quest_layout* layout, const sdl_hint_quest_block* block,
+    const sdl_hint_quest_layout* layout, sdl_hint_quest_block* block,
     float* out_text_w)
 {
     float indent_px;
@@ -1241,9 +1288,24 @@ static float sdl_hint_quest_block_height(TTF_Font* font,
         text_w -= layout->card_pad_x * 2.0f;
     if (text_w < 1.0f)
         text_w = 1.0f;
-    (void)sdl_ui_wrapped_text_texture(font, block->text,
-        MAX(1, (int)(text_w + 0.5f)), sdl_color_from_attr(block->attr),
-        &measured_w, &measured_h);
+    int wrap = MAX(1, (int)(text_w + 0.5f));
+    if (language_is_cjk(ui_language()))
+    {
+        /* SDL_ttf's whitespace wrapping can put the number on a separate
+         * line. Measure the same runs we draw, without allocating a texture
+         * for every off-screen hint or remeasuring on each scroll tick. */
+        if (block->measured_font != font || block->measured_width != wrap)
+        {
+            (void)sdl_hint_quest_context_texture(font, block, wrap, NULL,
+                &block->measured_height, true);
+            block->measured_font = font;
+            block->measured_width = wrap;
+        }
+        measured_h = block->measured_height;
+    }
+    else
+        (void)sdl_ui_wrapped_text_texture(font, block->text,
+            wrap, sdl_color_from_attr(block->attr), &measured_w, &measured_h);
     if (measured_h < 1)
         measured_h = (int)layout->line_h;
     if (out_text_w)
@@ -1657,9 +1719,9 @@ void sdl_hint_quest_menu_render(void)
                     || block->choice == g_hint_quest.hover_choice);
             byte attr = focused ? TERM_DARK : block->attr;
 
-            if (block->contextual && !focused)
+            if ((block->contextual && !focused) || language_is_cjk(ui_language()))
             {
-                sdl_hint_quest_draw_contextual_text(body_font, block, &rect);
+                sdl_hint_quest_draw_contextual_text(body_font, block, &rect, focused);
             }
             else
             {

@@ -33,9 +33,9 @@ def check_catalogues():
                 row = entry["emberfall"] if alternate else entry
                 assert row["name"] not in names, (code, serial)
                 names.add(row["name"])
-                assert row["name"] in row["title"], (code, serial)
+                assert row["title"].count(row["name"]) == 1, (code, serial)
                 limits = {"name": 96, "title": 88, "welcome": 512}
-                if code in ("ru", "uk"):
+                if code in ("ru", "uk", "cs", "da", "de", "fr", "it", "nl", "nb", "pl", "ro", "fi", "sv", "tr"):
                     limits["genitive"] = 96
                 if serial != "0":
                     limits["description"] = 2048
@@ -59,7 +59,38 @@ def check_catalogues():
 
 RUNTIME = r'''
 #include "ui/ui-language.h"
+#include "ui/status/status-internal.h"
 #include "tutorial/tutorial.h"
+
+static void check_status_labels(void)
+{
+    const char* languages[] = { "en", "ja", "ko", "zh", "ru" };
+    for (size_t i = 0; i < N_ELEMENTS(languages); ++i) {
+        ui_set_language(languages[i]);
+        for (int boosted = 1; boosted >= 0; --boosted) {
+            p_ptr->tmp_str = p_ptr->tmp_dex = p_ptr->tmp_con = p_ptr->tmp_gra = boosted;
+            for (int stat = 0; stat < A_MAX; ++stat) {
+                char label[32];
+                SDL_utf8strlcpy(label, ui_text(stat_names[stat]), sizeof(label));
+                while (*label && label[strlen(label) - 1] == ' ') label[strlen(label) - 1] = 0;
+                if (boosted) SDL_strlcat(label, "*", sizeof(label));
+                p_ptr->stat_use[stat] = 3;
+                prt_stat(stat);
+                cptr row = Term->scr->c[ROW_STAT + stat] + COL_STAT;
+                assert(!memcmp(row, label, strlen(label)));
+                assert(row[strlen(label)] == ' ' && row[LEFT_PANEL_CONTENT_WID - 1] == '3');
+            }
+            p_ptr->new_exp = boosted ? 100000 : 45630;
+            prt_exp();
+            char row[LEFT_PANEL_CONTENT_WID + 1] = "";
+            memcpy(row, Term->scr->c[ROW_EXP] + COL_EXP, LEFT_PANEL_CONTENT_WID);
+            assert(suffix(row, boosted ? "100,000" : "45,630"));
+            cptr p = row;
+            while (*p) assert(SDL_StepUTF8(&p, NULL) != SDL_INVALID_UNICODE_CODEPOINT);
+        }
+    }
+    ui_set_language("en");
+}
 
 static void check_profiles(void)
 {
@@ -97,7 +128,13 @@ static void check_profiles(void)
                 sdl_char_sheet_title(actual, sizeof(actual));
                 assert(streq(actual, title) && strstr(title, display));
                 assert(streq(character_display_name(id, "Custom"), "Custom"));
-                if (language_is_cyrillic(character_language())) {
+                cptr at = strstr(title, display);
+                char renamed[160];
+                SDL_snprintf(renamed, sizeof(renamed), "%.*s%s%s", (int)(at - title),
+                    title, "A%ster", at + strlen(display));
+                character_format_title(actual, sizeof(actual), id, "A%ster");
+                assert(streq(actual, renamed));
+                if (language_has_full_translation(character_language())) {
                     char stored[128], actual_owner[128];
                     strnfmt(stored, sizeof(stored), "of %s", name);
                     item_set_language(character_language());
@@ -105,13 +142,33 @@ static void check_profiles(void)
                     assert(*actual_owner && !prefix(actual_owner, "of "));
                     if (streq(character_language(), "bg"))
                         assert(prefix(actual_owner, "на ") && streq(actual_owner + strlen("на "), display));
-                    else if (id == 38)
+                    else if (id == 38 && (streq(character_language(), "cs")
+                            || streq(character_language(), "pl")))
+                        assert(streq(actual_owner, alternate ? "Kethrena" : "Amroda"));
+                    else if (id == 38 && streq(character_language(), "fr"))
+                        assert(streq(actual_owner, alternate ? "de Kethren" : "d’Amrod"));
+                    else if (id == 38 && streq(character_language(), "it"))
+                        assert(streq(actual_owner, alternate ? "di Kethren" : "di Amrod"));
+                    else if (id == 38 && streq(character_language(), "nl"))
+                        assert(streq(actual_owner, alternate ? "van Kethren" : "van Amrod"));
+                    else if (id == 38 && streq(character_language(), "ro"))
+                        assert(streq(actual_owner, alternate ? "lui Kethren" : "lui Amrod"));
+                    else if (id == 38 && streq(character_language(), "fi"))
+                        assert(streq(actual_owner, alternate ? "Kethrenin" : "Amrodin"));
+                    else if (id == 38 && streq(character_language(), "tr"))
+                        assert(streq(actual_owner, alternate ? "Kethren’in" : "Amrod’un"));
+                    else if (id == 38 && (streq(character_language(), "da")
+                            || streq(character_language(), "de") || streq(character_language(), "nb")
+                            || streq(character_language(), "sv")))
+                        assert(streq(actual_owner, alternate ? "Kethrens" : "Amrods"));
+                    else if (id == 38 && language_is_cyrillic(character_language()))
                         assert(streq(actual_owner, alternate ? "Кетрена" : "Амрода"));
                     character_forged_name(actual_owner, sizeof(actual_owner), "of Dawn");
                     assert(streq(actual_owner, "of Dawn"));
-                    item_set_language("de");
+                    item_set_language("en");
                     character_forged_name(actual_owner, sizeof(actual_owner), stored);
                     assert(streq(actual_owner, stored));
+                    item_set_language("de");
                 }
                 assert(!previous || !streq(previous, display));
                 previous = display;
@@ -148,6 +205,7 @@ static void check_profiles(void)
     character_set_language("invalid");
     assert(streq(character_language(), "en"));
     assert(streq(character_display_name(1, NULL), c_name + c_info[1].name));
+    check_status_labels();
     cptr saved = ANGBAND_DIR_HELP;
     ANGBAND_DIR_HELP = SDL_getenv("CONTROL_TEST_PROFILE");
     char path[1024];

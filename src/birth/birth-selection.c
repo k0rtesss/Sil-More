@@ -126,6 +126,13 @@ static bool birth_peoples_validate(void)
  * racial affinities show); affinities_vary suppresses the affinity list for
  * the multi-lineage Noldor people, where it differs per lineage.
  */
+static cptr birth_weak_power_label(void)
+{
+    /* "Weak" in the HUD is the stage of hunger before starvation.
+     * The rating needs the adjective used by the confidence scale. */
+    return language_is_cjk(ui_language()) ? ui_text("weak") : ui_text("Weak");
+}
+
 static void birth_format_character_power(byte power, bool leading_space,
     char* stars, size_t stars_len, byte* attr, cptr* label)
 {
@@ -138,7 +145,7 @@ static void birth_format_character_power(byte power, bool leading_space,
     case 0:
         star_text = "*";
         star_attr = TERM_RED;
-        power_label = ui_text("Weak");
+        power_label = birth_weak_power_label();
         break;
     case 1:
         star_text = "**";
@@ -369,7 +376,7 @@ static void birth_select_emit_detail(int race, int character, bool affinities_va
             power_counts[1], star_attr, ui_text("Fair heroes still alive."));
         birth_format_character_power(0, false, stars, sizeof(stars),
             &star_attr, NULL);
-        sdl_character_sheet_screen_add_select_rating(ui_text("Weak"), stars,
+        sdl_character_sheet_screen_add_select_rating(birth_weak_power_label(), stars,
             power_counts[0], star_attr, ui_text("Weak heroes still alive."));
 #endif
 

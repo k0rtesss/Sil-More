@@ -21,12 +21,7 @@ static void string_lower(char* buf)
 {
     /* Search offsets refer back to the original UTF-8 bytes. */
     for (char* s = buf; *s; s += utf8_sequence_len(s))
-    {
-        if ((unsigned char)*s < 0x80)
-            *s = tolower((unsigned char)*s);
-        else
-            utf8_cyrillic_initial_case(s, false);
-    }
+        utf8_initial_case(s, false);
 }
 
 enum { FILE_VIEWER_RUN_SIZE = 256 };
@@ -94,7 +89,7 @@ static int file_viewer_wrap_length(cptr text, int length, int width)
     for (int i = 1; i <= fit; ++i)
         if (text[i - 1] == ' ' && (i == length || text[i] != ' '))
             word_end = i;
-    return word_end > 0 ? word_end : fit;
+    return utf8_wrap_boundary(text, length, fit, word_end);
 }
 
 static int file_viewer_wrapped_rows(cptr text, int length, int width)

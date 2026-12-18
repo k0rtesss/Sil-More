@@ -697,7 +697,12 @@ static void unified_look_print_touch_prompt(bool compact_look_layout,
     char display_compact[32];
     char mode_full[32];
     char mode_compact[32];
-    cptr display_action = compact_look_layout ? ui_text("View") : ui_text("Display");
+    /* A compact translation of View may also mean Examine. Keep the two
+     * touch actions distinct even when their keyboard shortcuts are hidden. */
+    bool use_view = compact_look_layout && !streq(ui_text("View"), ui_text("Exam"))
+        && !streq(ui_text("View"), ui_text("Examine"))
+        && !streq(ui_text("View"), ui_text("Ex"));
+    cptr display_action = use_view ? ui_text("View") : ui_text("Display");
 
     if (!filter_action)
         filter_action = "";
@@ -705,7 +710,7 @@ static void unified_look_print_touch_prompt(bool compact_look_layout,
     strnfmt(filter_full, sizeof(filter_full), "%s", filter_action);
     strnfmt(display_full, sizeof(display_full), "%s", display_action);
     strnfmt(display_compact, sizeof(display_compact), "%s",
-        compact_look_layout ? ui_text("View") : ui_text("Disp"));
+        use_view ? ui_text("View") : ui_text("Disp"));
     strnfmt(mode_full, sizeof(mode_full), "%s", cursor_mode ? ui_text("Cursor") : ui_text("Pan"));
     strnfmt(mode_compact, sizeof(mode_compact), "%s",
         cursor_mode ? ui_text("Cur") : ui_text("Pan"));

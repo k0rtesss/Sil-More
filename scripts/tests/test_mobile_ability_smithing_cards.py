@@ -89,10 +89,8 @@ static char screen[40][31];
 static byte ink[40][30];
 static int strnfmt(char*s,size_t n,cptr f,...) {va_list a;va_start(a,f);int r=vsnprintf(s,n,f,a);va_end(a);return r;}
 static cptr format(cptr f,...) {static char s[1024];va_list a;va_start(a,f);vsnprintf(s,sizeof(s),f,a);va_end(a);return s;}
-static int utf8_sequence_len_n(cptr s,int n){return n&&*s?1:0;}
-static int utf8_sequence_len(cptr s){return utf8_sequence_len_n(s,1);}
-static int utf8_safe_prefix_len(cptr s,int n){return MIN(n,(int)strlen(s));}
-static int utf8_display_width_n(cptr s,int n){return n;}
+typedef unsigned int u32b;
+''' + (ROOT/'src/support/utf8.c').read_text(encoding='utf-8').split('#include "support/utf8.h"')[1] + r'''
 static int ability_browser_cell_width_n(cptr s,int n){return n;}
 static int smith_ui_utf8_prefix_len(cptr s,int n){return MIN(n,(int)strlen(s));}
 static void Term_get_size(int*w,int*h){*w=30;*h=height;}

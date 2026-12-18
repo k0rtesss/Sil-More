@@ -1254,8 +1254,11 @@ static void check_large_tutorial(void)
         fixture.revision=(unsigned int)size;
         SDL_strlcpy(fixture.id,"bigger-font-reading",sizeof(fixture.id));
         SDL_strlcpy(fixture.title,"Read the complete instructions",sizeof(fixture.title));
-        for(int i=0;i<40;i++) SDL_strlcat(fixture.body,
-            "Read each instruction carefully before choosing your next action. ",sizeof(fixture.body));
+        /* Explicit paragraph boundaries keep this a scrolling test when the
+         * proportional font fits several short instructions on one line. */
+        for(int i=0;i<52;i++) SDL_strlcat(fixture.body,
+            "Read each instruction carefully before choosing your next action.\n",sizeof(fixture.body));
+        SDL_strlcat(fixture.body,"END",sizeof(fixture.body));
         config.aux_view_font_size=size;
         tutorial_seen_revision=fixture.revision; tutorial_was_active=true;
         tutorial_reading=false; tutorial_scroll=0;
@@ -1280,6 +1283,7 @@ static void check_large_tutorial(void)
             }
             fixture_assert(body_rows>0);
             fixture_assert(tutorial_max_scroll>=0);
+            if(last) fixture_assert(strstr(drawn_content,"END\n"));
             if(fixture_width<1080 && fixture_height<1600)
                 fixture_assert(tutorial_max_scroll>0);
         }

@@ -756,7 +756,7 @@ def calculate_difficulty(art):
     elif skill_bonus['WILL'] < 0:
         dif_dec += dif_mod_calc(-skill_bonus['WILL'], 2)
     if skill_bonus['SMITHING'] > 0:
-        dif_inc += dif_mod_calc(skill_bonus['SMITHING'], 4)
+        dif_inc += dif_mod_calc(skill_bonus['SMITHING'], 9) + 1
     elif skill_bonus['SMITHING'] < 0:
         dif_dec += dif_mod_calc(-skill_bonus['SMITHING'], 3)
     if skill_bonus['SONG'] > 0:

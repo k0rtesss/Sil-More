@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Validate UI catalogue coverage and formatting for every selectable locale.
 
-English is the source fallback. German defines the shared baseline. Check
-the Cyrillic packs against the game sources as well as that baseline.
+English is the source fallback. Check completed packs against the game
+sources and all indirect keys as well as the shared baseline.
 """
 import argparse
 import codecs
@@ -53,6 +53,10 @@ def available_languages():
     source = (ROOT / "src/tutorial/tutorial.c").read_text(encoding="utf-8")
     array = source.split("static const tutorial_locale languages[] = {", 1)[1].split("};", 1)[0]
     return re.findall(r'\{"([a-z]+)",', array)
+
+
+FULL_TRANSLATIONS = frozenset(available_languages()[1:])
+CJK = frozenset({"ja", "ko", "zh"})
 
 
 @lru_cache(maxsize=1)
@@ -110,7 +114,7 @@ def check_effects(code, effects):
             assert source.count("%") == text.count("%"), (code, source, text)
 
 
-def check_cyrillic_sources(code, catalogue):
+def check_game_sources(code, catalogue):
     """Catch missing English keys even if every other pack lacks them."""
     messages = catalogue["messages"]
     labels = catalogue["strings"] | messages
@@ -151,7 +155,10 @@ def check_cyrillic_sources(code, catalogue):
         assert array, (filename, table)
         for key in re.findall(r'"([^"]+)"', array[1]):
             assert key in labels, (code, filename, table, key)
-    for key in ("Normal", "Darkness", "(pick)"):
+    # "Normal" is also the speed label in several Latin-script languages.
+    assert labels["Normal"] and (code in ("da", "de", "es", "fr", "nb", "pt", "ro", "sv", "tr")
+                                  or labels["Normal"] != "Normal"), code
+    for key in ("Darkness", "(pick)"):
         assert labels.get(key) not in (None, key), (code, "indirect label", key)
     # The touch pane renders two lines. Settings, the binding warning and
     # the illustrated tutorial all identify that same button.
@@ -160,6 +167,55 @@ def check_cyrillic_sources(code, catalogue):
     assert confirm in labels["Bind Confirm (pick) to another main-panel button first."], code
     device = load(ROOT / f"lib/help/reference.{code}.json")["device"]
     assert device["(pick)"] == labels["(pick)"], (code, "touch pane", "(pick)")
+
+    # Carry-limit names reach the log as arguments rather than format strings.
+    if code not in ("bg", "ru", "uk"):
+        # These diagnostics go through msg_print with a framing marker.
+        # The oath text is used when a banned oath has no authored warning.
+        monster = (ROOT / "src/monster/monster-attr.c").read_text(encoding="utf-8")
+        for warning in re.findall(r'\bmsg_debug\("([^"]+)"\)', monster):
+            framed = f"<< {warning} >>"
+            assert framed in messages and messages[framed] != framed, (code, framed)
+        fallback = "Thy oath lies shattered, and thy name is marked in shame for this age."
+        assert fallback in story and story[fallback] != fallback, (code, fallback)
+        limits = (ROOT / "src/object/object-inventory-limits.c").read_text(encoding="utf-8")
+        names = set(re.findall(r'SDL_strlcpy\(carry_limit_last_label,\s*"([^"]+)"', limits))
+        names.update(re.findall(r'return "([^"]+)";',
+            limits.split("cptr inventory_limit_group_name(", 1)[1].split("\n}", 1)[0]))
+        assert {"torches", "permanent lights", "oil container slots"} <= names
+        assert not names - labels.keys(), (code, "capacity labels", names - labels.keys())
+        assert "lesser jewels or Feanorian lamps" in catalogue["emberfall"]
+        assert labels["no "].rstrip() == labels["no"], (code, "inconsistent settings toggle")
+
+        # These screen labels are selected dynamically, before numbers,
+        # vault names and quest names are interpolated.
+        generation = ROOT / "src/level-generation"
+        screen = (generation / "level-generation-screen.c").read_text(encoding="utf-8")
+        level_labels = {"ready", "running", "Complete", "(waiting)", "(none)"}
+        for array in ("level_gen_stage_debug_labels", "level_gen_stage_user_labels", "level_gen_stage_status"):
+            body = screen.split(array + "[LEVEL_GEN_STAGE_COUNT] = {", 1)[1].split("};", 1)[0]
+            level_labels.update(re.findall(r'"([^"]+)"', body))
+        level_labels.update(re.findall(r'level_gen_screen_field\([^;]*?"([^"]+)"', screen))
+        state = (generation / "level-generation-state.c").read_text(encoding="utf-8")
+        modes = state.split("const char* level_gen_partition_mode_name(", 1)[1].split("\n}", 1)[0]
+        level_labels.update(re.findall(r'return "([^"]+)"', modes))
+        planning = (generation / "level-generation.c").read_text(encoding="utf-8")
+        level_labels.update(re.findall(r'cptr (?:progress|plan|summary|pending|breakdown) = "([^"]+)"',
+                                       screen + state + planning))
+        assert not level_labels - labels.keys(), (code, "generation screen", level_labels - labels.keys())
+        # wizard2.c prints the next bit-field at column +32. Term cells
+        # store bytes, so an accented heading can otherwise overwrite it.
+        for key in ("+------------FLAGS1------------+", "+------------FLAGS2------------+",
+                    "+------------FLAGS3------------+", "AFFECT..........SLAY.......BRAND",
+                    "SUST.......IMM..RESIST........."):
+            assert len(labels[key].encode("utf-8")) <= 32, (code, "wide flag heading", key)
+        # prt_state() has COL_SPEED - COL_STATE bytes. Spaces used for
+        # padding can fall outside the field, but the label and count must fit.
+        for key in ("Stealth   ", "Smithing  ", "Fletching ", "Rage      ", "Entranced!", "Pack %5d"):
+            text = labels[key] % 3 if key == "Pack %5d" else labels[key].rstrip()
+            assert len(text.encode("utf-8")) <= 13, (code, "wide status", key, text)
+        assert len({labels[key] for key in ("St", "St (stun)", "St (starving)")}) == 3, (
+            code, "ambiguous status")
 
     edit = ROOT / "lib/edit"
     for line in (edit / "terrain.txt").read_text(encoding="utf-8-sig").splitlines():
@@ -180,16 +236,34 @@ def check(code, catalogue, reference):
     if code != "de":
         assert catalogue["language"] == code, (code, "language metadata")
     assert catalogue["strings"].keys().isdisjoint(catalogue["messages"]), code
+    if code in FULL_TRANSLATIONS and code not in {"ru", "uk", "bg"}:
+        assert catalogue.get("hint_terms"), (code, "missing inflected hint terms")
+    if "hint_terms" in catalogue:
+        rules = (ROOT / "src/sdl/ui/sdl-hint-quest-menu.c").read_text(encoding="utf-8")
+        rules = rules.split("sdl_hint_quest_context_rules[] = {")[1].split("};")[0]
+        sheets = (ROOT / "src/sdl/ui/sdl-screens.c").read_text(encoding="utf-8")
+        rules += sheets.split("static void sdl_char_sheet_tooltip_attrs(")[1].split("};")[0]
+        terms = set(re.findall(r'\{ "([^"]+)", TERM_', rules))
+        terms.add("Cost to raise now:")
+        variants = catalogue["hint_terms"]
+        assert variants and variants.keys() <= terms, (code, variants.keys() - terms)
+        forms = [part for value in variants.values() for part in value.split("|")]
+        assert len(forms) <= 256, (code, "too many hint forms")
+        for key, form in ((key, form) for key, value in variants.items() for form in value.split("|")):
+            assert form.strip() == form and 0 < len(form.encode()) < 256, (code, form)
+            # These are literal substrings, never printf templates.
+            assert form.isprintable() and "%" not in (
+                form.replace("150%", "") if key == "above 150%" else form), (code, form)
     check_effects(code, catalogue["effects"])
-    if code in ("ru", "uk", "bg"):
-        check_cyrillic_sources(code, catalogue)
+    if code in FULL_TRANSLATIONS:
+        check_game_sources(code, catalogue)
         # Indirect formats and alternate story variants may have no literal
         # call site. Preserve the additional coverage of the completed packs.
         if code != "ru":
             russian = load(ROOT / "lib/help/ui.ru.json")
             for section in ("strings", "messages", "narrative", "emberfall"):
                 gaps = russian[section].keys() - catalogue[section].keys()
-                assert not gaps, (code, section, "missing Cyrillic entries", sorted(gaps)[:5])
+                assert not gaps, (code, section, "missing game entries", sorted(gaps)[:5])
     for key in welcome_translation_keys():
         assert key in catalogue["strings"], (code, "missing welcome translation", key)
         assert catalogue["strings"][key] != key, (code, "untranslated welcome text", key)
@@ -199,6 +273,11 @@ def check(code, catalogue, reference):
                 "%d Silmaril", "%d Silmarils", "Morgoth", "an unknown doom",
                 "Seek help", "Easy: On", "Prologue", "Reveal"):
         assert key in catalogue["strings"], (code, "missing interface label", key)
+    # These are independently selectable locations with different capacities
+    # and access costs. In particular the belt holds one eligible item.
+    locations = ("Pack", "Harness", "Belt", "Quiver")
+    assert len({catalogue["strings"][key].strip().casefold() for key in locations}) == len(locations), (
+        code, "ambiguous storage locations")
     cave = "In the natural caves here, torch and lamp drink their fuel twice as fast."
     assert catalogue["messages"].get(cave) not in (None, cave), (code, "cave warning")
     missing = dungeon_message_keys() - catalogue["messages"].keys()
@@ -207,7 +286,7 @@ def check(code, catalogue, reference):
                 "Choose the language for menus, controls, and status text.", "Follow interface language"):
         assert catalogue["strings"].get(key) not in (None, key), (code, "log setting", key)
     # These messages reach the printer through variables or composed arguments.
-    # Losing a key in every locale would otherwise pass comparison with German.
+    # Losing a key in every locale would otherwise pass a catalogue comparison.
     for key in ("%^s holds its ground.", "%^s yields to %s.", "%^s dies of poisoning.",
                 "The %s shatters!", "You are unable to break the quartz with your %s.",
                 "You have freed a Silmaril!", "Choose a foe to challenge with your contest.",
@@ -233,6 +312,33 @@ def check(code, catalogue, reference):
     unchanged = 0
     variants = catalogue["emberfall"]
     assert variants.keys() <= (catalogue["strings"].keys() | catalogue["messages"].keys())
+    if code in CJK:
+        # A compact HUD slot is five bytes wide, even when SDL subsequently
+        # paints the field in a proportional font.
+        labels = catalogue["strings"]
+        for key in ("Fa", "Sl", "VS", "Pt", "Wb", "Sn", "Rm", "Ru", "Cv", "BC", "Lb", "Ch", "Bl"):
+            assert len(labels[key].encode()) <= 5, (code, "HUD collision", key, labels[key])
+        assert len({labels[k] for k in ("Fa", "Sl", "VS")}) == 3, code
+        assert labels["Focused"] != labels["Concentration"], code
+        assert labels["Disp"] not in (labels["Exam"], labels["Ex"]), code
+        # Term_putstr has one byte per cell. Keep both gestures in the
+        # 45-column phone footer before it falls back to a tap-only hint.
+        for key in ("Swipe tabs, drag to scroll", "Swipe tabs; tap to recall"):
+            assert len(labels[key].encode()) <= 45, (code, key, labels[key])
+        for action in ("use", "drop", "delete", "inspect", "equip", "take off"):
+            hint = labels["Swipe tabs; tap row: %s"] % labels[action]
+            assert len(hint.encode()) <= 45, (code, action, hint)
+        assert catalogue["narrative"].get("Are you certain you wish to break your Oath of Silence?"), code
+        for key in (
+                "Varda blessed me with the radiant %s and unlocked the Oath of Light.",
+                "Sils", " *Tale    Score     Sil  Dth  Res  Last played", "A Dream Upon the Dark Lord",
+                "One Jewel Is Enough", "A Map of the Iron Hells",
+                "...and land somewhere deeper in the Iron Hells.",
+                "You hear a cry of vengeance echo through the iron hells.",
+                "A Forge of the Enemy", "An Enchanted Forge of the Enemy", "II - Blessings of the West",
+                "*** DEBUG: Tale debug - a:add-curse  c:clear-all  e:+death  1-3:+sils  any:key:exit ***",
+                "the Chambers of Thu", "Kheled-Zaram"):
+            assert variants.get(key) not in (None, key), (code, "alternate setting", key)
     for key in ("You have freed a Silmaril!", "Morgoth", "Main Quest: The Silmaril"):
         assert key in variants and variants[key] != catalogue["strings"].get(
             key, catalogue["messages"].get(key)), (code, key)
@@ -288,9 +394,11 @@ def main():
     args = parser.parse_args()
     help_dir = ROOT / "lib/help"
     reference = load(help_dir / "ui.de.json")
+    cyrillic = load(help_dir / "ui.ru.json")
     codes = [args.language] if args.language else available_languages()[1:]
     for code in codes:
-        check(code, load(help_dir / f"ui.{code}.json"), reference)
+        check(code, load(help_dir / f"ui.{code}.json"),
+              cyrillic if code in {"bg", "uk", "ru"} else reference)
 
 
 if __name__ == "__main__":

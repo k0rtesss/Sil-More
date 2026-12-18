@@ -290,6 +290,7 @@ int main(int argc, char** argv)
                 char summary[1024];
                 quest_minimum_summary(i, false, summary, sizeof(summary));
                 assert(summary[0] && !strstr(summary, "[monster name]"));
+                assert(strstr(summary, format(ui_text("%d XP"), QUEST_COMPLETION_EXP)));
                 assert(strlen(summary) < sizeof(summary) - 1);
                 assert(!strstr(summary, "return to ") && !strstr(summary, "before any creature"));
                 assert(!strstr(summary, "leaving that level"));
@@ -303,7 +304,8 @@ int main(int argc, char** argv)
     assert(streq(ui_text("None"), "None"));
     assert(streq(ui_text("Angband keys"), "Angband keys"));
     cptr log_line = ui_message_text("%^s is dazed.");
-    assert(strstr(log_line, "este") && streq(ui_render_text(log_line), log_line));
+    assert(streq(log_line, "%^s amețește."));
+    assert(streq(ui_render_text(log_line), log_line));
     ui_set_language("fi");
     assert(streq(ui_render_text("Armon vala"), "Armon vala"));
     ui_set_language("nl");

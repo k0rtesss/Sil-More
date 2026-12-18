@@ -15,10 +15,11 @@ harness=harness.replace('static void Term_get_size(int*w,int*h){*w=30;*h=12;}','
 harness=harness.replace('static bool sdl_touch_only_device_active(void){return true;}','static bool touch_only=true,bigger=true,exit_registered,measuring_menu; static bool sdl_touch_only_device_active(void){return touch_only;}')
 harness=harness.replace('static bool get_sdl_menu_bigger_font(void){return true;}','static bool get_sdl_menu_bigger_font(void){return bigger;}')
 harness=harness.replace('static void ui_menu_click_begin(void){}','static void ui_menu_click_begin(void){exit_registered=false;}')
-harness=harness.replace('static void text_out_to_screen(byte a,cptr t){}','static void text_out_to_screen(byte a,cptr t);')
+harness+='\ntypedef unsigned int u32b;\n'+(ROOT/'src/support/utf8.c').read_text().split('#include "support/utf8.h"')[1]
 harness=harness.replace('bool playing,is_dead,quit_to_menu,leaving;','bool playing,is_dead,quit_to_menu,leaving;unsigned redraw;')
 fixtures=r'''
 #define USE_SDL
+#define ui_render_text(t) (t)
 static bool cyrillic_filters;
 static cptr ui_text(cptr text){
  if(cyrillic_filters){
@@ -61,16 +62,24 @@ typedef struct {cptr text;int len;} log_history_note_line;
 static log_history_entry log_history_entries[3];static log_history_note_line log_history_note_lines[3];
 static cptr text[]={"FIRST A very long recorded message with all words and numbers 12345 retained. A very long recorded message with all words and numbers 12345 retained. A very long recorded message with all words and numbers 12345 retained. LASTTAIL",
  "Combat ?? to ?? att +14 hit 7 evn +8 damage (2d7+1d5) net 12 protection 3 COMBATTAIL", "Oldest message OLDESTTAIL"};
-static int cursor_y,cursor_x,body_bottom_seen,prompt_seen;static char reached[8192];
-static void Term_gotoxy(int x,int y){cursor_x=x;cursor_y=y;}
-static void text_out_to_screen(byte a,cptr t){assert(cursor_y>=0&&cursor_y<=body_bottom_seen);assert(cursor_x+(int)strlen(t)<=test_w);strncat(reached,t,sizeof(reached)-strlen(reached)-1);cursor_x+=strlen(t);}
-static int utf8_sequence_len(cptr s){return *s?1:0;}
-static int utf8_display_width_n(cptr s,int n){
- int width=0;
- for(int i=0;i<n;++i)if(((unsigned char)s[i]&0xc0)!=0x80)++width;
- return width;
+static int body_bottom_seen,prompt_seen;static char reached[8192];
+static bool log_history_grid;
+static bool sdl_menu_grid_text_reset(bool enabled){return enabled;}
+static void Term_queue_chars(int x,int y,int n,byte a,cptr t){
+ assert(y>=0&&y<=body_bottom_seen&&x+n<=test_w);
+ assert(utf8_safe_prefix_len(t,n)==n);
+ strncat(reached,t,MIN((size_t)n,sizeof(reached)-strlen(reached)-1));
 }
-static int utf8_safe_prefix_len(cptr s,int n){return n;}
+static int next_col[32],highlight_col[32];
+static bool sdl_menu_grid_text_add(int x,int y,byte a,cptr t){
+ assert(y>=0&&y<=body_bottom_seen&&x==next_col[y]&&strlen(t)<256);
+ assert(utf8_safe_prefix_len(t,strlen(t))==(int)strlen(t));
+ next_col[y]+=utf8_display_width_n(t,strlen(t));
+ assert(next_col[y]<test_w);
+ if(a==TERM_YELLOW)highlight_col[y]=x+1;
+ strncat(reached,t,sizeof(reached)-strlen(reached)-1);
+ return true;
+}
 static int sdl_touch_menu_button_reserved_rows(void){assert(!measuring_menu||exit_registered);return touch_only?reserved:0;}
 static int sdl_menu_font_button_available_columns(int row,int columns){return row==1?MIN(columns,18):columns;}
 static void tutorial_game_menu(cptr a,cptr b){}
@@ -124,12 +133,19 @@ static void queue(int key,int click){events[event_count]=key;clicks[event_count]
 filter_type=SOURCE[SOURCE.index('typedef struct log_history_filter_control {'):SOURCE.index('static int log_history_filter_layout(')]
 combat_line_type=SOURCE[SOURCE.index('typedef struct log_history_combat_line'):SOURCE.index('static void log_history_build_combat_line(')]
 parts=[filter_type,function('static int log_history_filter_layout(')]+[function(x) for x in ['static void log_history_draw_combat_span(', 'static void log_history_wrapped_entry_text(', 'static bool log_history_wrap_next(',
- 'static int log_history_wrapped_entry_rows(', 'static void log_history_draw_wrapped_text(',
+ 'static int log_history_wrapped_entry_rows(', 'static int log_history_draw_wrapped_text(',
  'static void log_history_draw_wrapped_combat(',
  'static int log_history_wrapped_last_page_start(', 'static void log_history_draw_wrapped_slice(',
  'static void log_history_layout(', 'void do_cmd_messages_with_filter(']]
 main=r'''
 int main(void){
+ cptr source="      0     50 ft   星々の女王ヴァルダと遭遇した。";
+ cptr note=source;
+ char line[128];
+ assert(log_history_wrap_next(&note,44,line,sizeof(line),false));
+ assert(strstr(line,"星々") && *note && !strncmp(source,line,strlen(line)));
+ assert(utf8_display_width_n(line,strlen(line))<44 && !strncmp(note,source+strlen(line),strlen(note)));
+ assert(log_history_wrap_next(&note,44,line,sizeof(line),false) && !*note);
  const int sizes[][3]={{30,8,3},{30,9,3},{30,10,3},{30,12,3},{30,30,3},{77,17,3},{80,24,0}};
  for(size_t size=0;size<N_ELEMENTS(sizes);size++)for(int filter=0;filter<4;filter++){
   test_w=sizes[size][0];test_h=sizes[size][1];reserved=sizes[size][2];reached[0]=0;event_count=event_pos=0;icon_count=0;
@@ -152,11 +168,7 @@ int main(void){
  /* Regular-size touch menus reserve the same footer and must still allow
   * scrolling through oversized entries; desktop menus do not reserve it. */
  bigger=false;
- cptr long_text[3]={text[0],text[1],text[2]};
  for(int touch=0;touch<2;touch++)for(int filter=0;filter<4;filter++){
-  text[0]=touch?long_text[0]:"FIRST LASTTAIL";
-  text[1]=touch?long_text[1]:"Combat ?? to ?? COMBATTAIL";
-  text[2]=touch?long_text[2]:"Oldest OLDESTTAIL";
   touch_only=touch;test_w=30;test_h=12;reserved=3;reached[0]=0;event_count=event_pos=0;
   int top,bottom,prompt;log_history_layout(test_h,&top,&bottom,&prompt);
   assert(top<=bottom&&bottom<prompt&&prompt==test_h-1-(touch?reserved:0));
@@ -176,6 +188,32 @@ int main(void){
   ++same_row_pairs;
  }
  assert(same_row_pairs>0);
+ /* At 44 columns these two messages fit on adjacent rows even though each
+  * takes more than 44 bytes. The older row must not erase the newer one. */
+ assert(!log_history_grid);
+ log_history_grid=true;test_w=44;body_bottom_seen=6;reached[0]=0;
+ text[0]="Вы слышите рёв потока воды к югу.";
+ text[1]="Вы раскалываете кварц на мелкие осколки.";
+ for(int i=0;i<2;i++){
+  log_history_entries[i]=(log_history_entry){LOG_HISTORY_ENTRY_MESSAGE,i,NULL};
+  assert(log_history_wrapped_entry_rows(LOG_HISTORY_FILTER_MESSAGES,i,test_w)==1);
+  log_history_draw_wrapped_slice(6-i,test_w,TERM_WHITE,text[i],"кварц",0,1);
+ }
+ assert(!strcmp(reached,"Вы слышите рёв потока воды к югу.Вы раскалываете кварц на мелкие осколки."));
+ assert(highlight_col[5]==17);
+ test_w=22;
+ log_history_draw_wrapped_slice(3,test_w,TERM_WHITE,text[0],"потока воды",0,2);
+ assert(highlight_col[3]==16&&highlight_col[4]==1);
+ /* Long desktop rows need multiple bounded grid runs. */
+ char wide[512]="";
+ for(int i=0;i<150;i++)strcat(wide,"Я");
+ test_w=160;reached[0]=0;
+ log_history_draw_wrapped_slice(2,test_w,TERM_WHITE,wide,NULL,0,1);
+ assert(next_col[2]==150&&!strcmp(reached,wide));
+ log_history_grid=false;test_w=44;reached[0]=0;
+ assert(log_history_wrapped_entry_rows(LOG_HISTORY_FILTER_MESSAGES,0,test_w)==2);
+ log_history_draw_wrapped_slice(5,test_w,TERM_WHITE,text[0],NULL,0,2);
+ assert(!strcmp(reached,"Вы слышите рёв потокаводы к югу."));
  puts("Actual Log/Combat/Notes caller: populated wrapping, oversized tails, reserved hint/body and Exit passed");
 }
 '''

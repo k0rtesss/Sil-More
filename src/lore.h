@@ -17,10 +17,11 @@ void lore_copy(char* dest, size_t size, cptr canonical);
 /* Reassemble archived prose using authored templates while retaining the
  * canonical saved text and the actual directions/distances inside it. */
 void lore_prose_copy(char* dest, size_t size, cptr canonical);
-/* Match one archived sentence. The caller supplies its translated template
- * and a renderer for the original captured values. Return the next byte. */
+/* Match one archived sentence. Apply the caller's capitalization rule to
+ * substituted values at sentence starts, leaving the saved text untouched. */
 cptr lore_translate_template(char* dest, size_t size, cptr text,
-    cptr pattern, cptr translation, cptr (*render_value)(cptr));
+    cptr pattern, cptr translation, cptr (*render_value)(cptr),
+    void (*capitalize)(char*, size_t));
 struct SDL_IOStream;
 int lore_dump_printf(struct SDL_IOStream* stream, cptr fmt, ...);
 

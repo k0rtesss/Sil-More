@@ -1117,8 +1117,9 @@ void msg_debug(cptr fmt, ...)
 
     snprintf(buf2, sizeof(buf2), "<< %s >>", buf);
 
-    /* Display */
-    msg_print_aux(MSG_GENERIC, buf2, NULL);
+    /* These diagnostics appear in the player's log, including the
+     * brackets. Use the same language and history handling as other lines. */
+    msg_print(buf2);
     message_flush();
 }
 

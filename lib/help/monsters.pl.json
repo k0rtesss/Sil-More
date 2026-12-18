@@ -8,7 +8,7 @@
       "minimum": "Przed tobą stoi Nienna, Pani Litości, opłakująca każdą ranę Ardy.",
       "emberfall": {
         "name": "Ilyra, Pani Litości",
-        "description": "Ilyra zapisuje imiona topielców w księdze oprawnej w żaglowe płótno. Ocaleni z miast przypływu przynoszą nad spokojną wodę ból po stracie, o której nie potrafią mówić. Słucha cierpliwie, mimo ciężaru tylu opowieści zachowała dobroć.",
+        "description": "Ilyra zapisuje imiona topielców w księdze oprawnej w żaglowe płótno. Ocaleni z miast przypływu przychodzą do niej z bólem po stracie, o której nie potrafią mówić. Czeka nad spokojną wodą i słucha cierpliwie. Mimo ciężaru tylu opowieści zachowała dobroć.",
         "minimum": "Przed tobą Ilyra, Pani Litości, opłakująca każdą ranę Emberfall."
       }
     },
@@ -18,7 +18,7 @@
       "minimum": "Chudy, głodny wilk z psiarni Angbandu, hodowany do łowów z hordami orków.",
       "emberfall": {
         "description": "Zapadłe boki i szorstka sierść zdradzają ciężki los w psiarni. Wilk idzie za żołnierzami po resztki, potem z watahą rozszarpuje ranną zdobycz. Żółte oczy śledzą każdy ruch.",
-        "minimum": "Chudy głodny wilk z psiarni twierdzy Karth, hodowany do łowów z orkami."
+        "minimum": "Chudy, głodny wilk z psiarni Twierdzy Karth, hodowany do łowów z hordami orków."
       }
     },
     "12": {
@@ -26,7 +26,7 @@
       "description": "„…rozpełzły się wielkie, poskręcane gąszcze jeżyn. Jedne miały długie, kłujące ciernie, inne haczyki, które darły jak noże”.",
       "minimum": "Roślina pokryta cierniami.",
       "emberfall": {
-        "description": "Ze szczelin posadzki wyrosła gęstwina jeżyn. Proste ciernie kłują, haczyki łapią ubranie i rozdzierają skórę przy cofaniu. Suche pędy łatwo chyba podpalić, ale przez żywą plątaninę nie ma bezpiecznego przejścia."
+        "description": "Przejście wypełnia gęstwina jeżyn mocno zakorzenionych w szczelinach posadzki. Wśród prostych, kłujących cierni sterczą haczyki, które chwytają ubranie i rozdzierają skórę, gdy wędrowiec próbuje się uwolnić. Suche pędy chyba łatwo podpalić, ale przez żywą plątaninę nie ma bezpiecznego przejścia."
       }
     },
     "13": {
@@ -34,19 +34,19 @@
       "description": "Brudny, pokryty bliznami człowiek w samej przepasce biodrowej. Na szyi ma metalową obrożę. Powłóczy nogami po kopalni, pod okiem nadzorców kruszy kwarc i uprząta gruz.",
       "minimum": "Brudny, pokryty bliznami człowiek w samej przepasce biodrowej.",
       "emberfall": {
-        "description": "Górnik w brudnej przepasce ze znużeniem kruszy kwarc. Żelazna obroża obtarła szyję do krwi. Uprząta gruz, oszczędzając resztki sił pozostawione przez nadzorców."
+        "description": "Górnik w brudnej przepasce ze znużeniem kruszy kwarc. Żelazna obroża obtarła szyję do krwi. Uprząta gruz, oszczędzając resztki sił, których nie odebrali mu nadzorcy."
       }
     },
     "14": {
-      "name": "Przygnębiony elf w niewoli",
+      "name": "Przygnębiony elficki niewolnik",
       "description": "Skuty elf powoli kuje kwarc, brudne włosy zwisają do ramion, wzrok ma pusty. Na plecach i rękach ślady bata. Odłupuje kwarc i usuwa gruz.",
       "minimum": "Skuty elf powoli kuje kwarc, brudne włosy zwisają do ramion, wzrok ma pusty.",
       "emberfall": {
-        "description": "Skuty elf bez podnoszenia wzroku kuje kwarc i odgarnia kamienie. Włosy zlepione pyłem kryją twarz, pod świeżymi siniakami na barkach ślady bata. Każde uniesienie kilofa wymaga wysiłku woli."
+        "description": "Skuty elf bez podnoszenia wzroku kuje kwarc i odgarnia kamienie. Włosy zlepione pyłem kryją twarz. Pod świeżymi siniakami na barkach widać stare ślady bata. Każde uniesienie kilofa wymaga wysiłku woli."
       }
     },
     "15": {
-      "name": "Ork nadzorca",
+      "name": "Ork nadzorca niewolników",
       "description": "Okrutny ork pilnujący nieszczęsnych niewolników w kopalniach Morgotha. Równie bezlitośnie włada pałką i batem, cieszy go cierpienie podwładnych. Zbiera wydobyte przez nich klejnoty.",
       "minimum": "Okrutny ork pilnujący nieszczęsnych niewolników w kopalniach Morgotha.",
       "emberfall": {
@@ -59,15 +59,15 @@
       "description": "Brudny, pokryty bliznami człowiek przykuty długim łańcuchem do ściany. Unosi głowę i czujnie się rozgląda.",
       "minimum": "Brudny, pokryty bliznami człowiek przykuty długim łańcuchem do ściany.",
       "emberfall": {
-        "description": "Długi łańcuch przykuwa górnika do ściany. Cały w brudzie i bliznach, unosi głowę, wyczerpanie nie stępiło czujności. Bada przejście za tobą, nasłuchując powrotu nadzorcy."
+        "description": "Długi łańcuch przykuwa górnika do ściany. Brud i blizny pokrywają całe jego ciało, lecz uniesiona głowa i badawcze spojrzenie świadczą o tym, że wyczerpanie nie stępiło jego czujności. Bada przejście za tobą, nasłuchując powrotu nadzorcy."
       }
     },
     "17": {
-      "name": "Czujny elf w niewoli",
+      "name": "Czujny elficki niewolnik",
       "description": "Kuli się tu skuty elf z brudnymi włosami do ramion. Na szlachetnej twarzy zaschła krew. Nie spuszcza z ciebie oczu.",
       "minimum": "Kuli się tu skuty elf z brudnymi włosami do ramion.",
       "emberfall": {
-        "description": "Pod brudnymi włosami na policzku elfa zaschła krew. Skulony w ciasnym zasięgu łańcuchów wpatruje się w ciebie. Zastygł umyślnie, jakby oszczędzał każdy ruch na przyszłą okazję."
+        "description": "Pod brudnymi włosami na policzku elfa zaschła krew. Skulony w ciasnych okowach wpatruje się w ciebie. Zastygł umyślnie, jakby oszczędzał każdy ruch na przyszłą okazję."
       }
     },
     "18": {
@@ -86,18 +86,18 @@
       "minimum": "Oto Aulë, wielki Kowal pośród Valarów, cierpliwy i skupiony.",
       "emberfall": {
         "name": "Korren Kowal",
-        "description": "Korren złożył kuźnię z ocalałych warsztatów miast przypływu. Przed zdobieniami sprawdza wyważenie narzędzi, równie bacznie śledzi twoje ręce. Ogień czeka na dzieło warte zużytego metalu.",
-        "minimum": "Korren, wielki Kowal Dziewięciu Strażników, cierpliwy i skupiony."
+        "description": "Korren dogląda kuźni zbudowanej z wyposażenia ocalałych warsztatów miast przypływu. Zanim obejrzy zdobienia narzędzia, sprawdza jego wyważenie. Równie bacznie śledzi twoje ręce. Ogień czeka na dzieło warte zużytego metalu.",
+        "minimum": "Oto Korren, wielki Kowal pośród Dziewięciu Strażników, cierpliwy i skupiony."
       }
     },
     "20": {
       "name": "Mandos Sędzia",
-      "description": "Przed tobą Mandos, Sędzia Valarów, strażnik Domów Umarłych, który pamięta całą przeszłość i głosi jedynie zamysły Ilúvatara. Brak słów, by opisać jego powagę, w oczach trwa pamięć wszystkich wydanych wyroków.",
+      "description": "Przed tobą Mandos, Sędzia Valarów, strażnik Domów Umarłych, który pamięta całą przeszłość i głosi jedynie zamysły Ilúvatara. Brak słów, by opisać jego powagę. W oczach trwa pamięć wszystkich wydanych wyroków.",
       "minimum": "Mandos, strażnik Domów Umarłych.",
       "emberfall": {
         "name": "Nareth Sędzia",
-        "description": "Nareth dogląda Komnat Pamięci, gdzie kruchy kryształ przechowuje ostatnie zeznania zmarłych. Porównuje imiona z zapiskami z zalanych dzielnic. Milczy z powagą sędziego, który nie pozwoli wymazać życia dla wygody czy rangi.",
-        "minimum": "Nareth, strażnik Komnat Pamięci."
+        "description": "Nareth dogląda Komór Przywołań, gdzie kruchy kryształ przechowuje ostatnie zeznania zmarłych. Porównuje imiona z zapiskami z zalanych dzielnic. Milczy z powagą sędziego, który nie pozwoli wymazać życia dla wygody ani ze względu na czyjąś rangę.",
+        "minimum": "Nareth, strażnik Komór Przywołań."
       }
     },
     "21": {
@@ -113,8 +113,8 @@
       "description": "Drapieżnik z gniazd Angbandu, ulubiony wierzchowiec i posłaniec orkowych zwiadowców. Szpony kończą się żelaznymi hakami, bystre oczy dostrzegają niemal każdy ruch w głębinach.",
       "minimum": "Drapieżnik z gniazd Angbandu, ulubiony wierzchowiec i posłaniec orkowych zwiadowców.",
       "emberfall": {
-        "description": "Na zakrzywionych szponach drapieżnika lśni żelazo. Wychowany w wieżach wentylacyjnych twierdzy Karth, krąży poza zasięgiem opiekunów. Wąska głowa śledzi ruch na dole, nim ostry dziób spadnie na cel.",
-        "minimum": "Drapieżnik z gniazd twierdzy Karth, ulubiony wierzchowiec i posłaniec orkowych zwiadowców."
+        "description": "Na zakrzywionych szponach drapieżnika lśni żelazo. Wychowany w wieżach wentylacyjnych Twierdzy Karth, krąży poza zasięgiem opiekunów. Wąska głowa śledzi ruch na dole, nim ostry dziób spadnie na cel.",
+        "minimum": "Drapieżnik z gniazd Twierdzy Karth, ulubiony wierzchowiec i posłaniec orkowych zwiadowców."
       }
     },
     "23": {
@@ -123,7 +123,7 @@
       "minimum": "Stwór czający się na bagnach.",
       "emberfall": {
         "name": "Mułowy czyhacz",
-        "description": "Nad stojącą wodą blade palce rozchodzą się jak pajęcze nogi. Czyhacz wypełzł z opuszczonych osadników ze skarbami zdjętymi z kości topielców. Wokół głodnych oczu przygasa światło."
+        "description": "Nad stojącą wodą blade palce rozchodzą się jak pajęcze nogi. Mułowy czyhacz wypełzł z opuszczonych osadników ze skarbami zdjętymi z kości topielców. Wokół głodnych oczu przygasa światło."
       }
     },
     "31": {
@@ -131,7 +131,7 @@
       "description": "Bystrooki ork wprawnie skrada się ciemnymi tunelami, wypatrując intruzów. Gdy cię dostrzeże, wrzaskiem zaalarmuje wszelkie plugastwo w pobliżu i umknie w cień.",
       "minimum": "Skradający się ork zwiadowca.",
       "emberfall": {
-        "description": "Na każdym rozdrożu zwiadowca nasłuchuje z krótkim ostrzem przy ciele. Zna tunele obsługi i ich zamki. Gdy odkryje intruza, przenikliwy alarm sięgnie daleko za następny zakręt."
+        "description": "Na każdym rozdrożu zwiadowca nasłuchuje z krótkim ostrzem przy ciele. Zna tunele techniczne i ich zamki. Gdy odkryje intruza, przenikliwy alarm sięgnie daleko za następny zakręt."
       }
     },
     "32": {
@@ -147,7 +147,7 @@
       "description": "Wąż długości ludzkiego ciała, okryty twardą błękitną łuską lśniącą jak lód. Wokół panuje przenikliwy chłód, na kamieniu pod splotami zostaje szron.",
       "minimum": "Wąż długości ludzkiego ciała, okryty twardą błękitną łuską lśniącą jak lód.",
       "emberfall": {
-        "description": "Ciasne błękitne łuski na wężu długości człowieka. Szron znaczy ślady splotów, w paszczy zbiera się blady obłok. Własny mroźny oddech mu niestraszny, inaczej z ogniem."
+        "description": "Ciało tego węża długości człowieka pokrywają ściśle zachodzące na siebie błękitne łuski. Szron znaczy ślady splotów, w paszczy zbiera się blady obłok. Własny mroźny oddech mu niestraszny, inaczej z ogniem."
       }
     },
     "41": {
@@ -164,7 +164,7 @@
       "description": "Rośnie głównie w ostępach Taur-nu-Fuin. Wędrowcy boją się go bardziej niż wilków, gdyż jad cierni sprowadza obłęd.",
       "minimum": "Ciernista roślina z Taur-nu-Fuin.",
       "emberfall": {
-        "description": "Ciernisty krzew przebił się przez zalany ogród ziół. Krople na kolcach noszą truciznę, która po przebiciu skóry mąci myśli. Nie pogoni za nikim, lecz wystarczy go musnąć.",
+        "description": "Ciernisty krzew przebił się przez zalany ogród ziół. Na kolcach zbierają się krople trucizny, która wnika przez zranioną skórę i mąci myśli. Nie pogoni za nikim, lecz wystarczy go musnąć.",
         "minimum": "Ciernista roślina z Rdzawego Sadu."
       }
     },
@@ -173,8 +173,8 @@
       "description": "Plugawy ptak wyhodowany przez Morgotha obok Crebainów, by dręczyć wrogów. Bez wahania rzuca się na odsłonięte ciało, godząc okrutnym dziobem w twarz i oczy.",
       "minimum": "Plugawy ptak wyhodowany przez Morgotha obok Crebainów, by dręczyć wrogów.",
       "emberfall": {
-        "description": "Haczykowaty dziób jest podrapany i ciemny u końca. Ptak do nękania z bliska celuje w odsłonięte twarze, omija pancerz. Mniejszy towarzysz czeka na okazję, by dziobnąć w oczy.",
-        "minimum": "Plugawy ptak hodowany przez Varkesha ze żużlowymi wronami dla dręczenia wrogów."
+        "description": "Haczykowaty dziób jest podrapany i ciemny u końca. Ptak, wyhodowany do nękania ofiar z bliska, omija opancerzone kończyny i mierzy w odsłoniętą twarz. Mniejszy towarzysz czeka na okazję, by dziobnąć w oczy.",
+        "minimum": "Plugawy ptak hodowany przez Varkesha wraz z żużlowymi wronami, by nękać i dręczyć wrogów."
       }
     },
     "44": {
@@ -182,12 +182,12 @@
       "description": "Ogromny, ociężały pająk z gronami jaj na grzbiecie. Kosmate szczękoczułki są mokre od ciemnej cieczy.",
       "minimum": "Ogromny, ociężały pająk z gronami jaj na grzbiecie.",
       "emberfall": {
-        "description": "Grona jaj jak blade owoce pokrywają grzbiet ciężkiej pajęczycy. Ciemny jad na szczeciniastych szczękoczułkach. Gdy się rusza, jaja drżą i pękają, młode rozbiegają się wokół matki."
+        "description": "Grona jaj jak blade owoce pokrywają grzbiet ciężkiej pajęczycy. Ze szczeciniastych szczękoczułków sączy się ciemny jad. Gdy się rusza, jaja drżą i pękają, młode rozbiegają się wokół matki."
       }
     },
     "51": {
       "name": "Ork łucznik",
-      "description": "Ork wyszkolony w strzelaniu z krótkiego łuku, nieudolnej kopii broni Eldarów. Szyje z bezpiecznego mroku. Braki w kunszcie Pierworodnych orkowie nadrabiają liczbą i złośliwością.",
+      "description": "Ork wyszkolony w strzelaniu z krótkiego łuku, nieudolnej kopii broni Eldarów. Szyje z bezpiecznego mroku. Orkowie nie dorównują Pierworodnym celnością, lecz brak wprawy nadrabiają liczebnością i zajadłością.",
       "minimum": "Ork z armii Morgotha.",
       "emberfall": {
         "description": "Łucznik pewnie napina prosty krótki łuk, widać lata praktyki w wąskich korytarzach. Towarzysze dają mu miejsce na strzał znad ramion. Na tych, którzy dotrą bliżej, czeka klinga w pochwie.",
@@ -199,8 +199,8 @@
       "description": "Wielki biały wilk z lodowych pustkowi na północ od Angbandu, gdzie nawet orkowie boją się stąpać. Gęsta sierść chroni przed mrozem, szczęki kruszą kości.",
       "minimum": "Wielki biały wilk z lodowych pustkowi na północ od Angbandu, gdzie nawet orkowie boją się stąpać.",
       "emberfall": {
-        "description": "Potężny wilk z białą sierścią dość gęstą na odsłonięte północne brzegi. Szron na wąsach mu nie wadzi. Trzyma się watahy, rozwiera szczęki gotowe głęboko rozszarpać odwróconą zdobycz.",
-        "minimum": "Wielki biały wilk z lodowych pustkowi na północ od twierdzy Karth, gdzie lękają się stąpać nawet orkowie."
+        "description": "Gęsta biała sierść chroni potężnego wilka przed chłodem na odsłoniętych północnych brzegach. Szron na wąsach mu nie wadzi. Trzyma się watahy, rozwiera szczęki gotowe głęboko rozszarpać odwróconą zdobycz.",
+        "minimum": "Wielki biały wilk z lodowych pustkowi na północ od Twierdzy Karth, gdzie lękają się stąpać nawet orkowie."
       }
     },
     "53": {
@@ -208,7 +208,7 @@
       "description": "Wąż długości ludzkiego ciała, matowoczerwone łuski biją żarem. Powietrze drży i faluje, kamień pod brzuchem jest osmalony na czarno.",
       "minimum": "Wąż długości ludzkiego ciała, matowoczerwone łuski biją żarem.",
       "emberfall": {
-        "description": "Matowoczerwone łuski lśnią nad brzuchem czarnym od sadzy. Żar zakrzywia powietrze wokół splotów, w paszczy igra płomyk. Wąż lubi gorące rury, chłód powitałby go surowiej."
+        "description": "Matowoczerwone łuski lśnią nad brzuchem czarnym od sadzy. Od żaru faluje powietrze wokół splotów, a w paszczy igra płomyk. Wąż lubi gorące rury, chłód powitałby go surowiej."
       }
     },
     "54": {
@@ -217,7 +217,7 @@
       "minimum": "Wódz orków budzący grozę wśród swoich.",
       "emberfall": {
         "name": "Urzhek Rzeźnik",
-        "description": "Urzhek prowadził rzeźnię kuchni twierdzy, stamtąd zabrał tasak na pułkowe zawody. Krwawe zwycięstwa dały mu kapitaństwo. Żołnierze spieszą na wezwanie, bo widzieli, co ciemne od krwi ostrze robi z wybranymi ofiarami."
+        "description": "Urzhek prowadził rzeźnię zaopatrującą kuchnie twierdzy. To stamtąd zabrał tasak na pułkowe zawody. Krwawe zwycięstwa przyniosły mu rangę kapitana. Żołnierze spieszą na wezwanie, bo widzieli, co ciemne od krwi ostrze robi z wybranymi ofiarami."
       }
     },
     "61": {
@@ -234,7 +234,7 @@
       "minimum": "Olbrzymi czarny pająk ze szczękoczułkami ostrymi jak miecze, wyhodowany w ciemnych jamach Angbandu.",
       "emberfall": {
         "description": "Lśniący czarny pająk rozkracza się w przejściu. Długie szczękoczułki schodzą się jak dwa ostrza, czyste mimo strzępów skóry pod nim. Czeka na upatrzonym miejscu na solidny kęs.",
-        "minimum": "Wielki czarny pająk o szczękoczułkach ostrych jak miecze, z ciemnych jam pod twierdzą Karth."
+        "minimum": "Wielki czarny pająk o szczękoczułkach ostrych jak miecze, z ciemnych jam pod Twierdzą Karth."
       }
     },
     "63": {
@@ -243,8 +243,8 @@
       "minimum": "Crebain to czarne wrony hodowane przez sługi Morgotha na szpiegów i zwiadowców.",
       "emberfall": {
         "name": "Żużlowe wrony",
-        "description": "Dawniej nosiły wstęgi z wieściami między odlewniami. Dziś stado wypatruje obcych na korytarzach i zdradza ich chrapliwym krzykiem. Z bliska dzioby tną zaskakująco głęboko.",
-        "minimum": "Czarne wrony hodowane przez sługi Varkesha na szpiegów i zwiadowców."
+        "description": "Żużlowe wrony nosiły niegdyś wstęgi z wieściami między odlewniami. Dziś stado wypatruje obcych na korytarzach i zdradza ich chrapliwym krzykiem. Z bliska dzioby tną zaskakująco głęboko.",
+        "minimum": "Żużlowe wrony to czarne ptaki hodowane przez sługi Varkesha na szpiegów i zwiadowców."
       }
     },
     "64": {
@@ -252,7 +252,7 @@
       "description": "Wyblakły kształt, niegdyś może człowiek lub elf, przywiązany do świata cieni czarną magią sług Morgotha. Niewidzialny krąży po salach, dotykiem budząc grozę, której rozum nie pokona.",
       "minimum": "Niknący duch związany ze światem cieni.",
       "emberfall": {
-        "description": "Coś muska twą świadomość tam, gdzie nie widać ciała. Zjawa to strzęp życia uwięziony w nieudanym powrocie, płynie korytarzami, które prowadziły do domu. Dotyk niesie nagłą grozę, światło wokół gaśnie."
+        "description": "Coś muska twą świadomość tam, gdzie nie widać ciała. Zjawa to strzęp życia uwięziony w nieudanym przywołaniu. Błąka się korytarzami, które prowadziły do domu. Dotyk niesie nagłą grozę, światło wokół gaśnie."
       }
     },
     "71": {
@@ -261,33 +261,33 @@
       "minimum": "Duży pająk pokryty ciemną szczeciną.",
       "emberfall": {
         "name": "Hakoprząd",
-        "description": "Spod szczeciny hakoprząda wielkości ogara widać tylko blade wypukłe oczy. Bada powietrze, nim przerzuci nici przez możliwe podejście. Ugryzienie obezwładnia, aż jedwab zaciśnie się na ofierze."
+        "description": "Spod szczeciny hakoprząda wielkości ogara widać tylko blade wypukłe oczy. Bada powietrze, nim przerzuci nici przez możliwe podejście. Ukąszenie może obezwładnić ofiarę na tyle długo, by zdążył ją opleść jedwabiem."
       }
     },
     "72": {
       "name": "Nocny cierń",
-      "description": "Poskręcany pęd zrodzony ze złośliwości Morgotha wysysa światło z powietrza, pozostawiając zimny mrok. Pierwsze pędy odkryto w ciemnych salach Angbandu, dziś korzenie przenikają wiele jaskiń.",
-      "minimum": "Poskręcany pęd zrodzony ze złośliwości Morgotha.",
+      "description": "Poskręcany pęd zrodzony ze złej woli Morgotha wysysa światło z powietrza, pozostawiając zimny mrok. Pierwsze pędy odkryto w ciemnych salach Angbandu, dziś korzenie przenikają wiele jaskiń.",
+      "minimum": "Poskręcany pęd zrodzony ze złej woli Morgotha.",
       "emberfall": {
         "description": "Pod haczykowatymi cierniami plączą się czarne łodygi. Nieużywana rura zarosła tak gęsto, że światło ledwie dociera do korzeni. Roślina nie ruszy z miejsca, ale ciężkie kolce karzą każdego w zasięgu.",
-        "minimum": "Poskręcany pęd zrodzony ze złośliwości Varkesha."
+        "minimum": "Poskręcany pęd zrodzony ze złej woli Varkesha."
       }
     },
     "73": {
       "name": "Zielony wąż",
-      "description": "Wąż długości ludzkiego ciała, cętkowane zielone łuski śliskie od cuchnącej wydzieliny. Wokół odór zgnilizny, sam oddech zatruwa powietrze.",
-      "minimum": "Wąż długości ludzkiego ciała, cętkowane zielone łuski śliskie od cuchnącej wydzieliny.",
+      "description": "Wąż długości ludzkiego ciała, pokryty cętkowanymi zielonymi łuskami śliskimi od cuchnącej wydzieliny. Wokół unosi się odór zgnilizny, a sam oddech węża zatruwa powietrze.",
+      "minimum": "Wąż długości ludzkiego ciała, pokryty cętkowanymi zielonymi łuskami śliskimi od cuchnącej wydzieliny.",
       "emberfall": {
         "description": "Wilgoć błyszczy na cętkowanej zielonej łusce węża długości człowieka. Głowa wynurza się z kwaśnych oparów wokół pyska. Trujący dech nadaje zwyczajnym kłom zasięg znacznie większy niż długość ciała."
       }
     },
     "74": {
       "name": "Górski troll",
-      "description": "Wysoki troll z gór na północ od Angbandu, gdzie słudzy Morgotha wyhodowali jego plemię. Skóra twarda jak kamień, lęka się tylko światła dnia, które znów obróci go w skałę.",
+      "description": "Wysoki troll z gór na północ od Angbandu, gdzie słudzy Morgotha wyhodowali jego plemię. Ma skórę twardą jak kamień i lęka się tylko światła dnia, które znów obróci go w skałę.",
       "minimum": "Wysoki troll z gór na północ od Angbandu, gdzie słudzy Morgotha wyhodowali jego plemię.",
       "emberfall": {
         "description": "Górski troll o skórze jak zwietrzała skała garbi się pod stropem. Na grubych ramionach goją się rany. Cios odrzuca wroga w tył, lecz światło z przejścia każe mu się wzdrygnąć.",
-        "minimum": "Wysoki troll z gór na północ od twierdzy Karth, gdzie słudzy Varkesha wyhodowali ten ród."
+        "minimum": "Wysoki troll z gór na północ od Twierdzy Karth, gdzie słudzy Varkesha wyhodowali ten ród."
       }
     },
     "75": {
@@ -300,17 +300,17 @@
     },
     "76": {
       "name": "Baugon Bezlitosny",
-      "description": "Zahartowany latami najazdów na Eldarów wódz orków Baugon rządzi strachem. Szczyci się jeńcami żywcem doprowadzonymi do Angbandu, jego ludzie znają cenę porażki. Okrutna siła jest własną siłą orka, nie stoi za nią żaden duch.",
+      "description": "Zahartowany latami najazdów na Eldarów wódz orków Baugon rządzi strachem. Szczyci się jeńcami żywcem doprowadzonymi do Angbandu, jego ludzie znają cenę porażki. Cała ta okrutna siła należy do samego orka. Nie stoi za nią żaden duch.",
       "minimum": "Zahartowany latami najazdów na Eldarów wódz orków Baugon rządzi strachem.",
       "emberfall": {
         "name": "Krask Bezlitosny",
-        "description": "Krask prowadzi transporty jeńców do dolnych kopalń. Trzyma łuk pod ręką, ruchomy więzień to kolejny cel. Eskorta wie, że pierwsze opóźnienie wyczerpie jego cierpliwość.",
+        "description": "Krask prowadzi transporty jeńców do dolnych kopalń. Trzyma łuk pod ręką. Każdy poruszający się więzień to dla niego kolejny cel, do którego trzeba przymierzyć i strzelić. Eskorta wie, że pierwsze opóźnienie wyczerpie jego cierpliwość.",
         "minimum": "Wódz orków Krask, zahartowany w najazdach na Pierwszych Osadników, rządzi strachem."
       }
     },
     "81": {
       "name": "Ork czempion",
-      "description": "Zwycięzca krwawych walk w dołach Angbandu, gdzie orkowie dowodzą wartości przed wodzami Morgotha. Pokryty bliznami, w świetnej zbroi, nosi wyszczerbiony topór pociemniały od krwi swoich równie jak wrogów.",
+      "description": "Zwycięzca krwawych walk w dołach Angbandu, gdzie orkowie dowodzą wartości przed wodzami Morgotha. Pokryty bliznami, w świetnej zbroi, nosi wyszczerbiony topór pociemniały zarówno od krwi pobratymców, jak i wrogów.",
       "minimum": "Zwycięzca walk na orkowych arenach.",
       "emberfall": {
         "description": "Świetna zbroja niezgrabnie leży na ciele pokrytym bliznami z areny. Wyszczerbiony topór przeżył wielu rywali i kilku właścicieli. Czempion ogląda cię bez pośpiechu, przywykł do nowych przeciwników zaraz po wyniesieniu poprzednich."
@@ -318,11 +318,11 @@
     },
     "82": {
       "name": "Wojownik ze Wschodu",
-      "description": "Wojownik z ludów Wschodu, które przybyły do Beleriandu i przysięgły wierność władcom Eldarów, lecz obietnice Morgotha były słodsze. Z prostym ostrzem i tarczą służy już tylko Mrocznemu Władcy.",
+      "description": "Wojownik z ludów Wschodu, które przybyły do Beleriandu i przysięgły wierność władcom Eldarów, lecz złamały słowo, gdy obietnice Morgotha okazały się słodsze. Z prostym ostrzem i tarczą służy już tylko Mrocznemu Władcy.",
       "minimum": "Wojownik z ludów Wschodu.",
       "emberfall": {
         "name": "Wojownik znad brzegów",
-        "description": "Piechur nosi oznaki zaciągu kupionego zbożem i darowaniem długów. Zużyta tarcza starannie przypięta, krótkie ostrze nosi ślady częstego użycia. Trzyma szyk z towarzyszami za tarczą.",
+        "description": "Piechur znad brzegów nosi godło oddziału zwerbowanego w zamian za zboże i umorzenie długów. Mocno przytroczył wysłużoną tarczę, a na krótkim ostrzu widać ślady częstego użycia. Trwa na pozycji u boku towarzyszy, osłaniając się tarczą przed wrogiem.",
         "minimum": "Wojownik ludu znad brzegów."
       }
     },
@@ -332,12 +332,12 @@
       "minimum": "Potworna osa większa od każdego zwykłego owada, wyhodowana w zatrutych jamach Angbandu.",
       "emberfall": {
         "description": "Skrzydła ogromnej osy wydają zgrzytliwy brzęk. Skręca nieprzewidywalnie wśród swoich, zanim rzuci się z ostrym żądłem. Jad dezorientuje ofiary i utrudnia ocenę otoczenia.",
-        "minimum": "Potworna osa, większa od każdego zwykłego owada, wyhodowana w zatrutych jamach pod twierdzą Karth."
+        "minimum": "Potworna osa, większa od każdego zwykłego owada, wyhodowana w zatrutych jamach pod Twierdzą Karth."
       }
     },
     "84": {
       "name": "Balcmeg Nieustępliwy",
-      "description": "Ogromny czempion orków w grubej czarnej zbroi, z tarczą i wyszczerbionym toporem. Złowrogi, poznaczony bliznami Balcmeg w pogoni nie ustaje, nie odpoczywa i nikt dotąd mu nie umknął. Drużyna podąża za nim ze strachu.",
+      "description": "Ogromny czempion orków w grubej czarnej zbroi, z tarczą i wyszczerbionym toporem. Złowrogi, poznaczony bliznami Balcmeg zasłużył na swój przydomek. W pogoni nie ustaje, nie odpoczywa i nikt dotąd mu nie umknął. Drużyna podąża za nim ze strachu.",
       "minimum": "Ogromny czempion orków w grubej czarnej zbroi, z tarczą i wyszczerbionym toporem.",
       "emberfall": {
         "name": "Drezhak Nieustępliwy",
@@ -346,12 +346,12 @@
     },
     "85": {
       "name": "Lug Szkaradny",
-      "description": "Mały, wyjątkowo brzydki ork, najpokraczniejszy z tworów Morgotha. Wbrew pozorom Lug zwinnie przerzuca krótkie szerokie ostrze z ręki do ręki. Trafia w najczulsze miejsca, mało kto długo przeżywa jego zainteresowanie.",
+      "description": "Mały, wyjątkowo brzydki ork, najpokraczniejszy z tworów Morgotha. Wbrew pozorom Lug zwinnie przerzuca krótkie szerokie ostrze z ręki do ręki. Trafia w najczulsze miejsca. Mało kto przeżyje dłuższe spotkanie z nim.",
       "minimum": "Mały, wyjątkowo brzydki ork, najpokraczniejszy z tworów Morgotha.",
       "emberfall": {
         "name": "Ozzek Szkaradny",
         "description": "Szeroki nóż zdaje się nie pasować do drobnego krzywego Ozzeka, póki się nie poruszy. Z niepokojącą precyzją przerzuca ostrze z ręki do ręki, szuka luk w zbroi. Chirurdzy twierdzy poznają jego dzieło po okrucieństwie ran.",
-        "minimum": "Mały wyjątkowo brzydki ork, najpokraczniejszy z tworów Varkesha."
+        "minimum": "Mały, wyjątkowo brzydki ork, najpokraczniejszy z tworów Varkesha."
       }
     },
     "91": {
@@ -359,16 +359,16 @@
       "description": "Ork, który krwią i podstępem zdobył rangę. Pewny krok zdradza nawyk deptania słabszych orków, wyszczerbiona klinga świadczy o zwycięstwach w mrocznych salach Angbandu.",
       "minimum": "Ork, który krwią i podstępem zdobył rangę.",
       "emberfall": {
-        "description": "Do poobijanej zbroi weterana przybito oznakę kapitana. Na mieczu szczerba za każdą kampanię wzdłuż kanałów odpływowych. Żołnierze czekają na znak, gotowi odzyskać ducha na wezwanie do walki."
+        "description": "Do poobijanej zbroi weterana przybito oznakę kapitana. Na mieczu ma po jednej szczerbie za każdą kampanię wzdłuż kanałów odpływowych. Żołnierze czekają na znak, gotowi odzyskać ducha na wezwanie do walki."
       }
     },
     "92": {
       "name": "Warg",
-      "description": "Warg z jam Angbandu, większy i sprytniejszy niż dziki wilk. Wodzowie orków używają ich jako wierzchowców, bystry umysł czyni z nich groźnych łowców.",
+      "description": "Warg z jam Angbandu, większy i sprytniejszy niż dziki wilk. Wargów dosiadają wodzowie orków. Dzięki swej inteligencji bestie te są groźnymi łowcami.",
       "minimum": "Warg z jam Angbandu, większy i sprytniejszy niż dziki wilk.",
       "emberfall": {
         "description": "Bestia o szerokim grzbiecie, większa od wilka, hodowana dla pancernych jeźdźców. Z niepokojącą inteligencją bada drzwi i przeszkody. W wataże śmiało podchodzi blisko, długie kły drą odsłonięte kończyny.",
-        "minimum": "Warg z jam twierdzy Karth, większy i sprytniejszy niż dziki wilk."
+        "minimum": "Warg z jam Twierdzy Karth, większy i sprytniejszy niż dziki wilk."
       }
     },
     "93": {
@@ -376,7 +376,7 @@
       "description": "Duch w gnijącym całunie, przywiązany do ziemi nekromancją sług Morgotha. Strzeże skarbów złożonych z nim do grobu, dotyk uschniętej ręki wysysa siłę z żywego ciała.",
       "minimum": "Duch w gnijącym całunie.",
       "emberfall": {
-        "description": "Trup w gnijącym całunie stoi przy grobowych darach. Wadliwy mechanizm zachował ruch i przywiązanie do skarbu. Uścisk odbiera mięśniom siłę, mamrotane zaklęcia przyciągają ciemność i spowalniają kroki."
+        "description": "Trup w gnijącym całunie stoi przy grobowych darach. Zepsuty mechanizm nadal wprawia go w ruch i podtrzymuje jego przywiązanie do skarbu. Uścisk odbiera mięśniom siłę, mamrotane zaklęcia przyciągają ciemność i spowalniają kroki."
       }
     },
     "94": {
@@ -384,17 +384,17 @@
       "description": "Wąż z ciemności Morgotha, którego łuski pochłaniają całe padające na nie światło. Za nim gęstnieją cienie, oddech niesie chłód dławiący ducha.",
       "minimum": "Wąż z ciemności Morgotha, którego łuski pochłaniają całe padające na nie światło.",
       "emberfall": {
-        "description": "Łuski pochłaniają odbicia, zostaje uniesiony zarys. Między kłami płynie czarna para. Ukąszenie jest groźne, ale wydychany mrok sięga i tych, którzy sądzą, że sploty są bezpiecznie daleko.",
+        "description": "Łuski pochłaniają wszelkie odblaski. Widać tylko zarys uniesionego ciała węża. Spomiędzy kłów wylewa się gęsty czarny opar. Ukąszenie jest groźne, ale wydychany mrok sięga i tych, którzy sądzą, że sploty są bezpiecznie daleko.",
         "minimum": "Wąż z ciemności Varkesha, którego łuski piją całe światło."
       }
     },
     "95": {
       "name": "Orcobal, czempion orków",
-      "description": "Siłą ramion i bezlitosnym sprytem Orcobal zdobył władzę w hordach Morgotha. Nosi blizny ze stu bitew z Eldarami, szanują go nawet nienawidzący go wodzowie. Noldorowie przeklinają w pieśniach imię zabójcy tylu krewnych w cieniu Thangorodrimu.",
-      "minimum": "Siłą ramion i bezlitosnym sprytem Orcobal zdobył władzę w hordach Morgotha.",
+      "description": "Siłą ramion i bezlitosnym sprytem Orcobal piął się po szczeblach dowodzenia wśród orków Morgotha. Nosi blizny ze stu bitew z Eldarami, szanują go nawet nienawidzący go wodzowie. Noldorowie przeklinają w pieśniach imię zabójcy tylu krewnych w cieniu Thangorodrimu.",
+      "minimum": "Siłą ramion i bezlitosnym sprytem Orcobal piął się po szczeblach dowodzenia wśród orków Morgotha.",
       "emberfall": {
         "name": "Karzhek, czempion orków",
-        "description": "Karzhek zdobył tytuł, odbijając żołd z rąk buntowników w dolnych zakładach. Nadal nosi najlepsze części ich zbroi, dopasowane do potężnego ciała. Eskorta słucha ostrych rozkazów, ciężka broń tłumaczy koniec buntu.",
+        "description": "Karzhek zdobył tytuł czempiona, odbijając żołd z rąk buntowników w dolnych zakładach. Nadal nosi najlepsze części ich zbroi, dopasowane do potężnego ciała. Eskorta słucha ostrych rozkazów, ciężka broń tłumaczy koniec buntu.",
         "minimum": "Siłą ramion i bezlitosnym sprytem Karzhek awansował w hordach Varkesha."
       }
     },
@@ -403,7 +403,7 @@
       "description": "Migoczący mrok rozlewa się plamą po salach, mnożąc się przy żerowaniu. Ze środka dobiegają ciche, tęskne głosy — szepty pochłoniętych, wabiących innych do siebie w lodowaty chłód.",
       "minimum": "Migoczący mrok rozlewa się plamą po salach, mnożąc się przy żerowaniu.",
       "emberfall": {
-        "description": "Na podłodze migocze plama mroku o zarysach wielu ust. Szept nakłada się na szept, głosy zlewają się w jedno. Plama dzieli się, rosnąc, dotyk rani chłodem namacalnej ciemności."
+        "description": "Na podłodze migocze plama mroku o zarysach wielu ust. Szept nakłada się na szept, głosy zlewają się w jedno. W miarę jak rośnie, plama się dzieli. Jej dotyk rani chłodem namacalnej ciemności."
       }
     },
     "102": {
@@ -411,7 +411,7 @@
       "description": "Potworny pająk z potomstwa Ungolianty, o ciele nabrzmiałym jadem. Jedno ukąszenie może sparaliżować ofiarę, a soki trawienne powoli rozpuszczają ją od środka.",
       "minimum": "Wzdęty pająk z pomiotu Ungolianty.",
       "emberfall": {
-        "description": "Odwłok tak spuchł od jadu, że nogi zdają się zbyt cienkie. Pająk czeka przy ziemi obok posiłku w starym jedwabiu. Gdy otwiera szczęki, na każdym kle zbiera się ciemna kropla.",
+        "description": "Odwłok tak spuchł od jadu, że nogi zdają się zbyt cienkie. Pająk czeka przy ziemi obok posiłku w starym jedwabiu. Gdy otwiera szczęki, na każdym z kłów zbiera się ciemna kropla.",
         "minimum": "Wzdęty pająk z pomiotu Uzzary."
       }
     },
@@ -421,7 +421,7 @@
       "minimum": "Łucznik wschodniej armii zaprzysiężony Morgothowi.",
       "emberfall": {
         "name": "Łucznik znad brzegów",
-        "description": "Łucznik owinął łuk płótnem przed wilgocią. Oszczędna postawa zdradza lata pilnowania grobli. U pasa nóż, lecz uwaga skupiona na wolnej linii między łukiem a celem.",
+        "description": "Łucznik znad brzegów owinął łuk płótnem, by chronić go przed wilgocią. Oszczędne ruchy zdradzają lata spędzone na straży długich grobli. U pasa ma nóż, lecz całą uwagę skupia na wolnej przestrzeni między łukiem a celem.",
         "minimum": "Łucznik ludu znad brzegów zaprzysiężony Varkeshowi."
       }
     },
@@ -449,7 +449,7 @@
       "description": "Śnieżny troll z lodowych pustkowi dalekiej północy. Biała skóra wtapia się w śnieg i lód, pazury rozdzierają stal. Mróz zabójczy dla słabszych istot tylko go wzmacnia.",
       "minimum": "Śnieżny troll z lodowych pustkowi dalekiej północy.",
       "emberfall": {
-        "description": "Biała skóra trolla jak ubity śnieg. Ręce odrzucają przeciwników, wokół zębów szron. Zimno ledwie mu dokucza, ogień wyjątkowo łatwo parzy bladą skórę."
+        "description": "Biała skóra trolla przypomina ubity śnieg. Jednym uderzeniem potrafi odrzucić przeciwnika w tył. Wokół zębów osadza się szron. Zimno ledwie mu dokucza, ale ogień wyjątkowo łatwo parzy bladą skórę."
       }
     },
     "112": {
@@ -457,7 +457,7 @@
       "description": "Duch przykuty czarami do ziemi, niezdolny odejść do sal Mandosa. Nawiedza komorę grobową w strzępach całunu, bije od niego chłód przenikający ciało i duszę.",
       "minimum": "Duch przykuty czarami do ziemi, niezdolny odejść do sal Mandosa.",
       "emberfall": {
-        "description": "W komorze grobowej szaty upiora jeszcze nie zgniły całkiem. Więzi go niedokończony rytuał powrotu. Wokół ciemność i słowa spowolnienia, dotyk przyćmiewa jasność ducha, od której zależą głos i stanowczość.",
+        "description": "W komorze grobowej szaty upiora jeszcze nie zgniły całkiem. Więzi go niedokończony rytuał przywołania. Otacza go mrok i słychać słowa spowalniające kroki. Jego dotyk przyćmiewa jasność ducha, od której zależą głos i stanowczość.",
         "minimum": "Duch przykuty czarami do ziemi, niezdolny odejść do Sali Powrotu."
       }
     },
@@ -466,7 +466,7 @@
       "description": "W nieprzeniknionym mroku lochu cierpliwie i nieruchomo czeka stwór z samych pazurów i zębów. Gdy wgryzie się w ciało, nie puszcza, a jego groza łamie wolę najdzielniejszych.",
       "minimum": "Przyczajony stwór z pazurami i zębami.",
       "emberfall": {
-        "description": "W ciemności raz skrobnęły pazury i ucichły. Groza czeka, aż słaby wzrok rozpozna bliski kształt. Mocny chwyt zębów obezwładnia, strach utrudnia podejście."
+        "description": "W ciemności raz skrobnęły pazury i ucichły. Przyczajona groza czeka, aż ofiara podejdzie na tyle blisko, by stworzenie mogło ją dostrzec mimo słabego wzroku. Uścisk szczęk może obezwładnić ofiarę, a emanujący ze stwora lęk utrudnia podejście."
       }
     },
     "114": {
@@ -474,18 +474,18 @@
       "description": "Olbrzym z zastępów Morgotha, wysoki na trzech ludzi, z potężną maczugą. Te brutalne istoty o przerażającej sile służą Mrocznemu Władcy od czasów sprzed wschodu Słońca. Z daleka ciskają głazy we wrogów.",
       "minimum": "Olbrzym z zastępów Morgotha, wysoki na trzech ludzi, z potężną maczugą.",
       "emberfall": {
-        "description": "Maczugę olbrzyma wycięto z belki nośnej, widać otwory po śrubach. Góruje nad żołnierzami, nosi skały jak kamyki do procy. Daleki wróg dostanie głazem, nim dojdzie do maczugi.",
+        "description": "Maczugę olbrzyma wycięto z belki nośnej, widać otwory po śrubach. Góruje nad żołnierzami, nosi skały jak kamyki do procy. Odległego wroga może dosięgnąć głaz, zanim znajdzie się w zasięgu potężnej maczugi.",
         "minimum": "Olbrzym z zastępów Varkesha, wysoki na trzech ludzi, z potężną maczugą."
       }
     },
     "115": {
       "name": "Uldor Przeklęty",
-      "description": "Syn Ulfanga Czarnego przewodził zdradzie ludzi Wschodu w Nirnaeth Arnoediad. W szczycie walk, gdy zwycięstwo było bliskie, jego wojsko uderzyło na synów Fëanora. Zdrada zgubiła Ligę Maedhrosa i okryła go wieczną hańbą. Zabił go Maglor, lecz klątwa trwa w imieniu Uldora Przeklętego.",
-      "minimum": "Syn Ulfanga Czarnego przewodził zdradzie ludzi Wschodu w Nirnaeth Arnoediad.",
+      "description": "Uldor, syn Ulfanga Czarnego, stał za zdradą ludzi Wschodu podczas Nirnaeth Arnoediad. W szczycie walk, gdy zwycięstwo było bliskie, jego wojsko uderzyło na synów Fëanora. Zdrada zgubiła Ligę Maedhrosa i okryła go wieczną hańbą. Zabił go Maglor, lecz klątwa trwa w imieniu Uldora Przeklętego.",
+      "minimum": "Uldor, syn Ulfanga Czarnego, stał za zdradą ludzi Wschodu podczas Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Varrek Przeklęty",
-        "description": "Varrek trzymał płatne mosty podczas głodu, każdą przeprawę traktuje jak tor strzelecki. Eskorta blisko, łuk gotowy. Strzały kaleczą wędrowca, dając czas pobrać opłatę, którą świat rzekomo wciąż mu jest winien.",
-        "minimum": "Syn Zarvoka Czarnego przewodził zdradzie ludu znad brzegów w Bitwie Pękniętych Grobli."
+        "description": "Podczas głodu Varrek strzegł mostów, na których pobierano myto. Nauczył się traktować każdą przeprawę jak strzelnicę. Trzyma przy sobie eskortę i łuk z założoną cięciwą. Jego strzały mogą okaleczyć wędrowca, dając Varrekowi czas na pobranie opłaty, którą w jego mniemaniu świat wciąż jest mu winien.",
+        "minimum": "Varrek, syn Zarvoka Czarnego, stał za zdradą ludu znad brzegów w Bitwie Pękniętych Grobli."
       }
     },
     "117": {
@@ -494,7 +494,7 @@
       "minimum": "Okrutny człowiek ze Wschodu władał żelazną ręką Dor-lóminem po Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Borruk, pan brzegów",
-        "description": "Borruk posiadał księgi dłużników trzech okręgów kanału. Po nieudanym powrocie w gnijącym ciele pilnuje zapieczętowanych rachunków. Dotyk odbiera kondycję i siłę, rozkazy spowalniają żywych lub unieruchamiają przy półkach.",
+        "description": "Borruk posiadał księgi dłużników trzech okręgów kanału. Po nieudanym przywołaniu w gnijącym ciele pilnuje zapieczętowanych rachunków. Dotyk odbiera kondycję i siłę, rozkazy spowalniają żywych lub unieruchamiają przy półkach.",
         "minimum": "Okrutny człowiek znad brzegów, rządzący żelazną ręką Wybrzeżem Kopców po Bitwie Pękniętych Grobli."
       }
     },
@@ -504,7 +504,7 @@
       "minimum": "Szpieg wschodniej armii w ciemnej odzieży, uzbrojony do cichej roboty.",
       "emberfall": {
         "name": "Szpieg znad brzegów",
-        "description": "Szpieg owinął ciemną tkaniną okucia wyposażenia. Skrada się jak ktoś opłacany za słuchanie bez udziału w rozmowie. Mały łuk służy cichej pracy, po wykryciu szybko wszczyna alarm.",
+        "description": "Szpieg znad brzegów owinął metalowe okucia sprzętu ciemną tkaniną. Skrada się jak ktoś, komu płacą za podsłuchiwanie rozmów. Przy tej cichej pracy służy mu mały łuk, lecz gdy zostanie wykryty, natychmiast wszczyna alarm.",
         "minimum": "Szpieg ludu znad brzegów w ciemnym stroju, uzbrojony do cichej pracy."
       }
     },
@@ -523,12 +523,12 @@
       "minimum": "Duch wiatrów zwiedziony na służbę Morgotha przed powstaniem Słońca.",
       "emberfall": {
         "name": "Upiór wichru",
-        "description": "Upiór wzbija ruchomą kolumnę pyłu i piasku. Powstał po pęknięciu komory ciśnieniowej, zachował gniewny strzęp rozkazu maszyny, by tłoczyć powietrze. Niewidzialne ciosy biją wszystko po drodze, drzwi drżą przed nadejściem.",
+        "description": "Upiór wichru wiruje w kolumnie pyłu i piasku. Powstał w miejscu, gdzie pękła komora ciśnieniowa. Zachował gniewny strzęp rozkazu maszyny, by tłoczyć powietrze. Niewidzialne ciosy biją wszystko po drodze, drzwi drżą przed nadejściem.",
         "minimum": "Duch wiatrów zwiedziony na służbę Varkesha przed powstaniem Słońca."
       }
     },
     "124": {
-      "name": "Młode smoczę ogniste",
+      "name": "Ogniste smoczę",
       "description": "Ledwie wykluty w ognistych jamach Morgotha smok dorównuje już wielkością człowiekowi. Z nozdrzy snują się smużki dymu, łuski mają miękki blask młodości, lecz płomień oddechu już wypala ciało do kości.",
       "minimum": "Świeżo wykluty smok ognisty.",
       "emberfall": {
@@ -537,11 +537,11 @@
     },
     "125": {
       "name": "Ulfang Czarny",
-      "description": "Wódz ludzi Wschodu złożył fałszywe przysięgi synom Fëanora, potajemnie opłacany przez Morgotha. Zdrada w Nirnaeth Arnoediad rozbiła Ligę Maedhrosa i skazała niezliczonych Eldarów i Edainów na śmierć lub niewolę. Przebiegły i bezwzględny, wykorzysta każdą lukę.",
+      "description": "Ulfang Czarny, wódz ludzi Wschodu, złożył fałszywe przysięgi synom Fëanora, potajemnie opłacany przez Morgotha. Zdrada w Nirnaeth Arnoediad rozbiła Ligę Maedhrosa i skazała niezliczonych Eldarów i Edainów na śmierć lub niewolę. Przebiegły i bezwzględny, wykorzysta każdą lukę.",
       "minimum": "Wódz ludzi Wschodu sprzymierzony z Morgothem.",
       "emberfall": {
         "name": "Zarvok Czarny",
-        "description": "Zarvok zdobywał władzę, wykupując długi odległych osad nad brzegami i oferując mieszkańcom miejsca w świcie. W każdej wymianie szuka przewagi. Głos zagrzewa ludzi, klinga karze nieostrożny krok w zasięgu.",
+        "description": "Zarvok zdobywał władzę, wykupując długi odległych osad nad brzegami i oferując mieszkańcom miejsca w świcie. W każdej wymianie szuka przewagi. Jego głos zagrzewa ludzi do walki, a klinga karze każdego, kto nieostrożnie wejdzie w jej zasięg.",
         "minimum": "Wódz ludu znad brzegów sprzymierzony z Varkeshem."
       }
     },
@@ -552,7 +552,7 @@
       "emberfall": {
         "name": "Ashvek, najmniejszy z demonów popiołu",
         "description": "Ashvek doglądał pieca po ucieczce obsługi. Lata żaru stopiły zbroję z ognistym ciałem. Z płonącym mieczem i biczem łapiącym broń wypełnia dawny rozkaz z niszczącą dosłownością.",
-        "minimum": "Demony popiołu, duchy mocy, należą do najgroźniejszych sług Varkesha."
+        "minimum": "Demony popiołu, zwane też demonami mocy, należą do najpotężniejszych sług Varkesha i powszechnie budzą grozę."
       }
     },
     "131": {
@@ -560,7 +560,7 @@
       "description": "Zły duch zaklęty w wilczą postać czarną magią Saurona. Te stwory strzegły Tol-in-Gaurhoth i polowały tam, ich jad przynosi powolną, bolesną śmierć.",
       "minimum": "Zły duch zaklęty w wilczą postać czarną magią Saurona.",
       "emberfall": {
-        "description": "Wilczy stwór radzi sobie z drzwiami niemal jak człowiek. Skradziony odcisk pamięci prowadzi zwierzę na łowy. Pazury rozdzierają długie rany, jad błyszczy na obnażonych zębach.",
+        "description": "Wilczy stwór radzi sobie z drzwiami niemal jak człowiek. Skradziony odcisk pamięci prowadzi zwierzę na łowy. Pazury zadają długie rany, a jad błyszczy na obnażonych zębach.",
         "minimum": "Zły duch zaklęty w wilczą postać czarami Saretha."
       }
     },
@@ -569,7 +569,7 @@
       "description": "Wielki czarny pająk spowity lepkim cieniem, krewniak pomiotu Ungolianty. Czai się w mroku, ukąszenie może skraść światło twoich oczu.",
       "minimum": "Wielki czarny pająk spowity lepkim cieniem, krewniak pomiotu Ungolianty.",
       "emberfall": {
-        "description": "Czarny pająk kuli się w lepkim cieniu, niewidoczny do poruszenia nóg. Ugryzienie rozdziera ciało i może pogrążyć wzrok ofiary w mroku.",
+        "description": "Czarny pająk kuli się w lepkim cieniu, niemal niewidoczny, dopóki nie poruszy odnóżami. Ugryzienie rozdziera ciało i może pogrążyć wzrok ofiary w mroku.",
         "minimum": "Wielki czarny pająk w lepkim cieniu, krewniak pomiotu Uzzary."
       }
     },
@@ -578,7 +578,7 @@
       "description": "Zaledwie zgęstnienie mroku, plama cienia sunąca pod prąd słabego światła. Ze środka patrzy coś, może niegdyś żywy duch, któremu czary sług Morgotha zostawiły tylko złość i głód. Dotyk niesie ciemność, której nie rozproszy żaden płomień.",
       "minimum": "Ruchoma plama cienia.",
       "emberfall": {
-        "description": "Gęstsza plama cienia porusza się niezależnie od pochodni. Nieudany powrót zostawił zamiast ciała głodny ślad przenikający przez zamknięte drzwi. Dotyk rani mrokiem, jasne światło odsłania kruchość pozostałości."
+        "description": "Gęstsza plama cienia porusza się niezależnie od pochodni. Po nieudanym przywołaniu zamiast ciała pozostał głodny ślad przenikający przez zamknięte drzwi. Dotyk rani mrokiem, jasne światło odsłania kruchość pozostałości."
       }
     },
     "134": {
@@ -595,7 +595,7 @@
       "minimum": "Olbrzym z ziem Erumanu.",
       "emberfall": {
         "name": "Orrusk, olbrzym z Suchej Korony",
-        "description": "Orrusk gołymi rękami nosił lód do zbiorników chłodzących. Załogi odeszły, olbrzym nadal obchodzi trasy konserwatorów z maczugą i kamieniami do rzucania. Szron okrywa zbroję, chłód ciosów długo boli w ciele.",
+        "description": "Orrusk gołymi rękami nosił lód do zbiorników chłodzących. Załogi odeszły, olbrzym nadal obchodzi trasy konserwatorów z maczugą i kamieniami do rzucania. Szron okrywa jego zbroję. Przeszywający chłód jego ciosów długo sprawia ból.",
         "minimum": "Olbrzym z ziem Suchej Korony."
       }
     },
@@ -609,7 +609,7 @@
     },
     "142": {
       "name": "Pełzająca groza",
-      "description": "Tuż przy ziemi szybko pełznie ku tobie wcielenie grozy i żrącej złości. Pazury rozpuszczają ciało i kamień, strach rozdziera umysł na długo przed jej dotarciem.",
+      "description": "Tuż przy ziemi szybko pełznie ku tobie wcielenie grozy i żrącej złości. Pazury rozpuszczają ciało i kamień, a strach rozdziera umysł na długo przedtem, nim stwór cię dosięgnie.",
       "minimum": "Groza pełzająca przy ziemi.",
       "emberfall": {
         "description": "Niski kształt biegnie na nierówno rozstawionych kończynach. Kwas na pazurach wyżera posadzkę przy każdym postoju. Groza dosięga cię przed ciosem, jakby ciało było tylko najbliższą częścią zagrożenia."
@@ -621,18 +621,18 @@
       "minimum": "Upadły duch na służbie Morgotha.",
       "emberfall": {
         "name": "Upiór szronu",
-        "description": "Upiór niesie blade ostrze przez mgiełkę lodowych kryształów. To wroga postać dawnego rozkazu strażnika chłodzenia. Zimno płynie stalą w trafiony cel, gorąco niszczy lodową postać.",
+        "description": "Upiór szronu niesie blade ostrze przez mgiełkę lodowych kryształów. To wciąż żywy rozkaz układu chłodzenia, który przybrał wrogą postać. Przez stal do celu przenika zimno. Gorąco niszczy lodową postać upiora.",
         "minimum": "Upadły duch na służbie Varkesha."
       }
     },
     "145": {
       "name": "Delthaur, Balrog Grozy",
-      "description": "Balrogów zwano „demonami grozy”, ale żaden nie budzi lęku jak Delthaur. Sama obecność napełnia serce bezimienną trwogą, najdzielniejsi uciekają z krzykiem. Najbardziej nienawidzi tych, którzy drążą korytarze w głębi ziemi, a mroczne sale mogą kiedyś zapamiętać go pod mroczniejszym imieniem — Zguba Durina.",
-      "minimum": "Balrogów zwano „demonami grozy”, ale żaden nie budzi lęku jak Delthaur.",
+      "description": "Balrogów zwano „demonami grozy”, ale żaden nie budzi takiego lęku jak Delthaur. Sama obecność napełnia serce bezimienną trwogą, najdzielniejsi uciekają z krzykiem. Najbardziej nienawidzi tych, którzy drążą korytarze w głębi ziemi, a mroczne sale mogą kiedyś zapamiętać go pod mroczniejszym imieniem — Zguba Durina.",
+      "minimum": "Balrogów zwano „demonami grozy”, ale żaden nie budzi takiego lęku jak Delthaur.",
       "emberfall": {
         "name": "Cindrek, demon popiołu i grozy",
-        "description": "Cindrek pilnował kopaczy pod maszyną. Demon nadal uważa narzędzia górnicze za dowód nieposłuszeństwa. Ogień biegnie po mieczu, bicz chwyta broń, groza rozprasza robotników z daleka.",
-        "minimum": "Demony popiołu zwano „demonami grozy”, ale żaden nie budzi lęku jak Cindrek."
+        "description": "Cindrek pilnował kopaczy pod maszyną. Demon popiołu nadal uważa narzędzia górnicze za dowód nieposłuszeństwa. Ogień biegnie po mieczu, bicz chwyta broń, groza rozprasza robotników z daleka.",
+        "minimum": "Demony popiołu zwano „demonami grozy”, ale żaden nie budzi takiego lęku jak Cindrek."
       }
     },
     "146": {
@@ -641,7 +641,7 @@
       "minimum": "Brat Gilima, Nan, to olbrzym lata i ziem południa.",
       "emberfall": {
         "name": "Borrath Olbrzym",
-        "description": "Borrath woził drewno, zanim regent zaciągnął olbrzymów do garnizonu. Mieczem niemal długości masztu wymachuje z powolną siłą robotnika usuwającego przeszkodę. W dalszych wrogów ciska kamieniami z muru.",
+        "description": "Borrath woził drewno, zanim regent zaciągnął olbrzymów do garnizonu. Włada mieczem niemal tak długim jak maszt okrętu. Wymachuje nim z siłą i spokojem robotnika usuwającego przeszkodę. W dalszych wrogów ciska kamieniami z muru.",
         "minimum": "Borrath, brat Orruska, olbrzym lata i ziem południa."
       }
     },
@@ -650,8 +650,8 @@
       "description": "Troll z najgłębszych jam Angbandu, dokąd nie dotarło nigdy światło. Skórę ma szarą jak mokry kamień, grube mocne kończyny ukształtowały wieki przytłaczającego mroku. Lęka się światła i ze strachu walczy jeszcze zajadlej.",
       "minimum": "Troll z najgłębszych jam Angbandu, dokąd nie dotarło nigdy światło.",
       "emberfall": {
-        "description": "Szara skóra ciężko fałduje się na mocnych kończynach trolla. Mruży oczy od światła, świeże blizny napinają się przy unoszeniu ramion. Odrzuca obcych i gryzie pozostałych w zasięgu.",
-        "minimum": "Troll z najgłębszych jam twierdzy Karth, dokąd nie dotarło światło."
+        "description": "Szara skóra ciężko fałduje się na mocnych kończynach trolla. Mruży oczy od światła, świeże blizny napinają się przy unoszeniu ramion. Odrzuca intruzów na bok i gryzie każdego, kto pozostanie w jego zasięgu.",
+        "minimum": "Troll z najgłębszych jam Twierdzy Karth, dokąd nie dotarło światło."
       }
     },
     "152": {
@@ -659,7 +659,7 @@
       "description": "Wielki wąż o lśniącej szmaragdowej łusce z zatrutych głębin, gdzie zepsucie Morgotha przesiąka ziemię. Trujące opary niszczą ciało, zanim uderzą kły.",
       "minimum": "Wielki wąż o szmaragdowej łusce.",
       "emberfall": {
-        "description": "Szmaragdowe łuski suną w kwaśnej mgle. Wężowi dobrze przy nieszczelnych kadziach oczyszczalni pod starymi miastami. Jad zbiera się na kłach i płynie z pyska z wydechem ku zagrożeniu."
+        "description": "Szmaragdowe łuski suną w kwaśnej mgle. Wężowi dobrze przy nieszczelnych kadziach oczyszczalni pod starymi miastami. Na kłach zbiera się jad, a gdy wąż wyczuwa zagrożenie, z jego paszczy bucha trujący opar."
       }
     },
     "153": {
@@ -667,7 +667,7 @@
       "description": "Duch tego, kto złamał świętą przysięgę i został skazany na wieczną tułaczkę w mroku. Wiecznie łaknie ciepła żywych, dotykiem wysysa siły życiowe. Lgnie do tych, którzy złożyli śluby, by wciągnąć ich w swe potępienie.",
       "minimum": "Duch tego, kto złamał świętą przysięgę i został skazany na wieczną tułaczkę w mroku.",
       "emberfall": {
-        "description": "Pozostałość powrotu skazana na powtarzanie obietnicy, której już nie rozumie. Sięga po żywych jak po świadka. Dotyk przynosi dotkliwy głód, natarczywe słowa zatrzymują słuchacza aż do następnego powtórzenia."
+        "description": "Widmo krzywoprzysięzcy to pozostałość po przywołaniu, skazana na powtarzanie obietnicy, której już nie rozumie. Wyciąga ręce ku żywym, jakby szukało świadka. Dotyk przynosi dotkliwy głód, natarczywe słowa zatrzymują słuchacza aż do następnego powtórzenia."
       }
     },
     "154": {
@@ -675,7 +675,7 @@
       "description": "Wielki kot z dworu Tevilda kroczy prosto jak człowiek, choć żaden człowiek nie dorówna mu szybkością. Długie sierpowate pazury trafiają ze straszliwą precyzją, za płynnymi ruchami trudno nadążyć wzrokiem.",
       "minimum": "Wielki kot, wojownik z dworu Tevilda.",
       "emberfall": {
-        "description": "Kot lekko balansuje na tylnych łapach, długie pazury nad podłogą. Jego oddział strzegł spichlerzy, nim Razzek uczynił go prywatnym dworem. Płynnie okrąża wrogów, zamienia się miejscami, by pazury miały blisko do odsłoniętego ciała.",
+        "description": "Koci wojownik bez trudu utrzymuje równowagę na tylnych łapach, unosząc długie pazury nad posadzką. Jego oddział strzegł spichlerzy, nim Razzek uczynił go prywatnym dworem. Płynnie okrąża wrogów i zamienia się z nimi miejscami, by odsłonięte ciało było w zasięgu pazurów.",
         "minimum": "Wielki kot, wojownik z dworu Razzeka."
       }
     },
@@ -693,7 +693,7 @@
       "minimum": "Duch ziemi i kamienia skażony przez Morgotha, by strzegł jego głębokich sal.",
       "emberfall": {
         "name": "Kamienny upiór",
-        "description": "Z fundamentu uszkodzonego upadkiem maszyny powstaje upiór. Ciało to ruchoma sterta skał związanych nakazem odbudowy. Przebija ściany zamiast iść korytarzem, ciosami rozłupuje ziemię.",
+        "description": "Z fundamentu uszkodzonego przy zawaleniu się maszyny powstaje kamienny upiór. Ciało to ruchoma sterta skał związanych nakazem odbudowy. Przebija ściany zamiast iść korytarzem, ciosami rozłupuje ziemię.",
         "minimum": "Duch ziemi i kamienia skażony przez Varkesha, by strzegł głębokich sal."
       }
     },
@@ -702,24 +702,24 @@
       "description": "„Stały ogromne kształty niczym trolle wykute ze strzaskanej skały na urągowisko śmiertelnej postaci. Potworne, groźne, zamurowane, na każdym zakręcie milcząco górowały w rozbłyskach, które skakały i gasły”.",
       "minimum": "Potworność podobna do posągu.",
       "emberfall": {
-        "description": "Wśród rozbitych posągów figura z pazurami na kamiennych kolanach. Troll dłuta rzeźbiarza lepiej znającego grozę niż anatomię. Odwróć wzrok, a poruszy się, zostawiając świeże bruzdy w miejscu nieruchomego kamienia."
+        "description": "Wśród rozbitych posągów czeka rzeźbiona postać z pazurami opartymi na kamiennych kolanach. Przypomina trolla spod dłuta rzeźbiarza, który lepiej rozumiał grozę niż anatomię. Odwróć wzrok, a poruszy się, zostawiając świeże bruzdy w miejscu nieruchomego kamienia."
       }
     },
     "164": {
-      "name": "Młody zimny smok",
+      "name": "Młody smok mrozu",
       "description": "Nie każdy smok włada ogniem, lecz temu go nie trzeba. Smagający ogon, wielkie pazury, ostre zęby, a przede wszystkim urzekające oczy. Pod ich spojrzeniem wola rozwiewa się jak mgła w niewoli pradawnego, strasznego umysłu.",
-      "minimum": "Młody zimny smok.",
+      "minimum": "Młody smok mrozu.",
       "emberfall": {
         "description": "Młody smok nie potrzebuje żaru pieca do obrony komnaty. Z bliska wystarczają ciężkie pazury i długie zęby. Wzrok groźniejszy niż wskazuje wiek mąci myśli, budzi lęk i unieruchamia ofiarę."
       }
     },
     "165": {
       "name": "Umuiyan Odźwierny",
-      "description": "Posiwiały i przebiegły Umuiyan od dawna strzeże bram twierdzy Tevilda. Bez jego zgody nikt nie przejdzie, bystre oczy widzą wszystko. Wielu jeńców wleczono obok niego na zawsze w mroczne sale. Uwielbia powoli dręczyć tych, którzy sądzą, że zdołają się przemknąć.",
+      "description": "Posiwiały i przebiegły Umuiyan od dawna strzeże bram twierdzy Tevilda. Bez jego zgody nikt nie przejdzie, bystre oczy widzą wszystko. Wielu jeńców powleczono obok niego w głąb mrocznych sal, skąd już nigdy nie wyszli. Uwielbia powoli dręczyć tych, którzy sądzą, że zdołają się przemknąć.",
       "minimum": "Posiwiały i przebiegły Umuiyan od dawna strzeże bram twierdzy Tevilda.",
       "emberfall": {
         "name": "Murrik Odźwierny",
-        "description": "Murrik pilnuje dworu spichlerzy od czasów czynnego nabrzeża. Siwe futro i cierpliwy wyraz kryją przenikliwość strażnika. Za progiem ma gotowy łuk, blisko pazurzastych sług na tych, którzy dotrą bliżej.",
+        "description": "Murrik pilnuje dworu spichlerzy od czasów czynnego nabrzeża. Siwe futro i cierpliwy wyraz kryją przenikliwość strażnika. Za progiem czeka z łukiem w pogotowiu. W pobliżu czają się słudzy gotowi zatopić pazury w każdym, kto się zbliży.",
         "minimum": "Posiwiały i przebiegły Murrik od dawna strzeże bram twierdzy Razzeka."
       }
     },
@@ -729,7 +729,7 @@
       "minimum": "Balrog spowity mrokiem.",
       "emberfall": {
         "name": "Vozhrek, demon popiołu i cienia",
-        "description": "Vozhrek doglądał zasłon chroniących załogi pieców przed oślepiającym blaskiem. Teraz sadza i cień przylegają do zbroi wokół ognistego rdzenia. Miecz płonie w mroku, haczykowaty bicz łapie broń wroga.",
+        "description": "Vozhrek doglądał zasłon chroniących załogi pieców przed oślepiającym blaskiem. Teraz sadza i cień przylegają do zbroi demona popiołu wokół ognistego rdzenia. Miecz płonie w mroku, haczykowaty bicz łapie broń wroga.",
         "minimum": "Demon popiołu spowity mrokiem."
       }
     },
@@ -738,16 +738,16 @@
       "description": "Bezcielesna zjawa, ledwie ukształtowany strzęp cienia. Oczy to dwa ciemne doły w zniszczonej twarzy, bijący od niej chłód zabija żywych. Przepływa przez ściany, jakby nie istniały.",
       "minimum": "Bezcielesna zjawa, ledwie ukształtowany strzęp cienia.",
       "emberfall": {
-        "description": "Przez ścianę wypływają zniszczone rysy, potem reszta bladego zarysu. Jedna z pozostałości powrotu, które nie odróżniają pokoju od korytarza. Ręce ranią zimnem, dotyk przygasza wewnętrzną moc żywych."
+        "description": "Ze ściany wyłania się najpierw oszpecona twarz widma, potem reszta jego majaczącej sylwetki. To jedna z pozostałości po przywołaniu, które przestały odróżniać pokój od korytarza. Ręce ranią zimnem, dotyk przygasza wewnętrzną moc żywych."
       }
     },
     "171": {
       "name": "Pająk z Gorgoroth",
-      "description": "Wielki pająk z lęgu pozostawionego przez Nieświatło, Ungoliantę, w górach Ered Gorgoroth. Niektóre dotarły na północ do Angbandu i wpełzły do najciemniejszych części twierdzy.",
+      "description": "Wielki pająk z lęgu pozostawionego przez Nieświatło, Ungoliantę, w górach Ered Gorgoroth. Niektóre pająki z tego lęgu dotarły na północ do Angbandu i wpełzły do najciemniejszych części twierdzy.",
       "minimum": "Wielki pająk z pomiotu Ungolianty.",
       "emberfall": {
         "name": "Pająk ze Skadroun",
-        "description": "W pękniętych przewodach pod bazaltowymi grzbietami gnieździ się wielki pająk. Bezruch wydaje się niemal rozumny. Miażdżące ukąszenie obezwładnia, światło padające na sieć wyzwala zaciekłą obronę ciemności.",
+        "description": "W pękniętych przewodach pod bazaltowymi grzbietami gnieździ się wielki pająk. Bezruch wydaje się niemal rozumny. Miażdżący uścisk szczęk może obezwładnić zdobycz. Gdy na sieć pada światło, pająk szczególnie zaciekle broni swego mroku.",
         "minimum": "Wielki pająk z pomiotu Uzzary."
       }
     },
@@ -781,26 +781,26 @@
       "description": "Czarny jak smoła cichy łowca z dworu Tevilda sunie w cieniu, jakby z niego zrodzony. Niewidoczny i cierpliwy, wypuszcza z mroku okrutne strzały ze spokojną precyzją doświadczonego zabójcy.",
       "minimum": "Czarny kot z dworu Tevilda.",
       "emberfall": {
-        "description": "Czarny futrzasty łucznik porusza się w pozornie pustych cieniach. To cichy poborca dworu, posłany po długi nie do ściągnięcia jawnie. Strzela z ukrycia, na bliskich wrogów ma gotowe długie pazury.",
+        "description": "Czarny futrzasty łucznik porusza się w pozornie pustych cieniach. Koci zabójca należy do skrytych poborców dworu, wysyłanych po długi, których nie można ściągnąć jawnie. Strzela z ukrycia, na bliskich wrogów ma gotowe długie pazury.",
         "minimum": "Czarny kot z dworu Razzeka."
       }
     },
     "176": {
       "name": "Scatha Smok",
-      "description": "Młody zimny smok zwinięty w długie giętkie sploty na kamiennej posadzce. Scatha jest nad wiek przebiegły, już zbiera skarby kradzieżą i mordem. Nie ma ognia Urulokich, lecz pazury ma ostre, a wzrok straszliwą moc. Kiedyś może wypełznąć z Angbandu na zgubę świata na górze.",
-      "minimum": "Młody zimny smok zwinięty w długie giętkie sploty na kamiennej posadzce.",
+      "description": "Młody smok mrozu zwinięty w długie giętkie sploty na kamiennej posadzce. Scatha jest nad wiek przebiegły, już zbiera skarby kradzieżą i mordem. Smoki jego rodu nie zieją ogniem jak Uruloki, lecz Scatha ma ostre pazury, a w jego spojrzeniu kryje się straszliwa moc. Kiedyś może wypełznąć z Angbandu na zgubę świata na górze.",
+      "minimum": "Młody smok mrozu zwinięty w długie giętkie sploty na kamiennej posadzce.",
       "emberfall": {
         "name": "Skareth Smok",
-        "description": "Skareth zwija się na skarbie z pompowni i skradzionych skrzyń konwojów. Młody smok wciąż dorasta do zajętej komnaty. Szron spływa z paszczy, wzrok może zmieszać, przerazić lub zatrzymać intruza przed ciosem pazurów."
+        "description": "Skareth zwija się na skarbie z pompowni i skradzionych skrzyń konwojów. Młody smok rośnie i zajmuje coraz więcej miejsca w zdobytej komnacie. Szron spływa z paszczy, niezachwiane spojrzenie może zdezorientować, przerazić lub zatrzymać intruza przed ciosem pazurów."
       }
     },
     "177": {
       "name": "Oikeroi, strażnik Tevilda",
-      "description": "Pierwszy z drużynników Tevilda przysiągł bronić pana kłami i pazurami. Mistrz zasadzek, zabił wielu śmiałków, którzy wyzwali Księcia Kotów. Jego bezwzględna wierność rodzi się z lęku i mrocznego oddania.",
+      "description": "Oikeroi, pierwszy z drużynników Tevilda, przysiągł bronić pana kłami i pazurami. Mistrz zasadzek, zabił wielu śmiałków, którzy wyzwali Księcia Kotów. Jego bezwzględna wierność rodzi się z lęku i mrocznego oddania.",
       "minimum": "Jeden ze strażników Tevilda.",
       "emberfall": {
         "name": "Keshak, strażnik Razzeka",
-        "description": "Keshak awansował ze straży spichlerzy, wykrywając truciciela wśród kucharzy. Odtąd osobiście chroni Razzeka. Nie marnuje ruchów, z ostrymi pazurami czeka u boku władcy, którego przetrwanie stało się jego zawodem.",
+        "description": "Keshak awansował ze straży spichlerzy, wykrywając truciciela wśród kucharzy. Odtąd osobiście chroni Razzeka. Nie wykonuje zbędnych ruchów. Z naostrzonymi pazurami czeka u boku władcy, którego życie powierzono jego zawodowej pieczy.",
         "minimum": "Jeden ze strażników Razzeka."
       }
     },
@@ -817,7 +817,7 @@
       "description": "Nie większa od wilka, lecz znacznie szybsza — niepojęty wir kończyn i złości. Nikt nie wie, jaka zła myśl ją zrodziła. Ugryzienie rani i napełnia umysł wizjami tak strasznymi, że rozum się rozpada.",
       "minimum": "Mała wielonoga groza.",
       "emberfall": {
-        "description": "Groza ledwie większa od wilka, lecz kończyny migają w mylącym wirze. Ugryzienie zalewa zmysły niemożliwymi obrazami. Fala strachu może nadejść, nim umysł odróżni wizje od nadal atakującego stwora."
+        "description": "Śmigająca groza ledwie przerasta wilka, lecz jej kończyny migają tak szybko, że trudno za nimi nadążyć. Ugryzienie zalewa zmysły niemożliwymi obrazami. Fala strachu może nadejść, nim umysł odróżni wizje od nadal atakującego stwora."
       }
     },
     "183": {
@@ -825,7 +825,7 @@
       "description": "Pustka w płaszczu, niegdyś może człowiek lub elf, zmieniony nie do poznania nekromancją Gorthaura, największego sługi Morgotha. Bez nosa węszy, obraca się ku ciepłu żywych. Dotyk niesie mrok w głąb duszy, wola krępuje ofiarę jak grób.",
       "minimum": "Pustka w płaszczu, niegdyś może człowiek lub elf.",
       "emberfall": {
-        "description": "Pusty płaszcz odwraca się jak na znajomy głos. Po powrocie zamiast imienia i ciała został rozkaz zatrzymywania napotkanych. Dotyk rani mrokiem, szeptane rozkazy spowalniają żywych lub unieruchamiają."
+        "description": "Pusty płaszcz odwraca się jak na znajomy głos. Przywołanie pozbawiło upiora imienia i ciała. Pozostał mu tylko rozkaz zatrzymywania każdego, kogo napotka. Dotyk rani mrokiem, szeptane rozkazy spowalniają żywych lub unieruchamiają."
       }
     },
     "184": {
@@ -834,17 +834,17 @@
       "minimum": "Duch ognia w straszliwej postaci ledwie widocznej w oślepiającym płomieniu.",
       "emberfall": {
         "name": "Upiór żaru",
-        "description": "W upiorze płonie skupiony żar zepsutej komory zapłonu. W chwiejnym ogniu trwa wrogi umysł, pchający go przeciw przeszkodom w dawnej kolejności rozpalania. Ciosy parzą, silny mróz rozbija ognistą postać."
+        "description": "W upiorze płonie skupiony żar zepsutej komory zapłonu. W drgającym płomieniu trwa wrogi umysł, który kieruje upiora przeciw wszystkiemu, co zakłóca dawny cykl zapłonu. Ciosy parzą, silny mróz rozbija ognistą postać."
       }
     },
     "185": {
       "name": "Tevildo, Książę Kotów",
-      "description": "Potężny duch na służbie Melka, pan wszystkich kotów. W twierdzy dręczy licznych niewolników, jego nienawiść do Ogara Valinoru jest legendarna. Część mocy kryje zaklęcie w złotej obroży, póki ją nosi, nikt go nie pokona.",
-      "minimum": "Potężny duch na służbie Melka, pan wszystkich kotów.",
+      "description": "Tevildo, potężny duch na służbie Melka, pan wszystkich kotów. W twierdzy dręczy licznych niewolników, jego nienawiść do Ogara Valinoru jest legendarna. Część mocy kryje zaklęcie w złotej obroży, póki ją nosi, nikt go nie pokona.",
+      "minimum": "Tevildo, potężny duch na służbie Melka, pan wszystkich kotów.",
       "emberfall": {
         "name": "Razzek, Książę Kotów",
-        "description": "Razzek nosi złotą obrożę ostatnich jubilerów dzielnicy spichlerzy. Zapasy zamienił we wpływy, strażników w dworzan. Gdy zawodzi targ, szybkie pazury i oko do odsłoniętych miejsc utrzymują władzę. Z drapieżną łatwością okrąża wrogów.",
-        "minimum": "Potężny duch na służbie Varkesha, pan wszystkich kotów."
+        "description": "Razzek nosi złotą obrożę ostatnich jubilerów dzielnicy spichlerzy. Zapasy zamienił we wpływy, strażników w dworzan. Gdy zawodzą negocjacje, utrzymuje władzę dzięki szybkim ciosom pazurów i bezbłędnemu wyczuciu odsłoniętych miejsc. Z drapieżną łatwością okrąża wrogów.",
+        "minimum": "Razzek, potężny duch na służbie Varkesha, pan wszystkich kotów."
       }
     },
     "186": {
@@ -853,17 +853,17 @@
       "minimum": "Balrog, który zdobył rangę grozą i zwycięstwami.",
       "emberfall": {
         "name": "Zhavrek, demon popiołu i zastępów",
-        "description": "Zhavrek kierował piecami z galerii lamp sygnałowych. Tymi samymi krótkimi pewnymi rozkazami ustawia ocalałych sług w szyk bojowy. Płonący miecz i chwytny bicz wymuszają bezużyteczne już polecenia.",
+        "description": "Zhavrek kierował piecami z galerii lamp sygnałowych. Demon popiołu nadal wydaje krótkie, stanowcze rozkazy, ustawiając ocalałych sług w szyk bojowy. Płonącym mieczem i biczem zdolnym pochwycić broń wymusza wykonanie poleceń, które już niczemu nie służą.",
         "minimum": "Demon popiołu, który zdobył rangę grozą i zwycięstwami."
       }
     },
     "191": {
       "name": "Pradawny szafirowy wąż",
-      "description": "Wielki wąż spoczywa w lodowych głębinach Angbandu od czasów sprzed pierwszego wschodu Słońca. W szafirowych łuskach lśni wewnętrzny szron, powietrze krystalizuje w iskry. Oddech zamraża wojownika na miejscu wraz ze zbroją.",
+      "description": "Wielki wąż spoczywa w lodowych głębinach Angbandu od czasów sprzed pierwszego wschodu Słońca. W szafirowych łuskach lśni wewnętrzny szron, a powietrze wokół krystalizuje się w migoczące drobiny. Oddech zamraża wojownika na miejscu wraz ze zbroją.",
       "minimum": "Wielki wąż spoczywa w lodowych głębinach Angbandu od czasów sprzed pierwszego wschodu Słońca.",
       "emberfall": {
         "description": "Wieki mrozu zmatowiły podłogę wokół szafirowego węża. W przezroczystych niebieskich łuskach migocze uwięzione światło. Mroźne ukąszenie i potężny lodowy wydech chronią dawne legowisko.",
-        "minimum": "Wielki wąż spoczywa w lodowych głębinach twierdzy Karth od czasów sprzed wschodu Słońca."
+        "minimum": "Wielki wąż spoczywa w lodowych głębinach Twierdzy Karth od czasów sprzed wschodu Słońca."
       }
     },
     "192": {
@@ -894,7 +894,7 @@
     },
     "195": {
       "name": "Smaug Złoty",
-      "description": "Smok ognisty wyjątkowo chciwy nawet jak na swój rodzaj, już gromadzi skarby skradzione ze skarbców Morgotha. Młody i ambitny, lśni złotem łusek, oglądając wszystko, co uważa za prawowitą własność. Za wieki może być naprawdę straszny, lecz już teraz jest śmiertelnie groźny.",
+      "description": "Smaug, smok ognisty wyjątkowo chciwy nawet jak na swój rodzaj, już gromadzi skarby skradzione ze skarbców Morgotha. Młody i ambitny, lśni złotem łusek, oglądając wszystko, co uważa za prawowitą własność. Za wieki może być naprawdę straszny, lecz już teraz jest śmiertelnie groźny.",
       "minimum": "Smok ognisty gromadzący skradzione skarby.",
       "emberfall": {
         "name": "Ravaz Złoty",
@@ -903,28 +903,28 @@
     },
     "196": {
       "name": "Maeglin, zdrajca Gondolinu",
-      "description": "Syn Ciemnego Elfa Eöla i Aredheli z Gondolinu wysoko zaszedł w radzie króla Turgona. Trawiony zakazanym pożądaniem Idril Celebrindal, w niewoli Morgotha zdradził położenie Gondolinu za obietnicę władzy i ręki Idril. Zdrada zgubiła najpiękniejsze miasto elfów. Mrok w jego sercu odtąd tylko się pogłębił.",
-      "minimum": "Syn Ciemnego Elfa Eöla i Aredheli z Gondolinu wysoko zaszedł w radzie króla Turgona.",
+      "description": "Maeglin, syn Mrocznego Elfa Eöla i Aredhel z Gondolinu, wysoko zaszedł w radzie króla Turgona. Trawiony zakazanym pożądaniem Idril Celebrindal, w niewoli Morgotha zdradził położenie Gondolinu za obietnicę władzy i ręki Idril. Zdrada zgubiła najpiękniejsze miasto elfów. Mrok w jego sercu odtąd tylko się pogłębił.",
+      "minimum": "Maeglin, syn Mrocznego Elfa Eöla i Aredhel z Gondolinu, wysoko zaszedł w radzie króla Turgona.",
       "emberfall": {
         "name": "Ossresar, zdrajca Nabrzeża Aster",
         "description": "Ossresar zaprojektował drzwi inspekcyjne Nabrzeża Aster i sprzedał kopie kluczy agentom regenta. Dostał miejsce w twierdzy, gdzie każdy korytarz przypomina cenę zamka. Tnie celnie i okrutnie, po chybieniu wroga natychmiast ripostuje.",
-        "minimum": "Syn Ciemnego Elfa Zavreka i Peryi z Nabrzeża Aster zaszedł wysoko w radzie króla Darsena."
+        "minimum": "Ossresar, syn Mrocznego Elfa Zavreka i Peryi z Nabrzeża Aster, zaszedł wysoko w radzie króla Darsena."
       }
     },
     "201": {
       "name": "Pradawny rubinowy wąż",
-      "description": "Wygrzewał się w piecach Angbandu od młodości świata i wyrósł ogromny, rubinowe łuski jakby płonęły od środka. Dym snuje się z nozdrzy, od żaru aż boli oddychanie.",
+      "description": "Wąż wygrzewał się w piecach Angbandu od młodości świata i wyrósł do olbrzymich rozmiarów. Jego rubinowe łuski jakby płonęły od środka. Z nozdrzy snują się smużki dymu, a od żaru każdy oddech sprawia ból.",
       "minimum": "Pradawny wąż o rubinowej łusce.",
       "emberfall": {
         "description": "Dym znaczy szczeliny między żarzącymi się rubinowymi łuskami. Latami przy kanałach pieców wąż rósł w żarze, którego unikają inni. Palące ukąszenie i głębokie wydechy ognia utrudniają podejście do splotów."
       }
     },
     "202": {
-      "name": "Wielki zimny smok",
-      "description": "Pradawny zimny smok olbrzymich rozmiarów, równie zabójczy bez ognia Urulokich. Hipnotyczny wzrok unieruchamia zdobycz, pazury i kły zabiły niezliczonych wojowników. Wieki ciemności uczyniły jego przebiegłość niepojętą dla śmiertelnych.",
-      "minimum": "Pradawny zimny smok olbrzymich rozmiarów.",
+      "name": "Wielki smok mrozu",
+      "description": "Pradawny smok mrozu olbrzymich rozmiarów, równie zabójczy jak Uruloki, choć nie zieje ogniem. Hipnotyczny wzrok unieruchamia zdobycz, pazury i kły zabiły niezliczonych wojowników. Wieki ciemności uczyniły jego przebiegłość niepojętą dla śmiertelnych.",
+      "minimum": "Pradawny smok mrozu olbrzymich rozmiarów.",
       "emberfall": {
-        "description": "Olbrzymi smok pilnuje komnaty wygładzonej ciałem. Czas wyostrzył spryt wraz z pazurami i kłami. Chłodnej cierpliwości dorównuje spojrzenie rozpraszające myśli, siejące lęk lub unieruchamiające ofiarę."
+        "description": "Olbrzymi smok pilnuje komnaty, której posadzkę wygładził, sunąc po niej potężnym ciałem. Czas wyostrzył spryt wraz z pazurami i kłami. Chłodnej cierpliwości dorównuje spojrzenie rozpraszające myśli, siejące lęk lub unieruchamiające ofiarę."
       }
     },
     "203": {
@@ -932,7 +932,7 @@
       "description": "Byli jak ogromne postacie na tronach. Każdy miał trzy zrośnięte ciała i trzy głowy zwrócone na zewnątrz, do środka i w poprzek bramy. Twarze sępów, na wielkich kolanach szponiaste dłonie. Niby wykuci z głazów, nieruchomi, a jednak świadomi. Mieszkał w nich straszny duch złowrogiej czujności. Znali wroga. Widzialny czy nie, nikt nie minąłby ich niepostrzeżenie. Wzbroniliby mu wejścia lub ucieczki.",
       "minimum": "Milcząca postać na tronie.",
       "emberfall": {
-        "description": "Na progu siedzą trzy zrośnięte kamienne ciała, haczykowate twarze patrzą na różne podejścia, szponiaste dłonie na wspólnych kolanach. Strażnik nie wstaje, lecz w rzeźbie tkwi straszna świadomość gotowa wrzasnąć na widok obcego."
+        "description": "Na progu siedzą trzy zrośnięte kamienne ciała. Każda z twarzy o haczykowatym nosie spogląda na inną drogę do bramy. Szponiaste dłonie spoczywają na wspólnych kolanach. Strażnik nie wstaje, lecz w rzeźbie tkwi straszna świadomość gotowa wrzasnąć na widok obcego."
       }
     },
     "204": {
@@ -946,11 +946,11 @@
     },
     "205": {
       "name": "Draugluin, praojciec wilkołaków",
-      "description": "Morgoth wyhodował praojca wilkołaków w jamach Angbandu i oddał Sauronowi na wodza wilczych hufców. Najgroźniejszy w swym rodzie, mieszkał na Wyspie Wilkołaków, aż pokonał go Huan z Valinoru. Śmierć krótko więziła sługę Mrocznego Władcy, znów tropi w tych salach.",
+      "description": "Morgoth wyhodował Draugluina, praojca wszystkich wilkołaków, w jamach Angbandu i oddał Sauronowi na wodza wilczych hufców. Najgroźniejszy w swym rodzie, mieszkał na Wyspie Wilkołaków, aż pokonał go Huan z Valinoru. Śmierć krótko więziła sługę Mrocznego Władcy, znów tropi w tych salach.",
       "minimum": "Praojciec wilkołaków.",
       "emberfall": {
         "name": "Grozhak, praojciec wilkołaków",
-        "description": "Grozhak był największym obiektem prób przeniesienia strażników w ciała łowców. Wyłamał drzwi psiarni i objął ocalałą watahę. Długie pazury i zatrute kły chronią władzę, ludzki spryt odbiera schronienie w korytarzach."
+        "description": "Grozhak był największym obiektem prób przeniesienia strażników w ciała łowców. Wyłamał drzwi psiarni i objął ocalałą watahę. Długie pazury i zatrute kły chronią jego władzę, a przed jego ludzkim sprytem nie sposób ukryć się w korytarzach."
       }
     },
     "206": {
@@ -959,7 +959,7 @@
       "minimum": "Vallach, Balrog Nagłego Płomienia.",
       "emberfall": {
         "name": "Verrusk, demon popiołu i Nagłego Płomienia",
-        "description": "Verruska pochłonęła fala ognia, która zniszczyła sterowanie południowych pieców. Demon wciąż się spieszy jak operator ścigający awarię. Płonący topór i rozbrajający bicz torują drogę do niewykonalnego zadania.",
+        "description": "Verruska pochłonęła fala ognia, która zniszczyła sterowanie południowych pieców. Demon popiołu wciąż porusza się w pośpiechu jak operator próbujący zapobiec awarii. Płonący topór i rozbrajający bicz torują drogę do niewykonalnego zadania.",
         "minimum": "Verrusk, demon popiołu i Nagłego Płomienia."
       }
     },
@@ -968,13 +968,13 @@
       "description": "Jeden z najstarszych potomków Ungolianty, Tkaczki Mroku, przez niezliczone lata wyrósł wielki i przebiegły. Z opasłego ciała kapie jad, ukąszenia lękają się nawet smoki. Czai się w ciemności od czasów sprzed pierwszego wschodu Słońca.",
       "minimum": "Pradawny pająk z pomiotu Ungolianty.",
       "emberfall": {
-        "description": "Odwłok starego pająka muska podłogę przy ruchu. Lata łowów nauczyły cierpliwości i wartości wąskiego podejścia. Kły ociekają jadem, potężne ciało rozepchnie drzwi przecinające łowisko.",
+        "description": "Odwłok starego pająka muska podłogę przy ruchu. Lata łowów nauczyły go cierpliwości i pokazały, ile warte jest wąskie podejście. Kły ociekają jadem, potężne ciało rozepchnie drzwi przecinające łowisko.",
         "minimum": "Pradawny pająk z pomiotu Uzzary."
       }
     },
     "212": {
       "name": "Pradawny szmaragdowy wąż",
-      "description": "Największy z jadowitych węży głębin Angbandu, szmaragdowe łuski połyskują chorobliwie w mroku. Otacza go tak gęsty obłok trujących oparów, że jeden oddech w pobliżu grozi chorobą i śmiercią.",
+      "description": "Największy z jadowitych węży wyhodowanych w najgłębszych jamach Angbandu. Jego szmaragdowe łuski połyskują chorobliwie w mroku. Otacza go tak gęsty obłok trujących oparów, że jeden oddech w pobliżu grozi chorobą i śmiercią.",
       "minimum": "Olbrzymi wąż o szmaragdowej łusce.",
       "emberfall": {
         "description": "Przed ogromnym szmaragdowym wężem toczy się trujący oddech. Przy nieszczelnej oczyszczalni jasne łuski zgrubiały. Kły i para zagrażają żywym, sam wąż porusza się swobodnie wśród toksyn."
@@ -999,12 +999,12 @@
     },
     "215": {
       "name": "Gostir, Straszliwe Spojrzenie",
-      "description": "Wśród zimnych smoków Północy Gostir budzi największy lęk wzrokiem. Kto napotka jego oczy, jakby skuty niewidzialnym łańcuchem nie ucieknie przed zgubą. Choć nie ma ognia krewniaków, hipnotycznym wzrokiem zgubił więcej ofiar niż niejeden smok ziejący ogniem.",
-      "minimum": "Gostir, zimny smok z Północy.",
+      "description": "Wśród smoków mrozu Północy Gostir budzi największy lęk wzrokiem. Kto napotka jego spojrzenie, zamiera niczym skuty niewidzialnymi łańcuchami i nie może uciec przed nadciągającą zgubą. Choć nie ma ognia krewniaków, hipnotycznym wzrokiem zgubił więcej ofiar niż niejeden smok ziejący ogniem.",
+      "minimum": "Gostir, smok mrozu z Północy.",
       "emberfall": {
         "name": "Ozhar, Straszliwe Spojrzenie",
-        "description": "Ozhar nauczył się obserwować drzwi składów z komnaty przy zbiorniku chłodzącym. Ledwie drgnie, póki nie spotka spojrzenia obcego. Jego spojrzenie dezorientuje, przeraża i więzi zdobycz, dając pazurom i zębom czas zakończyć spotkanie.",
-        "minimum": "Ozhar, zimny smok z Północy."
+        "description": "Ozhar nauczył się obserwować drzwi składów z komnaty przy zbiorniku chłodzącym. Ledwie drgnie, póki nie spotka spojrzenia obcego. Jego spojrzenie dezorientuje, przeraża i unieruchamia zdobycz. Smok ma dość czasu, by dokończyć dzieła długimi pazurami i ostrymi zębami.",
+        "minimum": "Ozhar, smok mrozu z Północy."
       }
     },
     "221": {
@@ -1020,8 +1020,8 @@
       "description": "Wielki Uruloki, smok ognisty Angbandu, przez stulecia rzezi wyrósł ogromny i straszny. Oddech to potok ognia topiący kamień, łuski świecą jak żar. Zgromadził skarb godny swej mocy, bo któż rzuci wyzwanie Smokowi?",
       "minimum": "Wielki Uruloki, smok ognisty Angbandu, przez stulecia rzezi wyrósł ogromny i straszny.",
       "emberfall": {
-        "description": "Wielki smok leży na skarbach poczerniałych od pieców. Gdy wstaje, na mocnych łapach przesuwają się rozżarzone łuski. Wzrok więzi lub wzbudza panikę, potem potok płomieni i palące zęby.",
-        "minimum": "Wielki ognisty smok z pieców twierdzy Karth, przez stulecia rzezi wyrósł ogromny i straszny."
+        "description": "Wielki smok leży na skarbach poczerniałych od pieców. Gdy wstaje, na mocnych łapach przesuwają się rozżarzone łuski. Spojrzeniem może unieruchomić intruza lub wpędzić go w panikę, a potem zaatakować potokiem płomieni i rozpalonymi zębami.",
+        "minimum": "Wielki ognisty smok z pieców Twierdzy Karth, przez stulecia rzezi wyrósł ogromny i straszny."
       }
     },
     "223": {
@@ -1030,13 +1030,13 @@
       "minimum": "Rauko mgły.",
       "emberfall": {
         "name": "Upiór mgły",
-        "description": "Bezcielesny upiór mgły przenika przez zamknięte drzwi. Zrodzony z uszkodzonego zabezpieczenia pary, nadal niesie niebezpieczny osad komory. Niewidzialny prąd zalewa ofiary wyrazistymi, mylącymi wizjami.",
+        "description": "Bezcielesny upiór mgły przenika przez zamknięte drzwi. Zrodzony z uszkodzonego układu kontroli oparów, nadal niesie niebezpieczny osad komory. Niewidzialny prąd zalewa ofiary wyrazistymi, mylącymi wizjami.",
         "minimum": "Upiór mgły."
       }
     },
     "224": {
       "name": "Szeloba, Pajęczyca Mroku",
-      "description": "Ostatnia i najpotężniejsza córka Ungolianty, Tkaczki Mroku, odziedziczyła nienasycony głód światła. Mrok gęstnieje w jej legowisku, bo wypija blask i tka zeń sieci cienia. Wielka i straszna wyrosła w głębinach Angbandu, mniejsze pająki drżą i składają jej hołd.",
+      "description": "Szeloba, ostatnia i najpotężniejsza z potomstwa Ungolianty, Tkaczki Mroku, odziedziczyła po matce nienasycony głód światła. Mrok gęstnieje w jej legowisku, bo wypija blask i tka zeń sieci cienia. Wielka i straszna wyrosła w głębinach Angbandu, mniejsze pająki drżą i składają jej hołd.",
       "minimum": "Potworna pajęczyca, córka Ungolianty.",
       "emberfall": {
         "name": "Trevethor, Pajęczyca Mroku",
@@ -1046,12 +1046,12 @@
     },
     "225": {
       "name": "Lungorthin, władca Balrogów",
-      "description": "Drugi po Gothmogu wśród Valaraukarów, Lungorthin dowodzi strażą samego Angbandu. Potężną sylwetkę spowija taki ogień, że kamień pod stopami czernieje. Żarzące oczy widziały upadek niezliczonych bohaterów, ognisty oddech pochłaniał armie. Nieliczni przeżyli, by opowiedzieć o spotkaniu.",
+      "description": "Drugi po Gothmogu wśród Valaraukarów, Lungorthin dowodzi strażą samego Angbandu. Potężną sylwetkę spowija taki ogień, że kamień pod stopami czernieje. Żarzące się oczy widziały upadek niezliczonych bohaterów, ognisty oddech pochłaniał armie. Nieliczni przeżyli, by opowiedzieć o spotkaniu.",
       "minimum": "Drugi po Gothmogu wśród Valaraukarów, Lungorthin dowodzi strażą samego Angbandu.",
       "emberfall": {
         "name": "Kharvek, władca demonów popiołu",
         "description": "Kharvek dowodzi ocalałą strażą komory ognia. Z ciężkiej zbroi bije żar pieca, zbiera się w gardle i wybucha płomieniem. Płonąca broń i haczykowaty bicz zostawiają niewiele miejsca do ataku z bliska.",
-        "minimum": "Drugi po Korravie wśród demonów popiołu, Kharvek dowodzi strażą twierdzy Karth."
+        "minimum": "Drugi po Korravie wśród demonów popiołu, Kharvek dowodzi strażą Twierdzy Karth."
       }
     },
     "231": {
@@ -1076,7 +1076,7 @@
       "minimum": "Olbrzymi skrzydlaty smok.",
       "emberfall": {
         "name": "Vorrakash Czarny",
-        "description": "Vorrakash gnieździ się w szybie odprowadzającym nadmiar mocy maszyny pogodowej. Ogromne ciemne skrzydła niosą go z hukiem walącej się żaglowni. Z pyska leje się ogień, w skarbie okucia z maszyn większych od miejskiej bramy."
+        "description": "Vorrakash gnieździ się w szybie odprowadzającym nadmiar mocy maszyny pogodowej. Ogromne ciemne skrzydła niosą go z hukiem walącej się żaglowni. Z pyska leje się ogień, a wśród skarbów smoka leżą okucia zerwane z maszyn większych od miejskiej bramy."
       }
     },
     "234": {
@@ -1085,18 +1085,18 @@
       "minimum": "Wampirza posłanka Saurona i Morgotha.",
       "emberfall": {
         "name": "Nerezza, wampirza posłanka",
-        "description": "Nerezza nosiła zapieczętowane rozkazy między sterowniami maszyny a miastami przypływu. Wciąż ma służbową uprząż skrzydeł z żelaznymi kolcami. Uprzejmość kryje głód, złe spotkania kończą pazury i ukąszenie wysysające wszystkie cechy.",
+        "description": "Nerezza nosiła zapieczętowane rozkazy między sterowniami maszyny a miastami przypływu. Na wampirzym ciele wciąż nosi służbową uprząż ze skrzydłami i żelaznymi kolcami. Pod uprzejmym wyrazem twarzy kryje głód. Gdy spotkanie przybiera niekorzystny obrót, kończy je ostrymi pazurami i ukąszeniem, które osłabia wszystkie cechy ofiary.",
         "minimum": "Wampirza posłanka Saretha i Varkesha."
       }
     },
     "241": {
       "name": "Gothmog, naczelny wódz Balrogów",
-      "description": "Gothmog, władca Balrogów, jest naczelnym wodzem Angbandu i marszałkiem wojsk Morgotha. Z jego ręki padli wielcy królowie Noldorów Fëanor i Fingon, sam nigdy nie przegrał w boju. Gdy krzyk Morgotha wstrząsnął Północą, wraz z demonami odpędził Ungoliantę od pana biczami ognia.",
+      "description": "Gothmog, władca Balrogów, jest naczelnym wodzem Angbandu i marszałkiem wojsk Morgotha. Z jego ręki padli Najwyżsi Królowie Noldorów Fëanor i Fingon, sam nigdy nie przegrał w boju. Gdy krzyk Morgotha wstrząsnął Północą, wraz z demonami odpędził Ungoliantę od pana biczami ognia.",
       "minimum": "Gothmog, władca Balrogów, jest naczelnym wodzem Angbandu i marszałkiem wojsk Morgotha.",
       "emberfall": {
         "name": "Korrav, naczelny wódz demonów popiołu",
-        "description": "Korrav kierował ekipami ratunkowymi regenta, zanim stały się armią. Dekady przy maszynie wypaliły zbroję. Płonącą bronią i chwytnym biczem egzekwuje ostatni uznawany rozkaz — utrzymać wewnętrzną twierdzę niezależnie od tego, co ocaleje na zewnątrz.",
-        "minimum": "Korrav, władca demonów popiołu, dowodzi twierdzą Karth i wojskami Varkesha."
+        "description": "Korrav kierował ekipami ratunkowymi regenta, zanim stały się armią. Naczelny wódz demonów popiołu nosi zbroję osmaloną przez dziesięciolecia służby przy maszynie. Płonącą bronią i chwytnym biczem egzekwuje ostatni uznawany rozkaz — utrzymać wewnętrzną twierdzę niezależnie od tego, co ocaleje na zewnątrz.",
+        "minimum": "Korrav, władca demonów popiołu, jest naczelnym wodzem Twierdzy Karth i marszałkiem wojsk Varkesha."
       }
     },
     "242": {
@@ -1105,16 +1105,16 @@
       "minimum": "Odrażający duch z zewnętrznej ciemności w postaci potwornej pajęczycy.",
       "emberfall": {
         "name": "Uzzara, Tkaczka Mroku",
-        "description": "Po powodzi Uzzara żerowała w odpadach i ciemności opuszczonych komór filtracji, rosnąc do ogromnych rozmiarów. Grube nogi ledwie dźwigają rozdęte ciało. Jad zwilża kły, na wchodzących toczy się duszący czarny wydech."
+        "description": "Po powodzi Uzzara żerowała w odpadach i ciemności opuszczonych komór filtracji, rosnąc do ogromnych rozmiarów. Grube nogi ledwie dźwigają rozdęte ciało. Jad zwilża olbrzymie kły. Na każdego, kto wejdzie do komory, bucha duszący czarny opar."
       }
     },
     "243": {
       "name": "Glaurung Zwodziciel",
-      "description": "Oto złoty smok boga piekieł, Ojciec Smoków, pierwszy z Urulokich, który wyszedł z Angbandu. Glaurung prowadził atak w Dagor Bragollach i spustoszył Nargothrond. Wzrokiem wiąże wolę i mąci pamięć, tak zgubił Túrina Turambara i piękną Niënor. Złości dorównuje tylko przebiegłość, skarb jest niezmierzony.",
+      "description": "Oto złoty smok boga piekieł, Ojciec Smoków, pierwszy spośród ognistych smoków Uruloki, który wyszedł z Angbandu. Glaurung prowadził atak w Dagor Bragollach i spustoszył Nargothrond. Wzrokiem wiąże wolę i mąci pamięć, tak zgubił Túrina Turambara i piękną Niënor. Złości dorównuje tylko przebiegłość, skarb jest niezmierzony.",
       "minimum": "Wielki smok zwany Zwodzicielem.",
       "emberfall": {
         "name": "Drazhul Zwodziciel",
-        "description": "Drazhul uczynił gorące kanały odpływu stopionej masy sercem swych włości. Złote łuski okrywają ciężkie bezskrzydłe ciało, za nieruchomymi oczami czuwa bystry umysł. Ogień i palące zęby są groźne, lecz wobec zdolności mącenia, straszenia i więzienia ofiar rozsądek liczy się jak odwaga."
+        "description": "Drazhul uczynił gorące kanały odpływu stopionej masy sercem swych włości. Złote łuski okrywają ciężkie bezskrzydłe ciało, za nieruchomymi oczami czuwa bystry umysł. Ogień i palące zęby są groźne, lecz ponieważ potrafi też zdezorientować, przerazić i unieruchomić zdobycz, rozsądek liczy się równie mocno jak odwaga."
       }
     },
     "244": {
@@ -1128,11 +1128,11 @@
       }
     },
     "245": {
-      "name": "Latający zimny smok",
+      "name": "Latający smok mrozu",
       "description": "Blady potomek skrzydlatego lęgu Ankalagona przecina ciemność na ogromnych białych skrzydłach. Na szczękach osiada szron, z gardła wybucha lodowaty wicher, zamrażając kamień i ciało w jego cieniu.",
       "minimum": "Blady potomek skrzydlatego lęgu Ankalagona przecina ciemność na ogromnych białych skrzydłach.",
       "emberfall": {
-        "description": "Wielkie białe skrzydła niosą smoka w górnym mroku. Na szczękach zbiera się szron, potem wybucha lodowy wicher. Pazury i zęby bronią terenu poniżej, blada skóra znosi chłód lepiej niż żar.",
+        "description": "Wielkie białe skrzydła niosą smoka mrozu przez ciemność pod sklepieniem. Na szczękach zbiera się szron, potem wybucha lodowy wicher. Pazury i zęby bronią terenu poniżej, blada skóra znosi chłód lepiej niż żar.",
         "minimum": "Blady potomek skrzydlatego lęgu Vorrakasha przecina ciemność na wielkich białych skrzydłach."
       }
     },
@@ -1141,7 +1141,7 @@
       "description": "Czerwonoskrzydły potomek pierwszej nawały Ankalagona z Angbandu, większy i szybszy niż pełzający poniżej Uruloki. Z rozżarzonych łusek bije gorąco, gdy nurkuje spod sklepienia, oddech wybucha potokiem ognia jak z pieca.",
       "minimum": "Latający smok o czerwonych skrzydłach.",
       "emberfall": {
-        "description": "Przy starcie czerwone skrzydła rozpościerają się nad łuskami barwy żaru. Gniazdo wysoko w szybie pieca chroni wstępujące gorąco. W locie z pyska leje się ogień, ten sam żar czeka bliskiego napastnika w ukąszeniu."
+        "description": "Gdy smok odrywa się od ziemi, czerwone skrzydła rozpościerają się nad łuskami barwy żaru. Gnieździ się wysoko w szybie pieca, gdzie wznoszące się gorące powietrze zapewnia mu spokój. W locie zieje ogniem, a napastnika, który się zbliży, czeka równie palące ukąszenie."
       }
     },
     "251": {
@@ -1150,7 +1150,7 @@
       "minimum": "To Morgoth Bauglir, Czarny Nieprzyjaciel Świata, najpotężniejszy i najstraszniejszy w Ardzie.",
       "emberfall": {
         "name": "Varkesh, Władca Ciemności",
-        "description": "Varkesh rządził miastami przypływu za pomocą maszyny pogodowej pod twierdzą Karth. Po awarii zagarnął ostatnie ziarna świtu i osadził w żelaznej koronie, w ogniwach mocy widząc dowód trwałości władzy. Trzyma Niszczyciela, młot do rozbijania fundamentów maszyny. Ciosy łupią skałę, rozkazy krępują opór, twierdza drży wokół władcy, który nie chce jej wypuścić.",
+        "description": "Varkesh rządził miastami przypływu za pomocą maszyny pogodowej pod Twierdzą Karth. Po awarii zagarnął ostatnie ziarna świtu i osadził w żelaznej koronie, w ogniwach mocy widząc dowód trwałości władzy. Trzyma Niszczyciela, młot do rozbijania fundamentów maszyny. Jego ciosy kruszą skały, rozkazy paraliżują opór, a twierdza drży wokół władcy, który nie chce jej wypuścić z rąk.",
         "minimum": "Varkesh Żelazny Regent, Czarny Nieprzyjaciel Świata, najpotężniejszy i najstraszniejszy w Emberfall."
       }
     },
@@ -1161,7 +1161,7 @@
       "emberfall": {
         "name": "Ruzzak, Szczęki Pragnienia",
         "description": "Ruzzaka wychowano do pilnowania ostatniego wyjścia i ścigania tych, którzy przemkną. Potężna paszcza rozwiera się wokół mokrych od jadu zębów. W psie wzbiera wściekłość lat spędzonych przy bramie, której nie pozwalano mu przekroczyć.",
-        "minimum": "Olbrzymi wilk strzegący bram twierdzy Karth."
+        "minimum": "Olbrzymi wilk strzegący bram Twierdzy Karth."
       }
     },
     "260": {
@@ -1170,7 +1170,7 @@
       "minimum": "Przed tobą stoi Nienna, Pani Litości, opłakująca każdą ranę Ardy.",
       "emberfall": {
         "name": "Ilyra, Pani Litości",
-        "description": "Ilyra zapisuje imiona topielców w księdze oprawnej w żaglowe płótno. Ocaleni z miast przypływu przynoszą nad cichą wodę straty zbyt bolesne, by je wypowiedzieć. Słucha cierpliwie, mimo ciężaru tylu opowieści zachowała dobroć.",
+        "description": "Ilyra zapisuje imiona topielców w księdze oprawnej w żaglowe płótno. Ocaleni z miast przypływu przychodzą do niej z bólem po stracie, o której nie potrafią mówić. Czeka nad spokojną wodą i słucha cierpliwie. Mimo ciężaru tylu opowieści zachowała dobroć.",
         "minimum": "Przed tobą Ilyra, Pani Litości, opłakująca każdą ranę Emberfall."
       }
     },
@@ -1223,7 +1223,7 @@
       }
     },
     "309": {
-      "name": "Entowa żona",
+      "name": "Entowa Żona",
       "emberfall": {
         "name": "Matka korzeni"
       }
@@ -1236,7 +1236,7 @@
     },
     "321": {
       "name": "Varda, Pani Gwiazd",
-      "description": "Blask gwiazd gromadzi się wokół Pani Gwiazd. Cierpliwym jasnym spojrzeniem ocenia twą wartość, nim przemówi.",
+      "description": "Blask gwiazd gromadzi się wokół Pani Gwiazd. Cierpliwym, jasnym spojrzeniem ocenia twą wartość, nim przemówi.",
       "minimum": "Blask gwiazd gromadzi się wokół Pani Gwiazd.",
       "emberfall": {
         "name": "Solen, Pani Gwiazd",
@@ -1309,7 +1309,7 @@
       "minimum": "Oromë, Władca Lasów.",
       "emberfall": {
         "name": "Veylan, Władca Lasów",
-        "description": "Veylan kreślił mapy lasów odzyskujących dawne drogi nawadniania, rozróżniał tropy zwierząt i uchodźców. Obok stary róg myśliwski. Czeka spokojnie z cichym autorytetem przewodnika, który sprowadzał przerażonych wędrowców do domu.",
+        "description": "Veylan nanosił na mapy lasy, które na nowo porastały porzucone drogi wzdłuż kanałów nawadniających. Nauczył się odróżniać tropy zwierząt od śladów uchodźców. Obok niego leży stary róg myśliwski. Czeka spokojnie, z cichą powagą przewodnika, który sprowadzał przerażonych wędrowców do domu.",
         "minimum": "Veylan, Władca Lasów."
       }
     },
@@ -1325,7 +1325,7 @@
       "minimum": "W lśniącej bieli jawi się niczym światło nadziei i siły w tym upadłym świecie.",
       "emberfall": {
         "name": "Varkesh, prawowity władca Emberfall",
-        "description": "W białym odświętnym stroju Varkesh przypomina gubernatora ze starych plakatów o pomocy. Spokojny wyraz twarzy pochodzi z lat, gdy obietnica deszczu na życzenie zjednywała zaufanie miasta. Na czystej tkaninie ani śladu zalanych dzielnic poniżej.",
+        "description": "W białym odświętnym stroju Varkesh przypomina gubernatora ze starych plakatów o pomocy. Jego spokojny wyraz twarzy przywodzi na myśl czasy, gdy obietnica deszczu na życzenie zjednywała zaufanie miasta. Na czystej tkaninie ani śladu zalanych dzielnic poniżej.",
         "minimum": "W białym odświętnym stroju Varkesh przypomina gubernatora ze starych plakatów o pomocy."
       }
     },
@@ -1334,7 +1334,7 @@
       "description": "Wśród szczątków niedokończonej opowieści spoczywają ciężkie sploty zielonych łusek. Na najstarszej karcie zaznaczono dwa słowa do poprawki. Sprzeciw nie wzrusza smoka. Pazury wyryły bruzdy w kamieniu, lecz kruche zwoje pod nimi są nietknięte.",
       "minimum": "Wśród szczątków niedokończonej opowieści spoczywają ciężkie sploty zielonych łusek.",
       "emberfall": {
-        "description": "Wielki zielony smok spoczywa wśród plików niedokończonych raportów napraw. Pazury wyryły bruzdy w kamieniu, zostawiając kruche kartki całe. Patrzy na gości z zaborczą uwagą archiwisty, który uważa zbiór za swój skarb."
+        "description": "Wielki zielony smok spoczywa wśród plików niedokończonych raportów z napraw. Pazury wyryły bruzdy w kamieniu, zostawiając kruche kartki całe. Patrzy na gości z zaborczą uwagą archiwisty, który uważa zbiór za swój skarb."
       }
     },
     "403": {
@@ -1343,7 +1343,7 @@
       "minimum": "Postać z wąskim ostrzem.",
       "emberfall": {
         "name": "Nerzek, Blade Ostrze",
-        "description": "Nerzek uczył sztuki pojedynku strażników komór chłodzących, zanim zerwały się więzy powrotu. Szron podąża za wąskim ostrzem. Coraz baczniej śledzi ręce wroga, gotów odpowiedzieć zimną stalą na pochopny cios."
+        "description": "Nerzek uczył sztuki pojedynku strażników komór chłodzących, zanim zerwały się więzy przywołania. Szron podąża za wąskim ostrzem. Coraz baczniej śledzi ręce wroga, gotów odpowiedzieć zimną stalą na pochopny cios."
       }
     },
     "404": {
@@ -1352,16 +1352,16 @@
       "minimum": "Gruby szron pokrywa jego ramiona.",
       "emberfall": {
         "name": "Strażnik Mrozu Vekk, Szron",
-        "description": "Vekk zamknął dolne komory chłodzące po awarii maszyny. Szron leży na barkach i strzaskanych drzwiach, których wciąż broni. Broń niesie głęboki chłód, z każdym równym oddechem wisi w powietrzu spowalniający rozkaz."
+        "description": "Strażnik Mrozu Vekk zamknął dolne komory chłodzące po awarii maszyny. Szron pokrywa teraz jego barki i strzaskane drzwi, których wciąż broni. Broń niesie przenikliwy chłód, a z każdym miarowym oddechem w powietrzu zawisa spowalniający rozkaz."
       }
     },
     "405": {
       "name": "Lhamthanc, Rozdwojony Język",
-      "description": "Brunatne skrzydła rozwijają się nad stertą łupów. Z paszczy ani śladu dymu, tylko rozwidlony język i złośliwy szept. Opiekunowie dawno porzucili komnatę, stworzenie, które wyhodowali, nadal pilnuje drzwi.",
+      "description": "Brunatne skrzydła rozwijają się nad stertą łupów. Z paszczy nie uchodzi dym. Wysuwa się z niej tylko rozwidlony język i dobiega złośliwy szept. Opiekunowie dawno porzucili komnatę, lecz stworzenie, które wyhodowali, nadal pilnuje drzwi.",
       "minimum": "Brunatne skrzydła rozwijają się nad stertą łupów.",
       "emberfall": {
         "name": "Veshrek, Rozdwojony Język",
-        "description": "Veshrek uciekł z hodowli, gdy opiekunowie opuścili twierdzę. Brunatne skrzydła nad kradzionym sprzętem, rozwidlony język bada powietrze za skarbem. Nie zieje ogniem, lecz pazury, zęby i niepokojąca obecność wystarczą, by intruz pożałował odkrycia."
+        "description": "Veshrek uciekł z hodowli, gdy opiekunowie opuścili twierdzę. Brunatne skrzydła rozpościerają się nad skradzionym sprzętem, a rozwidlony język bada powietrze za skarbem. Nie zieje ogniem, lecz pazury, zęby i niepokojąca obecność wystarczą, by intruz pożałował odkrycia."
       }
     },
     "406": {
@@ -1370,7 +1370,7 @@
       "minimum": "Spod ciemnego hełmu patrzy twarz orka, lecz kryje złość starszą od orków.",
       "emberfall": {
         "name": "Razhven, Żniwiarz Niewolników",
-        "description": "Pod zbroją strażnika więzienia Razhven kryje coś mniej śmiertelnego, niż mówi twarz. Pilnował norm pracy, gdy górnicy zaczęli znikać. Zagięte do środka ostrze rani głęboko, chwyta broń i zagraża przechodzącym obok."
+        "description": "Pod zbroją więziennego strażnika kryje się ciało Razhvena. Zamieszkuje je istota mniej śmiertelna, niż można by sądzić po jego twarzy. Pilnował norm pracy, gdy górnicy zaczęli znikać. Zagięte do środka ostrze rani głęboko, chwyta broń i zagraża przechodzącym obok."
       }
     },
     "407": {
@@ -1397,7 +1397,7 @@
       "minimum": "Czerwień i złoto wciąż zdobią ciemny strój posła.",
       "emberfall": {
         "name": "Kezhvar, Siewca Niezgody",
-        "description": "Kezhvar negocjował umowy o pracę w czerwono-złotych szatach urzędnika. Wciąż mówi, jakby obietnica odbudowała miasta i rozstrzygnęła spory. Słowa dodają strażnikom odwagi lub budzą lęk wroga, gotowa broń wspiera targ."
+        "description": "Kezhvar negocjował umowy o pracę w czerwono-złotych szatach urzędnika. Wciąż mówi tak, jakby przekonująca obietnica mogła odbudować miasta i zażegnać wszelkie spory. Słowami dodaje odwagi pobliskim strażnikom lub budzi lęk w przeciwniku. Podczas pertraktacji trzyma broń w pogotowiu."
       }
     },
     "410": {
@@ -1406,7 +1406,7 @@
       "minimum": "Z podłogi wstaje coś, co zdawało się zwaloną kolumną.",
       "emberfall": {
         "name": "Dorvakk, Pogrzebany Władca",
-        "description": "Dorvakka związano z fundamentami, by utrzymywał dolne podpory maszyny w linii. Wstaje zwalona kolumna, z litej kamiennej twarzy sypie się pył. Mury ustępują, potężne ciosy wstrząsają ziemią."
+        "description": "Dorvakka związano z fundamentami, by utrzymywał dolne podpory maszyny w linii. Tam, gdzie stąpa Pogrzebany Władca, podnosi się zwalona kolumna, a z jego twarzy z litego kamienia sypie się pył. Mury ustępują, potężne ciosy wstrząsają ziemią."
       }
     },
     "411": {
@@ -1415,7 +1415,7 @@
       "minimum": "Blade dłonie zaciskają się na trzonku wielkiego młota.",
       "emberfall": {
         "name": "Brannok, Strażnik Kuźni Niszczyciela",
-        "description": "Brannok kuł zastępcze narzędzia do najcięższych prac przy maszynie, w tym młot regenta. Przy kowadle pooranym latami pracy blade dłonie zaciskają się na innej wielkiej broni. Wciąż strzeże ognia, miażdżąc tych, którzy przeszkadzają w niedokończonej służbie."
+        "description": "Brannok kuł zastępcze narzędzia do najcięższych prac przy maszynie, w tym młot regenta. Przy kowadle pooranym latami pracy blade dłonie zaciskają się na innej wielkiej broni. Strażnik kuźni wciąż strzeże ognia i zadaje miażdżące ciosy każdemu, kto przeszkadza mu w pełnieniu służby."
       }
     }
   }

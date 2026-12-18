@@ -308,7 +308,7 @@ static bool pack_item_matches_replacement_type(const object_type* incoming,
 static void format_staff_prompt_name(char* buf, size_t max,
                                      const object_type* o_ptr, bool pref)
 {
-    char full[80];
+    char full[256];
     const char* staff_of;
 
     if (!buf || max == 0)
@@ -430,9 +430,10 @@ bool player_channel_floor_staff(object_type* donor, int floor_o_idx)
     long combined_pval;
     long max_pval;
     int gain_uses;
-    char target_name[80];
-    char donor_name[80];
-    char prompt[120];
+    /* Allow for two UTF-8 item descriptions and the translated question. */
+    char target_name[256];
+    char donor_name[256];
+    char prompt[1024];
 
     if (!player_can_channel_floor_staff(donor, floor_o_idx))
         return false;

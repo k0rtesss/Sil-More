@@ -8,6 +8,7 @@ import com.google.android.gms.games.achievement.Achievement;
 import com.google.android.gms.games.achievement.AchievementBuffer;
 import com.silmore.myapp.R;
 import java.util.Arrays;
+import java.util.function.UnaryOperator;
 
 /** All mutable synchronization state belongs to Android's UI thread. */
 final class PlayGamesAchievements {
@@ -16,6 +17,7 @@ final class PlayGamesAchievements {
     private static final long REMOTE_POLL_MS = 300000;
     private static final long TASK_TIMEOUT_MS = 30000;
     private final SilMoreActivity activity;
+    private final UnaryOperator<String> text;
     private final String[] ids;
     private final long[] allMask;
     private final long[] availableMask;
@@ -36,7 +38,12 @@ final class PlayGamesAchievements {
     private long retryDelay = 5000;
 
     PlayGamesAchievements(SilMoreActivity activity) {
+        this(activity, UnaryOperator.identity());
+    }
+
+    PlayGamesAchievements(SilMoreActivity activity, UnaryOperator<String> text) {
         this.activity = activity;
+        this.text = text;
         ids = new String[] {
             activity.getString(R.string.play_ach_into_the_deep),
             activity.getString(R.string.play_ach_light_in_darkness),
@@ -405,7 +412,7 @@ final class PlayGamesAchievements {
         retryDelay = Math.min(300000, retryDelay * 2);
         if (showRequested) {
             Toast.makeText(activity,
-                "Google Play achievements are unavailable. Please try again later.",
+                text.apply("Google Play achievements are unavailable. Please try again later."),
                 Toast.LENGTH_LONG).show();
             showRequested = false;
             allowSignIn = false;

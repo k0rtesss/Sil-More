@@ -606,7 +606,8 @@ static void lore_prose_append(char* dest, size_t size, size_t* used,
 }
 
 static void lore_prose_expand(char* dest, size_t size, size_t* used,
-    cptr target, const lore_capture* captures, int count, cptr (*render_value)(cptr))
+    cptr target, const lore_capture* captures, int count, cptr (*render_value)(cptr),
+    void (*capitalize)(char*, size_t))
 {
     while (*target && *used + 1 < size) {
         cptr close = *target == '{' ? strchr(target, '}') : NULL;
@@ -625,8 +626,21 @@ static void lore_prose_expand(char* dest, size_t size, size_t* used,
             memcpy(value, captures[slot].text, captures[slot].length);
             value[captures[slot].length] = '\0';
             cptr display = render_value(value);
+            size_t start = *used;
             lore_prose_append(dest, size, used, display, strlen(display));
-            target = close + 1;
+            /* A translated clue may move any slot to the start of a
+             * sentence, or move an English _CAP slot into the middle.
+             * Apply case only to the assembled copy, never the catalogue. */
+            if (capitalize && start < *used) {
+                size_t before = start;
+                while (before && SDL_isspace((unsigned char)dest[before - 1]))
+                    --before;
+                if (!before || (before < start && strchr(".!?", dest[before - 1]))) {
+                    capitalize(dest + start, size - start);
+                    *used = start + strlen(dest + start);
+                }
+            }
+            target = format_append_particle(dest, size, used, close + 1, display);
         } else {
             lore_prose_append(dest, size, used, target++, 1);
         }
@@ -634,7 +648,8 @@ static void lore_prose_expand(char* dest, size_t size, size_t* used,
 }
 
 cptr lore_translate_template(char* dest, size_t size, cptr text,
-    cptr pattern, cptr translation, cptr (*render_value)(cptr))
+    cptr pattern, cptr translation, cptr (*render_value)(cptr),
+    void (*capitalize)(char*, size_t))
 {
     lore_capture captures[LORE_CAPTURE_MAX];
     int count = 0, budget = 2048;
@@ -645,7 +660,7 @@ cptr lore_translate_template(char* dest, size_t size, cptr text,
         || end == text || (*end && !SDL_isspace((unsigned char)*end)))
         return NULL;
     dest[0] = '\0';
-    lore_prose_expand(dest, size, &used, translation, captures, count, render_value);
+    lore_prose_expand(dest, size, &used, translation, captures, count, render_value, capitalize);
     return end;
 }
 
@@ -692,7 +707,7 @@ void lore_prose_copy(char* dest, size_t size, cptr canonical)
             }
         }
         if (match) {
-            lore_prose_expand(dest, size, &used, match->to, captures, count, lore_text);
+            lore_prose_expand(dest, size, &used, match->to, captures, count, lore_text, NULL);
             at = end;
         } else {
             const lore_rule* rule = lore_match(canonical, at);

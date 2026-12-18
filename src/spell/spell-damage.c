@@ -15,7 +15,7 @@
 
 void attempt_to_cheat_death(void)
 {
-    char o_name[80];
+    char o_name[512];
 
     /* Scan the equipment */
     for (int i = INVEN_WIELD; i < INVEN_TOTAL; i++)
@@ -425,7 +425,7 @@ typedef struct elemental_item_debug_info
     double stack_factor;
     bool acid_roll_made;
     int acid_roll;
-    char selected_name[80];
+    char selected_name[512];
     cptr outcome;
 } elemental_item_debug_info;
 
@@ -469,84 +469,60 @@ static void elemental_debug_init(elemental_item_debug_info* debug,
     debug->hp_dam = hp_dam;
 }
 
+/* These names belong to the optional roll log. In particular "sound" is
+ * an attack element here, while the ordinary item label means undamaged.
+ * Preserve the original diagnostic in older packs and the message history. */
+static cptr elemental_roll_term(cptr english, bool localized)
+{
+    if (!localized) return english;
+    char key[128];
+    strnfmt(key, sizeof(key), "Elemental roll: %s", english);
+    cptr translated = log_text(key);
+    return translated == key ? english : translated;
+}
+
 static void elemental_debug_slot_desc(
     elemental_item_candidate_location location, int index, char* buf,
-    size_t buf_size)
+    size_t buf_size, bool localized)
 {
-    if (!buf || (buf_size == 0))
-        return;
-
-    if (location == ELEMENTAL_CANDIDATE_SUPPLY)
+    if (!buf || !buf_size) return;
+    if (location == ELEMENTAL_CANDIDATE_SUPPLY || location == ELEMENTAL_CANDIDATE_QUIVER)
     {
-        strnfmt(buf, buf_size, "supplies[%d]", index);
+        cptr fmt = location == ELEMENTAL_CANDIDATE_SUPPLY ? "supplies[%d]" : "quiver[%d]";
+        strnfmt(buf, buf_size, elemental_roll_term(fmt, localized), index);
         return;
     }
-    if (location == ELEMENTAL_CANDIDATE_QUIVER)
-    {
-        strnfmt(buf, buf_size, "quiver[%d]", index);
-        return;
-    }
-
     if (player_inventory_handle_is_carried(index))
     {
-        strnfmt(buf, buf_size, "pack(%c)", player_inventory_label(index));
+        strnfmt(buf, buf_size, elemental_roll_term("pack(%c)", localized),
+            player_inventory_label(index));
         return;
     }
 
+    cptr slot;
     switch (index)
     {
-    case INVEN_WIELD:
-        strnfmt(buf, buf_size, "wield");
-        return;
-    case INVEN_BOW:
-        strnfmt(buf, buf_size, "bow");
-        return;
-    case INVEN_STAFF:
-        strnfmt(buf, buf_size, "staff");
-        return;
-    case INVEN_LEFT:
-        strnfmt(buf, buf_size, "left");
-        return;
-    case INVEN_RIGHT:
-        strnfmt(buf, buf_size, "right");
-        return;
-    case INVEN_NECK:
-        strnfmt(buf, buf_size, "neck");
-        return;
-    case INVEN_LITE:
-        strnfmt(buf, buf_size, "light");
-        return;
-    case INVEN_BODY:
-        strnfmt(buf, buf_size, "body");
-        return;
-    case INVEN_OUTER:
-        strnfmt(buf, buf_size, "outer");
-        return;
-    case INVEN_ARM:
-        strnfmt(buf, buf_size, "arm");
-        return;
-    case INVEN_HEAD:
-        strnfmt(buf, buf_size, "head");
-        return;
-    case INVEN_HANDS:
-        strnfmt(buf, buf_size, "hands");
-        return;
-    case INVEN_FEET:
-        strnfmt(buf, buf_size, "feet");
-        return;
-    case INVEN_QUIVER1:
-        strnfmt(buf, buf_size, "quiver1");
-        return;
-    case INVEN_BELT:
-        strnfmt(buf, buf_size, "belt");
-        return;
-    case INVEN_HORN:
-        strnfmt(buf, buf_size, "horn");
-        return;
+    case INVEN_WIELD: slot = "wield"; break;
+    case INVEN_BOW: slot = "bow"; break;
+    case INVEN_STAFF: slot = "staff"; break;
+    case INVEN_LEFT: slot = "left"; break;
+    case INVEN_RIGHT: slot = "right"; break;
+    case INVEN_NECK: slot = "neck"; break;
+    case INVEN_LITE: slot = "light"; break;
+    case INVEN_BODY: slot = "body"; break;
+    case INVEN_OUTER: slot = "outer"; break;
+    case INVEN_ARM: slot = "arm"; break;
+    case INVEN_HEAD: slot = "head"; break;
+    case INVEN_HANDS: slot = "hands"; break;
+    case INVEN_FEET: slot = "feet"; break;
+    case INVEN_QUIVER1: slot = "quiver1"; break;
+    case INVEN_BELT: slot = "belt"; break;
+    case INVEN_HORN: slot = "horn"; break;
     default:
-        strnfmt(buf, buf_size, "slot[%d]", index);
+        strnfmt(buf, buf_size, elemental_roll_term("slot[%d]", localized), index);
         return;
     }
+    SDL_utf8strlcpy(buf, elemental_roll_term(slot, localized), buf_size);
 }
 
 static bool elemental_slot_uses_pack_like_factor(int slot,
@@ -593,62 +569,59 @@ static void elemental_debug_record_candidate(
         candidate->o_ptr, false, 3);
 }
 
-static void elemental_debug_emit(const elemental_item_debug_info* debug)
+static void elemental_debug_format(char* buf, size_t size,
+    const elemental_item_debug_info* debug, cptr fmt, bool localized)
 {
-    char gate_buf[64];
-    char target_buf[256];
-    char slot_buf[32];
-    char acid_buf[32];
-    char buf[768];
-    double threshold_pct;
-    double candidate_pct = 0.0;
-
-    if (!debug || !debug->enabled || !debug->outcome)
-        return;
+    char gate_buf[96], target_buf[768] = "", slot_buf[96], acid_buf[96] = "";
 
     if (!debug->gate_roll_made)
-    {
-        strnfmt(gate_buf, sizeof(gate_buf), "gate=skip");
-    }
+        SDL_utf8strlcpy(gate_buf, elemental_roll_term("gate=skip", localized), sizeof(gate_buf));
     else
-    {
-        strnfmt(gate_buf, sizeof(gate_buf), "gate=%d%s%d",
+        strnfmt(gate_buf, sizeof(gate_buf), elemental_roll_term("gate=%d%s%d", localized),
             debug->gate_roll, (debug->gate_roll < debug->threshold) ? "<" : ">=",
             debug->threshold);
-    }
 
-    target_buf[0] = '\0';
-    if (debug->candidate_selected && (debug->total_weight > 0))
+    if (debug->candidate_selected && debug->total_weight > 0)
     {
         elemental_debug_slot_desc(debug->selected_location, debug->selected_index,
-            slot_buf, sizeof(slot_buf));
-        candidate_pct = ((double)debug->selected_weight * 100.0)
+            slot_buf, sizeof(slot_buf), localized);
+        double candidate_pct = ((double)debug->selected_weight * 100.0)
             / (double)debug->total_weight;
-        strnfmt(target_buf, sizeof(target_buf),
-            " pick=%d/%ld target=%s@%s w=%ld(%.2f%%) sf=%.2f mf=%.2f st=%.2f",
+        cptr pick = " pick=%d/%ld target=%s@%s w=%ld(%.2f%%) sf=%.2f mf=%.2f st=%.2f";
+        strnfmt(target_buf, sizeof(target_buf), localized ? log_text(pick) : pick,
             debug->selection_roll, debug->total_weight, debug->selected_name,
             slot_buf, debug->selected_weight, candidate_pct,
             debug->slot_factor, debug->material_factor, debug->stack_factor);
     }
 
-    acid_buf[0] = '\0';
     if (debug->acid_roll_made)
     {
-        strnfmt(acid_buf, sizeof(acid_buf), " acid=%d/100->%s",
-            debug->acid_roll + 1,
-            (debug->acid_roll < ELEMENTAL_ACID_REDUCTION_PERCENT) ? "corrode"
-                                                                   : "destroy");
+        cptr action = debug->acid_roll < ELEMENTAL_ACID_REDUCTION_PERCENT ? "corrode" : "destroy";
+        strnfmt(acid_buf, sizeof(acid_buf), elemental_roll_term(" acid=%d/100->%s", localized),
+            debug->acid_roll + 1, elemental_roll_term(action, localized));
     }
 
-    threshold_pct = (double)debug->threshold / 10000.0;
-    strnfmt(buf, sizeof(buf),
-        "[Elem %s] raw=%d/%d..%d hp=%d cdf=%.1f%% q=%.3f hurt=%.3f chance=%.4f%% %s cand=%d%s%s -> %s",
-        elemental_attack_name(debug->attack_type), debug->raw_dam, debug->min_raw,
-        debug->max_raw, debug->hp_dam, debug->roll_cdf * 100.0,
-        debug->q_factor, debug->hurt_factor,
-        threshold_pct, gate_buf, debug->candidate_count, target_buf, acid_buf,
-        debug->outcome);
-    msg_print(buf);
+    strnfmt(buf, size, fmt, elemental_roll_term(elemental_attack_name(debug->attack_type), localized),
+        debug->raw_dam, debug->min_raw, debug->max_raw, debug->hp_dam,
+        debug->roll_cdf * 100.0, debug->q_factor, debug->hurt_factor,
+        (double)debug->threshold / 10000.0, gate_buf, debug->candidate_count,
+        target_buf, acid_buf, elemental_roll_term(debug->outcome, localized));
+}
+
+static void elemental_debug_emit(const elemental_item_debug_info* debug)
+{
+    if (!debug || !debug->enabled || !debug->outcome) return;
+    cptr fmt = "[Elem %s] raw=%d/%d..%d hp=%d cdf=%.1f%% q=%.3f hurt=%.3f chance=%.4f%% %s cand=%d%s%s -> %s";
+    cptr translated = ui_message_text(fmt);
+    char original[1024], localized[1024];
+    elemental_debug_format(original, sizeof(original), debug, fmt, false);
+    if (translated == fmt)
+        msg_print(original);
+    else
+    {
+        elemental_debug_format(localized, sizeof(localized), debug, translated, true);
+        msg_print_localized(original, localized);
+    }
 }
 
 bool elemental_attack_destroys_object(int attack_type, const object_type* o_ptr)
@@ -900,22 +873,28 @@ static int elemental_attack_probability_per_million(int attack_type,
 
 static void elemental_debug_emit_size_summary(int attack_type, int raw_dam,
     int min_raw, int max_raw, int hp_dam, double cdf, double q_squared,
-    double hurt, double chance, int total, int remaining, cptr outcome)
+    double hurt, double chance, int total, int remaining, cptr outcome, cptr detail)
 {
-    char buf1[192];
-    char buf2[192];
-
     if (!show_elemental_item_rolls || !outcome)
         return;
 
-    strnfmt(buf1, sizeof(buf1),
-        "[Elem %s] raw=%d/%d..%d hp=%d cdf=%.1f%% q2=%.3f hurt=%.3f chance=%.4f%%",
-        elemental_attack_name(attack_type), raw_dam, min_raw, max_raw, hp_dam,
+    cptr roll = "[Elem %s] raw=%d/%d..%d hp=%d cdf=%.1f%% q2=%.3f hurt=%.3f chance=%.4f%%";
+    cptr summary = "[Elem %s] total=%d remaining=%d -> %s";
+    cptr name = elemental_attack_name(attack_type);
+    cptr roll_fmt = ui_message_text(roll);
+    cptr summary_fmt = ui_message_text(summary);
+    char english[512], translated[512];
+    strnfmt(english, sizeof(english), roll, name, raw_dam, min_raw, max_raw, hp_dam,
         cdf * 100.0, q_squared, hurt, chance * 100.0);
-    strnfmt(buf2, sizeof(buf2), "[Elem %s] total=%d remaining=%d -> %s",
-        elemental_attack_name(attack_type), total, remaining, outcome);
-    msg_print(buf1);
-    msg_print(buf2);
+    strnfmt(translated, sizeof(translated), roll_fmt, elemental_roll_term(name, roll_fmt != roll),
+        raw_dam, min_raw, max_raw, hp_dam, cdf * 100.0, q_squared, hurt, chance * 100.0);
+    msg_print_localized(english, translated);
+
+    bool local = summary_fmt != summary;
+    strnfmt(english, sizeof(english), summary, name, total, remaining, outcome);
+    strnfmt(translated, sizeof(translated), summary_fmt, elemental_roll_term(name, local),
+        total, remaining, local && detail ? detail : elemental_roll_term(outcome, local));
+    msg_print_localized(english, translated);
 }
 
 static bool elemental_attack_matches_object_material(int attack_type,
@@ -1280,7 +1259,7 @@ static void elemental_remove_quantity_from_candidate(
 static void elemental_destroy_candidate_quantity(
     const elemental_item_candidate* candidate, int attack_type, int amount)
 {
-    char o_name[80];
+    char o_name[512];
     int original_number;
 
     if (!candidate || !candidate->o_ptr || (amount <= 0))
@@ -1565,7 +1544,6 @@ static void elemental_attack_affect_multiple_items(int attack_type,
     int reduced_size = 0;
     int resisted = 0;
     int resisted_size = 0;
-    char outcome[80];
 
     if (hp_dam <= 0)
         return;
@@ -1574,7 +1552,7 @@ static void elemental_attack_affect_multiple_items(int attack_type,
     if (cdf <= 0.50)
     {
         elemental_debug_emit_size_summary(attack_type, raw_dam, min_raw,
-            max_raw, hp_dam, cdf, 0.0, 0.0, 0.0, 0, 0, "cdf<=50%");
+            max_raw, hp_dam, cdf, 0.0, 0.0, 0.0, 0, 0, "cdf<=50%", NULL);
         return;
     }
 
@@ -1594,7 +1572,7 @@ static void elemental_attack_affect_multiple_items(int attack_type,
     {
         elemental_debug_emit_size_summary(attack_type, raw_dam, min_raw,
             max_raw, hp_dam, cdf, q_squared, hurt, chance, 0, 0,
-            "no trigger");
+            "no trigger", NULL);
         return;
     }
 
@@ -1603,7 +1581,7 @@ static void elemental_attack_affect_multiple_items(int attack_type,
         msg_print("Luckily, nothing was damaged.");
         elemental_debug_emit_size_summary(attack_type, raw_dam, min_raw,
             max_raw, hp_dam, cdf, q_squared, hurt, chance, 0, 0,
-            "hurt roll failed");
+            "hurt roll failed", NULL);
         return;
     }
 
@@ -1629,7 +1607,7 @@ static void elemental_attack_affect_multiple_items(int attack_type,
 
                     elemental_debug_emit_size_summary(attack_type, raw_dam,
                         min_raw, max_raw, hp_dam, cdf, q_squared, hurt, chance,
-                        0, 0, "shield blocked");
+                        0, 0, "shield blocked", NULL);
                     return;
                 }
 
@@ -1643,7 +1621,7 @@ static void elemental_attack_affect_multiple_items(int attack_type,
     if (total <= 0)
     {
         elemental_debug_emit_size_summary(attack_type, raw_dam, min_raw,
-            max_raw, hp_dam, cdf, q_squared, hurt, chance, 0, 0, "no total");
+            max_raw, hp_dam, cdf, q_squared, hurt, chance, 0, 0, "no total", NULL);
         return;
     }
 
@@ -1651,7 +1629,7 @@ static void elemental_attack_affect_multiple_items(int attack_type,
     {
         elemental_item_candidate candidate;
         int amount;
-        char o_name[80];
+        char o_name[512];
 
         if (!elemental_select_size_candidate(attack_type, total, &candidate,
                 NULL, NULL, NULL))
@@ -1699,12 +1677,17 @@ static void elemental_attack_affect_multiple_items(int attack_type,
         destroyed_size += candidate.unit_size;
     }
 
-    strnfmt(outcome, sizeof(outcome),
-        "destroyed=%d(size=%d) reduced=%d(size=%d) resisted=%d(size=%d)",
-        destroyed, destroyed_size, reduced, reduced_size, resisted,
-        resisted_size);
-    elemental_debug_emit_size_summary(attack_type, raw_dam, min_raw, max_raw,
-        hp_dam, cdf, q_squared, hurt, chance, total_budget, total, outcome);
+    if (show_elemental_item_rolls)
+    {
+        cptr fmt = "destroyed=%d(size=%d) reduced=%d(size=%d) resisted=%d(size=%d)";
+        char outcome[256], detail[256];
+        strnfmt(outcome, sizeof(outcome), fmt,
+            destroyed, destroyed_size, reduced, reduced_size, resisted, resisted_size);
+        strnfmt(detail, sizeof(detail), log_text(fmt),
+            destroyed, destroyed_size, reduced, reduced_size, resisted, resisted_size);
+        elemental_debug_emit_size_summary(attack_type, raw_dam, min_raw, max_raw,
+            hp_dam, cdf, q_squared, hurt, chance, total_budget, total, outcome, detail);
+    }
 }
 
 static bool elemental_slot_uses_pack_like_factor(int slot,
@@ -2113,7 +2096,7 @@ static cptr elemental_corrode_candidate(const elemental_item_candidate* candidat
     object_type* source = candidate->o_ptr;
     object_type split;
     int original_number = source->number;
-    char o_name[80];
+    char o_name[512];
 
     object_desc(o_name, sizeof(o_name), source, false, 3);
 
@@ -2178,7 +2161,7 @@ static cptr elemental_destroy_candidate(
     object_type split;
     object_type* target = source;
     int original_number = source->number;
-    char o_name[80];
+    char o_name[512];
 
     object_desc(o_name, sizeof(o_name), source, false, 3);
 
@@ -2942,7 +2925,7 @@ bool apply_disenchant(int mode)
 
     object_kind* k_ptr;
 
-    char o_name[80];
+    char o_name[512];
 
     /* Unused parameter */
     (void)mode;

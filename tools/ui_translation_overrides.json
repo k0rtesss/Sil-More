@@ -700,7 +700,7 @@
     " k0rtess and sinefabula.": " k0rtess 和 sinefabula.",
     "auto ": "自动 ",
     "Choices": "可选项",
-    "V(qt)": "V(qt)"
+    "V(qt)": "容(qt)"
   },
   "ja": {
     "Options": "設定",
@@ -739,7 +739,7 @@
     " k0rtess and sinefabula.": " k0rtess と sinefabula。",
     "auto ": "自動 ",
     "Choices": "選択肢",
-    "V(qt)": "V(qt)"
+    "V(qt)": "容(qt)"
   },
   "ko": {
     "Options": "설정",
@@ -772,12 +772,12 @@
     "Erase everything and restart": "모두 지우고 다시 시작",
     "Erase everything and close app": "모두 지우고 앱 닫기",
     "Keep everything unchanged and quit": "모두 그대로 두고 종료",
-    "Save and quit": "저장하고 종료",
-    "All local progress and settings will be erased. Your game ends without saving. The app restarts with first-launch setup. No undo.": "기기 내의 모든 진행 상황과 설정이 지워집니다. 게임은 저장되지 않고 끝납니다. 앱이 첫 실행 설정부터 다시 시작됩니다. 되돌릴 수 없습니다.",
+    "Save and quit": "저장 후 종료",
+    "All local progress and settings will be erased. Your game ends without saving. The app restarts with first-launch setup. No undo.": "이 기기의 모든 진행 상황과 설정이 삭제됩니다. 저장하지 않고 게임을 끝낸 뒤 앱이 첫 실행 설정부터 다시 시작됩니다. 되돌릴 수 없습니다.",
     "Quit with save": "저장 후 종료",
     " k0rtess and sinefabula.": " k0rtess, sinefabula.",
     "auto ": "자동 ",
     "Choices": "선택지",
-    "V(qt)": "V(qt)"
+    "V(qt)": "부피(qt)"
   }
 }

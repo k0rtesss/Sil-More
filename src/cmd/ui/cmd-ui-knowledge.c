@@ -1270,8 +1270,8 @@ static object_type* supply_entry_display_object(const supply_list_entry* entry,
     }
 
     /* The quantity has its own column (or metadata row). Use the
-     * dictionary form for a Cyrillic label without a preceding numeral. */
-    if ((entry->single_item_display || language_is_cyrillic(item_language()))
+     * dictionary form for a translated label without a preceding numeral. */
+    if ((entry->single_item_display || language_has_full_translation(item_language()))
         && o_ptr && fake && o_ptr->k_idx && o_ptr->number > 1)
     {
         if (o_ptr != fake)
@@ -2060,7 +2060,10 @@ static void supply_init_columns(const knowledge_browser_layout* layout,
 
     if (cols->show_turns)
     {
-        col -= 5;
+        /* Three Japanese kana occupy six cells. Keep the header and the
+         * remaining fuel aligned without truncating the last character. */
+        cols->turns_w = MAX(5, MIN(6, supply_text_width(ui_text("Turns"))));
+        col -= cols->turns_w;
         cols->turns_col = col;
         col -= 1;
     }
@@ -2107,9 +2110,22 @@ static void supply_draw_column_labels(const supply_list_columns* cols, int row, 
     if (cols->show_weight)
         supply_put_fitted(cols->weight_col, row, 5, TERM_SLATE, ui_text("Wt"));
     if (cols->show_turns)
-        supply_put_fitted(cols->turns_col, row, 5, TERM_SLATE, ui_text("Turns"));
+        supply_put_fitted(cols->turns_col, row, cols->turns_w, TERM_SLATE, ui_text("Turns"));
     if (cols->show_qty)
-        supply_put_fitted(cols->qty_col, row, 3, TERM_SLATE, ui_text("Qty"));
+        supply_put_fitted(cols->qty_col, row, 4, TERM_SLATE, ui_text("Qty"));
+}
+
+static void supply_draw_turns(const supply_list_columns* cols, int row, byte attr,
+    int turns)
+{
+    char cell[24];
+    if (turns >= 0)
+        strnfmt(cell, sizeof(cell), "%d", turns);
+    else
+        SDL_utf8strlcpy(cell, turns == -2 ? "" : ui_text("inf"), sizeof(cell));
+    int padding = MAX(0, cols->turns_w - supply_text_width(cell));
+    supply_put_fitted(cols->turns_col + padding, row, cols->turns_w - padding,
+        attr, cell);
 }
 
 static int supply_max_name_len(int current_group, supply_list_entry entries[],
@@ -3441,17 +3457,8 @@ static int display_supply_list_wrapped(
 
         if (cols->show_turns)
         {
-            char cell_buf[16];
-            int turns = supply_entry_turns(entry, o_ptr);
-
-            if (turns >= 0)
-                strnfmt(cell_buf, sizeof(cell_buf), "%5d", turns);
-            else if (turns == -2)
-                strnfmt(cell_buf, sizeof(cell_buf), "%5s", "");
-            else
-                strnfmt(cell_buf, sizeof(cell_buf), "%5s", ui_text("inf"));
-            Term_putstr(cols->turns_col, row + used_rows, 5, base_attr,
-                cell_buf);
+            supply_draw_turns(cols, row + used_rows, base_attr,
+                supply_entry_turns(entry, o_ptr));
         }
 
         if (cols->show_qty)
@@ -3709,15 +3716,7 @@ static int display_supply_list(const knowledge_browser_layout* layout, int row,
 
         if (cols->show_turns)
         {
-            int turns = supply_entry_turns(entry, o_ptr);
-
-            if (turns >= 0)
-                strnfmt(cell_buf, sizeof(cell_buf), "%5d", turns);
-            else if (turns == -2)
-                strnfmt(cell_buf, sizeof(cell_buf), "%5s", "");
-            else
-                strnfmt(cell_buf, sizeof(cell_buf), "%5s", ui_text("inf"));
-            Term_putstr(cols->turns_col, y, 5, base_attr, cell_buf);
+            supply_draw_turns(cols, y, base_attr, supply_entry_turns(entry, o_ptr));
         }
 
         if (cols->show_qty)
@@ -4637,8 +4636,10 @@ static bool equipment_entry_is_active_combat(const equipment_list_entry* entry)
 static cptr equipment_entry_active_action_text(
     const equipment_list_entry* entry)
 {
+    /* Confirmation and inline prompts use different catalogue keys.
+     * Keep the English key until the caller selects the required form. */
     return equipment_entry_is_active_combat(entry)
-        ? ui_text("Change setup") : ui_text("Make active");
+        ? "Change setup" : "Make active";
 }
 
 /* In the Off-hand category, loose candidates still equip into that hand.
@@ -5489,7 +5490,7 @@ static int equipment_entry_wrap_take(cptr text, int text_bytes, int width)
     if (bytes == text_bytes || text[bytes] == '\n'
         || text[bytes] == ' ' || text[bytes] == '\t')
         return bytes;
-    return last_space > 0 ? last_space : bytes;
+    return utf8_wrap_boundary(text, text_bytes, bytes, last_space);
 }
 
 static bool equipment_entry_wrap_next(cptr* cursor, int width, char* line,
@@ -6338,7 +6339,7 @@ static cptr equipment_menu_use_action_text(const equipment_list_entry* entry,
         return browser_item_use_action_text(&inventory[entry->equip_idx],
             entry->equip_idx);
     if (entry->item_idx >= QUIVER_INDEX && entry->item_idx < QUIVER_INDEX_END)
-        return entry->equipped ? "Remove" : ui_text("Make active");
+        return entry->equipped ? "Remove" : "Make active";
     obj = equipment_entry_object(entry);
     if (!obj || !obj->k_idx)
         return "Use";
@@ -6351,8 +6352,14 @@ static void supply_copy_prompt_action(char* buffer, size_t size, cptr label)
 
     memcpy(buffer, label, (size_t)len);
     buffer[len] = '\0';
-    if ((unsigned char)buffer[0] < 0x80)
+    /* Only lower an English action key. A translated noun (e.g. Köcher)
+     * or the first word of a storage label keeps its original case. */
+    if (buffer[0] >= 'A' && buffer[0] <= 'Z')
+    {
         buffer[0] = (char)tolower((unsigned char)buffer[0]);
+        if (!streq(ui_language(), "en") && ui_text(buffer) == buffer)
+            buffer[0] = label[0];
+    }
 }
 
 static bool equipment_menu_use_entry(equipment_list_entry* entry,
@@ -10962,7 +10969,7 @@ void do_cmd_knowledge_browser_page(int page)
             {
                 selected_artefact = artefact_idx[state.entry_cur[page]];
                 strnfmt(status, sizeof(status), ui_text("%d artefact%s in %s."),
-                    artefact_cnt, (artefact_cnt == 1 || language_is_cyrillic(ui_language())) ? "" : "s",
+                    artefact_cnt, (artefact_cnt == 1 || language_has_full_translation(ui_language())) ? "" : "s",
                     ui_text(object_group_text[artefact_grp_idx[state.group_cur[page]]]));
             }
             else
@@ -11120,14 +11127,14 @@ void do_cmd_knowledge_browser_page(int page)
                 if ((obj->type == OBJ_NORMAL) && k_info[obj->idx].aware)
                 {
                     strnfmt(status, sizeof(status), ui_text("%d object%s in %s. Recall available."),
-                        object_cnt, (object_cnt == 1 || language_is_cyrillic(ui_language())) ? "" : "s",
+                        object_cnt, (object_cnt == 1 || language_has_full_translation(ui_language())) ? "" : "s",
                         ui_text(object_group_text[object_grp_idx[state.group_cur[page]]]));
                 }
                 else
                 {
                     strnfmt(status, sizeof(status),
                         ui_text("%d object%s in %s. Recall works for identified base items."),
-                        object_cnt, (object_cnt == 1 || language_is_cyrillic(ui_language())) ? "" : "s",
+                        object_cnt, (object_cnt == 1 || language_has_full_translation(ui_language())) ? "" : "s",
                         ui_text(object_group_text[object_grp_idx[state.group_cur[page]]]));
                 }
             }
@@ -12036,7 +12043,7 @@ static void supply_touch_row_prompt(char* buf, size_t buflen, int term_wid,
 {
     char full[256];
     char compact[256];
-    const char* variants[4];
+    char row[256];
     cptr action;
 
     if (!buf || buflen == 0)
@@ -12047,10 +12054,11 @@ static void supply_touch_row_prompt(char* buf, size_t buflen, int term_wid,
     strnfmt(full, sizeof(full), ui_text("Swipe left/right tabs; tap a row to %s"),
         action);
     strnfmt(compact, sizeof(compact), ui_text("Swipe tabs; tap row: %s"), action);
-    variants[0] = full;
-    variants[1] = compact;
-    variants[2] = ui_text("Tap row to act");
-    variants[3] = ui_text("Tap row");
+    /* Keep the action visible even if the swipe hint is too wide.
+     * The same row can inspect, use, drop or destroy the selected item. */
+    strnfmt(row, sizeof(row), "%s: %s", ui_text("Tap row"), action);
+    const char* variants[] = { full, compact, row, action,
+        ui_text("Tap row to act"), ui_text("Tap row") };
     terminal_prompt_pick_variant(buf, buflen, term_wid, false, variants,
         N_ELEMENTS(variants));
 }
@@ -15466,7 +15474,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 ui_menu_click_add_touch_button(SUPPLY_CLICK_PRESET_SAVE,
                     ui_text("Save"), TERM_DARK);
                 ui_menu_click_add_touch_button(SUPPLY_CLICK_PRESET_NAME,
-                    "Name", TERM_DARK);
+                    language_is_cjk(ui_language()) ? ui_text("Rename") : "Name", TERM_DARK);
                 ui_menu_click_add_touch_button(SUPPLY_CLICK_PRESET_CLEAR,
                     ui_text("Clear"), TERM_DARK);
             }

@@ -1045,19 +1045,9 @@ void monster_death(int m_idx)
     /* If the player kills a Unique, write a note. */
     if (r_ptr->flags1 & RF1_UNIQUE)
     {
-        char note2[120];
-        char real_name[120];
-
-        /* Get the monster's real name for the notes file */
-        monster_desc_race(real_name, sizeof(real_name), m_ptr->r_idx);
-
-        /* Write note */
-        if (monster_nonliving(r_ptr))
-            SDL_strlcpy(note2, format("Destroyed %s", real_name), sizeof(note2));
-        else
-            SDL_strlcpy(note2, format("Slew %s", real_name), sizeof(note2));
-
-        do_cmd_note(note2, p_ptr->depth);
+        /* Use the same canonical spelling as the encounter record. */
+        cptr note = monster_nonliving(r_ptr) ? "Destroyed %s" : "Slew %s";
+        do_cmd_note(format(note, r_name + r_ptr->name), p_ptr->depth);
     }
 
     /* Update monster list window */

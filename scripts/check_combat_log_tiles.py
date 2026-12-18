@@ -208,10 +208,11 @@ int main(int argc, char **argv)
     Term->xtra_hook=fixture_xtra;Term->curs_hook=fixture_cursor;
     Term->wipe_hook=callback_sdl_wipe;Term->text_hook=callback_sdl_text;
     Term->pict_hook=callback_sdl_pict;
-    const int widths[]={12,30,40,80,120};
-    for(int big=0;big<2;big++)for(int ascii=0;ascii<2;ascii++)
-        for(int double_tile=0;double_tile<2;double_tile++)for(int scenario=0;scenario<8;scenario++)
-            for(size_t i=0;i<N_ELEMENTS(widths);i++)check(widths[i],big,double_tile,ascii,scenario);
+    view->cols=80;view->rows=24;view->term_ready=true;
+    view->canvas=SDL_CreateTexture(g_state.renderer,SDL_PIXELFORMAT_RGBA8888,
+        SDL_TEXTUREACCESS_TARGET,800,480);
+    log_history_grid=sdl_menu_grid_text_reset(true);
+    assert(log_history_grid);
     /* Notes have a separate backing array. A stale combat entry at the same
      * index must not make their prose use combat's byte-cell row budget. */
     /* A Japanese monster name occupies 16 display columns, 24 UTF-8 bytes.
@@ -223,6 +224,18 @@ int main(int argc, char **argv)
     assert(log_history_wrapped_entry_rows(LOG_HISTORY_FILTER_NOTES,0,12)==2);
     assert(log_history_wrapped_entry_rows(LOG_HISTORY_FILTER_NOTES,0,16)==2);
     assert(log_history_wrapped_entry_rows(LOG_HISTORY_FILTER_NOTES,0,17)==1);
+    /* A one-row note must leave the following terminal row untouched. */
+    assert(Term_resize(17,24)==0);
+    Term_putstr(0,3,-1,TERM_WHITE,"next");
+    log_history_draw_wrapped_slice(2,17,TERM_WHITE,note,NULL,0,1);
+    assert(!memcmp(Term->scr->c[3],"next",4));
+    log_history_grid=sdl_menu_grid_text_reset(false);
+    assert(log_history_wrapped_entry_rows(LOG_HISTORY_FILTER_NOTES,0,17)==2);
+    SDL_DestroyTexture(view->canvas);view->canvas=NULL;
+    const int widths[]={12,30,40,80,120};
+    for(int big=0;big<2;big++)for(int ascii=0;ascii<2;ascii++)
+        for(int double_tile=0;double_tile<2;double_tile++)for(int scenario=0;scenario<8;scenario++)
+            for(size_t i=0;i<N_ELEMENTS(widths);i++)check(widths[i],big,double_tile,ascii,scenario);
     puts("Combat full log: overlay values/colors, SDL icons, narrow wrapping, font sizes, double tiles, misses, no-damage/combined attacks, resisted/vulnerable breath, poison, highlights and slices: PASS");
     return 0;
 }

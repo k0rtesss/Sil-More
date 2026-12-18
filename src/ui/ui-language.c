@@ -4,6 +4,7 @@
 #include "externs.h"
 #include "fs/path.h"
 #include "log/log.h"
+#include "support/utf8.h"
 #include "tutorial/tutorial.h"
 
 typedef struct ui_catalogue_index {
@@ -25,6 +26,7 @@ typedef struct ui_catalogue {
     ui_catalogue_index effects;
     ui_catalogue_index narrative;
     ui_catalogue_index emberfall;
+    ui_catalogue_index hint_terms;
     bool attempted;
     serial_catalogue monsters;
     serial_catalogue characters;
@@ -150,11 +152,13 @@ static void clear_catalogue(ui_catalogue *catalogue)
     free(catalogue->effects.entries);
     free(catalogue->narrative.entries);
     free(catalogue->emberfall.entries);
+    free(catalogue->hint_terms.entries);
     catalogue->strings = (ui_catalogue_index){0};
     catalogue->messages = (ui_catalogue_index){0};
     catalogue->effects = (ui_catalogue_index){0};
     catalogue->narrative = (ui_catalogue_index){0};
     catalogue->emberfall = (ui_catalogue_index){0};
+    catalogue->hint_terms = (ui_catalogue_index){0};
     cJSON_Delete(catalogue->document);
     catalogue->document = NULL;
 }
@@ -224,6 +228,7 @@ static const ui_catalogue *load_catalogue(size_t index)
         index_optional(&catalogue->effects, document, "effects", code, PLAIN_TEXT);
         index_optional(&catalogue->narrative, document, "narrative", code, UI_FORMAT);
         index_optional(&catalogue->emberfall, document, "emberfall", code, UI_FORMAT);
+        index_optional(&catalogue->hint_terms, document, "hint_terms", code, PLAIN_TEXT);
     }
     return catalogue;
 }
@@ -247,6 +252,32 @@ bool language_is_cyrillic(const char *code)
     return streq(code, "ru") || streq(code, "uk") || streq(code, "bg");
 }
 
+bool language_is_cjk(const char *code)
+{
+    return streq(code, "ja") || streq(code, "ko") || streq(code, "zh");
+}
+
+/* Item properties and monster recall assemble prose from coloured fragments.
+ * The UI controls their punctuation, independently of the name catalogue. */
+bool ui_uses_ideographic_punctuation(void)
+{
+    const char *code = ui_language();
+    return streq(code, "ja") || streq(code, "zh");
+}
+
+const char *ui_sentence_end(void)
+{
+    return ui_uses_ideographic_punctuation() ? "。  " : ".  ";
+}
+
+/* Romanian links a quantity to the following noun with "de" from
+ * twenty onwards, except when the final two digits are 01 through 19. */
+bool language_count_needs_de(const char *code, int count)
+{
+    return streq(code, "ro") && count >= 20
+        && (count % 100 == 0 || count % 100 >= 20);
+}
+
 const char *ui_language(void)
 {
     size_t count;
@@ -267,6 +298,13 @@ static size_t find_language_index(const char *code)
         if (streq(code, locales[i].code)) return i;
     }
     return 0;
+}
+
+/* Every selectable translation ships the content catalogues and inline
+ * help. English and unknown codes keep the original English formatting. */
+bool language_has_full_translation(const char *code)
+{
+    return find_language_index(code) != 0;
 }
 
 static void show_language(size_t next)
@@ -379,32 +417,61 @@ const char *character_display_name(int id, const char *saved_name)
 
 /* Only the forge's default "of <hero>" is a template. Keep the saved suffix
  * in its original form so changing languages never renames an artefact. */
-void character_forged_name(char *out, size_t size, const char *stored)
+bool character_forged_name(char *out, size_t size, const char *stored)
 {
-    if (p_ptr && op_ptr && language_is_cyrillic(item_language())
-        && prefix(stored, "of ") && streq(stored + 3, op_ptr->full_name))
+    return character_forged_name_for(out, size, stored, p_ptr ? p_ptr->pcharacter : -1,
+        p_ptr && op_ptr ? op_ptr->full_name : NULL);
+}
+
+bool character_forged_name_for(char *out, size_t size, const char *stored,
+    int id, const char *saved_name)
+{
+    if (saved_name && *saved_name && language_has_full_translation(item_language())
+        && prefix(stored, "of ") && streq(stored + 3, saved_name))
     {
-        int id = p_ptr->pcharacter;
-        if (streq(item_language(), "bg"))
+        cptr display = character_display_name(id, saved_name);
+        /* These possessives attach to the displayed name, including a
+         * custom name. The stored English owner remains unchanged. */
+        cptr particle = streq(item_language(), "ja") ? "の"
+            : streq(item_language(), "ko") ? "의"
+            : streq(item_language(), "zh") ? "之" : NULL;
+        if (particle)
         {
-            strnfmt(out, size, "на %s", character_display_name(id, op_ptr->full_name));
-            return;
+            strnfmt(out, size, "%s%s", display, particle);
+            return true;
         }
-        if (character_exists(id) && streq(op_ptr->full_name, c_name + c_info[id].name)
+        if (streq(item_language(), "hu"))
+        {
+            /* Match the item catalogue's parenthesized owner labels.
+             * A Hungarian possessive suffix belongs to the item noun. */
+            strnfmt(out, size, "(%s)", display);
+            return false;
+        }
+        if (streq(item_language(), "bg") || streq(item_language(), "es")
+            || streq(item_language(), "pt"))
+        {
+            strnfmt(out, size, "%s %s", streq(item_language(), "bg") ? "на" : "de",
+                display);
+            return false;
+        }
+        if (character_exists(id) && streq(saved_name, c_name + c_info[id].name)
             && streq(character_language(), item_language()))
         {
             const char *owner = character_field(id, "genitive");
             if (owner)
             {
                 SDL_utf8strlcpy(out, owner, size);
-                return;
+                return streq(item_language(), "da") || streq(item_language(), "de")
+                    || streq(item_language(), "nb") || streq(item_language(), "fi")
+                    || streq(item_language(), "sv") || streq(item_language(), "tr");
             }
         }
         /* There is no reliable declension for a custom character name. */
-        strnfmt(out, size, "«%s»", character_display_name(id, op_ptr->full_name));
-        return;
+        strnfmt(out, size, "«%s»", display);
+        return false;
     }
     SDL_utf8strlcpy(out, stored, size);
+    return false;
 }
 
 void character_format_title(char *out, size_t size, int id, const char *saved_name)
@@ -414,10 +481,19 @@ void character_format_title(char *out, size_t size, int id, const char *saved_na
         return;
     }
     const char *name = c_name + c_info[id].name;
-    if (!saved_name || streq(saved_name, name)) {
-        const char *title = character_field(id, "title");
-        if (title) {
-            SDL_strlcpy(out, title, size);
+    const char *title = character_field(id, "title");
+    if (title) {
+        if (!saved_name || streq(saved_name, name)) {
+            SDL_utf8strlcpy(out, title, size);
+            return;
+        }
+        /* A renamed hero keeps the translated epithet, which can come
+         * before the name. Never interpret a player's name as a format. */
+        cptr original = character_field(id, "name");
+        cptr at = original ? strstr(title, original) : NULL;
+        if (at && !strstr(at + strlen(original), original)) {
+            strnfmt(out, size, "%.*s%s%s", (int)(at - title), title,
+                saved_name, at + strlen(original));
             return;
         }
     }
@@ -481,6 +557,19 @@ const char *monster_display_name(int r_idx)
 {
     const char *name = monster_field(r_idx, "name");
     return name ? name : lore_text(r_name + r_info[r_idx].name);
+}
+
+/* A label such as "Wolf" can have different forms in running text.
+ * Only use these when the sentence and monster name share a language.
+ * The ordinary display name is still used for lists and mixed settings. */
+const char *monster_log_name(int r_idx, bool indefinite)
+{
+    if (streq(monster_language(), log_language()))
+    {
+        const char *phrase = monster_field(r_idx, indefinite ? "indefinite" : "definite");
+        if (phrase) return phrase;
+    }
+    return monster_display_name(r_idx);
 }
 
 const char *monster_translated_description(int r_idx, bool minimum)
@@ -567,7 +656,12 @@ const char *ability_display_lore(const ability_type *ability)
 const char *ability_broken_oath_text(const ability_type *ability, int oath_id, bool dead)
 {
     cptr source = dead ? oath_death_message(oath_id) : oath_permanent_message(oath_id);
-    if (op_ptr && op_ptr->opt[OPT_generic]) return ability_story_text(source);
+    /* The event, journal and ability panel describe the same consequence.
+     * Prefer its story translation, including the selected world's wording.
+     * Older ability packs also have a standalone copy for the original story. */
+    cptr story = ability_story_text(source);
+    if (story != source || !ability || (op_ptr && op_ptr->opt[OPT_generic]))
+        return story;
     return ability_field(ability, dead ? "death" : "broken", source);
 }
 
@@ -618,7 +712,8 @@ const char *item_translation(const char *key, bool description)
     return text != key ? text : NULL;
 }
 
-/* K, A, E and F use the serials from the source templates. M selects
+/* K, A, E and F use the serials from the source templates. P gives the
+ * Romanian possessive article or Turkish possessed noun. M selects
  * minimum lore. G overrides only entries changed by Generic Fantasy. */
 const char *item_entry(const char *prefix, int id, bool description)
 {
@@ -636,6 +731,26 @@ const char *item_text(const char *english)
 {
     const char *text = item_translation(english, false);
     return text ? text : english;
+}
+
+/* Preserve proper nouns at the start of phrases such as the Finnish
+ * "Fëanorin lamppu", even after a number or another owner's name. */
+void item_lowercase_initial(char *name, size_t size)
+{
+    const ui_catalogue *catalogue = catalogue_for(item_language_index);
+    if (catalogue && catalogue->items) {
+        const cJSON *words = cJSON_GetObjectItemCaseSensitive(catalogue->items, "proper_initials");
+        const cJSON *word;
+        size_t length = strcspn(name, " ");
+        cJSON_ArrayForEach(word, words) {
+            if (cJSON_IsString(word) && strlen(word->valuestring) == length
+                && !strncmp(name, word->valuestring, length)) return;
+        }
+    }
+    if (streq(item_language(), "tr"))
+        utf8_turkish_initial_case(name, size, false);
+    else
+        utf8_initial_case(name, false);
 }
 
 void disease_remedy_list(char *out, size_t size, cptr specific, cptr conjunction)
@@ -710,6 +825,14 @@ static const char *catalogue_story(size_t index, const char *english)
 const char *ui_story_text(const char *english)
 {
     return catalogue_story(language_index, english);
+}
+
+const char *ui_hint_terms(const char *english)
+{
+    const ui_catalogue *catalogue = load_catalogue(language_index);
+    if (!catalogue || !english) return NULL;
+    const char *terms = find_text(&catalogue->hint_terms, english);
+    return terms != english ? terms : NULL;
 }
 
 const char *ability_story_text(const char *english)

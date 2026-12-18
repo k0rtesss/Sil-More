@@ -31,6 +31,11 @@ extern size_t strnfmt(char* buf, size_t max, cptr fmt, ...);
  */
 extern void strnfcat(char* str, size_t max, size_t* end, cptr fmt, ...);
 
+/* After a printf or story field, resolve any Korean particle in the
+ * template. Returns the first unconsumed character in the template. */
+extern cptr format_append_particle(char* dest, size_t size, size_t* used,
+    cptr next, cptr word);
+
 /*
  * Format into a static buffer (NOT thread-safe, but compatible with old code)
  * 

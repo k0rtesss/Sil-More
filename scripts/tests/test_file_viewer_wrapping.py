@@ -14,7 +14,7 @@ viewer = (ROOT / "src/ui/file-viewer.c").read_text()
 utf8 = (ROOT / "src/support/utf8.c").read_text()
 utf8 = "\n".join(line for line in utf8.splitlines() if not line.startswith("#include"))
 case = (ROOT / "src/support/utf8.h").read_text()
-utf8 += "\n" + case[case.index("static inline void utf8_cyrillic_initial_case"):case.index("#endif")]
+utf8 += "\n" + case[case.index("static inline void utf8_initial_case"):case.index("#endif")]
 helpers = viewer[viewer.index("static void string_lower"):viewer.index("static void file_viewer_prompt_label")]
 functions = viewer[viewer.index("typedef struct file_viewer_redraw"):]
 harness = r"""
@@ -117,6 +117,21 @@ static void write_file(cptr content) {
     FILE *f=fopen("viewer.txt","wb");assert(f);fputs(content,f);fclose(f);
 }
 int main(void) {
+    /* A bullet must not take up a whole row when the prose has no
+     * spaces. Leave punctuation with its text and dice notation intact. */
+    viewer_grid=true;
+    cptr jp="- 能力を選ぶ。次へ";
+    assert(file_viewer_wrap_length(jp,strlen(jp),10)==strlen("- 能力を選"));
+    assert(file_viewer_wrap_length(jp,strlen(jp),12)==strlen("- 能力を選"));
+    cptr zh="选择「技能」并确认。";
+    assert(file_viewer_wrap_length(zh,strlen(zh),6)==strlen("选择"));
+    assert(file_viewer_wrap_length(zh,strlen(zh),10)==strlen("选择「技"));
+    cptr formula="命中2d10ダメージ";
+    assert(file_viewer_wrap_length(formula,strlen(formula),7)==strlen("命中"));
+    cptr ko="장비를 선택하세요";
+    assert(file_viewer_wrap_length(ko,strlen(ko),10)==strlen("장비를 "));
+    viewer_grid=false;
+
     /* A single source line spans several pages; every byte remains reachable. */
     char long_text[2401],input[1024];
     memset(long_text,'x',2400);long_text[2399]='Z';long_text[2400]=0;
@@ -153,6 +168,9 @@ int main(void) {
     answer="ґєіїѝ";write_file("аҐЄІЇЍб\n");
     reset("&\033",10,8);show_file("viewer.txt","Test",0);
     assert(highlighted==1&&!strcmp(runs[2],"аҐЄІЇЍб"));
+    answer="šíp";write_file("č. ŠÍPŮ\n");
+    reset("&\033",10,8);show_file("viewer.txt","Test",0);
+    assert(highlighted==3&&!strcmp(runs[2],"č. ŠÍPŮ"));
     grid_available=false;
     big=true;
 

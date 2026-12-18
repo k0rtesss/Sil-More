@@ -167,6 +167,7 @@ def main():
         "@CMakeFiles/sil-more.dir/includes_C.rsp",
         "-I", str(OUT),
         str(ROOT / "scripts/tests/generic-lore-test.c"), str(ROOT / "src/lore.c"),
+        str(ROOT / "src/format.c"),
         str(ROOT / "src/cJSON.c"), str(ROOT / "src/tables.c"),
         str(BUILD / "_deps/SDL/libSDL3.dll.a"), "-o", str(exe)
     ], cwd=BUILD, env=env, check=True)

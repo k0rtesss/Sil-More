@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check production formatter bounds and Angband formatting extensions."""
 from pathlib import Path
+import json
 import os
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,6 +12,7 @@ OUT = ROOT / "scripts/output/format-bounds-check"
 
 HARNESS = r'''
 #include "format.h"
+#include "support/utf8.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
@@ -40,6 +43,29 @@ int main(void)
     }
 
     char output[80];
+    /* A short screen can move a long lesson beneath its heading into one
+     * scrolling document. Do not lose any bytes beyond the first 1 KiB. */
+    char lesson[4096] = "한", document[4352];
+    for (int i = 0; i < 510; ++i) strcat(lesson, "説明");
+    strcat(lesson, "검");
+    size_t written = strnfmt(document, sizeof(document), "%s\n%s을(를) 확인", "제목", lesson);
+    assert(written == strlen("제목\n") + strlen(lesson) + strlen("을 확인"));
+    assert(strstr(document, lesson) && strstr(document, "검을 확인"));
+    assert(strnfmt(document, sizeof(document), "%^s", lesson) == strlen(lesson));
+    assert(!strcmp(document, lesson));
+    char tight[] = "Işık";
+    utf8_turkish_initial_case(tight, sizeof(tight), false);
+    assert(strcmp(tight, "Işık") == 0);
+    strcpy(output, "ışık");
+    utf8_turkish_initial_case(output, sizeof(output), true);
+    assert(strcmp(output, "Işık") == 0);
+    utf8_turkish_initial_case(output, sizeof(output), false);
+    assert(strcmp(output, "ışık") == 0);
+    strcpy(output, "inci");
+    utf8_turkish_initial_case(output, sizeof(output), true);
+    assert(strcmp(output, "İnci") == 0);
+    utf8_turkish_initial_case(output, sizeof(output), false);
+    assert(strcmp(output, "inci") == 0);
     size_t count = 0;
     strnfmt(output, sizeof(output), "%^s %.*s %+d %lu %% %n",
         "  dragon", 3, "flight", -4, 1234567890ul, &count);
@@ -54,16 +80,95 @@ int main(void)
     assert(strcmp(output, "Моргот Жар 影") == 0);
     strnfmt(output, sizeof(output), "%^s %^s %^s %^s %^s", "ґанок", "є", "і", "їжак", "ѝ");
     assert(strcmp(output, "Ґанок Є І Їжак Ѝ") == 0);
+    strnfmt(output, sizeof(output), "%^s %^s %^s %^s %^s %^s", "  červ", "řeka", "žár", "úder", "šachta", "ďas");
+    assert(strcmp(output, "  Červ Řeka Žár Úder Šachta Ďas") == 0);
+    strnfmt(output, sizeof(output), "%^s %^s %^s %^s %^s %^s", "ø", "ł", "ț", "ő", "ÿ", "ß");
+    assert(strcmp(output, "Ø Ł Ț Ő Ÿ ß") == 0);
+    strnfmt(output, sizeof(output), "%^s이(가) %s을(를) 공격합니다.", "오르크", "늑대");
+    assert(!strcmp(output, "오르크가 늑대를 공격합니다."));
+    strnfmt(output, sizeof(output), "%s은(는) %s와(과) %s(으)로", "활", "검", "길");
+    assert(!strcmp(output, "활은 검과 길로"));
+    strnfmt(output, sizeof(output), "%s은(는) %s과(와) %s(으)로", "노래", "도끼", "방패");
+    assert(!strcmp(output, "노래는 도끼와 방패로"));
+    strnfmt(output, sizeof(output), "'%s'(이)라고 [%s]을(를) %s이(가)", "불굴", "B", "검 (+1) [2] {a}");
+    assert(!strcmp(output, "'불굴'이라고 [B]를 검 (+1) [2] {a}이"));
+    strnfmt(output, sizeof(output), "%s을(를) %d(으)로, %d(으)로 %d이(가)",
+        "강화 도끼 (+1,2d6)", 7, 6, 2);
+    assert(!strcmp(output, "강화 도끼 (+1,2d6)를 7로, 6으로 2가"));
+    strnfmt(output, sizeof(output), "%s", "서명: 이(가) %s을(를)");
+    assert(!strcmp(output, "서명: 이(가) %s을(를)"));
+    strnfmt(output, 6, "%s을(를)", "검");
+    assert(!strcmp(output, "검"));
+    /* All 11,172 precomposed Hangul syllables, including the ㄹ exception. */
+    for (unsigned cp = 0xac00; cp <= 0xd7a3; ++cp) {
+        char word[] = { (char)(0xe0 | cp >> 12), (char)(0x80 | (cp >> 6 & 63)),
+            (char)(0x80 | (cp & 63)), 0 };
+        unsigned final = (cp - 0xac00) % 28;
+        strnfmt(output, sizeof(output), "%s(으)로", word);
+        assert(!strcmp(output + 3, !final || final == 8 ? "로" : "으로"));
+        strnfmt(output, sizeof(output), "%s이(가)", word);
+        assert(!strcmp(output + 3, final ? "이" : "가"));
+    }
+    /* KOREAN_CATALOGUE */
     puts("Formatter zero-capacity, wide numeric fields, canaries, extensions and append: PASS");
     return 0;
 }
 '''
 
 
+def korean_catalogue_checks():
+    """Exercise the actual printf translations with three different endings.
+
+    Story slots such as {SITE} are exercised by the archived-clue test.
+    """
+    pack = json.loads((ROOT / "lib/help/ui.ko.json").read_bytes())
+    forms = {"이(가)": ("가", "이", "이"), "을(를)": ("를", "을", "을"),
+             "은(는)": ("는", "은", "은"), "과(와)": ("와", "과", "과"),
+             "와(과)": ("와", "과", "과"), "(으)로": ("로", "로", "으로"),
+             "(이)라": ("라", "이라", "이라")}
+    marker = "|".join(re.escape(s) for s in forms)
+    printf = re.compile(r"%(\^?s|l?d|1d|c)([’”'\"\])」]*)(?:" + f"({marker}))?")
+    lines = ["char full[4096];"]
+    count = 0
+    for group in ("strings", "messages", "effects", "narrative", "emberfall"):
+        for value in pack[group].values():
+            if not re.search(marker, value):
+                continue
+            if "%" not in value and re.search(r"\{\w+\}(?:" + marker + ")", value):
+                continue
+            assert "%" in value, (group, value)
+            for idx, (name, number) in enumerate((("도끼", 2), ("길", 7), ("검", 6))):
+                args = []
+
+                def replace(match):
+                    field, close, pair = match.groups()
+                    if field.endswith("s"):
+                        args.append(json.dumps(name, ensure_ascii=False))
+                        rendered = name
+                    elif field == "c":
+                        args.append("'B'")
+                        rendered = "B"
+                    else:
+                        args.append(str(number) + ("L" if field == "ld" else ""))
+                        rendered = str(number)
+                    return rendered + close + (forms[pair][idx] if pair else "")
+
+                expected = printf.sub(replace, value)
+                assert "%" not in expected and not re.search(marker, expected), (group, value)
+                fmt = json.dumps(value, ensure_ascii=False)
+                lines.append(f"strnfmt(full, sizeof(full), {fmt}, {', '.join(args)});")
+                lines.append(f"assert(!strcmp(full, {json.dumps(expected, ensure_ascii=False)}));")
+                count += 1
+    assert count > 0
+    lines.append(f'puts("Korean field agreement: {count} catalogue cases PASS");')
+    return "\n".join(lines)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     source = OUT / "check.c"
-    source.write_text(HARNESS, encoding="utf-8")
+    source.write_text(HARNESS.replace("/* KOREAN_CATALOGUE */", korean_catalogue_checks()),
+                      encoding="utf-8")
     env = os.environ.copy()
     env["PATH"] = os.pathsep.join(["C:/msys64/mingw64/bin", "C:/msys64/usr/bin", env["PATH"]])
     exe = OUT / "check.exe"

@@ -24,6 +24,8 @@ import android.widget.TextView;
 import org.libsdl.app.SDLActivity;
 import org.libsdl.app.SDLSurface;
 
+import java.io.File;
+
 public class SilMoreActivity extends SDLActivity {
 	/** Called only after the native reset request has been durably written. */
 	public boolean restartAfterProgressReset() {
@@ -123,8 +125,12 @@ public class SilMoreActivity extends SDLActivity {
 
 	private PlayGamesAchievements playGamesAchievements;
 	private PlayGamesCloudSaves playGamesCloudSaves;
+	private File gameConfig;
+	private volatile GameDialogText dialogText = GameDialogText.ENGLISH;
 
 	public boolean preparePlayGamesCloudSaves(String path) {
+		gameConfig = new File(path, "sil_sdl.json");
+		dialogText = GameDialogText.load(getAssets(), gameConfig, dialogText);
 		return playGamesCloudSaves.prepare(path);
 	}
 
@@ -133,6 +139,7 @@ public class SilMoreActivity extends SDLActivity {
 	}
 
 	public int checkpointPlayGamesCloudSaves(String path) {
+		dialogText = GameDialogText.load(getAssets(), gameConfig, dialogText);
 		playGamesCloudSaves.checkpoint(path);
 		return 0;
 	}
@@ -152,6 +159,7 @@ public class SilMoreActivity extends SDLActivity {
 
 	public boolean showPlayGamesAchievements() {
 		if (!playGamesAchievements.isConfigured()) return false;
+		dialogText = GameDialogText.load(getAssets(), gameConfig, dialogText);
 		runOnUiThread(() -> playGamesAchievements.show());
 		return true;
 	}
@@ -168,8 +176,10 @@ public class SilMoreActivity extends SDLActivity {
 
 	@Override
 	protected void messageboxCreateAndShow(Bundle args) {
-		String title = args.getString("title");
-		if (!"Choose Orientation".equals(title) && !"Choose Font Size".equals(title)) {
+		GameDialogText text = dialogText;
+		String title = text.text(args.getString("title"));
+		if (!text.text("Choose Orientation").equals(title)
+				&& !text.text("Choose Font Size").equals(title)) {
 			super.messageboxCreateAndShow(args);
 			return;
 		}
@@ -214,7 +224,7 @@ public class SilMoreActivity extends SDLActivity {
 		heading.setPadding(0, 0, 0, padding);
 		content.addView(heading);
 		TextView message = new TextView(this);
-		message.setText(args.getString("message"));
+		message.setText(text.text(args.getString("message")));
 		message.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
 		message.setPadding(0, 0, 0, padding);
 		content.addView(message);
@@ -229,7 +239,7 @@ public class SilMoreActivity extends SDLActivity {
 		for (int i = 0; i < labels.length; i++) {
 			final int id = ids[i];
 			Button button = new Button(this);
-			button.setText(labels[i]);
+			button.setText(text.text(labels[i]));
 			button.setOnClickListener(view -> {
 				messageboxSelection[0] = id;
 				dialog.dismiss();
@@ -254,8 +264,9 @@ public class SilMoreActivity extends SDLActivity {
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
-		playGamesAchievements = new PlayGamesAchievements(this);
-		playGamesCloudSaves = new PlayGamesCloudSaves(this);
+		playGamesAchievements = new PlayGamesAchievements(this, key -> dialogText.text(key));
+		playGamesCloudSaves = new PlayGamesCloudSaves(this, key -> dialogText.text(key),
+				() -> dialogText.dateFormat());
 		super.onCreate(savedInstanceState);
 		applyFullscreenLayout();
 		getWindow().getDecorView().getViewTreeObserver().addOnGlobalLayoutListener(

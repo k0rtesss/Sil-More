@@ -2859,7 +2859,7 @@ int sdl_char_sheet_wrap_text(TTF_Font* font, cptr text, float max_w,
         /* A complete paragraph in Japanese or Chinese can be one word.
          * Wrap directly from the source span so a scratch buffer boundary
          * neither drops the tail nor inserts a space into the text. */
-        if (word_len >= sizeof(word) || (split_oversized_words
+        if (word_len >= sizeof(word) || ((split_oversized_words || utf8_has_non_ascii(word))
                 && sdl_char_sheet_text_width(font, word) > (int)max_w))
         {
             const char* remaining = word_start;
@@ -3250,7 +3250,7 @@ void sdl_char_sheet_add_hit(SDL_FRect rect, int choice, cptr desc, byte attr)
     hit->rect = rect;
     hit->choice = choice;
     hit->attr = attr;
-    SDL_strlcpy(hit->desc, desc ? desc : "", sizeof(hit->desc));
+    SDL_utf8strlcpy(hit->desc, desc ? desc : "", sizeof(hit->desc));
 }
 
 void sdl_char_sheet_add_prompt_hit(SDL_FRect rect, int choice)
@@ -3972,6 +3972,21 @@ void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text,
         float label_w = w * label_fraction;
         int label_text_w = sdl_char_sheet_text_width(font, label);
         int value_text_w = sdl_char_sheet_text_width(font, value);
+
+        /* The depth gauge and short values such as percentages can spare
+         * some room for a long caption. Keep the usual tab stop whenever
+         * the label fits, and leave the full skill breakdown its own space. */
+        if (g_sdl_character_sheet_screen.context == SDL_CHARACTER_SHEET_LIVE
+            && !get_sdl_menu_bigger_font() && label_text_w > label_w
+            && !strstr(value, " = "))
+        {
+            TTF_Font* numbers = sdl_story_font_slot_sibling(font,
+                SDL_STORY_FONT_SLOT_CHAR_NUM);
+            float value_w = (float)sdl_char_sheet_text_width(numbers, value);
+            float gap = line_h * 0.20f;
+            float available = w - MAX(w * 0.25f, value_w + gap);
+            label_w = MAX(label_w, MIN((float)label_text_w + gap, available));
+        }
 
         hit_rect.w = MIN(w, label_w + (float)value_text_w + 8.0f);
         if (hit_rect.w < (float)label_text_w + 8.0f)
@@ -10001,7 +10016,6 @@ void sdl_char_sheet_render_menu_select(TTF_Font* prompt_font,
     int max_scroll;
     bool selected_changed;
     bool had_clip;
-    bool touch_settings = sdl_char_sheet_touch_settings_rows();
     bool wrap_rows = sdl_char_sheet_wrap_menu_rows();
     SDL_Rect old_clip;
     SDL_Rect clip_rect;
@@ -10057,9 +10071,8 @@ void sdl_char_sheet_render_menu_select(TTF_Font* prompt_font,
         g_sdl_character_sheet_screen.last_desc_px = desc_px;
         g_sdl_character_sheet_screen.last_desc_line_h = desc_line_h;
     }
-    else if (desc && desc[0] && (g_sdl_select_dynamic_description || touch_settings))
+    else if (desc && desc[0])
     {
-        bool fixed_touch_band = touch_settings && !g_sdl_select_dynamic_description;
         int min_px = sdl_menu_font_px(sdl_char_sheet_clampi(
             (int)((float)canvas_h * 0.014f), 10, 16));
         int max_px = sdl_menu_font_px(sdl_char_sheet_clampi(
@@ -10075,10 +10088,10 @@ void sdl_char_sheet_render_menu_select(TTF_Font* prompt_font,
         max_desc_h = region_h - desc_gap - min_row_h * 1.45f;
         if (max_desc_h < min_row_h)
             max_desc_h = min_row_h;
-        if (fixed_touch_band)
+        if (!g_sdl_select_dynamic_description)
         {
-            /* Keep at least 55% of the content region for Settings rows.
-             * Use the normal description font whenever its full text fits. */
+            /* Reserve at least 55% for choices. Fit the entire explanation
+             * below them, even when a translation wraps past four lines. */
             min_px = 1;
             max_px = sdl_char_sheet_clampi((int)((float)best_px * 0.95f),
                 16, best_px);
@@ -10089,7 +10102,8 @@ void sdl_char_sheet_render_menu_select(TTF_Font* prompt_font,
         int high_px = max_px;
 
         while (low_px <= high_px) {
-            int px = low_px + (high_px - low_px) / 2;
+            /* Most explanations fit at the menu's preferred size. */
+            int px = high_px == max_px ? max_px : low_px + (high_px - low_px) / 2;
             TTF_Font* font;
             float line_h;
             int measure_lines;
@@ -10105,8 +10119,8 @@ void sdl_char_sheet_render_menu_select(TTF_Font* prompt_font,
             line_h = sdl_char_sheet_line_h(font, px, 1.16f);
             measure_lines = sdl_char_sheet_wrap_text(font,
                 desc_measure ? desc_measure : desc, content_w, NULL, 0);
-            actual_lines = sdl_char_sheet_wrap_text(font, desc, content_w,
-                NULL, 0);
+            actual_lines = desc_measure == desc ? measure_lines
+                : sdl_char_sheet_wrap_text(font, desc, content_w, NULL, 0);
             if (measure_lines < actual_lines)
                 measure_lines = actual_lines;
             measured_h = line_h * (float)measure_lines;
@@ -10139,31 +10153,6 @@ void sdl_char_sheet_render_menu_select(TTF_Font* prompt_font,
         desc_h = desc_line_h * (float)desc_measure_lines;
         if (desc_h > max_desc_h)
             desc_h = max_desc_h;
-        g_sdl_character_sheet_screen.last_desc_px = desc_px;
-        g_sdl_character_sheet_screen.last_desc_line_h = desc_line_h;
-    }
-    else if (desc && desc[0])
-    {
-        /* Help/description band sits beneath the menu rows.  Size it relative
-         * to the row font (a fixed canvas fraction looked tiny next to the
-         * larger rows). */
-        int desc_measure_lines;
-
-        desc_px = sdl_char_sheet_clampi((int)((float)best_px * 0.95f),
-            16, best_px);
-        desc_font = sdl_story_font_for_height_slot(desc_px,
-            SDL_STORY_FONT_SLOT_MENU);
-        desc_line_h = sdl_char_sheet_line_h(desc_font, desc_px, 1.16f);
-        desc_lines = sdl_char_sheet_wrap_text(desc_font, desc, content_w,
-            NULL, 0);
-        desc_measure_lines = sdl_char_sheet_wrap_text(desc_font,
-            desc_measure ? desc_measure : desc, content_w, NULL, 0);
-        if (desc_measure_lines > desc_lines)
-            desc_lines = desc_measure_lines;
-        if (desc_lines > 4)
-            desc_lines = 4;
-        desc_h = desc_line_h * (float)desc_lines;
-        desc_gap = sdl_char_sheet_clampf(region_h * 0.025f, 8.0f, 18.0f);
         g_sdl_character_sheet_screen.last_desc_px = desc_px;
         g_sdl_character_sheet_screen.last_desc_line_h = desc_line_h;
     }
@@ -10548,33 +10537,25 @@ typedef struct sdl_char_sheet_tooltip_run {
 
 enum { SDL_CHAR_SHEET_TOOLTIP_MAX_RUNS = 256 };
 
-static bool sdl_char_sheet_tooltip_word_char(char ch)
-{
-    return isalnum((unsigned char)ch) || ch == '_' || ch == '-';
-}
-
 static void sdl_char_sheet_tooltip_mark_phrase(cptr text, byte* attrs,
-    size_t attrs_len, cptr phrase, byte attr)
+    size_t attrs_len, cptr phrase, size_t phrase_len, byte attr)
 {
     size_t text_len;
-    size_t phrase_len;
 
-    if (!text || !attrs || !phrase || !phrase[0] || attrs_len == 0)
+    if (!text || !attrs || !phrase || !phrase_len || attrs_len == 0)
         return;
 
     text_len = MIN(strlen(text), attrs_len);
-    phrase_len = strlen(phrase);
     if (phrase_len > text_len)
         return;
 
     for (size_t pos = 0; pos + phrase_len <= text_len; pos++)
     {
-        if (pos > 0 && sdl_char_sheet_tooltip_word_char(text[pos - 1]))
-            continue;
         if (SDL_strncasecmp(text + pos, phrase, phrase_len) != 0)
             continue;
-        if (pos + phrase_len < text_len
-            && sdl_char_sheet_tooltip_word_char(text[pos + phrase_len]))
+        cptr before = text + pos, after = before + phrase_len;
+        if ((pos && utf8_is_word_char(SDL_StepBackUTF8(text, &before)))
+            || (pos + phrase_len < text_len && utf8_is_word_char(SDL_StepUTF8(&after, NULL))))
         {
             continue;
         }
@@ -10651,7 +10632,8 @@ static void sdl_char_sheet_tooltip_attrs(cptr text, byte subject_attr,
     };
     size_t text_len;
     const char* colon;
-    const char* cost;
+    cptr cost_label = ui_hint_terms("Cost to raise now:");
+    if (!cost_label) cost_label = "Cost to raise now:";
 
     if (!text || !attrs || attrs_len == 0)
         return;
@@ -10664,25 +10646,39 @@ static void sdl_char_sheet_tooltip_attrs(cptr text, byte subject_attr,
      * documented game-term colour.  Row colours still communicate state on
      * the sheet itself; carrying them into prose caused rainbow tooltips. */
     colon = strchr(text, ':');
+    cptr wide_colon = strstr(text, "：");
+    if (wide_colon && (!colon || wide_colon < colon)) colon = wide_colon;
     if (colon && (size_t)(colon - text) < text_len)
     {
-        size_t end = (size_t)(colon - text) + 1;
+        size_t end = MIN(text_len, (size_t)(colon - text) + utf8_sequence_len(colon));
 
         for (size_t i = 0; i < end; i++)
             attrs[i] = TERM_L_BLUE;
     }
 
-    for (int i = 0; i < (int)N_ELEMENTS(rules); i++)
-        sdl_char_sheet_tooltip_mark_phrase(text, attrs, text_len,
-            rules[i].phrase, rules[i].attr);
+    for (int i = 0; i < (int)N_ELEMENTS(rules); i++) {
+        cptr phrase = ui_text(rules[i].phrase);
+        sdl_char_sheet_tooltip_mark_phrase(text, attrs, text_len, phrase,
+            strlen(phrase), rules[i].attr);
+        /* Inflections and complete phrases follow the wording used by the
+         * translated stat, skill and character descriptions. */
+        cptr forms = ui_hint_terms(rules[i].phrase);
+        while (forms && *forms) {
+            size_t len = strcspn(forms, "|");
+            sdl_char_sheet_tooltip_mark_phrase(text, attrs, text_len,
+                forms, len, rules[i].attr);
+            if (!forms[len]) break;
+            forms += len + 1;
+        }
+    }
 
     /* Allocation cost is the one numeric value with decision semantics: its
      * label is UI brown and the amount uses the orange cost colour. */
-    cost = SDL_strcasestr(text, "Cost to raise now:");
+    cptr cost = SDL_strcasestr(text, cost_label);
     if (cost)
     {
         size_t start = (size_t)(cost - text);
-        size_t value = start + strlen("Cost to raise now:");
+        size_t value = start + strlen(cost_label);
         size_t end;
 
         for (size_t i = start; i < value && i < text_len; i++)
@@ -10690,8 +10686,7 @@ static void sdl_char_sheet_tooltip_attrs(cptr text, byte subject_attr,
         while (value < text_len && isspace((unsigned char)text[value]))
             value++;
         end = value;
-        while (end < text_len && text[end] != '.'
-            && !isspace((unsigned char)text[end]))
+        while (end < text_len && isdigit((unsigned char)text[end]))
         {
             end++;
         }
@@ -10784,7 +10779,8 @@ static int sdl_char_sheet_tooltip_layout(TTF_Font* font, cptr text,
                     line_w = 0.0f;
                     continue;
                 }
-                sub_end = sub + (fit ? (int)fit : utf8_sequence_len(text + sub));
+                sub_end = sub + (fit ? utf8_wrap_boundary(text + sub, word_end - sub,
+                    (int)fit, 0) : utf8_sequence_len(text + sub));
                 sub_w = sdl_char_sheet_tooltip_measure_text(font, text + sub,
                     sub_end - sub);
             }
@@ -10952,8 +10948,7 @@ void sdl_char_sheet_render_hover_tooltip(void)
         line_h = TTF_GetFontHeight(font);
         if (line_h < 1)
             line_h = font_px;
-        if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT
-            || line_count * line_h + 2 * (pad + margin) <= screen.h || font_px <= 12)
+        if (line_count * line_h + 2 * (pad + margin) <= screen.h || font_px <= 12)
             break;
         font_px = MAX(12, font_px * 9 / 10);
         font = sdl_story_font_for_height_slot(font_px, SDL_STORY_FONT_SLOT_MENU);
@@ -11668,8 +11663,17 @@ void sdl_char_sheet_render_columns(sdl_panel* panels, int panel_count,
             if (w > ref_w[col_of[i]])
                 ref_w[col_of[i]] = w;
         }
+        /* Live labels, skill values and trait names already fit their own
+         * cells. Don't let one long translation shrink every other row and
+         * the biography. A normal vitals column needs about 14 em, including
+         * the numeric column. Birth and allocation have separate fit rules. */
         for (int c = 0; c < ncols; c++)
+        {
+            if (g_sdl_character_sheet_screen.context == SDL_CHARACTER_SHEET_LIVE
+                && !get_sdl_menu_bigger_font())
+                ref_w[c] = MIN(ref_w[c], 14.0f * ref_px);
             sum_ref += ref_w[c];
+        }
         if (sum_ref < 1.0f)
             sum_ref = 1.0f;
 
@@ -17560,7 +17564,9 @@ static void sdl_character_sheet_screen_render_content(
                     detail_lines[i].attr = TERM_L_UMBER;
             }
 #endif
-            SDL_strlcpy(detail_lines[i].desc, d->desc,
+            /* The hover lookup uses the full selection description. Keep
+             * this shorter hit-test copy on a character boundary too. */
+            SDL_utf8strlcpy(detail_lines[i].desc, d->desc,
                 sizeof(detail_lines[i].desc));
             /* Stat/trait rows are hoverable for a tooltip (a distinct id range
              * so a click never reads as a selection); rows without a tooltip

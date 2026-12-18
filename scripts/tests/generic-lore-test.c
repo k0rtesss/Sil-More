@@ -119,6 +119,11 @@ static void check_catalog(cptr path)
     printf("Archived notes: %d templates, multiword values, aliases and off-mode roundtrip PASS\n", templates);
 }
 
+static cptr clue_noun(cptr token)
+{
+    return !strcmp(token, "a sword") ? "검" : "동굴";
+}
+
 int main(int argc, char** argv)
 {
     assert(argc == 3);
@@ -148,6 +153,11 @@ int main(int argc, char** argv)
     puts("App setting: JSON round trip, missing/invalid defaults PASS");
 
     assert(lore_init());
+    char clue[96];
+    assert(lore_translate_template(clue, sizeof(clue), "Find a sword in a cave.",
+        "Find {ART} in {SITE}.", "{SITE}(으)로 가서 ‘{ART}’을(를) 찾아라.",
+        clue_noun, NULL));
+    assert(!strcmp(clue, "동굴로 가서 ‘검’을 찾아라."));
     char canonical[] = "Morgoth guards a Silmaril in Angband.";
     char before[sizeof(canonical)];
     memcpy(before, canonical, sizeof(before));

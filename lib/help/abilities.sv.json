@@ -5,7 +5,7 @@
     "0": {
       "name": "Kraft",
       "effect": "+1 sida på skadetärningarna i närstrid. Grundvärdet för kritiska träffar ökar med 1.",
-      "lore": "I Beleriands stora slag fällde Fingolfins noldor såväl orcher som troll. Deras hugg splittrade sköldar och klöv hjälmar, men lämnade föga rum för fäktkonstens finter.",
+      "lore": "Du följer de mäktiga noldorkrigarnas föredöme. I Beleriands stora slag fällde de såväl orcher som troll. Fingolfins härar högg med sådan kraft att sköldar splittrades och hjälmar klövs, men den råstyrkan lämnade föga rum för fäktkonstens finare knep.",
       "emberfall": {
         "lore": "Gjuterivakterna lärde sig att lägga hela sin tyngd i varje hugg när de klöv travar av skrot. Samma kraft bryter igenom en levande motståndares försvar, men gör det svårare att styra eggen."
       }
@@ -13,33 +13,33 @@
     "1": {
       "name": "Precision",
       "effect": "Grundvärdet för kritiska träffar i närstrid sänks från 7 till 5.",
-      "lore": "På Anfaugliths slätt dansade Fingolfin undan för Morgoths klubba i envig. Efter tidsåldrar av övning i det välsignade riket fann hans klinga Ringil varje springa i den mörke härskarens järnkrona.",
+      "lore": "Du söker efterlikna den lätta svärdskonst som hjältar som Fingolfin behärskade. I envig på Anfaugliths slätter dansade han undan för Morgoths klubba. Hans klinga Ringil fann varje springa i den mörke härskarens Järnkrona med en precision vunnen genom tidsåldrar av övning i det välsignade riket.",
       "emberfall": {
-        "lore": "Övningsklingan lämnar kritstreck där hugget hade trängt mellan plåtarna. Du lär dig att söka springorna."
+        "lore": "Övningsklingan lämnar ett kritstreck på skyddsplåtarna där ett hugg skulle ha slunkit emellan. Du lär dig att sätta de smala strecken i stället för att hamra på själva plåtarna."
       }
     },
     "2": {
       "name": "Tillbakastöt",
       "effect": "Chans att knuffa en fiende en ruta bakåt i närstrid, två om fienden står på is. Din styrka prövas mot fiendens uthållighet.",
-      "lore": "I Nirnaeth Arnoediad bröt Huor och Húrin fram genom orkernas led. Inför edains anstormning vacklade fienderna bakåt.",
+      "lore": "Som när edains hövdingar stormade fram med dundrande steg i Nirnaeth Arnoediad och slungade fiender åt sidan i stridsvimlet. Huor och Húrin bröt fram genom orchernas led med sådan kraft att fienderna snavade och vek undan, oförmögna att stå emot edains raseri.",
       "emberfall": {
         "lore": "På plattformarna vid intaget kan en fiende som rubbas ur sin ställning förlora striden före nästa slag. Med din styrka slår du fienden ur balans och driver den bakåt."
       }
     },
     "3": {
       "name": "Kast",
-      "effect": "+1 i anfall med kastvapen. Avståndsavdragen halveras och kritiska träffar blir lättare. Kastvapen tar 20% mindre plats i bärselen. Du kan snabbkasta dolkar ur selen om du saknar utrustat närstridsvapen eller om ditt aktiva vapen är ett närstridsvapen för en eller en och en halv hand, ett kastvapen eller en kortbåge. Det första bytet av aktivt vapen före nästa handling är gratis mellan kastvapen. Med Väktare gäller det även mellan närstrids- och kastvapen eller mellan närstridsvapen. Med Mångsidighet gäller det även mellan båge och kastvapen eller mellan bågar. Med båda är det första bytet alltid gratis.",
+      "effect": "+1 i anfall med kastvapen. Avståndsavdragen halveras och det blir lättare att få kritiska träffar med kast. Kastvapen tar 20 % mindre plats i bärselen. Du kan snabbkasta dolkar ur bärselen om du saknar närstridsvapen i handen eller om ditt aktiva vapen är ett närstridsvapen som kan föras med en hand (även om två händer ger en bonus), ett kastvapen eller en kortbåge. Det första bytet av aktivt vapen före nästa handling är gratis mellan kastvapen. Med Väktare gäller det även mellan närstrids- och kastvapen eller mellan närstridsvapen. Med Mångsidighet gäller det även mellan båge och kastvapen eller mellan bågar. Med både Väktare och Mångsidighet är det första bytet alltid gratis.",
       "lore": "Sindar i Thingols gränsvakt lärde sig att kasta spjut med dödlig precision över långa avstånd. Vid Doriaths gräns fällde Thingols väktare inkräktare med kastspjut innan de ens nått Neldoreths förtrollade träd.",
       "emberfall": {
-        "lore": "Kajens spejare bar korta klingor och kastspjut inom räckhåll för båda händerna. Kast, drag och vapenbyte flöt ihop till en rörelse."
+        "lore": "Spejarna vid kajerna bar korta klingor och kastspjut inom räckhåll för båda händerna. De övade tills kastet, draget av nästa klinga och vapenbytet flöt ihop till en enda rörelse."
       }
     },
     "4": {
       "name": "Stångvapenmästare",
       "effect": "+2 i anfall med stångvapen när närstrid är aktiv. När du väntar (z/5) eller växlar från avståndsstrid till närstrid håller du stångvapnet redo och får fria anfall mot framryckande fiender.",
-      "lore": "När Gondolin, Den dolda staden, föll höll Turgons spjutmän broarna och de trånga vägarna. Deras långa spjut höll de anstormande balrogerna och deras orchträlar på avstånd.",
+      "lore": "Du lär dig hantera långskaftade vapen likt Gondolins väktare när den dolda staden föll. Med sina spjuts långa räckvidd höll Turgons livvakt broarna och de trånga passagerna. De tog stöd med spjuten för att möta de anstormande balrogerna och deras orchträlar.",
       "emberfall": {
-        "lore": "Ett långt skaft kan spärra en underhållsgång lika väl som en grind. Du håller spetsen stadigt i fiendens väg."
+        "lore": "Ett långt skaft kan spärra en underhållsgång lika väl som en grind. Du håller spetsen stadigt i fiendens väg och låter fiendens egen fart driva den mot vapnet."
       }
     },
     "5": {
@@ -47,21 +47,21 @@
       "effect": "+3 i styrka och smidighet när du anfaller direkt efter att ha rört dig mot målet.",
       "lore": "I Dagor Aglareb svepte Fingolfins ryttare från Hithlum ned över Ard-galen. I varje slag låg hela rittens kraft. Inget kunde hejda noldors anstormning, för i varje hugg förenades fart och raseri.",
       "emberfall": {
-        "lore": "Första steget anger riktningen, nästa lägger kroppen bakom hugget. Du når fram samtidigt som klingan."
+        "lore": "Första steget anger anfallsriktningen, nästa lägger kroppens tyngd bakom hugget. Du lär dig att låta vapnet nå fram samtidigt som du själv, utan att stanna upp framför fienden för att svinga det."
       }
     },
     "6": {
       "name": "Följdhugg",
       "effect": "När du dödar en fiende fortsätter anfallet mot nästa fiende intill dig.",
-      "lore": "I Brethils skogar högg Beleg Starkbåge sig genom orkernas led. Slaget som fällde en fiende fortsatte mot nästa. Den första tidsålderns stora krigare stannade aldrig för att njuta av en seger. Bakom dem låg ett spår av fallna fiender.",
+      "lore": "I Brethils skogar högg Beleg Starkbåge sig genom orchernas led. Slaget som fällde en fiende fortsatte mot nästa. Den första tidsålderns stora krigare stannade aldrig för att njuta av en seger. Bakom dem låg ett spår av fallna fiender.",
       "emberfall": {
-        "lore": "En fallande fiende öppnar för ett ögonblick en väg genom trängseln. Du fullföljer hugget innan luckan sluts."
+        "lore": "När en motståndare faller öppnas för ett ögonblick en väg genom trängseln i gången. Du låter hugget fortsätta in i luckan innan nästa fiende hinner täppa till den."
       }
     },
     "7": {
       "name": "Spetsa",
       "effect": "Stöt genom en motståndare och träffa en fiende bakom. Endast med stångvapen och storsvärd.",
-      "lore": "På de brinnande slätterna i Dagor Bragollach stod fienderna så tätt att noldors spjutmän kunde såra två med samma stöt.",
+      "lore": "Med sådana stötar fälldes många fiender i Dagor Bragollach. På de brinnande slätterna stod fienden så tätt att noldors spjutmän lärde sig driva spetsen rakt igenom en motståndare och in i nästa. En enda stöt kunde såra två.",
       "emberfall": {
         "lore": "I en fullpackad dörröppning är andra ledet lika utsatt som det första. Din långa stöt når genom den främsta till fienden bakom."
       }
@@ -69,9 +69,9 @@
     "8": {
       "name": "Finess",
       "effect": "Grundvärdet för kritiska träffar i närstrid sänks med 2 om du använder ett enhandsvapen och håller den andra handen fri.",
-      "lore": "Vid Narog övade Nargothronds fäktare med en enda klinga och andra handen fri. Minsta blotta räckte.",
+      "lore": "I de ekande grottorna vid Narog övade Nargothronds fäktare sin svärdskonst. Med en enda klinga och andra handen fri kunde de väja och finta med sådan precision att deras stötar fann minsta lucka i motståndarens försvar.",
       "emberfall": {
-        "lore": "Den fria handen ger stadga och döljer viktförskjutningen som annars förråder stöten. Din ensamma klinga träffar med stor precision."
+        "lore": "Den fria handen ger dig stadga och döljer de små viktförskjutningar som annars förråder en stöt. Din enda klinga blir ett precisionsverktyg i egen rätt, mer än bara hälften av ett par."
       }
     },
     "9": {
@@ -79,12 +79,12 @@
       "effect": "När du anfaller en fiende intill dig får du ett fritt anfall mot alla intilliggande fiender. Kräver minst 5 framkomliga grannrutor i följd runt dig. Upptagna rutor räknas också. Gäller även vid flank- och reträttanfall.",
       "lore": "När Turgon försvarade Vinyamar och fienderna trängde på från alla håll blev han en virvel av stål. De mäktigaste bland noldor höll en hel ring av fiender på avstånd genom att svepa med klingorna i dödliga bågar åt alla håll.",
       "emberfall": {
-        "lore": "På en bred arbetsplattform har du svängrum. I ett enda svep för du klingan förbi alla som omringar dig."
+        "lore": "En bred arbetsplattform ger svängrum som saknas i en smal tunnel. Du utnyttjar utrymmet för att vända dig mot alla som omringar dig och för klingan förbi vart och ett av deras försvar i ett enda svep."
       }
     },
     "10": {
       "name": "Kontrollzon",
-      "effect": "Om du stod stilla förra turen får du ett fritt anfall när en motståndare rör sig mellan två rutor intill dig.",
+      "effect": "Om du stod stilla under ditt förra drag får du ett fritt anfall när en motståndare rör sig mellan två rutor intill dig.",
       "lore": "Härförarna i Maedhros förbund höll stånd med sådan myndighet att ingen fiende vågade röra sig fritt i deras närhet. Den av Morgoths tjänare som försökte smita förbi en vaksam härförare av noldors folk straffades genast med ett hårt hugg.",
       "emberfall": {
         "lore": "Den som vaktar en korsning måste förutse fiendens väg. Med fötterna stadigt i marken straffar du varje försök att smita förbi."
@@ -93,7 +93,7 @@
     "11": {
       "name": "Krossande hugg",
       "effect": "Första närstridsanfallet med ett tvåhandsvapen ger maximal skada. Därefter tar det ett drag att återhämta sig.",
-      "lore": "Vid Gondolins fontäner fällde Ecthelion Gothmog, balrogernas herre. Så samlar du båda armarnas styrka i ett enda förödande slag som kan splittra sköldar och bryta även de mäktigastes vilja.",
+      "lore": "Vid Gondolins fontäner fällde Ecthelion Gothmog, balrogernas herre, med ett förödande slag. Likt honom fattar du ett mäktigt vapen i båda händerna och samlar all din kraft i ett enda hugg som kan splittra sköldar och bryta även de mäktigaste fiendernas vilja.",
       "emberfall": {
         "lore": "Påldrivarna lade all sin kraft i ett enda slag nedåt och hämtade sig före nästa lyft. Du för samma rytm till ditt tvåhandsvapen."
       }
@@ -103,13 +103,13 @@
       "effect": "Bär ett enhandsvapen i den andra handen för ett extra anfall med -3 i styrka och smidighet.",
       "lore": "Tvillingarna Amrod och Amras, Fëanors söner, jagade i Ossiriand med en klinga i vardera handen. Få av eldar behärskade den konsten. Det krävdes både smidighet i den ovana handen och styrka att styra båda klingorna i stridens hetta.",
       "emberfall": {
-        "lore": "Två korta vapen kräver olika avstånd men samma rytm. Den svagare handen hittar luckan medan den starkare håller fienden sysselsatt."
+        "lore": "Med två korta vapen måste du bedöma avståndet för vart och ett men finna en gemensam rytm. Du tränar den svagare handen att finna en lucka medan den starkare håller fienden sysselsatt."
       }
     },
     "13": {
       "name": "Snabbanfall",
       "effect": "Ett extra närstridsanfall med -3 i styrka och smidighet. Det första bytet av aktivt vapen före nästa handling är gratis mellan närstridsvapen.",
-      "lore": "När Gondolin föll slog Glorfindel mot balrogen snabbare än ögat kunde följa. Varje hugg miste något i kraft men följdes genast av nästa.",
+      "lore": "När Gondolin föll angrep Glorfindel balrogen med sådant ursinne att inget dödligt öga kunde följa hans klinga. Sådan snabbhet har sitt pris. För att hinna utdela en skur av hugg måste du ge avkall på något av kraften i varje slag.",
       "emberfall": {
         "lore": "Du slutar försöka avgöra varje strid med ett enda kraftfullt hugg. Med kortare hugg kan du slå igen och byta vapen utan att tappa takten."
       }
@@ -117,15 +117,15 @@
     "14": {
       "name": "Styrka",
       "effect": "+1 i styrka.",
-      "lore": "Eden i Tirion under de två trädens ljus band Fëanors söner, och långa krig i Beleriand härdade deras senor.",
+      "lore": "Liksom Fëanors söner stärks du till kroppen. Den obevekliga ed de svor i Tirions salar under de Två Trädens ljus gav dem kraft, och tidsåldrar av krig i Beleriand härdade deras senor.",
       "emberfall": {
-        "lore": "Att släpa våta kablar och lyfta fastkilade slussbommar har gett dig kraft som nu bär dig i varje tung rörelse."
+        "lore": "När du släpade våta kablar och lyfte fastkilade slussbommar stärkte du hela kroppen. Allt detta arbete ger dig nu stadga i varje tung rörelse."
       }
     },
     "15": {
       "name": "Väktare",
       "effect": "Om grundvärdet i närstrid är högre än i bågskytte får du halva skillnaden i bonus till bågskytte. Har du även Mångsidighet får du i stället en tredjedel av grundvärdet i närstrid, avrundat uppåt. Grundvärdet räknar bara satsade färdighetspoäng, före egenskaper och andra bonusar. Det första bytet av aktivt vapen före nästa handling är gratis från närstridsvapen till båge. Med Kast gäller det även mellan närstrids- och kastvapen eller mellan närstridsvapen. Med Mångsidighet gäller det även mellan närstridsvapen eller mellan bågar.",
-      "lore": "Beleg Starkbåge ledde Doriaths gränsvakter längs Melians gördel. Hans hand var lika säker på bågsträngen som om svärdsfästet. Samma tränade blick för fiendens rörelser styrde både pil och klinga i skuggan under träden.",
+      "lore": "Likt Doriaths gränsvakter behärskar du både båge och klinga. I skogsbrynens skugga vaktade de gränsen längs Melians gördel. Deras hövitsman Beleg Starkbåge var lika dödlig med svärdet som med sin stora båge. En hand som länge skolats där stålet möter stål darrar inte på bågsträngen. Ögat som lärt sig läsa fiendens minsta rörelse styr pilen lika säkert som svärdshugget.",
       "emberfall": {
         "lore": "En väktare måste möta faran både på muren och långt därifrån. Övning med svärd och båge låter närstridens lärdomar styra pilen."
       }
@@ -133,7 +133,7 @@
     "16": {
       "name": "Kraftkast",
       "effect": "Efter ett drag då du gjort ditt närstridsvapen redo eller väntat kan du kasta ett spjut eller en handyxa ur bärselen mot en fiende intill dig samtidigt som du slår i närstrid. Slå för varje anfall mot undvikande, lägg ihop skadan från träffarna och slå för skydd en gång. Närstridsvapnet förblir aktivt.",
-      "lore": "Med klingan redo låter du hugget falla just som spjutet eller yxan lämnar handen. Fienden hinner aldrig byta gard.",
+      "lore": "Med klingan redo låter du hugget falla just som spjutet eller yxan lämnar handen. De båda slagen träffar samtidigt, innan fienden hinner byta gard.",
       "emberfall": {
         "lore": "Med klingan redo väger du kastvapnet i andra handen. Kast och hugg träffar samtidigt, så fienden måste värja sig åt två håll."
       }
@@ -148,32 +148,32 @@
     },
     "21": {
       "name": "Piltillverkning",
-      "effect": "Använd '-' för att förbättra pilar till +3 utan att ändra deras affix. Det tar ett drag per pil. Tälj 3 pilar av en fackla eller 6 av en stav. Lösa pilar tar 20% mindre plats i ryggsäcken.",
+      "effect": "Använd '-' för att förbättra pilar upp till +3 utan att ändra deras prefix eller suffix. Det tar ett drag per pil. Tälj 3 pilar av en fackla eller 6 av en stav. Lösa pilar tar 20 % mindre plats i ryggsäcken.",
       "lore": "Laiquendi var berömda för sina pilar och formade var och en med tålmodig omsorg. Ossiriands grönalver valde rakvuxen björk och ask till skaften och fjädrar från Gelions stränder till sina pilar.",
       "emberfall": {
-        "lore": "Undsättningsstyrkan kunde inte vänta på förrådsvagnen. Du gör pilskaft av enkla träredskap och förbättrar pilar utan att skada behandlingen."
+        "lore": "Undsättningsstyrkorna kunde inte vänta på en förrådsvagn varje gång kogren tömdes. Du gör användbara pilskaft av enkla träredskap och förbättrar pilar utan att förstöra deras tidigare behandling."
       }
     },
     "22": {
       "name": "Närskytte",
       "effect": "Ett monster intill dig som du skjuter på får inget tillfällesanfall. Andra vaksamma fiender intill dig kan fortfarande anfalla. Du kan ha en rundsköld aktiv tillsammans med en kortbåge.",
-      "lore": "När dvärgarna från Nogrod stormade Menegroth lärde sig alverna i de tusen grottorna att skjuta innan fienden hann slå.",
+      "lore": "När dvärgarna från Nogrod stormade Menegroth försvarade alverna sig med bågskytte på nära håll. I de Tusen Grottornas trånga gångar lärde sig skyttarna att skjuta medan fienden störtade mot dem, så snabbt att pilen var i luften innan första slaget föll.",
       "emberfall": {
-        "lore": "På ett trångt färjedäck är det farligt att sänka bågen. Du lär dig skjuta på nära håll med en liten sköld i beredskap."
+        "lore": "På ett trångt färjedäck är det ofta farligare att sänka bågen än att skjuta. Du lär dig skjuta på nära håll med en liten sköld i beredskap vid bågens sida."
       }
     },
     "23": {
       "name": "Genomslag",
       "effect": "Om fiendens rustning skulle stoppa all skada från bågskytte gör du ändå 5 i skada.",
-      "lore": "Hithlums bågskyttar kände var skarv i en rustning. Inte ens Angbands järnklädda uruk-hai gick säkra för deras pilar.",
+      "lore": "Hithlums skarpögda bågskyttar kunde finna en svaghet i varje rustning. Inte ens Angbands järnklädda uruk-hai gick säkra för deras pilar. Varje brynja har sina luckor och varje plåt sin skarv för den som vet var han ska sikta.",
       "emberfall": {
         "lore": "Även en hel rustning förmedlar stöten från en välriktad pil. Du siktar mot de stela fogarna när spetsen inte kan tränga igenom."
       }
     },
     "24": {
       "name": "Bakhåll",
-      "effect": "Du får en extra skadetärning för kritiska träffar när du träffar intet ont anande eller sovande monster med pilar.",
-      "lore": "Bland bokrötter och mossiga stenar innanför Melians gördel låg Thingols skyttar orörliga. Pilarna tycktes komma ur skogen själv.",
+      "effect": "När du träffar ett aningslöst eller sovande monster med en pil får du en extra kritisk skadetärning.",
+      "lore": "Bland rötterna på urgamla bokar och bakom mossklädda stenar innanför Melians gördel låg skyttarna i Thingols gränsvakt i bakhåll. Alldeles orörliga väntade de tills en aningslös fiende kom nära. Då tycktes pilarna komma ur skogen själv.",
       "emberfall": {
         "lore": "Medan bytet ännu tror sig tryggt förbereder du skottet. Sömn eller ouppmärksamhet ger dig tid att välja var pilen ska träffa."
       }
@@ -191,13 +191,13 @@
       "effect": "Kritiska träffar kan tillfälligt sakta ned monster. Träffens kritiska nivå prövas mot monstrets vilja.",
       "lore": "När Fëanors här för första gången angrep Morgoths styrkor i Dagor-nuin-Giliath, slaget under stjärnorna, träffade bågskyttarna fiendernas ben och senor. Haltande blev de ett lätt byte för svärdsmännen som följde efter.",
       "emberfall": {
-        "lore": "Stenbrottets jägare kände lederna som bar djurets tyngd. Där sätter du pilen för att hejda nästa steg."
+        "lore": "Jägarna i stenbrottet lade märke till vilka leder som bar djurets tyngd. Där sätter du pilen för att hejda nästa steg och med lite tur få förföljaren att halta."
       }
     },
     "27": {
       "name": "Dödligt hagel",
-      "effect": "Pilar gör dubbel skada turen efter att du dödat en fiende med en pil.",
-      "lore": "I Dagor Aglareb bröts orchhären av noldors pilregn. För varje fiende som föll sjöng bågsträngarna allt hetsigare.",
+      "effect": "Pilar gör dubbel skada draget efter att du dödat en fiende med en pil.",
+      "lore": "I Dagor Aglareb bröts orchhären av noldors dödliga pilregn. Deras bågskyttar sköt i rasande takt. Varje fiende som föll sporrade dem till ännu större ursinne, och med förfärande hast drog de pil efter pil och lät dem flyga.",
       "emberfall": {
         "lore": "När ett byte faller får du fri sikt och vet avståndet. I det ögonblicket skjuter du nästa pil med ovanlig kraft."
       }
@@ -205,39 +205,39 @@
     "28": {
       "name": "Smidighet",
       "effect": "+1 i smidighet.",
-      "lore": "Under de två trädens ljus i Aman lärde sig noldors bågskyttar för första gången strängens sång med sina fingrar.",
+      "lore": "Du är lika snabb och säker på handen som noldors stora bågskyttar när de övade under de Två Trädens ljus i Aman. Där lärde sig deras fingrar för första gången bågsträngens sång.",
       "emberfall": {
         "lore": "Timmar av övning mot rörliga mål har lärt händerna att rätta siktet före tanken. Stadgan består när du lägger undan bågen."
       }
     },
     "29": {
       "name": "Rörligt skytte",
-      "effect": "Om du rörde dig förra turen och bara bär lätt rustning tar ett bågskott en halv tur. Det första bytet av aktivt vapen före nästa handling är gratis mellan bågar.",
-      "lore": "Dorthonions lätt rustade bågskyttar vek undan för övermakten och vände sig om för att skjuta. Varje steg gav tid för ännu en pil.",
+      "effect": "Om du rörde dig under förra draget och bara bär lätt rustning tar ett bågskott ett halvt drag. Det första bytet av aktivt vapen före nästa handling är gratis mellan bågar.",
+      "lore": "Dorthonions bågskyttar vek undan för övermakten bara för att vända sig om och skjuta igen. Utan tunga rustningar rörde de sig obehindrat över slagfältet. Varje reträtt gav dem det hjärtslag de behövde för ännu en pil.",
       "emberfall": {
-        "lore": "En spejare på de öppna utskoven har inte råd att stanna. Du siktar i steget och skjuter när foten tar mark."
+        "lore": "En spejare som korsar de öppna utskoven har inte råd att stanna för en utdragen strid. Du siktar i steget, skjuter när foten tar mark och gör dig redo att röra dig igen."
       }
     },
     "40": {
       "name": "Undanmanöver",
-      "effect": "+3 i undvikande om du rörde dig förra turen. Kräver att du bara bär lätt rustning.",
-      "lore": "I Ossiriands skymningsskogar gled laiquendi undan för klor och klingor som vinden genom löv. Tung rustning hade bundit deras steg.",
+      "effect": "+3 i undvikande om du rörde dig under förra draget. Kräver att du bara bär lätt rustning.",
+      "lore": "Du väjer för slag med samma lätthet som laiquendi i Ossiriands skuggiga skogar. Grönalverna rörde sig som vinden genom löven. De gled mellan sina långsammare fienders hugg och stod aldrig stilla länge nog för att träffas av klinga eller klo. Den lättheten går förlorad under en tung rustning.",
       "emberfall": {
         "lore": "Övningsställets lösa plåtar svänger i otakt. Du lär dig hålla kroppen i rörelse så att slaget träffar där du nyss stod."
       }
     },
     "41": {
       "name": "Blockering",
-      "effect": "Dubbelt skydd från skölden om du stod stilla förra turen.",
+      "effect": "Dubbelt skydd från skölden om du stod stilla under förra draget.",
       "lore": "Vid Falas hamnar tog Círdans sköldbärare spjärn och höll stånd som en järnmur mot våg efter våg av fiender. Så lärde sig falathrim att med orubblig vilja hålla sköldarna stadigt och avvärja huggen från Morgoths tjänare.",
       "emberfall": {
-        "lore": "När en folkmassa stormar fram är skölden starkast om fötterna står stadigt. Du stöttar den så att den bär hela trycket."
+        "lore": "När en folkmassa stormar fram är skölden starkast om fötterna står stadigt. Du stöttar den så att den bär hela trycket i stället för att föra den fram och tillbaka efter varje slag."
       }
     },
     "42": {
       "name": "Parera",
       "effect": "Fördubblar bonusen till undvikande från ditt främsta närstridsvapen.",
-      "lore": "Före förmörkelsen lärde sig noldors svärdsmästare i Tirions övningssalar att göra klingan till en sköld och vända undan fiendens stål.",
+      "lore": "Du parerar med samma skicklighet som noldors svärdsmästare, som fulländade sin konst i Tirions övningssalar före förmörkelsen. De lärde sig att bruka klingan både till anfall och som sköld. Med övad lätthet fångade de upp fiendens stål och ledde undan det.",
       "emberfall": {
         "lore": "Små rörelser leder undan en annalkande egg. Ett välplacerat vapen skyddar och öppnar samtidigt för ett hugg."
       }
@@ -245,15 +245,15 @@
     "43": {
       "name": "Strid mot flera",
       "effect": "Halverar bonusen som fiender får när de omringar dig.",
-      "lore": "Mitt i trängseln i Nirnaeth Arnoediad, de otaliga tårarnas slag, lärde sig veteranerna att låta fienderna stå i vägen för varandra.",
+      "lore": "I det förtvivlade stridsvimlet under Nirnaeth Arnoediad, de otaliga tårarnas slag, trängde fienderna på från alla håll. Den fruktansvärda dagens veteraner lärde sig att röra sig och strida i trängseln och låta fienderna som omringade dem stå i vägen för varandra.",
       "emberfall": {
-        "lore": "Du får angriparna att stå i vägen för varandra. Då blir deras övermakt till föga nytta."
+        "lore": "En hop trängande fiender handlar sällan som en enda. Du får angriparna att stå i vägen för varandra och berövar dem på så vis en del av deras övermakt."
       }
     },
     "44": {
       "name": "Språng",
-      "effect": "Hoppa över avgrunder och fällor om du rörde dig mot dem förra turen. Gäller inte bon eller spindelnät.",
-      "lore": "På flykt från Dorthonion efter Dagor Bragollach tog Beren sats och hoppade över klyftorna. Men mod ensamt övervinner inte alla hinder.",
+      "effect": "Hoppa över klyftor och fällor om du rörde dig mot dem under förra draget. Gäller inte viloplatser för fåglar och fladdermöss eller spindelnät.",
+      "lore": "På sin förtvivlade flykt från Dorthonion efter Dagor Bragollach tog Beren sats och hoppade över klyftorna. Med en springande ansats kan en smidig krigare ta sig över faror som skulle fånga en försiktigare själ, även om modet ensamt inte räcker för alla hinder.",
       "emberfall": {
         "lore": "Trasiga gångbroar lärde reparatörerna att bedöma avståndet före kanten. Med rätt ansats tar du dig över faran."
       }
@@ -261,7 +261,7 @@
     "45": {
       "name": "Spurt",
       "effect": "Du blir snabbare efter att ha sprungit i ungefär samma riktning minst 3 rutor om du bara bär lätt rustning, annars minst 4 rutor.",
-      "lore": "Budbärarna som sprang från Hithlum till Nargothrond fann sin rytm på Beleriands öppna vidder och ökade farten för varje steg.",
+      "lore": "Budbärarna som förde nyheter genom Beleriand sprang utan rast från Hithlum till Nargothrond. Så snart de fann rytmen på öppen mark ilade de fram med de förstföddas outtröttliga snabbhet och ökade farten för varje steg.",
       "emberfall": {
         "lore": "När varje steg följer det förra finner du rytmen. På fri väg bygger du upp en fart som ryckiga starter aldrig kan ge."
       }
@@ -269,14 +269,14 @@
     "46": {
       "name": "Flankering",
       "effect": "Du får ett fritt anfall när du tar ett steg mellan två rutor intill samma motståndare. Kräver att du bara bär lätt rustning.",
-      "lore": "Väster om Doriath smög Túrins fredlösa runt fienden och slog till från det håll där ingen väntade dem.",
+      "lore": "I vildmarken väster om Doriath lade Túrins fredlösa listiga bakhåll. De smög runt fienden, tog sig förbi dennes försvar och slog till från det håll där ingen väntade dem.",
       "emberfall": {
         "lore": "Du tar ett steg i sidled förbi fiendens spets. Med lätt utrustning kan klingan följa den nya vinkeln direkt."
       }
     },
     "47": {
       "name": "Tung rustning",
-      "effect": "[Xd1] extra skydd enbart mot fysisk skada, inte mot elementangrepp. X = rustningens sammanlagda vikt / 15 lb. +1 i undvikande med ringbrynjeharnesk eller ringbrynja.",
+      "effect": "[Xd1] extra skydd enbart mot fysisk skada, inte mot elementanfall. X = rustningens sammanlagda vikt / 15 lb. +1 i undvikande med kort eller lång ringbrynja.",
       "lore": "Dvärgarna i Blå bergen, noldors bundsförvanter, var kända för att strida med rak rygg i tunga ringbrynjor och plåtrustningar från Belegosts stora smedjor. Tyngden som skulle ha böjt andra blev deras värn.",
       "emberfall": {
         "lore": "Rustningssmederna lärde vakterna att ta emot slag med rustningens starkaste delar. Du låter tyngden skydda dig och kan ändå vända dig."
@@ -284,8 +284,8 @@
     },
     "48": {
       "name": "Ripost",
-      "effect": "Du får ett fritt anfall när motståndaren missar med minst 10 + ditt vapens vikt i pund, avrundad uppåt. Högst en gång per runda.",
-      "lore": "Under belägringen av Angband väntade Fingon tills motståndaren sträckt sig för långt. På varje missat hugg svarade högkungens klinga.",
+      "effect": "En gång per runda får du ett fritt motanfall om fienden missar dig med minst 10 + vapnets vikt i pund, avrundad uppåt.",
+      "lore": "Under belägringen av Angband utkämpade Fingon envig på slätterna utanför fästet. På varje missat hugg svarade högkungens klinga med en blixtsnabb motstöt. Riposten kräver tålamod och ett skarpt öga. Invänta ögonblicket då fienden sträcker sig för långt och svara med stål.",
       "emberfall": {
         "lore": "När ett hugg missar hamnar vapnet för långt fram för att skydda sin ägare. Du väntar på öppningen och svarar direkt."
       }
@@ -293,7 +293,7 @@
     "49": {
       "name": "Ordnad reträtt",
       "effect": "Du får ett fritt anfall när du tar ett steg bort från en motståndare om du stod stilla förra rundan.",
-      "lore": "När Gondolin föll vek Turgons eftertrupp undan i god ordning. Varje krigare gav ett sista hugg innan han tog steget tillbaka.",
+      "lore": "När Gondolin föll ledde Turgons befälhavare eftertruppen tillbaka i god ordning. Varje krigare vände sig om för ett sista hugg innan han tog steget tillbaka. Genom detta disciplinerade trots vann de tid.",
       "emberfall": {
         "lore": "Ibland måste du ge upp ett stycke mark för att hålla en gång. Du står kvar tills fienden anfaller och hugger på väg tillbaka."
       }
@@ -301,14 +301,14 @@
     "50": {
       "name": "Smidighet",
       "effect": "+1 i smidighet.",
-      "lore": "Under stjärnorna i Neldoreths gläntor dansade Lúthien med steg så lätta och flytande som Esgalduins vatten. Varken dödliga eller alver kunde mäta sig med hennes grace.",
+      "lore": "Under stjärnorna i Neldoreths gläntor dansade Lúthien med steg så lätta och flytande som Esgalduins vatten. Varken dödliga eller alver kunde mäta sig med hennes behag.",
       "emberfall": {
         "lore": "Balansövningar på de smala inspektionsskenorna har gjort dina steg snabba och säkra. Kroppen följer genast ditt beslut."
       }
     },
     "60": {
       "name": "Förklädnad",
-      "effect": "Halverar den bonus vakna men ovaksamma fiender får för att upptäcka dig när du är inom synhåll.",
+      "effect": "Halverar den bonus vakna men aningslösa fiender får för att upptäcka dig när du är inom synhåll.",
       "lore": "Beren tog varulven Draugluins skepnad och Lúthien vampyrfladdermusen Thuringwethils. Så tog de sig in i Angband inför vakternas ögon. Med rätt förklädnad väcker du ingen uppmärksamhet när någon kastar en flyktig blick på dig.",
       "emberfall": {
         "lore": "En upptagen arbetare hör hemma nästan var som helst i de nedre verken. Du döljer din brådska, suddar ut dina konturer och låter en ouppmärksam vakt hitta en vardaglig förklaring till att du är där."
@@ -316,16 +316,16 @@
     },
     "61": {
       "name": "Lönnmord",
-      "effect": "Du får en bonus till närstrid lika med ditt värde i smygande mot ovaksamma varelser och monster som lurats av Förklädnadens sång.",
-      "lore": "I Dorthonions högländer slog Barahirs fredlösa till ur skuggorna. Innan Morgoths tjänare anade faran hade klingan redan funnit sitt mål.",
+      "effect": "Mot varelser som inte är på sin vakt och monster som lurats av Förklädnadens sång får du en bonus i Närstrid lika med ditt värde i Smygande.",
+      "lore": "I Dorthonions högländer slog Barahirs fredlösa till ur skuggorna mot Morgoths tjänare. Den som rör sig osedd lär sig att utnyttja överraskningen. En sådan klinga finner sitt mål långt säkrare än en som svingas i öppen strid.",
       "emberfall": {
         "lore": "Du närmar dig utan att röja när striden börjar. Mot en ovetande fiende vägleder dina tysta steg ett träffsäkert hugg."
       }
     },
     "62": {
       "name": "Grymt hugg",
-      "effect": "Kritiska träffar kan förvirra monster. Träffens kritiska nivå prövas mot monstrets vilja. Om förmågan kommer från ett utrustat föremål går tiden för minimidjupet lika mycket snabbare som med Djupets kall, även när förmågan är avstängd.",
-      "lore": "I Thangorodrims hålor lärde sig Morgoths tjänare smärtans mörka konster. Ett slag mot en led kunde få världen att snurra för den drabbade.",
+      "effect": "Kritiska träffar kan förvirra monster. Träffens kritiska nivå prövas mot monstrets vilja. Om du får förmågan av din utrustning påskyndar den ökningen av minimidjupet lika mycket som Djupets kall, även när förmågan är avstängd.",
+      "lore": "Ditt grymma hugg bär ett eko av plågorna i Thangorodrims hålor, där Morgoths tjänare lärde sig smärtans mörkaste konster. Ett välriktat slag mot en nerv eller en led kan få fienden att vackla och tappa orienteringen när smärtan överväldigar sinnena.",
       "emberfall": {
         "lore": "Fångvaktarna kartlade kroppens ömma punkter med kuslig omsorg. Ett sår där skingrar fiendens tankar, men redskap som bär den kunskapen kan driva dig mot mörkret."
       }
@@ -333,7 +333,7 @@
     "63": {
       "name": "Byt plats",
       "effect": "Använd 'X' för att byta plats med en fiende intill dig. Fienden får ett fritt anfall när du passerar.",
-      "lore": "Spejarna vid Maedhros gränsmarker gled förbi fienden så djärvt och lätt att de bytt plats innan motståndaren hann vända sig om.",
+      "lore": "Spejarna i Maedhros gränsmarker lärde sig svårfångade manövrer. Så djärvt och lätt gled de förbi fienden att de på ett ögonblick hade bytt plats och lämnat en förbluffad motståndare vänd åt fel håll.",
       "emberfall": {
         "lore": "Du ser luckan vid fiendens sida. Med ett bestämt steg åt sidan kan ni byta plats, men du passerar inom räckhåll för ett hugg."
       }
@@ -341,7 +341,7 @@
     "64": {
       "name": "Opportunist",
       "effect": "Du får ett fritt anfall när en motståndare intill dig rör sig bort från dig.",
-      "lore": "Första ålderns jägare slog till i samma ögonblick som bytet vände ryggen till. För Morgoths tjänare blev flykten lika farlig som striden.",
+      "lore": "Den första ålderns jägare straffade varje fiende som vågade vända dem ryggen. När en av Morgoths tjänare sökte dra sig ur striden hann opportunistens klinga ifatt honom innan han kom undan. Så blev flykten lika farlig som striden.",
       "emberfall": {
         "lore": "Den som drar sig tillbaka blottar vad garden dolde. Du hugger innan fienden hinner undan."
       }
@@ -349,7 +349,7 @@
     "65": {
       "name": "Försvinn",
       "effect": "+10 i smygande för att få fiender att släppa garden när du är utom synhåll.",
-      "lore": "Efter Nirnaeth Arnoediad försvann spillrorna av Haleths folk i Brethils djupa skogar. Utom synhåll blev de så stilla att även de bästa spårarna gav upp.",
+      "lore": "Efter nederlaget i Nirnaeth Arnoediad försvann spillrorna av Haleths folk i skuggorna i Brethils djupa skogar. Så snart de var utom synhåll för sina förföljare blev de så stilla att även skarpögda jägare tappade spåret och gav upp jakten.",
       "emberfall": {
         "lore": "Utom synhåll bryter du rytmen som förföljaren väntar sig. Du håller andan och står stilla tills visshet blir till tvivel."
       }
@@ -357,7 +357,7 @@
     "66": {
       "name": "Smidighet",
       "effect": "+1 i smidighet.",
-      "lore": "Innan solen gick upp vandrade de förstfödda ljudlöst på den unga jorden, lätta som skuggorna i Beleriands stjärnbelysta skogar.",
+      "lore": "Du är snabb och tyst som skuggorna i Beleriands uråldriga skogar innan solen för första gången gick upp. Då låg hela världen i stjärnljus och de förstfödda vandrade ljudlöst på den unga jorden.",
       "emberfall": {
         "lore": "Du sätter foten där golvet varken sviktar eller knarrar. Denna kontroll gör dig både tystare och snabbare."
       }
@@ -365,15 +365,15 @@
     "80": {
       "name": "Snabbinlärning",
       "effect": "Lär dig avancerade förmågor utan förkunskapskrav. Liten bonus till att identifiera föremål.",
-      "lore": "I den gömda staden Gondolin samlade de lärda noldors visdom. De såg samband som andra förbisåg och lärde sig nya konster i ett slag.",
+      "lore": "I den dolda staden Gondolin samlade och bevarade de lärda noldors visdom. De studerade med omättlig iver alla konster och vetenskaper och kunde därför snabbt sätta sig in i nya ämnen och se samband som andra förbisåg.",
       "emberfall": {
         "lore": "De bevarade handböckerna skrevs för arbetare som måste lära sig mitt i en kris. Du ser snabbt sambanden och upptäcker vad som gör ett nytt redskap användbart."
       }
     },
     "81": {
       "name": "Fokuserat anfall",
-      "effect": "Om du väntade förra turen får du en anfallsbonus på uppfattning/2.",
-      "lore": "Som höken över Ard-galen väntade första ålderns klokaste krigare ett ögonblick. I stillheten såg de blottan som den otålige missade.",
+      "effect": "Om du stod över föregående drag får du en anfallsbonus på Uppfattning/2.",
+      "lore": "Likt en hök som kretsar över Ard-galens slätter samlar du dig tålmodigt till anfall. Den första ålderns klokaste krigare visste att ett ögonblicks stilla iakttagelse kunde röja en blotta som den otålige förbisåg. Så blev en skarp blick till dödlig träffsäkerhet.",
       "emberfall": {
         "lore": "Under en stunds uppehåll studerar du axlar, fötter och vapnets vinkel. Då kan du välja nästa hugg med större säkerhet."
       }
@@ -388,7 +388,7 @@
     },
     "83": {
       "name": "Koncentration",
-      "effect": "+1 i anfall för varje runda i följd du anfaller samma fiende, högst uppfattning/2.",
+      "effect": "+1 i anfall för varje runda i följd du anfaller samma fiende, högst Uppfattning/2.",
       "lore": "Fëanor lyfte inte blicken från silmarillerna förrän de var fulländade. Med samma koncentration finner du nya svagheter hos din fiende för varje slag.",
       "emberfall": {
         "lore": "För varje slag lär du känna motståndarens rytm bättre. Så länge du håller dig till samma fiende blir dina angrepp allt säkrare."
@@ -396,7 +396,7 @@
     },
     "84": {
       "name": "Alkemi",
-      "effect": "Identifiera örter, drycker, stavar och horn automatiskt. Vid sjukdom visar självkännedomens ädelsten sjukdomens namn och vilken ört som botar den. Drycker med kasteffekt kan snabbkastas och stänker på träffrutan och alla grannrutor. +50% räckvidd för ädelstenar som avslöjar, finner fiender eller finner skatter.",
+      "effect": "Du identifierar automatiskt örter, drycker, stavar och horn. När du är sjuk visar Självkännedomens ädelsten sjukdomens namn och vilken ört som botar den. Drycker med kasteffekt kan snabbkastas och stänker på träffrutan och alla grannrutor. +50 % räckvidd för Uppenbarelsernas, Fiendernas och Skatternas ädelstenar.",
       "lore": "I Laurelins sken studerade de lärda bland noldor i Tirion örter och mineral. De såg genast vad elixir och pulver kunde användas till och förnam klangen i förtrollade kristaller.",
       "emberfall": {
         "lore": "En fältkemist känner igen ett botemedel på hur det beretts. Du förstår också infekterad vävnad, flyktiga blandningar och kristallerna som kartlägger maskinsalarna."
@@ -405,7 +405,7 @@
     "85": {
       "name": "Bane",
       "effect": "Bonus på alla färdighetsslag mot en vald sorts fiende. Bonusen ökar ju fler du dödar.",
-      "lore": "Fingon blev orkernas bane i Dor-lómin och Túrin blev i vildmarken Morgoths tjänares bane. Varje möte röjde mer av fiendens vanor och svagheter.",
+      "lore": "Fingon blev orchernas bane i Dor-lómin och Túrin blev i vildmarken Morgoths tjänares bane. Efter många strider mot samma slags fiende känner du dess minsta vana och svaghet. Med varje möte blir du en allt farligare motståndare.",
       "emberfall": {
         "lore": "Du antecknar tålmodigt vart en viss sorts fiende ser, hur den vänder och vad som får den att tveka. Varje möte lär dig mer."
       }
@@ -420,7 +420,7 @@
     },
     "87": {
       "name": "Resonans",
-      "effect": "Upptäck osedda fiender varje tur. Vid identifiering räknas uppfattning dubbelt och elegans fortfarande bara en gång.",
+      "effect": "Upptäck osedda fiender varje drag. Vid identifiering räknas Uppfattning dubbelt och Elegans fortfarande bara en gång.",
       "lore": "Du stämmer dina sinnen efter världens dolda klang, som maian Melian när hon lyssnade till de djupa viskningarna innanför sin gördel kring Doriath. Då märker du de finaste vibrationer, från en osedd fiendes fotsteg till en förtrollnings svaga överton.",
       "emberfall": {
         "lore": "I inspektionsgångarna hörs steg längre bort än röster. Du urskiljer svaga ekon och läser lika små tecken i hantverket hos ett föremål."
@@ -428,7 +428,7 @@
     },
     "88": {
       "name": "Mästerjägare",
-      "effect": "+1 i anfall för varje monster av samma typ som du tidigare dödat, högst uppfattning/2.",
+      "effect": "+1 i anfall för varje monster av samma typ som du tidigare dödat, högst Uppfattning/2.",
       "lore": "Celegorm red med jägaren Oromë i Valinor och jagade med Huan i Himlads dalar. För varje fällt byte kände han dess släkte bättre. Nästa gång blev jakten snabbare och säkrare.",
       "emberfall": {
         "lore": "Första jakten visar vad ett djur kan göra, nästa visar när. Minnet av varje byte vägleder nästa hugg."
@@ -436,8 +436,8 @@
     },
     "89": {
       "name": "Elegans",
-      "effect": "+1 i elegans. Bärselens kapacitet +6.0 qt.",
-      "lore": "Du är välsignad som valars gunstlingar i de odödliga landen. Där flög Manwës örnar med bud och trädens ljus skänkte allt en skönhet utan like i Midgård. Med vaksamt lugn bär du fler vapen redo utan att remmar, skidor eller skaft hindrar dina rörelser.",
+      "effect": "+1 i elegans. Bärselens kapacitet +6,0 qt.",
+      "lore": "Du är välsignad som Valars gunstlingar i de odödliga landen. Där flög Manwës örnar med bud och trädens ljus skänkte allt en skönhet utan like i Midgård. Med vaksamt lugn bär du fler vapen redo utan att remmar, svärdsskidor eller skaft hindrar dina rörelser.",
       "emberfall": {
         "lore": "Du har lärt dig ordna en full bärsele utan att se på den. Hand och tanke samspelar så väl att du kan ha mer utrustning till hands."
       }
@@ -461,15 +461,15 @@
     "101": {
       "name": "Kanalisering",
       "effect": "Identifiera stavar och horn automatiskt. Horn kostar hälften så mycket röst. Kanalisera laddningar utan risk.",
-      "lore": "I Valinor lärde maiar eldar att leda kraft genom hantverkets alster. Den som förstår en stav eller ett horn kan kalla fram dess kraft utan fara.",
+      "lore": "I Valinor hjälpte maiar alverna att leda förtrollningarnas kraft genom kärl de tillverkat. Den som behärskar denna konst förstår instinktivt hur stavar och horn fungerar och kan frigöra deras kraft utan de okontrollerade urladdningar som hotar den oerfarne.",
       "emberfall": {
         "lore": "En överbelastad kanal kan tömma brukaren lika lätt som sin laddning. Du lär dig leda kraft genom stavar och horn utan den risken."
       }
     },
     "102": {
       "name": "Styrka i motgång",
-      "effect": "+1 i styrka, smidighet och elegans vid högst 50% hälsa. +3 i samma egenskaper vid högst 25% hälsa.",
-      "lore": "När Ungoliants avkomma ansatte Beren i Nan Dungortheb fann han, blodig och nära förtvivlan, styrka, smidighet och beslutsamhet som legat fördolda i tryggare tider.",
+      "effect": "+1 i styrka, smidighet och elegans vid högst 50 % hälsa. +3 i samma egenskaper vid högst 25 % hälsa.",
+      "lore": "Beren mötte fasorna i Nan Dungortheb när Ungoliants avkomma ansatte honom och förtvivlan skulle ha övermannat en svagare själ. Som han finner den blodige krigaren vid bristningsgränsen en styrka, smidighet och beslutsamhet som låg fördold i tryggare tider.",
       "emberfall": {
         "lore": "När reserverna sinar sparar du all kraft åt det som håller dig vid liv. Smärtan skärper sinnet och ger de sista rörelserna styrka och snabbhet."
       }
@@ -485,14 +485,14 @@
     "104": {
       "name": "Inre ljus",
       "effect": "+2 i ljusstyrka inom din ljusradie. Radien ökar inte.",
-      "lore": "Liksom silmarillerna bevarade de två trädens strålglans bar noldor från det välsignade riket Valinors eld inom sig och lyste upp mörkret.",
+      "lore": "Du tänder ett ljus i din själ, liksom silmarillerna bar de Två Trädens strålglans inom sig. De noldor som länge levt i det välsignade riket bar en inre eld som kunde lysa upp mörkret omkring dem. Valinors ljus lyste genom hela deras väsen.",
       "emberfall": {
         "lore": "Återkallelsens register behåller en liten laddning mellan återkomsterna. Du drar fram den så att lampans sken blir klarare."
       }
     },
     "105": {
       "name": "Okuvlig",
-      "effect": "Motstå rädsla, förvirring, bedövning och hallucinationer. Hungern ökar i 1/3 av normal takt.",
+      "effect": "Motstå rädsla, förvirring, omtöckning och hallucinationer. Hungern ökar i 1/3 av normal takt.",
       "lore": "Som den ende av människornas furstar trotsade Húrin Thalion Morgoth ansikte mot ansikte. Han uthärdade tjugoåtta års plågor på Thangorodrim utan att knäckas. En sådan vilja värnar sinnet mot skräck och förvirring och bär kroppen långt bortom dess vanliga gränser.",
       "emberfall": {
         "lore": "Nödinstruktionerna lär dig lägga rädsla, förvirring och kroppens krav åt sidan. När disciplinen blivit instinkt kan du fortsätta även i yttersta nöd."
@@ -508,7 +508,7 @@
     },
     "107": {
       "name": "Härdighet",
-      "effect": "Ger ett lager giftmotstånd. Halverar smittorisken och fördubblar tiden mellan sjukdomens påföljder till 300 spelarturer.",
+      "effect": "Ger en nivå av giftmotstånd. Halverar smittrisken och fördubblar tiden mellan sjukdomens egenskapsavdrag till 300 spelardrag.",
       "lore": "I Ered Gorgoroths pass härdades Haleths folk mot giftet från Ungoliants avkomma och mot djupens tärande febrar. Med stark fysik eller efter lång tids utsatthet lär sig kroppen att stå emot båda.",
       "emberfall": {
         "lore": "Arbete vid förorenade uppsamlingsgropar har stärkt kroppens försvar mot gifter och den feber som sprids med stillastående vatten och skämd mat."
@@ -516,8 +516,8 @@
     },
     "108": {
       "name": "Hämnd",
-      "effect": "+1 skadetärning vid nästa träff i närstrid efter att du tagit skada i närstrid. Kan inte staplas.",
-      "lore": "Efter frändedråpet i Alqualondë och de brända skeppen vid Losgar drev hämnden noldor över den malande isen. Så ger sårets smärta kraft åt ditt svar.",
+      "effect": "+1 skadetärning vid nästa träff i närstrid efter att du tagit skada i närstrid. Du kan bara få bonusen en gång per träff.",
+      "lore": "Efter frändedråpet i Alqualondë och skeppsbränningen vid Losgar drev hämndlystnaden noldor över den malande isen. Samma raseri griper dig när en fiende sårar dig. Sårets brännande smärta och längtan efter vedergällning ger ditt svarshugg en fruktansvärd kraft.",
       "emberfall": {
         "lore": "Fiendens slag avslöjar hur nära den kommit. Du låter smärtan ge kraft åt ett svar innan luckan sluts."
       }
@@ -525,15 +525,15 @@
     "109": {
       "name": "Majestät",
       "effect": "Fiendens stridsmoral minskar med halva skillnaden mellan din vilja och fiendens.",
-      "lore": "I Menegroths salar stod Thingol Gråmantel, längst och ståtligast av Ilúvatars barn. Hans blotta närvaro fick de svaga att tappa modet.",
+      "lore": "I Menegroths salar stod Thingol Gråmantel, längst och ståtligast av alla Ilúvatars barn. Den som utstrålar ett sådant majestät kan genom sin blotta närvaro kuva ringare varelser. Under tyngden av denna kungliga värdighet tynar deras stridsvilja bort.",
       "emberfall": {
         "lore": "I en kris låter en myndig röst som om nästa beslut redan är fattat. Din hållning får svagare viljor att tvivla på sitt motstånd."
       }
     },
     "110": {
       "name": "Uthållighet",
-      "effect": "+1 i uthållighet. Ryggsäckens kapacitet +6.0 qt.",
-      "lore": "Belegosts dvärgar högg Menegroths pelare som stod orubbliga till Doriaths fall. Långa strapatser har också lärt dig att färdas och strida med en tyngre börda.",
+      "effect": "+1 i uthållighet. Ryggsäckens kapacitet +6,0 qt.",
+      "lore": "Du är uthållig som de mäktiga pelare Belegosts dvärgar högg åt Menegroth i svunna tider. De stod orubbliga genom krig och sorg ända till Doriaths fall. Långa strapatser har lärt dig att färdas och strida med en större, mer otymplig packning.",
       "emberfall": {
         "lore": "Långa reparationer med full packning har gjort dig uthållig. Nu kan du färdas och strida med en tyngre börda."
       }
@@ -557,7 +557,7 @@
     "122": {
       "name": "Juvelerare",
       "effect": "Tillverka ringar, amuletter, horn och ljuskällor och identifiera dem automatiskt. Liten bonus till att identifiera smycken. När förmågan är inlärd och aktiv läggs halva ditt bestående värde i Elegans till allt smide.",
-      "lore": "I Nargothronds dolda verkstäder formade noldor Nauglamír. Deras konst omfattade ringar, halsband, kristaller och ljusbärare, verk de genast kände igen.",
+      "lore": "Likt noldors hantverkare när de formade Nauglamír i Nargothronds dolda verkstäder bearbetar du ädelstenar och ädla metaller. Juvelerarens konst omfattar också ringar och halsband, slipning av kristaller och tillverkning av ljusbärande kärl. Den som kan hantverket känner genast igen sådana verk.",
       "emberfall": {
         "lore": "Små infattningar styr kraften i maskinens bärbara instrument. Du lär dig fatta stenar, forma ringar och göra kärl för ljus och röst."
       }
@@ -581,7 +581,7 @@
     "125": {
       "name": "Artefaktsmide",
       "effect": "Skapa artefakter efter egen design. Stor bonus till att identifiera föremål. När förmågan är inlärd och aktiv läggs halva ditt bestående värde i Elegans till allt smide.",
-      "lore": "I det välsignade riket skapade Fëanor silmarillerna och palantírerna. Ingen kunde upprepa sådana verk, födda ur djup insikt i tingens väsen.",
+      "lore": "I det välsignade riket skapade Fëanor silmarillerna och palantírerna, så enastående verk att ingen någonsin kunde göra om dem. Med sådan mästerlighet kan du skapa unika ting med stor kraft och vinna djup insikt i alla tillverkade föremåls natur.",
       "emberfall": {
         "lore": "De bästa handböckerna förklarar principerna bakom ritningen. Med dem kan du skapa en unik artefakt i stället för att kopiera en känd modell."
       }
@@ -589,7 +589,7 @@
     "126": {
       "name": "Mästerverk",
       "effect": "Skapa föremål över den vanliga svårighetsgränsen. För varje svårighetspoäng över gränsen förlorar du permanent en grundpoäng i smide. När förmågan är inlärd och aktiv läggs halva ditt bestående värde i Elegans till allt smide.",
-      "lore": "Första ålderns mästerverk krävde stora offer. Smeden lade något av sitt eget väsen i det omöjliga verket och gick försvagad därifrån.",
+      "lore": "Den första ålderns mästerverk krävde väldiga offer och prövade det yttersta av smedens skicklighet. Smeden gjuter sitt eget väsen i det han skapar och lyckas med det till synes omöjliga, men försvagas själv av mödan.",
       "emberfall": {
         "lore": "Ett mästerverk kräver mer än invanda grepp. Du kan tvinga fram det svåra verket, men en del av ditt kunnande går då förlorat."
       }
@@ -597,7 +597,7 @@
     "127": {
       "name": "Elegans",
       "effect": "+1 i elegans.",
-      "lore": "Före förmörkelsen helgade Varda Elentári noldors största verk. Ännu dröjer hennes välsignelse över eldars hantverk.",
+      "lore": "Du känner dig inspirerad som om Varda Elentári själv hade rört vid ditt verk, liksom hon rörde vid alvernas. Före förmörkelsen helgade hennes välsignelse noldors främsta skapelser.",
       "emberfall": {
         "lore": "Krävande verkstadsarbete har förenat tålamod och ingivelse. När det gäller ser du just den detalj som betyder mest."
       }
@@ -605,7 +605,7 @@
     "128": {
       "name": "Legeringskonst",
       "effect": "Legera vapen och rustningar med mithril eller stjärnjärn utan extra kostnad. Smid utrustning av mithril eller stjärnjärn.",
-      "lore": "Dvärgarna i Blå bergen vakade över hemligheten att förena stål med mithril eller stjärnjärn. Sådana vapen fick sällsamma egenskaper.",
+      "lore": "Likt den första ålderns skickliga smeder förenar du sällsynta metaller som mithril och stjärnjärn med vanligt stål. Dvärgarna i Blå bergen vakade strängt över konstens hemligheter, ty vapen av dessa legeringar fick egenskaper långt utöver det vanliga.",
       "emberfall": {
         "lore": "Du lär känna metallen medan den ännu är flytande. Nu kan du förena ljussilver och stjärnjärn med vanlig metall utan att deras egenskaper går förlorade.",
         "effect": "Legera vapen och rustningar med ljussilver eller stjärnjärn utan extra kostnad. Smid utrustning av ljussilver eller stjärnjärn."
@@ -613,33 +613,33 @@
     },
     "129": {
       "name": "Omsmide",
-      "effect": "Reparera skadade föremål i en smedja, laga trasiga broar eller lägg till ett saknat prefix på ett upphittat föremål. Omsmidets svårighetsgrad är 1.5 gånger ökningen i svårighetsgrad.",
-      "lore": "Efter striden rätade Nogrods tålmodiga smeder böjda ringar och gav gamla eggar ny skärpa. Även ett fynd ur djupet kunde bli bättre än förr.",
+      "effect": "Reparera skadade föremål i en smedja, laga skadade broar eller lägg till ett prefix på ett upphittat föremål som saknar ett. Svårighetsgraden för omsmidet är 1,5 gånger ökningen av föremålets svårighetsgrad.",
+      "lore": "Efter hårda strider rätade Nogrods tålmodiga smeder ut böjda brynjeringar, slipade gamla eggar och skänkte värdiga föremål ny kraft. Med deras konst kan du laga det som skadats i djupet eller förbättra utrustning du finner utan att behöva smida om den från grunden.",
       "emberfall": {
         "lore": "Reparationen börjar med det som ännu håller. Du kan rädda ett slitet redskap eller en trasig bro och bygga vidare på en upphittad sak."
       }
     },
     "140": {
       "name": "Elbereths sång",
-      "effect": "Driver fiender på flykt. Sänker deras vilja med sång/5.",
+      "effect": "Driver fiender på flykt. Sänker deras Vilja med Sång/5.",
       "lore": "Du lånar Lúthiens stjärnrop ur Leithians kväde och lovsjunger Varda, stjärndrottningen. Inget ord var mer fruktat i Angbands djup än hennes namn. Blotta ljudet drev Morgoths tjänare på flykten, för de tålde inte minnet av det heliga ljus de övergett.",
       "emberfall": {
-        "lore": "Du låter den gamla utrymningssignalen ljuda. De stigande tonerna säger fienden att gången är förlorad och att bara flykt återstår.",
+        "lore": "Du låter den utrymningssignal som finns kodad i de gamla signalregistren ljuda. I fiendens öron betyder de stigande tonerna att gången är förlorad och att flykt är det enda förnuftiga valet.",
         "name": "Sången om Solen"
       }
     },
     "141": {
       "name": "Utmaningens sång",
-      "effect": "Sänker fienders vilja och smygande med sång/5 vardera. Gör dem så rasande att de anfaller överilat.",
-      "lore": "Du sjunger som när Fingolfin utmanade Morgoth vid Angbands portar. Fienderna rusar fram utan besinning, som vargar vansinniga av jägarens horn.",
+      "effect": "Sänker fiendernas Vilja och Smygande med Sång/5 vardera. Gör dem så rasande att de anfaller överilat.",
+      "lore": "I gamla kväden bevaras de djärva ord med vilka Fingolfin utmanade Morgoth vid Angbands portar. Din trotsiga melodi väcker samma vrede hos ringare fiender. De glömmer all försiktighet och kastar sig huvudstupa in i striden som vargar drivna till vansinne av jägarens horn.",
       "emberfall": {
-        "lore": "Den hårda rytmen bar förr en utmaning tvärs över larmande schakt. Den lockar fienden att glömma försiktigheten och svara i övermod."
+        "lore": "Signalen härmar den hårda rytm som en gång bar en utmaning till ett rivaliserande arbetslag tvärs över larmande schakt. Den lockar fienden att glömma all försiktighet, röja sig och svara i övermod."
       }
     },
     "142": {
       "name": "Djupens sång",
       "effect": "Avslöjar gradvis gångar och kammare runt dig med början i utforskade områden.",
-      "lore": "Dvärgarnas djupa sånger från Nogrod och Belegost i Blå bergen levde vidare hos Nargothronds lärda. Den låga tonen lockar stenen att röja sina hemliga vägar.",
+      "lore": "I Blå bergen genljöd salarna i Nogrod och Belegost av dvärgarnas djupa sånger. I Nargothronds grottor gav alvernas lärda dem ny form. Med en låg, klangfull melodi talar du till själva stenen och lockar den att röja de dolda vägarna som slingrar sig genom mörkret där nere.",
       "emberfall": {
         "lore": "Du sjunger den melodi som lantmätarna en gång använde för att undersöka tomma ledningar. Ekot ritar en karta utåt från gångarna du känner."
       }
@@ -647,7 +647,7 @@
     "143": {
       "name": "Frihetens sång",
       "effect": "Avslöjar lönndörrar, desarmerar fällor och röjer bort bråte. Skyddar mot effekter som gör dig långsammare.",
-      "lore": "I sångstriden med Sauron på Tol-in-Gaurhoth sjöng Finrod Felagund om brustna kedjor, vinden över Västerhavet och fria fåglar högt över fängelsetornen.",
+      "lore": "Du lånar verser om flykt och trots ur den stora sångstriden mellan Finrod och Sauron på Tol-in-Gaurhoth. Där sjöng Felagund om snaror som undgåtts och kedjor som brister, om den obundna vinden över Västerhavet och fåglar som flyger fritt över fängelsetornen.",
       "emberfall": {
         "lore": "Ett gammalt underhållskommando får klämmor att släppa och hinder att vika. Din röst löser dolda spärrar och värjer dig mot det som vill hålla dig kvar."
       }
@@ -655,7 +655,7 @@
     "144": {
       "name": "Tystnadens sång",
       "effect": "Dämpar ljud så att fiender får svårare att upptäcka dig eller kalla på hjälp.",
-      "lore": "Liksom Lúthien på vägen från Doriath till Angband väver du tystnad omkring dig. Alla ljud i närheten dämpas och förvirrar fiendernas hörsel. Själva mörkret tycks sluka fiendernas rop.",
+      "lore": "Med dämpade toner väver du tystnad omkring dig, likt den förtrollning som dolde Lúthiens färd genom skuggrikena mellan Doriath och Angband. Alla ljud inom räckhåll dämpas så att fiendernas öron bedras och själva mörkret tycks sluka deras rop.",
       "emberfall": {
         "lore": "Motsatta toner släcker ljuden som annars färdas genom schaktet. Tystnaden kring dig kväver både förrädiska steg och rop på hjälp."
       }
@@ -663,7 +663,7 @@
     "145": {
       "name": "Blodstillningens sång",
       "effect": "Stoppar blödning genast. Påskyndar den naturliga läkningen avsevärt.",
-      "lore": "På Tol Galen i Adurant levde Beren och Lúthien i frid efter återkomsten från döden. Alvernas milda klagosånger därifrån sluter sår och väcker nytt liv.",
+      "lore": "Din milda melodi bär ett eko av alvernas läkande klagosånger på Tol Galen, den gröna ön i floden Adurant, där Beren och Lúthien levde i frid efter återkomsten från döden. Tonerna bär minnet av förnyelse och läkedom. De sluter sår och väcker nytt liv i trötta lemmar.",
       "emberfall": {
         "lore": "Sjukstugans anteckningar beskriver en stadig puls som hjälper kroppen att läka. Du håller den med rösten från första såret genom hela läkningen."
       }
@@ -671,15 +671,15 @@
     "146": {
       "name": "Trösklarnas sång",
       "effect": "Stängda dörrar förseglas och står emot fienderna.",
-      "lore": "På Thingols råd skyddade Finrod den dolda flodporten i Nargothrond med besvärjelser. Din röst förseglar dörrar som stängs under sången lika säkert som reglar av dvärgajärn.",
+      "lore": "På Thingols råd lät Finrod resa Nargothronds väldiga dörrar till skydd för den dolda flodporten. Inspirerad av de värnande besvärjelser som vävts in i dem sjunger du om trösklar stängda för fienden. Dörrar som stängs under sången blir ogenomträngliga, förseglade av din röst lika säkert som av reglar av dvärgajärn.",
       "emberfall": {
         "lore": "Du sjunger spärrsignalen som skyddade mot hastiga tryckförändringar. Så länge tonen hålls står den stängda dörren emot."
       }
     },
     "147": {
       "name": "Trädens sång",
-      "effect": "+1 i ljusradie vid 0-5 i sång, +2 vid 6-11, +3 vid 12-18 och så vidare. Mörkrets varelser kan bedövas eller såras (prövas mot vilja).",
-      "lore": "Innan Morgoth och Ungoliant förstörde dem lyste silverträdet Telperion och guldträdet Laurelin över Valinor. Minnet av deras ljus bränner mörkrets varelser.",
+      "effect": "+1 i ljusradie vid 0-5 i Sång, +2 vid 6-11, +3 vid 12-18 och så vidare. Mörkrets varelser kan bli omtöcknade eller sårade (prövas mot Vilja).",
+      "lore": "Du sjunger de strålande verserna om Valinors Två Träd, Telperion av silver och Laurelin av guld. Deras förenade ljus lyste en gång upp hela det välsignade riket innan Morgoth och Ungoliant förgjorde dem. Minnet av den heliga glansen lever i sången och bränner mörkrets varelser.",
       "emberfall": {
         "lore": "En melodi från lampornas kalibrering sprider det lagrade ljuset allt längre. När tonen blir säkrare vållar skenet mörkrets varelser smärta."
       }
@@ -687,9 +687,9 @@
     "148": {
       "name": "Sammanvävda teman",
       "effect": "Sjung ett bitema vid sidan av huvudsången med halva ditt värde i sång.",
-      "lore": "Doriaths sångare Daeron flätade två melodier till en, liksom ainur vävde samman teman i den stora musiken innan världen blev till. Med övning kan du låta en andra sång ljuda under den första så att de stärker varandra.",
+      "lore": "Daeron, den främste av alla Doriaths skalder, kunde väva samman två melodier till en sömlös väv av toner. Så som ainur vävde samman många teman i den stora musiken innan världen blev till kan en skicklig sångare låta en andra sång ljuda under den första så att de stärker varandra.",
       "emberfall": {
-        "lore": "Två signaler kan dela ledning om rytmerna hålls isär. Under huvudmelodin bär du en stillare stämma, klar och tydlig."
+        "lore": "Två underhållssignaler kan dela ledning om rytmerna hålls isär. Under huvudmelodin bär du en stillare stämma utan att någon av dem löses upp i brus."
       }
     },
     "149": {
@@ -702,8 +702,8 @@
     },
     "150": {
       "name": "Avslöjandets sång",
-      "effect": "Slå för sång varje tur för att avslöja monster och föremål i närheten. +1d5 till identifiering av avslöjade, medförda och utrustade föremål.",
-      "lore": "På Tol-in-Gaurhoth sjöng Sauron för att blotta svek. Du vänder hans skarpa toner mot mörkret självt och drar det fördolda fram i ljuset.",
+      "effect": "Slå för Sång varje drag för att avslöja monster och föremål i närheten. +1d5 till identifiering av avslöjade föremål och föremål du har i packningen eller använder som utrustning.",
+      "lore": "På Tol-in-Gaurhoth sjöng Sauron en trolldomssång om att avslöja det fördolda och blotta sveket. Du lånar dess genomträngande toner och vänder dem mot mörkret självt. Sången skär genom skuggor och försåt, så att allt kommer i dagen och ingenting kan förbli dolt.",
       "emberfall": {
         "lore": "Du sänder en söksignal genom salarna och lyssnar på svaren. Kroppar i rörelse och tillverkade föremål ger olika ekon som röjer läge och form."
       }
@@ -711,7 +711,7 @@
     "151": {
       "name": "Alvernas sång",
       "effect": "+1 i elegans. +1 i undvikande vid 0-7 i sång, +2 vid 8-15, +3 vid 16-24 och så vidare.",
-      "lore": "I klagosången över frändedråpet vid Alqualondë möts sorg och skönhet. När du sjunger om Valinors stränder och Eldamars stjärnvatten sveper forntidens glans om dig.",
+      "lore": "Du väcker det välsignade rikets urgamla trolldom, liksom i klagosångerna över frändedråpet på Alqualondës stränder där sorg och skönhet vävdes oupplösligt samman. När du sjunger om Valinors tidlösa stränder och Eldamars stjärnbelysta vatten omsluter dig de äldsta dagarnas skönhet som en lysande mantel.",
       "emberfall": {
         "lore": "En mjuk melodi ur balansövningarna ger rörelserna stadga och låter kroppen flyta lätt i takt."
       }
@@ -719,7 +719,7 @@
     "152": {
       "name": "Ståndaktighetens sång",
       "effect": "+Sång/2 i vilja. [2d2] skydd mot all skada.",
-      "lore": "Mot Sauron sjöng Finrod Felagund om obruten tro och styrka som ett torn. Hans röst stod fast mot mörkret som Gondolins murar.",
+      "lore": "I den stora sångstriden med Sauron sjöng Finrod Felagund om att stå fast och hålla ut, om obruten tillit och styrka lik ett resligt torn. Även när Saurons makt ansatte honom stod hans röst fast, ett viljans värn mot mörkrets flod, orubbligt som Gondolins murar.",
       "emberfall": {
         "lore": "Takten höll en gång arbetslagen samlade när pumparna började svikta. Nu ger den sinnet stadga och skyddar kroppen."
       }
@@ -735,7 +735,7 @@
     "154": {
       "name": "Lóriens sång",
       "effect": "Får gradvis motståndare i närheten att somna.",
-      "lore": "Lúthien sjöng Morgoth till sömns på järntronen, tyngd av silmarillerna i kronan. Liksom Lóriens trädgårdar i Valinor låter människor glömma sina sorger sveper din sång in alla som hör den i en tung, oemotståndlig dåsighet.",
+      "lore": "Med en sådan vaggvisa sövde Lúthien själve Morgoth på järntronen, tyngd av silmarillerna i kronan. Liksom Lóriens trädgårdar i Valinor skänker vila och glömska av alla sorger åt dem som vandrar där sveper din sång in alla som hör den i en tung, oemotståndlig dåsighet.",
       "emberfall": {
         "lore": "Viloperiodens långsamma melodi dämpar vaksamheten, ton för ton. Till slut har fienderna lättare att somna än att hålla sig vakna.",
         "name": "Sången om Nareth"
@@ -744,7 +744,7 @@
     "155": {
       "name": "Splittringens sång",
       "effect": "Krossar fienders vapen och rustningar, till och med stenvarelsers kroppar, och försvagar deras anfall och försvar. Vilja ger motstånd.",
-      "lore": "Lúthien sjöng så att murarna på Tol-in-Gaurhoth störtade. Du sjunger om järn som rämnar och stål som brister, och fiendens vapen och rustning ger vika.",
+      "lore": "Din sång ljuder i skärande missklanger likt den maktsång som Lúthien höjde inför tornen på Tol-in-Gaurhoth så att murarna störtade i grus. Du sjunger om splittring och sönderfall, om järn som slits itu och stål som upplöses. Under tonernas angrepp försvagas fiendernas vapen och rustningar.",
       "emberfall": {
         "lore": "Du finner tonen som får en fast kropp att skaka sönder av sina egna svängningar. Missljuden löser upp vapen, rustningar och till och med kroppar av sten."
       }
@@ -752,7 +752,7 @@
     "156": {
       "name": "Herraväldets sång",
       "effect": "Kan övermanna fienders sinnen så att de varken kan röra sig eller handla.",
-      "lore": "Morgoth kuvade sina tjänare med sång, men Lúthien betvingade själve vargarnas herre. Din röst binder de svagas vilja och gör dem oförmögna att handla.",
+      "lore": "Morgoth själv kuvade sina tjänares vilja med sin fruktansvärda sång. Den makten kan också tjäna ädlare syften, som när Lúthiens röst betvingade själve vargarnas herre. Med befallande toner övermannar du svagare varelsers sinnen, binder deras vilja och gör dem oförmögna att handla.",
       "emberfall": {
         "lore": "Befallningen tränger genom varje annan tanke. Den som inte kan stå emot tonföljden förlorar friheten att röra sig eller handla."
       }
@@ -760,42 +760,42 @@
     "157": {
       "name": "Elegans",
       "effect": "+1 i elegans.",
-      "lore": "Innan världens grund var lagd visade Ilúvatar ainur skapelsens teman. Varje ande lånade sin röst åt sången som formade allt.",
+      "lore": "Du känner dig upplyft som av ainurs stora musik innan världens grund var lagd. Då uppenbarade Ilúvatar skapelsens teman för dem och varje ande lånade sin röst åt sången som formade allt.",
       "emberfall": {
         "lore": "När du lyssnar till hela signalarkivet hör du var melodin kräver återhållsamhet och var den kräver kraft. Den insikten gör svåra sysslor lättare."
       }
     },
     "158": {
       "name": "Duellens sång",
-      "effect": "Utmana en fiende på sångduell. Vid förlust får fienden varaktiga avdrag i vilja, smygande, undvikande och rustning.",
-      "lore": "Liksom Finrod Felagund och Sauron på Tol-in-Gaurhoth låter du sång möta sång. Vacklar motståndarens ande går den försvagad ur striden.",
+      "effect": "Utmana en fiende på sångduell. Om fienden förlorar får den varaktiga avdrag i Vilja, Smygande, Undvikande och rustning.",
+      "lore": "Dina verser drabbar samman som i den stora sångstriden mellan Finrod Felagund och Sauron på Tol-in-Gaurhoth, där maktens melodier böljade fram och åter som slagets vågor. Du utmanar en fiende på sångduell. Om dess ande vacklar lämnar du den skakad och försvagad.",
       "emberfall": {
         "lore": "Du svarar på fiendens sång med toner som blottar dess svagheter. Ett nederlag i den striden sätter djupa spår i både mod och försvar."
       }
     },
     "159": {
       "name": "Klagosång",
-      "effect": "Minskar målets hälsa, skada och beslutsamhet permanent.",
-      "lore": "Med Niennas tårar över det sargade Arda och Maglors Noldolantë för de fallna lägger du tidsåldrarnas sorg på fienden tills livskraften sinar.",
+      "effect": "Sänker målets hälsa, skadan det gör och dess beslutsamhet permanent.",
+      "lore": "Du väver en klagosång lika djup som Niennas tårar över det sargade Arda eller de sorgsna tonerna i Noldolantë, som Maglor diktade för de fallna. Över en utvald fiende lägger du tidsåldrarnas samlade sorg. Dess tyngd krossar fiendens ande och tömmer lemmarna på livskraft.",
       "emberfall": {
         "lore": "Den fallande tonföljden väcker minnet av varje fruktlös möda. Hos den som sången riktas mot stannar bördan kvar i kropp och vilja när sista tonen tystnat."
       }
     },
     "160": {
       "name": "Mandos dom",
-      "effect": "Immun mot rädsla, hallucinationer, trans, raseri, bedövning och förvirring. Uppdragsbelöning.",
-      "lore": "På Aramans stränder förkunnade Mandos oräkneliga tårar för noldor på väg i landsflykt. Den som redan bär den domen fruktar föga annat.",
+      "effect": "Immun mot rädsla, hallucinationer, trollbindning, raseri, omtöckning och förvirring. Uppdragsbelöning.",
+      "lore": "Du bär Mandos dom, den fruktansvärda profetia som uttalades på Aramans stränder när noldor gick i landsflykt. Fastän den förebådade tårar utan mått smider en sådan dom en obrytbar vilja. Den som redan är dömd låter sig inte skakas av mindre fasor.",
       "emberfall": {
         "lore": "En återfunnen uppteckning från väktarna förankrar dina reaktioner i en stadig inre rytm. Varken panik, förvirring eller påtvingade känslor kan rubba den.",
-        "name": "Skulden för återkallelsen"
+        "name": "Återkallelseskuld"
       }
     },
     "161": {
       "name": "Aulës smedja",
       "effect": "Överskrid ditt effektiva smidesvärde med upp till dubbla grundvärdet i smide. Du betalar 1 grundpoäng i smide per 2 poäng över gränsen. Kostnaden avrundas uppåt. Ersätter Mästerverk. Uppdragsbelöning.",
-      "lore": "Aulë, valars främste smed, formade själva Arda och skapade dvärgarna i hemlighet under bergen. Hans eld låter en dödlig smed överträffa sitt kunnande.",
+      "lore": "Du tar i bruk den skapande elden hos Aulë, den mäktigaste av Valars hantverkare. Han formade själva Ardas materia och skapade dvärgarna i hemlighet under bergen. Hans välsignelse ger en dödlig smed en skicklighet vid ässjan som överträffar alla vanliga gränser.",
       "emberfall": {
-        "lore": "Mästarsmedjans anvisningar låter dig överskrida arbetets säkra gränser. För att följa dem måste du offra en del av ditt eget kunnande.",
+        "lore": "Mästarsmedjans anvisningar låter dig förverkliga en ritning som ligger bortom det vanliga hantverkets säkra gränser. Anvisningarna är exakta, men för att följa dem måste du offra en del av ditt eget kunnande.",
         "name": "Korrens smedja"
       }
     },
@@ -821,21 +821,21 @@
     },
     "164": {
       "name": "Järnets ed",
-      "effect": "+1 i uthållighet. Bryts om du går uppför en vanlig trappa utan en silmarill. Returtrappan från Utumno är undantagen.",
-      "lore": "På Taniquetil svor Fëanor att aldrig vika i jakten på silmarillerna. Eden ger dig bergens uthållighet men tillåter ingen flykt.",
+      "effect": "+1 i uthållighet. Bryts om du går uppför en vanlig trappa utan en silmarill. Returtrapporna från Utumno är undantagna.",
+      "lore": "Järnets ed är lika obeveklig som det löfte Fëanor gav på Taniquetil när han svor att aldrig vika eller förtröttas i jakten på silmarillerna. Eden ger dig bergens orubbliga uthållighet, men du måste möta varje fara utan att rygga. Den som flyr bryter sitt ord.",
       "emberfall": {
         "lore": "Förbundet ger dig större uthållighet för nedstigningen och binder din återkomst till fyndet av en kraftcell. Du får inte vända tomhänt uppför de vanliga trapporna.",
         "effect": "+1 i uthållighet. Bryts om du går uppför en vanlig trappa utan ett gryningsfrö. Returtrapporna från de sjunkna verken är undantagna."
       },
       "broken": "Du har övergett ditt stora mål. Järnets ed är krossad för evigt, ett bevis på att du valde flykten framför ödet i denna tidsålder.",
-      "death": "Du lämnade världen på flykt från ditt stora öde. Det som blir ihågkommet är hur din vilja sviktade vid det sista provet, snarare än din styrka."
+      "death": "Du lämnade världen på flykt från ditt stora öde. Minnet av din styrka förbleknar. Kvar står minnet av hur din vilja sviktade vid det sista provet."
     },
     "165": {
       "name": "Niennas nådegåva",
       "effect": "Upp till +10 i smygande efter andelen skonade monster. Bonusen är 10*(sedda-dödade)/sedda. Uppdragsbelöning.",
       "lore": "Nienna, medkänslans vala, grät över varje sår i världen. Hennes tårar skänker visdom och medlidandets stilla styrka. Den som visar förbarmande och skonar liv går med lättare steg.",
       "emberfall": {
-        "lore": "Registret räknar även de liv du skonar. Din varsamhet väcker allt mindre oro hos varelserna i djupet, och du passerar i stillhet.",
+        "lore": "I registret räknas både de liv du skonar och de hot du övervinner. När du övat dig i återhållsamhet väcker du mindre oro och kan röra dig tystare bland varelserna i djupet.",
         "name": "Ilyras nådegåva"
       }
     },
@@ -852,7 +852,7 @@
     "167": {
       "name": "Det tappra hjärtats ed",
       "effect": "+1 i styrka. Bryts om du skadar en synlig fiende på flykt.",
-      "lore": "Húrin Thalion stred utan nåd i Nirnaeth men ansåg det vara under sin värdighet att slå en flyende fiende. Sådan heder stärker armen mot den som står kvar.",
+      "lore": "Du håller Det tappra hjärtats ed till heder för hjältar som Húrin Thalion, som stred utan nåd på Nirnaeths fält. Sådana krigare anser det under sin värdighet att slå en flyende fiende. Deras hederskodex ger styrka åt armen mot dem som står kvar och strider.",
       "emberfall": {
         "lore": "Du lovar att möta motstånd och skona den som flyr. Löftet ger dig styrka så länge du håller det även när segern ligger nära."
       },
@@ -862,15 +862,15 @@
     "168": {
       "name": "Unikbane",
       "effect": "+3 i anfall och undvikande mot unika monster. Uppdragsbelöning.",
-      "lore": "Innan Beren mötte den väldige vargen Carcharoth vid Angbands portar lärde han sig dess vanor. Mot en sådan fiende är kunskap skarp som stål.",
+      "lore": "Du lär dig utnyttja mäktiga och fruktansvärda fienders svagheter, liksom Beren studerade vanorna hos Carcharoth, den väldigaste varg som någonsin vandrat på jorden, innan han mötte honom vid Angbands portar. Mot sådana enastående fiender är dyrköpt kunskap ett vapen lika skarpt som någon klinga.",
       "emberfall": {
         "lore": "En väktare lämnar ut rapporterna om de sällsamma fiender som besegrade tidigare arbetslag. Deras egenheter vägleder nu både ditt angrepp och ditt försvar."
       }
     },
     "169": {
       "name": "Ljusets ed",
-      "effect": "+1 ljusradie. Bryts om du utrustar dig med ett föremål som minskar ditt ljus.",
-      "lore": "Till de två trädens minne höll trogna noldor Vardas stjärnor lysande även i Angbands djup. Du avstår från det som dämpar ditt sken och din inre eld brinner klarare.",
+      "effect": "+1 i ljusradie. Bryts om du tar på dig eller fattar ett föremål som minskar ditt ljus.",
+      "lore": "Du svär Ljusets ed till minne av de Två Träden, likt de trogna noldor som höll Vardas stjärnor lysande även i Angbands djupaste mörker. Du avstår från all utrustning som dämpar ditt sken. Så länge eden håller brinner din inre eld klarare mot den annalkande skuggan.",
       "emberfall": {
         "lore": "Du lovar att bära en klar signal genom djupet. Förbundet stärker ditt sken och förbjuder utrustning som fördunklar det."
       },

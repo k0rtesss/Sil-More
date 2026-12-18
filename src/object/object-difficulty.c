@@ -377,7 +377,11 @@ int object_difficulty_adjusted(const object_type* o_ptr, int percent_adjustment)
         {
             int v = o_ptr->skill_bonus[S_SMT];
             if (v > 0)
-                difficulty_add_signed(v, 4, &dif_inc);
+            {
+                /* The first four points cost 10, 11, 13, and 15. */
+                difficulty_add_signed(v, 9, &dif_inc);
+                ++dif_inc;
+            }
             else if (v < 0)
                 difficulty_add_signed(-v, 3, &dif_dec);
         }

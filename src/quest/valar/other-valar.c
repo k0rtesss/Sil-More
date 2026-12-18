@@ -630,52 +630,37 @@ void niena_quest_interaction(void)
             stealth_bonus = (mercy_ratio_times_10 + p_ptr->niena_monsters_seen - 1) / p_ptr->niena_monsters_seen;
         }
 
-        if (stealth_bonus > 0) {
-            /* Extract completion texts from quest data */
-            int completion_count = 0;
-            cptr* completion_texts = extract_quest_completion_texts(4, &completion_count); /* Nienna is quest index 4 */
-            completion_texts = prepend_repeat_context(QUEST_ID_NIENA, completion_texts, &completion_count, true);
-
-            if (completion_texts && completion_count > 0) {
-                QUEST_PRESENT_DIALOGUE(QUEST_ID_NIENA, true, "Nienna, Lady of Pity", completion_texts, completion_count, TERM_L_BLUE, TERM_WHITE);
-                free_quest_texts(completion_texts, completion_count);
-            } else {
-                /* Fallback to simple message if text extraction fails */
-                cptr fallback_texts[] = {
-                    ui_story_text("Nienna appears with tears of joy in her eyes!"),
-                    ui_story_text("'You have shown that true strength lies in restraint.'")
-                };
-                QUEST_PRESENT_DIALOGUE(QUEST_ID_NIENA, true, "Nienna, Lady of Pity", fallback_texts, 2, TERM_L_BLUE, TERM_WHITE);
-            }
-
-            /* Show the specific numbers and bonus after the main dialogue */
-            msg_format("You encountered %d creatures but spared %d of them.",
-                      p_ptr->niena_monsters_seen, p_ptr->niena_monsters_seen - p_ptr->niena_monsters_killed);
-            msg_format("You gain +%d effective stealth from your mercy.", stealth_bonus);
-        } else {
-            /* Extract completion texts from quest data */
-            int completion_count = 0;
-            cptr* completion_texts = extract_quest_completion_texts(4, &completion_count); /* Nienna is quest index 4 */
-            completion_texts = prepend_repeat_context(QUEST_ID_NIENA, completion_texts, &completion_count, true);
-
-            if (completion_texts && completion_count > 1) {
-                /* Use alternate completion text if available */
-                cptr alt_texts[] = {completion_texts[1]};
-                QUEST_PRESENT_DIALOGUE(QUEST_ID_NIENA, true, "Nienna, Lady of Pity", alt_texts, 1, TERM_L_BLUE, TERM_WHITE);
-                free_quest_texts(completion_texts, completion_count);
-            } else {
-                /* Fallback to simple message if text extraction fails */
-                cptr fallback_texts[] = {
-                    ui_story_text("Nienna appears, her expression neutral."),
-                    ui_story_text("'You have completed the task, though perhaps not as I hoped.'")
-                };
-                QUEST_PRESENT_DIALOGUE(QUEST_ID_NIENA, true, "Nienna, Lady of Pity", fallback_texts, 2, TERM_L_BLUE, TERM_WHITE);
-            }
-
-            /* Show the specific numbers after the main dialogue */
-            msg_format("You encountered %d creatures but spared %d of them.",
-                      p_ptr->niena_monsters_seen, p_ptr->niena_monsters_seen - p_ptr->niena_monsters_killed);
+        /* Each entry is one line, including blank paragraph separators.
+         * Reaching the stairs without seeing a creature is still a success.
+         * Show the full completion text even when there is no stealth bonus. */
+        int completion_count = 0;
+        cptr* completion_texts = extract_quest_completion_texts(
+            QUEST_ID_NIENA, &completion_count);
+        completion_texts = prepend_repeat_context(QUEST_ID_NIENA,
+            completion_texts, &completion_count, true);
+        if (completion_texts && completion_count > 0)
+        {
+            QUEST_PRESENT_DIALOGUE(QUEST_ID_NIENA, true, "Nienna, Lady of Pity",
+                completion_texts, completion_count, TERM_L_BLUE, TERM_WHITE);
+            free_quest_texts(completion_texts, completion_count);
         }
+        else
+        {
+            cptr fallback_texts[] = {
+                stealth_bonus > 0 ? ui_story_text("Nienna appears with tears of joy in her eyes!")
+                    : ui_story_text("Nienna appears, her expression neutral."),
+                stealth_bonus > 0 ? ui_story_text("'You have shown that true strength lies in restraint.'")
+                    : ui_story_text("'You have completed the task, though perhaps not as I hoped.'")
+            };
+            QUEST_PRESENT_DIALOGUE(QUEST_ID_NIENA, true, "Nienna, Lady of Pity",
+                fallback_texts, 2, TERM_L_BLUE, TERM_WHITE);
+        }
+
+        msg_format("You encountered %d creatures but spared %d of them.",
+            p_ptr->niena_monsters_seen,
+            p_ptr->niena_monsters_seen - p_ptr->niena_monsters_killed);
+        if (stealth_bonus > 0)
+            msg_format("You gain +%d effective stealth from your mercy.", stealth_bonus);
 
         /* Clear quest state */
         p_ptr->niena_quest = NIENA_QUEST_REWARDED;

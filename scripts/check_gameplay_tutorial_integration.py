@@ -1386,6 +1386,10 @@ def check_browser_preview_routes():
 DESCRIPTION_STUBS = r'''
 #include "object/object-info.h"
 cptr ui_text(cptr english) { return english; }
+cptr ui_space_action_label(cptr token)
+{
+    return token && !strncmp(token, "Space ", 6) ? token + 6 : NULL;
+}
 #define OBJECT_INFO_MAX_ACTIONS 8
 #define OBJECT_INFO_UNDERSTANDING_KEY 'i'
 __CAPTURE_TYPE__

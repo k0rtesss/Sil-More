@@ -17,6 +17,8 @@ import java.util.Date;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 
 /** Provider state belongs to the UI thread; only immutable checkpoints cross threads. */
 final class PlayGamesCloudSaves {
@@ -27,6 +29,8 @@ final class PlayGamesCloudSaves {
     private static final long POLL_MS = 300000;
     private enum Mode { STARTUP, AUTOMATIC }
     private final SilMoreActivity activity;
+    private final UnaryOperator<String> translations;
+    private final Supplier<DateFormat> dateFormat;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private Request current;
@@ -76,7 +80,21 @@ final class PlayGamesCloudSaves {
         }
     }
 
-    PlayGamesCloudSaves(SilMoreActivity activity) { this.activity = activity; }
+    PlayGamesCloudSaves(SilMoreActivity activity) {
+        this(activity, UnaryOperator.identity(), DateFormat::getDateTimeInstance);
+    }
+
+    PlayGamesCloudSaves(SilMoreActivity activity, UnaryOperator<String> translations,
+                        Supplier<DateFormat> dateFormat) {
+        this.activity = activity;
+        this.translations = translations;
+        this.dateFormat = dateFormat;
+    }
+
+    private String text(String english) {
+        return translations.apply(english == null ? "Cloud operation failed" : english);
+    }
+
     boolean isConfigured() { return PlayGamesApplication.initialized; }
 
     /** Runs before any native progress is loaded, and never replaces live game state. */
@@ -105,9 +123,9 @@ final class PlayGamesCloudSaves {
     private boolean restoreFailed(IOException error) {
         Log.e(TAG, "Could not safely apply cloud restore", error);
         activity.runOnUiThread(() -> new AlertDialog.Builder(activity)
-                .setTitle("Cloud restore needs attention")
-                .setMessage("The game could not safely finish the cloud restore. Your recovery copies are preserved. Please check the app's log before trying again.")
-                .setPositiveButton("Close", (dialog, which) -> activity.finish()).show());
+                .setTitle(text("Cloud restore needs attention"))
+                .setMessage(text("The game could not safely finish the cloud restore. Your recovery copies are preserved. Please check the app's log before trying again."))
+                .setPositiveButton(text("Close"), (dialog, which) -> activity.finish()).show());
         return false;
     }
 
@@ -189,13 +207,13 @@ final class PlayGamesCloudSaves {
         request.completion = previous.completion;
         current = request;
         request.recovery = true;
-        AlertDialog.Builder dialog = new AlertDialog.Builder(activity).setTitle("Cloud sync needs attention")
-                .setMessage(message + "\n\nYou can continue locally or recover cloud progress. A restore keeps a recovery copy of this device's progress.")
-                .setNeutralButton("Restore from cloud", (unused, which) -> begin(request, false))
-                .setNegativeButton("Continue locally", (unused, which) -> cancel(request))
+        AlertDialog.Builder dialog = new AlertDialog.Builder(activity).setTitle(text("Cloud sync needs attention"))
+                .setMessage(text(message) + text("\n\nYou can continue locally or recover cloud progress. A restore keeps a recovery copy of this device's progress."))
+                .setNeutralButton(text("Restore from cloud"), (unused, which) -> begin(request, false))
+                .setNegativeButton(text("Continue locally"), (unused, which) -> cancel(request))
                 .setOnCancelListener(unused -> cancel(request));
         if (request.local != null && !request.local.profile.empty)
-            dialog.setPositiveButton("Back up this device", (unused, which) -> begin(request, true));
+            dialog.setPositiveButton(text("Back up this device"), (unused, which) -> begin(request, true));
         request.dialog = dialog.show();
     }
 
@@ -225,8 +243,8 @@ final class PlayGamesCloudSaves {
     private void waiting(Request request, String message) {
         dismiss(request);
         if (request.mode != Mode.AUTOMATIC) {
-            request.dialog = new AlertDialog.Builder(activity).setTitle("Google Play cloud sync")
-                    .setMessage(message).setNegativeButton(request.mode == Mode.STARTUP ? "Play offline" : "Cancel", (dialog, which) -> cancel(request))
+            request.dialog = new AlertDialog.Builder(activity).setTitle(text("Google Play cloud sync"))
+                    .setMessage(text(message)).setNegativeButton(text(request.mode == Mode.STARTUP ? "Play offline" : "Cancel"), (dialog, which) -> cancel(request))
                     .setOnCancelListener(dialog -> cancel(request)).show();
         }
         pauseTimeout(request);
@@ -299,13 +317,13 @@ final class PlayGamesCloudSaves {
             if (++request.conflicts > 3) { fail(request, "The cloud save keeps changing. Try again after the other device finishes syncing."); return; }
             pauseTimeout(request);
             dismiss(request);
-            request.dialog = new AlertDialog.Builder(activity).setTitle("Two cloud versions need a choice")
-                    .setMessage("Choose the cloud version to keep before continuing.")
+            request.dialog = new AlertDialog.Builder(activity).setTitle(text("Two cloud versions need a choice"))
+                    .setMessage(text("Choose the cloud version to keep before continuing."))
                     .setItems(new String[]{label(request.firstConflict), label(request.secondConflict)}, (dialog, which) -> guard(request, () -> {
                         Snapshot chosen = which == 0 ? request.firstConflict : request.secondConflict;
                         waiting(request, "Resolving the cloud versions…");
                         resolveChoice(request, conflict.getConflictId(), chosen);
-                    })).setNegativeButton("Play offline", (dialog, which) -> cancel(request))
+                    })).setNegativeButton(text("Play offline"), (dialog, which) -> cancel(request))
                     .setOnCancelListener(dialog -> cancel(request)).show();
             return;
         }
@@ -386,12 +404,12 @@ final class PlayGamesCloudSaves {
     private void choose(Request request, byte[] remote) {
         pauseTimeout(request);
         dismiss(request);
-        AlertDialog.Builder choice = new AlertDialog.Builder(activity).setTitle("Choose progress to keep")
-                .setMessage("This device and your Play Games cloud have different progress. Choose which complete profile to continue with. Loading cloud progress keeps a recovery copy of this device's progress.")
-                .setPositiveButton("Use this device", (dialog, which) -> { waiting(request, "Saving progress…"); commit(request); })
-                .setNegativeButton("Play offline", (dialog, which) -> cancel(request))
+        AlertDialog.Builder choice = new AlertDialog.Builder(activity).setTitle(text("Choose progress to keep"))
+                .setMessage(text("This device and your Play Games cloud have different progress. Choose which complete profile to continue with. Loading cloud progress keeps a recovery copy of this device's progress."))
+                .setPositiveButton(text("Use this device"), (dialog, which) -> { waiting(request, "Saving progress…"); commit(request); })
+                .setNegativeButton(text("Play offline"), (dialog, which) -> cancel(request))
                 .setOnCancelListener(dialog -> cancel(request));
-        if (remote.length != 0) choice.setNeutralButton("Use cloud", (dialog, which) -> restore(request, remote));
+        if (remote.length != 0) choice.setNeutralButton(text("Use cloud"), (dialog, which) -> restore(request, remote));
         request.dialog = choice.show();
     }
 
@@ -399,19 +417,19 @@ final class PlayGamesCloudSaves {
         pauseTimeout(request);
         dismiss(request);
         request.dialog = new AlertDialog.Builder(activity)
-                .setTitle(request.upload ? "Replace cloud progress?" : "Restore cloud progress?")
-                .setMessage((request.remoteProfile == null && remote.length != 0 ? "The cloud copy is damaged." : label(request.snapshot)) + (request.upload
+                .setTitle(text(request.upload ? "Replace cloud progress?" : "Restore cloud progress?"))
+                .setMessage((request.remoteProfile == null && remote.length != 0 ? text("The cloud copy is damaged.") : label(request.snapshot)) + text(request.upload
                         ? "\n\nReplace this cloud version with this device's current characters, Tales and progress?"
                         : "\n\nLoad cloud progress on this device? A recovery copy of its current progress will be kept on this device."))
-                .setPositiveButton(request.upload ? "Replace cloud save" : "Restore progress", (dialog, which) -> {
+                .setPositiveButton(text(request.upload ? "Replace cloud save" : "Restore progress"), (dialog, which) -> {
                     if (request.upload) { waiting(request, "Saving progress…"); commit(request); }
                     else restore(request, remote);
-                }).setNegativeButton("Continue locally", (dialog, which) -> cancel(request))
+                }).setNegativeButton(text("Continue locally"), (dialog, which) -> cancel(request))
                 .setOnCancelListener(dialog -> cancel(request)).show();
     }
 
-    private static String label(Snapshot snapshot) {
-        return "Saved " + DateFormat.getDateTimeInstance().format(new Date(snapshot.getMetadata().getLastModifiedTimestamp()));
+    private String label(Snapshot snapshot) {
+        return text("Saved ") + dateFormat.get().format(new Date(snapshot.getMetadata().getLastModifiedTimestamp()));
     }
 
     private void withAccount(Request request, Runnable action) {
@@ -429,11 +447,11 @@ final class PlayGamesCloudSaves {
             Snapshot snapshot = request.snapshot;
             request.snapshot = null;
             request.client.commitAndClose(snapshot, new SnapshotMetadataChange.Builder()
-                    .setDescription("Sil-More characters, Tales and progress").build()).addOnCompleteListener(saved -> {
+                    .setDescription(text("Sil-More characters, Tales and progress")).build()).addOnCompleteListener(saved -> {
                         if (!valid(request)) return;
                         if (!saved.isSuccessful()) { fail(request, "The cloud save was not stored. Your local progress is safe; sync will retry later."); return; }
                         remember(request, request.local.profile.fingerprint);
-                        if (request.recovery) Toast.makeText(activity, "Cloud save stored. Google Play syncs it when connected.", Toast.LENGTH_LONG).show();
+                        if (request.recovery) Toast.makeText(activity, text("Cloud save stored. Google Play syncs it when connected."), Toast.LENGTH_LONG).show();
                         completed(request);
                     });
         });
@@ -487,16 +505,22 @@ final class PlayGamesCloudSaves {
     }
 
     private void attention(Request request, String message) {
+        attention(request, message, false);
+    }
+
+    private void attention(Request request, String message, boolean offerRecovery) {
+        String suffix = offerRecovery ? " Recovery will be offered next time the game starts." : "";
+        String notice = text(message) + text(suffix);
         needsAttention = true;
-        attentionMessage = resumed ? null : message;
-        Log.i(TAG, message);
-        if (resumed) Toast.makeText(activity, message, Toast.LENGTH_LONG).show();
+        attentionMessage = resumed ? null : notice;
+        Log.i(TAG, message + suffix);
+        if (resumed) Toast.makeText(activity, notice, Toast.LENGTH_LONG).show();
         finish(request, 0);
     }
 
     private void problem(Request request, String message) {
         if (request.mode == Mode.STARTUP) recovery(request, message);
-        else attention(request, message + " Recovery will be offered next time the game starts.");
+        else attention(request, message, true);
     }
 
     private void finish(Request request, int result) {

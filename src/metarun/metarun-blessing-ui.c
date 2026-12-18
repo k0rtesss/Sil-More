@@ -446,12 +446,12 @@ static bool blessing_remove_curse(char *result_msg, size_t msg_size, byte *resul
 
     if (result_msg && msg_size > 0) {
         if (current_stacks > 1) {
-            snprintf(result_msg, msg_size, current_stacks == 2
+            strnfmt(result_msg, msg_size, current_stacks == 2
                 ? ui_text("One stack of %s is lifted. (%d remains)")
                 : ui_text("One stack of %s is lifted. (%d remain)"),
                 curse_display_name(curse_id), current_stacks - 1);
         } else {
-            snprintf(result_msg, msg_size, ui_text("The curse of %s is lifted."), curse_display_name(curse_id));
+            strnfmt(result_msg, msg_size, ui_text("The curse of %s is lifted."), curse_display_name(curse_id));
         }
         if (result_attr) *result_attr = TERM_L_BLUE;
     }
@@ -718,7 +718,7 @@ static bool blessing_gain_minor(char *result_msg, size_t msg_size, byte *result_
     blessing_commit_changes(true);
 
     if (result_msg && msg_size > 0) {
-        snprintf(result_msg, msg_size, ui_text("You receive the %s."), blessing_display_name(blessing_id));
+        strnfmt(result_msg, msg_size, ui_text("You receive the %s."), blessing_display_name(blessing_id));
         if (result_attr) *result_attr = TERM_L_GREEN;
     }
     return true;
@@ -983,7 +983,7 @@ static bool blessing_unlock_major(char *result_msg, size_t msg_size, byte *resul
             if (msg && *msg) {
                 SDL_strlcpy(result_msg, msg, msg_size);
             } else {
-                snprintf(result_msg, msg_size, ui_text("You seal the %s."), major_blessing_name_str(choice_idx));
+                strnfmt(result_msg, msg_size, ui_text("You seal the %s."), major_blessing_name_str(choice_idx));
             }
             if (result_attr) *result_attr = TERM_YELLOW;
         }

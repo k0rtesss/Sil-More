@@ -4,12 +4,12 @@
   "monsters": {
     "6": {
       "name": "Nienna, Merhamet Hanımı",
-      "description": "Karşında Arda’nın aldığı her yara için yas tutan Nienna, Merhamet Hanımı duruyor. Gözyaşları ölmekte olan Ağaçları suladı. Ona kulak verenler merhameti ve umuda tutunmayı öğrenir. Ağırbaşlı, şefkatli bakışları üzerinde, umutsuzluğa düşmeyen bir kederle dolu.",
-      "minimum": "Karşında Arda’nın aldığı her yara için yas tutan Nienna, Merhamet Hanımı duruyor.",
+      "description": "Karşında Arda’nın aldığı her yara için yas tutan Merhamet Hanımı Nienna duruyor. Gözyaşları ölmekte olan Ağaçları suladı. Ona kulak verenler merhameti ve umuda tutunmayı öğrenir. Sana ağırbaşlı, şefkatli gözlerle bakıyor. Bakışlarında derin bir keder var ama umutsuzluktan eser yok.",
+      "minimum": "Karşında Arda’nın aldığı her yara için yas tutan Merhamet Hanımı Nienna duruyor.",
       "emberfall": {
         "name": "Ilyra, Merhamet Hanımı",
         "description": "Ilyra boğulanların adlarını yelken beziyle ciltli bir defterde tutar. Gelgit şehirlerinden kurtulanlar dile gelmeyecek kadar ağır kayıplarla ona gelir. Durgun suyun kıyısında, onca hikâyeyi şefkatini yitirmeden taşımış birinin sabrıyla dinlemek için bekler.",
-        "minimum": "Karşında Emberfall’un aldığı her yara için yas tutan Ilyra, Merhamet Hanımı duruyor."
+        "minimum": "Karşında Emberfall’un aldığı her yara için yas tutan Merhamet Hanımı Ilyra duruyor."
       }
     },
     "11": {
@@ -34,7 +34,7 @@
       "description": "Üstünde yalnızca bir peştamal olan kirli, yara izleriyle kaplı bir adam. Boynunda metal bir halka var. Madende ayaklarını sürüyerek ilerliyor, gözetmenlerin bakışları altında kuvarsı parçalayıp molozları temizliyor.",
       "minimum": "Üstünde yalnızca bir peştamal olan kirli, yara izleriyle kaplı bir adam.",
       "emberfall": {
-        "description": "Pis peştamallı bir madenci bitkin, ağır hareketlerle kuvarsı kırıyor. Demir tasma boynunu yara etmiş. Kırık taşları temizlerken gözcülerin onda bıraktığı son gücü idareli kullanıyor."
+        "description": "Pis peştamallı bir madenci bitkin, ağır hareketlerle kuvarsı kırıyor. Demir tasma boynunu yara etmiş. Kırık taşları temizlerken gözetmenlerin kendisine bıraktığı azıcık gücü idareli kullanıyor."
       }
     },
     "14": {
@@ -42,7 +42,7 @@
       "description": "Zincirli bir elf, boş bakışlarla ve omuzlarına dökülen kirli saçlarıyla kuvarsı ağır ağır kazıyor. Sırtı ve kolları kırbaç izleriyle dolu. Kuvarsı parçalayıp molozları temizliyor.",
       "minimum": "Zincirli bir elf, boş bakışlarla ve omuzlarına dökülen kirli saçlarıyla kuvarsı ağır ağır kazıyor.",
       "emberfall": {
-        "description": "Zincirli elf başını kaldırmadan kuvarsı kazıp kırık taşları temizliyor. Taş tozuyla keçeleşmiş saçlar ifadesini gizliyor. Omuzlarındaki yeni morlukların altında eski kırbaç izleri uzanıyor. Kazmayı her kaldırışı ayrı bir irade çabası gerektiriyor sanki."
+        "description": "Zincirli elf başını kaldırmadan kuvarsı kazıp kırık taşları temizliyor. Taş tozuyla keçeleşmiş saçlar ifadesini gizliyor. Omuzlarındaki yeni morlukların altında eski kırbaç izleri uzanıyor. Kazmayı her kaldırışında bütün iradesini toplaması gerekiyor sanki."
       }
     },
     "15": {
@@ -50,7 +50,7 @@
       "description": "Morgoth’un madenlerinde çalışan zavallı köleleri denetleyen kaba saba bir ork. Sopa ile kırbacı aynı zalimlikle kullanıyor, kölelerin acısından zevk alıyor ve çıkardıkları değerli taşları topluyor.",
       "minimum": "Morgoth’un madenlerinde çalışan zavallı köleleri denetleyen kaba saba bir ork.",
       "emberfall": {
-        "description": "Maden gözcüsü işçilerin değerini ayaklarındaki molozla ölçüyor, çıkardıkları değerli taşları topluyor. Bir yumruğunda sopa, ötekinde bir esirin kolu kadar kolayca silah da yakalayan kıvrık kırbaç var. Anahtarları ve bakımlı zırhı zulümle kazanılmış ayrıcalıkları anlatıyor.",
+        "description": "Maden gözetmeni işçilerinin değerini ayaklarının dibindeki molozla ölçüyor, çıkardıkları değerli taşları topluyor. Bir elinde sopa, ötekinde kıvrılmış bir kırbaç var. Kırbacını bir tutsağın koluna olduğu kadar silahına da kolayca dolayabilir. Anahtarları ve bakımlı zırhı zulümle kazanılmış ayrıcalıkları anlatıyor.",
         "minimum": "Varkesh’in madenlerinde çalışan zavallı köleleri denetleyen kaba saba bir ork."
       }
     },
@@ -59,7 +59,7 @@
       "description": "Uzun bir zincirle duvara bağlanmış kirli, yara izleriyle kaplı bir adam. Başını kaldırmış, çevresini dikkatle süzüyor.",
       "minimum": "Uzun bir zincirle duvara bağlanmış kirli, yara izleriyle kaplı bir adam.",
       "emberfall": {
-        "description": "Uzun bir zincir madenciyi duvara bağlıyor. Kir ve yara izlerine rağmen dik başı ve arayış içindeki gözleri, yorgunluğun dikkatini köreltmediğini gösteriyor. Arkandaki geçidi inceliyor, gözcünün dönüşünü dinliyor."
+        "description": "Uzun bir zincir madenciyi duvara bağlıyor. Kir ve yara izlerine rağmen dik başı ve arayış içindeki gözleri, yorgunluğun dikkatini köreltmediğini gösteriyor. Arkandaki geçidi inceliyor, gözetmenin döndüğünü haber verecek seslere kulak kesiliyor."
       }
     },
     "17": {
@@ -96,8 +96,8 @@
       "minimum": "Ölüler Salonlarının bekçisi Mandos.",
       "emberfall": {
         "name": "Yargıç Nareth",
-        "description": "Nareth ölülerin son tanıklıklarının kırılgan kristallerde saklandığı Hatıra Odalarını yönetir. İsimleri su basmış mahallelerden kurtarılan kayıtlarla karşılaştırır. Sessizliğinde, kolaycılığın da mevkinin de bir hayatı silmesine izin vermeyen titiz bir yargıcın ağırlığı var.",
-        "minimum": "Hatıra Odalarının bekçisi Nareth."
+        "description": "Nareth ölülerin son tanıklıklarının kırılgan kristallerde saklandığı Geri Çağırma Odalarını yönetir. İsimleri su basmış mahallelerden kurtarılan kayıtlarla karşılaştırır. Sessizliğinde, kolaycılığın da mevkinin de bir hayatı silmesine izin vermeyen titiz bir yargıcın ağırlığı var.",
+        "minimum": "Geri Çağırma Odalarının bekçisi Nareth."
       }
     },
     "21": {
@@ -139,7 +139,7 @@
       "description": "Yumurtadan yeni çıkmış canavar örümcekler, şimdiden bir köpek boyundalar. Isırıklarındaki zehir olmasa pek tehlikeli sayılmazlardı herhâlde…",
       "minimum": "Yumurtadan yeni çıkmış canavar örümcekler, şimdiden bir köpek boyundalar.",
       "emberfall": {
-        "description": "Yumurtadan yeni çıkmış örümcek şimdiden barınak köpeği boyunda. Bacakları gövdesine göre fazla uzun görünüyor ama dişleri tam gelişmiş, zehirle ıslak. Yakında kardeşleri toplanıp dengesiz adımlarla zemini yokluyor."
+        "description": "Yumurtadan yeni çıkmış örümcek şimdiden barınak köpeği boyunda. Bacakları gövdesine göre fazla uzun görünüyor ama tam gelişmiş dişlerinden zehir damlıyor. Yakında kardeşleri toplanıp dengesiz adımlarla zemini yokluyor."
       }
     },
     "33": {
@@ -152,7 +152,7 @@
     },
     "41": {
       "name": "Ork askeri",
-      "description": "Morgoth’un İlkdoğanlarla alay etmek için yarattığı korkunç suretlerden biri. Siyah deriler giyinmiş, kaba bir kılıç ve kalkan taşıyor. Bauglir’in karanlık ordularında bir asker.",
+      "description": "Morgoth’un İlkdoğanlarla alay etmek için yarattığı korkunç suretlerden biri. Kara deri giysilere bürünmüş, kaba bir kılıç ve kalkan taşıyor. Bauglir’in karanlık ordularında bir asker.",
       "minimum": "Morgoth’un İlkdoğanlarla alay etmek için yarattığı korkunç suretlerden biri.",
       "emberfall": {
         "description": "Kara deri, ezik bir kalkan ve işe yarar bir kılıç mahzen garnizonunun sıradan askerini belli ediyor. Kapılar, molozlar ve yıkık geçitler boyunca arkadaşlarına ayak uyduruyor. Alay disiplini bu bakımsız koridorda bile sürüyor.",
@@ -190,7 +190,7 @@
       "description": "Eldar’dan kabaca kopyalanmış kısa yayı kullanmayı öğrenmiş bir ork. Karanlığın korumasında ok atar. İlkdoğanların zarafetinden ve ustalığından yoksun olsa da sayıca üstünlük ve kötülük bu eksiği giderir.",
       "minimum": "Morgoth’un ordusundan bir ork.",
       "emberfall": {
-        "description": "Okçu dar koridorlarda uzun alıştırmaların verdiği güvenle kaba bir kısa yay geriyor. Arkadaşları omuzlarının yanından ateş etmesine yer açıyor. Yanına ulaşabilene kınında bekleyen bir kılıç cevap verecek.",
+        "description": "Okçu dar koridorlarda uzun alıştırmaların verdiği güvenle kaba bir kısa yay geriyor. Arkadaşları omuzlarının üzerinden ok atabilmesi için ona yer açıyor. Yanına ulaşabilene kınında bekleyen bir kılıç cevap verecek.",
         "minimum": "Varkesh’in ordusundan bir ork."
       }
     },
@@ -208,12 +208,12 @@
       "description": "Donuk kızıl pullarından şiddetli sıcaklık yayılan, bir insan boyunda yılan. Çevresindeki hava dalgalanıp bükülüyor. Karnının değdiği taş kavrulup kararmış.",
       "minimum": "Donuk kızıl pullarından şiddetli sıcaklık yayılan, bir insan boyunda yılan.",
       "emberfall": {
-        "description": "Fırın isiyle kararmış karnın üstünde donuk kızıl pullar parlıyor. Isı yılanın kıvrımları çevresinde havayı büküyor, açık ağzında alev titreşiyor. Sıcak boruların yanında rahat, soğuk onu daha sert karşılardı."
+        "description": "Yılanın fırın isiyle kararmış karnının üstünde donuk kızıl pullar parlıyor. Isı yılanın kıvrımları çevresinde havayı büküyor, açık ağzında alev titreşiyor. Sıcak boruların yanında rahat ediyor. Soğukta işi daha zor olurdu."
       }
     },
     "54": {
       "name": "Kasap Gorgol",
-      "description": "Gorgol unvanını, savaşçılarına gazabının korkusunu aşılamak için gözleri önünde esirleri doğrayarak kazandı. Bir ork yüzbaşısına göre iri, eski kanla kararmış ağır bir satır taşıyor. Sürüsü onu sadakatten çok korkudan izliyor.",
+      "description": "Gorgol unvanını, savaşçılarına gazabının korkusunu aşılamak için gözleri önünde esirleri doğrayarak kazandı. Bir ork yüzbaşısına göre oldukça iri. Kurumuş kanla kararmış ağır bir satır taşıyor. Sürüsü onu sadakatten çok korkudan izliyor.",
       "minimum": "Kendi savaşçılarının bile korktuğu bir ork yüzbaşısı.",
       "emberfall": {
         "name": "Kasap Urzhek",
@@ -225,7 +225,7 @@
       "description": "Sıradan orklardan daha iri ve yırtıcı bu savaşçı Angband’ın acımasız eğitim çukurlarından sağ çıkmış. Ağır baltasıyla düşünmeden savaşa atılıyor, hırlarken demir kaplı dişleri görünüyor.",
       "minimum": "Savaşlarda pişmiş bir ork savaşçı.",
       "emberfall": {
-        "description": "Savaşçının ezik miğferi altında hırlarken demir kaplı dişleri görünüyor. Ağır baltasını kavramış, hücum mesafesini ölçer gibi öne eğiliyor. Talim alanı ona rakibi savunmaya geçmeden tüm ağırlığını vermeyi öğretmiş."
+        "description": "Bu savaşçı hırladığında ezik miğferinin altında demir kaplı dişleri görünüyor. Ağır baltasını kavramış, hücum mesafesini ölçer gibi öne eğiliyor. Talim alanı ona rakibi savunmaya geçmeden tüm ağırlığını vermeyi öğretmiş."
       }
     },
     "62": {
@@ -233,7 +233,7 @@
       "description": "Angband’ın altındaki karanlık çukurlarda yetiştirilmiş, çeneleri kılıç gibi keskin dev bir kara örümcek. Ürkütücü bir hızla hareket eder, ısırığı hem deriyi hem eti kesip geçer.",
       "minimum": "Angband’ın altındaki karanlık çukurlarda yetiştirilmiş, çeneleri kılıç gibi keskin dev bir kara örümcek.",
       "emberfall": {
-        "description": "Parlak kara bir örümcek bacaklarını geçide yayıyor. Uzun çeneleri iki kılıç gibi birleşiyor, altına takılmış deri parçalarına rağmen ağızları temiz. Seçtiği zemin parçasında ısırmaya değecek bir şey bekliyor.",
+        "description": "Parlak kara bir örümcek bacaklarını geçide yayıyor. Uzun çeneleri iki kılıç gibi birleşiyor, gövdesinin altına takılmış deri parçalarına rağmen keskin kenarları tertemiz. Yerde gözüne kestirdiği noktada ısırmaya değecek bir şey bekliyor.",
         "minimum": "Karth Mahzeni’nin altındaki karanlık çukurlarda yetiştirilmiş, çeneleri kılıç gibi keskin dev bir kara örümcek."
       }
     },
@@ -261,7 +261,7 @@
       "minimum": "Kara kıllarla kaplı iri bir örümcek.",
       "emberfall": {
         "name": "Çengel dokuyan",
-        "description": "Av köpeği iriliğindeki çengel dokuyanın soluk, şiş gözleri dışında her yeri kıllarla kaplı. Olası bir geliş yoluna iplikler atmadan önce havayı yokluyor. Isırığı ipek sarılana dek avını çaresiz bırakabilir."
+        "description": "Av köpeği iriliğindeki çengel dokuyanın soluk, şiş gözleri dışında her yeri kıllarla kaplı. Avının geçebileceği bir yere ağ germeden önce havayı yokluyor. Isırığı, avını ipekle saracak kadar uzun süre hareketsiz bırakabilir."
       }
     },
     "72": {
@@ -278,7 +278,7 @@
       "description": "Benekli yeşil pulları iğrenç bir salgıyla kayganlaşmış, bir insan boyunda yılan. Çevresini çürüme kokusu sarmış. Soluduğu hava bile bozulup zehre dönüşüyor.",
       "minimum": "Benekli yeşil pulları iğrenç bir salgıyla kayganlaşmış, bir insan boyunda yılan.",
       "emberfall": {
-        "description": "Bir insan boyundaki yılanın benekli yeşil pullarını ıslak bir parlaklık örtüyor. Ağzında biriken ekşi buharın arasından başını kaldırıyor. Zehirli soluğu sıradan görünen dişlerini gövde boyunun çok ötesine ulaştırır."
+        "description": "Bir insan boyundaki yılanın benekli yeşil pullarını ıslak bir parlaklık örtüyor. Ağzında biriken ekşi buharın arasından başını kaldırıyor. Dişleri sıradan görünse de zehirli soluğuyla kendi boyunun kat kat ötesine ulaşabilir."
       }
     },
     "74": {
@@ -295,7 +295,7 @@
       "description": "Çoktan çürüyüp parçalanmış kefen kalıntılarına sarılı sefil bir yaşayan ölü. Mezarına konan bütün hazineler çalınmış. Boş bir öfkeyle salonlarda dolaşıyor, etten ve kemikten çevikliği emen parmaklarıyla canlılara uzanıyor.",
       "minimum": "Çoktan çürüyüp parçalanmış kefen kalıntılarına sarılı sefil bir yaşayan ölü.",
       "emberfall": {
-        "description": "Huzursuz cesetten kefen parçaları sarkıyor. Mezarındaki eşyaları çoktan almışlar. Artık koruyacak bir şeyi yok ama onları kimseyle paylaşmak istemeyen öfkesi dinmemiş. Doğa dışı karanlık toplanırken kurumuş parmaklar canlı elleri beceriksiz ve yavaş kılıyor."
+        "description": "Huzursuz cesetten kefen parçaları sarkıyor. Mezarındaki eşyaları çoktan almışlar. Artık koruyacak bir şeyi kalmasa da malına el uzatanlara duyduğu öfke dinmemiş. Doğa dışı karanlık toplanırken kurumuş parmaklar canlı elleri beceriksiz ve yavaş kılıyor."
       }
     },
     "76": {
@@ -313,7 +313,7 @@
       "description": "Orkların Morgoth’un komutanlarına kendilerini kanıtladığı Angband’ın acımasız dövüş çukurlarından çıkmış bir şampiyon. Sayısız dövüşün izlerini ve ustaca yapılmış bir zırh taşıyor. Çentikli savaş baltası düşmanları kadar kendi soyunun kanıyla da kararmış.",
       "minimum": "Ork dövüş çukurlarının şampiyonu.",
       "emberfall": {
-        "description": "Arena izleriyle kaplı bedene güzel zırhı iyi oturmuyor. Şampiyonun çentikli baltası nice rakipten ve birkaç sahibinden uzun yaşamış. Sonuncusu taşınıp götürülünce yeni bir rakiple karşılaşmaya alışkın, acele etmeden seni inceliyor."
+        "description": "İnce işçilikli zırhı, arenada aldığı yaraların izleriyle kaplı bedenine iyi oturmuyor. Şampiyonun çentikli baltası nice rakipten ve birkaç sahibinden uzun yaşamış. Sonuncusu taşınıp götürülünce yeni bir rakiple karşılaşmaya alışkın, acele etmeden seni inceliyor."
       }
     },
     "82": {
@@ -346,11 +346,11 @@
     },
     "85": {
       "name": "Çarpık Lug",
-      "description": "Küçük ve olağanüstü çirkin bir ork, Morgoth’un yarattığı alaycı suretlerin en çarpığı. Sefil görünüşüne rağmen Lug şaşırtıcı bir çeviklikle hareket ediyor, kısa geniş kılıcını elden ele atıyor. Darbeleri en derin yaraları açacak yerlere iner. İlgisine pek az kişi uzun süre dayanır.",
+      "description": "Küçük ve olağanüstü çirkin bir ork, Morgoth’un yarattığı alaycı suretlerin en çarpığı. Sefil görünüşüne rağmen Lug şaşırtıcı bir çeviklikle hareket ediyor, kısa geniş kılıcını elden ele atıyor. Darbeleri en derin yaraları açacak yerlere iner. Gözüne kestirdiği kişilerden pek azı uzun süre hayatta kalır.",
       "minimum": "Küçük ve olağanüstü çirkin bir ork, Morgoth’un yarattığı alaycı suretlerin en çarpığı.",
       "emberfall": {
         "name": "Çarpık Ozzek",
-        "description": "Ozzek’in küçük, çarpık bedeni kıpırdayana kadar geniş bıçağına pek uygun görünmüyor. Zırhın açık bıraktığı yumuşak yerleri ararken bıçağı ürkütücü bir isabetle elden ele geçiriyor. Mahzen cerrahları işini yaraların acımasızlığından tanıyor.",
+        "description": "Ozzek’in küçük, çarpık bedeni kıpırdayana kadar geniş bıçağına pek uygun görünmüyor. Zırhın açık bıraktığı yumuşak yerleri ararken bıçağı ürkütücü bir isabetle elden ele geçiriyor. Mahzenin cerrahları yaraların ne kadar acımasızca açıldığına bakıp bunun kimin işi olduğunu anlıyor.",
         "minimum": "Küçük ve olağanüstü çirkin bir ork, Varkesh’in yarattığı alaycı suretlerin en çarpığı."
       }
     },
@@ -384,13 +384,13 @@
       "description": "Morgoth’un karanlığında yaratılmış, pulları üzerine düşen tüm ışığı yutan bir yılan. Geçtiği yerde gölgeler koyulaşır. Soluğu ruhu boğan bir soğuk taşır.",
       "minimum": "Morgoth’un karanlığında yaratılmış, pulları üzerine düşen tüm ışığı yutan bir yılan.",
       "emberfall": {
-        "description": "Yılanın pulları yansımaları yutuyor, geriye yalnızca dikilmiş silueti kalıyor. Dişlerinin arasından yoğun, kara bir buhar yükseliyor. Isırık yeterince tehlikeli ama üflediği karanlık kendini güvenli uzaklıkta sanana bile erişir.",
+        "description": "Yılanın pulları yansımaları yutuyor, geriye yalnızca dikilmiş silueti kalıyor. Dişlerinin arasından yoğun, kara bir buhar yükseliyor. Isırığı başlı başına bir tehlike. Üflediği karanlıksa yılana yeterince uzak olduğunu sananlara bile erişir.",
         "minimum": "Varkesh’in karanlığında yaratılmış, pulları üzerine düşen tüm ışığı yutan bir yılan."
       }
     },
     "95": {
       "name": "Orcobal, Orkların Şampiyonu",
-      "description": "Orcobal kol gücü ve acımasız kurnazlıkla Morgoth’un ork ordularında yükseldi. Eldar’a karşı verdiği yüz savaşın izlerini taşıyor. Ondan nefret eden komutanlar bile ona saygı duyar. Thangorodrim’in gölgelerinde nice akrabalarını öldürdüğü için Noldor şarkılarında adını lanetler.",
+      "description": "Orcobal kol gücü ve acımasız kurnazlıkla Morgoth’un ork ordularında yükseldi. Eldar’a karşı verdiği yüz savaşın izlerini taşıyor. Ondan nefret eden komutanlar bile ona saygı duyar. Thangorodrim’in gölgesinde nice Noldor öldürdüğünden, soydaşları şarkılarında onun adını lanetler.",
       "minimum": "Orcobal kol gücü ve acımasız kurnazlıkla Morgoth’un ork ordularında yükseldi.",
       "emberfall": {
         "name": "Karzhek, Orkların Şampiyonu",
@@ -417,12 +417,12 @@
     },
     "103": {
       "name": "Doğulu okçu",
-      "description": "Morgoth’a hizmet yemini etmiş Doğulu bir ordu okçusu. Halkı Beleriand’a güzel sözlerle geldi ama bağlılıkları karanlık vaatlerle satın alındı. Yayını ustalıkla geriyor. Gölgelerden attığı oklar nice elf beyini devirdi.",
-      "minimum": "Morgoth’a hizmet yemini etmiş Doğulu bir ordu okçusu.",
+      "description": "Morgoth’a hizmet yemini etmiş Doğuluların ordusundan bir okçu. Halkı Beleriand’a güzel sözlerle geldi ama bağlılıkları karanlık vaatlerle satın alındı. Yayını ustalıkla geriyor. Gölgelerden attığı oklar nice elf beyini devirdi.",
+      "minimum": "Morgoth’a hizmet yemini etmiş Doğuluların ordusundan bir okçu.",
       "emberfall": {
         "name": "Kıyılı okçu",
         "description": "Kıyılı okçu yayını nemden korumak için bezle sarmış. Ölçülü duruşu uzun geçit yollarında geçen nöbet yıllarını yansıtıyor. Kemerinde bıçak var ama dikkati yayla hedef arasındaki açık hatta.",
-        "minimum": "Varkesh’e hizmet yemini etmiş Kıyılı bir ordu okçusu."
+        "minimum": "Varkesh’e hizmet yemini etmiş Kıyılıların ordusundan bir okçu."
       }
     },
     "104": {
@@ -430,7 +430,7 @@
       "description": "Morgoth’un kötülüğüyle doğal biçimini yitirmiş bir yarasa. Biçimsiz başındaki uzun kıvrık dişler deldikleri etin gücünü emer. Çarpılmış bedeninden beklenmeyecek bir hızla hareket eder.",
       "minimum": "Morgoth’un kötülüğüyle doğal biçimini yitirmiş bir yarasa.",
       "emberfall": {
-        "description": "Düzensiz kafatası ve eğri kanatları yarasayı kötü birleştirilmiş bir örneğe benzetiyor. Görünüşünden beklenmeyecek kadar hızlı uçuyor. Uzun kıvrık dişleri kurbanı tüketip sonraki saldırıya daha dayanıksız bırakıyor.",
+        "description": "Çarpık kafatası ve eğri kanatlarıyla bu yarasa, parçaları gelişigüzel birleştirilmiş bir deney hayvanını andırıyor. Görünüşünden beklenmeyecek kadar hızlı uçuyor. Uzun kıvrık dişleri kurbanı tüketip sonraki saldırıya daha dayanıksız bırakıyor.",
         "minimum": "Varkesh’in kötülüğüyle doğal biçimini yitirmiş bir yarasa."
       }
     },
@@ -458,7 +458,7 @@
       "minimum": "Kara büyüyle dünyaya zincirlenmiş, Mandos’un salonlarına geçemeyen bir ruh.",
       "emberfall": {
         "description": "Mezar odası hortlağın giysilerini tümüyle çürümekten korumuş. Hiç tamamlanmayan bir geri çağırma ayini onu buraya bağlıyor. Karanlık ve yavaşlatıcı sözler etrafını sararken dokunuşu ses ve kararlılığın dayandığı iç berraklığı köreltiyor.",
-        "minimum": "Kara büyüyle dünyaya zincirlenmiş, Dönüş Salonu’na geçemeyen bir ruh."
+        "minimum": "Kara büyüyle dünyaya zincirlenmiş, Geri Dönüş Salonu’na geçemeyen bir ruh."
       }
     },
     "113": {
@@ -474,7 +474,7 @@
       "description": "Morgoth’un ordularından üç insan boyunda, koca bir sopa taşıyan bir dev. Bu yaratıklar Güneş ilk kez doğmadan önce de Karanlık Efendi’ye hizmet ediyordu. Güçleri korkunçtur. Uzaktan düşmanlarına büyük kayalar fırlatırlar.",
       "minimum": "Morgoth’un ordularından üç insan boyunda, koca bir sopa taşıyan bir dev.",
       "emberfall": {
-        "description": "Devin sopası taşıyıcı bir kirişten kesilmiş, damarlar boyunca eski cıvata delikleri görünüyor. İnsan askerlerin üstünde yükseliyor, taşları sapan mermisi gibi taşıyor. Uzaktaki düşman koca tahta silaha ulaşmadan bir kaya yiyebilir.",
+        "description": "Devin sopası taşıyıcı bir kirişten kesilmiş, damarlar boyunca eski cıvata delikleri görünüyor. İnsan askerlerin üstünde yükseliyor, taşları sapan mermisi gibi taşıyor. Uzaktaki düşmanı daha o koca tahta silaha yaklaşamadan bir kayanın altında kalabilir.",
         "minimum": "Varkesh’in ordularından üç insan boyunda, koca bir sopa taşıyan bir dev."
       }
     },
@@ -494,18 +494,18 @@
       "minimum": "Nirnaeth Arnoediad’dan sonra Dor-lomin’i demir yumrukla yöneten zalim bir Doğulu.",
       "emberfall": {
         "name": "Borruk, Kıyılıların Beyi",
-        "description": "Borruk bir zamanlar üç kanal semtinin borç defterlerine sahipti. Başarısız bir geri çağırma onu çürüyen bedeninde mühürlü hesapları beklemeye bıraktı. Dokunuşu dayanıklılığı ve gücü emer, emirleri canlıları yavaşlatır ya da rafların önüne mıhlar.",
+        "description": "Borruk bir zamanlar üç kanal semtinin borç defterlerine sahipti. Geri çağırma işlemi başarısız olunca çürüyen bir bedenin içinde mühürlü hesapları beklemeye mahkûm oldu. Dokunuşu dayanıklılığı ve gücü emer, emirleri canlıları yavaşlatır ya da rafların önüne mıhlar.",
         "minimum": "Yıkık Bentler Savaşı’ndan sonra Taş Yığını Kıyıları’nı demir yumrukla yöneten zalim bir Kıyılı."
       }
     },
     "121": {
       "name": "Doğulu casus",
-      "description": "Doğulu ordusundan koyu giysili, sessiz işler için donanmış bir casus. Morgoth bu hain insanları fısıldaşıp haber getirsinler diye Eldar’ın arasına yerleştirdi. Onlar da işlerini karanlık bir kusursuzluğa eriştirdiler.",
-      "minimum": "Doğulu ordusundan koyu giysili, sessiz işler için donanmış bir casus.",
+      "description": "Doğuluların ordusundan koyu giysili, sessiz işler için donanmış bir casus. Morgoth bu hain insanları fısıldaşıp haber getirsinler diye Eldar’ın arasına yerleştirdi. Onlar da işlerini karanlık bir kusursuzluğa eriştirdiler.",
+      "minimum": "Doğuluların ordusundan koyu giysili, sessiz işler için donanmış bir casus.",
       "emberfall": {
         "name": "Kıyılı casus",
         "description": "Kıyılı casus donanımının metal parçalarını koyu bezle örtmüş. Sohbetlere katılmadan onları duymak için para alan birinin özeniyle ilerliyor. Küçük bir yay sessiz işine yarıyor ama gizlilik bozulursa hemen alarm veriyor.",
-        "minimum": "Kıyılı ordusundan koyu giysili, sessiz işler için donanmış bir casus."
+        "minimum": "Kıyılıların ordusundan koyu giysili, sessiz işler için donanmış bir casus."
       }
     },
     "122": {
@@ -537,7 +537,7 @@
     },
     "125": {
       "name": "Kara Ulfang",
-      "description": "Doğuluların reisi Kara Ulfang gizlice Morgoth’tan para alırken Fëanor’un oğullarına yalan yere bağlılık yemini etti. Nirnaeth Arnoediad’daki ihaneti Maedhros Birliği’ni parçaladı, sayısız Eldar ve Edain’i ölüme ya da köleliğe mahkûm etti. Kurnaz ve acımasızdır, her açıkta saldırır.",
+      "description": "Doğuluların reisi Kara Ulfang gizlice Morgoth’tan para alırken Fëanor’un oğullarına yalan yere bağlılık yemini etti. Nirnaeth Arnoediad’daki ihaneti Maedhros Birliği’ni parçaladı, sayısız Eldar ve Edain’i ölüme ya da köleliğe mahkûm etti. Kurnaz ve acımasızdır, her fırsatta saldırır.",
       "minimum": "Morgoth’la ittifak kurmuş bir Doğulu reisi.",
       "emberfall": {
         "name": "Kara Zarvok",
@@ -552,7 +552,7 @@
       "emberfall": {
         "name": "Ashvek, Köz İblislerinin En Küçüğü",
         "description": "İşçiler kaçınca Ashvek bir fırını denetlemeye bırakıldı. Yılların sıcağı zırhını alttaki ateşli suretle kaynaştırdı. Yanan kılıcı ve silah yakalayan kırbacıyla eski görevini harfiyen yerine getirirken yıkım saçıyor.",
-        "minimum": "Kudret iblisleri olan köz iblisleri Varkesh’in en güçlü, en çok korkulan hizmetkârları arasındadır."
+        "minimum": "Kudretleriyle dehşet salan köz iblisleri Varkesh’in en güçlü hizmetkârları arasındadır."
       }
     },
     "131": {
@@ -591,7 +591,7 @@
     },
     "135": {
       "name": "Gilim, Eruman Devi",
-      "description": "Melkor sancağını ilk kez kaldırdığında Gilim, Valinor’un güneyindeki donmuş karanlık Eruman topraklarından geldi. Kışın devini ayaz izler. Soluğu havayı dondurur, adımları taşı sarsar. Uzun zamandır Karanlık Efendi’ye hizmet eder, kuzey halkı da uzun zaman adına lanet edecek.",
+      "description": "Melkor sancağını ilk kez kaldırdığında Gilim, Valinor’un güneyindeki donmuş karanlık Eruman topraklarından geldi. O bir kış devidir, ardından ayaz gelir. Soluğu havayı dondurur, adımları taşı sarsar. Uzun zamandır Karanlık Efendi’ye hizmet eder, Kuzey’de yaşayanlar da daha uzun yıllar adına lanet edecek.",
       "minimum": "Eruman topraklarından bir dev.",
       "emberfall": {
         "name": "Orrusk, Kuru Taç Devi",
@@ -609,10 +609,10 @@
     },
     "142": {
       "name": "Sürünen dehşet",
-      "description": "Yere yakın ve hızlı, kıvrılıp sürünerek sana yaklaşıyor, dehşet ve aşındırıcı kötülükten bir varlık. Pençeleri eti de taşı da eritir. Yaydığı korku sana ulaşmasından çok önce zihnini parçalar.",
+      "description": "Dehşetten ve her şeyi aşındıran bir kötülükten doğmuş bu varlık, yere yapışmış hâlde kıvrılıp sürünerek hızla sana yaklaşıyor. Pençeleri eti de taşı da eritir. Yaydığı korku sana ulaşmasından çok önce zihnini parçalar.",
       "minimum": "Yere yakın sürünen bir dehşet.",
       "emberfall": {
-        "description": "Alçak bir suret düzensiz uzuvları üzerinde sana doğru seğirtiyor. Pençelerinde boncuklanan asit her duraklamada zemini aşındırıyor. Vuruş mesafesine gelmeden korku getiriyor, sanki beden tehdidin yalnızca en yakın parçası."
+        "description": "Yere yakın bir karaltı, dört bir yanından düzensizce çıkan bacaklarıyla sana doğru seğirtiyor. Pençelerinde boncuklanan asit her duraklamada zemini aşındırıyor. Vuruş mesafesine gelmeden korku getiriyor, sanki beden tehdidin yalnızca en yakın parçası."
       }
     },
     "143": {
@@ -621,7 +621,7 @@
       "minimum": "Morgoth’un hizmetindeki düşmüş bir ruh.",
       "emberfall": {
         "name": "Kırağı hortlağı",
-        "description": "Kırağı hortlağı buz kristallerinden oluşan bir sisin içinde soluk bir kılıç taşıyor. Bir soğutma tılsımının süregelen emri düşman bir biçim almış. Çelikten vurduğu her şeye soğuk akarken sıcaklık donmuş şeklini bozuyor.",
+        "description": "Kırağı hortlağı buz kristallerinden oluşan bir sisin içinde soluk bir kılıç taşıyor. Bir soğutma tılsımının süregelen emri düşman bir biçim almış. Vurduğu her şeye kılıcının çeliğinden soğuk akıyor. Sıcaksa hortlağın buzdan bedenini dağıtıyor.",
         "minimum": "Varkesh’in hizmetindeki düşmüş bir ruh."
       }
     },
@@ -631,7 +631,7 @@
       "minimum": "Bazıları Balroglara “Dehşet İblisleri” der ama hiçbiri Delthaur kadar korku uyandırmaz.",
       "emberfall": {
         "name": "Cindrek, Dehşetin Köz İblisi",
-        "description": "Cindrek makinenin altındaki kazı ekiplerini denetlerdi. Köz iblisi hâlâ madenci aletlerini itaatsizlik kanıtı sayıyor. Kılıcının üzerinde alevler dolaşıyor, kırbacı silahları yakalıyor ve dehşet o ulaşmadan işçileri dağıtıyor.",
+        "description": "Cindrek makinenin altındaki kazı ekiplerini denetlerdi. Köz iblisi hâlâ madenci aletlerini itaatsizlik kanıtı sayıyor. Kılıcının üzerinde alevler dolaşıyor, kırbacı silahları yakalıyor ve o daha yetişmeden işçiler dehşet içinde dağılıyor.",
         "minimum": "Bazıları köz iblislerine “Dehşet İblisleri” der ama hiçbiri Cindrek kadar korku uyandırmaz."
       }
     },
@@ -650,7 +650,7 @@
       "description": "Angband’ın hiç ışık görmemiş en derin çukurlarında yetiştirilmiş bir trol. Derisi ıslak taş gibi gri. Ezici karanlıkta geçen çağlar kalın, güçlü uzuvlarına biçim vermiş. Işıktan korkar ve bu korkuyla daha da vahşice savaşır.",
       "minimum": "Angband’ın hiç ışık görmemiş en derin çukurlarında yetiştirilmiş bir trol.",
       "emberfall": {
-        "description": "Gri deri mağara trolünün güçlü uzuvları üstünde ağır kıvrımlar yapıyor. Işığa karşı gözlerini kısıyor, kollarını kaldırınca yarı iyileşmiş izler geriliyor. Davetsizleri yana savuruyor, sonra erişebildiği her şeyi ısırıyor.",
+        "description": "Gri deri mağara trolünün güçlü uzuvları üstünde ağır kıvrımlar yapıyor. Işığa karşı gözlerini kısıyor, kollarını kaldırınca henüz tam kapanmamış yaraları geriliyor. Davetsizleri yana savuruyor, sonra erişebildiği her şeyi ısırıyor.",
         "minimum": "Karth Mahzeni’nin hiç ışık görmemiş en derin çukurlarında yetiştirilmiş bir trol."
       }
     },
@@ -664,10 +664,10 @@
     },
     "153": {
       "name": "Yemin hayaleti",
-      "description": "Kutsal bir yemini bozup karanlıkta sonsuza dek dolaşmakla lanetlenen birinin ruhu. Canlıların sıcaklığına doyumsuz bir açlık duyar. Dokunuşu tüm yaşam gücünü emer. Yemin etmiş kişilere çekilir, onları kendi lanetine sürüklemek ister.",
+      "description": "Kutsal bir yemini bozup karanlıkta sonsuza dek dolaşmakla lanetlenen birinin ruhu. Bu yemin hayaleti canlıların sıcaklığına doyumsuz bir açlık duyar. Dokunuşu tüm yaşam gücünü emer. Yemin etmiş kişilere çekilir, onları kendi lanetine sürüklemek ister.",
       "minimum": "Kutsal bir yemini bozup karanlıkta sonsuza dek dolaşmakla lanetlenen birinin ruhu.",
       "emberfall": {
-        "description": "Yemin hayaleti artık anlamadığı bir sözü tekrarlamaya hapsolmuş bir geri çağırma kalıntısı. Tanık arar gibi canlılara uzanıyor. Dokunuşu kemirici bir açlık getiriyor. Israrlı sözleri dinleyeni aynı sözleri tekrar duyacak kadar uzun süre tutabiliyor."
+        "description": "Yemin hayaleti, artık anlamını bile bilmediği bir sözü durmadan tekrarlamaya mahkûm olmuş bir geri çağırma kalıntısı. Tanık arar gibi canlılara uzanıyor. Dokunuşu kemirici bir açlık getiriyor. Israrlı sözleri dinleyeni aynı sözleri tekrar duyacak kadar uzun süre tutabiliyor."
       }
     },
     "154": {
@@ -675,7 +675,7 @@
       "description": "Tevildo’nun sarayından bir savaşçı, insan gibi dik yürüyen ama hiçbir insanın hızına erişemeyeceği büyük bir kedi. Tırpan gibi uzun pençeleri korkunç bir isabetle vurur. Akıcı, zarif hareketlerini takip etmek neredeyse imkânsızdır.",
       "minimum": "Tevildo’nun sarayından büyük bir savaşçı kedi.",
       "emberfall": {
-        "description": "Dik duran kedi savaşçı uzun pençeleri yerden yukarıda, arka bacaklarında kolayca dengede duruyor. Razzek birliklerini özel sarayına çevirmeden önce bu askerler tahıl ambarlarını korurdu. Rakiplerin çevresinde akıcı hareketlerle yer değiştirip pençelerini açık ete yakın tutuyor.",
+        "description": "Kedi savaşçı, uzun pençeleri yere değmeden arka ayaklarının üzerinde rahatça dengede duruyor. Razzek birliklerini kendi maiyeti yapmadan önce bu askerler tahıl ambarlarını korurdu. Rakiplerin çevresinde akıcı hareketlerle yer değiştirip pençelerini açık ete yakın tutuyor.",
         "minimum": "Razzek’in sarayından büyük bir savaşçı kedi."
       }
     },
@@ -725,7 +725,7 @@
     },
     "166": {
       "name": "Belegwath, Gölge Balrogu",
-      "description": "Belegwath Angband’ın çukurlarından derin bir karanlığa sarılı ama gölgenin içinde korkunç bir alev yanar. Geceden dev kanatları açılıp tüm ışığı örter. Salonlardan kaderin kendisi gibi geçer. Ilúvatar’ın Çocuklarının birçoğu için bu Kudretli Gölge gördükleri son şey oldu.",
+      "description": "Belegwath Angband’ın çukurlarından derin bir karanlığa sarılı ama gölgenin içinde korkunç bir alev yanar. Geceden örülmüş dev kanatları açılıp tüm ışığı örter. Salonlardan kaderin kendisi gibi geçer. Ilúvatar’ın Çocuklarının birçoğu için bu Kudretli Gölge gördükleri son şey oldu.",
       "minimum": "Karanlığa bürünmüş bir Balrog.",
       "emberfall": {
         "name": "Vozhrek, Gölgenin Köz İblisi",
@@ -738,7 +738,7 @@
       "description": "Cisimleşmiş bir gölge parçasından fazlası olmayan bedensiz bir hayalet. Harap yüzündeki gözleri iki karanlık çukur. Ondan yayılan soğuk canlılar için afettir. Duvarların içinden yoklarmış gibi süzülür.",
       "minimum": "Cisimleşmiş bir gölge parçasından fazlası olmayan bedensiz bir hayalet.",
       "emberfall": {
-        "description": "Tayfın harap yüzü silik hatlarının geri kalanından önce duvardan süzülüyor. Oda ile koridor arasındaki ayrımı yitirmiş geri çağırma kalıntılarından biri. Elleri acı veren soğuk ve canlıların iç gücünü solduran bir dokunuş taşıyor."
+        "description": "Tayfın harap yüzü silik hatlarının geri kalanından önce duvardan süzülüyor. Oda ile koridor arasındaki ayrımı yitirmiş geri çağırma kalıntılarından biri. Ellerinin acı veren soğuk dokunuşu canlıların içindeki gücü söndürüyor."
       }
     },
     "171": {
@@ -747,7 +747,7 @@
       "minimum": "Ungoliant’ın soyundan büyük bir örümcek.",
       "emberfall": {
         "name": "Skadroun örümceği",
-        "description": "Büyük bir örümcek bazalt sırtlarının altında çatlamış borularda yuvalanıyor. Hareketsizliği neredeyse düşünceyi andıracak kadar kasıtlı. Ezici ısırığı avını çaresiz bırakabilir. Işık ağa değdiğinde karanlığını özellikle vahşice savunuyor.",
+        "description": "Büyük bir örümcek bazalt sırtlarının altında çatlamış borularda yuvalanıyor. Öyle bilinçli bir durgunluk içinde ki neredeyse düşündüğüne inanacaksın. Ezici ısırığı avını çaresiz bırakabilir. Işık ağa değdiğinde karanlığını özellikle vahşice savunuyor.",
         "minimum": "Uzzara’nın soyundan büyük bir örümcek."
       }
     },
@@ -778,7 +778,7 @@
     },
     "175": {
       "name": "Kedi suikastçı",
-      "description": "Tevildo’nun sarayındaki sessiz avcılardan bu simsiyah kedi, gölgelerden doğmuşçasına hareket eder. Sabırlı ve görünmez, daha önce defalarca iz sürüp öldürmüş birinin sakin isabetiyle karanlıktan acımasız oklarını atar.",
+      "description": "Tevildo’nun sarayındaki sessiz avcılardan bu simsiyah kedi, gölgelerden doğmuşçasına hareket eder. Görünmeden sabırla bekler. Acımasız oklarını karanlıktan, nice avın izini sürüp canını almış birinin soğukkanlılığı ve ustalığıyla salar.",
       "minimum": "Tevildo’nun sarayından bir kara kedi.",
       "emberfall": {
         "description": "Kara kürklü bir okçu boş görünen gölgelerde ilerliyor. Kedi suikastçı sarayın açıktan toplanamayacak borçların peşine gönderdiği sessiz tahsildarlardan. Gizlendiği yerden ok atıyor, yaklaşanlara karşı uzun pençeleri hazır.",
@@ -825,7 +825,7 @@
       "description": "Pelerine bürünmüş bir boşluk, belki bir zamanlar insan ya da elf, şimdi Morgoth’un en büyük hizmetkârı Gorthaur’un ölü büyüsüyle tanınmaz hâlde. Burnu olmadan iki yana dönüp havayı kokluyor, canlıların sıcaklığına çekiliyor. Dokunuşu ruha kadar sızan bir karanlık getirir. İradesi kurbanını mezardaymış gibi çaresiz tutabilir.",
       "minimum": "Pelerine bürünmüş bir boşluk, belki bir zamanlar insan ya da elf.",
       "emberfall": {
-        "description": "Boş bir pelerin tanıdık bir sesi dinler gibi dönüyor. Geri çağırılan umacının adı ve bedeni elinden alınmış, geriye karşılaştığı herkesi alıkoyma emri kalmış. Dokunuşunda karanlık yaralar, fısıldanan emirler canlıları yavaşlatır ya da yerinde tutar."
+        "description": "Boş bir pelerin tanıdık bir sesi dinler gibi dönüyor. Geri çağrılan bu umacının adı ve bedeni elinden alınmış, geriye karşılaştığı herkesi alıkoyma emri kalmış. Dokunduğu kişiyi karanlıkla yaralar. Fısıldadığı emirler canlıları yavaşlatır ya da oldukları yere mıhlar."
       }
     },
     "184": {
@@ -843,13 +843,13 @@
       "minimum": "Tevildo, Melko’nun hizmetinde güçlü bir peri, tüm kedilerin efendisidir.",
       "emberfall": {
         "name": "Razzek, Kediler Prensi",
-        "description": "Razzek ambar semtinin son kuyumcularına yaptırdığı altın tasmayı takıyor. Yiyecek stoklarını nüfuza, sonra muhafızları saray erkânına dönüştürdü. Pazarlık başarısız olunca hızlı pençeleri ve açık eti gören acımasız gözleri otoritesini koruyor. Rakiplerin çevresinde yırtıcı rahatlığıyla süzülüyor.",
+        "description": "Razzek ambar semtinin son kuyumcularına yaptırdığı altın tasmayı takıyor. Yiyecek stoklarını nüfuza, sonra muhafızları saray erkânına dönüştürdü. Pazarlık başarısız olunca hızlı pençeleri ve açık eti gören acımasız gözleri otoritesini koruyor. Rakiplerinin çevresinde bir yırtıcının rahatlığıyla süzülüyor.",
         "minimum": "Razzek, Varkesh’in hizmetinde güçlü bir peri, tüm kedilerin efendisidir."
       }
     },
     "186": {
       "name": "Turkano, Orduların Balrogu",
-      "description": "Rütbesini hem dehşet salarak hem savaş kazanarak elde etmiş bir Balrog. Turkano daha küçük Raukar’dan bir orduya soğuk bir otoriteyle komuta eder. Onun önderliğinde Thangorodrim’in yamaçlarında Eldar ordularını bozguna uğrattılar. Kılıcı Güneş’ten yaşlı bir alevle yanar.",
+      "description": "Rütbesini hem dehşet salarak hem savaş kazanarak elde etmiş bir Balrog. Turkano kendisinden güçsüz Raukar’dan oluşan bir orduya soğuk bir otoriteyle komuta eder. Onun önderliğinde Thangorodrim’in yamaçlarında Eldar ordularını bozguna uğrattılar. Kılıcı Güneş’ten yaşlı bir alevle yanar.",
       "minimum": "Rütbesini hem dehşet salarak hem savaş kazanarak elde etmiş bir Balrog.",
       "emberfall": {
         "name": "Zhavrek, Orduların Köz İblisi",
@@ -862,7 +862,7 @@
       "description": "Bu dev yılan Güneş ilk kez doğmadan öncesinden beri Angband’ın donmuş derinliklerinde kıvrılmış yatıyor. Safir pulları içten gelen bir ayazla parlıyor. Çevresindeki hava ışıltılı zerreler hâlinde kristalleşiyor. Soluğu bir savaşçıyı zırhıyla birlikte olduğu yerde dondurabilir.",
       "minimum": "Bu dev yılan Güneş ilk kez doğmadan öncesinden beri Angband’ın donmuş derinliklerinde kıvrılmış yatıyor.",
       "emberfall": {
-        "description": "Nesiller boyu ayaz dev safir yılanının çevresindeki zemini matlaştırmış. Pullar hâlâ berrak, mavi yüzeylerin altında hapsolmuş ışık parlıyor. Dondurucu ısırık ve güçlü bir buz soluğu yıllardır yaşadığı odayı koruyor.",
+        "description": "Kuşaklardır süren ayaz dev safir yılanının çevresindeki zemini matlaştırmış. Pullar hâlâ berrak, mavi yüzeylerin altında hapsolmuş ışık parlıyor. Dondurucu ısırık ve güçlü bir buz soluğu yıllardır yaşadığı odayı koruyor.",
         "minimum": "Bu dev yılan Güneş ilk kez doğmadan öncesinden beri Karth Mahzeni’nin donmuş derinliklerinde kıvrılmış yatıyor."
       }
     },
@@ -877,11 +877,11 @@
     },
     "193": {
       "name": "Vampir",
-      "description": "Karanlıkta yaşayan Sauron hizmetkârlarından, vampir soyundan kâbus gibi bir yaratık. Yarasa kanatları onu salonlarda sessizce taşır. Isırığı kurbanlarının hem kuvvetini hem yaşam gücünü emer.",
-      "minimum": "Karanlıkta yaşayan Sauron hizmetkârlarından, vampir soyundan kâbus gibi bir yaratık.",
+      "description": "Sauron’a hizmet eden ve karanlıkta yaşayan vampirlerin soyundan, kâbus gibi bir yaratık. Yarasa kanatları onu salonlarda sessizce taşır. Isırığı kurbanlarının hem kuvvetini hem yaşam gücünü emer.",
+      "minimum": "Sauron’a hizmet eden ve karanlıkta yaşayan vampirlerin soyundan, kâbus gibi bir yaratık.",
       "emberfall": {
-        "description": "Bir vampir koyu deri kanatlarla koridordan süzülüyor. Pençeleri uzun yaralar açabilir ama aç bakışı boğazda kalıyor. Isırığı avın hem gücünü hem dayanıklılığını azaltır.",
-        "minimum": "Karanlıkta yaşayan Sareth hizmetkârlarından, vampir soyundan kâbus gibi bir yaratık."
+        "description": "Bir vampir koyu deri kanatlarla koridordan süzülüyor. Pençeleri uzun yaralar açabilir ama aç gözlerini avının boğazından ayırmıyor. Isırığı avın hem gücünü hem dayanıklılığını azaltır.",
+        "minimum": "Sareth’e hizmet eden ve karanlıkta yaşayan vampirlerin soyundan, kâbus gibi bir yaratık."
       }
     },
     "194": {
@@ -898,16 +898,16 @@
       "minimum": "Çalıntı hazine biriktiren bir ateş ejderi.",
       "emberfall": {
         "name": "Altın Ravaz",
-        "description": "Ravaz’ın altın pullarında hazine havalandırmalarından sıkışarak geçmenin çizikleri var. Terk edilmiş semtlerden söktüğü parçalarla paraları ışıltılı bir yuvada toplamış. Kanatlı ejder malını alevle ve düşünceyi bulandıran ya da hırsızı çaresiz tutan bir bakışla koruyor."
+        "description": "Ravaz’ın altın pulları hazine odasının dar havalandırma deliklerinden geçerken çizilmiş. Terk edilmiş semtlerden söktüğü parçalarla paraları ışıltılı bir yuvada toplamış. Kanatlı ejder malını alevle ve düşünceyi bulandıran ya da hırsızı çaresiz tutan bir bakışla koruyor."
       }
     },
     "196": {
       "name": "Maeglin, Gondolin Haini",
-      "description": "Kara Elf Eöl ile Gondolinli Aredhel’in oğlu Maeglin, Kral Turgon’un meclisinde yükseldi. Ama Idril Celebrindal’e duyduğu yasak arzu yüreğini tüketti. Morgoth’a esir düştüğünde güç ve Idril’le evlilik vaadi karşılığında Gondolin’in gizli yerini açıkladı. İhaneti elf şehirlerinin en güzelini yıktı. O günden beri kalbindeki karanlık derinleşti.",
+      "description": "Kara Elf Eöl ile Gondolinli Aredhel’in oğlu Maeglin, Kral Turgon’un meclisinde yükseldi. Ama Idril Celebrindal’a duyduğu yasak arzu yüreğini tüketti. Morgoth’a esir düştüğünde güç ve Idril’le evlilik vaadi karşılığında Gondolin’in gizli yerini açıkladı. İhaneti elf şehirlerinin en güzelini yıktı. O günden beri kalbindeki karanlık derinleşti.",
       "minimum": "Kara Elf Eöl ile Gondolinli Aredhel’in oğlu Maeglin, Kral Turgon’un meclisinde yükseldi.",
       "emberfall": {
         "name": "Ossresar, Aster Rıhtımı Haini",
-        "description": "Ossresar Aster Rıhtımı’nın denetim kapılarını tasarladı, sonra yedek anahtarları naibin ajanlarına sattı. Ödülü her koridorun kilidin değerini hatırlattığı mahzende bir yer oldu. Hassas, acımasız kesiklerle dövüşür ve boşa giden saldırıya hemen karşılık verir.",
+        "description": "Ossresar Aster Rıhtımı’nın denetim kapılarını tasarladı, sonra yedek anahtarları naibin ajanlarına sattı. Ödülü her koridorun kilidin değerini hatırlattığı mahzende bir yer oldu. İsabetli ve acımasız kılıç darbeleriyle dövüşür ve boşa giden saldırıya hemen karşılık verir.",
         "minimum": "Kara Elf Zavrek ile Aster Rıhtımı’ndan Perya’nın oğlu Ossresar, Kral Darsen’in meclisinde yükseldi."
       }
     },
@@ -916,7 +916,7 @@
       "description": "Dünya gençken Angband’ın fırınlarında ısınmaya başlayan bu yılan devleşmiş, yakut pulları içten aydınlanır gibi parlıyor. Burun deliklerinden dumanlar kıvrılıyor. Yaydığı aşırı sıcak nefes almayı bile acı verici kılıyor.",
       "minimum": "Yakut pullu kadim bir yılan.",
       "emberfall": {
-        "description": "Dev yılanın kor gibi yakut pulları arasındaki çatlakları duman çiziyor. Fırın kanalları yanında uzun yıllar başkalarının kaçındığı ısıyla büyüdü. Yakıcı ısırığı ve derin ateş solukları geniş kıvrımlarına güvenle yaklaşmayı güçleştiriyor."
+        "description": "Dev yılanın kor gibi parlayan yakut pulları arasındaki çatlaklardan duman sızıyor. Fırın kanalları yanında uzun yıllar başkalarının kaçındığı ısıyla büyüdü. Yakıcı ısırığı ve derin ateş solukları geniş kıvrımlarına güvenle yaklaşmayı güçleştiriyor."
       }
     },
     "202": {
@@ -924,7 +924,7 @@
       "description": "Uruloki’nin ateşinden yoksun olsa da aynı ölçüde ölümcül, devasa kadim bir soğuk ejderi. Büyüleyici bakışı avını yerine mıhlayabilir. Pençeleri ve dişleri sayısız savaşçı öldürdü. Karanlıkta geçen yüzyıllar onu ölümlülerin kavrayamayacağı kadar kurnaz yaptı.",
       "minimum": "Devasa kadim bir soğuk ejderi.",
       "emberfall": {
-        "description": "Kocaman bir ejder geçişleriyle cilalanmış odayı gözetiyor. Zaman pençeleri ve dişleriyle birlikte kurnazlığını da bilemiş. Soğuk sabrına düşünceyi dağıtan, zihni korkuyla dolduran ya da kurbanı hareketsiz tutan bir bakış eşlik ediyor."
+        "description": "Dev bir ejder, sürtüne sürtüne zeminini pürüzsüz hâle getirdiği odayı gözetiyor. Zaman pençeleri ve dişleriyle birlikte kurnazlığını da bilemiş. Soğuk sabrına düşünceyi dağıtan, zihni korkuyla dolduran ya da kurbanı hareketsiz tutan bir bakış eşlik ediyor."
       }
     },
     "203": {
@@ -932,7 +932,7 @@
       "description": "Tahtlara oturmuş dev suretler gibiydiler. Her birinin birleşik üç bedeni ve dışarıya, içeriye, kapının karşısına bakan üç başı vardı. Başları akbaba yüzlüydü, iri dizlerinde pençeye benzer eller duruyordu. Dev taş bloklardan oyulmuş gibi hareketsizdiler ama bilinçliydiler. İçlerinde kötü ve korkunç bir teyakkuz ruhu yaşıyordu. Düşmanı tanırlardı. Görünür ya da görünmez, kimse fark edilmeden geçemezdi. Girmesine de kaçmasına da engel olurlardı.",
       "minimum": "Tahtta oturan sessiz bir suret.",
       "emberfall": {
-        "description": "Birleşik üç taş beden eşikte oturuyor, çengelli yüzlerinin her biri ayrı bir yöne dönük. Pençeli eller ortak dizlerde dinleniyor. Gözcü yerinden hiç kalkmaz ama oymada korkunç bir bilinç yaşar, yabancı görünce çığlık atmaya hazır."
+        "description": "Birleşik üç taş beden eşikte oturuyor, çengelli yüzlerinin her biri ayrı bir yöne dönük. Pençeli ellerini üç bedenin paylaştığı dizlerin üzerine koymuşlar. Gözcü yerinden hiç kalkmaz ama oymada korkunç bir bilinç yaşar, yabancı görünce çığlık atmaya hazır."
       }
     },
     "204": {
@@ -950,16 +950,16 @@
       "minimum": "Kurt adamların atası.",
       "emberfall": {
         "name": "Grozhak, Kurt Adamların Atası",
-        "description": "Grozhak mahzenin eğitimli muhafızları avcı bedenlerine bağlama deneyindeki en iri denekti. Barınağın kapılarını kırıp sağ kalan sürünün başına geçti. Uzun pençeler ve zehirli dişler bu yetkiyi koruyor. İnsan kurnazlığı karşısında koridorlar sığınak değil."
+        "description": "Grozhak mahzenin eğitimli muhafızları avcı bedenlerine bağlama deneyindeki en iri denekti. Barınağın kapılarını kırıp sağ kalan sürünün başına geçti. Uzun pençeleri ve zehirli dişleriyle sürüye hükmediyor. İnsanlara özgü kurnazlığı yüzünden koridorlara sığınsan bile ondan kurtulamazsın."
       }
     },
     "206": {
       "name": "Vallach, Ani Alev Balrogu",
-      "description": "Thangorodrim’den ateş nehirleri döküldüğünde Dagor Bragollach’ta, Ani Alev Savaşı’nda ileri atılan Balroglardan biri Vallach’tı. Alev ve gölgeye sarılı dev sureti dehşet verici bir hızla ilerler. Ateşli baltası savunmak için silahlarını bile kaldıramadan önüne çıkanı biçer. Dizginsiz öfkesi bir gün onu ve altın bir beyi ortak bir felakete sürükleyebilir.",
+      "description": "Thangorodrim’den ateş nehirleri döküldüğünde Dagor Bragollach’ta, Ani Alev Savaşı’nda ileri atılan Balroglardan biri Vallach’tı. Alev ve gölgeye sarılı dev sureti dehşet verici bir hızla ilerler. Alevli baltası önüne çıkan herkesi, daha silahlarını kaldırıp kendilerini savunmaya fırsat bulamadan biçer. Dizginsiz öfkesi bir gün onu ve altın bir beyi ortak bir felakete sürükleyebilir.",
       "minimum": "Vallach, Ani Alev Balrogu.",
       "emberfall": {
         "name": "Verrusk, Ani Alevin Köz İblisi",
-        "description": "Verrusk güney fırınlarının kumandalarını yok eden ani tutuşmada kaldı. Köz iblisi hâlâ çöken bir sistemle yarışan görevlinin telaşıyla ilerliyor. Yanan balta ve silahsız bırakan kırbaç artık hiçbir zaman tamamlanamayacak bir göreve yol açıyor.",
+        "description": "Verrusk güney fırınlarının kumandalarını yok eden ani alevlerin arasında kaldı. Köz iblisi hâlâ çöken bir sistemle yarışan görevlinin telaşıyla ilerliyor. Yanan balta ve silahsız bırakan kırbaç artık hiçbir zaman tamamlanamayacak bir göreve yol açıyor.",
         "minimum": "Verrusk, Ani Alevin Köz İblisi."
       }
     },
@@ -968,7 +968,7 @@
       "description": "Karanlık Dokuyucu Ungoliant’ın hayatta kalan en yaşlı yavrularından biri, sayısız yıl içinde devleşmiş ve kurnazlaşmış. Şişkin gövdesinden öyle güçlü bir zehir damlar ki ejderler bile ısırığından korkar. Güneş ilk kez doğmadan öncesinden beri karanlıkta pusuya yatar.",
       "minimum": "Ungoliant’ın soyundan kadim bir örümcek.",
       "emberfall": {
-        "description": "Kadim örümcek büyük ağırlığını kaydırırken karnı zemine sürtünüyor. Av yılları sabrı ve dar bir girişin değerini öğretmiş. Dişlerinde yoğun zehir birikiyor, güçlü bedeni seçtiği sahayı bölen kapıyı zorla açabilir.",
+        "description": "Kadim örümcek büyük ağırlığını kaydırırken karnı zemine sürtünüyor. Yıllarca avlanmak ona sabrı ve dar bir girişin değerini öğretmiş. Dişlerinde yoğun zehir birikiyor, güçlü bedeni seçtiği sahayı bölen kapıyı zorla açabilir.",
         "minimum": "Uzzara’nın soyundan kadim bir örümcek."
       }
     },
@@ -999,7 +999,7 @@
     },
     "215": {
       "name": "Gostir, Dehşet Bakışı",
-      "description": "Kuzeyin soğuk ejderleri arasında korkunç bakışıyla en çok korkulan Gostir’dir. Gözlerine bakanlar görünmez zincirlere vurulmuş gibi kalır, yaklaşan felaketten kaçamaz. Soydaşlarının ateşi onda yoktur ama büyüleyici bakışı nice ateş püskürten ejderden fazla can almıştır.",
+      "description": "Kuzeyin soğuk ejderleri arasında en çok Gostir’in bakışı dehşet salar. Gözlerine bakanlar görünmez zincirlere vurulmuş gibi kalır, yaklaşan felaketten kaçamaz. Soydaşlarının ateşi onda yoktur ama büyüleyici bakışı nice ateş püskürten ejderden fazla can almıştır.",
       "minimum": "Kuzeyli bir soğuk ejderi olan Gostir.",
       "emberfall": {
         "name": "Ozhar, Dehşet Bakışı",
@@ -1012,7 +1012,7 @@
       "description": "Karanlık bu kadim yılana canlı bir kefen gibi yapışıyor. Ametist pulları bu derinliklere ulaşan cılız ışığı içiyor sanki. Geçtiği her yerde gölgeler koyulaşıyor. En keskin gözler bile dişleri sana ulaşana dek gerçek biçimini zor seçer.",
       "minimum": "Karanlık bu kadim yılana canlı bir kefen gibi yapışıyor.",
       "emberfall": {
-        "description": "Yaş yılanın ametist pullarını neredeyse siyaha çevirmiş. Gölge yuvasından başını kaldırıyor, boğazında biriken gücün kararttığı dişler görünüyor. Isırığı da soluğu da bu acı veren karanlığı dışarı taşıyor."
+        "description": "Yaşlandıkça yılanın ametist pulları neredeyse siyaha dönmüş. Gölge yuvasından başını kaldırıyor, boğazında biriken gücün kararttığı dişler görünüyor. Isırığı da soluğu da bu acı veren karanlığı dışarı taşıyor."
       }
     },
     "222": {
@@ -1020,7 +1020,7 @@
       "description": "Angband’ın ateş ejderlerinden büyük bir Uruloki, yüzyıllar süren kıyımlarla devleşmiş ve korkunçlaşmış. Soluğu taşı eriten bir alev seli, pulları kor gibi parlıyor. Korkunç kudretine yaraşır bir hazine toplamış, çünkü bir ejdere meydan okumaya kimin cesareti yeter?",
       "minimum": "Angband’ın ateş ejderlerinden büyük bir Uruloki, yüzyıllar süren kıyımlarla devleşmiş ve korkunçlaşmış.",
       "emberfall": {
-        "description": "Dev bir ateş ejderi yılların fırın ısısıyla kararmış hazineye uzanmış. Kalkarken kor gibi pulları güçlü uzuvları üstünde kayıyor. Bakışı davetsiz misafiri yerine mıhlayabilir ya da paniğe sürükleyebilir, ardından alev seli ve yanan dişler gelir.",
+        "description": "Dev bir ateş ejderi yılların fırın ısısıyla kararmış hazinenin üzerine uzanmış. Kalkarken kor gibi pulları güçlü uzuvları üstünde kayıyor. Bakışı davetsiz misafiri yerine mıhlayabilir ya da paniğe sürükleyebilir, ardından alev seli ve yanan dişler gelir.",
         "minimum": "Karth Mahzeni’nin ateş ejderlerinden büyük bir fırın ejderi, yüzyıllar süren kıyımlarla devleşmiş ve korkunçlaşmış."
       }
     },
@@ -1046,7 +1046,7 @@
     },
     "225": {
       "name": "Lungorthin, Balrogların Efendisi",
-      "description": "Valaraukar arasında yalnızca Gothmog’dan sonra gelen Lungorthin doğrudan Angband’ın muhafızlarına komuta eder. Dev gövdesini saran alev öyle yoğundur ki ayaklarının altındaki taş kavrulup kararır. Kor gözleri sayısız kahramanın düştüğünü gördü. Ateşli soluğu orduları yuttu. Karşısına çıkıp anlatacak kadar yaşayan pek azdır.",
+      "description": "Valaraukar arasında yalnızca Gothmog’dan sonra gelen Lungorthin doğrudan Angband’ın muhafızlarına komuta eder. Dev gövdesini saran alev öyle yoğundur ki ayaklarının altındaki taş kavrulup kararır. Kor gözleri sayısız kahramanın düştüğünü gördü. Ateşli soluğu orduları yuttu. Karşısına çıkıp da bunu anlatacak kadar uzun yaşayan pek az kişi vardır.",
       "minimum": "Valaraukar arasında yalnızca Gothmog’dan sonra gelen Lungorthin doğrudan Angband’ın muhafızlarına komuta eder.",
       "emberfall": {
         "name": "Kharvek, Köz İblislerinin Efendisi",
@@ -1064,10 +1064,10 @@
     },
     "232": {
       "name": "Amansız dehşet",
-      "description": "Sana doğru yalpalayan yaratığı, eğer yaratık doğru kelimeyse, neyin yaratmış olabileceğine dair hiçbir fikrin yok. Durmadan kendini yiyip yine de hiç eksilmiyor sanki. Böyle bir şey nasıl öldürülebilir, belli değil.",
+      "description": "Yalpalayarak sana yaklaşan bu şeyi, eğer ona yaratık denebilirse, neyin yarattığını aklın almıyor. Durmadan kendini yiyip yine de hiç eksilmiyor sanki. Böyle bir şey nasıl öldürülebilir, belli değil.",
       "minimum": "Tanımlanamaz bir dehşet.",
       "emberfall": {
-        "description": "Amansız dehşet ilerlerken kendi bedenini çiğniyor. Yırtılan et dişlerin ardında kapanıp az önce yenmiş kütleyi geri getiriyor. Zehirli ısırığı ve çevresine çöken korku kendini yiyen kütleye yaklaşmayı tehlikeli kılıyor."
+        "description": "Amansız dehşet ilerlerken kendi bedenini çiğniyor. Dişlerinin açtığı yaralar hemen kapanıyor, yediği et anında yerine geliyor. Zehirli ısırığı ve çevresine çöken korku kendini yiyen kütleye yaklaşmayı tehlikeli kılıyor."
       }
     },
     "233": {
@@ -1076,7 +1076,7 @@
       "minimum": "Devasa kanatlı bir ejder.",
       "emberfall": {
         "name": "Kara Vorrakash",
-        "description": "Vorrakash hava durumunu denetleyen makinenin en büyük basınç dalgalarını boşaltan bir bacada yuvalanıyor. Dev kara kanatlar ejderi çöken bir yelken atölyesinin gürültüsüyle açıklıktan geçiriyor. Çenelerinden ateş dökülüyor. Hazinesinde şehir kapısından iri makinelerden sürüklediği parçalar var."
+        "description": "Vorrakash hava durumu makinesinin en büyük basınç dalgalarını boşaltan bir bacada yuvalanıyor. Dev kara kanatlar ejderi çöken bir yelken atölyesinin gürültüsüyle açıklıktan geçiriyor. Çenelerinden ateş dökülüyor. Hazinesinde şehir kapısından iri makinelerden sürüklediği parçalar var."
       }
     },
     "234": {
@@ -1085,7 +1085,7 @@
       "minimum": "Sauron ve Morgoth’a hizmet eden bir vampir haberci.",
       "emberfall": {
         "name": "Nerezza, Vampir Haberci",
-        "description": "Nerezza eskiden makinenin kumanda odalarıyla gelgit şehirleri arasında mühürlü talimatlar taşırdı. Vampir bedeninde hâlâ makamının demir dikenli kanat koşumunu takıyor. Nazik ifadesi açlığı gizliyor. Aleyhine dönen görüşmeleri keskin pençeler ve tüm yetileri emen bir ısırık sonlandırıyor.",
+        "description": "Nerezza eskiden makinenin kumanda odalarıyla gelgit şehirleri arasında mühürlü talimatlar taşırdı. Vampirin sırtında hâlâ görevi gereği taktığı demir dikenli kanat koşumu var. Nazik ifadesi açlığı gizliyor. Aleyhine dönen görüşmeleri keskin pençeler ve tüm yetileri emen bir ısırık sonlandırıyor.",
         "minimum": "Sareth ve Varkesh’e hizmet eden bir vampir haberci."
       }
     },
@@ -1095,17 +1095,17 @@
       "minimum": "Balrogların Efendisi Gothmog, Angband’ın başkomutanı ve Morgoth ordularının mareşalidir.",
       "emberfall": {
         "name": "Korrav, Köz İblislerinin Başkomutanı",
-        "description": "Korrav naibin acil müdahale ekiplerinin başıydı, sonra bu ekipler ordu oldu. Köz birliklerinin başkomutanı makine başında geçen onlarca yılın kavurduğu zırhı giyiyor. Yanan silahı ve rakiplerinin silahlarını yakalayan kırbacı kabul ettiği son emri uygulatıyor – dışarıda ne kalırsa kalsın iç mahzeni tut.",
+        "description": "Korrav naibin acil müdahale ekiplerinin başıydı, sonra bu ekipler ordu oldu. Köz iblislerinin başkomutanı makine başında geçen onlarca yılın kavurduğu zırhı giyiyor. Yanan silahı ve rakiplerinin silahlarını yakalayan kırbacı kabul ettiği son emri uygulatıyor – dışarıda ne kalırsa kalsın iç mahzeni tut.",
         "minimum": "Köz İblislerinin Efendisi Korrav, Karth Mahzeni’nin başkomutanı ve Varkesh ordularının mareşalidir."
       }
     },
     "242": {
       "name": "Ungoliant, Karanlık Dokuyucu",
-      "description": "Dış karanlıktan gelen iğrenç bir ruh, şimdi canavar büyüklüğünde bir örümcek suretinde yürüyor. Etrafında bir Işıksızlık bulutu asılı, çünkü yaşayan her ışığı şişkin bedenine çekip boğucu karanlık olarak yeniden dokuyor. Açlığı dipsiz ve sonsuzdur. En büyük kıtlıkta sonunda kendini bile yiyeceği söylenir.",
+      "description": "Dış karanlıktan gelen iğrenç bir ruh, şimdi canavar büyüklüğünde bir örümcek suretinde yürüyor. Etrafında bir Işıksızlık bulutu asılı, çünkü yaşayan her ışığı şişkin bedenine çekip boğucu karanlık olarak yeniden dokuyor. Açlığı dipsiz ve sonsuzdur. Açlığı dayanılmaz hâle gelince en sonunda kendini bile yiyeceği söylenir.",
       "minimum": "Dış karanlıktan gelen iğrenç bir ruh, şimdi canavar büyüklüğünde bir örümcek suretinde yürüyor.",
       "emberfall": {
         "name": "Uzzara, Karanlık Dokuyucu",
-        "description": "Uzzara selden sonra atık ve karanlık içinde beslenerek terk edilmiş filtre odalarında devleşti. Örümceğin şişkin gövdesi kalın bacaklarını zorluyor. Zehir büyük dişlerini ıslatıyor, odasına giren her şeye doğru boğucu kara bir soluk yuvarlanıyor."
+        "description": "Uzzara selden sonra atık ve karanlık içinde beslenerek terk edilmiş filtre odalarında devleşti. Örümceğin şişkin gövdesi kalın bacaklarını zorluyor. Zehir büyük dişlerini ıslatıyor, odasına giren her şeye doğru boğucu kara bir soluk dalga dalga yayılıyor."
       }
     },
     "243": {
@@ -1114,12 +1114,12 @@
       "minimum": "Aldatıcı diye bilinen büyük bir ejder.",
       "emberfall": {
         "name": "Aldatıcı Drazhul",
-        "description": "Drazhul makinenin eriyik tahliye kanallarını sahiplendi ve sıcağını bölgesinin kalbi yaptı. Altın pullar ağır, kanatsız bedenini örtüyor, durgun gözlerinden keskin bir zekâ izliyor. Alev ve yanan dişler korkunç, ama avı şaşırtıp korkutarak yerinde tutabilmesi sağduyuyu cesaret kadar önemli kılıyor."
+        "description": "Drazhul makinenin eriyik tahliye kanallarını sahiplendi ve hüküm sürdüğü toprakları bu ısı kaynağının çevresine kurdu. Altın pullar ağır, kanatsız bedenini örtüyor, durgun gözlerindeki keskin zekâ seni izliyor. Alev ve yanan dişler korkunç, ama avı şaşırtıp korkutarak yerinde tutabilmesi sağduyuyu cesaret kadar önemli kılıyor."
       }
     },
     "244": {
       "name": "Gorthaur, Morgoth’un Hizmetkârı",
-      "description": "Morgoth’un en büyük hizmetkârı Zalim Gorthaur, Melkor’un gücüne kapılmadan önce Aulë’nin Maia’larından biriydi. Kurt adamların efendisi ve Tol-in-Gaurhoth’un beyi korkunç kudrette bir büyücüdür. Birçok kılığa girer, şimdi Draugluin’den sonra soyunun en güçlüsü olan dev bir kurt biçiminde. Gözlerinde Güneş’ten eski bir kötülük yanar.",
+      "description": "Morgoth’un en büyük hizmetkârı Zalim Gorthaur, Melkor’un gücüne kapılmadan önce Aulë’nin Maialarından biriydi. Kurt adamların efendisi ve Tol-in-Gaurhoth’un beyi korkunç kudrette bir büyücüdür. Birçok kılığa girer, şimdi Draugluin’den sonra soyunun en güçlüsü olan dev bir kurt biçiminde. Gözlerinde Güneş’ten eski bir kötülük yanar.",
       "minimum": "Morgoth’un baş hizmetkârı, eskiden Aulë’nin bir Maia’sı.",
       "emberfall": {
         "name": "Sareth, Varkesh’in Hizmetkârı",
@@ -1141,7 +1141,7 @@
       "description": "Ancalagon’un Angband’dan ilk hücumuna katılanların soyundan kızıl kanatlı bir ejder, aşağıda sürünen Uruloki’den daha iri ve hızlı. Kor gibi parlayan pullarından sıcaklık dalgalanır. Yukarıdaki tonozlardan daldığında soluğu saf fırın alevinden bir sel gibi boşalır.",
       "minimum": "Kızıl kanatlı uçan bir ejder.",
       "emberfall": {
-        "description": "Ejder yerden kesilirken kızıl kanatlar kor renkli pulların üzerinde açılıyor. Fırın bacasının yükseklerinde, yükselen sıcaklığın sağladığı huzurda yuvalanıyor. Uçarken çenelerinin arasından ateş saçılıyor, aynı sıcaklık yakındaki saldırganı bekleyen ısırıkta yaşıyor."
+        "description": "Ejder yerden kesilirken kızıl kanatlar kor renkli pulların üzerinde açılıyor. Fırın bacasının tepesinde yuvalanıyor. Yükselen sıcak hava onu hiç rahatsız etmiyor. Uçarken çenelerinin arasından ateş saçılıyor, aynı sıcaklık yakındaki saldırganı bekleyen ısırıkta yaşıyor."
       }
     },
     "251": {
@@ -1150,7 +1150,7 @@
       "minimum": "O Morgoth Bauglir, Dünya’nın Kara Düşmanı, Arda’daki tüm varlıkların en kudretlisi ve en korkuncudur.",
       "emberfall": {
         "name": "Varkesh, Karanlığın Efendisi",
-        "description": "Varkesh eskiden gelgit şehirlerini Karth Mahzeni’nin altındaki hava durumunu denetleyen makineyle yönetirdi. Makine bozulunca son şafak tohumlarını ele geçirip demir tacına yerleştirdi, hükmünün sürebileceğine kanıt olarak bu güç hücrelerine sarıldı. Elinde makine temellerini kırmak için yapılmış Yıkım Çekici var. Darbeleri taşı çatlatıyor, emirleri direnenleri oldukları yere mıhlıyor, mahzen kendisini bırakmayan hükümdarın etrafında titriyor.",
+        "description": "Varkesh eskiden gelgit şehirlerini Karth Mahzeni’nin altındaki hava durumu makinesiyle yönetirdi. Makine bozulunca son şafak tohumlarını ele geçirip demir tacına yerleştirdi, hükmünün sürebileceğine kanıt olarak bu güç hücrelerine sarıldı. Elinde makinenin temellerini kırmak için yapılmış Yıkım Çekici var. Darbeleri taşı çatlatıyor, emirleri direnenleri oldukları yere mıhlıyor, mahzen kendisini bırakmayan hükümdarın etrafında titriyor.",
         "minimum": "O Demir Naip Varkesh, Dünya’nın Kara Düşmanı, Emberfall’daki tüm varlıkların en kudretlisi ve en korkuncudur."
       }
     },
@@ -1160,24 +1160,24 @@
       "minimum": "Angband’ın kapılarını koruyan dev bir kurt.",
       "emberfall": {
         "name": "Ruzzak, Susuzluğun Çeneleri",
-        "description": "Ruzzak mahzenin son çıkışını korumak için yetiştirildi ve yanından geçen herkesi kovalamayı öğrendi. Dev çeneleri zehirle ıslak dişlerinin etrafında açılıyor. Uyanık tazı, bakıcılarının hiç geçmesine izin vermediği bir kapıda geçen yılların bastırılmış öfkesini taşıyor.",
+        "description": "Ruzzak mahzenin son çıkışını korumak için yetiştirildi ve yanından geçen herkesi kovalamayı öğrendi. Dev çenelerini açınca zehre bulanmış dişleri görünüyor. Uyanık tazı, bakıcılarının hiç geçmesine izin vermediği bir kapıda geçen yılların bastırılmış öfkesini taşıyor.",
         "minimum": "Karth Mahzeni’nin kapılarını koruyan dev bir kurt."
       }
     },
     "260": {
       "name": "Nienna, Merhamet Hanımı",
-      "description": "Karşında Arda’nın aldığı her yara için yas tutan Nienna, Merhamet Hanımı duruyor. Gözyaşları ölmekte olan Ağaçları suladı. Ona kulak verenler merhameti ve umuda tutunmayı öğrenir. Ağırbaşlı, şefkatli bakışları üzerinde, umutsuzluğa düşmeyen bir kederle dolu.",
-      "minimum": "Karşında Arda’nın aldığı her yara için yas tutan Nienna, Merhamet Hanımı duruyor.",
+      "description": "Karşında Arda’nın aldığı her yara için yas tutan Merhamet Hanımı Nienna duruyor. Gözyaşları ölmekte olan Ağaçları suladı. Ona kulak verenler merhameti ve umuda tutunmayı öğrenir. Sana ağırbaşlı, şefkatli gözlerle bakıyor. Bakışlarında derin bir keder var ama umutsuzluktan eser yok.",
+      "minimum": "Karşında Arda’nın aldığı her yara için yas tutan Merhamet Hanımı Nienna duruyor.",
       "emberfall": {
         "name": "Ilyra, Merhamet Hanımı",
         "description": "Ilyra boğulanların adlarını yelken beziyle ciltli bir defterde tutar. Gelgit şehirlerinden kurtulanlar dile gelmeyecek kadar ağır kayıplarla ona gelir. Durgun suyun kıyısında, onca hikâyeyi şefkatini yitirmeden taşımış birinin sabrıyla dinlemek için bekler.",
-        "minimum": "Karşında Emberfall’un aldığı her yara için yas tutan Ilyra, Merhamet Hanımı duruyor."
+        "minimum": "Karşında Emberfall’un aldığı her yara için yas tutan Merhamet Hanımı Ilyra duruyor."
       }
     },
     "301": {
       "name": "Fëanor, Noldor’un Yüce Kralı",
       "emberfall": {
-        "name": "Caedren, Camcıların Yüce Kralı"
+        "name": "Caedren, Cam Ustalarının Yüce Kralı"
       }
     },
     "302": {
@@ -1201,7 +1201,7 @@
     "305": {
       "name": "Huan, Valinor’un Tazısı",
       "emberfall": {
-        "name": "Brakken, Yukarı Hazne’nin Tazısı"
+        "name": "Brakken, Yukarı Su Haznesi’nin Tazısı"
       }
     },
     "306": {
@@ -1240,7 +1240,7 @@
       "minimum": "Yıldızların Hanımı’nın çevresinde yıldız ışığı toplanıyor.",
       "emberfall": {
         "name": "Solen, Yıldızların Hanımı",
-        "description": "Solen hava mühendislerinin kalan yıldız haritalarını saklıyor ve dar bir çatı açıklığından işaretlerini gökyüzüyle karşılaştırıyor. Çalışmasının çevresinde soluk ışık toplanıyor. Sana önce hangi soruyu soracağına karar veren bir gözlemcinin sabırlı dikkatiyle bakıyor."
+        "description": "Solen, hava durumu mühendislerinden kalan yıldız haritalarını koruyor. Çatıdaki dar bir açıklıktan bakıp haritalardaki işaretleri gökyüzüyle karşılaştırıyor. Çalışmasının çevresinde soluk ışık toplanıyor. Sana önce hangi soruyu soracağına karar veren bir gözlemcinin sabırlı dikkatiyle bakıyor."
       }
     },
     "322": {
@@ -1309,7 +1309,7 @@
       "minimum": "Oromë, Ormanların Efendisi.",
       "emberfall": {
         "name": "Veylan, Ormanların Efendisi",
-        "description": "Veylan terk edilmiş sulama yollarını geri alan ormanları haritaladı, hangi izlerin hayvanlara, hangilerinin yurdundan olanlara ait olduğunu öğrendi. Eski av borusu yanında duruyor. Korkmuş yolcuları evlerine götürmüş bir rehberin sakin otoritesiyle, tehdit etmeden bekliyor.",
+        "description": "Veylan terk edilmiş sulama yollarını yeniden kaplayan ormanları haritaladı, hangi izlerin hayvanlara, hangilerinin yurdundan olanlara ait olduğunu öğrendi. Eski av borusu yanında duruyor. Korkmuş yolcuları evlerine götürmüş bir rehberin sakin otoritesiyle, tehdit etmeden bekliyor.",
         "minimum": "Veylan, Ormanların Efendisi."
       }
     },
@@ -1330,7 +1330,7 @@
       }
     },
     "402": {
-      "name": "Yeşil büyük ejder",
+      "name": "Yeşil büyük ejderha",
       "description": "Yarım kalmış bir öykünün kalıntıları arasında yeşil pullardan büyük bir kütle kıvrılmış yatıyor. En eski yapraktaki iki sözcük düzeltilmek üzere işaretlenmiş. Ejder itiraza aldırmış görünmüyor. Pençeleri taşa derin izler açmış ama altlarındaki narin parşömenler sapasağlam.",
       "minimum": "Yarım kalmış bir öykünün kalıntıları arasında yeşil pullardan büyük bir kütle kıvrılmış yatıyor.",
       "emberfall": {
@@ -1343,7 +1343,7 @@
       "minimum": "İnce bir kılıç taşıyan suret.",
       "emberfall": {
         "name": "Nerzek, Soluk Kılıç",
-        "description": "Nerzek geri çağırma bağları kopmadan önce soğutma muhafızlarına düello öğretirdi. Ayaz kılıcının dar ağzını izliyor. Rakibin ellerini artan dikkatle inceliyor, aceleci bir darbeye soğuk çelikle cevap vermeyi bekliyor."
+        "description": "Nerzek geri çağırma bağları kopmadan önce soğutma muhafızlarına düello öğretirdi. Kılıcının ince ağzı ardında kırağı bırakıyor. Rakibin ellerini artan dikkatle inceliyor, aceleci bir darbeye soğuk çelikle cevap vermeyi bekliyor."
       }
     },
     "404": {
@@ -1370,7 +1370,7 @@
       "minimum": "Kara miğferin altından bir ork yüzü bakıyor ama ardındaki kötülük orklardan daha yaşlı.",
       "emberfall": {
         "name": "Razhven, Köle Biçen",
-        "description": "Razhven yüzünün düşündürdüğünden daha az ölümlü bir varlığın yerleştiği bedene gardiyan zırhı giymiş. Maden ekipleri kaybolmaya başladığında iş kotalarını korudu. İçe kıvrık kılıcı derin yaralar açıyor, silahları yakalıyor ve çevresinden geçmeyi tehlikeli kılıyor."
+        "description": "Razhven’in üzerinde bir gardiyan zırhı var. Bu bedende yaşayan varlık, yüzüne bakınca sanacağın kadar ölümlü değil. Maden ekipleri kaybolmaya başladığında iş kotalarını korudu. İçe kıvrık kılıcı derin yaralar açıyor, silahları yakalıyor ve çevresinden geçmeyi tehlikeli kılıyor."
       }
     },
     "407": {
@@ -1388,7 +1388,7 @@
       "minimum": "Suret duvardan uzakta duruyor ama gölgesi çevresindeki her gölgeyle birleşiyor.",
       "emberfall": {
         "name": "Nurvek, Işıksız Yolların Bekçisi",
-        "description": "Nurvek makine parıltısının hassas ölçümleri bozduğu ışıksız denetim yollarına bakardı. Bekçinin hatları şimdi gölgelere karışıp kapıların içinden ve rakibin savunmasının çevresinden kayıyor. Kaçamak hareketleriyle karanlık beklenmedik bir açıdan vuruyor."
+        "description": "Nurvek makine parıltısının hassas ölçümleri bozduğu ışıksız denetim yollarına bakardı. Şimdi gölgelere karışarak kapıların içinden süzülüyor, rakibinin savunmasını aşıyor. Onun kıvrak hareketleri yüzünden karanlığın hangi yönden vuracağını kestirmek güç."
       }
     },
     "409": {
@@ -1397,16 +1397,16 @@
       "minimum": "Kırmızı ve altın hâlâ elçinin koyu giysisini süslüyor.",
       "emberfall": {
         "name": "Kezhvar, Nifak Eken",
-        "description": "Kezhvar kırmızı ve altın resmî cüppeler içinde iş sözleşmeleri müzakere ederdi. Hâlâ ikna edici bir vaat şehirleri onarabilir ve bütün dertleri çözebilirmiş gibi konuşuyor. Sözleri yakın muhafızlarda cesaret, rakipte dehşet uyandırıyor. Hazır bir silah pazarlığı destekliyor."
+        "description": "Kezhvar kırmızı ve altın renkli resmî cüppesiyle iş sözleşmelerinin şartlarını görüşürdü. Hâlâ ikna edici bir vaat şehirleri onarabilir ve bütün dertleri çözebilirmiş gibi konuşuyor. Sözleri yakın muhafızlarda cesaret, rakipte dehşet uyandırıyor. Pazarlık ederken silahını hazır tutuyor."
       }
     },
     "410": {
       "name": "Ondotur, Gömülü Efendi",
-      "description": "Devrilmiş bir sütun sandığın şey yerden yükseliyor. Yüzün olabileceği oyuklardan toz dökülüyor. Altındaki taş bütün. Döndüğünde dağın kökleri inliyor.",
+      "description": "Devrilmiş bir sütun sandığın şey yerden yükseliyor. Yüzü olması gereken yerdeki oyuklardan toz dökülüyor. Tozun altındaki taşta tek bir çatlak yok. Döndüğünde dağın kökleri inliyor.",
       "minimum": "Devrilmiş bir sütun sandığın şey yerden yükseliyor.",
       "emberfall": {
         "name": "Dorvakk, Gömülü Efendi",
-        "description": "Dorvakk makinenin alt desteklerini hizada tutsun diye temellere bağlandı. Gömülü efendinin yürüdüğü yerde devrilmiş bir sütun yükseliyor, bütün taş yüzünden toz dökülüyor. Duvarlar geçişine yol veriyor, ağır darbeleri çevresindeki zemini sarsıyor."
+        "description": "Dorvakk makinenin alt desteklerini hizada tutsun diye temellere bağlandı. Gömülü efendinin yürüdüğü yerde devrilmiş bir sütun yükseliyor, yekpare taştan yüzünden toz dökülüyor. Duvarlar geçişine yol veriyor, ağır darbeleri çevresindeki zemini sarsıyor."
       }
     },
     "411": {
@@ -1415,7 +1415,7 @@
       "minimum": "Soluk eller koca bir çekicin sapını kavrıyor.",
       "emberfall": {
         "name": "Brannok, Yıkım Çekici Ocağının Bekçisi",
-        "description": "Brannok makinenin en ağır işleri için naibin büyük çekici dâhil yedek aletler dövdü. Yıllarca hizmetin izini taşıyan örsün yanında soluk eller başka bir ağır silahı kavrıyor. Ocak bekçisi hâlâ ateşi koruyor, bitmemiş görevini bölen herkese ezici darbeler indiriyor."
+        "description": "Brannok makinenin en ağır işleri için naibin büyük çekici dâhil yedek aletler dövdü. Yılların izini taşıyan örsün yanında soluk eller başka bir ağır silahı kavrıyor. Ocak bekçisi hâlâ ateşi koruyor, bitmemiş görevini bölen herkese ezici darbeler indiriyor."
       }
     }
   }

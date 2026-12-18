@@ -1064,7 +1064,7 @@
     "Change setup": "Сменить набор",
     "Change to ASCII": "Переключиться на ASCII",
     "Change to Tiles": "Переключиться на графические тайлы",
-    "Channel %s into your %s (%d charges)?": "Перенести заряды из посоха «%s» в ваш посох «%s» (итого зарядов: %d)?",
+    "Channel %s into your %s (%d charges)?": "Перенести заряды из «%s» в «%s» (всего зарядов: %d)?",
     "Chapters": "Главы",
     "Char": "Герой",
     "Character": "Герой",

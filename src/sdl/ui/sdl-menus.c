@@ -795,90 +795,83 @@ static float sdl_narrative_banner_wrapped_text_w(const SDL_Rect* rect,
     return max_w;
 }
 
+/* A whole sentence may have no spaces, and a single word can exceed a
+ * line's byte budget. Advance only by glyphs the renderer can display. */
+static int sdl_overlay_wrap_lines(cptr text, TTF_Font* font, float max_w,
+    void* buffer, int stride, int max_lines, bool* overflow)
+{
+    char* lines = buffer;
+    int count = 0;
+    if (overflow) *overflow = false;
+    if (!text || !lines || max_lines <= 0) return 0;
+
+    while (*text) {
+        text += strspn(text, " \t\r\n");
+        if (!*text) break;
+        int left = (int)strcspn(text, "\r\n");
+        if (count == max_lines) {
+            if (overflow) *overflow = true;
+            char* last = lines + (count - 1) * stride;
+            int dots = sdl_touch_pane_story_text_width(font, "...");
+            int fit = sdl_story_line_bytes(font, last, (int)strlen(last),
+                MAX(1, (int)max_w - dots), stride - 4);
+            last[fit] = '\0';
+            sdl_touch_pane_append_ellipsis(last, stride);
+            break;
+        }
+        int take = sdl_story_line_bytes(font, text, left, (int)max_w, stride - 1);
+        if (!take) break;
+        char* line = lines + count++ * stride;
+        memcpy(line, text, take);
+        text += take;
+        while (take > 0 && isspace((unsigned char)line[take - 1])) --take;
+        line[take] = '\0';
+    }
+    return count;
+}
+
 int sdl_narrative_banner_wrap_lines(cptr text, TTF_Font* font,
     float max_w, char lines[][SDL_NARRATIVE_BANNER_LINE_LEN], int max_lines)
 {
-    const char* p;
-    char current[SDL_NARRATIVE_BANNER_LINE_LEN];
-    int line_count = 0;
-    bool truncated = false;
+    return sdl_overlay_wrap_lines(text, font, max_w, lines,
+        SDL_NARRATIVE_BANNER_LINE_LEN, max_lines, NULL);
+}
 
-    if (!lines || max_lines <= 0)
-        return 0;
-
-    p = (text && text[0]) ? text : "";
-    current[0] = '\0';
-
-    while (*p) {
-        char word[SDL_NARRATIVE_BANNER_LINE_LEN];
-        char candidate[SDL_NARRATIVE_BANNER_LINE_LEN];
-        size_t word_len = 0;
-
-        while (*p && *p != '\n' && isspace((unsigned char)*p))
-            p++;
-
-        if (*p == '\n') {
-            p++;
-            if (current[0]) {
-                if (line_count >= max_lines) {
-                    truncated = true;
-                    break;
-                }
-                SDL_strlcpy(lines[line_count++], current,
-                    SDL_NARRATIVE_BANNER_LINE_LEN);
-                current[0] = '\0';
+/* Retain the requested size when possible. A long description on a small
+ * screen can use more of the safe area before we try a smaller face. */
+static int sdl_narrative_banner_fit(const SDL_Rect* rect,
+    char lines[][SDL_NARRATIVE_BANNER_LINE_LEN], int max_lines,
+    TTF_Font** face, int* px, float* text_width)
+{
+    const float top_gap = sdl_touch_pane_clampf(rect->h * 0.018f, 5.0f, 18.0f);
+    int size = sdl_narrative_banner_font_px(rect);
+    for (;;) {
+        TTF_Font* font = sdl_story_font_for_height_slot(size, SDL_STORY_FONT_SLOT_MENU);
+        if (!font) return 0;
+        float h = sdl_narrative_banner_line_h(font, size);
+        float close = sdl_narrative_banner_close_size(h);
+        float padding = sdl_touch_pane_clampf(size * 0.78f, 12.0f, 28.0f);
+        float available = rect->w - 8.0f - 2.0f * padding - close
+            - sdl_narrative_banner_close_gap(h);
+        float width = MIN(available, sdl_narrative_banner_wrapped_text_w(rect, font, size));
+        float height = rect->h - top_gap
+            - 2.0f * sdl_touch_pane_clampf(size * 0.42f, 7.0f, 17.0f);
+        for (;;) {
+            bool overflow = false;
+            int count = sdl_overlay_wrap_lines(active_narrative_banner_text(), font,
+                MAX(width, 1.0f), lines, SDL_NARRATIVE_BANNER_LINE_LEN, max_lines, &overflow);
+            if (!overflow && width >= size && MAX(close, h * count) <= height) {
+                *face = font;
+                *px = size;
+                *text_width = width;
+                return count;
             }
-            continue;
+            if (width >= available) break;
+            width = available;
         }
-
-        if (!*p)
-            break;
-
-        while (*p && *p != '\n' && !isspace((unsigned char)*p)) {
-            if (word_len < sizeof(word) - 1)
-                word[word_len++] = *p;
-            p++;
-        }
-        word[word_len] = '\0';
-        if (!word[0])
-            continue;
-
-        if (!current[0]) {
-            SDL_strlcpy(current, word, sizeof(current));
-            continue;
-        }
-
-        strnfmt(candidate, sizeof(candidate), "%s %s", current, word);
-        if (max_w > 1.0f
-            && sdl_touch_pane_story_text_width(font, candidate) > (int)max_w)
-        {
-            if (line_count >= max_lines) {
-                truncated = true;
-                break;
-            }
-            SDL_strlcpy(lines[line_count++], current,
-                SDL_NARRATIVE_BANNER_LINE_LEN);
-            SDL_strlcpy(current, word, sizeof(current));
-        }
-        else
-        {
-            SDL_strlcpy(current, candidate, sizeof(current));
-        }
+        if (size <= 8) return 0;
+        size = MAX(8, size - MAX(1, size / 10));
     }
-
-    if (!truncated && current[0]) {
-        if (line_count < max_lines)
-            SDL_strlcpy(lines[line_count++], current,
-                SDL_NARRATIVE_BANNER_LINE_LEN);
-        else
-            truncated = true;
-    }
-
-    if (truncated && line_count > 0)
-        sdl_touch_pane_append_ellipsis(lines[line_count - 1],
-            SDL_NARRATIVE_BANNER_LINE_LEN);
-
-    return line_count;
 }
 
 int sdl_narrative_banner_line_count(void)
@@ -894,15 +887,8 @@ int sdl_narrative_banner_line_count(void)
     if (!sdl_narrative_banner_base_rect(&rect))
         return 0;
 
-    font_px = sdl_narrative_banner_font_px(&rect);
-    font = sdl_story_font_for_height_slot(font_px, SDL_STORY_FONT_SLOT_MENU);
-    if (!font)
-        return 0;
-    max_text_w = sdl_narrative_banner_wrapped_text_w(&rect, font, font_px);
-
-    return sdl_narrative_banner_wrap_lines(active_narrative_banner_text(),
-        font, max_text_w, lines,
-        SDL_NARRATIVE_BANNER_MAX_LINES);
+    return sdl_narrative_banner_fit(&rect, lines, SDL_NARRATIVE_BANNER_MAX_LINES,
+        &font, &font_px, &max_text_w);
 }
 
 static bool narrative_banner_can_render(void)
@@ -922,7 +908,6 @@ static bool sdl_narrative_banner_layout(SDL_FRect* out_panel,
     SDL_Rect rect;
     TTF_Font* font;
     int font_px;
-    int line_count;
     int shown_lines;
     int max_line_w = 0;
     float max_text_w;
@@ -945,9 +930,9 @@ static bool sdl_narrative_banner_layout(SDL_FRect* out_panel,
     if (!sdl_narrative_banner_base_layout(&rect, &span_width))
         return false;
 
-    font_px = sdl_narrative_banner_font_px(&rect);
-    font = sdl_story_font_for_height_slot(font_px, SDL_STORY_FONT_SLOT_MENU);
-    if (!font)
+    shown_lines = sdl_narrative_banner_fit(&rect, lines, max_lines, &font,
+        &font_px, &max_text_w);
+    if (shown_lines <= 0)
         return false;
 
     pad_x = sdl_touch_pane_clampf((float)font_px * 0.78f, 12.0f, 28.0f);
@@ -956,16 +941,6 @@ static bool sdl_narrative_banner_layout(SDL_FRect* out_panel,
     close_size = sdl_narrative_banner_close_size(line_h);
     close_gap = sdl_narrative_banner_close_gap(line_h);
     close_reserve = close_size + close_gap;
-
-    max_text_w = sdl_narrative_banner_wrapped_text_w(&rect, font, font_px);
-    line_count = sdl_narrative_banner_wrap_lines(active_narrative_banner_text(),
-        font, max_text_w, lines, max_lines);
-    if (line_count <= 0)
-        return false;
-
-    shown_lines = line_count;
-    if (shown_lines <= 0)
-        return false;
 
     for (int i = 0; i < shown_lines; i++) {
         int width = sdl_touch_pane_story_text_width(font, lines[i]);
@@ -1294,82 +1269,20 @@ void sdl_narrative_banner_show_followup(bool line_delay, bool fast_fade)
 int sdl_touch_pane_wrap_prompt_lines(cptr text, TTF_Font* font,
     float max_w, char lines[][SDL_TOUCH_YES_NO_LINE_LEN], int max_lines)
 {
-    const char* p;
-    char current[SDL_TOUCH_YES_NO_LINE_LEN];
-    int line_count = 0;
-    bool truncated = false;
+    if (!lines || max_lines <= 0) return 0;
+    int count = sdl_overlay_wrap_lines(ui_text(text ? text : ""), font,
+        max_w, lines, SDL_TOUCH_YES_NO_LINE_LEN, max_lines, NULL);
+    if (!count)
+        count = sdl_overlay_wrap_lines(ui_text("Are you sure?"), font,
+            max_w, lines, SDL_TOUCH_YES_NO_LINE_LEN, max_lines, NULL);
+    return count;
+}
 
-    if (!lines || max_lines <= 0)
-        return 0;
-
-    p = ui_text((text && text[0]) ? text : "Are you sure?");
-    current[0] = '\0';
-
-    while (*p) {
-        char word[SDL_TOUCH_YES_NO_LINE_LEN];
-        char candidate[SDL_TOUCH_YES_NO_LINE_LEN];
-        size_t word_len = 0;
-
-        while (*p && isspace((unsigned char)*p))
-            p++;
-        if (!*p)
-            break;
-
-        while (*p && !isspace((unsigned char)*p)) {
-            if (word_len < sizeof(word) - 1)
-                word[word_len++] = *p;
-            p++;
-        }
-        word[word_len] = '\0';
-        if (!word[0])
-            continue;
-
-        if (!current[0]) {
-            SDL_strlcpy(current, word, sizeof(current));
-            continue;
-        }
-
-        strnfmt(candidate, sizeof(candidate), "%s %s", current, word);
-        if (max_w > 1.0f
-            && sdl_touch_pane_story_text_width(font, candidate) > (int)max_w)
-        {
-            if (line_count >= max_lines) {
-                truncated = true;
-                break;
-            }
-
-            SDL_strlcpy(lines[line_count++], current,
-                SDL_TOUCH_YES_NO_LINE_LEN);
-            SDL_strlcpy(current, word, sizeof(current));
-
-            if (line_count >= max_lines && *p) {
-                truncated = true;
-                break;
-            }
-        } else {
-            SDL_strlcpy(current, candidate, sizeof(current));
-        }
-    }
-
-    if (!truncated && current[0]) {
-        if (line_count < max_lines) {
-            SDL_strlcpy(lines[line_count++], current,
-                SDL_TOUCH_YES_NO_LINE_LEN);
-        } else {
-            truncated = true;
-        }
-    }
-
-    if (line_count <= 0) {
-        SDL_strlcpy(lines[0], ui_text("Are you sure?"), SDL_TOUCH_YES_NO_LINE_LEN);
-        line_count = 1;
-    }
-
-    if (truncated)
-        sdl_touch_pane_append_ellipsis(lines[line_count - 1],
-            SDL_TOUCH_YES_NO_LINE_LEN);
-
-    return line_count;
+static float sdl_prompt_line_height(TTF_Font* font, int font_px)
+{
+    float line_h = sdl_handheld_ui_active() ? MAX(24.0f, font_px * 1.42f)
+        : MAX(20.0f, font_px * 1.25f);
+    return font ? MAX(line_h, (float)TTF_GetFontHeight(font) + 2.0f) : line_h;
 }
 
 bool sdl_touch_pane_yes_no_prompt_layout(SDL_FRect* panel_rect,
@@ -1491,15 +1404,7 @@ bool sdl_touch_pane_yes_no_prompt_layout(SDL_FRect* panel_rect,
 
     prompt_line_count = sdl_touch_pane_wrap_prompt_lines(prompt_text, prompt_font,
         prompt_w, prompt_lines, SDL_TOUCH_YES_NO_MAX_LINES);
-    if (sdl_handheld_ui_active()) {
-        prompt_line_h = (float)prompt_font_px * 1.42f;
-        if (prompt_line_h < 24.0f)
-            prompt_line_h = 24.0f;
-    } else {
-        prompt_line_h = (float)prompt_font_px * 1.25f;
-        if (prompt_line_h < 20.0f)
-            prompt_line_h = 20.0f;
-    }
+    prompt_line_h = sdl_prompt_line_height(prompt_font, prompt_font_px);
     prompt_h = prompt_line_h * (float)prompt_line_count;
 
     /* Let the panel grow to fit every wrapped line at the fixed font size.
@@ -1722,20 +1627,15 @@ bool sdl_touch_pane_handle_yes_no_prompt_pointer(float x, float y)
         return true;
     }
 
-    if (sdl_handheld_ui_active() && get_sdl_menu_bigger_font())
-    {
-        if (g_yes_no_prompt_pages > 1) {
-            SDL_FRect prompt;
-            SDL_FRect yes;
-            SDL_FRect no;
-            if (sdl_touch_pane_yes_no_prompt_layout(NULL, &prompt, &yes, &no)
-                && x >= prompt.x && x < prompt.x + prompt.w
-                && y >= prompt.y && y < prompt.y + prompt.h)
-            {
-                g_yes_no_prompt_page = (g_yes_no_prompt_page + 1)
-                    % g_yes_no_prompt_pages;
-                g_state.need_present = true;
-            }
+    if (g_yes_no_prompt_pages > 1) {
+        SDL_FRect prompt, yes, no;
+        if (sdl_touch_pane_yes_no_prompt_layout(NULL, &prompt, &yes, &no)
+            && x >= prompt.x && x < prompt.x + prompt.w
+            && y >= prompt.y && y < prompt.y + prompt.h)
+        {
+            g_yes_no_prompt_page = (g_yes_no_prompt_page + 1)
+                % g_yes_no_prompt_pages;
+            g_state.need_present = true;
         }
     }
     /* The yes/no prompt is modal; ignore clicks outside its buttons. */
@@ -1972,17 +1872,12 @@ void sdl_touch_pane_draw_wrapped_prompt(const SDL_FRect* rect,
     if (line_count <= 0)
         return;
 
-    line_h = (float)font_px * 1.42f;
-    if (line_h < 24.0f)
-        line_h = 24.0f;
-    line_h = MAX(line_h, (float)TTF_GetFontHeight(font) + 2.0f);
-    if (line_h < 10.0f)
-        line_h = 10.0f;
+    line_h = sdl_prompt_line_height(font, font_px);
 
     shown_lines = line_count;
     {
         {
-            int capacity = MAX(1, (int)(rect->h / line_h));
+            int capacity = MAX(1, (int)((rect->h + 0.01f) / line_h));
             g_yes_no_prompt_pages = 1;
             if (line_count > capacity) {
                 float hint_h = (float)sdl_menu_role_font_px(SDL_UI_FONT_META) * 1.3f;

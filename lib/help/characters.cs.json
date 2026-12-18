@@ -4,612 +4,714 @@
   "characters": {
     "0": {
       "name": "Bez rodu",
+      "genitive": "toho bez rodu",
       "title": "Bez rodu",
       "welcome": "Bez rodu",
       "emberfall": {
         "name": "Nezávislý",
+        "genitive": "Nezávislého",
         "title": "Nezávislý",
         "welcome": "Nezávislý"
       }
     },
     "1": {
       "name": "Fëanor",
+      "genitive": "Fëanora",
       "title": "Fëanor, Duch ohně",
       "welcome": "Povstáváš v plamenech, Duchu ohně, tvůrce silmarilů, jehož fëa roznítila nehynoucí hněv.",
-      "description": "Jeho mocná fëa plála ohněm. Nejskvělejší a nejpyšnější z řemeslníků Eldar se ocitl ve stínu a silmarily, dílo jeho rukou, přinesly žal a válku. Strašlivá přísaha navždy poutá jeho syny ke zkáze. Ani smrt ji nezlomila. Její ozvěna se ponese ohněm a hněvem až do zániku či obnovy světa. V Mandosu jeho neklidný duch vroucně čeká na naplnění sudby, až se Klenoty vrátí nebo pohasnou a zraněná krása Ardy se obnoví. Jeho odkaz, ukutý v plameni a nezměrném hoři, však zůstane navždy poznamenán. Nejjasnější z Noldor padl nejhlouběji. Fëanor, Duch ohně, jehož sláva i zkáza jsou jediným plamenem.",
+      "description": "Jeho mocná fëa plála ohněm. Nejskvělejší a nejpyšnější z řemeslníků Eldar se ocitl ve stínu a silmarily, dílo jeho rukou, přinesly žal a válku. Strašlivá přísaha navždy poutá jeho syny ke zkáze. Ani smrt ji nezlomila. Její ozvěna se ponese ohněm a hněvem až do zániku či obnovy světa. V Mandosu jeho neklidný duch prudce plane v očekávání chvíle, až se Klenoty vrátí nebo pohasnou a zraněná krása Ardy se obnoví. Jeho odkaz, ukutý v plameni a nezměrném hoři, však zůstane navždy poznamenán. Nejjasnější z Noldor padl nejhlouběji. Je to Fëanor, Duch ohně. Jeho sláva i zkáza jsou jediným plamenem.",
       "emberfall": {
         "name": "Caedren",
+        "genitive": "Caedrena",
         "title": "Caedren, Duch ohně",
-        "welcome": "Vracíš se jako Caedren. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Caedren navrhoval pece a zatajil nebezpečné zjednodušení konstrukce stroje na řízení počasí. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Caedren. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Caedren navrhoval pece a zatajil nebezpečné zjednodušení konstrukce stroje na řízení počasí. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "2": {
       "name": "Fingolfin",
+      "genitive": "Fingolfina",
       "title": "Fingolfin, velekrál Noldor",
       "welcome": "Vyjíždíš jako kdysi před brány Angbandu, sám, vzdorný a beze strachu.",
-      "description": "Odvážný velekrál přijel sám k branám Angbandu, beze strachu, zářící hněvivou chrabrostí. Jeho výzva otřásla Morgothem na temném trůnu. Král padl, ale hlas jeho rohu se dosud rozléhá pustinami Severu a zlomený meč s rozťatým štítem svědčí o nehynoucí hrdosti i zoufalství. Jeho statečnost dodává odvahy příbuzným, ale předznamenává ještě těžší ztráty, než v netušených dnech proniknou tmou jasnější hvězdy. Fingolfin odpočívá v Mandosu a jeho duch září obětí a slávou.",
+      "description": "Odvážný velekrál přijel sám k branám Angbandu, beze strachu, planoucí hněvem a odvahou. Jeho výzva otřásla Morgothem na temném trůnu. Král padl, ale hlas jeho rohu se dosud rozléhá pustinami Severu a zlomený meč s rozťatým štítem svědčí o nehynoucí hrdosti i zoufalství. Jeho statečnost posiluje odvahu jeho rodu, ale předznamenává ještě těžší ztráty, než v netušených dnech proniknou tmou jasnější hvězdy. Fingolfin odpočívá v Mandosu a jeho duch září obětí a slávou.",
       "emberfall": {
         "name": "Brennek",
+        "genitive": "Brenneka",
         "title": "Brennek, velekrál sklářů",
-        "welcome": "Vracíš se jako Brennek. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Brennek velel vlnolamu a u vtokových stavidel se postavil regentovi. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Brennek. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Brennek velel obraně vlnolamu a u vtokových stavidel se postavil regentovi. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "3": {
       "name": "Finarfin",
+      "genitive": "Finarfina",
       "title": "Finarfin z Tirionu",
       "welcome": "Nejlaskavější z králů, konečně se vydáváš na cestu. Moudrost je tvým mečem a uzdravení tvou nadějí.",
-      "description": "Moudrý a mírný, nejkrásnější z princů se odvrátil od cesty ke zkáze. Nyní vládne v tichém míru Valinoru a se zármutkem, leč trpělivě čeká na den, kdy se zacelí bolestné rány, které rozdělují Noldor a Valar. Činy jeho dětí za mořem mu v průběhu věků přinesou čest i žal. Za zkázou, smutkem a ztrátou však v předtuše spatřuje vzdálenou naději. Krev prolitá rukou příbuzných jednou povede k uzdravení, obnově a shledání. Jeho srdce touží po té daleké hodině vykoupení a odpuštění.",
+      "description": "Nejkrásnější z princů, moudrý a mírný, se odvrátil od cesty ke zkáze. Nyní vládne v tichém míru Valinoru a se zármutkem, leč trpělivě čeká na den, kdy se zacelí bolestné rány, které rozdělují Noldor a Valar. Činy jeho dětí za mořem mu v průběhu věků přinesou čest i žal. Za zkázou, smutkem a ztrátou však díky svému věšteckému daru vidí vzdálenou naději. Krev prolitá rukou příbuzných jednou povede k uzdravení, obnově a shledání. Jeho srdce touží po té daleké hodině vykoupení a odpuštění.",
       "emberfall": {
         "name": "Osriel",
+        "genitive": "Osriela",
         "title": "Osriel z Tessary",
-        "welcome": "Vracíš se jako Osriel. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Osriel urovnával spory u nádrže a dokázal udržet znesvářené čety u jednoho stolu. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Osriel. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Osriel urovnával spory u nádrže a dokázal udržet znesvářené čety u jednoho stolu. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "4": {
       "name": "Maedhros",
+      "genitive": "Maedhrose",
       "title": "Maedhros Rudý",
       "welcome": "Přísaha tě žene dál, nejstarší z vyděděných. Ruka, o niž jsi přišel, pamatuje Thangorodrim.",
-      "description": "Nejstarší syn ohnivého Fëanora. Pod rudými vlasy barvy plamene se dnes skrývá žal. Kdysi trpěl v řetězech na skalách Thangorodrimu, ale jeho duch zůstal nezlomen. Vede bratry na výpravu odsouzenou k záhubě a jeho ušlechtilost ustupuje přísaze, kterou v pýše neuváženě složil a která ho nutí k bolestným a žalostným činům. Na cestě jej čeká vraždění vlastního rodu a na jejím konci tragické šílenství. V plamenech a zoufalství se znovu zmocní silmarilu a naděje dojde hořkého konce. Maedhros Vysoký, jenž za svůj život dal pravici.",
+      "description": "Nejstarší syn ohnivého Fëanora. Pod rudými vlasy barvy plamene se dnes skrývá žal. Kdysi trpěl v řetězech na skalách Thangorodrimu, ale jeho duch zůstal nezlomen. Vede bratry na výpravu odsouzenou k záhubě a jeho ušlechtilost ustupuje přísaze, kterou v pýše neuváženě složil a která ho nutí k bolestným a žalostným činům. Na cestě jej čeká Zabíjení rodných a na jejím konci tragické šílenství. V plamenech a zoufalství se znovu zmocní silmarilu a naděje dojde hořkého konce. Maedhros Vysoký, jenž za svůj život dal pravici.",
       "emberfall": {
         "name": "Rethan",
+        "genitive": "Rethana",
         "title": "Rethan Rudý",
-        "welcome": "Vracíš se jako Rethan. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Rethan obsluhoval jeřáb, přežil zřícení portálu a vrátil se do služby. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Rethan. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Rethan obsluhoval jeřáb, přežil pád jeřábové konstrukce a vrátil se do služby. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "5": {
       "name": "Curufin",
+      "genitive": "Curufina",
       "title": "Curufin Lstivý",
       "welcome": "Máš obratné ruce i jazyk a kráčíš tiše. Kde ses usmál, tam číhají léčky.",
       "description": "Bystrozraký a obratný syn Fëanora zdědil nejvíc z otcova ohně. Dovedný kovář, jehož lstivý jazyk rozněcuje sváry, pýchu a zradu. Jeho syn Celebrimbor jednou zhotoví nebezpečné Prsteny moci. Ctižádost vrhá stín na jeho činy a vyhnanství teď poskvrňuje jeho jméno. Lstmi přivolává zkázu, rozvrací přátelství mezi Eldar a skrytě spřádá úklady, až zrada zaseje semena záhuby. Curufin Lstivý, temná ozvěna otcova plamene.",
       "emberfall": {
         "name": "Veskir",
+        "genitive": "Veskira",
         "title": "Veskir Lstivý",
-        "welcome": "Vracíš se jako Veskir. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Veskir byl mistr jemné mechaniky, jehož důmyslné opravy občas sloužily soukromým pletichám. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Veskir. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Veskir byl mistrem jemné mechaniky a důmyslné opravy někdy využíval k vlastním pletichám. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "6": {
       "name": "Fingon",
+      "genitive": "Fingona",
       "title": "Fingon Udatný",
       "welcome": "Směle vykračuješ, udatný princi, příteli a zachránce v nejtemnější hodině.",
       "description": "Statečný princ, chrabrý syn Fingolfina a přítel mocného Maedhrose. Na děsivých vrcholcích bez váhání uťal příteli ruku, aby ho vysvobodil z muk. Jako velekrál nakrátko zazáří svou udatností, než jej krutý osud srazí na zčernalé pláni Anfauglithu, kde Morgothův stín přemůže odvahu. Jeho činy přesto dál vzbuzují naději a září jako hvězdy nad pohasínajícími říšemi. Ani smrt nezlomila jejich přátelství. Jeho duch z dálky bdí nad příbuznými a čeká, až se konečně zahojí rány po meči i žalu.",
       "emberfall": {
         "name": "Lereth",
+        "genitive": "Leretha",
         "title": "Lereth Udatný",
-        "welcome": "Vracíš se jako Lereth. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Lereth byl záchranářský lezec, který se vracel pro uvázlé dělníky. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Lereth. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Lereth byl výškový záchranář, který se vracel pro uvázlé dělníky. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "7": {
       "name": "Turgon",
+      "genitive": "Turgona",
       "title": "Turgon, pán Gondolinu",
       "welcome": "Králi skrytého města, tajně vyrážíš na cestu. Kámen i hvězda střeží tvé tajemství.",
-      "description": "Pán skrytého Gondolinu, stavitel bílých hradeb v kruhu horských štítů. Hrdý a uzavřený, kdysi čelil Morgothově zlobě krásou svého města. Pýcha však zpečetila jeho záhubu. Nedbal varování, která šeptaly Ulmovy vlny, a krutá zrada vydala ohni věže i naději. Padl, ale v Eärendilovi jeho rod žije dál. Vzdálená hvězda jeho potomka zvěstuje vykoupení daleko za žalostnými troskami snu o městě a čeká na jasnější hodinu, kdy se stíny rozplynou a hvězdy znovu zazáří.",
+      "description": "Pán skrytého Gondolinu, stavitel bílých hradeb v kruhu horských štítů. Byl hrdý a uzavřený a jeho krásné město kdysi odolávalo Morgothově zlobě. Pýcha však zpečetila jeho záhubu. Nedbal varování, která šeptaly Ulmovy vlny, a krutá zrada vydala ohni věže i naději. Padl, ale v Eärendilovi jeho rod žije dál. Vzdálená hvězda jeho potomka zvěstuje vykoupení daleko za žalostnými troskami snu o městě a čeká na jasnější hodinu, kdy se stíny rozplynou a hvězdy znovu zazáří.",
       "emberfall": {
         "name": "Darsen",
+        "genitive": "Darsena",
         "title": "Darsen, pán Asterského nábřeží",
-        "welcome": "Vracíš se jako Darsen. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Darsen plánoval výstavbu města a v opuštěných chladicích věžích budoval úkryty. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Darsen. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Darsen plánoval výstavbu města a v opuštěných chladicích věžích budoval úkryty. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "8": {
       "name": "Galadriel",
+      "genitive": "Galadriel",
       "title": "Galadriel, Paní světla",
-      "welcome": "Kráčíš soumrakem, Paní světla. Tvůj zrak vidí nebezpečí i moc, jež se teprve zrodí.",
+      "welcome": "Kráčíš soumrakem, Paní světla. Vidíš nebezpečí i moc, jež se teprve zrodí.",
       "description": "Světlovlasá dcera Finarfina je hrdá vyhnankyně, na svá léta neobyčejně moudrá. V očích jí září dar předvídavosti, v srdci nosí žal za ztracené příbuzné a padlá království. Nyní žije v šeru, tiše bdí uprostřed houstnoucích stínů a vnímá vzdálené ozvěny dosud neprobuzené moci i netušeného nebezpečí. Sny jí ukazují říše, které vytvoří, a sotva patrnou hrozbu nad nimi. Ve viděních ji pronásledují dosud nezhotovené Prsteny moci. Slibují slávu i žal a vyznačují její cestu bolestí a nadějí k velikému neznámému osudu.",
       "emberfall": {
         "name": "Yselle",
+        "genitive": "Yselle",
         "title": "Yselle, Paní světla",
-        "welcome": "Vracíš se jako Yselle. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Yselle byla zeměměřička, která zmapovala příliv a odliv, když staré mapy přestaly sloužit. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Yselle. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Yselle byla zeměměřička, která zmapovala příliv a odliv, když staré mapy přestaly sloužit. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "9": {
       "name": "Finrod Felagund",
+      "genitive": "Finroda Felagunda",
       "title": "Finrod Felagund, přítel lidí",
       "welcome": "Věrnost tě vede vstříc nebezpečí, příteli smrtelníků. Tvá píseň zní až za hranicemi tmy.",
       "description": "Ušlechtilý stavitel síní pod krásnými kamennými věžemi Nargothrondu. Laskavý a stálý přítel, milovaný lidmi a věrný až k smrti. Obětoval život, aby dostál přísahám složeným z lásky, cti a odvahy. Pro smrtelného přítele zápolil s temnotou a na tento čin se nikdy nezapomene. Ač padl, jeho píseň dosud zní v krajích, jimiž putují jeho příbuzní. V Mandosových síních jeho jasný duch sleduje, jak se naplňují sudby. Jeho činy předznamenávají přátelství, které spojí smrtelné s nesmrtelnými.",
       "emberfall": {
         "name": "Tavren",
+        "genitive": "Tavrena",
         "title": "Tavren, přítel lidí",
-        "welcome": "Vracíš se jako Tavren. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Tavren byl technikem pěveckého sboru a dokázal sluchem vyladit i poškozené řídicí vedení. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Tavren. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Tavren byl zvukovým technikem sboru a dokázal sluchem vyladit i poškozené řídicí vedení. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "10": {
       "name": "Glorfindel",
+      "genitive": "Glorfindela",
       "title": "Glorfindel z domu Zlatého květu",
       "welcome": "Udatně povstáváš, zlatý obránce Gondolinu, jehož odvaha srazila balroga.",
-      "description": "Zlatovlasý pán, udatný obránce bílých věží Gondolinu odsouzených k pádu. Ve svém posledním boji tento nelítostný strážce svrhl balroga do ohnivé záhuby. Oběť padlého hrdiny na horských výšinách předznamenává znovuzrození. Čeká na zavolání z Mandosu, aby z milosti Valar dostal nový život. Je mu souzeno vrátit se a vnést naději mezi stíny budoucí tmy. Jeho jasný duch bude ukazovat cestu po skrytých nebezpečných stezkách, až nakonec znovu povstane, věčně bdělý, maják nesmrtelné odvahy.",
+      "description": "Zlatovlasý pán, udatný obránce bílých věží Gondolinu odsouzených k pádu. Ve svém posledním boji tento neohrožený strážce svrhl balroga do ohnivé záhuby. Oběť padlého hrdiny na horských výšinách předznamenává znovuzrození. Čeká na zavolání z Mandosu, aby z milosti Valar dostal nový život. Je mu souzeno vrátit se a vnést naději mezi stíny budoucí tmy. Jeho jasný duch bude ukazovat cestu po skrytých nebezpečných stezkách, až nakonec znovu povstane, věčně bdělý jako maják nesmrtelné odvahy.",
       "emberfall": {
         "name": "Eralen",
+        "genitive": "Eralena",
         "title": "Eralen z domu Zlatého květu",
-        "welcome": "Vracíš se jako Eralen. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Eralen kdysi velel protipovodňové ochraně Asterského nábřeží a po návratu měl ve vzpomínkách na evakuaci mezery. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Eralen. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Eralen kdysi velel protipovodňové ochraně Asterského nábřeží a po návratu měl ve vzpomínkách na evakuaci mezery. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "11": {
       "name": "Ecthelion",
+      "genitive": "Ectheliona",
       "title": "Ecthelion z domu Fontány",
       "welcome": "Hrdě táhneš vpřed, kapitáne Gondolinu. Tvé ostří směle zpívalo vstříc plamenům.",
       "description": "Udatný pán Gondolinu, jehož stříbrný meč zpíval pod městskými věžemi. Milovaný velitel a vznešený strážce u bran skryté nádhery. Jeho přísný a přitom laskavý hlas se jasně rozléhal po náměstích plných fontán. Bystré oči předvídaly zkázu ukrytou za bílými hradbami pýchy. V hodině zmaru ho čeká čin nebývalé statečnosti v zápase se stínem. Osud jej svede v souboji se strašlivým pánem balrogů a oba padnou v plameni slávy. Pod hvězdami mezi rozbitými kameny budou písně navždy připomínat jeho odkaz.",
       "emberfall": {
         "name": "Cevran",
+        "genitive": "Cevrana",
         "title": "Cevran z domu Fontány",
-        "welcome": "Vracíš se jako Cevran. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Cevran byl stavitel fontán, který bojoval o udržení nouzových čerpadel v chodu. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Cevran. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Cevran byl stavitel fontán, který bojoval o udržení nouzových čerpadel v chodu. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "12": {
       "name": "Elu Thingol",
+      "genitive": "Elu Thingola",
       "title": "Elu Thingol, pán Beleriandu",
-      "welcome": "Vládneš moudře, pane Doriathu, polapený krásou a zastíněný zlým osudem.",
+      "welcome": "Vládneš moudře, pane Doriathu, v zajetí krásy a ve stínu zlé sudby.",
       "description": "Král šedého soumraku, nejvyšší mezi elfy, vládce krásného skrytého Doriathu. Jeho moudrost chránila panství pod klenbou začarovaných lesů, kam čas neměl přístup. Světlo silmarilu probudilo jeho pýchu a vábení pokladu zastřelo jeho osud. Pevně se do něj vpletla srdce smrtelníků i jejich žal a spojila Eldar s Edain. Klenotnické umění a chamtivost trpaslíků odsoudily jeho říši k zániku. Stíny rychle houstnou, ale vzpomínka na velikost bloudí lesy, které kdysi zněly zpěvem, a věští zkázu zrozenou z touhy i žal hlubší než soumrak sám.",
       "emberfall": {
         "name": "Arveth",
+        "genitive": "Arvetha",
         "title": "Arveth, pán Roztříštěných přílivů",
-        "welcome": "Vracíš se jako Arveth. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Arveth byl rychtář z kraje rákosin a střežil jedinou cestu přes mokřady. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Arveth. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Arveth byl rychtář z kraje rákosin a střežil jedinou cestu přes mokřady. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "13": {
       "name": "Círdan",
+      "genitive": "Círdana",
       "title": "Círdan Stavitel lodí",
       "welcome": "Trpělivě bdíš, staviteli lodí a strážce naděje. Vedeš hvězdy přes nekonečná moře.",
       "description": "Moudrý stavitel lodí, stříbrovousý mistr mořeplavec ze západních břehů. Jeho předvídavost vede unavená srdce k naději uprostřed přílivů nekonečného žalu. Bystře sleduje, jak se prohlubuje zármutek a lodě odplouvají do šera. Osud mu svěřil stavbu plavidel, jež ponesou skryté hvězdy a tajný oheň. Trpělivě přihlíží pádu říší, zavázán čekat, dokud žal nepomine. Vidí poslední plavby přes moře dosud zahalená stínem a smutkem. Strážce neviděné naděje vede budoucí krále k neznámým břehům.",
       "emberfall": {
         "name": "Marvek",
+        "genitive": "Marveka",
         "title": "Marvek Stavitel lodí",
-        "welcome": "Vracíš se jako Marvek. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Marvek byl lodní tesař, který opravil poslední evakuační přívozy. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Marvek. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Marvek byl lodní tesař, který opravil poslední evakuační přívozy. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "14": {
       "name": "Mablung",
+      "genitive": "Mablunga",
       "title": "Mablung Těžká ruka",
       "welcome": "Věrně držíš stráž, Těžká ruko, kapitáne Doriathu, neochvějný i uprostřed žalu.",
       "description": "Statečný lovec a věrný velitel Thingolovy stráže v lesích pod hvězdami. Jeho kopí neochvějně hájilo hranice Doriathu uprostřed sílící tmy. Viděl žal a zkázu a jeho ušlechtilé srdce plakalo tichými, neprolitými slzami. Předvídal tragédie, které v temných hodinách mohl jen bezmocně snášet. Se smrtelnými hrdiny ho spojil zármutek. Byl jim věrným druhem, třebaže sám spěl k záhubě. Ztráty mu zkalily zrak věštce, ale v očích se i v zoufalství zračila odvaha. Padne věrný až do konce a pod temnoucími stromy zazní na jeho památku žalozpěv.",
       "emberfall": {
         "name": "Torren",
+        "genitive": "Torrena",
         "title": "Torren Těžká ruka",
-        "welcome": "Vracíš se jako Torren. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Torren byl trpělivý strážce, který dohlížel na vnější hráze. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Torren. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Torren byl trpělivý hraničář, který dohlížel na vnější hráze. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "15": {
       "name": "Lúthien",
+      "genitive": "Lúthien",
       "title": "Lúthien Tinúviel",
       "welcome": "Zpíváš beze strachu, nejkrásnější dcero soumraku, jejíž láska vzdorovala Morgothovi.",
       "description": "Nejkrásnější dcera soumraku, v níž se pod listím stromů spojily píseň a hvězda. Hlasem vzdorovala samému Morgothovi a krásou věčné tmě. Láska spoutala smrtelné srdce s nesmrtelnou duší a utkala netušený osud. Předznamenala naději propletenou se žalem a změnila úděl světa. Odvážná v lásce se vydala zakázanými stezkami a vzdala se daru věčného mládí. Bylo jí souzeno dobrovolně odejít ze světla Eldar a směle si zvolit úděl smrtelníků. Navěky zůstane v paměti jako Tinúviel, nejjasnější klenot písně Ardy, v níž se splétají zármutek a radost.",
       "emberfall": {
         "name": "Nysara",
+        "genitive": "Nysary",
         "title": "Nysara",
-        "welcome": "Vracíš se jako Nysara. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Nysara byla signální pěvkyně a naučila se rezonančními tóny otvírat servisní dveře. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Nysara. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Nysara byla signální pěvkyně a naučila se rezonančními tóny otvírat servisní dveře. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "16": {
       "name": "Voronwë",
+      "genitive": "Voronwëho",
       "title": "Voronwë Neochvějný",
       "welcome": "Putuješ dál, neochvějný posle. Neseš naději, již ti pošeptal Ulmo.",
       "description": "Věrný mořeplavec, který přežil bouři, nese naději, již mu pošeptal Ulmo. Neviditelný osud vede posledního posla skryté nádhery Gondolinu. Jeho unavené oči už zahlédly budoucí žal, když provázel smrtelného hrdinu vstříc záhubě. Sudba řídila jeho kroky, pevné odhodlání rozněcovalo odvahu. Předvídal pád města, a přece vedl hrdinu dál houstnoucími stíny. S těžkým, ale neochvějným srdcem naplňoval poslání, které mu utkaly vyšší Mocnosti. Nositel naděje v zoufalství a svědek slávy ztracené ve vlnách ohně.",
       "emberfall": {
         "name": "Delvek",
+        "genitive": "Delveka",
         "title": "Delvek Neochvějný",
-        "welcome": "Vracíš se jako Delvek. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Delvek byl navigátor, který se vrátil se zprávami ze zatopených přístavů. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Delvek. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Delvek byl navigátor, který se vrátil se zprávami ze zatopených přístavů. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "17": {
       "name": "Beleg",
+      "genitive": "Belega",
       "title": "Beleg Silný luk",
-      "welcome": "Směle sleduješ stopu, Silný luku z Doriathu, věrné srdce, jemuž přátelství přineslo zkázu.",
+      "welcome": "Směle sleduješ stopu, Silný luku z Doriathu, věrné srdce, jemuž je pro přátelství souzeno zahynout.",
       "description": "Silný luk z Doriathu, statečný hraničář, jehož šípy zpívaly v šeru. Přítel bezmezné věrnosti, který odvážně hájil ohrožené země. Se smrtelným druhem ho pojila láska a tragický osud, jenž předznamenával nezamýšlenou zradu a žal hlubší než smrt. Jeho smutný úděl je zpečetěn. Ušlechtilé srdce mu v temnotě probodne osudná čepel přítele. Jeho činy však budou i v zármutku podněcovat k odvaze. Navždy bude ctěn jako strážce, jehož věrnost přezářila temnou sudbu.",
       "emberfall": {
         "name": "Jassel",
+        "genitive": "Jassela",
         "title": "Jassel Silný luk",
-        "welcome": "Vracíš se jako Jassel. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Jassel byl velitel stráže, který v rákosinách pátral po stopách zmizelých čet. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Jassel. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Jassel byl velitel stráže, který v rákosinách pátral po stopách zmizelých čet. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "18": {
       "name": "Telchar",
+      "genitive": "Telchara",
       "title": "Telchar, kovář z Nogrodu",
       "welcome": "Směle bušíš kladivem, bájný kováři. V železe a ohni kuješ osud.",
-      "description": "Proslulý kovář z Nogrodu, jehož mocné kladivo kovalo v železe legendy. Jeho ruce tvořily divy, které měly sehrát osudovou úlohu daleko za trpasličími síněmi. Vyráběl meče, jejichž ostří protne tmu a vyzve na souboj sám osud. Kovárnou zněla předpověď hrdinství i tragédie, statečnosti i zrady. Jedné z jeho čepelí bylo souzeno zranit samotného Morgotha a sdílet úděl smrtelného hrdiny. Zbraně kované v tajnosti, sláva zastíněná netušenou sudbou. Trpaslíci i elfové pamatují jeho jméno, hluboko vryté do pověstí a kamene.",
+      "description": "Proslulý kovář z Nogrodu, jehož mocné kladivo dávalo legendám podobu v železe. Jeho ruce tvořily divy, které měly sehrát osudovou úlohu daleko za trpasličími síněmi. Vyráběl meče, jejichž ostří protne tmu a vyzve na souboj sám osud. Kovárnou zněla předpověď hrdinství i tragédie, statečnosti i zrady. Jedné z jeho čepelí bylo souzeno zranit samotného Morgotha a sdílet úděl smrtelného hrdiny. Zbraně kované v tajnosti, sláva zastíněná netušenou sudbou. Trpaslíci i elfové pamatují jeho jméno, hluboko vryté do pověstí a kamene.",
       "emberfall": {
         "name": "Kavren",
+        "genitive": "Kavrena",
         "title": "Kavren, kovář z pevnosti Dorr",
-        "welcome": "Vracíš se jako Kavren. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Kavren byl mistr nástrojař a dělil se o tajemství dílny s každým učněm ochotným se učit. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Kavren. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Kavren byl mistr nástrojař a o tajemství dílny se dělil s každým zvídavým učněm. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "19": {
       "name": "Gamil Zirak",
+      "genitive": "Gamila Ziraka",
       "title": "Gamil Zirak, mistr kovářů",
-      "welcome": "Pracuješ s jemným umem, mistře kováři. Tvé ruce dávají tvar divům ukrytým v kameni.",
-      "description": "Mistr kovář ukrytý hluboko pod horami, o němž si páni Naugrim vyprávěli legendy. Obratnýma rukama učil božskému řemeslu a dával kovu tvar osudu. Ve tmě pod zemí vznikala tajemství, v hlubokých stínech zářila moudrost. Jeho vědění zdědil rod kovářů, jejichž skutky se ozývají napříč věky. Zázraky a poklady z jejich dílen věští nádheru i zkázu. V jeho učení zní šepot o moci a nebezpečí, které čas ještě ukrývá. Kamenné síně na něj pamatují a jeho umění přečká pád i oheň.",
+      "welcome": "S jemností sobě vlastní tvoříš, mistře kováři. Tvé ruce dávají tvar divům ukrytým v kameni.",
+      "description": "Mistr kovář ukrytý hluboko pod horami, o němž si páni Naugrim vyprávěli legendy. Učil druhé božskému řemeslu a obratnýma rukama dával kovu tvar osudu. Ve tmě pod zemí vznikala tajemství, v hlubokých stínech zářila moudrost. Jeho vědění zdědil rod kovářů, jejichž skutky se ozývají napříč věky. Zázraky a poklady z jejich dílen věští nádheru i zkázu. V jeho učení zní šepot o moci a nebezpečí, které čas ještě ukrývá. Kamenné síně na něj pamatují a jeho umění přečká pád i oheň.",
       "emberfall": {
         "name": "Orvek",
+        "genitive": "Orveka",
         "title": "Orvek, mistr kovářů",
-        "welcome": "Vracíš se jako Orvek. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Orvek byl starý učitel ze slévárny, který každý vynález vyzkoušel, než jej pochválil. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Orvek. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Orvek byl starý učitel ze slévárny, který každý vynález vyzkoušel, než jej pochválil. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "20": {
       "name": "Naugladur",
+      "genitive": "Naugladura",
       "title": "Naugladur, pán Nogrodu",
-      "welcome": "Kráčíš temnými cestami, trpasličí králi. Tvá chamtivost poutá zradu ke zkáze.",
+      "welcome": "Kráčíš temnými cestami, trpasličí králi. Tvá chamtivost splétá zradu se zkázou.",
       "description": "Pyšný král trpaslíků, pán bohatství, jemuž oheň chamtivosti zatemnil zrak. Touha zmocnit se krásy silmarilu ho žene ke zradě a záhubě. V srdci mu klíčí trpký svár. Lakota poskvrňuje čest trpaslíků a jeho ruce sahají po údělu, který jim nebyl určen, a přivolávají nečekanou zkázu. Je odsouzen k pádu a jeho pýcha se rozpadne ve stínu úkladů a hněvu. Zhoubná ctižádost zatemní jeho odkaz. Zlaté síně na něj zapomenou, jméno se bude vyslovovat ponurým šeptem a vzpomínku pošpiní skutky zrozené z osudné pýchy.",
       "emberfall": {
         "name": "Dromek",
+        "genitive": "Dromeka",
         "title": "Dromek, pán pevnosti Dorr",
-        "welcome": "Vracíš se jako Dromek. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Dromek stál v čele cechu tunelářů a chránil hlubinné osady. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Dromek. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Dromek stál v čele cechu tunelářů a chránil hlubinné osady. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "21": {
       "name": "Král Azaghal",
+      "genitive": "krále Azaghala",
       "title": "Král Azaghal, pán Belegostu",
       "welcome": "Stojíš pevně, pane Belegostu. Tvá odvaha ranila dračí pýchu.",
       "description": "Mocný trpasličí pán Belegostu, statečný obránce kamenných síní. Uprostřed rudého ohně a stínů se s divokou odvahou postavil drakům. V běsnících plamenech mu byla zbrojí udatnost. Čekal ho nebývalý hrdinský čin a jeho sudba byla pevně svázána s dračím dechem. Padl chrabře pod Glaurungovými spáry, ale jeho čepel probodla dračí šupiny i pýchu. Navždy bude žít v žalozpěvu trpaslíků a jeho čest je vytesána hluboko do kamene. Zůstává znamením odvahy, která překoná záhubu a vzdoruje tmě do konce bitvy.",
       "emberfall": {
         "name": "Král Vrannik",
+        "genitive": "krále Vrannika",
         "title": "Král Vrannik, pán pevnosti Krev",
-        "welcome": "Vracíš se jako Král Vrannik. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Král Vrannik byl důlní předák, který nepustil šelmy z pecí k noclehárnám. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Král Vrannik. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Král Vrannik byl důlní předák, který nepustil šelmy z pecí k noclehárnám. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "22": {
       "name": "Mîm",
+      "genitive": "Mîma",
       "title": "Mîm, drobný trpaslík",
       "welcome": "Obezřetně číháš, drobný trpaslíku, strážce hořkých tajemství spoutaný stínem.",
       "description": "Drobný trpaslík, poslední ze zapomenutého lidu, žije skrytý ve stínech. Pod šedými kopci přečkal dávné křivdy a v srdci mu zůstala hořkost a žal. Střeží bolestná tajemství, která věští zradu a smutek. V očích mu temní zášť a osud tká tragédii přátelům i nepřátelům. Zahořklost pokřivuje jeho činy a pomsta budí netušený stín. Jeho úděl se tragicky splétá s údělem smrtelníků a ze zášti v srdci vyrůstá zkáza. Vzpomínají na něj se soucitem i hrůzou. Jeho žal přežívá v rozpadajícím se kamení.",
       "emberfall": {
         "name": "Kesket",
+        "genitive": "Kesketa",
         "title": "Kesket, vyhnaný kameník",
-        "welcome": "Vracíš se jako Kesket. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Kesket byl kameník ve vyhnanství a ukrýval zásoby v zapomenutých šachtách. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Kesket. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Kesket byl kameník ve vyhnanství a ukrýval zásoby v zapomenutých šachtách. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "23": {
       "name": "Beren",
+      "genitive": "Berena",
       "title": "Beren Erchamion",
       "welcome": "Vzdoruješ temnotě, smrtelný hrdino. Svou odvahou jsi uloupil Morgothovi silmaril.",
-      "description": "Smrtelný hrdina, statečný poutník pod hvězdami, který vzdoroval temnotě. Jeho láska vyzvala na souboj sám osud a jeho bezpříkladná odvaha vydobyla silmaril. Je mu souzeno kráčet nebezpečnými cestami se stínem ruky spoutaným stříbrným ohněm. V jeho skutcích se splétají tragédie a vítězství a spojují krev smrtelníků s krví nesmrtelných. Vzejde z něj rod skrytých králů, jejichž úděl ovlivní konec Ardy. Srdce mu navždy uchvátila líbeznost Lúthien a láska nepodléhající času přemohla smrt. Jeho odkaz bude stále zářit a příběh navěky znít ve hvězdách a písních.",
+      "description": "Smrtelný hrdina, statečný poutník pod hvězdami, který vzdoroval temnotě. Jeho láska vyzvala na souboj sám osud a jeho bezpříkladná odvaha vydobyla silmaril. Je mu souzeno kráčet nebezpečnými cestami s rukou ze stínu spoutanou stříbrným ohněm. V jeho skutcích se splétají tragédie a vítězství a spojují krev smrtelníků s krví nesmrtelných. Vzejde z něj rod skrytých králů, jejichž úděl ovlivní konec Ardy. Srdce mu navždy uchvátila líbeznost Lúthien a láska nepodléhající času přemohla smrt. Jeho odkaz bude stále zářit a příběh navěky znít ve hvězdách a písních.",
       "emberfall": {
         "name": "Senvar",
+        "genitive": "Senvara",
         "title": "Senvar Ravmekek",
-        "welcome": "Vracíš se jako Senvar. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Senvar byl kurýr, který prošel obsazenými přílivovými vraty s ukradenou mapou cest. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Senvar. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Senvar byl kurýr, který prošel obsazenými přílivovými vraty s ukradenou mapou cest. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "24": {
       "name": "Barahir",
+      "genitive": "Barahira",
       "title": "Barahir, pán Ladrosu",
       "welcome": "Hájíš čest, statečný pane z rodu lidí. Neseš přátelství až za hranice tmy.",
       "description": "Udatný náčelník smrtelných lidí, odvážný obránce uprostřed zhoubných stínů. Jeho věrné srdce vzdorovalo Morgothovu hněvu v temnotě Severu. Nosil prsten na znamení věčného přátelství mezi lidmi a elfy. Neochvějná odvaha určovala jeho osud a chránila naději navzdory zoufalství. Jeho skutky předznamenaly hrdinský odkaz a rodu byla souzena skrytá sláva. Smrti čelil ušlechtile a památka na něj přežila plameny i žal. Navždy bude zářit jako světlo cti v neutuchající noční bouři.",
       "emberfall": {
         "name": "Havren",
+        "genitive": "Havrena",
         "title": "Havren, pán Ysslesheshe",
-        "welcome": "Vracíš se jako Havren. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Havren velel domobraně a sjednotil rozptýlené osady k účinné společné obraně. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Havren. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Havren velel domobraně a sjednotil rozptýlené osady k účinné společné obraně. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "25": {
       "name": "Eärendil",
+      "genitive": "Eärendila",
       "title": "Eärendil Půlelf",
       "welcome": "Směle pluješ, mořeplavče. Tvá plavba nese naději za hranice noci světa.",
       "description": "Mořeplavec z dávné věštby, v jehož žilách se spojila krev Eldar a smrtelných lidí. Je mu souzeno přeplout nevídané oceány a nést naději nekonečnou nocí. Jeho loď vedená hvězdami se postaví tmě za západními moři. Osud jej spojí se zářivým plamenem silmarilu, který pronikne věčnými stíny. Jeho pouť předznamenává vysvobození a zvěstuje konec Morgothovy vlády. Navěky popluje po obloze jako nesmrtelná hvězda nad žalem světa. Eärendil, nejjasnější naděje, jehož cesta rozhodne o konečném osudu Ardy.",
       "emberfall": {
         "name": "Teralis",
+        "genitive": "Teralise",
         "title": "Teralis Půlelf",
-        "welcome": "Vracíš se jako Teralis. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Teralis byl lodivod, který hledal správce za zatopenými úseky servisních kanálů. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Teralis. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Teralis byl lodivod, který se vydal přes zatopené údržbové úseky hledat strážce. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "26": {
       "name": "Haleth",
+      "genitive": "Haleth",
       "title": "Haleth, paní Haladin",
-      "welcome": "Divoká v čele svých lidí, štítonoško Haladin, vedeš je s duší, již stín nesklonil.",
+      "welcome": "Neohroženě vedeš svůj lid, štítonoško Haladin. Stín tvého ducha nezlomil.",
       "description": "Hrdá štítonoška a statečná vůdkyně lesního lidu. Neochvějně vzdorovala tmě pod stinnou klenbou lesa. Neústupná v odvaze provázela svůj lid nebezpečím a ztrátami. Duch nezlomený zármutkem věstil sílu, které bude zapotřebí ve dnech zoufalství. Její odhodlání utváří osud smrtelných srdcí spojených vášnivou touhou po nezávislosti. V paměti zůstává jako nepohasínající plamen, který dodává sílu vytrvat i uprostřed zkázy. Jméno Haleth zní hrdě v příbězích o vzdoru smrtelníků.",
       "emberfall": {
         "name": "Jorva",
+        "genitive": "Jorvy",
         "title": "Jorva, paní lidu hrází",
-        "welcome": "Vracíš se jako Jorva. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Jorva stavěla hráze a odmítla opustit odříznutou obec. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Jorva. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Jorva stavěla hráze a odmítla opustit odříznutou obec. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "27": {
       "name": "Hador",
+      "genitive": "Hadora",
       "title": "Hador Zlatovlasý",
       "welcome": "Vznešeně se vrháš do útoku, zlatovlasý pane. Tvá udatnost utvářela odkaz smrtelníků.",
-      "description": "Vznešený pán, zlatovlasý vůdce milovaný nejstatečnějšími rody Edain. Jeho prapor hrdě zářil na bojišti a odvaha svítila ve tmě. Velkorysého a prudkého srdce, byl s pány Eldar spojen přátelstvím a ctí. Je mu souzeno statečně padnout a zanechat odkaz, který ponese krev hrdinů. Jeho rod předznamenává neutuchající udatnost a žal prostoupený budoucí slávou. V síních lidí i elfů se navzdory moci stínu s láskou uchovává jeho památka. Ztělesnění lidské odvahy, jehož krev utváří skrytý osud Ardy.",
+      "description": "Vznešený pán, zlatovlasý vůdce milovaný nejstatečnějšími rody Edain. Jeho prapor hrdě zářil na bojišti a odvaha svítila ve tmě. Měl velkorysé a prudké srdce. S pány Eldar jej pojilo přátelství a čest. Je mu souzeno statečně padnout a zanechat odkaz, který ponese krev hrdinů. Jeho rod předznamenává neutuchající udatnost a žal prostoupený budoucí slávou. V síních lidí i elfů se navzdory moci stínu s láskou uchovává jeho památka. Ztělesnění lidské odvahy, jehož krev utváří skrytý osud Ardy.",
       "emberfall": {
         "name": "Garven",
+        "genitive": "Garvena",
         "title": "Garven Zlatovlasý",
-        "welcome": "Vracíš se jako Garven. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Garven velel přístavu a po celou dobu evakuace uhájil úzkou cestu po náspu. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Garven. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Garven velel přístavu a po celou dobu evakuace uhájil úzkou cestu po náspu. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "28": {
       "name": "Túrin Turambar",
+      "genitive": "Túrina Turambara",
       "title": "Túrin Turambar, pán osudu",
       "welcome": "Zarputile bojuješ, tragický hrdino. Tvá černá čepel protíná osud i žal.",
-      "description": "Tmavovlasý válečník, tragický syn zhouby, smrtelný hrdina pronásledovaný stíny. Jeho lesklá černá čepel protíná osud uprostřed neustálého žalu. Hnán pýchou a bolestí vzdoruje Morgothově kletbě, ale zůstává v jejích poutech. Přátelé i nepřátelé se zaplétají do tragických činů a stíny stále houstnou. Vše předznamenává konečné zoufalství. Nevyhnutelná záhuba poskvrňuje jeho hrdinství, odvaha však neochabuje. Je mu souzeno skolit draka i samu temnotu. Ve vzpomínkách na něj se navždy mísí sláva a žal. Túrin Turambar, pán osudu.",
+      "description": "Tmavovlasý válečník, syn poznamenaný tragickou sudbou, smrtelný hrdina pronásledovaný stíny. Jeho lesklá černá čepel protíná osud uprostřed neustálého žalu. Hnán pýchou a bolestí vzdoruje Morgothově kletbě, ale zůstává v jejích poutech. Přátelé i nepřátelé se zaplétají do tragických činů a stíny stále houstnou. Vše předznamenává konečné zoufalství. Nevyhnutelná záhuba poskvrňuje jeho hrdinství, odvaha však neochabuje. Je mu souzeno skolit draka i samu temnotu. Ve vzpomínkách na něj se navždy mísí sláva a žal. Túrin Turambar, pán osudu.",
       "emberfall": {
         "name": "Drennar",
+        "genitive": "Drennara",
         "title": "Drennar, pán osudu",
-        "welcome": "Vracíš se jako Drennar. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Drennar byl veterán, jehož rozhodnutí za války pecí za sebou zanechala řadu nesplacených dluhů. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Drennar. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Drennar byl veterán, jehož rozhodnutí za války pecí za sebou zanechala řadu nesplacených dluhů. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "29": {
       "name": "Tuor",
+      "genitive": "Tuora",
       "title": "Tuor, posel Ulma",
       "welcome": "Přinášíš zprávy, Ulmův posle. Neseš Gondolinu jeho osud.",
       "description": "Smrtelný posel vyvolený Ulmem. Vlna a šepot snu ho vedou do Gondolinu se skrytou nadějí. Má znovu zažehnout pohasínající odvahu. Láska spojuje jeho srdce s princeznou Eldar a jejich rod sjednotí dva světy a předznamená obnovu po zkáze. Jeho úděl se proplétá s koncem Eldar. V posledním požáru Gondolinu se jako smělý obránce vymaní ze sevření stínu. Otec mořeplavce, jehož hvězda věští záhubu i vysvobození. Tuor, smrtelník, jehož odkaz utváří osud daleko za dny zármutku.",
       "emberfall": {
         "name": "Orren",
+        "genitive": "Orrena",
         "title": "Orren, posel Ossana",
-        "welcome": "Vracíš se jako Orren. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Orren byl posel od bran, který přinesl varování z uzavřené čtvrti. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Orren. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Orren byl posel od bran, který přinesl varování z uzavřené čtvrti. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "30": {
       "name": "Húrin",
+      "genitive": "Húrina",
       "title": "Húrin Neochvějný",
       "welcome": "Statečně vytrváváš, nejmocnější z lidských válečníků. Temnota tvého ducha nezlomila.",
-      "description": "Nejmocnější válečník smrtelného rodu, vzdorné srdce, které se postavilo Morgothově tmě. V jeho statečnosti na Anfauglithu zazněla odvaha silnější než zoufalství smrtelníků. Krutě připoután k osudu musel přihlížet zkáze příbuzných i říše. Nesrovnatelný žal a neutuchající muka však nezlomily jeho ducha. Před ním leží tragické činy zrozené z hořkosti a rozhněvaného žalu. V paměti přežívá hrdost i tragédie věčně vzdorujícího hrdiny. Húrin, neochvějný plamen, který čelí temnotě až do nejtrpčího konce.",
+      "description": "Nejmocnější válečník smrtelného rodu, vzdorné srdce, které se postavilo Morgothově tmě. V jeho statečnosti na Anfauglithu zazněla odvaha silnější než zoufalství smrtelníků. Krutě připoután k osudu musel přihlížet zkáze příbuzných i říše. Žal, jemuž nebylo rovno, a neutuchající muka však nezlomily jeho ducha. Před ním leží tragické činy zrozené z hořkosti a žalu smíšeného s hněvem. V paměti přežívá hrdost i tragédie věčně vzdorujícího hrdiny. Húrin, neochvějný plamen, který čelí temnotě až do nejtrpčího konce.",
       "emberfall": {
         "name": "Vardek",
+        "genitive": "Vardeka",
         "title": "Vardek Neochvějný",
-        "welcome": "Vracíš se jako Vardek. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Vardek byl neústupný obránce vězněný po léta u měřidel přílivu. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Vardek. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Vardek byl neústupný obránce vězněný po léta u měřidel přílivu. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "31": {
       "name": "Idril",
+      "genitive": "Idril",
       "title": "Idril Celebrindal z Gondolinu",
       "welcome": "Pozorně bdíš, princezno. Tvá prozíravost uchovává naději i uprostřed zkázy.",
-      "description": "Stříbronohá princezna Gondolinu, jejíž krása zářila uprostřed zkázy. Moudrá srdcem, díky své předvídavosti našla skryté cesty záhubou a stínem. Láska spojila smrtelné srdce s nesmrtelným a utkala netušený osud. Předznamenala záchranu z plamenů a vrátila naději do zoufalství. Matka mořeplavce, jemuž je souzeno brázdit nebe se skrytým ohněm. Její odvaha přetrvává ve tmě a tiše připravuje budoucí světlo. Idril, jasná hvězda, která vede osud přes zármutek k obnově.",
+      "description": "Stříbronohá princezna Gondolinu, jejíž krása zářila uprostřed zkázy. Měla moudré srdce a díky předvídavosti našla skryté cesty vedoucí zkázou a stínem. Láska spojila smrtelné srdce s nesmrtelným a utkala netušený osud. Předznamenala záchranu z plamenů a vrátila naději do zoufalství. Matka mořeplavce, jemuž je souzeno brázdit nebe se skrytým ohněm. Její odvaha přetrvává ve tmě a tiše připravuje budoucí světlo. Idril, jasná hvězda, která vede osud přes zármutek k obnově.",
       "emberfall": {
         "name": "Sereth",
+        "genitive": "Sereth",
         "title": "Sereth z Asterského nábřeží",
-        "welcome": "Vracíš se jako Sereth. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Sereth plánovala záchranné práce a připravila únikové cesty dřív, než rada uvěřila v nebezpečí. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Sereth. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Sereth plánovala záchranné práce a připravila únikové cesty dřív, než rada uvěřila v nebezpečí. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "32": {
-      "name": "Gil Galad",
-      "title": "Gil Galad, Zářivá hvězda",
+      "name": "Gil-galad",
+      "genitive": "Gil-galada",
+      "title": "Gil-galad, Zářivá hvězda",
       "welcome": "Vládneš pevně, králi jasný jako hvězda. Tvá odvaha září v nejtemnější hodině.",
-      "description": "Dědic králů zářící jako hvězda, potomek vznešeného rodu Eldar odsouzeného k zániku. Je mu souzeno nosit korunu ve stínech zkázy na konci Prvního věku. Posílen moudrostí a chrabrostí vede přeživší k dalekým břehům. Čeká ho vláda pod blednoucími hvězdami, ale plamen se ho dosud nedotkl. Vůdce zrozený v žalu neklidných dob si uchová odvahu i ve tmě. Jeho památka bude zářit ještě po věky, až dávno pomine stín zkázy. Gil Galad, jméno šeptané s nadějí za soumraku elfů.",
+      "description": "Dědic králů zářící jako hvězda, potomek vznešeného rodu Eldar odsouzeného k zániku. Je mu souzeno nosit korunu ve stínech zkázy na konci Prvního věku. Posílen moudrostí a chrabrostí vede přeživší k dalekým břehům. Čeká ho vláda pod blednoucími hvězdami, ale plamen se ho dosud nedotkl. Vůdce zrozený v žalu neklidných dob si uchová odvahu i ve tmě. Jeho památka bude zářit ještě po věky, až dávno pomine stín zkázy. Gil-galad, jméno šeptané s nadějí za soumraku elfů.",
       "emberfall": {
         "name": "Zereth",
+        "genitive": "Zeretha",
         "title": "Zereth, Zářivá hvězda",
-        "welcome": "Vracíš se jako Zereth. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Zereth byl mladý velitel, který zdědil flotilu poškozených přívozů. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Zereth. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Zereth byl mladý velitel, který zdědil flotilu poškozených přívozů. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "33": {
       "name": "Celeborn",
+      "genitive": "Celeborna",
       "title": "Celeborn, kníže Doriathu",
       "welcome": "Tiše držíš stráž, moudrý kníže. Tvá síla přetrvá i žal.",
       "description": "Vznešený kníže soumračných lesů, moudrý pán se skrytým žalem v srdci. Bude strážit uvadající říše ve stínech, které dosud nikdo nespatřil. Láska jej pojí s Paní, jejíž moudrost utváří osud neznámých zemí. Čeká ho vyhnanství a smutek provázený nezdolnou silou. Tiše vede příbuzné tmou a pečuje o pohasínající nádheru. Jemně jsou spředeny nitky jeho osudu. Přežije zkázu a spatří, jak hvězdy hasnou. Celeborn, mlčenlivý strážce, jehož srdce vytrvá i po bolestné ztrátě.",
       "emberfall": {
         "name": "Talvek",
+        "genitive": "Talveka",
         "title": "Talvek, kníže Rákosové ohrady",
-        "welcome": "Vracíš se jako Talvek. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Talvek spravoval zásoby sadů a na příděl rozdával poslední klíčivá semena. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Talvek. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Talvek spravoval zásoby v sadech a rozděloval poslední klíčivá semena na příděl. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "34": {
       "name": "Daeron",
+      "genitive": "Daerona",
       "title": "Daeron Pěvec",
       "welcome": "Žalostně zpíváš, pěvče. Tvůj nářek se rozléhá soumrakem.",
-      "description": "Největší pěvec soumračné říše, jehož melodie bloudily lesy. Srdce mu tajně svírala bolestná touha a nezjevená láska dávala tvar jeho písním. Nářek se ozývá napříč věky a hlas spřádá tesknou sudbu. Zármutek ho vyhnal na cesty, ale Eldar se zlomeným srdcem na něj pamatují. Jeho umění, zrozené z nekonečného žalu, předznamenává vyhnanství a samotu. Melodie se navždy propletly se stínem a krása přetrvala ztrátu. Daeron, truchlivý hlas, jehož hudba přežije říše i čas sám.",
+      "description": "Největší pěvec soumračné říše, jehož melodie bloudily lesy. Srdce mu tajně svírala bolestná touha a nevyznaná láska dávala tvar jeho písním. Nářek se ozývá napříč věky a hlas spřádá tesknou sudbu. Zármutek ho vyhnal na cesty, ale Eldar se zlomeným srdcem na něj pamatují. Jeho umění, zrozené z nekonečného žalu, předznamenává vyhnanství a samotu. Melodie se navždy propletly se stínem a krása přetrvala ztrátu. Daeron, truchlivý hlas, jehož hudba přežije říše i čas sám.",
       "emberfall": {
         "name": "Lysven",
+        "genitive": "Lysvena",
         "title": "Lysven Pěvec",
-        "welcome": "Vracíš se jako Lysven. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Lysven byl archivář, který uchoval kalibrační písně. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Lysven. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Lysven byl archivář, který uchoval kalibrační písně. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "35": {
       "name": "Melian Maia",
+      "genitive": "Melian z rodu Maiar",
       "title": "Melian Maia, královna Doriathu",
       "welcome": "Spřádáš kouzla, královno ochránkyně. Tvá moc chrání před stínem.",
-      "description": "Maia božského půvabu zahalená do smrtelné podoby, strážkyně soumračných lesů. Její kouzlo chránilo říše před Morgothovým stínem a zoufalstvím. Láska připoutala její srdce k elfímu pánu Thingolovi a tragicky spletla jejich osudy. Moudrost jí dovolila předvídat žal, ale proti přívalům osudu byla bezmocná. Už v její moci se ohlašoval pád ochrany. Utkaná kouzla se rozplétala a žal se s blížící záhubou prohluboval, krása však nepohasla. Melian, mocné i zarmoucené srdce, které nenápadně utvářelo osud.",
+      "description": "Maia božského půvabu zahalená do smrtelné podoby, strážkyně soumračných lesů. Její kouzlo chránilo říše před Morgothovým stínem a zoufalstvím. Láska připoutala její srdce k elfímu pánu Thingolovi a tragicky spletla jejich osudy. Moudrost jí dovolila předvídat žal, ale proti přívalům osudu byla bezmocná. Už v její moci se však skrývala předzvěst zániku ochranných kouzel. Utkaná kouzla se rozplétala a žal se s blížící záhubou prohluboval, krása však nepohasla. Melian, mocné i zarmoucené srdce, které nenápadně utvářelo osud.",
       "emberfall": {
         "name": "Meyra",
+        "genitive": "Meyry",
         "title": "Meyra, královna Rákosové ohrady",
-        "welcome": "Vracíš se jako Meyra. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Meyra byla odbornice na maskování a skryla osadu v rušení způsobeném strojem. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Meyra. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Meyra byla odbornice na maskování a využila rušení způsobeného strojem k ukrytí osady. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "36": {
       "name": "Celegorm",
+      "genitive": "Celegorma",
       "title": "Celegorm Lovec",
       "welcome": "Neúnavně lovíš, ohnivý princi. Tvá pýcha tě vede ke zradě.",
-      "description": "Prudký třetí syn Fëanora, vášnivý lovec v divokých lesích. Pyšný princ, jehož ušlechtilá krása skrývala ctižádost a lstivé činy. Věrnost jeho psa zářila jasněji než pošramocená čest pána a předznamenávala zradu zrozenou z touhy po klenotech a slávě. Nelítostné pronásledování poskvrnilo jeho osud a obrátilo příbuzné proti sobě. Zrada lásky a posvátného přátelství ho navždy poznamenala. Celegorm, padlý hrdý lovec, jehož památku zatemnila zhoubná touha.",
+      "description": "Prudký třetí syn Fëanora, vášnivý lovec v divokých lesích. Pyšný princ, jehož ušlechtilá krása skrývala ctižádost a lstivé činy. Věrnost jeho psa zářila jasněji než pohasínající čest jeho pána a předznamenávala zradu zrozenou z touhy po klenotech a slávě. Nelítostné pronásledování poskvrnilo jeho osud a obrátilo příbuzné proti sobě. Zrada lásky a posvátného přátelství ho navždy poznamenala. Celegorm, padlý hrdý lovec, jehož památku zatemnila zhoubná touha.",
       "emberfall": {
         "name": "Casken",
+        "genitive": "Caskena",
         "title": "Casken Lovec",
-        "welcome": "Vracíš se jako Casken. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Casken byl lovec z lomů, který dokázal sledovat stopy i v padajícím popelu. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Casken. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Casken byl lovec z lomů, který dokázal sledovat stopy i v padajícím popelu. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "37": {
       "name": "Eöl",
+      "genitive": "Eöla",
       "title": "Eöl Temný elf",
       "welcome": "Kuješ ve stínu, temný kováři z Nan Elmothu. Tvá pýcha poutá lásku ke zkáze.",
       "description": "Kovář temného srdce žil skrytě hluboko pod ponurou klenbou lesa. Z hvězdného železa koval nebezpečné čepele obdařené jemnými kouzly. Tajnůstkářský a pyšný, spoutaný žárlivostí, skrýval touhu srdce ve stínu. Jeho úděl se tragicky propletl s osudem Aredhel a předznamenal zkázu a ztrátu. Syn bude sdílet jeho temný osud a ve skrytých síních připraví záhubu. Na otce se s hořkostí vzpomíná v temných příbězích šeptaných v lesním šeru. Eöl, elf, jehož pýcha ukula tragédii pod stinným listím Nan Elmothu.",
       "emberfall": {
         "name": "Zavrek",
+        "genitive": "Zavreka",
         "title": "Zavrek Temný elf",
-        "welcome": "Vracíš se jako Zavrek. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Zavrek byl samotářský kovotepec, který vynalezl soumračnou ocel a střežil tajemství její výroby. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Zavrek. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Zavrek byl samotářský kovotepec, který vynalezl soumračnou ocel a střežil tajemství její výroby. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "38": {
       "name": "Amrod",
-      "title": "Amrod, jeden z dvojčat lovců z Jihu",
+      "genitive": "Amroda",
+      "title": "Amrod, lovec z jihu a Amrasovo dvojče",
       "welcome": "Lehce našlapuješ, rusovlasý lovče, vázaný přísahou, hbitý pod korunami stromů.",
-      "description": "Dvojčata, nejmladší synové ohnivého Fëanora, lovci ve stínu lesa. S jediným srdcem a společným osudem následují bratry po cestách zkázy. Svazuje je neúprosná otcova Přísaha a jejich chmurné činy nesou znamení žalu. Plamenně rudé vlasy připomínají oheň, který stravuje jejich dům. Věští tragický konec v plamenech roznícených prokletou touhou. Je jim souzeno zahynout v marné honbě a zrada zpřetrhá příbuzenská pouta. Vzpomínka dohasíná jako uhlíky a pod hvězdným nebem smutně šeptají jejich jména.",
+      "description": "Dvojčata, nejmladší synové ohnivého Fëanora, lovci ve stínu lesa. Jednoho srdce a jednoho osudu následují bratry po cestách zkázy. Svazuje je neúprosná otcova Přísaha a jejich chmurné činy nesou znamení žalu. Plamenně rudé vlasy připomínají oheň, který stravuje jejich dům. Věští tragický konec v plamenech roznícených prokletou touhou. Je jim souzeno zahynout v marné honbě a zrada zpřetrhá příbuzenská pouta. Vzpomínka dohasíná jako uhlíky a pod hvězdným nebem zaznívají jejich jména v teskném šepotu.",
       "emberfall": {
         "name": "Kethren",
-        "title": "Kethren, jeden z dvojčat lovců z Jihu",
-        "welcome": "Vracíš se jako Kethren. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Kethren byl lovec z bažin zvyklý bojovat po boku spolehlivého druha. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "genitive": "Kethrena",
+        "title": "Kethren, lovec z jihu a Kethrovo dvojče",
+        "welcome": "Vracíš se jako Kethren. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Kethren byl lovec z bažin zvyklý bojovat po boku spolehlivého druha. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "39": {
       "name": "Amras",
-      "title": "Amras, jeden z dvojčat lovců z Východu",
-      "welcome": "Proklouzáváš stezkami v zeleném stínu, lovče z dvojčat, spoutaný přísahou a ztrátou.",
-      "description": "Amrodovo dvojče, bystrozraký stopař a lovec, sdílí s bratrem jedno srdce i jeden osud. Věrnost ho poutá k dvojčeti i k neodvratné Přísaze, složené v pýše a stínu. Jeho cesta divočinou sleduje stopy žalu a předznamenává osud, v němž se jedna ztráta zrcadlí v druhé. Na konci lovu jej místo slávy čeká tragické naplnění kletby. Sudba vyřčená nad Noldor zhasí jeho život.",
+      "genitive": "Amrase",
+      "title": "Amras, lovec z východu a Amrodovo dvojče",
+      "welcome": "Proklouzáváš stezkami v zeleném stínu, lovče a Amrodovo dvojče. Poutá tě přísaha i bolest ze ztráty.",
+      "description": "Amrodovo dvojče, bystrozraký stopař a lovec, sdílí s bratrem jedno srdce i jeden osud. Věrnost ho poutá k dvojčeti i k neodvratné Přísaze, složené v pýše a stínu. Jeho cesta divočinou sleduje stopy žalu a předznamenává osud, v němž se jedna ztráta zrcadlí v druhé. Na konci lovu jej místo slávy čeká tragické naplnění kletby. Sudba vyřčená nad Noldor uhasí jeho život.",
       "emberfall": {
         "name": "Kethra",
-        "title": "Kethra, jeden z dvojčat lovců z Východu",
-        "welcome": "Vracíš se jako Kethra. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Kethra byl druhý lovec z bažin a uměl dokonale sladit své pohyby s pohyby svého druha. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "genitive": "Kethry",
+        "title": "Kethra, lovec z východu a Kethrenovo dvojče",
+        "welcome": "Vracíš se jako Kethra. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Kethra byl druhý z lovců z bažin a v pravý okamžik se vždy dokonale sehrál se svým druhem. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "40": {
       "name": "Maglor",
+      "genitive": "Maglora",
       "title": "Maglor Pěvec",
       "welcome": "Ladíš harfu, královský synu. Tvé písně oplakávají prolitou krev a hořící břehy.",
-      "description": "Líbezným hlasem vplétal druhý syn Fëanora zármutek do písní. Princ a pěvec, spoutaný přísahou, ale v srdci mírnější než jeho pyšní bratři. Jeho harfa šeptala mezi troskami o žalu, oplakávala stín vraždění vlastního rodu a věštila osamělé putování podél neklidných břehů, kde se ve vlnách třpytí hvězdy. Jeho ruce mají sevřít silmaril, který vžehne vinu do unaveného srdce. Stále tesknější písně budou bloudit nad vlnami do konce světa. Maglor, tragický pěvec, navždy připoutaný ke vzpomínkám a hořké lítosti.",
+      "description": "Líbezným hlasem vplétal druhý syn Fëanora zármutek do písní. Princ a pěvec, spoutaný přísahou, ale v srdci mírnější než jeho pyšní bratři. Jeho harfa šeptala mezi troskami o žalu, oplakávala stín Zabíjení rodných a věštila osamělé putování podél neklidných břehů, kde se ve vlnách třpytí hvězdy. Jeho ruce mají sevřít silmaril, který vžehne vinu do unaveného srdce. Stále tesknější písně budou bloudit nad vlnami do konce světa. Maglor, tragický pěvec, navždy připoutaný ke vzpomínkám a hořké lítosti.",
       "emberfall": {
         "name": "Sivren",
+        "genitive": "Sivrena",
         "title": "Sivren Pěvec",
-        "welcome": "Vracíš se jako Sivren. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Sivren zpíval žalozpěvy a uchoval v paměti jména ztracených čet. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Sivren. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Sivren zpíval žalozpěvy a uchoval v paměti jména ztracených čet. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "41": {
       "name": "Caranthir",
+      "genitive": "Caranthira",
       "title": "Caranthir Temný",
-      "welcome": "Tvrdě poroučíš, přísný princi. Tvůj prchlivý hněv rozdmýchává sváry a strach.",
+      "welcome": "Tvrdě poroučíš, přísný princi. Svou prchlivostí rozdmýcháváš sváry a budíš strach.",
       "description": "Zachmuřený čtvrtý syn Fëanora, přísný vládce širých východních zemí, tvrdý princ, jehož hrdé oči planuly pod svraštělým obočím. Spravoval bohatství i obchod, ale pýcha zasela rozkol mezi spojence a příbuzné a předznamenala trpké sváry a hněvivé činy uprostřed ničivé války. Je mu souzeno statečně a tragicky padnout v lítém boji. Jeho neklidný duch zůstane navždy připoután k nenaplněné otcově přísaze. Caranthir, pyšný pán, jehož hněv se ozývá pod nebem ztemnělým plameny.",
       "emberfall": {
         "name": "Vordek",
+        "genitive": "Vordeka",
         "title": "Vordek Temný",
-        "welcome": "Vracíš se jako Vordek. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Vordek byl zásobovací důstojník, který za okázalou štědrostí skrýval vlastní zásoby. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Vordek. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Vordek byl zásobovací důstojník, který za okázalou štědrostí skrýval vlastní zásoby. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "42": {
       "name": "Gwindor",
+      "genitive": "Gwindora",
       "title": "Gwindor z Nargothrondu",
       "welcome": "Vracíš se zjizvený, statečný princi. Stín Angbandu ztlumil tvůj jas, ale nezlomil tě.",
-      "description": "Vznešený princ Nargothrondu, statečný válečník poznamenaný zajetím a žalem. Jeho odvaha jasně zářila, ale v temných síních Angbandu pohasla. Spoután žalem a ztrátou se vrací zmrzačený do města skrytých jeskyní a předznamenává tragickou zkázu. Lásku mu zastírá tiché zoufalství. Odsouzený k záhubě, ale věrný druh nevědomky vede Túrina vstříc zmaru. Žalozpěv uchová vzpomínku na jeho chrabrost zářící ve stínech porážky. Gwindor, ušlechtilý duch, jenž přestál temnotu a na nějž se nezapomene ani po ničivém pádu.",
+      "description": "Vznešený princ Nargothrondu, statečný válečník poznamenaný zajetím a žalem. Jeho odvaha jasně zářila, ale v temných síních Angbandu pohasla. Spoután žalem a ztrátou se vrací zmrzačený do města skrytých jeskyní a předznamenává tragickou zkázu. Lásku mu zastírá tiché zoufalství. Ačkoli sám spěje k záhubě, zůstává věrným druhem a nevědomky vede Túrina vstříc zmaru. Žalozpěv uchová vzpomínku na jeho chrabrost zářící ve stínech porážky. Gwindor, ušlechtilý duch, jenž přestál temnotu a na nějž se nezapomene ani po ničivém pádu.",
       "emberfall": {
         "name": "Elvren",
+        "genitive": "Elvrena",
         "title": "Elvren z Vellské kotliny",
-        "welcome": "Vracíš se jako Elvren. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Elvren se vracel ze zajetí a až příliš dobře si pamatoval obsazené tunely. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Elvren. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Elvren se vracel ze zajetí a až příliš dobře si pamatoval obsazené tunely. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "43": {
       "name": "Aredhel",
+      "genitive": "Aredhel",
       "title": "Aredhel, Bílá paní Gondolinu",
       "welcome": "Neklidně vyjíždíš, poutnice oděná v bílém, a hledáš cesty za hradbami.",
       "description": "Hrdá Bílá paní, Turgonova sestra, nenachází pod věžemi Gondolinu klid. Dobrodružné srdce touží po svobodě a ona projíždí stezkami plnými nebezpečí a stínů. Osud se tragicky zaplétá, když volí cesty do netušené tmy. V lesním šeru ji čeká zkáza spojená s temným elfím pánem. Přesto se stane matkou hrdiny, jemuž je souzeno vzdorovat zlu. Její úděl je utkán ze žalu. Ve skrytém městě ji oplakávají a vzpomínka na ni varuje před nebezpečnou pýchou. Aredhel, kterou neklidná odvaha přivedla k zármutku a skrytému hrdinství.",
       "emberfall": {
         "name": "Perya",
+        "genitive": "Peryi",
         "title": "Perya, Bílá paní Asterského nábřeží",
-        "welcome": "Vracíš se jako Perya. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Perya byla jezdkyně, které byly volné břehy milejší než bezpečí ohrady. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Perya. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Perya byla jezdkyně, které byly volné břehy milejší než bezpečí ohrady. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "44": {
       "name": "Andreth",
+      "genitive": "Andreth",
       "title": "Andreth Moudrá",
       "welcome": "Hluboce rozjímáš, smrtelná strážkyně dávné moudrosti. Tvé otázky pronikají tmou.",
       "description": "Moudrá žena z lidu Edain, strážkyně dávných tradic a tiché, hluboko ukryté moudrosti. V srdci chovala tajnou lásku, která propojila žal elfa a smrtelnice. Smrtelný úděl ztlumil její naději, přesto se ptala po osudu za hranicemi žalu. Otázky předznamenávaly hlubší tajemství lidí, v nichž se smrtelnost proplétá s nadějí. Z moudrosti pramenily její tiché rady a vlídně sdělovala pravdu nesmrtelným. Eldar na ni vzpomínají s něhou a její otázky dál znějí bez odpovědi. Andreth, smrtelný hlas žalu a naděje v nekončících příbězích.",
       "emberfall": {
         "name": "Sevra",
+        "genitive": "Sevry",
         "title": "Sevra Moudrá",
-        "welcome": "Vracíš se jako Sevra. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Sevra zkoumala příliv a odliv i cenu, kterou si žádal život prodloužený strojem návratu. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Sevra. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Sevra zkoumala příliv a odliv i cenu, kterou si žádal život prodloužený návratovým strojem. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "45": {
       "name": "Morwen",
+      "genitive": "Morwen",
       "title": "Morwen Eledhwen",
       "welcome": "Vytrváváš pevná jako žula, hrdá paní. Před nocí zrak nesklopíš.",
       "description": "Hrdá paní Dor-lóminu, jejíž srdce se nesklonilo ve stínu zoufalství. Prudká, ale mlčenlivá matka sledovala, jak zkáza stíhá příbuzné i rodnou zem. Pod žalem se skrývala síla a srdce zůstalo pevné v kruté tmě. Vše předznamenávalo tragickou statečnost a jejímu rodu byl souzen stín a plamen. Její hrdost a zármutek tiše utvářely osud hrdiny odsouzeného kletbou. Příběhy o chrabrosti a žalu propletených až za hranice smrtelného života ji uchovají v paměti. Morwen, hrdé srdce snášející ztrátu, odvaha zahalená nevysloveným smutkem.",
       "emberfall": {
         "name": "Mardis",
+        "genitive": "Mardis",
         "title": "Mardis Drasukun",
-        "welcome": "Vracíš se jako Mardis. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Mardis spravovala úkryt a za obléhání zajišťovala jídlo a vodu. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Mardis. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Mardis spravovala úkryt a za obléhání zajišťovala jídlo a vodu. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "46": {
       "name": "Celebrimbor",
+      "genitive": "Celebrimbora",
       "title": "Celebrimbor, dědic Kladiva",
-      "welcome": "Chápeš se nástrojů, zářivý kováři s obratnýma rukama, na pozoru před stínem pýchy.",
+      "welcome": "Chápeš se nástrojů, zářivý kováři s obratnýma rukama. Měj se na pozoru před stínem pýchy.",
       "description": "Fëanorův vnuk, nadaný kovář, jehož srdce pýcha poznamenala méně. Jeho ruce dají tvar skrytým osudům ukovaným ve stříbře a zlatě. Nyní ještě žije v nevinnosti mládí, ale na každý úder kladiva padá stín sudby a věští slávu i nebezpečí spojené v budoucích Prstenech moci. V jeho činech se ozve trpký odkaz příbuzných, přestože má ušlechtilejší srdce. Ovlivní osudy daleko za hranicemi lidského života a krásu jeho díla zohyzdí zrada. Budou na něj vzpomínat jako na největšího kováře po Fëanorovi, tragického dědice řemesla.",
       "emberfall": {
         "name": "Ferrik",
+        "genitive": "Ferrika",
         "title": "Ferrik, dědic Kladiva",
-        "welcome": "Vracíš se jako Ferrik. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Ferrik byl mladý vůdce řemeslníků a z trosek znovu sestavoval nástroje. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Ferrik. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Ferrik byl mladý vůdce řemeslníků a z trosek znovu sestavoval nástroje. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "47": {
       "name": "Aegnor",
+      "genitive": "Aegnora",
       "title": "Aegnor Ohnivooký",
       "welcome": "Princi s plameny v očích, na výšinách Dorthonionu jsi hořel pro lásku i válku. Vzplaň znovu.",
       "description": "Ohnivooký čtvrtý syn Finarfina. Jeho duch hořel jako severní ohně, které s bratrem Angrodem střežil na výšinách Dorthonionu porostlých borovicemi. Nosil v sobě skrytou ránu. Miloval moudrou Andreth, smrtelnou ženu, ale pro zkázu, kterou předvídal, ji nikdy nepojal za manželku. Když Bragollach vypustil řeky plamene, stál neústupně na hořících svazích a zářil, dokud oheň nepohltil tělo i statečnost. Aegnor, strašlivý oheň, příliš brzy uhašený jas, uhlík dosud žhnoucí v žalostných písních soumraku.",
       "emberfall": {
         "name": "Tavrek",
+        "genitive": "Tavreka",
         "title": "Tavrek Ohnivooký",
-        "welcome": "Vracíš se jako Tavrek. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Tavrek byl strážný z vysočiny a hlídal přístupové cesty k pecím. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Tavrek. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Tavrek byl strážný z vysočiny a hlídal přístupové cesty k pecím. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "48": {
       "name": "Angrod",
+      "genitive": "Angroda",
       "title": "Angrod, posel Severu",
       "welcome": "Strážce severního pomezí, nesl jsi těžké zprávy a držel ještě těžší stráže. Obojí ti v hlubinách poslouží.",
-      "description": "Neochvějný třetí syn Finarfina, bystrozraký strážce severního pomezí. Svými radami sbližoval rozdělené rody Noldor a Sindar. Do střežených Thingolových síní přinesl zprávu o příchodu vyhnanců a otevřeně pojmenoval vraždění vlastního rodu tam, kde by je mírnější slova zastřela. Dlouhá léta obležení hájil po Aegnorově boku Dorthonion. Když Bragollach udeřil ohněm do borovic, padl vedle bratra. Angrod, věrný slovem i mečem, jehož stráž skončila v plamenech a žalu.",
+      "description": "Neochvějný třetí syn Finarfina, bystrozraký strážce severního pomezí. Svými radami sbližoval rozdělené rody Noldor a Sindar. Do střežených Thingolových síní přinesl zprávu o příchodu vyhnanců a otevřeně pojmenoval Zabíjení rodných tam, kde by je mírnější slova zastřela. Dlouhá léta obležení hájil po Aegnorově boku Dorthonion. Když Bragollach udeřil ohněm do borovic, padl vedle bratra. Angrod, věrný slovem i mečem, jehož stráž skončila v plamenech a žalu.",
       "emberfall": {
         "name": "Tavrik",
+        "genitive": "Tavrika",
         "title": "Tavrik, posel Severu",
-        "welcome": "Vracíš se jako Tavrik. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Tavrik byl druhý strážný a udržoval varovné ohně. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Tavrik. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Tavrik byl druhý strážný a udržoval varovné ohně. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "49": {
       "name": "Orodreth",
+      "genitive": "Orodretha",
       "title": "Orodreth, král Nargothrondu",
       "welcome": "Obezřetný králi Nargothrondu, rozvaha dlouho střežila tvé hradby. Teď musí vyjít s tebou.",
-      "description": "Obezřetný pán z Finarfinova rodu převzal korunu Nargothrondu, když Finrod zahynul v Sauronově jámě věrný smrtelnému příteli. Tajně shromažďoval síly a vyhýbal se otevřené válce, zatímco chránil síně vydlabané ve skále pod šumícími vodami Narogu. Túrinova pýcha a Glaurungova lstivost však rozpáraly závoj utajení. Padl na zkrvaveném poli Tumhaladu, jeho síně byly strženy a Finduilas odvlečena do tmy. Pod drakem tekla řeka rudá krví. Orodreth, pečlivý strážce, jehož hradby nedokázaly zadržet zkázu.",
+      "description": "Obezřetný pán z Finarfinova rodu převzal korunu Nargothrondu, když Finrod zahynul v Sauronově jámě věrný smrtelnému příteli. Tajně shromažďoval síly a vyhýbal se otevřené válce, zatímco chránil síně vytesané do skály pod šumícími vodami Narogu. Túrinova pýcha a Glaurungova lstivost však rozpáraly závoj utajení. Padl na zkrvaveném poli Tumhaladu, jeho síně byly strženy a Finduilas odvlečena do tmy. Pod drakem tekla řeka rudá krví. Orodreth, pečlivý strážce, jehož hradby nedokázaly zadržet zkázu.",
       "emberfall": {
         "name": "Orsel",
+        "genitive": "Orsela",
         "title": "Orsel, král Vellské kotliny",
-        "welcome": "Vracíš se jako Orsel. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Orsel byl obezřetný správce pověřený zajištěním přežití dolní pánve. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Orsel. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Orsel byl obezřetný správce, který měl zajistit přežití obyvatel dolní pánve. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     },
     "50": {
       "name": "Durin",
+      "genitive": "Durina",
       "title": "Durin Nesmrtelný",
       "welcome": "Nesmrtelný, první probuzený, v Zrcadlovém jezeře čeká sedm hvězd. Kámen pamatuje svého krále.",
       "description": "Nejstarší ze Sedmi otců, kterého Aulë potají vytvořil dřív, než se elfové či lidé poprvé nadechli. Spal pod kamenem, dokud mu Ilúvatar nedopřál probuzení. První z trpaslíků procitl pod hvězdami Gundabadu a putoval zeměmi, kam dosud nevkročila ničí noha. V hlubinách Kheled-zâram spatřil korunu sedmi hvězd, příslib síní, které vytesá do živé skály. Tam vybudoval Khazad-dûm se sloupy sahajícími ke kořenům hor a kovárnami zářícími řemeslným umem. Nazvali ho Nesmrtelným, neboť se věk za věkem vracel ve svých potomcích. Durin, otec kamenného lidu, jehož vidění v Zrcadlovém jezeře dalo vzniknout království, které přečkalo zaplavení Beleriandu.",
       "emberfall": {
         "name": "Dravik",
+        "genitive": "Dravika",
         "title": "Dravik Nesmrtelný",
-        "welcome": "Vracíš se jako Dravik. Komora vzpomínek nedokáže obnovit každou vzpomínku, ale tvé zkušené ruce jsou připravené.",
-        "description": "Dravik byl hlubinný kameník, jehož dílenské značky se staly zakládací listinou města, které přetrvalo věky. V pevnosti Karth ti dovednosti z minulého života mohou pomoci získat zpět semena úsvitu. O každém kroku rozhoduješ ty."
+        "welcome": "Vracíš se jako Dravik. Návratová komora nedokáže obnovit všechny tvé vzpomínky, ale tvé zkušené ruce jsou připravené k práci.",
+        "description": "Dravik byl kameník z hlubin, jehož dílenské značky se staly zakládací listinou města, které přetrvalo věky. Dovednosti z minulého života ti mohou v pevnosti Karth pomoci získat zpět semena úsvitu. Jak se cestou rozhodneš, je na tobě."
       }
     }
   }

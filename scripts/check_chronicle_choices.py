@@ -5,6 +5,8 @@ Compiles the real Chronicle builder/state machine, mobile renderer and event
 dispatcher. Resource mutations use the real blessing/difficulty functions;
 score input, persistence and runtime effects are isolated from player data.
 """
+import os
+
 import check_chronicle_scroll as base
 from check_phone_welcome_poetry import INIT
 
@@ -300,21 +302,33 @@ static void check_statistics_and_descriptions(void)
     metar.blessing_points=0;
     metar.curse_stacks[1]=-1;
     metar.major_blessings=1;
-    rebuild_choices(STORY_BOOK_STATISTICS,-1);
-    SDL_FRect quit_button=tap_book_hit(SDL_SELECT_CLICK_BOOK_QUIT);
-    SDL_FRect create_button=find_choice(SDL_SELECT_CLICK_CLOSE);
-    fixture_assert(quit_button.x+quit_button.w<=create_button.x);
-    SDL_FRect lamp=tap_book_hit(STORY_BOOK_EASY_MODE);
-    bool found_help=false;
-    for(int i=0;i<g_sdl_character_sheet_screen.hit_count;i++) {
-        const sdl_character_sheet_hit* hit=&g_sdl_character_sheet_screen.hits[i];
-        if(hit->choice!=STORY_BOOK_EASY_MODE || hit->rect.x<lamp.x+lamp.w) continue;
-        tap_book_hit_at(STORY_BOOK_EASY_MODE,hit->rect);
-        found_help=true;
-        break;
+    const char* locales[] = {"en", "ja", "ko", "zh"};
+    for (size_t lang=0;lang<N_ELEMENTS(locales);++lang) {
+        ui_set_language(locales[lang]);
+        if (lang) fixture_assert(!streq(ui_text("Seek help"),"Seek help"));
+        rebuild_choices(STORY_BOOK_STATISTICS,-1);
+        SDL_FRect quit_button=tap_book_hit(SDL_SELECT_CLICK_BOOK_QUIT);
+        SDL_FRect create_button=find_choice(SDL_SELECT_CLICK_CLOSE);
+        fixture_assert(quit_button.x+quit_button.w<=create_button.x);
+        SDL_FRect lamp=tap_book_hit(STORY_BOOK_EASY_MODE);
+        /* The two captions sit below the vessel. Help can be beside the
+         * counter or stacked beneath it, depending on the book layout. */
+        int help_targets=0;
+        for(int i=0;i<g_sdl_character_sheet_screen.hit_count;i++) {
+            const sdl_character_sheet_hit* hit=&g_sdl_character_sheet_screen.hits[i];
+            if(hit->choice!=STORY_BOOK_EASY_MODE || SDL_RectsEqualFloat(&lamp,&hit->rect))
+                continue;
+            fixture_assert(hit->rect.y+0.5f>=lamp.y+lamp.h);
+            fixture_assert(hit->rect.w>0 && hit->rect.h>0);
+            fixture_assert(hit->rect.x>=0 && hit->rect.x+hit->rect.w<=fixture_width+1);
+            fixture_assert(hit->rect.y+hit->rect.h<=fixture_height+1);
+            tap_book_hit_at(STORY_BOOK_EASY_MODE,hit->rect);
+            ++help_targets;
+        }
+        fixture_assert(help_targets==1);
+        fixture_assert(!g_sdl_character_sheet_screen.narrative_lamp_active);
     }
-    fixture_assert(found_help);
-    fixture_assert(!g_sdl_character_sheet_screen.narrative_lamp_active);
+    ui_set_language("en");
 
     rebuild_choices(STORY_BOOK_BLESSINGS,-1);
     check_effect_hover(STORY_BOOK_OWNED_MINOR_BASE+1,"BLESSING MECHANICS",NULL);
@@ -343,6 +357,8 @@ internal = internal.replace('#include "externs.h"', "").replace(
     '#include "../metarun.h"', '#include "metarun.h"')
 base.HARNESS = base.PREFIX + internal + CHECKS + INIT + r'''
     view->t.xtra_hook=fixture_term_extra;
+    ANGBAND_DIR_HELP=SDL_getenv("SIL_CHRONICLE_HELP");
+    ANGBAND_DIR_XTRA=SDL_getenv("SIL_CHRONICLE_XTRA");
     g_sdl_blocking_key_wait=true;fixture.active=false;
     g_state.palette[TERM_L_BLUE]=(SDL_Color){0,230,230,255};
     g_state.palette[TERM_L_GREEN]=(SDL_Color){0,255,0,255};
@@ -368,4 +384,6 @@ base.HARNESS = base.PREFIX + internal + CHECKS + INIT + r'''
 '''
 
 if __name__ == "__main__":
+    os.environ["SIL_CHRONICLE_HELP"] = str(base.ROOT / "lib/help")
+    os.environ["SIL_CHRONICLE_XTRA"] = str(base.ROOT / "lib/xtra")
     base.main()

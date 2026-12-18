@@ -2865,10 +2865,8 @@ static int ability_browser_wrap_take(cptr text, int max_bytes, int max_cols)
     if (text[bytes] == '\0' || text[bytes] == '\n'
         || text[bytes] == ' ' || text[bytes] == '\t')
         return bytes;
-    if (last_space > 0)
-        return last_space;
     if (bytes > 0)
-        return bytes;
+        return utf8_wrap_boundary(text, max_bytes, bytes, last_space);
 
     return utf8_sequence_len_n(text, max_bytes);
 }
@@ -4410,8 +4408,10 @@ static bool ability_browser_word_boundary(char ch)
     return (unsigned char)ch < 0x80 && !isalnum((unsigned char)ch);
 }
 
-static bool ability_browser_phrase_matches_exact(cptr line, int offset,
-    cptr phrase)
+enum ability_phrase_kind { PHRASE_SKILL, PHRASE_ABBREVIATION, PHRASE_LABEL };
+
+static bool ability_browser_phrase_matches(cptr line, int offset,
+    cptr phrase, enum ability_phrase_kind kind)
 {
     size_t len;
 
@@ -4421,27 +4421,22 @@ static bool ability_browser_phrase_matches_exact(cptr line, int offset,
     len = strlen(phrase);
     if (strlen(line + offset) < len)
         return false;
-    if (strncmp(line + offset, phrase, len) != 0)
-        return false;
-    if (offset > 0 && !ability_browser_word_boundary(line[offset - 1]))
-        return false;
-
-    return ability_browser_word_boundary(line[offset + len]);
-}
-
-static bool ability_browser_phrase_matches_ci(cptr line, int offset,
-    cptr phrase)
-{
-    size_t len;
-
-    if (!line || !phrase || !phrase[0])
+    if (kind == PHRASE_LABEL ? SDL_strncasecmp(line + offset, phrase, len)
+                             : strncmp(line + offset, phrase, len))
         return false;
 
-    len = strlen(phrase);
-    if (strlen(line + offset) < len)
-        return false;
-    if (SDL_strncasecmp(line + offset, phrase, len) != 0)
-        return false;
+    /* A full skill or status can touch Japanese and Chinese punctuation
+     * or a Korean particle. A short skill label such as 意 must still
+     * stand alone, or it would colour unrelated words such as 注意. */
+    if (kind != PHRASE_ABBREVIATION && (unsigned char)phrase[0] >= 0x80
+        && language_is_cjk(ui_language()))
+    {
+        cptr before = line + offset;
+        cptr after = before + len;
+        return (!offset || !utf8_is_word_char(SDL_StepBackUTF8(line, &before)))
+            && (!*after || !utf8_is_word_char(SDL_StepUTF8(&after, NULL)));
+    }
+
     if (offset > 0 && !ability_browser_word_boundary(line[offset - 1]))
         return false;
 
@@ -4485,7 +4480,7 @@ static int ability_browser_highlight_match(cptr line, int offset, byte* attr,
         { "active", TERM_L_GREEN },
         { "Current bonus", TERM_L_GREEN },
         { "Current effect", TERM_L_GREEN },
-        { "Bonus", TERM_L_GREEN },
+        { "bonus", TERM_L_GREEN },
         { "Price", TERM_WHITE },
         { "price", TERM_WHITE },
         { "XP", TERM_L_GREEN },
@@ -4519,12 +4514,12 @@ static int ability_browser_highlight_match(cptr line, int offset, byte* attr,
             cptr full_name = ui_text(skill_names_full[skill]);
             cptr short_name = ui_text(skill_names[skill]);
 
-            if (ability_browser_phrase_matches_exact(line, offset, full_name))
+            if (ability_browser_phrase_matches(line, offset, full_name, PHRASE_SKILL))
             {
                 *attr = ability_skill_color(skill);
                 return (int)strlen(full_name);
             }
-            if (ability_browser_phrase_matches_exact(line, offset, short_name))
+            if (ability_browser_phrase_matches(line, offset, short_name, PHRASE_ABBREVIATION))
             {
                 *attr = ability_skill_color(skill);
                 return (int)strlen(short_name);
@@ -4534,10 +4529,11 @@ static int ability_browser_highlight_match(cptr line, int offset, byte* attr,
 
     for (size_t i = 0; i < N_ELEMENTS(rules); i++)
     {
-        if (ability_browser_phrase_matches_ci(line, offset, ui_text(rules[i].phrase)))
+        cptr phrase = ui_text(rules[i].phrase);
+        if (ability_browser_phrase_matches(line, offset, phrase, PHRASE_LABEL))
         {
             *attr = rules[i].attr;
-            return (int)strlen(ui_text(rules[i].phrase));
+            return (int)strlen(phrase);
         }
     }
 

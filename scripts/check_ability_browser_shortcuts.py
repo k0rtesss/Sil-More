@@ -12,6 +12,56 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build-standard"
 OUT = ROOT / "scripts/output/ability-browser-shortcuts"
 
+HIGHLIGHTS = r'''
+#include "cmd/ui/cmd-ui-abilities.c"
+#include <assert.h>
+
+/* Exercise the same phrase matcher used when the SDL grid is drawn.
+ * The plain terminal fixture stores bytes and cannot check grid colours. */
+void check_ability_highlights(void)
+{
+    const char* locales[] = {"en", "ja", "ko", "zh"};
+    for (size_t i = 0; i < N_ELEMENTS(locales); ++i) {
+        ui_set_language(locales[i]);
+        byte attr = TERM_SLATE;
+        char line[256];
+        for (int locked = 0; locked < 2; locked++) {
+            cptr status = ui_text(locked ? "Locked" : "Available");
+            strnfmt(line, sizeof(line), ui_text("%s. Price %d XP."), status, 1000);
+            cptr at = strstr(line, status);
+            assert(at);
+            assert(ability_browser_highlight_match(line, (int)(at - line),
+                &attr, true) == (int)strlen(status));
+            assert(attr == (locked ? TERM_RED : TERM_L_GREEN));
+        }
+        cptr melee = ui_text(skill_names_full[S_MEL]);
+        strnfmt(line, sizeof(line), ui_text("Skill: %d %s base (%d now)"),
+            2, melee, 20);
+        cptr at = strstr(line, melee);
+        assert(at);
+        assert(ability_browser_highlight_match(line, (int)(at - line),
+            &attr, true) == (int)strlen(melee));
+        assert(attr == ability_skill_color(S_MEL));
+        cptr bonus = ui_text("bonus");
+        strnfmt(line, sizeof(line), ui_text("  %d slain, giving a %+d bonus"), 6, 3);
+        at = strstr(line, bonus);
+        assert(at);
+        assert(ability_browser_highlight_match(line, (int)(at - line),
+            &attr, true) == (int)strlen(bonus));
+        assert(attr == TERM_L_GREEN);
+    }
+    byte attr;
+    ui_set_language("ja");
+    assert(!ability_browser_highlight_match("注意", 3, &attr, true));
+    ui_set_language("ko");
+    assert(ability_browser_highlight_match("근접 전투를", 0, &attr, true)
+        == (int)strlen("근접 전투"));
+    ui_set_language("en");
+    assert(!ability_browser_highlight_match("Willow", 0, &attr, true));
+    puts("Ability status, skill and bonus colours in English, Japanese, Korean and Chinese PASS.");
+}
+'''
+
 CHECKS = r'''
 #include "sdl-config.h"
 #include "tutorial/tutorial.h"
@@ -25,6 +75,7 @@ static bool checking_language;
 static bool touch, portrait;
 static cptr active_locale;
 static int toggle_count;
+void check_ability_highlights(void);
 
 bool fixture_touch_only(void) { return touch; }
 bool fixture_portrait(void) { return portrait; }
@@ -211,18 +262,21 @@ static void check_shortcuts(void)
 
 static void check_localized_status(void)
 {
-    const char* locales[] = {"ja", "ru", "it"};
+    const char* locales[] = {"ja", "ko", "zh", "ru", "it"};
+    int long_labels = 0;
     /* Check localized status text alongside explicitly English ability names. */
     ability_set_language("en");
     p_ptr->skill_base[S_MEL] = 0;
     for (size_t i = 0; i < N_ELEMENTS(locales); ++i) {
         ui_set_language(locales[i]);
         expected_status = ui_text("locked");
-        assert(strlen(expected_status) > 8);
+        assert(*expected_status && !streq(expected_status, "locked"));
+        if (strlen(expected_status) > 8) ++long_labels;
         browse("\033", NULL);
         assert(saw_status);
     }
-    puts("Japanese, Russian, and Italian locked labels fit in their ability rows PASS.");
+    assert(long_labels >= 2);
+    puts("Japanese, Korean, Chinese, Russian, and Italian locked labels fit in their ability rows PASS.");
     expected_status = NULL;
     ability_set_language("ui");
 }
@@ -338,7 +392,7 @@ def main():
         "assert(argc==3);", "assert(argc==4); ANGBAND_DIR_HELP=argv[3];")
     source = OUT / "check.c"
     source.write_text(prefix + CHECKS + setup +
-                      "    check_shortcuts(); check_ability_languages(); check_localized_status(); check_touch_localization(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
+                      "    check_shortcuts(); check_ability_languages(); check_localized_status(); check_ability_highlights(); check_touch_localization(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
     cmake = BUILD / "CMakeFiles/sil-more.dir"
     objects = shlex.split((cmake / "objects1.rsp").read_text())
     response = OUT / "objects.rsp"
@@ -354,10 +408,12 @@ def main():
     compiler = ["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0",
                 "@CMakeFiles/sil-more.dir/includes_C.rsp"]
     abilities = OUT / "abilities.obj"
+    highlight_source = OUT / "highlights.c"
+    highlight_source.write_text(HIGHLIGHTS, encoding="utf-8")
     subprocess.run([*compiler, "-Dsdl_touch_only_device_active=fixture_touch_only",
                     "-Dsdl_mobile_portrait_layout_active=fixture_portrait",
                     "-Dsdl_touch_menu_button_reserved_rows=fixture_reserved_rows", "-c",
-                    str(ROOT / "src/cmd/ui/cmd-ui-abilities.c"), "-o", str(abilities)],
+                    str(highlight_source), "-o", str(abilities)],
                    cwd=BUILD, env=env, check=True)
     subprocess.run([*compiler, str(source), str(abilities), "@" + str(response),
                     "@CMakeFiles/sil-more.dir/linkLibs.rsp", "-o", str(exe)],

@@ -382,7 +382,7 @@ static cptr sdl_player_floor_use_action_name(void)
     int item_count = 0;
     const object_type* first_item = NULL;
     int first_item_index = 0;
-    static char items_label[32];
+    static char items_label[96];
 
     if (!p_ptr)
         return "Use";
@@ -407,7 +407,7 @@ static cptr sdl_player_floor_use_action_name(void)
     }
 
     if (item_count > 1) {
-        strnfmt(items_label, sizeof(items_label), "Items (%d)...", item_count);
+        strnfmt(items_label, sizeof(items_label), ui_text("Items (%d)..."), item_count);
         return items_label;
     }
     if (first_item)

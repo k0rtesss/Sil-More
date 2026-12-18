@@ -168,26 +168,30 @@ static bool describe_consumable_healing(const object_type* o_ptr)
     return true;
 }
 
+/* Separate complete clauses from lists of nouns, even with English item names. */
+static void object_info_list_separator(int i, int n, bool alternatives)
+{
+    if (!i) return;
+    if (ui_uses_ideographic_punctuation())
+    {
+        p_text_out(alternatives && i == n - 1 ? ui_text("or ") : "、");
+        return;
+    }
+    if (!alternatives && streq(ui_language(), "ko"))
+    {
+        p_text_out(", ");
+        return;
+    }
+    p_text_out(n == 2 ? " " : ", ");
+    if (i == n - 1)
+        p_text_out(alternatives ? ui_text("or ") : ui_text("and "));
+}
+
 static void output_list(cptr list[], int n)
 {
-    int i;
-
-    cptr conjunction = ui_text("and ");
-    if (n < 0)
+    for (int i = 0; i < ABS(n); i++)
     {
-        n = -n;
-        conjunction = ui_text("or ");
-    }
-
-    for (i = 0; i < n; i++)
-    {
-        if (i != 0)
-
-        {
-            p_text_out((i == 1 && i == n - 1) ? " " : ", ");
-            if (i == n - 1)
-                p_text_out(conjunction);
-        }
+        object_info_list_separator(i, ABS(n), n < 0);
         p_text_out(ui_text(list[i]));
     }
 }
@@ -195,23 +199,9 @@ static void output_list(cptr list[], int n)
 /* Colored version of output_list */
 static void output_list_c(cptr list[], int n, byte attr, bool translate)
 {
-    int i;
-
-    cptr conjunction = ui_text("and ");
-    if (n < 0)
+    for (int i = 0; i < ABS(n); i++)
     {
-        n = -n;
-        conjunction = ui_text("or ");
-    }
-
-    for (i = 0; i < n; i++)
-    {
-        if (i != 0)
-        {
-            p_text_out((i == 1 && i == n - 1) ? " " : ", ");
-            if (i == n - 1)
-                p_text_out(conjunction);
-        }
+        object_info_list_separator(i, ABS(n), n < 0);
         p_text_out_c(attr, translate ? ui_text(list[i]) : list[i]);
     }
 }
@@ -227,7 +217,7 @@ static void output_desc_list(cptr intro, cptr list[], int n)
         output_list(list, n);
 
         /* Output end */
-        p_text_out(".  ");
+        p_text_out(ui_sentence_end());
     }
 }
 
@@ -390,21 +380,20 @@ static bool describe_slay(const object_type* o_ptr, u32b f1, u32b f4)
             /* Output intro */
             p_text_out(ui_text("It "));
             p_text_out_c(TERM_L_RED, ui_text("slays"));
-            p_text_out(" ");
         }
         else
         {
             /* Output intro */
             p_text_out(ui_text("They "));
             p_text_out_c(TERM_L_RED, ui_text("slay"));
-            p_text_out(" ");
         }
+        if (!ui_uses_ideographic_punctuation()) p_text_out(" ");
 
         /* Output list in red */
         output_list_c(slays, slcnt, TERM_ORANGE, true);
 
         /* Output end */
-        p_text_out(".  ");
+        p_text_out(ui_sentence_end());
     }
 
     /* We are done here */
@@ -477,15 +466,10 @@ static bool describe_brand(const object_type* o_ptr, u32b f1)
         
         for (i = 0; i < cnt; i++)
         {
-            if (i != 0)
-            {
-                p_text_out((i == 1 && i == cnt - 1) ? " " : ", ");
-                if (i == cnt - 1)
-                    p_text_out(ui_text("and "));
-            }
+            object_info_list_separator(i, cnt, false);
             p_text_out_c(colors[i], ui_text(descs[i]));
         }
-        p_text_out(".  ");
+        p_text_out(ui_sentence_end());
     }
 
     /* We are done here */
@@ -627,15 +611,10 @@ static bool describe_resist(const object_type* o_ptr, u32b f2)
         
         for (i = 0; i < vn; i++)
         {
-            if (i != 0)
-            {
-                p_text_out((i == 1 && i == vn - 1) ? " " : ", ");
-                if (i == vn - 1)
-                    p_text_out(ui_text("and "));
-            }
+            object_info_list_separator(i, vn, false);
             p_text_out_c(colors[i], ui_text(vp[i]));
         }
-        p_text_out(".  ");
+        p_text_out(ui_sentence_end());
     }
 
     /* We are done here */
@@ -682,15 +661,10 @@ static bool describe_vulnerability(const object_type* o_ptr, u32b f2)
         
         for (i = 0; i < vn; i++)
         {
-            if (i != 0)
-            {
-                p_text_out((i == 1 && i == vn - 1) ? " " : ", ");
-                if (i == vn - 1)
-                    p_text_out(ui_text("and "));
-            }
+            object_info_list_separator(i, vn, false);
             p_text_out_c(colors[i], ui_text(vp[i]));
         }
-        p_text_out(".  ");
+        p_text_out(ui_sentence_end());
     }
 
     /* We are done here */
@@ -918,7 +892,17 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
         good[gc++] = "is unusually light for its kind";
 
     /* Describe */
-    output_desc_list(ui_text("It "), good, gc);
+    bool separate_clauses = language_is_cjk(ui_language());
+    if (separate_clauses)
+    {
+        for (int i = 0; i < gc; i++)
+        {
+            p_text_out(ui_text(good[i]));
+            p_text_out(ui_sentence_end());
+        }
+    }
+    else
+        output_desc_list(ui_text("It "), good, gc);
 
     /* Set "something" */
     if (gc)
@@ -983,7 +967,7 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
 
         /* Output end (if needed) */
         if (!bc)
-            p_text_out(".  ");
+            p_text_out(ui_sentence_end());
     }
 
     if (bc)
@@ -991,21 +975,20 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
         /* Output intro */
         if (gc)
             p_text_out(ui_text(", but it also "));
-        else
+        else if (!separate_clauses)
             p_text_out(ui_text("It "));
-        
+
         for (int i = 0; i < bc; ++i)
         {
-            if (i)
-            {
-                p_text_out((i == 1 && i == bc - 1) ? " " : ", ");
-                if (i == bc - 1) p_text_out(ui_text("and "));
-            }
+            if (i && separate_clauses)
+                p_text_out(ui_sentence_end());
+            else
+                object_info_list_separator(i, bc, false);
             byte color = streq(bad[i], "causes you to panic in combat")
                 ? TERM_VIOLET : TERM_L_RED;
             p_text_out_c(color, ui_text(bad[i]));
         }
-        p_text_out(".  ");
+        p_text_out(ui_sentence_end());
     }
 
     if (curse) p_text_out_c(TERM_VIOLET, curse);
@@ -1101,7 +1084,7 @@ static bool describe_activation(const object_type* o_ptr, u32b f3)
          * it out*/
         if (strlen(act_desc) > size)
         {
-            SDL_strlcat(act_desc, format(".  "), sizeof(act_desc));
+            SDL_strlcat(act_desc, ui_sentence_end(), sizeof(act_desc));
 
             /*print it out*/
             p_text_out(act_desc);
@@ -1170,7 +1153,7 @@ static bool describe_abilities(const object_type* o_ptr)
         output_list_c(ability, ac, TERM_VIOLET, false);
 
         /* Output end (if needed) */
-        p_text_out(".  ");
+        p_text_out(ui_sentence_end());
         if (grants_cruel_blow)
         {
             format_min_depth_bonus_depths(cruel_blow_bonus,
@@ -1648,6 +1631,7 @@ static void object_lore_profile_for_object(const object_type* o_ptr,
             break;
         case SV_GREAT_SPEAR:
             object_lore_add_keyword(profile, "great_spear");
+            object_lore_add_keyword(profile, "spear");
             object_lore_add_keyword(profile, "polearm");
             break;
         case SV_GLAIVE:

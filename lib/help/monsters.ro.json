@@ -8,12 +8,14 @@
       "minimum": "În fața ta stă Nienna, Doamna Milei, cea care plânge pentru fiecare rană suferită de Arda.",
       "emberfall": {
         "name": "Ilyra, Doamna Milei",
-        "description": "Ilyra păstrează numele celor înecați într-o carte legată în pânză de corabie. Supraviețuitorii cetăților mareelor vin la ea cu dureri prea mari pentru a le putea rosti. Așteaptă lângă apa liniștită și ascultă cu răbdarea cuiva care a purtat atâtea povești fără să-și piardă bunătatea.",
+        "description": "Ilyra păstrează numele celor înecați într-o carte legată în pânză de vele. Supraviețuitorii cetăților mareelor vin la ea cu dureri prea mari pentru a le putea rosti. Așteaptă lângă apa liniștită și ascultă cu răbdarea cuiva care a purtat atâtea povești fără să-și piardă bunătatea.",
         "minimum": "În fața ta stă Ilyra, Doamna Milei, cea care plânge pentru fiecare rană suferită de Emberfall."
       }
     },
     "11": {
       "name": "Lup",
+      "definite": "lupul",
+      "indefinite": "un lup",
       "description": "Un lup slab și flămând, crescut în cuștile din Angband ca să alerge cu cetele de orci. În ochii lui galbeni lucește o viclenie sălbatică.",
       "minimum": "Un lup slab și flămând, crescut în cuștile din Angband ca să alerge cu cetele de orci.",
       "emberfall": {
@@ -23,6 +25,8 @@
     },
     "12": {
       "name": "Mărăcine încâlcit",
+      "definite": "mărăcinele încâlcit",
+      "indefinite": "un mărăcine încâlcit",
       "description": "„… se întindeau mărăcini uriași, răsuciți și încâlciți. Unii aveau țepi lungi și ascuțiți, alții spini încovoiați care sfâșiau ca niște cuțite.”",
       "minimum": "O plantă acoperită cu spini.",
       "emberfall": {
@@ -30,15 +34,19 @@
       }
     },
     "13": {
-      "name": "Sclav uman abătut",
-      "description": "Un om murdar și plin de cicatrici, încins doar cu o zdreanță peste șale. Poartă la gât un colan de metal. Își târșâie picioarele prin mină, spărgând cuarțul sub ochii supraveghetorilor. Înlătură molozul pe măsură ce înaintează.",
+      "name": "Om captiv abătut",
+      "definite": "omul captiv abătut",
+      "indefinite": "un om captiv abătut",
+      "description": "Un om murdar și plin de cicatrici, încins doar cu o zdreanță peste șale. Poartă la gât un colan de metal. Își târșâie picioarele prin mină, sfărâmând cuarțul în moloz sub ochii supraveghetorilor. Înlătură molozul pe măsură ce înaintează.",
       "minimum": "Un om murdar și plin de cicatrici, încins doar cu o zdreanță peste șale.",
       "emberfall": {
-        "description": "Un miner încins cu o zdreanță murdară cioplește cuarțul cu mișcări lente și istovite. Un colan de fier i-a jupuit gâtul. Înlătură piatra spartă, cruțându-și puținele puteri lăsate de vătafi."
+        "description": "Un miner încins cu o zdreanță murdară cioplește cuarțul cu mișcări lente și istovite. Un colan de fier i-a jupuit gâtul. Înlătură piatra spartă, cruțându-și puținele puteri lăsate de supraveghetori."
       }
     },
     "14": {
-      "name": "Sclav elf abătut",
+      "name": "Elf captiv abătut",
+      "definite": "elful captiv abătut",
+      "indefinite": "un elf captiv abătut",
       "description": "Un elf în lanțuri cioplește încet cuarțul, cu privirea goală și părul murdar până la umeri. Pe spate și pe brațe are urme de bici. Desprinde așchii de cuarț și înlătură molozul.",
       "minimum": "Un elf în lanțuri cioplește încet cuarțul, cu privirea goală și părul murdar până la umeri.",
       "emberfall": {
@@ -46,24 +54,30 @@
       }
     },
     "15": {
-      "name": "Orc vătaf de sclavi",
-      "description": "Un orc brutal pus să păzească bieții sclavi care trudesc în minele lui Morgoth. Mânuiește ciomagul și biciul cu aceeași cruzime și se desfată cu suferința celor pe care îi păzește. Adună nestematele scoase la iveală prin truda lor.",
-      "minimum": "Un orc brutal pus să păzească bieții sclavi care trudesc în minele lui Morgoth.",
+      "name": "Orc supraveghetor de captivi",
+      "definite": "orcul supraveghetor de captivi",
+      "indefinite": "un orc supraveghetor de captivi",
+      "description": "Un orc brutal pus să păzească bieții captivi care trudesc în minele lui Morgoth. Mânuiește ciomagul și biciul cu aceeași cruzime și se desfată cu suferința celor pe care îi păzește. Adună nestematele scoase la iveală prin truda lor.",
+      "minimum": "Un orc brutal pus să păzească bieții captivi care trudesc în minele lui Morgoth.",
       "emberfall": {
-        "description": "Vătaful minei își judecă lucrătorii după molozul de la picioare și adună nestematele descoperite. Într-un pumn îi atârnă un ciomag, în celălalt se încolăcește un bici gata să prindă la fel de ușor o armă sau brațul unui prizonier. Cheile și armura îngrijită vădesc privilegii câștigate prin cruzime.",
-        "minimum": "Un orc brutal pus să păzească bieții sclavi care trudesc în minele lui Varkesh."
+        "description": "Supraveghetorul minei își judecă lucrătorii după molozul de la picioare și adună nestematele descoperite. Într-un pumn îi atârnă un ciomag, în celălalt se încolăcește un bici gata să prindă la fel de ușor o armă sau brațul unui prizonier. Cheile și armura îngrijită vădesc privilegii câștigate prin cruzime.",
+        "minimum": "Un orc brutal pus să păzească bieții captivi care trudesc în minele lui Varkesh."
       }
     },
     "16": {
-      "name": "Sclav uman în alertă",
+      "name": "Om captiv în gardă",
+      "definite": "omul captiv în gardă",
+      "indefinite": "un om captiv în gardă",
       "description": "Un om murdar și plin de cicatrici, prins de zid cu un lanț lung. Ține capul sus și privește atent în jur.",
       "minimum": "Un om murdar și plin de cicatrici, prins de zid cu un lanț lung.",
       "emberfall": {
-        "description": "Un lanț lung îl leagă de zid pe miner. Deși murdăria și cicatricile îi acoperă trupul, capul ridicat și ochii iscoditori arată că oboseala nu i-a tocit atenția. Cercetează trecerea din spatele tău, ascultând dacă se întoarce vătaful."
+        "description": "Un lanț lung îl leagă de zid pe miner. Deși murdăria și cicatricile îi acoperă trupul, capul ridicat și ochii iscoditori arată că oboseala nu i-a tocit atenția. Cercetează trecerea din spatele tău, ascultând dacă se întoarce supraveghetorul."
       }
     },
     "17": {
-      "name": "Sclav elf în alertă",
+      "name": "Elf captiv în gardă",
+      "definite": "elful captiv în gardă",
+      "indefinite": "un elf captiv în gardă",
       "description": "Aici stă ghemuit un elf în lanțuri, cu părul murdar până la umeri. Sângele uscat îi acoperă chipul nobil. Are ochii ațintiți asupra ta.",
       "minimum": "Aici stă ghemuit un elf în lanțuri, cu părul murdar până la umeri.",
       "emberfall": {
@@ -72,12 +86,12 @@
     },
     "18": {
       "name": "Tulkas cel Gol",
-      "description": "Iată-l pe Tulkas cel Puternic, ultimul dintre cei Puternici care a coborât în Arda și neîntrecut în isprăvi de forță. Nu poartă arme, căci mâinile îi sunt de ajuns. Râsul lui răsună în piatră până când din bolta nevăzută cade praf.",
+      "description": "Iată-l pe Tulkas cel Puternic, cel din urmă dintre Puterile coborâte în Arda și neîntrecut în isprăvi de forță. Nu poartă arme, căci mâinile îi sunt de ajuns. Râsul lui răsună în piatră până când din bolta nevăzută cade praf.",
       "minimum": "Tulkas cel Puternic, Vala al forței.",
       "emberfall": {
         "name": "Drevan cel Gol",
         "description": "Drevan ridica stăvilarele rupte la loc în timp ce pe dedesubt treceau bărcile de evacuare. Acum se odihnește cu mâinile goale și cu ținuta relaxată a unui lucrător încercat. Râsul lui tunător umple încăperea și scutură praful din grinzi.",
-        "minimum": "Drevan cel Puternic, Custodele forței."
+        "minimum": "Drevan cel Puternic, Păzitorul forței."
       }
     },
     "19": {
@@ -87,7 +101,7 @@
       "emberfall": {
         "name": "Korren Fierarul",
         "description": "Korren îngrijește o forjă alcătuită din ce a rămas din atelierele cetăților mareelor. Cercetează echilibrul fiecărei unelte înaintea podoabelor și îți urmărește mâinile cu aceeași atenție. Focul așteaptă o lucrare vrednică de metalul cheltuit.",
-        "minimum": "Iată-l pe Korren, marele Fierar al celor Nouă Custozi, răbdător și concentrat."
+        "minimum": "Iată-l pe Korren, marele Fierar al celor Nouă Păzitori, răbdător și concentrat."
       }
     },
     "20": {
@@ -102,6 +116,8 @@
     },
     "21": {
       "name": "Orc hărțuitor",
+      "definite": "orcul hărțuitor",
+      "indefinite": "un orc hărțuitor",
       "description": "O făptură jalnică în zdrențe de piele, abia înarmată, dar înrăită de disperare. Acești oșteni de rând sunt trimiși înaintea oștii să încerce apărarea și să-i hărțuiască pe cei neatenți cu lamele lor grosolane.",
       "minimum": "O făptură jalnică în zdrențe de piele, abia înarmată, dar înrăită de disperare.",
       "emberfall": {
@@ -110,25 +126,33 @@
     },
     "22": {
       "name": "Șoim sumbru",
-      "description": "O pasăre de pradă crescută în cuiburile din Angband, preferată de iscoadele orcilor ca pasăre de călărie și mesageră. Ghearele i se termină în cârlige nemiloase de fier și puține mișcări din adâncuri scapă ochilor săi ageri.",
-      "minimum": "O pasăre de pradă crescută în cuiburile din Angband, preferată de iscoadele orcilor ca pasăre de călărie și mesageră.",
+      "definite": "șoimul sumbru",
+      "indefinite": "un șoim sumbru",
+      "description": "O pasăre de pradă crescută în cuiburile din Angband, pe care cercetașii orci o preferă atât pentru călărie, cât și pentru a trimite mesaje. Ghearele i se termină în cârlige nemiloase de fier și puține mișcări din adâncuri scapă ochilor săi ageri.",
+      "minimum": "O pasăre de pradă crescută în cuiburile din Angband, pe care cercetașii orci o preferă atât pentru călărie, cât și pentru a trimite mesaje.",
       "emberfall": {
         "description": "Fierul lucește pe ghearele încovoiate ale acestei răpitoare de tunel. Crescută în turnurile de aerisire ale Tezaurului din Karth, dă roată locurilor unde îngrijitorii ajung greu. Își întoarce capul îngust după tot ce mișcă dedesubt, apoi se năpustește să lovească cu ciocul ascuțit.",
-        "minimum": "O pasăre de pradă crescută în cuiburile Tezaurului din Karth, preferată de iscoadele orcilor ca pasăre de călărie și mesageră."
+        "minimum": "O pasăre de pradă crescută în cuiburile Tezaurului din Karth, pe care cercetașii orci o preferă atât pentru călărie, cât și pentru a trimite mesaje."
       }
     },
     "23": {
       "name": "Mewlip",
+      "definite": "mewlipul",
+      "indefinite": "un mewlip",
       "description": "Dincolo de munții Merlock, dincolo de mlaștina Tode, trăiesc făpturile Mewlip. Palide, cu degete ca picioarele de păianjen, pândesc în bălți întunecate și se hrănesc cu oasele călătorilor neatenți. Ochii le lucesc de foame în beznă.",
       "minimum": "O făptură la pândă în mlaștini.",
       "emberfall": {
         "name": "Pândar al mâlului",
+        "definite": "pândarul mâlului",
+        "indefinite": "un pândar al mâlului",
         "description": "Degete palide se desfac asemenea picioarelor de păianjen peste apa stătută. Un pândar al mâlului s-a strecurat din bazinele de scurgere părăsite cu comori culese de pe oasele călătorilor înecați. Lumina pare să slăbească în jurul ochilor flămânzi."
       }
     },
     "31": {
       "name": "Orc cercetaș",
-      "description": "Furișat în umbre, cu ochi ageri, acest orc se strecoară cu pas silențios prin tunelurile întunecate, căutând intruși. Dacă te vede, va scoate un țipăt ascuțit ca să alerteze toate lighioanele care îl pot auzi, apoi se va pierde în umbre.",
+      "definite": "orcul cercetaș",
+      "indefinite": "un orc cercetaș",
+      "description": "Cu ochi ageri și pas furișat, acest orc se strecoară fără zgomot prin tunelurile întunecate, căutând intruși. Dacă te vede, va scoate un țipăt ascuțit ca să alerteze toate lighioanele care îl pot auzi, apoi se va pierde în umbre.",
       "minimum": "Un orc cercetaș care se furișează.",
       "emberfall": {
         "description": "Cercetașul se oprește la fiecare răscruce să asculte, cu lama mică lipită de trup. Cunoaște tunelurile de serviciu și încuietorile lor. Dacă găsește un intrus, alarma ascuțită se va auzi mult dincolo de următorul cot."
@@ -136,14 +160,18 @@
     },
     "32": {
       "name": "Pui de păianjen",
+      "definite": "puiul de păianjen",
+      "indefinite": "un pui de păianjen",
       "description": "Păianjeni monstruoși abia ieșiți din ou, deja înalți cât un câine. Probabil ar fi puțin primejdioși dacă mușcătura lor n-ar fi veninoasă…",
       "minimum": "Păianjeni monstruoși abia ieșiți din ou, deja înalți cât un câine.",
       "emberfall": {
-        "description": "Un păianjen abia ieșit din ou e deja înalt cât un câine. Picioarele par prea lungi, dar colții sunt pe deplin formați și uzi de venin. Alți pui se adună aproape, încercând podeaua cu pași nesiguri."
+        "description": "Un păianjen abia ieșit din ou e deja înalt cât un câine. Picioarele par prea lungi, dar colții sunt pe deplin formați și uzi de venin. Alți pui din aceeași pontă se adună prin preajmă, încercând podeaua cu pași nesiguri."
       }
     },
     "33": {
       "name": "Șarpe albastru",
+      "definite": "șarpele albastru",
+      "indefinite": "un șarpe albastru",
       "description": "Un șarpe lung cât un om, apărat de solzi tari, albaștri, care sclipesc precum gheața. Un frig pătrunzător îl învăluie și pe piatra unde i s-au odihnit inelele se așterne bruma.",
       "minimum": "Un șarpe lung cât un om, apărat de solzi tari, albaștri, care sclipesc precum gheața.",
       "emberfall": {
@@ -152,15 +180,19 @@
     },
     "41": {
       "name": "Orc soldat",
+      "definite": "orcul soldat",
+      "indefinite": "un orc soldat",
       "description": "Una dintre cumplitele batjocuri plăsmuite de Morgoth după chipul Întâilor Născuți. Îmbrăcat în piele neagră, cu sabie și scut grosolan lucrate, e soldat în oștile întunecate ale lui Bauglir.",
       "minimum": "Una dintre cumplitele batjocuri plăsmuite de Morgoth după chipul Întâilor Născuți.",
       "emberfall": {
-        "description": "Armura din piele neagră, scutul plin de urme de lovituri și sabia încă bună îl dau de gol pe acest soldat de rând din garnizoana Tezaurului. Ține pasul cu tovarășii prin uși, moloz și punți rupte. Disciplina regimentului dăinuie chiar și în trecerea uitată.",
+        "description": "Armura din piele neagră, scutul plin de urme de lovituri și sabia încă bună îl dau de gol pe acest soldat de rând din garnizoana Tezaurului. Ține pasul cu tovarășii lui când trec prin uși, peste moloz și peste punți rupte. Disciplina regimentului dăinuie chiar și în trecerea uitată.",
         "minimum": "Una dintre cumplitele batjocuri plăsmuite de Varkesh după chipul Întâilor Născuți."
       }
     },
     "42": {
-      "name": "Spinul nebuniei",
+      "name": "Spin al nebuniei",
+      "definite": "spinul nebuniei",
+      "indefinite": "un spin al nebuniei",
       "description": "Întâlnită mai ales în inima pădurii Taur-nu-Fuin, planta e mai temută de călători decât lupii, căci otrava spinilor poate aduce nebunia.",
       "minimum": "O plantă spinoasă din Taur-nu-Fuin.",
       "emberfall": {
@@ -170,8 +202,10 @@
     },
     "43": {
       "name": "Corb sângeros",
-      "description": "O pasăre spurcată plăsmuită de Morgoth și crescută alături de Crebain ca să-i hărțuiască și să-i chinuie dușmanii. Lovește fără șovăire carnea descoperită, sfâșiind fața și ochii cu ciocul nemilos.",
-      "minimum": "O pasăre spurcată plăsmuită de Morgoth și crescută alături de Crebain ca să-i hărțuiască și să-i chinuie dușmanii.",
+      "definite": "corbul sângeros",
+      "indefinite": "un corb sângeros",
+      "description": "O pasăre spurcată plăsmuită de Morgoth și crescută alături de corbii crebain ca să-i hărțuiască și să-i chinuie dușmanii. Lovește fără șovăire carnea descoperită, sfâșiind fața și ochii cu ciocul nemilos.",
+      "minimum": "O pasăre spurcată plăsmuită de Morgoth și crescută alături de corbii crebain ca să-i hărțuiască și să-i chinuie dușmanii.",
       "emberfall": {
         "description": "Ciocul coroiat al păsării e zgâriat și întunecat la vârf. Crescută să hărțuiască prada de aproape, zboară spre fețe descoperite și ocolește membrele apărate. Micul ei tovarăș se ține pe aproape, așteptând alt prilej să atace ochii.",
         "minimum": "O pasăre spurcată plăsmuită de Varkesh și crescută alături de corbii de zgură ca să-i hărțuiască și să-i chinuie dușmanii."
@@ -179,6 +213,8 @@
     },
     "44": {
       "name": "Păianjen cu ouă",
+      "definite": "păianjenul cu ouă",
+      "indefinite": "un păianjen cu ouă",
       "description": "Un păianjen uriaș și greoi cu ciorchini de ouă pe spate. Un lichid întunecat îi umezește mandibulele păroase.",
       "minimum": "Un păianjen uriaș și greoi cu ciorchini de ouă pe spate.",
       "emberfall": {
@@ -187,7 +223,9 @@
     },
     "51": {
       "name": "Orc arcaș",
-      "description": "Un orc deprins cu arcul scurt, o copie grosolană a arcului folosit de eldari. Trage săgeți la adăpostul beznei. Deși îi lipsește grația Întâilor Născuți, numărul și răutatea compensează lipsa de îndemânare.",
+      "definite": "orcul arcaș",
+      "indefinite": "un orc arcaș",
+      "description": "Un orc deprins cu arcul scurt, o copie grosolană a arcului folosit de eldari. Trage săgeți la adăpostul beznei. Deși îi lipsește grația Întâilor Născuți, orcii compensează prin număr și răutate ceea ce le lipsește în îndemânare.",
       "minimum": "Un orc din armata lui Morgoth.",
       "emberfall": {
         "description": "Arcașul întinde un arc scurt grosolan cu siguranța anilor de exercițiu în coridoare înguste. Tovarășii îi fac loc să tragă peste umerii lor. O lamă în teacă îl așteaptă pe cel ce ajunge la el.",
@@ -196,6 +234,8 @@
     },
     "52": {
       "name": "Lup alb",
+      "definite": "lupul alb",
+      "indefinite": "un lup alb",
       "description": "Un lup alb mare din pustietățile înghețate de la nord de Angband, unde chiar și orcii se tem să pășească. Blana deasă îl apără de gerul năprasnic, iar fălcile îi pot zdrobi oasele prăzii.",
       "minimum": "Un lup alb mare din pustietățile înghețate de la nord de Angband, unde chiar și orcii se tem să pășească.",
       "emberfall": {
@@ -205,15 +245,17 @@
     },
     "53": {
       "name": "Șarpe roșu",
+      "definite": "șarpele roșu",
+      "indefinite": "un șarpe roșu",
       "description": "Un șarpe lung cât un om, cu solzi de un roșu stins care răspândesc o căldură cumplită. Aerul tremură și se deformează în jurul lui, iar piatra unde și-a odihnit pântecele e înnegrită de arsură.",
       "minimum": "Un șarpe lung cât un om, cu solzi de un roșu stins care răspândesc o căldură cumplită.",
       "emberfall": {
-        "description": "Solzi roșii stinși lucesc peste un pântec înnegrit de funinginea cuptoarelor. Căldura deformează aerul din jurul inelelor și o flacără licăre în gura deschisă. Șarpele se simte acasă lângă conductele fierbinți. Gerul l-ar primi mai aspru."
+        "description": "Solzi roșii stinși lucesc peste un pântec înnegrit de funinginea cuptoarelor. Căldura deformează aerul din jurul inelelor și o flacără licărește în gura deschisă. Șarpele se simte acasă lângă conductele fierbinți. Gerul l-ar primi mai aspru."
       }
     },
     "54": {
       "name": "Gorgol Măcelarul",
-      "description": "Gorgol și-a câștigat numele măcelărind prizonieri, un spectacol menit să le bage în oase celor din ceata sa frica de mânia lui. Mare pentru o căpetenie de orci, mânuiește un satâr greu înnegrit de sânge vechi. Ai lui îl urmează mai mult de frică decât din credință.",
+      "description": "Gorgol și-a câștigat porecla măcelărind captivi sub ochii celor din ceata sa, ca să-i țină pe toți cu frica în sân. Mare pentru o căpetenie de orci, mânuiește un satâr greu înnegrit de sânge vechi. Ai lui îl urmează mai mult de frică decât din credință.",
       "minimum": "O căpetenie de orci temută de propria ceată.",
       "emberfall": {
         "name": "Urzhek Măcelarul",
@@ -222,14 +264,18 @@
     },
     "61": {
       "name": "Orc războinic",
-      "description": "Mai mare și mai fioros decât un orc de rând, acest războinic a supraviețuit antrenamentelor brutale din gropile din Angband. Se aruncă orbește în luptă cu un topor greu, mârâind și dezvelindu-și dinții îmbrăcați în fier.",
+      "definite": "orcul războinic",
+      "indefinite": "un orc războinic",
+      "description": "Mai mare și mai fioros decât un orc de rând, acest războinic a supraviețuit antrenamentelor brutale din gropile Angbandului. Se aruncă orbește în luptă cu o secure grea, mârâind și dezvelindu-și dinții îmbrăcați în fier.",
       "minimum": "Un orc războinic călit în lupte.",
       "emberfall": {
-        "description": "Sub coiful plin de urme de lovituri se văd dinții ferecați ai războinicului care mârâie. Strânge un topor greu și se apleacă măsurând șarja. În curtea de instrucție a învățat să-și arunce toată greutatea înainte ca rivalul să se pună în gardă."
+        "description": "Sub coiful plin de urme de lovituri se văd dinții ferecați ai războinicului care mârâie. Strânge o secure grea și se apleacă măsurând șarja. În curtea de instrucție a învățat să-și arunce toată greutatea înainte ca rivalul să se pună în gardă."
       }
     },
     "62": {
       "name": "Păianjen-sabie",
+      "definite": "păianjenul-sabie",
+      "indefinite": "un păianjen-sabie",
       "description": "Un păianjen negru uriaș cu mandibulele ascuțite ca săbiile, crescut în gropile întunecoase de sub Angband. Se mișcă neliniștitor de repede, iar mușcătura taie deopotrivă pielea tăbăcită și carnea.",
       "minimum": "Un păianjen negru uriaș cu mandibulele ascuțite ca săbiile, crescut în gropile întunecoase de sub Angband.",
       "emberfall": {
@@ -238,17 +284,23 @@
       }
     },
     "63": {
-      "name": "Crebain",
-      "description": "Crebain sunt corbi întunecați crescuți de slujitorii lui Morgoth ca spioni și cercetași. Prin croncănituri aspre îi înștiințează pe dușmanii din apropiere că ești aici. Nimic din ce mișcă în umbrele de dedesubt nu scapă ochilor lor ageri.",
-      "minimum": "Crebain sunt corbi întunecați crescuți de slujitorii lui Morgoth ca spioni și cercetași.",
+      "name": "Stol de crebain",
+      "definite": "stolul de crebain",
+      "indefinite": "un stol de crebain",
+      "description": "Corbii crebain sunt corbi întunecați crescuți de slujitorii lui Morgoth ca spioni și cercetași. Prin croncănituri aspre îi înștiințează pe dușmanii din apropiere că ești aici. Nimic din ce mișcă în umbrele de dedesubt nu scapă ochilor lor ageri.",
+      "minimum": "Corbii crebain sunt corbi întunecați crescuți de slujitorii lui Morgoth ca spioni și cercetași.",
       "emberfall": {
-        "name": "Corbi de zgură",
+        "name": "Stol de corbi de zgură",
+        "definite": "stolul de corbi de zgură",
+        "indefinite": "un stol de corbi de zgură",
         "description": "Corbii de zgură purtau panglici cu mesaje între turnătorii. Acum, acest stol are o slujbă mai aspră. Pândește străinii pe coridoare și le vestește prezența prin croncănituri răgușite. De aproape, ciocurile pot provoca răni surprinzător de adânci.",
-        "minimum": "Corbii de zgură sunt corbi întunecați crescuți de slujitorii lui Varkesh ca spioni și cercetași."
+        "minimum": "Corbii de zgură au penajul întunecat și sunt crescuți de slujitorii lui Varkesh ca spioni și cercetași."
       }
     },
     "64": {
       "name": "Fantomă",
+      "definite": "fantoma",
+      "indefinite": "o fantomă",
       "description": "O prezență ștearsă, odinioară poate om sau elf, acum legată de lumea umbrelor prin arte întunecate în slujba lui Morgoth. Trece nevăzută prin săli, iar cei atinși sunt cuprinși de o groază de care rațiunea nu-i poate elibera.",
       "minimum": "Un duh abia deslușit legat de lumea umbrelor.",
       "emberfall": {
@@ -257,15 +309,21 @@
     },
     "71": {
       "name": "Attercop",
+      "definite": "attercopul",
+      "indefinite": "un attercop",
       "description": "Un attercop, sau păianjen veninos cum îi zice lumea, mare cât un câine de vânătoare și acoperit cu peri groși și negri. Țese plase de mătase ucigașă pentru a-i prinde pe neatenți. În ochii palizi și bulbucați lucește o foame aproape conștientă.",
       "minimum": "Un păianjen mare acoperit cu peri negri.",
       "emberfall": {
         "name": "Țesător cu cârlige",
-        "description": "Peri aspri acoperă acest țesător cu cârlige mare cât un dulău, lăsând la vedere doar ochii palizi și umflați. Cercetează aerul înainte să arunce fire de-a curmezișul locului pe unde ar putea trece prada. Mușcătura poate lăsa prada neajutorată până se strânge mătasea."
+        "definite": "țesătorul cu cârlige",
+        "indefinite": "un țesător cu cârlige",
+        "description": "Peri aspri acoperă trupul acestui țesător cu cârlige, mare cât un dulău, lăsând la vedere doar ochii palizi și umflați. Cercetează aerul înainte să arunce fire de-a curmezișul locului pe unde ar putea trece prada. Mușcătura poate lăsa prada neajutorată până se strânge mătasea."
       }
     },
     "72": {
-      "name": "Spinul nopții",
+      "name": "Spin al nopții",
+      "definite": "spinul nopții",
+      "indefinite": "un spin al nopții",
       "description": "Această plantă spinoasă și răsucită, născută din răutatea lui Morgoth, soarbe însăși lumina din aer și lasă în urmă doar beznă rece. A fost găsită întâi târându-se prin sălile fără lumină din Angband, iar de atunci și-a întins rădăcinile în multe peșteri.",
       "minimum": "O plantă răsucită născută din răutatea lui Morgoth.",
       "emberfall": {
@@ -275,6 +333,8 @@
     },
     "73": {
       "name": "Șarpe verde",
+      "definite": "șarpele verde",
+      "indefinite": "un șarpe verde",
       "description": "Un șarpe lung cât un om, cu solzi verzi pătați, alunecoși de la o secreție scârboasă. Îl înconjoară o duhoare de putreziciune și până și aerul pe care îl respiră devine bolnăvicios și otrăvitor.",
       "minimum": "Un șarpe lung cât un om, cu solzi verzi pătați, alunecoși de la o secreție scârboasă.",
       "emberfall": {
@@ -283,6 +343,8 @@
     },
     "74": {
       "name": "Trol de munte",
+      "definite": "trolul de munte",
+      "indefinite": "un trol de munte",
       "description": "Un trol înalt din munții de la nord de Angband, unde slujitorii lui Morgoth i-au crescut pe primii din neamul său. Are pielea tare ca piatra și se teme doar de lumina zilei, care l-ar preface iar în stânca din care s-a ivit.",
       "minimum": "Un trol înalt din munții de la nord de Angband, unde slujitorii lui Morgoth i-au crescut pe primii din neamul său.",
       "emberfall": {
@@ -292,6 +354,8 @@
     },
     "75": {
       "name": "Strigoi zdrențăros",
+      "definite": "strigoiul zdrențăros",
+      "indefinite": "un strigoi zdrențăros",
       "description": "Un biet mort umblător înfășurat în zdrențele unui giulgiu putrezit de mult. Jefuit de comorile îngropate cu el, rătăcește prin săli cuprins de o mânie deșartă, apucându-i pe cei vii cu degete ce sorb sprinteneala din carne și oase.",
       "minimum": "Un biet mort umblător înfășurat în zdrențele unui giulgiu putrezit de mult.",
       "emberfall": {
@@ -310,24 +374,32 @@
     },
     "81": {
       "name": "Orc campion",
-      "description": "Un campion care s-a făcut remarcat în arenele sângeroase ale Angbandului, unde orcii își dovedesc vrednicia înaintea căpeteniilor lui Morgoth. Poartă cicatricile a nenumărate lupte și o armură bine lucrată. Securea lui de luptă, știrbită, e înnegrit de sângele alor săi la fel de mult ca de al dușmanilor.",
+      "definite": "orcul campion",
+      "indefinite": "un orc campion",
+      "description": "Un campion care s-a făcut remarcat în arenele sângeroase ale Angbandului, unde orcii își dovedesc vrednicia înaintea căpeteniilor lui Morgoth. Poartă cicatrici din nenumărate lupte și o armură bine lucrată. Securea lui de luptă, știrbită, e înnegrită de sângele alor săi la fel de mult ca de al dușmanilor.",
       "minimum": "Un campion al arenelor orcilor.",
       "emberfall": {
-        "description": "O armură fină se așază stângaci pe un trup plin de cicatrici din arenă. Toporul știrbit al campionului a supraviețuit multor rivali și câtorva stăpâni. Te cercetează fără grabă, obișnuit cu un nou adversar de îndată ce cel dinainte e luat de acolo."
+        "description": "Armura de bună calitate stă prost pe trupul brăzdat de cicatricile luptelor din arenă. Securea știrbită a campionului a supraviețuit multor rivali și câtorva stăpâni. Te cercetează fără grabă, obișnuit cu un nou adversar de îndată ce cel dinainte e luat de acolo."
       }
     },
     "82": {
       "name": "Războinic răsăritean",
-      "description": "Un războinic al Răsăritenilor, unul dintre popoarele care au intrat în Beleriand și au jurat credință mai-marilor elfilor Eldar, doar ca să-și calce jurământul la făgăduielile mai dulci ale lui Morgoth. Luptă cu o lamă grosolană și un scut, credincios acum doar Stăpânului Întunecat.",
+      "definite": "războinicul răsăritean",
+      "indefinite": "un războinic răsăritean",
+      "description": "Un războinic al Răsăritenilor, unul dintre popoarele care au intrat în Beleriand și au jurat credință mai-marilor elfilor Eldar, doar ca să-și calce jurământul la făgăduielile mai dulci ale lui Morgoth. Luptă cu o lamă grosolană și un scut, credincios acum doar Stăpânului Întunericului.",
       "minimum": "Un războinic al Răsăritenilor.",
       "emberfall": {
         "name": "Războinic riveran",
+        "definite": "războinicul riveran",
+        "indefinite": "un războinic riveran",
         "description": "Un pedestraș riveran poartă însemnul unei oști recrutate cu grâne și iertare de datorii. Scutul e uzat, dar are curelele bine strânse, iar lama scurtă poartă urmele multor lupte. Își ține poziția lângă tovarăși, cu scutul între trup și dușman.",
         "minimum": "Un războinic al Riveranilor."
       }
     },
     "83": {
       "name": "Bărzăune zumzăitor",
+      "definite": "bărzăunele zumzăitor",
+      "indefinite": "un bărzăune zumzăitor",
       "description": "O viespe monstruoasă, mai mare decât orice insectă firească, crescută în gropile otrăvite de sub Angband. Aripile umplu aerul cu un zumzet înnebunitor și veninul din ac îi poate arunca până și pe cei puternici în confuzie și deznădejde.",
       "minimum": "O viespe monstruoasă, mai mare decât orice insectă firească, crescută în gropile otrăvite de sub Angband.",
       "emberfall": {
@@ -337,16 +409,16 @@
     },
     "84": {
       "name": "Balcmeg cel Neobosit",
-      "description": "Un campion uriaș al orcilor în armură neagră groasă, cu scut și topor plin de știrbituri. Sinistru și brăzdat de cicatrici, Balcmeg își datorează numele felului în care își urmărește prada. Nu se oprește, nu se odihnește și nimeni nu i-a scăpat fugind. Ceata îl urmează de groază.",
-      "minimum": "Un campion uriaș al orcilor în armură neagră groasă, cu scut și topor plin de știrbituri.",
+      "description": "Un campion uriaș al orcilor în armură neagră groasă, cu scut și secure plină de știrbituri. Sinistru și brăzdat de cicatrici, Balcmeg își datorează numele felului în care își urmărește prada. Nu se oprește, nu se odihnește și nimeni nu i-a scăpat fugind. Ceata îl urmează de groază.",
+      "minimum": "Un campion uriaș al orcilor în armură neagră groasă, cu scut și secure plină de știrbituri.",
       "emberfall": {
         "name": "Drezhak cel Neobosit",
-        "description": "Armura neagră și grea a lui Drezhak e peticită cu plăci luate de la rivalii învinși. Scutul și toporul plin de știrbituri adânci sunt făcute pe măsura staturii sale masive. Cândva strângea dijmele restante ale forjelor. Acum rezolvă neînțelegeri mai mari pentru garnizoană."
+        "description": "Armura neagră și grea a lui Drezhak e peticită cu plăci luate de la rivalii învinși. Scutul și securea plină de știrbituri adânci sunt făcute pe măsura staturii sale masive. Cândva strângea dijmele restante ale forjelor. Acum rezolvă neînțelegeri mai mari pentru garnizoană."
       }
     },
     "85": {
       "name": "Lug cel Hidos",
-      "description": "Un orc mic și neînchipuit de urât, cea mai schimonosită dintre batjocurile lui Morgoth. În ciuda înfățișării jalnice, Lug se mișcă uimitor de îndemânatic, aruncându-și lama scurtă și lată dintr-o mână în alta. Lovește acolo unde rănile sunt mai adânci și puțini îi supraviețuiesc multă vreme.",
+      "description": "Un orc mic și neînchipuit de urât, cea mai schimonosită dintre batjocurile lui Morgoth. În ciuda înfățișării jalnice, Lug se mișcă uimitor de îndemânatic, aruncându-și lama scurtă și lată dintr-o mână în alta. Lovește acolo unde rănile sunt mai adânci și puțini scapă cu viață după ce i-au atras atenția.",
       "minimum": "Un orc mic și neînchipuit de urât, cea mai schimonosită dintre batjocurile lui Morgoth.",
       "emberfall": {
         "name": "Ozzek cel Hidos",
@@ -356,6 +428,8 @@
     },
     "91": {
       "name": "Căpetenie de orci",
+      "definite": "căpetenia de orci",
+      "indefinite": "o căpetenie de orci",
       "description": "Un orc ajuns la rangul său prin sânge și viclenie. Pășește cu siguranța celui ce a strivit sub călcâi orci mai slabi, iar știrbiturile lamei sale vorbesc despre bătălii câștigate în sălile întunecate din Angband.",
       "minimum": "Un orc ajuns la rangul său prin sânge și viclenie.",
       "emberfall": {
@@ -364,7 +438,9 @@
     },
     "92": {
       "name": "Warg",
-      "description": "Un Warg crescut în gropile din Angband ca să întreacă în mărime și viclenie orice lup obișnuit. Căpeteniile orcilor îi folosesc drept animale de călărie, iar mintea lor ageră îi face vânători primejdioși.",
+      "definite": "wargul",
+      "indefinite": "un warg",
+      "description": "Un Warg crescut în gropile din Angband ca să întreacă în mărime și viclenie orice lup obișnuit. Căpeteniile orcilor călăresc pe asemenea fiare, a căror minte ageră le face vânători primejdioși.",
       "minimum": "Un Warg crescut în gropile din Angband ca să întreacă în mărime și viclenie orice lup obișnuit.",
       "emberfall": {
         "description": "Mai mare decât un lup crescut în cușcă, această fiară de vânătoare cu spinare lată a fost crescută să poarte călăreți în armură. Cercetează ușile și obstacolele cu o inteligență neliniștitoare. Haita îi dă curaj să se apropie și să sfâșie cu colții lungi carnea unui membru neprotejat.",
@@ -373,6 +449,8 @@
     },
     "93": {
       "name": "Strigoi de mormânt",
+      "definite": "strigoiul de mormânt",
+      "indefinite": "un strigoi de mormânt",
       "description": "Un spirit încă legat de pământ prin necromanția pusă în slujba lui Morgoth, înfășurat într-un giulgiu putred. Păzește comorile îngropate alături de el, iar atingerea mâinii sale uscate soarbe puterea din carnea vie.",
       "minimum": "Un spirit înfășurat într-un giulgiu putred.",
       "emberfall": {
@@ -381,6 +459,8 @@
     },
     "94": {
       "name": "Șarpe întunecat",
+      "definite": "șarpele întunecat",
+      "indefinite": "un șarpe întunecat",
       "description": "Un șarpe făurit în bezna lui Morgoth, cu solzi care beau orice lumină ce cade pe ei. Umbrele se îndesesc pe unde trece, iar suflarea lui aduce un frig ce înăbușă spiritul.",
       "minimum": "Un șarpe făurit în bezna lui Morgoth, cu solzi care beau orice lumină ce cade pe ei.",
       "emberfall": {
@@ -390,16 +470,18 @@
     },
     "95": {
       "name": "Orcobal, Campionul Orcilor",
-      "description": "Orcobal a urcat în rang în oștile de orci ale lui Morgoth prin puterea brațului și viclenie nemiloasă. Poartă cicatricile a o sută de lupte cu elfii Eldar și impune respect până și căpeteniilor care-l urăsc. Cântecele noldorilor îi blestemă numele, căci pe mulți de-ai lor i-a ucis în umbra Thangorodrimului.",
+      "description": "Orcobal a urcat în rang în oștile de orci ale lui Morgoth prin puterea brațului și viclenie nemiloasă. Poartă cicatrici dintr-o sută de lupte cu elfii Eldar și impune respect până și căpeteniilor care-l urăsc. Cântecele noldorilor îi blestemă numele, căci pe mulți de-ai lor i-a ucis în umbra Thangorodrimului.",
       "minimum": "Orcobal a urcat în rang în oștile de orci ale lui Morgoth prin puterea brațului și viclenie nemiloasă.",
       "emberfall": {
         "name": "Karzhek, Campionul Orcilor",
-        "description": "Karzhek a devenit campion după ce a recuperat de la răsculații din atelierele de jos banii de soldă pierduți. Încă poartă cele mai bune piese din armurile lor, reparate și ajustate pe măsura trupului său puternic. Escorta ascultă porunci scurte și arma grea arată de ce s-a sfârșit răscoala.",
+        "description": "Karzhek a devenit campion după ce a recuperat de la răsculații din atelierele de jos solda pierdută a garnizoanei. Încă poartă cele mai bune piese din armurile lor, reparate și ajustate pe măsura trupului său puternic. Escorta ascultă porunci scurte și arma grea arată de ce s-a sfârșit răscoala.",
         "minimum": "Karzhek a urcat în rang în oștile de orci ale lui Varkesh prin puterea brațului și viclenie nemiloasă."
       }
     },
     "101": {
       "name": "Umbră șoptitoare",
+      "definite": "umbra șoptitoare",
+      "indefinite": "o umbră șoptitoare",
       "description": "O beznă tremurătoare se întinde prin săli ca o pată, înmulțindu-se pe măsură ce se hrănește. Din mijlocul ei auzi glasuri slabe, tânjind și chemându-te. Cei pe care bezna i-a înghițit deja îi cheamă în șoaptă și pe alții să li se alăture în frig.",
       "minimum": "O beznă tremurătoare se întinde prin săli ca o pată, înmulțindu-se pe măsură ce se hrănește.",
       "emberfall": {
@@ -408,30 +490,38 @@
     },
     "102": {
       "name": "Păianjen umflat",
+      "definite": "păianjenul umflat",
+      "indefinite": "un păianjen umflat",
       "description": "Un păianjen monstruos din puietul lui Ungoliant, cu trupul umflat de venin. O singură mușcătură poate paraliza prada, în timp ce sucurile digestive o dizolvă încet pe dinăuntru.",
       "minimum": "Un păianjen umflat din puietul lui Ungoliant.",
       "emberfall": {
         "description": "Veninul a umflat abdomenul păianjenului până când picioarele par prea subțiri să-l susțină. Așteaptă lipit de podea lângă o pradă învelită în mătase veche. Câte o picătură neagră apare pe fiecare colț când deschide mandibulele.",
-        "minimum": "Un păianjen umflat din puietul lui Uzzara."
+        "minimum": "Un păianjen umflat din puietul Uzzarei."
       }
     },
     "103": {
       "name": "Arcaș răsăritean",
+      "definite": "arcașul răsăritean",
+      "indefinite": "un arcaș răsăritean",
       "description": "Un arcaș al oștii răsăritene care a jurat să-l slujească pe Morgoth. Poporul lui a venit în Beleriand cu vorbe frumoase, dar credința i-a fost cumpărată cu făgăduieli întunecate. Întinde arcul cu ușurință deprinsă în timp, iar săgețile sale au doborât din umbră mulți nobili elfi.",
       "minimum": "Un arcaș al oștii răsăritene care a jurat să-l slujească pe Morgoth.",
       "emberfall": {
         "name": "Arcaș riveran",
-        "description": "Arcașul riveran și-a înfășurat arcul în pânză împotriva umezelii. Poziția lui, fără vreun gest de prisos, trădează anii petrecuți de pază pe drumurile lungi ridicate pe diguri. Un cuțit îi atârnă la brâu, dar își ține ochii ațintiți pe linia de tragere neobstrucționată dintre arc și țintă.",
+        "definite": "arcașul riveran",
+        "indefinite": "un arcaș riveran",
+        "description": "Arcașul riveran și-a înfășurat arcul în pânză împotriva umezelii. Poziția lui, fără vreun gest de prisos, trădează anii petrecuți de pază pe drumurile lungi ridicate pe diguri. Un cuțit îi atârnă la brâu, dar el veghează ca nimic să nu se interpună între arc și țintă.",
         "minimum": "Un arcaș al oștii riverane care a jurat să-l slujească pe Varkesh."
       }
     },
     "104": {
       "name": "Liliac schimonosit",
-      "description": "Un liliac deformat dincolo de orice înfățișare firească de stricăciunea lui Morgoth. Capul hidos are colți lungi și curbați ce sorb puterea din carnea străpunsă. Se mișcă surprinzător de repede pentru trupul său frânt.",
-      "minimum": "Un liliac deformat dincolo de orice înfățișare firească de stricăciunea lui Morgoth.",
+      "definite": "liliacul schimonosit",
+      "indefinite": "un liliac schimonosit",
+      "description": "Un liliac schimonosit până la pierderea oricărei înfățișări firești de răul răspândit de Morgoth. Capul hidos are colți lungi și curbați ce sorb puterea din carnea străpunsă. Se mișcă surprinzător de repede pentru trupul său frânt.",
+      "minimum": "Un liliac schimonosit până la pierderea oricărei înfățișări firești de răul răspândit de Morgoth.",
       "emberfall": {
         "description": "Craniul asimetric și aripile strâmbe dau liliacului aerul unui exemplar prost asamblat. Zboară mult mai repede decât pare. Colții lungi și curbați lasă victimele istovite și mai puțin în stare să îndure următorul atac.",
-        "minimum": "Un liliac deformat dincolo de orice înfățișare firească de stricăciunea lui Varkesh."
+        "minimum": "Un liliac schimonosit până la pierderea oricărei înfățișări firești de răul răspândit de Varkesh."
       }
     },
     "105": {
@@ -446,6 +536,8 @@
     },
     "111": {
       "name": "Trol de zăpadă",
+      "definite": "trolul de zăpadă",
+      "indefinite": "un trol de zăpadă",
       "description": "Un trol de zăpadă din pustietățile înghețate ale nordului îndepărtat. Pielea albă se confundă cu gheața și zăpada, iar mâinile cu gheare pot sfâșia oțelul. Frigul care ar ucide făpturi mai slabe îi dă putere.",
       "minimum": "Un trol de zăpadă din pustietățile înghețate ale nordului îndepărtat.",
       "emberfall": {
@@ -454,6 +546,8 @@
     },
     "112": {
       "name": "Strigoi de gorgan",
+      "definite": "strigoiul de gorgan",
+      "indefinite": "un strigoi de gorgan",
       "description": "Un spirit înlănțuit de pământ printr-o vrajă întunecată, care nu poate trece în sălile lui Mandos. Își bântuie încăperea funerară înfășurat în zdrențe de giulgiu. Frigul ce răzbate din el îngheață până și sufletul.",
       "minimum": "Un spirit înlănțuit de pământ printr-o vrajă întunecată, care nu poate trece în sălile lui Mandos.",
       "emberfall": {
@@ -463,6 +557,8 @@
     },
     "113": {
       "name": "Groază la pândă",
+      "definite": "groaza la pândă",
+      "indefinite": "o groază la pândă",
       "description": "Așteaptă neclintită și răbdătoare în bezna cea mai adâncă a temniței, numai gheare și dinți. Când mușcă, rănește adânc și nu mai dă drumul prăzii. Spaima pe care o răspândește poate frânge voința celor mai viteji.",
       "minimum": "O făptură înarmată cu gheare și dinți, care stă la pândă.",
       "emberfall": {
@@ -471,10 +567,12 @@
     },
     "114": {
       "name": "Uriaș",
-      "description": "Un uriaș din oștile lui Morgoth, înalt cât trei oameni și înarmat cu o măciucă enormă. Aceste brute îl slujesc pe Stăpânul Întunecat încă dinaintea primului răsărit al Soarelui și e înfricoșător să le vezi puterea. Aruncă de departe bolovani mari în dușmani.",
+      "definite": "uriașul",
+      "indefinite": "un uriaș",
+      "description": "Un uriaș din oștile lui Morgoth, înalt cât trei oameni și înarmat cu o măciucă enormă. Aceste brute îl slujesc pe Stăpânul Întunericului încă dinaintea primului răsărit al Soarelui și e înfricoșător să le vezi puterea. Aruncă de departe bolovani mari în dușmani.",
       "minimum": "Un uriaș din oștile lui Morgoth, înalt cât trei oameni și înarmat cu o măciucă enormă.",
       "emberfall": {
-        "description": "Măciuca uriașului e tăiată dintr-o grindă de sprijin, cu vechile găuri de șurub încă vizibile în lungul fibrei. Uriașul îi întrece cu mult în înălțime pe soldații oameni, purtând pietre ca pe bile de praștie. Un dușman îndepărtat poate fi izbit de un bolovan înainte să ajungă în bătaia uriașei arme de lemn.",
+        "description": "Măciuca uriașului e tăiată dintr-o grindă de sprijin, cu vechile găuri de șurub încă vizibile în lungul fibrei. Uriașul îi întrece cu mult în înălțime pe oștenii din neamul oamenilor, purtând pietre ca pe bile de praștie. Un dușman îndepărtat poate fi izbit de un bolovan înainte să ajungă în bătaia uriașei arme de lemn.",
         "minimum": "Un uriaș din oștile lui Varkesh, înalt cât trei oameni și înarmat cu o măciucă enormă."
       }
     },
@@ -490,8 +588,8 @@
     },
     "117": {
       "name": "Brodda, Seniorul Răsăritenilor",
-      "description": "Un Răsăritean crud care a stăpânit Dor-lomin cu mână de fier după Nirnaeth Arnoediad. A asuprit poporul casei lui Húrin și i s-a prezis moartea sub lama lui Túrin, dar soarta s-a schimbat. Puterea întunecată încă îi ține spiritul aici.",
-      "minimum": "Un Răsăritean crud care a stăpânit Dor-lomin cu mână de fier după Nirnaeth Arnoediad.",
+      "description": "Un Răsăritean crud care a stăpânit Dor-lómin cu mână de fier după Nirnaeth Arnoediad. A asuprit poporul casei lui Húrin și i s-a prezis moartea sub lama lui Túrin, dar soarta s-a schimbat. Puterea întunecată încă îi ține spiritul aici.",
+      "minimum": "Un Răsăritean crud care a stăpânit Dor-lómin cu mână de fier după Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Borruk, Seniorul Riveranilor",
         "description": "Borruk deținea cândva registrele de datorii ale celor trei cartiere de pe canale. După o rechemare eșuată, a rămas să păzească socotelile pecetluite, închis într-un trup care putrezește. Atingerea lui sleiește victimele de rezistență și forță, iar poruncile sale îi încetinesc pe cei vii sau îi țintuiesc în fața rafturilor.",
@@ -500,16 +598,22 @@
     },
     "121": {
       "name": "Spion răsăritean",
-      "description": "Un spion al oștii răsăritene, în straie întunecate și înarmat pentru a lucra în tăcere. Morgoth i-a strecurat pe acești Oameni vicleni printre elfii Eldar ca să răspândească zvonuri și să-i aducă vești. Și-au dus meșteșugul la o desăvârșire sinistră.",
+      "definite": "spionul răsăritean",
+      "indefinite": "un spion răsăritean",
+      "description": "Un spion al oștii răsăritene, în straie întunecate și înarmat pentru a lucra în tăcere. Morgoth i-a strecurat pe acești oameni vicleni printre elfii Eldar ca să răspândească zvonuri și să-i aducă vești. Și-au dus meșteșugul la o desăvârșire sinistră.",
       "minimum": "Un spion al oștii răsăritene, în straie întunecate și înarmat pentru a lucra în tăcere.",
       "emberfall": {
         "name": "Spion riveran",
+        "definite": "spionul riveran",
+        "indefinite": "un spion riveran",
         "description": "Acest agent riveran și-a acoperit piesele metalice ale echipamentului cu pânză de culoare închisă. Se mișcă cu grija cuiva plătit să tragă cu urechea la discuții fără să ia parte la ele. Un arc mic îi slujește munca tăcută, dar dacă e descoperit, dă repede alarma.",
         "minimum": "Un spion al oștii riverane, în straie întunecate și înarmat pentru a lucra în tăcere."
       }
     },
     "122": {
       "name": "Liliac al umbrelor",
+      "definite": "liliacul umbrelor",
+      "indefinite": "un liliac al umbrelor",
       "description": "Un liliac preschimbat de puterea lui Morgoth în ceva sălbatic și nefiresc. Cu aripi negre ca neantul, vânează în adâncurile fără lumină, scoțând un țipăt ce îngheață sângele. Chiar și în beznă își găsește prada cu o ușurință stranie.",
       "minimum": "Un liliac preschimbat de puterea lui Morgoth în ceva sălbatic și nefiresc.",
       "emberfall": {
@@ -519,20 +623,26 @@
     },
     "123": {
       "name": "Sulrauko",
+      "definite": "sulraukoul",
+      "indefinite": "un sulrauko",
       "description": "Un spirit al vânturilor ademenit în slujba lui Morgoth în zilele dinaintea Soarelui. Nevăzut și iute, străbate urlând sălile din Angband și îi izbește pe toți cei ce se împotrivesc stăpânului său nemilos.",
       "minimum": "Un spirit al vânturilor ademenit în slujba lui Morgoth în zilele dinaintea Soarelui.",
       "emberfall": {
         "name": "Strigoi al vijeliei",
-        "description": "Un strigoi al vijeliei răsucește praf și pietriș într-o coloană mișcătoare. Născut din explozia unei camere de presiune, păstrează un fragment furios din porunca mașinii de a ține aerul în mișcare. Loviturile sale nevăzute izbesc tot ce îi stă în cale și ușile tremură când se apropie.",
+        "definite": "strigoiul vijeliei",
+        "indefinite": "un strigoi al vijeliei",
+        "description": "Un strigoi al vijeliei răsucește praf și pietriș într-o coloană mișcătoare. Născut din explozia unei camere de presiune, păstrează un fragment furios din porunca mașinăriei de a ține aerul în mișcare. Loviturile sale nevăzute izbesc tot ce îi stă în cale și ușile tremură când se apropie.",
         "minimum": "Un spirit al vânturilor ademenit în slujba lui Varkesh în zilele dinaintea Soarelui."
       }
     },
     "124": {
       "name": "Pui de dragon de foc",
+      "definite": "puiul de dragon de foc",
+      "indefinite": "un pui de dragon de foc",
       "description": "Abia ieșit din ou în gropile de foc unde Morgoth își crește dragonii, puiul e deja cât un om. Firișoare de fum îi ies din nări și solzii încă au luciul blând al tinereții. Chiar și acum suflarea lui poate arde carnea până la os.",
       "minimum": "Un dragon de foc abia ieșit din ou.",
       "emberfall": {
-        "description": "Tânărul dragon de foc e deja cât un om, deși solzii au încă luciul blând al solzilor abia crescuți. Fumul îi iese pe nări la fiecare răsuflare. Crescut lângă cuptoarele de jos, răspunde intrușilor cu dinți încinși și izbucniri scurte de flăcări."
+        "description": "Tânărul dragon de foc e deja cât un om, deși solzii lui abia crescuți au încă un luciu blând. Fumul îi iese pe nări la fiecare răsuflare. Crescut lângă cuptoarele de jos, răspunde intrușilor cu dinți încinși și izbucniri scurte de flăcări."
       }
     },
     "125": {
@@ -557,6 +667,8 @@
     },
     "131": {
       "name": "Vârcolac",
+      "definite": "vârcolacul",
+      "indefinite": "un vârcolac",
       "description": "Un spirit spurcat închis în trup de lup prin artele întunecate ale lui Sauron. Aceste făpturi au slujit ca paznici și vânători pe Tol-in-Gaurhoth, iar veninul lor aduce o moarte lentă și dureroasă.",
       "minimum": "Un spirit spurcat închis în trup de lup prin artele întunecate ale lui Sauron.",
       "emberfall": {
@@ -566,15 +678,19 @@
     },
     "132": {
       "name": "Păianjen al umbrelor",
-      "description": "Un păianjen negru mare învăluit în umbre care se țin scai de el, înrudit cu puietul lui Ungoliant. Pândește în întuneric, iar mușcătura lui îți poate fura lumina ochilor.",
-      "minimum": "Un păianjen negru mare învăluit în umbre care se țin scai de el, înrudit cu puietul lui Ungoliant.",
+      "definite": "păianjenul umbrelor",
+      "indefinite": "un păianjen al umbrelor",
+      "description": "Un păianjen negru mare învăluit în umbre care i se lipesc de trup, înrudit cu puietul lui Ungoliant. Pândește în întuneric, iar mușcătura lui îți poate fura lumina ochilor.",
+      "minimum": "Un păianjen negru mare învăluit în umbre care i se lipesc de trup, înrudit cu puietul lui Ungoliant.",
       "emberfall": {
-        "description": "Un păianjen negru stă ghemuit într-un văl de umbră care i se lipește de trup. Trupul abia se deosebește de beznă până mișcă picioarele. Colții sfâșie carnea și mușcătura poate cufunda vederea victimei în întuneric.",
-        "minimum": "Un păianjen negru mare învăluit în umbre care se țin scai de el, înrudit cu puietul lui Uzzara."
+        "description": "Un păianjen negru stă ghemuit într-un văl de umbră care i se lipește de trup. Păianjenul abia se deosebește de beznă până mișcă picioarele. Colții lui sfâșie carnea, iar mușcătura îi poate lua victimei lumina ochilor.",
+        "minimum": "Un păianjen negru mare învăluit în umbre care i se lipesc de trup, înrudit cu puietul Uzzarei."
       }
     },
     "133": {
       "name": "Umbră",
+      "definite": "umbra",
+      "indefinite": "o umbră",
       "description": "Pare doar o adâncire a beznei, o pată de umbră care se mișcă în lumina slabă. Totuși, ceva te privește dinăuntru, poate odinioară un spirit viu căruia artele întunecate ale slujitorilor lui Morgoth i-au luat totul în afară de răutate și foame. Atingerea lui aduce o beznă pe care nicio flacără n-o poate risipi.",
       "minimum": "O pată de umbră în mișcare.",
       "emberfall": {
@@ -583,6 +699,8 @@
     },
     "134": {
       "name": "Șarpe de safir",
+      "definite": "șarpele de safir",
+      "indefinite": "un șarpe de safir",
       "description": "Un șarpe mare, străvechi și cumplit, cu solzi de safir strălucitor. Îl înconjoară un ger năprasnic și pe unde trece până și aerul încremenește și se răcește, ca și cum însăși iarna ar fi venit în aceste săli întunecoase.",
       "minimum": "Un șarpe mare, străvechi și cumplit, cu solzi de safir strălucitor.",
       "emberfall": {
@@ -591,7 +709,7 @@
     },
     "135": {
       "name": "Gilim, Uriașul din Eruman",
-      "description": "Din Eruman, ținuturile întunecate și înghețate de la sud de Valinor, a venit Gilim când Melkor și-a ridicat întâia oară stindardul. E un uriaș al iernii și lasă brumă în urmă. Suflarea lui îngheață aerul și pașii lui zguduie piatra. Mult l-a slujit pe Stăpânul Întunecat și multă vreme îi vor blestema numele locuitorii Nordului.",
+      "description": "Din Eruman, ținuturile întunecate și înghețate de la sud de Valinor, a venit Gilim când Melkor și-a ridicat întâia oară stindardul. E un uriaș al iernii și lasă brumă în urmă. Suflarea lui îngheață aerul și pașii lui zguduie piatra. Mult l-a slujit pe Stăpânul Întunericului și multă vreme îi vor blestema numele locuitorii Nordului.",
       "minimum": "Un uriaș din ținuturile Erumanului.",
       "emberfall": {
         "name": "Orrusk, Uriașul din Coroana Aridă",
@@ -601,6 +719,8 @@
     },
     "141": {
       "name": "Șarpe de rubin",
+      "definite": "șarpele de rubin",
+      "indefinite": "un șarpe de rubin",
       "description": "Un șarpe mare cu solzi de rubin strălucitor, înrudit cu vechii dragoni de foc. Asemenea lor, scuipă flăcări. Inelele lui răspândesc o căldură atât de mare încât piatra crapă și se deformează sub el.",
       "minimum": "Un șarpe mare cu solzi de rubin.",
       "emberfall": {
@@ -609,6 +729,8 @@
     },
     "142": {
       "name": "Groază târâtoare",
+      "definite": "groaza târâtoare",
+      "indefinite": "o groază târâtoare",
       "description": "Alunecă și se târăște iute spre tine lipită de podea, întruchipare a spaimei și a răutății corozive. Ghearele ei dizolvă deopotrivă carnea și piatra, iar groaza pe care o răspândește îți sfâșie mintea cu mult înainte să te ajungă.",
       "minimum": "O groază care se târăște pe jos.",
       "emberfall": {
@@ -617,10 +739,14 @@
     },
     "143": {
       "name": "Ringrauko",
+      "definite": "ringraukoul",
+      "indefinite": "un ringrauko",
       "description": "Unul dintre spiritele mai mici căzute cu Morgoth, acest Rauko și-a ales drept domeniu frigul în locul flăcării. Un frig greu îl învăluie, iar lama cu luciu palid din mâna lui soarbe căldura din tot ce atinge.",
       "minimum": "Un spirit căzut, aflat în slujba lui Morgoth.",
       "emberfall": {
         "name": "Strigoi al chiciurii",
+        "definite": "strigoiul chiciurii",
+        "indefinite": "un strigoi al chiciurii",
         "description": "Un strigoi al chiciurii poartă o lamă palidă prin pâcla cristalelor de gheață. În el, o comandă rămasă activă într-un dispozitiv de răcire a căpătat o formă ostilă. Frigul curge prin oțel în tot ce lovește, iar căldura îi destramă forma înghețată.",
         "minimum": "Un spirit căzut, aflat în slujba lui Varkesh."
       }
@@ -631,7 +757,7 @@
       "minimum": "Unii i-au numit pe Balrogi „Demonii Groazei”, dar niciunul nu inspiră atâta spaimă ca Delthaur.",
       "emberfall": {
         "name": "Cindrek, Demonul de Cenușă al Groazei",
-        "description": "Cindrek păzea echipele care săpau sub mașină. Demonul de cenușă încă vede în uneltele minerilor dovada nesupunerii. Focul aleargă pe sabie, biciul agață arme și groaza împrăștie lucrătorii înainte să-i ajungă.",
+        "description": "Cindrek păzea echipele care săpau sub mașinărie. Demonul de cenușă încă vede în uneltele minerilor dovada nesupunerii. Focul aleargă pe sabie, biciul agață arme și groaza împrăștie lucrătorii înainte să-i ajungă.",
         "minimum": "Unii i-au numit pe Demonii de Cenușă „Demonii Groazei”, dar niciunul nu inspiră atâta spaimă ca Cindrek."
       }
     },
@@ -647,6 +773,8 @@
     },
     "151": {
       "name": "Trol de peșteră",
+      "definite": "trolul de peșteră",
+      "indefinite": "un trol de peșteră",
       "description": "Un trol crescut în cele mai adânci gropi din Angband, unde lumina n-a ajuns niciodată. Are pielea cenușie ca piatra udă și membre groase și puternice modelate de veacuri de beznă apăsătoare. Se teme de lumină și tocmai de aceea luptă și mai sălbatic.",
       "minimum": "Un trol crescut în cele mai adânci gropi din Angband, unde lumina n-a ajuns niciodată.",
       "emberfall": {
@@ -656,6 +784,8 @@
     },
     "152": {
       "name": "Șarpe de smarald",
+      "definite": "șarpele de smarald",
+      "indefinite": "un șarpe de smarald",
       "description": "Un șarpe mare cu solzi de smarald strălucitor, crescut în adâncurile otrăvite unde stricăciunea lui Morgoth pătrunde în însuși pământul. Aburii nocivi din jurul lui pot veșteji carnea înainte măcar să lovească cu colții.",
       "minimum": "Un șarpe mare cu solzi de smarald.",
       "emberfall": {
@@ -664,14 +794,18 @@
     },
     "153": {
       "name": "Spectru sperjur",
-      "description": "Spiritul cuiva care a încălcat un jurământ sfânt și a fost osândit să rătăcească veșnic în întuneric. Tânjește fără încetare după căldura celor vii și atingerea lui soarbe toată vlaga. E atras de cei care au făcut legăminte și încearcă să-i tragă în propria osândă.",
+      "definite": "spectrul sperjur",
+      "indefinite": "un spectru sperjur",
+      "description": "Spiritul cuiva care a încălcat un jurământ sfânt și a fost osândit să rătăcească veșnic în întuneric. Acest spectru sperjur tânjește fără încetare după căldura celor vii și atingerea lui soarbe toată vlaga. E atras de cei care au făcut legăminte și încearcă să-i tragă în propria osândă.",
       "minimum": "Spiritul cuiva care a încălcat un jurământ sfânt și a fost osândit să rătăcească veșnic în întuneric.",
       "emberfall": {
-        "description": "Spectrul sperjur e o rămășiță a unui ritual de rechemare, silită să repete o promisiune pe care n-o mai înțelege. Întinde mâinile spre cei vii ca în căutarea unui martor. Atingerea lui provoacă o foame chinuitoare, iar cuvintele lui stăruitoare îl pot țintui pe ascultător până le aude din nou."
+        "description": "Spectrul sperjur e o rămășiță a unei rechemări, silită să repete o promisiune pe care n-o mai înțelege. Întinde mâinile spre cei vii ca în căutarea unui martor. Atingerea lui provoacă o foame chinuitoare, iar cuvintele lui stăruitoare îl pot țintui pe ascultător până le aude din nou."
       }
     },
     "154": {
       "name": "Motan războinic",
+      "definite": "motanul războinic",
+      "indefinite": "un motan războinic",
       "description": "Un războinic al curții lui Tevildo, acest motan uriaș umblă drept ca un om, deși niciun om nu-i poate egala iuțeala. Ghearele lungi ca niște coase sunt arme de o precizie cumplită. Se mișcă atât de mlădios încât abia poate fi urmărit.",
       "minimum": "Un motan uriaș, războinic la curtea lui Tevildo.",
       "emberfall": {
@@ -681,6 +815,8 @@
     },
     "161": {
       "name": "Șarpe de ametist",
+      "definite": "șarpele de ametist",
+      "indefinite": "un șarpe de ametist",
       "description": "Un șarpe mare ai cărui solzi de ametist aruncă luciri întunecate. Străbate sălile învăluit în umbre tot mai dese. Cei care îl zăresc în penumbră regretă adesea că l-au văzut, căci bezna îl urmează îndeaproape.",
       "minimum": "Un șarpe mare ai cărui solzi de ametist aruncă luciri întunecate.",
       "emberfall": {
@@ -689,26 +825,34 @@
     },
     "162": {
       "name": "Kemenrauko",
+      "definite": "kemenraukoul",
+      "indefinite": "un kemenrauko",
       "description": "Un spirit al pământului și al pietrei corupt de Morgoth pentru a-i păzi sălile din adâncuri. Trece prin stâncă la fel de ușor ca prin aer și loviturile lui pot sfărâma oțelul. Până și temeliile Angbandului îi ascultă voința.",
       "minimum": "Un spirit al pământului și al pietrei corupt de Morgoth pentru a-i păzi sălile din adâncuri.",
       "emberfall": {
         "name": "Strigoi de piatră",
-        "description": "Un strigoi de piatră se ridică din temelia avariată la prăbușirea mașinii. Trupul lui e alcătuit din pietre mereu în mișcare, ținute laolaltă de porunca de a reconstrui. Străpunge ziduri în loc să urmeze coridoarele și loviturile lui pot despica pământul.",
+        "definite": "strigoiul de piatră",
+        "indefinite": "un strigoi de piatră",
+        "description": "Un strigoi de piatră se ridică din temelia avariată la prăbușirea mașinăriei. Trupul lui e alcătuit din pietre mereu în mișcare, ținute laolaltă de porunca de a reconstrui. Străpunge ziduri în loc să urmeze coridoarele și loviturile lui pot despica pământul.",
         "minimum": "Un spirit al pământului și al pietrei corupt de Varkesh pentru a-i păzi sălile din adâncuri."
       }
     },
     "163": {
       "name": "Statuie grotescă",
+      "definite": "statuia grotescă",
+      "indefinite": "o statuie grotescă",
       "description": "„Acolo se înălțau făpturi uriașe ca niște troli ciopliți, imenși, tăiați din stâncă trăsnită în chipuri ce batjocoreau înfățișarea muritorilor. Monstruoase și amenințătoare, îngropate, se iveau tăcute la fiecare cotitură, în licăriri nestatornice ce izbucneau și piereau.”",
       "minimum": "O grozăvie monstruoasă aidoma unei statui.",
       "emberfall": {
-        "description": "O figură sculptată așteaptă între statui sparte, ghearele pe genunchii de piatră. Seamănă cu un trol cioplit de un sculptor care se pricepea mai bine să inspire teamă decât să redea anatomia. Se mișcă atunci când îți întorci privirea, lăsând șanțuri proaspete unde trebuia să fie piatră nemișcată."
+        "description": "O figură sculptată așteaptă între statui sparte, cu ghearele pe genunchii de piatră. Seamănă cu un trol cioplit de un sculptor care se pricepea mai bine să inspire teamă decât să redea anatomia. Se mișcă atunci când îți întorci privirea, lăsând șanțuri proaspete unde trebuia să fie piatră nemișcată."
       }
     },
     "164": {
-      "name": "Dragon de gheață tânăr",
-      "description": "Nu toți dragonii au darul focului, dar aici nici nu e nevoie. Coada biciuitoare, ghearele uriașe, dinții ascuțiți și mai ales ochii hipnotici… Când îi întâlnești privirea, simți cum voința ți se risipește ca ceața, prinsă în mrejele minții străvechi și cumplite a unui dragon.",
-      "minimum": "Un dragon de gheață tânăr.",
+      "name": "Dragon tânăr de gheață",
+      "definite": "dragonul tânăr de gheață",
+      "indefinite": "un dragon tânăr de gheață",
+      "description": "Nu toți dragonii au darul focului, dar aici nici nu e nevoie. Coada biciuitoare, ghearele uriașe, dinții ascuțiți și mai ales ochii hipnotici… Când îi întâlnești privirea, simți cum voința ți se risipește ca ceața și cazi în mrejele minții străvechi și cumplite a unui dragon.",
+      "minimum": "Un dragon tânăr de gheață.",
       "emberfall": {
         "description": "Tânărul dragon își apără încăperea și fără suflul arzător al unui cuptor. Ghearele grele și dinții lungi îi ajung de aproape. Ochii ficși sunt mai primejdioși decât ar lăsa să se creadă vârsta lui. Tulbură gândurile, trezesc spaima și țintuiesc prada."
       }
@@ -735,24 +879,32 @@
     },
     "167": {
       "name": "Nălucă",
+      "definite": "năluca",
+      "indefinite": "o nălucă",
       "description": "Un spectru fără trup, abia o fâșie de umbră care a căpătat formă. Ochii îi sunt două hăuri negre într-un chip desfigurat, iar frigul pe care îl răspândește îi vlăguiește pe cei vii. Trece prin ziduri de parcă n-ar exista.",
       "minimum": "Un spectru fără trup, abia o fâșie de umbră care a căpătat formă.",
       "emberfall": {
-        "description": "Chipul desfigurat al nălucii trece printr-un zid, urmat de restul siluetei abia vizibile. E una dintre rămășițele unui ritual de rechemare care nu mai deosebesc încăperile de coridoare. Mâinile ei răspândesc un frig dureros, iar atingerea lor slăbește puterea lăuntrică a celor vii."
+        "description": "Chipul desfigurat al nălucii trece printr-un zid, urmat de restul siluetei abia vizibile. E una dintre rămășițele unei rechemări care nu mai deosebesc încăperile de coridoare. Mâinile ei răspândesc un frig dureros, iar atingerea lor slăbește puterea lăuntrică a celor vii."
       }
     },
     "171": {
       "name": "Păianjen din Gorgoroth",
+      "definite": "păianjenul din Gorgoroth",
+      "indefinite": "un păianjen din Gorgoroth",
       "description": "Acest păianjen mare face parte din puietul lăsat de Nelumină, Ungoliant, în munții Ered Gorgoroth. Unii au ajuns spre nord până în Angband și s-au târât în cele mai întunecate cotloane ale cetății.",
       "minimum": "Un păianjen mare din puietul lui Ungoliant.",
       "emberfall": {
         "name": "Păianjen din Skadroun",
+        "definite": "păianjenul din Skadroun",
+        "indefinite": "un păianjen din Skadroun",
         "description": "Un păianjen mare își face cuib în conducte crăpate sub creste de bazalt. Nemișcarea lui pare atât de voită, încât ai crede că stă pe gânduri. Mușcătura zdrobitoare poate lăsa prada neajutorată. Își apără bezna cu deosebită ferocitate când lumina atinge pânza.",
-        "minimum": "Un păianjen mare din puietul lui Uzzara."
+        "minimum": "Un păianjen mare din puietul Uzzarei."
       }
     },
     "172": {
       "name": "Vârcolac superior",
+      "definite": "vârcolacul superior",
+      "indefinite": "un vârcolac superior",
       "description": "Un vârcolac monstruos, uriaș și viclean, poate cândva un războinic puternic înainte ca Sauron să-i închidă spiritul în trup de lup. Ochii îi lucesc de o inteligență cumplită și din colți îi picură venin ucigător.",
       "minimum": "Un vârcolac mare.",
       "emberfall": {
@@ -761,23 +913,29 @@
     },
     "173": {
       "name": "Șarpe de diamant",
+      "definite": "șarpele de diamant",
+      "indefinite": "un șarpe de diamant",
       "description": "Un șarpe mare apărat de solzi mai tari decât orice piatră din lumea muritorilor, ale căror fațete sclipesc în culorile curcubeului când le atinge lumina. Suflă foc, frig, otravă și umbră. Puține ființe vii îi pot egala cumplita versatilitate.",
       "minimum": "Un șarpe mare cu solzi irizați.",
       "emberfall": {
-        "description": "Solzi fațetați se suprapun ca bucăți din cea mai tare piatră a unui bijutier. În gura șarpelui se adună un amestec instabil de flăcări, ger, venin și beznă, toate izvorâte cândva din mașină. Pielea rezistă la foc, frig și otravă, avantaj și de aproape."
+        "description": "Solzi fațetați se suprapun ca bucăți din cea mai tare piatră a unui bijutier. În gura șarpelui se adună un amestec instabil de flăcări, ger, venin și beznă, toate izvorâte cândva din mașinărie. Pielea rezistă la foc, frig și otravă, ceea ce îl face primejdios și în lupta de aproape."
       }
     },
     "174": {
       "name": "Vampir inferior",
+      "definite": "vampirul inferior",
+      "indefinite": "un vampir inferior",
       "description": "Un slujitor al lui Thuringwethil care zboară prin beznă pe aripi mari de liliac, deși niciun liliac n-ar putea ascunde atâta răutate în privire. Mușcătura lui soarbe viața victimelor, lăsându-le reci și goale pe dinăuntru.",
       "minimum": "Un slujitor al lui Thuringwethil.",
       "emberfall": {
         "description": "O făptură slabă înaripată își strânge membrele lungi de liliac pe lângă trup. Vampirul inferior îi privește pe cei vii cu o foame care i-a rămas chiar și după ce a uitat cine era. Ghearele taie adânc și mușcătura lasă prada istovită și mai puțin rezistentă la răni.",
-        "minimum": "Un slujitor al lui Nerezza."
+        "minimum": "Un slujitor al Nerezzei."
       }
     },
     "175": {
       "name": "Motan asasin",
+      "definite": "motanul asasin",
+      "indefinite": "un motan asasin",
       "description": "Vânător tăcut al curții lui Tevildo, acest motan negru ca tăciunele se mișcă prin umbră de parcă s-ar fi născut din ea. Nevăzut și răbdător, trage din beznă săgeți nemiloase cu precizia calmă a celui ce a pândit și a ucis de multe ori.",
       "minimum": "Un motan negru de la curtea lui Tevildo.",
       "emberfall": {
@@ -787,11 +945,11 @@
     },
     "176": {
       "name": "Scatha Viermele",
-      "description": "Un dragon de gheață tânăr, lung și mlădios, încolăcit pe podeaua de piatră. Viclean pentru vârsta lui, Scatha a început deja să adune o comoară prin furt și omor. Neamul său nu are focul dragonilor Uruloki, dar ghearele îi sunt ascuțite și privirea îi ascunde o putere cumplită. Poate că într-o zi va ieși târâș din Angband să tulbure lumea de sus.",
-      "minimum": "Un dragon de gheață tânăr, lung și mlădios, încolăcit pe podeaua de piatră.",
+      "description": "Un dragon tânăr de gheață, lung și mlădios, încolăcit pe podeaua de piatră. Viclean pentru vârsta lui, Scatha a început deja să adune o comoară prin furt și omor. Neamul său nu are focul dragonilor Uruloki, dar ghearele îi sunt ascuțite și privirea îi ascunde o putere cumplită. Poate că într-o zi va ieși târâș din Angband să tulbure lumea de sus.",
+      "minimum": "Un dragon tânăr de gheață, lung și mlădios, încolăcit pe podeaua de piatră.",
       "emberfall": {
         "name": "Skareth Viermele",
-        "description": "Skareth se încolăcește peste comori de la stațiile de pompare și lăzi furate din convoaie. Tânărul dragon încă mai crește în camera cucerită. Bruma curge din fălci și privirea neclintită poate deruta, îngrozi sau țintui intrusul înainte să cadă ghearele."
+        "description": "Skareth se încolăcește peste comori de la stațiile de pompare și lăzi furate din convoaie. Tânărul dragon încă mai crește în camera cucerită. Bruma curge din fălci și privirea neclintită poate deruta, îngrozi sau țintui intrusul înainte ca ghearele să-l lovească."
       }
     },
     "177": {
@@ -805,15 +963,19 @@
       }
     },
     "181": {
-      "name": "Dragon de foc tânăr",
+      "name": "Dragon tânăr de foc",
+      "definite": "dragonul tânăr de foc",
+      "indefinite": "un dragon tânăr de foc",
       "description": "… pași nu auzi, deși pământul se cutremură când tânărul dragon își potoli setea și pârâul fumegă la poarta lui întunecată. Flăcările șuierară pe podeaua umedă și el muri singur în focul roșu. Oasele îi erau cenușă în noroiul fierbinte.",
-      "minimum": "Un dragon de foc tânăr.",
+      "minimum": "Un dragon tânăr de foc.",
       "emberfall": {
         "description": "Apa sfârâie sub greutatea tânărului dragon de foc. Ghearele zgârie podeaua udă și flăcări se scurg printre dinți când se întoarce spre un intrus. Păzește o comoară mică cu înverșunarea celui care abia a cunoscut plăcerea stăpânirii."
       }
     },
     "182": {
       "name": "Groază fulgerătoare",
+      "definite": "groaza fulgerătoare",
+      "indefinite": "o groază fulgerătoare",
       "description": "Nu mai mare decât un lup, dar mult mai iute, un vârtej de membre și răutate greu de înțeles. Nimeni nu știe ce gând rău a adus-o pe lume. Mușcătura rănește și umple mintea cu vedenii atât de cumplite încât însăși rațiunea se destramă.",
       "minimum": "O groază mică, cu multe membre.",
       "emberfall": {
@@ -822,6 +984,8 @@
     },
     "183": {
       "name": "Spectru",
+      "definite": "spectrul",
+      "indefinite": "un spectru",
       "description": "O siluetă de neant sub o mantie, poate cândva om sau elf, acum de nerecunoscut din pricina necromanției lui Gorthaur, cel mai mare slujitor al lui Morgoth. Fără nas, adulmecă aerul în toate părțile, atrasă de căldura celor vii. Atingerea ei aduce o beznă ce pătrunde până în suflet, iar voința ei poate lăsa victima neputincioasă ca în mormânt.",
       "minimum": "O siluetă de neant sub o mantie, poate cândva om sau elf.",
       "emberfall": {
@@ -830,20 +994,24 @@
     },
     "184": {
       "name": "Ururauko",
+      "definite": "ururaukoul",
+      "indefinite": "un ururauko",
       "description": "Un spirit al focului întrupat într-o formă cumplită, abia deslușită în vâlvătaie. Ca Arien, cea care călăuzește Soarele, a fost un spirit al flăcării, dar a ales să-l urmeze pe Melkor în tinerețea Lumii și acum focul lui slujește doar nimicirii.",
       "minimum": "Un spirit al focului întrupat într-o formă cumplită, abia deslușită în vâlvătaie.",
       "emberfall": {
         "name": "Strigoi al jarului",
+        "definite": "strigoiul jarului",
+        "indefinite": "un strigoi al jarului",
         "description": "Un strigoi al jarului arde cu căldura concentrată a unei camere de aprindere defecte. O inteligență ostilă persistă în flacăra schimbătoare, împingând-o spre orice întrerupe vechea secvență de aprindere. Loviturile ard carnea, dar gerul puternic destramă forma arzătoare."
       }
     },
     "185": {
       "name": "Tevildo, Prințul Pisicilor",
-      "description": "Tevildo, domnul și stăpânul tuturor pisicilor, este un duh puternic din lumea zânelor aflat în slujba lui Melko. În cetatea lui chinuie mulți sclavi, iar ura lui față de Câinele din Valinor e legendară. O parte din putere îi vine de la zgarda de aur de la gât, în care e închisă o vrajă. Cât o poartă, nimeni nu-l poate învinge.",
+      "description": "Tevildo, domnul și stăpânul tuturor pisicilor, este un duh puternic din lumea zânelor aflat în slujba lui Melko. În cetatea lui chinuie mulți captivi, iar ura lui față de Câinele din Valinor e legendară. O parte din putere îi vine de la zgarda de aur de la gât, în care e închisă o vrajă. Cât o poartă, nimeni nu-l poate învinge.",
       "minimum": "Tevildo, domnul și stăpânul tuturor pisicilor, este un duh puternic din lumea zânelor aflat în slujba lui Melko.",
       "emberfall": {
         "name": "Razzek, Prințul Pisicilor",
-        "description": "Razzek poartă o zgardă de aur comandată ultimilor bijutieri din cartierul grânarelor. A transformat rezervele de hrană în influență și gărzile în curteni. Când nu mai e loc de tocmeală, își impune autoritatea cu ghearele lui iuți și cu iscusința nemiloasă de a găsi orice loc neapărat de armură. Ocolește rivalii cu ușurința prădătorului.",
+        "description": "Razzek poartă o zgardă de aur comandată ultimilor bijutieri din cartierul grânarelor. A transformat rezervele de hrană în influență și gărzile în curteni. Când nu mai e loc de tocmeală, își impune autoritatea cu ghearele lui iuți și cu iscusința nemiloasă de a găsi orice loc lăsat descoperit de armură. Ocolește rivalii cu ușurința prădătorului.",
         "minimum": "Razzek, domnul și stăpânul tuturor pisicilor, este un duh puternic din lumea zânelor aflat în slujba lui Varkesh."
       }
     },
@@ -859,6 +1027,8 @@
     },
     "191": {
       "name": "Șarpe străvechi de safir",
+      "definite": "șarpele străvechi de safir",
+      "indefinite": "un șarpe străvechi de safir",
       "description": "Acest șarpe uriaș stă încolăcit în adâncurile înghețate din Angband încă dinaintea primului răsărit al Soarelui. Solzii de safir lucesc de un ger lăuntric și aerul din jur se cristalizează în particule sclipitoare. Suflarea lui poate îngheța pe loc un războinic cu armură cu tot.",
       "minimum": "Acest șarpe uriaș stă încolăcit în adâncurile înghețate din Angband încă dinaintea primului răsărit al Soarelui.",
       "emberfall": {
@@ -868,6 +1038,8 @@
     },
     "192": {
       "name": "Trol de gardă",
+      "definite": "trolul de gardă",
+      "indefinite": "un trol de gardă",
       "description": "Cei mai mari și mai rezistenți troli sunt aleși în garda personală a lui Gothmog, marele căpitan din Angband. Instruiți neîncetat pentru război, poartă armuri făurite în forjele din adâncuri și arme ce pot sfărâma piatra. Numai moartea îi poate opri.",
       "minimum": "Un trol din garda personală a lui Gothmog.",
       "emberfall": {
@@ -877,15 +1049,19 @@
     },
     "193": {
       "name": "Vampir",
+      "definite": "vampirul",
+      "indefinite": "un vampir",
       "description": "O făptură de coșmar din neamul vampirilor, slujitori ai lui Sauron ce sălășluiesc în beznă. Aripile de liliac o poartă în tăcere prin săli, iar mușcătura ei soarbe forța și vitalitatea victimelor.",
       "minimum": "O făptură de coșmar din neamul vampirilor, slujitori ai lui Sauron ce sălășluiesc în beznă.",
       "emberfall": {
-        "description": "Un vampir planează de-a lungul coridorului cu aripile sale întunecate ca de piele. Ghearele pot deschide răni lungi, dar privirea lui flămândă rămâne ațintită asupra gâtului prăzii. Mușcătura reduce forța și rezistența prăzii.",
+        "description": "Un vampir planează de-a lungul coridorului pe aripi întunecate, pieloase. Ghearele pot deschide răni lungi, dar privirea lui flămândă rămâne ațintită asupra gâtului prăzii. Prin mușcătură îi slăbește atât forța, cât și rezistența.",
         "minimum": "O făptură de coșmar din neamul vampirilor, slujitori ai lui Sareth ce sălășluiesc în beznă."
       }
     },
     "194": {
       "name": "Lucru fără nume",
+      "definite": "lucrul fără nume",
+      "indefinite": "un lucru fără nume",
       "description": "„Mult, mult mai jos de cele mai adânci săpături ale piticilor, lucruri fără nume rod lumea…” Asemenea unei larve uriașe, își croiește drum devorând rădăcinile pământului.",
       "minimum": "Un lucru fără nume ca o larvă imensă.",
       "emberfall": {
@@ -898,55 +1074,65 @@
       "minimum": "Un dragon de foc care adună comori furate.",
       "emberfall": {
         "name": "Ravaz cel Auriu",
-        "description": "Solzii aurii ai lui Ravaz poartă zgârieturi de la strecurarea prin gurile de aerisire ale vistieriei. A strâns într-un cuib strălucitor monede și piese de metal smulse din clădirile cartierelor părăsite. Dragonul înaripat îl apără cu foc și o privire care tulbură mintea sau lasă hoțul neajutorat."
+        "description": "Ravaz și-a zgâriat solzii aurii strecurându-se prin gurile de aerisire ale vistieriei. A strâns într-un cuib strălucitor monede și piese de metal smulse din clădirile cartierelor părăsite. Dragonul înaripat îl apără cu foc și o privire care tulbură mintea sau lasă hoțul neajutorat."
       }
     },
     "196": {
       "name": "Maeglin, Trădătorul Gondolinului",
-      "description": "Fiul lui Eol, Elful Întunecat, și al lui Aredhel din Gondolin, Maeglin a ajuns la mare cinste în sfatul regelui Turgon. Însă o dorință interzisă pentru Idril Celebrindal îi mistuia inima. Prins de Morgoth, a dezvăluit unde se ascundea Gondolinul, în schimbul făgăduinței că va primi putere și o va lua de soție pe Idril. Trădarea a osândit cea mai frumoasă cetate a elfilor. De atunci bezna din inima lui s-a tot adâncit.",
-      "minimum": "Fiul lui Eol, Elful Întunecat, și al lui Aredhel din Gondolin, Maeglin a ajuns la mare cinste în sfatul regelui Turgon.",
+      "description": "Fiul lui Eöl, Elful Întunecat, și al lui Aredhel din Gondolin, Maeglin a ajuns la mare cinste în sfatul regelui Turgon. Însă o dorință interzisă pentru Idril Celebrindal îi mistuia inima. Prins de Morgoth, a dezvăluit unde se ascundea Gondolinul, în schimbul făgăduinței că va primi putere și o va lua de soție pe Idril. Trădarea a osândit cea mai frumoasă cetate a elfilor. De atunci bezna din inima lui s-a tot adâncit.",
+      "minimum": "Fiul lui Eöl, Elful Întunecat, și al lui Aredhel din Gondolin, Maeglin a ajuns la mare cinste în sfatul regelui Turgon.",
       "emberfall": {
         "name": "Ossresar, Trădătorul de la Cheiul Aster",
         "description": "Ossresar a proiectat ușile de inspecție de la Cheiul Aster și apoi a vândut copii ale cheilor agenților regentului. A primit un loc în Tezaur, unde fiecare coridor îi amintește cât valorează o încuietoare. Lovește cu precizie nemiloasă și ripostează pe loc când adversarul ratează.",
-        "minimum": "Fiul lui Zavrek, Elful Întunecat, și al lui Perya de la Cheiul Aster, Ossresar a ajuns la mare cinste în sfatul regelui Darsen."
+        "minimum": "Fiul lui Zavrek, Elful Întunecat, și al Peryei de la Cheiul Aster, Ossresar a ajuns la mare cinste în sfatul regelui Darsen."
       }
     },
     "201": {
       "name": "Șarpe străvechi de rubin",
-      "description": "Șarpele a crescut până la dimensiuni uriașe încălzindu-se în cuptoarele din Angband încă din tinerețea lumii. Are solzi de rubin ce par luminați dinăuntru. Firișoare de fum se înalță din nări și căldura cumplită pe care o răspândește face până și respirația dureroasă.",
+      "definite": "șarpele străvechi de rubin",
+      "indefinite": "un șarpe străvechi de rubin",
+      "description": "Șarpele se încălzește în cuptoarele Angbandului din tinerețea lumii și a crescut nespus de mare. Are solzi de rubin ce par luminați dinăuntru. Firișoare de fum se înalță din nări și căldura cumplită pe care o răspândește face până și respirația dureroasă.",
       "minimum": "Un șarpe străvechi cu solzi de rubin.",
       "emberfall": {
         "description": "Fumul desenează fisuri între solzii de rubin încinși ai șarpelui imens. Ani lungi a crescut lângă canalele cuptoarelor, hrănit de căldura pe care alte făpturi o evită. Mușcătura arzătoare și răsuflările adânci de foc fac apropierea de inelele late primejdioasă."
       }
     },
     "202": {
-      "name": "Mare dragon de gheață",
+      "name": "Dragon mare de gheață",
+      "definite": "dragonul mare de gheață",
+      "indefinite": "un dragon mare de gheață",
       "description": "Un dragon de gheață străvechi și uriaș, la fel de ucigător ca dragonii Uruloki chiar și fără focul lor. Privirea hipnotică poate țintui prada pe loc, iar ghearele și colții i-au ucis pe nenumărați războinici. Veacurile lungi de beznă i-au dat o viclenie dincolo de înțelegerea muritorilor.",
       "minimum": "Un dragon de gheață străvechi și uriaș.",
       "emberfall": {
-        "description": "Un dragon imens veghează o cameră lustruită de trecerea sa. Timpul i-a ascuțit viclenia alături de gheare și colți. Răbdării reci i se alătură o privire care împrăștie gândurile, umple mintea de spaimă sau țintuiește victima."
+        "description": "Un dragon imens veghează o cameră lustruită de trecerea sa. Cu timpul a devenit mai viclean, iar ghearele și colții i s-au ascuțit. Răbdării reci i se alătură o privire care împrăștie gândurile, umple mintea de spaimă sau țintuiește victima."
       }
     },
     "203": {
       "name": "Străjer tăcut",
+      "definite": "străjerul tăcut",
+      "indefinite": "un străjer tăcut",
       "description": "Păreau niște făpturi mari așezate pe tronuri. Fiecare avea trei trupuri unite și trei capete îndreptate în afară, înăuntru și de-a curmezișul porții. Capetele aveau chipuri de vultur pleșuv și pe genunchii mari se odihneau mâini ca niște gheare. Păreau sculptate în blocuri uriașe de piatră, nemișcate și totuși conștiente. Un spirit cumplit de veghe răuvoitoare sălășluia în ele. Recunoșteau un dușman. Văzut sau nevăzut, nimeni nu putea trece neobservat. Îl împiedicau să intre sau să scape.",
       "minimum": "O făptură tăcută așezată pe un tron.",
       "emberfall": {
-        "description": "Trei trupuri de piatră unite stau pe prag, fiecare cu chipul coroiat întors spre altă cale de acces. Mâini cu gheare se odihnesc pe genunchii pe care îi au în comun. Străjerul nu-și părăsește locul, dar o conștiință cumplită locuiește în sculptură, gata să țipe când vede un străin."
+        "description": "Trei trupuri de piatră unite stau pe prag, fiecare cu chipul coroiat întors spre altă cale de acces. Mâini cu gheare se odihnesc pe genunchii lor comuni. Străjerul nu-și părăsește locul, dar o conștiință cumplită locuiește în sculptură, gata să țipe când vede un străin."
       }
     },
     "204": {
       "name": "Gwathrauko",
+      "definite": "gwathraukoul",
+      "indefinite": "un gwathrauko",
       "description": "Un Rauko al umbrei și al beznei, dintre primele spirite căzute când Melkor și-a ridicat stindardul sfidându-l pe Ilúvatar. Trece prin săli ca un neant târâtor și atingerea lui aduce o beznă atât de adâncă încât nici torțele nu pot arde în ea.",
       "minimum": "Un spirit căzut al umbrei.",
       "emberfall": {
         "name": "Strigoi al umbrei",
+        "definite": "strigoiul umbrei",
+        "indefinite": "un strigoi al umbrei",
         "description": "Un strigoi al umbrei prinde contur în jurul unui ecran de întunecare părăsit. Pe suprafața lui nu se vede nicio reflexie, ci doar o beznă adâncă, în mișcare. Acea beznă rănește unde lovește și lumina puternică roade forma instabilă."
       }
     },
     "205": {
       "name": "Draugluin, Părintele Vârcolacilor",
-      "description": "Părintele tuturor vârcolacilor, Draugluin a fost crescut de Morgoth în gropile din Angband și dat lui Sauron drept căpetenie a oștilor de lupi. A trăit pe Insula Vârcolacilor, cel mai mare și mai cumplit din neamul său, până când l-a doborât Huan din Valinor. Moartea nu l-a putut ține mult pe acest slujitor al Stăpânului Întunecat și acum bântuie din nou aceste săli.",
+      "description": "Părintele tuturor vârcolacilor, Draugluin a fost crescut de Morgoth în gropile din Angband și dat lui Sauron drept căpetenie a oștilor de lupi. A trăit pe Insula Vârcolacilor, cel mai mare și mai cumplit din neamul său, până când l-a doborât Huan din Valinor. Moartea nu l-a putut ține mult pe acest slujitor al Stăpânului Întunericului și acum bântuie din nou aceste săli.",
       "minimum": "Părintele vârcolacilor.",
       "emberfall": {
         "name": "Grozhak, Părintele Vârcolacilor",
@@ -955,25 +1141,29 @@
     },
     "206": {
       "name": "Vallach, Balrogul Flăcării Subite",
-      "description": "Vallach s-a numărat printre Balrogii care au năvălit în Dagor Bragollach, Bătălia Flăcării Subite, când râuri de foc au curs din Thangorodrim. Făptură uriașă învăluită în flacără și umbră, se mișcă înspăimântător de repede și îi seceră cu toporul aprins pe toți din cale înainte să ridice armele. E în mânia lui un avânt ce pare menit să-l poarte într-o zi, alături de un senior de aur, spre aceeași pieire.",
+      "description": "Vallach s-a numărat printre Balrogii care au năvălit în Dagor Bragollach, Bătălia Flăcării Subite, când râuri de foc au curs din Thangorodrim. Făptură uriașă învăluită în flacără și umbră, se mișcă înspăimântător de repede și îi seceră cu securea în flăcări pe toți din cale înainte să ridice armele. E în mânia lui un avânt ce pare menit să-l poarte într-o zi, alături de un senior de aur, spre aceeași pieire.",
       "minimum": "Vallach, Balrogul Flăcării Subite.",
       "emberfall": {
         "name": "Verrusk, Demonul de Cenușă al Flăcării Subite",
-        "description": "Verrusk a fost prins în izbucnirea de foc ce a distrus comenzile cuptoarelor sudice. Demonul de cenușă încă se mișcă cu graba unui operator care se luptă cu o avarie. Toporul aprins și biciul care smulge armele din mâini îi deschid calea unei sarcini ce nu mai poate fi încheiată.",
+        "description": "Verrusk a fost prins în izbucnirea de foc ce a distrus comenzile cuptoarelor sudice. Demonul de cenușă încă se mișcă cu graba unui operator care se luptă cu o avarie. Securea în flăcări și biciul care smulge armele din mâini îi deschid calea unei sarcini ce nu mai poate fi încheiată.",
         "minimum": "Verrusk, Demonul de Cenușă al Flăcării Subite."
       }
     },
     "211": {
       "name": "Păianjen străvechi",
-      "description": "Unul dintre cei mai vechi urmași în viață ai lui Ungoliant, Țesătoarea Beznelor, acest păianjen a crescut uriaș și viclean de-a lungul anilor fără număr. Din trupul umflat îi picură un venin atât de puternic încât și dragonii se tem de mușcătura lui. Pândește în întuneric încă dinainte de întâiul răsărit al Soarelui.",
+      "definite": "păianjenul străvechi",
+      "indefinite": "un păianjen străvechi",
+      "description": "Unul dintre cei mai vechi urmași în viață ai lui Ungoliant, Țesătoarea Beznelor, acest păianjen a ajuns uriaș și viclean de-a lungul anilor fără număr. Din trupul umflat îi picură un venin atât de puternic încât și dragonii se tem de mușcătura lui. Pândește în întuneric încă dinainte de întâiul răsărit al Soarelui.",
       "minimum": "Un păianjen străvechi din puietul lui Ungoliant.",
       "emberfall": {
         "description": "Abdomenul păianjenului străvechi atinge podeaua când își mută greutatea uriașă. Anii de vânătoare l-au învățat răbdarea și prețul unei intrări strâmte. Veninul se adună pe colți și trupul puternic poate sparge o ușă care îi desparte teritoriul.",
-        "minimum": "Un păianjen străvechi din puietul lui Uzzara."
+        "minimum": "Un păianjen străvechi din puietul Uzzarei."
       }
     },
     "212": {
       "name": "Șarpe străvechi de smarald",
+      "definite": "șarpele străvechi de smarald",
+      "indefinite": "un șarpe străvechi de smarald",
       "description": "Cel mai mare dintre șerpii veninoși crescuți în gropile cele mai adânci din Angband, cu solzi de smarald ce lucesc bolnăvicios în penumbră. Se mișcă într-un nor învolburat de vapori otrăvitori atât de dens încât poate fi de ajuns să respiri lângă el ca să te îmbolnăvești și să mori.",
       "minimum": "Un șarpe imens cu solzi de smarald.",
       "emberfall": {
@@ -982,6 +1172,8 @@
     },
     "213": {
       "name": "Senior al vampirilor",
+      "definite": "seniorul vampirilor",
+      "indefinite": "un senior al vampirilor",
       "description": "Un vampir străvechi de mare putere, grațios și cumplit. Poate că a slujit-o chiar pe Thuringwethil înainte de căderea ei. Ochii lui negri văd în orice ființă vie o pradă și atingerea lui soarbe însăși esența vieții.",
       "minimum": "Un vampir străvechi de mare putere, grațios și cumplit.",
       "emberfall": {
@@ -990,7 +1182,7 @@
     },
     "214": {
       "name": "Dagorhir, Năpasta Elfilor",
-      "description": "Dagorhir îi întrece în înălțime până și pe cei mai puternici troli, îmbrăcat în plăci de fier făurite în Angband. A câștigat numele de Năpasta Elfilor în Nirnaeth Arnoediad, unde ciocanul lui uriaș a zdrobit nenumărați fii ai elfilor Eldar. Acum conduce patrulele temutei Gărzi a Trolilor prin sălile adânci, iar pașii lui îi îngrozesc pe toți cei ce-i aud.",
+      "description": "Dagorhir îi întrece în înălțime până și pe cei mai puternici troli, îmbrăcat în plăci de fier lucrate în forjele Angbandului. A câștigat numele de Năpasta Elfilor în Nirnaeth Arnoediad, unde ciocanul lui uriaș a zdrobit nenumărați fii ai elfilor Eldar. Acum conduce patrulele temutei Gărzi a Trolilor prin sălile adânci, iar pașii lui îi îngrozesc pe toți cei ce-i aud.",
       "minimum": "Un trol uriaș îmbrăcat în fier.",
       "emberfall": {
         "name": "Drazken, Năpasta Elfilor",
@@ -999,7 +1191,7 @@
     },
     "215": {
       "name": "Gostir cel cu Privirea Cumplită",
-      "description": "Dintre dragonii de gheață ai Nordului, Gostir e cel mai temut pentru privirea lui cumplită. Cei ce-i întâlnesc ochii rămân țintuiți ca de lanțuri nevăzute, neputincioși să fugă de moartea ce se apropie. Deși îi lipsește focul rudelor sale, privirea lui hipnotică a făcut mai multe victime decât mulți dragoni care scuipă flăcări.",
+      "description": "Dintre dragonii de gheață ai Nordului, Gostir e cel mai temut pentru privirea lui cumplită. Cei ce-i întâlnesc ochii rămân țintuiți ca de lanțuri nevăzute, neputincioși să fugă de moartea ce se apropie. Deși îi lipsește focul rudelor sale, prin privirea lui hipnotică a răpus mai mulți dușmani decât au izbutit mulți dintre dragonii care scuipă flăcări.",
       "minimum": "Gostir, un dragon de gheață din Nord.",
       "emberfall": {
         "name": "Ozhar cel cu Privirea Cumplită",
@@ -1009,6 +1201,8 @@
     },
     "221": {
       "name": "Șarpe străvechi de ametist",
+      "definite": "șarpele străvechi de ametist",
+      "indefinite": "un șarpe străvechi de ametist",
       "description": "Bezna se lipește de acest șarpe străvechi ca un giulgiu viu. Solzii de ametist par să soarbă puțina lumină ce ajunge în aceste adâncuri și umbrele se îndesesc pe unde trece. Până și ochii ageri îi deslușesc cu greu adevărata formă înainte să-i simți colții.",
       "minimum": "Bezna se lipește de acest șarpe străvechi ca un giulgiu viu.",
       "emberfall": {
@@ -1016,7 +1210,9 @@
       }
     },
     "222": {
-      "name": "Mare dragon de foc",
+      "name": "Dragon mare de foc",
+      "definite": "dragonul mare de foc",
+      "indefinite": "un dragon mare de foc",
       "description": "Un mare Uruloki, dragon de foc din Angband, ajuns uriaș și cumplit după veacuri de măcel. Suflarea lui e un șuvoi de flăcări ce poate topi piatra, iar solzii îi lucesc precum jăraticul. A strâns o comoară vrednică de puterea lui cumplită, căci cine ar îndrăzni să înfrunte un Dragon?",
       "minimum": "Un mare Uruloki, dragon de foc din Angband, ajuns uriaș și cumplit după veacuri de măcel.",
       "emberfall": {
@@ -1026,10 +1222,14 @@
     },
     "223": {
       "name": "Hithrauko",
+      "definite": "hithraukoul",
+      "indefinite": "un hithrauko",
       "description": "Un Rauko al ceții și al aerului otrăvit, unul dintre cei mai subtili slujitori ai lui Morgoth. Plutește nevăzut prin sălile din Angband, o miasmă de răutate ce se strecoară încet. Cei pe care îi cuprinde au vedenii atât de cumplite încât mintea li se sparge ca sticla.",
       "minimum": "Un Rauko al ceții.",
       "emberfall": {
         "name": "Strigoi al ceții",
+        "definite": "strigoiul ceții",
+        "indefinite": "un strigoi al ceții",
         "description": "Un strigoi al ceții se strecoară printr-o ușă închisă fără să arate un trup solid. Format în jurul unui dispozitiv defect de control al aburului, poartă încă reziduurile primejdioase ale camerei. Vedenii vii și derutante îi copleșesc pe cei învăluiți de curentul nevăzut.",
         "minimum": "Un strigoi al ceții."
       }
@@ -1041,7 +1241,7 @@
       "emberfall": {
         "name": "Trevethor, Păianjenul Întunericului",
         "description": "Trevethor a ocupat o cameră de serviciu întunecată după retragerea apelor și a pecetluit intrările cu mătase veche. Acest păianjen uriaș așteaptă îndelung în tăcere o pradă pe măsură. Mușcătura lasă victimele neajutorate și lumina puternică o întărâtă pe păzitoarea acestui adăpost adânc.",
-        "minimum": "Trevethor, fiica lui Uzzara, e un păianjen monstruos."
+        "minimum": "Trevethor, fiica Uzzarei, e un păianjen monstruos."
       }
     },
     "225": {
@@ -1056,14 +1256,18 @@
     },
     "231": {
       "name": "Șarpe străvechi de diamant",
+      "definite": "șarpele străvechi de diamant",
+      "indefinite": "un șarpe străvechi de diamant",
       "description": "Cel mai puternic dintre șerpii uriași, apărat de solzi de diamant pe care nicio lamă făurită de mâini muritoare nu-i poate tăia. Culorile curcubeului sclipesc și se schimbă pe coastele lui când suflă pe rând foc, frig, otravă și umbră. Se spune că e la fel de vechi ca Angband.",
       "minimum": "Un șarpe mare cu solzi de diamant.",
       "emberfall": {
-        "description": "Solzii șarpelui imens formează un mozaic de fațete tari și colorate. A supraviețuit ciclurilor de căldură, ger și scurgeri chimice ale mașinii și reunește primejdiile în suflare. Foc, frig, otravă și beznă ies pe rând din aceleași fălci puternice."
+        "description": "Solzii șarpelui imens formează un mozaic de fațete tari și colorate. A supraviețuit ciclurilor de căldură, ger și scurgeri chimice ale mașinăriei. Toate aceste primejdii se regăsesc acum în suflarea sa. Foc, frig, otravă și beznă ies pe rând din aceleași fălci puternice."
       }
     },
     "232": {
       "name": "Groază neînduplecată",
+      "definite": "groaza neînduplecată",
+      "indefinite": "o groază neînduplecată",
       "description": "N-ai idee ce ar fi putut crea făptura ce se împleticește spre tine, dacă făptură e cuvântul potrivit. Ai impresia că se devorează fără încetare și totuși nu se micșorează deloc. E greu de închipuit cum ai putea ucide așa ceva.",
       "minimum": "O grozăvie de nerecunoscut.",
       "emberfall": {
@@ -1072,21 +1276,21 @@
     },
     "233": {
       "name": "Ancalagon cel Negru",
-      "description": "Din gropile din Angband au ieșit dragonii înaripați, nemaivăzuți până atunci, și atât de bruscă și de nimicitoare a fost năvala acelei flote cumplite încât oastea Valarilor a fost împinsă înapoi, căci dragonii veneau cu tunete mari, fulgere și o furtună de foc.",
+      "description": "Din gropile Angbandului au ieșit dragonii înaripați, nemaivăzuți până atunci, și atât de bruscă și de nimicitoare a fost năvala acelei flote cumplite încât oastea Valarilor a fost împinsă înapoi, căci dragonii veneau cu tunete mari, fulgere și o furtună de foc.",
       "minimum": "Un dragon înaripat colosal.",
       "emberfall": {
         "name": "Vorrakash cel Negru",
-        "description": "Vorrakash cuibărește într-un puț ce elibera suprapresiunile cele mai mari ale mașinii care controla vremea. Aripi întunecate uriașe poartă dragonul prin deschidere cu vuietul unui atelier de vele care se prăbușește. Focul curge din fălci și comoara include piese smulse din mașinării mai mari decât o poartă de cetate."
+        "description": "Vorrakash cuibărește într-un puț prin care se elibera odinioară presiunea când mașinăria vremii era suprasolicitată. Aripi întunecate uriașe poartă dragonul prin deschidere cu vuietul unui atelier de vele care se prăbușește. Focul curge din fălci și comoara include piese smulse din mașinării mai mari decât o poartă de cetate."
       }
     },
     "234": {
       "name": "Thuringwethil, Vampira Mesageră",
       "description": "Thuringwethil, Femeia Umbrei Tainice, poartă solii între Sauron din Tol-in-Gaurhoth și Morgoth din Angband. Niciun alt vampir nu o întrece în putere. Poartă o piele de liliac cu țepi de fier ce-i dă puterea de a zbura. Frumusețea ei ascunde o foame cumplită și ghearele ei au sfâșiat beregățile multora care s-au lăsat amăgiți de farmecul înfățișării sale.",
-      "minimum": "O vampiră mesageră în slujba lui Sauron și Morgoth.",
+      "minimum": "O vampiră mesageră în slujba lui Sauron și a lui Morgoth.",
       "emberfall": {
         "name": "Nerezza, Vampira Mesageră",
-        "description": "Nerezza ducea cândva porunci pecetluite între sălile de comandă ale mașinii și cetățile mareelor. Vampira încă poartă harnașamentul înaripat cu țepi de fier pe care l-a primit ca mesageră. Zâmbetul politicos îi ascunde foamea. Când o întâlnire ia o întorsătură potrivnică, îi pune capăt cu ghearele ascuțite și cu o mușcătură care secătuiește toate puterile victimei.",
-        "minimum": "O vampiră mesageră în slujba lui Sareth și Varkesh."
+        "description": "Nerezza ducea cândva porunci pecetluite între sălile de comandă ale mașinăriei și cetățile mareelor. Vampira încă poartă harnașamentul înaripat cu țepi de fier pe care l-a primit ca mesageră. Zâmbetul politicos îi ascunde foamea. Când o întâlnire ia o întorsătură potrivnică, îi pune capăt cu ghearele ascuțite și cu o mușcătură care secătuiește toate puterile victimei.",
+        "minimum": "O vampiră mesageră în slujba lui Sareth și a lui Varkesh."
       }
     },
     "241": {
@@ -1095,7 +1299,7 @@
       "minimum": "Gothmog, Seniorul Balrogilor, e marele căpitan din Angband și mareșalul oștilor lui Morgoth.",
       "emberfall": {
         "name": "Korrav, Marele Căpitan al Demonilor de Cenușă",
-        "description": "Korrav conducea echipele de intervenție ale regentului înainte ca acestea să devină o armată. Marele căpitan al demonilor de cenușă poartă o armură înnegrită de zecile de ani petrecuți lângă mașină. Cu arma în flăcări și cu biciul care agață armele, impune singurul ordin pe care îl mai recunoaște. Interiorul Tezaurului trebuie apărat, orice ar mai fi în viață dincolo de el.",
+        "description": "Korrav conducea echipele de intervenție ale regentului înainte ca acestea să devină o armată. Marele căpitan al demonilor de cenușă poartă o armură înnegrită de zecile de ani petrecuți lângă mașinărie. Cu arma în flăcări și cu biciul care agață armele, impune respectarea ultimei porunci pe care o mai recunoaște. Interiorul Tezaurului trebuie apărat, indiferent cine mai trăiește dincolo de el.",
         "minimum": "Korrav, Seniorul Demonilor de Cenușă, e marele căpitan al Tezaurului din Karth și mareșalul oștilor lui Varkesh."
       }
     },
@@ -1114,7 +1318,7 @@
       "minimum": "Un dragon mare cunoscut drept Înșelătorul.",
       "emberfall": {
         "name": "Drazhul Înșelătorul",
-        "description": "Drazhul a luat în stăpânire canalele de scurgere a materiei topite din mașină și a făcut din căldura lor centrul teritoriului. Solzi aurii acoperă un trup masiv, fără aripi. Ochii nemișcați trădează o inteligență ascuțită. Flacăra și dinții încinși sunt de temut, dar puterea de a deruta, îngrozi și țintui prada face ca judecata să fie la fel de importantă ca și curajul."
+        "description": "Drazhul a luat în stăpânire canalele de scurgere a materiei topite din mașinărie și a făcut din căldura lor centrul teritoriului. Solzi aurii acoperă un trup masiv, fără aripi. Ochii nemișcați trădează o inteligență ascuțită. Flacăra și dinții încinși sunt de temut, dar puterea de a deruta, îngrozi și țintui prada face ca judecata să fie la fel de importantă ca și curajul."
       }
     },
     "244": {
@@ -1124,11 +1328,13 @@
       "emberfall": {
         "name": "Sareth, Slujitorul lui Varkesh",
         "description": "Sareth a condus experimente de legare a memoriei înainte să-și transfere mintea într-un lup mare de vânătoare. Colți otrăviți și gheare puternice slujesc inteligența ce a conceput procedeul. Poate lăsa un dușman neajutorat și cântecul poruncitor se hrănește din disciplina pe care o impunea cândva cu forța celor supuși experimentelor sale.",
-        "minimum": "Cel dintâi slujitor al lui Varkesh, cândva paznic al mașinii lui Korren."
+        "minimum": "Cel dintâi slujitor al lui Varkesh, cândva păzitor al mașinăriei lui Korren."
       }
     },
     "245": {
       "name": "Dragon de gheață zburător",
+      "definite": "dragonul de gheață zburător",
+      "indefinite": "un dragon de gheață zburător",
       "description": "Urmaș palid al neamului înaripat al lui Ancalagon, acest dragon de gheață străbate bezna pe aripi albe uriașe. Bruma i se adună pe fălci și din gât îi izbucnește un vifor năprasnic ce îngheață piatra și carnea sub umbra lui.",
       "minimum": "Urmaș palid al neamului înaripat al lui Ancalagon, acest dragon de gheață străbate bezna pe aripi albe uriașe.",
       "emberfall": {
@@ -1138,7 +1344,9 @@
     },
     "246": {
       "name": "Dragon de foc zburător",
-      "description": "Un dragon cu aripi roșii coborât din prima furtună dezlănțuită de Ancalagon din Angband, mai mare și mai iute decât dragonii Uruloki ce se târăsc dedesubt. Căldura unduiește pe solzii ca jăraticul și suflarea îi izbucnește în șuvoi de flăcări de cuptor când se aruncă din înaltul bolților.",
+      "definite": "dragonul de foc zburător",
+      "indefinite": "un dragon de foc zburător",
+      "description": "Un dragon cu aripi roșii coborât din prima furtună dezlănțuită de Ancalagon din Angband, mai mare și mai iute decât dragonii Uruloki ce se târăsc dedesubt. Din solzii aprinși ca jăraticul se ridică valuri de căldură. Când se năpustește din înaltul bolților, suflarea îi țâșnește într-un șuvoi de flăcări ca dintr-un cuptor.",
       "minimum": "Un dragon zburător cu aripi roșii.",
       "emberfall": {
         "description": "Aripi roșii se deschid peste solzi ca jarul când dragonul se ridică de la sol. Cuibărește sus în coșul unui cuptor, unde curenții de aer fierbinte îi asigură liniștea. Focul se scurge dintre fălci în zbor și aceeași arșiță trăiește în mușcătura care îl așteaptă pe cel ce atacă de aproape."
@@ -1150,7 +1358,7 @@
       "minimum": "E Morgoth Bauglir, Dușmanul Negru al Lumii, cel mai puternic și mai cumplit dintre toate ființele din Arda.",
       "emberfall": {
         "name": "Varkesh, Stăpânul Întunericului",
-        "description": "Varkesh cârmuia cetățile mareelor cu ajutorul mașinii de sub Tezaurul din Karth, care controla vremea. Când mașina a cedat, a pus stăpânire pe semințele zorilor rămase și le-a încastrat în coroana de fier. Se agață de aceste celule de energie ca de o dovadă că domnia lui poate dăinui. În mână strânge Ciocanul Pieirii, făurit ca să sfărâme temeliile mașinii. Loviturile lui crapă piatra, poruncile îi țintuiesc pe cei care i se împotrivesc, iar Tezaurul se cutremură în jurul stăpânului care nu vrea să renunțe la el.",
+        "description": "Varkesh cârmuia cetățile mareelor cu ajutorul mașinăriei vremii de sub Tezaurul din Karth. Când mașinăria a cedat, a pus stăpânire pe semințele zorilor rămase și le-a încastrat în coroana de fier. Se agață de aceste celule de energie ca de o dovadă că domnia lui poate dăinui. În mână strânge Ciocanul Pieirii, făurit ca să sfărâme temeliile mașinăriei. Loviturile lui crapă piatra, poruncile îi țintuiesc pe cei care i se împotrivesc, iar Tezaurul se cutremură în jurul stăpânului care nu vrea să renunțe la el.",
         "minimum": "E Varkesh, Regentul de Fier, Dușmanul Negru al Lumii, cel mai puternic și mai cumplit dintre toate ființele din Emberfall."
       }
     },
@@ -1170,7 +1378,7 @@
       "minimum": "În fața ta stă Nienna, Doamna Milei, cea care plânge pentru fiecare rană suferită de Arda.",
       "emberfall": {
         "name": "Ilyra, Doamna Milei",
-        "description": "Ilyra păstrează numele celor înecați într-o carte legată în pânză de corabie. Supraviețuitorii cetăților mareelor vin la ea cu dureri prea mari pentru a le putea rosti. Așteaptă lângă apa liniștită și ascultă cu răbdarea cuiva care a purtat atâtea povești fără să-și piardă bunătatea.",
+        "description": "Ilyra păstrează numele celor înecați într-o carte legată în pânză de vele. Supraviețuitorii cetăților mareelor vin la ea cu dureri prea mari pentru a le putea rosti. Așteaptă lângă apa liniștită și ascultă cu răbdarea cuiva care a purtat atâtea povești fără să-și piardă bunătatea.",
         "minimum": "În fața ta stă Ilyra, Doamna Milei, cea care plânge pentru fiecare rană suferită de Emberfall."
       }
     },
@@ -1201,13 +1409,17 @@
     "305": {
       "name": "Huan, Câinele din Valinor",
       "emberfall": {
-        "name": "Brakken, Câinele de la Marele Rezervor"
+        "name": "Brakken, Câinele de la Rezervorul de Sus"
       }
     },
     "306": {
       "name": "Vultur al lui Manwë",
+      "definite": "vulturul lui Manwë",
+      "indefinite": "un vultur al lui Manwë",
       "emberfall": {
-        "name": "Vultur al lui Avel"
+        "name": "Vultur al lui Avel",
+        "definite": "vulturul lui Avel",
+        "indefinite": "un vultur al lui Avel"
       }
     },
     "307": {
@@ -1218,18 +1430,26 @@
     },
     "308": {
       "name": "Ent",
+      "definite": "entul",
+      "indefinite": "un ent",
       "emberfall": {
-        "name": "Paznic al rădăcinilor"
+        "name": "Paznic al rădăcinilor",
+        "definite": "paznicul rădăcinilor",
+        "indefinite": "un paznic al rădăcinilor"
       }
     },
     "309": {
       "name": "Soție de ent",
+      "definite": "soția de ent",
+      "indefinite": "o soție de ent",
       "emberfall": {
-        "name": "Matriarhă a rădăcinilor"
+        "name": "Matriarhă a rădăcinilor",
+        "definite": "matriarha rădăcinilor",
+        "indefinite": "o matriarhă a rădăcinilor"
       }
     },
     "320": {
-      "name": "Manwë, Stăpânul Suflării Ardei",
+      "name": "Manwë, Stăpânul Suflării lumii Arda",
       "emberfall": {
         "name": "Avel, Stăpânul Suflării lumii Emberfall"
       }
@@ -1264,7 +1484,7 @@
     "325": {
       "name": "Mandos, Judecătorul Valarilor",
       "emberfall": {
-        "name": "Nareth, Judecătorul celor Nouă Custozi"
+        "name": "Nareth, Judecătorul celor Nouă Păzitori"
       }
     },
     "326": {
@@ -1320,7 +1540,7 @@
       }
     },
     "401": {
-      "name": "Melkor, Stăpânul de drept al Ardei",
+      "name": "Melkor, Stăpânul de drept al lumii Arda",
       "description": "Înveșmântat în alb strălucitor, pare un far de speranță și putere în această lume căzută.",
       "minimum": "Înveșmântat în alb strălucitor, pare un far de speranță și putere în această lume căzută.",
       "emberfall": {
@@ -1330,11 +1550,11 @@
       }
     },
     "402": {
-      "name": "Verde mare dragon",
+      "name": "Dragon verde mare",
       "description": "O masă grea de solzi verzi stă încolăcită printre rămășițele unei povești neterminate. Pe fila cea mai veche sunt însemnate două cuvinte de corectat. Obiecția pare să-l lase nepăsător pe dragon. Ghearele i-au săpat șanțuri adânci în piatră, dar pergamentele fragile de sub ele au rămas neatinse.",
       "minimum": "O masă grea de solzi verzi stă încolăcită printre rămășițele unei povești neterminate.",
       "emberfall": {
-        "description": "Un dragon mare verde se odihnește printre teancuri de registre de întreținere neterminate. Ghearele au brăzdat piatra lăsând intacte filele fragile. Privește vizitatorii cu atenția posesivă a unui arhivar care a ajuns să considere întreaga colecție comoara lui."
+        "description": "Un mare dragon verde se odihnește printre teancuri de registre de întreținere neterminate. Ghearele au brăzdat piatra lăsând intacte filele fragile. Privește vizitatorii cu atenția posesivă a unui arhivar care a ajuns să considere întreaga colecție comoara lui."
       }
     },
     "403": {
@@ -1352,7 +1572,7 @@
       "minimum": "Un strat gros de chiciură îi acoperă umerii.",
       "emberfall": {
         "name": "Vekk, Paznicul Gerului, Chiciura",
-        "description": "Vekk, paznicul gerului, a pecetluit camerele inferioare de răcire când mașina a cedat. Chiciura îi acoperă umerii și ușile sparte pe care încă le apără. Arma lui răspândește un frig pătrunzător, iar la fiecare răsuflare măsurată rămâne în aer o poruncă ce încetinește mișcările."
+        "description": "Vekk, paznicul gerului, a pecetluit camerele inferioare de răcire când mașinăria a cedat. Chiciura îi acoperă umerii și ușile sparte pe care încă le apără. Arma lui răspândește un frig pătrunzător, iar la fiecare răsuflare măsurată rămâne în aer o poruncă ce încetinește mișcările."
       }
     },
     "405": {
@@ -1365,21 +1585,21 @@
       }
     },
     "406": {
-      "name": "Angacirca, Secerătorul Sclavilor",
+      "name": "Angacirca, Secerătorul Captivilor",
       "description": "Sub coiful întunecat se vede un chip de orc, dar răutatea din spatele lui e mai veche decât orcii. Tăișul interior al lamei încovoiate e lustruit. Gărzile se dau la o parte când trece.",
       "minimum": "Sub coiful întunecat se vede un chip de orc, dar răutatea din spatele lui e mai veche decât orcii.",
       "emberfall": {
-        "name": "Razhven, Secerătorul Sclavilor",
+        "name": "Razhven, Secerătorul Captivilor",
         "description": "Razhven poartă armură de temnicer peste un trup locuit de ceva mai puțin muritor decât arată chipul. A menținut normele de muncă când echipele de mineri au început să dispară. Lama curbată spre interior deschide răni adânci, agață arme și face trecerea pe lângă el primejdioasă."
       }
     },
     "407": {
       "name": "Langon, Crainicul Iute",
-      "description": "Mantia îi flutură în urmă deși aerul stă pe loc. Sub ea zărești o sabie scoasă din teacă și o siluetă ce nu-și găsește astâmpărul. Se întoarce spre sălile mai adânci, trăgând deja aer în piept ca să strige.",
-      "minimum": "Mantia îi flutură în urmă deși aerul stă pe loc.",
+      "description": "Mantia îi flutură în urmă, deși aerul stă pe loc. Sub ea zărești o sabie scoasă din teacă și o siluetă ce nu-și găsește astâmpărul. Se întoarce spre sălile mai adânci, trăgând deja aer în piept ca să strige.",
+      "minimum": "Mantia îi flutură în urmă, deși aerul stă pe loc.",
       "emberfall": {
         "name": "Jasken, Crainicul Iute",
-        "description": "Jasken purta semnale urgente prin galeriile pecetluite ale mașinii. Crainicul aleargă încă spre atelierele din adâncuri, cu mantia fluturând în jurul sabiei scoase. Ușile abia îl întârzie și strigătul ascuțit poate răspândi alarma într-o clipă pe un coridor liniștit."
+        "description": "Jasken purta semnale urgente prin galeriile pecetluite ale mașinăriei. Crainicul aleargă încă spre atelierele din adâncuri, cu mantia fluturând în jurul sabiei scoase. Ușile abia îl întârzie și strigătul ascuțit poate răspândi alarma într-o clipă pe un coridor liniștit."
       }
     },
     "408": {
@@ -1388,7 +1608,7 @@
       "minimum": "Silueta stă departe de zid, dar umbra ei se unește cu toate umbrele din jur.",
       "emberfall": {
         "name": "Nurvek, Păzitorul Căilor Fără Lumină",
-        "description": "Nurvek întreținea căile de inspecție fără lumină unde strălucirea mașinii denatura măsurătorile fine. Conturul lui se unește acum cu umbrele, strecurându-se prin uși și ocolind garda adversarului. Eschivele fac bezna să lovească dintr-un unghi neașteptat."
+        "description": "Nurvek întreținea căile de inspecție fără lumină unde strălucirea mașinăriei denatura măsurătorile fine. Conturul lui se unește acum cu umbrele, strecurându-se prin uși și ocolind garda adversarului. Eschivele fac bezna să lovească dintr-un unghi neașteptat."
       }
     },
     "409": {
@@ -1406,16 +1626,16 @@
       "minimum": "Ceea ce părea un stâlp căzut se ridică de la pământ.",
       "emberfall": {
         "name": "Dorvakk, Seniorul Îngropat",
-        "description": "Dorvakk a fost legat de temelii pentru a menține aliniate reazemele inferioare ale mașinii. Un stâlp căzut se ridică pe unde umblă acum seniorul îngropat, scuturând praf de pe un chip de piatră intact. Zidurile cedează la trecerea lui și loviturile grele zguduie pământul."
+        "description": "Dorvakk a fost legat de temelii pentru a menține aliniate reazemele inferioare ale mașinăriei. Un stâlp căzut se ridică pe unde umblă acum seniorul îngropat, scuturând praf de pe un chip de piatră intact. Zidurile cedează la trecerea lui și loviturile grele zguduie pământul."
       }
     },
     "411": {
       "name": "Nambatur, Păzitorul Forjei lui Grond",
-      "description": "Mâini palide se strâng pe coada unui ciocan mare. În spatele fierarului se ridică o nicovală mai mare decât mormântul unui rege, brăzdată de o muncă de care niciun braț muritor n-ar fi fost în stare. Arma stăpânului a dispărut, dar păzitorul ei n-a părăsit focul.",
+      "description": "Mâini palide se strâng pe coada unui ciocan mare. În spatele fierarului se ridică o nicovală mai mare decât mormântul unui rege, brăzdată de urmele unei trude pe care niciun braț muritor n-ar fi putut-o îndura. Arma stăpânului a dispărut, dar păzitorul ei n-a părăsit focul.",
       "minimum": "Mâini palide se strâng pe coada unui ciocan mare.",
       "emberfall": {
         "name": "Brannok, Păzitorul Forjei Ciocanului Pieirii",
-        "description": "Brannok făurea unelte de schimb pentru cele mai grele lucrări ale mașinii, inclusiv marele ciocan al regentului. Mâini palide strâng altă armă masivă lângă o nicovală brăzdată de ani de slujbă. Păzitorul forjei încă veghează focul și abate lovituri zdrobitoare asupra celor care îl întrerup înainte de a-și fi încheiat lucrarea."
+        "description": "Brannok făurea unelte de schimb pentru cele mai grele lucrări ale mașinăriei, inclusiv marele ciocan al regentului. Mâini palide strâng altă armă masivă lângă o nicovală brăzdată de ani de slujbă. Păzitorul forjei încă veghează focul și abate lovituri zdrobitoare asupra celor care îl întrerup înainte de a-și fi încheiat lucrarea."
       }
     }
   }

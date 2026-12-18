@@ -4,12 +4,12 @@
   "monsters": {
     "6": {
       "name": "Nienna, medynkens frue",
-      "description": "Foran dig står Nienna, medynkens frue, hun som sørger over hvert sår, Arda har lidt. Hendes tårer vandede de døende Træer. Den, der lytter til hende, lærer medynk og udholdenhed i håbet. Alvorligt og mildt hviler hendes blik på dig, fuldt af sorg uden fortvivlelse.",
-      "minimum": "Foran dig står Nienna, medynkens frue, hun som sørger over hvert sår, Arda har lidt.",
+      "description": "Foran dig står Nienna, medynkens frue, hun, som sørger over hvert sår, Arda har fået. Hendes tårer vandede de døende Træer. Den, der lytter til hende, lærer medynk og udholdenhed i håbet. Alvorligt og mildt hviler hendes blik på dig, fuldt af sorg uden fortvivlelse.",
+      "minimum": "Foran dig står Nienna, medynkens frue, hun, som sørger over hvert sår, Arda har fået.",
       "emberfall": {
         "name": "Ilyra, medynkens frue",
         "description": "Ilyra fører de druknedes navne i en bog indbundet i sejldug. Overlevende fra tidevandsbyerne kommer til hende med tab for tunge til ord. Ved det stille vand venter hun og lytter tålmodigt som en, der har båret mange sådanne fortællinger uden at miste sin godhed.",
-        "minimum": "Foran dig står Ilyra, medynkens frue, hun som sørger over hvert sår, Emberfall har lidt."
+        "minimum": "Foran dig står Ilyra, medynkens frue, hun, som sørger over hvert sår, Emberfall har fået."
       }
     },
     "11": {
@@ -17,9 +17,11 @@
       "description": "En mager og sulten ulv, opdrættet i Angbands hundegårde til at løbe med orkernes flokke. Vild list glimter i de gule øjne.",
       "minimum": "En mager og sulten ulv, opdrættet i Angbands hundegårde til at løbe med orkernes flokke.",
       "emberfall": {
-        "description": "Magre flanker og strid pels røber kennelulvens hårde liv. Den følger soldater i håb om madrester og slutter sig så til flokken, der flår i såret bytte med skarpe tænder. Gule øjne følger hver bevægelse foran kæberne.",
+        "description": "Magre flanker og strid pels røber ulvens hårde liv i hundegården. Den følger soldater i håb om madrester og slutter sig så til flokken, der flår i såret bytte med skarpe tænder. Gule øjne følger hver bevægelse foran kæberne.",
         "minimum": "En mager og sulten ulv, opdrættet i Karthvælvets hundegårde til at løbe med orkernes flokke."
-      }
+      },
+      "indefinite": "en ulv",
+      "definite": "ulven"
     },
     "12": {
       "name": "Filtetorn",
@@ -27,48 +29,60 @@
       "minimum": "En plante dækket af torne.",
       "emberfall": {
         "description": "Sammenfiltret tornekrat fylder gangen, fast rodfæstet i det revnede gulv. Lige torne stikker mellem modhager, der fanger tøj og flår hud, når en rejsende trækker sig løs. Tørre stængler ser letantændelige ud, men ingen sikker åbning findes i det levende virvar."
-      }
+      },
+      "indefinite": "en filtetorn",
+      "definite": "filtetornen"
     },
     "13": {
-      "name": "Modløs mennesketræl",
+      "name": "Modløs fange (menneske)",
       "description": "En snavset, arret mand kun iført et lændeklæde. En metalring sidder om halsen. Han slæber sig langsomt gennem minen, hakker kvarts i stykker under opsynsmændenes blikke og rydder stenbrokkerne efter sig.",
       "minimum": "En snavset, arret mand kun iført et lændeklæde.",
       "emberfall": {
         "description": "En minearbejder i snavset lændeklæde hakker træt og langsomt i kvartsen. En jernring har gnavet halsen til blods. Han rydder sten væk og sparer de sidste kræfter, opsynsmændene har ladet ham beholde."
-      }
+      },
+      "indefinite": "en modløs fange (menneske)",
+      "definite": "den modløse fange (menneske)"
     },
     "14": {
-      "name": "Modløs elvertræl",
+      "name": "Modløs fange (elver)",
       "description": "En lænket elver slider langsomt med kvartsen, med tomt blik og snavset hår til skuldrene. Ryg og arme bærer mærker efter pisken. Han hakker kvarts løs og rydder stenbrokkerne væk.",
       "minimum": "En lænket elver slider langsomt med kvartsen, med tomt blik og snavset hår til skuldrene.",
       "emberfall": {
         "description": "En lænket elver bryder kvarts og rydder sten uden at se op. Stenstøv har filtret håret, der skjuler ansigtet. Gamle ar efter piskeslag krydser skuldrene under nye blå mærker. Hvert løft af hakken synes at kræve en særskilt viljeanstrengelse."
-      }
+      },
+      "indefinite": "en modløs fange (elver)",
+      "definite": "den modløse fange (elver)"
     },
     "15": {
       "name": "Orkisk slavedriver",
-      "description": "En brutal ork, der fører tilsyn med de stakkels trælle i Morgoths miner. Han svinger kølle og pisk med samme grusomhed, fryder sig over deres lidelser og samler de ædelsten ind, de graver frem.",
-      "minimum": "En brutal ork, der fører tilsyn med de stakkels trælle i Morgoths miner.",
+      "description": "En brutal ork, der fører tilsyn med de stakkels fanger i Morgoths miner. Han svinger kølle og pisk med samme grusomhed, fryder sig over deres lidelser og samler de ædelsten ind, de graver frem.",
+      "minimum": "En brutal ork, der fører tilsyn med de stakkels fanger i Morgoths miner.",
       "emberfall": {
-        "description": "Formanden måler arbejderne efter stenbunkerne ved deres fødder og samler de ædelsten, de finder. Den ene næve holder en kølle, den anden en oprullet pisk, der lige let fanger et våben og en fanges arm. Nøgler og velholdt rustning vidner om goder vundet ved grusomhed.",
-        "minimum": "En brutal ork, der fører tilsyn med de stakkels trælle i Varkeshs miner."
-      }
+        "description": "Opsynsmanden bedømmer minearbejderne ud fra stenbunkerne ved deres fødder og samler de ædelsten, de finder. Den ene næve holder en kølle, den anden en oprullet pisk, der lige så let kan fange et våben som en fanges arm. Nøgler og velholdt rustning vidner om goder vundet ved grusomhed.",
+        "minimum": "En brutal ork, der fører tilsyn med de stakkels fanger i Varkeshs miner."
+      },
+      "indefinite": "en orkisk slavedriver",
+      "definite": "den orkiske slavedriver"
     },
     "16": {
-      "name": "Årvågen mennesketræl",
+      "name": "Årvågen fange (menneske)",
       "description": "En snavset, arret mand bundet til væggen med en lang lænke. Med løftet hoved ser han sig årvågent omkring.",
       "minimum": "En snavset, arret mand bundet til væggen med en lang lænke.",
       "emberfall": {
-        "description": "En lang lænke fæstner minearbejderen til væggen. Trods snavs og ar viser det løftede hoved og de søgende øjne, at trætheden ikke har sløvet årvågenheden. Han gransker gangen bag dig og lytter efter formandens skridt."
-      }
+        "description": "En lang lænke fæstner minearbejderen til væggen. Trods snavs og ar viser det løftede hoved og de søgende øjne, at trætheden ikke har sløvet årvågenheden. Han gransker gangen bag dig og lytter efter opsynsmandens skridt."
+      },
+      "indefinite": "en årvågen fange (menneske)",
+      "definite": "den årvågne fange (menneske)"
     },
     "17": {
-      "name": "Årvågen elvertræl",
+      "name": "Årvågen fange (elver)",
       "description": "Her sidder en lænket elver på hug med snavset hår til skuldrene. Størknet blod dækker et ædelt ansigt. Hans øjne hviler på dig.",
       "minimum": "Her sidder en lænket elver på hug med snavset hår til skuldrene.",
       "emberfall": {
-        "description": "Blod er størknet langs elverens kind under snavset hår. Han sidder på hug, så langt lænkerne tillader, og ser opmærksomt på dig. Stilheden virker tilsigtet, som om han sparer hver bevægelse til en lejlighed, der endnu ikke er kommet."
-      }
+        "description": "Blod er størknet langs elverens kind under snavset hår. Han sidder på hug på den smule plads, lænkerne levner ham, og iagttager dig nøje. Han synes at holde sig i ro med vilje, som om han sparer på kræfterne, til chancen byder sig."
+      },
+      "indefinite": "en årvågen fange (elver)",
+      "definite": "den årvågne fange (elver)"
     },
     "18": {
       "name": "Tulkas den nøgne",
@@ -96,17 +110,19 @@
       "minimum": "Mandos, vogter af de dødes sale.",
       "emberfall": {
         "name": "Nareth dommeren",
-        "description": "Nareth passer tilbagekaldelsens kamre, hvor skør krystal bevarer de dødes sidste vidnesbyrd. Han sammenholder navne med arkiver fra oversvømmede kvarterer. Tavsheden har vægten af en grundig dommer, der hverken lader bekvemmelighed eller rang udslette et liv.",
-        "minimum": "Nareth, vogter af tilbagekaldelsens kamre."
+        "description": "Nareth passer erindringskamrene, hvor skør krystal bevarer de dødes sidste vidnesbyrd. Han sammenholder navne med arkiver fra oversvømmede kvarterer. I hans tavshed mærker du en samvittighedsfuld dommers alvor. Han tillader ingen at slette et liv af optegnelserne, uanset hvor belejligt det ville være, eller hvor høj rang de har.",
+        "minimum": "Nareth, vogter af erindringskamrene."
       }
     },
     "21": {
-      "name": "Orkisk forpostkriger",
+      "name": "Orkisk fortropssoldat",
       "description": "En ynkelig skabning i læderlaser, knap bevæbnet, men vild af fortvivlelse. Sådanne simple soldater sendes foran hæren for at prøve forsvaret og plage de uforsigtige med grove klinger.",
       "minimum": "En ynkelig skabning i læderlaser, knap bevæbnet, men vild af fortvivlelse.",
       "emberfall": {
-        "description": "Læderlaser hænger om den underernærede forpostkriger. Den grove klinge har lige så mange hak fra slagsmål om rationer som fra kamp. Sendt foran bedre udrustede tropper søger den svagheder med desperationen hos en soldat, ingen venter tilbage."
-      }
+        "description": "Læderlaser hænger om den underernærede fortropssoldat. Den grove klinge har lige så mange hak fra slagsmål om rationer som fra kamp. Sendt foran bedre udrustede tropper leder han efter svage punkter med samme desperate vildskab som en soldat, ingen venter at se igen."
+      },
+      "indefinite": "en orkisk fortropssoldat",
+      "definite": "den orkiske fortropssoldat"
     },
     "22": {
       "name": "Grimhøg",
@@ -115,7 +131,9 @@
       "emberfall": {
         "description": "Jernbeslag glimter på tunnelrovfuglens krumme kløer. Opvokset i Karthvælvets udluftningstårne kredser den over steder, hvor vogterne knap kommer til. Det smalle hoved følger bevægelser nedenfor, før den styrtdykker med spidst næb.",
         "minimum": "En rovfugl fra Karthvælvets reder, yndet som ridedyr og budbringer blandt orkernes spejdere."
-      }
+      },
+      "indefinite": "en grimhøg",
+      "definite": "grimhøgen"
     },
     "23": {
       "name": "Mewlip",
@@ -123,32 +141,42 @@
       "minimum": "En skabning, der lurer i moserne.",
       "emberfall": {
         "name": "Slamlurer",
-        "description": "Blege fingre stritter som edderkoppeben over stillestående vand. En slamlurer er krøbet fra de forladte afløbsbassiner med skatte plukket fra druknede rejsendes knogler. Omkring de sultne øjne synes lyset at svinde."
-      }
+        "description": "Blege fingre stritter som edderkoppeben over stillestående vand. En slamlurer er krøbet fra de forladte afløbsbassiner med skatte plukket fra druknede rejsendes knogler. Omkring de sultne øjne synes lyset at svinde.",
+        "indefinite": "en slamlurer",
+        "definite": "slamlureren"
+      },
+      "indefinite": "en mewlip",
+      "definite": "mewlippen"
     },
     "31": {
       "name": "Orkspejder",
       "description": "Med hurtigt blik sniger orken sig hjemmevant gennem mørke gange på udkig efter indtrængende. Får den øje på dig, advarer den med et skrig alle udyr inden for hørevidde, før den smutter ind i skyggerne.",
       "minimum": "En listende orkspejder.",
       "emberfall": {
-        "description": "Ved hvert kryds standser spejderen og lytter med den lille klinge tæt mod kroppen. Den kender servicegangene og låsene. Ved indtrængen vækker en skinger alarm opmærksomhed langt forbi næste sving."
-      }
+        "description": "Ved hvert kryds standser spejderen og lytter med den lille klinge tæt mod kroppen. Den kender servicegangene og låsene. Får den øje på en indtrængende, kan det skingre advarselsskrig høres langt forbi næste sving."
+      },
+      "indefinite": "en orkspejder",
+      "definite": "orkspejderen"
     },
     "32": {
       "name": "Edderkoppeunge",
       "description": "Uhyrlige, nyklækkede edderkopper, allerede høje som hunde. De ville næppe være farlige, hvis ikke det var for giften i biddet …",
       "minimum": "Uhyrlige, nyklækkede edderkopper, allerede høje som hunde.",
       "emberfall": {
-        "description": "En nyklækket edderkop er allerede høj som en hund. Benene virker for lange, men hugtænderne er fuldt udviklede og våde af gift. Søskende samles i nærheden og prøver gulvet med ujævne skridt."
-      }
+        "description": "En nyklækket edderkop er allerede høj som en hund. Benene virker for lange, men hugtænderne er fuldt udviklede og våde af gift. Andre unger fra samme kuld samles i nærheden og prøver sig vaklende frem på gulvet."
+      },
+      "indefinite": "en edderkoppeunge",
+      "definite": "edderkoppeungen"
     },
     "33": {
       "name": "Blå slange",
-      "description": "En mandslang slange i hårde blå skæl, der glitrer som is. Bidende kulde hænger i luften. Rim lægger sig, hvor kroppen har hvilet på stenen.",
-      "minimum": "En mandslang slange i hårde blå skæl, der glitrer som is.",
+      "description": "En slange af en mands længde i hårde blå skæl, der glitrer som is. Bidende kulde hænger i luften. Rim lægger sig, hvor kroppen har hvilet på stenen.",
+      "minimum": "En slange af en mands længde i hårde blå skæl, der glitrer som is.",
       "emberfall": {
-        "description": "Blå skæl ligger tæt over hinanden på den mandslange slange. Rim tegner hvilestedet, og en bleg sky samler sig mellem kæberne. Den tåler kulden, den udånder, men ild er en anden sag."
-      }
+        "description": "Blå skæl ligger tæt over hinanden på slangen, der er lang som en mand. Rim tegner omridset af kroppen, hvor den har hvilet, og en bleg sky samler sig mellem kæberne. Den tåler kulden, den udånder, men ild er en anden sag."
+      },
+      "indefinite": "en blå slange",
+      "definite": "den blå slange"
     },
     "41": {
       "name": "Orksoldat",
@@ -157,7 +185,9 @@
       "emberfall": {
         "description": "Sort læder, et bulet skjold og et brugbart sværd kendetegner en menig i hvælvets garnison. Den holder trit med kammeraterne gennem døre, murbrokker og ødelagte overgange. Regimentets disciplin lever selv i denne forsømte gang.",
         "minimum": "Han er et af Varkeshs grumme vrangbilleder af de førstefødte."
-      }
+      },
+      "indefinite": "en orksoldat",
+      "definite": "orksoldaten"
     },
     "42": {
       "name": "Vanvidstorn",
@@ -166,16 +196,20 @@
       "emberfall": {
         "description": "En tornebusk er trængt gennem resterne af en oversvømmet urtehave. Dråber på spidserne bærer gift, der forvirrer tanken, når huden brydes. Den kan ikke forfølge nogen, men et strejf i forbifarten kan være nok.",
         "minimum": "En tornet plante fra Rustlunden."
-      }
+      },
+      "indefinite": "en vanvidstorn",
+      "definite": "vanvidstornen"
     },
     "43": {
       "name": "Ådselkrage",
       "description": "En ækel fugl, Morgoth opdrættede sammen med crebain for at jage og pine sine fjender. Den angriber bar hud uden tøven og hakker efter ansigt og øjne med grusomt næb.",
       "minimum": "En ækel fugl, Morgoth opdrættede sammen med crebain for at jage og pine sine fjender.",
       "emberfall": {
-        "description": "Krognæbbet er ridset og mørkt ved spidsen. Avlet til nærgående jagt basker fuglen mod bare ansigter forbi pansrede lemmer. Den lille følgesvend venter tæt ved på den næste åbning mod øjnene.",
+        "description": "Krognæbbet er ridset og mørkt ved spidsen. Avlet til nærgående jagt basker fuglen mod bare ansigter forbi pansrede lemmer. Dens lille følgesvend holder sig nær og venter på næste chance for at hakke efter øjnene.",
         "minimum": "En ækel fugl, Varkesh opdrættede sammen med slaggekrager for at jage og pine sine fjender."
-      }
+      },
+      "indefinite": "en ådselkrage",
+      "definite": "ådselkragen"
     },
     "44": {
       "name": "Yngleedderkop",
@@ -183,16 +217,20 @@
       "minimum": "En vældig, tung edderkop med klaser af æg på ryggen.",
       "emberfall": {
         "description": "Æggeklaser dækker ryggen på den tunge edderkop som blege frugter. Mørk gift fugter de børsteklædte munddele. Når den rører sig, skælver og brister æggene. Ungerne spreder sig om deres vældige mor."
-      }
+      },
+      "indefinite": "en yngleedderkop",
+      "definite": "yngleedderkoppen"
     },
     "51": {
       "name": "Orkbueskytte",
       "description": "En ork oplært i brugen af kortbuen, en klodset efterligning af eldars våben. Han skyder i ly af mørket. Hvad han savner af de førstefødtes ynde og dygtighed, opvejes af overtal og ondskab.",
       "minimum": "En ork fra Morgoths hær.",
       "emberfall": {
-        "description": "Skytten spænder en grov kortbue med sikkerhed fra lang øvelse i smalle gange. Kammeraterne giver plads til at skyde forbi deres skuldre. Den, der kommer nær, møder en klinge, som endnu hviler i skeden.",
+        "description": "Skytten spænder en grov kortbue med en sikkerhed, der røber mange års øvelse i smalle gange. Kammeraterne giver plads til at skyde forbi deres skuldre. I skeden venter en klinge på den, der kommer for tæt på.",
         "minimum": "En ork fra Varkeshs hær."
-      }
+      },
+      "indefinite": "en orkbueskytte",
+      "definite": "orkbueskytten"
     },
     "52": {
       "name": "Hvid ulv",
@@ -201,19 +239,23 @@
       "emberfall": {
         "description": "En hvid pels tæt nok til udsatte nordbredder dækker denne kraftige ulv. Rim i knurhårene generer den ikke. Tæt ved flokken åbner den kæber skabt til at rive dybe sår, når byttet vender sig bort.",
         "minimum": "En stor hvid ulv fra isøderne nord for Karthvælvet, hvor selv orker frygter at færdes."
-      }
+      },
+      "indefinite": "en hvid ulv",
+      "definite": "den hvide ulv"
     },
     "53": {
       "name": "Rød slange",
-      "description": "En mandslang slange med matrøde skæl, der udstråler voldsom hede. Luften flimrer og bølger omkring den. Stenen, hvor bugen har hvilet, er svedet sort.",
-      "minimum": "En mandslang slange med matrøde skæl, der udstråler voldsom hede.",
+      "description": "En slange af en mands længde med matrøde skæl, der udstråler voldsom hede. Luften flimrer og bølger omkring den. Stenen, hvor bugen har hvilet, er svedet sort.",
+      "minimum": "En slange af en mands længde med matrøde skæl, der udstråler voldsom hede.",
       "emberfall": {
-        "description": "Matrøde skæl skinner over en bug sort af ovnsod. Luften bølger af heden omkring slangens vindinger, og i det åbne gab blafrer en flamme. Ved varme rør trives slangen, kulde ville give en hårdere velkomst."
-      }
+        "description": "Matrøde skæl skinner over en bug sort af ovnsod. Luften bølger af heden omkring slangens vindinger, og i det åbne gab blafrer en flamme. Slangen trives ved de varme rør, men kulden ville gå den hårdt på."
+      },
+      "indefinite": "en rød slange",
+      "definite": "den røde slange"
     },
     "54": {
       "name": "Gorgol slagteren",
-      "description": "Gorgol fik sit navn ved at slagte fanger til skræk og advarsel for sin egen flok. Han er stor af en orkkaptajn at være og bærer en tung kødøkse mørk af gammelt blod. Flokken følger ham af frygt frem for troskab.",
+      "description": "Gorgol fik sit tilnavn ved at slagte fanger til skræk og advarsel for sin egen flok. Han er stor af en orkkaptajn at være og bærer en tung kødøkse mørk af gammelt blod. Flokken følger ham af frygt frem for troskab.",
       "minimum": "En orkkaptajn frygtet af sine egne.",
       "emberfall": {
         "name": "Urzhek slagteren",
@@ -225,8 +267,10 @@
       "description": "Større og vildere end almindelige orker har denne kriger overlevet Angbands brutale træningsgruber. Med tung økse stormer han hovedkulds ind i kampen og blotter jernbeslåede tænder i en snerren.",
       "minimum": "En kamphærdet orkkriger.",
       "emberfall": {
-        "description": "Under krigerens bulede hjelm blottes jernbeslåede tænder i en snerren. Med tung økse læner den sig frem som for at måle et stormløb. Øvelsespladsen har lært den at sætte hele vægten ind, før fjenden når at dække sig."
-      }
+        "description": "Under krigerens bulede hjelm blottes jernbeslåede tænder i en snerren. Med et fast greb om den tunge økse læner han sig frem, som om han måler afstanden før et stormløb. På øvelsespladsen har han lært at sætte hele vægten ind, før fjenden når at dække sig."
+      },
+      "indefinite": "en orkkriger",
+      "definite": "orkkrigeren"
     },
     "62": {
       "name": "Sværdedderkop",
@@ -235,7 +279,9 @@
       "emberfall": {
         "description": "En blanksort edderkop spreder benene over gangen. De lange kæber mødes som to klinger. Trods læderstumperne nedenunder er begge skær rene. På sin udvalgte gulvplet venter den på noget stort nok til at bide i.",
         "minimum": "En kæmpestor sort edderkop med sværdskarpe kæber, opdrættet i mørke gruber under Karthvælvet."
-      }
+      },
+      "indefinite": "en sværdedderkop",
+      "definite": "sværdedderkoppen"
     },
     "63": {
       "name": "Crebain",
@@ -243,17 +289,23 @@
       "minimum": "Crebain er mørke krager, som Morgoths tjenere har avlet til spioner og spejdere.",
       "emberfall": {
         "name": "Slaggekrager",
-        "description": "Slaggekrager bar før budbånd mellem støberierne. Flokken har lært hårdere tjeneste. Den spejder efter fremmede i gangene og melder dem med hæse skrig. På nært hold kan næbbene give overraskende dybe snit.",
-        "minimum": "Slaggekrager er mørke krager, som Varkeshs tjenere har avlet til spioner og spejdere."
-      }
+        "description": "Engang bragte slaggekragerne bånd med beskeder fra det ene støberi til det andet. Nu har flokken fået et mere barskt hverv. Den spejder efter fremmede i gangene og melder dem med hæse skrig. På nært hold kan næbbene give overraskende dybe snit.",
+        "minimum": "Slaggekrager er mørke krager, som Varkeshs tjenere har avlet til spioner og spejdere.",
+        "indefinite": "en slaggekrage",
+        "definite": "slaggekragen"
+      },
+      "indefinite": "en creban",
+      "definite": "crebanen"
     },
     "64": {
       "name": "Fantom",
       "description": "En falmet skikkelse, måske engang menneske eller elver, bundet til skyggeverdenen ved sortekunst i Morgoths tjeneste. Den drager uset gennem salene. Den, der mærker berøringen, gribes af en rædsel, som ingen fornuft kan bryde.",
       "minimum": "En falmet ånd bundet til skyggeverdenen.",
       "emberfall": {
-        "description": "Noget strejfer din bevidsthed, hvor ingen krop ses. Fantomet er en skadet livsrest fanget i en mislykket tilbagekaldelse. Det driver gennem gange, der engang førte hjem. Berøringen vækker brat skræk, mens lyset omkring falmer."
-      }
+        "description": "Noget strejfer din bevidsthed, hvor ingen krop ses. Fantomet er en flig af et liv, der gik til grunde, da en genkaldelse slog fejl. Det driver gennem gange, der engang førte hjem. Berøringen vækker brat skræk, mens lyset omkring falmer."
+      },
+      "indefinite": "et fantom",
+      "definite": "fantomet"
     },
     "71": {
       "name": "Giftedderkop",
@@ -261,8 +313,12 @@
       "minimum": "En stor edderkop dækket af mørke børster.",
       "emberfall": {
         "name": "Krogspinder",
-        "description": "Børster dækker den hundestore krogspinder bortset fra de blege opsvulmede øjne. Den prøver luften og kaster tråde over en sandsynlig vej ind. Biddet kan holde byttet hjælpeløst, til silken lukker sig om det."
-      }
+        "description": "Børster dækker den hundestore krogspinder bortset fra de blege opsvulmede øjne. Den vejrer og spænder sine tråde ud, hvor byttet ventes at komme forbi. Biddet kan holde byttet hjælpeløst, til silken lukker sig om det.",
+        "indefinite": "en krogspinder",
+        "definite": "krogspinderen"
+      },
+      "indefinite": "en giftedderkop",
+      "definite": "giftedderkoppen"
     },
     "72": {
       "name": "Nattorn",
@@ -271,15 +327,19 @@
       "emberfall": {
         "description": "Sorte stængler knytter sig under krumme torne. Planten har fyldt et nedlagt rør så tæt, at knap noget lys når rødderne. Den står fast, men de tunge spidser straffer alle inden for rækkevidde.",
         "minimum": "En forvreden vækst født af Varkeshs ondskab."
-      }
+      },
+      "indefinite": "en nattorn",
+      "definite": "nattornen"
     },
     "73": {
       "name": "Grøn slange",
-      "description": "En mandslang slange med grønplettede skæl glatte af ækkelt slim. En stank af råd omgiver den. Selve luften, den udånder, bliver usund og giftig.",
-      "minimum": "En mandslang slange med grønplettede skæl glatte af ækkelt slim.",
+      "description": "En slange af en mands længde med grønplettede skæl glatte af ækkelt slim. En stank af råd omgiver den. Selve luften, den udånder, bliver usund og giftig.",
+      "minimum": "En slange af en mands længde med grønplettede skæl glatte af ækkelt slim.",
       "emberfall": {
-        "description": "Våd glans dækker den mandslange slanges grønplettede skæl. Hovedet hæves gennem sur damp omkring gabet. Giftig ånde giver de almindelige hugtænder rækkevidde langt ud over kropslængden."
-      }
+        "description": "Slangen er lang som en mand, og de grønplettede skæl glinser af væde. Den løfter hovedet gennem de sure dampe, der samler sig om gabet. Giftig ånde giver de almindelige hugtænder rækkevidde langt ud over kropslængden."
+      },
+      "indefinite": "en grøn slange",
+      "definite": "den grønne slange"
     },
     "74": {
       "name": "Bjergtrold",
@@ -288,43 +348,53 @@
       "emberfall": {
         "description": "En bjergtrold bøjer sig under loftet med ru hud som forvitret sten. Gamle sår heler langs de grove arme. Slagene kaster fjender bagud, men lyset i gangen får trolden til at vige.",
         "minimum": "En høj trold fra bjergene nord for Karthvælvet, hvor Varkeshs tjenere først fremavlede dens slægt."
-      }
+      },
+      "indefinite": "en bjergtrold",
+      "definite": "bjergtrolden"
     },
     "75": {
       "name": "Laset genganger",
-      "description": "En elendig udød svøbt i resterne af et mørt ligklæde. Berøvet alle gravgaver vandrer den i tomt raseri gennem salene og griber efter levende med fingre, der suger smidigheden ud af kød og knogler.",
+      "description": "En elendig udød svøbt i resterne af et for længst forrådnet ligklæde. Berøvet alle gravgaver vandrer den i tomt raseri gennem salene og griber efter de levende med fingre, der suger smidigheden ud af kød og knogler.",
       "minimum": "En elendig udød svøbt i resterne af et mørt ligklæde.",
       "emberfall": {
-        "description": "Laser af ligklæde hænger på det rastløse lig. Gravgaverne blev taget for længe siden, tilbage er havesyg vrede uden noget at vogte. Visne fingre gør levende hænder klodsede og langsomme, mens unaturligt mørke samler sig."
-      }
+        "description": "Laser af ligklæde hænger på det rastløse lig. Gravgaverne blev stjålet for længe siden. Det vogter stadig skinsygt over skatte, der ikke længere er der. Visne fingre gør levende hænder klodsede og langsomme, mens unaturligt mørke samler sig."
+      },
+      "indefinite": "en laset genganger",
+      "definite": "den lasede genganger"
     },
     "76": {
       "name": "Baugon den nådesløse",
-      "description": "Orkkaptajnen Baugon, hærdet af årelange togter mod eldar, styrer flokken med frygt. Han er stolt af fanger, der når Angband i live. Følget ved, hvad der venter dem, der svigter. Hans grusomme styrke er orkens egen uden nogen ånd bag.",
+      "description": "Orkkaptajnen Baugon, hærdet af årelange togter mod eldar, styrer flokken med frygt. Han er stolt af fanger, der når Angband i live. Følget ved, hvad der venter dem, der svigter. Hans frygtelige styrke er hans egen. Ingen ånd skænker orken den.",
       "minimum": "Orkkaptajnen Baugon, hærdet af årelange togter mod eldar, styrer flokken med frygt.",
       "emberfall": {
         "name": "Krask den nådesløse",
-        "description": "Krask leder fangetransporterne til de nedre miner. Med buen nær ser han hver fange i bevægelse som et mål at vurdere og ramme. Følget ved, at tålmodigheden slipper op, så snart transporten bliver forsinket.",
+        "description": "Krask leder fangetransporterne til de nedre miner. Han har altid buen ved hånden. Hver fange, der rører sig, er for ham blot endnu et mål at tage sigte på og ramme. Følget ved, at tålmodigheden slipper op, så snart transporten bliver forsinket.",
         "minimum": "Orkkaptajnen Krask, hærdet af årelange togter mod de første bosættere, styrer flokken med frygt."
       }
     },
     "81": {
-      "name": "Orkkæmpe",
-      "description": "En kæmpe fra Angbands brutale kampgruber, hvor orkerne viser deres værd for Morgoths kaptajner. Han bærer utallige ar og en velsmedet rustning. Den hakkede stridsøkse er lige så mørk af egen slægts blod som af fjenders.",
-      "minimum": "En kæmpe fra orkernes kampgruber.",
+      "name": "Orkernes forkæmper",
+      "description": "En forkæmper fra Angbands brutale kampgruber, hvor orkerne viser deres værd for Morgoths kaptajner. Han bærer utallige ar og en velsmedet rustning. Den hakkede stridsøkse er lige så mørk af egen slægts blod som af fjenders.",
+      "minimum": "En forkæmper fra orkernes kampgruber.",
       "emberfall": {
-        "description": "En fin rustning sidder dårligt på kroppen fuld af ar fra arenaen. Kæmpens hakkede økse har overlevet mange rivaler og flere ejere. Roligt gransker den dig, vant til at møde en ny udfordrer, når den forrige er båret bort."
-      }
+        "description": "En fin rustning sidder dårligt på kroppen fuld af ar fra arenaen. Forkæmperens hakkede økse har overlevet mange rivaler og flere ejere. Roligt gransker han dig, vant til at møde en ny udfordrer, når den forrige er båret bort."
+      },
+      "indefinite": "en forkæmper blandt orkerne",
+      "definite": "orkernes forkæmper"
     },
     "82": {
       "name": "Østerlingekriger",
-      "description": "En kriger af østerlingerne, et af de folk, der kom til Beleriand og svor eldars herrer troskab, indtil Morgoths løfter lød sødere. Med grov klinge og skjold tjener han nu kun Mørkets herre.",
-      "minimum": "En kriger af østerlingerne.",
+      "description": "En kriger blandt østerlingerne, et af de folk, der kom til Beleriand og svor eldars herrer troskab, men brød eden, da Morgoths løfter lød sødere. Med grov klinge og skjold tjener han nu kun Mørkets herre.",
+      "minimum": "En kriger blandt østerlingerne.",
       "emberfall": {
         "name": "Strandfolkets kriger",
         "description": "En fodsoldat af strandfolket bærer mærket for en styrke købt med korn og gældslettelse. Det slidte skjold er omhyggeligt spændt fast, den korte klinge godt brugt. Han står fast ved kammeraternes side med skjoldet mellem kroppen og fjenden.",
-        "minimum": "En kriger af strandfolket."
-      }
+        "minimum": "En kriger af strandfolket.",
+        "indefinite": "en kriger blandt strandfolket",
+        "definite": "strandfolkets kriger"
+      },
+      "indefinite": "en østerlingekriger",
+      "definite": "østerlingekrigeren"
     },
     "83": {
       "name": "Brummehorn",
@@ -333,20 +403,22 @@
       "emberfall": {
         "description": "Den vældige hveps’ vinger giver en skurrende summen. Den kaster sig uberegneligt omkring kammeraterne, før den støder den spidse bagkrop frem. Giften i brodden forvirrer ofrene, så de knap kan bedømme omgivelserne.",
         "minimum": "En uhyrlig hveps, større end noget naturligt insekt, opdrættet i giftgruberne under Karthvælvet."
-      }
+      },
+      "indefinite": "et brummehorn",
+      "definite": "brummehornet"
     },
     "84": {
       "name": "Balcmeg den utrættelige",
-      "description": "En vældig orkkæmpe i tyk sort rustning med skjold og hakket økse. Arret og truende fik Balcmeg sit navn af jagten. Han standser aldrig, hviler aldrig, og ingen, der flygtede, nåede i sikkerhed. Flokken følger ham af skræk.",
-      "minimum": "En vældig orkkæmpe i tyk sort rustning med skjold og hakket økse.",
+      "description": "En vældig forkæmper for orkerne i tyk sort rustning med skjold og hakket økse. Den arrede, truende Balcmeg har fået sit tilnavn af sin måde at jage på. Han standser aldrig, hviler aldrig, og ingen, der er flygtet fra ham, er nået i sikkerhed. Flokken følger ham af skræk.",
+      "minimum": "En vældig forkæmper for orkerne i tyk sort rustning med skjold og hakket økse.",
       "emberfall": {
         "name": "Drezhak den utrættelige",
-        "description": "Plader fra besejrede rivaler lapper Drezhaks tunge sorte rustning. Skjold og dybt hakket økse passer til hans massive krop. Før inddrev han forfalden smedjetiende, nu afgør han større tvister for garnisonen."
+        "description": "Drezhaks tunge, sorte rustning er lappet med plader fra besejrede rivaler. Skjold og dybt hakket økse passer til hans massive krop. Før inddrev han forfalden smedjetiende, nu afgør han større tvister for garnisonen."
       }
     },
     "85": {
       "name": "Lug den vanskabte",
-      "description": "En lille og usædvanlig grim ork, det mest forvredne af Morgoths vrangbilleder. Trods sit ynkelige ydre bevæger Lug sig forbavsende smidigt og kaster den korte brede klinge fra hånd til hånd. Huggene rammer, hvor de sårer dybest. Få overlever længe hans opmærksomhed.",
+      "description": "En lille og usædvanlig grim ork, det mest forvredne af Morgoths vrangbilleder. Trods sit ynkelige ydre bevæger Lug sig forbavsende smidigt og kaster den korte brede klinge fra hånd til hånd. Huggene rammer, hvor de sårer dybest. Når han først har fået øje på nogen, lever de sjældent længe.",
       "minimum": "En lille og usædvanlig grim ork, det mest forvredne af Morgoths vrangbilleder.",
       "emberfall": {
         "name": "Ozzek den vanskabte",
@@ -360,33 +432,41 @@
       "minimum": "En ork, der har kæmpet sig til sin rang med blod og list.",
       "emberfall": {
         "description": "Et kaptajnsmærke er hamret fast på veteranens bulede rustning. Sværdet har et hak for hvert felttog langs afløbsvejene. Soldaterne ser efter tegn, klar til at fatte nyt mod, når han kalder dem tilbage i kamp."
-      }
+      },
+      "indefinite": "en orkkaptajn",
+      "definite": "orkkaptajnen"
     },
     "92": {
       "name": "Varg",
-      "description": "En varg, avlet i Angbands gruber til at blive større og mere listig end nogen almindelig ulv. Orkhøvdinge rider på dem. Deres skarpe forstand gør dem til farlige jægere.",
+      "description": "En varg, avlet i Angbands gruber til at blive større og mere listig end nogen almindelig ulv. Orkhøvdingene bruger varge som ridedyr. Vargenes skarpe forstand gør dem til farlige jægere.",
       "minimum": "En varg, avlet i Angbands gruber til at blive større og mere listig end nogen almindelig ulv.",
       "emberfall": {
-        "description": "Større end en kennelulv er dette bredryggede jagtdyr opdrættet til pansrede ryttere. Det gransker døre og hindringer med foruroligende forstand. Flokken giver mod til at trænge sig nær og rive kød fra ubeskyttede lemmer med lange hugtænder.",
+        "description": "Dette bredryggede jagtdyr er større end ulvene i hundegården og opdrættet til at bære ryttere i rustning. Det gransker døre og hindringer med foruroligende forstand. Flokken giver mod til at trænge sig nær og rive kød fra ubeskyttede lemmer med lange hugtænder.",
         "minimum": "En varg, avlet i Karthvælvets gruber til at blive større og mere listig end nogen almindelig ulv."
-      }
+      },
+      "indefinite": "en varg",
+      "definite": "vargen"
     },
     "93": {
       "name": "Gravgenfærd",
-      "description": "En ånd i rådnende ligklæde, bundet til jorden af dødsmagi i Morgoths tjeneste. Den vogter skattene i graven. Berøringen af den visne hånd tapper levende kød for styrke.",
+      "description": "En ånd i rådnende ligklæde, bundet til jorden af dødsmagi i Morgoths tjeneste. Den vogter skattene i graven. Et strejf af dens visne hånd suger styrken ud af levende kød.",
       "minimum": "En ånd i rådnende ligklæde.",
       "emberfall": {
         "description": "I et råddent ligklæde står et lig ved gravgaverne. Det defekte maskineri, der holder det i bevægelse, har bevaret båndet til skatten. Grebet tapper muskelkraft, mens mumlede ritualer tiltrækker mørke og hæmmer offerets skridt."
-      }
+      },
+      "indefinite": "et gravgenfærd",
+      "definite": "gravgenfærdet"
     },
     "94": {
       "name": "Mørkeslange",
       "description": "En slange skabt i Morgoths mørke med skæl, der sluger alt lys, som falder på dem. Skyggerne bliver dybere, hvor den færdes. Dens ånde bærer en kulde, der kvæler sjælen.",
       "minimum": "En slange skabt i Morgoths mørke med skæl, der sluger alt lys, som falder på dem.",
       "emberfall": {
-        "description": "Slangens skæl sluger spejlbilleder og efterlader kun den hævede kontur. Tæt sort damp vælter mellem tænderne. Biddet er farligt nok, men mørket, den udånder, når også den, der tror sig på sikker afstand.",
+        "description": "Slangens skæl sluger alt genskin, så kun omridset af dens løftede krop er synligt. Tæt sort damp vælter mellem tænderne. Biddet er farligt nok, men mørket, den udånder, når også den, der tror sig på sikker afstand.",
         "minimum": "En slange skabt i Varkeshs mørke med skæl, der sluger alt lys, som falder på dem."
-      }
+      },
+      "indefinite": "en mørkeslange",
+      "definite": "mørkeslangen"
     },
     "95": {
       "name": "Orcobal, orkernes forkæmper",
@@ -403,17 +483,21 @@
       "description": "Et blafrende mørke, der spreder sig som en plet gennem salene og formerer sig, mens det æder. Indefra høres svage stemmer, længselsfulde, lokkende. De allerede opslugte hvisker og kalder andre til sig i kulden.",
       "minimum": "Et blafrende mørke, der spreder sig som en plet gennem salene og formerer sig, mens det æder.",
       "emberfall": {
-        "description": "En mørk plet blafrer over gulvet med antydning af mange munde. Hvisken overlapper hvisken, til stemmerne ikke kan skelnes. Pletten deler sig, når den vokser, og berøring bringer det faste mørkes kolde smerte."
-      }
+        "description": "En mørk plet blafrer over gulvet med antydning af mange munde. Stemmerne hvisker i munden på hinanden, til de ikke længere kan skelnes fra hinanden. Pletten deler sig, når den vokser, og berøring bringer det faste mørkes kolde smerte."
+      },
+      "indefinite": "en hviskende skygge",
+      "definite": "den hviskende skygge"
     },
     "102": {
       "name": "Opsvulmet edderkop",
       "description": "En uhyrlig edderkop af Ungoliants yngel med kroppen spændt af gift. Ét bid kan lamme byttet, mens fordøjelsesvæsker langsomt opløser det indefra.",
       "minimum": "En opsvulmet edderkop af Ungoliants yngel.",
       "emberfall": {
-        "description": "Edderkoppens bagkrop er svulmet op af gift, så benene virker for tynde til at bære den. Den venter lavt ved gulvet ved siden af et måltid i gammel silke. En mørk dråbe dannes ved hver hugtand, når kæberne åbnes.",
+        "description": "Edderkoppens bagkrop er svulmet op af gift, så benene virker for tynde til at bære den. Den trykker sig mod gulvet og venter ved et måltid indspundet i gammel silke. En mørk dråbe dannes ved hver hugtand, når kæberne åbnes.",
         "minimum": "En opsvulmet edderkop af Uzzaras yngel."
-      }
+      },
+      "indefinite": "en opsvulmet edderkop",
+      "definite": "den opsvulmede edderkop"
     },
     "103": {
       "name": "Østerlingebueskytte",
@@ -422,17 +506,23 @@
       "emberfall": {
         "name": "Strandfolkets bueskytte",
         "description": "Strandfolkets skytte har viklet stof om buen mod fugt. Hans sikre, afmålte bevægelser vidner om år på vagt langs lange dæmninger. En kniv hænger i bæltet, men blikket følger den frie linje mellem bue og mål.",
-        "minimum": "En bueskytte fra strandfolkets hær, som har svoret Varkesh troskab."
-      }
+        "minimum": "En bueskytte fra strandfolkets hær, som har svoret Varkesh troskab.",
+        "indefinite": "en bueskytte blandt strandfolket",
+        "definite": "strandfolkets bueskytte"
+      },
+      "indefinite": "en østerlingebueskytte",
+      "definite": "østerlingebueskytten"
     },
     "104": {
       "name": "Vanskabt flagermus",
-      "description": "En flagermus forvredet af Morgoths fordærv langt ud over naturlig form. I det groteske hoved sidder lange krumme hugtænder, der suger styrken ud af kødet, de gennemborer. Den forkrøblede krop røber ikke, hvor hurtig den er.",
-      "minimum": "En flagermus forvredet af Morgoths fordærv langt ud over naturlig form.",
+      "description": "En flagermus, som Morgoths fordærv har gjort vanskabt til det ukendelige. I det groteske hoved sidder lange krumme hugtænder, der suger styrken ud af kødet, de gennemborer. Den forkrøblede krop røber ikke, hvor hurtig den er.",
+      "minimum": "En flagermus, som Morgoths fordærv har gjort vanskabt til det ukendelige.",
       "emberfall": {
         "description": "Ujævnt kranium og skæve vinger får flagermusen til at se dårligt samlet ud. Den flyver langt hurtigere, end formen antyder. Lange krumme tænder udmatter ofrene og gør dem dårligere rustet til næste angreb.",
-        "minimum": "En flagermus forvredet af Varkeshs fordærv langt ud over naturlig form."
-      }
+        "minimum": "En flagermus, som Varkeshs fordærv har gjort vanskabt til det ukendelige."
+      },
+      "indefinite": "en vanskabt flagermus",
+      "definite": "den vanskabte flagermus"
     },
     "105": {
       "name": "Othrod, orkfyrsten",
@@ -450,33 +540,41 @@
       "minimum": "En snetrold fra isøderne længst mod nord.",
       "emberfall": {
         "description": "Hvid hud dækker trolden som pakket sne. Hænderne kan drive en fjende bagud, og rim dannes om tænderne. Kulde generer knap trolden, men flammer svider den blege hud lettere end ventet."
-      }
+      },
+      "indefinite": "en snetrold",
+      "definite": "snetrolden"
     },
     "112": {
       "name": "Højgast",
       "description": "En ånd lænket til jorden af sort magi og udelukket fra Mandos’ sale. I laset gravtøj hjemsøger den sit gravkammer. Kulden, der siver fra den, når helt ind i sjælen.",
       "minimum": "En ånd lænket til jorden af sort magi og udelukket fra Mandos’ sale.",
       "emberfall": {
-        "description": "Gravkammeret har beskyttet gastens tøj mod fuldstændigt forfald. Et uafsluttet tilbagekaldelsesritual binder den her. Mørke og hæmmende ord omgiver den. Berøringen sløver den indre klarhed, som stemme og viljestyrke hviler på.",
+        "description": "Gravkammeret har beskyttet gastens tøj mod fuldstændigt forfald. Et uafsluttet genkaldelsesritual binder den her. Mørke og hæmmende ord omgiver den. Berøringen sløver den indre klarhed, som stemme og viljestyrke hviler på.",
         "minimum": "En ånd lænket til jorden af sort magi og udelukket fra Hjemkomstens sal."
-      }
+      },
+      "indefinite": "en højgast",
+      "definite": "højgasten"
     },
     "113": {
       "name": "Lurende gru",
       "description": "Tålmodig og ubevægelig venter den i fangekælderens sorteste mørke, kun kløer og tænder. Biddet sårer og holder fast. Rædslen, der strømmer ud, kan bryde selv den taprestes vilje.",
       "minimum": "En lurende skabning med kløer og tænder.",
       "emberfall": {
-        "description": "Kløer skraber én gang i mørket og tier. Den lurende gru venter, til en skikkelse kommer nær nok til dens svage syn. Biddet kan holde offeret hjælpeløst. Rædslen, den spreder, gør det svært at nærme sig."
-      }
+        "description": "Kløer skraber én gang i mørket og tier. Den lurende gru venter, til en skikkelse kommer så tæt på, at den kan skelne den trods sit svage syn. Biddet kan holde offeret hjælpeløst. Rædslen, den spreder, gør det svært at nærme sig."
+      },
+      "indefinite": "en lurende gru",
+      "definite": "den lurende gru"
     },
     "114": {
       "name": "Kæmpe",
-      "description": "En kæmpe fra Morgoths hære, tre mandshøjder høj og bevæbnet med en vældig kølle. Disse udyr har tjent Mørkets herre siden før første solopgang. Deres styrke er frygtelig at skue. På lang afstand slynger de kampesten mod fjenderne.",
-      "minimum": "En kæmpe fra Morgoths hære, tre mandshøjder høj og bevæbnet med en vældig kølle.",
+      "description": "En kæmpe fra Morgoths hære, høj som tre mænd og bevæbnet med en vældig kølle. Disse udyr har tjent Mørkets herre siden før første solopgang. Deres styrke er frygtelig at skue. På lang afstand slynger de kampesten mod fjenderne.",
+      "minimum": "En kæmpe fra Morgoths hære, høj som tre mænd og bevæbnet med en vældig kølle.",
       "emberfall": {
-        "description": "Kæmpens kølle er skåret af en bærebjælke, gamle bolthuller ses langs årerne. Han rager op over menneskesoldater og bærer sten som slyngekugler. En fjern fjende kan få en kampesten i hovedet, før han når trækøllen.",
-        "minimum": "En kæmpe fra Varkeshs hære, tre mandshøjder høj og bevæbnet med en vældig kølle."
-      }
+        "description": "Kæmpens kølle er skåret af en bærebjælke. Langs årerne ses endnu de gamle bolthuller. Han rager op over menneskesoldater og bærer sten som slyngekugler. En fjern fjende kan få en kampesten i hovedet, før han når trækøllen.",
+        "minimum": "En kæmpe fra Varkeshs hære, høj som tre mænd og bevæbnet med en vældig kølle."
+      },
+      "indefinite": "en kæmpe",
+      "definite": "kæmpen"
     },
     "115": {
       "name": "Uldor den forbandede",
@@ -484,17 +582,17 @@
       "minimum": "Uldor, søn af Ulfang den sorte, førte an i østerlingernes svig i Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Varrek den forbandede",
-        "description": "Varrek holdt toldbroerne under en hungersnød og lærte at se hver overgang som et skudfelt. Følget er tæt på og buen strenget. Pilene kan lemlæste en rejsende og give tid til at indkræve det, han mener, verden endnu skylder ham.",
+        "description": "Varrek holdt toldbroerne under en hungersnød og lærte at se hver overgang som et skudfelt. Han holder sit følge tæt ved sig og har altid strengen på buen. Pilene kan lemlæste en rejsende og give tid til at indkræve det, han mener, verden endnu skylder ham.",
         "minimum": "Varrek, søn af Zarvok den sorte, førte an i strandfolkets svig i slaget ved de bristede diger."
       }
     },
     "117": {
       "name": "Brodda, østerlingernes herre",
-      "description": "En grusom østerling, der styrede Dor-lomin med jernhånd efter Nirnaeth Arnoediad. Han kuede folket af Húrins hus. Ifølge spådommen skulle han falde for Túrins klinge, men skæbnen er ændret. Den mørke magt binder endnu hans ånd her.",
-      "minimum": "En grusom østerling, der styrede Dor-lomin med jernhånd efter Nirnaeth Arnoediad.",
+      "description": "En grusom østerling, der styrede Dor-lómin med jernhånd efter Nirnaeth Arnoediad. Han kuede folket af Húrins hus. Ifølge spådommen skulle han falde for Túrins klinge, men skæbnen er ændret. Den mørke magt binder endnu hans ånd her.",
+      "minimum": "En grusom østerling, der styrede Dor-lómin med jernhånd efter Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Borruk, strandfolkets herre",
-        "description": "Borruk ejede før gældsbøgerne i tre kanalkvarterer. Efter en mislykket tilbagekaldelse vogter han de forseglede regnskaber i en rådnende krop. Berøringen tapper udholdenhed og styrke. Befalinger bremser de levende eller binder dem ubevægelige foran hylderne.",
+        "description": "Borruk ejede før gældsbøgerne i tre kanalkvarterer. Efter en mislykket genkaldelse vogter han de forseglede regnskaber i en rådnende krop. Berøringen tapper udholdenhed og styrke. Befalinger bremser de levende eller binder dem ubevægelige foran hylderne.",
         "minimum": "En grusom strandbo, der styrede Vardestrandene med jernhånd efter slaget ved de bristede diger."
       }
     },
@@ -505,8 +603,12 @@
       "emberfall": {
         "name": "Strandfolkets spion",
         "description": "Strandfolkets spion dækker udstyrets metaldele med mørkt stof. Han bevæger sig varsomt som en, der får betaling for at høre samtaler uden at deltage. En lille bue tjener hans stille arbejde, men afsløres han, slår han hurtigt alarm.",
-        "minimum": "En spion fra strandfolkets hær, mørkklædt og rustet til lydløst arbejde."
-      }
+        "minimum": "En spion fra strandfolkets hær, mørkklædt og rustet til lydløst arbejde.",
+        "indefinite": "en spion blandt strandfolket",
+        "definite": "strandfolkets spion"
+      },
+      "indefinite": "en østerlingespion",
+      "definite": "østerlingespionen"
     },
     "122": {
       "name": "Skyggeflagermus",
@@ -515,7 +617,9 @@
       "emberfall": {
         "description": "Sodsorte vinger gør flagermusen svær at skelne fra hvælvet ovenover. Den kredser i mørke gange og snapper efter alt, der krydser jagtmarken. Stærkt lys afslører konturen og får den til at vige.",
         "minimum": "En flagermus forvredet af Varkeshs magt til noget vildt og unaturligt."
-      }
+      },
+      "indefinite": "en skyggeflagermus",
+      "definite": "skyggeflagermusen"
     },
     "123": {
       "name": "Sulrauko",
@@ -524,8 +628,12 @@
       "emberfall": {
         "name": "Stormgenganger",
         "description": "En stormgenganger hvirvler støv og grus til en vandrende søjle. Den opstod, da et trykkammer brast, og bevarer en vred rest af maskinens ordre om at holde luften i bevægelse. Usynlige slag rammer alt på vejen, og døre skælver, når den nærmer sig.",
-        "minimum": "En vindånd, som blev lokket i Varkeshs tjeneste før solens tid."
-      }
+        "minimum": "En vindånd, som blev lokket i Varkeshs tjeneste før solens tid.",
+        "indefinite": "en stormgenganger",
+        "definite": "stormgengangeren"
+      },
+      "indefinite": "en sulrauko",
+      "definite": "sulraukoen"
     },
     "124": {
       "name": "Ilddrageunge",
@@ -533,7 +641,9 @@
       "minimum": "En nyklækket ilddrage.",
       "emberfall": {
         "description": "Den unge ilddrage er allerede stor som en mand, men skællene skinner endnu blødt. Røg siver ud af næseborene ved hvert åndedrag. Opvokset ved de nedre ovne møder den indtrængende med brændende tænder og korte ildstød."
-      }
+      },
+      "indefinite": "en ilddrageunge",
+      "definite": "ilddrageungen"
     },
     "125": {
       "name": "Ulfang den sorte",
@@ -551,7 +661,7 @@
       "minimum": "Valaraukar, magtens dæmoner, er blandt Morgoths mægtigste og mest frygtede tjenere.",
       "emberfall": {
         "name": "Ashvek, den mindste af glødedæmonerne",
-        "description": "Ashvek blev sat til at passe en ovn, efter at arbejderne flygtede. År med hede har smeltet rustningen sammen med ildskikkelsen under den. Med brændende sværd og våbenfangende pisk følger han stadig sin gamle ordre til punkt og prikke, med ødelæggende følger.",
+        "description": "Ashvek blev sat til at passe en ovn, efter at arbejderne flygtede. År med hede har smeltet rustningen sammen med ildskikkelsen under den. Han bærer et flammende sværd og en pisk, der kan fange våben. Han tager stadig sin gamle ordre helt bogstaveligt, og det får ødelæggende følger.",
         "minimum": "Glødedæmonerne, magtens dæmoner, er blandt Varkeshs mægtigste og mest frygtede tjenere."
       }
     },
@@ -560,9 +670,11 @@
       "description": "Ingen almindelig ulv, men en ond ånd bundet i ulveham af Saurons sortekunst. Disse skabninger var vogtere og jægere på Tol-in-Gaurhoth. Giften giver en langsom, smertefuld død.",
       "minimum": "Ingen almindelig ulv, men en ond ånd bundet i ulveham af Saurons sortekunst.",
       "emberfall": {
-        "description": "Ulveskikkelsen håndterer døre næsten lige så godt som et menneske. Et stjålet erindringsaftryk styrer dyrekroppen med en jægers målrettethed. Kløer river lange sår, og gift glimter på tænderne bag optrukne læber.",
+        "description": "Skabningen i ulveham åbner døre næsten lige så godt som et menneske. Et stjålet erindringsaftryk styrer dyrekroppen med en jægers målrettethed. Kløer river lange sår, og gift glimter på tænderne bag optrukne læber.",
         "minimum": "Ingen almindelig ulv, men en ond ånd bundet i ulveham af Sareths sortekunst."
-      }
+      },
+      "indefinite": "en varulv",
+      "definite": "varulven"
     },
     "132": {
       "name": "Skyggeedderkop",
@@ -571,15 +683,19 @@
       "emberfall": {
         "description": "En sort edderkop kryber sammen i en bræmme af klæbende skygge. Kroppen kan knap skelnes fra mørket, før benene rører sig. Tænderne truer med mere end flænset kød. Biddet kan berøve offeret synet.",
         "minimum": "En stor sort edderkop hyllet i klæbende skygge, i slægt med Uzzaras yngel."
-      }
+      },
+      "indefinite": "en skyggeedderkop",
+      "definite": "skyggeedderkoppen"
     },
     "133": {
       "name": "Skygge",
       "description": "Den ligner blot et dybere mørke, en skyggeplet, der bevæger sig mod det svage lys. Alligevel spejder noget indefra, måske engang en levende ånd, før Morgoths tjenere med mørk kunst berøvede den alt undtagen ondskab og sult. Berøringen bringer et mørke, ingen flamme kan fordrive.",
       "minimum": "En skyggeplet i bevægelse.",
       "emberfall": {
-        "description": "En dybere skygge bevæger sig uafhængigt af fakkelskæret. Den mislykkede tilbagekaldelse efterlod ingen synlig krop, kun et sultent spor, der kan glide gennem lukkede døre. Berøringen sårer med mørke, mens stærkt lys røber, hvor skrøbelig resten er."
-      }
+        "description": "En dybere skygge bevæger sig uafhængigt af fakkelskæret. Den mislykkede genkaldelse efterlod ingen synlig krop, kun et sultent spor, der kan glide gennem lukkede døre. Berøringen sårer med mørke, mens stærkt lys røber, hvor skrøbelig resten er."
+      },
+      "indefinite": "en skygge",
+      "definite": "skyggen"
     },
     "134": {
       "name": "Safirslange",
@@ -587,11 +703,13 @@
       "minimum": "En stor slange med skæl af glitrende safir, urgammel og frygtelig.",
       "emberfall": {
         "description": "Hårde safirskæl spejler lys i kolde blå facetter. Den store slanges bid bærer gennemtrængende kulde. En issky samler sig, når den trækker vejret ind. Den trives i frost, der ville drive varmere skabninger på flugt."
-      }
+      },
+      "indefinite": "en safirslange",
+      "definite": "safirslangen"
     },
     "135": {
       "name": "Gilim, kæmpen fra Eruman",
-      "description": "Fra Eruman, de mørke frosne lande syd for Valinor, kom Gilim, da Melkor først hævede sit banner. Frost følger vinterens kæmpe. Hans ånde fryser luften, hans skridt ryster stenen. Længe har han tjent Mørkets herre, og længe skal folket i nord forbande hans navn.",
+      "description": "Fra Eruman, de mørke frosne lande syd for Valinor, kom Gilim, da Melkor først hævede sit banner. Frost følger vinterens kæmpe. Hans ånde fryser luften, og hans skridt får klippen til at ryste. Længe har han tjent Mørkets herre, og længe skal folket i nord forbande hans navn.",
       "minimum": "En kæmpe fra Erumans land.",
       "emberfall": {
         "name": "Orrusk, kæmpen fra Den tørre krone",
@@ -605,7 +723,9 @@
       "minimum": "En stor slange med rubinskæl.",
       "emberfall": {
         "description": "Rubinrøde facetter dækker ovnslangens brede vindinger. Gnister gløder bag tænderne, når gabet åbnes. Både bid og ildånde bærer heden fra kamrene, hvor den bor."
-      }
+      },
+      "indefinite": "en rubinslange",
+      "definite": "rubinslangen"
     },
     "142": {
       "name": "Krybende gru",
@@ -613,7 +733,9 @@
       "minimum": "En lavt krybende gru.",
       "emberfall": {
         "description": "En lav skikkelse skynder sig mod dig på ujævnt spredte lemmer. Syre perler på kløerne og ætser gulvet ved hvert stop. Rædslen når frem før slagene, som om kroppen kun var den nærmeste del af truslen."
-      }
+      },
+      "indefinite": "en krybende gru",
+      "definite": "den krybende gru"
     },
     "143": {
       "name": "Ringrauko",
@@ -622,12 +744,16 @@
       "emberfall": {
         "name": "Rimgenganger",
         "description": "En rimgenganger bærer en bleg klinge gennem dis af iskrystaller. Den er en vedvarende ordre fra et køleværn, som har fået fjendtlig form. Kulde strømmer gennem stålet ind i alt, det rammer, mens hede forstyrrer den frosne skikkelse.",
-        "minimum": "En falden ånd i Varkeshs tjeneste."
-      }
+        "minimum": "En falden ånd i Varkeshs tjeneste.",
+        "indefinite": "en rimgenganger",
+        "definite": "rimgengangeren"
+      },
+      "indefinite": "en ringrauko",
+      "definite": "ringraukoen"
     },
     "145": {
       "name": "Delthaur, skrækkens balrog",
-      "description": "Nogle kalder balroggerne »skrækkens dæmoner«, men ingen vækker en gru som Delthaur. Hans nærvær fylder hjertet med navnløs frygt. De tapreste krigere er flygtet skrigende. Mest hader han dem, der graver i jordens dyb. Mørke sale vil måske en dag mindes ham under et mørkere navn – Durins bane.",
+      "description": "Nogle kalder balroggerne »skrækkens dæmoner«, men ingen vækker en gru som Delthaur. Hans nærvær fylder hjertet med navnløs frygt. Selv de tapreste krigere er flygtet skrigende, når han nærmede sig. Mest hader han dem, der graver i jordens dyb. Mørke sale vil måske en dag mindes ham under et mørkere navn – Durins bane.",
       "minimum": "Nogle kalder balroggerne »skrækkens dæmoner«, men ingen vækker en gru som Delthaur.",
       "emberfall": {
         "name": "Cindrek, skrækkens glødedæmon",
@@ -641,7 +767,7 @@
       "minimum": "Nan, Gilims bror, er sommerens og sydens kæmpe.",
       "emberfall": {
         "name": "Borrath, kæmpen",
-        "description": "Borrath slæbte tømmer, før regenten hvervede kæmper til garnisonen. Sværdet er næsten så langt som en skibsmast. Han svinger det med en arbejders rolige kraft, når en hindring skal ryddes. Løst murværk giver ammunition mod dem, der holder sig uden for rækkevidde.",
+        "description": "Borrath slæbte tømmer, før regenten hvervede kæmper til garnisonen. Sværdet er næsten så langt som en skibsmast. Han svinger det med en arbejders rolige kraft, når en hindring skal ryddes. Mod dem, der holder sig uden for sværdets rækkevidde, slynger han løse sten fra murværket.",
         "minimum": "Borrath, Orrusks bror, er sommerens og sydens kæmpe."
       }
     },
@@ -650,9 +776,11 @@
       "description": "En trold avlet i Angbands dybeste gruber, hvor intet lys er nået ned. Huden er grå som våd sten. Tidsaldre i knugende mørke formede dens grove, stærke lemmer. Den frygter lyset og kæmper desto vildere af frygt.",
       "minimum": "En trold avlet i Angbands dybeste gruber, hvor intet lys er nået ned.",
       "emberfall": {
-        "description": "Grå hud hænger i tunge folder over huletroldens stærke lemmer. Øjnene misser mod lyset, og halvhelede ar strammer, når armene hæves. Den slår indtrængende til side og bider i alt, der bliver inden for rækkevidde.",
+        "description": "Grå hud hænger i tunge folder over huletroldens stærke lemmer. Den misser med øjnene mod lyset, og halvt helede sår strammer, når den løfter armene. Den slår indtrængende til side og bider i alt, der bliver inden for rækkevidde.",
         "minimum": "En trold avlet i Karthvælvets dybeste gruber, hvor intet lys er nået ned."
-      }
+      },
+      "indefinite": "en huletrold",
+      "definite": "huletrolden"
     },
     "152": {
       "name": "Smaragdslange",
@@ -660,15 +788,19 @@
       "minimum": "En stor slange med smaragdskæl.",
       "emberfall": {
         "description": "Smaragdskæl glider gennem sur damp. Slangen har trivedes ved utætte rensekar under de gamle byer. Gift samles på tænderne og strømmer fra gabet, når den ånder mod en trussel."
-      }
+      },
+      "indefinite": "en smaragdslange",
+      "definite": "smaragdslangen"
     },
     "153": {
       "name": "Edsgast",
       "description": "Ånden af en, der brød en hellig ed og blev dømt til evig vandring i mørket. Den hungrer umætteligt efter de levendes varme. Berøringen tapper al livskraft. Den drages mod dem, der har aflagt løfter, for at trække dem med i sin egen fortabelse.",
       "minimum": "Ånden af en, der brød en hellig ed og blev dømt til evig vandring i mørket.",
       "emberfall": {
-        "description": "En edsgast er en rest af en tilbagekaldelse, fanget i et løfte, den må gentage uden længere at forstå. Den rækker efter levende som for at søge et vidne. Berøringen giver gnavende sult. Ordene kan binde lytteren, til de høres igen."
-      }
+        "description": "En edsgast er alt, hvad der er tilbage efter en genkaldelse. Den må i det uendelige gentage et løfte, den ikke længere forstår. Den rækker efter de levende, som om den søger et vidne. Berøringen giver gnavende sult. Ordene kan binde lytteren, til de høres igen."
+      },
+      "indefinite": "en edsgast",
+      "definite": "edsgasten"
     },
     "154": {
       "name": "Kattekriger",
@@ -677,7 +809,9 @@
       "emberfall": {
         "description": "En oprejst kattekriger balancerer let på bagbenene med lange kløer over gulvet. Disse soldater værnede kornlagrene, før Razzek gjorde kompagniet til sit hof. Smidigt kredser den om fjender og bytter plads for at holde kløerne nær ubeskyttet kød.",
         "minimum": "En stor kat og kriger ved Razzeks hof."
-      }
+      },
+      "indefinite": "en kattekriger",
+      "definite": "kattekrigeren"
     },
     "161": {
       "name": "Ametystslange",
@@ -685,7 +819,9 @@
       "minimum": "En stor slange med skæl af mørkt skinnende ametyst.",
       "emberfall": {
         "description": "Ametyst glimter på tunge vindinger, kun hvor lys rammer en facet. Mørke vælder op i gabet, før tænderne skilles. Samme mørke i biddet gør nærkamp lige så farlig som slangens ånde."
-      }
+      },
+      "indefinite": "en ametystslange",
+      "definite": "ametystslangen"
     },
     "162": {
       "name": "Kemenrauko",
@@ -693,25 +829,33 @@
       "minimum": "En ånd af jord og sten, fordærvet af Morgoth til vogter af hans dybe sale.",
       "emberfall": {
         "name": "Stengenganger",
-        "description": "En stengenganger rejser sig fra et fundament, der tog skade, da maskinen styrtede sammen. Sten skifter i kroppen, som holdes sammen af en ordre om genopbygning. Den bryder gennem vægge i stedet for at følge gange. Slagene kan flække jorden.",
-        "minimum": "En ånd af jord og sten, fordærvet af Varkesh til vogter af hans dybe sale."
-      }
+        "description": "En stengenganger rejser sig fra et fundament, der tog skade, da maskinen styrtede sammen. Kroppen består af sten, der hele tiden forskyder sig. Kun en befaling om at bygge op på ny holder dem sammen. Den bryder gennem vægge i stedet for at følge gange. Slagene kan flække jorden.",
+        "minimum": "En ånd af jord og sten, fordærvet af Varkesh til vogter af hans dybe sale.",
+        "indefinite": "en stengenganger",
+        "definite": "stengengangeren"
+      },
+      "indefinite": "en kemenrauko",
+      "definite": "kemenraukoen"
     },
     "163": {
       "name": "Stenuhyre",
       "description": "»Vældige skikkelser stod der som kæmpetrolde hugget af sprængt klippe til spot for dødelig skikkelse. Uhyrlige og truende, som indmurede ragede de tavse op ved hvert sving i flakkende skær, som blussede op og døde.«",
-      "minimum": "En uhyrlig rædsel som en statue.",
+      "minimum": "Et uhyre, der ligner en statue.",
       "emberfall": {
         "description": "En udhugget skikkelse venter blandt ødelagte statuer med kløer på stenknæ. Den ligner en trold formet af en billedhugger, der vidste mere om at vække frygt end om anatomi. Når blikket vendes bort, rører den sig og efterlader nye furer, hvor ubevægelig sten burde stå."
-      }
+      },
+      "indefinite": "et stenuhyre",
+      "definite": "stenuhyret"
     },
     "164": {
       "name": "Ung kuldedrage",
       "description": "Ikke alle drager har ildens gave, men her behøves den ikke. Den piskende hale, de vældige kløer, de skarpe tænder – og frem for alt de troldbindende øjne. Mød blikket og mærk viljen opløses som tåge, fanget i en drages urgamle, frygtelige sind.",
       "minimum": "En ung kuldedrage.",
       "emberfall": {
-        "description": "Den unge drage behøver ingen ovnild for at forsvare sit kammer. Tunge kløer og lange tænder tjener i nærkamp. De rolige øjne er farligere, end alderen antyder. De forstyrrer tanken, vækker frygt og holder byttet fast."
-      }
+        "description": "Den unge drage behøver ikke at spy ild for at forsvare sit kammer. Tunge kløer og lange tænder tjener i nærkamp. De rolige øjne er farligere, end alderen antyder. De forstyrrer tanken, vækker frygt og holder byttet fast."
+      },
+      "indefinite": "en ung kuldedrage",
+      "definite": "den unge kuldedrage"
     },
     "165": {
       "name": "Umuiyan, portvagten",
@@ -719,7 +863,7 @@
       "minimum": "Grånet og listig har Umuiyan vogtet portene til Tevildos borg fra de tidligste dage.",
       "emberfall": {
         "name": "Murrik, portvagten",
-        "description": "Murrik har vogtet korngården, siden portene åbnede mod en travl kaj. Grånet pels og tålmodig mine skjuler vogterens dømmekraft. Bag tærsklen holder han en bue klar med klobevæbnede tjenere i nærheden til den, der når frem.",
+        "description": "Murrik har vogtet korngården, siden portene åbnede mod en travl kaj. Grånet pels og tålmodig mine skjuler vogterens dømmekraft. Lige inden for døren står han klar med buen. I nærheden venter hans tjenere med hvæssede kløer på den, der når helt frem.",
         "minimum": "Grånet og listig har Murrik vogtet portene til Razzeks borg fra de tidligste dage."
       }
     },
@@ -738,8 +882,10 @@
       "description": "En kropsløs gast, knap mere end en flig af skygge, der har fået form. Øjnene er mørke huller i et ødelagt ansigt. Kulden, den udstråler, er en plage for de levende. Den glider gennem vægge, som om de ikke fandtes.",
       "minimum": "En kropsløs gast, knap mere end en flig af skygge, der har fået form.",
       "emberfall": {
-        "description": "Genfærdets ødelagte ansigt glider gennem en væg, før resten af den svage kontur følger. Det er en af flere rester efter tilbagekaldelser, der ikke længere skelner mellem rum og gang. Hænderne bærer smertefuld kulde og en berøring, der dæmper de levendes indre kraft."
-      }
+        "description": "Genfærdets ødelagte ansigt glider gennem en væg, før resten af den svage kontur følger. Som flere andre genfærd fra mislykkede genkaldelser kan det ikke længere skelne mellem rum og gang. Hænderne er smerteligt kolde, og deres berøring svækker de levendes indre kraft."
+      },
+      "indefinite": "et genfærd",
+      "definite": "genfærdet"
     },
     "171": {
       "name": "Edderkop fra Gorgoroth",
@@ -747,9 +893,13 @@
       "minimum": "En stor edderkop af Ungoliants yngel.",
       "emberfall": {
         "name": "Edderkop fra Skadroun",
-        "description": "En stor edderkop bygger bo i revnede ledninger under basaltryggene. Stilheden virker næsten bevidst nok til at tyde på tanke. Det knusende bid kan gøre byttet hjælpeløst. Når lys rammer nettet, forsvarer den sit mørke særlig vildt.",
-        "minimum": "En stor edderkop af Uzzaras yngel."
-      }
+        "description": "En stor edderkop bygger bo i revnede rør under Basaltryggene. Den holder sig så påfaldende i ro, at man næsten skulle tro, den tænkte. Det knusende bid kan gøre byttet hjælpeløst. Når lys rammer nettet, forsvarer den sit mørke særlig vildt.",
+        "minimum": "En stor edderkop af Uzzaras yngel.",
+        "indefinite": "en edderkop fra Skadroun",
+        "definite": "edderkoppen fra Skadroun"
+      },
+      "indefinite": "en edderkop fra Gorgoroth",
+      "definite": "edderkoppen fra Gorgoroth"
     },
     "172": {
       "name": "Større varulv",
@@ -757,24 +907,30 @@
       "minimum": "En stor varulv.",
       "emberfall": {
         "description": "En vældig ulvekrop bevæger sig med en erfaren kæmpers dømmekraft. Mindet derinde har overlevet længe nok til at mestre de lånte lemmer. Kløer river dybe sår, og store hugtænder bærer farlig gift."
-      }
+      },
+      "indefinite": "en større varulv",
+      "definite": "den større varulv"
     },
     "173": {
       "name": "Adamantslange",
       "description": "En stor slange med skæl hårdere end al jordisk sten, skinnende i regnbuens farver, når lyset rammer facetterne. Den udånder ild, kulde, gift og skygge. Få levende skabninger kan måle sig med dens frygtelige alsidighed.",
       "minimum": "En stor slange med regnbueskimrende skæl.",
       "emberfall": {
-        "description": "Facetslebne skæl overlapper som stykker af guldsmedens hårdeste sten. I gabet blandes maskinens gamle produkter ustadigt – flammer, frost, gift og mørke. Huden tåler ild, kulde og gift. Alsidigheden truer også i nærkamp."
-      }
+        "description": "Facetslebne skæl overlapper som stykker af guldsmedens hårdeste sten. I gabet hvirvler de kræfter, maskinen engang frembragte, sammen i en ustabil blanding af ild, frost, gift og mørke. Huden tåler ild, kulde og gift. Alsidigheden truer også i nærkamp."
+      },
+      "indefinite": "en adamantslange",
+      "definite": "adamantslangen"
     },
     "174": {
       "name": "Mindre vampyr",
       "description": "En tjener af Thuringwethil flagrer i mørket på store flagermusevinger. Ingen flagermus kunne skjule sådan ondskab bag øjnene. Biddet suger livet af ofrene og efterlader dem kolde og tomme.",
       "minimum": "En tjener af Thuringwethil.",
       "emberfall": {
-        "description": "En mager vinget skikkelse folder lange flagermuselemmer mod siderne. Den mindre vampyr ser på levende med en sult, der har overlevet dens gamle jeg. Kløer skærer dybt, og biddet udmatter byttet, så det tåler skader dårligere.",
+        "description": "En mager vinget skikkelse folder lange flagermuselemmer mod siderne. Den mindre vampyr betragter de levende med en sult, der har overlevet dens gamle jeg. Kløer skærer dybt, og biddet udmatter byttet, så det tåler skader dårligere.",
         "minimum": "En tjener af Nerezza."
-      }
+      },
+      "indefinite": "en mindre vampyr",
+      "definite": "den mindre vampyr"
     },
     "175": {
       "name": "Kattesnigmorder",
@@ -783,24 +939,26 @@
       "emberfall": {
         "description": "En sortpelset skytte bevæger sig i tilsyneladende tomme skygger. Kattesnigmorderen hører til hoffets tavse inddrivere, sendt efter gæld, ingen åbent kan indkræve. Den skyder fra skjul med lange kløer klar til den, der nærmer sig.",
         "minimum": "En sort kat fra Razzeks hof."
-      }
+      },
+      "indefinite": "en kattesnigmorder",
+      "definite": "kattesnigmorderen"
     },
     "176": {
       "name": "Scatha, ormen",
-      "description": "En ung kuldedrage, lang og smidig, bugter sig på stengulvet. Listig for sin alder er Scatha allerede begyndt at samle en skat ved tyveri og mord. Slægten savner urulokiernes ild, men kløerne er skarpe, og blikket har frygtelig magt. En dag kryber han måske ud af Angband for at plage verden ovenfor.",
+      "description": "En ung kuldedrage, lang og smidig, bugter sig på stengulvet. Listig for sin alder er Scatha allerede begyndt at samle en skat ved tyveri og mord. Slægten savner urulokis ild, men kløerne er skarpe, og blikket har frygtelig magt. En dag kryber han måske ud af Angband for at plage verden ovenfor.",
       "minimum": "En ung kuldedrage, lang og smidig, bugter sig på stengulvet.",
       "emberfall": {
         "name": "Skareth, ormen",
-        "description": "Skareth bugter sig over en skat fra pumpehuse og stjålne transportkister. Den unge drage vokser endnu i det kammer, den har taget. Frost strømmer fra kæberne. Det faste blik kan forvirre, skræmme eller binde indtrængende, før kløerne falder."
+        "description": "Skareth bugter sig over en skat fra pumpehuse og stjålne transportkister. Det vil vare lidt endnu, før den unge drage fylder det kammer, den har tilranet sig. Frost strømmer fra kæberne. Det faste blik kan forvirre, skræmme eller binde indtrængende, før kløerne falder."
       }
     },
     "177": {
       "name": "Oikeroi, Tevildos vagt",
-      "description": "Som den første blandt Tevildos håndgangne mænd har Oikeroi svoret at værne sin herre med tand og klo. Som mester i baghold har han dræbt mange, som ville udfordre kattenes fyrste. Troskaben mod Tevildo er fuldkommen, født af frygt og mørk hengivenhed.",
+      "description": "Som den øverste blandt Tevildos tro følgesvende har Oikeroi svoret at værne sin herre med tand og klo. Som mester i baghold har han dræbt mange, som ville udfordre kattenes fyrste. Troskaben mod Tevildo er fuldkommen, født af frygt og mørk hengivenhed.",
       "minimum": "En af Tevildos vagter.",
       "emberfall": {
         "name": "Keshak, Razzeks vagt",
-        "description": "Keshak steg i graderne blandt lagervagterne, da han afslørede en giftmorder i køkkenet. Siden har han beskyttet Razzek personligt. Uden en overflødig bevægelse venter han med hvæssede kløer ved herskeren, hvis overlevelse er blevet hans erhverv.",
+        "description": "Keshak steg i graderne blandt kornlagrenes vagter, da han afslørede en giftmorder i køkkenet. Siden har han beskyttet Razzek personligt. Uden en overflødig bevægelse venter han med hvæssede kløer ved siden af den hersker, han nu lever af at holde i live.",
         "minimum": "En af Razzeks vagter."
       }
     },
@@ -809,8 +967,10 @@
       "description": "… ingen skridt hørte han, skønt jorden skælvede, da den unge drage slukkede tørsten og bækken røg ved hans mørke port. Flammerne hvæsede på det fugtige gulv. Alene døde han i rød ild, knoglerne blev aske i varmt dynd.",
       "minimum": "En ung ilddrage.",
       "emberfall": {
-        "description": "Vand hvæser under den unge ilddrages vægt. Kløer ridser det våde gulv, og flammer siver mellem tænderne, når den vender sig mod en indtrængende. Den vogter sin lille skat med vildskaben hos en, der netop lærte glæden ved at eje."
-      }
+        "description": "Vand hvæser under den unge ilddrages vægt. Kløer ridser det våde gulv, og flammer siver mellem tænderne, når den vender sig mod en indtrængende. Den vogter sin lille skat med vildskaben hos en, der netop har lært glæden ved at eje noget at kende."
+      },
+      "indefinite": "en ung ilddrage",
+      "definite": "den unge ilddrage"
     },
     "182": {
       "name": "Pilende gru",
@@ -818,15 +978,19 @@
       "minimum": "En lille gru med mange lemmer.",
       "emberfall": {
         "description": "Den pilende gru er knap større end en ulv, men lemmerne bevæger sig i et forvirrende flimmer. Biddet fylder sanserne med umulige syner. En ny bølge af frygt kan følge, før sindet har skilt billederne fra skabningen, som stadig angriber."
-      }
+      },
+      "indefinite": "en pilende gru",
+      "definite": "den pilende gru"
     },
     "183": {
       "name": "Gast",
       "description": "En kappeklædt skikkelse af tomhed, måske engang menneske eller elver, nu ukendelig gennem dødsmagien hos Gorthaur, Morgoths fremmeste tjener. Uden næse snuser den hid og did efter de levendes varme. Berøringen spreder mørke i selve sjælen. Viljen kan fastholde et offer hjælpeløst som i graven.",
       "minimum": "En kappeklædt skikkelse af tomhed, måske engang menneske eller elver.",
       "emberfall": {
-        "description": "En tom kappe vender sig som for at lytte efter en kendt stemme. Tilbagekaldelsen tog gastens navn og krop. Tilbage er ordren om at tilbageholde alle, den møder. Mørke sårer ved berøring, og hviskede ordrer bremser eller binder de levende."
-      }
+        "description": "En tom kappe vender sig som for at lytte efter en kendt stemme. Under genkaldelsen mistede gasten både navn og krop. Kun én befaling står tilbage. Den skal standse og fastholde enhver, den møder. Mørke sårer ved berøring, og hviskede ordrer bremser eller binder de levende."
+      },
+      "indefinite": "en gast",
+      "definite": "gasten"
     },
     "184": {
       "name": "Ururauko",
@@ -834,12 +998,16 @@
       "minimum": "En ildånd i frygtelig skikkelse, der brænder så voldsomt, at formen knap kan skimtes.",
       "emberfall": {
         "name": "Glødegenganger",
-        "description": "En glødegenganger brænder med samlet hede fra et havareret tændkammer. I vekslende flammer lever en fjendtlig forstand, der driver den mod alt, som afbryder den gamle tændingsfølge. Slagene svider kød, men stærk kulde forstyrrer den brændende form."
-      }
+        "description": "En glødegenganger brænder med den fortættede hede fra et havareret tændkammer. I vekslende flammer lever en fjendtlig forstand, der driver den mod alt, som afbryder den gamle tændingsfølge. Slagene svider kød, men stærk kulde forstyrrer den brændende form.",
+        "indefinite": "en glødegenganger",
+        "definite": "glødegengangeren"
+      },
+      "indefinite": "en ururauko",
+      "definite": "ururaukoen"
     },
     "185": {
       "name": "Tevildo, kattenes fyrste",
-      "description": "Tevildo er et mægtigt fevæsen i Melkos tjeneste, herre over alle katte. I sin borg piner han mange trælle. Hans had til Valinors hund er vidt kendt. En del af hans styrke ligger i det gyldne halsbånd, hvor en trolddom er bundet. Så længe han bærer det, kan ingen besejre ham.",
+      "description": "Tevildo er et mægtigt fevæsen i Melkos tjeneste, herre over alle katte. I sin borg piner han mange fanger. Hans had til Valinors hund er vidt kendt. En del af hans styrke ligger i det gyldne halsbånd, hvor en trolddom er bundet. Så længe han bærer det, kan ingen besejre ham.",
       "minimum": "Tevildo er et mægtigt fevæsen i Melkos tjeneste, herre over alle katte.",
       "emberfall": {
         "name": "Razzek, kattenes fyrste",
@@ -853,7 +1021,7 @@
       "minimum": "En balrog, som vandt sin rang ved både skræk og sejre i strid.",
       "emberfall": {
         "name": "Zhavrek, hærskarernes glødedæmon",
-        "description": "Før samordnede Zhavrek ovnene fra et galleri af signallamper. Med samme knappe sikkerhed former glødedæmonen sine overlevende tjenere til en ordnet kampstyrke. Brændende sværd og fangende pisk håndhæver ordrer, som ikke længere tjener nyttigt arbejde.",
+        "description": "Engang styrede Zhavrek driften af ovnene fra et galleri med signallamper. Med lige så korte og sikre ordrer samler glødedæmonen nu sine overlevende tjenere til en velordnet hær. Med sit flammende sværd og en pisk, der fanger våben, gennemtvinger han ordrer, som for længst har mistet deres formål.",
         "minimum": "En glødedæmon, som vandt sin rang ved både skræk og sejre i strid."
       }
     },
@@ -862,9 +1030,11 @@
       "description": "Denne vældige slange har ligget sammenrullet i Angbands frosne dyb siden før første solopgang. Safirskællene lyser af indre frost. Luften krystalliseres i glitrende korn. Åndedrættet kan fryse en kriger på stedet med rustning og det hele.",
       "minimum": "Denne vældige slange har ligget sammenrullet i Angbands frosne dyb siden før første solopgang.",
       "emberfall": {
-        "description": "Generationers frost har gjort gulvet mat omkring den vældige safirslange. Skællene er endnu klare med indfanget lys under blå flader. Et frysende bid og et tungt stød af isånde værner kammeret, den har beboet i årevis.",
+        "description": "Frost gennem generationer har gjort gulvet mat omkring den vældige safirslange. Skællene er endnu klare med indfanget lys under blå flader. Et frysende bid og et tungt stød af isånde værner kammeret, den har beboet i årevis.",
         "minimum": "Denne vældige slange har ligget sammenrullet i Karthvælvets frosne dyb siden før første solopgang."
-      }
+      },
+      "indefinite": "en urgammel safirslange",
+      "definite": "den urgamle safirslange"
     },
     "192": {
       "name": "Troldevagt",
@@ -873,16 +1043,20 @@
       "emberfall": {
         "description": "Pladerustningen gør den vældige trold til en bevægelig barrikade. Udvalgt til regentens indre garnison har den lært at kæmpe trods smerte. Det tunge våben driver fjender bagud, mens sår lukkes i tyk hud under metallet.",
         "minimum": "En trold fra Korravs livvagt."
-      }
+      },
+      "indefinite": "en troldevagt",
+      "definite": "troldevagten"
     },
     "193": {
       "name": "Vampyr",
       "description": "En mareridtsskikkelse af vampyrernes slægt, Saurons tjenere, som bor i mørket. Flagermusevinger bærer den lydløst gennem salene. Biddet suger både styrke og livskraft af ofrene.",
       "minimum": "En mareridtsskikkelse af vampyrernes slægt, Saurons tjenere, som bor i mørket.",
       "emberfall": {
-        "description": "En vampyr glider langs gangen på mørke lædervinger. Kløer kan åbne lange sår, men det sultne blik hviler på struben. Biddet svækker både styrke og udholdenhed hos byttet.",
+        "description": "En vampyr glider langs gangen på mørke lædervinger. Kløer kan åbne lange sår, men det sultne blik hviler på struben. Biddet tapper byttet for både styrke og udholdenhed.",
         "minimum": "En mareridtsskikkelse af vampyrernes slægt, Sareths tjenere, som bor i mørket."
-      }
+      },
+      "indefinite": "en vampyr",
+      "definite": "vampyren"
     },
     "194": {
       "name": "Navnløs ting",
@@ -890,11 +1064,13 @@
       "minimum": "En vældig larvelignende ting uden navn.",
       "emberfall": {
         "description": "En vældig bleg larve trænger gennem sten med bølgende muskler. Syre dækker kroppen og ætser flader, der knuses under vægten. Sår lukkes i det bløde kød, mens planløs gravning fører den til nye kamre."
-      }
+      },
+      "indefinite": "en navnløs ting",
+      "definite": "den navnløse ting"
     },
     "195": {
       "name": "Smaug den gyldne",
-      "description": "Grådigere end andre i sin grådige slægt samler ilddragen Smaug allerede skatte stjålet fra Morgoths egne hvælvinger. Ung og ærgerrig, med gyldne skæl, der glimter i mørket, betragter han alt, hvad han mener retmæssigt er hans. En dag kan han blive virkelig frygtelig, men allerede nu er han en dødelig fjende.",
+      "description": "Selv blandt sine havesyge frænder skiller ilddragen Smaug sig ud ved sin grådighed. Allerede nu samler han skatte stjålet fra Morgoths egne hvælvinger. Ung og ærgerrig, med gyldne skæl, der glimter i mørket, betragter han alt, hvad han mener retmæssigt er hans. En dag kan han blive virkelig frygtelig, men allerede nu er han en dødelig fjende.",
       "minimum": "En ilddrage, der samler stjålne skatte.",
       "emberfall": {
         "name": "Ravaz den gyldne",
@@ -903,37 +1079,43 @@
     },
     "196": {
       "name": "Maeglin, Gondolins forræder",
-      "description": "Maeglin, søn af mørkelveren Eol og Aredhel af Gondolin, steg højt i kong Turgons råd. Forbudt begær efter Idril Celebrindal fortærede hans hjerte. Da Morgoth fangede ham, røbede han Gondolins skjulested mod løfter om magt og Idril til brud. Sviget blev den skønneste elverbys fald. Siden er mørket i hans hjerte blevet dybere.",
-      "minimum": "Maeglin, søn af mørkelveren Eol og Aredhel af Gondolin, steg højt i kong Turgons råd.",
+      "description": "Maeglin, søn af mørkelveren Eöl og Aredhel af Gondolin, steg højt i kong Turgons råd. Forbudt begær efter Idril Celebrindal fortærede hans hjerte. Da Morgoth fangede ham, røbede han Gondolins skjulested mod løfter om magt og Idril til brud. Sviget blev den skønneste elverbys fald. Siden er mørket i hans hjerte blevet dybere.",
+      "minimum": "Maeglin, søn af mørkelveren Eöl og Aredhel af Gondolin, steg højt i kong Turgons råd.",
       "emberfall": {
         "name": "Ossresar, Asterkajens forræder",
-        "description": "Ossresar tegnede Asterkajens inspektionsdøre og solgte senere ekstranøgler til regentens agenter. Lønnen blev en plads i hvælvet, hvor hver korridor minder ham om værdien af en lås. Han hugger grusomt og præcist og svarer straks på fejlslagne angreb med et modstød.",
+        "description": "Ossresar tegnede Asterkajens inspektionsdøre og solgte senere ekstranøgler til regentens agenter. Lønnen blev en plads i hvælvet, hvor hver korridor minder ham om værdien af en lås. Han hugger grusomt og præcist og slår straks igen, når modstanderen rammer ved siden af.",
         "minimum": "Ossresar, søn af mørkelveren Zavrek og Perya af Asterkajen, steg højt i kong Darsens råd."
       }
     },
     "201": {
       "name": "Urgammel rubinslange",
-      "description": "Siden verdens ungdom er slangen vokset sig vældig i varmen fra Angbands ovne. Rubinskællene gløder som indefra. Røg snor sig fra næseborene. Heden, den udstråler, gør hvert åndedrag smertefuldt.",
+      "description": "Siden verdens ungdom er slangen vokset sig vældig i varmen fra Angbands ovne. Rubinskællene synes at gløde indefra. Røg snor sig fra næseborene. Heden, den udstråler, gør hvert åndedrag smertefuldt.",
       "minimum": "En urgammel slange med rubinskæl.",
       "emberfall": {
         "description": "Røg følger revnerne mellem slangens glødende rubinskæl. I lange år ved ovnkanaler er den vokset af hede, andre skyr. Brændende bid og dybe ildpust gør de brede vindinger farlige at nærme sig."
-      }
+      },
+      "indefinite": "en urgammel rubinslange",
+      "definite": "den urgamle rubinslange"
     },
     "202": {
       "name": "Stor kuldedrage",
-      "description": "En urgammel kuldedrage af enorm størrelse, lige dødelig selv uden urulokiernes ild. Det hypnotiske blik kan få byttet til at stivne. Kløer og tænder har dræbt utallige krigere. I århundreders mørke er den blevet mere listig, end dødelige kan forstå.",
+      "description": "En urgammel kuldedrage af enorm størrelse, lige så farlig som sine frænder selv uden urulokis ild. Det hypnotiske blik kan få byttet til at stivne. Kløer og tænder har dræbt utallige krigere. I århundreders mørke er den blevet mere listig, end dødelige kan forstå.",
       "minimum": "En urgammel kuldedrage af enorm størrelse.",
       "emberfall": {
         "description": "En enorm drage våger over et kammer, som dens bevægelser har slebet glat. Tiden har skærpet list, kløer og tænder. Til den kolde tålmodighed hører et blik, der spreder tankerne, fylder sindet med frygt eller binder offeret ubevægeligt."
-      }
+      },
+      "indefinite": "en stor kuldedrage",
+      "definite": "den store kuldedrage"
     },
     "203": {
       "name": "Tavs vogter",
       "description": "De var som vældige skikkelser på troner. Hver havde tre sammenvoksede kroppe og tre hoveder vendt udad, indad og tværs over porten. Hovederne havde gribbeansigter, og på de store knæ hvilede klolignende hænder. De så ud til at være hugget af vældige stenblokke, ubevægelige og alligevel bevidste. En frygtelig ånd af ond årvågenhed boede i dem. De genkendte en fjende. Synlig eller usynlig kom ingen ubemærket forbi. De ville hindre både adgang og flugt.",
       "minimum": "En tavs skikkelse på en trone.",
       "emberfall": {
-        "description": "Tre forenede stenkroppe sidder over tærsklen med krogede ansigter vendt hver sin vej. Klohænder hviler på fælles knæ. Vogteren forlader aldrig sædet, men en frygtelig bevidsthed bor i stenen, klar til at skrige, når en fremmed viser sig."
-      }
+        "description": "Tre forenede stenkroppe sidder på tværs af tærsklen med krogede ansigter vendt hver sin vej. Klohænder hviler på fælles knæ. Vogteren forlader aldrig sædet, men en frygtelig bevidsthed bor i stenen, klar til at skrige, når en fremmed viser sig."
+      },
+      "indefinite": "en tavs vogter",
+      "definite": "den tavse vogter"
     },
     "204": {
       "name": "Gwathrauko",
@@ -941,8 +1123,12 @@
       "minimum": "En falden skyggeånd.",
       "emberfall": {
         "name": "Skyggegenganger",
-        "description": "En skyggegenganger samler sig om omridset af et forladt mørklægningsværn. Overfladen spejler intet, kun et dyb af bevægeligt mørke. Mørket sårer, hvor det slår, mens stærkt lys tærer på den ustabile skikkelse."
-      }
+        "description": "En skyggegenganger samler sig om omridset af et forladt mørklægningsværn. Overfladen spejler intet, kun et dyb af bevægeligt mørke. Mørket sårer, hvor det slår, mens stærkt lys tærer på den ustabile skikkelse.",
+        "indefinite": "en skyggegenganger",
+        "definite": "skyggegengangeren"
+      },
+      "indefinite": "en gwathrauko",
+      "definite": "gwathraukoen"
     },
     "205": {
       "name": "Draugluin, varulvenes stamfader",
@@ -950,7 +1136,7 @@
       "minimum": "Varulvenes stamfader.",
       "emberfall": {
         "name": "Grozhak, varulvenes stamfader",
-        "description": "Grozhak var det største forsøgsdyr, da man i hvælvet forsøgte at binde trænede vagters sind til rovdyrs kroppe. Han brød kenneldørene op og tog styringen over den overlevende flok. Lange kløer og gifttænder værner hans magt. Mod hans menneskelige list giver gangene intet ly."
+        "description": "Grozhak var det største forsøgsdyr, da man i hvælvet søgte at binde trænede vagters sind til rovdyrs kroppe. Han brød kenneldørene op og tog styringen over den overlevende flok. Lange kløer og gifttænder værner hans magt. Mod hans menneskelige list giver gangene intet ly."
       }
     },
     "206": {
@@ -965,12 +1151,14 @@
     },
     "211": {
       "name": "Urgammel edderkop",
-      "description": "En af de ældste overlevende efterkommere af Ungoliant, mørkevæversken, er vokset sig vældig og listig gennem utallige år. Fra den svulmende krop drypper så stærk gift, at selv drager frygter biddet. Den lurede i mørket før første solopgang.",
+      "description": "En af de ældste overlevende efterkommere af Ungoliant, mørkevæversken, er vokset sig vældig og listig gennem utallige år. Fra den svulmende krop drypper så stærk gift, at selv drager frygter biddet. Den har luret i mørket siden før den første solopgang.",
       "minimum": "En urgammel edderkop af Ungoliants yngel.",
       "emberfall": {
         "description": "Den urgamle edderkops bagkrop stryger gulvet, når den flytter sin vældige vægt. År med jagt har lært den tålmodighed og værdien af en snæver indgang. Tunge giftdråber samler sig på hugtænderne. Kroppen kan tvinge en dør op, hvis den deler reviret.",
         "minimum": "En urgammel edderkop af Uzzaras yngel."
-      }
+      },
+      "indefinite": "en urgammel edderkop",
+      "definite": "den urgamle edderkop"
     },
     "212": {
       "name": "Urgammel smaragdslange",
@@ -978,23 +1166,27 @@
       "minimum": "En enorm slange med smaragdskæl.",
       "emberfall": {
         "description": "Giftig ånde ruller foran den enorme smaragdslange. De lysende skæl er blevet tykke ved de utætte renseanlæg. Både tænder og damp truer levende kød, mens slangen bevæger sig frit gennem giftene omkring den."
-      }
+      },
+      "indefinite": "en urgammel smaragdslange",
+      "definite": "den urgamle smaragdslange"
     },
     "213": {
       "name": "Vampyrfyrste",
       "description": "En urgammel vampyr med stor magt, yndefuld og frygtelig. Måske tjente den engang selveste Thuringwethil før hendes fald. De sorte øjne ser alt levende som bytte. Berøringen suger selve livet ud.",
       "minimum": "En urgammel vampyr med stor magt, yndefuld og frygtelig.",
       "emberfall": {
-        "description": "Vampyrfyrsten bevæger sig med den afmålte elegance hos en, der er vant til at blive adlydt. Vingerne foldes som en højtidelig kappe og blotter lange træfsikre kløer. Biddet tapper levende for alle evner og svækker selv stærke, klarsynede ofre."
-      }
+        "description": "Vampyrfyrsten bevæger sig med den afmålte elegance hos en, der er vant til at blive adlydt. Vingerne foldes som en højtidelig kappe og blotter lange træfsikre kløer. Biddet svækker alle de levendes egenskaber og mærker selv de stærkeste og mest klarsynede ofre."
+      },
+      "indefinite": "en vampyrfyrste",
+      "definite": "vampyrfyrsten"
     },
     "214": {
       "name": "Dagorhir, elvernes bane",
-      "description": "Dagorhir rager op over de mægtigste trolde i jernplader fra Angbands smedjer. Navnet Elvernes bane vandt han i Nirnaeth Arnoediad, hvor hans vældige hammer knuste utallige sønner af eldar. Nu leder han den frygtede troldevagts patruljer gennem dybe sale. Alle, der hører hans skridt, skælver.",
+      "description": "Klædt i jernplader fra Angbands smedjer rager Dagorhir op over selv de mægtigste trolde. Navnet Elvernes bane vandt han i Nirnaeth Arnoediad, hvor hans vældige hammer knuste utallige sønner af eldar. Nu leder han den frygtede troldevagts patruljer gennem dybe sale. Alle, der hører hans skridt, skælver.",
       "minimum": "En vældig trold klædt i jern.",
       "emberfall": {
         "name": "Drazken, elvernes bane",
-        "description": "Drazken ledte de tunge bjærgningshold, der plyndrede de druknede kvarterer. Jernplader dækker troldens høje krop, og hammeren blev lavet til at slå beslag løs fra sten. Nu fører han pansrede vagter gennem nedre sale og driver fjender bagud med slag, få kan stå imod."
+        "description": "Drazken ledte holdene, der bjærgede tungt udstyr fra de oversvømmede kvarterer. Jernplader dækker troldens høje krop, og hammeren blev lavet til at slå beslag løs fra sten. Nu fører han pansrede vagter gennem nedre sale og driver fjender bagud med slag, få kan stå imod."
       }
     },
     "215": {
@@ -1013,16 +1205,20 @@
       "minimum": "Mørket klæber til denne urgamle slange som et levende ligklæde.",
       "emberfall": {
         "description": "Alderen har mørknet slangens ametystskæl næsten til sort. Den løfter hovedet fra en rede af skygger og viser tænder formørket af kraften, der samler sig i struben. Både bid og ånde fører det smertefulde mørke ud."
-      }
+      },
+      "indefinite": "en urgammel ametystslange",
+      "definite": "den urgamle ametystslange"
     },
     "222": {
       "name": "Stor ilddrage",
       "description": "En mægtig uruloki, en ilddrage fra Angband, der er vokset sig vældig og frygtelig gennem århundreders myrderier. Den udånder en strøm af ild, som smelter sten. Skællene gløder som kul. Skatten er dens magt værdig, for hvem vover at udfordre en drage?",
       "minimum": "En mægtig uruloki, en ilddrage fra Angband, der er vokset sig vældig og frygtelig gennem århundreders myrderier.",
       "emberfall": {
-        "description": "En vældig ilddrage ligger over en skat, sortnet af mange års ovnhede. Glødende skæl bevæger sig over stærke lemmer, når den rejser sig. Blikket kan binde en indtrængende eller udløse panik, så følger en ildflod og brændende tænder.",
+        "description": "En vældig ilddrage ligger over en skat, sortnet af mange års ovnhede. Glødende skæl bevæger sig over stærke lemmer, når den rejser sig. Blikket kan binde en indtrængende eller udløse panik. Så følger en ildflod og brændende tænder.",
         "minimum": "En mægtig ovndrage, en ilddrage fra Karthvælvet, der er vokset sig vældig og frygtelig gennem århundreders myrderier."
-      }
+      },
+      "indefinite": "en stor ilddrage",
+      "definite": "den store ilddrage"
     },
     "223": {
       "name": "Hithrauko",
@@ -1031,8 +1227,12 @@
       "emberfall": {
         "name": "Tågegenganger",
         "description": "En tågegenganger siver kropsløs gennem en lukket dør. Den blev dannet om et ødelagt dampværn og bærer endnu kammerets farlige rester. De, som omsluttes af den usynlige tåge, overvældes af levende, forvirrende syner.",
-        "minimum": "En genganger af tåge."
-      }
+        "minimum": "En genganger af tåge.",
+        "indefinite": "en tågegenganger",
+        "definite": "tågegengangeren"
+      },
+      "indefinite": "en hithrauko",
+      "definite": "hithraukoen"
     },
     "224": {
       "name": "Shelob, mørkets edderkop",
@@ -1060,15 +1260,19 @@
       "minimum": "En stor slange med adamantskæl.",
       "emberfall": {
         "description": "Den vældige slanges skæl danner en mosaik af hårde farvede facetter. Den overlevede maskinens vekslende hede, frost og kemikalieudslip og bærer farerne i sin ånde. Ild, kulde, gift og mørke strømmer på skift fra de samme stærke kæber."
-      }
+      },
+      "indefinite": "en urgammel adamantslange",
+      "definite": "den urgamle adamantslange"
     },
     "232": {
       "name": "Ubønhørlig gru",
       "description": "Du aner ikke, hvad der kan have skabt den skabning, som stavrer mod dig, hvis skabning er det rette ord. Den synes ustandseligt at sluge sig selv uden at blive mindre. Hvordan skulle noget sådant kunne dræbes?",
       "minimum": "En ukendelig gru.",
       "emberfall": {
-        "description": "Den ubønhørlige gru tygger på sin egen krop, mens den nærmer sig. Flænset kød lukkes bag tænderne og erstatter massen, som netop blev slugt. Giftigt bid og frygt gør det farligt at nærme sig massen, der æder sig selv."
-      }
+        "description": "Den ubønhørlige gru tygger på sin egen krop, mens den nærmer sig. Efter hvert bid vokser kødet straks sammen og erstatter det, den lige har slugt. Dens giftige bid og den rædsel, der omgiver den, gør det farligt at nærme sig denne selvfortærende masse."
+      },
+      "indefinite": "en ubønhørlig gru",
+      "definite": "den ubønhørlige gru"
     },
     "233": {
       "name": "Ancalagon den sorte",
@@ -1085,7 +1289,7 @@
       "minimum": "En vampyr, der bringer bud for Sauron og Morgoth.",
       "emberfall": {
         "name": "Nerezza, vampyrbudbringeren",
-        "description": "Nerezza bar før forseglede ordrer mellem maskinens kontrolrum og tidevandsbyerne. Endnu bærer hun embedets jernpiggede vingesele over vampyrkroppen. En høflig mine skjuler sult. Skarpe kløer og et bid, der tapper alle evner, afgør møder, som går hende imod.",
+        "description": "Nerezza bar før forseglede ordrer mellem maskinens kontrolrum og tidevandsbyerne. Om vampyrkroppen bærer hun stadig den vingesele med jernpigge, der fulgte med embedet. En høflig mine skjuler sult. Skarpe kløer og et bid, der svækker alle ofrets egenskaber, afgør sagen, når et møde tager en uheldig drejning.",
         "minimum": "En vampyr, der bringer bud for Sareth og Varkesh."
       }
     },
@@ -1095,7 +1299,7 @@
       "minimum": "Gothmog, balroggernes herre, er Angbands øverste hærfører og marskal over Morgoths hære.",
       "emberfall": {
         "name": "Korrav, glødedæmonernes øverste hærfører",
-        "description": "Korrav ledte regentens redningshold, før de blev en hær. Glødekaptajnens rustning er svedet af årtier ved maskinen. Brændende våben og fangende pisk håndhæver den sidste ordre, han godtager – hold det indre hvælv, uanset hvad der overlever udenfor.",
+        "description": "Korrav ledte regentens redningshold, før de blev en hær. Årtier ved maskinen har svedet den øverste glødekaptajns rustning. Med sit flammende våben og en pisk, der fanger modstanderens våben, håndhæver han den eneste ordre, han endnu adlyder. Det indre hvælv skal holdes, uanset hvad der overlever udenfor.",
         "minimum": "Korrav, glødedæmonernes herre, er Karthvælvets øverste hærfører og marskal over Varkeshs hære."
       }
     },
@@ -1123,26 +1327,30 @@
       "minimum": "Morgoths fremmeste tjener, engang en maia hos Aulë.",
       "emberfall": {
         "name": "Sareth, Varkeshs tjener",
-        "description": "Sareth ledte forsøg med erindringsbinding, før han flyttede sit eget sind til en vældig jagtulv. Gifttænder og stærke kløer tjener nu forstanden, der skabte metoden. Han kan binde en fjende hjælpeløs. Den tvingende sang henter kraft fra disciplinen, han pålagde forsøgspersonerne.",
+        "description": "Sareth ledte forsøg med erindringsbinding, før han flyttede sit eget sind til en vældig jagtulv. Gifttænder og stærke kløer tjener nu forstanden, der skabte metoden. Han kan fastholde en fjende og gøre ham hjælpeløs. Den tvingende sang henter kraft fra disciplinen, han pålagde forsøgspersonerne.",
         "minimum": "Varkeshs fremmeste tjener, engang maskinvogter for Korren."
       }
     },
     "245": {
       "name": "Flyvende kuldedrage",
-      "description": "En bleg efterkommer af Ancalagons vingede yngel stryger gennem mørket på vældige hvide vinger. Rim samler sig langs kæberne. Fra struben strømmer en isnende storm, der fryser sten og kød i dens skygge.",
-      "minimum": "En bleg efterkommer af Ancalagons vingede yngel stryger gennem mørket på vældige hvide vinger.",
+      "description": "En bleg kuldedrage af Ancalagons vingede yngel stryger gennem mørket på vældige hvide vinger. Rim samler sig langs kæberne. Fra struben strømmer en isnende storm, der fryser sten og kød i dens skygge.",
+      "minimum": "En bleg kuldedrage af Ancalagons vingede yngel stryger gennem mørket på vældige hvide vinger.",
       "emberfall": {
         "description": "Vældige hvide vinger bærer kuldedragen gennem mørket deroppe. Frost samles langs kæberne, før en isnende storm bryder ud. Kløer og flænsende bid forsvarer jorden under flyveruten. Den blege hud tåler kulde langt bedre end hede.",
-        "minimum": "En bleg efterkommer af Vorrakashs vingede yngel stryger gennem mørket på vældige hvide vinger."
-      }
+        "minimum": "En bleg kuldedrage af Vorrakashs vingede yngel stryger gennem mørket på vældige hvide vinger."
+      },
+      "indefinite": "en flyvende kuldedrage",
+      "definite": "den flyvende kuldedrage"
     },
     "246": {
       "name": "Flyvende ilddrage",
-      "description": "En rødvinget efterkommer af dragerne, der først stormede ud af Angband med Ancalagon, større og hurtigere end de krybende urulokier nedenfor. Hede flimrer over de glødende skæl. En flod af ren ovnild bryder frem, når den styrter ned fra hvælvingerne.",
+      "description": "En rødvinget efterkommer af dragerne, der først stormede ud af Angband med Ancalagon, større og hurtigere end de uruloki, der kryber i dybet. Hede flimrer over de glødende skæl. En flod af ren ovnild bryder frem, når den styrter ned fra hvælvingerne.",
       "minimum": "En flyvende drage med røde vinger.",
       "emberfall": {
-        "description": "Røde vinger breder sig over glødfarvede skæl, når dragen letter. Den yngler uforstyrret højt i en ovnskakt i stigende hede. Ild vælter fra gabet i flugten, og samme hede findes i biddet, som venter en nærgående angriber."
-      }
+        "description": "Røde vinger breder sig over glødfarvede skæl, når dragen letter. Den har sin rede højt i en ovnskakt, hvor den opstigende hede holder ubudne gæster borte. Ild vælter fra gabet i flugten, og samme hede findes i biddet, som venter en nærgående angriber."
+      },
+      "indefinite": "en flyvende ilddrage",
+      "definite": "den flyvende ilddrage"
     },
     "251": {
       "name": "Morgoth, mørkets herre",
@@ -1160,18 +1368,18 @@
       "minimum": "En kæmpeulv, der vogter Angbands porte.",
       "emberfall": {
         "name": "Ruzzak, tørstens kæber",
-        "description": "Ruzzak blev opdraget til at vogte hvælvets sidste udgang og lærte at forfølge alle, der kom forbi. De vældige kæber gaber om giftvåde tænder. I den årvågne hund syder raseri efter år ved en port, vogterne aldrig lod ham passere.",
+        "description": "Ruzzak blev oplært til at vogte hvælvets sidste udgang og lærte at forfølge alle, der kom forbi. De vældige kæber gaber om giftvåde tænder. I den årvågne hund syder raseri efter år ved en port, vogterne aldrig lod ham passere.",
         "minimum": "En kæmpeulv, der vogter Karthvælvets porte."
       }
     },
     "260": {
       "name": "Nienna, medynkens frue",
-      "description": "Foran dig står Nienna, medynkens frue, hun som sørger over hvert sår, Arda har lidt. Hendes tårer vandede de døende Træer. Den, der lytter til hende, lærer medynk og udholdenhed i håbet. Alvorligt og mildt hviler hendes blik på dig, fuldt af sorg uden fortvivlelse.",
-      "minimum": "Foran dig står Nienna, medynkens frue, hun som sørger over hvert sår, Arda har lidt.",
+      "description": "Foran dig står Nienna, medynkens frue, hun, som sørger over hvert sår, Arda har fået. Hendes tårer vandede de døende Træer. Den, der lytter til hende, lærer medynk og udholdenhed i håbet. Alvorligt og mildt hviler hendes blik på dig, fuldt af sorg uden fortvivlelse.",
+      "minimum": "Foran dig står Nienna, medynkens frue, hun, som sørger over hvert sår, Arda har fået.",
       "emberfall": {
         "name": "Ilyra, medynkens frue",
         "description": "Ilyra fører de druknedes navne i en bog indbundet i sejldug. Overlevende fra tidevandsbyerne kommer til hende med tab for tunge til ord. Ved det stille vand venter hun og lytter tålmodigt som en, der har båret mange sådanne fortællinger uden at miste sin godhed.",
-        "minimum": "Foran dig står Ilyra, medynkens frue, hun som sørger over hvert sår, Emberfall har lidt."
+        "minimum": "Foran dig står Ilyra, medynkens frue, hun, som sørger over hvert sår, Emberfall har fået."
       }
     },
     "301": {
@@ -1207,8 +1415,12 @@
     "306": {
       "name": "Manwës ørn",
       "emberfall": {
-        "name": "Avels ørn"
-      }
+        "name": "Avels ørn",
+        "indefinite": "en af Avels ørne",
+        "definite": "Avels ørn"
+      },
+      "indefinite": "en af Manwës ørne",
+      "definite": "Manwës ørn"
     },
     "307": {
       "name": "Thorondor, ørnenes konge",
@@ -1219,14 +1431,22 @@
     "308": {
       "name": "Ent",
       "emberfall": {
-        "name": "Rodvogter"
-      }
+        "name": "Rodvogter",
+        "indefinite": "en rodvogter",
+        "definite": "rodvogteren"
+      },
+      "indefinite": "en Ent",
+      "definite": "Enten"
     },
     "309": {
       "name": "Entkone",
       "emberfall": {
-        "name": "Rodmoder"
-      }
+        "name": "Rodmoder",
+        "indefinite": "en rodmoder",
+        "definite": "rodmoderen"
+      },
+      "indefinite": "en Entkone",
+      "definite": "Entkonen"
     },
     "320": {
       "name": "Manwë, herre over Ardas ånde",
@@ -1330,7 +1550,7 @@
       }
     },
     "402": {
-      "name": "Grøn stordrage",
+      "name": "Grøn stor drage",
       "description": "En vældig masse grønne skæl ligger sammenrullet blandt resterne af en ufuldendt fortælling. To ord på det ældste blad er mærket til rettelse. Dragen virker uberørt af indvendingen. Kløerne har sat dybe furer i stenen, men de skrøbelige skriftruller under dem er urørte.",
       "minimum": "En vældig masse grønne skæl ligger sammenrullet blandt resterne af en ufuldendt fortælling.",
       "emberfall": {
@@ -1343,7 +1563,7 @@
       "minimum": "En skikkelse med en smal klinge.",
       "emberfall": {
         "name": "Nerzek, den blege klinge",
-        "description": "Nerzek lærte kølevagterne duelkunst, før tilbagekaldelsesbåndene brast. Frost følger den smalle æg. Stadig mere koncentreret gransker han modstanderens hænder, klar til at svare på et overilet slag med koldt stål."
+        "description": "Nerzek lærte kølevagterne duelkunst, før genkaldelsesbåndene brast. Frost følger den smalle æg. Stadig mere koncentreret gransker han modstanderens hænder, klar til at svare på et overilet slag med koldt stål."
       }
     },
     "404": {
@@ -1365,12 +1585,12 @@
       }
     },
     "406": {
-      "name": "Angacirca, trællenes høstmand",
-      "description": "Et orkansigt titter frem under den mørke hjelm, men ondskaben bag det er ældre end orkerne. Den krogede klinge er blankpoleret langs den indre æg. Vagterne viger, når han går forbi.",
-      "minimum": "Et orkansigt titter frem under den mørke hjelm, men ondskaben bag det er ældre end orkerne.",
+      "name": "Angacirca, fangernes høstmand",
+      "description": "Et orkansigt stirrer frem under den mørke hjelm, men ondskaben bag det er ældre end orkerne. Den krogede klinge er blankpoleret langs den indre æg. Vagterne viger, når han går forbi.",
+      "minimum": "Et orkansigt stirrer frem under den mørke hjelm, men ondskaben bag det er ældre end orkerne.",
       "emberfall": {
-        "name": "Razhven, trællenes høstmand",
-        "description": "Razhven bærer en fangevogters rustning over en krop beboet af noget mindre dødeligt, end ansigtet antyder. Han holdt kvoterne, da minearbejderne begyndte at forsvinde. Den indadkrummede klinge river dybe sår, fanger våben og gør vejen omkring ham farlig."
+        "name": "Razhven, fangernes høstmand",
+        "description": "Razhven bærer en fangevogters rustning over en krop beboet af noget mindre dødeligt, end ansigtet antyder. Han sørgede for, at arbejdskvoterne blev opfyldt, da minearbejderne begyndte at forsvinde. Den indadkrummede klinge river dybe sår, fanger våben og gør vejen omkring ham farlig."
       }
     },
     "407": {
@@ -1379,7 +1599,7 @@
       "minimum": "Kappen strømmer bag ham, selv om luften står stille.",
       "emberfall": {
         "name": "Jasken, den ilende herold",
-        "description": "Jasken bar ilbud gennem maskinens forseglede gallerier. Herolden løber endnu mod de dybere værker med kappen om et draget sværd. Døre sinker ham knap. Det gennemtrængende råb kan sprede alarm langs en stille gang på et øjeblik."
+        "description": "Jasken bragte hastemeddelelser gennem maskinens forseglede gallerier. Herolden løber endnu mod de dybere værker med kappen om et draget sværd. Døre sinker ham knap. Det gennemtrængende råb kan sprede alarm langs en stille gang på et øjeblik."
       }
     },
     "408": {
@@ -1406,7 +1626,7 @@
       "minimum": "Det, der lignede en falden søjle, rejser sig fra gulvet.",
       "emberfall": {
         "name": "Dorvakk, den begravede herre",
-        "description": "Dorvakk blev bundet i fundamentet for at holde maskinens nedre støtter på linje. En falden søjle rejser sig, hvor den begravede herre går, og støv falder fra et helt stenansigt. Vægge viger, og de vældige slag ryster jorden."
+        "description": "Dorvakk blev bundet i fundamentet for at holde maskinens nedre støtter på linje. En falden søjle rejser sig, hvor den begravede herre går, og støv falder fra et ubrudt ansigt af sten. Vægge viger, og de vældige slag ryster jorden."
       }
     },
     "411": {
@@ -1415,7 +1635,7 @@
       "minimum": "Blege hænder lukker sig om skaftet på en vældig hammer.",
       "emberfall": {
         "name": "Brannok, vogter af Ruinhammerens smedje",
-        "description": "Brannok smedede erstatningsværktøj til maskinens tungeste arbejde, også regentens hammer. Blege hænder lukker sig om et andet vældigt våben ved en ambolt mærket af lang tjeneste. Smeden vogter endnu ilden og knuser alle, der afbryder ham i hans ufuldendte arbejde."
+        "description": "Brannok smedede nye redskaber til erstatning for dem, der gik til i det tungeste arbejde ved maskinen. Et af dem var regentens vældige hammer. Blege hænder lukker sig om et andet vældigt våben ved en ambolt mærket af lang tjeneste. Smeden vogter endnu ilden og knuser alle, der afbryder ham i hans ufuldendte arbejde."
       }
     }
   }

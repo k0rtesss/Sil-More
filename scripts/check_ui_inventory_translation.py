@@ -98,9 +98,17 @@ static void inspect_browser(void)
             if (strchr(row, '['))
                 assert(strrchr(row, ']') && strrchr(row, '[') < strrchr(row, ']'));
         }
-        if (language_is_cyrillic(ui_language()) && equipped && browser_width == 45
+        if (language_has_full_translation(ui_language()) && equipped && browser_width == 45
             && y == browser_height - row_reserve - 1)
-            assert(strstr(row, ui_text("Change setup")));
+        {
+            /* A touch preview changes the row action until dismissed. */
+            cptr verb = !controller && pos == 2 ? "inspect" : "change setup";
+            const char *change = strstr(row, ui_text(verb));
+            if (!change) fprintf(stderr, "%s missing %s: %s\n", ui_language(), verb, row);
+            assert(change);
+            if (controller)
+                check_page_hit((int)(change - row), y, SUPPLY_CLICK_USE);
+        }
         saw_title |= strstr(row, local_title) != NULL;
         const char *free_space = streq(ui_language(), "uk") ? "вільно"
             : streq(ui_language(), "bg") ? "остават" : "свободно";
@@ -178,6 +186,12 @@ static void check_locales(cptr output)
                 for (int y = 0; y < browser_height; ++y)
                     fprintf(stream, "%s\n", frame[y]);
                 fclose(stream);
+                if (equipped && browser_width == 45 && language_has_full_translation(languages[l])) {
+                    /* The gamepad layout and the native touch footer have
+                     * different fallbacks when the long label won't fit. */
+                    const int inspect[] = {'x', 'x'};
+                    run(3, false, inspect, 2, 0, 101);
+                }
                 puts("valid UTF-8, visible translated title and clickable item, preview and free exit PASS");
             }
         }

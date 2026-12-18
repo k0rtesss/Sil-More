@@ -18,6 +18,7 @@ OUT = ROOT / "scripts/output/mobile-settings-layout"
 
 TRACE = r'''
 #include "ui/ui-language.h"
+#include "tutorial/tutorial.h"
 
 static bool fixture_inside_settings_row;
 static bool fixture_inside_selected_row;
@@ -199,6 +200,49 @@ static void check_ukrainian_long_setting_row(void)
     ui_set_language("en");
 }
 
+/* The help picker uses an ordinary menu, without Settings' Reset column.
+ * The full explanation must be rendered even if it wraps past four lines. */
+static void check_help_picker_description(void)
+{
+    const char* labels[] = {"Touch Controls Tutorial", "Character Wheel Tutorial",
+        "Screen Zones Tutorial", "Gameplay Reference"};
+    const char* description = "Search character development, exploration, combat, "
+        "survival, storage, songs, objectives, and current controls.";
+    fixture_assert(tutorial_load_catalogue(SDL_getenv("SIL_SETTINGS_TUTORIALS")));
+    size_t count;
+    const tutorial_locale* languages = tutorial_available_locales(&count);
+    for (size_t i = 0; i < count; ++i) {
+        tutorial_set_language(languages[i].code);
+        cptr translated = tutorial_help_text(description);
+        fixture_assert(!i || !streq(translated, description));
+        fixture_set_all_fonts(false);
+        ui_menu_click_begin();
+        sdl_character_sheet_screen_begin_select(3, tutorial_help_text("Tutorials & Help"));
+        sdl_character_sheet_screen_set_font_menu(SDL_MENU_FONT_HELP);
+        sdl_character_sheet_screen_set_select_menu_style(true);
+        for (int j = 0; j < (int)N_ELEMENTS(labels); ++j)
+            sdl_character_sheet_screen_add_select_row(j,
+                tutorial_help_text(labels[j]), TERM_WHITE, "");
+        sdl_character_sheet_screen_set_select_description(translated);
+        fixture_recorded_nonrow_text[0] = '\0';
+        fixture_record_nonrow_text = true;
+        fixture_assert(sdl_character_sheet_screen_commit_select(3));
+        fixture_assert(sdl_render_current_window_frame());
+        fixture_record_nonrow_text = false;
+        char expected[1024], actual[8192];
+        fixture_normalize(translated, expected, sizeof(expected));
+        fixture_normalize(fixture_recorded_nonrow_text, actual, sizeof(actual));
+        if (!strstr(actual, expected))
+            fprintf(stderr, "%s clipped help description: %s\n",
+                languages[i].code, fixture_recorded_nonrow_text);
+        fixture_assert(strstr(actual, expected));
+        sdl_character_sheet_screen_hide();
+        ui_menu_click_clear();
+    }
+    tutorial_set_language("en");
+    tutorial_shutdown();
+}
+
 static void check_mobile_settings_no_crop(void)
 {
     static cptr rows[]={
@@ -259,6 +303,7 @@ static void check_mobile_settings_no_crop(void)
     if(fixture_width==720 && fixture_height==1600) {
         check_russian_display_description();
         check_ukrainian_long_setting_row();
+        check_help_picker_description();
     }
     printf("Mobile settings %dx%d @%.3f: full labels, values and Reset text in both font modes; compact normal rows: PASS\n",
         fixture_width,fixture_height,fixture_density);
@@ -319,6 +364,7 @@ def main():
         + ["C:/msys64/mingw64/bin", "C:/msys64/usr/bin", env["PATH"]])
     env["SIL_SETTINGS_TEST_ONLY"] = "1"
     env["SIL_SETTINGS_HELP"] = str(ROOT / "lib/help")
+    env["SIL_SETTINGS_TUTORIALS"] = str(ROOT / "lib/help/tutorials.json")
     env["SIL_SETTINGS_XTRA"] = str(ROOT / "lib/xtra")
     wraps = list(dict.fromkeys(re.findall(r"\b__wrap_(\w+)\s*\(", harness)))
     exe = OUT / "check.exe"

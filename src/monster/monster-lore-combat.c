@@ -3,6 +3,18 @@
 #include "monster-internal.h"
 #include "ui/ui-language.h"
 
+static cptr recall_comma(void)
+{
+    return ui_uses_ideographic_punctuation() ? "、" : ", ";
+}
+
+/* CJK descriptions omit repeated subjects in continuous descriptions. */
+static cptr recall_subject(int msex)
+{
+    return language_is_cjk(ui_language())
+        ? "" : ui_text(wd_he[msex]);
+}
+
 void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
 {
     const monster_race* r_ptr = &r_info[r_idx];
@@ -53,7 +65,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
     if (vn)
     {
         /* Intro */
-        text_out(format("%^s", ui_text(wd_he[msex])));
+        text_out(format("%^s", recall_subject(msex)));
 
         /* Scan */
         for (n = 0; n < vn; n++)
@@ -65,7 +77,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
             }
 
             else if (n < vn - 1)
-                text_out(", ");
+                text_out(recall_comma());
             else if (n == 1)
                 text_out(ui_text(" or "));
             else
@@ -106,7 +118,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
         }
 
         /* End */
-        text_out(".  ");
+        text_out(ui_sentence_end());
     }
 
     /* Collect breaths */
@@ -125,7 +137,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
     if (vn)
     {
         /* Intro */
-        text_out(format("%^s", ui_text(wd_he[msex])));
+        text_out(format("%^s", recall_subject(msex)));
 
         /* Scan */
         for (n = 0; n < vn; n++)
@@ -134,7 +146,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
             if (n == 0)
                 text_out(ui_text(" may breathe "));
             else if (n < vn - 1)
-                text_out(", ");
+                text_out(recall_comma());
             else if (n == 1)
                 text_out(ui_text(" or "));
             else
@@ -144,7 +156,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
             text_out_c(TERM_L_RED, ui_text(vp[n]));
         }
 
-        text_out(format(" (%dd%d). ", spower, 4));
+        text_out(format(ui_uses_ideographic_punctuation() ? "（%dd%d）。  " : " (%dd%d). ", spower, 4));
     }
 
     /* Collect spells */
@@ -177,14 +189,14 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
     if (vn)
     {
         /* Intro */
-        text_out(format(ui_text("%^s may attempt to "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s may attempt to "), recall_subject(msex)));
 
         /* Normal spells */
         for (n = 0; n < m; n++)
         {
             if (n > 0)
             {
-                if (n < m - 1) text_out(", ");
+                if (n < m - 1) text_out(recall_comma());
                 else text_out(n == 1 ? ui_text(" or ") : ui_text(", or "));
             }
 
@@ -193,7 +205,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
         }
 
         /* End this sentence */
-        text_out(".  ");
+        text_out(ui_sentence_end());
     }
 }
 
@@ -224,14 +236,14 @@ void describe_monster_drop(int r_idx, const monster_lore* l_ptr)
              * An artefact-bearer hoards its treasure rather than guarding
              * a scattering of lesser finds. */
             if (artefact)
-                text_out(format(ui_text("%^s hoards"), ui_text(wd_he[msex])));
+                text_out(format(ui_text("%^s hoards"), recall_subject(msex)));
             else
-                text_out(format(ui_text("%^s may be found with"), ui_text(wd_he[msex])));
+                text_out(format(ui_text("%^s may be found with"), recall_subject(msex)));
         }
         else
         {
             /* Intro */
-            text_out(format(ui_text("%^s may carry"), ui_text(wd_he[msex])));
+            text_out(format(ui_text("%^s may carry"), recall_subject(msex)));
         }
 
         /* Translate the article, quality and noun together. */
@@ -261,7 +273,7 @@ void describe_monster_drop(int r_idx, const monster_lore* l_ptr)
             text_out(ui_text(", including an artefact"));
 
         /* End this sentence */
-        text_out(".  ");
+        text_out(ui_sentence_end());
     }
 }
 
@@ -487,11 +499,11 @@ void describe_monster_attack(
         /* Introduce the attack description */
         if (!r)
         {
-            text_out(format(ui_text("%^s can "), ui_text(wd_he[msex])));
+            text_out(format(ui_text("%^s can "), recall_subject(msex)));
         }
         else if (r < n - 1)
         {
-            text_out(", ");
+            text_out(recall_comma());
         }
         else
         {
@@ -536,13 +548,13 @@ void describe_monster_attack(
     /* Finish sentence above */
     if (r)
     {
-        text_out(".  ");
+        text_out(ui_sentence_end());
     }
 
     /* Notice lack of attacks */
     else if (l_ptr->flags1 & RF1_NEVER_BLOW)
     {
-        text_out(format(ui_text("%^s has no physical attacks.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s has no physical attacks.  "), recall_subject(msex)));
     }
 
     /* Or describe the lack of knowledge */
@@ -628,7 +640,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
     if (vn)
     {
         /* Intro */
-        text_out(format("%^s", ui_text(wd_he[msex])));
+        text_out(format("%^s", recall_subject(msex)));
 
         /* Scan */
         for (n = 0; n < vn; n++)
@@ -639,7 +651,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
             else if (n == 0)
                 text_out(ui_text(" has the ability: "));
             else if (n < vn - 1)
-                text_out(", ");
+                text_out(recall_comma());
             else
                 text_out(ui_text(" and "));
 
@@ -648,7 +660,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
         }
 
         /* End */
-        text_out(".  ");
+        text_out(ui_sentence_end());
     }
 
     /* Describe the timing and counterplay of observed stateful abilities. */
@@ -734,7 +746,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
     if (vn)
     {
         /* Intro */
-        text_out(format("%^s", ui_text(wd_he[msex])));
+        text_out(format("%^s", recall_subject(msex)));
 
         /* Scan */
         for (n = 0; n < vn; n++)
@@ -743,7 +755,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
             if (n == 0)
                 text_out(ui_text(" can "));
             else if (n < vn - 1)
-                text_out(", ");
+                text_out(recall_comma());
             else
                 text_out(ui_text(" and "));
 
@@ -752,29 +764,29 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
         }
 
         /* End */
-        text_out(".  ");
+        text_out(ui_sentence_end());
     }
 
     /* Describe special abilities. */
     if (l_ptr->flags2 & RF2_INVISIBLE)
     {
-        text_out(format(ui_text("%^s is very difficult to see.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s is very difficult to see.  "), recall_subject(msex)));
     }
     if (l_ptr->flags2 & RF2_MULTIPLY)
     {
-        text_out(format(ui_text("%^s breeds explosively.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s breeds explosively.  "), recall_subject(msex)));
     }
     if (l_ptr->flags2 & RF2_REGENERATE)
     {
-        text_out(format(ui_text("%^s regenerates quickly.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s regenerates quickly.  "), recall_subject(msex)));
     }
     if (l_ptr->flags1 & RF1_NO_CRIT)
     {
-        text_out(format(ui_text("%^s cannot be critically hit.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s cannot be critically hit.  "), recall_subject(msex)));
     }
     if (l_ptr->flags1 & RF1_RES_CRIT)
     {
-        text_out(format(ui_text("%^s is resistant to critical hits.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s is resistant to critical hits.  "), recall_subject(msex)));
     }
 
     if (l_ptr->flags2 & (RF2_CLOUD_SURROUND))
@@ -794,14 +806,14 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
             text_out(
                 format(ui_text("%^s is surrounded by shimmering haze of ever changing "
                        "elements (%dd%d).  "),
-                    ui_text(wd_he[msex]), dd, ds));
+                    recall_subject(msex), dd, ds));
         }
 
         /* We emit something */
         else if (typ)
         {
             text_out(format(
-                ui_text("%^s is surrounded by a shimmering haze of "), ui_text(wd_he[msex])));
+                ui_text("%^s is surrounded by a shimmering haze of "), recall_subject(msex)));
 
             /* Describe cloud */
             if (typ == GF_FIRE)
@@ -812,14 +824,14 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
                 text_out_c(TERM_L_RED, ui_text("poison"));
             else if (typ == GF_DARK)
                 text_out_c(TERM_L_RED, ui_text("darkness"));
-            text_out(format(" (%dd%d).  ", dd, ds));
+            text_out(format(ui_uses_ideographic_punctuation() ? "（%dd%d）。  " : " (%dd%d).  ", dd, ds));
         }
     }
 
     /* Describe intelligence. */
     if (r_ptr->flags2 & RF2_MINDLESS)
     {
-        text_out(format(ui_text("%^s is mindless.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s is mindless.  "), recall_subject(msex)));
     }
     else if (r_ptr->flags2 & RF2_SMART)
     {
@@ -827,7 +839,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
     }
     else
     {
-        text_out(format(ui_text("%^s is unintelligent.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s is unintelligent.  "), recall_subject(msex)));
     }
 
     /* Collect susceptibilities */
@@ -845,7 +857,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
     if (vn)
     {
         /* Intro */
-        text_out(format("%^s", ui_text(wd_he[msex])));
+        text_out(format("%^s", recall_subject(msex)));
 
         /* Scan */
         for (n = 0; n < vn; n++)
@@ -854,7 +866,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
             if (n == 0)
                 text_out(ui_text(" is vulnerable to "));
             else if (n < vn - 1)
-                text_out(", ");
+                text_out(recall_comma());
             else
                 text_out(ui_text(" and "));
 
@@ -863,7 +875,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
         }
 
         /* End */
-        text_out(".  ");
+        text_out(ui_sentence_end());
     }
 
     /* Collect resistances */
@@ -881,7 +893,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
     if (vn)
     {
         /* Intro */
-        text_out(format("%^s", ui_text(wd_he[msex])));
+        text_out(format("%^s", recall_subject(msex)));
 
         /* Scan */
         for (n = 0; n < vn; n++)
@@ -890,7 +902,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
             if (n == 0)
                 text_out(ui_text(" resists "));
             else if (n < vn - 1)
-                text_out(", ");
+                text_out(recall_comma());
             else
                 text_out(ui_text(" and "));
 
@@ -899,7 +911,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
         }
 
         /* End */
-        text_out(".  ");
+        text_out(ui_sentence_end());
     }
 
     /* Collect non-effects */
@@ -919,7 +931,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
     if (vn)
     {
         /* Intro */
-        text_out(format("%^s", ui_text(wd_he[msex])));
+        text_out(format("%^s", recall_subject(msex)));
 
         /* Scan */
         for (n = 0; n < vn; n++)
@@ -928,41 +940,42 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
             if (n == 0)
                 text_out(ui_text(" cannot be "));
             else if (n < vn - 1)
-                text_out(", ");
+                text_out(recall_comma());
             else
-                text_out(ui_text(" or "));
+                text_out(language_is_cjk(ui_language())
+                    ? recall_comma() : ui_text(" or "));
 
             /* Dump */
             text_out_c(TERM_YELLOW, ui_text(vp[n]));
         }
 
         /* End */
-        text_out(".  ");
+        text_out(ui_sentence_end());
     }
 
     /* Describe escort */
     if (l_ptr->flags1 & RF1_ESCORT)
     {
-        text_out(format(ui_text("%^s usually appears with escorts.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s usually appears with escorts.  "), recall_subject(msex)));
     }
 
     /* Describe escorts */
     if (l_ptr->flags1 & RF1_ESCORTS)
     {
         text_out(
-            format(ui_text("%^s usually appears with many escorts.  "), ui_text(wd_he[msex])));
+            format(ui_text("%^s usually appears with many escorts.  "), recall_subject(msex)));
     }
 
     /* Describe friend */
     else if (l_ptr->flags1 & RF1_FRIEND)
     {
-        text_out(format(ui_text("%^s sometimes appears in groups.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s sometimes appears in groups.  "), recall_subject(msex)));
     }
 
     /* Describe friends */
     else if (l_ptr->flags1 & RF1_FRIENDS)
     {
-        text_out(format(ui_text("%^s usually appears in groups.  "), ui_text(wd_he[msex])));
+        text_out(format(ui_text("%^s usually appears in groups.  "), recall_subject(msex)));
     }
 }
 
@@ -981,7 +994,7 @@ static void compact_monster_flags(cptr heading, u32b flags,
     for (int i = 0; i < count; i++)
     {
         if (!(flags & entries[i].flag)) continue;
-        if (found) text_out(", ");
+        if (found) text_out(recall_comma());
         text_out_c(color, ui_text(entries[i].label));
         found = true;
     }
@@ -1141,10 +1154,13 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
         int attack, dice, sides;
         if (!blow->method || (!lore->blows[i] && !lore_knows_lament_stats(lore)))
             continue;
-        if (found) text_out("; ");
+        if (found) text_out(ui_uses_ideographic_punctuation() ? "、" : "; ");
         text_out_c(TERM_L_RED, ui_text(compact_blow_method(blow->method)));
         effect = compact_blow_effect(blow->effect);
-        if (effect) text_out(format(": %s", ui_text(effect)));
+        if (effect)
+            text_out(format(ui_uses_ideographic_punctuation() ? "（%s）"
+                : streq(ui_language(), "ko") ? "(%s)" : ": %s",
+                ui_text(effect)));
         attack = blow->att; dice = blow->dd; sides = blow->ds;
         if (live)
         {
@@ -1180,19 +1196,19 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
     for (int i = 0; i < (int)N_ELEMENTS(obvious_banes); i++)
         if (race->flags4 & obvious_banes[i].flag)
         {
-            if (found) text_out(", ");
+            if (found) text_out(recall_comma());
             text_out(ui_text(obvious_banes[i].label)); found = true;
         }
     for (int i = 0; i < (int)N_ELEMENTS(abilities2); i++)
         if (lore->flags2 & abilities2[i].flag)
         {
-            if (found) text_out(", ");
+            if (found) text_out(recall_comma());
             text_out(ui_text(abilities2[i].label)); found = true;
         }
     for (int i = 0; i < (int)N_ELEMENTS(abilities5); i++)
         if (lore->flags5 & abilities5[i].flag)
         {
-            if (found) text_out(", ");
+            if (found) text_out(recall_comma());
             text_out(ui_text(abilities5[i].label)); found = true;
         }
     if (!found) text_out_c(TERM_SLATE, ui_text("unknown"));

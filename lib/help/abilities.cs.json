@@ -7,7 +7,7 @@
       "effect": "+1 stěna ke kostkám zranění v boji zblízka. Základní práh kritického zásahu se zvýší o 1.",
       "lore": "Tak bojovali mocní válečníci Noldor ve velkých bitvách Beleriandu. Fingolfinova vojska kosila skřety i zlobry ranami, které tříštily štíty a půlily přilby. Taková hrubá síla nechávala málo prostoru pro jemnosti šermu.",
       "emberfall": {
-        "lore": "Stráže slévárny se prosekáváním navršeného šrotu naučily vložit do rány celou svou váhu. Taková rána prolomí i obranu živého soupeře, ale ponechá méně volnosti ke změně směru čepele."
+        "lore": "Strážci slévárny se učili prosekávat hromady šrotu. Při každém úderu se do čepele opřeli celou vahou. Tak prolomíš i obranu živého soupeře, ale těžko pak změníš směr rány."
       }
     },
     "1": {
@@ -15,28 +15,28 @@
       "effect": "Základní práh kritického zásahu v boji zblízka klesne ze 7 na 5.",
       "lore": "Napodobuješ půvabný šerm hrdinů, jako byl Fingolfin. V souboji na pláni Anfauglith tančil před Morgothovým palcátem. Jeho meč Ringil nacházel každou skulinu v železné koruně Temného pána s přesností získanou věky cviku v Blažené říši.",
       "emberfall": {
-        "lore": "Křída na cvičném ostří značí úzká místa, kudy by rána pronikla mezi pláty. Učíš se zanechávat právě ty úzké značky a vyhýbat se úderům do samotných plátů."
+        "lore": "Cvičná čepel zanechává na ochranných plátech stopu křídy tam, kudy by rána pronikla. Učíš se zanechávat jen tenké čárky v mezerách mezi pláty a vyhnout se úderům přímo do nich."
       }
     },
     "2": {
       "name": "Odražení nepřítele",
       "effect": "V boji zblízka můžeš odstrčit nepřítele o jedno pole, a pokud stojí na ledu, o dvě. Rozhoduje tvá Síla proti jeho Odolnosti.",
-      "lore": "Při hromové zteči pánů Edain odletovali nepřátelé v bitevní vřavě stranou. V Nirnaeth Arnoediad vpadli Huor a Húrin mezi skřety tak prudce, že celé řady zavrávoraly před hněvem Edain a ustoupily, neschopné udržet své místo.",
+      "lore": "Při hromové zteči pánů Edain v bitvě Nirnaeth Arnoediad létali nepřátelé v bitevní vřavě stranou. Huor a Húrin vpadli mezi skřety tak prudce, že celé řady zavrávoraly a před hněvem Edain musely ustoupit.",
       "emberfall": {
-        "lore": "Na plošinách u přívodu vody může protivník vytlačený z pozice prohrát boj ještě před další ranou. Úderem ho vyvedeš z rovnováhy a vlastní silou zatlačíš zpět."
+        "lore": "Na plošinách u přívodu stačí vytlačit soupeře z jeho postavení a může být po boji ještě před další ranou. Úderem ho vyvedeš z rovnováhy a vlastní silou zatlačíš zpět."
       }
     },
     "3": {
       "name": "Vrhání",
-      "effect": "+1 k útoku vrhacími zbraněmi. Poloviční postihy za vzdálenost a snazší kritické zásahy hodem. Vrhací zbraně zaberou na opasku o 20% méně místa. Dýku z opasku můžeš rychle vrhnout, nemáš-li nasazenou zbraň pro boj zblízka nebo je-li aktivní jednoruční či jedenapůlruční zbraň pro boj zblízka, vrhací zbraň nebo krátký luk. Do příští akce je první výměna aktivní vrhací zbraně za jinou vrhací zdarma. Se Strážcem můžeš také střídat zbraně pro boj zblízka s vrhacími nebo mezi sebou. Se Všestranností můžeš stejně tak střídat luky s vrhacími zbraněmi nebo mezi sebou. S oběma schopnostmi je možná libovolná výměna aktivní zbraně.",
+      "effect": "+1 k útoku vrhacími zbraněmi. Poloviční postihy za vzdálenost a snazší kritické zásahy hodem. Vrhací zbraně zaberou na opasku o 20 % méně místa. Dýku z opasku můžeš rychle vrhnout, nemáš-li nasazenou zbraň pro boj zblízka nebo je-li aktivní jednoruční či jedenapůlruční zbraň pro boj zblízka, vrhací zbraň nebo krátký luk. Do příští akce je první výměna aktivní vrhací zbraně za jinou vrhací zdarma. Se Strážcem můžeš také střídat zbraně pro boj zblízka s vrhacími nebo mezi sebou. Se Všestranností můžeš stejně tak střídat luky s vrhacími zbraněmi nebo mezi sebou. S oběma schopnostmi je možná libovolná výměna aktivní zbraně.",
       "lore": "Tak vrhali kopí Sindar při obraně hranic Doriathu. Thingolovi strážci hranic se učili vrhat oštěpy se smrtící přesností na velkou dálku a sráželi vetřelce dřív, než vkročili pod očarované stromy Neldorethu.",
       "emberfall": {
-        "lore": "Zvědové na nábřeží měli krátké čepele a oštěpy v dosahu obou rukou. Výcvik spojil hod, tasení i výměnu zbraně v jediný nacvičený pohyb."
+        "lore": "Zvědové na nábřeží nosili krátké čepele a oštěpy tak, aby po nich mohli sáhnout kteroukoli rukou. Hod, tasení i výměnu zbraně nacvičili jako jediný plynulý pohyb."
       }
     },
     "4": {
       "name": "Mistrovství v tyčových zbraních",
-      "effect": "+2 k útoku tyčovou zbraní při aktivním boji zblízka. Při čekání (z/5) a přechodu z boje na dálku na boj zblízka nastavíš zbraň postupujícím nepřátelům a zdarma na ně zaútočíš.",
+      "effect": "+2 k útoku tyčovou zbraní, když máš aktivní boj zblízka. Při čekání (z/5) nebo při přechodu z boje na dálku na boj zblízka nastavíš zbraň postupujícím nepřátelům a získáš proti nim útok zdarma.",
       "lore": "Ovládáš zbraně s dlouhým ratištěm jako stráže Gondolinu. Při pádu Skrytého města drželi Turgonovi kopiníci díky dlouhému dosahu svých zbraní mosty a úzké cesty proti náporu balrogů a jejich skřetích otroků.",
       "emberfall": {
         "lore": "Dlouhé ratiště uzavře služební chodbu i bez brány. Držíš hrot pevně na místě a postupující nepřítel na něj sám naběhne."
@@ -53,7 +53,7 @@
     "6": {
       "name": "Navazující úder",
       "effect": "Po zabití nepřítele pokračuješ v útoku na dalšího sousedního nepřítele.",
-      "lore": "V lesích Brethilu si Beleg Cúthalion klestil cestu skřety a každý úder jeho čepele přecházel v další. Velcí válečníci Prvního věku se nezastavovali, aby si vychutnali zabití. Rozmach každé rány nesl další a za nimi zůstávala řada padlých nepřátel.",
+      "lore": "V lesích Brethilu si Beleg Cúthalion klestil cestu řadami skřetů a jeho čepel se ani na okamžik nezastavila. Velcí válečníci Prvního věku se nezdržovali tím, že by si vychutnávali smrt soupeře. Využili rozmachu každé rány k další a zanechávali za sebou řadu padlých nepřátel.",
       "emberfall": {
         "lore": "V přeplněné chodbě vedeš sek dál do mezery po padajícím protivníkovi, než ji další nepřítel stačí uzavřít."
       }
@@ -71,7 +71,7 @@
       "effect": "S jednoruční zbraní a volnou druhou rukou klesá základní práh kritického zásahu v boji zblízka o 2.",
       "lore": "V ozvěnách jeskyní u Narogu tříbili šermíři z Nargothrondu svůj um. S jedinou čepelí a druhou rukou volnou uhýbali a předstírali útoky tak obratně, že jejich rány nacházely i nejmenší mezery v soupeřově obraně.",
       "emberfall": {
-        "lore": "Volná ruka udržuje rovnováhu a skrývá drobný pohyb před výpadem. Jediná čepel se z poloviny páru stává přesným nástrojem sama o sobě."
+        "lore": "Volná ruka ti dodává jistotu v postoji a zakrývá drobné přenesení váhy, které by prozradilo výpad. S jedinou čepelí se naučíš zacházet s přesností, jaké bys se dvěma nedosáhl."
       }
     },
     "9": {
@@ -100,15 +100,15 @@
     },
     "12": {
       "name": "Boj dvěma zbraněmi",
-      "effect": "Jednoruční zbraň ve vedlejší ruce dává útok navíc s postihem -3 k Síle a Obratnosti.",
-      "lore": "Na lovech v Ossiriandu předváděli Fëanorovi synové Amrod a Amras mezi Eldar vzácné umění boje dvěma čepelemi. Bylo třeba obratnosti k úderu slabší rukou i síly k ovládání obou čepelí v bitevní vřavě.",
+      "effect": "S jednoruční zbraní ve druhé ruce získáš útok navíc s postihem -3 k Síle a Obratnosti.",
+      "lore": "Na lovech v Ossiriandu předváděla dvojčata Amrod a Amras, synové Fëanora, umění mezi Eldar vzácné. Boj s čepelí v každé ruce vyžadoval obratnost k úderu slabší rukou i sílu k ovládání obou čepelí v bitevní vřavě.",
       "emberfall": {
         "lore": "Každá ze dvou krátkých zbraní vyžaduje vlastní odhad vzdálenosti, obě však sdílejí jediný rytmus. Zatímco silnější ruka zaměstnává soupeře, slabší hledá skulinu."
       }
     },
     "13": {
       "name": "Rychlý útok",
-      "effect": "Útok zblízka navíc s postihem -3 k Síle a Obratnosti. Do příští akce je první výměna aktivní zbraně pro boj zblízka za jinou pro boj zblízka zdarma.",
+      "effect": "Útok zblízka navíc s postihem -3 k Síle a Obratnosti. Před další akcí můžeš jednou zdarma přepnout mezi aktivními zbraněmi pro boj zblízka.",
       "lore": "Při pádu Gondolinu zasypal Glorfindel balroga sprškou lehčích úderů, které smrtelné oko nestačilo sledovat. Cenou za takovou rychlost je část síly každého úderu.",
       "emberfall": {
         "lore": "Už se nesnažíš každou výměnu ukončit jedinou mocnou ranou. Krátké seky ti dovolí udeřit znovu nebo změnit zbraň bez ztráty rytmu."
@@ -116,7 +116,7 @@
     },
     "14": {
       "name": "Síla",
-      "effect": "+1 Síla.",
+      "effect": "+1 k Síle.",
       "lore": "Fëanorovy syny posílily neochvějné přísahy složené v síních Tirionu pod světlem Dvou stromů. Věky válek po celém Beleriandu zocelily jejich šlachy.",
       "emberfall": {
         "lore": "Tahání mokrých lan a zvedání vzpříčených závor stavidel ti zpevnilo celé tělo. Díky té dlouhé práci máš teď pevnější oporu při každém náročném pohybu."
@@ -127,7 +127,7 @@
       "effect": "Je-li základní Boj zblízka vyšší než základní Lukostřelba, přičte se k Lukostřelbě polovina rozdílu. Se Všestranností se místo toho přičte třetina základního Boje zblízka zaokrouhlená nahoru. Základ tvoří vložené body bez vlastností a bonusů. Do příští akce je první výměna aktivní zbraně pro boj zblízka za luk zdarma. S Vrháním můžeš také střídat zbraně pro boj zblízka s vrhacími nebo mezi sebou. Se Všestranností můžeš mezi sebou střídat zbraně pro boj zblízka nebo luky.",
       "lore": "Strážci hranic Doriathu střežili Melianin pás a procházeli stinnými okraji lesa s lukem i čepelí. Jejich velitel Beleg Lučištník byl stejně nebezpečný s mečem jako s velkým lukem. Ruka zvyklá na střet oceli zblízka se na tětivě nezachvěla a oko vycvičené číst každý pohyb protivníka vedlo šíp stejně jistě jako meč.",
       "emberfall": {
-        "lore": "Strážný si nevybírá, zda se nebezpečí přiblíží až k hradbě, nebo zůstane v dálce. Díky cviku s mečem a lukem vede zkušenost z boje zblízka i dalekou střelu."
+        "lore": "Strážný si nevybírá, zda se nebezpečí přiblíží až k hradbě, nebo zůstane v dálce. Když cvičíš s mečem i lukem, využiješ zkušenosti z boje zblízka i při střelbě na dálku."
       }
     },
     "16": {
@@ -141,22 +141,22 @@
     "20": {
       "name": "Rozprášení",
       "effect": "+5 k Obratnosti při střelbě na prchající nestvůry.",
-      "lore": "Po Dagor Aglarebu, Slavné bitvě, pronásledovali lučištníci Angroda a Aegnora z Dorthonionu prchající skřety smrtícími salvami. Řady Morgothových služebníků se rozpadly a prchající nepřítel je pro zkušené oko snadný cíl.",
+      "lore": "Po bitvě Dagor Aglareb, zvané Slavná, se řady Morgothových služebníků rozpadly. Lučištníci Angroda a Aegnora z Dorthonionu zasypávali prchající skřety smrtícími salvami. Prchající nepřítel je pro zkušené oko snadný cíl.",
       "emberfall": {
         "lore": "Každý chvatný krok prchajícího tvora prozradí jeho další směr. Lukem sleduješ pohyb a nenecháš se zmást místem, kde byl před chvílí."
       }
     },
     "21": {
       "name": "Výroba šípů",
-      "effect": "Klávesou '-' vylepšíš šípy až na +3 beze změny předpon a přípon (tah za šíp). Z pochodně vyřežeš 3 šípy, z hole 6. Volné šípy zaberou v batohu o 20% méně místa.",
+      "effect": "Klávesou '-' vylepšíš šípy až na +3 beze změny předpon a přípon (tah za šíp). Z pochodně vyřežeš 3 šípy, z hole 6. Volné šípy zaberou v batohu o 20 % méně místa.",
       "lore": "Zelení elfové z Ossiriandu vyřezávali šípy z břízy a jasanu a opatřovali je pery od břehů Gelionu. Laiquendi prosluli kvalitou šípů. Na každý z nich trpělivě opracovávali rovně rostlé dřevo ze svých lesů.",
       "emberfall": {
         "lore": "Když posilám došly šípy, nemohly pokaždé čekat na zásobovací vůz. Z běžné dřevěné výstroje můžeš získat použitelné dříky a vylepšovat šípy při zachování jejich dosavadní úpravy."
       }
     },
     "22": {
-      "name": "Střelba z bezprostřední blízkosti",
-      "effect": "Při výstřelu na sousední nestvůru nemůže cíl využít příležitostný útok. Ostatní ostražití sousední nepřátelé stále mohou. S krátkým lukem lze používat kulatý štít.",
+      "name": "Střelba zblízka",
+      "effect": "Když vystřelíš na sousední nestvůru, nezíská proti tobě příležitostný útok. Ostatní ostražití nepřátelé vedle tebe ho stále získat mohou. S krátkým lukem můžeš mít aktivní i kulatý štít.",
       "lore": "Při ničivém útoku trpaslíků z Nogrodu na Menegroth se elfí lučištníci ve stísněných prostorách Tisíce jeskyní naučili střílet z bezprostřední blízkosti. I když se na ně nepřátelé vrhali, šíp vyletěl dřív, než stačili udeřit.",
       "emberfall": {
         "lore": "Na přeplněné palubě přívozu bývá nebezpečnější sklopit luk než vystřelit. Učíš se střílet zblízka s malým štítem připraveným vedle luku."
@@ -189,7 +189,7 @@
     "26": {
       "name": "Ochromující střela",
       "effect": "Kritické zásahy mohou nestvůry dočasně zpomalit (stupeň kritického zásahu proti Vůli nestvůry).",
-      "lore": "V Dagor-nuin-Giliath, Bitvě pod hvězdami, Fëanorovo vojsko poprvé napadlo Morgothovy armády. Šípy lučištníků zasahovaly nohy a šlachy. Kulhající, zpomalení nepřátelé byli snadnou kořistí pro šermíře postupující za nimi.",
+      "lore": "V bitvě Dagor-nuin-Giliath, Bitvě pod hvězdami, Fëanorovo vojsko poprvé napadlo Morgothovy armády. Lučištníci zasahovali nepřátele do nohou a zraňovali jim šlachy. Kulhající protivníci se pak stali snadnou kořistí přicházejících šermířů.",
       "emberfall": {
         "lore": "Lovci z lomu míří na kloub, který ponese váhu dalšího kroku. Šíp tak může přerušit krok a kromě zranění také zpomalit pronásledovatele."
       }
@@ -204,7 +204,7 @@
     },
     "28": {
       "name": "Obratnost",
-      "effect": "+1 Obratnost.",
+      "effect": "+1 k Obratnosti.",
       "lore": "V Amanu pod světlem Dvou stromů se prsty Noldor poprvé učily písni tětivy. Tam velcí lučištníci cvičili rychlost a jistotu rukou.",
       "emberfall": {
         "lore": "Po hodinách cvičení s pohyblivým terčem opraví tvé ruce chybu dřív, než si ji uvědomíš. Jistota jim zůstává i po odložení luku."
@@ -231,7 +231,7 @@
       "effect": "Po tahu bez pohybu štít chrání dvojnásobně.",
       "lore": "V přístavech Falasu se Círdanův lid pevně zapřel a štíty Falathrim se staly železnou zdí. Vlna za vlnou se na ně valili nepřátelé, ale štítonoši díky neochvějnému odhodlání odráželi rány Morgothových služebníků.",
       "emberfall": {
-        "lore": "Štít odolá náporu davu, pokud nohy za ním neustoupí. Opíráš se o něj jako o pevnou podpěru, aniž jím máváš za každým úderem."
+        "lore": "Štít nejlépe odolá náporu davu, když se za ním pevně zapřeš. Nehoníš se štítem za každou ranou, necháš ho nést celou tíhu náporu."
       }
     },
     "42": {
@@ -247,7 +247,7 @@
       "effect": "Sníží na polovinu bonus, který proti tobě nepřátelé získají za obklíčení.",
       "lore": "V Nirnaeth Arnoediad, Bitvě nespočetných slz, se nepřátelé tlačili ze všech stran. Veteráni onoho strašného dne se naučili pohybovat a bojovat v tlačenici a obrátili ji proti těm, kdo je obklíčili.",
       "emberfall": {
-        "lore": "V tlačenici nedokáže dav jednat jako jediný sehraný protivník. Držíš jednoho útočníka v cestě druhému a dav ztrácí svou převahu v počtu."
+        "lore": "Dav v tlačenici není jediný sehraný protivník. Pohybuješ se tak, aby jeden útočník překážel druhému a nepřátelé nemohli plně využít početní převahy."
       }
     },
     "44": {
@@ -260,10 +260,10 @@
     },
     "45": {
       "name": "Sprint",
-      "effect": "Rychlost vzroste po běhu zhruba stejným směrem přes 3+ pole, máš-li jen lehkou zbroj, jinak přes 4+ pole.",
+      "effect": "Když běžíš zhruba stejným směrem, po 3 či více polích v lehké zbroji zrychlíš. V ostatních případech potřebuješ alespoň 4 pole.",
       "lore": "Poslové Beleriandu běželi bez oddechu z Hithlumu do Nargothrondu a každým krokem zrychlovali. Jakmile na otevřeném prostranství našli rytmus, uháněli s neúnavnou rychlostí Prvorozených.",
       "emberfall": {
-        "lore": "Na volné cestě míří každý krok ve stopě minulého a stálý rytmus přerůstá v běh, který předčí řadu chvatných rozběhů."
+        "lore": "Jakmile se krok za krokem ustálí tvůj směr, najdeš vlastní rytmus. Na volné cestě se tak rozběhneš rychleji, než kdybys musel každou chvíli znovu vyrážet."
       }
     },
     "46": {
@@ -271,7 +271,7 @@
       "effect": "Při kroku mezi dvěma poli sousedícími s protivníkem na něj zdarma zaútočíš. Funguje jen v lehké zbroji.",
       "lore": "V divočině západně od Doriathu chystali Túrinovi psanci lstivé přepady. Vyhýbali se čelnímu střetu, obcházeli soupeře z boku a proklouzli kolem jeho krytu, aby udeřili z nejméně očekávané strany.",
       "emberfall": {
-        "lore": "Před krytým hrotem neustupuješ přímo zpět, ale uhýbáš napříč jeho dosahem. V lehké výstroji mění čepel úhel zároveň s krokem."
+        "lore": "Před hrotem protivníkovy zbraně uhneš do strany a zůstaneš v jeho dosahu. V lehké výstroji dokážeš změnit směr čepele stejně rychle jako směr kroku."
       }
     },
     "47": {
@@ -287,7 +287,7 @@
       "effect": "Jednou za kolo zdarma zaútočíš, pokud protivníkovi do zásahu chybí alespoň 10 + hmotnost tvé zbraně v librách zaokrouhlená nahoru.",
       "lore": "V soubojích na pláních za obléhání Angbandu velekrál Fingon odpovídal na každé minutí bleskovým výpadem. Taková odpověď vyžaduje trpělivost a bystrý zrak, abys vyčkal, až soupeř vysune zbraň příliš daleko.",
       "emberfall": {
-        "lore": "Po minutí zbraň na okamžik přestane chránit svého majitele. Počkáš, až se zbraň po minutí vysune příliš daleko, a odpovíš vzniklou mezerou."
+        "lore": "Když úder mine cíl, soupeřova zbraň se na okamžik vysune příliš daleko a přestane ho chránit. Na tu chvíli čekáš, abys zasáhl odkryté místo."
       }
     },
     "49": {
@@ -295,13 +295,13 @@
       "effect": "Při kroku od protivníka na něj zdarma zaútočíš, pokud ses v minulém kole nepohnul.",
       "lore": "Při pádu Gondolinu ustupoval Turgonův zadní voj v pořádku a každou ranou na rozloučenou získával čas. Velitelé nedopustili paniku. Každý bojovník se před krokem zpět otočil a udeřil.",
       "emberfall": {
-        "lore": "Udržet chodbu někdy znamená kus jí přenechat. Na chvíli se zapřeš, abys vylákal útok, a při kroku zpět zasadíš ránu na rozloučenou."
+        "lore": "Abys udržel chodbu, musíš někdy o pár kroků ustoupit. Na chvíli se zapřeš, abys vylákal útok, a při kroku zpět zasadíš ránu na rozloučenou."
       }
     },
     "50": {
       "name": "Obratnost",
-      "effect": "+1 Obratnost.",
-      "lore": "Pod hvězdami Neldorethu tančila Lúthien lehce a plynule jako vody Esgalduiny. Půvabu jejích pohybů na hvězdami ozářených mýtinách se nevyrovnal žádný smrtelník ani elf.",
+      "effect": "+1 k Obratnosti.",
+      "lore": "Na mýtinách Neldorethu ozářených hvězdami tančila Lúthien lehce a plynule jako vody řeky Esgalduin. Půvabu jejích pohybů se nevyrovnal žádný smrtelník ani elf.",
       "emberfall": {
         "lore": "Cvičení rovnováhy na úzkých inspekčních kolejnicích dodalo tvému kroku rychlost a jistotu. Tělo nyní reaguje na rozhodnutí bez zbytečných pohybů."
       }
@@ -319,15 +319,15 @@
       "effect": "Proti neostražitým tvorům a nestvůrám oklamaným Písní převleku získáš k Boji zblízka bonus ve výši Plížení.",
       "lore": "V dorthonionské vysočině útočili Barahirovi psanci ze stínů na Morgothovy služebníky. Kdo se pohybuje nepozorovaně, umí využít překvapení. Jeho čepel zasáhne cíl mnohem jistěji než v otevřeném boji.",
       "emberfall": {
-        "lore": "Přiblížíš se, aniž prozradíš okamžik začátku boje. Tichý krok vede přesnou ránu, dokud protivník netuší nebezpečí."
+        "lore": "Přiblížíš se, aniž dáš najevo, kdy zaútočíš. Dokud protivník netuší nebezpečí, pomáhá ti tichý krok vést přesnou ránu."
       }
     },
     "62": {
       "name": "Krutý úder",
       "effect": "Kritické zásahy mohou nestvůry zmást (stupeň kritického zásahu proti Vůli nestvůry). Pokud schopnost propůjčuje nasazený předmět, i vypnutá urychluje odpočet minimální hloubky stejně jako Volání hlubin.",
-      "lore": "V jámách Thangorodrimu poznali Morgothovi sluhové, jak jediná rána dokáže bolestí zatemnit mysl. Krutá rána připomíná tamní muka. Nepřítel se bolestí zapotácí a ztratí orientaci.",
+      "lore": "V jámách Thangorodrimu se Morgothovi služebníci učili nejtemnějšímu umění působit bolest. Jediná krutá rána do nervu či kloubu připomene tamní muka. Nepřítel se bolestí zapotácí a ztratí orientaci.",
       "emberfall": {
-        "lore": "Žalářníci pečlivě sepisovali místa, kde bolest rozpráší myšlenky. Víš, jak taková rána zmate nepřítele, ale nástroje nesoucí toto vědění mohou probudit i temnější nutkání."
+        "lore": "Žalářníci s děsivou pečlivostí zaznamenávali nejcitlivější místa na těle. Víš, jak rána do takového místa dokáže zmást nepřítele. Nástroje, které v sobě toto vědění nesou, však mohou probudit i temnější nutkání."
       }
     },
     "63": {
@@ -335,7 +335,7 @@
       "effect": "Klávesou 'X' si vyměníš místo se sousedním nepřítelem. Při míjení na tebe může zdarma zaútočit.",
       "lore": "Maedhrosovi zvědové proklouzli kolem protivníka tak obratně, že k nim zůstal obrácen zády. Odvážlivci z pohraničí si s ním v jediném okamžiku vyměnili místo.",
       "emberfall": {
-        "lore": "Před nepřítelem neustupuješ, ale vyhlížíš volné místo vedle něj. Odvážným úkrokem si vyměníš místo s nepřítelem, ale na okamžik se ocitneš v jeho dosahu."
+        "lore": "Vyhlížíš volné místo vedle nepřítele. Odvážným úkrokem si s ním vyměníš místo, ale na okamžik se ocitneš v jeho dosahu."
       }
     },
     "64": {
@@ -349,14 +349,14 @@
     "65": {
       "name": "Zmizení",
       "effect": "Když tě nepřátelé nevidí, získáš +10 k Plížení, aby přestali být ve střehu.",
-      "lore": "Po porážce v Nirnaeth Arnoediad zmizely zbytky Halethina lidu v hlubokých lesích Brethilu. Jakmile se dostali pronásledovatelům z očí, znehybněli tak dokonale, že i nejbystřejší lovci ztratili stopu a vzdali se pronásledování.",
+      "lore": "Po porážce v Nirnaeth Arnoediad zmizeli poslední přeživší z Halethina lidu v hlubokých lesích Brethilu. Jakmile se dostali pronásledovatelům z očí, znehybněli tak dokonale, že i nejbystřejší lovci ztratili stopu a vzdali se pronásledování.",
       "emberfall": {
         "lore": "Jakmile zmizíš z očí, porušíš rytmus, podle něhož tě pronásledovatel sleduje. Zadržený dech a nehybná silueta v něm zasejí pochybnosti."
       }
     },
     "66": {
       "name": "Obratnost",
-      "effect": "+1 Obratnost.",
+      "effect": "+1 k Obratnosti.",
       "lore": "Před prvním východem Slunce, kdy svět zaléval svit hvězd, kráčeli Prvorození po mladé zemi rychle a tiše jako stíny v prastarých lesích Beleriandu.",
       "emberfall": {
         "lore": "Došlapuješ tam, kde podlaha nepovolí ani nezavrzá, a celé tělo tím získává na rychlosti."
@@ -372,7 +372,7 @@
     },
     "81": {
       "name": "Soustředěný útok",
-      "effect": "+Vnímání/2 k útoku po vynechání minulého tahu.",
+      "effect": "Pokud jsi minulý tah čekal, získáš k útoku bonus +Vnímání/2.",
       "lore": "Jako jestřáb nad Ard-galenem čeká válečník, až spatří skulinu skrytou netrpělivému oku. Tak nejmoudřejší válečníci Prvního věku před úderem znehybněli a proměnili všímavost ve smrtící přesnost.",
       "emberfall": {
         "lore": "Než udeříš, sleduješ ramena, chodidla a sklon zbraně. Díky té pauze volíš další útok s větší jistotou."
@@ -388,15 +388,15 @@
     },
     "83": {
       "name": "Koncentrace",
-      "effect": "+1 k útoku za každé kolo útoků na stejného nepřítele v řadě (nejvýše Vnímání/2).",
-      "lore": "Fëanor nespustil zrak ze Silmarilů, dokud je nedovedl k dokonalosti. Stejně soustředěný bojovník sleduje jediného nepřítele, nachází stále více jeho slabin a každou ranou zasahuje jistěji.",
+      "effect": "+1 k útoku za každé po sobě jdoucí kolo, ve kterém útočíš na stejného nepřítele (nejvýše Vnímání/2).",
+      "lore": "Fëanor nespustil zrak ze silmarilů, dokud je nedovedl k dokonalosti. Stejně soustředěný bojovník sleduje jediného nepřítele, nachází stále více jeho slabin a každou ranou zasahuje jistěji.",
       "emberfall": {
         "lore": "Každá výměna ran odhalí něco dalšího ze soupeřova rytmu. Dokud bojuješ se stejným nepřítelem, využíváš pozorování ke stále přesnějším útokům."
       }
     },
     "84": {
       "name": "Alchymie",
-      "effect": "Automaticky rozpoznáš byliny, lektvary, hole a rohy. Při nemoci drahokam sebepoznání ukáže její název a léčivou bylinu. Lektvary s účinkem při hodu lze rychle vrhnout a potřísnit pole dopadu i všechna sousední. +50% k dosahu drahokamů odhalení, nepřátel a pokladů.",
+      "effect": "Automaticky rozpoznáš byliny, lektvary, hole a rohy. Při nemoci drahokam sebepoznání ukáže její název a léčivou bylinu. Lektvary s účinkem při hodu lze rychle vrhnout a potřísnit pole dopadu i všechna sousední. +50 % k dosahu drahokamů odhalení, nepřátel a pokladů.",
       "lore": "Ve světle Laurelinu zkoumali učenci Tirionu každou bylinu i kámen a naslouchali tónům očarovaných krystalů. Díky znalosti skrytých vlastností věcí poznávali noldorští učenci účel elixírů a prášků na první pohled.",
       "emberfall": {
         "lore": "Polní chemik pozná lék podle způsobu přípravy i bez štítku. Vyznáš se v nakažených tkáních, těkavých směsích i krystalech používaných k průzkumu komor stroje."
@@ -412,8 +412,8 @@
     },
     "86": {
       "name": "Přelstění",
-      "effect": "Při utrženém kritickém zásahu můžeš hodem na Vnímání proti Vnímání útočníka odvrátit veškeré kritické zranění.",
-      "lore": "Jako Finrod Felagund prohlédl Sauronovy převleky na Tol-in-Gaurhothu, tak bojovník prohlédne úder a v poslední chvíli uhne. Rána, která měla způsobit těžké zranění, ho jen škrábne.",
+      "effect": "Když utrpíš kritický zásah, můžeš hodem na Vnímání proti Vnímání útočníka odvrátit veškeré kritické zranění.",
+      "lore": "Finrod Felagund prohlédl Sauronovy převleky na ostrově Tol-in-Gaurhoth. Stejně bystrý bojovník rozpozná soupeřův záměr i při nejnebezpečnějším úderu a v poslední chvíli uhne. Rána, která měla způsobit těžké zranění, ho jen škrábne.",
       "emberfall": {
         "lore": "Těsně před zásahem odhadneš útočníkův záměr a zabráníš tomu, aby rána způsobila zvlášť těžké zranění."
       }
@@ -429,14 +429,14 @@
     "88": {
       "name": "Mistr lovu",
       "effect": "+1 k útoku za každou dříve zabitou nestvůru stejného druhu (nejvýše Vnímání/2).",
-      "lore": "Celegorm jezdil s Oromëm v lesích Valinoru a později lovil s Huanem v Himladu, s každým lovem znalejší své kořisti. Každý úlovek prohlubuje tyto znalosti a další střetnutí je rychlejší a jistější.",
+      "lore": "Celegorm jezdil s lovcem Oromëm po lesích Valinoru a později lovil v údolích Himladu s Huanem po boku. Mistr lovu dobře zná zvyky své kořisti. S každým úlovkem jim rozumí lépe a při příštím střetnutí jedná rychleji a jistěji.",
       "emberfall": {
-        "lore": "První lov ukáže, co zvíře dokáže, další prozradí kdy. Vzpomínka na každý úlovek ti pomůže přesněji vést příští útok."
+        "lore": "První lov ukáže, co tvor dokáže. Při dalších lovech poznáš, kdy to udělá. Vzpomínka na každý úlovek ti pomůže přesněji vést příští útok."
       }
     },
     "89": {
       "name": "Půvab",
-      "effect": "+1 k Půvabu. +6.0 qt ke kapacitě opasku.",
+      "effect": "+1 k Půvabu. +6,0 qt k objemu opasku.",
       "lore": "V Zemích neumírajících nesli Manwëho orli zprávy ve světle Stromů, které všemu propůjčovalo půvab ve Středozemi nevídaný. S požehnáním hodným oblíbenců Valar uneseš víc připravených zbraní, aniž tě řemeny, pochvy či násady omezují v pohybu.",
       "emberfall": {
         "lore": "I přeplněný opasek si srovnáš po hmatu a máš vše po ruce. Díky souhře rukou a pozornosti můžeš stejně snadno udržet v pohotovosti více výstroje."
@@ -445,7 +445,7 @@
     "90": {
       "name": "Úprava pastí",
       "effect": "Místo zneškodnění vhodné pasti upravíš její mechanismus. Tobě už neublíží, ale procházející nestvůry ji mohou spustit. Čím větší je tvůj náskok při hodu, tím hůř nepřátelé změnu odhalí nebo zruší.",
-      "lore": "Noldor obrátili léčky Nepřítele proti jeho sluhům a ušetřili ruku, která znala jejich tajemství. Kdo mechanismus poznal natolik, aby jej zastavil, dokáže jej znovu probudit k poslušnosti jinému rozkazu. Pak zradí ty, kdo známé pasti důvěřují.",
+      "lore": "Po vzoru důvtipných Noldor obracíš léčky Nepřítele proti jeho vlastním sluhům. Kdo mechanismus poznal natolik, aby jej zastavil, dokáže jej znovu probudit k poslušnosti jinému rozkazu. Past pak ušetří ruku, která zná její tajemství, a zradí ty, kdo jí dosud důvěřovali.",
       "emberfall": {
         "lore": "Past poznává cíl podle několika znaků, které můžeš změnit ve svůj prospěch. Nebezpečné části pak pracují dál, tentokrát pro tebe."
       }
@@ -460,7 +460,7 @@
     },
     "101": {
       "name": "Přenos nábojů",
-      "effect": "Automaticky rozpoznáš hole a rohy. Troubení spotřebuje polovinu obvyklého množství Hlasu. Náboje můžeš přenášet bez rizika.",
+      "effect": "Automaticky rozpoznáš hole a rohy. Troubení spotřebuje polovinu obvyklého množství hlasu. Náboje můžeš přenášet bez rizika.",
       "lore": "Ve Valinoru učili Maiar elfy z rodu Eldar bezpečně vést moc kouzel holemi a rohy. Mistři tohoto umění chápou jejich vnitřní chod instinktivně a čerpají moc bez nebezpečí prudkých výbojů ohrožujících nezkušené.",
       "emberfall": {
         "lore": "Přetížený kanál může stejně snadno vyčerpat tebe jako vlastní náboj. Učíš se čerpat moc z holí a rohů bez tohoto skrytého rizika."
@@ -468,7 +468,7 @@
     },
     "102": {
       "name": "Síla v nesnázích",
-      "effect": "+1 k Síl/Obr/Pův při 50% zdraví či méně. +3 k Síl/Obr/Pův při 25% zdraví či méně.",
+      "effect": "Při 50 % zdraví nebo méně získáš +1 k Síle, Obratnosti a Půvabu. Při 25 % zdraví nebo méně se bonus zvýší na +3 k těmto vlastnostem.",
       "lore": "Mezi potomky Ungoliant v Nan Dungorthebu našel zkrvavený Beren sílu tam, kde by jiný propadl zoufalství. Válečník dohnaný na pokraj sil objeví zásoby síly, hbitosti a odhodlání, které v klidných dobách zůstávají skryté.",
       "emberfall": {
         "lore": "Když běžné síly dojdou, vzdáš se všeho zbytečného. Bolest soustředí poslední zbytky síly, rychlosti a jasné mysli na jediný cíl — přežít."
@@ -492,7 +492,7 @@
     },
     "105": {
       "name": "Nezdolnost",
-      "effect": "Odoláváš strachu, zmatení, omráčení a halucinacím. Hlad narůstá 1/3 běžné rychlosti.",
+      "effect": "Odoláváš strachu, zmatení, omráčení a halucinacím. Rychlost, s níž dostáváš hlad, klesne na 1/3 obvyklé hodnoty.",
       "lore": "Húrin Thalion vzdoroval Morgothovi tváří v tvář a ani osmadvacet let muk na Thangorodrimu ho nezlomilo. Jako jediný z lidských pánů se mu takto vzepřel. Nezdolná vůle chrání mysl před děsem a zmatením a udržuje tělo daleko za obvyklými mezemi sil.",
       "emberfall": {
         "lore": "Nouzové záznamy tě krok za krokem učí odsunout při práci strach, dezorientaci i tělesné potřeby. Když se tato kázeň stane druhou přirozeností, dokážeš jednat i v podmínkách, které by tě jinak přemohly."
@@ -509,14 +509,14 @@
     "107": {
       "name": "Houževnatost",
       "effect": "Jeden stupeň odolnosti vůči jedu. Riziko nákazy klesne na polovinu a interval mezi postihy z nemoci se zdvojnásobí na 300 tvých tahů.",
-      "lore": "V průsmycích Ered Gorgoroth odolal Halethin lid jedu potomků Ungoliant. Díky pevné tělesné stavbě nebo dlouhému vystavení se tělo naučí odolávat jedu i vysilujícím horečkám hlubin.",
+      "lore": "V průsmycích Ered Gorgoroth odolal Halethin lid jedu potomků Ungoliant. Ať už od přírody, nebo dlouhým zvykem, tělo se naučí vzdorovat jedu i vysilujícím horečkám hlubin.",
       "emberfall": {
         "lore": "Dlouhá práce u zamořených jímek tě zocelila. Lépe odoláváš jedům i horečkám ze stojaté vody a zkažených zásob."
       }
     },
     "108": {
       "name": "Pomsta",
-      "effect": "+1 kostka zranění při příštím zásahu zblízka poté, co utrpíš zranění zblízka. Nesčítá se.",
+      "effect": "Když tě někdo zraní v boji zblízka, získáš při příštím zásahu zblízka +1 kostku zranění. Bonus se nesčítá.",
       "lore": "Po vraždění rodných v Alqualondë a požáru lodí v Losgaru hnala Noldor přes Ledovou tříšť touha po pomstě. Palčivá bolest z nepřátelské rány živí tuto touhu a dodává ničivou sílu odvetnému úderu.",
       "emberfall": {
         "lore": "Rána prozradí, jak blízko se nepřítel odvážil, a bolest dodá sílu odpovědi, než příležitost pomine."
@@ -525,14 +525,14 @@
     "109": {
       "name": "Vznešenost",
       "effect": "Sníží morálku nepřátel o polovinu rozdílu mezi tvou a jejich Vůlí.",
-      "lore": "V síních Menegrothu krotila slabší vůle pouhá vznešenost Thingola Šedopláště, nejvyššího z Ilúvatarových dětí. Před jeho královským vystupováním se vytrácela odvaha i vůle bojovat.",
+      "lore": "Thingol Šedoplášť byl ze všech Ilúvatarových dětí nejvyšší a nejvznešenější. V síních Menegrothu stačila jeho pouhá přítomnost, aby méně odhodlaní ztratili odvahu. Před jeho královským majestátem se vytrácela vůle bojovat.",
       "emberfall": {
         "lore": "V nouzi zní tvůj velitelský hlas, jako by už bylo rozhodnuto o dalším kroku. Tvé vystupování přiměje méně odhodlané protivníky pochybovat, zda ti vůbec mohou vzdorovat."
       }
     },
     "110": {
       "name": "Odolnost",
-      "effect": "+1 k Odolnosti. +6.0 qt ke kapacitě batohu.",
+      "effect": "+1 k Odolnosti. +6,0 qt k objemu batohu.",
       "lore": "Pilíře Menegrothu vytesané trpaslíky z Belegostu stály pevně navzdory válkám a žalu až do zkázy Doriathu. Také tebe dlouhé útrapy naučily cestovat a bojovat s větším a těžkopádnějším nákladem.",
       "emberfall": {
         "lore": "Dlouhé opravy s plným batohem tě naučily cestovat a bojovat s větším nákladem."
@@ -540,15 +540,15 @@
     },
     "120": {
       "name": "Zbrojíř",
-      "effect": "V kovárně vyrábíš zbraně. Malý bonus k rozpoznávání zbraní. Po naučení přidává aktivní schopnost ke Kovářství při každé práci polovinu trvalé hodnoty Obratnosti.",
+      "effect": "V kovárně vyrábíš zbraně. Malý bonus k rozpoznávání zbraní. Jakmile se schopnost naučíš a zapneš ji, přičte se ti ke Kovářství u všech výrobků polovina trvalé hodnoty Obratnosti.",
       "lore": "Kováři z Nogrodu vykovali Curufinův nůž Angrist, který řezal železo jako čerstvé dřevo. Navazuješ na tradici těchto mistrů. Znáš-li postup výroby zbraně, poznáš její vlastnosti na první pohled.",
       "emberfall": {
-        "lore": "Od kusu kovu až po vyváženou čepel posuzuješ každou fázi podle nároků budoucího použití. Díky tomu snáze poznáš i kvalitu práce jiných zbrojířů."
+        "lore": "Od prvního úderu do surového kovu až po vyvážení hotové čepele máš stále na paměti, jak bude zbraň sloužit. Díky tomu snáze poznáš i kvalitu práce jiných zbrojířů."
       }
     },
     "121": {
       "name": "Platnéř",
-      "effect": "V kovárně vyrábíš zbroj. Malý bonus k rozpoznávání zbroje. Po naučení přidává aktivní schopnost ke Kovářství při každé práci polovinu trvalé hodnoty Síly.",
+      "effect": "V kovárně vyrábíš zbroj. Malý bonus k rozpoznávání zbroje. Jakmile se schopnost naučíš a zapneš ji, přičte se ti ke Kovářství u všech výrobků polovina trvalé hodnoty Síly.",
       "lore": "Trpaslíci z Belegostu vykovali Dračí přilbu Dor-lóminu pro svého pána Azaghâla, jehož zbroj odolala i Glaurungovu ohni. Při kování zbroje poznáš, jak každý kroužek a plát nese tíhu rány, a kvalitu jakékoli zbroje poznáš po hmatu.",
       "emberfall": {
         "lore": "Spoje zbroje povolí dříve než leštěné pláty. Při výrobě se učíš mezi tyto spoje rozložit sílu rány a poznat, zda totéž udělal jiný kovář."
@@ -556,7 +556,7 @@
     },
     "122": {
       "name": "Klenotník",
-      "effect": "Vyrábíš a automaticky rozpoznáváš prsteny, amulety, rohy a zdroje světla. Malý bonus k rozpoznávání šperků. Po naučení přidává aktivní schopnost ke Kovářství při každé práci polovinu trvalé hodnoty Půvabu.",
+      "effect": "Vyrábíš a automaticky rozpoznáváš prsteny, amulety, rohy a zdroje světla. Malý bonus k rozpoznávání šperků. Jakmile se schopnost naučíš a zapneš ji, přičte se ti ke Kovářství u všech výrobků polovina trvalé hodnoty Půvabu.",
       "lore": "V tajných dílnách Nargothrondu spojili mistři Noldor lesk kamenů a vzácných kovů v Nauglamíru. Klenotník dovede tvarovat prsteny, náhrdelníky, krystaly i nádoby nesoucí světlo a takové výrobky pozná na první pohled.",
       "emberfall": {
         "lore": "Jemné úchyty řídí tok síly v přenosných přístrojích stroje. Učíš se zasazovat kameny, tvarovat obroučky i vyrábět nádoby na světlo či hlas."
@@ -564,7 +564,7 @@
     },
     "123": {
       "name": "Očarování",
-      "effect": "Vyrábíš {zvláštní} předměty a poznáš očarování na předmětech. Malý bonus k rozpoznávání. Po naučení přidává aktivní schopnost ke Kovářství při každé práci polovinu trvalé hodnoty Půvabu.",
+      "effect": "Vyrábíš {zvláštní} předměty a poznáš očarování na předmětech. Malý bonus k rozpoznávání. Jakmile se schopnost naučíš a zapneš ji, přičte se ti ke Kovářství u všech výrobků polovina trvalé hodnoty Půvabu.",
       "lore": "Telchar z Nogrodu, největší trpasličí kovář, vetkával do díla moc přesahující vlastnosti kovu. Stejně jako on vetkáváš kouzla do samé podstaty svých výtvorů a poznáš je i v dílech ostatních.",
       "emberfall": {
         "lore": "Správné pořadí značek a materiálů propůjčí i prosté věci neobyčejné vlastnosti. Učíš se tento vzor vytvářet i číst v práci jiného mistra."
@@ -572,15 +572,15 @@
     },
     "124": {
       "name": "Odbornost",
-      "effect": "Kování trvá polovinu času a nestojí žádné zkušenosti ani body vlastností. Po naučení přidává aktivní schopnost ke Kovářství při každé práci polovinu trvalé hodnoty Obratnosti.",
-      "lore": "Curufin, nejzručnější z Fëanorových synů, tvaroval kov se zdánlivou lehkostí za okamžik místo hodin. Taková zručnost umožňuje kováři pracovat bez plýtvání.",
+      "effect": "Kování trvá polovinu času a nestojí žádné zkušenosti ani body vlastností. Jakmile se schopnost naučíš a zapneš ji, přičte se ti ke Kovářství u všech výrobků polovina trvalé hodnoty Obratnosti.",
+      "lore": "Curufin, nejzručnější z Fëanorových synů, tvaroval kov tak rychle a lehce, až se zdálo, že pracuje ledabyle. Mistr jeho umění nepromarní jediný pohyb a za okamžik zvládne to, s čím se méně zruční řemeslníci lopotí celé hodiny.",
       "emberfall": {
-        "lore": "Každý úkon připravíš ještě před zahřátím kovu, takže se vyhneš zbytečným opravám i opakované práci. Šetříš tím čas a snižuješ i osobní cenu kování."
+        "lore": "Každý úkon připravíš ještě před zahřátím kovu, takže se vyhneš zbytečným opravám i opakované práci. Šetříš tím čas i vlastní síly."
       }
     },
     "125": {
       "name": "Umné dílo",
-      "effect": "Vyrábíš artefakty s podrobnou volbou vlastností. Výrazný bonus k rozpoznávání předmětů. Po naučení přidává aktivní schopnost ke Kovářství při každé práci polovinu trvalé hodnoty Půvabu.",
+      "effect": "Vyrábíš artefakty s podrobnou volbou vlastností. Výrazný bonus k rozpoznávání předmětů. Jakmile se schopnost naučíš a zapneš ji, přičte se ti ke Kovářství u všech výrobků polovina trvalé hodnoty Půvabu.",
       "lore": "V Blažené říši stvořil Fëanor silmarily a palantíry, díla, která nikdo nedokázal zopakovat. Takové mistrovství umožňuje vytvářet jedinečné mocné předměty a hluboce porozumět povaze všech výrobků.",
       "emberfall": {
         "lore": "Nejlepší technické záznamy odhalují zásady, podle nichž vytvoříš jedinečný artefakt, aniž musíš opakovat hotový dílenský vzor."
@@ -588,15 +588,15 @@
     },
     "126": {
       "name": "Mistrovské dílo",
-      "effect": "Můžeš vyrábět předměty nad běžný limit obtížnosti. Každý bod obtížnosti nad limit tě trvale stojí jeden základní bod Kovářství. Po naučení přidává aktivní schopnost ke Kovářství při každé práci polovinu trvalé hodnoty Půvabu.",
+      "effect": "Můžeš vyrábět předměty nad běžný limit obtížnosti. Každý bod obtížnosti nad limit tě trvale stojí jeden základní bod Kovářství. Jakmile se schopnost naučíš a zapneš ji, přičte se ti ke Kovářství u všech výrobků polovina trvalé hodnoty Půvabu.",
       "lore": "Kováři Prvního věku dokázali nemožné tím, že v každém mistrovském díle zanechali část sebe. Překročit hranice vlastního umu vyžaduje velikou oběť a kovář z takové práce vychází oslaben.",
       "emberfall": {
-        "lore": "Na mistrovské dílo běžné postupy sotva stačí. Za uskutečnění náročného návrhu platíš částí dovednosti, která ti jej umožnila."
+        "lore": "Na mistrovské dílo běžné postupy sotva stačí. Dokážeš uskutečnit i neobyčejně náročný návrh, zaplatíš však částí vlastního umu."
       }
     },
     "127": {
       "name": "Půvab",
-      "effect": "+1 Půvab.",
+      "effect": "+1 k Půvabu.",
       "lore": "Před Zatměním posvěcoval dotek Vardy Elentári největší díla Noldor. Totéž požehnání, které udělovala dílům Eldar, inspiruje i tebe.",
       "emberfall": {
         "lore": "Náročný výcvik v dílně tě naučil spojovat trpělivost s inspirací. Soustředíš se na správný detail právě ve chvíli, kdy to práce vyžaduje."
@@ -607,14 +607,14 @@
       "effect": "Bez dalších nákladů přidáváš do zbraní a zbrojí mithril nebo hvězdné železo. Můžeš z těchto kovů kovat výstroj.",
       "emberfall": {
         "effect": "Bez dalších nákladů přidáváš do zbraní a zbrojí světelné stříbro nebo hvězdné železo. Můžeš z těchto kovů kovat výstroj.",
-        "lore": "Kov musíš poznat, dokud je ještě tekutý. Učíš se začlenit světelné stříbro a hvězdné železo do společné struktury a zachovat jejich zvláštní vlastnosti."
+        "lore": "Kovu musíš porozumět, dokud je ještě tekutý. Učíš se vytvářet slitiny se světelným stříbrem a hvězdným železem tak, aby si tyto kovy zachovaly své zvláštní vlastnosti."
       },
       "lore": "Trpaslíci z Modrých hor žárlivě střežili tajemství spojení oceli s mithrilem či hvězdným železem. Díky tomuto umění kovářů Prvního věku měly zbraně vlastnosti, jaké běžná ocel nemohla nabídnout."
     },
     "129": {
       "name": "Překování",
-      "effect": "V kovárně opravíš poškozené předměty. Můžeš obnovit poškozené mosty nebo doplnit chybějící předponu nalezeného předmětu. Obtížnost překování je 1.5násobek nárůstu obtížnosti.",
-      "lore": "Po bitvách rovnali mistři Nogrodu zohýbanou zbroj a vraceli starým mečům ostří. Zasloužilým kusům vdechli novou sílu. Stejně můžeš obnovit výstroj poškozenou v hlubinách nebo vylepšit nalezenou, aniž ji musíš vyrábět znovu.",
+      "effect": "V kovárně opravíš poškozené předměty. Můžeš také opravit poškozené mosty nebo doplnit nalezenému předmětu chybějící předponu. Obtížnost překování činí 1,5násobek rozdílu mezi novou a původní obtížností výroby.",
+      "lore": "Po bitvách rovnali trpěliví mistři z Nogrodu zohýbanou zbroj a vraceli starým mečům ostří. Cenným kusům vdechli novou sílu. Stejně můžeš obnovit výstroj poškozenou v hlubinách nebo vylepšit nalezenou, aniž ji musíš vyrábět znovu.",
       "emberfall": {
         "lore": "Při opravě nástroje či mostu nejprve hledáš, co zůstalo pevné. Můžeš obnovit otlučený nástroj či zřícené pole mostu nebo vylepšit nalezený předmět a zachovat přitom dosavadní práci."
       }
@@ -630,7 +630,7 @@
     },
     "141": {
       "name": "Píseň výzvy",
-      "effect": "Sníží Vůli i Plížení nepřátel o Zpěv/5. Rozzuří je k bezhlavým útokům.",
+      "effect": "Sníží Vůli i Plížení nepřátel o Zpěv/5. Rozzuří je tak, že bezhlavě zaútočí.",
       "lore": "Tvou písní zní Fingolfinova výzva Morgothovi u bran Angbandu, zachovaná ve starých zpěvech. Vzdorný nápěv rozzuří slabší nepřátele a ti se bez opatrnosti vrhají do boje jako vlci zešílevší zvukem loveckého rohu.",
       "emberfall": {
         "lore": "Signál napodobuje drsný rytmus, jímž se přes hluk šachty vyzývala soupeřící četa. Nutí zapomenout na opatrnost i skrývání a svádí k bezhlavé odpovědi."
@@ -641,7 +641,7 @@
       "effect": "Postupně odhaluje okolní chodby a síně směrem od prozkoumaných míst.",
       "lore": "Síněmi Nogrodu a Belegostu v Modrých horách zněly hluboké zpěvy trpaslíků. Elfí učenci z jeskyní Nargothrondu je upravili. Splétáš z nich hluboký nápěv, který promlouvá k samotnému kameni a vybízí ho odhalit skryté cesty v podzemní tmě.",
       "emberfall": {
-        "lore": "Ozvěna měřicího nápěvu pro prázdné potrubí kreslí mapu za hranicemi známých chodeb."
+        "lore": "Zpíváš nápěv, kterým se kdysi zkoušelo prázdné potrubí. Jeho ozvěna kreslí mapu, která se od známých chodeb rozrůstá stále dál."
       }
     },
     "143": {
@@ -655,17 +655,17 @@
     "144": {
       "name": "Píseň ticha",
       "effect": "Tlumí zvuky, takže tě nepřátelé hůř odhalí a obtížněji přivolají spojence.",
-      "lore": "Halí tě ticho Lúthien na cestě z Doriathu do Angbandu a tma polyká i výkřiky nepřátel. Tichým zpěvem kolem sebe spřádáš závoj, který tlumí všechny zvuky ve svém dosahu a mate sluch nepřátel.",
+      "lore": "Jako kdysi Lúthien na cestě stinnými kraji mezi Doriathem a Angbandem spřádáš tichým zpěvem kolem sebe závoj ticha. Tlumí každý zvuk ve svém dosahu a mate sluch nepřátel. Zdá se, jako by sama tma polykala jejich výkřiky.",
       "emberfall": {
-        "lore": "Protichůdné tóny v šachtě utlumí prozrazující krok i volání o pomoc. Tuto tišinu udržuješ kolem sebe po celou cestu."
+        "lore": "Protikladné tóny ruší zvuky, které by se jinak nesly služební šachtou. Po celou cestu kolem sebe udržuješ ticho, v němž zanikne krok, který by tě prozradil, i volání o pomoc."
       }
     },
     "145": {
       "name": "Píseň zastavení krvácení",
       "effect": "Ihned zastaví krvácení. Výrazně urychlí přirozené hojení.",
-      "lore": "Písně z Tol Galenu, kde po návratu ze smrti žili Beren a Lúthien, nesou vzpomínku na obnovu a zacelují rány. Je to ozvěna něžných léčivých žalozpěvů elfů ze Zeleného ostrova na řece Adurant. Vracejí život unavenému tělu.",
+      "lore": "Po návratu ze smrti žili Beren a Lúthien v míru na Tol Galenu, Zeleném ostrově na řece Adurant. V tvé písni zní ozvěna něžných léčivých žalozpěvů tamních elfů. Jejich nápěvy nesou vzpomínku na obnovu, zacelují rány a vracejí život unavenému tělu.",
       "emberfall": {
-        "lore": "V záznamech z ošetřovny řídí pravidelný tep hlasu hojení těla. Udržuješ ho od okamžiku zranění po celou dobu pomalejšího zotavování."
+        "lore": "Ze záznamů ošetřovny se učíš podpořit hojení pravidelným rytmem hlasu. Udržuješ ho od chvíle, kdy je třeba zastavit krvácení, až po pomalejší zotavování."
       }
     },
     "146": {
@@ -673,7 +673,7 @@
       "effect": "Zavřené dveře se promění v zapečetěné překážky, které nepřátelé těžko překonají.",
       "lore": "Hlasem střežíš práh, jako Finrod na Thingolovu radu očaroval říční bránu Nargothrondu. Zpíváš o prazích uzavřených nepřátelům. Dveře zavřené při tomto nápěvu se stávají neprůchodnými, neboť tvůj hlas je drží stejně pevně jako závory z trpasličího železa.",
       "emberfall": {
-        "lore": "Zavřeným dveřím vyšleš pokyn k zajištění pro případ náhlé změny tlaku. Závory odpovědí na táhlý tón a po dobu platnosti příkazu nikoho nevpustí."
+        "lore": "Zavřeným dveřím vyšleš pokyn k zajištění pro případ náhlé změny tlaku. Závory zareagují na táhlý tón a brání vstupu, dokud příkaz platí."
       }
     },
     "147": {
@@ -687,14 +687,14 @@
     "148": {
       "name": "Propletené motivy",
       "effect": "Spolu s hlavní písní zpíváš vedlejší motiv s poloviční hodnotou Zpěvu.",
-      "lore": "Jako Daeron z Doriathu splétáš dva nápěvy v jeden, jak kdysi Ainur vetkali své motivy do Velké hudby. Tak zněla Velká hudba ještě před stvořením světa. Pod první písní teď dokážeš udržet druhou a obě se navzájem posilují.",
+      "lore": "Daeron, největší pěvec Doriathu, dokázal splést dva nápěvy v jediný libozvučný celek. Už před stvořením světa vetkali Ainur mnoho motivů do Velké hudby. Stejně dokážeš pod první písní udržet druhou, takže se obě navzájem posilují.",
       "emberfall": {
-        "lore": "Dva signály sdílejí jednu linku, když si tišší pod hlavní melodií podrží vlastní rytmus. Hlídáš, aby se žádný z obou služebních signálů neztratil v šumu."
+        "lore": "Dva signály údržby mohou znít na téže lince, pokud si každý zachová vlastní rytmus. Pod hlavní melodií udržuješ tišší nápěv a hlídáš, aby se ani jeden neztratil v šumu."
       }
     },
     "149": {
       "name": "Píseň zkázy",
-      "effect": "Kritické zásahy zblízka zabijí nepřítele, pokud má nejvýše 2 × Zpěv bodů zdraví.",
+      "effect": "Kritickým zásahem zblízka zabiješ nepřítele, pokud má nejvýše 2× tolik bodů zdraví, kolik činí tvůj Zpěv.",
       "lore": "Navazuješ na ponuré bojové chorály válečníků Edain. V Nirnaeth Arnoediad zpívali Hadorovi synové až do smrti, když kryli Turgonův ústup. V jejich rytmu se těžká rána stává poslední.",
       "emberfall": {
         "lore": "Bojový rytmus vede každou ránu do okamžiku, kdy obrana protivníka povolí. Dostatečně hluboká rána zasazená v rytmu zpěvu se stává smrtelnou."
@@ -721,7 +721,7 @@
       "effect": "+Zpěv/2 k Vůli. [2d2] ochrany proti všem zraněním.",
       "lore": "Proti Sauronovi zpíval Finrod Felagund o nezlomné věrnosti a jeho hlas stál jako věž v přívalu tmy. I pod náporem Sauronovy moci zůstala tato píseň vzdoru hradbou vůle, neústupnou jako zdi Gondolinu.",
       "emberfall": {
-        "lore": "Tento rytmus kdysi pomáhal četám spolupracovat i přes otřesy selhávajícího čerpadla. Jeho pravidelným odporem posiluješ mysl a chráníš tělo před újmou."
+        "lore": "Tento rytmus kdysi pomáhal četám pracovat ve shodě i přes otřesy porouchaného čerpadla. Jeho pravidelné doby ti dodávají duševní odolnost a chrání tělo před újmou."
       }
     },
     "153": {
@@ -739,7 +739,7 @@
         "name": "Píseň o Narethu",
         "lore": "Melodie k odpočinku postupně oslabuje bdělost. Udržuješ její pomalý rytmus, až je pro okolní nepřátele těžší bdít než usnout."
       },
-      "lore": "Tvůj nápěv připomíná kouzlo Lúthien, které uspalo samotného Morgotha na železném trůnu pod tíhou Silmarilů v koruně. Jako zahrady Lórienu ve Valinoru dávají všem návštěvníkům odpočinek a zapomnění na starosti, tak tato píseň halí posluchače do těžké, neodolatelné dřímoty."
+      "lore": "Tvůj nápěv připomíná kouzlo Lúthien, které uspalo samotného Morgotha na železném trůnu pod tíhou silmarilů v koruně. Jako zahrady Lórienu ve Valinoru dávají všem návštěvníkům odpočinek a zapomnění na starosti, tak tato píseň halí posluchače do těžké, neodolatelné dřímoty."
     },
     "155": {
       "name": "Píseň tříštění",
@@ -759,7 +759,7 @@
     },
     "157": {
       "name": "Půvab",
-      "effect": "+1 Půvab.",
+      "effect": "+1 k Půvabu.",
       "lore": "Před počátkem světa zjevil Ilúvatar témata stvoření a každý z Ainur přidal svůj hlas k Velké hudbě, která dala podobu všemu jsoucímu. Vzpomínka na ni povznáší tvého ducha.",
       "emberfall": {
         "lore": "Z úplných záznamů signálů poznáš, kdy melodie žádá zdrženlivost a kdy rozhodnost. Díky tomuto poznání je každý náročný úkon o něco snazší."
@@ -768,22 +768,22 @@
     "158": {
       "name": "Píseň souboje",
       "effect": "Vyzveš nepřítele na souboj hlasů. Pokud prohraje, utrpí dlouhodobé postihy k Vůli, Plížení, Úhybu a Zbroji.",
-      "lore": "Jako Finrod Felagund a Sauron na Tol-in-Gaurhothu měříte síly v melodiích, jež se přelévají jako příliv bitvy. Vyzýváš nepřítele k souboji hlasů. Pokud jeho duch zakolísá, zůstane oslabený a otřesený.",
+      "lore": "Ve velkém souboji písní mezi Finrodem Felagundem a Sauronem na ostrově Tol-in-Gaurhoth získával střídavě převahu jeden nápěv a pak druhý, jako dvě vojska v bitvě. I ty vyzýváš nepřítele k souboji hlasů. Pokud jeho duch zakolísá, zůstane oslabený a otřesený.",
       "emberfall": {
         "lore": "Na hlas nepřítele odpovíš nápěvem, který odhalí jeho slabiny. Prohra v tomto souboji nadlouho podlomí protivníkovu sebedůvěru i obranu."
       }
     },
     "159": {
       "name": "Žalozpěv",
-      "effect": "Trvale sníží zdraví cíle, jím působené zranění a jeho odhodlání.",
+      "effect": "Trvale oslabí odhodlání cíle, ubere mu zdraví a sníží zranění, které působí.",
       "lore": "Slzami Nienny nad zraněnou Ardou a Maglorovým žalem v Noldolantë zatížíš nepřítele smutkem věků. Tento žalozpěv za padlé drtí ducha vybraného protivníka a vysává sílu z jeho údů.",
       "emberfall": {
-        "lore": "Klesající nápěv připomíná každou marnou námahu a jeho tíha trvá i po posledním tónu. Když jej zaměříš na jediného nepřítele, tíží jeho tělo i odhodlání."
+        "lore": "Klesající nápěv připomíná všechnu námahu, po níž nepřišla úleva. Když jej zaměříš na jediného nepřítele, tíha té vzpomínky ho oslabí na těle i na duchu a nepomine ani s posledním tónem."
       }
     },
     "160": {
       "name": "Mandosův výrok",
-      "effect": "Imunita vůči strachu, halucinacím, uhranutí, zuřivosti, omráčení a zmatení. Odměna za úkol.",
+      "effect": "Imunita vůči strachu, halucinacím, transu, zuřivosti, omráčení a zmatení. Odměna za úkol.",
       "emberfall": {
         "name": "Dluh za návrat",
         "lore": "Obnovený záznam správců váže tvé reakce na stálý vnitřní rytmus. Teď ho nenaruší panika, dezorientace ani vnucené nálady."
@@ -797,13 +797,13 @@
         "name": "Korrenova výheň",
         "lore": "Přesné pokyny ze záznamu mistrovské výhně dovolují překročit bezpečné meze běžné práce. K uskutečnění takového návrhu musíš obětovat část svého nabytého umu."
       },
-      "lore": "Aulë Kovář, největší řemeslník mezi Valar, dal tvar samotné Ardě a tajně stvořil trpaslíky pod horami. Jeho požehnání vede smrtelného kováře za obvyklé meze."
+      "lore": "Čerpáš z tvořivého ohně Aulëho Kováře, největšího řemeslníka mezi Valar. Dal tvar samotné Ardě a pod horami tajně stvořil trpaslíky. Jeho požehnání propůjčuje smrtelnému kováři mistrovství, jež přesahuje všechny obvyklé meze."
     },
     "162": {
       "name": "Přísaha milosrdenství",
       "effect": "+1 k Půvabu. Přísahu porušíš, když ublížíš viditelnému člověku nebo elfovi.",
-      "broken": "Ozvěna tvého milosrdenství je teď výsměchem. Přísaha milosrdenství je navždy porušena na svědectví o soucitu, který jsi v tomto věku odvrhl.",
-      "death": "Odešel jsi ze světa, ale památka tvých posledních činů zůstává. Zůstaneš v paměti jako ten, kdo přísahal soucit, ale zvolil krutost.",
+      "broken": "Ozvěna tvého milosrdenství ti teď zní jako výsměch. Navždy jsi porušil Přísahu milosrdenství. Zůstane svědectvím o soucitu, který jsi v tomto věku odvrhl.",
+      "death": "Odešel jsi ze světa, ale na tvé poslední činy se nezapomene. Budou na tebe vzpomínat jako na toho, kdo přísahal soucit, a přece zvolil krutost.",
       "lore": "Na památku přátelství Finroda Felagunda a Berena v Nargothrondu přísaháš, že neublížíš člověku ani elfovi. Přísaha milosrdenství ctí pouto mezi svobodnými národy a propůjčuje jemný půvab. Je však křehká a zlomí se, zraníš-li někoho z těchto národů.",
       "emberfall": {
         "lore": "Uzavřeš úmluvu, podle níž mají lidé přednost před rychlým vítězstvím. Pomoc dostáváš, dokud neublížíš nikomu, koho úmluva chrání."
@@ -812,8 +812,8 @@
     "163": {
       "name": "Přísaha mlčení",
       "effect": "+1 k Obratnosti. Přísahu porušíš, když zazpíváš jakoukoli píseň.",
-      "broken": "Jediný zvuk přehlušil hluboké ticho, jež jsi přísahal držet. Přísaha mlčení je navždy zlomena jedinou chvílí slabosti v tomto věku.",
-      "death": "Odešel jsi ze světa a tvůj příběh skončil místo skutkem prázdným zvukem. Zůstaneš v paměti jako ten, jehož odhodlání bylo prchavé jako vyřčené slovo.",
+      "broken": "Jediný zvuk přehlušil hluboké ticho, jež jsi přísahal zachovat. Stačila jediná chvíle slabosti v tomto věku a tvá Přísaha mlčení je navždy zlomena.",
+      "death": "Odešel jsi ze světa a za tvým příběhem místo velkého činu zazněl jen prázdný zvuk. Budou na tebe vzpomínat jako na toho, jehož odhodlání bylo prchavé jako vyřčené slovo.",
       "lore": "Jako válečníci, kteří procházeli Beleriandem bez nářku i zpěvu, šetříš síly mlčením. Přísaha mlčení zocelí tělo, ale vyžaduje, aby tvůj hlas zcela umlkl.",
       "emberfall": {
         "lore": "Slibuješ projít dílnami, aniž přidáš hlas ke spleti jejich signálů. Tato kázeň zpřesňuje tvé pohyby, ale každá píseň slib poruší."
@@ -823,27 +823,27 @@
       "name": "Přísaha železa",
       "effect": "+1 k Odolnosti. Přísahu porušíš, když vystoupáš po běžných schodech bez silmarilu. Výjimkou jsou schody k návratu z Utumna.",
       "emberfall": {
-        "effect": "+1 k Odolnosti. Přísahu porušíš, když vystoupáš po běžných schodech bez semene úsvitu. Výjimkou jsou schody k návratu z Potopených dílen.",
+        "effect": "+1 k Odolnosti. Přísahu porušíš, když vystoupáš po běžných schodech bez semene úsvitu. Výjimkou jsou schody k návratu ze Zatopených provozů.",
         "lore": "Úmluva o sestupu ti dává vytrvalost pod podmínkou, že běžnou cestou vzhůru se vrátíš pouze s energetickým článkem — semenem úsvitu."
       },
-      "broken": "Opustil jsi svůj velký cíl. Přísaha železa je navždy roztříštěna na důkaz, že jsi v tomto věku dal přednost útěku před osudem.",
-      "death": "Odešel jsi ze světa po útěku před svou velkou sudbou. Nezůstaneš v paměti pro svou sílu, nýbrž jako ten, jehož vůle neobstála v poslední zkoušce.",
+      "broken": "Vzdal ses svého velkého cíle. Přísaha železa je navždy zlomena a svědčí o tom, že jsi v tomto věku dal přednost útěku před osudem.",
+      "death": "Odešel jsi ze světa poté, co jsi uprchl před svou velkou sudbou. Tvá síla upadne v zapomnění. V paměti zůstane jen to, že tvá vůle v poslední zkoušce neobstála.",
       "lore": "Jako Fëanor na Taniquetilu přísaháš neustoupit při hledání silmarilů a získáváš odolnost hor. Každému nebezpečí musíš čelit bez zaváhání. Útěkem bys Přísahu železa porušil."
     },
     "165": {
       "name": "Niennin dar milosrdenství",
-      "effect": "Až +10 k Plížení podle podílu ušetřených nestvůr dle vzorce 10*(spatřené-zabité)/spatřené. Odměna za úkol.",
+      "effect": "Až +10 k Plížení podle podílu nestvůr, které jsi ušetřil. Výpočet: 10 × (spatřené − zabité) / spatřené. Odměna za úkol.",
       "emberfall": {
         "name": "Ilyřin dar milosrdenství",
         "lore": "Záznam pomoci počítá překonané hrozby i ušetřené životy. Díky nacvičené zdrženlivosti procházíš mezi tvory v hlubinách tišeji a méně je znepokojuješ."
       },
-      "lore": "Nienna plakala nad každou ranou světa a tichá síla jejího soucitu odlehčuje krok těm, kdo šetří životy. Dar Nienny, Valy soucitu, v sobě nese moudrost jejích slz a milost zdrženlivosti tváří v tvář pokušení zabíjet."
+      "lore": "Přijímáš dar Nienny, paní soucitu, která plakala nad každou ranou světa. Její slzy přinášejí moudrost a tichou sílu slitování. Těm, kdo prokážou milosrdenství a ušetří život, tato milost odlehčí krok."
     },
     "166": {
       "name": "Přísaha kováře",
       "effect": "+5 ke Kovářství. Přísahu porušíš, když zvedneš zbraň nebo zbroj vyrobenou někým jiným.",
-      "broken": "Soběstačnost jsi vyměnil za prchavé pohodlí cizí práce. Přísaha kováře je navždy porušena na památku řemesla, které jsi v tomto věku opustil.",
-      "death": "Odešel jsi ze světa vyzbrojen cizí prací místo vlastním mistrovstvím. Budou na tebe vzpomínat jako na kováře, jenž ztratil víru ve vlastní ruce.",
+      "broken": "Přestal ses spoléhat na vlastní ruce a na chvíli sis ulehčil práci cizím dílem. Navždy jsi porušil Přísahu kováře. Připomene ti řemeslo, které jsi v tomto věku opustil.",
+      "death": "Odešel jsi ze světa se zbraní, kterou vykoval někdo jiný. Tvé vlastní mistrovství ti neposloužilo. Budou na tebe vzpomínat jako na kováře, jenž ztratil víru ve vlastní ruce.",
       "lore": "Jako Curufin a jeho druhové jsi hrdý jen na to, co vykovaly tvé vlastní ruce. Velcí mistři Noldor pohrdali cizími zbraněmi. Přísaha kováře odměňuje takovou oddanost řemeslu mistrovstvím, jehož ti, kdo spoléhají na cizí díla, nedosáhnou.",
       "emberfall": {
         "lore": "Při sestupu důvěřuješ kvalitě vlastní práce. Úmluva podporuje tvé řemeslo, pokud cizí zbraně a zbroj necháš ležet tam, kde je najdeš."
@@ -852,8 +852,8 @@
     "167": {
       "name": "Přísaha udatného srdce",
       "effect": "+1 k Síle. Přísahu porušíš, když ublížíš viditelnému prchajícímu nepříteli.",
-      "broken": "Dal jsi přednost dílu surovce před ctí válečníka. Přísaha udatného srdce je navždy zlomena na svědectví o udatnosti, kterou jsi v tomto věku odvrhl.",
-      "death": "Odešel jsi ze světa s poskvrněným příběhem. Zůstaneš v paměti jako válečník bez cti, který srážel vyděšené prchající před jeho silou.",
+      "broken": "Dal jsi přednost surovosti před ctí válečníka. Navždy jsi porušil Přísahu udatného srdce. Zůstane svědectvím o udatnosti, kterou jsi v tomto věku odvrhl.",
+      "death": "Odešel jsi ze světa a tvůj příběh nese skvrnu. Budou na tebe vzpomínat jako na válečníka bez cti, který srážel k zemi ty, kdo před jeho silou v hrůze prchali.",
       "lore": "Dodržuješ Přísahu udatného srdce po vzoru Húrina Thaliona, který v Nirnaeth bojoval bez slitování. Udeřit prchajícího nepřítele je pro takového válečníka potupa. Tato čest dodává sílu jeho pažím proti těm, kdo zůstanou bojovat.",
       "emberfall": {
         "lore": "Slibuješ čelit odporu se ctí a nezneužít protivníkova útěku. Tato zásada dává tvé bojové síle jasný cíl, pokud ji dodržíš i při nejsnazším vítězství."
@@ -862,7 +862,7 @@
     "168": {
       "name": "Zhouba jedinečných",
       "effect": "+3 k útoku a Úhybu proti jedinečným nestvůrám. Odměna za úkol.",
-      "lore": "Před branami Angbandu stanul Beren proti nejmocnějšímu vlku Carcharothovi vyzbrojen znalostí jeho návyků. Proti takovým jedinečným nepřátelům se těžce nabytá znalost jejich slabin stává zbraní ostrou jako čepel.",
+      "lore": "Než se Beren u bran Angbandu postavil Carcharothovi, nejmocnějšímu vlku všech dob, dobře poznal jeho zvyky. Proti takovým jedinečným nepřátelům se těžce nabytá znalost jejich slabin stává zbraní ostrou jako čepel.",
       "emberfall": {
         "lore": "Ze spisů správců poznáváš, jak jedineční protivníci přemohli předchozí čety. Znalost jejich zvláštních návyků ti pomáhá při útoku i obraně."
       }
@@ -870,8 +870,8 @@
     "169": {
       "name": "Přísaha světla",
       "effect": "+1 k poloměru světla. Přísahu porušíš, když se vybavíš předmětem, který tvé světlo zeslabí.",
-      "broken": "Vlastní rukou jsi udusil plamen, který jsi slíbil chránit. Přísaha světla je navždy porušena na svědectví o záři, jíž ses v tomto věku zřekl.",
-      "death": "Odešel jsi ze světa se světlem uhašeným stínem. Zůstaneš v paměti jako ten, kdo nesl dar hvězdného světla a odvrhl jej.",
+      "broken": "Vlastní rukou jsi udusil plamen, který jsi slíbil chránit. Navždy jsi porušil Přísahu světla. Zůstane svědectvím o záři, jíž ses v tomto věku zřekl.",
+      "death": "Odešel jsi ze světa a tvé světlo pohltil stín. Budou na tebe vzpomínat jako na toho, kdo nesl dar hvězdného světla a odvrhl jej.",
       "lore": "Na památku Dvou stromů chráníš svůj oheň jako Noldor, kteří nesli hvězdy Vardy i do tmy Angbandu. Odmítáš výstroj, která by ztlumila tvé světlo. Dokud trvá Přísaha světla, tvůj vnitřní oheň září proti dotírajícímu stínu jasněji.",
       "emberfall": {
         "lore": "Zavazuješ se nést hlubinami jasný signál. Úmluva zesiluje tvou záři, ale zakazuje výstroj, která by ji záměrně tlumila."

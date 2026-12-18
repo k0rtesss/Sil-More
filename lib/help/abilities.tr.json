@@ -5,7 +5,7 @@
     "0": {
       "name": "Kuvvet",
       "effect": "Yakın dövüşte hasar zarlarına +1 yüz ekler. Kritik vuruşun temel eşiği 1 artar.",
-      "lore": "Beleriand’da Fingolfin’in Noldor savaşçıları kalkanları ve miğferleri yaran darbelerle orkları ve trolleri devirirdi. Böyle bir güç, kılıç sanatının inceliklerine pek yer bırakmazdı.",
+      "lore": "Beleriand’ın büyük savaşlarında orkları da trolleri de deviren Noldor yiğitleri gibi vurursun. Fingolfin’in savaşçıları öyle güçlü darbeler indirirdi ki kalkanlar parçalanır, miğferler yarılırdı. Böylesi bir kuvvet kılıç sanatının inceliklerine pek yer bırakmazdı.",
       "emberfall": {
         "lore": "Dökümhane muhafızları hurda yığınlarını yararken darbeye tüm ağırlıklarını vermeyi öğrendi. Bu güç düşmanın savunmasını kırar ama kılıcın açısını değiştirmeyi zorlaştırır."
       }
@@ -28,8 +28,8 @@
     },
     "3": {
       "name": "Fırlatma",
-      "effect": "Fırlatma silahlarıyla saldırıya +1. Mesafe cezaları yarıya iner. Fırlatınca kritik vuruş yapmak kolaylaşır. Fırlatma silahları teçhizat kemerinde %20 daha az yer kaplar. Kuşandığın bir yakın dövüş silahı yoksa veya etkin silahın tek ya da bir buçuk elli bir yakın dövüş silahı, fırlatma silahı ya da kısa yaysa kemerindeki hançeri hızla fırlatabilirsin. Sonraki eylemine kadar etkin fırlatma silahını başka bir fırlatma silahıyla ilk kez değiştirmek ücretsizdir. Muhafız ile yakın dövüş silahı ve fırlatma silahı veya iki yakın dövüş silahı arasında da geçiş yapabilirsin. Çok Yönlülük ile yay ve fırlatma silahı veya iki yay arasında da geçiş yapabilirsin. İki yetenek bir aradaysa bu ücretsiz geçişi istediğin iki silah arasında yapabilirsin.",
-      "lore": "Thingol’un Sindar gözcüleri Doriath sınırında uzaktan ölümcül bir isabetle atmayı öğrendikleri mızraklarla davetsiz konukları Neldoreth’in büyülü ağaçlarına varmadan devirirdi.",
+      "effect": "Fırlatma silahlarıyla saldırıya +1. Mesafe cezaları yarıya iner. Fırlatınca kritik vuruş yapmak kolaylaşır. Fırlatma silahları teçhizat kemerinde %20 daha az yer kaplar. Kuşandığın bir yakın dövüş silahı yoksa veya etkin silahın tek ya da bir buçuk elli bir yakın dövüş silahı, fırlatma silahı ya da kısa yaysa teçhizat kemerindeki hançeri hızla fırlatabilirsin. Sonraki eylemine kadar etkin fırlatma silahını başka bir fırlatma silahıyla ilk kez değiştirmek ücretsizdir. Muhafız ile yakın dövüş silahı ve fırlatma silahı veya iki yakın dövüş silahı arasında da geçiş yapabilirsin. Çok Yönlülük ile yay ve fırlatma silahı veya iki yay arasında da geçiş yapabilirsin. İki yetenek bir aradaysa bu ücretsiz geçişi istediğin iki silah arasında yapabilirsin.",
+      "lore": "Doriath sınırlarını savunan Sindar’ın ölümcül mızrak atışlarını örnek alırsın. Thingol’un sınır muhafızları öyle uzaklardan isabetle cirit atmayı öğrenmişlerdi ki davetsiz konukları daha Neldoreth’in büyülü ağaçlarının altına adım atamadan devirirlerdi.",
       "emberfall": {
         "lore": "Rıhtım gözcüleri kısa bıçaklarını ve ciritlerini iki elle de uzanabilecekleri yerde tutar, fırlatmayı, silah çekmeyi ve değiştirmeyi tek harekette birleştirirdi."
       }
@@ -37,7 +37,7 @@
     "4": {
       "name": "Sırıklı Silah Ustalığı",
       "effect": "Yakın dövüş etkinken sırıklı silahlarla saldırıya +2. Beklerken (z/5) ve menzilli dövüşten yakın dövüşe geçerken silahını doğrultup yaklaşan düşmanlara ücretsiz saldırırsın.",
-      "lore": "Gizli Şehir Gondolin düştüğünde muhafızların kullandığı uzun saplı silahlara hâkim olursun. Turgon’un hane mızrakçıları silahlarının uzunluğundan yararlanarak köprüleri ve dar yolları tuttular, üzerlerine hücum eden Balrogları ve ork kölelerini mızrak uçlarıyla karşıladılar.",
+      "lore": "Gizli Şehir düştüğünde Gondolin muhafızlarının kullandığı türden uzun saplı silahlara hâkim olursun. Turgon’un hanesinin mızrakçıları uzun silahlarıyla köprüleri ve dar yolları tuttular, üzerlerine hücum eden Balrogları ve onların ork kölelerini mızrak uçlarıyla karşıladılar.",
       "emberfall": {
         "lore": "Uzun bir mızrakla bakım geçidini kapı olmadan da tutabilirsin. Ucunu sabit tutarsın, yaklaşan düşman mızrağın üzerine kendi yürür."
       }
@@ -45,7 +45,7 @@
     "5": {
       "name": "Hücum",
       "effect": "Hedefe doğru hareket ettikten hemen sonra saldırırsan Güç ve Çevikliğe +3.",
-      "lore": "Dagor Aglareb’de Fingolfin’in Noldor süvarileri Hithlum’dan Ard-galen’e akın etti, hızları ve öfkeleri durdurulamaz tek bir darbede birleşti.",
+      "lore": "Ard-galen ovalarında Noldor süvarilerinin yiğitçe hücumlarını örnek alırsın. Dagor Aglareb’de Fingolfin’in atlıları Hithlum’dan akın ettiğinde hücumlarını durdurmak mümkün değildi. Her savaşçı hızının ve öfkesinin birleştiği bir kuvvetle vuruyordu.",
       "emberfall": {
         "lore": "İlk adım yönü belirler, ikincisi tüm bedenini darbeye katar. Düşmana varınca durup savurmak yerine silahınla aynı anda ona ulaşmayı öğrenirsin."
       }
@@ -61,7 +61,7 @@
     "7": {
       "name": "Delip Geçme",
       "effect": "Rakibini delip arkasındaki düşmana da vurursun. Yalnızca sırıklı silahlar ve büyük kılıçlarla çalışır.",
-      "lore": "Dagor Bragollach’ın yanan ovalarında düşman safları öyle sıktı ki Noldor mızrakçıları mızrağı tek hamlede bir düşmanın gövdesinden geçirip arkasındakine saplamayı öğrendiler.",
+      "lore": "Dagor Bragollach’ta nice düşman deviren delici hamleleri örnek alırsın. Yanan ovalarda düşman safları öyle sıktı ki tek hamlede iki kişiyi yaralamak mümkündü. Noldor mızrakçıları silahlarını bir düşmanın gövdesinden geçirip arkasındakine saplamayı öğrendiler.",
       "emberfall": {
         "lore": "Düşmanların kapıya yığıldığı yerde ikinci sıra da ilki kadar tehlikelidir. Mızrağını öndeki gövdeden geçirip arkasındaki düşmana ulaşacak biçimde doğrultursun."
       }
@@ -117,14 +117,14 @@
     "14": {
       "name": "Güç",
       "effect": "+1 Güç.",
-      "lore": "Fëanor’un oğullarını Tirion’da İki Ağaç’ın ışığında ettikleri yemin ve Beleriand’ın uzun savaşları çelikleştirdi.",
+      "lore": "Tirion’un salonlarında İki Ağaç’ın ışığı altında ettikleri sarsılmaz yemin Fëanor’un oğullarına nasıl güç verdiyse senin bedenin de öyle güçlenir. Beleriand’da çağlar süren savaşlar onların pazularını çelikleştirmişti.",
       "emberfall": {
         "lore": "Islak halatları çekmek ve sıkışmış savak kollarını kaldırmak tüm bedenini güçlendirdi. Bunca emeğin ardından en zor hareketlerde bile daha sağlam durursun."
       }
     },
     "15": {
       "name": "Muhafız",
-      "effect": "Temel Yakın dövüş, temel Okçuluktan yüksekse farkın yarısı Okçuluğa eklenir. Çok Yönlülük de varsa bunun yerine temel Yakın dövüşün üçte biri yukarı yuvarlanarak eklenir. Temel değer, nitelikler ve diğer bonuslardan önce beceriye yatırılan puanlardır. Sonraki eylemine kadar etkin yakın dövüş silahından yaya ilk geçiş ücretsizdir. Fırlatma ile yakın dövüş silahı ve fırlatma silahı veya iki yakın dövüş silahı arasında da geçiş yapabilirsin. Çok Yönlülük ile iki yakın dövüş silahı veya iki yay arasında da geçiş yapabilirsin.",
+      "effect": "Temel Yakın dövüş, temel Okçuluktan yüksekse farkın yarısı Okçuluğa eklenir. Çok Yönlülük de varsa bunun yerine temel Yakın dövüşün üçte biri yukarı yuvarlanarak eklenir. Temel değer, özellikler ve diğer bonuslardan önce beceriye yatırılan puanlardır. Sonraki eylemine kadar etkin yakın dövüş silahından yaya ilk geçiş ücretsizdir. Fırlatma ile yakın dövüş silahı ve fırlatma silahı veya iki yakın dövüş silahı arasında da geçiş yapabilirsin. Çok Yönlülük ile iki yakın dövüş silahı veya iki yay arasında da geçiş yapabilirsin.",
       "lore": "Doriath sınır muhafızları Melian Kuşağı’nın gölgeli kıyılarında yay ve kılıçla devriye gezerlerdi. Komutanları Güçlü Yay Beleg kılıçta da büyük yayında olduğu kadar ölümcüldü. Yakın dövüşün çelik çarpışmalarına alışık el kirişte titremez, düşmanın her hareketini okuyan göz kılıç kadar oka da yol gösterir.",
       "emberfall": {
         "lore": "Düşmanın sura kadar gelip gelmeyeceğini nöbetçi seçemez. Kılıçla ve yayla çalışmak, yakın dövüşteki alışkanlıklarını uzak atışlara da taşımanı sağlar."
@@ -132,8 +132,8 @@
     },
     "16": {
       "name": "Güçlü Fırlatma",
-      "effect": "Bir tur yakın dövüş silahını hazırladıktan veya bekledikten sonra bitişik düşmana yakın dövüşte vururken kemerinden bir mızrak veya el baltası da fırlatabilirsin. İki saldırı için Sıyrılmaya karşı ayrı ayrı zar atılır. İsabetlerin hasarı toplanır, ardından koruma zarı bir kez atılır. Yakın dövüş silahın etkin kalır.",
-      "lore": "Mızrak ya da balta elinden çıktığı an kılıcın iner. Düşman ilk darbeye karşı aldığı savunma konumunu değiştiremeden ikincisi gelir.",
+      "effect": "Bir tur yakın dövüş silahını hazırladıktan veya bekledikten sonra bitişik düşmana yakın dövüşte vururken teçhizat kemerinden bir mızrak veya el baltası da fırlatabilirsin. İki saldırı için Sıyrılmaya karşı ayrı ayrı zar atılır. İsabetlerin hasarı toplanır, ardından koruma zarı bir kez atılır. Yakın dövüş silahın etkin kalır.",
+      "lore": "Bir elinde kılıcını hazır tutar, öbür elindeki mızrak ya da baltayı fırlattığın an kılıcını indirirsin. Düşman birine karşı savunmadan öbürüne geçemeden iki darbe birden iner.",
       "emberfall": {
         "lore": "Bir elinde yakın dövüş silahını hazır tutarken öteki elinde fırlatacağın silahı dengelersin. Atışla vuruş aynı anda hedefe varınca rakibin iki tehdidi birden savuşturmak zorunda kalır."
       }
@@ -172,15 +172,15 @@
     },
     "24": {
       "name": "Pusu",
-      "effect": "Dalgın veya uyuyan canavarlara okla isabet ettiğinde ek bir kritik hasar zarı kazanırsın.",
+      "effect": "Tehlikeden habersiz veya uyuyan canavarlara okla isabet ettiğinde ek bir kritik hasar zarı kazanırsın.",
       "lore": "Melian Kuşağı’nda Thingol’un sınır okçuları yaşlı kayın köklerinin arasına ya da yosunlu taşların ardına gizlenirdi. Hiçbir şeyden kuşkulanmayan düşman yaklaşana dek kıpırdamadan bekler, sonra sanki ormanın kendisi atıyormuş gibi oklarını salarlardı.",
       "emberfall": {
-        "lore": "Hedefin uyurken ya da gafilken nişan almak için vaktin olur. Aceleyle atacağın bir okun ıskalayacağı zayıf noktayı seçersin."
+        "lore": "Hedef daha kendini güvende sanırken atışını hazırlarsın. Uyuyan ya da dalgınlıkla arkasını dönen düşman, aceleyle atacağın bir okun ıskalayacağı zayıf noktayı seçmene zaman tanır."
       }
     },
     "25": {
       "name": "Çok Yönlülük",
-      "effect": "Temel Okçuluk, temel Yakın dövüşten yüksekse farkın yarısı Yakın dövüşe eklenir. Muhafız da varsa bunun yerine temel Okçuluğun üçte biri yukarı yuvarlanarak eklenir. Temel değer, nitelikler ve diğer bonuslardan önce beceriye yatırılan puanlardır. Sonraki eylemine kadar etkin yaydan yakın dövüş silahına ilk geçiş ücretsizdir. Fırlatma ile yay ve fırlatma silahı veya iki yay arasında da geçiş yapabilirsin. Muhafız ile iki yakın dövüş silahı veya iki yay arasında da geçiş yapabilirsin.",
+      "effect": "Temel Okçuluk, temel Yakın dövüşten yüksekse farkın yarısı Yakın dövüşe eklenir. Muhafız da varsa bunun yerine temel Okçuluğun üçte biri yukarı yuvarlanarak eklenir. Temel değer, özellikler ve diğer bonuslardan önce beceriye yatırılan puanlardır. Sonraki eylemine kadar etkin yaydan yakın dövüş silahına ilk geçiş ücretsizdir. Fırlatma ile yay ve fırlatma silahı veya iki yay arasında da geçiş yapabilirsin. Muhafız ile iki yakın dövüş silahı veya iki yay arasında da geçiş yapabilirsin.",
       "lore": "Nargothrond ormanlarında Túrin Turambar, Beleg’in yayıyla kara kılıç Gurthang’ı taşırdı. Keskin gözü ikisine de hizmet ederdi. Birinci Çağ’ın en büyük savaşçıları hiçbir silahı hor görmezdi. Yayda kazandıkları ustalık kılıç tutan kollarına da güven verirdi.",
       "emberfall": {
         "lore": "Yayın nişangâhından hareketleri izlerken kılıç mesafesini de hesaplamayı öğrenirsin. Silah değiştirirken bu sezgiyle düşmana yaklaşır, daha adımın bitmeden kılıcını çekersin."
@@ -205,7 +205,7 @@
     "28": {
       "name": "Çeviklik",
       "effect": "+1 Çeviklik.",
-      "lore": "Aman’da İki Ağaç’ın ışığında Noldor’un usta okçularının hızlı ve şaşmaz parmakları ilk kez kirişin şarkısını öğrendi.",
+      "lore": "Aman’da İki Ağaç’ın ışığında hünerlerini geliştiren büyük Noldor okçuları gibi elin hızlı ve şaşmazdır. Onların parmakları kirişin şarkısını ilk kez orada öğrendi.",
       "emberfall": {
         "lore": "Hareketli hedeflerle saatlerce çalışınca ellerin daha sen düşünmeden nişanını düzeltiyor. Yayı bıraktığında da bu kararlılık sürüyor."
       }
@@ -237,9 +237,9 @@
     "42": {
       "name": "Savuşturma",
       "effect": "Ana yakın dövüş silahının verdiği Sıyrılma bonusunu ikiye katlar.",
-      "lore": "Kararma’dan önce Tirion salonlarında Noldor kılıcı kalkana çevirmeyi, düşman çeliğini yana savurmayı öğrendi.",
+      "lore": "Karanlık çökmeden önce Tirion’un talim salonlarında hünerlerini geliştiren Noldor kılıç ustaları gibi darbeleri savuşturursun. Kılıçlarını saldırının yanı sıra kalkan olarak da kullanmayı, düşmanın çeliğini ustalıkla karşılayıp yana çevirmeyi öğrenmişlerdi.",
       "emberfall": {
-        "lore": "Doğru tuttuğun kılıcın küçük bir hareketi darbeyi savuşturur ve kendi vuruşuna yol açar."
+        "lore": "Üzerine inen kılıcı bedeninden uzaklaştıran küçük hareketleri çalışırsın. Doğru konuma getirdiğin silah hem seni korur hem de karşılık vermene fırsat yaratır."
       }
     },
     "43": {
@@ -269,7 +269,7 @@
     "46": {
       "name": "Yandan Saldırı",
       "effect": "Rakibe bitişik iki kare arasında adım atarken ona ücretsiz saldırırsın. Yalnızca hafif zırhla çalışır.",
-      "lore": "Doriath’ın batısında Túrin’in haydutları düşmanın çevresinden dolanıp beklenmedik bir açıdan vururdu.",
+      "lore": "Doriath’ın batısındaki yaban topraklarında Túrin’in haydutları nasıl pusu kurduysa sen de düşmana yandan sokulursun. Düşmanla yüz yüze gelmektense çevresinde dolanır, savunmasını aşıp hiç beklemediği bir açıdan vururlardı.",
       "emberfall": {
         "lore": "Geri çekilmek yerine düşmanın önünden yanlamasına geçersin. Hafif teçhizatla kılıcının açısı adımınla birlikte değişir."
       }
@@ -277,25 +277,25 @@
     "47": {
       "name": "Ağır Zırh Kullanımı",
       "effect": "Yalnızca fiziksel hasara karşı [Xd1] ek koruma sağlar. Element saldırılarına etki etmez. X = toplam zırh ağırlığı / 15 libre. Zincir göğüslük veya zincir gömlekle Sıyrılmaya +1.",
-      "lore": "Noldor’un müttefiki olan Mavi Dağlar’ın cüceleri, Belegost’un büyük demirhanelerinde dövülmüş zincir ve levha zırhların altında eğilmez, ağırlığından bir sur örerdi.",
+      "lore": "Noldor’un müttefiki olan cüceler gibi Belegost’un büyük demirhanelerinde dövülmüş ağır zincir ve levha zırhlar taşırsın. Mavi Dağlar’ın cüceleri, savaş teçhizatlarının ağırlığı altında eğilmeden dövüşmeleriyle ün salmıştı. Zırhlarının ağırlığı onlara bir sur gibi siper olurdu.",
       "emberfall": {
         "lore": "Zırh ustaları muhafızlara dönüş serbestliğini koruyup darbeyi en sağlam levhalarla karşılamayı öğretti. Böylece zırhın ağırlığı sana yük olmakla kalmaz, seni korur da."
       }
     },
     "48": {
       "name": "Karşı Vuruş",
-      "effect": "Rakibin, vuruşu isabet ettirmek için gereken değerin en az 10 + silahının libre cinsinden yukarı yuvarlanmış ağırlığı kadar altında kalırsa raund başına bir kez ücretsiz karşı saldırı yaparsın.",
+      "effect": "Düşman seni en az 10 + silahının libre cinsinden ağırlığı kadar farkla ıskalarsa tur başına bir kez ücretsiz karşı saldırı yaparsın. Ağırlık yukarı yuvarlanır.",
       "lore": "Angband Kuşatması sırasında ovalarda teke tek dövüşen Yüce Kral Fingon, boşa giden her vuruşa yıldırım gibi bir karşı hamleyle yanıt verirdi. Bu ustalık sabır ve keskin göz gerektirir. Kılıcınla yanıt vermeden önce düşmanın silahını fazla uzatmasını beklersin.",
       "emberfall": {
-        "lore": "Iskalayan silahın fazla uzanmasını bekler, açılan boşluktan vurursun."
+        "lore": "Boşa giden darbede silah sahibini koruyamayacak kadar ileri uzanır. O anı bekler, açılan boşluktan karşılık verirsin."
       }
     },
     "49": {
       "name": "Kontrollü Geri Çekilme",
-      "effect": "Önceki raundda hareket etmediysen rakipten uzaklaşırken ona ücretsiz saldırırsın.",
+      "effect": "Önceki turda hareket etmediysen rakipten uzaklaşırken ona ücretsiz saldırırsın.",
       "lore": "Gondolin düşerken Turgon’un komutanları artçı birliği düzen içinde geri çekti. Her savaşçı geri adım atmadan önce dönüp bir son darbe indirerek zaman kazandırdı.",
       "emberfall": {
-        "lore": "Geçidi tutmak için düşmanı saldırıya çeker, geri adım atarken vurursun."
+        "lore": "Bazen bir geçidi tutmak için birkaç adım geri çekilmek gerekir. Düşmanı saldırıya kışkırtacak kadar yerinde durur, sonra geri adım atarken son bir darbe indirirsin."
       }
     },
     "50": {
@@ -308,7 +308,7 @@
     },
     "60": {
       "name": "Kılık Değiştirme",
-      "effect": "Uyanık ama dalgın düşmanların, görüş alanlarındayken seni fark etmek için aldıkları bonusu yarıya indirir.",
+      "effect": "Uyanık ama tehlikeden habersiz düşmanların, görüş alanlarındayken seni fark etmek için aldıkları bonusu yarıya indirir.",
       "lore": "Beren ve Lúthien, kurt adam Draugluin ile vampir yarasa Thuringwethil’in kılığına girerek Angband’a sızdı. Gizlenme sanatını bilenler tetikteki düşmanların arasında bile varlıklarını öyle belirsiz kılarlar ki dikkatsiz gözler onları fark etmez.",
       "emberfall": {
         "lore": "Alt katlardaki atölyelerde işi başından aşkın görünen bir işçi hiçbir yerde yadırganmaz. Telaşını gizleyip çevreye karıştığında dikkatsiz bir gözcü seni de onlardan biri sanır."
@@ -319,7 +319,7 @@
       "effect": "Tetikte olmayan yaratıklara ve Kılık Değiştirme Şarkısı ile kandırılmış canavarlara karşı Gizlilik puanın kadar Yakın dövüş bonusu kazanırsın.",
       "lore": "Dorthonion yaylalarında Barahir’in kaçakları Morgoth’un hizmetkârlarına gölgelerden saldırırdı. Görünmeden yaklaşanlar şaşkınlık anını değerlendirmeyi öğrendi. Gizliliğin yön verdiği kılıç, açık savaşta sallanandan çok daha isabetliydi.",
       "emberfall": {
-        "lore": "Düşman tehlikeyi sezmeden önce sessiz adımların kılıcına yol gösterir."
+        "lore": "Dövüşün ne zaman başlayacağını sezdirmez, sessizce yaklaşırsın. Tehlikeyi henüz fark etmemiş bir yaratığa karşı sessiz adımların isabetli bir darbeye yol gösterir."
       }
     },
     "62": {
@@ -341,14 +341,14 @@
     "64": {
       "name": "Fırsatçılık",
       "effect": "Bitişiğindeki rakip senden uzaklaşırken ona ücretsiz saldırırsın.",
-      "lore": "İlk Çağ avcılarının kılıçları sırtını dönmeye cüret eden her Morgoth hizmetkârına yetişirdi. Bu yüzden geri çekilmek de savaşmak kadar tehlikeliydi.",
+      "lore": "Birinci Çağ’ın avcıları gibi düşmanın geri çekildiği anı fırsat bilirsin. Morgoth’un bir hizmetkârı dövüşü bırakıp geri çekilmeye kalktığında fırsatçının kılıcı o kaçamadan yetişir, kaçışı da savaş kadar tehlikeli kılardı.",
       "emberfall": {
         "lore": "Bitişiğindeki düşman geri çekilirken sabit savunmasının gizlediği hareketi açık eder. Tam bu anda, daha menzilinden çıkmadan vurursun."
       }
     },
     "65": {
       "name": "Gözden Kaybolma",
-      "effect": "Görüş alanlarının dışındayken düşmanların yeniden dalgınlaşmasını sağlamak için Gizliliğe +10.",
+      "effect": "Düşmanların görüş alanı dışındayken onları yeniden Habersiz durumuna getiren sınamalarda Gizliliğe +10 kazanırsın.",
       "lore": "Nirnaeth Arnoediad felaketinden sonra Haleth’in halkından sağ kalanlar Brethil’in derin ormanlarına karıştı. Gözden kaybolur kaybolmaz öyle hareketsiz kalırlardı ki en keskin gözlü avcılar bile izlerini yitirip takibi bırakırdı.",
       "emberfall": {
         "lore": "Gözden kaybolunca takipçinin alıştığı adım ritmini bozar, soluğunu tutup kıpırtısız kalarak takipçini kuşkuya düşürürsün."
@@ -359,7 +359,7 @@
       "effect": "+1 Çeviklik.",
       "lore": "Güneş ilk kez doğmadan önce bütün dünya yıldızlarla aydınlanırdı. Genç yeryüzünde İlkdoğanlar Beleriand’ın kadim ormanlarında dolaşan gölgeler kadar hızlı ve sessizdi.",
       "emberfall": {
-        "lore": "Döşemenin esnemediği ve gıcırdamadığı yere basmayı öğrendikçe tüm bedenin hızlanır."
+        "lore": "Adımlarını döşemenin esnemediği ve gıcırdamadığı yerlere denk getirmeyi öğrenirsin. Kazandığın denetimle bütün bedenin hem sessizleşir hem de hızlanır."
       }
     },
     "80": {
@@ -388,15 +388,15 @@
     },
     "83": {
       "name": "Konsantrasyon",
-      "effect": "Aynı düşmana art arda saldırdığın her raund için saldırıya +1 (en fazla Algı/2).",
+      "effect": "Aynı düşmana art arda saldırdığın her tur için saldırıya +1 (en fazla Algı/2).",
       "lore": "Fëanor Silmariller kusursuz olana dek gözünü işinden ayırmazdı. Tek bir rakibe böyle odaklanırsan her darbede yeni bir zayıflık bulur, giderek daha isabetli vurursun.",
       "emberfall": {
-        "lore": "Aynı rakiple vuruşları karşılıklı sürdürdükçe onun ritmini biraz daha iyi kavrar, giderek daha isabetli vurursun."
+        "lore": "Aynı rakiple her karşılıklı vuruşta onun ritmini biraz daha iyi kavrarsın. Dikkatini bu dövüşte tutarak öğrendiklerin sayesinde giderek daha isabetli vurursun."
       }
     },
     "84": {
       "name": "Simya",
-      "effect": "Otları, iksirleri, asaları ve boruları otomatik tanırsın. Hastayken Kendini Tanıma Mücevheri hastalığın adını ve onu iyileştirecek otu gösterir. Fırlatınca etkili olan iksirleri hızlı fırlatıp çarptıkları kareye ve tüm bitişik karelere sıçratabilirsin. Açığa Çıkarma, Düşman ve Hazine taşlarının menziline +%50.",
+      "effect": "Otları, iksirleri, asaları ve boruları otomatik tanırsın. Hastayken Kendini tanıma mücevheri hastalığın adını ve onu iyileştirecek otu gösterir. Fırlatınca etkili olan iksirleri hızlı fırlatıp çarptıkları kareye ve tüm bitişik karelere sıçratabilirsin. Keşif, Düşman Sezme ve Hazine mücevherlerinin menziline +%50.",
       "lore": "Laurelin’in ışığı altında Tirion’un Noldor bilginleri her otun ve madenin özünü inceledi. Böylesi bir bilgiyle iksirlerin ve tozların ne işe yaradığını bir bakışta anlar, büyülü kristallerin titreşimini zihninde hissedersin.",
       "emberfall": {
         "lore": "Saha kimyacısı ilacı etiketinden değil, hazırlanışından tanır. Bilgin enfekte dokuları, uçucu karışımları ve makine dairelerini incelemekte kullanılan kristalleri de kapsar."
@@ -421,7 +421,7 @@
     "87": {
       "name": "Rezonans",
       "effect": "Her tur görmediğin düşmanları algılarsın. Eşya tanımada Algı iki kez, Zarafet yine yalnızca bir kez hesaba katılır.",
-      "lore": "Maia Melian’ın Doriath’ı saran Kuşak’taki fısıltıları duyduğu gibi sen de görünmeyen adımları ve büyünün ince tınısını duyarsın.",
+      "lore": "Maia Melian’ın Doriath’ı çevreleyen Kuşağı’nın derin fısıltılarına kulak verdiği gibi sen de duyularını dünyanın gizli tınısına açarsın. Böyle bir dikkatle her şeyin ince titreşimlerini, görünmeyen düşmanın ayak sesini ve büyünün belli belirsiz ahengini duyarsın.",
       "emberfall": {
         "lore": "Denetim galerileri ayak seslerini insan sesinden daha uzağa taşıyacak biçimde tasarlandı. O hafif yankıları ayırt etmeyi ve benzer ipuçlarından işlenmiş bir nesnenin sırlarını okumayı öğrenirsin."
       }
@@ -452,7 +452,7 @@
     },
     "100": {
       "name": "Lanet Bozma",
-      "effect": "Eşyayı çıkardığında lanetini bozarsın. Özellikle lanetli eşyalar olmak üzere eşya tanımaya büyük bonus verir. Kutsallık mücevherleri uğursuz özellikleri kaldırabilir.",
+      "effect": "Eşyayı çıkarırken lanetini bozarsın. Eşyaları, özellikle lanetli olanları tanımada büyük bonus kazanırsın. Kutsallık mücevheriyle uğursuz özellikleri kaldırabilirsin.",
       "lore": "Noldor’dan bazılarına Mandos’un Hükmü’ne direnme gücünü veren irade, Morgoth’un hizmetkârlarının eşyalara yüklediği kara büyüleri de bozar. Bu mücadele, kötülüğün dokunduğu her şeyin doğasını daha iyi anlamanı sağlar.",
       "emberfall": {
         "lore": "Eşyanın asıl işleyişine karışan lanetin izini tanır, eşyayı çıkarırken lanetin etkisini kırar ve daha derin bir yozlaşmaya karşı arındırıcı mücevher kullanabilirsin."
@@ -468,7 +468,7 @@
     },
     "102": {
       "name": "Zorlukta Güç",
-      "effect": "Canın %50 veya altındaysa Güç/Çev/Zar değerlerine +1. Canın %25 veya altındaysa Güç/Çev/Zar değerlerine +3.",
+      "effect": "Canın %50 veya altındaysa Güç, Çeviklik ve Zarafete +1. Canın %25 veya altındaysa bu üç özelliğe +3.",
       "lore": "Nan Dungortheb’de Ungoliant’ın dölleri arasında kanlar içindeki Beren, başkasının umutsuzluğa kapılacağı yerde güç buldu. Ölümün eşiğinde, rahat zamanlarda gizli kalan gücün, çevikliğin ve kararlılığın uyanır.",
       "emberfall": {
         "lore": "Gücün tükenince yaşamak için gerekli olmayan her çabayı bırakırsın. Acı son gücünü, hızını ve zihin açıklığını tek bir işe, hayatta kalmaya yöneltir."
@@ -525,7 +525,7 @@
     "109": {
       "name": "Haşmet",
       "effect": "Düşmanların moralini senin İraden ile onların İradesi arasındaki farkın yarısı kadar düşürür.",
-      "lore": "Menegroth salonlarında Ilúvatar’ın Çocuklarının en uzun boylusu ve en heybetlisi Gri Pelerinli Thingol’un ihtişamı bile zayıf iradelilerin cesaretini kırardı.",
+      "lore": "Menegroth salonlarında Gri Pelerinli Thingol gibi haşmet saçarsın. O, Ilúvatar’ın Çocuklarının en uzun boylusu ve en heybetlisiydi. Böylesi birinin varlığı bile kendinden güçsüzlerin cesaretini kırar, bir krala yaraşır duruşu karşısında savaşma istekleri söner.",
       "emberfall": {
         "lore": "Kriz anında sesin, sıradaki kararı çoktan vermişsin gibi güven verir. Duruşun, iradesi zayıf düşmanları sana karşı koyabileceklerinden bile kuşkuya düşürür."
       }
@@ -535,13 +535,13 @@
       "effect": "Dayanıklılığa +1. Sırt çantası kapasitesine +6.0 qt.",
       "lore": "Belegost cücelerinin yonttuğu Menegroth sütunları savaş ve keder içinde Doriath’ın yıkılışına dek sarsılmadan ayakta kaldı. Sen de uzun yıllar süren zorluklarla daha ağır ve hantal bir yük altında yol alıp dövüşmeyi öğrendin.",
       "emberfall": {
-        "lore": "Dolu çantayla geçen uzun onarım saatleri daha büyük yükle yürüyüp dövüşmeni sağladı."
+        "lore": "Sırtında dolu çantayla saatlerce onarım yapmak dayanıklılığını artırdı. Artık daha ağır bir yükle yolculuk edebilir ve dövüşebilirsin."
       }
     },
     "120": {
       "name": "Silah ustası",
       "effect": "Demirhanede silah dövebilirsin. Silahları tanımaya küçük bir bonus verir. Öğrenildiğinde ve etkinken tüm demircilik işlerinde kalıcı Çeviklik değerinin yarısını Demirciliğe ekler.",
-      "lore": "Nogrod demircilerinin dövdüğü Curufin’in bıçağı Angrist demiri yaş ağaç gibi keserdi. Bir silahın nasıl yapıldığını bilmek, niteliklerini bir bakışta anlamanı da sağlar.",
+      "lore": "Nogrod’un büyük demircilerinin geleneğinde silah döversin. Curufin’in taşıdığı efsanevi bıçak Angrist de onların elinden çıkmıştı. Ağzı demiri yaş ağaç gibi kesecek kadar keskindi. Bir silahın nasıl yapıldığını bilmek niteliklerini bir bakışta anlamanı da sağlar.",
       "emberfall": {
         "lore": "Ham metalden dengeli bir bıçağa uzanan süreci, her aşamayı kullanım ihtiyaçlarına göre sınayarak öğrenirsin. Böylece başka bir silahın işçiliğini de daha kolay değerlendirirsin."
       }
@@ -572,10 +572,10 @@
     },
     "124": {
       "name": "Uzmanlık",
-      "effect": "Dövme süresini yarıya indirir. Demircilik için deneyim veya nitelik puanı harcamazsın. Öğrenildiğinde ve etkinken tüm demircilik işlerinde kalıcı Çeviklik değerinin yarısını Demirciliğe ekler.",
+      "effect": "Dövme süresini yarıya indirir. Demircilik için XP veya özellik puanı harcamazsın. Bu yeteneği öğrenip etkinleştirdiğinde tüm demircilik işlerinde kalıcı Çeviklik değerinin yarısı Demirciliğe eklenir.",
       "lore": "Fëanor’un el sanatlarında en usta oğlu Curufin, başkalarının saatlerce uğraştığı metale göz açıp kapayıncaya kadar, neredeyse gelişigüzel görünen hareketlerle biçim verirdi. Bu ustalıkla hiçbir emeği boşa harcamadan çalışırsın.",
       "emberfall": {
-        "lore": "Metali ısıtmadan önce her işlemi hazırlar, gereksiz düzeltmelerle tekrarlardan kaçınır, hem zamandan hem de demirciliğin senden götürdüklerinden tasarruf edersin."
+        "lore": "Metali ısıtmadan önce her işlemi planlar, gereksiz düzeltmelerden ve aynı işi tekrarlamaktan kurtulursun. Hem zamandan kazanır hem de demircilik için ödediğin kişisel bedeli azaltırsın."
       }
     },
     "125": {
@@ -589,9 +589,9 @@
     "126": {
       "name": "Başyapıt",
       "effect": "Normal zorluk sınırını aşan eşyalar yapabilirsin. Sınırı aşan her zorluk puanı için bir temel Demircilik puanını kalıcı olarak kaybedersin. Öğrenildiğinde ve etkinken tüm demircilik işlerinde kalıcı Zarafet değerinin yarısını Demirciliğe ekler.",
-      "lore": "İlk Çağ demircileri her başyapıtta kendilerinden bir parça bırakarak imkânsızı başarırdı. Ustalığının sınırlarını böyle zorlayan demirci, eseri uğruna kendi gücünden de kaybeder.",
+      "lore": "Birinci Çağ demircileri her başyapıtta kendilerinden bir parça bırakarak imkânsızı başarırdı. Ustalığının sınırlarını böyle zorlayan demirci, eseri uğruna kendi gücünden de kaybeder.",
       "emberfall": {
-        "lore": "Zorlu bir tasarımı gerçeğe dönüştürmek için onu mümkün kılan becerinin bir kısmını feda edersin."
+        "lore": "Bir başyapıt ortaya çıkarmak alışıldık yöntemlerin ötesine geçmeyi gerektirir. Zorlu bir tasarımı gerçeğe dönüştürmek için onu mümkün kılan becerinin bir kısmını feda edebilirsin."
       }
     },
     "127": {
@@ -641,7 +641,7 @@
       "effect": "Keşfedilmiş yerlerden başlayarak çevredeki geçit ve odaları yavaş yavaş açığa çıkarır.",
       "lore": "Mavi Dağlar’da Nogrod ve Belegost salonlarını çınlatan cüce şarkılarını Nargothrond mağaralarındaki elf bilgeleri uyarladı. Bu şarkılardan doğan pes, gür ezginle taşın kendisine seslenir, aşağıdaki karanlıkta kıvrılan gizli yolları açığa vurmasını sağlarsın.",
       "emberfall": {
-        "lore": "Boş boruları sınayan ezginin yankısı bildiğin geçitlerin ötesine uzanan bir harita çizer."
+        "lore": "Bir zamanlar boş kanalları sınamakta kullanılan ölçüm ezgisini söylersin. Geri dönen sesler bildiğin geçitlerin ötesine uzanan bir harita çizer."
       }
     },
     "143": {
@@ -655,7 +655,7 @@
     "144": {
       "name": "Sessizlik Şarkısı",
       "effect": "Sesleri bastırarak düşmanların seni fark etmesini veya müttefiklerini çağırmasını zorlaştırır.",
-      "lore": "Doriath’tan Angband’a giden Lúthien’in sessizliği seni sarar, karanlık düşmanın çığlığını bile yutar. Etrafına ördüğün sessizlik eriştiği tüm sesleri boğar, düşmanlarının kulaklarını yanıltır.",
+      "lore": "Lúthien’in Doriath ile Angband arasındaki gölgeli diyarlardan geçişini gizleyen büyü gibi hafif bir ezgi söylersin. Çevrene ördüğün sessizlik eriştiği tüm sesleri boğar, düşmanlarının kulaklarını yanıltır. Sanki karanlık bile çığlıklarını yutar.",
       "emberfall": {
         "lore": "Bakım kuyusunda yayılacak sesleri karşıt tonlarla söndürürsün. Yürüdükçe sessizliği çevrende korur, seni ele verecek adımları da yardım çığlıklarını da bastırırsın."
       }
@@ -678,7 +678,7 @@
     },
     "147": {
       "name": "Ağaçların Şarkısı",
-      "effect": "Işık yarıçapına Şarkı 0-5 iken +1, 6-11 iken +2, 12-18 iken +3 ve böyle devam eder. Karanlık yaratıklarını sersemletebilir veya yaralayabilir (İradeye karşı).",
+      "effect": "Şarkı becerin 0-5 iken ışık yarıçapına +1, 6-11 iken +2, 12-18 iken +3 eklenir ve artış böyle sürer. Karanlık yaratıklarını sersemletebilir veya yaralayabilirsin (İradeye karşı).",
       "lore": "Valinor’un İki Ağacı, Gümüş Telperion ve Altın Laurelin, Morgoth ile Ungoliant onları yok edene dek Kutsanmış Diyar’ı birlikte aydınlatırdı. Dizelerinde yaşayan o kutsal ışığın anısı, karanlığın yaratıklarını hâlâ yakar.",
       "emberfall": {
         "lore": "Lambayı ayarlayan ezgi depolanmış ışığı daha geniş bir alana yayar. Ezgiye hâkimiyetin arttıkça güçlenen ışık karanlığa muhtaç yaratıklara acı verir."
@@ -686,8 +686,8 @@
     },
     "148": {
       "name": "İç İçe Ezgiler",
-      "effect": "Ana şarkının yanında Şarkı puanının yarısıyla ikinci bir ezgi söyleyebilirsin.",
-      "lore": "Doriath’ın en büyük ozanı Daeron iki ezgiyi tek ve kusursuz bir bütün halinde dokurdu. Dünya yaratılmadan önce Ainur nasıl nice temayı Büyük Müzik’te birleştirdiyse usta bir şarkıcı da ilk şarkının altında ikinci bir şarkıyı sürdürebilir. İkisi birbirini güçlendirir.",
+      "effect": "Ana ezgiyle birlikte Şarkı puanının yarısıyla ikincil ezgi söyleyebilirsin.",
+      "lore": "Doriath’ın en büyük ozanı Daeron iki ezgiyi tek ve kusursuz bir bütün hâlinde dokurdu. Dünya yaratılmadan önce Ainur nasıl nice ezgiyi Büyük Müzik’te birleştirdiyse usta bir şarkıcı da ilk şarkının altında ikinci bir şarkıyı sürdürebilir. İkisi birbirini güçlendirir.",
       "emberfall": {
         "lore": "İki bakım sinyalinin ritimlerini ayrı tutarsan tek hattı paylaşabilirler. Ana ezginin altında daha hafif bir ritmi sürdürür, ikisinin de gürültüye karışmasını önlersin."
       }
@@ -710,8 +710,8 @@
     },
     "151": {
       "name": "Elf Şarkısı",
-      "effect": "Zarafete +1. Sıyrılmaya Şarkı 0-7 iken +1, 8-15 iken +2, 16-24 iken +3 ve böyle devam eder.",
-      "lore": "Alqualondë’deki Akraba Kıyımı için yakılan ağıtta kederle güzellik iç içe geçer. Valinor’un kıyılarını ve Eldamar’ın yıldızlı sularını söylerken eski çağların zarafeti seni ışıklı bir pelerin gibi sarar.",
+      "effect": "Zarafete +1. Şarkı becerin 0-7 iken Sıyrılmaya +1, 8-15 iken +2, 16-24 iken +3 eklenir ve artış böyle sürer.",
+      "lore": "Alqualondë kıyılarındaki Akraba Kıyımı için yakılan ağıtlarda kederle güzellik nasıl ayrılmaz bir bütün olduysa sen de Kutsanmış Diyar’ın kadim büyüsünü öyle canlandırırsın. Valinor’un zamana meydan okuyan kıyılarını ve Eldamar’ın yıldızlı sularını söylerken eski çağların zarafeti seni ışıklı bir pelerin gibi sarar.",
       "emberfall": {
         "lore": "Denge eğitimi kayıtlarındaki akıcı ezgi, hareketlerini kısıtlamadan sana istikrar kazandırır. Zarafet, bedeninin çalışarak öğrendiği bir ritim kadar doğal gelir."
       }
@@ -719,15 +719,15 @@
     "152": {
       "name": "Sebat Şarkısı",
       "effect": "İradeye +Şarkı/2. Her tür hasara karşı [2d2] koruma.",
-      "lore": "Finrod Felagund, Sauron’la yarışırken sarsılmaz güveni ve dimdik duran bir kulenin gücünü anlattı. Sesi karanlığın seline Gondolin’in surları gibi direndi.",
+      "lore": "Finrod Felagund’un Sauron’la girdiği büyük düelloda söylediği sebat ve direniş şarkısını yankılarsın. Şarkısı sarsılmaz güveni ve dimdik duran bir kulenin gücünü anlatırdı. Sauron’un kudreti üzerine yağarken bile Finrod’un sesi karanlığın seline karşı bir irade kalesi gibi, Gondolin’in surları kadar sağlam durdu.",
       "emberfall": {
-        "lore": "Pompa arızasında ekipleri bir arada tutan ritim zihnini sağlamlaştırır ve bedenini korur."
+        "lore": "Bir zamanlar bir pompa bozulup her yer sarsıldığında işçilerin birlikte çalışmasını sağlayan ritmi tutturursun. Ezginin ölçülü direnciyle zihnini sağlamlaştırır, bedenini zarardan korursun."
       }
     },
     "153": {
       "name": "Kılık Değiştirme Şarkısı",
-      "effect": "Tetikteki düşmanlar seni kendilerinden sanır. Her raund Şarkın onların Algı ve İradesine karşı sınanır. Varlığını bilen her düşman için -1 ceza alırsın.",
-      "lore": "Thuringwethil kılığındaki Lúthien Angband kapılarından geçtiğinde Sauron’un kurtları bile onu kendilerinden sandı. Yine de dikkatli gözler şarkının yarattığı yanılsamayı görebilir.",
+      "effect": "Tetikteki düşmanlar seni kendilerinden sanır. Her tur Şarkın onların Algı ve İradesine karşı sınanır. Varlığını bilen her düşman için -1 ceza alırsın.",
+      "lore": "Thuringwethil kılığına giren Lúthien öylesine kusursuz bir büyü örmüştü ki Angband kapılarından sorgusuz geçti. Sauron’un kurtları bile onu kendilerinden sandı. Böyle bir şarkı söyleyeni yanılsamayla sarar, yine de dikkatli gözler aldatmacanın ardındaki gerçeği görebilir.",
       "emberfall": {
         "lore": "İşçilerin tanıdık ritmini tekrarlayarak onlardan biri olduğun izlenimini verirsin ama her yeni gözlemciyle aldatmacayı sürdürmek güçleşir."
       }
@@ -752,7 +752,7 @@
     "156": {
       "name": "Hâkimiyet Şarkısı",
       "effect": "Düşmanların zihnini baskı altına alarak hareket etmelerini veya eylemde bulunmalarını engelleyebilir.",
-      "lore": "Morgoth şarkısıyla hizmetkârlarının iradesini bükerdi, Lúthien’in sesi ise Kurtların Efendisi’ni bile dize getirdi. Böylesi bir şarkı zayıf zihinlere boyun eğdirir, iradelerini bağlayıp onları hareketsiz bırakır.",
+      "lore": "Morgoth’un korkunç şarkısıyla hizmetkârlarının iradesini büktüğü gibi buyurgan ezgilerinle hükmedersin. Lúthien’in sesi Kurtların Efendisi’ni bile dize getirmişti. Sen de bu gücü daha yüce amaçlar için kullanabilirsin. Şarkın gücü yetmeyenlerin zihnine boyun eğdirir, iradelerini bağlayıp onları hareketsiz bırakır.",
       "emberfall": {
         "lore": "Tekrarlanan tek bir emir diğer bütün düşünceleri bastırır. Buna direnemeyen düşman hareket edemez, hiçbir şey yapamaz."
       }
@@ -760,7 +760,7 @@
     "157": {
       "name": "Zarafet",
       "effect": "+1 Zarafet.",
-      "lore": "Dünya başlamadan önce Ilúvatar yaratılış temalarını açıkladı ve Ainur’un her biri sesini her şeye biçim veren Büyük Müzik’e kattı.",
+      "lore": "Sanki Dünya’nın temelleri atılmadan önce Ainur’un seslendirdiği Büyük Müzik ruhunu yüceltir. O zaman Ilúvatar onlara yaratılışın ezgilerini açıklamış, her ruh sesini her şeye biçim veren Şarkı’ya katmıştı.",
       "emberfall": {
         "lore": "Bütün sinyal kayıtlarını dinleyerek ezginin ne zaman ölçü, ne zaman kararlılık istediğini öğrenirsin. Bu anlayış her zor işi biraz daha kolaylaştırır."
       }
@@ -776,7 +776,7 @@
     "159": {
       "name": "Ağıt",
       "effect": "Hedefin canını, verdiği hasarı ve kararlılığını kalıcı olarak azaltır.",
-      "lore": "Nienna’nın Arda’nın yaralarına döktüğü gözyaşları ya da Maglor’un ölenler için bestelediği Noldolantë kadar derin bir ağıt yakarsın. Seçtiğin düşmana yüklediğin çağların kederi ruhunu ezer, kolundan bacağından canını çeker.",
+      "lore": "Nienna’nın Arda’nın yaralarına döktüğü gözyaşları ya da Maglor’un ölenler için bestelediği Noldolantë’nin hüzünlü ezgileri kadar derin bir ağıt yakarsın. Seçtiğin düşmana yüklediğin çağların birikmiş kederi ruhunu ezer, kollarında ve bacaklarında derman bırakmaz.",
       "emberfall": {
         "lore": "Alçalan ezgi, sonunda rahat yüzü görülmeyen her çabayı anımsatır. Tek bir rakibe yönelttiğinde yükü son nota sustuktan sonra da bedenine ve iradesine çöker."
       }
@@ -788,7 +788,7 @@
         "name": "Geri Çağrılma Borcu",
         "lore": "Gözetmenlerden kalan kayıt, içinde sarsılmaz bir ritim kurar. Panik, şaşkınlık ve iraden dışında uyandırılan duygular artık bu ritmi bozamaz."
       },
-      "lore": "Araman kıyısında Mandos sürgüne giden Noldor’a sayısız gözyaşı kehanetinde bulundu. Böyle bir hüküm giyeni küçük korkular sarsamaz."
+      "lore": "Noldor sürgüne giderken Araman kıyılarında dile getirilen korkunç kehaneti, Mandos’un Hükmü’nü taşırsın. Sayısız gözyaşını haber veren bu hüküm sarsılmaz bir irade kazandırır. Yazgısı çoktan mühürlenmiş birini daha küçük korkular sarsamaz."
     },
     "161": {
       "name": "Aulë’nin Demirhanesi",
@@ -802,7 +802,7 @@
     "162": {
       "name": "Merhamet Yemini",
       "effect": "Zarafete +1. Gördüğün bir insana veya elfe zarar verirsen yeminin bozulur.",
-      "broken": "Merhametinin yankısı şimdi bir alay. Merhamet Yemini sonsuza dek bozuldu ve bu çağda bir kenara attığın şefkate tanıklık ediyor.",
+      "broken": "Merhametinin yankısı bile şimdi seninle alay ediyor. Merhamet Yemini sonsuza dek bozuldu ve bu çağda bir kenara attığın şefkate tanıklık ediyor.",
       "death": "Dünyadan göçtün ama son yaptıklarının anısı kaldı. Şefkate ant içip zulmü seçen biri olarak anılacaksın.",
       "lore": "Finrod Felagund ile Beren’in Nargothrond’daki dostluğunu anarak insana da elfe de zarar vermemeye yemin edersin. Özgür halklar arasındaki bağı yücelten bu yemin sana ince bir zarafet bahşeder. Ama bu iki soydan birini yaralarsan yemin bozulur.",
       "emberfall": {
@@ -814,7 +814,7 @@
       "effect": "Çevikliğe +1. Herhangi bir şarkı söylersen yeminin bozulur.",
       "broken": "Korumaya ant içtiğin derin sessizliği tek bir ses bastırdı. Bu çağdaki bir anlık zaafınla Sessizlik Yemini sonsuza dek bozuldu.",
       "death": "Dünyadan göçtün. Öykün bir kahramanlıkla değil boş bir sesle bitti. Kararlılığı söylenmiş bir söz kadar kısa süren biri olarak hatırlanacaksın.",
-      "lore": "Beleriand’ı yakınmadan ve şarkı söylemeden geçen savaşçılar gibi gücünü sessizlikte saklarsın. Bu katı disiplin bedenini güçlendirir, ama sesini tamamen kesmeni gerektirir.",
+      "lore": "Beleriand boyunca uzun yürüyüşlere yakınmadan ve şarkı söylemeden katlanan, güçlerini sessiz bir kararlılıkla saklayan savaşçılar gibi Sessizlik Yemini edersin. Bu katı disiplin bedenini güçlendirir ama sesini tamamen kesmeni gerektirir.",
       "emberfall": {
         "lore": "Atölyenin sinyallerine sesini katmamaya söz verirsin. Bu disiplin sana çeviklik kazandırır ama tek bir şarkı bile sözünü bozar."
       }
@@ -823,7 +823,7 @@
       "name": "Demir Yemini",
       "effect": "Dayanıklılığa +1. Silmaril olmadan sıradan bir merdivenden yukarı çıkarsan yeminin bozulur. Utumno’dan dönüş merdivenleri hariçtir.",
       "emberfall": {
-        "effect": "Dayanıklılığa +1. Şafak tohumu olmadan sıradan bir merdivenden yukarı çıkarsan yeminin bozulur. Batık Atölyelerden dönüş merdivenleri hariçtir.",
+        "effect": "Dayanıklılığa +1. Şafak tohumu olmadan sıradan bir merdivenden yukarı çıkarsan yeminin bozulur. Batık Atölyeler’den dönüş merdivenleri hariçtir.",
         "lore": "İniş anlaşması dayanıklılığını artırır, ama geri dönüşünü bir güç hücresi bulmana bağlar. Normal çıkış yollarından eli boş geri çekilemezsin."
       },
       "broken": "Büyük amacını terk ettin. Demir Yemini sonsuza dek parçalandı, bu çağda yazgını karşılamak yerine kaçmayı seçtiğinin kanıtı oldu.",
@@ -837,12 +837,12 @@
         "name": "Ilyra’nın Merhamet Armağanı",
         "lore": "Yardım kaydı üstesinden geldiğin tehditlerin yanı sıra bağışladığın canları da sayar. Kendini tutmaya alıştıkça aşağıdaki yaratıkları daha az ürkütür, aralarından daha sessizce geçersin."
       },
-      "lore": "Merhamet sahibi Vala Nienna dünyanın her yarasına ağladı. Gözyaşları bilgelik ve acımanın sessiz gücünü getirir. Kıyım yerine kendini tutmayı seçenlerin adımları bu lütufla hafifler."
+      "lore": "Dünyanın her yarasına ağlayan merhamet sahibi Vala Nienna’nın armağanını alırsın. Gözyaşları bilgelik ve şefkatin sessiz gücünü getirir. Kıyım yerine merhameti seçenlerin adımları bu lütufla hafifler."
     },
     "166": {
       "name": "Demirci Yemini",
       "effect": "Demirciliğe +5. Başkasının yaptığı bir silahı veya zırhı yerden alırsan yeminin bozulur.",
-      "broken": "Başkasının emeğinin sağladığı kısa kolaylık uğruna kendine güvenmeyi bıraktın. Demirci Yemini sonsuza dek bozuldu. Bu çağda yüz çevirdiğin zanaata bir anıt oldu.",
+      "broken": "Başkasının emeğiyle bir an olsun rahata kavuşmak uğruna kendi gücüne dayanmayı bıraktın. Demirci Yemini sonsuza dek bozuldu. Bu çağda yüz çevirdiğin zanaatın anısı olarak kaldı.",
       "death": "Dünyadan kendi ustalığınla değil başkasının sanatıyla silahlanmış olarak göçtün. Kendi ellerine inancını yitirmiş bir demirci olarak anılacaksın.",
       "lore": "Noldor’un büyük ustaları gibi yalnız kendi elinden çıkan eserlerle övünmeye yemin edersin. Curufin ve yoldaşları kendilerinin dövmediği silahları taşımaya tenezzül etmezlerdi. Bu adanmışlık, başkalarının eserlerine bel bağlayanların erişemeyeceği bir ustalık kazandırır.",
       "emberfall": {
@@ -854,7 +854,7 @@
       "effect": "Güce +1. Görebildiğin, kaçmakta olan bir düşmana zarar verirsen yeminin bozulur.",
       "broken": "Savaşçı onuru yerine zorbalığı seçtin. Yiğit Yürek Yemini sonsuza dek bozuldu, bu çağda bir kenara attığın yiğitliğe tanıklık ediyor.",
       "death": "Dünyadan göçtün, öykene leke düştü. Gücünden dehşet içinde kaçanları yere seren onursuz bir savaşçı olarak anılacaksın.",
-      "lore": "Nirnaeth’ta savaşan Húrin Thalion gibi sen de kaçan bir düşmana vurmayı onuruna yediremezsin. Bu ilke karşına dikilip dövüşenlere karşı koluna güç verir.",
+      "lore": "Nirnaeth meydanında amansızca dövüşen Húrin Thalion gibi kahramanların onurunu, Yiğit Yürek Yemini’ni korursun. Böyle savaşçılar kaçan düşmana vurmayı onurlarına yediremez. Bu yiğitlik ilkesi karşına dikilip dövüşenlere karşı koluna güç verir.",
       "emberfall": {
         "lore": "Direnenle dürüstçe savaşmaya ve kaçan düşmandan yararlanmamaya söz verirsin. Zafer en kolay göründüğünde bile bu ayrımı gözetirsen savaşta gücünü hangi amaçla kullandığın da netleşir."
       }
@@ -872,7 +872,7 @@
       "effect": "Işık yarıçapına +1. Işığını azaltan bir eşya kuşanırsan yeminin bozulur.",
       "broken": "Korumaya ant içtiğin alevi kendi elinle boğdun. Işık Yemini sonsuza dek bozuldu, bu çağda terk ettiğin parıltıya tanıklık ediyor.",
       "death": "Gölge ışığını söndürmüşken dünyadan göçtün. Yıldız ışığı armağanını taşıyıp bir kenara atan biri olarak anılacaksın.",
-      "lore": "İki Ağaç’ın anısına, Angband’ın karanlığında bile Varda’nın yıldızlarını yaşatan Noldor gibi ışığını korumaya yemin edersin. Işığını azaltan her eşyayı reddedip yeminini tuttukça içindeki ateş daha parlak yanar.",
+      "lore": "Angband’ın en koyu karanlığında bile Varda’nın yıldızlarını yaşatan sadık Noldor gibi kendini İki Ağaç’ın anısına adayarak Işık Yemini edersin. Işığını azaltan her eşyayı reddedersin. Yeminin sürdükçe içindeki ateş yaklaşan gölgeye karşı daha parlak yanar.",
       "emberfall": {
         "lore": "Derinliklerde açık bir sinyal taşımaya söz verirsin. Antlaşma kendi ışığını güçlendirir, ama onu kasıtlı olarak örtecek teçhizatı reddeder."
       }

@@ -528,31 +528,28 @@ void prt_stat(int stat)
     }
 
     /* Trim trailing spaces for story font rendering */
-    SDL_strlcpy(trimmed_label, ui_text(stat_label), sizeof(trimmed_label));
+    SDL_utf8strlcpy(trimmed_label, ui_text(stat_label), sizeof(trimmed_label));
     len = strlen(trimmed_label);
     while (len > 0 && trimmed_label[len-1] == ' ') {
         trimmed_label[--len] = '\0';
     }
 
+    /* A terminal column stores one byte. Reserve the right-aligned value
+     * and any temporary modifier before fitting the translated label. */
+    bool modified = (stat == A_STR && p_ptr->tmp_str)
+        || (stat == A_DEX && p_ptr->tmp_dex)
+        || (stat == A_CON && p_ptr->tmp_con)
+        || (stat == A_GRA && p_ptr->tmp_gra);
+    cnv_stat(p_ptr->stat_use[stat], tmp);
+    int value_col = COL_STAT + LEFT_PANEL_CONTENT_WID - (int)strlen(tmp);
+    int label_width = MAX(0, value_col - COL_STAT - (modified ? 1 : 0));
     log_trace("prt_stat: Rendering stat %d ('%s' trimmed to '%s')", stat, stat_label, trimmed_label);
-
-    /* Display stat name with story font */
-    log_trace("prt_stat: Enabling story font for stat label");
     sdl_story_font_enable();
-
-    log_trace("prt_stat: Calling c_put_str('%s', %d, %d)", trimmed_label, row, 0);
-    c_put_str(label_attr, trimmed_label, row, 0);
-
-    int cursor_x, cursor_y;
-    Term_locate(&cursor_x, &cursor_y);
-    log_trace("prt_stat: After put_str, cursor at (%d, %d)", cursor_x, cursor_y);
-    log_trace("prt_stat: Disabling story font");
+    Term_putstr(COL_STAT, row, label_width, label_attr, trimmed_label);
     sdl_story_font_disable();
+    if (modified) Term_addch(label_attr, '*');
 
     /* Display stat value with monospace font */
-    cnv_stat(p_ptr->stat_use[stat], tmp);
-    len = strlen(tmp);
-    log_trace("prt_stat: Calling c_put_str('%s', %d, %d) for stat value", tmp, row, COL_STAT + 12 - len);
     if (p_ptr->stat_drain[stat] < 0 || p_ptr->stat_disease[stat] < 0)
     {
         value_attr = TERM_YELLOW;
@@ -562,17 +559,7 @@ void prt_stat(int stat)
         value_attr = TERM_L_GREEN;
     }
     value_attr = panel_touch_zone_attr(click_action, row, value_attr);
-    c_put_str(value_attr, tmp, row, COL_STAT + 12 - len);
-
-    /* Indicate temporary modifiers - clear first, then conditionally display */
-    if ((stat == A_STR) && p_ptr->tmp_str)
-        c_put_str(label_attr, "*", row, 3);
-    else if ((stat == A_DEX) && p_ptr->tmp_dex)
-        c_put_str(label_attr, "*", row, 3);
-    else if ((stat == A_CON) && p_ptr->tmp_con)
-        c_put_str(label_attr, "*", row, 3);
-    else if ((stat == A_GRA) && p_ptr->tmp_gra)
-        c_put_str(label_attr, "*", row, 3);
+    c_put_str(value_attr, tmp, row, value_col);
 }
 
 /*
@@ -583,7 +570,6 @@ void prt_exp(void)
     char out_val[32];
     byte attr;
     byte label_attr;
-    int len;
 
     attr = panel_touch_zone_attr(SDL_PANEL_CLICK_SKILL_DISTRIBUTION,
         ROW_EXP, TERM_L_GREEN);
@@ -591,19 +577,18 @@ void prt_exp(void)
         ROW_EXP, TERM_WHITE);
 
     /* Clear the whole field so shorter values don't leave stale characters */
-    Term_erase(COL_EXP, ROW_EXP, 12);
-
-    sdl_story_font_enable();
-
-    /*Print experience label*/
-    c_put_str(label_attr, ui_text("Exp"), ROW_EXP, 0);
-
-    sdl_story_font_disable();
-
+    Term_erase(COL_EXP, ROW_EXP, LEFT_PANEL_CONTENT_WID);
     comma_number(out_val, p_ptr->new_exp);
-    len = strlen(out_val);
-
-    c_put_str(attr, out_val, ROW_EXP, COL_EXP + 12 - len);
+    int width = MAX(0, LEFT_PANEL_CONTENT_WID - (int)strlen(out_val));
+    cptr label = ui_text("Exp");
+    if ((int)strlen(label) > width) label = ui_text("XP");
+    if ((int)strlen(label) > width) label = "XP";
+    if ((int)strlen(label) <= width) {
+        sdl_story_font_enable();
+        Term_putstr(COL_EXP, ROW_EXP, width, label_attr, label);
+        sdl_story_font_disable();
+    }
+    c_put_str(attr, out_val, ROW_EXP, COL_EXP + width);
 }
 
 /*

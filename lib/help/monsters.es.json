@@ -26,7 +26,7 @@
       "description": "«… se extendían grandes zarzas retorcidas y enmarañadas. Unas tenían largas espinas punzantes, otras garfios que desgarraban como cuchillos».",
       "minimum": "Una planta cubierta de espinas.",
       "emberfall": {
-        "description": "Zarzas nudosas llenan el paso, arraigadas en el suelo agrietado. Espinas rectas pinchan entre garfios que atrapan la ropa y rasgan la piel al retirarse. Los tallos secos parecen fáciles de quemar, pero no hay paso seguro por la maraña viva."
+        "description": "Zarzas nudosas llenan el paso, arraigadas en el suelo agrietado. Espinas rectas pinchan entre garfios que atrapan la ropa y desgarran la piel de quien intenta soltarse. Los tallos secos parecen fáciles de quemar, pero no hay paso seguro por la maraña viva."
       }
     },
     "13": {
@@ -42,7 +42,7 @@
       "description": "Un elfo encadenado pica despacio el cuarzo, con la mirada perdida y el pelo mugriento hasta los hombros. Tiene marcas de látigo en la espalda y los brazos. Arranca esquirlas de cuarzo y retira los escombros.",
       "minimum": "Un elfo encadenado pica despacio el cuarzo, con la mirada perdida y el pelo mugriento hasta los hombros.",
       "emberfall": {
-        "description": "Un elfo encadenado pica la veta de cuarzo y retira cascotes sin levantar la vista. El pelo apelmazado de polvo oculta su expresión. Las marcas de viejos latigazos le surcan los hombros bajo moretones recientes. Cada vez que alza el pico parece exigir un nuevo esfuerzo de voluntad."
+        "description": "Un elfo encadenado pica la veta de cuarzo y retira cascotes sin levantar la vista. El pelo apelmazado de polvo oculta su expresión. Las marcas de viejos latigazos le surcan los hombros bajo moretones recientes. Alzar el pico parece exigirle un nuevo esfuerzo de voluntad cada vez."
       }
     },
     "15": {
@@ -50,7 +50,7 @@
       "description": "Un orco brutal encargado de vigilar a los míseros esclavos de las minas de Morgoth. Maneja porra y látigo con igual crueldad y goza con el dolor de sus cautivos. Recoge las gemas que descubren al trabajar.",
       "minimum": "Un orco brutal encargado de vigilar a los míseros esclavos de las minas de Morgoth.",
       "emberfall": {
-        "description": "El capataz de la mina juzga a sus obreros por los escombros a sus pies y recoge las gemas que descubren. De un puño cuelga una porra y en el otro se enrosca un látigo capaz de atrapar tanto un arma como el brazo de un preso. Llaves y armadura cuidada revelan privilegios ganados con crueldad.",
+        "description": "El capataz de la mina juzga a sus obreros por los escombros a sus pies y recoge las gemas que descubren. De un puño cuelga una porra y en el otro se enrosca un látigo capaz de atrapar tanto un arma como el brazo de un preso. Sus llaves y su armadura bien cuidada revelan privilegios ganados con crueldad.",
         "minimum": "Un orco brutal encargado de vigilar a los míseros esclavos de las minas de Varkesh."
       }
     },
@@ -96,8 +96,8 @@
       "minimum": "Mandos, guardián de las Estancias de los Muertos.",
       "emberfall": {
         "name": "Nareth el Juez",
-        "description": "Nareth mantiene las Cámaras de Rememoración, donde frágiles cristales conservan el último testimonio de los muertos. Coteja nombres con registros rescatados de los barrios inundados. Su silencio pesa como el de un juez escrupuloso que no dejará que la conveniencia ni el rango borren una vida.",
-        "minimum": "Nareth, guardián de las Cámaras de Rememoración."
+        "description": "Nareth mantiene las Cámaras de Recuperación, donde frágiles cristales conservan el último testimonio de los muertos. Coteja nombres con registros rescatados de los barrios inundados. Su silencio pesa como el de un juez escrupuloso que no dejará que la conveniencia ni el rango borren una vida.",
+        "minimum": "Nareth, guardián de las Cámaras de Recuperación."
       }
     },
     "21": {
@@ -122,8 +122,8 @@
       "description": "Más allá de los montes Merlock, más allá del pantano de Tode, viven los Mewlips. Pálidos y con dedos de araña, acechan en charcas oscuras y se alimentan de huesos de viajeros incautos. En la oscuridad les brillan los ojos de hambre.",
       "minimum": "Una criatura al acecho en las ciénagas.",
       "emberfall": {
-        "name": "Acechante del limo",
-        "description": "Dedos pálidos se abren como patas de araña sobre el agua estancada. Un acechante del limo se desliza desde los estanques de desagüe abandonados con tesoros recogidos de los huesos de viajeros ahogados. La luz parece debilitarse en torno a sus ojos hambrientos."
+        "name": "Acechador del limo",
+        "description": "Dedos pálidos se abren como patas de araña sobre el agua estancada. Un acechador del limo se desliza desde los estanques de desagüe abandonados con tesoros recogidos de los huesos de viajeros ahogados. La luz parece debilitarse en torno a sus ojos hambrientos."
       }
     },
     "31": {
@@ -131,7 +131,7 @@
       "description": "Furtivo y de vista aguda, este orco se desliza por túneles oscuros con sigilo experto en busca de intrusos. Si te ve, dará un chillido para alertar a toda alimaña que pueda oírlo antes de escabullirse entre las sombras.",
       "minimum": "Un sigiloso explorador orco.",
       "emberfall": {
-        "description": "El explorador se para a escuchar en cada cruce, pegada al cuerpo la pequeña hoja. Conoce los túneles de servicio y sus cerraduras. Si descubre a un intruso, su alarma aguda se oirá mucho más allá del recodo siguiente."
+        "description": "El explorador se para a escuchar en cada cruce, con la pequeña hoja pegada al cuerpo. Conoce los túneles de servicio y sus cerraduras. Si descubre a un intruso, su alarma aguda se oirá mucho más allá del recodo siguiente."
       }
     },
     "32": {
@@ -165,12 +165,12 @@
       "minimum": "Una planta espinosa de Taur-nu-Fuin.",
       "emberfall": {
         "description": "Un espino se ha abierto paso entre los restos de un jardín de hierbas inundado. En las puntas se juntan gotas de una toxina que nubla el juicio al perforar la piel. No puede perseguirte, pero quizá baste rozarlo.",
-        "minimum": "Una planta espinosa del Huerto de Óxido."
+        "minimum": "Una planta espinosa del Huerto del Óxido."
       }
     },
     "43": {
       "name": "Cuervo sangriento",
-      "description": "Un ave inmunda creada por Morgoth y criada junto a los Crebain para acosar y atormentar a sus enemigos. Ataca sin dudar cualquier carne expuesta, desgarrando rostro y ojos con su pico cruel.",
+      "description": "Un ave inmunda creada por Morgoth y criada junto a los Crebain para acosar y atormentar a sus enemigos. Arremete sin vacilar contra cualquier parte del cuerpo que quede al descubierto y desgarra el rostro y los ojos con su cruel pico.",
       "minimum": "Un ave inmunda creada por Morgoth y criada junto a los Crebain para acosar y atormentar a sus enemigos.",
       "emberfall": {
         "description": "El pico ganchudo del ave está rayado y oscuro en la punta. Criada para hostigar de cerca, revolotea hacia rostros expuestos y evita miembros acorazados. Su pequeña compañera aguarda otra ocasión de atacar los ojos.",
@@ -182,7 +182,7 @@
       "description": "Una araña enorme y pesada con racimos de huevos en el lomo. Un líquido oscuro moja sus mandíbulas velludas.",
       "minimum": "Una araña enorme y pesada con racimos de huevos en el lomo.",
       "emberfall": {
-        "description": "Racimos de huevos cubren el lomo de esta pesada araña como fruta pálida. Veneno oscuro moja sus mandíbulas erizadas de cerdas. Cuando se mueve, los huevos tiemblan y se abren y las crías se dispersan alrededor de su enorme madre."
+        "description": "Racimos de huevos cubren el lomo de esta pesada araña como fruta pálida. Veneno oscuro moja sus mandíbulas erizadas de cerdas. Cuando se mueve, los huevos tiemblan, se abren y dejan salir a las crías, que se dispersan alrededor de su enorme madre."
       }
     },
     "51": {
@@ -208,7 +208,7 @@
       "description": "Una serpiente tan larga como un hombre, de escamas de un rojo apagado que despiden un calor feroz. El aire tiembla y se deforma a su alrededor. La piedra donde reposó su vientre ha quedado negra y chamuscada.",
       "minimum": "Una serpiente tan larga como un hombre, de escamas de un rojo apagado que despiden un calor feroz.",
       "emberfall": {
-        "description": "Escamas de rojo apagado lucen sobre un vientre ennegrecido por hollín de horno. El calor deforma el aire alrededor de los anillos y una llama parpadea en la boca abierta. La serpiente está a gusto junto a conductos calientes. El frío la recibiría peor."
+        "description": "Unas escamas de un rojo apagado relucen sobre un vientre ennegrecido por el hollín de los hornos. El calor deforma el aire alrededor de los anillos y una llama parpadea en la boca abierta. La serpiente está a gusto junto a conductos calientes. El frío la recibiría peor."
       }
     },
     "54": {
@@ -217,7 +217,7 @@
       "minimum": "Un capitán orco temido por su propia partida.",
       "emberfall": {
         "name": "Urzhek el Carnicero",
-        "description": "Urzhek dirigía el matadero que abastecía las cocinas de la Bóveda y llevó la cuchilla a los torneos del regimiento. Sus brutales victorias le valieron la capitanía. Los soldados responden pronto a sus llamadas, pues han visto lo que hace la hoja negra de sangre a quienes señala."
+        "description": "Urzhek dirigía el matadero que abastecía las cocinas de la Bóveda y llevó la cuchilla a los torneos del regimiento. Sus brutales victorias le valieron la capitanía. Los soldados responden pronto a sus llamadas, pues han visto lo que hace la hoja ennegrecida por la sangre a quienes señala."
       }
     },
     "61": {
@@ -252,7 +252,7 @@
       "description": "Una presencia desvaída, antaño quizá hombre o elfo, atada al mundo de las sombras por artes oscuras al servicio de Morgoth. Recorre las salas sin ser vista. Su roce infunde un terror del que la razón no puede librar a sus víctimas.",
       "minimum": "Un espíritu desvaído atado al mundo de las sombras.",
       "emberfall": {
-        "description": "Algo roza tu conciencia donde no ves cuerpo alguno. El fantasma es el resto dañado de una vida atrapada en una rememoración fallida, a la deriva por pasillos que antes llevaban a casa. Su roce causa terror repentino mientras la luz se desvanece."
+        "description": "Algo roza tu conciencia donde no ves cuerpo alguno. El fantasma es el resto dañado de una vida atrapada en una recuperación fallida, a la deriva por pasillos que antes llevaban a casa. Su roce causa terror repentino mientras la luz se desvanece."
       }
     },
     "71": {
@@ -261,7 +261,7 @@
       "minimum": "Una araña grande cubierta de cerdas oscuras.",
       "emberfall": {
         "name": "Tejedora de garfios",
-        "description": "Cerdas cubren a esta tejedora de garfios del tamaño de un sabueso, salvo los ojos pálidos e hinchados. Sondea el aire antes de tender hilos por donde cree que pasará la presa. Su mordedura puede dejar indefensa a la presa hasta que la seda la envuelva."
+        "description": "A esta tejedora de garfios, grande como un sabueso, las cerdas solo le dejan al descubierto los ojos pálidos e hinchados. Sondea el aire antes de tender hilos por donde cree que pasará la presa. Su mordedura puede dejarla indefensa hasta que la seda la envuelva."
       }
     },
     "72": {
@@ -295,7 +295,7 @@
       "description": "Un mísero muerto viviente envuelto en los restos de una mortaja podrida hace siglos. Saqueados los tesoros enterrados con él, vaga por las salas en vana furia, aferrando a los vivos con dedos que roban agilidad a carne y huesos.",
       "minimum": "Un mísero muerto viviente envuelto en los restos de una mortaja podrida hace siglos.",
       "emberfall": {
-        "description": "Retazos de sudario cuelgan de este cadáver inquieto. Hace mucho le robaron el ajuar, dejando una ira posesiva sin nada que guardar. Sus dedos marchitos vuelven torpes y lentas las manos de los vivos mientras se condensa una oscuridad antinatural."
+        "description": "Retazos de sudario cuelgan de este cadáver inquieto. Hace mucho le robaron el ajuar funerario. Le queda la furia de defender lo suyo, pero ya no tiene nada que guardar. Sus dedos marchitos vuelven torpes y lentas las manos de los vivos mientras se condensa una oscuridad antinatural."
       }
     },
     "76": {
@@ -304,8 +304,8 @@
       "minimum": "Capitán orco curtido en años de incursiones contra los Eldar, Baugon gobierna a su partida mediante el miedo.",
       "emberfall": {
         "name": "Krask el Despiadado",
-        "description": "Krask manda los convoyes de presos que llevan mano de obra a las minas inferiores. Mantiene cerca el arco y ve en un cautivo en movimiento otro blanco que calcular y al que disparar. Su escolta sabe que se le acaba la paciencia en cuanto un convoy se retrasa.",
-        "minimum": "Capitán orco curtido en años de incursiones contra los Primeros Colonos, Krask gobierna a su partida mediante el miedo."
+        "description": "Krask manda los convoyes de presos que llevan mano de obra a las minas inferiores. Mantiene cerca el arco y trata a cada cautivo que se mueve como un blanco más al que apuntar y disparar. Su escolta sabe que se le acaba la paciencia en cuanto un convoy se retrasa.",
+        "minimum": "Capitán orco curtido en años de incursiones contra los Primeros Pobladores, Krask gobierna a su partida mediante el miedo."
       }
     },
     "81": {
@@ -313,7 +313,7 @@
       "description": "Un campeón surgido de los brutales fosos de lucha de Angband, donde los orcos demuestran su valía ante los capitanes de Morgoth. Luce cicatrices de incontables combates y armadura de buena factura. Su hacha de guerra mellada está ennegrecida tanto por la sangre de los suyos como por la de sus enemigos.",
       "minimum": "Un campeón de los fosos de lucha orcos.",
       "emberfall": {
-        "description": "Una buena armadura encaja mal en un cuerpo marcado por la arena. El hacha mellada del campeón ha sobrevivido a muchos rivales y varios dueños. Te estudia sin prisa, habituado a un nuevo adversario en cuanto se llevan al anterior."
+        "description": "Una armadura de gran calidad se ajusta mal a un cuerpo cubierto de cicatrices de la arena. El hacha mellada del campeón ha sobrevivido a muchos rivales y varios dueños. Te estudia sin prisa, habituado a un nuevo adversario en cuanto se llevan al anterior."
       }
     },
     "82": {
@@ -341,17 +341,17 @@
       "minimum": "Un enorme campeón orco con gruesa armadura negra, escudo y hacha llena de mellas.",
       "emberfall": {
         "name": "Drezhak el Implacable",
-        "description": "Placas de rivales vencidos remiendan la pesada armadura negra de Drezhak. Escudo y hacha muy mellada están a la medida de su enorme cuerpo. Antes cobraba diezmos atrasados de la fragua y hoy zanja disputas mayores para la guarnición."
+        "description": "Drezhak ha remendado su pesada armadura negra con placas de rivales vencidos. Lleva un escudo y un hacha llena de mellas, ambos a la medida de su enorme cuerpo. Antes cobraba diezmos atrasados de la fragua y hoy zanja disputas mayores para la guarnición."
       }
     },
     "85": {
       "name": "Lug el Grotesco",
-      "description": "Un orco pequeño y excepcionalmente feo, la más deforme parodia de Morgoth. Pese a su aspecto miserable, Lug se mueve con sorprendente destreza, lanzando su hoja corta y ancha de una mano a otra. Golpea donde más hondas son las heridas y pocos sobreviven mucho a sus atenciones.",
-      "minimum": "Un orco pequeño y excepcionalmente feo, la más deforme parodia de Morgoth.",
+      "description": "Un orco pequeño y excepcionalmente feo, la más retorcida de las parodias creadas por Morgoth. Pese a su aspecto miserable, Lug se mueve con sorprendente destreza, lanzando su hoja corta y ancha de una mano a otra. Golpea donde más hondas son las heridas y pocos sobreviven mucho a sus atenciones.",
+      "minimum": "Un orco pequeño y excepcionalmente feo, la más retorcida de las parodias creadas por Morgoth.",
       "emberfall": {
         "name": "Ozzek el Grotesco",
         "description": "El cuerpo pequeño y torcido de Ozzek parece poco apto para su ancho cuchillo hasta que se mueve. Se pasa la hoja de mano en mano con precisión inquietante, buscando zonas blandas que deja expuestas la armadura. Los cirujanos de la Bóveda reconocen su obra por la crueldad de las heridas.",
-        "minimum": "Un orco pequeño y excepcionalmente feo, la más deforme parodia de Varkesh."
+        "minimum": "Un orco pequeño y excepcionalmente feo, la más retorcida de las parodias creadas por Varkesh."
       }
     },
     "91": {
@@ -372,7 +372,7 @@
       }
     },
     "93": {
-      "name": "Muerto viviente de la sepultura",
+      "name": "Muerto viviente de la tumba",
       "description": "Un espíritu aún atado a la tierra por la nigromancia al servicio de Morgoth, envuelto en una mortaja podrida. Guarda los tesoros de su sepultura. El roce de su mano marchita roba la fuerza a la carne viva.",
       "minimum": "Un espíritu envuelto en una mortaja podrida.",
       "emberfall": {
@@ -427,26 +427,26 @@
     },
     "104": {
       "name": "Murciélago deforme",
-      "description": "Un murciélago deformado más allá de toda forma natural por la corrupción de Morgoth. De su cabeza grotesca salen largos colmillos curvos que absorben la fuerza de la carne que perforan. Su rapidez desmiente su aspecto quebrantado.",
-      "minimum": "Un murciélago deformado más allá de toda forma natural por la corrupción de Morgoth.",
+      "description": "Un murciélago al que la corrupción de Morgoth ha dado un aspecto antinatural. De su cabeza grotesca salen largos colmillos curvos que absorben la fuerza de la carne que perforan. Su rapidez desmiente su aspecto quebrantado.",
+      "minimum": "Un murciélago al que la corrupción de Morgoth ha dado un aspecto antinatural.",
       "emberfall": {
         "description": "Un cráneo desigual y alas torcidas dan a este murciélago aire de ejemplar mal montado. Vuela mucho más rápido de lo que parece. Sus colmillos largos y curvos dejan a la víctima exhausta y menos capaz de resistir el siguiente ataque.",
-        "minimum": "Un murciélago deformado más allá de toda forma natural por la corrupción de Varkesh."
+        "minimum": "Un murciélago al que la corrupción de Varkesh ha dado un aspecto antinatural."
       }
     },
     "105": {
       "name": "Othrod, Señor de los Orcos",
-      "description": "Un señor orco de gran astucia cuyos largos servicios le han valido el favor de Morgoth. Viste su mole con pesada armadura y maneja espada y látigo con igual maestría. Su crueldad con subordinados y presos hace temido su nombre en las huestes de Angband.",
+      "description": "Un señor orco de gran astucia cuyos largos servicios le han valido el favor de Morgoth. Una pesada armadura cubre su enorme cuerpo y maneja espada y látigo con igual maestría. Su crueldad con subordinados y presos hace temido su nombre en las huestes de Angband.",
       "minimum": "Un señor orco de gran astucia cuyos largos servicios le han valido el favor de Morgoth.",
       "emberfall": {
         "name": "Orrhod, Señor de los Orcos",
-        "description": "Orrhod controla los almacenes de la guarnición y su escolta come mejor que la mayoría de los soldados de la Bóveda. Una pesada armadura cubre su mole. Con espada y látigo castiga la resistencia y arranca armas de las manos. Cuando la presión aumenta, llama al frente a sus seguidores.",
+        "description": "Orrhod controla los almacenes de la guarnición y su escolta come mejor que la mayoría de los soldados de la Bóveda. Una pesada armadura cubre su enorme cuerpo. Con espada y látigo castiga la resistencia y arranca armas de las manos. Cuando la presión aumenta, llama al frente a sus seguidores.",
         "minimum": "Un señor orco de gran astucia cuyos largos servicios le han valido el favor de Varkesh."
       }
     },
     "111": {
       "name": "Trol de las nieves",
-      "description": "Un trol de las nieves de los páramos helados del lejano norte. Su piel blanca se confunde con hielo y nieve y sus garras desgarran el acero. El frío que mataría a criaturas menores lo fortalece.",
+      "description": "Un trol de las nieves de los páramos helados del lejano norte. Su piel blanca se confunde con el hielo y la nieve y sus garras desgarran el acero. El frío que mataría a criaturas menores lo fortalece.",
       "minimum": "Un trol de las nieves de los páramos helados del lejano norte.",
       "emberfall": {
         "description": "Una piel blanca como nieve compacta cubre al trol. Sus manos hacen retroceder al rival y se forma escarcha entre sus dientes. El frío apenas lo afecta, pero el fuego quema su piel pálida con inesperada facilidad."
@@ -457,7 +457,7 @@
       "description": "Un espíritu encadenado a la tierra por un oscuro hechizo, incapaz de pasar a las estancias de Mandos. Ronda su cámara funeraria envuelto en sudarios raídos. El frío que rezuma cala hasta el alma.",
       "minimum": "Un espíritu encadenado a la tierra por un oscuro hechizo, incapaz de pasar a las estancias de Mandos.",
       "emberfall": {
-        "description": "Una cámara funeraria ha impedido que se pudra del todo la ropa del tumulario. Lo ata aquí un rito de rememoración inconcluso. Lo envuelven tinieblas y palabras que ralentizan a quienes se acercan. Su roce apaga la claridad interior que sostiene la voz y la voluntad.",
+        "description": "Una cámara funeraria ha impedido que se pudra del todo la ropa del tumulario. Lo ata aquí un rito de recuperación inconcluso. Lo envuelven tinieblas y palabras que ralentizan a quienes se acercan. Su roce apaga la claridad interior que sostiene la voz y la voluntad.",
         "minimum": "Un espíritu encadenado a la tierra por un oscuro hechizo, incapaz de pasar a la Sala del Retorno."
       }
     },
@@ -474,7 +474,7 @@
       "description": "Un gigante de las huestes de Morgoth, alto como tres hombres y armado con una maza enorme. Estos brutos sirven al Señor Oscuro desde antes del primer amanecer y su fuerza es terrible de contemplar. Arrojan grandes peñascos a sus enemigos desde lejos.",
       "minimum": "Un gigante de las huestes de Morgoth, alto como tres hombres y armado con una maza enorme.",
       "emberfall": {
-        "description": "La maza del gigante se talló en una viga de carga, con agujeros de pernos aún visibles a lo largo de la veta. El gigante sobrepasa con mucho en altura a los soldados humanos y lleva piedras como balas de honda. Un enemigo lejano puede recibir un peñasco antes de alcanzar la enorme arma de madera.",
+        "description": "La maza del gigante se talló en una viga de carga, con agujeros de pernos aún visibles a lo largo de la veta. El gigante sobrepasa con mucho en altura a los soldados humanos y carga peñascos como si fueran piedras de honda. Un enemigo lejano puede recibir un peñasco antes de alcanzar la enorme arma de madera.",
         "minimum": "Un gigante de las huestes de Varkesh, alto como tres hombres y armado con una maza enorme."
       }
     },
@@ -485,17 +485,17 @@
       "emberfall": {
         "name": "Varrek el Maldito",
         "description": "Varrek guardó los puentes de peaje durante una hambruna y aprendió a ver cada cruce como campo de tiro. Mantiene cerca su escolta y un arco ya encordado. Sus flechas pueden lisiar a un viajero, lo que da a Varrek tiempo para cobrar lo que cree que aún le debe el mundo.",
-        "minimum": "Hijo de Zarvok el Negro, Varrek encabezó la traición de los Ribereños en la batalla de los Diques Rotos."
+        "minimum": "Hijo de Zarvok el Negro, Varrek encabezó la traición de los Ribereños en la Batalla de los Diques Rotos."
       }
     },
     "117": {
       "name": "Brodda, Señor de los Orientales",
-      "description": "Un cruel Oriental que rigió Dor-lomin con mano de hierro tras la Nirnaeth Arnoediad. Oprimió al pueblo de la casa de Húrin y se predijo su muerte a manos de Túrin, pero el destino ha cambiado. El poder oscuro aún ata aquí su espíritu.",
-      "minimum": "Un cruel Oriental que rigió Dor-lomin con mano de hierro tras la Nirnaeth Arnoediad.",
+      "description": "Un cruel Oriental que rigió Dor-lómin con mano de hierro tras la Nirnaeth Arnoediad. Oprimió al pueblo de la casa de Húrin y se predijo su muerte a manos de Túrin, pero el destino ha cambiado. El poder oscuro aún ata aquí su espíritu.",
+      "minimum": "Un cruel Oriental que rigió Dor-lómin con mano de hierro tras la Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Borruk, Señor de los Ribereños",
-        "description": "Borruk poseía los registros de deudas de tres distritos de canales. Una rememoración fallida lo dejó guardando cuentas selladas en un cuerpo en descomposición. Su roce resta resistencia y fuerza. Sus órdenes ralentizan o inmovilizan a los vivos ante los estantes.",
-        "minimum": "Un cruel Ribereño que rigió las Riberas de los Túmulos con mano de hierro tras la batalla de los Diques Rotos."
+        "description": "Borruk poseía los registros de deudas de tres distritos de canales. Tras una recuperación fallida, quedó atrapado en un cuerpo en descomposición, custodiando las cuentas selladas. Su roce resta resistencia y fuerza. Sus órdenes ralentizan o inmovilizan a los vivos ante los estantes.",
+        "minimum": "Un cruel Ribereño que rigió las Riberas de los Túmulos con mano de hierro tras la Batalla de los Diques Rotos."
       }
     },
     "121": {
@@ -523,7 +523,7 @@
       "minimum": "Un espíritu de los vientos seducido por Morgoth en los días anteriores al Sol.",
       "emberfall": {
         "name": "Aparecido del vendaval",
-        "description": "Un aparecido del vendaval retuerce polvo y grava en una columna móvil. Nació al reventar una cámara de presión y conserva un fragmento airado de la orden de la máquina de mantener el aire en circulación. Golpes invisibles azotan cuanto encuentra y las puertas tiemblan al acercarse.",
+        "description": "Un aparecido del vendaval retuerce polvo y grava en una columna móvil. Nació al reventar una cámara de presión y en él perdura un eco furioso de la orden que dio la máquina para mantener el aire en circulación. Golpes invisibles azotan cuanto encuentra y las puertas tiemblan al acercarse.",
         "minimum": "Un espíritu de los vientos seducido por Varkesh en los días anteriores al Sol."
       }
     },
@@ -537,7 +537,7 @@
     },
     "125": {
       "name": "Ulfang el Negro",
-      "description": "Ulfang el Negro, jefe de los Orientales, juró en falso lealtad a los hijos de Fëanor mientras servía en secreto a sueldo de Morgoth. Su traición en la Nirnaeth Arnoediad deshizo la Unión de Maedhros y condenó a incontables Eldar y Edain a muerte o esclavitud. Astuto y despiadado, ataca al menor descuido.",
+      "description": "Ulfang el Negro, jefe de los Orientales, hizo un falso juramento de lealtad a los hijos de Fëanor mientras servía en secreto a sueldo de Morgoth. Su traición en la Nirnaeth Arnoediad deshizo la Unión de Maedhros y condenó a incontables Eldar y Edain a muerte o esclavitud. Astuto y despiadado, ataca al menor descuido.",
       "minimum": "Un jefe oriental aliado de Morgoth.",
       "emberfall": {
         "name": "Zarvok el Negro",
@@ -552,7 +552,7 @@
       "emberfall": {
         "name": "Ashvek, el menor de los demonios de ceniza",
         "description": "Ashvek quedó a cargo de un horno tras huir los operarios. Años de calor han fundido su armadura con el cuerpo ardiente que cubría. Lleva una espada en llamas y un látigo que atrapa las armas. Cumple sus viejas órdenes al pie de la letra, con consecuencias devastadoras.",
-        "minimum": "Los demonios de ceniza, demonios de poder, figuran entre los siervos más poderosos y temidos de Varkesh."
+        "minimum": "Los demonios de ceniza, espíritus de gran poder, son de los siervos más fuertes y temidos de Varkesh."
       }
     },
     "131": {
@@ -569,7 +569,7 @@
       "description": "Una gran araña negra envuelta en sombras que se aferran a su cuerpo, pariente de la prole de Ungoliant. Acecha en la oscuridad y su mordedura puede robar la luz de tus propios ojos.",
       "minimum": "Una gran araña negra envuelta en sombras que se aferran a su cuerpo, pariente de la prole de Ungoliant.",
       "emberfall": {
-        "description": "Una araña negra se agazapa entre jirones de sombra que se aferran a su cuerpo. Cuesta distinguir su cuerpo de la penumbra hasta que mueve las patas. Sus colmillos desgarran carne y su mordedura puede sumir la vista de la víctima en tinieblas.",
+        "description": "Una araña negra se agazapa entre jirones de sombra que se aferran a su cuerpo. Cuesta distinguirla de la penumbra hasta que mueve las patas. Sus colmillos desgarran la carne y su mordedura puede dejar a la víctima a oscuras.",
         "minimum": "Una gran araña negra envuelta en sombras que se aferran a su cuerpo, pariente de la prole de Uzzara."
       }
     },
@@ -578,7 +578,7 @@
       "description": "Parece apenas una negrura más densa, una mancha de sombra que se mueve contra la débil luz. Pero algo mira desde dentro, quizá antaño un espíritu vivo al que las artes oscuras de los siervos de Morgoth despojaron de todo salvo maldad y hambre. Su roce trae una oscuridad que ninguna llama disipa.",
       "minimum": "Una mancha de sombra en movimiento.",
       "emberfall": {
-        "description": "Una mancha de sombra más densa se mueve independientemente de la luz de la antorcha. La rememoración fallida que la produjo dejó solo un rastro hambriento sin cuerpo visible, capaz de cruzar puertas cerradas. Su roce hiere con oscuridad y la luz intensa revela su fragilidad."
+        "description": "Una mancha de sombra más densa se mueve independientemente de la luz de la antorcha. La recuperación fallida que la produjo dejó solo un rastro hambriento sin cuerpo visible, capaz de cruzar puertas cerradas. Su roce hiere con oscuridad y la luz intensa revela su fragilidad."
       }
     },
     "134": {
@@ -591,7 +591,7 @@
     },
     "135": {
       "name": "Gilim, Gigante de Eruman",
-      "description": "De Eruman, las tierras oscuras y heladas al sur de Valinor, llegó Gilim cuando Melkor alzó por primera vez su estandarte. Es gigante del invierno y deja escarcha a su paso. Su aliento hiela el aire y sus pisadas estremecen la piedra. Mucho tiempo ha servido al Señor Oscuro y mucho tiempo maldecirán su nombre los moradores del Norte.",
+      "description": "De Eruman, las tierras oscuras y heladas al sur de Valinor, llegó Gilim cuando Melkor alzó por primera vez su estandarte. Es un gigante del invierno y deja escarcha a su paso. Su aliento hiela el aire y sus pisadas estremecen la piedra. Mucho tiempo ha servido al Señor Oscuro y mucho tiempo maldecirán su nombre los moradores del Norte.",
       "minimum": "Un gigante de las tierras de Eruman.",
       "emberfall": {
         "name": "Orrusk, Gigante de la Corona Seca",
@@ -612,7 +612,7 @@
       "description": "Se desliza y repta hacia ti, veloz y a ras del suelo, hecho de pavor y malicia corrosiva. Sus garras disuelven carne y piedra por igual. El terror que despide desgarra tu mente mucho antes de que te alcance.",
       "minimum": "Un horror que repta a ras del suelo.",
       "emberfall": {
-        "description": "Una forma baja corre hacia ti sobre miembros desigualmente repartidos. En sus garras se forman gotas de ácido que corroen el suelo en cada pausa. Infunde pavor antes de estar lo bastante cerca para golpear, como si el cuerpo fuera solo la parte más cercana de la amenaza."
+        "description": "Una forma baja corre hacia ti apoyándose en patas dispuestas sin orden aparente. En sus garras se forman gotas de ácido que corroen el suelo en cada pausa. Infunde pavor antes de estar lo bastante cerca para golpear, como si el cuerpo fuera solo la parte más cercana de la amenaza."
       }
     },
     "143": {
@@ -664,18 +664,18 @@
     },
     "153": {
       "name": "Espectro perjuro",
-      "description": "El espíritu de quien quebrantó un juramento sagrado y fue condenado a vagar por siempre en tinieblas. Ansía sin tregua el calor de los vivos y su roce agota toda vitalidad. Lo atraen quienes han hecho votos, a los que intenta arrastrar a su propia condenación.",
+      "description": "El espíritu de quien quebrantó un juramento sagrado y fue condenado a vagar por siempre en tinieblas. Este espectro perjuro ansía sin tregua el calor de los vivos y su roce agota toda vitalidad. Lo atraen quienes han hecho votos, a los que intenta arrastrar a su propia condenación.",
       "minimum": "El espíritu de quien quebrantó un juramento sagrado y fue condenado a vagar por siempre en tinieblas.",
       "emberfall": {
-        "description": "El espectro perjuro es un vestigio de una rememoración, condenado a repetir una promesa que ya no entiende. Tiende las manos a los vivos como en busca de un testigo. Su roce causa hambre voraz y sus palabras insistentes pueden inmovilizar a quien escucha hasta que vuelva a oírlas."
+        "description": "El espectro perjuro es un vestigio de una recuperación, condenado a repetir una promesa que ya no entiende. Tiende las manos a los vivos como en busca de un testigo. Su roce causa hambre voraz y sus palabras insistentes pueden inmovilizar a quien escucha hasta que vuelva a oírlas."
       }
     },
     "154": {
       "name": "Gato guerrero",
-      "description": "Este gran gato, guerrero de la corte de Tevildo, anda erguido como un hombre, aunque ninguno podría igualar su rapidez. Sus largas garras de hoz son armas de terrible precisión y se mueve con una gracia fluida que hace casi imposible seguirlo.",
+      "description": "Este gran gato, guerrero de la corte de Tevildo, anda erguido como un hombre, aunque ninguno podría igualar su rapidez. Sus largas garras en forma de hoz son armas de terrible precisión y se mueve con una gracia fluida que hace casi imposible seguirlo.",
       "minimum": "Un gran gato guerrero de la corte de Tevildo.",
       "emberfall": {
-        "description": "Un gato guerrero se yergue sin esfuerzo sobre las patas traseras, largas garras lejos del suelo. Estos soldados guardaban los graneros antes de que Razzek hiciera de su compañía una corte privada. Se desliza alrededor del rival, intercambiando posiciones para mantener las garras cerca de la carne expuesta.",
+        "description": "Un gato guerrero se yergue sin esfuerzo sobre las patas traseras, con las largas garras sin rozar el suelo. Estos soldados guardaban los graneros antes de que Razzek hiciera de su compañía una corte privada. Se desliza alrededor del rival, intercambiando posiciones para mantener las garras cerca de la carne expuesta.",
         "minimum": "Un gran gato guerrero de la corte de Razzek."
       }
     },
@@ -684,7 +684,7 @@
       "description": "Una gran serpiente de escamas de amatista con oscuros destellos. Recorre las salas envuelta en sombras cada vez más densas. Quienes la vislumbran en la penumbra suelen lamentarlo, pues la oscuridad la sigue de cerca.",
       "minimum": "Una gran serpiente de escamas de amatista con oscuros destellos.",
       "emberfall": {
-        "description": "Destellos de amatista recorren pesados anillos solo donde la luz toca una faceta. La oscuridad brota en la boca de la serpiente antes de separarse los colmillos. Su mordida lleva la misma sombra y acercarse resulta tan peligroso como su aliento."
+        "description": "Destellos de amatista recorren pesados anillos solo donde la luz toca una faceta. La oscuridad brota en la boca de la serpiente antes de que se separen sus colmillos. Su mordida lleva la misma sombra y acercarse resulta tan peligroso como su aliento."
       }
     },
     "162": {
@@ -702,12 +702,12 @@
       "description": "«Allí se erguían formas enormes cual troles gigantes tallados en roca fulminada, burla de la figura mortal. Monstruosas, amenazantes, sepultadas, surgían mudas a cada recodo entre fulgores inciertos que saltaban y morían».",
       "minimum": "Un horror monstruoso semejante a una estatua.",
       "emberfall": {
-        "description": "Una figura tallada aguarda entre estatuas rotas, garras sobre rodillas de piedra. Parece un trol tallado por un escultor que sabía más de cómo inspirar temor que de anatomía. Se mueve al apartar la vista y deja surcos frescos donde debía haber piedra inmóvil."
+        "description": "Una figura tallada aguarda entre estatuas rotas, con las garras apoyadas en sus rodillas de piedra. Parece un trol tallado por un escultor que sabía más de cómo inspirar temor que de anatomía. Se mueve al apartar la vista y deja surcos frescos donde debía haber piedra inmóvil."
       }
     },
     "164": {
       "name": "Dragón de hielo joven",
-      "description": "No todos los dragones tienen el don del fuego, pero a este le sobra con el azote de la cola, las grandes garras, los dientes afilados y, sobre todo, los ojos hipnóticos. Cruzar su mirada es sentir que la voluntad se disuelve como niebla, cautiva de la antigua y terrible mente de un dragón.",
+      "description": "No todos los dragones tienen el don del fuego, pero a este le sobra con el azote de la cola, las grandes garras, los dientes afilados y, sobre todo, los ojos hipnóticos. Cruzar la mirada con él es sentir que la voluntad se disuelve como niebla, cautiva de la antigua y terrible mente de un dragón.",
       "minimum": "Un dragón de hielo joven.",
       "emberfall": {
         "description": "Este joven dragón no necesita un aliento abrasador para defender su cámara. De cerca usa garras pesadas y largos dientes. Sus ojos fijos son más peligrosos de lo que sugiere su juventud. Turban el juicio, despiertan terror e inmovilizan a la presa."
@@ -719,13 +719,13 @@
       "minimum": "Canoso y astuto, Umuiyan guarda las puertas de la fortaleza de Tevildo desde los primeros días.",
       "emberfall": {
         "name": "Murrik el Portero",
-        "description": "Murrik guarda el patio de los graneros desde que sus puertas daban a un muelle activo. Pelaje canoso y gesto paciente ocultan el buen juicio de un vigía. Tiene el arco listo tras el umbral y servidores con garras cerca para recibir a quien llegue.",
+        "description": "Murrik guarda el patio de los graneros desde que sus puertas daban a un muelle activo. Su pelaje canoso y su gesto paciente ocultan la perspicacia de un vigía. Tiene el arco listo tras el umbral y servidores con garras cerca para recibir a quien llegue.",
         "minimum": "Canoso y astuto, Murrik guarda las puertas de la fortaleza de Razzek desde los primeros días."
       }
     },
     "166": {
       "name": "Belegwath, Balrog de la Sombra",
-      "description": "Una oscuridad más profunda que los fosos de Angband envuelve a Belegwath, pero dentro arde una llama terrible. Sus grandes alas de noche se despliegan para borrar toda luz y cruza las salas como el destino mismo. Para muchos Hijos de Ilúvatar esta Sombra Poderosa fue lo último que vieron.",
+      "description": "Una oscuridad más profunda que los fosos de Angband envuelve a Belegwath, pero dentro arde una llama terrible. Sus grandes alas de noche se despliegan para borrar toda luz y cruza las salas como el destino mismo. Esta Sombra Poderosa fue lo último que vieron muchos Hijos de Ilúvatar.",
       "minimum": "Un Balrog envuelto en tinieblas.",
       "emberfall": {
         "name": "Vozhrek, demonio de ceniza de la Sombra",
@@ -735,10 +735,10 @@
     },
     "167": {
       "name": "Aparición",
-      "description": "Un espectro incorpóreo, apenas un jirón de sombra hecho forma. Sus ojos son dos pozos negros en un rostro deshecho. El frío que emana marchita a los vivos. Atraviesa muros como si no existieran.",
-      "minimum": "Un espectro incorpóreo, apenas un jirón de sombra hecho forma.",
+      "description": "Un espectro incorpóreo, apenas un jirón de sombra que ha cobrado forma. Sus ojos son dos pozos negros en un rostro deshecho. El frío que emana marchita a los vivos. Atraviesa muros como si no existieran.",
+      "minimum": "Un espectro incorpóreo, apenas un jirón de sombra que ha cobrado forma.",
       "emberfall": {
-        "description": "Las facciones deshechas de la aparición atraviesan el muro antes que el resto de su tenue silueta. Es uno de tantos residuos de rememoración incapaces de distinguir sala y corredor. Sus manos irradian un frío doloroso y su roce apaga la fuerza interior de los vivos."
+        "description": "Las facciones deshechas de la aparición atraviesan el muro antes que el resto de su tenue silueta. Es uno de tantos residuos de recuperación incapaces de distinguir sala y corredor. Sus manos irradian un frío doloroso y su roce apaga la fuerza interior de los vivos."
       }
     },
     "171": {
@@ -747,7 +747,7 @@
       "minimum": "Una gran araña de la prole de Ungoliant.",
       "emberfall": {
         "name": "Araña de Skadroun",
-        "description": "Una gran araña anida en conductos agrietados bajo las crestas de basalto. Su quietud parece tan deliberada que casi sugiere pensamiento. Su mordida aplastante puede dejar indefensa a la presa. La araña defiende la oscuridad con especial saña cuando la luz alcanza la tela.",
+        "description": "Una gran araña anida en conductos agrietados bajo las Crestas de Basalto. Su quietud parece tan deliberada que casi sugiere pensamiento. Su mordida aplastante puede dejar indefensa a la presa. La araña defiende la oscuridad con especial saña cuando la luz alcanza la tela.",
         "minimum": "Una gran araña de la prole de Uzzara."
       }
     },
@@ -756,11 +756,11 @@
       "description": "Un licántropo monstruoso de gran tamaño y astucia, quizá un poderoso guerrero antes de que Sauron encerrara su espíritu en un cuerpo de lobo. En sus ojos brilla una inteligencia terrible y de sus colmillos gotea veneno mortal.",
       "minimum": "Un licántropo grande.",
       "emberfall": {
-        "description": "Un enorme cuerpo de lobo se mueve con el criterio de un luchador veterano. La memoria presa dentro ha sobrevivido lo suficiente para dominar los miembros prestados. Sus garras abren heridas profundas y los grandes colmillos portan veneno peligroso."
+        "description": "Un enorme cuerpo de lobo se mueve con el criterio de un luchador veterano. El recuerdo atrapado en su interior ha sobrevivido lo suficiente para dominar los miembros prestados. Sus garras abren heridas profundas y los grandes colmillos portan veneno peligroso."
       }
     },
     "173": {
-      "name": "Serpiente de diamante",
+      "name": "Serpiente de adamante",
       "description": "Una gran serpiente acorazada con escamas más duras que cualquier piedra del mundo de los mortales, cuyas facetas reflejan la luz en colores prismáticos. Exhala fuego, frío, veneno y sombra. Pocos seres vivos igualan su terrible versatilidad.",
       "minimum": "Una gran serpiente de escamas irisadas.",
       "emberfall": {
@@ -787,11 +787,11 @@
     },
     "176": {
       "name": "Scatha el Gusano",
-      "description": "Un joven dragón de hielo, largo y sinuoso, enroscado sobre el suelo de piedra. Astuto para su edad, Scatha ya amasa un tesoro robando y matando. Su raza carece del fuego de los Uruloki, pero sus garras son afiladas y su mirada encierra un poder terrible. Quizá un día salga reptando de Angband a afligir al mundo de arriba.",
+      "description": "Un joven dragón de hielo, largo y sinuoso, enroscado sobre el suelo de piedra. Astuto para su edad, Scatha ya amasa un tesoro robando y matando. Su raza carece del fuego de los Uruloki, pero sus garras son afiladas y su mirada encierra un poder terrible. Quizá un día salga reptando de Angband para asolar el mundo de la superficie.",
       "minimum": "Un joven dragón de hielo, largo y sinuoso, enroscado sobre el suelo de piedra.",
       "emberfall": {
         "name": "Skareth el Gusano",
-        "description": "Skareth se enrosca sobre un tesoro de piezas de estaciones de bombeo y cofres robados a convoyes. El joven dragón aún crece en la cámara que ha tomado. De sus fauces mana escarcha y su mirada firme puede confundir, aterrorizar o inmovilizar al intruso antes de que bajen las garras."
+        "description": "Skareth se enrosca sobre un tesoro de piezas de estaciones de bombeo y cofres robados a convoyes. El joven dragón aún crece en la cámara que ha tomado. De sus fauces mana escarcha y su mirada firme puede confundir, aterrorizar o inmovilizar al intruso antes de que sus garras caigan sobre él."
       }
     },
     "177": {
@@ -809,23 +809,23 @@
       "description": "… no oyó pasos, aunque tembló la tierra cuando el joven dragón sació su sed y el arroyo humeó ante su puerta oscura. Silbaron las llamas sobre el suelo húmedo y murió solo en el rojo fuego. Sus huesos eran ceniza en el barro ardiente.",
       "minimum": "Un dragón de fuego joven.",
       "emberfall": {
-        "description": "El agua sisea bajo el peso del joven dragón de fuego. Sus garras rayan el suelo húmedo y de sus dientes brotan llamas al volverse hacia un intruso. Guarda un pequeño tesoro con la saña de quien acaba de descubrir el placer de poseer."
+        "description": "El agua sisea bajo el peso del joven dragón de fuego. Sus garras rayan el suelo húmedo y de entre sus dientes brotan llamas al volverse hacia un intruso. Guarda un pequeño tesoro con la saña de quien acaba de descubrir el placer de poseer."
       }
     },
     "182": {
       "name": "Horror fugaz",
-      "description": "No mayor que un lobo, pero mucho más veloz, un borrón de miembros y maldad difícil de comprender. Nadie sabe qué pensamiento maligno lo trajo al mundo. Su mordedura hiere y llena la mente de visiones tan terribles que se desmorona la razón.",
+      "description": "Apenas alcanza el tamaño de un lobo, pero es mucho más veloz. A duras penas distingues una maraña de extremidades y maldad. Nadie sabe qué pensamiento maligno lo trajo al mundo. Su mordedura hiere y llena la mente de visiones tan terribles que se desmorona la razón.",
       "minimum": "Un horror pequeño de muchos miembros.",
       "emberfall": {
-        "description": "El horror fugaz es apenas más grande que un lobo, pero sus miembros se mueven en un borrón desconcertante. Su mordida inunda los sentidos de imágenes imposibles. Puede seguir otra ola de terror antes de distinguir las visiones de la criatura que sigue atacando."
+        "description": "El horror fugaz es apenas más grande que un lobo, pero sus extremidades se mueven tan deprisa que apenas se distinguen. Su mordida inunda los sentidos de imágenes imposibles. Puede sobrevenir otra oleada de terror antes de que la víctima distinga entre esas visiones y la criatura que aún la ataca."
       }
     },
     "183": {
       "name": "Espectro",
-      "description": "Una figura de vacío bajo un manto, antaño quizá hombre o elfo, irreconocible por la nigromancia de Gorthaur, el mayor siervo de Morgoth. Sin nariz olfatea el aire, girando en busca del calor de los vivos. Su roce trae tinieblas que calan hasta el alma y su voluntad puede dejar a la víctima tan indefensa como en la tumba.",
+      "description": "Una figura de vacío bajo un manto, antaño quizá hombre o elfo, irreconocible por la nigromancia de Gorthaur, el mayor siervo de Morgoth. Aunque carece de nariz, olfatea el aire, girando en busca del calor de los vivos. Su roce trae tinieblas que calan hasta el alma y su voluntad puede dejar a la víctima tan indefensa como en la tumba.",
       "minimum": "Una figura de vacío bajo un manto, antaño quizá hombre o elfo.",
       "emberfall": {
-        "description": "Un manto hueco se vuelve como si oyera una voz conocida. El espectro perdió cuerpo y nombre durante una rememoración y solo conserva la orden de detener a quien encuentre. Su roce hiere con oscuridad y sus órdenes susurradas ralentizan o inmovilizan a los vivos."
+        "description": "Un manto hueco se vuelve como si oyera una voz conocida. El espectro perdió cuerpo y nombre durante una recuperación y solo conserva la orden de detener a quien encuentre. Su roce hiere con oscuridad y sus órdenes susurradas ralentizan o inmovilizan a los vivos."
       }
     },
     "184": {
@@ -843,7 +843,7 @@
       "minimum": "Tevildo, amo y señor de todos los gatos, es un poderoso ser feérico al servicio de Melko.",
       "emberfall": {
         "name": "Razzek, Príncipe de los Gatos",
-        "description": "Razzek lleva un collar de oro encargado a los últimos joyeros del barrio de los graneros. Convirtió reservas de comida en influencia e hizo de sus guardias una corte. Cuando falla el regateo, sus garras veloces y su cruel habilidad para detectar cualquier punto desprotegido sostienen su autoridad. Rodea adversarios con facilidad de depredador.",
+        "description": "Razzek lleva un collar de oro encargado a los últimos joyeros del barrio de los graneros. Convirtió reservas de comida en influencia e hizo de sus guardias una corte. Cuando falla el regateo, sus garras veloces y su cruel habilidad para detectar cualquier punto desprotegido sostienen su autoridad. Rodea a sus adversarios con la soltura de un depredador.",
         "minimum": "Razzek, amo y señor de todos los gatos, es un poderoso ser feérico al servicio de Varkesh."
       }
     },
@@ -880,7 +880,7 @@
       "description": "Una criatura de pesadilla del linaje de los vampiros, siervos de Sauron que habitan en tinieblas. Sus alas de murciélago la llevan en silencio por las salas. Su mordedura roba fuerza y vitalidad a sus víctimas.",
       "minimum": "Una criatura de pesadilla del linaje de los vampiros, siervos de Sauron que habitan en tinieblas.",
       "emberfall": {
-        "description": "Un vampiro se desliza por el corredor con alas oscuras de cuero. Sus garras pueden abrir largas heridas, pero su mirada hambrienta sigue fija en la garganta de la presa. Su mordedura reduce la fuerza y la resistencia de la presa.",
+        "description": "Un vampiro se desliza por el corredor con alas oscuras y coriáceas. Sus garras pueden abrir largas heridas, pero su mirada hambrienta sigue fija en la garganta de la presa. Su mordedura le resta fuerza y resistencia.",
         "minimum": "Una criatura de pesadilla del linaje de los vampiros, siervos de Sareth que habitan en tinieblas."
       }
     },
@@ -898,25 +898,25 @@
       "minimum": "Un dragón de fuego que acumula tesoros robados.",
       "emberfall": {
         "name": "Ravaz el Dorado",
-        "description": "Las escamas doradas de Ravaz se han arañado al abrirse paso por los estrechos respiraderos de la cámara del tesoro. Monedas y herrajes arrancados a barrios abandonados forman su nido brillante. El dragón alado lo defiende con fuego y una mirada que nubla el juicio o deja indefenso al ladrón."
+        "description": "Las escamas doradas de Ravaz se han arañado al abrirse paso por los estrechos respiraderos de la cámara del tesoro. Monedas y herrajes arrancados a barrios abandonados forman su nido brillante. El dragón alado lo defiende con fuego y una mirada que nubla el juicio y deja indefenso al ladrón."
       }
     },
     "196": {
       "name": "Maeglin, Traidor de Gondolin",
-      "description": "Hijo de Eol el Elfo Oscuro y Aredhel de Gondolin, Maeglin ascendió en el consejo del rey Turgon. Lo consumía un deseo prohibido por Idril Celebrindal. Capturado por Morgoth, reveló el emplazamiento oculto de Gondolin a cambio de la promesa de poder y la mano de Idril. Su traición condenó a la más bella ciudad élfica. Desde entonces la oscuridad de su corazón solo ha crecido.",
-      "minimum": "Hijo de Eol el Elfo Oscuro y Aredhel de Gondolin, Maeglin ascendió en el consejo del rey Turgon.",
+      "description": "Hijo de Eöl el Elfo Oscuro y Aredhel de Gondolin, Maeglin ascendió en el consejo del rey Turgon. Lo consumía la pasión prohibida que sentía por Idril Celebrindal. Capturado por Morgoth, reveló el emplazamiento oculto de Gondolin a cambio de la promesa de poder y la mano de Idril. Su traición condenó a la más bella ciudad élfica. Desde entonces la oscuridad de su corazón solo ha crecido.",
+      "minimum": "Hijo de Eöl el Elfo Oscuro y Aredhel de Gondolin, Maeglin ascendió en el consejo del rey Turgon.",
       "emberfall": {
         "name": "Ossresar, Traidor del Muelle de Aster",
-        "description": "Ossresar diseñó las puertas de inspección del Muelle de Aster y luego vendió copias de las llaves a agentes del regente. Lo premiaron con un puesto en la Bóveda, donde cada corredor le recuerda el valor de una cerradura. Lucha con cortes precisos y crueles y responde a un ataque fallido con un contraataque inmediato.",
+        "description": "Ossresar diseñó las puertas de inspección del Muelle de Aster y luego vendió copias de las llaves a agentes del regente. Lo premiaron con un puesto en la Bóveda, donde cada corredor le recuerda el valor de una cerradura. Lucha con cortes precisos y crueles y contraataca en cuanto su adversario falla un golpe.",
         "minimum": "Hijo de Zavrek el Elfo Oscuro y Perya del Muelle de Aster, Ossresar ascendió en el consejo del rey Darsen."
       }
     },
     "201": {
       "name": "Serpiente ancestral de rubí",
-      "description": "Enorme tras calentarse en los hornos de Angband desde la juventud del mundo, esta serpiente luce escamas de rubí que parecen iluminadas por dentro. Hilos de humo salen de sus narices y el calor extremo que irradia hace que respirar duela.",
+      "description": "Esta serpiente ha crecido hasta alcanzar un tamaño colosal al calor de los hornos de Angband, donde reposa desde la juventud del mundo. Sus escamas de rubí parecen iluminadas por dentro. Hilos de humo salen de sus narices y el calor extremo que irradia hace que respirar duela.",
       "minimum": "Una antigua serpiente de escamas de rubí.",
       "emberfall": {
-        "description": "El humo dibuja grietas entre las incandescentes escamas de rubí de esta serpiente enorme. Ha pasado años junto a canales de hornos creciendo con el calor que otras criaturas evitan. Una mordida abrasadora y hondas exhalaciones de fuego dificultan acercarse sin riesgo a sus anchos anillos."
+        "description": "El humo dibuja grietas entre las incandescentes escamas de rubí de esta serpiente enorme. Ha pasado años junto a canales de hornos creciendo con el calor que otras criaturas evitan. Su mordedura abrasadora y su aliento de fuego hacen peligroso acercarse a sus anchos anillos."
       }
     },
     "202": {
@@ -924,12 +924,12 @@
       "description": "Un antiguo dragón de hielo de tamaño inmenso, tan mortífero como los Uruloki aun sin su fuego. Su mirada hipnótica puede inmovilizar a la presa y sus garras y colmillos han matado a incontables guerreros. Largos siglos de oscuridad le han dado una astucia que excede la comprensión mortal.",
       "minimum": "Un antiguo dragón de hielo de tamaño inmenso.",
       "emberfall": {
-        "description": "Un dragón inmenso vigila una cámara pulida por su paso. El tiempo afiló su astucia junto con garras y colmillos. A su fría paciencia se une una mirada que dispersa pensamientos, llena de terror o inmoviliza a la víctima."
+        "description": "Un dragón inmenso vigila una cámara pulida por su paso. El tiempo aguzó tanto su astucia como sus garras y colmillos. A su fría paciencia se une una mirada que dispersa los pensamientos de la víctima, la llena de terror y la inmoviliza."
       }
     },
     "203": {
       "name": "Vigía silencioso",
-      "description": "Parecían grandes figuras sentadas en tronos. Cada una tenía tres cuerpos unidos y tres cabezas que miraban hacia fuera, hacia dentro y a través del portal. Las cabezas tenían caras de buitre y sobre las grandes rodillas descansaban manos como garras. Parecían talladas en enormes bloques de piedra, inmóviles, y aun así conscientes. Algún espíritu terrible de vigilancia maligna moraba en ellas. Reconocían al enemigo. Visible o invisible, nadie pasaba inadvertido. Le impedirían entrar o escapar.",
+      "description": "Parecían grandes figuras sentadas en tronos. Cada una tenía tres cuerpos unidos y tres cabezas que miraban hacia fuera, hacia dentro y a través del portal. Las cabezas tenían caras de buitre y sobre las grandes rodillas descansaban manos como garras. Parecían talladas en enormes bloques de piedra, inmóviles, y aun así conscientes. Algún espíritu terrible de vigilancia maligna moraba en ellas. Reconocían al enemigo. Nadie pasaba inadvertido, fuera visible o invisible. Impedían tanto la entrada como la huida.",
       "minimum": "Una figura silenciosa sentada en un trono.",
       "emberfall": {
         "description": "Tres cuerpos de piedra unidos se sientan en el umbral, cada rostro ganchudo vuelto hacia un acceso distinto. Unas manos con garras reposan sobre las rodillas que comparten. El vigía jamás deja su asiento, pero una conciencia terrible habita la talla, lista para chillar cuando aparezca un extraño."
@@ -946,7 +946,7 @@
     },
     "205": {
       "name": "Draugluin, Padre de los Licántropos",
-      "description": "Padre de todos los licántropos, Draugluin fue criado por Morgoth en los fosos de Angband y entregado a Sauron como capitán de sus huestes de lobos. Vivió en la Isla de los Licántropos, el mayor y más terrible de los suyos, hasta que Huan de Valinor lo derribó. La muerte no pudo retener mucho a este siervo del Señor Oscuro y ahora ronda de nuevo estas salas.",
+      "description": "Padre de todos los licántropos, Draugluin fue criado por Morgoth en los fosos de Angband y entregado a Sauron como capitán de sus huestes de lobos. Vivió en la Isla de los Licántropos, el mayor y más terrible de los suyos, hasta que Huan de Valinor lo derribó. La muerte no pudo retener mucho tiempo a este siervo del Señor Oscuro y ahora ronda de nuevo estas salas.",
       "minimum": "El padre de los licántropos.",
       "emberfall": {
         "name": "Grozhak, Padre de los Licántropos",
@@ -1003,13 +1003,13 @@
       "minimum": "Gostir, un dragón de hielo del Norte.",
       "emberfall": {
         "name": "Ozhar, la Mirada Temible",
-        "description": "Ozhar aprendió a vigilar las puertas de suministros desde una cámara junto al depósito refrigerante. El gran dragón apenas se mueve hasta que un intruso lo mira a los ojos. Su mirada confunde, aterroriza e inmoviliza a la presa, dando tiempo a largas garras y dientes desgarradores para poner fin al combate.",
+        "description": "Ozhar aprendió a vigilar las puertas de suministros desde una cámara junto al depósito refrigerante. El gran dragón apenas se mueve hasta que un intruso lo mira a los ojos. Su mirada confunde, aterroriza e inmoviliza a la presa, lo que le permite poner fin al combate con sus largas garras y sus dientes desgarradores.",
         "minimum": "Ozhar, un dragón de hielo del Norte."
       }
     },
     "221": {
       "name": "Serpiente ancestral de amatista",
-      "description": "Las tinieblas envuelven a esta antigua sierpe como un sudario vivo. Sus escamas de amatista parecen beber la poca luz que llega a estas profundidades y las sombras se espesan a su paso. Hasta los ojos más agudos apenas distinguen su verdadera forma antes de que tengas encima sus colmillos.",
+      "description": "Las tinieblas envuelven a esta antigua sierpe como un sudario vivo. Sus escamas de amatista parecen beber la poca luz que llega a estas profundidades y las sombras se espesan a su paso. Aun con la vista más aguda, apenas distingues su verdadera forma hasta que tienes sus colmillos encima.",
       "minimum": "Las tinieblas envuelven a esta antigua sierpe como un sudario vivo.",
       "emberfall": {
         "description": "La edad ha oscurecido casi hasta el negro las escamas de amatista. La serpiente alza la cabeza de un nido de sombras y descubre colmillos oscurecidos por la fuerza que reúne en la garganta. Mordida y aliento proyectan esas tinieblas dolorosas."
@@ -1017,16 +1017,16 @@
     },
     "222": {
       "name": "Gran dragón de fuego",
-      "description": "Un gran Uruloki, dragón de fuego de Angband hecho enorme y terrible por siglos de matanzas. Su aliento es un torrente de llamas capaz de fundir piedra y sus escamas brillan como ascuas. Ha amasado un tesoro digno de su terrible poder, pues ¿quién osaría desafiar a un Dragón?",
-      "minimum": "Un gran Uruloki, dragón de fuego de Angband hecho enorme y terrible por siglos de matanzas.",
+      "description": "Un gran dragón de fuego de Angband, uno de los Uruloki. Siglos de matanzas lo han hecho enorme y terrible. Su aliento es un torrente de llamas capaz de fundir piedra y sus escamas brillan como ascuas. Ha amasado un tesoro digno de su terrible poder, pues ¿quién osaría desafiar a un Dragón?",
+      "minimum": "Un gran dragón de fuego de Angband, uno de los Uruloki. Siglos de matanzas lo han hecho enorme y terrible.",
       "emberfall": {
         "description": "Un enorme dragón de fuego yace sobre un tesoro ennegrecido por años de calor de horno. Escamas como ascuas se deslizan sobre miembros poderosos al alzarse. Puede paralizar al intruso con la mirada o sumirlo en pánico y atacar luego con un torrente de llamas y dientes ardientes.",
-        "minimum": "Un gran dragón de horno, dragón de fuego de la Bóveda de Karth hecho enorme y terrible por siglos de matanzas."
+        "minimum": "Un gran dragón de fuego criado en los hornos de la Bóveda de Karth. Siglos de matanzas lo han hecho enorme y terrible."
       }
     },
     "223": {
       "name": "Hithrauko",
-      "description": "Un Rauko de niebla y aire envenenado, uno de los siervos más sutiles de Morgoth. Flota invisible por las salas de Angband, miasma reptante de maldad. Los que envuelve sufren visiones tan horrendas que sus mentes se quiebran como vidrio.",
+      "description": "Un Rauko de niebla y aire envenenado, uno de los siervos más sutiles de Morgoth. Flota invisible por las salas de Angband, miasma reptante de maldad. Quienes quedan atrapados en él sufren visiones tan horrendas que sus mentes se quiebran como vidrio.",
       "minimum": "Un Rauko de niebla.",
       "emberfall": {
         "name": "Aparecido de niebla",
@@ -1040,7 +1040,7 @@
       "minimum": "Una araña monstruosa, hija de Ungoliant.",
       "emberfall": {
         "name": "Trevethor, Araña de las Tinieblas",
-        "description": "Trevethor ocupó una oscura cámara de servicio tras retirarse la inundación y selló los accesos con seda vieja. La gran araña aguarda en largos silencios una presa que valga la pena. Su mordida deja indefensas a las víctimas y la luz intensa irrita a la guardiana de aquel retiro profundo.",
+        "description": "Trevethor ocupó una oscura cámara de servicio cuando se retiraron las aguas y selló los accesos con seda vieja. La gran araña aguarda en largos silencios una presa que valga la pena. Su mordida deja indefensas a las víctimas y la luz intensa irrita a la guardiana de aquel retiro profundo.",
         "minimum": "Una araña monstruosa, hija de Uzzara."
       }
     },
@@ -1055,9 +1055,9 @@
       }
     },
     "231": {
-      "name": "Serpiente ancestral de diamante",
-      "description": "La más poderosa de las grandes serpientes, acorazada con escamas de diamante que ninguna hoja forjada por manos mortales puede cortar. Colores prismáticos cambian y brillan en sus flancos mientras exhala sucesivamente fuego, frío, veneno y sombra. Dicen que es tan antigua como la propia Angband.",
-      "minimum": "Una gran serpiente de escamas de diamante.",
+      "name": "Serpiente ancestral de adamante",
+      "description": "La más poderosa de las grandes serpientes, acorazada con escamas de adamante que ninguna hoja forjada por manos mortales puede cortar. Colores prismáticos cambian y brillan en sus flancos mientras exhala sucesivamente fuego, frío, veneno y sombra. Dicen que es tan antigua como la propia Angband.",
+      "minimum": "Una gran serpiente de escamas de adamante.",
       "emberfall": {
         "description": "Las escamas de la enorme serpiente forman un mosaico de facetas duras de colores. Sobrevivió a ciclos de calor, heladas y fugas químicas de la máquina y reúne esos peligros en el aliento. Fuego, frío, veneno y oscuridad salen sucesivamente de las mismas fauces poderosas."
       }
@@ -1076,7 +1076,7 @@
       "minimum": "Un colosal dragón alado.",
       "emberfall": {
         "name": "Vorrakash el Negro",
-        "description": "Vorrakash anida en un pozo que aliviaba los mayores picos de presión de la máquina del clima. Enormes alas oscuras lo llevan por la abertura con estrépito de taller de velas al derrumbarse. El fuego mana de sus fauces y su tesoro incluye piezas arrancadas a maquinaria mayor que una puerta de ciudad."
+        "description": "Vorrakash anida en un pozo que aliviaba los mayores picos de presión de la máquina del clima. Enormes alas oscuras lo llevan por la abertura con el estrépito de una velería que se derrumba. El fuego mana de sus fauces y su tesoro incluye piezas arrancadas a maquinaria mayor que una puerta de ciudad."
       }
     },
     "234": {
@@ -1085,7 +1085,7 @@
       "minimum": "Una mensajera vampira al servicio de Sauron y Morgoth.",
       "emberfall": {
         "name": "Nerezza, Mensajera vampira",
-        "description": "Nerezza llevaba órdenes selladas entre las salas de mando de la máquina y las ciudades de las mareas. La vampira aún viste el arnés alado con púas de hierro propio de las mensajeras. Un gesto cortés disimula su hambre. Garras afiladas y una mordida que agota toda facultad zanjan los encuentros adversos.",
+        "description": "Nerezza llevaba órdenes selladas entre las salas de mando de la máquina y las ciudades de las mareas. La vampira aún viste el arnés alado con púas de hierro propio de las mensajeras. Un gesto cortés disimula su hambre. Si un encuentro se tuerce, lo resuelve con sus garras afiladas y una mordedura que debilita todas las facultades de la víctima.",
         "minimum": "Una mensajera vampira al servicio de Sareth y Varkesh."
       }
     },
@@ -1095,17 +1095,17 @@
       "minimum": "Gothmog, Señor de los Balrogs, es gran capitán de Angband y mariscal de las huestes de Morgoth.",
       "emberfall": {
         "name": "Korrav, Gran Capitán de los demonios de ceniza",
-        "description": "Korrav dirigía las cuadrillas de emergencia del regente antes de que se convirtieran en un ejército. El gran capitán de ceniza viste armadura chamuscada por décadas junto a la máquina. Con su arma ardiente y su látigo que atrapa armas, hace cumplir la única orden que aún acepta. Hay que defender el interior de la Bóveda, sobreviva lo que sobreviva fuera.",
+        "description": "Korrav dirigía las cuadrillas de emergencia del regente antes de que se convirtieran en un ejército. El Gran Capitán de los demonios de ceniza viste una armadura chamuscada tras décadas junto a la máquina. Con su arma ardiente y su látigo que atrapa armas, hace cumplir la única orden que aún acepta. Hay que defender el interior de la Bóveda, sobreviva lo que sobreviva fuera.",
         "minimum": "Korrav, Señor de los demonios de ceniza, es gran capitán de la Bóveda de Karth y mariscal de las huestes de Varkesh."
       }
     },
     "242": {
       "name": "Ungoliant, Tejedora de Tinieblas",
-      "description": "Un espíritu horrendo de la oscuridad exterior que ahora camina en forma de araña monstruosa. Una nube de No Luz la envuelve, pues bebe en su cuerpo hinchado toda luz viva y vuelve a tejerla como tiniebla sofocante. Su hambre no tiene fondo ni fin y se dice que cuando el hambre se vuelva insoportable acabará devorándose a sí misma.",
+      "description": "Un espíritu horrendo de la oscuridad exterior que ahora camina en forma de araña monstruosa. Una nube de No Luz la envuelve, pues bebe en su cuerpo hinchado toda luz viva y vuelve a tejerla como tiniebla sofocante. Su hambre no tiene fondo ni fin. Dicen que, cuando se vuelva insoportable, acabará devorándose a sí misma.",
       "minimum": "Un espíritu horrendo de la oscuridad exterior que ahora camina en forma de araña monstruosa.",
       "emberfall": {
         "name": "Uzzara, Tejedora de Tinieblas",
-        "description": "Uzzara alcanzó un tamaño descomunal en las cámaras de filtración abandonadas, alimentándose entre residuos y tinieblas tras la inundación. Su cuerpo hinchado fuerza las patas robustas de la araña. El veneno moja sus colmillos enormes y una exhalación negra y sofocante avanza hacia cuanto entra en la cámara."
+        "description": "Uzzara alcanzó un tamaño descomunal en las cámaras de filtración abandonadas, alimentándose entre residuos y tinieblas tras la inundación. Hasta sus robustas patas sufren bajo el peso de su cuerpo hinchado. El veneno moja sus colmillos enormes y una exhalación negra y sofocante avanza hacia cuanto entra en la cámara."
       }
     },
     "243": {
@@ -1114,12 +1114,12 @@
       "minimum": "Un gran dragón conocido como el Engañador.",
       "emberfall": {
         "name": "Drazhul el Engañador",
-        "description": "Drazhul tomó los canales de salida de material fundido de la máquina e hizo de su calor el centro del territorio. Escamas doradas cubren un cuerpo pesado sin alas y una inteligencia aguda observa desde ojos quietos. Llamas y dientes ardientes son temibles, pero su capacidad de confundir, aterrorizar e inmovilizar a la presa exige tanto juicio como valor."
+        "description": "Drazhul tomó los canales de salida de material fundido de la máquina e hizo de su calor el centro del territorio. Escamas de oro cubren su pesado cuerpo sin alas. En sus ojos inmóviles se adivina una inteligencia aguda. Llamas y dientes ardientes son temibles, pero su capacidad de confundir, aterrorizar e inmovilizar a la presa exige tanto juicio como valor."
       }
     },
     "244": {
       "name": "Gorthaur, Siervo de Morgoth",
-      "description": "El mayor de los siervos de Morgoth, Gorthaur el Cruel, fue Maia de Aulë antes de que lo sedujera el poder de Melkor. Amo de licántropos y señor de Tol-in-Gaurhoth, es hechicero de terrible poder. Adopta muchas formas y ahora aparece como gran lobo, el más poderoso salvo Draugluin. Sus ojos arden con malicia más antigua que el Sol.",
+      "description": "El mayor de los siervos de Morgoth, Gorthaur el Cruel, fue Maia de Aulë antes de que lo sedujera el poder de Melkor. Amo de licántropos y señor de Tol-in-Gaurhoth, es un hechicero de terrible poder. Adopta muchas formas y ahora aparece como gran lobo, el más poderoso salvo Draugluin. Sus ojos arden con malicia más antigua que el Sol.",
       "minimum": "El principal siervo de Morgoth, antaño Maia de Aulë.",
       "emberfall": {
         "name": "Sareth, Siervo de Varkesh",
@@ -1132,7 +1132,7 @@
       "description": "Pálido vástago de la prole alada de Ancalagon, este dragón de hielo surca la oscuridad con enormes alas blancas. La escarcha cubre sus mandíbulas y de su garganta sale un vendaval glacial que congela piedra y carne bajo su sombra.",
       "minimum": "Pálido vástago de la prole alada de Ancalagon, este dragón de hielo surca la oscuridad con enormes alas blancas.",
       "emberfall": {
-        "description": "Enormes alas blancas llevan al dragón de hielo por la oscuridad de las alturas. La escarcha se junta en sus mandíbulas antes de salir una ventisca helada. Garras y mordida desgarradora defienden el territorio que sobrevuela. Su piel pálida resiste mucho mejor el frío que el calor.",
+        "description": "Enormes alas blancas llevan al dragón de hielo por la oscuridad de las alturas. La escarcha se junta en sus mandíbulas antes de salir una ventisca helada. Con sus garras y su mordedura desgarradora defiende el territorio que sobrevuela. Su piel pálida resiste mucho mejor el frío que el calor.",
         "minimum": "Pálido vástago de la prole alada de Vorrakash, este dragón de hielo surca la oscuridad con enormes alas blancas."
       }
     },
@@ -1141,7 +1141,7 @@
       "description": "Un dragón de alas rojas descendiente de la primera tormenta que desató Ancalagon desde Angband, mayor y más veloz que los Uruloki que reptan abajo. El calor ondula sobre sus escamas de brasa y su aliento estalla en un torrente de fuego de fragua al lanzarse desde las bóvedas.",
       "minimum": "Un dragón volador de alas rojas.",
       "emberfall": {
-        "description": "Alas rojas se extienden sobre escamas de brasa cuando el dragón despega. Anida en lo alto de una chimenea de horno, donde el calor ascendente lo deja en paz. En vuelo el fuego brota de sus fauces y el mismo calor vive en la mordida que espera a quien se acerque."
+        "description": "Alas rojas se extienden sobre escamas de brasa cuando el dragón despega. Anida en lo alto de una chimenea de horno, donde el calor que asciende no lo molesta. En vuelo el fuego brota de sus fauces y el mismo calor vive en la mordida que espera a quien se acerque."
       }
     },
     "251": {
@@ -1150,7 +1150,7 @@
       "minimum": "Es Morgoth Bauglir, el Enemigo Negro del Mundo, el más poderoso y terrible de todos los seres de Arda.",
       "emberfall": {
         "name": "Varkesh, Señor de las Tinieblas",
-        "description": "Varkesh gobernaba las ciudades de las mareas mediante la máquina del clima bajo la Bóveda de Karth. Cuando la máquina falló, se apoderó de las últimas semillas del alba y las engarzó en su corona de hierro, aferrado a esas células de energía como prueba de que su reinado podía durar. Empuña el Mazo de la Ruina, martillo hecho para quebrar los cimientos de la máquina. Sus golpes rajan piedra, sus órdenes paralizan a quienes se resisten y la Bóveda tiembla en torno al soberano que se niega a soltarla.",
+        "description": "Varkesh gobernaba las ciudades de las mareas mediante la máquina del clima bajo la Bóveda de Karth. Cuando la máquina falló, se apoderó de las últimas semillas del alba y las engarzó en su corona de hierro, aferrado a esas celdas de energía como prueba de que su reinado podía durar. Empuña el Mazo de la Ruina, martillo hecho para quebrar los cimientos de la máquina. Sus golpes rajan piedra, sus órdenes paralizan a quienes se resisten y la Bóveda tiembla en torno al soberano que se niega a soltarla.",
         "minimum": "Es Varkesh, Regente de Hierro, el Enemigo Negro del Mundo, el más poderoso y terrible de todos los seres de Emberfall."
       }
     },
@@ -1160,7 +1160,7 @@
       "minimum": "Un lobo gigante que guarda las puertas de Angband.",
       "emberfall": {
         "name": "Ruzzak, las Fauces de la Sed",
-        "description": "Ruzzak fue criado para guardar la última salida de la Bóveda y aprendió a perseguir a quien lo rebase. Abre enormes fauces de dientes mojados de veneno. El perro vigilante arrastra la violencia frustrada de años ante una puerta que sus amos jamás le dejaron cruzar.",
+        "description": "Ruzzak fue criado para guardar la última salida de la Bóveda y aprendió a perseguir a quien lo rebase. Abre sus enormes fauces y muestra unos dientes empapados de veneno. El perro vigilante arrastra la violencia frustrada de años ante una puerta que sus amos jamás le dejaron cruzar.",
         "minimum": "Un lobo gigante que guarda las puertas de la Bóveda de Karth."
       }
     },
@@ -1201,7 +1201,7 @@
     "305": {
       "name": "Huan, Perro de Valinor",
       "emberfall": {
-        "name": "Brakken, Perro del Gran Embalse"
+        "name": "Brakken, Perro del Embalse Superior"
       }
     },
     "306": {
@@ -1240,7 +1240,7 @@
       "minimum": "La luz de las estrellas se reúne en torno a la Señora de las Estrellas.",
       "emberfall": {
         "name": "Solen, Señora de las Estrellas",
-        "description": "Solen conserva las cartas estelares rescatadas de los ingenieros del clima y contrasta sus marcas con el cielo por una ranura del techo. Luz pálida rodea su labor. Te mira con la paciencia de una observadora que decide qué preguntar primero."
+        "description": "Solen conserva las cartas estelares rescatadas de los ingenieros del clima y contrasta sus marcas con el cielo por una ranura del techo. Una luz pálida envuelve su trabajo. Te mira con la paciencia de una observadora que decide qué preguntar primero."
       }
     },
     "322": {
@@ -1280,7 +1280,7 @@
       }
     },
     "328": {
-      "name": "Este la Sanadora",
+      "name": "Estë la Sanadora",
       "emberfall": {
         "name": "Ilyra la Sanadora"
       }
@@ -1309,12 +1309,12 @@
       "minimum": "Oromë, Señor de los Bosques.",
       "emberfall": {
         "name": "Veylan, Señor de los Bosques",
-        "description": "Veylan cartografió los bosques que recuperaban los caminos de riego abandonados, y aprendió a distinguir las huellas de las bestias de las de las personas desplazadas. Su viejo cuerno de caza yace a su lado. Espera sin amenazar, con la serena autoridad de un guía que ha llevado a casa a viajeros asustados.",
+        "description": "Veylan cartografió los bosques que invadían los caminos de riego abandonados y aprendió a distinguir qué huellas eran de bestias y cuáles de personas desplazadas. Su viejo cuerno de caza yace a su lado. Espera sin amenazar, con la serena autoridad de un guía que ha llevado a casa a viajeros asustados.",
         "minimum": "Veylan, Señor de los Bosques."
       }
     },
     "333": {
-      "name": "Vana, la Siempre Joven",
+      "name": "Vána, la Siempre Joven",
       "emberfall": {
         "name": "Thessa, la Siempre Joven"
       }
@@ -1343,7 +1343,7 @@
       "minimum": "Una figura que porta una hoja estrecha.",
       "emberfall": {
         "name": "Nerzek, la Hoja Pálida",
-        "description": "Nerzek enseñaba el arte del duelo a los guardias de las cámaras de refrigeración antes de fallar sus vínculos de rememoración. La escarcha sigue el filo estrecho de su hoja. Estudia las manos del rival con creciente atención, esperando responder con acero frío a un golpe imprudente."
+        "description": "Nerzek enseñaba el arte del duelo a los guardias de las cámaras de refrigeración antes de que fallaran sus vínculos de recuperación. La escarcha sigue el filo estrecho de su hoja. Estudia las manos del rival con creciente atención, esperando responder con acero frío a un golpe imprudente."
       }
     },
     "404": {
@@ -1361,7 +1361,7 @@
       "minimum": "Alas pardas se despliegan sobre un montón de objetos robados.",
       "emberfall": {
         "name": "Veshrek, Lengua Bífida",
-        "description": "Veshrek escapó de las cámaras de cría cuando sus cuidadores abandonaron la Bóveda. Alas pardas se abren sobre equipo robado y una lengua bífida prueba el aire más allá del tesoro. No exhala llamas. Garras, dientes y presencia inquietante bastan para que el intruso lamente el hallazgo."
+        "description": "Veshrek escapó de las cámaras de cría cuando sus cuidadores abandonaron la Bóveda. Alas pardas se abren sobre el equipo robado y una lengua bífida prueba el aire más allá del tesoro. No exhala llamas. Garras, dientes y presencia inquietante bastan para que el intruso lamente el hallazgo."
       }
     },
     "406": {
@@ -1397,7 +1397,7 @@
       "minimum": "El rojo y el oro aún adornan el oscuro atuendo del enviado.",
       "emberfall": {
         "name": "Kezhvar, Sembrador de Discordia",
-        "description": "Kezhvar negociaba contratos laborales con túnicas oficiales rojas y doradas. Aún habla como si una promesa convincente pudiera restaurar las ciudades y resolver toda queja. Sus palabras infunden valor a los guardias próximos o terror al adversario y un arma lista respalda el trato."
+        "description": "Kezhvar negociaba contratos laborales con túnicas oficiales rojas y doradas. Aún habla como si una promesa convincente pudiera restaurar las ciudades y resolver toda queja. Sus palabras infunden valor a los guardias próximos o terror al adversario y el arma que empuña respalda el trato."
       }
     },
     "410": {
@@ -1415,7 +1415,7 @@
       "minimum": "Unas manos pálidas se cierran sobre el mango de un gran martillo.",
       "emberfall": {
         "name": "Brannok, Custodio de la Fragua del Mazo de la Ruina",
-        "description": "Brannok forjaba herramientas de repuesto para las obras más pesadas de la máquina, incluido el gran martillo del regente. Manos pálidas aferran otra arma enorme junto a un yunque marcado por años de servicio. El custodio de la fragua aún guarda el fuego y descarga golpes aplastantes sobre quien interrumpa su tarea inconclusa."
+        "description": "Brannok forjaba herramientas de repuesto para las obras más pesadas de la máquina, entre ellas el gran martillo del regente. Manos pálidas aferran otra arma enorme junto a un yunque marcado por años de servicio. El custodio de la fragua aún guarda el fuego y descarga golpes aplastantes sobre quien interrumpa su tarea inconclusa."
       }
     }
   }

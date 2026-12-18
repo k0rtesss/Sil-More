@@ -831,6 +831,7 @@ typedef struct log_history_entry
     (MESSAGE_MAX + ((MAX_COMBAT_HISTORY + 1) * MAX_COMBAT_ROLLS))
 
 static log_history_entry log_history_entries[LOG_HISTORY_MAX_ENTRIES];
+static bool log_history_grid;
 
 static int log_history_clamp_filter(int filter)
 {
@@ -1307,7 +1308,7 @@ static void log_history_entry_search_text(const log_history_entry* entry,
 {
     if (entry->kind == LOG_HISTORY_ENTRY_MESSAGE)
     {
-        SDL_utf8strlcpy(out, message_str(entry->message_age), out_sz);
+        SDL_utf8strlcpy(out, ui_render_text(message_str(entry->message_age)), out_sz);
     }
     else
     {
@@ -1355,7 +1356,7 @@ static void log_history_wrapped_entry_text(int filter, int idx, char* out,
     if (filter == LOG_HISTORY_FILTER_NOTES)
     {
         const log_history_note_line* nl = &log_history_note_lines[idx];
-        int len = MIN(nl->len, (int)out_sz - 1);
+        int len = utf8_safe_prefix_len(nl->text, MIN(nl->len, (int)out_sz - 1));
 
         memcpy(out, nl->text, len);
         out[len] = '\0';
@@ -1366,7 +1367,7 @@ static void log_history_wrapped_entry_text(int filter, int idx, char* out,
     {
         s16b age = log_history_entries[idx].message_age;
 
-        SDL_utf8strlcpy(out, message_str(age), out_sz);
+        SDL_utf8strlcpy(out, ui_render_text(message_str(age)), out_sz);
         *attr = message_color(age);
         return;
     }
@@ -1386,16 +1387,23 @@ static bool log_history_wrap_next(cptr* cursor, int width, char* line,
     while (text[take] && text[take] != '\n')
     {
         int bytes = utf8_sequence_len(text + take);
-        /* Combat spans queue UTF-8 bytes directly into terminal cells. Their
-         * row budget must match that representation, while prose renderers
-         * measure the displayed glyphs. Never split a UTF-8 sequence. */
+        /* Combat and the plain terminal store one byte per cell. The SDL
+         * menu grid positions prose by displayed columns instead. */
         int cells = terminal_bytes ? bytes : utf8_display_width_n(text + take, bytes);
         if (cols + cells > width) break;
         if (text[take] == ' ') space = take;
         take += bytes;
         cols += cells;
     }
-    if (text[take] && text[take] != '\n' && space > 0) take = space;
+    if (text[take] && text[take] != '\n' && text[take] != ' ')
+    {
+        /* A turn and depth may be the only spaces in an entire note.
+         * Keep its first words on that row whenever they fit. */
+        if (!terminal_bytes)
+            take = utf8_wrap_boundary(text, (int)strlen(text), take, space);
+        else if (space > 0)
+            take = space;
+    }
     if (!take && text[take] != '\n') take = utf8_sequence_len(text);
     int copy = MIN(take, (int)size - 1);
     copy = utf8_safe_prefix_len(text, copy);
@@ -1414,49 +1422,43 @@ static int log_history_wrapped_entry_rows(int filter, int idx, int width)
     byte attr;
 
     log_history_wrapped_entry_text(filter, idx, text, sizeof(text), &attr);
-    if (!get_sdl_menu_bigger_font() && !sdl_touch_only_device_active()
-        && (filter == LOG_HISTORY_FILTER_NOTES
-            || log_history_entries[idx].kind != LOG_HISTORY_ENTRY_COMBAT))
-        return count_wrapped_lines(text, width, 0);
     cptr cursor = text;
     char line[1024];
     int rows = 0;
     bool combat = filter != LOG_HISTORY_FILTER_NOTES
         && log_history_entries[idx].kind == LOG_HISTORY_ENTRY_COMBAT;
-    while (log_history_wrap_next(&cursor, width, line, sizeof(line), combat)) ++rows;
+    while (log_history_wrap_next(&cursor, width, line, sizeof(line),
+            combat || !log_history_grid))
+        ++rows;
     return MAX(rows, 1);
 }
 
-static void log_history_draw_wrapped_text(int row, int width, byte attr,
-    cptr text, cptr highlight)
+/* Draw a span of an already measured row. Passing it through text_out_to_screen()
+ * would wrap UTF-8 a second time by bytes and erase adjacent entries. */
+static int log_history_draw_wrapped_text(int row, int col, byte attr,
+    cptr text, int length)
 {
-    int old_wrap = text_out_wrap;
-    int old_indent = text_out_indent;
-    cptr cursor = text ? text : "";
-
-    text_out_wrap = width;
-    text_out_indent = 0;
-    Term_gotoxy(0, row);
-
-    while (highlight && highlight[0])
+#ifdef USE_SDL
+    if (log_history_grid && utf8_has_non_ascii_n(text, length))
     {
-        cptr match = strstr(cursor, highlight);
-        char prefix[1024];
-        int prefix_len;
-
-        if (!match)
-            break;
-        prefix_len = MIN((int)(match - cursor), (int)sizeof(prefix) - 1);
-        memcpy(prefix, cursor, prefix_len);
-        prefix[prefix_len] = '\0';
-        text_out_to_screen(attr, prefix);
-        text_out_to_screen(TERM_YELLOW, highlight);
-        cursor = match + strlen(highlight);
+        while (length > 0)
+        {
+            char run[256];
+            int len = utf8_safe_prefix_len(text, MIN(length, (int)sizeof(run) - 1));
+            if (!len) break;
+            memcpy(run, text, len);
+            run[len] = '\0';
+            if (!sdl_menu_grid_text_add(col, row, attr, run))
+                Term_queue_chars(col, row, len, attr, run);
+            col += utf8_display_width_n(run, len);
+            text += len;
+            length -= len;
+        }
+        return col;
     }
-
-    text_out_to_screen(attr, cursor);
-    text_out_wrap = old_wrap;
-    text_out_indent = old_indent;
+#endif
+    Term_queue_chars(col, row, length, attr, text);
+    return col + length;
 }
 
 static void log_history_draw_wrapped_combat(const log_history_entry* entry,
@@ -1657,18 +1659,32 @@ static void main_menu_blitz_intro_mobile_build(void)
 static void log_history_draw_wrapped_slice(int row, int width, byte attr,
     cptr text, cptr highlight, int first_line, int max_rows)
 {
-    if (!get_sdl_menu_bigger_font() && !sdl_touch_only_device_active()) {
-        log_history_draw_wrapped_text(row, width, attr, text, highlight);
-        return;
-    }
     cptr cursor = text;
+    int highlight_len = highlight ? (int)strlen(highlight) : 0;
+    cptr match = highlight_len ? strstr(text, highlight) : NULL;
     char line[1024];
     int index = 0, drawn = 0;
-    while (drawn < max_rows
-        && log_history_wrap_next(&cursor, width, line, sizeof(line), false))
+    while (drawn < max_rows)
     {
+        cptr start = cursor;
+        if (!log_history_wrap_next(&cursor, width, line, sizeof(line), !log_history_grid))
+            break;
         if (index++ < first_line) continue;
-        log_history_draw_wrapped_text(row + drawn++, width, attr, line, highlight);
+
+        /* Match against the whole entry so a phrase can span wrapped rows. */
+        cptr end = start + strlen(line);
+        int col = 0;
+        while (start < end)
+        {
+            while (match && match + highlight_len <= start)
+                match = strstr(match + highlight_len, highlight);
+            bool marked = match && match <= start;
+            cptr next = !match ? end : MIN(end, marked ? match + highlight_len : match);
+            col = log_history_draw_wrapped_text(row + drawn, col,
+                marked ? TERM_YELLOW : attr, start, (int)(next - start));
+            start = next;
+        }
+        ++drawn;
     }
 }
 
@@ -3509,6 +3525,9 @@ void do_cmd_messages_with_filter(int initial_filter)
         /* Clear screen */
         Term_clear();
 
+#ifdef USE_SDL
+        log_history_grid = sdl_menu_grid_text_reset(true);
+#endif
         /* Register Exit before measuring the footer: the native button and
          * zoom rail determine how much space the log and hint can use. */
         ui_menu_click_begin();
@@ -3538,8 +3557,7 @@ void do_cmd_messages_with_filter(int initial_filter)
             i = max_i;
         if (i < 0)
             i = 0;
-        int entry_line_max = (get_sdl_menu_bigger_font()
-            || sdl_touch_only_device_active()) && n > 0 ? MAX(0,
+        int entry_line_max = n > 0 ? MAX(0,
             log_history_wrapped_entry_rows(filter, i, wid) - visible_rows) : 0;
         entry_line_top = MIN(entry_line_top, entry_line_max);
 
@@ -3568,9 +3586,7 @@ void do_cmd_messages_with_filter(int initial_filter)
                 i + j, wid);
             int line_y;
 
-            bool continued = (get_sdl_menu_bigger_font()
-                || sdl_touch_only_device_active())
-                && j == 0 && wrapped_rows > visible_rows;
+            bool continued = j == 0 && wrapped_rows > visible_rows;
             int drawn_rows = continued
                 ? MIN(visible_rows, wrapped_rows - entry_line_top) : wrapped_rows;
             if (used_rows + drawn_rows > visible_rows)
@@ -3957,6 +3973,9 @@ void do_cmd_messages_with_filter(int initial_filter)
     ui_scroll_area_clear();
     ui_menu_click_clear();
 
+#ifdef USE_SDL
+    log_history_grid = sdl_menu_grid_text_reset(false);
+#endif
     SDL_free(journal);
     /* Load screen */
     sdl_pop_terminal_menu_scale();

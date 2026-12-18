@@ -23,13 +23,13 @@
       "effect": "In mischia puoi respingere un nemico di una casella, o di due se poggia i piedi sul ghiaccio. Si confrontano la tua Forza e la sua Costituzione.",
       "lore": "Nella Nirnaeth Arnoediad, Huor e Húrin sfondarono le schiere degli orchi. Davanti alla carica tonante dei signori degli Edain, il nemico arretrava incespicando.",
       "emberfall": {
-        "lore": "Sulle banchine di scarico basta sbilanciare e respingere un nemico perché perda la lotta prima del colpo successivo."
+        "lore": "Sulle piattaforme di carico, basta spostare un nemico dalla sua posizione per fargli perdere lo scontro prima del colpo successivo. Lo sbilanci e lo respingi con tutta la tua forza."
       }
     },
     "3": {
       "name": "Lancio",
-      "effect": "+1 all’attacco con le armi da lancio. Penalità di distanza dimezzate e critici più facili con i lanci. Queste armi occupano il 20% di spazio in meno nel cinturone. Puoi usare il lancio rapido con i pugnali del cinturone se non hai equipaggiato armi da mischia o se l’arma attiva è un’arma da mischia a una mano o a una mano e mezza, un’arma da lancio o un arco corto. Prima della prossima azione, il primo cambio di arma attiva è gratuito tra armi da lancio. Con Guardiano puoi anche alternare armi da mischia e da lancio o cambiare arma da mischia. Con Versatilità puoi alternare arco e arma da lancio o cambiare arco. Con entrambe le abilità, il primo cambio è gratuito per qualsiasi combinazione di armi.",
-      "lore": "Ai confini del Doriath, le sentinelle sindar di Thingol abbattevano da lontano gli intrusi con i giavellotti, prima che raggiungessero gli alberi incantati di Neldoreth.",
+      "effect": "+1 all’attacco con le armi da lancio. Penalità di distanza dimezzate e critici più facili con i lanci. Queste armi occupano il 20% di spazio in meno nel Cinturone. Puoi usare il lancio rapido con i pugnali del Cinturone se non hai equipaggiato armi da mischia o se l’arma attiva è un’arma da mischia a una mano o a una mano e mezza, un’arma da lancio o un arco corto. Prima della prossima azione, il primo cambio di arma attiva è gratuito tra armi da lancio. Con Guardiano puoi anche alternare armi da mischia e da lancio o cambiare arma da mischia. Con Versatilità puoi alternare arco e arma da lancio o cambiare arco. Con entrambe le abilità, il primo cambio è gratuito per qualsiasi combinazione di armi.",
+      "lore": "A difesa dei confini del Doriath, le sentinelle sindar di Thingol si addestravano a scagliare giavellotti con precisione mortale anche da grande distanza. Abbattevano gli intrusi prima che mettessero piede sotto gli alberi incantati di Neldoreth.",
       "emberfall": {
         "lore": "Gli esploratori del molo tenevano lame corte e giavellotti a portata di entrambe le mani, fondendo lancio, estrazione e cambio d’arma in un solo gesto provato e riprovato."
       }
@@ -37,7 +37,7 @@
     "4": {
       "name": "Maestria nelle armi inastate",
       "effect": "+2 all’attacco con armi inastate in modalità mischia. Quando attendi (z/5) o passi dal combattimento a distanza alla mischia, punti l’arma inastata per sferrare attacchi gratuiti contro i nemici che avanzano.",
-      "lore": "Alla caduta di Gondolin, la Città Celata, i lancieri di Turgon tennero ponti e strettoie, puntando le lunghe aste contro i Balrog e i loro schiavi orchi.",
+      "lore": "Alla caduta di Gondolin, la Città Celata, i lancieri della guardia di Turgon difesero ponti e strettoie grazie alla portata delle loro lunghe aste, puntate contro i Balrog e i loro schiavi orchi che avanzavano alla carica.",
       "emberfall": {
         "lore": "Un’asta lunga può sbarrare una galleria di servizio come un cancello, se tieni ferma la punta e lasci che il nemico vi corra incontro."
       }
@@ -55,21 +55,21 @@
       "effect": "Dopo aver ucciso un nemico, prosegui l’attacco contro il successivo nemico adiacente.",
       "lore": "Nei boschi del Brethil, Beleg Cúthalion falciava gli orchi. Come gli eroi della Prima Era, portava lo slancio di ogni colpo nel successivo. Non si fermava ad assaporare la vittoria e lasciava dietro di sé una scia di nemici caduti.",
       "emberfall": {
-        "lore": "Nel corridoio gremito, prolunghi il colpo nel breve varco aperto dal nemico che cade."
+        "lore": "Nel corridoio gremito, prolunghi il colpo nel breve varco aperto dal nemico che cade, prima che l’avversario successivo possa richiuderlo."
       }
     },
     "7": {
       "name": "Impalamento",
       "effect": "Trafiggi un avversario per colpire un nemico alle sue spalle. Solo con armi inastate e spadoni.",
-      "lore": "Sulle pianure in fiamme della Dagor Bragollach, i nemici erano così fitti che i Noldor ne trafiggevano due con un solo affondo di lancia.",
+      "lore": "Sulle pianure in fiamme della Dagor Bragollach, i nemici erano così fitti che un solo affondo poteva ferirne due. I lancieri dei Noldor impararono a trafiggere il primo e a piantare la punta nel successivo.",
       "emberfall": {
-        "lore": "Sulla soglia gremita, un lungo affondo attraversa la prima fila e raggiunge la seconda."
+        "lore": "Su una soglia affollata, la seconda fila non è più al sicuro della prima. Con un lungo affondo trapassi il corpo più vicino mirando al nemico che sta dietro."
       }
     },
     "8": {
       "name": "Sottigliezza",
       "effect": "Con un’arma a una mano e l’altra mano libera, la soglia base dei colpi critici in mischia diminuisce di 2.",
-      "lore": "Nelle grotte echeggianti del Nargothrond, lungo il Narog, gli schermidori tenevano una mano libera. Le loro finte trovavano il minimo spiraglio.",
+      "lore": "Nelle caverne echeggianti di Nargothrond, lungo il Narog, gli schermidori si esercitavano con una sola lama e l’altra mano libera. Le loro schivate e finte erano tanto sottili che i colpi trovavano il minimo spiraglio nella difesa avversaria.",
       "emberfall": {
         "lore": "La mano libera dà stabilità e nasconde il lieve spostamento di peso che tradisce l’affondo. La lama smette di essere metà di una coppia e diventa da sola uno strumento di precisione."
       }
@@ -87,7 +87,7 @@
       "effect": "Se nel turno precedente non ti sei mosso, ottieni un attacco gratuito quando un avversario passa da una casella adiacente a te a un’altra anch’essa adiacente.",
       "lore": "I capitani dell’Unione di Maedhros tenevano la posizione con tanta autorità che nessun nemico osava muoversi liberamente davanti a quei Noldor. Ogni servo di Morgoth che tentava di sgusciare oltre assaggiava subito il loro acciaio.",
       "emberfall": {
-        "lore": "Al crocevia, intuisci la strada del nemico e lo colpisci al passaggio senza muovere un passo."
+        "lore": "Per presidiare un crocevia devi sorvegliare anche la strada che il nemico intende prendere. Con i piedi ben piantati a terra, colpisci chiunque provi a passarti a tiro."
       }
     },
     "11": {
@@ -109,7 +109,7 @@
     "13": {
       "name": "Attacco rapido",
       "effect": "Attacco extra in mischia con -3 a Forza e Destrezza. Prima della prossima azione, il primo cambio di arma attiva è gratuito tra armi da mischia.",
-      "lore": "Alla caduta di Gondolin, nessun occhio mortale seguiva la lama di Glorfindel contro il Balrog. Ogni colpo sacrificava forza alla velocità.",
+      "lore": "Alla caduta di Gondolin, Glorfindel assalì il Balrog muovendo la lama più in fretta di quanto un occhio mortale potesse seguirla. Tanta velocità ha un prezzo. Per sferrare una raffica di fendenti bisogna sacrificare parte della forza di ogni colpo.",
       "emberfall": {
         "lore": "Smetti di cercare di chiudere ogni scambio con un unico colpo poderoso. Colpi brevi ti permettono di colpire ancora o cambiare attrezzo senza perdere il ritmo."
       }
@@ -127,13 +127,13 @@
       "effect": "Se il valore base di Mischia supera quello di Tiro con l’arco, aggiungi metà della differenza a Tiro con l’arco. Con Versatilità il bonus diventa un terzo del valore base di Mischia, arrotondato per eccesso. Il valore base comprende solo i punti investiti, prima degli attributi e degli altri bonus. Prima della prossima azione, il primo cambio di arma attiva è gratuito dalla mischia all’arco. Con Lancio puoi anche alternare armi da mischia e da lancio o cambiare arma da mischia. Con Versatilità puoi anche cambiare arma da mischia o arco.",
       "lore": "Ai margini della Cintura di Melian, Beleg Arcoforte guidava i guardiani del Doriath, che pattugliavano i lembi ombrosi della foresta con arco e spada. Era letale con la spada quanto con il grande arco. La mano avvezza allo scontro delle lame non tremava sulla corda e l’occhio esercitato a leggere ogni movimento del nemico guidava la freccia con la stessa sicurezza della spada.",
       "emberfall": {
-        "lore": "Chi veglia sulle mura non sa fin dove arriverà il pericolo e lascia che la pratica con la lama guidi il tiro lontano."
+        "lore": "Chi veglia sulle mura non sceglie se la minaccia le raggiungerà o resterà lontana. La pratica con la spada e con l’arco ti permette di sfruttare nel tiro a distanza i riflessi affinati nella mischia."
       }
     },
     "16": {
       "name": "Lancio possente",
-      "effect": "Dopo un turno passato a preparare l’arma da mischia o ad attendere, scaglia una lancia o un’accetta del cinturone contro un nemico adiacente mentre lo colpisci in mischia. Effettua due tiri d’attacco separati contro Schivata, somma i danni dei colpi a segno e tira una sola volta per la protezione. L’arma da mischia resta attiva.",
-      "lore": "Con la lama pronta, colpisci appena la lancia o la scure lascia la mano. Il nemico non ha tempo per una seconda parata.",
+      "effect": "Dopo un turno passato a preparare l’arma da mischia o ad attendere, scaglia una lancia o un’accetta del Cinturone contro un nemico adiacente mentre lo colpisci in mischia. Effettua due tiri d’attacco separati contro Schivata, somma i danni dei colpi a segno e tira una sola volta per la protezione. L’arma da mischia resta attiva.",
+      "lore": "Tieni pronta la lama e colpisci nell’istante in cui la lancia o la scure lascia la tua mano. I due colpi giungono insieme, prima che il nemico possa passare da una difesa all’altra.",
       "emberfall": {
         "lore": "Con un’arma in guardia e l’altra in equilibrio nella mano, fai giungere insieme il lancio e il fendente. Il nemico deve far fronte a due minacce in un solo istante."
       }
@@ -148,16 +148,16 @@
     },
     "21": {
       "name": "Fabbricazione di frecce",
-      "effect": "Usa '-' per migliorare le frecce fino a +3 senza cambiarne gli affissi (un turno per freccia). Ricava 3 frecce da una torcia o 6 da un bastone. Le frecce sfuse occupano il 20% di spazio in meno nello zaino.",
+      "effect": "Usa '-' per migliorare le frecce fino a +3 senza cambiarne gli affissi (un turno per freccia). Ricava 3 frecce da una torcia o 6 da un bastone. Le frecce sfuse occupano il 20% di spazio in meno nello Zaino.",
       "lore": "I Laiquendi, Elfi Verdi dell’Ossiriand, erano rinomati per la qualità delle loro frecce. Con il legno delle loro foreste intagliavano pazientemente frecce di betulla e frassino a vena dritta e le impennavano con piume delle rive del Gelion.",
       "emberfall": {
-        "lore": "Quando le faretre si svuotavano, i rinforzi non potevano aspettare il carro dei rifornimenti. Puoi ricavare aste da comuni utensili di legno e migliorare le frecce senza alterare il trattamento che hanno già ricevuto."
+        "lore": "Quando le faretre si svuotavano, le squadre di soccorso non potevano aspettare il carro dei rifornimenti. Puoi ricavare aste da comuni utensili di legno e migliorare le frecce senza alterarne il trattamento."
       }
     },
     "22": {
       "name": "Tiro a bruciapelo",
       "effect": "Se tiri contro un mostro adiacente, il bersaglio non ottiene un attacco di opportunità. Gli altri nemici adiacenti all’erta possono ancora attaccarti. Puoi attivare uno scudo rotondo con un arco corto.",
-      "lore": "Quando i Nani di Nogrod devastarono Menegroth, gli Elfi delle Mille Caverne scoccavano a bruciapelo prima che calasse il primo colpo.",
+      "lore": "Quando i Nani di Nogrod assalirono Menegroth, gli arcieri elfi impararono a tirare a bruciapelo negli stretti passaggi delle Mille Caverne. Anche quando il nemico piombava loro addosso, la freccia partiva prima che potesse colpirli.",
       "emberfall": {
         "lore": "Sul ponte affollato del traghetto, abbassare l’arco è spesso più pericoloso che tirare. Impari a tirare da vicino tenendo un piccolo scudo accanto all’arco."
       }
@@ -167,7 +167,7 @@
       "effect": "Infliggi 5 danni fissi quando l’armatura nemica assorbirebbe tutti i danni del tuo tiro con l’arco.",
       "lore": "Agli arcieri dello Hithlum non sfuggiva un varco nella maglia, una giuntura tra le piastre. Nemmeno il ferro degli Uruk-hai di Angband fermava le loro frecce.",
       "emberfall": {
-        "lore": "Anche se la punta non penetra, una giuntura rigida trasmette l’urto di una freccia ben piazzata."
+        "lore": "Anche un’armatura robusta trasmette l’urto di una freccia ben piazzata. Miri alle giunture rigide, dove l’impatto si fa sentire anche quando la punta non riesce a penetrare."
       }
     },
     "24": {
@@ -183,7 +183,7 @@
       "effect": "Se il valore base di Tiro con l’arco supera quello di Mischia, aggiungi metà della differenza a Mischia. Con Guardiano il bonus diventa un terzo del valore base di Tiro con l’arco, arrotondato per eccesso. Il valore base comprende solo i punti investiti, prima degli attributi e degli altri bonus. Prima della prossima azione, il primo cambio di arma attiva è gratuito dall’arco alla mischia. Con Lancio puoi anche alternare arco e arma da lancio o cambiare arco. Con Guardiano puoi anche cambiare arma da mischia o arco.",
       "lore": "Nei boschi del Nargothrond, Túrin Turambar portava il grande arco di Beleg e la spada nera Gurthang. Come i grandi guerrieri della Prima Era, non disdegnava alcuna arma. L’occhio dell’arciere dava sicurezza al braccio dello spadaccino.",
       "emberfall": {
-        "lore": "La distanza misurata col mirino dell’arco guida anche la lama che sguaini avanzando."
+        "lore": "Seguire i movimenti nel mirino dell’arco ti insegna a valutare le distanze anche con la lama. Passando da un’arma all’altra conservi quell’occhio per le distanze e sguaini la spada mentre avanzi."
       }
     },
     "26": {
@@ -191,23 +191,23 @@
       "effect": "I colpi critici possono rallentare temporaneamente i mostri (livello del critico contro Volontà del mostro).",
       "lore": "Nella Dagor-nuin-Giliath, la Battaglia sotto le Stelle, le schiere di Fëanor assalirono per la prima volta gli eserciti di Morgoth. Le frecce degli arcieri colpirono gambe e tendini. I nemici, lenti e zoppicanti, divennero facile preda delle spade che seguivano.",
       "emberfall": {
-        "lore": "I cacciatori delle cave miravano alle articolazioni che reggono il peso per frenare gli inseguitori."
+        "lore": "I cacciatori delle cave imparavano a riconoscere le articolazioni che reggono il peso di una creatura. Vi indirizzi la freccia per interrompere il passo del nemico e rallentarne l’inseguimento."
       }
     },
     "27": {
       "name": "Grandine mortale",
       "effect": "Le frecce infliggono danni doppi nel turno successivo all’uccisione di un nemico con una freccia.",
-      "lore": "Nella Dagor Aglareb, la grandine di frecce dei Noldor sbaragliò l’esercito degli orchi. Ogni caduto accresceva la furia della salva seguente.",
+      "lore": "Alla Dagor Aglareb una grandine di frecce sbaragliò l’esercito degli orchi. Gli arcieri dei Noldor mantenevano un ritmo di tiro micidiale. Ogni nemico caduto li spronava a incoccare e scoccare la freccia successiva con rapidità e furia ancora maggiori.",
       "emberfall": {
-        "lore": "Cadendo, il bersaglio libera la visuale e conferma la distanza, dando al tiro seguente una forza insolita."
+        "lore": "Cadendo, il bersaglio libera la visuale e conferma la distanza. Sfrutti quel breve istante di certezza per tendere l’arco e scoccare la freccia successiva con forza insolita."
       }
     },
     "28": {
       "name": "Destrezza",
       "effect": "+1 a Destrezza.",
-      "lore": "Ad Aman, alla luce dei Due Alberi, le dita agili e sicure degli arcieri noldorin appresero il canto della corda.",
+      "lore": "Ad Aman, alla luce dei Due Alberi, le dita agili e sicure dei grandi arcieri noldorin appresero per la prima volta il canto della corda dell’arco.",
       "emberfall": {
-        "lore": "Dopo ore su bersagli mobili, le mani anticipano il pensiero e restano ferme anche quando deponi l’arco."
+        "lore": "Ore di esercizio contro bersagli mobili hanno insegnato alle tue mani a correggere la mira prima ancora che tu ci pensi. La fermezza del gesto rimane anche quando deponi l’arco."
       }
     },
     "29": {
@@ -220,7 +220,7 @@
     },
     "40": {
       "name": "Scarto",
-      "effect": "+3 a Schivata se ti sei mosso nel turno precedente. Funziona solo se indossi esclusivamente armature leggere.",
+      "effect": "+3 a Schivata se ti sei mosso nel turno precedente e indossi solo un’armatura leggera.",
       "lore": "Nei boschi dell’Ossiriand, i Laiquendi sfuggivano ad artigli e lame come vento tra le foglie. Gli Elfi Verdi non stavano mai fermi abbastanza a lungo da farsi colpire dai nemici più lenti. Un’armatura pesante avrebbe rubato loro quella grazia.",
       "emberfall": {
         "lore": "Le piastre da esercizio oscillano senza ritmo e ti insegnano a spostare di continuo il peso, così che ogni colpo cada nel punto che hai appena lasciato."
@@ -229,7 +229,7 @@
     "41": {
       "name": "Blocco",
       "effect": "La protezione dello scudo raddoppia se non ti sei mosso nel turno precedente.",
-      "lore": "Ai Porti delle Falas, i Falathrim di Círdan puntarono i piedi. Le ondate di servi di Morgoth s’infransero contro il muro di ferro dei loro scudi.",
+      "lore": "Ai Porti delle Falas, i Falathrim di Círdan impararono a piantare i piedi a terra e a disporre gli scudi come un muro di ferro. La loro ferma risolutezza deviava i colpi dei servi di Morgoth che si abbattevano su di loro a ondate.",
       "emberfall": {
         "lore": "Davanti alla folla che preme, pianta i piedi e lascia che lo scudo sostenga l’urto senza agitarlo dopo ogni colpo."
       }
@@ -237,9 +237,9 @@
     "42": {
       "name": "Parata",
       "effect": "Raddoppia il bonus a Schivata dell’arma da mischia principale.",
-      "lore": "Prima dell’Oscuramento, nelle sale di Tirion, i maestri noldorin facevano della lama uno scudo che accoglieva e deviava l’acciaio nemico.",
+      "lore": "Prima dell’Oscuramento, nelle sale d’armi di Tirion, i maestri noldorin impararono a usare la lama anche come scudo. A forza di esercitarsi, intercettavano e deviavano con disinvoltura l’acciaio nemico.",
       "emberfall": {
-        "lore": "Una lieve rotazione della lama devia il filo avversario e apre la via alla risposta."
+        "lore": "Studi le piccole deviazioni che allontanano dal corpo il filo della lama avversaria. Un’arma ben posizionata può proteggerti e al tempo stesso aprire un varco per colpire."
       }
     },
     "43": {
@@ -252,7 +252,7 @@
     },
     "44": {
       "name": "Salto",
-      "effect": "Salta oltre voragini e trappole se nel turno precedente ti sei mosso verso di esse. Non funziona con posatoi e ragnatele.",
+      "effect": "Puoi saltare oltre baratri e trappole se nel turno precedente ti sei mosso nella loro direzione. Non funziona con i posatoi e le ragnatele.",
       "lore": "Fuggendo dal Dorthonion dopo la Dagor Bragollach, Beren superò i baratri d’un balzo. Con la rincorsa, un guerriero agile supera pericoli che intrappolerebbero un animo più cauto, ma l’audacia da sola non basta sempre.",
       "emberfall": {
         "lore": "Le passerelle spezzate insegnarono agli operai a misurare il salto e regolare il passo prima del ciglio. Con il passo giusto, superi il pericolo con un balzo."
@@ -263,13 +263,13 @@
       "effect": "La velocità aumenta dopo una corsa pressappoco nella stessa direzione per almeno 3 caselle se indossi solo armature leggere, altrimenti per almeno 4.",
       "lore": "I messaggeri del Beleriand correvano senza tregua dallo Hithlum al Nargothrond. Trovato il ritmo, ogni falcata accresceva l’instancabile velocità dei Primogeniti.",
       "emberfall": {
-        "lore": "Su una via sgombra, un passo in linea col precedente ti porta più veloce di tante partenze affrettate."
+        "lore": "Il ritmo si stabilizza quando ogni falcata segue la linea della precedente. Su una via sgombra, risparmiare così le forze ti permette di correre più in fretta che con una serie di scatti affannosi."
       }
     },
     "46": {
       "name": "Attacco sul fianco",
-      "effect": "Attacco gratuito contro un avversario quando passi da una casella adiacente a lui a un’altra anch’essa adiacente. Funziona solo se indossi esclusivamente armature leggere.",
-      "lore": "A ovest del Doriath, i fuorilegge di Túrin aggiravano la preda. Nelle loro imboscate i colpi giungevano dal lato meno atteso.",
+      "effect": "Se indossi solo un’armatura leggera e ti sposti fra due caselle adiacenti allo stesso avversario, ottieni un attacco gratuito contro di lui.",
+      "lore": "Nelle terre selvagge a ovest del Doriath, i fuorilegge della banda di Túrin tendevano imboscate. Aggiravano la guardia del nemico per colpirlo di fianco, dal lato che meno si aspettava.",
       "emberfall": {
         "lore": "Invece di arretrare in linea retta, ti sposti di lato restando a portata dell’avversario. Con un equipaggiamento leggero, la lama segue subito i piedi mentre superi di lato la guardia nemica."
       }
@@ -277,7 +277,7 @@
     "47": {
       "name": "Uso dell’armatura pesante",
       "effect": "[Xd1] di protezione extra solo contro i danni fisici, esclusi gli attacchi elementali. X = peso totale dell’armatura in libbre / 15. +1 a Schivata con corpetti di maglia e usberghi.",
-      "lore": "Alleati dei Noldor, i Nani dei Monti Azzurri portavano senza piegarsi le maglie e le piastre di Belegost. Il loro stesso peso diventava un baluardo.",
+      "lore": "Gli alleati nani dei Noldor erano famosi per come combattevano senza piegarsi sotto il peso delle maglie e delle piastre forgiate nelle grandi fucine di Belegost. Per i Nani dei Monti Azzurri, la massa stessa dell’armatura diventava un baluardo.",
       "emberfall": {
         "lore": "Gli armaioli ti hanno insegnato a ricevere i colpi sulle superfici più robuste senza perdere la libertà di girarti. Così il peso dell’armatura ti protegge invece di essere soltanto un fardello."
       }
@@ -287,7 +287,7 @@
       "effect": "Una volta per round, contrattacchi gratuitamente se l’avversario ti manca con un margine di almeno 10 + il peso della tua arma in libbre, arrotondato per eccesso.",
       "lore": "All’assedio di Angband, il Re Supremo Fingon attendeva paziente che l’avversario si sporgesse troppo. La spada rispondeva fulminea a ogni colpo mancato.",
       "emberfall": {
-        "lore": "Quando il colpo si allunga troppo, la lama lascia scoperta la guardia e apre la via alla risposta."
+        "lore": "Un colpo mancato lascia l’arma troppo protesa per proteggere chi la impugna. Aspetti che l’avversario si sbilanci e fai passare la tua risposta nel varco che si apre."
       }
     },
     "49": {
@@ -308,7 +308,7 @@
     },
     "60": {
       "name": "Travestimento",
-      "effect": "Dimezza il bonus per individuarti dei nemici svegli ma ignari che ti hanno in linea di vista.",
+      "effect": "Dimezza il bonus che i nemici svegli ma ignari ottengono per individuarti quando sei nella loro linea di vista.",
       "lore": "Per entrare ad Angband, Beren e Lúthien presero le sembianze del lupo mannaro Draugluin e di Thuringwethil, la vampira dalle ali di pipistrello. Un buon travestimento inganna gli sguardi distratti.",
       "emberfall": {
         "lore": "Nelle officine inferiori, un operaio che sembra indaffarato può stare quasi ovunque senza destare sospetti. Nascondi la fretta e sfumi i contorni della sagoma. Una guardia distratta darà per scontato che tu sia al lavoro."
@@ -319,15 +319,15 @@
       "effect": "Il bonus a Mischia è pari alla tua Furtività contro le creature non all’erta e i mostri ingannati dal Canto del travestimento.",
       "lore": "Sugli altipiani del Dorthonion, i fuorilegge di Barahir colpivano i servi di Morgoth dall’ombra. La sorpresa guidava le lame meglio della lotta aperta.",
       "emberfall": {
-        "lore": "Avvicinati senza tradire l’istante in cui inizia lo scontro e il silenzio guiderà il colpo."
+        "lore": "Ti avvicini senza tradire il momento in cui inizierai lo scontro. Contro una creatura che non si è ancora accorta del pericolo, la silenziosità dei movimenti guida un colpo preciso."
       }
     },
     "62": {
       "name": "Colpo crudele",
       "effect": "I colpi critici possono confondere i mostri (livello del critico contro Volontà del mostro). Se un oggetto equipaggiato ti conferisce questa abilità, accelera il contatore della profondità minima quanto il Richiamo delle profondità, anche con l’abilità disattivata.",
-      "lore": "Nelle fosse di Thangorodrim i servi di Morgoth appresero le arti oscure del dolore. Un colpo a un nervo o a una giuntura sconvolge i sensi.",
+      "lore": "Nelle fosse di Thangorodrim i servi di Morgoth appresero le più oscure arti del dolore. Un colpo ben assestato a un nervo o a un’articolazione può far vacillare e disorientare il nemico, sopraffatto dall’agonia.",
       "emberfall": {
-        "lore": "I carcerieri annotavano con cura spaventosa dove il dolore confonde la mente, e gli strumenti che custodiscono quel sapere possono imporre una fretta più cupa."
+        "lore": "I carcerieri catalogavano con cura spaventosa i punti più sensibili al dolore. Sai che ferirne uno può confondere i pensieri del nemico, anche se gli strumenti che racchiudono quel sapere possono imporre una fretta più cupa."
       }
     },
     "63": {
@@ -351,7 +351,7 @@
       "effect": "Fuori dalla vista dei nemici, +10 a Furtività per far abbassare loro la guardia.",
       "lore": "Dopo il disastro della Nirnaeth Arnoediad, i superstiti del popolo di Haleth svanirono nei boschi del Brethil. Una volta fuori vista, restavano così immobili che persino i cacciatori più attenti ne perdevano le tracce e abbandonavano l’inseguimento.",
       "emberfall": {
-        "lore": "Fuori vista, spezza il ritmo della corsa, trattieni il respiro e lascia che il cacciatore dubiti."
+        "lore": "Fuori dalla vista di chi ti insegue, spezzi il ritmo che si aspetta di seguire. Trattieni il respiro e resti immobile finché il dubbio non si fa strada nella mente di chi ti cerca."
       }
     },
     "66": {
@@ -359,7 +359,7 @@
       "effect": "+1 a Destrezza.",
       "lore": "Prima del sorgere del Sole, sotto le stelle, i Primogeniti calcavano la giovane terra, agili e silenziosi come ombre nei boschi del Beleriand.",
       "emberfall": {
-        "lore": "Imparare a posare il piede dove il suolo non cede né scricchiola ha reso agile tutto il corpo."
+        "lore": "Ti eserciti a posare ogni piede dove il suolo non cede né scricchiola. Quel controllo rende tutto il corpo più silenzioso e anche più rapido."
       }
     },
     "80": {
@@ -372,8 +372,8 @@
     },
     "81": {
       "name": "Attacco mirato",
-      "effect": "Bonus di +Percezione/2 all’attacco se hai passato il turno precedente.",
-      "lore": "Come il falco che sorvola l’Ard-galen, i saggi guerrieri della Prima Era attendevano immobili di scorgere il varco che la fretta nasconde.",
+      "effect": "Bonus di +Percezione/2 all’attacco se hai aspettato nel turno precedente.",
+      "lore": "Come il falco che volteggia sull’Ard-galen, i guerrieri più saggi della Prima Era sapevano attendere. Un istante di osservazione prima di colpire rivelava varchi invisibili a un occhio frettoloso e rendeva l’attacco di una precisione micidiale.",
       "emberfall": {
         "lore": "Una pausa per osservare spalle, piedi e angolo dell’arma dà sicurezza al prossimo colpo."
       }
@@ -383,7 +383,7 @@
       "effect": "Vedi i nemici appena oltre il limite della luce. +5 per individuare creature invisibili.",
       "lore": "Dalle cime del Crissaegrim, le grandi aquile di Manwë spiavano il regno di Morgoth. Non sfuggiva loro ombra al limite della luce di una torcia né il luccichio di una creatura celata da un incantesimo.",
       "emberfall": {
-        "lore": "Sul confine incerto della luce, un lieve tremolio tradisce un corpo nascosto."
+        "lore": "La luce raramente finisce di colpo come crede una sentinella inesperta. Osservi i movimenti ai suoi margini e le lievi increspature che tradiscono un corpo nascosto."
       }
     },
     "83": {
@@ -405,9 +405,9 @@
     "85": {
       "name": "Flagello",
       "effect": "Bonus a tutti i tiri di competenza contro un tipo di nemico a scelta. Il bonus aumenta con il numero di nemici di quel tipo uccisi.",
-      "lore": "Fingon fu il flagello degli orchi del Dor-lómin, Túrin quello dei servi di Morgoth. Ogni incontro svelava un’abitudine, una debolezza in più.",
+      "lore": "Fingon fu il flagello degli orchi del Dor-lómin, Túrin quello dei servi di Morgoth nelle terre selvagge. Lottando a lungo contro lo stesso nemico ne impari ogni abitudine e debolezza, diventando più letale a ogni incontro.",
       "emberfall": {
-        "lore": "Studi con pazienza un tipo di nemico. Annoti dove guarda, come si volta e cosa la fa esitare, e verifichi e integri gli appunti a ogni incontro."
+        "lore": "Studi con pazienza un tipo di nemico. Annoti dove guarda, come si volta e cosa lo fa esitare. A ogni incontro verifichi e integri i tuoi appunti."
       }
     },
     "86": {
@@ -423,23 +423,23 @@
       "effect": "Rileva a ogni turno i nemici che non vedi. Per l’identificazione la Percezione vale il doppio e la Grazia continua a contare una sola volta.",
       "lore": "Melian la Maia ascoltava i sussurri della sua Cintura attorno al Doriath. Tutto vibra, dal passo di un nemico che non vedi alla nota tenue di un incanto.",
       "emberfall": {
-        "lore": "Nelle gallerie d’ispezione un passo giunge più lontano della voce, e indizi altrettanto lievi rivelano la natura di un oggetto."
+        "lore": "Le gallerie d’ispezione furono progettate perché il rumore di un passo arrivasse più lontano di una voce. Impari a distinguere quei deboli echi e a riconoscere la fattura di un oggetto da indizi altrettanto lievi."
       }
     },
     "88": {
       "name": "Maestro cacciatore",
       "effect": "+1 all’attacco per ogni mostro dello stesso tipo già ucciso (massimo Percezione/2).",
-      "lore": "Celegorm cavalcò con Oromë il Cacciatore a Valinor e poi cacciò con Huan nello Himlad. Ogni preda gli insegnava a conoscere meglio la successiva.",
+      "lore": "Celegorm cavalcò con Oromë il Cacciatore nelle foreste di Valinor e poi cacciò nelle valli dello Himlad con Huan al fianco. Un cacciatore come lui conosce intimamente le abitudini della preda. Ogni uccisione approfondisce quel sapere e rende lo scontro successivo più rapido e sicuro.",
       "emberfall": {
         "lore": "La prima caccia rivela cosa sa fare la bestia, le altre quando lo farà. Il ricordo di ogni preda abbattuta ti aiuta a piazzare il colpo successivo."
       }
     },
     "89": {
       "name": "Grazia",
-      "effect": "+1 a Grazia. +6,0 qt di capacità del cinturone.",
+      "effect": "+1 a Grazia. +6,0 qt di capacità del Cinturone.",
       "lore": "Sei benedetto come i prediletti dei Valar nelle Terre Immortali, dove le aquile di Manwë recavano notizie e la luce degli Alberi avvolgeva ogni cosa di una grazia senza pari nella Terra di Mezzo. Con attenzione ed equilibrio, porti più armi pronte all’uso senza che cinghie, foderi o manici intralcino i tuoi movimenti.",
       "emberfall": {
-        "lore": "Ordinare il cinturone senza guardare ha accordato mani e attenzione per tenere più attrezzi a portata di mano."
+        "lore": "Mettere in ordine un Cinturone affollato di attrezzi senza guardare ha affinato la coordinazione fra mano e mente. Ora puoi tenere più oggetti pronti all’uso con la stessa facilità."
       }
     },
     "90": {
@@ -447,7 +447,7 @@
       "effect": "Quando disinneschi una trappola adatta, ne modifichi il meccanismo. Non ti danneggia più, ma i mostri che la attraversano possono attivarla. Più ampio è il margine di successo, più difficile sarà per i nemici accorgersi della modifica o annullarla.",
       "lore": "I Noldor rivolgevano le trappole del Nemico contro di lui. Chi sa far tacere un meccanismo può ridargli voce e decidere chi risparmiare. La trappola risparmia la mano che ne conosce il segreto e tradisce chi si fida delle vecchie abitudini.",
       "emberfall": {
-        "lore": "Cambia ciò che la macchina riconosce come bersaglio e le sue parti pericolose lavoreranno per te."
+        "lore": "Una trappola è una macchina che riconosce il proprio bersaglio con criteri molto semplici. Puoi cambiare quei criteri lasciando che le parti pericolose continuino a funzionare a tuo vantaggio."
       }
     },
     "100": {
@@ -461,7 +461,7 @@
     "101": {
       "name": "Canalizzazione",
       "effect": "Identifica automaticamente bastoni e corni. Dimezza il costo in Voce dei corni. Puoi canalizzare cariche senza rischi.",
-      "lore": "A Valinor i Maiar insegnarono agli Eldar a guidare il flusso degli incanti. Così bastoni e corni liberano la loro potenza senza scariche incontrollate.",
+      "lore": "A Valinor i Maiar aiutarono gli Eldar a incanalare il flusso degli incanti attraverso gli oggetti da loro creati. Chi padroneggia quest’arte comprende d’istinto i segreti di bastoni e corni e può trarne potere senza rischiare le scariche incontrollate che minacciano gli inesperti.",
       "emberfall": {
         "lore": "Un canale sovraccarico può consumare chi lo usa quanto la riserva, ma tu sai trarre energia da bastoni e corni senza correre questo rischio nascosto."
       }
@@ -471,7 +471,7 @@
       "effect": "Con il 50% dei PV o meno, +1 a Forza, Destrezza e Grazia. Con il 25% dei PV o meno, +3 a tutti e tre gli attributi.",
       "lore": "A Nan Dungortheb, assalito dalla progenie di Ungoliant, Beren non disperò. Sull’orlo dell’abisso il guerriero ferito trova nuova forza, agilità e risolutezza.",
       "emberfall": {
-        "lore": "Quando le riserve si esauriscono, il dolore concentra forza, velocità e lucidità sulla sopravvivenza."
+        "lore": "Quando le riserve si esauriscono, smetti di sprecare energie in tutto ciò che non serve a tenerti in vita. Il dolore restringe le tue scelte e concentra forza, velocità e lucidità su ciò che resta da fare."
       }
     },
     "103": {
@@ -479,7 +479,7 @@
       "effect": "Uccidere un nemico in mischia spaventa tutti i nemici visibili. Le tue ferite non influiscono sul loro morale.",
       "lore": "Cavalcando da solo, Fingolfin attraversò l’Anfauglith fino ai cancelli di Angband. La sua ira mise in fuga le schiere di Morgoth. Quando un guerriero simile abbatte un nemico, il terrore coglie tutti i presenti e nemmeno le sue ferite ridanno loro coraggio.",
       "emberfall": {
-        "lore": "Un colpo mortale deciso toglie a chi guarda ogni speranza che le tue ferite avrebbero potuto dargli."
+        "lore": "Un colpo mortale e deciso può porre fine anche ad altri scontri. Lo assesti con calcolata sicurezza, perché i nemici che ti osservano non traggano coraggio dalle tue ferite."
       }
     },
     "104": {
@@ -495,7 +495,7 @@
       "effect": "Resistenza a paura, confusione, stordimento e allucinazioni. La fame aumenta a 1/3 del ritmo normale.",
       "lore": "Fra tutti i signori degli Uomini, solo Húrin Thalion sfidò Morgoth faccia a faccia e sopportò senza piegarsi ventotto anni di tormenti sul Thangorodrim. Tale volontà sostiene il corpo oltre i suoi normali limiti e protegge la mente dal terrore e dallo smarrimento.",
       "emberfall": {
-        "lore": "Le procedure d’emergenza, divenute istinto, ti fanno agire nonostante paura, smarrimento e bisogni del corpo."
+        "lore": "I registri d’emergenza insegnano a separare la paura, lo smarrimento e i bisogni del corpo dal compito da svolgere. Ripeti gli esercizi finché diventano istinto e riesci ad agire anche in condizioni che altrimenti ti sopraffarebbero."
       }
     },
     "106": {
@@ -503,13 +503,13 @@
       "effect": "Pronuncia un solenne giuramento in cambio di una ricompensa. Infrangerlo avrà conseguenze.",
       "lore": "Sul Taniquetil Fëanor e i figli chiamarono Manwë e Varda a testimoni e invocarono su di sé le tenebre eterne in caso di spergiuro. Un simile voto rafforza chi lo rispetta e porta alla rovina chi lo infrange.",
       "emberfall": {
-        "lore": "I custodi non possono controllare ogni decisione che prendi nelle profondità. Il patto scritto vincola il loro aiuto alla condotta promessa e stabilisce un prezzo se manchi alla parola data."
+        "lore": "I Custodi non possono controllare ogni decisione che prendi nelle profondità. Il patto scritto vincola il loro aiuto alla condotta promessa e stabilisce un prezzo se manchi alla parola data."
       }
     },
     "107": {
       "name": "Tempra",
       "effect": "Conferisce un livello di resistenza al veleno. Dimezza il rischio di contagio e raddoppia l’intervallo tra le penalità della malattia, portandolo a 300 turni del giocatore.",
-      "lore": "Sui passi degli Ered Gorgoroth il popolo di Haleth resistette al veleno della stirpe di Ungoliant. Un corpo temprato resiste a veleni e febbri delle profondità.",
+      "lore": "Sui passi degli Ered Gorgoroth il popolo di Haleth resistette al veleno della stirpe di Ungoliant. Per vigore naturale o lunga esposizione, il corpo impara a resistere sia al veleno sia alle febbri debilitanti delle profondità.",
       "emberfall": {
         "lore": "Il lavoro presso i pozzetti contaminati ti ha irrobustito contro veleni e febbri dell’acqua stagnante e delle provviste guaste."
       }
@@ -525,62 +525,62 @@
     "109": {
       "name": "Maestà",
       "effect": "Riduce il morale dei nemici della metà della differenza fra la tua Volontà e la loro.",
-      "lore": "Nelle sale di Menegroth, Thingol Mantogrigio, il più alto e nobile dei Figli di Ilúvatar, spegneva con la sola presenza il coraggio degli animi minori.",
+      "lore": "Nelle sale di Menegroth, Thingol Mantogrigio era il più alto e nobile di tutti i Figli di Ilúvatar. A chi possiede una simile maestà basta la sola presenza per spegnere negli animi più deboli il coraggio e la voglia di combattere.",
       "emberfall": {
         "lore": "Nella crisi, la tua voce suona come se tutto fosse già deciso e gli incerti dubitano di poterti resistere."
       }
     },
     "110": {
       "name": "Costituzione",
-      "effect": "+1 a Costituzione. +6,0 qt di capacità dello zaino.",
+      "effect": "+1 a Costituzione. +6,0 qt di capacità dello Zaino.",
       "lore": "Le colonne di Menegroth, scolpite dai Nani di Belegost, resistettero a guerre e dolori fino alla rovina del Doriath. Le fatiche ti hanno insegnato a marciare e combattere con più peso.",
       "emberfall": {
-        "lore": "Lunghe riparazioni con lo zaino pieno ti hanno dato resistenza per carichi maggiori in viaggio e in battaglia."
+        "lore": "Lunghe riparazioni con lo Zaino pieno ti hanno dato resistenza per carichi maggiori in viaggio e in battaglia."
       }
     },
     "120": {
       "name": "Fabbro d’armi",
-      "effect": "Crea armi alla forgia. Piccolo bonus all’identificazione delle armi. Una volta appresa, finché resta attiva, questa abilità aggiunge metà del tuo valore permanente di Destrezza alla tua capacità di forgiare per ogni progetto.",
+      "effect": "Crea armi alla forgia. Piccolo bonus all’identificazione delle armi. Se l’hai appresa e la tieni attiva, questa abilità aggiunge metà della tua Destrezza permanente all’Arte della forgia per ogni progetto.",
       "lore": "I maestri di Nogrod forgiarono Angrist, il coltello di Curufin che tagliava il ferro come legno verde. Chi forgia un’arma la conosce a colpo d’occhio.",
       "emberfall": {
-        "lore": "Dal metallo grezzo alla lama bilanciata, ogni passaggio insegna a leggere il lavoro di un altro fabbro."
+        "lore": "Impari a passare dal metallo grezzo a una lama ben bilanciata, verificando a ogni fase che sia adatta all’uso previsto. Così riconosci più facilmente anche la fattura delle armi altrui."
       }
     },
     "121": {
       "name": "Fabbro d’armature",
-      "effect": "Crea armature alla forgia. Piccolo bonus all’identificazione delle armature. Una volta appresa, finché resta attiva, questa abilità aggiunge metà del tuo valore permanente di Forza alla tua capacità di forgiare per ogni progetto.",
+      "effect": "Crea armature alla forgia. Piccolo bonus all’identificazione delle armature. Se l’hai appresa e la tieni attiva, questa abilità aggiunge metà della tua Forza permanente all’Arte della forgia per ogni progetto.",
       "lore": "I Nani di Belegost forgiarono l’Elmo di Drago del Dor-lómin per Azaghâl, la cui maglia resistette al fuoco di Glaurung. Forgiando armature impari come ogni anello e ogni piastra assorbono l’urto di un colpo e riconosci al tatto la qualità di qualsiasi armatura.",
       "emberfall": {
-        "lore": "L’armatura cede alle giunture e forgiarla insegna a distribuire l’urto e riconoscere la buona fattura."
+        "lore": "Un’armatura cede alle giunture prima che sulle superfici lucide. Forgiarla ti insegna a distribuire l’urto sulle giunture e a riconoscere se un altro fabbro ha fatto altrettanto."
       }
     },
     "122": {
       "name": "Orefice",
-      "effect": "Crea anelli, amuleti, corni e fonti di luce e identificali automaticamente. Piccolo bonus all’identificazione dei gioielli. Una volta appresa, finché resta attiva, questa abilità aggiunge metà del tuo valore permanente di Grazia alla tua capacità di forgiare per ogni progetto.",
-      "lore": "Nelle officine segrete del Nargothrond i Noldor crearono il Nauglamír. L’orefice riconosce subito gioielli, cristalli e recipienti di luce.",
+      "effect": "Crea anelli, amuleti, corni e fonti di luce e identificali automaticamente. Piccolo bonus all’identificazione dei gioielli. Se l’hai appresa e la tieni attiva, questa abilità aggiunge metà della tua Grazia permanente all’Arte della forgia per ogni progetto.",
+      "lore": "Nelle officine segrete di Nargothrond gli artefici dei Noldor lavorarono gemme e metalli preziosi per creare il Nauglamír. L’arte dell’orefice comprende anelli e collane, ma anche cristalli e recipienti di luce. Chi la conosce ne riconosce subito i frutti.",
       "emberfall": {
         "lore": "Le sottili montature regolano il flusso di energia negli strumenti portatili della macchina. Impari a incastonare gemme, modellare anelli e plasmare i recipienti che trasportano luce o voce."
       }
     },
     "123": {
       "name": "Incantamento",
-      "effect": "Crea oggetti {speciali} e determina gli incantamenti degli oggetti. Piccolo bonus all’identificazione. Una volta appresa, finché resta attiva, questa abilità aggiunge metà del tuo valore permanente di Grazia alla tua capacità di forgiare per ogni progetto.",
+      "effect": "Crea oggetti {speciali} e riconosci gli incantamenti presenti sugli oggetti. Piccolo bonus all’identificazione. Se l’hai appresa e la tieni attiva, questa abilità aggiunge metà della tua Grazia permanente all’Arte della forgia per ogni progetto.",
       "lore": "Come Telchar di Nogrod, il più grande fabbro dei Nani, intessi potere nella materia stessa e distingui gli incanti nascosti nelle opere altrui.",
       "emberfall": {
         "lore": "Una sequenza precisa di materiali e segni dà nuove virtù agli oggetti comuni e si legge anche nelle opere altrui."
       }
     },
     "124": {
-      "name": "Competenza",
-      "effect": "Dimezza il tempo di forgiatura. Forgiare non costa più esperienza né punti attributo. Una volta appresa, finché resta attiva, questa abilità aggiunge metà del tuo valore permanente di Destrezza alla tua capacità di forgiare per ogni progetto.",
-      "lore": "Curufin, il più abile dei figli di Fëanor, plasmava il metallo con apparente noncuranza. Gli bastavano istanti dove altri faticavano per ore.",
+      "name": "Perizia",
+      "effect": "Dimezza il tempo di forgiatura. Forgiare non costa più esperienza né punti attributo. Se l’hai appresa e la tieni attiva, questa abilità aggiunge metà della tua Destrezza permanente all’Arte della forgia per ogni progetto.",
+      "lore": "Curufin, il più abile dei figli di Fëanor nelle arti manuali, plasmava il metallo con tale rapidità e facilità da sembrare quasi incurante. Una simile perizia consente al fabbro di lavorare senza sprechi e compiere in pochi istanti ciò che ad altri costa ore di fatica.",
       "emberfall": {
-        "lore": "Preparare ogni passaggio prima di scaldare il metallo risparmia correzioni, tempo e fatica."
+        "lore": "Prepari ogni operazione prima di scaldare il metallo, evitando correzioni inutili e lavori da rifare. Così risparmi tempo e ti sottrai ai sacrifici personali che la forgiatura richiederebbe."
       }
     },
     "125": {
       "name": "Arte dei manufatti",
-      "effect": "Crea manufatti altamente personalizzati. Grande bonus all’identificazione degli oggetti. Una volta appresa, finché resta attiva, questa abilità aggiunge metà del tuo valore permanente di Grazia alla tua capacità di forgiare per ogni progetto.",
+      "effect": "Crea manufatti altamente personalizzati. Grande bonus all’identificazione degli oggetti. Se l’hai appresa e la tieni attiva, questa abilità aggiunge metà della tua Grazia permanente all’Arte della forgia per ogni progetto.",
       "lore": "Nel Reame Beato Fëanor creò gli inimitabili Silmaril e palantíri. Tale maestria svela il segreto di ogni opera e permette di creare pezzi unici.",
       "emberfall": {
         "lore": "I migliori trattati insegnano i principi con cui creare un manufatto unico senza ripetere un modello di bottega."
@@ -588,7 +588,7 @@
     },
     "126": {
       "name": "Capolavoro",
-      "effect": "Crea oggetti oltre il normale limite di difficoltà. Ogni punto di difficoltà in eccesso ti costa in modo permanente un punto base di Arte della forgia. Una volta appresa, finché resta attiva, questa abilità aggiunge metà del tuo valore permanente di Grazia alla tua capacità di forgiare per ogni progetto.",
+      "effect": "Crea oggetti oltre il normale limite di difficoltà. Ogni punto di difficoltà in eccesso ti costa in modo permanente un punto base dell’Arte della forgia. Se l’hai appresa e la tieni attiva, questa abilità aggiunge metà della tua Grazia permanente all’Arte della forgia per ogni progetto.",
       "lore": "Come i maestri della Prima Era, il fabbro riversa nell’opera parte della propria essenza. L’impossibile prende forma e l’artefice ne esce fiaccato.",
       "emberfall": {
         "lore": "Un progetto oltre i metodi consueti costa parte della maestria che lo rende possibile."
@@ -614,9 +614,9 @@
     "129": {
       "name": "Riforgiatura",
       "effect": "Ripara oggetti danneggiati alla forgia, restaura ponti danneggiati o aggiungi un prefisso mancante a un oggetto trovato. La difficoltà di riforgiatura è pari a 1,5 volte l’aumento di difficoltà.",
-      "lore": "Dopo la battaglia i pazienti artigiani di Nogrod raddrizzavano maglie e riaffilavano le lame. Un oggetto trovato poteva migliorare senza essere rifatto da capo.",
+      "lore": "Dopo dure battaglie, i pazienti artigiani di Nogrod raddrizzavano le maglie piegate, riaffilavano le lame e arricchivano di nuove virtù i pezzi più pregiati. Un fabbro che conosce quest’arte può riparare ciò che si è guastato nelle profondità o migliorare l’equipaggiamento trovato senza rifarlo da capo.",
       "emberfall": {
-        "lore": "Cerca prima ciò che ancora regge e potrai restaurare l’attrezzo o il ponte, o ampliare un oggetto salvando il lavoro precedente."
+        "lore": "Per riparare qualcosa, cominci cercando ciò che è ancora intatto. Puoi restaurare un attrezzo malconcio o una campata spezzata, oppure perfezionare un oggetto trovato conservando il lavoro di chi l’ha creato."
       }
     },
     "140": {
@@ -626,12 +626,12 @@
         "name": "Canto di Solen",
         "lore": "Fai risuonare l’allarme di evacuazione codificato negli antichi registri dei segnali. I suoi toni ascendenti convincono il nemico che il passaggio è perduto e resta solo la fuga."
       },
-      "lore": "Sulle note del Lai di Leithian, dove Lúthien invocò le stelle, canti Varda, Regina delle Stelle. Ad Angband il suo nome metteva in fuga i servi di Morgoth col ricordo della luce rinnegata."
+      "lore": "Sulle note eteree del Lai di Leithian, dove Lúthien invocò le stelle, intoni un inno a Varda, Regina delle Stelle. Il suo nome era la parola più temuta nelle fosse di Angband. Bastava udirlo per mettere in fuga i servi di Morgoth, che non sopportavano il ricordo della luce sacra a cui avevano rinunciato."
     },
     "141": {
       "name": "Canto della sfida",
       "effect": "Riduce la Volontà e la Furtività dei nemici di Canto/5 ciascuna. Li fa infuriare e li spinge ad attaccare senza cautela.",
-      "lore": "La tua voce riprende la sfida di Fingolfin a Morgoth alle porte di Angband. I nemici si lanciano incauti come lupi impazziti al corno del cacciatore.",
+      "lore": "La tua voce riprende i versi audaci con cui Fingolfin sfidò Morgoth alle porte di Angband, tramandati dagli antichi canti. La melodia di sfida fa infuriare i nemici più deboli, che si lanciano in battaglia senza alcuna cautela, come lupi impazziti al suono del corno del cacciatore.",
       "emberfall": {
         "lore": "Il ritmo aspro con cui le squadre si sfidavano sopra il frastuono del pozzo fa scordare ai nemici prudenza e furtività e li spinge a una risposta avventata."
       }
@@ -639,7 +639,7 @@
     "142": {
       "name": "Canto delle profondità",
       "effect": "Rivela gradualmente i passaggi e le camere circostanti a partire dalle zone esplorate.",
-      "lore": "I sapienti elfi di Nargothrond adattarono i canti profondi dei Nani di Nogrod e Belegost, sui Monti Azzurri. A quelle note gravi la pietra confida le sue vie segrete.",
+      "lore": "Nelle caverne di Nargothrond i sapienti elfi adattarono i canti profondi e sonori dei Nani, che echeggiavano nelle sale di Nogrod e Belegost sui Monti Azzurri. Intrecci note gravi che parlano alla pietra stessa e la convincono a svelare le vie segrete che si snodano nelle tenebre.",
       "emberfall": {
         "lore": "L’eco dell’antico canto di sondaggio dei condotti vuoti disegna una mappa che si espande dai passaggi conosciuti."
       }
@@ -655,15 +655,15 @@
     "144": {
       "name": "Canto del silenzio",
       "effect": "Attutisce i suoni, rendendo più difficile per i nemici individuarti o chiamare rinforzi.",
-      "lore": "Come Lúthien tra Doriath e Angband, tessi attorno a te un velo di silenzio. L’oscurità stessa sembra inghiottire le grida del nemico.",
+      "lore": "Come l’incanto che celò il passaggio di Lúthien per i regni ombrosi fra Doriath e Angband, le tue note sommesse tessono attorno a te un velo di silenzio. Ogni suono si smorza al suo interno, l’udito dei nemici vacilla e l’oscurità stessa sembra inghiottire le loro grida.",
       "emberfall": {
-        "lore": "Toni opposti soffocano nel pozzo di servizio tanto il passo rivelatore quanto il grido d’aiuto."
+        "lore": "Intoni suoni opposti che si annullano a vicenda nel pozzo di servizio. Mantieni quel silenzio intorno a te mentre avanzi, soffocando tanto il passo che ti tradirebbe quanto il grido d’aiuto."
       }
     },
     "145": {
       "name": "Canto emostatico",
       "effect": "Arresta immediatamente le emorragie e accelera di molto la guarigione naturale.",
-      "lore": "A Tol Galen, l’isola verde dell’Adurant, Beren e Lúthien vissero in pace dopo il ritorno dalla morte. I dolci lamenti degli Elfi chiudevano le ferite e ravvivavano le carni stanche.",
+      "lore": "Le tue dolci cadenze riecheggiano i lamenti di guarigione degli Elfi di Tol Galen, l’Isola Verde nel fiume Adurant, dove Beren e Lúthien vissero in pace dopo il ritorno dalla morte. Quelle melodie serbano memoria della rinascita, chiudono le ferite e restituiscono vita alle carni stanche.",
       "emberfall": {
         "lore": "La pulsazione costante dei canti dell’infermeria guida il corpo dalla ferita fresca alla lenta guarigione."
       }
@@ -679,7 +679,7 @@
     "147": {
       "name": "Canto degli Alberi",
       "effect": "+1 al raggio d’illuminazione con Canto da 0 a 5, +2 da 6 a 11, +3 da 12 a 18 e così via. Le creature dell’oscurità possono subire stordimento o ferite (contro Volontà).",
-      "lore": "A Valinor si mescolavano l’argento di Telperion e l’oro di Laurelin. Morgoth e Ungoliant distrussero i Due Alberi, ma la loro luce vive nel canto e brucia le creature delle tenebre.",
+      "lore": "Canti dei Due Alberi di Valinor, Telperion d’argento e Laurelin d’oro, la cui luce congiunta illuminava il Reame Beato prima che Morgoth e Ungoliant li distruggessero. Il ricordo di quello splendore sacro vive nel canto e brucia le creature delle tenebre.",
       "emberfall": {
         "lore": "La melodia che regola le lampade diffonde la luce accumulata su un’area più vasta. A mano a mano che padroneggi il canto, il bagliore cresce fino a causare dolore alle creature che dipendono dall’oscurità."
       }
@@ -694,7 +694,7 @@
     },
     "149": {
       "name": "Canto della strage",
-      "effect": "I colpi critici in mischia uccidono il nemico se gli restano al massimo 2 volte il tuo punteggio di Canto in PV.",
+      "effect": "I colpi critici in mischia uccidono il nemico se i suoi PV sono pari o inferiori a 2 volte il tuo punteggio di Canto.",
       "lore": "Nella Nirnaeth Arnoediad i figli di Hador cantarono lottando fino alla morte per coprire la ritirata di Turgon. Il cupo inno di guerra degli Edain porta con sé la certezza della morte e suggella il destino di chi subisce una grave ferita a tempo col canto.",
       "emberfall": {
         "lore": "Il ritmo marziale accorda il colpo all’istante in cui la guardia cede e rende fatale una ferita profonda."
@@ -703,7 +703,7 @@
     "150": {
       "name": "Canto della rivelazione",
       "effect": "Effettua un tiro di Canto a ogni turno per rivelare mostri e oggetti vicini. +1d5 all’identificazione degli oggetti rivelati, trasportati o equipaggiati.",
-      "lore": "A Tol-in-Gaurhoth Sauron cantò per mettere a nudo il tradimento. Rivolgi le sue note penetranti contro le tenebre e strappi all’ombra i suoi segreti.",
+      "lore": "Adatti le note penetranti del canto di stregoneria con cui Sauron, a Tol-in-Gaurhoth, cantò di segreti svelati e tradimenti messi a nudo. Rivolgi quei temi contro le tenebre stesse. La tua voce squarcia ombra e inganno finché nulla rimane nascosto.",
       "emberfall": {
         "lore": "Invii un segnale di ricerca nelle camere circostanti e ascolti la risposta. I corpi in movimento e gli oggetti lavorati restituiscono echi diversi, che ne rivelano la posizione e i particolari della struttura."
       }
@@ -711,7 +711,7 @@
     "151": {
       "name": "Canto degli elfi",
       "effect": "+1 a Grazia. +1 a Schivata con Canto da 0 a 7, +2 da 8 a 15, +3 da 16 a 24 e così via.",
-      "lore": "Nei lamenti per il fratricidio di Alqualondë si intrecciano dolore e bellezza. Canti le rive di Valinor e le acque stellate di Eldamar, avvolto nella grazia dei Giorni Antichi.",
+      "lore": "Evochi l’antica magia del Reame Beato, come nei lamenti per il fratricidio sulle rive di Alqualondë, in cui dolore e bellezza sono inseparabili. Canti le rive senza tempo di Valinor e le acque stellate di Eldamar. La grazia dei Giorni Antichi ti avvolge come un manto luminoso.",
       "emberfall": {
         "lore": "La melodia fluida degli esercizi di equilibrio dà ai movimenti, senza limitarli, la sicurezza di un ritmo familiare."
       }
@@ -719,7 +719,7 @@
     "152": {
       "name": "Canto della fermezza",
       "effect": "+Canto/2 a Volontà. [2d2] di protezione contro tutti i danni.",
-      "lore": "Davanti a Sauron, Finrod Felagund cantò la fiducia intatta e la forza di una torre in piedi. La sua voce resistette alla marea oscura come le mura di Gondolin.",
+      "lore": "Nel suo grande duello di canti con Sauron, Finrod Felagund cantò la fiducia incrollabile e la forza di una torre salda. Anche sotto l’assalto del potere di Sauron la sua voce resistette alla marea oscura, un baluardo di volontà saldo come le mura di Gondolin.",
       "emberfall": {
         "lore": "Il ritmo che univa le squadre sotto le scosse di una pompa guasta rinsalda la mente e protegge il corpo."
       }
@@ -744,9 +744,9 @@
     "155": {
       "name": "Canto della frantumazione",
       "effect": "Frantuma le armi e le armature dei nemici e persino i corpi delle creature di pietra, indebolendone attacchi e difese. Si resiste con la Volontà.",
-      "lore": "Davanti alle torri di Tol-in-Gaurhoth il canto di Lúthien abbatté le mura. Le tue dissonanze lacerano il ferro e disfano l’acciaio di armi e armature.",
+      "lore": "Davanti alle torri di Tol-in-Gaurhoth, il canto di potere di Lúthien fece crollare le mura. Con le stesse note dissonanti canti di fratture e lacerazioni, di ferro squarciato e acciaio disfatto. Sotto l’assalto del suono si indeboliscono le armi e le armature dei nemici.",
       "emberfall": {
-        "lore": "Alla nota che fa vibrare la materia contro sé stessa, le dissonanze ripetute sconnettono armi, armature e corpi di pietra."
+        "lore": "Trovi la nota che fa vibrare una struttura solida contro sé stessa. Le dissonanze ripetute indeboliscono armi, armature e persino i corpi di pietra."
       }
     },
     "156": {
@@ -768,15 +768,15 @@
     "158": {
       "name": "Canto della contesa",
       "effect": "Sfida un nemico a un duello di voci. Se perde, subisce penalità durature a Volontà, Furtività, Schivata e Armatura.",
-      "lore": "A Tol-in-Gaurhoth i canti di Finrod Felagund e Sauron si scontrarono come eserciti. Sfida così una voce nemica e il suo spirito resterà scosso se vacilla.",
+      "lore": "A Tol-in-Gaurhoth i versi di Finrod Felagund e Sauron si scontrarono in un grande duello di canti. Le loro potenti melodie si alternavano come le sorti di una battaglia. Sfidi un nemico alla stessa contesa di voci. Se il suo spirito vacilla, ne esce scosso e indebolito.",
       "emberfall": {
         "lore": "La tua risposta svela le debolezze della voce rivale e la sconfitta mina a lungo la fiducia e le difese dell’avversario."
       }
     },
     "159": {
       "name": "Canto del lamento",
-      "effect": "Riduce permanentemente i punti vita del bersaglio, i danni che infligge e la sua determinazione.",
-      "lore": "Dalle lacrime di Nienna per Arda ferita alla Noldolantë di Maglor per i caduti, raccogli il dolore delle ere. Il suo peso schiaccia lo spirito del nemico e ne svuota le membra.",
+      "effect": "Riduce permanentemente i PV del bersaglio, i danni che infligge e la sua determinazione.",
+      "lore": "Intrecci un lamento profondo come le lacrime di Nienna per Arda ferita o le note dolenti della Noldolantë composta da Maglor per i caduti. Fai gravare su un nemico a tua scelta tutto il dolore accumulato nei secoli, tanto da schiacciarne lo spirito e togliere vigore alle sue membra.",
       "emberfall": {
         "lore": "La melodia discendente ricorda ogni fatica senza sollievo e grava sul corpo e sul coraggio dell’avversario scelto oltre l’ultima nota."
       }
@@ -786,25 +786,25 @@
       "effect": "Immunità a paura, allucinazioni, trance, furia, stordimento e confusione. Ricompensa di missione.",
       "emberfall": {
         "name": "Debito del richiamo",
-        "lore": "Il registro ritrovato dei custodi fissa in te un ritmo che né il panico né lo smarrimento né le emozioni imposte possono turbare."
+        "lore": "Un registro ritrovato dei Custodi lega le tue reazioni a un ritmo interiore stabile. Né il panico né lo smarrimento né gli stati d’animo imposti possono più turbare quel punto di riferimento."
       },
-      "lore": "Sulle rive di Araman, Mandos annunciò lacrime senza misura ai Noldor in esilio. Chi porta già quella sentenza non trema davanti a terrori minori."
+      "lore": "Porti su di te la Sentenza di Mandos, la terribile profezia pronunciata sulle rive di Araman mentre i Noldor partivano per l’esilio. Benché preannunciasse lacrime senza misura, quella sentenza tempra una volontà incrollabile. Chi è già condannato non trema davanti a terrori minori."
     },
     "161": {
       "name": "Forgia di Aulë",
-      "effect": "Puoi superare il valore effettivo di Arte della forgia di un ammontare pari al massimo al doppio del valore base. Ogni 2 punti di difficoltà in eccesso costano 1 punto base di Arte della forgia. Il costo si arrotonda per eccesso. Sostituisce Capolavoro. Ricompensa di missione.",
+      "effect": "Il limite di difficoltà aumenta fino al valore effettivo dell’Arte della forgia più il doppio del suo valore base. Ogni 2 punti di difficoltà oltre il limite normale costano 1 punto base dell’Arte della forgia, arrotondando il costo per eccesso. Sostituisce Capolavoro. Ricompensa di missione.",
       "emberfall": {
         "name": "Forgia di Korren",
         "lore": "Le precise istruzioni del registro della grande forgia permettono un’opera oltre i consueti limiti di sicurezza al prezzo di parte del tuo sapere."
       },
-      "lore": "Aulë il Fabbro, sommo artefice dei Valar, plasmò Arda e creò in segreto i Nani sotto le montagne. Il suo fuoco innalza l’arte mortale oltre i limiti consueti."
+      "lore": "Attingi al fuoco creativo di Aulë il Fabbro, sommo artefice fra i Valar, che plasmò la materia stessa di Arda e creò in segreto i Nani sotto le montagne. La sua benedizione concede a un fabbro mortale una maestria che supera ogni limite ordinario."
     },
     "162": {
       "name": "Giuramento di pietà",
       "effect": "+1 a Grazia. Infrangi il giuramento se ferisci un Uomo o un Elfo visibile.",
-      "lore": "A Nargothrond Finrod Felagund strinse amicizia con Beren, onorando il legame dei popoli liberi. Una dolce grazia accompagna chi giura di risparmiare Uomini ed Elfi. Basta ferirne uno per infrangere il giuramento.",
+      "lore": "Presti il Giuramento di pietà nello spirito della compassione di Finrod Felagund, che a Nargothrond strinse amicizia con Beren onorando il legame fra tutti i popoli liberi. Una dolce grazia accompagna chi giura di risparmiare Uomini ed Elfi. Il giuramento è fragile e basta ferirne uno per infrangerlo.",
       "emberfall": {
-        "lore": "Il patto di soccorso antepone la vita alla vittoria rapida e ti aiuta solo finché risparmi chi protegge."
+        "lore": "Registri un patto di soccorso che antepone le persone alla via più rapida per la vittoria. Riceverai aiuto finché ti asterrai dal nuocere a coloro che il patto protegge."
       },
       "broken": "L’eco della tua pietà è ormai uno scherno. Il tuo Giuramento di pietà è infranto per sempre, a testimonianza della compassione che hai rinnegato in quest’era.",
       "death": "Hai lasciato questo mondo, ma resta memoria dei tuoi ultimi atti. Si ricorderà che giurasti compassione e scegliesti la crudeltà."
@@ -812,9 +812,9 @@
     "163": {
       "name": "Giuramento del silenzio",
       "effect": "+1 a Destrezza. Infrangi il giuramento se intoni un canto qualsiasi.",
-      "lore": "I guerrieri attraversavano il Beleriand senza lamenti né canti, risparmiando le forze in silenzio. Tale disciplina tempra il corpo ed esige che la voce taccia.",
+      "lore": "Presti il Giuramento del silenzio con la stessa cupa fermezza dei guerrieri che sopportarono le lunghe marce attraverso il Beleriand senza lamenti né canti, risparmiando le forze in silenzio. Tale disciplina tempra il corpo ma esige che la voce taccia del tutto.",
       "emberfall": {
-        "lore": "Prometti di attraversare le officine senza unire la voce ai segnali e i tuoi gesti si affinano finché non canti."
+        "lore": "Prometti di attraversare le officine senza unire la voce ai segnali che si sovrappongono. La disciplina rende più precisi i tuoi gesti, ma nessun canto è compatibile con la promessa."
       },
       "broken": "Un solo suono ha soffocato il profondo silenzio che giurasti di custodire. Un attimo di debolezza in quest’era ha infranto per sempre il tuo Giuramento del silenzio.",
       "death": "Hai lasciato questo mondo. Al posto di un’impresa, un suono vuoto conclude la tua storia e lascia il ricordo di una volontà fugace quanto una parola."
@@ -826,23 +826,23 @@
         "effect": "+1 a Costituzione. Infrangi il giuramento se sali scale normali senza un seme dell’alba. Fanno eccezione le scale di ritorno dalle Officine Sommerse.",
         "lore": "Il patto di discesa aumenta la tua resistenza a condizione di recuperare una cella di energia prima di risalire per le vie ordinarie."
       },
-      "lore": "Sul Taniquetil Fëanor giurò di non arretrare mai nella ricerca dei Silmaril. Il Giuramento del ferro dà la resistenza delle montagne, ma fuggire tradisce la parola data.",
+      "lore": "Stringi il Giuramento del ferro, saldo come il voto di Fëanor sul Taniquetil di non arretrare né cedere mai nella ricerca dei Silmaril. Chi si lega a questo giuramento acquista la resistenza delle montagne e deve affrontare ogni pericolo senza esitare, perché fuggire significa tradire la parola data.",
       "broken": "Hai abbandonato il tuo grande scopo. Il Giuramento del ferro è infranto per sempre, prova che in quest’era hai scelto la fuga invece del destino.",
       "death": "Hai lasciato il mondo dopo essere fuggito al tuo destino. Il ricordo della tua volontà venuta meno all’ultima prova oscurerà quello della tua forza."
     },
     "165": {
-      "name": "Dono di pietà di Nienna",
+      "name": "Dono di misericordia di Nienna",
       "effect": "Fino a +10 a Furtività in base alla quota di mostri risparmiati, calcolata come 10 × (visti - uccisi) / visti. Ricompensa di missione.",
       "emberfall": {
-        "name": "Dono di pietà di Ilyra",
+        "name": "Dono di misericordia di Ilyra",
         "lore": "Il registro dei soccorsi conta sia le vite risparmiate sia le minacce superate e la moderazione rende il passo più silenzioso tra le creature delle profondità."
       },
       "lore": "Nienna, Vala della compassione, piange ogni ferita del mondo. Le sue lacrime insegnano la saggezza e la quieta forza della pietà, alleggerendo il passo di chi risparmia una vita."
     },
     "166": {
       "name": "Giuramento del fabbro",
-      "effect": "+5 ad Arte della forgia. Infrangi il giuramento se raccogli armi o armature fabbricate da altri.",
-      "lore": "Tra gli artefici noldorin, Curufin e i suoi portavano solo armi forgiate dalle proprie mani. Quella fedeltà all’arte dava loro una maestria senza pari.",
+      "effect": "+5 all’Arte della forgia. Infrangi il giuramento se raccogli armi o armature fabbricate da altri.",
+      "lore": "Con il Giuramento del fabbro segui l’esempio dei grandi artefici noldorin, fieri soltanto delle opere delle proprie mani. Curufin e i suoi disdegnavano di portare armi che non avessero forgiato loro stessi. Tale dedizione dà una maestria irraggiungibile per chi si affida al lavoro altrui.",
       "emberfall": {
         "lore": "Affidi la discesa al tuo lavoro e il patto sostiene la tua arte finché lasci dove sono armi e armature altrui."
       },
@@ -852,7 +852,7 @@
     "167": {
       "name": "Giuramento del cuore valoroso",
       "effect": "+1 a Forza. Infrangi il giuramento se ferisci un nemico visibile in fuga.",
-      "lore": "Nella Nirnaeth Húrin Thalion combatté senza tregua, ma l’onore dell’eroe vieta di colpire chi fugge. Così il suo braccio si rafforza contro chi resiste.",
+      "lore": "Con il Giuramento del cuore valoroso difendi l’onore di eroi come Húrin Thalion, che combatté senza tregua sul campo della Nirnaeth. Simili guerrieri considerano disonorevole colpire un nemico in fuga. Quel codice di valore rafforza il loro braccio contro chi rimane a combattere.",
       "emberfall": {
         "lore": "Prometti di affrontare la resistenza e risparmiare chi fugge, anche alle soglie di una facile vittoria. Finché mantieni la parola, la tua forza in battaglia ha uno scopo chiaro."
       },
@@ -862,7 +862,7 @@
     "168": {
       "name": "Flagello dei mostri unici",
       "effect": "+3 all’attacco e a Schivata contro i mostri unici. Ricompensa di missione.",
-      "lore": "Prima di affrontare Carcharoth alle porte di Angband, Beren studiò le abitudini del più potente dei lupi. Contro un nemico unico il sapere è una lama affilata.",
+      "lore": "Possiedi il sapere del cacciatore che sfrutta le debolezze di grandi e terribili nemici. Prima di affrontare Carcharoth alle porte di Angband, Beren studiò le abitudini del più potente lupo mai esistito. Contro nemici unici come lui, l’esperienza conquistata a fatica diventa un’arma affilata quanto una lama.",
       "emberfall": {
         "lore": "Un custode ti dà accesso ai fascicoli sui nemici unici che sconfissero le squadre precedenti. Impari a conoscere le loro abitudini peculiari abbastanza da sfruttarle sia in attacco sia in difesa."
       }
@@ -870,7 +870,7 @@
     "169": {
       "name": "Giuramento della luce",
       "effect": "+1 al raggio d’illuminazione. Infrangi il giuramento se equipaggi un oggetto che riduce la tua luce.",
-      "lore": "Fedeli ai Due Alberi, i Noldor tennero accese le stelle di Varda persino nell’ombra di Angband. Rifiuta ciò che offusca il tuo splendore e crescerà il fuoco interiore.",
+      "lore": "Con il Giuramento della luce ti consacri alla memoria dei Due Alberi, come i fedeli Noldor che tennero accese le stelle di Varda persino nelle tenebre più profonde di Angband. Rifiuti ogni oggetto che offuscherebbe il tuo splendore. Finché onori il giuramento, il tuo fuoco interiore arde più vivo contro l’ombra che avanza.",
       "emberfall": {
         "lore": "Giuri di portare un segnale limpido nelle profondità e il patto ravviva la tua luce finché l’equipaggiamento non la oscura."
       },

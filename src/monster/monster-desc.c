@@ -373,12 +373,17 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
     else
     {
         cptr original = r_name + r_ptr->name;
-        cptr name = canonical ? original : monster_display_name(r_idx);
+        cptr name;
+        if (canonical)
+            name = original;
+        else if (context == MON_DESC_LOG && !(r_ptr->flags1 & RF1_UNIQUE) && !(mode & 0x02))
+            name = monster_log_name(r_idx, (mode & 0x08) != 0);
+        else
+            name = monster_display_name(r_idx);
         bool english = canonical
             || streq(context == MON_DESC_UI ? ui_language() : log_language(), "en");
         cptr article = "";
-        /* Translated names stand alone. Don't guess an article from their
-         * first byte, or attach English articles to translated messages. */
+        /* Only the English template names need an English article. */
         if (english && name == original && !(r_ptr->flags1 & RF1_UNIQUE))
             article = (mode & 0x08) ? (is_a_vowel(name[0]) ? "an " : "a ") : "the ";
         if (!max) return;

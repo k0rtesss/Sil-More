@@ -152,6 +152,20 @@ static void check_touch_panels(void)
     SDL_SetRenderClipRect(g_state.renderer,NULL);
     capture("touch-profile");
 }
+static char footer_words[192];
+static int footer_word_count;
+SDL_Texture* __real_sdl_ui_text_texture(TTF_Font*,cptr,SDL_Color,int*,int*);
+SDL_Texture* __wrap_sdl_ui_text_texture(TTF_Font* font,cptr text,
+    SDL_Color color,int* width,int* height)
+{
+    SDL_Texture* texture=__real_sdl_ui_text_texture(font,text,color,width,height);
+    if(footer_capture) {
+        fixture_assert(texture && text && *text);
+        if(footer_word_count++) SDL_strlcat(footer_words," ",sizeof(footer_words));
+        SDL_strlcat(footer_words,text,sizeof(footer_words));
+    }
+    return texture;
+}
 static void check_touch_footer(void)
 {
     SDL_strlcpy(fixture_id,"touch-footer-safe-area",sizeof(fixture_id));
@@ -168,7 +182,7 @@ static void check_touch_footer(void)
     tutorial_panel_part=0; tutorial_panel_parts=1;
     SDL_Rect previous_clip={screen.x,screen.y,screen.w,screen.h-24};
     SDL_SetRenderClipRect(g_state.renderer,&previous_clip);
-    footer_glyph_count=0; footer_capture=true;
+    footer_glyph_count=footer_word_count=0; footer_words[0]='\0'; footer_capture=true;
     sdl_touch_tutorial_draw_footer(&screen,false,false);
     footer_capture=false;
     SDL_Rect restored_clip;
@@ -176,7 +190,10 @@ static void check_touch_footer(void)
     fixture_assert(SDL_RenderClipEnabled(g_state.renderer));
     fixture_assert(restored_clip.h==previous_clip.h && restored_clip.y==previous_clip.y);
     SDL_SetRenderClipRect(g_state.renderer,NULL);
-    fixture_assert(footer_glyph_count>=9);
+    /* A touch-only device has one prompt, without keyboard shortcuts.
+     * Verify the complete text and that every measured word was drawn. */
+    fixture_assert(!strcmp(footer_words,"Tap for next page"));
+    fixture_assert(footer_glyph_count==footer_word_count);
     int px=sdl_ui_role_font_px(SDL_UI_FONT_BODY);
     TTF_Font *font=sdl_touch_tutorial_font_for_height(px);
     float bottom_pad=MAX(8*fixture_density,8);
@@ -287,7 +304,7 @@ def main():
              "sdl_touch_only_device_active", "sdl_touch_only_mobile_device_active",
              "sdl_get_layout_screen_rect", "sdl_overlay_pane_anchor_rect", "SDL_GetDisplayContentScale",
              "sdl_terminal_menu_font_px", "sdl_mobile_lifecycle_handle_event",
-             "sdl_touch_tutorial_device_available", "SDL_RenderTexture"]
+             "sdl_touch_tutorial_device_available", "sdl_ui_text_texture", "SDL_RenderTexture"]
     exe = OUT / "check.exe"
     subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0", "-g",
                     "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source), "@" + str(response),

@@ -15,6 +15,7 @@ OUT = ROOT / "scripts/output/desktop-input-check"
 
 HARNESS = r'''
 #include "angband.h"
+#include "ui/ui-language.h"
 #include <assert.h>
 #define sdl_prompt_desktop_startup_input_device test_prompt
 #include "sdl/core/sdl-init.c"
@@ -108,19 +109,67 @@ static void decisions(void)
 }
 static void key(SDL_Keycode keycode)
 {
-    SDL_Event event = {0}; event.type = SDL_EVENT_KEY_DOWN;
+    SDL_Event event;
+    SDL_zero(event);
+    event.type = SDL_EVENT_KEY_DOWN;
     event.key.key = keycode; assert(SDL_PushEvent(&event));
 }
 static void button(Uint8 which)
 {
-    SDL_Event event = {0}; event.type = SDL_EVENT_GAMEPAD_BUTTON_DOWN;
+    SDL_Event event;
+    SDL_zero(event);
+    event.type = SDL_EVENT_GAMEPAD_BUTTON_DOWN;
     event.gbutton.button = which; assert(SDL_PushEvent(&event));
 }
 static void click(float x, float y)
 {
-    SDL_Event event = {0}; event.type = SDL_EVENT_MOUSE_BUTTON_DOWN;
+    SDL_Event event;
+    SDL_zero(event);
+    event.type = SDL_EVENT_MOUSE_BUTTON_DOWN;
     event.button.button = SDL_BUTTON_LEFT;
     event.button.x = x; event.button.y = y; assert(SDL_PushEvent(&event));
+}
+extern Uint32 expected_glyph;
+extern int dialog_lines;
+static void select_controller(void)
+{
+    key(SDLK_DOWN); key(SDLK_SPACE); key(SDLK_DOWN); key(SDLK_RETURN);
+}
+static void localized_dialogs(void)
+{
+    const struct { cptr code; Uint32 glyph; } cases[] = {
+        {"ja", 0x3042}, {"ko", 0xd55c}, {"zh", 0x4f60}
+    };
+    const char* labels[] = {
+        "A controller is connected.", "Would you like to switch to controller input?",
+        "Switch to Controller", "Keep Mouse + Keyboard",
+        "[ ] Remember the choice", "[x] Remember the choice",
+        "Change later: Options > Input Options > Input UI."
+    };
+    ANGBAND_DIR_HELP = "lib/help";
+    for (size_t i = 0; i < N_ELEMENTS(cases); ++i) {
+        bool remember;
+        ui_set_language(cases[i].code);
+        assert(streq(ui_language(), cases[i].code));
+        if (language_has_full_translation(ui_language())) {
+            for (size_t j = 0; j < N_ELEMENTS(labels); ++j)
+                assert(!streq(ui_text(labels[j]), labels[j]));
+        }
+        expected_glyph = cases[i].glyph;
+        dialog_lines = 0;
+        SDL_FlushEvents(SDL_EVENT_FIRST, SDL_EVENT_LAST);
+        select_controller();
+        assert(sdl_prompt_desktop_startup_input_device(&remember)
+            == SDL_STARTUP_DEVICE_DESKTOP_CONTROLLER);
+        /* Six labels are drawn for each of the four keystrokes, including
+         * both states of the checkbox. */
+        assert(remember && dialog_lines >= 4 * 6);
+        /* Closing a prompt must not invalidate any borrowed cache entry. */
+        sdl_story_font_cache_clear();
+    }
+    expected_glyph = 0;
+    ui_set_language("en");
+    puts("Desktop controller prompt: Japanese, Korean and Chinese glyph coverage: PASS");
 }
 static void dialog(void)
 {
@@ -136,7 +185,7 @@ static void dialog(void)
     assert(pad);
     sdl_gamepad_init(); assert(g_gamepad_state.pad_count > 0);
     SDL_FlushEvents(SDL_EVENT_FIRST, SDL_EVENT_LAST);
-    key(SDLK_DOWN); key(SDLK_SPACE); key(SDLK_DOWN); key(SDLK_RETURN);
+    select_controller();
     assert(sdl_prompt_desktop_startup_input_device(&remember)
         == SDL_STARTUP_DEVICE_DESKTOP_CONTROLLER);
     assert(remember);
@@ -155,6 +204,7 @@ static void dialog(void)
     assert(sdl_prompt_desktop_startup_input_device(&remember)
         == SDL_STARTUP_DEVICE_DESKTOP);
     assert(!remember);
+    localized_dialogs();
     SDL_FlushEvents(SDL_EVENT_FIRST, SDL_EVENT_LAST);
     assert(SDL_DetachVirtualJoystick(pad));
     assert(sdl_prompt_desktop_startup_input_device(&remember)
@@ -164,6 +214,10 @@ static void dialog(void)
 }
 int main(void)
 {
+#ifdef _WIN32
+    /* Send glyph assertion failures to the test log, never a modal dialog. */
+    _set_error_mode(_OUT_TO_STDERR);
+#endif
     setbuf(stdout, NULL);
     log_set_level(LOG_WARN);
     assert(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_GAMEPAD));
@@ -171,6 +225,7 @@ int main(void)
     decisions();
     sdl_config_set_defaults(&config);
     dialog();
+    ui_language_cleanup();
     TTF_Quit(); SDL_Quit();
     return 0;
 }
@@ -180,9 +235,27 @@ LAYOUT = r'''#include <assert.h>
 
 #include "sdl/main-sdl-private.h"
 static bool test_present(SDL_Renderer* renderer);
+Uint32 expected_glyph;
+int dialog_lines;
+static SDL_Surface* test_blended(TTF_Font* font, const char* text, size_t len, SDL_Color color)
+{
+    if (expected_glyph) {
+        const char* p = text;
+        size_t remaining = len ? len : strlen(text);
+        assert(TTF_FontHasGlyph(font, expected_glyph));
+        while (remaining) {
+            Uint32 cp = SDL_StepUTF8(&p, &remaining);
+            assert(TTF_FontHasGlyph(font, cp));
+        }
+        ++dialog_lines;
+    }
+    return TTF_RenderText_Blended(font, text, len, color);
+}
+#define TTF_RenderText_Blended test_blended
 #define SDL_RenderPresent test_present
 #include "sdl/core/sdl-layout.c"
 #undef SDL_RenderPresent
+#undef TTF_RenderText_Blended
 static bool test_present(SDL_Renderer* renderer)
 {
     static int frames;

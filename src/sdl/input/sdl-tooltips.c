@@ -381,11 +381,6 @@ static const sdl_tooltip_semantic_rule sdl_tooltip_semantic_rules[] = {
     { "select", TERM_UMBER },
 };
 
-static bool sdl_tooltip_semantic_word_char(char ch)
-{
-    return (unsigned char)ch >= 0x80 || isalnum((unsigned char)ch) || ch == '_' || ch == '-';
-}
-
 static void sdl_object_tooltip_semantic_attrs(cptr text, byte* attrs,
     size_t attrs_len)
 {
@@ -402,6 +397,13 @@ static void sdl_object_tooltip_semantic_attrs(cptr text, byte* attrs,
     {
         size_t best_len = 0;
         byte best_attr = TERM_WHITE;
+        cptr before = text + pos;
+        if (((unsigned char)text[pos] & 0xc0) == 0x80
+            || (pos && utf8_is_word_char(SDL_StepBackUTF8(text, &before))))
+        {
+            ++pos;
+            continue;
+        }
 
         for (int i = 0; i < (int)N_ELEMENTS(sdl_tooltip_semantic_rules); ++i)
         {
@@ -411,12 +413,11 @@ static void sdl_object_tooltip_semantic_attrs(cptr text, byte* attrs,
 
             if (len <= best_len || pos + len > text_len)
                 continue;
-            if (pos > 0 && sdl_tooltip_semantic_word_char(text[pos - 1]))
-                continue;
             if (SDL_strncasecmp(text + pos, phrases[i], len) != 0)
                 continue;
+            cptr after = text + pos + len;
             if (pos + len < text_len
-                && sdl_tooltip_semantic_word_char(text[pos + len]))
+                && utf8_is_word_char(SDL_StepUTF8(&after, NULL)))
             {
                 continue;
             }

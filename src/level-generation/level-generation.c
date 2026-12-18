@@ -199,7 +199,8 @@ bool cave_gen(void)
                  quest_lottery_winner, p_ptr->quest_vault_used, p_ptr->varda_quest);
     {
         char detail[160];
-        strnfmt(detail, sizeof(detail), "%dx%d map, %d blocks, %d room attempts",
+        cptr plan = "%dx%d map, %d blocks, %d room attempts";
+        strnfmt(detail, sizeof(detail), ui_text(plan),
             p_ptr->cur_map_hgt, p_ptr->cur_map_wid, l, room_attempts);
         level_gen_screen_set_stage(LEVEL_GEN_STAGE_PLANNING, detail);
     }

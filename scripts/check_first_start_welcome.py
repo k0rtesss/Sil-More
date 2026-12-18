@@ -255,8 +255,9 @@ static void check_every_locale(void)
         assert(play(sequence, N_ELEMENTS(sequence)) && saves == 1);
         sdl_config_load_app_options(settings_path);
         expect_settings(code, code, TUTORIAL_MODE_EXTENDED, false, false, true);
-        const char* content = (streq(code, "ru") || streq(code, "uk") || streq(code, "bg"))
-            ? code : "en";
+        const char* content = "en";
+        for (size_t j = 0; j < N_ELEMENTS(full_translations); ++j)
+            if (streq(code, full_translations[j])) content = code;
         assert(streq(monster_language(), content));
         assert(streq(character_language(), content));
         assert(streq(item_language(), content));
@@ -319,6 +320,9 @@ def main():
         keys = welcome_translation_keys()
         declaration = "static const char* welcome_keys[] = {\n" + ",\n".join(
             json.dumps(key, ensure_ascii=False) for key in keys) + "\n};"
+        from check_ui_translation import FULL_TRANSLATIONS
+        declaration += "\nstatic const char* full_translations[] = {" + ", ".join(
+            json.dumps(code) for code in sorted(FULL_TRANSLATIONS)) + "};"
         source.write_text(HARNESS.replace("/* WELCOME_TRANSLATION_KEYS */", declaration), encoding="utf-8")
         response = scratch / "objects.rsp"
         response.write_text("\n".join(f'"{name}"' for name in objects

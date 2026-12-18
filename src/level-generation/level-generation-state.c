@@ -3,6 +3,7 @@
 #include "angband.h"
 #include "level-generation/level-generation-internal.h"
 #include "cave/cave-fixtures.h"
+#include "ui/ui-language.h"
 
 /*
  * Note that Level generation is *not* an important bottleneck,
@@ -220,6 +221,9 @@ void level_gen_screen_append_list_item(char* buf, size_t buflen,
 void level_gen_screen_build_partition_summary(char* total_buf,
     size_t total_buflen, char* types_buf, size_t types_buflen)
 {
+    cptr summary = "Partitions: %d total, %d type%s";
+    cptr pending = "Partitions: (pending)";
+    cptr breakdown = "Type mix: %s";
     int mode_counts[QUAD_MODE_BIG_CAVE + 1] = {0};
     int total = MIN(current_partition_count, 25);
     int distinct = 0;
@@ -231,7 +235,7 @@ void level_gen_screen_build_partition_summary(char* total_buf,
 
     if (total <= 0)
     {
-        SDL_strlcpy(total_buf, "Partitions: (pending)", total_buflen);
+        SDL_utf8strlcpy(total_buf, ui_text(pending), total_buflen);
         return;
     }
 
@@ -246,8 +250,9 @@ void level_gen_screen_build_partition_summary(char* total_buf,
             distinct++;
     }
 
-    strnfmt(total_buf, total_buflen, "Partitions: %d total, %d type%s",
-        total, distinct, (distinct == 1) ? "" : "s");
+    cptr translated = ui_text(summary);
+    strnfmt(total_buf, total_buflen, translated, total, distinct,
+        (translated == summary && distinct != 1) ? "s" : "");
 
     for (int mode = QUAD_MODE_ROOMY; mode <= QUAD_MODE_BIG_CAVE; ++mode)
     {
@@ -256,8 +261,11 @@ void level_gen_screen_build_partition_summary(char* total_buf,
         if (mode_counts[mode] <= 0)
             continue;
 
-        strnfmt(item, sizeof(item), "%d %s", mode_counts[mode],
-            level_gen_partition_mode_name((quadrant_mode_t)mode));
+        cptr type = level_gen_partition_mode_name((quadrant_mode_t)mode);
+        if (translated == summary)
+            strnfmt(item, sizeof(item), "%d %s", mode_counts[mode], type);
+        else
+            strnfmt(item, sizeof(item), "%s: %d", ui_text(type), mode_counts[mode]);
         level_gen_screen_append_list_item(types_buf, types_buflen, item);
     }
 
@@ -265,7 +273,7 @@ void level_gen_screen_build_partition_summary(char* total_buf,
     {
         char mix[256];
 
-        strnfmt(mix, sizeof(mix), "Type mix: %s", types_buf);
+        strnfmt(mix, sizeof(mix), ui_text(breakdown), types_buf);
         SDL_strlcpy(types_buf, mix, types_buflen);
     }
 }

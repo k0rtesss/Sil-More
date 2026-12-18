@@ -88,6 +88,29 @@ def check_catalogues():
                     "GK411", "bound by the Oath of Fëanor", "bound by the Furnace Covenant"):
             assert key in names, (code, key)
         assert names["GK411"] != names["K411"], code
+        if code in ("ja", "ko", "zh"):
+            for kind in ("item", "arrow", "bottle", "gem", "herb", "food", "torch", "weapon",
+                         "pair", "boots", "bow", "metal", "horn", "ring", "staff", "helm",
+                         "lamp", "shield", "mask", "axe", "spear", "jewel"):
+                assert names.get("count:" + kind), (code, kind)
+        if "proper_initials" in catalogue:
+            proper = catalogue["proper_initials"]
+            assert len(set(proper)) == len(proper) and all(word and " " not in word for word in proper)
+        if code == "fi":
+            assert {"Fëanorin", "Caedrenin"}.issubset(catalogue["proper_initials"])
+        if code == "tr":
+            for kind in ("Ring", "Amulet", "Staff", "Gem", "Horn", "Potion", "Herb", "Easter Egg"):
+                assert names["P:" + kind] and "|" not in names[kind]
+            for key, value in names.items():
+                if re.fullmatch(r"G?K\d+", key):
+                    possessed = names[key.replace("K", "P")]
+                    assert possessed.strip() and "|" not in value + possessed, key
+        if code == "ro":
+            for key in names:
+                if re.fullmatch(r"K\d+", key):
+                    assert names["P" + key[1:]] in {"a", "al", "ai", "ale"}, key
+                if re.fullmatch(r"GP\d+", key):
+                    assert "GK" + key[2:] in names and names[key] in {"a", "al", "ai", "ale"}, key
         for key, text in names.items():
             assert text and all(text.split("|")) and text.count("|") <= 2, (code, key)
             template = re.fullmatch(r"G?[AE]\d+", key) or key in ("charges", "uses", "turns", "discount")
@@ -117,7 +140,12 @@ def check_catalogues():
 
 CHECKS = r'''
 #include "ui/ui-language.h"
+#include "ui/character-dump.h"
+#include "object/object-desc.h"
+#include "spell/spell-damage.h"
+#include "spell/spell-projection-internal.h"
 #include "tutorial/tutorial.h"
+#include "support/utf8.h"
 static char captured[32768];
 
 static void capture_text(byte attr, cptr s)
@@ -162,6 +190,20 @@ static void check_named_items(void)
         assert(pattern);
         cptr slot = strchr(pattern, '#');
         assert(slot && !strncmp(name, pattern, slot - pattern));
+        if ((streq(item_language(), "da") || streq(item_language(), "nb")
+                || streq(item_language(), "fi") || streq(item_language(), "sv"))
+                && slot != pattern && !slot[1]) {
+            item_lowercase_initial(base, sizeof(base));
+            if (id == 1) {
+                cptr ring = streq(item_language(), "fi") ? "Barahirin käärmesormus"
+                    : streq(item_language(), "sv") ? "Barahirs ormring" : "Barahirs slangering";
+                assert(streq(name, ring));
+            }
+        }
+        if (streq(item_language(), "tr") && suffix(pattern, " #")) {
+            SDL_strlcpy(base, item_entry("P", k, false), sizeof(base));
+            if (id == 1) assert(streq(name, "Barahir’in yılanlı yüzüğü"));
+        }
         assert(streq(name + (slot - pattern), format("%s%s", base, slot + 1)));
         assert(strstr(details(&o), item_entry("A", id, true)));
     }
@@ -198,6 +240,42 @@ static void check_named_items(void)
     op_ptr->opt[OPT_minimum_text_mode] = false;
 }
 
+static void check_elemental_rolls(void)
+{
+    /* A low damage percentile cannot damage equipment or advance the RNG.
+     * Exercise both roll formats independently from the interface language. */
+    const char* logs[] = { "ja", "ko", "zh", "en" };
+    character_generated = true;
+    show_elemental_item_rolls = true;
+    for (size_t j = 0; j < N_ELEMENTS(logs); ++j) {
+        log_set_language(logs[j]);
+        u64b saved = Rand_state_export();
+        sound_dam(1, 1, 6, 1);
+        cptr sound = message_str(0);
+        assert(strstr(sound, "16.7%") && strstr(sound, "0.0000%"));
+        if (streq(logs[j], "en")) {
+            assert(prefix(sound, "[Elem sound]") && suffix(sound, "no trigger chance"));
+        } else {
+            assert(strstr(sound, log_text("Elemental roll: sound")));
+            assert(!strstr(sound, "[Elem") && !strstr(sound, "gate="));
+            assert(suffix(sound, log_text("Elemental roll: no trigger chance")));
+        }
+        acid_damage_items(1, 1, 6, 1);
+        assert(strstr(message_str(1), "16.7%"));
+        if (streq(logs[j], "en"))
+            assert(streq(message_str(0), "[Elem acid] total=0 remaining=0 -> cdf<=50%"));
+        else {
+            assert(strstr(message_str(0), log_text("Elemental roll: acid")));
+            assert(suffix(message_str(0), log_text("Elemental roll: cdf<=50%")));
+            assert(!strstr(message_str(1), "[Elem"));
+        }
+        assert(saved == Rand_state_export() && streq(ui_language(), "en"));
+    }
+    log_set_language("ui");
+    show_elemental_item_rolls = false;
+    character_generated = false;
+}
+
 static void check_items(void)
 {
     size_t count;
@@ -211,6 +289,7 @@ static void check_items(void)
     object_prep(&o, 64);
     object_desc(buf, sizeof(buf), &o, true, 0);
     assert(streq(buf, "a Longsword"));
+    check_elemental_rolls();
     object_prep(&o, 411);
     assert(lore_set_generic(true));
     object_desc_display(buf, sizeof(buf), &o, true, 0);
@@ -248,30 +327,113 @@ static void check_items(void)
         assert(strstr(details(&o), item_entry("MK", 344, true)));
         o.number = 5;
         object_desc(buf, sizeof(buf), &o, true, 3);
-        assert(prefix(buf, "5 "));
+        if (streq(item_language(), "ko"))
+            assert(strstr(buf, " 5병") && prefix(buf, base));
+        else
+            assert(prefix(buf, streq(item_language(), "ja") ? "5本の"
+                : streq(item_language(), "zh") ? "5瓶" : "5 "));
         verify_name(buf);
 
         object_prep(&o, 116);
         o.number = 22;
         object_desc(buf, sizeof(buf), &o, true, 0);
-        assert(prefix(buf, "22 "));
-        if (streq(locales[i].code, "ru") || streq(locales[i].code, "uk") || streq(locales[i].code, "bg")) {
+        if (streq(item_language(), "ko"))
+            assert(streq(buf, "화살 22발"));
+        else
+            assert(prefix(buf, streq(item_language(), "ja") ? "22本の"
+                : streq(item_language(), "zh") ? "22支" : "22 "));
+        static const struct {
+            cptr code;
+            cptr expected[9];
+        } arrows[] = {
+            { "ja", { "矢", "2本の矢", "5本の矢", "11本の矢", "12本の矢",
+                      "14本の矢", "21本の矢", "24本の矢", "25本の矢" } },
+            { "ko", { "화살", "화살 2발", "화살 5발", "화살 11발",
+                      "화살 12발", "화살 14발", "화살 21발",
+                      "화살 24발", "화살 25발" } },
+            { "zh", { "箭", "2支箭", "5支箭", "11支箭", "12支箭",
+                      "14支箭", "21支箭", "24支箭", "25支箭" } },
+            { "ru", { "Стрела", "2 стрелы", "5 стрел", "11 стрел", "12 стрел",
+                      "14 стрел", "21 стрела", "24 стрелы", "25 стрел" } },
+            { "uk", { "Стріла", "2 стріли", "5 стріл", "11 стріл", "12 стріл",
+                      "14 стріл", "21 стріла", "24 стріли", "25 стріл" } },
+            { "bg", { "Стрела", "2 стрели", "5 стрели", "11 стрели", "12 стрели",
+                      "14 стрели", "21 стрели", "24 стрели", "25 стрели" } },
+            { "cs", { "Šíp", "2 šípy", "5 šípů", "11 šípů", "12 šípů",
+                      "14 šípů", "21 šípů", "24 šípů", "25 šípů" } },
+            { "da", { "Pil", "2 pile", "5 pile", "11 pile", "12 pile",
+                      "14 pile", "21 pile", "24 pile", "25 pile" } },
+            { "de", { "Pfeil", "2 Pfeile", "5 Pfeile", "11 Pfeile", "12 Pfeile",
+                      "14 Pfeile", "21 Pfeile", "24 Pfeile", "25 Pfeile" } },
+            { "es", { "Flecha", "2 flechas", "5 flechas", "11 flechas", "12 flechas",
+                      "14 flechas", "21 flechas", "24 flechas", "25 flechas" } },
+            { "fr", { "Flèche", "2 flèches", "5 flèches", "11 flèches", "12 flèches",
+                      "14 flèches", "21 flèches", "24 flèches", "25 flèches" } },
+            { "it", { "Freccia", "2 frecce", "5 frecce", "11 frecce", "12 frecce",
+                      "14 frecce", "21 frecce", "24 frecce", "25 frecce" } },
+            { "hu", { "Nyílvessző", "2 nyílvessző", "5 nyílvessző", "11 nyílvessző",
+                      "12 nyílvessző", "14 nyílvessző", "21 nyílvessző", "24 nyílvessző",
+                      "25 nyílvessző" } },
+            { "nl", { "Pijl", "2 pijlen", "5 pijlen", "11 pijlen", "12 pijlen",
+                      "14 pijlen", "21 pijlen", "24 pijlen", "25 pijlen" } },
+            { "nb", { "Pil", "2 piler", "5 piler", "11 piler", "12 piler",
+                      "14 piler", "21 piler", "24 piler", "25 piler" } },
+            { "pl", { "Strzała", "2 strzały", "5 strzał", "11 strzał", "12 strzał",
+                      "14 strzał", "21 strzał", "24 strzały", "25 strzał" } },
+            { "pt", { "Flecha", "2 flechas", "5 flechas", "11 flechas", "12 flechas",
+                      "14 flechas", "21 flechas", "24 flechas", "25 flechas" } },
+            { "ro", { "Săgeată", "2 săgeți", "5 săgeți", "11 săgeți", "12 săgeți",
+                      "14 săgeți", "21 de săgeți", "24 de săgeți", "25 de săgeți" } },
+            { "fi", { "Nuoli", "2 nuolta", "5 nuolta", "11 nuolta", "12 nuolta",
+                      "14 nuolta", "21 nuolta", "24 nuolta", "25 nuolta" } },
+            { "sv", { "Pil", "2 pilar", "5 pilar", "11 pilar", "12 pilar",
+                      "14 pilar", "21 pilar", "24 pilar", "25 pilar" } },
+            { "tr", { "Ok", "2 ok", "5 ok", "11 ok", "12 ok",
+                      "14 ok", "21 ok", "24 ok", "25 ok" } },
+        };
+        for (size_t a = 0; a < N_ELEMENTS(arrows); ++a) {
+            if (!streq(item_language(), arrows[a].code)) continue;
             const int counts[] = {1, 2, 5, 11, 12, 14, 21, 24, 25};
-            const char *ru[] = {"Стрела", "2 стрелы", "5 стрел", "11 стрел", "12 стрел",
-                                "14 стрел", "21 стрела", "24 стрелы", "25 стрел"};
-            const char *uk[] = {"Стріла", "2 стріли", "5 стріл", "11 стріл", "12 стріл",
-                                "14 стріл", "21 стріла", "24 стріли", "25 стріл"};
-            const char *bg[] = {"Стрела", "2 стрели", "5 стрели", "11 стрели", "12 стрели",
-                                "14 стрели", "21 стрели", "24 стрели", "25 стрели"};
-            const char **names = streq(locales[i].code, "uk") ? uk :
-                                 streq(locales[i].code, "bg") ? bg : ru;
+            for (size_t j = 0; j < N_ELEMENTS(counts); ++j) {
+                o.number = counts[j];
+                object_desc(buf, sizeof(buf), &o, true, 0);
+                assert(streq(buf, arrows[a].expected[j]));
+            }
+        }
+
+        if (streq(item_language(), "ro")) {
+            const int counts[] = {19, 20, 99, 100, 101, 119, 120};
+            const char *names[] = {"19 săgeți", "20 de săgeți", "99 de săgeți",
+                                   "100 de săgeți", "101 săgeți", "119 săgeți",
+                                   "120 de săgeți"};
             for (size_t j = 0; j < N_ELEMENTS(counts); ++j) {
                 o.number = counts[j];
                 object_desc(buf, sizeof(buf), &o, true, 0);
                 assert(streq(buf, names[j]));
             }
         }
-
+        static const struct { cptr code, lamps; } lamps[] = {
+            { "cs", "2 Fëanorovy lampy" }, { "da", "2 Fëanors lamper" },
+            { "hu", "2 Fëanor lámpása" }, { "nb", "2 Fëanors lamper" },
+            { "fi", "2 Fëanorin lamppua" },
+            { "sv", "2 Fëanors lampor" },
+            { "tr", "2 Fëanor lambası" },
+        };
+        for (size_t j = 0; j < N_ELEMENTS(lamps); ++j) {
+            if (!streq(item_language(), lamps[j].code)) continue;
+            object_prep(&o, 130);
+            o.number = 2;
+            object_desc(buf, sizeof(buf), &o, true, 0);
+            assert(streq(buf, lamps[j].lamps));
+        }
+        if (streq(item_language(), "tr")) {
+            assert(object_kind_translated_name(buf, sizeof(buf), 4));
+            item_lowercase_initial(buf, sizeof(buf));
+            assert(streq(buf, "inci"));
+            assert(object_kind_translated_name(buf, sizeof(buf), 193));
+            item_lowercase_initial(buf, sizeof(buf));
+            assert(streq(buf, "ışık mücevheri"));
+        }
         object_prep(&o, 128);
         o.timeout = 123;
         o.ident = IDENT_KNOWN;
@@ -376,6 +538,158 @@ static void check_items(void)
         SDL_strlcpy(a_info[o.name1].name, "Étoile", sizeof(a_info[o.name1].name));
         object_desc(buf, sizeof(buf), &o, false, 0);
         assert(strstr(buf, "Étoile"));
+        static const struct { cptr code, sword; } crafted[] = {
+            { "cs", "Dlouhý meč Amroda" },
+            { "da", "Amrods langsværd" },
+            { "de", "Amrods Langschwert" },
+            { "es", "Espada larga de Amrod" },
+            { "fr", "Épée longue d’Amrod" },
+            { "it", "Spada lunga di Amrod" },
+            { "ja", "アムロドの長剣" },
+            { "ko", "암로드의 장검" },
+            { "zh", "安罗德之长剑" },
+            { "hu", "Hosszúkard (Amrod)" },
+            { "nl", "Lang zwaard van Amrod" },
+            { "nb", "Amrods langsverd" },
+            { "pl", "Długi miecz Amroda" },
+            { "pt", "Espada longa de Amrod" },
+            { "ro", "Sabie lungă a lui Amrod" },
+            { "fi", "Amrodin pitkämiekka" },
+            { "sv", "Amrods långsvärd" },
+            { "tr", "Amrod’un uzun kılıcı" },
+        };
+        for (size_t c = 0; c < N_ELEMENTS(crafted); ++c) {
+            if (!streq(item_language(), crafted[c].code)) continue;
+            character_set_language(item_language());
+            p_ptr->pcharacter = 38;
+            SDL_strlcpy(op_ptr->full_name, "Amrod", sizeof(op_ptr->full_name));
+            SDL_strlcpy(a_info[o.name1].name, "of Amrod", sizeof(a_info[o.name1].name));
+            object_desc(buf, sizeof(buf), &o, false, 0);
+            assert(streq(buf, crafted[c].sword));
+            assert(streq(a_info[o.name1].name, "of Amrod"));
+            if (streq(item_language(), "tr")) {
+                SDL_strlcpy(buf, "Kısa kılıç", sizeof(buf));
+                object_append_forged_name(buf, sizeof(buf), 60, "of Amrod");
+                assert(streq(buf, "Amrod’un kısa kılıcı"));
+                SDL_strlcpy(buf, "Yılanlı yüzük (altın)", sizeof(buf));
+                object_append_forged_name(buf, sizeof(buf), 1, "of Amrod");
+                assert(streq(buf, "Amrod’un yılanlı yüzüğü (altın)"));
+                SDL_strlcpy(buf, "Yüzük (altın)", sizeof(buf));
+                object_append_forged_name(buf, sizeof(buf), 1, "of Amrod");
+                assert(streq(buf, "Amrod’un yüzüğü (altın)"));
+            }
+            if (streq(item_language(), "ro")) {
+                SDL_strlcpy(buf, "Pumnal", sizeof(buf));
+                object_append_forged_name(buf, sizeof(buf), 56, "of Amrod");
+                assert(streq(buf, "Pumnal al lui Amrod"));
+                SDL_strlcpy(buf, "Pumnal", sizeof(buf));
+                object_append_forged_name(buf, sizeof(buf), 56, "Aurora");
+                assert(streq(buf, "Pumnal Aurora"));
+            }
+            const char journal[] = "Made The Longsword of Amrod (+1,2d5) [+1]  3.0 lb";
+            ui_set_language(item_language());
+            character_note_format(buf, sizeof(buf), journal);
+            assert(strstr(buf, crafted[c].sword) && strstr(buf, " (+1,2d5) [+1]"));
+            character_note_format(buf, sizeof(buf), "Made a Longsword (+2,2d5)  3.0 lb");
+            assert(object_kind_translated_name(base, sizeof(base), 64));
+            assert(strstr(buf, base) && strstr(buf, " (+2,2d5)"));
+            character_note_format(buf, sizeof(buf), "Made The Longsword of Amrod II %  3.0 lb");
+            assert(strstr(buf, "The Longsword of Amrod II %"));
+            if (language_is_cjk(item_language())) {
+                /* Read historical, already-formatted journal entries. The
+                 * visible name must match the inventory in both worlds. */
+                static const struct { cptr name; int kind, count, pre, post; } notes[] = {
+                    { "Leather Armour", 23, 1, 0, 0 },
+                    { "Protective Leather Armour of Brethil", 23, 1, 1, 4 },
+                    { "a Defender Longsword of Gondolin", 64, 1, 48, 21 },
+                    { "24 Arrows", 116, 24, 0, 0 },
+                    { "3 Spears", 71, 3, 0, 0 },
+                    { "a Ring of Strength", 154, 1, 0, 0 },
+                };
+                for (int world = 0; world <= 1; ++world) {
+                    assert(lore_set_generic(world));
+                    for (size_t j = 0; j < N_ELEMENTS(notes); ++j) {
+                        object_type old;
+                        object_prep(&old, notes[j].kind);
+                        old.number = notes[j].count;
+                        object_set_ego_prefix(&old, notes[j].pre);
+                        object_set_ego_suffix(&old, notes[j].post);
+                        object_desc_spoil(expected, sizeof(expected), &old, true, 0);
+                        char saved[256];
+                        strnfmt(saved, sizeof(saved), "Made %s [+1]  2.4 lb", notes[j].name);
+                        k_info[old.k_idx].everseen = false;
+                        character_note_format(buf, sizeof(buf), saved);
+                        char rendered[1024], labelled[768];
+                        strnfmt(labelled, sizeof(labelled), "%s [+1]", expected);
+                        strnfmt(rendered, sizeof(rendered), ui_text("Made %s  %d.%d lb"), labelled, 2, 4);
+                        assert(streq(buf, rendered));
+                        strnfmt(saved, sizeof(saved), "Made %s [+1] 2.4 lb", notes[j].name);
+                        character_note_format_for_hero(buf, sizeof(buf), saved, 38, "Amrod");
+                        assert(streq(buf, rendered));
+                        assert(!k_info[old.k_idx].everseen);
+                    }
+                    character_note_format(buf, sizeof(buf),
+                        "Made a Golden Ring of Strength <+1>  0.1 lb");
+                    assert(strstr(buf, item_entry("K", 154, false)) && !strstr(buf, "Golden"));
+                    character_note_format(buf, sizeof(buf),
+                        "Made a Brass Lantern (5000 turns)  3.0 lb");
+                    assert(strstr(buf, "5000") && !strstr(buf, "turns"));
+                    character_note_format(buf, sizeof(buf),
+                        "Varda blessed me with the radiant artefact of Fëanor and unlocked the Oath of Light.");
+                    cptr noun = item_translation("artefact", false);
+                    cptr gift = strstr(buf, noun);
+                    assert(gift && !strstr(gift + strlen(noun), noun) && !strstr(buf, "of Fëanor"));
+
+                    /* Save the existing English notation only when it can
+                     * be read back as the exact visible inventory name. */
+                    char canonical[1024], visible[1024], saved[1152];
+                    object_type arrows, relic;
+                    object_prep(&arrows, 116);
+                    arrows.ident = IDENT_KNOWN | IDENT_SPOIL;
+                    arrows.number = 12;
+                    arrows.name1 = z_info->art_rand_max;
+                    object_desc(visible, sizeof(visible), &arrows, true, 3);
+                    cptr name = character_note_item_name(canonical, sizeof(canonical),
+                        &arrows, visible, true);
+                    assert(prefix(name, "12 Arrows of Amrod"));
+                    strnfmt(saved, sizeof(saved), "Made %s  1.2 lb", name);
+                    character_note_format(buf, sizeof(buf), saved);
+                    assert(strstr(buf, visible));
+                    item_set_language("en");
+                    character_note_format(buf, sizeof(buf), saved);
+                    assert(strstr(buf, "12 Arrows of Amrod"));
+                    item_set_language(crafted[c].code);
+                    SDL_strlcpy(a_info[arrows.name1].name, "of Amrod II %",
+                        sizeof(a_info[arrows.name1].name));
+                    object_desc(visible, sizeof(visible), &arrows, true, 3);
+                    assert(character_note_item_name(canonical, sizeof(canonical),
+                        &arrows, visible, true) == visible);
+                    assert(strstr(visible, "of Amrod II %"));
+                    character_note_format_for_hero(buf, sizeof(buf),
+                        "Made The Longsword of Amrod II % 3.0 lb", 38, "Amrod");
+                    assert(streq(buf, "Made The Longsword of Amrod II % 3.0 lb"));
+                    SDL_strlcpy(a_info[arrows.name1].name, "of Amrod",
+                        sizeof(a_info[arrows.name1].name));
+                    assert(make_fake_artefact(&relic, 9));
+                    relic.ident |= IDENT_KNOWN | IDENT_SPOIL;
+                    object_desc(visible, sizeof(visible), &relic, true, 0);
+                    name = character_note_item_name(canonical, sizeof(canonical),
+                        &relic, visible, false);
+                    assert(streq(name, "The Crown of Fëanor"));
+                    strnfmt(saved, sizeof(saved), "Found %s (from 600 ft)", name);
+                    character_note_format(buf, sizeof(buf), saved);
+                    assert(strstr(buf, visible) && strstr(buf, "600"));
+                    assert(streq(item_language(), crafted[c].code));
+                }
+                assert(lore_set_generic(false));
+            }
+            ui_set_language("en");
+            item_set_language("en");
+            character_note_format(buf, sizeof(buf), journal);
+            assert(streq(buf, journal));
+            item_set_language(crafted[c].code);
+            character_set_language("en");
+        }
         printf("%s item names, identification, lore, specials and custom names PASS\n", item_language());
     }
     item_set_language("invalid");

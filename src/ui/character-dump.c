@@ -9,6 +9,7 @@
 #include "ui/ui-language.h"
 #include "ui/character-dump.h"
 #include "ui/character-screen.h"
+#include "object/object-desc.h"
 #include "support/utf8.h"
 #include "score/score_entry.h"
 #include "score/score_logic.h"
@@ -67,7 +68,11 @@ bool character_note_date(char* out, size_t size, cptr date)
             continue;
         cptr translated = ui_text(months[i]);
         if (translated == months[i]) return false;
-        strnfmt(out, size, "%d %s %d", day, translated, year);
+        /* Localize the displayed date only. Saved notes retain their
+         * original English month and punctuation for later switches. */
+        bool year_first = streq(ui_language(), "hu") || language_is_cjk(ui_language());
+        strnfmt(out, size, ui_text("%d %s %d"), year_first ? year : day,
+            translated, year_first ? day : year);
         return true;
     }
     return false;
@@ -142,6 +147,16 @@ static cptr journal_artefact(char* out, size_t size, cptr name, bool owner_only)
             if (!pattern) return lore_text(name);
             cptr slot = strchr(pattern, '#');
             if (!slot) return name;
+            /* In Japanese, Korean and Chinese the owner comes first.
+             * Keep the generic noun, since the archive gives no base kind. */
+            if (language_is_cjk(item_language()))
+            {
+                cptr noun = item_translation("artefact", false);
+                if (!noun || !*noun) return name;
+                strnfmt(out, size, "%.*s%s%s", (int)(slot - pattern),
+                    pattern, noun, slot + 1);
+                return out;
+            }
             strnfmt(out, size, "%.*s%s", (int)(slot - pattern), pattern,
                 slot + 1 + strspn(slot + 1, " "));
             size_t len = strlen(out);
@@ -172,7 +187,216 @@ static cptr journal_artefact(char* out, size_t size, cptr name, bool owner_only)
     return name;
 }
 
+/* An archived Ring of Strength can include a material from an earlier
+ * run. Match the original flavour by its own name, never by today's
+ * random assignment. The caller still checks the exact end of the kind. */
+static cptr journal_forge_flavour(cptr bare, int tval, cptr kind, cptr* appearance)
+{
+    if (prefix(bare, kind)) return bare + strlen(kind);
+    if (!flavor_info || !flavor_text) return NULL;
+    for (int i = 1; i < z_info->flavor_max; i++)
+    {
+        if (flavor_info[i].tval != tval || !flavor_info[i].text) continue;
+        cptr material = flavor_text + flavor_info[i].text;
+        if (!prefix(bare, material)) continue;
+        cptr rest = bare + strlen(material);
+        if (*rest != ' ' || !prefix(rest + 1, kind)) continue;
+        *appearance = item_entry("F", i, false);
+        return *appearance ? rest + 1 + strlen(kind) : NULL;
+    }
+    return NULL;
+}
+
+/* Only match an entire English enchantment. The first pass finds the
+ * base noun. Resolve repeated names like Stealthy against its actual kind. */
+static int journal_forge_affix(cptr* text, const object_kind* kind, bool before)
+{
+    if (!e_info || !e_name || (!before && **text != ' ')) return 0;
+    cptr start = before ? *text : *text + 1;
+    for (int i = 1; i < z_info->e_max; ++i)
+    {
+        const ego_item_type* e = &e_info[i];
+        if (!e->name) continue;
+        cptr raw = e_name + e->name;
+        if (ego_name_is_prefix(raw) != before) continue;
+        size_t len = strlen(raw) - (before ? 2 : 0);
+        if (!len || strncmp(start, before ? raw + 1 : raw, len)
+            || (before && start[len] != ' '))
+            continue;
+        if (kind)
+        {
+            int n;
+            for (n = 0; n < EGO_TVALS_MAX; ++n)
+                if (kind->tval == e->tval[n] && kind->sval >= e->min_sval[n]
+                    && kind->sval <= e->max_sval[n]) break;
+            if (n == EGO_TVALS_MAX) continue;
+        }
+        *text = start + len + (before ? 1 : 0);
+        return i;
+    }
+    return 0;
+}
+
+/* Older forge notes contain a rendered English name and combat stats.
+ * Only replace a complete base kind and, for artefacts, the exact default
+ * owner. Custom names, inscriptions and unknown formats remain untouched. */
+static cptr journal_forged_item(char* out, size_t size, cptr name,
+    int hero_id, cptr hero_name)
+{
+    if (!z_info || !k_info || !k_name || !language_has_full_translation(item_language()))
+        return name;
+    bool artefact = prefix(name, "The ");
+    cptr bare = artefact ? name + 4 : prefix(name, "an ") ? name + 3
+        : prefix(name, "a ") ? name + 2 : NULL;
+    bool cjk = language_is_cjk(item_language());
+    int count = 1;
+    if (!bare && cjk)
+    {
+        /* Some armour has no article, and a quantity replaces the article
+         * for a bundle of throwing weapons or arrows. */
+        bare = name;
+        size_t digits = strspn(name, "0123456789");
+        if (digits > 0 && digits <= 3 && name[digits] == ' ')
+        {
+            count = atoi(name);
+            if (count < 2 || count > 255) return name;
+            bare = name + digits + 1;
+        }
+    }
+    if (!bare || (artefact && (!hero_name || !*hero_name)))
+        return name;
+
+    cptr unmodified = bare;
+    if (cjk && !artefact) journal_forge_affix(&bare, NULL, true);
+    for (int k = 1; k < z_info->k_max; ++k)
+    {
+        if (!k_info[k].name) continue;
+        cptr raw = k_name + k_info[k].name;
+        int tval = k_info[k].tval;
+        char kind[256], owner[128];
+        if (strlen(raw) >= sizeof(kind)) continue;
+        cptr appearance = NULL, stats;
+        cptr type = tval == TV_RING ? "Ring" : tval == TV_AMULET ? "Amulet"
+            : tval == TV_HORN ? "Horn" : NULL;
+        if (cjk && type && !artefact && count == 1 && unmodified != name
+            && !prefix(raw, "& "))
+        {
+            strnfmt(kind, sizeof(kind), "%s of %s", type, raw);
+            stats = journal_forge_flavour(bare, tval, kind, &appearance);
+            if (!stats) continue;
+        }
+        else
+        {
+            if (!prefix(raw, "& ") && !(cjk && tval == TV_SOFT_ARMOR)) continue;
+            if (unmodified == name && prefix(raw, "& ")) continue;
+            strip_name(kind, k);
+            if (count > 1)
+            {
+                int sval = k_info[k].sval;
+                if (tval != TV_ARROW && !(tval == TV_SWORD && sval == SV_DAGGER)
+                    && !(tval == TV_POLEARM && (sval == SV_SPEAR || sval == SV_HAND_AXE)))
+                    continue;
+                SDL_strlcat(kind, "s", sizeof(kind));
+            }
+            if (!prefix(bare, kind)) continue;
+            stats = bare + strlen(kind);
+        }
+        int pre = 0, post = 0;
+        if (cjk && !artefact)
+        {
+            if (bare != unmodified)
+            {
+                cptr check = unmodified;
+                pre = journal_forge_affix(&check, &k_info[k], true);
+                if (!pre || check != bare) continue;
+            }
+            post = journal_forge_affix(&stats, &k_info[k], false);
+        }
+        /* A number replaces "The" on a bundle forged as an artefact.
+         * Prefer a real enchantment if it matches the same suffix. */
+        bool owned = artefact;
+        if (artefact || (count > 1 && !pre && !post && hero_name && *hero_name))
+        {
+            strnfmt(owner, sizeof(owner), " of %s", hero_name);
+            owned = prefix(stats, owner);
+            if (artefact && !owned) continue;
+            if (owned) stats += strlen(owner);
+        }
+        if (*stats && !prefix(stats, " (") && !prefix(stats, " [")
+            && !prefix(stats, " <") && !prefix(stats, " {"))
+            continue;
+        if (!object_kind_translated_name(out, size, k)) return name;
+        if (owned) object_append_forged_name_for(out, size, k, owner + 1, hero_id, hero_name);
+        if (count > 1 || pre || post)
+        {
+            object_type stack = { 0 };
+            stack.k_idx = k;
+            stack.tval = tval;
+            stack.sval = k_info[k].sval;
+            stack.number = (byte)count;
+            if (owned)
+            {
+                char label[512];
+                SDL_utf8strlcpy(label, out, sizeof(label));
+                object_counted_name(out, size, &stack, label);
+            }
+            else
+            {
+                object_set_ego_prefix(&stack, pre);
+                object_set_ego_suffix(&stack, post);
+                bool seen = k_info[k].everseen;
+                object_desc_spoil(out, size, &stack, true, 0);
+                k_info[k].everseen = seen;
+            }
+        }
+        if (appearance)
+        {
+            SDL_strlcat(out, " (", size);
+            SDL_strlcat(out, appearance, size);
+            SDL_strlcat(out, ")", size);
+        }
+        if (cjk && tval == TV_LIGHT && prefix(stats, " ("))
+        {
+            int turns = 0, used = 0;
+            cptr units = item_translation("turns", false);
+            cptr slot = units ? strchr(units, '#') : NULL;
+            if (slot && sscanf(stats, " (%6d turns)%n", &turns, &used) == 1
+                && used > 0 && turns >= 0)
+            {
+                SDL_strlcat(out, format(" (%.*s%d%s)", (int)(slot - units),
+                    units, turns, slot + 1), size);
+                stats += used;
+            }
+        }
+        SDL_strlcat(out, stats, size);
+        return out;
+    }
+    return name;
+}
+
+/* Keep automatic entries readable after a language switch, using the
+ * existing save format. Do not lose a custom label or inscription if the
+ * old English spelling cannot reproduce the actual inventory text. */
+cptr character_note_item_name(char* buf, size_t size, const object_type* obj,
+    cptr display, bool forged)
+{
+    if (!language_is_cjk(item_language())) return display;
+    char check[1024];
+    object_desc_journal(buf, size, obj, forged);
+    cptr restored = forged ? journal_forged_item(check, sizeof(check), buf,
+        p_ptr ? p_ptr->pcharacter : -1, op_ptr ? op_ptr->full_name : NULL)
+        : journal_artefact(check, sizeof(check), buf, false);
+    return restored == check && streq(restored, display) ? buf : display;
+}
+
 void character_note_format(char* out, size_t size, cptr note)
+{
+    character_note_format_for_hero(out, size, note, p_ptr ? p_ptr->pcharacter : -1,
+        op_ptr ? op_ptr->full_name : NULL);
+}
+
+void character_note_format_for_hero(char* out, size_t size, cptr note,
+    int hero_id, cptr hero_name)
 {
     static cptr const fixed[] = {
         "You returned empty handed.",
@@ -254,7 +478,15 @@ void character_note_format(char* out, size_t size, cptr note)
             if (monster) value = monster;
         }
         else if (prefix(pattern, "Varda "))
+        {
             value = journal_artefact(translated, sizeof(translated), arg, true);
+            if (value == translated && language_is_cjk(item_language()))
+            {
+                cptr whole = "Varda blessed me with the radiant %s and unlocked the Oath of Light.";
+                if (streq(ui_language(), "en") || ui_text(whole) != whole)
+                    pattern = whole;
+            }
+        }
         else
         {
             value = ui_text(arg);
@@ -289,12 +521,22 @@ void character_note_format(char* out, size_t size, cptr note)
             while (weight > note + 5 && weight[-1] >= '0' && weight[-1] <= '9')
                 --weight;
             int whole, fraction, used = 0;
-            if (weight > note + 7 && weight[-1] == ' ' && weight[-2] == ' '
+            if (weight > note + 6 && weight[-1] == ' '
                 && sscanf(weight, "%8d.%1d lb%n", &whole, &fraction, &used) == 2
                 && used > 0 && !weight[used])
             {
-                strnfmt(out, size, ui_text("Made %s  %d.%d lb"),
-                    format("%.*s", (int)(weight - note - 7), note + 5), whole, fraction);
+                /* The ledger rejoins wrapped rows with one space. The live
+                 * journal has two spaces before the final weight. */
+                cptr end = weight - 1;
+                while (end > note + 5 && end[-1] == ' ') --end;
+                char name[768], translated[1024];
+                strnfmt(name, sizeof(name), "%.*s", (int)(end - note - 5), note + 5);
+                cptr item = journal_forged_item(translated, sizeof(translated), name,
+                    hero_id, hero_name);
+                if (item == name && end == weight - 1)
+                    SDL_utf8strlcpy(out, note, size);
+                else
+                    strnfmt(out, size, ui_text("Made %s  %d.%d lb"), item, whole, fraction);
                 return;
             }
         }

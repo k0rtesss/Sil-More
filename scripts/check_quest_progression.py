@@ -16,18 +16,23 @@ GAME_SOURCES = (
     "src/drop_system.c",
     "src/object/object-make.c",
     "src/quest/quest-core.c",
+    "src/quest/valar/other-valar.c",
     "src/quest/valar/tulkas-varda.c",
     "src/world/monster-death.c",
 )
 
 CHECKS = r'''
 #include "metarun.h"
+#include "ui/ui-language.h"
 
 static bool confirm_ascent;
 static int ascent_prompts;
 static int rewards;
 static bool saw_relic_story;
 static bool fail_prize_drop;
+static bool checking_mercy;
+static int mercy_lines;
+static bool mercy_last;
 
 s16b __real_drop_near(object_type* object, int chance, int y, int x);
 s16b __wrap_drop_near(object_type* object, int chance, int y, int x)
@@ -49,6 +54,16 @@ void __wrap_quest_typewriter_menu(cptr title, cptr texts[], int count,
     byte title_color, byte text_color)
 {
     (void)title; (void)title_color; (void)text_color;
+    if (checking_mercy) {
+        cptr story = ui_story_text(q_text + quest_info[QUEST_ID_NIENA].completion_text);
+        cptr final_paragraph = strrchr(story, '\n');
+        assert(final_paragraph && final_paragraph[1]);
+        for (int i = 0; i < count; ++i) {
+            if (texts[i] && texts[i][0] && texts[i][0] != '[') ++mercy_lines;
+            if (texts[i] && streq(texts[i], final_paragraph + 1)) mercy_last = true;
+        }
+        return;
+    }
     for (int i = 0; i < count; ++i)
         if (strstr(texts[i], "Bear it well"))
             saw_relic_story = true;
@@ -56,13 +71,13 @@ void __wrap_quest_typewriter_menu(cptr title, cptr texts[], int count,
 
 void __wrap_metarun_mark_quest_completed(u32b flag)
 {
-    assert(flag == METARUN_QUEST_TULKAS);
+    assert(flag == (checking_mercy ? METARUN_QUEST_NIENA : METARUN_QUEST_TULKAS));
     ++rewards;
 }
 
 void __wrap_metarun_unlock_oath(int oath)
 {
-    assert(oath == OATH_VALOROUS);
+    assert(oath == (checking_mercy ? OATH_MERCY : OATH_VALOROUS));
 }
 
 static void setup_level(int depth, int feat)
@@ -259,6 +274,30 @@ static void check_nienna(void)
     check_niena_quest_completion();
     assert(p_ptr->niena_quest == NIENA_QUEST_FAILED);
     puts("Nienna: earned reward survives descent, forced departure ends an unfinished trial, and a stale assignment cannot complete elsewhere.");
+
+    /* A player can reach the stairs without seeing a creature. A blank
+     * separator in the stored speech is not a second, alternate speech. */
+    checking_mercy = true;
+    rp_ptr = &p_info[0];
+    current_character_profile = &c_info[0];
+    op_ptr->opt[OPT_minimum_text_mode] = false;
+    const char *codes[] = { "en", "ja", "ko", "zh" };
+    for (size_t i = 0; i < N_ELEMENTS(codes); ++i) {
+        ui_set_language(codes[i]);
+        for (int seen = 0; seen <= 1; ++seen) {
+            ++turn;
+            p_ptr->niena_quest = NIENA_QUEST_SUCCESS;
+            p_ptr->niena_monsters_seen = seen;
+            p_ptr->niena_monsters_killed = 0;
+            mercy_lines = 0;
+            mercy_last = false;
+            int before = rewards;
+            niena_quest_interaction();
+            assert(p_ptr->niena_quest == NIENA_QUEST_REWARDED);
+            assert(rewards == before + 1 && mercy_lines >= 4 && mercy_last);
+        }
+    }
+    puts("Nienna: complete reward speech with zero or one creature seen in English, Japanese, Korean and Chinese.");
 }
 '''
 

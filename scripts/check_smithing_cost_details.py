@@ -49,6 +49,8 @@ static void fixture_expect_smith_text(cptr expected, int first, int end,
     assert(!*expected);
 }
 
+void fixture_touch_labels(bool enable);
+
 static void fixture_russian_browser(void)
 {
     assert(Term->wid == 80 && Term->hgt == 24);
@@ -89,6 +91,34 @@ static void fixture_russian_browser(void)
     smith_format_artifice_count(amount, sizeof(amount), (smith_artifice_count){ 1, 3 }, true, false);
     assert(!strcmp(amount, "1 / 3 способности"));
     assert(!strcmp(ui_text("Regeneration"), "Регенерация"));
+    ui_set_language("pl");
+    smith_format_artifice_count(amount, sizeof(amount), (smith_artifice_count){ 0, 1 }, false, false);
+    assert(!strcmp(amount, "0 / 1 właściwość"));
+    smith_format_artifice_count(amount, sizeof(amount), (smith_artifice_count){ 1, 21 }, false, false);
+    assert(!strcmp(amount, "1 / 21 właściwości"));
+    smith_format_artifice_count(amount, sizeof(amount), (smith_artifice_count){ 2, 24 }, true, false);
+    assert(!strcmp(amount, "2 / 24 zdolności"));
+    ui_set_language("ro");
+    smith_format_artifice_count(amount, sizeof(amount), (smith_artifice_count){ 0, 19 }, false, false);
+    assert(!strcmp(amount, "0 / 19 proprietăți"));
+    smith_format_artifice_count(amount, sizeof(amount), (smith_artifice_count){ 1, 20 }, true, false);
+    assert(!strcmp(amount, "1 / 20 de abilități"));
+    ui_set_language("fi");
+    item_set_language("fi");
+    smith_format_artifice_count(amount, sizeof(amount), (smith_artifice_count){ 0, 8 }, false, false);
+    assert(!strcmp(amount, "0 / 8 ominaisuutta"));
+    /* A 45-cell phone can show every piece of armour without splitting
+     * Finnish compounds like Mithrilhaarniska across two lines. */
+    total = smith_browser_entries(CAT_ARMOUR, entries);
+    fixture_touch_labels(true);
+    portrait.list_end = portrait.body + portrait.heading_rows + total;
+    phone = smith_browser_grid(&portrait, entries, total, 2);
+    assert(total > 0 && phone.columns == 1 && phone.stride == 1 && phone.visible >= total);
+    for (int i = 0; i < total; ++i)
+        assert(smith_text_width(entries[i].name) <= smith_sheet_choice_layout(&phone, i, true).text_width);
+    fixture_touch_labels(false);
+    item_set_language("ru");
+    ui_set_language("ru");
     smith_grid_text = false;
     mem_free(entries);
     for (int draft = 0; draft <= 1; draft++)
@@ -131,6 +161,31 @@ static void fixture_russian_browser(void)
     item_set_language("en");
 }
 
+/* In portrait the dagger's 15 Artifice categories fit without scrolling.
+ * A single overlong label used to double the height of every row. */
+static void fixture_artifice_categories(void)
+{
+    const int totals[] = { 8, 4, 4, 4, 15, 9, 6, 13, 9, 6, 3, 1, 1, 0, 2 };
+    smith_editor_card cards[MAX_CATS + S_SPC] = { 0 };
+    smith_picker_grid grid = { .columns = 1, .first = 0, .step = 41, .stride = 1 };
+    assert(N_ELEMENTS(totals) == N_ELEMENTS(cards));
+    fixture_touch_labels(true);
+    smith_grid_text = true;
+    for (size_t j = 0; j < N_ELEMENTS(cards); ++j)
+    {
+        bool skill = j >= MAX_CATS;
+        cards[j].label = ui_text(skill ? skill_names_full[j - MAX_CATS] : smithing_flag_cats[j].desc);
+        smith_format_artifice_count(cards[j].value, sizeof(cards[j].value),
+            (smith_artifice_count){ 0, totals[j] }, skill, false);
+    }
+    smith_artifice_fit_fields(&grid, N_ELEMENTS(cards), cards, N_ELEMENTS(cards));
+    if (grid.stride != 1)
+        fprintf(stderr, "%s: Artifice rows wrap on a 45-cell display\n", ui_language());
+    assert(grid.stride == 1 && grid.visible == N_ELEMENTS(cards));
+    smith_grid_text = false;
+    fixture_touch_labels(false);
+}
+
 void fixture_localized_layout(void)
 {
     fixture_russian_browser();
@@ -163,6 +218,8 @@ void fixture_localized_layout(void)
     for (size_t i = 0; i < locale_count; i++)
     {
         ui_set_language(locales[i].code);
+        if (language_has_full_translation(ui_language()) && !language_is_cyrillic(ui_language()))
+            fixture_artifice_categories();
         assert(!Term_resize(80, 24));
         for (int draft = 0; draft <= 1; draft++)
         {
@@ -445,6 +502,7 @@ static object_type editor_blueprint;
 static bool editor_wide;
 static bool editor_touch;
 static bool editor_touch_labels;
+void fixture_touch_labels(bool enable) { editor_touch = editor_touch_labels = enable; }
 static int browser_footer_row, design_footer_row;
 static int direct_report_mode = -1;
 static int direct_report_frames;
@@ -1071,6 +1129,33 @@ static void editor_checks(void)
         { "Choose base item", ESCAPE },
         { 0 },
     };
+    const editor_step smithing_prerequisite_steps[] = {
+        { "War Hammer", 0, true },
+        { "Attack", '[' },
+        { "Skill bonuses", 0, true },
+        { "Smithing", 0, true, .row_value = "Locked" },
+        { "Smithing", '\r', .effect = "Requires Brand with Fire (Slays).", .skill = S_SMT },
+        { "Smithing", ESCAPE, .row_value = "Locked", .skill = S_SMT },
+        { "Slays", 0, true },
+        { "Brand with Fire", 0, true },
+        { "Add", 0, true },
+        { "Brand with Fire", ESCAPE, .row_value = "Added", .also = "17 / 30" },
+        { "Skill bonuses", 0, true },
+        { "Smithing", 0, true, .missing = "Locked" },
+        { "Add", 0, true },
+        { "Smithing", '\r', .row_value = "+0" },
+        { "+1", 0, true, .also = "Choose Smithing" },
+        { "Smithing", ESCAPE, .also = "27 / 30", .row_value = "+1", .skill = S_SMT, .skill_bonus = 1 },
+        { "Slays", 0, true },
+        { "Brand with Fire", 0, true },
+        { "Remove", 0, true },
+        { "Brand with Fire", ESCAPE, .skill = S_SMT },
+        { "Skill bonuses", 0, true },
+        { "Smithing", ESCAPE, .row_value = "Locked" },
+        { "Skill bonuses", ESCAPE },
+        { "War Hammer", ESCAPE },
+        { 0 },
+    };
     const editor_step affix_bonus_steps[] = {
         { "Armour", 0, true },
         { "Robe", 0, true },
@@ -1270,6 +1355,7 @@ static void editor_checks(void)
     run_editor_steps("Smithing prefix commit survives page changes and blocks Artifice", 80, 24, prefix_steps, NEW_WORK);
     run_editor_steps("Smithing Artifice edits values in the property list and preserves the draft", 80, 24, property_steps, NEW_WORK);
     run_editor_steps("Artifice distinguishes difficulty from incompatibility", 80, 40, artifice_color_steps, NEW_WORK);
+    run_editor_steps("War Hammer explains and enforces the Smithing prerequisite", 100, 40, smithing_prerequisite_steps, NEW_WORK);
     run_editor_steps("Smithing Work Order renames the artefact and preserves a cancelled draft", 80, 24, artifice_name_steps, NEW_WORK);
     run_editor_steps("Smithing affix values are editable beside their affix", 80, 24, affix_bonus_steps, NEW_WORK);
     run_editor_steps("Smithing intrinsic values have independent editors in Enhancements", 80, 70, intrinsic_bonus_steps, NEW_WORK);

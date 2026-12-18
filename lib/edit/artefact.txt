@@ -304,7 +304,7 @@ D: yet to come.
 ## The Necklace of the Dwarves (amulet slot)
 ## 1st age
 
-# Smithing difficulty: 46
+# Smithing difficulty: 55
 
 N:6:'Nauglamir'
 Q:aa0b792d54a72992
@@ -368,7 +368,7 @@ D: music for breaking of the heart.'
 ## (ability 6/3 is Enchantment)
 ## (ability 6/6 is Masterpiece)
 
-# Smithing difficulty: 61
+# Smithing difficulty: 56
 
 N:9:of Fëanor
 Q:9c8638ee3bc2e0cd
@@ -377,7 +377,7 @@ Y:PACK:25
 W:20:20:35:300000
 P:0:0d0:0:1d1
 F:WILL | RES_FIRE | SEE_INVIS | LIGHT | SMITHING | NOBLE_ITEM
-F:AGGRAVATE | INSTA_ART | PERMA_CURSE
+F:AGGRAVATE | INSTA_ART | PERMA_CURSE | ENCHANTABLE
 B:6/3:6/6
 D:The crown of Fëanor, greatest of the Noldor. It is beautifully wrought
 D: with many shining jewels of Valinor, whose light is a challenge to those born
@@ -1979,7 +1979,7 @@ D: Hidden King who defied Morgoth until the very end.
 ## 1st age namesake
 ## (ability 6/5 is Artifice)
 
-# Smithing difficulty: 39
+# Smithing difficulty: 51
 
 N:107:of Telchar
 Q:6dcfc128b65b235a
@@ -2063,7 +2063,7 @@ D: places and the courage needed to face the terror of Morgoth's flames.
 ## 1st age namesake
 ## (ability 3/1 is Assassination)
 
-# Smithing difficulty: 36
+# Smithing difficulty: 42
 
 N:118:of Curufin
 Q:da59d9a9973c610b
@@ -2746,7 +2746,7 @@ D: the archer's hands and guide each shaft to its mark.
 ## 1st age namesake
 ## (ability 6/4 is Expertise)
 
-# Smithing difficulty: 21
+# Smithing difficulty: 36
 
 N:162:of Celebrimbor
 Q:3647fb472c02b95f
@@ -2827,7 +2827,7 @@ D: against the bitter cold of Dorthonion's high places.
 ## The Mithril Gauntlets 'Silverhand'
 ## (ability 6/2 is Jeweller)
 
-# Smithing difficulty: 36
+# Smithing difficulty: 42
 
 N:167:'Silverhand'
 Q:5ecfd5fa6ea58cc3

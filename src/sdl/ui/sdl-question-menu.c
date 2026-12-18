@@ -10,6 +10,7 @@
  */
 
 #include "angband.h"
+#include "support/utf8.h"
 #include "ui/ui-language.h"
 #include "sdl/main-sdl-private.h"
 #include "tutorial/tutorial.h"
@@ -29,6 +30,92 @@ static cptr sdl_question_menu_description(void)
      * platform changes must not discard the end of the caller's description. */
     return g_question_full_description
         ? g_question_full_description : g_question_menu.desc;
+}
+
+/* A short screen can try several font sizes on every layout pass. Keep the
+ * measured line breaks for this description until the text, width or faces
+ * change. The font cache owns the faces. */
+typedef struct question_description_lines {
+    struct question_description_lines* next;
+    TTF_Font* font;
+    Uint64 generation;
+    int width;
+    int height;
+    char text[];
+} question_description_lines;
+
+static question_description_lines* g_question_lines;
+
+static void sdl_question_menu_clear_lines(void)
+{
+    while (g_question_lines) {
+        question_description_lines* next = g_question_lines->next;
+        SDL_free(g_question_lines);
+        g_question_lines = next;
+    }
+}
+
+static void sdl_question_menu_reset_description(void)
+{
+    sdl_question_menu_clear_lines();
+    SDL_free(g_question_full_description);
+    g_question_full_description = NULL;
+}
+
+/* SDL_ttf's ordinary soft wrap can put a full stop or closing quote at the
+ * start of a line. Insert explicit breaks only in Japanese and Chinese prose,
+ * leaving the source and its paragraph breaks intact. */
+static const question_description_lines* sdl_question_menu_desc_lines(
+    TTF_Font* font, int width)
+{
+    cptr language = g_question_menu.tutorial_fonts
+        ? tutorial_language() : ui_language();
+    if (!streq(language, "ja") && !streq(language, "zh"))
+        return NULL;
+    if (g_question_lines && (g_question_lines->width != width
+            || g_question_lines->generation != g_story_font_generation))
+        sdl_question_menu_clear_lines();
+    for (question_description_lines* it = g_question_lines; it; it = it->next)
+        if (it->font == font) return it;
+
+    cptr source = sdl_question_menu_description();
+    if (!utf8_has_non_ascii(source)) return NULL;
+    size_t len = strlen(source);
+    /* Each inserted newline follows at least one source byte. */
+    if (len > (INT_MAX - sizeof(question_description_lines) - 1) / 2)
+        return NULL;
+    question_description_lines* lines = SDL_malloc(sizeof(*lines) + 2 * len + 1);
+    if (!lines) return NULL;
+    char* out = lines->text;
+    while (*source) {
+        int left = (int)strcspn(source, "\r\n");
+        while (left > 0) {
+            int take = sdl_story_line_bytes(font, source, left, width, left);
+            if (!take) goto fail;
+            memcpy(out, source, take);
+            out += take;
+            source += take;
+            left -= take;
+            while (left > 0 && (*source == ' ' || *source == '\t')) {
+                *out++ = *source++;
+                --left;
+            }
+            if (left > 0) *out++ = '\n';
+        }
+        if (*source) *out++ = *source++;
+    }
+    *out = '\0';
+    if (!TTF_GetStringSizeWrapped(font, lines->text, 0, 0, NULL, &lines->height))
+        goto fail;
+    lines->width = width;
+    lines->font = font;
+    lines->generation = g_story_font_generation;
+    lines->next = g_question_lines;
+    g_question_lines = lines;
+    return lines;
+fail:
+    SDL_free(lines);
+    return NULL;
 }
 
 typedef struct sdl_question_menu_layout_info {
@@ -620,12 +707,33 @@ static float sdl_question_menu_desc_height(TTF_Font* font, float wrap_w)
         return 0.0f;
 
     wrap_width = MAX(1, (int)(wrap_w + 0.5f));
+    const question_description_lines* lines = sdl_question_menu_desc_lines(font, wrap_width);
+    if (lines) return (float)lines->height;
     if (!TTF_GetStringSizeWrapped(font, sdl_question_menu_description(), 0,
             wrap_width, &width, &height))
     {
         return 0.0f;
     }
     return (float)height;
+}
+
+static void sdl_question_menu_draw_description(TTF_Font* font, SDL_FRect box)
+{
+    if (!font || box.w <= 0.0f || box.h <= 0.0f) return;
+    int width = MAX(1, (int)(box.w + 0.5f));
+    int w = 0, h = 0;
+    SDL_Color color = g_state.palette[TERM_L_WHITE];
+    const question_description_lines* lines = sdl_question_menu_desc_lines(font, width);
+    /* sdl_ui_text_texture respects explicit newlines without a second wrap. */
+    SDL_Texture* texture = lines
+        ? sdl_ui_text_texture(font, lines->text, color, &w, &h)
+        : sdl_ui_wrapped_text_texture(font, sdl_question_menu_description(),
+            width, color, &w, &h);
+    if (!texture) return;
+    box.w = MIN(box.w, (float)w);
+    box.h = MIN(box.h, (float)h);
+    SDL_FRect src = {0, 0, box.w, box.h};
+    sdl_ui_render_text_texture(texture, &src, &box);
 }
 
 static bool sdl_question_menu_close_button_enabled(void)
@@ -679,6 +787,7 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
     float text_chrome_inset = 0.0f;
     float button_widths[SDL_QUESTION_MENU_MAX_BUTTONS] = { 0 };
     float button_gap = 0.0f;
+    const float button_text_padding = 8.0f;
     float button_total_w = 0.0f;
     float button_section_h = 0.0f;
     float action_content_h = 0.0f;
@@ -1056,7 +1165,8 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
                 for (int i = 0; i < button_count; i++) {
                     float h = MAX(button_row_h,
                         sdl_question_menu_wrapped_text_height(story_font,
-                            g_question_menu.buttons[i].text, width * 0.84f) + 8.0f);
+                            g_question_menu.buttons[i].text, width * 0.84f)
+                            + button_text_padding);
                     heights[i / columns] = MAX(heights[i / columns], h);
                 }
                 for (int row = 0; row < rows; row++)
@@ -1178,7 +1288,8 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
             button_widths[i] = panel_w - pad_x * 2.0f;
             button_row_heights[i] = MAX(button_row_h,
                 sdl_question_menu_wrapped_text_height(story_font,
-                    g_question_menu.buttons[i].text, button_widths[i] * 0.84f) + 8.0f);
+                    g_question_menu.buttons[i].text, button_widths[i] * 0.84f)
+                    + button_text_padding);
             action_content_h += button_row_heights[i];
         }
         button_section_h = row_h + divider_gap;
@@ -1621,10 +1732,11 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
         {
             float button_y = y;
             float height = button_row_h;
-            /* The grid chooser above also wraps normal-font actions when a
-             * single row would make the buttons too narrow.  Honor that row
-             * count here or later buttons continue past the clipped panel. */
-            if (get_sdl_menu_bigger_font() || button_rows > 1) {
+            /* Even one row can contain a two-line translation. Use its
+             * reserved height when the text itself exceeds the standard
+             * button, keeping the usual single-line controls unchanged. */
+            if (get_sdl_menu_bigger_font() || button_rows > 1
+                || button_row_heights[0] - button_text_padding > button_row_h) {
                 x = out->panel.x + pad_x
                     + (i % button_columns) * (button_widths[i] + button_gap);
                 for (int row = 0; row < i / button_columns; row++)
@@ -1843,8 +1955,7 @@ static void sdl_question_menu_render_suppress_button(
 
 void sdl_question_menu_clear(void)
 {
-    SDL_free(g_question_full_description);
-    g_question_full_description = NULL;
+    sdl_question_menu_reset_description();
     if (g_question_menu.context_hint)
         sil_popup_trace_stage("context-hint-cleared");
     if (g_question_menu.active || g_question_menu.count > 0)
@@ -1986,8 +2097,7 @@ void sdl_question_menu_set_font_menu(enum sdl_menu_font menu)
 void sdl_question_menu_begin(cptr title)
 {
     title = ui_render_text(title);
-    SDL_free(g_question_full_description);
-    g_question_full_description = NULL;
+    sdl_question_menu_reset_description();
     bool keep_scroll = g_question_menu.active && title
         && streq(title, g_question_menu.title);
     if (!keep_scroll) g_question_description_measured = false;
@@ -2057,7 +2167,7 @@ void sdl_question_menu_set_desc(cptr text)
     text = ui_render_text(text);
     if (!g_question_menu.active)
         return;
-    SDL_free(g_question_full_description);
+    sdl_question_menu_reset_description();
     g_question_full_description = text ? SDL_strdup(text) : NULL;
 
     SDL_strlcpy(g_question_menu.desc, text ? text : "",
@@ -2261,7 +2371,7 @@ void sdl_question_menu_set_help(cptr text)
     text = ui_render_text(text);
     if (!g_question_menu.active)
         return;
-    SDL_free(g_question_full_description);
+    sdl_question_menu_reset_description();
     g_question_full_description = text ? SDL_strdup(text) : NULL;
 
     g_question_menu.help_mode = true;
@@ -2428,39 +2538,7 @@ void sdl_question_menu_render(void)
     }
 
     if (layout.has_desc)
-    {
-        int wrap_w = MAX(1, (int)(layout.desc_rect.w + 0.5f));
-        int text_w = 0;
-        int text_h = 0;
-        SDL_Texture* texture = sdl_ui_wrapped_text_texture(desc_font,
-            sdl_question_menu_description(), wrap_w, g_state.palette[TERM_L_WHITE],
-            &text_w, &text_h);
-
-        if (texture)
-        {
-            SDL_FRect src = (SDL_FRect){
-                .x = 0.0f,
-                .y = 0.0f,
-                .w = (float)text_w,
-                .h = (float)text_h,
-            };
-            SDL_FRect dst = (SDL_FRect){
-                .x = layout.desc_rect.x,
-                .y = layout.desc_rect.y,
-                .w = (float)text_w,
-                .h = (float)text_h,
-            };
-
-            if (dst.w > layout.desc_rect.w)
-                dst.w = src.w = layout.desc_rect.w;
-            if (dst.h > layout.desc_rect.h)
-            {
-                dst.h = layout.desc_rect.h;
-                src.h = layout.desc_rect.h;
-            }
-            sdl_ui_render_text_texture(texture, &src, &dst);
-        }
-    }
+        sdl_question_menu_draw_description(desc_font, layout.desc_rect);
 
     entries_clip = (SDL_Rect){
         .x = (int)floorf(layout.entries_rect.x),
@@ -2472,10 +2550,9 @@ void sdl_question_menu_render(void)
 
     if (layout.description_in_list) {
         int offset = g_question_menu.scroll_offset_ptr ? *g_question_menu.scroll_offset_ptr : 0;
-        sdl_question_menu_draw_wrapped_text(desc_font, sdl_question_menu_description(),
-            g_state.palette[TERM_L_WHITE], layout.entries_rect.x,
-            layout.entries_rect.y - offset, layout.entries_rect.w,
-            layout.scrolling_desc_h);
+        sdl_question_menu_draw_description(desc_font, (SDL_FRect){
+            layout.entries_rect.x, layout.entries_rect.y - offset,
+            layout.entries_rect.w, layout.scrolling_desc_h });
     }
 
     if (g_question_menu.help_open)
@@ -2489,12 +2566,10 @@ void sdl_question_menu_render(void)
             .h = 1.0f,
         };
 
-        sdl_question_menu_draw_wrapped_text(story_font,
-            sdl_question_menu_description(), g_state.palette[TERM_L_WHITE],
+        sdl_question_menu_draw_description(story_font, (SDL_FRect){
             layout.entries_rect.x,
-            layout.entries_rect.y
-                - (float)g_question_menu.help_scroll_offset,
-            layout.entries_rect.w, layout.help_desc_h);
+            layout.entries_rect.y - (float)g_question_menu.help_scroll_offset,
+            layout.entries_rect.w, layout.help_desc_h });
         if (layout.help_desc_h > 0.0f && g_question_menu.count > 0)
         {
             SDL_SetRenderDrawColor(g_state.renderer, 95, 105, 112, 104);

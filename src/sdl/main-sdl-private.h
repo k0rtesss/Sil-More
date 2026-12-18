@@ -72,7 +72,7 @@ enum {
     SDL_TOUCH_TUTORIAL_LINE_LEN = 192,
     SDL_STATUS_PANE_MAX_ENTRIES = 48,
     SDL_STATUS_PANE_COLUMNS = 2,
-    SDL_NARRATIVE_BANNER_MAX_LINES = 8,
+    SDL_NARRATIVE_BANNER_MAX_LINES = 24,
     SDL_NARRATIVE_BANNER_LINE_LEN = 220,
     SDL_LOG_PANE_DEFAULT_ROWS = 5,
     SDL_OVERLAY_LOG_PANE_DEFAULT_ROWS = 8,
@@ -3820,6 +3820,7 @@ int sdl_ui_fitted_font_px(cptr text, int slot, int maximum_px,
 void sdl_ui_render_text_texture(SDL_Texture* texture,
     const SDL_FRect* source, const SDL_FRect* destination);
 void sdl_ui_text_cache_clear(void);
+int sdl_story_line_bytes(TTF_Font* font, cptr text, int len, int width, int byte_limit);
 bool sdl_ui_scroll_indicator_layout(SDL_FRect viewport, float offset,
     float maximum, float visible, SDL_FRect* track, SDL_FRect* thumb);
 void sdl_ui_render_scroll_indicator(SDL_FRect viewport, float offset,

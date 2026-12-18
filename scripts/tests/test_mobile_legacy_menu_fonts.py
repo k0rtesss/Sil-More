@@ -198,9 +198,8 @@ static void ui_scroll_area_set_offset_target(int *top,int max) {
 #define ABS(x) abs(x)
 #define streq(a,b) (!strcmp(a,b))
 static bool supply_grid_text;
-static int utf8_sequence_len_n(cptr text,int len) {return len>0&&*text ? 1:0;}
-static int utf8_display_width_n(cptr text,int len) {return len;}
-static int utf8_safe_prefix_len(cptr text,int len) {return len;}
+typedef unsigned int u32b;
+""" + (ROOT/'src/support/utf8.c').read_text(encoding='utf-8').split('#include "support/utf8.h"')[1] + r"""
 typedef enum {INVENTORY_MENU_GROUP_ALL,INVENTORY_MENU_GROUP_PACK,
  INVENTORY_MENU_GROUP_HARNESS,INVENTORY_MENU_GROUP_QUIVER,INVENTORY_MENU_GROUP_JEWELRY} inventory_menu_group;
 enum inventory_limit_group {INV_LIMIT_PACK,INV_LIMIT_HARNESS};

@@ -44,6 +44,8 @@ static monster_type monsters[4];
 monster_type *mon_list = monsters;
 static monster_race races[4];
 monster_race *r_info = races;
+static const char r_name[] = "\0Varda, Lady of the Stars";
+static char recorded[128];
 static monster_lore lore[4];
 monster_lore *l_list = lore;
 static u16b cells[256][256];
@@ -72,6 +74,9 @@ int skill_check(monster_type *a, int skill, int difficulty, monster_type *b) {
         : (int)((rng_state >> 32) % 20) - 10 + skill - difficulty;
 }
 bool screen_startup_supporting_panes_hidden_active(void) { return false; }
+bool death_spectator_active(void) { return false; }
+bool song_revealing_monster_visible(int index) { (void)index; return false; }
+void sil_achievements_on_monster_seen(int index) { (void)index; ++side_effects; }
 int flow_dist(int flow, int y, int x) { (void)flow; (void)y; (void)x; return 5; }
 bool singing(int song) { (void)song; return false; }
 int ability_bonus(int skill, int ability) { (void)skill; (void)ability; return 0; }
@@ -91,17 +96,21 @@ void ident_see_invisible(const monster_type *m) { (void)m; ++side_effects; }
 void ident_haunted(void) { ++side_effects; }
 s32b adjusted_mon_exp(const monster_race *r, bool kill) { (void)r; (void)kill; return 10; }
 void gain_exp(s32b amount) { p_ptr->exp += amount; ++side_effects; }
-void monster_desc_race(char *s, size_t n, int r) { (void)r; snprintf(s,n,"test"); ++side_effects; }
-void do_cmd_note(char *s, int d) { (void)s; (void)d; ++side_effects; }
+void do_cmd_note(char *s, int d) {
+    (void)d;
+    snprintf(recorded, sizeof(recorded), "%s", s);
+    ++side_effects;
+}
 void log_log(int level, const char *file, int line, const char *fmt, ...) {
     (void)level; (void)file; (void)line; (void)fmt; ++side_effects;
 }
-static char *test_format(const char *s, ...) { (void)s; ++side_effects; return "test"; }
-static size_t test_strlcpy(char *dest, const char *src, size_t len) {
-    snprintf(dest, len, "%s", src); ++side_effects; return strlen(src);
+static char *test_format(const char *s, const char *name) {
+    static char buf[128];
+    snprintf(buf, sizeof(buf), s, name);
+    ++side_effects;
+    return buf;
 }
 #define format test_format
-#define SDL_strlcpy test_strlcpy
 ''' + DISTANCE + "\n" + PRODUCTION + r'''
 
 static void reset(void) {
@@ -116,13 +125,14 @@ static void reset(void) {
     monsters[1].fy = 10; monsters[1].fx = 12;
     cells[10][12] = CAVE_VIEW | CAVE_SEEN;
     playerturn = 0; rng_state = 1234567;
+    recorded[0] = '\0';
     keen_seen = false;
     side_effects = roll_diagnostics = roll_calls = 0;
     forced_result = 9999;
     character_generated = true; character_icky = character_xtra = 0;
 }
 
-static void preview(bool expected) {
+static void preview_result(bool expected, bool by_listening) {
     player_type old_player = player_body;
     player_other old_options = options_body;
     monster_type old_monster = monsters[1];
@@ -136,6 +146,10 @@ static void preview(bool expected) {
         monsters[1].fy, monsters[1].fx));
     old_monster.ml = monsters[1].ml;
     old_monster.cdis = monsters[1].cdis;
+    /* The visibility result also distinguishes a sound-only sighting from
+     * visual detection for running. No other flag may change. */
+    old_monster.mflag &= ~MFLAG_LISTEN;
+    if (by_listening) old_monster.mflag |= MFLAG_LISTEN;
     assert(!memcmp(&old_monster, &monsters[1], sizeof(old_monster)));
     assert(!memcmp(&old_player, &player_body, sizeof(old_player)));
     assert(!memcmp(&old_options, &options_body, sizeof(old_options)));
@@ -143,6 +157,8 @@ static void preview(bool expected) {
     assert(side_effects == old_effects && roll_diagnostics == old_diagnostics);
     assert(rng_state == old_rng);
 }
+
+static void preview(bool expected) { preview_result(expected, false); }
 
 static void visibility_cases(void) {
     reset(); preview(true);
@@ -166,6 +182,13 @@ static void visibility_cases(void) {
     assert(monsters[1].ml && monsters[1].encountered);
     assert(lore[1].psights == 1 && p_ptr->encounter_exp == 10);
     assert(p_ptr->niena_monsters_seen == 1 && side_effects > 0);
+    reset();
+    races[1].flags1 |= RF1_UNIQUE;
+    races[1].name = 1;
+    preview(true);
+    assert(!recorded[0]);
+    update_mon(1, true);
+    assert(!strcmp(recorded, "Encountered Varda, Lady of the Stars"));
 }
 
 static void invisible_cases(void) {
@@ -201,7 +224,7 @@ static void listening_cases(void) {
     cheat_skill_rolls = true;
     forced_result = 0; preview(false);
     forced_result = 10; preview(false); /* Sound icon alone cannot trigger it. */
-    forced_result = 11; preview(true); /* Dramatic success reveals the monster. */
+    forced_result = 11; preview_result(true, true); /* Dramatic success reveals the monster. */
     assert(monsters[1].noise == 7 && roll_diagnostics == 0);
     monsters[1].ml = false;
     u64b saved = rng_state;
@@ -218,7 +241,7 @@ static void listening_cases(void) {
     /* Outside LOS listening may reveal ml, but the tutorial's separate LOS
      * predicate still excludes the monster (tested in the tutorial harness). */
     cells[10][12] = 0;
-    preview(true);
+    preview_result(true, true);
 }
 
 int main(void) {

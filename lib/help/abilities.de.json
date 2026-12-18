@@ -5,7 +5,7 @@
     "0": {
       "name": "Wucht",
       "effect": "+1 Seite pro Schadenswürfel im Nahkampf. Die Grundschwelle für kritische Treffer steigt um 1.",
-      "lore": "In Beleriand fällten Fingolfins Noldor Orks wie Trolle. Ihre Hiebe zersplitterten Schilde und spalteten Helme, doch für feine Schwertkunst blieb wenig Spielraum.",
+      "lore": "In den großen Schlachten Beleriands fällten die mächtigen Krieger der Noldor Orks wie Trolle. Fingolfins Scharen schlugen mit solcher Wucht zu, dass Schilde zersplitterten und Helme barsten. Für die Feinheiten der Schwertkunst blieb dabei wenig Raum.",
       "emberfall": {
         "lore": "Beim Zerteilen von aufgeschichtetem Altmetall lernten die Gießereiwachen, ihr ganzes Gewicht in jeden Hieb zu legen. Dieselbe Wucht durchbricht die Deckung eines lebenden Gegners, doch die Schneide lässt sich dann schwerer lenken."
       }
@@ -13,15 +13,15 @@
     "1": {
       "name": "Finesse",
       "effect": "Die Grundschwelle für kritische Nahkampftreffer sinkt von 7 auf 5.",
-      "lore": "Auf der Ebene von Anfauglith tanzte Fingolfin im Zweikampf vor Morgoths Keule. Zeitalter der Übung im Segensreich führten Ringil in jede Lücke der Eisenkrone des Dunklen Herrschers.",
+      "lore": "Du eiferst der anmutigen Schwertkunst Fingolfins nach, der auf der Ebene von Anfauglith im Zweikampf vor Morgoths Keule tanzte. Mit der Präzision, die er in Zeitaltern der Übung im Segensreich erworben hatte, traf er mit Ringil jede Lücke in der Eisenkrone des Dunklen Herrn.",
       "emberfall": {
         "lore": "Die Kreide an der Übungsklinge verrät, wo du zwischen den Panzerplatten hindurchgekommen wärst. Du lernst, genau diese schmalen Kreidespuren zu hinterlassen, statt auf die Platten einzuschlagen."
       }
     },
     "2": {
       "name": "Zurückstoßen",
-      "effect": "Im Nahkampf kannst du Gegner ein Feld zurückstoßen, auf Eis bei Bodenkontakt zwei Felder. Deine Stärke tritt gegen ihre Konstitution an.",
-      "lore": "In der Nirnaeth Arnoediad brachen Huor und Húrin durch die Orkreihen. Vor dem donnernden Ansturm der Edainfürsten taumelten die Feinde zurück.",
+      "effect": "Im Nahkampf kannst du Gegner ein Feld zurückstoßen. Steht das Ziel auf Eis, sind es zwei Felder. Deine Stärke wird gegen seine Konstitution geprüft.",
+      "lore": "Beim donnernden Ansturm der Edainfürsten in der Nirnaeth Arnoediad wurden Feinde im Schlachtgetümmel zur Seite geschleudert. Huor und Húrin brachen mit solcher Wucht durch die Orkreihen, dass ihre Gegner zurücktaumelten und vor dem Zorn der Edain das Feld räumen mussten.",
       "emberfall": {
         "lore": "Auf den Plattformen am Einlass kann ein Gegner, den du von seinem Platz verdrängst, schon vor dem nächsten Hieb verlieren. Mit deiner Kraft bringst du ihn aus dem Gleichgewicht und treibst ihn zurück."
       }
@@ -29,15 +29,15 @@
     "3": {
       "name": "Werfen",
       "effect": "+1 auf Angriffe mit Wurfwaffen. Halbe Entfernungsmali und leichtere kritische Treffer beim Werfen. Wurfwaffen brauchen am Tragegurt 20 % weniger Platz. Dolche vom Tragegurt kannst du per Schnellwurf werfen, wenn du keine Nahkampfwaffe angelegt hast oder wenn ein Ein- oder Anderthalbhänder, eine Wurfwaffe oder ein Kurzbogen aktiv ist. Vor deiner nächsten Aktion ist der erste Wechsel der aktiven Waffe zwischen Wurfwaffen kostenlos. Mit Wächter kannst du auch zwischen Nahkampf- und Wurfwaffen oder zwischen Nahkampfwaffen wechseln. Mit Vielseitigkeit geht das auch zwischen Bogen und Wurfwaffe oder zwischen Bögen. Mit beiden Fähigkeiten ist der erste Wechsel vor der nächsten Aktion unabhängig von der Waffenart kostenlos.",
-      "lore": "An Doriaths Grenzen trafen die Sindar aus Thingols Wacht Eindringlinge mit ihren Wurfspeeren aus der Ferne, noch vor den verzauberten Bäumen Neldoreths.",
+      "lore": "Als die Sindar Doriaths Grenzen verteidigten, waren ihre Speerwürfe gefürchtet. Thingols Grenzwächter hatten gelernt, ihre Wurfspeere über große Entfernungen tödlich genau zu schleudern. Sie streckten Eindringlinge nieder, ehe diese den Fuß unter die verzauberten Bäume Neldoreths setzen konnten.",
       "emberfall": {
-        "lore": "Die Späher am Kai hielten Messer und Wurfspeere für beide Hände griffbereit, bis Wurf, Griff und Waffenwechsel zu einer Bewegung verschmolzen."
+        "lore": "Die Späher am Kai hielten kurze Klingen und Wurfspeere für beide Hände griffbereit. Sie übten so lange, bis Werfen, Ziehen und Waffenwechsel zu einer einzigen Bewegung verschmolzen."
       }
     },
     "4": {
       "name": "Stangenwaffenmeisterschaft",
       "effect": "+2 auf Angriffe mit Stangenwaffen bei aktivem Nahkampf. Beim Warten (z/5) und beim Wechsel vom Fern- zum Nahkampf legst du die Stangenwaffe an und erhältst freie Angriffe auf heranrückende Feinde.",
-      "lore": "Beim Fall Gondolins, der Verborgenen Stadt, hielten Turgons Speerträger Brücken und Engpässe. Gegen anstürmende Balrogs und ihre Orksklaven stemmten sie die langen Schäfte.",
+      "lore": "Du meisterst die langen Schaftwaffen, wie sie Gondolins Wachen beim Fall der Verborgenen Stadt führten. Dank der Reichweite ihrer Speere hielten Turgons Leibwächter Brücken und Engpässe. Fest stemmten sie die Schäfte gegen die anstürmenden Balrogs und ihre Orksklaven.",
       "emberfall": {
         "lore": "Ein langer Schaft sperrt einen Wartungsgang wie ein Tor, wenn du die Spitze ruhig hältst und den Feind hineinlaufen lässt."
       }
@@ -55,21 +55,21 @@
       "effect": "Tötest du einen Gegner, setzt du den Angriff gegen den nächsten angrenzenden Feind fort.",
       "lore": "In den Wäldern Brethils mähte Beleg Cúthalion Orks nieder. Wie die Helden des Ersten Zeitalters trug er den Schwung jedes Hiebes in den nächsten. Die Gefallenen säumten seinen Weg, doch er hielt nie inne, um einen Sieg auszukosten.",
       "emberfall": {
-        "lore": "Im Gedränge des Gangs führst du den Hieb durch die Lücke weiter, die ein stürzender Feind kurz öffnet."
+        "lore": "Im Gedränge eines Ganges gibt ein stürzender Gegner für einen Augenblick den Weg frei. Du führst den Hieb durch diese Lücke weiter, ehe der nächste Feind sie schließen kann."
       }
     },
     "7": {
       "name": "Aufspießen",
       "effect": "Mit Stangenwaffen und Großschwertern kannst du Gegner durchbohren und einen Feind dahinter treffen.",
-      "lore": "Auf den brennenden Ebenen der Dagor Bragollach standen die Feinde so dicht, dass ein Speerstoß der Noldor zwei zugleich durchbohren konnte.",
+      "lore": "In der Dagor Bragollach fiel mancher Feind den durchdringenden Stößen der Speerträger der Noldor zum Opfer. Auf den brennenden Ebenen standen die Feinde so dicht, dass die Noldor lernten, einen Gegner zu durchbohren und mit demselben Stoß noch den nächsten zu verwunden.",
       "emberfall": {
-        "lore": "Im überfüllten Türrahmen reicht ein langer Stoß durch die erste Reihe bis in die zweite."
+        "lore": "Drängen sich die Feinde in einer Tür, ist die zweite Reihe kaum sicherer als die erste. Du zielst mit einem langen Stoß durch den vorderen Gegner hindurch auf den Feind direkt hinter ihm."
       }
     },
     "8": {
       "name": "Raffinesse",
       "effect": "Mit einer Einhandwaffe und freier zweiter Hand sinkt die Grundschwelle für kritische Nahkampftreffer um 2.",
-      "lore": "In Nargothronds hallenden Höhlen am Narog ließen die Fechter eine Hand frei. Mit feinen Finten fanden sie die kleinste Lücke.",
+      "lore": "In den hallenden Höhlen von Nargothrond am Narog übten die Schwertmeister ihre Kunst. Sie führten eine einzige Klinge und ließen die zweite Hand frei. So gewandt wichen sie aus und täuschten Stöße an, dass ihre Hiebe die kleinsten Lücken in der gegnerischen Deckung fanden.",
       "emberfall": {
         "lore": "Die freie Hand hält dich im Gleichgewicht und verbirgt die winzige Gewichtsverlagerung vor dem Stoß. So wird die einzelne Klinge zum Werkzeug höchster Genauigkeit."
       }
@@ -79,7 +79,7 @@
       "effect": "Greifst du einen angrenzenden Feind an, erhältst du einen freien Angriff gegen alle angrenzenden Feinde. Rings um dich müssen mindestens 5 aufeinanderfolgende Felder begehbar sein. Besetzte Felder zählen mit. Gilt auch bei Flankenangriffen und Angriffen im Rückzug.",
       "lore": "Als die Feinde bei der Verteidigung Vinyamars von allen Seiten auf ihn eindrangen, wurde Turgon zum Wirbelwind aus Stahl. Die Mächtigsten der Noldor konnten einen ganzen Ring von Feinden in Schach halten, indem sie ihre Klingen in tödlichen Bögen nach allen Seiten führten.",
       "emberfall": {
-        "lore": "Auf einem breiten Wartungsabsatz kannst du die Klinge in einem einzigen Schwung an allen Gegnern vorbeiführen."
+        "lore": "Ein breiter Wartungsabsatz bietet den Platz, der im engen Tunnel fehlt. Du nutzt ihn für eine Drehung und führst die Klinge in einem einzigen Schwung an der Deckung jedes Gegners ringsum vorbei."
       }
     },
     "10": {
@@ -87,21 +87,21 @@
       "effect": "Wenn du dich im letzten Zug nicht bewegt hast, erhältst du einen freien Angriff, sobald ein Gegner von einem deiner Nachbarfelder auf ein anderes zieht.",
       "lore": "Die Hauptleute der Noldor im Bund des Maedhros wichen keinen Schritt. Sie beherrschten das Schlachtfeld so sehr, dass kein Feind sich in ihrer Nähe frei zu bewegen wagte. Jeder Diener Morgoths, der sich an ihren wachsamen Klingen vorbeistehlen wollte, wurde sogleich mit einem harten Hieb bestraft.",
       "emberfall": {
-        "lore": "An einer Kreuzung liest du den Weg des Feindes voraus und triffst ihn im Vorbeigehen aus festem Stand."
+        "lore": "Wer eine Kreuzung bewacht, muss erkennen, welchen Weg der Feind von seinem Feld aus einschlagen will. Aus festem Stand bestrafst du jeden Versuch, sich an dir vorbeizuschieben."
       }
     },
     "11": {
       "name": "Schmetterschlag",
       "effect": "Dein erster Nahkampfangriff mit einer Zweihandwaffe verursacht maximalen Schaden. Danach brauchst du einen Zug zur Erholung.",
-      "lore": "An Gondolins Brunnen traf Ecthelion Gothmog, den Herrn der Balrogs, tödlich. So bündelst du mit beiden Händen alle Kraft, um Schilde und Mut zu brechen.",
+      "lore": "In den Brunnen Gondolins versetzte Ecthelion Gothmog, dem Herrn der Balrogs, den tödlichen Schlag. Wie er fasst du eine mächtige Waffe mit beiden Händen und legst all deine Kraft in einen einzigen vernichtenden Hieb, der Schilde zerschmettern und selbst den Willen der mächtigsten Feinde brechen kann.",
       "emberfall": {
-        "lore": "Von den Pfahlrammern kennst du den Rhythmus aus wuchtigem beidhändigem Schlag und erholsamer Pause."
+        "lore": "Die Arbeiter an den Pfahlrammen legten alle Kraft in einen einzigen Schlag von oben und schöpften Atem, bevor sie die Ramme wieder hoben. Diesem wohlbedachten Rhythmus folgst du mit deiner beidhändig geführten Waffe."
       }
     },
     "12": {
       "name": "Kampf mit zwei Waffen",
       "effect": "Mit einer Einhandwaffe in der Nebenhand erhältst du einen zusätzlichen Angriff mit -3 auf Stärke und Geschick.",
-      "lore": "Bei der Jagd in Ossiriand führten Fëanors Zwillingssöhne Amrod und Amras je zwei Klingen. Diese unter den Eldar seltene Kunst verlangte Kraft und Geschick zugleich.",
+      "lore": "Bei der Jagd in Ossiriand führten Fëanors Zwillingssöhne Amrod und Amras je zwei Klingen. Diese Kunst war unter den Eldar selten. Sie erforderte Geschick, um mit der schwächeren Hand zuzuschlagen, und Kraft, um im Toben der Schlacht zwei Klingen zugleich zu führen.",
       "emberfall": {
         "lore": "Jede Klinge hat ihre eigene Reichweite, doch beide Hände folgen einem Takt. Während die stärkere Hand den Gegner beschäftigt, nutzt die schwächere die Lücke in seiner Deckung."
       }
@@ -109,7 +109,7 @@
     "13": {
       "name": "Schneller Angriff",
       "effect": "Zusätzlicher Nahkampfangriff mit -3 auf Stärke und Geschick. Vor deiner nächsten Aktion ist der erste Wechsel der aktiven Waffe zwischen Nahkampfwaffen kostenlos.",
-      "lore": "Beim Fall Gondolins folgte kein sterbliches Auge Glorfindels Klinge im Kampf mit dem Balrog. Jeder Hieb gab Kraft für Schnelligkeit hin.",
+      "lore": "Beim Fall Gondolins führte Glorfindel seine Klinge gegen den Balrog so schnell, dass kein sterbliches Auge ihr folgen konnte. Wer Hieb auf Hieb herabregnen lässt, zahlt für diese Schnelligkeit mit einem Teil der Wucht jedes einzelnen Schlags.",
       "emberfall": {
         "lore": "Du versuchst nicht länger, jeden Schlagabtausch mit einem einzigen mächtigen Hieb zu beenden. Kurze Hiebe lassen dich erneut zuschlagen oder das Werkzeug wechseln, ohne aus dem Takt zu geraten."
       }
@@ -117,7 +117,7 @@
     "14": {
       "name": "Stärke",
       "effect": "+1 auf Stärke.",
-      "lore": "Im Licht der Zwei Bäume stärkten die Eide von Tirion Fëanors Söhne. Zeitalter des Krieges in Beleriand stählten ihre Sehnen.",
+      "lore": "In den Hallen Tirions schworen Fëanors Söhne im Licht der Zwei Bäume ihre unerschütterlichen Eide. Sie gaben ihnen Kraft, und Zeitalter des Krieges in Beleriand stählten ihre Sehnen.",
       "emberfall": {
         "lore": "Nasse Taue zu schleppen und verklemmte Schleusenriegel zu heben hat deinen ganzen Körper gestärkt. Diese mühsame Arbeit kommt dir jetzt bei jeder anstrengenden Bewegung zugute."
       }
@@ -127,15 +127,15 @@
       "effect": "Übersteigt dein Grundwert in Nahkampf den in Bogenschießen, erhältst du die halbe Differenz als Bonus auf Bogenschießen. Mit Vielseitigkeit erhältst du stattdessen ein aufgerundetes Drittel deines Nahkampfgrundwerts. Grundwerte umfassen nur investierte Fertigkeitspunkte vor Attributen und anderen Boni. Vor deiner nächsten Aktion ist der erste Wechsel der aktiven Waffe vom Nahkampf zum Bogen kostenlos. Mit Werfen kannst du auch zwischen Nahkampf- und Wurfwaffen oder zwischen Nahkampfwaffen wechseln. Mit Vielseitigkeit geht das auch zwischen Nahkampfwaffen oder zwischen Bögen.",
       "lore": "Am Rand von Melians Gürtel führte Beleg Starkbogen die Grenzwachen Doriaths. Seine im Nahkampf geschulte Hand zitterte auch an der Bogensehne nicht. Im Schatten der Bäume las sein geübtes Auge jede Bewegung des Feindes und lenkte Pfeil und Schwert mit gleicher Sicherheit.",
       "emberfall": {
-        "lore": "Ein Wächter weiß nie, wie nahe der Feind kommt, und nutzt die Erfahrung mit der Klinge für den weiten Schuss."
+        "lore": "Ein Wächter kann sich nicht aussuchen, ob der Feind bis zur Mauer vordringt oder in der Ferne bleibt. Durch Übung mit Klinge und Bogen führen dich die im Nahkampf erlernten Bewegungen auch beim weiten Schuss."
       }
     },
     "16": {
       "name": "Kraftwurf",
-      "effect": "Nachdem du einen Zug lang deine Nahkampfwaffe bereitgemacht oder gewartet hast, wirfst du einen Speer oder ein Handbeil vom Tragegurt auf einen angrenzenden Feind und schlägst zugleich im Nahkampf zu. Würfle beide Angriffe getrennt gegen Ausweichen, addiere den Schaden aller Treffer und würfle einmal für Schutz. Die Nahkampfwaffe bleibt aktiv.",
+      "effect": "Nachdem du einen Zug damit verbracht hast, deine Nahkampfwaffe bereitzumachen oder zu warten, kannst du beim Zuschlagen zugleich einen Speer oder eine Handaxt vom Tragegurt auf den benachbarten Gegner werfen. Würfle beide Angriffe getrennt gegen Ausweichen, addiere den Schaden aller Treffer und würfle einmal für Schutz. Die Nahkampfwaffe bleibt aktiv.",
       "lore": "Die Klinge bereit, schlägst du zu, sobald Speer oder Axt die Hand verlässt. Für eine zweite Abwehr bleibt dem Gegner keine Zeit.",
       "emberfall": {
-        "lore": "Eine Waffe hältst du bereit, die andere wiegst du in der Wurfhand, bis Wurf und Hieb zugleich treffen."
+        "lore": "Du hältst die Nahkampfwaffe bereit und wiegst eine zweite Waffe in der Wurfhand. Wurf und Hieb treffen gleichzeitig ein und zwingen den Gegner, sich beider Angriffe auf einmal zu erwehren."
       }
     },
     "20": {
@@ -143,7 +143,7 @@
       "effect": "+5 auf Geschick bei Schüssen auf fliehende Monster.",
       "lore": "Nach der Dagor Aglareb, der Ruhmreichen Schlacht, ließen Angrods und Aegnors Schützen aus Dorthonion den Tod auf Morgoths fliehende Orks regnen. Für das geübte Auge war ein fliehender Feind ein leichtes Ziel.",
       "emberfall": {
-        "lore": "Jeder hastige Schritt eines Flüchtenden verrät, wohin du den Bogen führen musst."
+        "lore": "Jeder hastige Schritt eines Flüchtenden verrät, wohin er als Nächstes laufen wird. Du folgst der Bewegung mit dem Bogen, damit der Pfeil ihn dort trifft, wo er sein wird."
       }
     },
     "21": {
@@ -157,9 +157,9 @@
     "22": {
       "name": "Schuss aus nächster Nähe",
       "effect": "Schießt du auf ein angrenzendes Monster, erhält dieses keinen Gelegenheitsangriff. Andere angrenzende alarmierte Feinde können weiterhin zuschlagen. Mit einem Kurzbogen kannst du einen Rundschild aktivieren.",
-      "lore": "Als die Zwerge von Nogrod Menegroth verheerten, schossen die Elben der Tausend Grotten aus nächster Nähe, ehe der erste Hieb fiel.",
+      "lore": "Als die Zwerge von Nogrod über Menegroth herfielen, lernten die elbischen Bogenschützen in der Enge der Tausend Grotten, selbst auf heranstürmende Feinde aus nächster Nähe zu schießen. Ihr Pfeil flog, ehe der Gegner zuschlagen konnte.",
       "emberfall": {
-        "lore": "Im Gedränge auf einer Fähre ist es oft gefährlicher, den Bogen zu senken, als zu schießen. Auf dem vollen Fährdeck lernst du, aus der Nähe zu schießen und neben dem Bogen einen kleinen Schild bereitzuhalten."
+        "lore": "Im Gedränge auf dem Fährdeck ist es oft gefährlicher, den Bogen zu senken, als zu schießen. Du lernst, aus nächster Nähe zu schießen und neben dem Bogen einen kleinen Schild bereitzuhalten."
       }
     },
     "23": {
@@ -167,15 +167,15 @@
       "effect": "Würde die gegnerische Rüstung den gesamten Schaden deines Bogenschusses abfangen, verursachst du dennoch genau 5 Schaden.",
       "lore": "Hithlums Bogenschützen kannten jede Lücke im Ringgeflecht, jede Plattenfuge. Selbst das Eisen der Uruk-hai Angbands hielt ihre Pfeile nicht auf.",
       "emberfall": {
-        "lore": "Selbst wo die Spitze abprallt, leitet eine starre Fuge die Wucht eines gezielten Pfeils weiter."
+        "lore": "Selbst eine feste Rüstung leitet den Stoß eines gut gezielten Pfeils weiter. Du zielst auf starre Verbindungsstellen, durch die der Gegner die Wucht des Treffers spürt, auch wenn die Spitze nicht eindringt."
       }
     },
     "24": {
       "name": "Hinterhalt",
-      "effect": "Ein zusätzlicher kritischer Schadenswürfel, wenn deine Pfeile unaufmerksame oder schlafende Monster treffen.",
-      "lore": "In Melians Gürtel lauerten Thingols Bogenschützen reglos zwischen Buchenwurzeln und bemoosten Steinen. Der Wald selbst schien ihre Pfeile zu senden.",
+      "effect": "Ein zusätzlicher kritischer Schadenswürfel, wenn deine Pfeile arglose oder schlafende Monster treffen.",
+      "lore": "Innerhalb von Melians Gürtel lagen die Bogenschützen von Thingols Grenzwacht im Hinterhalt. Zwischen Wurzeln alter Buchen oder hinter moosbewachsenen Steinen warteten sie reglos, bis arglose Feinde nahe genug waren. Dann flogen die Pfeile, als hätte der Wald selbst sie abgeschossen.",
       "emberfall": {
-        "lore": "Ein schlafendes oder argloses Ziel lässt dir Zeit, die verwundbarste Stelle zu wählen."
+        "lore": "Du bereitest den Schuss vor, während das Ziel sich noch in Sicherheit wiegt. Ein schlafender Gegner oder eine arglose Wendung gibt dir Zeit, eine verwundbare Stelle anzuvisieren, die du in der Eile verfehlen würdest."
       }
     },
     "25": {
@@ -188,16 +188,16 @@
     },
     "26": {
       "name": "Lähmender Schuss",
-      "effect": "Kritische Treffer können Monster vorübergehend verlangsamen (Stufe des kritischen Treffers gegen Willen des Monsters).",
-      "lore": "In der Dagor-nuin-Giliath, der Schlacht unter den Sternen, trafen Fëanors Pfeile Morgoths Heer an Beinen und Sehnen. Die Hinkenden waren leichte Beute für die Schwerter.",
+      "effect": "Kritische Treffer können Monster vorübergehend verlangsamen (Stufe des kritischen Treffers gegen den Willen des Monsters).",
+      "lore": "In der Dagor-nuin-Giliath, der Schlacht unter den Sternen, griff Fëanors Heer erstmals Morgoths Streitmacht an. Seine Bogenschützen trafen die Feinde an Beinen und Sehnen. Hinkend und langsam waren die Verwundeten leichte Beute für die nachrückenden Schwertkämpfer.",
       "emberfall": {
-        "lore": "Die Jäger im Steinbruch zielten auf tragende Gelenke, um den nächsten Schritt der Verfolger zu vereiteln."
+        "lore": "Die Jäger im Steinbruch merkten sich, welche Gelenke das Gewicht eines Geschöpfs tragen. Du zielst so, dass dein Pfeil den nächsten Schritt vereitelt und eine Verfolgung womöglich schon im Ansatz scheitert."
       }
     },
     "27": {
       "name": "Tödlicher Hagel",
       "effect": "Im Zug nach einem tödlichen Pfeiltreffer verursachen deine Pfeile doppelten Schaden.",
-      "lore": "In der Dagor Aglareb brach der Pfeilhagel der Noldor das Orkheer. Jeder fallende Feind entfachte die Wut der nächsten Salve neu.",
+      "lore": "In der Dagor Aglareb brach der Pfeilhagel der Noldor das Orkheer. Mit erschreckender Schnelligkeit legten ihre Schützen einen Pfeil nach dem anderen auf und schossen. Jeder fallende Feind spornte sie an, die nächste Salve mit noch größerem Zorn zu entfesseln.",
       "emberfall": {
         "lore": "Ein stürzendes Ziel gibt die Sicht frei und bestätigt die Entfernung, sodass du den nächsten Pfeil mit besonderer Wucht abschießt."
       }
@@ -207,23 +207,23 @@
       "effect": "+1 auf Geschick.",
       "lore": "In Aman lernten die flinken, sicheren Finger der Noldorschützen im Licht der Zwei Bäume das Lied der Bogensehne.",
       "emberfall": {
-        "lore": "An beweglichen Zielen lernten deine Hände, dem Denken zuvorzukommen, und bleiben auch ohne Bogen ruhig."
+        "lore": "Stundenlang hast du auf ein bewegliches Ziel geübt. Nun korrigieren deine Hände den Schuss, ehe du bewusst daran denkst. Ihre ruhige Sicherheit bleibt, auch wenn du den Bogen beiseitelegst."
       }
     },
     "29": {
       "name": "Plänkeln",
       "effect": "Hast du dich im vorigen Zug bewegt und trägst nur leichte Rüstung, kostet ein Bogenschuss einen halben Zug. Vor deiner nächsten Aktion ist der erste Wechsel der aktiven Waffe zwischen Bögen kostenlos.",
-      "lore": "Vor einer Übermacht wichen Dorthonions Schützen ohne schweren Panzer zurück. Jeder Schritt gewann den Herzschlag, den sie zum Wenden und Schießen brauchten.",
+      "lore": "Vor einer Übermacht wichen Dorthonions Bogenschützen zurück, nur um sich umzuwenden und erneut zu schießen. Ohne die Last schwerer Rüstung glitten sie über das Schlachtfeld. Jeder Schritt zurück verschaffte ihnen den Herzschlag Zeit, den sie für einen weiteren Pfeil brauchten.",
       "emberfall": {
-        "lore": "Auf offenen Überläufen richtet der Späher den Bogen im Schritt aus und schießt beim Aufsetzen des Fußes."
+        "lore": "Wer als Späher die offenen Überläufe überquert, darf sich nicht auf einen langen Kampf einlassen. Noch im Schritt richtest du den Bogen aus, schießt beim Aufsetzen des Fußes und bist schon wieder zum Aufbruch bereit."
       }
     },
     "40": {
       "name": "Ausweichmanöver",
       "effect": "+3 auf Ausweichen, wenn du dich im vorigen Zug bewegt hast. Wirkt nur bei ausschließlich leichter Rüstung.",
-      "lore": "In Ossiriands Wäldern glitten die Laiquendi zwischen Klaue und Klinge wie Wind durchs Laub. Ein schwerer Panzer hätte ihnen diese Anmut geraubt.",
+      "lore": "In den schattigen Wäldern Ossiriands glitten die Laiquendi wie der Wind durchs Laub. Die Grünelben wanden sich zwischen den Hieben ihrer langsameren Gegner hindurch und standen nie lange genug still, als dass Klinge oder Klaue sie hätte treffen können. Unter schwerer Rüstung geht solche Anmut verloren.",
       "emberfall": {
-        "lore": "Die unregelmäßig schwingenden Platten des Übungsgeräts lehren dich, jeden Schlag ins Leere gehen zu lassen."
+        "lore": "Die losen Platten des Übungsgeräts schwingen in unregelmäßigen Abständen. Du lernst, dein Gewicht ständig zu verlagern, damit der Schlag dort ins Leere trifft, wo du eben noch standest."
       }
     },
     "41": {
@@ -236,8 +236,8 @@
     },
     "42": {
       "name": "Parieren",
-      "effect": "Verdoppelt den Ausweichbonus deiner Hauptnahkampfwaffe.",
-      "lore": "Vor der Verdunkelung machten die Noldormeister in Tirions Hallen ihre Klinge zum Schild, der feindlichen Stahl auffing und ablenkte.",
+      "effect": "Verdoppelt den Ausweichbonus der Nahkampfwaffe in deiner Waffenhand.",
+      "lore": "Vor der Verdunkelung übten die Schwertmeister der Noldor in den Hallen Tirions ihre Kunst. Sie lernten, ihre Klingen beim Angriff wie zur Abwehr zu führen. Mit geübter Leichtigkeit fingen sie den feindlichen Stahl auf und lenkten ihn ab.",
       "emberfall": {
         "lore": "Eine kleine Drehung der Klinge lenkt die fremde Schneide ab und öffnet den Weg zum Gegenstoß."
       }
@@ -252,15 +252,15 @@
     },
     "44": {
       "name": "Springen",
-      "effect": "Überspringe Abgründe und Fallen, wenn du dich im vorigen Zug darauf zubewegt hast. Gilt weder für Schlafplätze noch für Netze.",
-      "lore": "Auf der Flucht aus Dorthonion nach der Dagor Bragollach übersprang Beren tiefe Klüfte. Anlauf trägt weit, Wagemut allein nicht über jedes Hindernis.",
+      "effect": "Überspringe Klüfte und Fallen, wenn du dich im vorigen Zug darauf zubewegt hast. Schlafplätze und Netze kannst du nicht überspringen.",
+      "lore": "Auf seiner verzweifelten Flucht aus Dorthonion nach der Dagor Bragollach übersprang Beren tiefe Klüfte. Mit Anlauf überwindet ein gewandter Krieger Gefahren, die einem Vorsichtigeren zum Verhängnis würden. Doch Wagemut allein trägt nicht über jedes Hindernis.",
       "emberfall": {
-        "lore": "An zerbrochenen Laufstegen lernten die Handwerker, Lücken vor der Kante abzuschätzen und den Schritt anzupassen."
+        "lore": "An zerbrochenen Laufstegen lernten die Reparaturtrupps, eine Lücke abzuschätzen, bevor sie den Rand erreichten. Mit dem richtigen Anlauf springst du über die Gefahr hinweg, ehe du hineintrittst."
       }
     },
     "45": {
       "name": "Sprinten",
-      "effect": "Du wirst schneller, wenn du ungefähr in dieselbe Richtung läufst. Mit ausschließlich leichter Rüstung genügen mindestens 3 Felder, sonst sind es mindestens 4.",
+      "effect": "Läufst du ungefähr in dieselbe Richtung, wirst du schneller. Trägst du nur leichte Rüstung, geschieht das nach mindestens 3 Feldern, sonst nach mindestens 4.",
       "lore": "Beleriands Boten liefen rastlos von Hithlum nach Nargothrond. Fanden sie ihren Takt, wuchs mit jedem Schritt die unermüdliche Schnelligkeit der Erstgeborenen.",
       "emberfall": {
         "lore": "Auf freier Strecke trägt dich ein gleichmäßiger Schritt schneller als viele hastige Anläufe."
@@ -269,7 +269,7 @@
     "46": {
       "name": "Flankenangriff",
       "effect": "Wechselst du zwischen zwei Nachbarfeldern eines Gegners, erhältst du einen freien Angriff gegen ihn. Wirkt nur bei ausschließlich leichter Rüstung.",
-      "lore": "Westlich von Doriath umkreisten Túrins Geächtete ihre Beute. Aus ihren Hinterhalten trafen sie stets von der unerwartetsten Seite.",
+      "lore": "Westlich von Doriath legten Túrins Geächtete in der Wildnis ihre Hinterhalte. Sie umkreisten den Feind, schlüpften an seiner Deckung vorbei und schlugen dort zu, wo er es am wenigsten erwartete.",
       "emberfall": {
         "lore": "Mit leichtem Gepäck folgt die Klinge sofort dem Schritt, der dich seitlich an der Deckung vorbeiführt."
       }
@@ -277,23 +277,23 @@
     "47": {
       "name": "Schwere Rüstung",
       "effect": "[Xd1] zusätzlicher Schutz nur gegen körperlichen Schaden, ausgenommen Elementarangriffe. X = Gesamtgewicht der Rüstung in Pfund / 15. +1 auf Ausweichen mit Kettenbrustpanzer oder Kettenhemd.",
-      "lore": "Die Zwerge der Blauen Berge, Verbündete der Noldor, trugen Belegosts Ring- und Plattenpanzer ungebeugt. Ihr Gewicht selbst wurde zum Bollwerk.",
+      "lore": "Die Zwerge der Blauen Berge, Verbündete der Noldor, trugen Kettenhemden und Plattenpanzer aus den großen Schmieden Belegosts. Sie waren dafür berühmt, auch unter dieser Last ungebeugt zu kämpfen. Die schiere Masse ihrer Rüstungen wurde ihnen zum Bollwerk.",
       "emberfall": {
-        "lore": "Die Plattner lehrten die Wachen, Hiebe auf den stärksten Flächen aufzufangen und dich dennoch drehen zu können. So wird das Gewicht der Rüstung selbst zum Schutz."
+        "lore": "Die Plattner lehrten die Wachen, Hiebe mit den stärksten Teilen der Rüstung aufzufangen. Du trägst ihr Gewicht, ohne die Freiheit zu verlieren, dich zu drehen. So wird die Last selbst zum Schutz."
       }
     },
     "48": {
       "name": "Riposte",
-      "effect": "Freier Angriff, wenn ein Gegner dich um mindestens 10 + das aufgerundete Gewicht deiner Waffe in Pfund verfehlt (einmal pro Runde).",
-      "lore": "Bei der Belagerung Angbands wartete der Hohe König Fingon geduldig, bis der Gegner sich zu weit vorwagte. Jeden Fehlschlag beantwortete sein Schwert blitzschnell.",
+      "effect": "Einmal pro Runde kannst du kostenlos kontern, wenn dich ein Gegner um mindestens 10 + das aufgerundete Gewicht deiner Waffe in Pfund verfehlt.",
+      "lore": "In seinen Zweikämpfen auf der Ebene vor dem belagerten Angband beantwortete der Hohe König Fingon jeden Fehlschlag blitzschnell mit einem harten Gegenstoß. Eine Riposte verlangt Geduld und einen scharfen Blick. Warte, bis der Gegner die Waffe zu weit vorstreckt, und antworte dann mit Stahl.",
       "emberfall": {
-        "lore": "Eine zu weit geführte Klinge verlässt die Deckung und öffnet deiner Antwort den Weg."
+        "lore": "Nach einem verfehlten Hieb steht die Waffe oft zu weit vor, um ihren Träger zu schützen. Du wartest auf diesen Augenblick und stößt durch die Lücke in seiner Deckung."
       }
     },
     "49": {
       "name": "Geordneter Rückzug",
       "effect": "Freier Angriff beim Zurückweichen vor einem Gegner, wenn du dich in der letzten Runde nicht bewegt hast.",
-      "lore": "Beim Fall Gondolins wich die Nachhut unter Turgons Hauptleuten geordnet zurück. Jeder Krieger gewann mit einem letzten Hieb vor dem Rückschritt Zeit.",
+      "lore": "Beim Fall Gondolins führten Turgons Hauptleute die Nachhut in einem geordneten Rückzug. Jeder Krieger wandte sich noch einmal zum Feind und versetzte ihm einen letzten Hieb, ehe er zurückwich. So gewannen sie durch ihre Standhaftigkeit wertvolle Zeit.",
       "emberfall": {
         "lore": "Um den Gang zu halten, bleibst du stehen, bis der Angriff kommt, und schlägst beim Zurückweichen zu."
       }
@@ -308,7 +308,7 @@
     },
     "60": {
       "name": "Verkleidung",
-      "effect": "Halbiert den Entdeckungsbonus wacher, aber unaufmerksamer Feinde, die freie Sicht auf dich haben.",
+      "effect": "Halbiert den Sichtbonus, mit dem wache, aber arglose Feinde dich bei freier Sicht entdecken können.",
       "lore": "Um Angband zu betreten, nahmen Beren und Lúthien die Gestalt des Werwolfs Draugluin und der Vampirfledermaus Thuringwethil an. Gute Verkleidung entgeht flüchtigen Blicken.",
       "emberfall": {
         "lore": "In den unteren Werkhallen fällt kaum auf, wer beschäftigt wirkt und seine Eile verbirgt. Du lässt deine Umrisse verschwimmen, und ein unaufmerksamer Wachposten findet selbst eine alltägliche Erklärung für deine Anwesenheit."
@@ -316,18 +316,18 @@
     },
     "61": {
       "name": "Meuchelmord",
-      "effect": "Gegen arglose Wesen und vom Lied der Tarnung getäuschte Monster erhältst du deinen Tarnungswert als Nahkampfbonus.",
+      "effect": "Gegen nicht alarmierte Wesen und vom Lied der Tarnung getäuschte Monster erhältst du deinen Tarnungswert als Nahkampfbonus.",
       "lore": "Im Hochland Dorthonions trafen Barahirs Geächtete Morgoths Diener aus dem Schatten. Die Überraschung führte ihre Klingen sicherer als offener Kampf.",
       "emberfall": {
-        "lore": "Nähere dich, ohne den Beginn des Kampfes zu verraten, und die Stille lenkt deinen Hieb."
+        "lore": "Du näherst dich so leise, dass dein Gegner nicht ahnt, wann der Kampf beginnt. Solange er die Gefahr noch nicht erkannt hat, hilft dir jeder lautlose Schritt, den Hieb sicher zu setzen."
       }
     },
     "62": {
       "name": "Grausamer Hieb",
-      "effect": "Kritische Treffer können Monster verwirren (Stufe des kritischen Treffers gegen Willen des Monsters). Gewährt ein angelegter Gegenstand diese Fähigkeit, steigt die Mindesttiefe genauso schnell wie mit Ruf der Tiefe, selbst bei deaktivierter Fähigkeit.",
-      "lore": "In den Gruben des Thangorodrim erlernten Morgoths Diener die dunklen Künste des Schmerzes. Ein Treffer an Nerv oder Gelenk raubt dem Feind die Sinne.",
+      "effect": "Kritische Treffer können Monster verwirren (Stufe des kritischen Treffers gegen den Willen des Monsters). Gewährt ein angelegter Gegenstand diese Fähigkeit, steigt die Mindesttiefe genauso schnell wie mit „Ruf der Tiefe“, selbst bei deaktivierter Fähigkeit.",
+      "lore": "In den Gruben des Thangorodrim erlernten Morgoths Diener die dunkelsten Künste der Folter. Ein gezielter Hieb auf einen Nerv oder ein Gelenk kann den Gegner taumeln lassen und ihm vor Schmerz die Orientierung rauben.",
       "emberfall": {
-        "lore": "Die Kerkermeister verzeichneten mit grausiger Sorgfalt, wo Schmerz die Gedanken zerstreut, und ihre Werkzeuge treiben dich zu finsterer Eile."
+        "lore": "Die Kerkermeister verzeichneten mit grausiger Sorgfalt die schmerzempfindlichsten Stellen des Körpers. Du weißt, wie eine Wunde an einer solchen Stelle die Gedanken deines Feindes verwirrt. Doch die Werkzeuge, denen dieses Wissen innewohnt, können dich zu finsterer Eile treiben."
       }
     },
     "63": {
@@ -335,7 +335,7 @@
       "effect": "Mit 'X' tauschst du den Platz mit einem angrenzenden Feind. Beim Vorbeigehen erhält er einen freien Angriff.",
       "lore": "In Maedhros’ Mark schlüpften die Späher so kühn am Feind vorbei, dass beide im Nu die Plätze tauschten und der Feind ins Leere sah.",
       "emberfall": {
-        "lore": "Ein beherzter Schritt in die Lücke neben dem Feind tauscht eure Plätze, führt aber durch seine Reichweite."
+        "lore": "Du achtest auf die Lücke neben dem Feind. Mit einem beherzten Schritt zur Seite kannst du den Platz mit ihm tauschen. Dabei läufst du Gefahr, in Reichweite seiner Waffe zu geraten."
       }
     },
     "64": {
@@ -348,8 +348,8 @@
     },
     "65": {
       "name": "Verschwinden",
-      "effect": "Außer Sicht der Feinde erhältst du +10 auf Tarnung, um sie wieder unaufmerksam werden zu lassen.",
-      "lore": "Nach der verheerenden Nirnaeth Arnoediad verschwanden die Überlebenden von Haleths Volk in Brethils Wäldern. Außer Sicht erstarrten sie so still, dass die besten Jäger ihre Spur verloren.",
+      "effect": "Außer Sicht der Feinde erhältst du +10 auf Tarnung, um sie wieder arglos werden zu lassen.",
+      "lore": "Nach der verheerenden Nirnaeth Arnoediad verschwanden die Überlebenden von Haleths Volk in den tiefen Wäldern Brethils. Sobald ihre Verfolger sie aus den Augen verloren hatten, verharrten sie so reglos, dass selbst die scharfsinnigsten Jäger die Spur verloren und die Jagd aufgaben.",
       "emberfall": {
         "lore": "Außer Sicht brichst du den gewohnten Rhythmus, hältst den Atem an und lässt den Verfolger zweifeln."
       }
@@ -359,7 +359,7 @@
       "effect": "+1 auf Geschick.",
       "lore": "Vor dem Aufgang der Sonne gingen die Erstgeborenen im Sternenlicht über die junge Erde, flink und lautlos wie die Schatten in Beleriands Wäldern.",
       "emberfall": {
-        "lore": "Wer jeden Fuß dort aufsetzt, wo der Boden weder nachgibt noch knarrt, wird am ganzen Leib flinker."
+        "lore": "Du übst, jeden Fuß dort aufzusetzen, wo der Boden weder nachgibt noch knarrt. Dadurch bewegst du dich am ganzen Körper leiser und gewandter."
       }
     },
     "80": {
@@ -367,15 +367,15 @@
       "effect": "Du kannst fortgeschrittene Fähigkeiten ohne Voraussetzungen erlernen. Kleiner Bonus beim Identifizieren von Gegenständen.",
       "lore": "In Gondolin, der Verborgenen Stadt, hüteten die Gelehrten das Wissen der Noldor. Ihr Eifer für alle Künste offenbarte ihnen Zusammenhänge, die anderen entgingen. So erlernten sie neue Disziplinen in kürzester Zeit.",
       "emberfall": {
-        "lore": "Die erhaltenen Handbücher für Notfälle lehren dich, fremde Verfahren zu verknüpfen und den Nutzen eines Werkzeugs zu erkennen."
+        "lore": "Die erhaltenen Handbücher waren für Arbeiter bestimmt, die mitten in einer Krise dazulernen mussten. Du kannst rasch Zusammenhänge zwischen unbekannten Verfahren erkennen und an einem neu gefundenen Werkzeug das entscheidende Detail entdecken."
       }
     },
     "81": {
       "name": "Gezielter Angriff",
-      "effect": "+Wahrnehmung/2 auf Angriff, wenn du im vorigen Zug ausgesetzt hast.",
-      "lore": "Wie der Falke über Ard-galen warteten die klugen Krieger des Ersten Zeitalters still, bis sie die Lücke erkannten, die dem Hastigen entging.",
+      "effect": "Angriffsbonus von Wahrnehmung/2, wenn du im vorigen Zug gewartet hast.",
+      "lore": "Mit der Geduld eines Falken, der über den Ebenen von Ard-galen kreist, bereiteten die klügsten Krieger des Ersten Zeitalters ihren Angriff vor. Ein Augenblick stiller Beobachtung verriet ihnen Lücken, die dem hastigen Blick entgingen. So wurde aus scharfer Wahrnehmung tödliche Treffsicherheit.",
       "emberfall": {
-        "lore": "Eine Pause zeigt dir Schultern, Füße und Waffenwinkel und gibt dem nächsten Hieb Sicherheit."
+        "lore": "In einer Kampfpause kannst du Schultern, Füße und die Haltung der Waffe beobachten. Diesen Augenblick nutzt du, um den nächsten Angriff mit größerer Sicherheit zu wählen."
       }
     },
     "82": {
@@ -383,7 +383,7 @@
       "effect": "Du siehst Feinde knapp jenseits des Lichtkreises. +5 beim Entdecken unsichtbarer Wesen.",
       "lore": "Von den Gipfeln des Crissaegrim spähten Manwës Adler über Morgoths Reich. Kein Schatten am Rand des Fackelscheins, kein Schimmer eines durch Zauber verborgenen Wesens entging ihnen.",
       "emberfall": {
-        "lore": "Am unscharfen Rand des Lichts verrät ein leichtes Flimmern den verborgenen Körper."
+        "lore": "Das Licht endet selten so scharf, wie ein ungeübter Beobachter meint. Du achtest auf Bewegungen an seinem Rand und auf kleine Veränderungen, die ein verborgenes Wesen verraten."
       }
     },
     "83": {
@@ -396,18 +396,18 @@
     },
     "84": {
       "name": "Alchemie",
-      "effect": "Identifiziert Kräuter, Tränke, Stäbe und Hörner automatisch. Im Krankheitsfall zeigt ein Edelstein der Selbsterkenntnis den Namen der Krankheit und das passende Heilkraut an. Tränke mit Wurfeffekt kannst du per Schnellwurf einsetzen. Sie bespritzen das Aufprallfeld und alle Nachbarfelder. +50 % Reichweite für Edelsteine der Enthüllung, der Feinde und der Schätze.",
+      "effect": "Identifiziert Kräuter, Tränke, Stäbe und Hörner automatisch. Im Krankheitsfall zeigt ein Edelstein der Selbsterkenntnis den Namen der Krankheit und das passende Heilkraut an. Tränke mit Wurfeffekt kannst du per Schnellwurf einsetzen. Sie bespritzen das Aufprallfeld und alle Nachbarfelder. +50 % Reichweite für Edelsteine der Offenbarungen, der Feinde und der Schätze.",
       "lore": "In Tirion erforschten die Noldor im Licht Laurelins Kräuter und Mineralien. Sie erkannten die Wirkung von Elixieren und Pulvern auf einen Blick und spürten den Klang verzauberter Kristalle.",
       "emberfall": {
-        "lore": "Der Feldchemiker erkennt Heilmittel an der Zubereitung und kennt sich mit infiziertem Gewebe, flüchtigen Gemischen und den Kristallen zur Vermessung der Maschinenräume aus."
+        "lore": "Im Feld erkennt ein Chemiker ein Heilmittel an der Zubereitung, auch ohne Etikett. Du kennst dich mit infiziertem Gewebe, flüchtigen Gemischen und den Kristallen zur Vermessung der Maschinenräume aus."
       }
     },
     "85": {
       "name": "Bann",
       "effect": "Bonus auf alle Fertigkeitswürfe gegen eine gewählte Gegnerart. Der Bonus steigt mit der Zahl der getöteten Gegner dieser Art.",
-      "lore": "Fingon war der Schrecken der Orks von Dor-lómin, Túrin der von Morgoths Dienern. Jede Begegnung verriet eine weitere Gewohnheit und Schwäche.",
+      "lore": "Fingon war der Schrecken der Orks von Dor-lómin, Túrin der Schrecken von Morgoths Dienern in der Wildnis. Wer lange gegen dieselbe Art von Feind kämpft, lernt jede ihrer Gewohnheiten und Schwächen kennen. So wird er mit jeder Begegnung gefährlicher.",
       "emberfall": {
-        "lore": "Du notierst Blick, Wendung und Zögern einer Feindesart und prüfst deine Aufzeichnungen bei jeder Begegnung."
+        "lore": "Geduldig führst du Buch über eine bestimmte Art von Feind. Wohin blickt er, wie wendet er sich, was lässt ihn zögern? Bei jeder Begegnung prüfst und erweiterst du dein Wissen."
       }
     },
     "86": {
@@ -421,7 +421,7 @@
     "87": {
       "name": "Resonanz",
       "effect": "Spürt in jedem Zug ungesehene Feinde auf. Beim Identifizieren zählt Wahrnehmung doppelt, Anmut weiterhin nur einfach.",
-      "lore": "Melian die Maia lauschte dem Flüstern ihres Gürtels um Doriath. Alles schwingt, vom Schritt des Unsichtbaren bis zum feinen Oberton eines Zaubers.",
+      "lore": "Wie Melian, die Maia, dem tiefen Flüstern in ihrem Gürtel um Doriath lauschte, stimmst du deine Sinne auf den verborgenen Klang der Welt ein. Du spürst die feinsten Schwingungen, vom Schritt eines unsichtbaren Feindes bis zum leisen Oberton eines Zaubers.",
       "emberfall": {
         "lore": "In den Inspektionsstollen trägt ein Schritt weiter als eine Stimme, und ebenso feine Spuren verraten die Natur eines Gegenstands."
       }
@@ -429,7 +429,7 @@
     "88": {
       "name": "Meisterjäger",
       "effect": "+1 auf Angriff für jedes bereits getötete Monster derselben Art (höchstens Wahrnehmung/2).",
-      "lore": "Celegorm ritt mit Oromë dem Jäger durch Valinor und jagte später mit Huan in Himlad. Jede Beute lehrte ihn, die nächste besser zu lesen. So verlief jede neue Begegnung schneller und sicherer.",
+      "lore": "Celegorm ritt mit Oromë dem Jäger durch die Wälder Valinors und jagte später mit Huan an seiner Seite in den Tälern von Himlad. Ein solcher Jäger kennt die Gewohnheiten seiner Beute genau. Jedes erlegte Tier vertieft sein Wissen, und bei der nächsten Begegnung trifft er schneller und sicherer.",
       "emberfall": {
         "lore": "Die erste Jagd zeigt, was das Tier kann, spätere Jagden zeigen, wann es das tun wird. Die Erinnerung an jede erlegte Beute lenkt den nächsten Schlag."
       }
@@ -437,23 +437,23 @@
     "89": {
       "name": "Anmut",
       "effect": "+1 auf Anmut. +6,0 qt Fassungsvermögen am Tragegurt.",
-      "lore": "In den Unsterblichen Landen überbrachten Manwës Adler Botschaften und die Bäume schenkten die Gnade der Valar. Du trägst mehr Waffen griffbereit, ohne dass Riemen oder Scheiden dich behindern.",
+      "lore": "Du bist gesegnet wie die Lieblinge der Valar in den Unsterblichen Landen. Dort brachten Manwës Adler Botschaften, und das Licht der Bäume verlieh allen Dingen eine Anmut, wie Mittelerde sie nicht kennt. Aufmerksam und gewandt trägst du mehr Waffen griffbereit, ohne dass Riemen, Scheiden oder Schäfte deine Bewegungen hemmen.",
       "emberfall": {
         "lore": "Seit du den Tragegurt blind ordnest, spielen Hand und Aufmerksamkeit so gut zusammen, dass du mühelos mehr Ausrüstung bereithältst."
       }
     },
     "90": {
       "name": "Fallen umstellen",
-      "effect": "Beim Entschärfen einer geeigneten Falle stellst du ihren Mechanismus um. Sie schadet dir nicht mehr, doch Monster können sie beim Überqueren auslösen. Je höher dein Erfolgsüberschuss, desto schwerer fällt es Feinden, die Änderung zu bemerken oder rückgängig zu machen.",
-      "lore": "Die Noldor kehrten die Fallen des Feindes gegen ihn. Wer ein Werk zum Schweigen bringt, kann es wieder sprechen lassen und bestimmen, wen es verschont. Die Falle verschont die Hand, die ihr Geheimnis kennt, und verrät jene, die sich auf alte Gewohnheiten verlassen.",
+      "effect": "Beim Entschärfen einer geeigneten Falle stellst du ihren Mechanismus um. Sie schadet dir nicht mehr, doch Monster können sie beim Überqueren auslösen. Je deutlicher du die Probe bestehst, desto schwerer fällt es Feinden, die Änderung zu bemerken oder rückgängig zu machen.",
+      "lore": "Die Noldor kehrten die Schlingen des Feindes gegen seine eigenen Diener. Wer einen Mechanismus gut genug kennt, um ihn zum Schweigen zu bringen, kann ihn auch einem neuen Befehl gehorchen lassen. Die Falle verschont die Hand, die ihr Geheimnis kennt, und verrät jene, die sich auf alte Gewohnheiten verlassen.",
       "emberfall": {
-        "lore": "Ändere, was die Maschine als Ziel erkennt, und ihre gefährlichen Teile arbeiten für dich."
+        "lore": "Eine Falle ist eine Maschine mit einer einfachen Vorstellung davon, wer ihr Ziel ist. Du kannst diese Vorstellung ändern und den gefährlichen Teil der Maschine für dich arbeiten lassen."
       }
     },
     "100": {
       "name": "Fluchbrechen",
-      "effect": "Bricht Flüche beim Ablegen. Großer Bonus beim Identifizieren von Gegenständen, vor allem von verfluchten. Edelsteine der Heiligkeit können Fluchmerkmale entfernen.",
-      "lore": "Der Wille, mit dem manche Noldor Mandos’ Urteil trotzten, bricht den Zauber von Morgoths Dienern und offenbart das Wesen verdorbener Dinge.",
+      "effect": "Bricht Flüche beim Ablegen. Großer Bonus beim Identifizieren von Gegenständen, vor allem von verfluchten. Edelsteine der Heiligkeit können Verwünschungen aufheben.",
+      "lore": "Mit der Willenskraft, die manche Noldor Mandos’ Urteil trotzen ließ, brichst du die finsteren Zauber, die Morgoths Diener auf Gegenstände gelegt haben. Der Kampf gegen den Fluch verrät dir viel über das Wesen aller Dinge, die das Böse berührt hat.",
       "emberfall": {
         "lore": "Du erkennst das fremde Fluchmuster, löst es beim Ablegen und reinigst tieferes Verderben mit einem Edelstein."
       }
@@ -461,15 +461,15 @@
     "101": {
       "name": "Kanalisieren",
       "effect": "Identifiziert Stäbe und Hörner automatisch. Halbiert die Stimmkosten von Hörnern. Du kannst Ladungen gefahrlos kanalisieren.",
-      "lore": "In Valinor lehrten die Maiar die Eldar, den Strom der Magie zu lenken. So geben Stäbe und Hörner ihre Kraft ohne wilde Entladung frei.",
+      "lore": "In Valinor halfen die Maiar den Eldar, den Strom der Magie durch die Werke ihrer Hände zu lenken. Wer diese Kunst beherrscht, versteht das Innenleben von Stäben und Hörnern instinktiv und kann ihre Kraft ohne die wilden Entladungen nutzen, die dem Ungeübten gefährlich werden.",
       "emberfall": {
-        "lore": "Ein überlasteter Kanal zehrt am Bediener wie am Vorrat, doch du entziehst Stäben und Hörnern gefahrlos Kraft."
+        "lore": "Ein überlasteter Kanal kann die Kraft seines Benutzers so schnell aufzehren wie seine gespeicherte Ladung. Du lernst, die Kraft von Stäben und Hörnern gefahrlos zu nutzen."
       }
     },
     "102": {
       "name": "Stärke in der Not",
       "effect": "Bei höchstens 50 % LP erhältst du +1 auf Stärke, Geschick und Anmut, bei höchstens 25 % LP jeweils +3.",
-      "lore": "In Nan Dungortheb trotzte Beren der Brut Ungoliants und der Verzweiflung. Am Abgrund findet der Verwundete neue Kraft, Gewandtheit und Entschlossenheit.",
+      "lore": "In den Schrecken von Nan Dungortheb fiel Ungoliants Brut über Beren her. Wo andere verzweifelt wären, hielt er stand. Bis zum Äußersten getrieben, findet der blutende Krieger in sich Kraft, Gewandtheit und Entschlossenheit, von denen er in guten Zeiten nichts ahnte.",
       "emberfall": {
         "lore": "Versiegen die Reserven, bündelt der Schmerz Kraft, Schnelligkeit und Klarheit für das bloße Überleben."
       }
@@ -479,13 +479,13 @@
       "effect": "Tötest du einen Gegner im Nahkampf, erschrecken alle sichtbaren Feinde. Deine Verletzungen beeinflussen ihre Moral nicht.",
       "lore": "Allein ritt Fingolfin über Anfauglith vor Angbands Tore. Sein Zorn trieb Morgoths Heere in die Flucht, und selbst seine Wunden gaben ihnen keinen Mut. Streckt ein solcher Krieger einen Feind nieder, erfasst Furcht alle, die es mitansehen.",
       "emberfall": {
-        "lore": "Ein entschieden geführter Todesstoß nimmt den Zuschauern jeden Mut, den ihnen deine Wunden geben könnten."
+        "lore": "Ein entschlossener Todesstoß kann mehr als einen Kampf beenden. Du führst ihn mit solcher Ruhe, dass keiner der zuschauenden Feinde aus deinen Wunden Mut schöpft."
       }
     },
     "104": {
       "name": "Inneres Licht",
       "effect": "+2 Lichtstärke innerhalb deines Lichtradius. Der Radius bleibt gleich.",
-      "lore": "Wie die Silmaril den Glanz der Zwei Bäume bewahrten, trugen die Noldor des Segensreichs Valinors Licht in sich und erhellten die Finsternis.",
+      "lore": "Wie die Silmaril den Glanz der Zwei Bäume in sich bargen, so trugen die Noldor, die lange im Segensreich gelebt hatten, ein inneres Feuer in sich. In der Finsternis erstrahlte das Licht Valinors aus ihrem tiefsten Wesen und erhellte die Welt ringsum.",
       "emberfall": {
         "lore": "Nach jeder Rückkehr behält der Rückrufspeicher eine Restladung, mit der du den Schein deiner Lampe verstärkst."
       }
@@ -495,45 +495,45 @@
       "effect": "Widerstand gegen Furcht, Verwirrung, Betäubung und Halluzinationen. Dein Hunger nimmt mit 1/3 der üblichen Geschwindigkeit zu.",
       "lore": "Als einziger Menschenfürst trotzte Húrin Thalion Morgoth von Angesicht zu Angesicht und ertrug auf dem Thangorodrim achtundzwanzig Jahre Qual, ohne zu brechen. Solcher Wille schützt den Geist vor Schrecken und Verwirrung und trägt den Körper weit über seine gewöhnlichen Grenzen hinaus.",
       "emberfall": {
-        "lore": "Die eingeübten Notfallabläufe lassen dich trotz Angst, Verwirrung und körperlicher Not handeln."
+        "lore": "Die Notfallanweisungen lehren dich, Furcht, Verwirrung und körperliche Bedürfnisse von deiner Aufgabe zu trennen. Du übst diese Schritte, bis sie dir in Fleisch und Blut übergehen. So bleibst du selbst unter Umständen handlungsfähig, die dich sonst überwältigen würden."
       }
     },
     "106": {
       "name": "Eid",
       "effect": "Leiste einen großen Eid für eine Belohnung. Ein Eidbruch hat Folgen.",
-      "lore": "Auf dem Taniquetil riefen Fëanor und seine Söhne Manwë und Varda zu Zeugen und bei Eidbruch ewige Finsternis auf sich. Solch ein Eid stärkt den, der ihn hält, und stürzt den, der ihn bricht, ins Verderben.",
+      "lore": "Auf dem Taniquetil riefen Fëanor und seine Söhne Manwë und Varda zu Zeugen. Ewige Finsternis sollte über sie kommen, falls sie versagten oder wankten. Ein solcher Eid birgt furchtbare Macht. Er stärkt den, der ihn hält, und stürzt den, der ihn bricht, ins Verderben.",
       "emberfall": {
-        "lore": "Die Hüter können nicht jede Entscheidung in der Tiefe überprüfen. Die Hüter halten fest, an welches Verhalten in der Tiefe ihre Hilfe gebunden ist und was ein Vertragsbruch kostet."
+        "lore": "Die Hüter können nicht jede Entscheidung in der Tiefe überprüfen. Ein schriftlicher Bund hält fest, wozu du dich im Gegenzug für ihre Hilfe verpflichtest und welchen Preis du zahlst, falls du dein Versprechen brichst."
       }
     },
     "107": {
       "name": "Zähigkeit",
-      "effect": "Eine Stufe Giftresistenz. Halbiert die Ansteckungsgefahr und verdoppelt den Abstand zwischen Krankheitsmali auf 300 Spielerzüge.",
-      "lore": "In den Pässen der Ered Gorgoroth widerstand Haleths Volk dem Gift von Ungoliants Brut. Ein gestählter Körper trotzt Gift und Fieber der Tiefe.",
+      "effect": "Gewährt eine Stufe Giftresistenz. Halbiert die Ansteckungsgefahr und verdoppelt den Abstand zwischen krankheitsbedingten Attributsverlusten auf 300 Spielerzüge.",
+      "lore": "In den Pässen der Ered Gorgoroth widerstand Haleths Volk dem Gift von Ungoliants Brut. Ob von kräftiger Natur oder durch lange Gewöhnung gestählt, vermag der Körper dem Gift ebenso zu trotzen wie den zehrenden Fiebern der Tiefe.",
       "emberfall": {
-        "lore": "An verseuchten Pumpensümpfen wuchsen deine Abwehrkräfte gegen Gifte und die Fieber aus stehendem Wasser und verdorbener Nahrung."
+        "lore": "Die häufige Arbeit an verseuchten Pumpensümpfen hat deine Abwehrkräfte gestärkt. Du widerstehst ihren Giften und den Fiebern, die sich über stehendes Wasser und verdorbene Vorräte verbreiten."
       }
     },
     "108": {
       "name": "Vergeltung",
       "effect": "+1 Schadenswürfel beim nächsten Nahkampftreffer, nachdem du im Nahkampf Schaden erlitten hast. Nicht stapelbar.",
-      "lore": "Nach dem Sippenmord von Alqualondë und dem Schiffsbrand bei Losgar trieb Zorn die Noldor übers Mahlende Eis. So nährt brennender Schmerz den Vergeltungsschlag.",
+      "lore": "Nach dem Sippenmord von Alqualondë und dem Brand der Schiffe bei Losgar trieb der Zorn die Noldor über das Mahlende Eis. Verwundet dich ein Feind, nährt der brennende Schmerz dein Verlangen nach Vergeltung und verleiht deinem Gegenhieb furchtbare Wucht.",
       "emberfall": {
-        "lore": "Der Treffer verrät, wie nahe der Feind gekommen ist, und sein Stoß gibt deiner sofortigen Antwort Wucht."
+        "lore": "Der Hieb eines Feindes verrät dir, wie weit er sich vorgewagt hat. Die Wucht des Treffers nimmst du in deinen Gegenstoß mit, ehe die Lücke in seiner Deckung sich schließt."
       }
     },
     "109": {
       "name": "Erhabenheit",
-      "effect": "Senkt die Moral der Feinde um die Hälfte der Differenz zwischen deinem Willen und ihrem.",
-      "lore": "In Menegroths Hallen nahm Thingol Graumantel, der größte und herrlichste der Kinder Ilúvatars, schwächeren Gemütern durch seine bloße Gegenwart den Mut.",
+      "effect": "Senkt die Moral der Gegner um die halbe Differenz zwischen deinem Willenswert und ihrem.",
+      "lore": "In den Hallen Menegroths strahlte Thingol Graumantel, der größte und herrlichste aller Kinder Ilúvatars, königliche Würde aus. Wer solche Erhabenheit besitzt, kann schwächeren Gemütern durch seine bloße Gegenwart den Mut nehmen und ihren Kampfwillen brechen.",
       "emberfall": {
-        "lore": "In der Krise klingt deine Stimme, als sei längst entschieden, und die Zaghaften zweifeln, ob sie dir widerstehen können."
+        "lore": "In einer Krise verleiht es deiner Stimme Autorität, wenn sie so klingt, als hättest du die nächste Entscheidung schon getroffen. Dein Auftreten lässt weniger entschlossene Gegner daran zweifeln, ob sie dir überhaupt widerstehen können."
       }
     },
     "110": {
       "name": "Konstitution",
       "effect": "+1 auf Konstitution. +6,0 qt Fassungsvermögen im Rucksack.",
-      "lore": "Menegroths Pfeiler, von Belegosts Zwergen behauen, standen bis zum Untergang Doriaths. Entbehrung lehrte dich, unter größerer Last zu marschieren und zu kämpfen.",
+      "lore": "Die mächtigen Säulen Menegroths, vor Zeitaltern von den Zwergen Belegosts behauen, überstanden Krieg und Leid unerschüttert bis zum Untergang Doriaths. Auch du hast in langen Jahren der Entbehrung gelernt, mit größerer, sperrigerer Last zu reisen und zu kämpfen.",
       "emberfall": {
         "lore": "Lange Reparaturen mit vollem Rucksack stärkten deine Ausdauer für größere Lasten auf Reisen und im Kampf."
       }
@@ -543,29 +543,29 @@
       "effect": "Stelle Waffen an der Schmiede her. Kleiner Bonus beim Identifizieren von Waffen. Wenn du diese Fähigkeit erlernt und aktiviert hast, zählt beim Schmieden stets die Hälfte deines dauerhaften Werts in Geschick dazu.",
       "lore": "Die Meister von Nogrod schmiedeten Angrist, Curufins Messer, das Eisen wie grünes Holz schnitt. Wer Waffen schmiedet, erkennt ihr Wesen auf einen Blick.",
       "emberfall": {
-        "lore": "Vom Rohmetall bis zur ausgewogenen Klinge lehrt dich jeder Schritt, die Arbeit anderer Schmiede zu lesen."
+        "lore": "Auf dem Weg vom Rohmetall zur ausgewogenen Klinge prüfst du bei jedem Schritt, wie sich das Werk im Gebrauch bewähren wird. Dieses Wissen hilft dir, auch an fremden Waffen die Handwerkskunst des Schmieds zu erkennen."
       }
     },
     "121": {
       "name": "Rüstungsschmiedekunst",
       "effect": "Stelle Rüstungen an der Schmiede her. Kleiner Bonus beim Identifizieren von Rüstungen. Wenn du diese Fähigkeit erlernt und aktiviert hast, zählt beim Schmieden stets die Hälfte deines dauerhaften Werts in Stärke dazu.",
-      "lore": "Belegosts Zwerge schmiedeten den Drachenhelm von Dor-lómin für Azaghâl, dessen Panzer Glaurungs Feuer trotzte. Der Schmied erkennt die Güte jedes Rings und jeder Platte durch bloßes Berühren.",
+      "lore": "Die Zwerge Belegosts schmiedeten den Drachenhelm von Dor-lómin für ihren Herrn Azaghâl, dessen Kettenhemd selbst Glaurungs Feuer trotzte. Beim Schmieden lernst du, wie jeder Ring und jede Platte die Wucht eines Hiebes auffängt. Bald genügt eine Berührung, um die Güte einer Rüstung zu erkennen.",
       "emberfall": {
-        "lore": "Rüstungen versagen an den Fugen, und beim Schmieden lernst du, die Wucht dort zu verteilen und gutes Handwerk zu erkennen."
+        "lore": "Eine Rüstung gibt an ihren Verbindungsstellen nach, lange bevor ihre blanken Flächen versagen. Beim Schmieden lernst du, die Wucht eines Hiebes auf diese Stellen zu verteilen und zu erkennen, ob einem anderen Schmied das Gleiche gelungen ist."
       }
     },
     "122": {
       "name": "Juwelierkunst",
       "effect": "Stelle Ringe, Amulette, Hörner und Lichtquellen her und identifiziere sie automatisch. Kleiner Bonus beim Identifizieren von Schmuck. Wenn du diese Fähigkeit erlernt und aktiviert hast, zählt beim Schmieden stets die Hälfte deines dauerhaften Werts in Anmut dazu.",
-      "lore": "In Nargothronds geheimen Werkstätten schufen die Noldor das Nauglamír. Ein Juwelier erkennt Ringe, Halsketten, Kristalle und Lichtgefäße auf den ersten Blick.",
+      "lore": "In den verborgenen Werkstätten Nargothronds verarbeiteten die Noldor Edelsteine und edle Metalle zum Nauglamír. Zur Kunst eines Juweliers gehört es, neben Ringen und Halsketten auch Kristalle und lichttragende Gefäße zu formen. Wer diese Kunst versteht, erkennt solche Werke auf den ersten Blick.",
       "emberfall": {
-        "lore": "Feine Fassungen lenken den Kraftstrom tragbarer Instrumente, von gefassten Steinen bis zu Gefäßen für Licht und Stimme."
+        "lore": "Feine Fassungen lenken den Kraftstrom durch die tragbaren Instrumente der Maschine. Du lernst, Steine zu fassen, Ringe zu formen und Gefäße zu schaffen, die Licht oder Stimme tragen."
       }
     },
     "123": {
       "name": "Verzauberung",
       "effect": "Stelle {besondere} Gegenstände her und bestimme Verzauberungen auf Gegenständen. Kleiner Identifizierungsbonus. Wenn du diese Fähigkeit erlernt und aktiviert hast, zählt beim Schmieden stets die Hälfte deines dauerhaften Werts in Anmut dazu.",
-      "lore": "Wie Telchar von Nogrod, der größte Zwergenschmied, webst du Kraft in den Stoff selbst und erkennst verborgenen Zauber in fremden Werken.",
+      "lore": "Telchar von Nogrod, der größte der Zwergenschmiede, erfüllte seine Werke mit einer Kraft, die weit über die Eigenschaften des Materials hinausging. Wie er webst du den Zauber in den Stoff deiner Schöpfungen und erkennst verborgene Verzauberungen in den Werken anderer.",
       "emberfall": {
         "lore": "Eine genaue Folge von Stoffen und Zeichen verleiht gewöhnlichen Dingen neue Kräfte und lässt sich auch in fremden Werken lesen."
       }
@@ -581,7 +581,7 @@
     "125": {
       "name": "Artefaktschmieden",
       "effect": "Stelle individuell gestaltete Artefakte her. Großer Bonus beim Identifizieren von Gegenständen. Wenn du diese Fähigkeit erlernt und aktiviert hast, zählt beim Schmieden stets die Hälfte deines dauerhaften Werts in Anmut dazu.",
-      "lore": "Im Segensreich schuf Fëanor die unnachahmlichen Silmaril und Palantíri. Solche Meisterschaft durchschaut jedes Werk und schafft Einzigartiges.",
+      "lore": "Im Segensreich schuf Fëanor die Silmaril und die Palantíri. Niemand vermochte diese wunderbaren Werke ein zweites Mal zu schaffen. Solche Meisterschaft lässt dich einzigartige Gegenstände von großer Macht fertigen und gewährt dir tiefe Einsicht in das Wesen aller geschaffenen Dinge.",
       "emberfall": {
         "lore": "Die besten Handbücher vermitteln Grundsätze, aus denen du ohne Werkstattvorlage ein einzigartiges Artefakt schaffst."
       }
@@ -589,7 +589,7 @@
     "126": {
       "name": "Meisterwerk",
       "effect": "Stelle Gegenstände jenseits der üblichen Schwierigkeitsgrenze her. Jeder Schwierigkeitspunkt über der Grenze kostet dich dauerhaft einen Grundpunkt in Schmieden. Wenn du diese Fähigkeit erlernt und aktiviert hast, zählt beim Schmieden stets die Hälfte deines dauerhaften Werts in Anmut dazu.",
-      "lore": "Wie die Meister des Ersten Zeitalters gießt der Schmied einen Teil seines Wesens ins Werk. Das Unmögliche nimmt Gestalt an und lässt ihn geschwächt zurück.",
+      "lore": "Nur unter gewaltigen Opfern entstanden die großen Werke des Ersten Zeitalters. An der Grenze seines Könnens gießt der Schmied einen Teil seines eigenen Wesens in das Meisterwerk. Das Unmögliche nimmt Gestalt an und lässt ihn geschwächt zurück.",
       "emberfall": {
         "lore": "Ein Entwurf jenseits der gewohnten Verfahren kostet dich einen Teil des Könnens, das ihn erst ermöglicht."
       }
@@ -597,7 +597,7 @@
     "127": {
       "name": "Anmut",
       "effect": "+1 auf Anmut.",
-      "lore": "Vor der Verdunkelung beseelte Varda Elentáris Berührung die Eldar, ihr Segen heiligte die größten Werke der Noldor.",
+      "lore": "Die Berührung Varda Elentáris beseelte die Werke der Eldar. In den Jahren vor der Verdunkelung heiligte ihr Segen die größten Schöpfungen der Noldor.",
       "emberfall": {
         "lore": "Anspruchsvolle Übung in der Werkstatt vereint Geduld und Eingebung und lenkt den Blick aufs entscheidende Detail."
       }
@@ -614,9 +614,9 @@
     "129": {
       "name": "Umschmieden",
       "effect": "Repariere beschädigte Gegenstände an der Schmiede, setze beschädigte Brücken instand oder ergänze das fehlende Präfix eines Fundstücks. Die Schwierigkeit beim Umschmieden beträgt das 1,5-Fache des Schwierigkeitsanstiegs.",
-      "lore": "Nach der Schlacht richteten Nogrods geduldige Handwerker verbogene Ringe und erneuerten Schneiden. Ein Fundstück konnte ohne völligen Neuanfang besser werden als zuvor.",
+      "lore": "Nach schweren Schlachten richteten Nogrods geduldige Handwerker verbogene Kettenhemden, schärften alte Klingen und verliehen würdigen Stücken neue Kraft. Ein Meister dieser Kunst kann in der Tiefe beschädigte Ausrüstung wiederherstellen und Fundstücke veredeln, ohne sie von Grund auf neu zu schmieden.",
       "emberfall": {
-        "lore": "Finde zuerst, was noch trägt, dann bessere Werkzeug oder Brücke aus oder ergänze ein Fundstück unter Erhalt der alten Arbeit."
+        "lore": "Jede Reparatur beginnt damit, dass du prüfst, was noch intakt ist. So kannst du ein ramponiertes Werkzeug oder eine gebrochene Brücke instand setzen oder ein Fundstück verbessern, ohne die bisherige Arbeit zu verwerfen."
       }
     },
     "140": {
@@ -624,22 +624,22 @@
       "effect": "Schlägt Feinde in die Flucht und senkt ihren Willen um Gesang/5.",
       "emberfall": {
         "name": "Lied von Solen",
-        "lore": "Die steigenden Töne des alten Räumungsalarms künden dem Feind vom verlorenen Gang und drängen zur Flucht."
+        "lore": "Du lässt den Räumungsalarm aus den alten Signalaufzeichnungen erklingen. In den Ohren der Feinde künden seine steigenden Töne davon, dass der Gang verloren ist und ihnen nur noch die Flucht bleibt."
       },
-      "lore": "Mit den Klängen des Leithian-Lieds, in dem Lúthien die Sterne anrief, besingst du Varda, die Sternenkönigin. In Angband trieb ihr Name Morgoths Diener in die Flucht, erinnerte er sie doch an das verleugnete Licht."
+      "lore": "In den überirdischen Klängen des Leithian-Lieds, in dem Lúthien die Sterne anrief, besingst du Varda, die Sternenkönigin. Kein Wort war in Angbands Gruben so gefürchtet wie ihr Name. Morgoths Diener ertrugen die Erinnerung an das heilige Licht, dem sie entsagt hatten, so wenig, dass schon sein Klang sie in die Flucht trieb."
     },
     "141": {
       "name": "Lied der Herausforderung",
       "effect": "Senkt Willen und Tarnung der Feinde um je Gesang/5. Treibt sie zu wütenden, unbedachten Angriffen.",
-      "lore": "Deine Stimme erneuert Fingolfins Herausforderung an Morgoth vor Angbands Toren. Die Feinde stürmen blindlings vor wie Wölfe, vom Jagdhorn rasend gemacht.",
+      "lore": "Alte Lieder bewahren die kühnen Verse, mit denen Fingolfin vor Angbands Toren Morgoth herausforderte. Deine trotzige Weise reizt schwächere Feinde so sehr, dass sie alle Vorsicht vergessen und sich blindlings in den Kampf stürzen wie Wölfe, die der Klang des Jagdhorns rasend macht.",
       "emberfall": {
-        "lore": "Der schroffe Takt, mit dem Trupps einander einst über den Schachtlärm hinweg herausforderten, reizt zur unbedachten Antwort."
+        "lore": "Das Signal ahmt den schroffen Takt nach, mit dem Trupps einander über den Lärm eines Schachts hinweg herausforderten. Sein Drängen lässt die Gegner alle Vorsicht vergessen, aus der Deckung kommen und unbedacht antworten."
       }
     },
     "142": {
       "name": "Lied der Tiefen",
       "effect": "Deckt von erkundeten Gebieten aus nach und nach umliegende Gänge und Kammern auf.",
-      "lore": "Nargothronds Elbengelehrte übernahmen die tiefen Gesänge der Zwerge von Nogrod und Belegost in den Blauen Bergen. Diesen Tönen vertraut der Stein seine geheimen Wege an.",
+      "lore": "Die elbischen Gelehrten in den Höhlen Nargothronds griffen die tiefen, vollen Gesänge der Zwerge auf, die einst durch die Hallen von Nogrod und Belegost in den Blauen Bergen hallten. Du webst eine tiefe Weise, die zum Stein selbst spricht und ihm die geheimen Wege entlockt, die sich durch die Finsternis unter dir winden.",
       "emberfall": {
         "lore": "Der alte Messgesang für leere Leitungen zeichnet mit seinem Echo eine Karte, die von bekannten Gängen aus wächst."
       }
@@ -647,9 +647,9 @@
     "143": {
       "name": "Lied der Freiheit",
       "effect": "Enthüllt Geheimtüren, entschärft Fallen und räumt Schutt fort. Schützt vor Verlangsamung.",
-      "lore": "Im Sängerstreit mit Sauron auf Tol-in-Gaurhoth sang Finrod Felagund von zersprungenen Ketten, freiem Wind auf dem Westmeer und Vögeln über Kerkertürmen.",
+      "lore": "Im großen Sängerstreit mit Sauron auf Tol-in-Gaurhoth sang Finrod Felagund von Flucht und Trotz. Du greifst seine Verse auf, von umgangenen Schlingen und zerspringenden Ketten, vom ungebundenen Wind auf dem Westmeer und von Vögeln, die frei über den Kerkertürmen kreisen.",
       "emberfall": {
-        "lore": "Der alte Wartungsbefehl löst durch deine Stimme verborgene Klemmen und wehrt ab, was dich festhalten will."
+        "lore": "Ein alter Wartungsbefehl löst Klemmen und räumt Hindernisse aus dem Weg. Von deiner Stimme getragen, öffnet er verborgene Riegel und wehrt die Kräfte ab, die dich aufhalten wollen."
       }
     },
     "144": {
@@ -657,7 +657,7 @@
       "effect": "Dämpft Geräusche. Feinden fällt es schwerer, dich zu entdecken oder Verbündete zu rufen.",
       "lore": "Wie Lúthien zwischen Doriath und Angband webst du einen Schleier der Stille um dich. Er dämpft jedes Geräusch in seiner Reichweite und täuscht das Gehör deiner Feinde. Selbst die Dunkelheit scheint die Rufe der Feinde zu verschlingen.",
       "emberfall": {
-        "lore": "Gegentöne ersticken im Wartungsschacht den verräterischen Schritt ebenso wie den Hilferuf."
+        "lore": "Gegentöne löschen die Geräusche aus, die sonst durch einen Wartungsschacht dringen würden. Du hältst diese Stille um dich aufrecht. Sie erstickt einen verräterischen Schritt ebenso wie einen Hilferuf."
       }
     },
     "145": {
@@ -665,29 +665,29 @@
       "effect": "Stillt Blutungen sofort und beschleunigt die natürliche Heilung erheblich.",
       "lore": "Auf Tol Galen, der grünen Insel im Adurant, lebten Beren und Lúthien nach ihrer Rückkehr vom Tod in Frieden. Die sanften Klagelieder der Elben schließen Wunden und beleben den müden Körper.",
       "emberfall": {
-        "lore": "Der stetige Puls der Krankengesänge begleitet den Körper von der frischen Wunde bis zur langsamen Genesung."
+        "lore": "Die Aufzeichnungen der Krankenstation beschreiben, wie ein gleichmäßiger Gesang den Körper bei der Heilung unterstützt. Du hältst den Takt von der ersten Versorgung der Wunde bis weit in die langsame Genesung hinein."
       }
     },
     "146": {
       "name": "Lied der Schwellen",
       "effect": "Geschlossene Türen werden zu versiegelten Barrieren, die Feinden standhalten.",
-      "lore": "Auf Thingols Rat schuf Finrod Nargothronds Tore zum Schutz des verborgenen Flusszugangs. Deine Stimme versiegelt Türen, die sich während des Gesangs schließen, so fest wie Riegel aus Zwergeneisen.",
+      "lore": "Auf Thingols Rat errichtete Finrod die großen Tore Nargothronds und schützte den verborgenen Flusszugang mit Bannzaubern. Wie einst seine Zauber versiegelt dein Gesang die Schwellen gegen den Feind. Türen, die sich unter dieser Melodie schließen, hält deine Stimme so fest verschlossen wie Riegel aus Zwergeneisen.",
       "emberfall": {
-        "lore": "Das Notsignal für Überdruck hält die Tür verriegelt, solange dein Ton erklingt."
+        "lore": "Du gibst einer geschlossenen Tür das Signal, mit dem sie bei gefährlichem Überdruck verriegelt wird. Ihre Beschläge reagieren auf den anhaltenden Ton und verwehren den Zutritt, solange der Befehl gilt."
       }
     },
     "147": {
       "name": "Lied der Bäume",
-      "effect": "+1 Lichtradius bei Gesang 0–5, +2 bei 6–11, +3 bei 12–18 und so weiter. Wesen der Dunkelheit können betäubt oder verletzt werden (gegen Willen).",
-      "lore": "In Valinor mischten sich Telperions Silber und Laurelins Gold. Morgoth und Ungoliant vernichteten die Zwei Bäume, doch ihr Licht lebt im Lied und versengt Wesen der Finsternis.",
+      "effect": "+1 Lichtradius bei Gesang 0–5, +2 bei 6–11, +3 bei 12–18 und so weiter. Wesen der Dunkelheit können betäubt oder verletzt werden (Probe gegen ihren Willen).",
+      "lore": "Du besingst die Zwei Bäume Valinors, Telperion den Silbernen und Laurelin die Goldene. Ihr vereintes Licht erhellte einst das Segensreich, ehe Morgoth und Ungoliant die Bäume vernichteten. Die Erinnerung an diesen heiligen Glanz lebt im Lied fort und versengt die Geschöpfe der Finsternis.",
       "emberfall": {
-        "lore": "Die Melodie zum Einstellen der Lampen weitet den Lichtkreis und schmerzt die Geschöpfe der Dunkelheit."
+        "lore": "Die Melodie zum Einstellen der Lampen verteilt das gespeicherte Licht über einen größeren Bereich. Je sicherer du sie beherrschst, desto heller wird es, bis der Schein den Geschöpfen der Finsternis Schmerzen bereitet."
       }
     },
     "148": {
       "name": "Verwobene Themen",
       "effect": "Singe neben dem Hauptlied ein Nebenthema mit halbem Gesangswert.",
-      "lore": "Wie die Ainur in der Großen Musik vor der Welt verflocht Daeron, Doriaths größter Sänger, seine Weisen. Zwei Melodien stärken einander in einem einzigen Klanggewebe.",
+      "lore": "Daeron, der größte Sänger Doriaths, konnte zwei Melodien zu einem nahtlosen Klanggewebe verflechten. Wie die Ainur vor der Erschaffung der Welt viele Themen in der Großen Musik verwoben, kann ein geübter Sänger unter dem ersten Lied ein zweites erklingen lassen, sodass beide einander stärken.",
       "emberfall": {
         "lore": "Zwei Wartungssignale teilen eine Leitung, wenn das leisere unter der Hauptmelodie seinen eigenen Takt behält."
       }
@@ -697,13 +697,13 @@
       "effect": "Kritische Nahkampftreffer töten Gegner, deren LP höchstens dem 2-Fachen deines Gesangswerts entsprechen.",
       "lore": "Diese düstere Schlachthymne erinnert an die Gesänge der Krieger der Edain in der Nirnaeth Arnoediad. Dort sangen Hadors Söhne, als sie Turgons Rückzug kämpfend bis in den Tod deckten. In der Melodie liegt die Endgültigkeit des Todes. Sie besiegelt das Schicksal dessen, der in ihrem Takt schwer verwundet wird.",
       "emberfall": {
-        "lore": "Der Kampftakt legt den Schlag in den Augenblick, da die Deckung wankt, und macht eine tiefe Wunde zur letzten."
+        "lore": "In diesem Kampfrhythmus fällt jeder Hieb genau in den Augenblick, in dem die gegnerische Deckung nachgibt. Eine tiefe Wunde, im Takt des Gesangs geschlagen, wird zur tödlichen."
       }
     },
     "150": {
       "name": "Lied der Enthüllung",
       "effect": "Würfle jeden Zug auf Gesang, um Monster und Gegenstände in der Nähe aufzudecken. +1d5 beim Identifizieren aufgedeckter, mitgeführter und angelegter Gegenstände.",
-      "lore": "Auf Tol-in-Gaurhoth besang Sauron die Enthüllung des Verrats. Du kehrst seine scharfen Töne gegen das Dunkel und entreißt den Schatten ihre Geheimnisse.",
+      "lore": "Auf Tol-in-Gaurhoth sang Sauron in durchdringenden Tönen vom Enthüllen und Aufdecken, vom Verrat, der ans Licht kommt. Du kehrst diese Themen seines Zauberlieds gegen die Finsternis selbst. Dein Gesang durchdringt Schatten und Täuschung, bis nichts mehr verborgen bleibt.",
       "emberfall": {
         "lore": "Ein Suchsignal kehrt aus den Kammern mit verschiedenen Echos zurück, die Ort und Beschaffenheit von Körpern und Dingen verraten."
       }
@@ -711,15 +711,15 @@
     "151": {
       "name": "Lied der Elben",
       "effect": "+1 auf Anmut. +1 auf Ausweichen bei Gesang 0–7, +2 bei 8–15, +3 bei 16–24 und so weiter.",
-      "lore": "In den Klagen um den Sippenmord von Alqualondë verschmelzen Schmerz und Schönheit. Du besingst Valinors Ufer und Eldamars Sternengewässer, umhüllt von der Anmut der Altvorderenzeit.",
+      "lore": "Wie in den Klagen um den Sippenmord an den Ufern Alqualondës, in denen Schmerz und Schönheit untrennbar verwoben waren, beschwörst du den alten Zauber des Segensreichs. Du besingst die zeitlosen Küsten Valinors und die sternhellen Wasser Eldamars. Die Anmut der Altvorderenzeit umhüllt dich wie ein leuchtender Mantel.",
       "emberfall": {
         "lore": "Die fließende Weise der Gleichgewichtsübungen gibt deinen Bewegungen die Sicherheit eines vertrauten Rhythmus."
       }
     },
     "152": {
       "name": "Lied des Ausharrens",
-      "effect": "+Gesang/2 auf Willen. [2d2] Schutz gegen jeden Schaden.",
-      "lore": "Gegen Sauron sang Finrod Felagund von ungebrochener Treue und der Kraft eines unerschütterlichen Turms. Wie Gondolins Mauern widerstand seine Stimme der dunklen Flut.",
+      "effect": "Bonus von Gesang/2 auf Wille. [2d2] Schutz gegen jeden Schaden.",
+      "lore": "Im großen Wettstreit mit Sauron sang Finrod Felagund vom Ausharren und Widerstehen, von ungebrochenem Vertrauen und der Kraft eines standhaften Turms. Selbst unter dem Ansturm von Saurons Macht hielt seine Stimme stand, ein Bollwerk des Willens gegen die dunkle Flut, unbeugsam wie die Mauern Gondolins.",
       "emberfall": {
         "lore": "Der Takt, der die Trupps beim Beben einer versagenden Pumpe zusammenhielt, festigt deinen Geist und schützt deinen Leib."
       }
@@ -727,7 +727,7 @@
     "153": {
       "name": "Lied der Tarnung",
       "effect": "Wachsame Gegner halten dich für einen der Ihren. Jede Runde tritt dein Gesang gegen ihre Wahrnehmung und ihren Willen an, mit -1 pro Feind, der dich bemerkt hat.",
-      "lore": "Als Thuringwethil durchschritt Lúthien Angbands Tore und täuschte selbst Saurons Wölfe. Dein Lied webt denselben Trug, den wachsame Augen durchschauen können.",
+      "lore": "In der Gestalt Thuringwethils durchschritt Lúthien unbehelligt die Tore Angbands. So vollkommen war ihr Zauber, dass selbst Saurons Wölfe sie für eine der Ihren hielten. Dein Lied hüllt dich in denselben Trug, doch wachsame Augen können die Täuschung durchschauen.",
       "emberfall": {
         "lore": "Im vertrauten Takt eines Arbeitstrupps wirkst du zugehörig, doch jeder weitere Beobachter erschwert die Täuschung."
       }
@@ -739,22 +739,22 @@
         "name": "Lied von Nareth",
         "lore": "Die Melodie der Ruhezeit dämpft nach und nach die Wachsamkeit. Du hältst ihren gemächlichen Rhythmus, bis es den Feinden in deiner Nähe schwerer fällt, wachsam zu bleiben, als einzuschlafen."
       },
-      "lore": "Lúthien sang Morgoth auf seinem Eisenthron unter der Last der Silmaril in den Schlaf. Wie die Gärten Lóriens in Valinor schenkt dein Lied den Zuhörern tiefen Schlaf und lässt sie alle Sorgen vergessen."
+      "lore": "Mit einem Wiegenlied versetzte Lúthien selbst Morgoth auf seinem Eisenthron unter der Last der Silmaril in seiner Krone in Schlaf. Wie die Gärten Lóriens in Valinor den Wandernden Ruhe schenken und sie alle Sorgen vergessen lassen, umfängt dieses Lied den Geist seiner Hörer mit unwiderstehlicher Schläfrigkeit."
     },
     "155": {
       "name": "Lied des Zersplitterns",
-      "effect": "Zerschmettert Waffen und Rüstungen der Feinde, sogar die Leiber von Steinwesen. Schwächt so Angriff und Verteidigung. Wille kann dem widerstehen.",
-      "lore": "Vor den Türmen von Tol-in-Gaurhoth ließ Lúthiens Gesang Mauern stürzen. Deine Misstöne zerreißen Eisen und zersetzen den Stahl der Waffen und Rüstungen.",
+      "effect": "Zerschmettert Waffen und Rüstungen der Feinde, sogar die Leiber von Steinwesen. Schwächt so Angriff und Verteidigung. Gegner können dem mit einer Willensprobe widerstehen.",
+      "lore": "Vor den Türmen von Tol-in-Gaurhoth brachte Lúthien mit den schrillen Klängen ihres Machtlieds Mauern zum Einsturz. Du singst von Bruch und Spaltung, von zerrissenem Eisen und zerfallenem Stahl. Unter der Gewalt des Klangs verlieren die Waffen und Rüstungen deiner Feinde ihre Stärke.",
       "emberfall": {
-        "lore": "Im richtigen Ton schwingt das Gefüge gegen sich selbst, bis wiederholter Missklang Waffen, Rüstungen und Steinleiber lockert."
+        "lore": "Du findest den Ton, bei dem ein festes Gefüge in zerstörerische Schwingung gerät. Wiederholter Missklang schwächt Waffen, Rüstungen und selbst Körper aus Stein."
       }
     },
     "156": {
       "name": "Lied der Beherrschung",
       "effect": "Kann den Geist der Feinde überwältigen und sie daran hindern, sich zu bewegen oder zu handeln.",
-      "lore": "Morgoth beugte seine Diener durch Gesang, Lúthien bezwang selbst den Herrn der Wölfe. Deine Stimme bindet den Willen Schwächerer und lähmt ihr Tun.",
+      "lore": "Mit der Macht seines furchtbaren Gesangs beugte Morgoth den Willen seiner Diener. Doch diese Kraft kann auch edleren Zwecken dienen, wie Lúthien zeigte, als ihre Stimme selbst den Herrn der Wölfe bezwang. Das Lied überwältigt den Geist schwächerer Wesen und bindet ihren Willen, bis sie nicht mehr handeln können.",
       "emberfall": {
-        "lore": "Ein Befehl durchdringt jeden anderen Gedanken und raubt dem unterliegenden Geist die Freiheit, sich zu bewegen oder zu handeln."
+        "lore": "Die Befehlsfolge drängt jedem anderen Gedanken dieselbe Anweisung auf. Wer ihrem Muster nicht widerstehen kann, verliert die Freiheit, sich zu bewegen oder zu handeln."
       }
     },
     "157": {
@@ -762,28 +762,28 @@
       "effect": "+1 auf Anmut.",
       "lore": "Vor der Gründung der Welt offenbarte Ilúvatar den Ainur die Themen der Schöpfung. Jeder Geist lieh seine Stimme der Großen Musik, die alle Dinge formte.",
       "emberfall": {
-        "lore": "Das vollständige Signalarchiv lehrt dich, wann Zurückhaltung und wann Nachdruck nötig ist, und erleichtert dir jedes schwere Tun."
+        "lore": "Wer alle Signalaufzeichnungen durchhört, lernt, wo eine Melodie Zurückhaltung verlangt und wo Nachdruck. Dieses Verständnis lässt dir jede anspruchsvolle Aufgabe etwas leichter von der Hand gehen."
       }
     },
     "158": {
       "name": "Lied des Wettstreits",
       "effect": "Fordere einen Gegner zum Duell der Stimmen. Unterliegt er, erleidet er anhaltende Abzüge auf Willen, Tarnung, Ausweichen und Rüstung.",
-      "lore": "Auf Tol-in-Gaurhoth prallten die Gesänge Finrod Felagunds und Saurons wie Heere aufeinander. Fordere so eine feindliche Stimme heraus, und der unterliegende Geist bleibt erschüttert.",
+      "lore": "Im großen Sängerstreit auf Tol-in-Gaurhoth prallten die Verse Finrod Felagunds und Saurons aufeinander. Ihre machtvollen Melodien wogten wie die Reihen einer Schlacht. Du forderst einen Feind zum Wettstreit der Stimmen heraus. Wankt sein Geist, bleibt er geschwächt und erschüttert zurück.",
       "emberfall": {
         "lore": "Deine Antwort legt Schwächen der gegnerischen Stimme bloß, und die Niederlage erschüttert dauerhaft Selbstvertrauen und Abwehr."
       }
     },
     "159": {
       "name": "Klagelied",
-      "effect": "Senkt Gesundheit, Schaden und Entschlossenheit eines Ziels dauerhaft.",
+      "effect": "Senkt Lebenspunkte, Schaden und Entschlossenheit eines Ziels dauerhaft.",
       "lore": "Von Niennas Tränen um das versehrte Arda bis zu Maglors Noldolantë für die Toten sammelst du die Trauer der Zeitalter. Ihre Last zermalmt den Geist und entkräftet die Glieder des Feindes.",
       "emberfall": {
-        "lore": "Die sinkende Tonfolge erinnert an vergebliche Mühsal und lastet noch nach dem letzten Ton auf Leib und Mut."
+        "lore": "Eine absteigende Tonfolge ruft jede Mühsal in Erinnerung, auf die keine Erleichterung folgte. Richtest du sie gegen einen einzelnen Feind, lastet sie noch nach dem letzten Ton auf seinem Körper und seinem Willen."
       }
     },
     "160": {
       "name": "Mandos’ Urteil",
-      "effect": "Immunität gegen Furcht, Halluzinationen, Trance, Raserei, Betäubung und Verwirrung. Questbelohnung.",
+      "effect": "Immunität gegen Furcht, Halluzinationen, Trance, Raserei, Betäubung und Verwirrung. Belohnung für eine Aufgabe.",
       "emberfall": {
         "name": "Schuld der Rückkehr",
         "lore": "Die wiedergefundene Aufzeichnung der Hüter verankert in dir einen Takt, den weder Panik noch Verwirrung oder aufgezwungene Gefühle erschüttern."
@@ -792,19 +792,19 @@
     },
     "161": {
       "name": "Aulës Schmiede",
-      "effect": "Du kannst deinen effektiven Schmiedewert um bis zum Doppelten deines Grundwerts in Schmieden überschreiten. Je 2 überschüssige Schwierigkeitspunkte kosten 1 Grundpunkt in Schmieden. Die Kosten werden aufgerundet. Ersetzt Meisterwerk. Questbelohnung.",
+      "effect": "Die Schwierigkeit darf deinen aktuellen Schmiedewert um höchstens das Doppelte deines Grundwerts in Schmieden übersteigen. Je 2 zusätzliche Schwierigkeitspunkte kosten 1 Punkt des Grundwerts. Die Kosten werden aufgerundet. Ersetzt „Meisterwerk“. Belohnung für eine Aufgabe.",
       "emberfall": {
         "name": "Korrens Schmiede",
         "lore": "Die genauen Anweisungen der Meisterschmiede erlauben ein Werk jenseits der sicheren Grenzen und fordern dafür einen Teil deines Könnens."
       },
-      "lore": "Aulë der Schmied, größter Handwerker der Valar, formte Arda und schuf heimlich unter den Bergen die Zwerge. Sein Feuer hebt sterbliche Schmiedekunst über ihre Grenzen."
+      "lore": "Aulë der Schmied, der mächtigste Handwerker der Valar, formte den Stoff Ardas selbst und schuf heimlich unter den Bergen die Zwerge. Du schöpfst aus seinem Feuer. Sein Segen verleiht einem sterblichen Schmied eine Meisterschaft, die alle gewöhnlichen Grenzen des Könnens übersteigt."
     },
     "162": {
       "name": "Eid der Gnade",
       "effect": "+1 auf Anmut. Eidbruch, wenn du einem sichtbaren Menschen oder Elben schadest.",
-      "lore": "In Nargothrond schloss Finrod Felagund Freundschaft mit Beren und ehrte das Band der freien Völker. Wer Menschen und Elben zu schonen schwört, empfängt sanfte Gnade bis zur ersten zugefügten Wunde.",
+      "lore": "In Nargothrond schloss Finrod Felagund Freundschaft mit Beren und ehrte damit das Band zwischen allen freien Völkern. Wer schwört, weder Menschen noch Elben zu schaden, empfängt eine sanfte Gnade. Doch der Eid ist zerbrechlich und zerspringt, sobald sein Hüter einen Angehörigen dieser Völker verwundet.",
       "emberfall": {
-        "lore": "Der Hilfspakt stellt Leben vor schnellen Sieg und hilft dir nur, solange du die Geschützten verschonst."
+        "lore": "Du lässt einen Bund der Hilfe eintragen, der Menschenleben über den schnellen Sieg stellt. Die zugesagte Hilfe erhältst du nur, solange du den Menschen, die der Bund schützt, keinen Schaden zufügst."
       },
       "broken": "Der Nachhall deiner Gnade ist nun ein Hohn. Dein Eid der Gnade ist für immer gebrochen und zeugt von dem Erbarmen, das du in diesem Zeitalter von dir gewiesen hast.",
       "death": "Du bist aus der Welt geschieden, doch die Erinnerung an deine letzten Taten bleibt. Man wird sich erinnern, dass du Erbarmen gelobtest und doch Grausamkeit wähltest."
@@ -812,9 +812,9 @@
     "163": {
       "name": "Eid des Schweigens",
       "effect": "+1 auf Geschick. Eidbruch, wenn du irgendein Lied singst.",
-      "lore": "Krieger durchquerten Beleriand ohne Klage oder Lied und sparten schweigend Kraft. Solche Zucht härtet den Leib und verlangt, dass die Stimme schweigt.",
+      "lore": "Du leistest den Eid des Schweigens wie einst die Krieger, die lange Märsche durch Beleriand ohne Klage und ohne Lied ertrugen und in stummer Entschlossenheit ihre Kräfte schonten. Diese Disziplin stählt den Körper, verlangt aber, dass die Stimme gänzlich schweigt.",
       "emberfall": {
-        "lore": "Du versprichst, in den Werkhallen den Signalen keine Stimme hinzuzufügen, und bewegst dich sicherer, solange du nicht singst."
+        "lore": "Du gelobst, die Werkhallen zu durchqueren, ohne den widerstreitenden Signalen deine Stimme hinzuzufügen. Diese Disziplin macht deine Bewegungen sicherer. Kein Lied ist mit dem Versprechen vereinbar."
       },
       "broken": "Ein einziger Laut übertönt die tiefe Stille, die du zu wahren gelobtest. Dein Eid des Schweigens ist für immer gebrochen, verloren in einem Augenblick der Schwäche in diesem Zeitalter.",
       "death": "Du bist aus der Welt geschieden. Deine Geschichte endete mit einem hohlen Laut statt mit einer Tat. Man wird sich erinnern, dass deine Entschlossenheit so flüchtig war wie ein gesprochenes Wort."
@@ -823,8 +823,8 @@
       "name": "Eid des Eisens",
       "effect": "+1 auf Konstitution. Eidbruch, wenn du ohne Silmaril eine gewöhnliche Treppe hinaufsteigst. Rückkehrtreppen aus Utumno sind ausgenommen.",
       "emberfall": {
-        "effect": "+1 auf Konstitution. Eidbruch, wenn du ohne eine Morgensaat eine gewöhnliche Treppe hinaufsteigst. Rückkehrtreppen aus den versunkenen Werken sind ausgenommen.",
-        "lore": "Der Abstiegspakt stärkt deine Ausdauer, sofern du vor dem gewöhnlichen Aufstieg eine Kraftzelle birgst."
+        "effect": "+1 auf Konstitution. Eidbruch, wenn du ohne eine Morgensaat eine gewöhnliche Treppe hinaufsteigst. Rückkehrtreppen aus den Versunkenen Werken sind ausgenommen.",
+        "lore": "Der Bund des Abstiegs knüpft deine Rückkehr an die Bergung einer Kraftzelle. Er schenkt dir mehr Ausdauer, sofern du die gewöhnlichen Wege nach oben nicht zum Rückzug mit leeren Händen nutzt."
       },
       "lore": "Auf dem Taniquetil schwor Fëanor, auf der Suche nach den Silmaril nie zu weichen. Der Eid verleiht dir die Ausdauer der Berge, doch wenn du fliehst, brichst du dein Wort.",
       "broken": "Du hast dein großes Ziel aufgegeben. Dein Eid des Eisens ist für immer zerschmettert, ein Beweis, dass du in diesem Zeitalter die Flucht deinem Schicksal vorgezogen hast.",
@@ -832,21 +832,21 @@
     },
     "165": {
       "name": "Niennas Gnadengabe",
-      "effect": "Bis zu +10 auf Tarnung je nach Anteil verschonter Monster, berechnet als 10 × (gesehen - getötet) / gesehen. Questbelohnung.",
+      "effect": "Bis zu +10 auf Tarnung je nach Anteil verschonter Monster, berechnet als 10 × (gesehen - getötet) / gesehen. Belohnung für eine Aufgabe.",
       "emberfall": {
-        "name": "Ilyras Gabe der Gnade",
-        "lore": "Das Hilfsregister zählt auch verschonte Leben, und deine Zurückhaltung lässt dich leiser unter den Geschöpfen der Tiefe wandeln."
+        "name": "Ilyras Gnadengabe",
+        "lore": "Das Hilfsregister verzeichnet die Leben, die du verschonst, ebenso wie die Gefahren, die du überwindest. Durch geübte Zurückhaltung erschreckst du die Geschöpfe der Tiefe weniger und kannst dich leiser unter ihnen bewegen."
       },
       "lore": "Nienna, Vala des Erbarmens, beweint jede Wunde der Welt. Ihre Tränen lehren Weisheit und die stille Kraft des Mitleids und erleichtern den Schritt dessen, der Leben schont."
     },
     "166": {
       "name": "Eid des Schmieds",
       "effect": "+5 auf Schmieden. Eidbruch, wenn du von anderen hergestellte Waffen oder Rüstungen aufhebst.",
-      "lore": "Unter den Noldor trugen Curufin und die Seinen nur selbst geschmiedete Waffen. Die Treue zum eigenen Werk schenkte ihnen unvergleichliche Meisterschaft.",
+      "lore": "Die großen Handwerker der Noldor waren allein auf das Werk ihrer eigenen Hände stolz. Curufin und die Seinen verschmähten Waffen, die sie nicht selbst geschmiedet hatten. Solche Hingabe an das eigene Handwerk schenkt eine Meisterschaft, die unerreichbar bleibt, solange man sich auf die Werke anderer verlässt.",
       "emberfall": {
         "lore": "Du vertraust beim Abstieg auf die eigene Arbeit und der Pakt fördert dein Handwerk, solange du fremde Waffen und Rüstungen liegen lässt."
       },
-      "broken": "Du hast deine Eigenständigkeit für die kurze Erleichterung durch fremde Arbeit aufgegeben. Dein Eid des Schmieds ist für immer gebrochen, ein Denkmal der Kunst, die du in diesem Zeitalter aufgegeben hast.",
+      "broken": "Für die kurze Erleichterung, die dir fremde Arbeit verschafft, hast du das Vertrauen in die eigene Kraft preisgegeben. Dein Eid des Schmieds ist für immer gebrochen, ein Denkmal der Kunst, von der du dich in diesem Zeitalter abgewandt hast.",
       "death": "Du bist aus der Welt geschieden, gerüstet mit fremder Kunst statt mit eigener Meisterschaft. Man wird sich deiner als eines Schmieds erinnern, der den Glauben an seine eigenen Hände verlor."
     },
     "167": {
@@ -854,23 +854,23 @@
       "effect": "+1 auf Stärke. Eidbruch, wenn du einem sichtbaren fliehenden Gegner schadest.",
       "lore": "In der Nirnaeth kämpfte Húrin Thalion unerbittlich, doch die Ehre eines Helden verbietet den Schlag gegen Flüchtende. Gegen standhafte Gegner stärkt sie seinen Arm.",
       "emberfall": {
-        "lore": "Du gelobst, Widerstand zu begegnen und Flüchtende zu schonen, auch wenn der Sieg zum Greifen nah ist. Solange du dich daran hältst, gibt dir das Gelöbnis Kraft."
+        "lore": "Du gelobst, dich dem Widerstand deiner Feinde zu stellen und ihre Flucht nicht auszunutzen. Dieses Gelöbnis verleiht dir im Kampf Kraft, solange du es auch dann ehrst, wenn der Sieg zum Greifen nah ist."
       },
       "broken": "Du hast das Werk eines Rohlings der Ehre eines Kriegers vorgezogen. Dein Eid des tapferen Herzens ist für immer gebrochen und zeugt von der Tapferkeit, die du in diesem Zeitalter preisgegeben hast.",
-      "death": "Du bist aus der Welt geschieden und deine Geschichte trägt einen Makel. Man wird sich deiner als eines ehrlosen Kriegers erinnern, der jene niederschlug, die vor seiner Macht flohen."
+      "death": "Du bist aus der Welt geschieden, und deine Geschichte trägt einen Makel. Man wird sich deiner als eines ehrlosen Kriegers erinnern, der jene niederschlug, die voller Angst vor seiner Macht flohen."
     },
     "168": {
       "name": "Bann der Einzigartigen",
-      "effect": "+3 auf Angriff und Ausweichen gegen einzigartige Monster. Questbelohnung.",
+      "effect": "+3 auf Angriff und Ausweichen gegen einzigartige Monster. Belohnung für eine Aufgabe.",
       "lore": "Vor dem Kampf an Angbands Toren studierte Beren die Gewohnheiten Carcharoths, des mächtigsten Wolfs. Gegen einzigartige Feinde ist solches Wissen scharf wie eine Klinge.",
       "emberfall": {
-        "lore": "Ein Hüter öffnet die Akten der Feinde, denen frühere Trupps erlagen, und ihre Eigenheiten leiten Angriff und Abwehr."
+        "lore": "Ein Hüter gibt die Berichte über einzigartige Feinde frei, denen frühere Trupps erlegen sind. Du lernst ihre Eigenheiten so genau kennen, dass sie dir bei Angriff und Abwehr helfen."
       }
     },
     "169": {
       "name": "Eid des Lichts",
       "effect": "+1 Lichtradius. Eidbruch, wenn du Ausrüstung anlegst, die dein Licht schwächt.",
-      "lore": "Den Zwei Bäumen treu, hielten die Noldor Vardas Sterne selbst im Dunkel Angbands am Leuchten. Meide alles, was deinen Glanz trübt, und dein inneres Feuer wächst.",
+      "lore": "Mit dem Eid des Lichts weihst du dich dem Andenken der Zwei Bäume wie jene treuen Noldor, die Vardas Sterne selbst in Angbands tiefster Finsternis leuchten ließen. Du verschmähst jede Ausrüstung, die deinen Glanz trüben würde. Solange dein Eid besteht, brennt dein inneres Feuer heller gegen den vordringenden Schatten.",
       "emberfall": {
         "lore": "Du gelobst, ein klares Signal in die Tiefe zu tragen, und der Pakt stärkt dein Licht, solange keine Ausrüstung es verdunkelt."
       },

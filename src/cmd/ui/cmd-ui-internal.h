@@ -88,6 +88,7 @@ struct supply_list_columns
     int name_w;
     int weight_col;
     int turns_col;
+    int turns_w;
     int qty_col;
     int sym_hdr_col;
     int sym_col;

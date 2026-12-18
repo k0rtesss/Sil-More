@@ -666,7 +666,7 @@ static void quest_minimum_reward(int quest_idx, char* out, size_t size)
     out[0] = '\0';
     if (!z_info || !quest_info || quest_idx <= 0 || quest_idx >= z_info->quest_max)
     {
-        SDL_strlcpy(out, "unknown", size);
+        SDL_utf8strlcpy(out, ui_text("unknown"), size);
         return;
     }
     quest = &quest_info[quest_idx];
@@ -709,7 +709,7 @@ static void quest_minimum_reward(int quest_idx, char* out, size_t size)
             get_oath_name_from_id(quest->oath_id));
         quest_minimum_reward_add(out, size, part);
     }
-    strnfmt(part, sizeof(part), "%d XP", QUEST_COMPLETION_EXP);
+    strnfmt(part, sizeof(part), ui_text("%d XP"), QUEST_COMPLETION_EXP);
     quest_minimum_reward_add(out, size, part);
 }
 

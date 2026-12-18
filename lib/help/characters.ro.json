@@ -4,612 +4,714 @@
   "characters": {
     "0": {
       "name": "Fără neam",
+      "genitive": "celui fără neam",
       "title": "Fără neam",
       "welcome": "Fără neam",
       "emberfall": {
         "name": "Neafiliat",
+        "genitive": "celui neafiliat",
         "title": "Neafiliat",
         "welcome": "Neafiliat"
       }
     },
     "1": {
       "name": "Fëanor",
+      "genitive": "lui Fëanor",
       "title": "Fëanor, Spiritul Focului",
-      "welcome": "Te înalți în flăcări, Spirit al Focului, făuritor al Silmarililor. Din fëa tău s-a aprins o mânie fără moarte.",
-      "description": "Puternicul său fëa ardea ca o văpaie. Cel mai strălucit și mai mândru dintre meșterii eldarilor a căzut în umbră, iar Silmarilii făuriți de mâna lui au stârnit jale și război. Cumplitul jurământ îi leagă fiii de pieire și răsună nefrânt dincolo de moarte, prin foc și mânie, până la sfârșitul sau renașterea lumii. În sălile lui Mandos, spiritul său arde fără odihnă, așteptând ceasul sortit când nestematele se vor întoarce ori se vor stinge și frumusețea rănită a Ardei se va întregi. Dar moștenirea lui va purta pururi semnul focului și al durerii. Fëanor, Spiritul Focului, cel mai luminos dintre noldori și cel mai adânc căzut. Slava și pieirea lui sunt o singură flacără.",
+      "welcome": "Te înalți în flăcări, Spirit al Focului, făuritor al Silmarililor. Din spiritul tău, fëa, s-a aprins o mânie fără moarte.",
+      "description": "Puternicul său spirit, fëa, ardea ca o văpaie. Cel mai strălucit și mai mândru dintre meșterii eldarilor a căzut în umbră, iar Silmarilii făuriți de mâna lui au stârnit jale și război. Cumplitul jurământ îi leagă fiii de pieire și răsună nefrânt dincolo de moarte, prin foc și mânie, până la sfârșitul sau renașterea lumii. În sălile lui Mandos, spiritul său arde fără odihnă, așteptând ceasul sortit când nestematele se vor întoarce ori se vor stinge și frumusețea rănită a lumii Arda se va întregi. Dar moștenirea lui va purta pururi semnul focului și al durerii. Fëanor, Spiritul Focului, cel mai luminos dintre noldori și cel mai adânc căzut. Slava și pieirea lui sunt o singură flacără.",
       "emberfall": {
         "name": "Caedren",
+        "genitive": "lui Caedren",
         "title": "Caedren, Spiritul Focului",
-        "welcome": "Revii sub chipul lui Caedren. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Caedren proiecta cuptoare și ascunsese o scurtătură primejdioasă în mecanismul care controla vremea. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Caedren. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Caedren proiecta cuptoare și ascunsese o scurtătură primejdioasă în mașinăria vremii. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "2": {
       "name": "Fingolfin",
-      "title": "Fingolfin, marele rege al noldorilor",
+      "genitive": "lui Fingolfin",
+      "title": "Fingolfin, regele suprem al noldorilor",
       "welcome": "Pornești călare ca odinioară în fața porților Angbandului, singur, sfidător și neînfricat.",
-      "description": "Sfidarea viteazului mare rege l-a făcut pe Morgoth să se cutremure pe tronul său întunecat. Singur a călărit Fingolfin până la porțile Angbandului, neînfricat, strălucind de vitejie și mânie. A căzut, dar cornul lui răsună încă în pustietățile Nordului. Spada frântă și scutul despicat îi mărturisesc mândria nestinsă și deznădejdea. Pilda lui le dă curaj alor săi, deși îi așteaptă pierderi și mai grele până ce, în vremuri neștiute, stele mai vii vor străpunge bezna. Acum se odihnește la Mandos, cu sufletul luminat de jertfă și de slavă.",
+      "description": "Sfidarea viteazului rege suprem l-a făcut pe Morgoth să se cutremure pe tronul său întunecat. Singur a călărit Fingolfin până la porțile Angbandului, neînfricat, strălucind de vitejie și mânie. A căzut, dar cornul lui răsună încă în pustietățile Nordului. Spada frântă și scutul despicat îi mărturisesc mândria nestinsă și deznădejdea. Pilda lui le dă curaj alor săi, deși îi așteaptă pierderi și mai grele până ce, în vremuri neștiute, stele mai vii vor străpunge bezna. Acum se odihnește la Mandos, cu sufletul luminat de jertfă și de slavă.",
       "emberfall": {
         "name": "Brennek",
-        "title": "Brennek, marele rege al sticlarilor",
-        "welcome": "Revii sub chipul lui Brennek. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Brennek, căpitanul digului de larg, îl înfruntase pe regent la porțile de admisie a apei. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "genitive": "lui Brennek",
+        "title": "Brennek, regele suprem al Sticlarilor",
+        "welcome": "Revii sub chipul lui Brennek. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Brennek, căpitanul digului de larg, îl înfruntase pe regent la porțile de admisie a apei. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "3": {
       "name": "Finarfin",
+      "genitive": "lui Finarfin",
       "title": "Finarfin din Tirion",
       "welcome": "Tu, cel mai blând dintre regi, pornești în sfârșit la drum. Înțelepciunea ți-e spadă, iar vindecarea, nădejde.",
       "description": "Blând și înțelept, cel mai frumos dintre prinți s-a întors din calea osândei și domnește acum în liniștea Valinorului. Îndurerat, așteaptă cu răbdare să se închidă rănile care îi despart pe noldori de valari. Peste mări și veacuri, faptele copiilor îi vor aduce cinste și amar. Dar dincolo de prăpăd și de pierderi întrezărește o speranță. Va veni poate ziua când din sângele vărsat între frați se vor naște vindecarea, înnoirea și regăsirea. După acel ceas al iertării și al izbăvirii tânjește inima lui.",
       "emberfall": {
         "name": "Osriel",
+        "genitive": "lui Osriel",
         "title": "Osriel din Tessara",
-        "welcome": "Revii sub chipul lui Osriel. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Osriel mijlocea înțelegerile de la lacul de acumulare și reușea să țină echipele rivale la aceeași masă. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Osriel. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Osriel mijlocea înțelegerile de la rezervor și reușea să țină echipele rivale la aceeași masă. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "4": {
       "name": "Maedhros",
+      "genitive": "lui Maedhros",
       "title": "Maedhros cel Roșu",
       "welcome": "Jurământul te mână înainte, cel mai mare dintre cei dezmoșteniți. Mâna pe care ai pierdut-o își amintește de Thangorodrim.",
       "description": "Părul roșu ca focul al fiului cel mare al lui Fëanor îi umbrește acum chipul îndurerat. A atârnat în lanțuri pe stâncile Thangorodrimului, chinuit, dar neînfrânt. Își conduce frații într-o căutare sortită pieirii. Sub povara jurământului rostit în pripă și din trufie, noblețea îi șovăie. Jurământul îl silește la fapte cumplite. Va vărsa sângele celor de un neam cu el, iar la capătul drumului, cu mintea rătăcită, va apuca iar un Silmaril, în foc și deznădejde. Așa se stinge nădejdea lui Maedhros cel Înalt, care și-a dat mâna dreaptă pentru viață.",
       "emberfall": {
         "name": "Rethan",
+        "genitive": "lui Rethan",
         "title": "Rethan cel Roșu",
-        "welcome": "Revii sub chipul lui Rethan. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Rethan era un macaragiu care supraviețuise prăbușirii unui portal de macara și se întorsese la post. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Rethan. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Rethan era un macaragiu care supraviețuise prăbușirii scheletului unei macarale și se întorsese la post. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "5": {
       "name": "Curufin",
+      "genitive": "lui Curufin",
       "title": "Curufin cel Viclean",
       "welcome": "Iscusit la vorbă și îndemânatic, pășești fără zgomot. Acolo unde ai zâmbit sunt întinse lațuri.",
-      "description": "Dintre fiii lui Fëanor, acest fierar cu ochi ageri și mâini iscusite a moștenit cel mai mult din focul tatălui. Vorba lui meșteșugită ațâță dezbinarea, trufia și trădarea. Fiul său, Celebrimbor, va făuri cândva primejdioasele Inele ale Puterii. Ambiția îi umbrește faptele, iar surghiunul îi pătează numele. Prin viclenie destramă prieteniile eldarilor și seamănă pe ascuns pieirea. Curufin cel Viclean e răsfrângerea întunecată a flăcării părintești.",
+      "description": "Dintre fiii lui Fëanor, acest fierar cu ochi ageri și mâini iscusite a moștenit cel mai mult din focul tatălui. Vorba lui meșteșugită ațâță dezbinarea, trufia și trădarea. Fiul său, Celebrimbor, va făuri cândva primejdioasele Inele ale Puterii. Ambiția îi umbrește faptele, iar surghiunul îi pătează numele. Șoaptele lui viclene destramă prieteniile eldarilor. Pe ascuns urzește o trădare din care vor încolți semințele pieirii. Curufin cel Viclean e răsfrângerea întunecată a flăcării părintești.",
       "emberfall": {
         "name": "Veskir",
+        "genitive": "lui Veskir",
         "title": "Veskir cel Viclean",
-        "welcome": "Revii sub chipul lui Veskir. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Veskir era un mecanic de precizie ale cărui reparații ingenioase slujeau uneori unor planuri ascunse. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Veskir. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Veskir era un mecanic de precizie ale cărui reparații ingenioase slujeau uneori unor planuri ascunse. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "6": {
       "name": "Fingon",
+      "genitive": "lui Fingon",
       "title": "Fingon cel Viteaz",
       "welcome": "Pășești cu fruntea sus, prinț viteaz, prieten și salvator în ceasul cel mai întunecat.",
-      "description": "Fiu viteaz al lui Fingolfin și prieten al puternicului Maedhros, a urcat fără teamă pe piscurile cumplite și l-a eliberat din chin cu o lovitură de sabie. Puțin va străluci ca mare rege. Soarta crudă îl va doborî pe câmpia înnegrită a Anfauglithului, unde umbra lui Morgoth învinge curajul. Dar faptele lui aprind încă speranța, ca stelele deasupra regatelor ce se sting. Nici moartea nu le-a frânt prietenia. De departe, sufletul lui veghează asupra alor săi, așteptând vindecarea rănilor lăsate de sabie și de jale.",
+      "description": "Prinț viteaz, fiu al lui Fingolfin și prieten al puternicului Maedhros, a urcat fără teamă pe piscurile cumplite și l-a eliberat din chin cu o lovitură de sabie. Vitejia lui va străluci doar puțină vreme pe tronul de rege suprem. Soarta crudă îl va doborî pe câmpia înnegrită a Anfauglithului, unde umbra lui Morgoth învinge curajul. Dar faptele lui aprind încă speranța, ca stelele deasupra regatelor ce se sting. Nici moartea nu le-a frânt prietenia. De departe, sufletul lui veghează asupra alor săi, așteptând vindecarea rănilor lăsate de sabie și de jale.",
       "emberfall": {
         "name": "Lereth",
+        "genitive": "lui Lereth",
         "title": "Lereth cel Viteaz",
-        "welcome": "Revii sub chipul lui Lereth. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Lereth era un alpinist salvator care se întorsese după muncitorii rămași blocați. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Lereth. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Lereth era un alpinist salvator care se întorsese după muncitorii rămași blocați. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "7": {
       "name": "Turgon",
+      "genitive": "lui Turgon",
       "title": "Turgon, stăpânul Gondolinului",
       "welcome": "Rege al cetății ascunse, pleci în taină. Piatra și steaua îți păstrează deopotrivă secretul.",
       "description": "Mândru și tainic, stăpânul Gondolinului a înălțat ziduri albe în cercul munților. Multă vreme cetatea lui ascunsă a ținut piept răutății lui Morgoth. Dar trufia i-a pecetluit soarta. N-a ascultat avertismentele șoptite de valurile lui Ulmo și, prin trădare, focul i-a mistuit deopotrivă turnurile și speranța. El a căzut, dar neamul său dăinuie prin Eärendil. Steaua lui îndepărtată vestește izbăvirea de dincolo de ruinele visurilor cetății, când umbrele se vor risipi și stelele vor străluci din nou.",
       "emberfall": {
         "name": "Darsen",
+        "genitive": "lui Darsen",
         "title": "Darsen, stăpânul Cheiului Aster",
-        "welcome": "Revii sub chipul lui Darsen. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Darsen era un urbanist care amenajase adăposturi în turnurile de răcire abandonate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Darsen. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Darsen era un urbanist care amenajase adăposturi în turnurile de răcire abandonate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "8": {
       "name": "Galadriel",
+      "genitive": "lui Galadriel",
       "title": "Galadriel, Doamna Luminii",
       "welcome": "Pășești prin amurg, Doamnă a Luminii. Privirea ta deslușește primejdii și puteri încă nenăscute.",
-      "description": "Fiica lui Finarfin, cu părul de aur, își poartă surghiunul cu mândrie și cu o înțelepciune mai presus de anii ei. În ochii care văd viitorul se citește jalea pentru cei pierduți și pentru regatele căzute. Veghează tăcută în amurg, simțind în umbrele tot mai dese freamătul unei puteri încă nenăscute și al unei primejdii nebănuite. Visele îi arată ținuturile cărora le va da chip și primejdia ascunsă care le pândește. Inele ale puterii, încă nefăurite, îi bântuie vedeniile, făgăduindu-i slavă și durere pe drumul dintre jale și speranță, către o soartă măreață și necunoscută.",
+      "description": "Fiica lui Finarfin, cu părul de aur, își poartă surghiunul cu mândrie și cu o înțelepciune mai presus de anii ei. În ochii care văd viitorul se citește jalea pentru cei pierduți și pentru regatele căzute. Veghează tăcută în amurg, simțind în umbrele tot mai dese freamătul unei puteri încă nenăscute și al unei primejdii nebănuite. Visele îi arată ținuturile cărora le va da chip și primejdia ascunsă care le pândește. Inelele Puterii, încă nefăurite, îi bântuie vedeniile, făgăduindu-i slavă și durere pe drumul dintre jale și speranță, către o soartă măreață și necunoscută.",
       "emberfall": {
         "name": "Yselle",
+        "genitive": "lui Yselle",
         "title": "Yselle, Doamna Luminii",
-        "welcome": "Revii sub chipul lui Yselle. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Yselle era topografa care cartografiase mareele când vechile hărți nu mai erau de folos. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Yselle. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Yselle era topografa care cartografiase mareele când vechile hărți nu mai erau de folos. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "9": {
       "name": "Finrod Felagund",
+      "genitive": "lui Finrod Felagund",
       "title": "Finrod Felagund, Prietenul Oamenilor",
       "welcome": "Pornești la drum cu credință, prieten statornic al muritorilor, al cărui cântec răsună dincolo de întuneric.",
       "description": "A zidit săli mărețe sub frumoasele turnuri de piatră din Nargothrond. Blând, statornic și iubit de oameni, și-a ținut cuvântul până la moarte. Pentru un prieten muritor s-a încleștat cu întunericul și și-a dat viața împlinind jurăminte făcute din dragoste, onoare și curaj. Nimeni nu-i va uita jertfa. Deși a căzut, cântecul lui răsună încă pe meleagurile pe unde rătăcesc ai săi. Din sălile lui Mandos, sufletul lui luminos privește cum se împlinește destinul. Faptele lui au prevestit prietenia dintre muritori și nemuritori.",
       "emberfall": {
         "name": "Tavren",
+        "genitive": "lui Tavren",
         "title": "Tavren, Prietenul Oamenilor",
-        "welcome": "Revii sub chipul lui Tavren. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Tavren era un tehnician de cor care putea acorda după ureche o linie de comandă avariată. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Tavren. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Tavren era un tehnician specializat în acordajul corurilor care putea acorda după ureche o linie de comandă avariată. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "10": {
       "name": "Glorfindel",
+      "genitive": "lui Glorfindel",
       "title": "Glorfindel din Casa Florii de Aur",
       "welcome": "Te ridici cu vitejie, apărător de aur al Gondolinului. Curajul tău a doborât un Balrog.",
-      "description": "Stăpânul cu păr de aur a apărat cu vitejie turnurile albe ale Gondolinului, sortite pieirii. În ultima sa luptă a azvârlit un balrog în văpaie. Jertfa de pe înălțimile munților îi prevestește renașterea. Așteaptă chemarea lui Mandos, căci prin bunăvoința valarilor va primi din nou viață. Îi este dat să se întoarcă, aducând speranță în întunericul ce va veni. Sufletul său luminos îi va călăuzi pe alții pe căi ascunse și primejdioase. Se va ridica din nou, mereu de veghe, pildă de vitejie nepieritoare.",
+      "description": "Stăpânul cu păr de aur a apărat cu vitejie turnurile albe ale Gondolinului, sortite pieirii. În ultima sa luptă a azvârlit un Balrog în văpaie. Jertfa de pe înălțimile munților îi prevestește renașterea. Așteaptă chemarea lui Mandos, căci prin bunăvoința valarilor va primi din nou viață. Îi este dat să se întoarcă, aducând speranță în întunericul ce va veni. Sufletul său luminos îi va călăuzi pe alții pe căi ascunse și primejdioase. Se va ridica din nou, mereu de veghe, pildă de vitejie nepieritoare.",
       "emberfall": {
         "name": "Eralen",
+        "genitive": "lui Eralen",
         "title": "Eralen al Florii de Aur",
-        "welcome": "Revii sub chipul lui Eralen. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Eralen condusese apărarea împotriva inundațiilor la Cheiul Aster, iar când a fost rechemat își mai amintea doar frânturi din timpul evacuării. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Eralen. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Eralen condusese apărarea împotriva inundațiilor la Cheiul Aster, iar când a fost rechemat își mai amintea doar frânturi din timpul evacuării. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "11": {
       "name": "Ecthelion",
+      "genitive": "lui Ecthelion",
       "title": "Ecthelion din Casa Fântânii",
       "welcome": "Înaintezi mândru, căpitane al Gondolinului, a cărui lamă a cântat fără teamă în fața focului.",
-      "description": "Sub turnurile Gondolinului cânta spada de argint a acestui viteaz senior. Căpitan îndrăgit, păzea porțile cetății ascunse, iar glasul lui limpede răsuna în piețele pline de fântâni. Aspru și totuși blând, întrezărea osânda tăinuită de albele ziduri semețe. În ceasul prăpădului va înfrunta umbra cu o vitejie fără seamăn. Îi este sortit un duel cu înfricoșătorul stăpân al balrogilor. Amândoi vor cădea în strălucirea flăcărilor, iar sub stele, printre pietre sfărâmate, cântecele îi vor păstra amintirea.",
+      "description": "Sub turnurile Gondolinului cânta spada de argint a acestui viteaz senior. Căpitan îndrăgit, păzea porțile cetății ascunse, iar glasul lui limpede răsuna în piețele pline de fântâni. Aspru și totuși blând, întrezărea osânda tăinuită de albele ziduri semețe. În ceasul prăpădului va înfrunta umbra cu o vitejie fără seamăn. Îi este sortit un duel cu înfricoșătorul stăpân al Balrogilor. Amândoi vor cădea în strălucirea flăcărilor, iar sub stele, printre pietre sfărâmate, cântecele îi vor păstra amintirea.",
       "emberfall": {
         "name": "Cevran",
+        "genitive": "lui Cevran",
         "title": "Cevran al Fântânii",
-        "welcome": "Revii sub chipul lui Cevran. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Cevran era un inginer de fântâni arteziene care se luptase să țină în funcțiune pompele de urgență. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Cevran. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Cevran era un inginer de fântâni arteziene care se luptase să țină în funcțiune pompele de urgență. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "12": {
       "name": "Elu Thingol",
+      "genitive": "lui Elu Thingol",
       "title": "Elu Thingol, stăpânul Beleriandului",
       "welcome": "Poruncești cu înțelepciune, stăpâne al Doriathului, prins în mrejele frumuseții și ale unei sorți întunecate.",
-      "description": "Cel mai înalt dintre elfi, regele amurgului cenușiu domnea în tainicul Doriath. Înțelepciunea lui ocrotea ținuturi adăpostite sub păduri fermecate, neatinse de vreme. Lumina unui Silmaril i-a trezit mândria, iar ispita comorii i-a întunecat soarta. Prin iubirile și durerile muritorilor, eldarii și edainii aveau să-și lege destinele. Iscusința piticilor în făurirea giuvaierelor și lăcomia lor îi vor pierde regatul. Umbrele se adună, dar amintirea măreției lui stăruie în codrii cândva plini de cântec, prevestind prăpădul născut din dorință și o jale mai adâncă decât amurgul.",
+      "description": "Cel mai înalt dintre elfi, regele amurgului cenușiu domnea în tainicul Doriath. Înțelepciunea lui ocrotea ținuturi adăpostite sub păduri fermecate, neatinse de vreme. Lumina unui Silmaril i-a trezit mândria, iar ispita comorii i-a întunecat soarta. Prin iubirile și durerile muritorilor, eldarii și edainii aveau să-și lege destinele. Iscusința piticilor în făurirea giuvaierelor și lăcomia lor îi vor duce regatul la pieire. Umbrele se adună, dar amintirea măreției lui stăruie în codrii cândva plini de cântec, prevestind prăpădul născut din dorință și o jale mai adâncă decât amurgul.",
       "emberfall": {
         "name": "Arveth",
+        "genitive": "lui Arveth",
         "title": "Arveth, stăpânul Mareelor Frânte",
-        "welcome": "Revii sub chipul lui Arveth. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Arveth era judecătorul ținutului stufărișurilor și păzea singurul drum prin mlaștini. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Arveth. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Arveth era judecătorul ținutului stufărișurilor și păzea singurul drum prin mlaștini. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "13": {
       "name": "Círdan",
-      "title": "Círdan Făuritorul de corăbii",
+      "genitive": "lui Círdan",
+      "title": "Círdan, făuritorul de corăbii",
       "welcome": "Veghezi cu răbdare, făuritor de corăbii și păstrător al speranței. Călăuzești stelele peste mări nesfârșite.",
       "description": "Pe țărmurile apusene trăiește înțeleptul făuritor de corăbii, marinar cu barbă de argint. Darul de a vedea departe îl ajută să îndrume inimile ostenite spre speranță, prin valuri de durere. Vede jalea sporind și corăbiile pierzându-se în amurg. Îi este dat să făurească vase care vor purta stele ascunse și foc tainic. Privește răbdător căderea regatelor și așteaptă să treacă mâhnirea. Întrevede ultimele călătorii peste mări încă învăluite în umbră și jale. Păstrător al unei speranțe nevăzute, va călăuzi regii de mâine către țărmuri necunoscute.",
       "emberfall": {
         "name": "Marvek",
-        "title": "Marvek Făuritorul de corăbii",
-        "welcome": "Revii sub chipul lui Marvek. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Marvek era făuritorul de corăbii care reparase ultimele feriboturi folosite la evacuare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "genitive": "lui Marvek",
+        "title": "Marvek, făuritorul de corăbii",
+        "welcome": "Revii sub chipul lui Marvek. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Marvek era făuritorul de corăbii care reparase ultimele feriboturi folosite la evacuare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "14": {
       "name": "Mablung",
+      "genitive": "lui Mablung",
       "title": "Mablung cel cu Mâna Grea",
       "welcome": "Stai de strajă cu credință, căpitane cu mâna grea din Doriath, neclintit în mijlocul durerii.",
       "description": "Sub bolta înstelată a codrilor, viteazul vânător conducea straja lui Thingol. Sulița sa apăra hotarele Doriathului pe măsură ce întunericul se îndesea. Martor al prăpădului, a plâns în tăcere nenorocirile pe care le-a prevăzut fără să le poată opri. Suferința l-a legat de eroii muritori, cărora le-a rămas prieten neclintit. Pierderile i-au slăbit darul de a întrezări viitorul, dar până și în deznădejde ochii lui oglindesc curaj. Va cădea credincios până la capăt, pomenit în bocete sub arborii tot mai întunecați.",
       "emberfall": {
         "name": "Torren",
+        "genitive": "lui Torren",
         "title": "Torren cel cu Mâna Grea",
-        "welcome": "Revii sub chipul lui Torren. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Torren era un pădurar răbdător care veghea asupra digurilor exterioare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Torren. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Torren era un străjer răbdător care veghea asupra digurilor exterioare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "15": {
       "name": "Lúthien",
+      "genitive": "lui Lúthien",
       "title": "Lúthien Tinúviel",
       "welcome": "Cânți fără teamă, cea mai frumoasă fiică a amurgului, a cărei iubire l-a sfidat pe Morgoth.",
-      "description": "Sub frunziș s-au împletit cântecul și lumina stelelor în cea mai frumoasă fiică a amurgului. Glasul ei l-a înfruntat pe însuși Morgoth, iar frumusețea ei a sfidat bezna fără sfârșit. Iubirea a legat o inimă muritoare de un suflet nemuritor și a schimbat soarta lumii, urzind laolaltă speranță și jale. De dragul iubirii a cutezat pe căi oprite. A renunțat la harul ei nepieritor, s-a desprins de bunăvoie de lumina eldarilor și a ales cu îndrăzneală soarta muritorilor. Tinúviel va rămâne cea mai strălucitoare nestemată din cântarea Ardei, unde bucuria și durerea se îmbrățișează.",
+      "description": "Sub frunziș s-au împletit cântecul și lumina stelelor în cea mai frumoasă fiică a amurgului. Glasul ei l-a înfruntat pe însuși Morgoth, iar frumusețea ei a sfidat bezna fără sfârșit. Iubirea a legat o inimă muritoare de un suflet nemuritor și a schimbat soarta lumii, urzind laolaltă speranță și jale. De dragul iubirii a cutezat pe căi oprite. A renunțat la harul ei nepieritor, s-a desprins de bunăvoie de lumina eldarilor și a ales cu îndrăzneală soarta muritorilor. Tinúviel va rămâne cea mai strălucitoare nestemată din cântarea lumii Arda, unde bucuria și durerea se îmbrățișează.",
       "emberfall": {
         "name": "Nysara",
+        "genitive": "Nysarei",
         "title": "Nysara",
-        "welcome": "Revii sub chipul lui Nysara. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Nysara dădea semnale prin cântec și învățase să deschidă ușile de serviciu făcând să răsune anumite note. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul Nysarei. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Nysara dădea semnale prin cântec și învățase să deschidă ușile de serviciu făcând să răsune anumite note. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "16": {
       "name": "Voronwë",
+      "genitive": "lui Voronwë",
       "title": "Voronwë cel Neclintit",
       "welcome": "Îți urmezi calea, sol neclintit, purtând speranța pe care ți-a șoptit-o Ulmo.",
       "description": "Marinar credincios, supraviețuitor al furtunilor, poartă speranța șoptită de Ulmo. O soartă nevăzută îl călăuzește pe ultimul sol al cetății ascunse a Gondolinului. Ochii lui osteniți au zărit durerea ce va veni în timp ce îndruma un erou muritor spre împlinirea destinului său. Hotărârea neclintită îi dă curaj. Deși întrevede căderea cetății, continuă să-l călăuzească pe erou prin umbre tot mai dese. Cu inima grea, dar neclintit, împlinește voia Puterilor, aducând speranță în deznădejde și privind cum slava se pierde sub valuri de foc.",
       "emberfall": {
         "name": "Delvek",
+        "genitive": "lui Delvek",
         "title": "Delvek cel Neclintit",
-        "welcome": "Revii sub chipul lui Delvek. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Delvek era un navigator care se întorsese cu vești din porturile scufundate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Delvek. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Delvek era un navigator care se întorsese cu vești din porturile scufundate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "17": {
       "name": "Beleg",
+      "genitive": "lui Beleg",
       "title": "Beleg Arc Puternic",
       "welcome": "Pe urmele prăzii pășești fără teamă, Arc Puternic din Doriath, inimă credincioasă pe care prietenia o duce la pieire.",
-      "description": "Săgețile marelui arcaș din Doriath cântau în amurg. Pădurar viteaz și prieten de o statornicie fără seamăn, apăra ținuturile amenințate. Dragostea și o soartă cumplită l-au legat de un prieten muritor. O trădare fără voie avea să aducă o durere mai adâncă decât moartea. În beznă, sabia prietenului îi va străpunge inima nobilă. Dar până și în jale faptele lui dau curaj, iar credința acestui străjer, cinstit în veci, strălucește mai puternic decât osânda lui.",
+      "description": "Săgețile lui Arc Puternic din Doriath cântau în amurg. Pădurar viteaz și prieten de o statornicie fără seamăn, apăra ținuturile amenințate. Dragostea și o soartă cumplită l-au legat de un prieten muritor. O trădare fără voie avea să aducă o durere mai adâncă decât moartea. În beznă, sabia prietenului îi va străpunge inima nobilă. Dar până și în jale faptele lui dau curaj, iar credința acestui străjer, cinstit în veci, strălucește mai puternic decât osânda lui.",
       "emberfall": {
         "name": "Jassel",
+        "genitive": "lui Jassel",
         "title": "Jassel Arc Puternic",
-        "welcome": "Revii sub chipul lui Jassel. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Jassel, căpitan al străjii, luase urma echipelor dispărute prin stufărișuri. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Jassel. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Jassel, căpitan al străjii, luase urma echipelor dispărute prin stufărișuri. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "18": {
       "name": "Telchar",
+      "genitive": "lui Telchar",
       "title": "Telchar, fierarul din Nogrod",
       "welcome": "Bați cu ciocanul fără teamă, fierar de legendă. Făurești destinul în fier și în flăcări.",
-      "description": "Ciocanul greu al vestitului fierar din Nogrod a făurit legende în fier. Din mâinile lui au ieșit minunății sortite unor fapte mari departe de sălile piticilor. Făurea săbii ce puteau despica bezna și înfrunta soarta. În fierărie răsunau prevestiri de eroism, tragedie, vitejie și trădare. O lamă făurită în taină avea să-l rănească pe însuși Morgoth și să împartă soarta unui erou muritor. Deși o umbră nebănuită i-a atins gloria, piticii și elfii îi păstrează deopotrivă numele săpat în piatră și în povești.",
+      "description": "Ciocanul greu al vestitului fierar din Nogrod a făurit legende în fier. Din mâinile lui au ieșit minunății sortite unor fapte mari departe de sălile piticilor. Făurea săbii ce puteau despica bezna și înfrunta soarta. În forja lui răsunau prevestiri de eroism, tragedie, vitejie și trădare. O lamă făurită în taină avea să-l rănească pe însuși Morgoth și să împartă soarta unui erou muritor. Deși o umbră nebănuită i-a atins gloria, piticii și elfii îi păstrează deopotrivă numele săpat în piatră și în povești.",
       "emberfall": {
         "name": "Kavren",
+        "genitive": "lui Kavren",
         "title": "Kavren, fierarul din Cetatea Dorr",
-        "welcome": "Revii sub chipul lui Kavren. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Kavren era un meșter făurar de unelte care împărtășea tainele atelierului cu orice ucenic dornic să învețe. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Kavren. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Kavren era un meșter făurar de unelte care împărtășea tainele atelierului cu orice ucenic dornic să învețe. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "19": {
       "name": "Gamil Zirak",
+      "genitive": "lui Gamil Zirak",
       "title": "Gamil Zirak, maestrul fierarilor",
       "welcome": "Lucrezi cu migală, maestre al fierarilor. Mâinile tale dau formă minunilor ascunse în piatră.",
-      "description": "În adâncul munților trăia un maestru fierar, o legendă printre mai-marii naugrimilor. Mâinile lui îi învățau pe alții un meșteșug dumnezeiesc și dădeau formă sorții în metal. Sub pământ păstra taine, dar înțelepciunea lui lumina întunericul. Știința i-a trecut din fierar în fierar, iar faptele lor răsună peste veacuri. Minunile și comorile făurite prevesteau deopotrivă măreție și prăpăd. În sălile de piatră învățătura lui dăinuie dincolo de foc și ruină, șoptind despre puteri și primejdii pe care timpul le mai ține ascunse.",
+      "description": "În adâncul munților trăia un maestru fierar, o legendă printre mai-marii naugrimilor. Îi învăța pe alții un meșteșug dumnezeiesc și cu mâinile lui iscusite plămădea destine din metal. Sub pământ păstra taine, dar înțelepciunea lui lumina întunericul. Știința i-a trecut din fierar în fierar, iar faptele lor răsună peste veacuri. Minunile și comorile făurite prevesteau deopotrivă măreție și prăpăd. În sălile de piatră învățătura lui dăinuie dincolo de foc și ruină, șoptind despre puteri și primejdii pe care timpul le mai ține ascunse.",
       "emberfall": {
         "name": "Orvek",
+        "genitive": "lui Orvek",
         "title": "Orvek, maestrul fierarilor",
-        "welcome": "Revii sub chipul lui Orvek. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Orvek era un bătrân instructor de turnătorie care punea la încercare fiecare invenție înainte de a o lăuda. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Orvek. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Orvek era un bătrân instructor de turnătorie care punea la încercare fiecare invenție înainte de a o lăuda. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "20": {
       "name": "Naugladur",
+      "genitive": "lui Naugladur",
       "title": "Naugladur, stăpânul Nogrodului",
       "welcome": "Te miști prin întuneric, rege al piticilor, a cărui lăcomie leagă pieirea de trădare.",
       "description": "Mândru și bogat, regele piticilor privea cu ochi întunecați de lăcomie frumusețea unui Silmaril. Dorința l-a împins spre trădare și pieire. În inima lui se pregătea o învrăjbire amară. Lăcomia a pătat onoarea piticilor, iar mâinile întinse după nestemată au adus o nenorocire la care nu se gândise. Sortit căderii, și-a văzut mândria năruită în vicleșug și mânie. Ambiția i-a întunecat moștenirea. Sălile de aur l-au uitat, iar numele i se mai șoptește cu amărăciune. Faptele săvârșite din trufie i-au întinat amintirea.",
       "emberfall": {
         "name": "Dromek",
+        "genitive": "lui Dromek",
         "title": "Dromek, stăpânul Cetății Dorr",
-        "welcome": "Revii sub chipul lui Dromek. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Dromek conducea breasla tunelurilor și ocrotea așezările din adâncuri. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Dromek. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Dromek conducea breasla tunelurilor și ocrotea așezările din adâncuri. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "21": {
-      "name": "Regele Azaghal",
-      "title": "Regele Azaghal, stăpânul Belegostului",
+      "name": "Regele Azaghâl",
+      "genitive": "regelui Azaghâl",
+      "title": "Regele Azaghâl, stăpânul Belegostului",
       "welcome": "Rămâi neclintit, stăpâne al Belegostului, al cărui curaj a rănit mândria dragonului.",
       "description": "Puternicul senior al piticilor din Belegost și-a apărat cu îndrăzneală sălile de piatră. În umbră și foc roșu a cutezat să înfrunte dragonii. Înveșmântat în curaj ca într-o armură, a luptat printre flăcările ce mistuiau totul în jur. Suflarea unui dragon avea să-i pecetluiască soarta. A căzut sub ghearele lui Glaurung, dar lama sa i-a străpuns balaurului și solzii, și trufia. Piticii îi vor plânge în veci vitejia fără seamăn. Cinstea lui e săpată în piatră, căci până la sfârșitul luptei a sfidat întunericul.",
       "emberfall": {
         "name": "Regele Vrannik",
+        "genitive": "regelui Vrannik",
         "title": "Regele Vrannik, stăpânul Cetății Krev",
-        "welcome": "Revii sub chipul lui Regele Vrannik. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Regele Vrannik era un căpitan al minelor care ținea fiarele cuptoarelor departe de dormitoare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul regelui Vrannik. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Regele Vrannik era un căpitan al minelor care ținea fiarele cuptoarelor departe de dormitoare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "22": {
       "name": "Mîm",
-      "title": "Mîm Piticul Mărunt",
+      "genitive": "lui Mîm",
+      "title": "Mîm, Piticul Mărunt",
       "welcome": "Stai la pândă cu grijă, pitic mărunt înlănțuit de umbră, păzitor al unor taine amare.",
       "description": "Pitic mărunt, ultimul dintr-un neam uitat, se ascundea sub dealuri cenușii. Nedreptăți străvechi îi umpluseră inima de amar. Păzea taine dureroase care vesteau trădare și jale. Ochii îi erau întunecați de obidă, iar soarta urzea nenorociri deopotrivă pentru prieteni și dușmani. Amărăciunea i-a strâmbat faptele, iar răzbunarea a trezit o umbră nebănuită. Viața lui s-a împletit cu a muritorilor, iar din ranchiuna lui s-a născut pieirea. Îl pomenesc cu milă și teamă, întruchipare a durerii printre pietre ce se macină.",
       "emberfall": {
         "name": "Kesket",
+        "genitive": "lui Kesket",
         "title": "Kesket Zidarul Surghiunit",
-        "welcome": "Revii sub chipul lui Kesket. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Kesket era un zidar surghiunit care ascundea provizii în puțuri uitate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Kesket. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Kesket era un zidar surghiunit care ascundea provizii în puțuri uitate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "23": {
       "name": "Beren",
+      "genitive": "lui Beren",
       "title": "Beren Erchamion",
       "welcome": "Înfrunți bezna, erou muritor. Prin curaj i-ai smuls lui Morgoth un Silmaril.",
-      "description": "Erou muritor, pribeag sub stele, a înfruntat bezna. Iubirea lui a sfidat însăși soarta, iar curajul său fără seamăn i-a câștigat un Silmaril. Drumuri primejdioase îl așteptau și o mână în umbră, prinsă în foc argintiu. Prin fapte deopotrivă tragice și biruitoare a unit sângele muritorilor cu al celor nemuritori. Din el se vor trage regi ascunși care vor hotărî sfârșitul Ardei. Inima lui s-a legat pe vecie de harul lui Lúthien, iar iubirea lor nepieritoare a biruit moartea. Povestea le răsună neîncetat în stele și în cântări.",
+      "description": "Erou muritor, pribeag sub stele, a înfruntat bezna. Iubirea lui a sfidat însăși soarta, iar curajul său fără seamăn i-a câștigat un Silmaril. Îl așteptau drumuri primejdioase și o mână de umbră înlănțuită în foc de argint. Prin fapte deopotrivă tragice și biruitoare a unit sângele muritorilor cu al celor nemuritori. Din el se vor trage regi ascunși care vor hotărî sfârșitul lumii Arda. Inima lui s-a legat pe vecie de harul lui Lúthien, iar iubirea lor nepieritoare a biruit moartea. Povestea le răsună neîncetat în stele și în cântări.",
       "emberfall": {
         "name": "Senvar",
+        "genitive": "lui Senvar",
         "title": "Senvar Ravmekek",
-        "welcome": "Revii sub chipul lui Senvar. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Senvar era un curier care trecuse de porțile de maree ocupate de dușmani, ducând cu el o hartă furată a rutelor. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Senvar. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Senvar era un curier care trecuse de porțile de maree ocupate de dușmani, ducând cu el o hartă furată a rutelor. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "24": {
       "name": "Barahir",
+      "genitive": "lui Barahir",
       "title": "Barahir, stăpânul Ladrosului",
       "welcome": "Aperi onoarea, viteaz senior muritor, purtând prietenia dincolo de întuneric.",
       "description": "Viteaz conducător al oamenilor, și-a apărat neamul chiar și în ceasul prăpădului. În bezna Nordului, inima lui credincioasă a înfruntat mânia lui Morgoth. Purta un inel, chezășie a prieteniei veșnice dintre oameni și elfi. Cu un curaj neclintit a păstrat speranța chiar în deznădejde. Faptele lui vesteau gloria tainică a unui neam de eroi. A întâmpinat moartea cu demnitate, iar amintirea lui a supraviețuit focului și jalei, lumină de cinste în furtuna nesfârșită a nopții.",
       "emberfall": {
         "name": "Havren",
+        "genitive": "lui Havren",
         "title": "Havren, stăpânul ținutului Yssleshesh",
-        "welcome": "Revii sub chipul lui Havren. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Havren era un căpitan al miliției care unise așezările risipite pentru a organiza o apărare eficientă. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Havren. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Havren era un căpitan al miliției care unise așezările risipite pentru a organiza o apărare eficientă. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "25": {
       "name": "Eärendil",
+      "genitive": "lui Eärendil",
       "title": "Eärendil Semielful",
       "welcome": "Pornești pe mare cu îndrăzneală, corăbier a cărui călătorie duce speranța dincolo de noaptea lumii.",
-      "description": "Profeția a vestit un marinar născut din sângele eldarilor și al muritorilor, sortit să străbată oceane necunoscute purtând speranța prin noaptea nesfârșită. Călăuzită de stele, corabia lui va înfrunta bezna dincolo de mările Apusului. Destinul l-a legat de văpaia unui Silmaril, care îi va deschide drum prin umbrele veșnice. Căutarea lui făgăduiește izbăvirea și vestește sfârșitul domniei lui Morgoth. Va pluti pururi pe cer, stea nemuritoare deasupra jalei lumii. Eärendil, speranța cea mai luminoasă, va hotărî prin călătoria sa soarta Ardei.",
+      "description": "Profeția a vestit un marinar născut din sângele eldarilor și al muritorilor, sortit să străbată oceane necunoscute purtând speranța prin noaptea nesfârșită. Călăuzită de stele, corabia lui va înfrunta bezna dincolo de mările Apusului. Destinul l-a legat de văpaia unui Silmaril, care îi va deschide drum prin umbrele veșnice. Căutarea lui făgăduiește izbăvirea și vestește sfârșitul domniei lui Morgoth. Va pluti pururi pe cer, stea nemuritoare deasupra jalei lumii. Eärendil, speranța cea mai luminoasă, va hotărî prin călătoria sa soarta lumii Arda.",
       "emberfall": {
         "name": "Teralis",
+        "genitive": "lui Teralis",
         "title": "Teralis Semielful",
-        "welcome": "Revii sub chipul lui Teralis. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Teralis era un pilot care îi căutase pe păzitori dincolo de canalele de serviciu inundate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Teralis. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Teralis era un pilot care îi căutase pe Păzitori dincolo de canalele de serviciu inundate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "26": {
       "name": "Haleth",
+      "genitive": "lui Haleth",
       "title": "Haleth, doamna haladinilor",
       "welcome": "Îți conduci neamul cu înverșunare, războinică purtătoare de scut a haladinilor. Umbra nu ți-a îngenuncheat sufletul.",
-      "description": "Războinică mândră, cu scutul în mână, și-a condus poporul prin pădurile umbroase, ținând piept întunericului. Cu o vitejie neclintită și-a călăuzit oamenii printre primejdii și pierderi. Durerea nu i-a frânt sufletul, iar tăria ei a fost o făgăduință pentru zilele de cumpănă. Hotărârea sa a dat chip sorții unor oameni care țineau la libertate mai mult decât la viață. Amintirea ei, flacără nestinsă, dă putere celor ce îndură prăpădul. Numele lui Haleth răsună cu mândrie în poveștile împotrivirii muritorilor.",
+      "description": "Războinică mândră, cu scutul în mână, și-a condus poporul pădurilor pe sub bolțile umbroase, ținând piept întunericului. Cu o vitejie neclintită și-a călăuzit oamenii printre primejdii și pierderi. Durerea nu i-a frânt sufletul, iar tăria ei a fost o făgăduință pentru zilele de cumpănă. Hotărârea sa a dat chip sorții unor oameni care țineau la libertate mai mult decât la viață. Amintirea ei, flacără nestinsă, dă putere celor ce îndură prăpădul. Numele lui Haleth răsună cu mândrie în poveștile împotrivirii muritorilor.",
       "emberfall": {
         "name": "Jorva",
+        "genitive": "Jorvei",
         "title": "Jorva, doamna poporului digurilor",
-        "welcome": "Revii sub chipul lui Jorva. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Jorva construia diguri și refuzase să lase în urmă o comunitate rămasă izolată. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul Jorvei. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Jorva construia diguri și refuzase să lase în urmă o comunitate rămasă izolată. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "27": {
       "name": "Hador",
+      "genitive": "lui Hador",
       "title": "Hador cel cu Părul de Aur",
       "welcome": "Te avânți cu noblețe, stăpâne cu părul de aur, a cărui vitejie a plămădit moștenirea muritorilor.",
-      "description": "Cele mai viteze case ale edainilor îl iubeau pe acest nobil cu păr de aur. Stindardul îi strălucea pe câmpul de luptă ca vitejia în întuneric. Darnic și aprig, era legat prin cinste și prietenie de căpeteniile eldarilor. Îi era sortit să cadă cu vitejie și să lase moștenire unui neam de eroi curajul său nestins, dar și durerea împletită cu slava de mâine. În sălile oamenilor și ale elfilor amintirea lui înfruntă umbra. E întruchiparea vitejiei muritorilor, iar sângele lui va modela soarta tainică a Ardei.",
+      "description": "Cele mai viteze case ale edainilor îl iubeau pe acest nobil cu păr de aur. Stindardul îi strălucea pe câmpul de luptă ca vitejia în întuneric. Darnic și aprig, era legat prin cinste și prietenie de căpeteniile eldarilor. Îi era sortit să cadă cu vitejie și să lase moștenire unui neam de eroi curajul său nestins, dar și durerea împletită cu slava de mâine. În sălile oamenilor și ale elfilor amintirea lui înfruntă umbra. E întruchiparea vitejiei muritorilor, iar sângele lui va modela soarta tainică a lumii Arda.",
       "emberfall": {
         "name": "Garven",
+        "genitive": "lui Garven",
         "title": "Garven cel cu Părul de Aur",
-        "welcome": "Revii sub chipul lui Garven. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Garven, comandantul portului, apărase un drum îngust pe dig pe toată durata evacuării. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Garven. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Garven, comandantul portului, apărase un drum îngust pe dig pe toată durata evacuării. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "28": {
       "name": "Túrin Turambar",
+      "genitive": "lui Túrin Turambar",
       "title": "Túrin Turambar, stăpânul sorții",
       "welcome": "Lupți cu îndârjire, erou tragic a cărui lamă neagră despică soarta și durerea.",
-      "description": "Războinic cu părul întunecat, erou muritor urmărit de umbre, despică firele sorții cu lama lui neagră și lucitoare, în mijlocul unei dureri fără răgaz. Mândria și jalea îl împing să înfrunte blestemul lui Morgoth, de care totuși nu se poate dezlega. În nenorocirile lui sunt prinși prieteni și dușmani deopotrivă. Umbrele se îndesesc. La capăt îl așteaptă deznădejdea, iar osânda îi pătează gloria, dar curajul nu îl părăsește. Îi e dat să răpună dragonul și bezna. Slavă și amar se împletesc în amintirea lui Túrin Turambar, stăpânul sorții.",
+      "description": "Războinic cu părul întunecat, fiu al osândei și erou muritor urmărit de umbre, despică firele sorții cu lama lui neagră și lucitoare, în mijlocul unei dureri fără răgaz. Mândria și jalea îl împing să înfrunte blestemul lui Morgoth, de care totuși nu se poate dezlega. În nenorocirile lui sunt prinși prieteni și dușmani deopotrivă. Umbrele se îndesesc. La capăt îl așteaptă deznădejdea, iar osânda îi pătează gloria, dar curajul nu îl părăsește. Îi e dat să răpună dragonul și bezna. Slavă și amar se împletesc în amintirea lui Túrin Turambar, stăpânul sorții.",
       "emberfall": {
         "name": "Drennar",
+        "genitive": "lui Drennar",
         "title": "Drennar, stăpânul sorții",
-        "welcome": "Revii sub chipul lui Drennar. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Drennar era un veteran ale cărui alegeri din războiul cuptoarelor lăsaseră în urmă un lung șir de datorii neplătite. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Drennar. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Drennar era un veteran ale cărui alegeri din războiul cuptoarelor lăsaseră în urmă un lung șir de datorii neplătite. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "29": {
       "name": "Tuor",
+      "genitive": "lui Tuor",
       "title": "Tuor, solul lui Ulmo",
       "welcome": "Aduci vești, sol al lui Ulmo. Porți spre Gondolin însuși destinul cetății.",
       "description": "Ulmo a ales un sol muritor și l-a îndrumat prin valuri și vise șoptite. Tuor ducea Gondolinului o speranță tainică, menită să reaprindă curajul ce se stingea. Iubirea pentru o prințesă a eldarilor avea să unească în urmașii lor două lumi. Soarta lui, legată de amurgul eldarilor, vestea înnoirea de dincolo de prăpăd. În ultimele flăcări ale Gondolinului a luptat cu îndrăzneală și a scăpat din strânsoarea umbrei. Fiul lui avea să fie marinarul a cărui stea vestește deopotrivă osânda și izbăvirea. Moștenirea muritorului Tuor va modela destine mult după acele zile de jale.",
       "emberfall": {
         "name": "Orren",
+        "genitive": "lui Orren",
         "title": "Orren, solul lui Ossan",
-        "welcome": "Revii sub chipul lui Orren. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Orren era un curier al porților care adusese un avertisment dintr-un cartier izolat de restul orașului. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Orren. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Orren era un curier al porților care adusese un avertisment dintr-un cartier izolat de restul orașului. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "30": {
       "name": "Húrin",
+      "genitive": "lui Húrin",
       "title": "Húrin cel Neclintit",
       "welcome": "Înduri cu vitejie, cel mai puternic dintre războinicii muritori. Întunericul nu ți-a frânt sufletul.",
       "description": "Cel mai puternic războinic dintre muritori a înfruntat întunericul lui Morgoth. Vitejia sa pe câmpia Anfauglithului a răsunat dincolo de orice deznădejde omenească. O soartă crudă l-a silit să privească nimicirea neamului și a țării lui. Durerea i-a fost fără pereche, dar nici chinurile fără răgaz nu i-au frânt sufletul. Amărăciunea și jalea prefăcută în mânie aveau să-l împingă la fapte tragice. Mândru până în ceasul cel mai amar, Húrin cel Neclintit a înfruntat bezna ca o flacără nestinsă.",
       "emberfall": {
         "name": "Vardek",
+        "genitive": "lui Vardek",
         "title": "Vardek cel Neclintit",
-        "welcome": "Revii sub chipul lui Vardek. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Vardek era un apărător îndârjit, ținut ani în șir în captivitate lângă aparatele de măsurat mareele. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Vardek. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Vardek era un apărător îndârjit, ținut ani în șir în captivitate lângă aparatele de măsurat mareele. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "31": {
       "name": "Idril",
+      "genitive": "lui Idril",
       "title": "Idril Celebrindal din Gondolin",
       "welcome": "Veghezi cu luare-aminte, prințesă a cărei clarviziune păstrează vie speranța printre ruine.",
       "description": "Frumusețea prințesei din Gondolin, cea cu picioare de argint, strălucea printre ruine. Înțelepciunea și darul de a întrezări viitorul i-au arătat căi tainice prin întuneric. Dragostea a unit o inimă muritoare cu una nemuritoare și a croit o soartă nebănuită. Dincolo de flăcări se întrevedea scăparea, iar din deznădejde răsărea speranța. Mamă a marinarului menit să străbată cerul purtând focul ascuns, Idril și-a păstrat curajul în beznă și a pregătit în tăcere lumina zilelor viitoare, stea călăuzitoare către o nouă viață dincolo de jale.",
       "emberfall": {
         "name": "Sereth",
+        "genitive": "lui Sereth",
         "title": "Sereth de pe Cheiul Aster",
-        "welcome": "Revii sub chipul lui Sereth. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Sereth organiza ajutoarele și pregătise căi de scăpare încă dinainte ca sfatul să creadă în primejdie. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Sereth. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Sereth organiza ajutoarele și pregătise căi de scăpare încă dinainte ca sfatul să creadă în primejdie. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "32": {
-      "name": "Gil Galad",
-      "title": "Gil Galad, Steaua Strălucitoare",
+      "name": "Gil-galad",
+      "genitive": "lui Gil-galad",
+      "title": "Gil-galad, Steaua Strălucitoare",
       "welcome": "Domnești cu mână sigură, rege luminos ca o stea. Curajul tău strălucește în ceasul cel mai întunecat.",
-      "description": "Strălucitor ca o stea, moștenitorul regilor se trăgea dintr-un neam nobil al eldarilor, sortit pieirii. Avea să poarte coroana printre ruinele sfârșitului Primului Ev. Cu inima plină de înțelepciune și curaj, i-a călăuzit pe cei rămași spre țărmuri îndepărtate, unde va domni sub stele pălinde, el însuși încă neatins de flăcări. Născut în vremuri de tulburare și jale, și-a păstrat curajul prin beznă. Amintirea lui va străluci peste veacuri. În amurgul elfilor numele lui Gil-galad se șoptește cu speranță.",
+      "description": "Strălucitor ca o stea, moștenitorul regilor se trăgea dintr-un neam nobil al eldarilor, sortit pieirii. Îi era sortit să poarte coroana printre ruine, la sfârșitul Primului Ev. Cu inima plină de înțelepciune și curaj, i-a călăuzit pe cei rămași spre țărmuri îndepărtate, unde va domni sub stele pălinde, el însuși încă neatins de flăcări. Născut în vremuri de tulburare și jale, și-a păstrat curajul prin beznă. Amintirea lui va străluci peste veacuri. În amurgul elfilor numele lui Gil-galad se șoptește cu speranță.",
       "emberfall": {
         "name": "Zereth",
+        "genitive": "lui Zereth",
         "title": "Zereth, Steaua Strălucitoare",
-        "welcome": "Revii sub chipul lui Zereth. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Zereth era un tânăr comandant care moștenise o flotă de feriboturi avariate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Zereth. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Zereth era un tânăr comandant care moștenise o flotă de feriboturi avariate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "33": {
       "name": "Celeborn",
+      "genitive": "lui Celeborn",
       "title": "Celeborn, prințul Doriathului",
       "welcome": "Stai de strajă în tăcere, prinț înțelept a cărui putere dăinuie dincolo de durere.",
       "description": "Prinț nobil al pădurilor de amurg, acest senior înțelept poartă în inimă o jale ascunsă. Îi este dat să vegheze asupra regatelor ce se sting sub umbre încă nevăzute. Iubirea l-a legat de o Doamnă a cărei înțelepciune va hotărî soarta unor regate încă necunoscute. Îi așteaptă surghiunul și durerea, dar tăria lor va dăinui. În tăcere își călăuzește neamul prin beznă și veghează asupra măreției de odinioară. Celeborn va supraviețui prăpădului și va privi stelele pălind, cu inima neînfrântă de pierderi.",
       "emberfall": {
         "name": "Talvek",
+        "genitive": "lui Talvek",
         "title": "Talvek, prințul Țarcului de Stuf",
-        "welcome": "Revii sub chipul lui Talvek. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Talvek avea în grijă rezervele livezilor și împărțea cu măsură ultimele semințe care mai puteau încolți. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Talvek. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Talvek avea în grijă rezervele livezilor și împărțea cu măsură ultimele semințe care mai puteau încolți. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "34": {
       "name": "Daeron",
+      "genitive": "lui Daeron",
       "title": "Daeron Menestrelul",
       "welcome": "Cânți cu jale, menestrel al cărui bocet răsună în amurg.",
       "description": "Cel mai mare menestrel al regatului de amurg umplea codrii de cântări. Un dor tainic îi apăsa inima, iar o iubire neștiută îi însuflețea cântecele. Bocetul lui răsună peste veacuri. Glasul îi țese o soartă tristă. Jalea l-a mânat în pribegie, dar eldarii cu inimile frânte nu l-au uitat. Surghiunul și singurătatea îl așteptau. Din durere nesfârșită i s-a născut arta. Umbra nu-i mai părăsește melodiile, dar frumusețea lor dăinuie. Glasul îndurerat al lui Daeron va supraviețui regatelor și timpului însuși.",
       "emberfall": {
         "name": "Lysven",
+        "genitive": "lui Lysven",
         "title": "Lysven Menestrelul",
-        "welcome": "Revii sub chipul lui Lysven. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Lysven era arhivarul care păstrase cântecele de calibrare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Lysven. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Lysven era arhivarul care păstrase cântecele de calibrare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "35": {
       "name": "Melian Maia",
+      "genitive": "lui Melian Maia",
       "title": "Melian Maia, regina Doriathului",
       "welcome": "Țeși o vrajă, regină ocrotitoare a cărei putere ține umbra la distanță.",
-      "description": "Maia înzestrată cu har dumnezeiesc, ascunsă sub înfățișare muritoare, veghea asupra pădurilor de amurg. Vraja ei apăra ținuturi întregi de umbra lui Morgoth și de deznădejde. Iubirea i-a legat inima de Thingol, seniorul elfilor, și le-a împletit sorțile în tragedie. Înțelepciunea îi dezvăluia durerea ce avea să vină, dar nu putea întoarce mersul sorții. Știa că apărarea ei va cădea. Pe măsură ce osânda se apropia, vrăjile se destrămau și jalea sporea, însă frumusețea ei nu pălea. Puternică și îndurerată, Melian a schimbat în taină destine.",
+      "description": "O Maia înzestrată cu har dumnezeiesc, ascunsă sub înfățișare muritoare, veghea asupra pădurilor de amurg. Vraja ei apăra ținuturi întregi de umbra lui Morgoth și de deznădejde. Iubirea i-a legat inima de Thingol, seniorul elfilor, și le-a împletit sorțile în tragedie. Înțelepciunea îi dezvăluia durerea ce avea să vină, dar nu putea întoarce mersul sorții. Știa că apărarea ei va cădea. Pe măsură ce osânda se apropia, vrăjile se destrămau și jalea sporea, însă frumusețea ei nu pălea. Puternică și îndurerată, Melian a schimbat în taină destine.",
       "emberfall": {
         "name": "Meyra",
+        "genitive": "Meyrei",
         "title": "Meyra, regina Țarcului de Stuf",
-        "welcome": "Revii sub chipul lui Meyra. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Meyra era o specialistă în camuflaj care ascunsese o așezare în spatele interferențelor produse de mașinărie. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul Meyrei. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Meyra era o specialistă în camuflaj care ascunsese o așezare în spatele interferențelor produse de mașinărie. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "36": {
       "name": "Celegorm",
+      "genitive": "lui Celegorm",
       "title": "Celegorm Vânătorul",
       "welcome": "Vânezi fără răgaz, prinț înflăcărat pe care trufia îl împinge la trădare.",
       "description": "Al treilea fiu al lui Fëanor era un vânător aprig al codrilor sălbatici. Frumusețea nobilă a prințului mândru ascundea ambiție și viclenie. Credința câinelui său o întrecea pe a stăpânului, a cărui onoare era deja umbrită. Setea de nestemate și de slavă avea să-l împingă la trădare. În goana lui fără milă i-a ridicat pe frați unii împotriva altora, încălcând legăturile sfinte ale dragostei și prieteniei. Celegorm, vânătorul cel mândru, a căzut răpus de dorința care îi întunecă și astăzi amintirea.",
       "emberfall": {
         "name": "Casken",
+        "genitive": "lui Casken",
         "title": "Casken Vânătorul",
-        "welcome": "Revii sub chipul lui Casken. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Casken era un vânător din carierele de piatră care putea ține urma cuiva chiar și sub o ploaie de cenușă. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Casken. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Casken era un vânător din carierele de piatră care putea ține urma cuiva chiar și sub o ploaie de cenușă. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "37": {
       "name": "Eöl",
+      "genitive": "lui Eöl",
       "title": "Eöl Elful Întunecat",
       "welcome": "Făurești în umbră, fierar întunecat din Nan Elmoth, a cărui trufie leagă dragostea de pieire.",
       "description": "Adânc în codrul posomorât trăia un fierar cu suflet întunecat. Din fier căzut din stele făurea lame primejdioase și împletea în ele vrăji meșteșugite. Tainic, mândru și ros de gelozie, își ascundea dorințele în umbră. Destinul lui s-a împletit în chip tragic cu cel al lui Aredhel, prevestind pierderi și prăpăd. Fiul lui avea să-i împartă destinul întunecat și să urzească pieirea în săli ascunse. În amurgul codrului se mai șoptesc povești amare despre Eöl, elful a cărui trufie a făurit nenorocirea sub frunzișul din Nan Elmoth.",
       "emberfall": {
         "name": "Zavrek",
+        "genitive": "lui Zavrek",
         "title": "Zavrek Elful Întunecat",
-        "welcome": "Revii sub chipul lui Zavrek. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Zavrek era un metalurg retras care inventase oțelul amurgului și păzea cu strășnicie taina făuririi lui. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Zavrek. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Zavrek era un metalurg retras care inventase oțelul amurgului și păzea cu strășnicie taina făuririi lui. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "38": {
       "name": "Amrod",
-      "title": "Amrod, geamănul vânător din sud",
+      "genitive": "lui Amrod",
+      "title": "Amrod, vânătorul geamăn din sud",
       "welcome": "Pășești ușor, vânător roșcat legat prin jurământ, iute pe sub ramurile pădurii.",
-      "description": "Amrod și fratele său geamăn, cei mai tineri fii ai aprigului Fëanor, vânau la umbra codrilor. Împărțind aceeași inimă și aceeași soartă, și-au urmat frații pe drumul pieirii. Jurământul neînduplecat al tatălui i-a legat pe amândoi și le-a însemnat faptele cu jale. Părul lor roșu amintea focul ce le mistuia casa. Îi aștepta un sfârșit tragic în flăcările aprinse de o dorință blestemată. Vor pieri într-o goană zadarnică, în timp ce trădarea le destramă neamul. Amintirea lor se stinge ca jăraticul, iar numele li se șoptesc cu tristețe sub stele.",
+      "description": "Amrod și fratele său geamăn, cei mai tineri fii ai aprigului Fëanor, vânau la umbra codrilor. Împărțind aceeași inimă și aceeași soartă, și-au urmat frații pe drumul pieirii. Jurământul neînduplecat al tatălui i-a legat pe amândoi și le-a însemnat faptele cu jale. Părul lor roșu amintea de focul ce le mistuia casa. Îi aștepta un sfârșit tragic în flăcările aprinse de o dorință blestemată. Vor pieri într-o goană zadarnică, în timp ce trădarea le destramă neamul. Amintirea lor se stinge ca jăraticul, iar numele li se șoptesc cu tristețe sub stele.",
       "emberfall": {
         "name": "Kethren",
-        "title": "Kethren, geamănul vânător din sud",
-        "welcome": "Revii sub chipul lui Kethren. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Kethren era un vânător din mlaștini obișnuit să lupte alături de un tovarăș de încredere. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "genitive": "lui Kethren",
+        "title": "Kethren, vânătorul geamăn din sud",
+        "welcome": "Revii sub chipul lui Kethren. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Kethren era un vânător din mlaștini obișnuit să lupte alături de un tovarăș de încredere. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "39": {
       "name": "Amras",
-      "title": "Amras, geamănul vânător din est",
+      "genitive": "lui Amras",
+      "title": "Amras, vânătorul geamăn din est",
       "welcome": "Te strecori pe poteci umbrite de verdeață, vânător geamăn legat de jurământ și de suferința pierderii.",
-      "description": "Geamănul lui Amrod, vânător și iscusit cititor de urme, împărțea cu fratele său o singură inimă și o singură soartă. Credința îl lega de fratele lui, dar și de jurământul de neocolit, rostit în trufie și umbră. Aceeași pierdere avea să-i lovească pe amândoi. Prin sălbăticie mergea pe urmele durerii. La capătul vânătorii nu l-a așteptat gloria, ci împlinirea tragică a blestemului. Osânda noldorilor i-a stins viața.",
+      "description": "Geamănul lui Amrod, vânător cu ochi ageri și iscusit cititor de urme, împărțea cu fratele său o singură inimă și o singură soartă. Credința îl lega de fratele lui, dar și de jurământul de neocolit, rostit în trufie și umbră. Aceeași pierdere avea să-i lovească pe amândoi. Prin sălbăticie mergea pe urmele durerii. La capătul vânătorii nu l-a așteptat gloria, ci împlinirea tragică a blestemului. Osânda noldorilor i-a stins viața.",
       "emberfall": {
         "name": "Kethra",
-        "title": "Kethra, geamănul vânător din est",
-        "welcome": "Revii sub chipul lui Kethra. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Kethra era cel de-al doilea vânător din mlaștini și își potrivea la perfecție mișcările cu ale tovarășului său. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "genitive": "lui Kethra",
+        "title": "Kethra, vânătorul geamăn din est",
+        "welcome": "Revii sub chipul lui Kethra. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Kethra era cel de-al doilea vânător din mlaștini și își potrivea la perfecție mișcările cu ale tovarășului său. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "40": {
       "name": "Maglor",
+      "genitive": "lui Maglor",
       "title": "Maglor Menestrelul",
       "welcome": "Îți acordezi harpa, fiu de rege ale cărui cântece deplâng sângele vărsat și țărmurile în flăcări.",
-      "description": "Al doilea fiu al lui Fëanor împletea jalea în cântec cu un glas minunat. Prinț și bard legat prin jurământ, avea o inimă mai blândă decât a fraților săi trufași. Printre ruine, harpa lui deplângea sângele vărsat între frați, prevestind pribegia de unul singur pe țărmuri neliniștite, sub stelele oglindite în valuri. Mâinile lui vor cuprinde un Silmaril, iar vina îi va arde inima ostenită. Cântecele tot mai triste ale lui Maglor vor bântui valurile până la sfârșitul lumii, legându-l pururi de amintire și căință amară.",
+      "description": "Al doilea fiu al lui Fëanor împletea jalea în cântece cu un glas minunat. Prinț și bard legat prin jurământ, avea o inimă mai blândă decât a fraților săi trufași. Printre ruine, harpa lui deplângea sângele vărsat între frați, prevestind pribegia de unul singur pe țărmuri neliniștite, sub stelele oglindite în valuri. Mâinile lui vor cuprinde un Silmaril, iar vina îi va arde inima ostenită. Cântecele tot mai triste ale lui Maglor vor bântui valurile până la sfârșitul lumii, legându-l pururi de amintire și căință amară.",
       "emberfall": {
         "name": "Sivren",
+        "genitive": "lui Sivren",
         "title": "Sivren Menestrelul",
-        "welcome": "Revii sub chipul lui Sivren. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Sivren intona cântări de jale ca să păstreze vii numele echipajelor pierdute. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Sivren. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Sivren intona cântări de jale ca să păstreze vii numele echipajelor pierdute. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "41": {
       "name": "Caranthir",
+      "genitive": "lui Caranthir",
       "title": "Caranthir cel Întunecat",
       "welcome": "Poruncești cu asprime, prinț neînduplecat a cărui mânie stârnește vrajbă și teamă.",
-      "description": "Posac din fire, al patrulea fiu al lui Fëanor stăpânea întinse ținuturi răsăritene. Ochii mândri îi ardeau sub sprâncene încruntate. Avea în mâini bogățiile și negoțul, dar trufia l-a învrăjbit și cu aliații, și cu cei de un sânge cu el. Îl așteptau lupte amare și fapte de mânie într-un război pustiitor. Îi era sortită o moarte vitejească și tragică. Sufletul lui rămâne neliniștit, legat de jurământul neîmplinit al tatălui. Mânia lui Caranthir răsună încă sub ceruri umbrite de flăcări.",
+      "description": "Aprig și întunecat din fire, al patrulea fiu al lui Fëanor stăpânea întinse ținuturi răsăritene. Ochii mândri îi ardeau sub sprâncene încruntate. Avea în mâini bogățiile și negoțul, dar trufia l-a învrăjbit și cu aliații, și cu cei de un sânge cu el. Îl așteptau lupte amare și fapte de mânie într-un război pustiitor. Îi era sortită o moarte vitejească și tragică. Sufletul lui rămâne neliniștit, legat de jurământul neîmplinit al tatălui. Mânia lui Caranthir răsună încă sub ceruri umbrite de flăcări.",
       "emberfall": {
         "name": "Vordek",
+        "genitive": "lui Vordek",
         "title": "Vordek cel Întunecat",
-        "welcome": "Revii sub chipul lui Vordek. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Vordek era un intendent care își ascundea rezervele proprii sub o mască de generozitate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Vordek. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Vordek era un intendent care își ascundea rezervele proprii sub o mască de generozitate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "42": {
       "name": "Gwindor",
+      "genitive": "lui Gwindor",
       "title": "Gwindor din Nargothrond",
       "welcome": "Te întorci plin de cicatrici, prinț viteaz, înnegurat de umbra Angbandului, dar neînfrânt.",
-      "description": "Prinț nobil al Nargothrondului, războinic viteaz apăsat de robie și jale, și-a văzut curajul strălucitor pălind în bezna Angbandului. Însemnat de suferință, s-a întors în cetatea peșterilor ascunse. Prăpădul se apropia, iar deznădejdea tăcută îi umbrea dragostea. Deși sortit pieirii, a rămas un tovarăș statornic și, fără s-o știe, a îndrumat pașii lui Túrin către nenorocire. Cântările de jale pomenesc vitejia care a strălucit chiar în ceasul înfrângerii. Gwindor a îndurat bezna, iar amintirea lui a supraviețuit căderii cetății.",
+      "description": "Prinț nobil al Nargothrondului și războinic viteaz apăsat de robie și jale, și-a văzut curajul strălucitor pălind în bezna Angbandului. Însemnat de suferință, s-a întors în cetatea peșterilor ascunse. Prăpădul se apropia, iar deznădejdea tăcută îi umbrea dragostea. Deși sortit pieirii, a rămas un tovarăș statornic și, fără s-o știe, a îndrumat pașii lui Túrin către nenorocire. Cântările de jale pomenesc vitejia care a strălucit chiar în ceasul înfrângerii. Gwindor a îndurat bezna, iar amintirea lui a supraviețuit căderii cetății.",
       "emberfall": {
         "name": "Elvren",
+        "genitive": "lui Elvren",
         "title": "Elvren din Bazinul Vell",
-        "welcome": "Revii sub chipul lui Elvren. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Elvren se întorcea din captivitate cu amintirea mult prea vie a tunelurilor ocupate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Elvren. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Elvren se întorcea din captivitate cu amintirea mult prea vie a tunelurilor ocupate. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "43": {
       "name": "Aredhel",
+      "genitive": "lui Aredhel",
       "title": "Aredhel, Doamna Albă a Gondolinului",
       "welcome": "Pornești călare, neliniștită pribeagă în alb, căutând poteci dincolo de ziduri.",
-      "description": "Mândra doamnă în alb, sora lui Turgon, nu-și afla liniștea sub turnurile Gondolinului. Tânjind după aventură și libertate, pornea călare pe căi umbrite și primejdioase. Drumurile alese au dus-o într-o beznă pe care n-o bănuia. În amurgul codrului, o soartă amară avea s-o lege de un senior întunecat al elfilor. Totuși, fiului ei îi era hărăzit să înfrunte răul. Cetatea ascunsă o plânge și îi păstrează povestea ca pe un avertisment împotriva trufiei. Curajul neliniștit al lui Aredhel a dus la jale și la o vitejie neștiută.",
+      "description": "Mândra doamnă în alb, sora lui Turgon, nu-și afla liniștea sub turnurile Gondolinului. Tânjind după aventură și libertate, pornea călare pe căi umbrite și primejdioase. Drumurile alese au dus-o într-o beznă pe care n-o bănuia. În amurgul codrului, o soartă amară avea s-o lege de un senior întunecat al elfilor. Din ea avea să se nască un erou căruia îi era hărăzit să înfrunte răul. Cetatea ascunsă o plânge și îi păstrează povestea ca pe un avertisment împotriva trufiei. Curajul neliniștit al lui Aredhel a dus la jale și la o vitejie neștiută.",
       "emberfall": {
         "name": "Perya",
+        "genitive": "Peryei",
         "title": "Perya, Doamna Albă a Cheiului Aster",
-        "welcome": "Revii sub chipul lui Perya. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Perya străbătea potecile călare și prețuia libertatea malurilor deschise mai mult decât siguranța împrejmuirii. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul Peryei. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Perya străbătea potecile călare și prețuia libertatea malurilor deschise mai mult decât siguranța împrejmuirii. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "44": {
       "name": "Andreth",
+      "genitive": "lui Andreth",
       "title": "Andreth cea Înțeleaptă",
       "welcome": "Te cufunzi în gânduri, păstrătoare muritoare a învățăturii, ale cărei întrebări străpung bezna.",
       "description": "Femeie înțeleaptă din neamul edainilor, păstra știința veche și o adâncă înțelepciune tăcută. O iubire tainică unea în inima ei durerea unui elf cu cea a unei muritoare. Deși propria soartă îi slăbea speranța, întreba ce se află dincolo de jale. Întrezărea tainele oamenilor, în care moartea însăși se împletește cu nădejdea. Dădea sfat cumpănit și rostea cu blândețe adevăruri în auzul nemuritorilor. Eldarii o pomenesc cu duioșie, iar întrebările ei răsună încă fără răspuns. Andreth, glas muritor al durerii și speranței în povești fără sfârșit.",
       "emberfall": {
         "name": "Sevra",
+        "genitive": "Sevrei",
         "title": "Sevra cea Înțeleaptă",
-        "welcome": "Revii sub chipul lui Sevra. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Sevra, o învățată care cerceta mareele, studia prețul unei vieți prelungite de mașinăria de rechemare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul Sevrei. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Sevra, o învățată care cerceta mareele, studia prețul unei vieți prelungite de mașinăria de rechemare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "45": {
       "name": "Morwen",
+      "genitive": "lui Morwen",
       "title": "Morwen Eledhwen",
       "welcome": "Reziști ca granitul, mândră doamnă care nu-și pleacă privirea în fața nopții.",
-      "description": "Mândra doamnă din Dor-lómin nu și-a plecat inima în fața deznădejdii. Mamă aprigă și tăcută, a privit cum se abate nenorocirea peste ai săi și peste pământul natal. Sub jale se ascundea o tărie neclintită. Tăria ei vestea o vitejie tragică. Pe urmașii ei îi așteptau umbra și focul. Mândria și suferința ei au dat, în tăcere, chip sorții unui erou urmărit de blestem. Poveștile în care curajul și durerea se împletesc dincolo de hotarele vieții muritoare o vor pomeni pururi pe Morwen, neînfrântă în pierderi, cu vitejia ascunsă sub jalea nerostită.",
+      "description": "Mândra doamnă din Dor-lómin nu și-a plecat inima în fața deznădejdii. Mamă aprigă și tăcută, a privit cum se abate nenorocirea peste ai săi și peste pământul natal. Sub jale se ascundea o tărie neclintită, prevestind o vitejie tragică. Pe urmașii ei îi așteptau umbra și focul. Mândria și suferința ei au dat, în tăcere, chip sorții unui erou urmărit de blestem. Poveștile în care curajul și durerea se împletesc dincolo de hotarele vieții muritoare o vor pomeni pururi pe Morwen, neînfrântă în pierderi, cu vitejia ascunsă sub jalea nerostită.",
       "emberfall": {
         "name": "Mardis",
+        "genitive": "lui Mardis",
         "title": "Mardis Drasukun",
-        "welcome": "Revii sub chipul lui Mardis. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Mardis avea în grijă un adăpost și organizase aprovizionarea cu hrană și apă în timpul asediului. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Mardis. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Mardis avea în grijă un adăpost și organizase aprovizionarea cu hrană și apă în timpul asediului. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "46": {
       "name": "Celebrimbor",
+      "genitive": "lui Celebrimbor",
       "title": "Celebrimbor, moștenitorul Ciocanului",
       "welcome": "Îți iei uneltele, fierar strălucit, cu mâini dibace, ferindu-te de umbra trufiei.",
-      "description": "Nepot al lui Fëanor, fierar înzestrat, cu sufletul mai puțin atins de trufie, va făuri în aur și argint destine încă ascunse. Trăiește în nevinovăția tinereții, dar soarta îi umbrește fiecare lovitură de ciocan. Inelele puterii pe care le va făuri îi vestesc deopotrivă slavă și primejdie. Deși mai nobil la inimă, va duce mai departe moștenirea amară a neamului său. Prin mâinile lui se vor hotărî destine mult dincolo de o viață de om, dar trădarea va știrbi frumusețea operei sale. Va fi pomenit drept cel mai mare fierar după Fëanor și moștenitorul tragic al artei sale.",
+      "description": "Nepot al lui Fëanor, fierar înzestrat, cu sufletul mai puțin atins de trufie, va făuri în aur și argint destine încă ascunse. Trăiește în nevinovăția tinereții, dar soarta îi umbrește fiecare lovitură de ciocan. Inelele Puterii pe care le va făuri îi vestesc deopotrivă slavă și primejdie. Deși mai nobil la inimă, va duce mai departe moștenirea amară a neamului său. Prin mâinile lui se vor hotărî destine mult dincolo de o viață de om, dar trădarea va știrbi frumusețea operei sale. Va fi pomenit drept cel mai mare fierar după Fëanor și moștenitorul tragic al artei sale.",
       "emberfall": {
         "name": "Ferrik",
+        "genitive": "lui Ferrik",
         "title": "Ferrik, moștenitorul Ciocanului",
-        "welcome": "Revii sub chipul lui Ferrik. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Ferrik era un tânăr șef de atelier care refăcea unelte din piese găsite printre dărâmături. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Ferrik. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Ferrik era un tânăr șef de atelier care refăcea unelte din piese găsite printre dărâmături. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "47": {
       "name": "Aegnor",
+      "genitive": "lui Aegnor",
       "title": "Aegnor cel cu Ochii de Foc",
       "welcome": "Prinț cu ochi de foc, ai ars de iubire și de dor de luptă pe culmile Dorthonionului. Arzi încă o dată.",
-      "description": "În sufletul celui de-al patrulea fiu al lui Finarfin, prințul cu ochii de foc, ardeau aceleași văpăi ca în focurile Nordului pe care le păzea împreună cu fratele său Angrod, pe înălțimile împădurite cu pini ale Dorthonionului. Purta o rană ascunsă. O iubea pe înțeleapta Andreth, muritoare, dar, întrezărind pieirea, nu a luat-o de soție. Când Bragollach a dezlănțuit râuri de flăcări, a rămas neclintit pe povârnișurile aprinse până ce focul i-a mistuit trupul și vitejia. Lumina aprigă a lui Aegnor s-a stins prea curând. Un tăciune mai arde în cântările triste ale amurgului.",
+      "description": "În sufletul celui de-al patrulea fiu al lui Finarfin, prințul cu ochii de foc, ardea o văpaie pe măsura focurilor Nordului pe care le păzea împreună cu fratele său Angrod, pe înălțimile împădurite cu pini ale Dorthonionului. Purta o rană ascunsă. O iubea pe înțeleapta Andreth, muritoare, dar, întrezărind pieirea, nu a luat-o de soție. Când Bragollach a dezlănțuit râuri de flăcări, a rămas neclintit pe povârnișurile aprinse până ce focul i-a mistuit trupul și vitejia. Lumina aprigă a lui Aegnor s-a stins prea curând. Un tăciune mai arde în cântările triste ale amurgului.",
       "emberfall": {
         "name": "Tavrek",
+        "genitive": "lui Tavrek",
         "title": "Tavrek cel cu Ochii de Foc",
-        "welcome": "Revii sub chipul lui Tavrek. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Tavrek era un străjer din ținuturile înalte care păzea căile de acces spre cuptoare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Tavrek. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Tavrek era un străjer din ținuturile înalte care păzea căile de acces spre cuptoare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "48": {
       "name": "Angrod",
+      "genitive": "lui Angrod",
       "title": "Angrod, solul Nordului",
       "welcome": "Străjer al hotarelor de miazănoapte, ai adus vești grele și ai îndurat nopți de strajă și mai grele. Amândouă îți vor folosi în adâncuri.",
       "description": "Statornic, al treilea fiu al lui Finarfin păzea cu ochi ageri hotarele Nordului. Sfatul său apropia casele dezbinate ale noldorilor și sindarilor. În sălile străjuite ale lui Thingol a adus vestea sosirii surghiuniților și a vorbit deschis despre măcelul dintre cei de același neam, acolo unde alții ar fi ascuns adevărul. Alături de Aegnor a apărat Dorthonionul în anii lungului asediu. Când focurile din Bragollach au cuprins pinii, a căzut lângă fratele său. Credincios în vorbă și în luptă, Angrod și-a încheiat straja în flăcări și jale.",
       "emberfall": {
         "name": "Tavrik",
+        "genitive": "lui Tavrik",
         "title": "Tavrik, solul Nordului",
-        "welcome": "Revii sub chipul lui Tavrik. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Tavrik era al doilea străjer și ținea aprinse focurile de semnalizare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Tavrik. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Tavrik era al doilea străjer și ținea aprinse focurile de semnalizare. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "49": {
       "name": "Orodreth",
+      "genitive": "lui Orodreth",
       "title": "Orodreth, regele Nargothrondului",
       "welcome": "Rege cumpătat al Nargothrondului, prudența ți-a păzit zidurile multă vreme. Acum trebuie să te însoțească în lume.",
       "description": "Senior cumpătat din neamul lui Finarfin, a luat coroana Nargothrondului când Finrod a murit în temnița lui Sauron, credincios unui prieten muritor. Și-a adunat puterile în ascuns și a ocolit războiul deschis, păzind sălile săpate sub apele murmurătoare ale Narogului. Dar trufia lui Túrin și viclenia lui Glaurung i-au destrămat vălul de taină. A căzut pe câmpia însângerată de la Tumhalad. Sălile au fost dărâmate, Finduilas târâtă în beznă, iar râul curgea roșu pe sub dragon. Nici zidurile lui Orodreth, paznicul prevăzător, n-au putut ține pieirea la porți.",
       "emberfall": {
         "name": "Orsel",
+        "genitive": "lui Orsel",
         "title": "Orsel, regele Bazinului Vell",
-        "welcome": "Revii sub chipul lui Orsel. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Orsel era un administrator prudent căruia i se încredințase grija pentru supraviețuirea locuitorilor din bazinul inferior. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Orsel. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Orsel era un administrator prudent căruia i se încredințase grija pentru supraviețuirea locuitorilor din bazinul inferior. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     },
     "50": {
       "name": "Durin",
+      "genitive": "lui Durin",
       "title": "Durin cel Nemuritor",
       "welcome": "Nemuritorule, primul care s-a trezit, cele șapte stele te așteaptă în Lacul Oglindă. Piatra își amintește de regele ei.",
       "description": "Cel mai vârstnic dintre cei Șapte Părinți, făurit în taină de Aulë înainte ca elfii și oamenii să prindă suflare, a dormit sub piatră până când Ilúvatar i-a îngăduit să se trezească. Primul pitic trezit sub stelele Gundabadului, a străbătut ținuturi neumblate. Pe apele adânci ale lacului Kheled-zâram a văzut o coroană de șapte stele, făgăduința sălilor pe care avea să le sape în stânca vie. Acolo a înălțat Khazad-dûm, cu stâlpi înfipți până la rădăcinile munților și cu forje strălucind de măiestria făurarilor. Nemuritor i-au spus, căci se întorcea prin urmașii săi în fiecare veac. Din vedenia pe care Durin, părintele poporului pietrei, a avut-o la Lacul Oglindă s-a născut un regat care a dăinuit și după scufundarea Beleriandului.",
       "emberfall": {
         "name": "Dravik",
+        "genitive": "lui Dravik",
         "title": "Dravik cel Nemuritor",
-        "welcome": "Revii sub chipul lui Dravik. Camera amintirilor nu îți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
-        "description": "Dravik era un zidar din adâncuri ale cărui însemne de atelier au devenit hrisovul de întemeiere al unui oraș ce avea să dăinuie. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Tu hotărăști ce cale urmezi."
+        "welcome": "Revii sub chipul lui Dravik. Camera de rechemare nu-ți poate reda toate amintirile, dar mâinile tale pricepute sunt gata de lucru.",
+        "description": "Dravik era un zidar din adâncuri ale cărui însemne de atelier au devenit hrisovul de întemeiere al unui oraș ce avea să dăinuie. În Tezaurul din Karth, deprinderile din viața de odinioară te pot ajuta să recuperezi semințele zorilor. Hotărârile de pe parcurs îți aparțin."
       }
     }
   }

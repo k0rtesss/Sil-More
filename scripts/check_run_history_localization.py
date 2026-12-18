@@ -16,6 +16,9 @@ HARNESS = r'''
 #include "tutorial/tutorial.h"
 #include <assert.h>
 
+/* The generation and score internals both import the unguarded externs.h. */
+extern void level_gen_screen_format_depth_label(char* buf, size_t buflen);
+
 #define fixture_assert assert
 ''' + WRITE_DB + r'''
 static int visits;
@@ -43,6 +46,7 @@ static char *line(int y)
 
 static void check_detail_rows(void)
 {
+    score_record_v1 record = {0};
     score_run_stat_v1 stat = {.stat_index=A_CON, .base=23, .drain=-2, .current=21};
     score_run_skill_v1 skill = {.skill_index=S_MEL, .base=14, .current=19,
         .stat_bonus=3, .item_bonus=2};
@@ -64,7 +68,7 @@ static void check_detail_rows(void)
 
     run_detail_list_state state = {0};
     Term_clear();
-    run_history_draw_timeline(&details, RUN_PANEL_ABILITIES, &state, 24);
+    run_history_draw_timeline(&record, &details, RUN_PANEL_ABILITIES, &state, 24);
     bool found_turn = false;
     for (int y = 4; y < 22; ++y)
         if (strstr(line(y), "12345")) found_turn = true;
@@ -75,7 +79,7 @@ static void check_detail_rows(void)
         sizeof(notes[7].note));
     state.highlight = 7;
     Term_clear();
-    int shown = run_history_draw_timeline(&details, RUN_PANEL_MILESTONES, &state, 24);
+    int shown = run_history_draw_timeline(&record, &details, RUN_PANEL_MILESTONES, &state, 24);
     assert(state.top + shown >= 8);
     bool found_tail = false;
     for (int y = 4; y < 22; ++y)
@@ -136,14 +140,47 @@ int main(int argc, char **argv)
     char date[64], card[512];
     score_ui_halls_date(&sample,date,sizeof(date));
     assert(streq(date, "12 марта 2026"));
+    ui_set_language("cs");
+    score_ui_halls_date(&sample,date,sizeof(date));
+    assert(streq(date, "12. března 2026"));
+    ui_set_language("da");
+    score_ui_halls_date(&sample,date,sizeof(date));
+    assert(streq(date, "12. marts 2026"));
+    ui_set_language("de");
+    score_ui_halls_date(&sample,date,sizeof(date));
+    assert(streq(date, "12. März 2026"));
+    ui_set_language("es");
+    score_ui_halls_date(&sample,date,sizeof(date));
+    assert(streq(date, "12 de marzo de 2026"));
+    ui_set_language("fr");
+    score_ui_halls_date(&sample,date,sizeof(date));
+    assert(streq(date, "12 mars 2026"));
+    ui_set_language("it");
+    score_ui_halls_date(&sample,date,sizeof(date));
+    assert(streq(date, "12 marzo 2026"));
+    ui_set_language("hu");
+    score_ui_halls_date(&sample,date,sizeof(date));
+    assert(streq(date, "2026. március 12."));
+    ui_set_language("ja");
+    score_ui_halls_date(&sample, date, sizeof(date));
+    assert(streq(date, "2026年3月12日"));
+    ui_set_language("ko");
+    score_ui_halls_date(&sample, date, sizeof(date));
+    assert(streq(date, "2026년 3월 12일"));
+    ui_set_language("zh");
+    score_ui_halls_date(&sample, date, sizeof(date));
+    assert(streq(date, "2026年3月12日"));
+    assert(streq(sample.day, "@20260312"));
+    ui_set_language("ru");
     score_run_milestone_v1 notes[] = {
         {.depth_label="750 ft", .note="Fell into a chasm"},
         {.note="Gates   Broke your oath"}
     };
     score_run_detail_block journal = {.milestones=notes, .milestone_count=2};
-    run_history_timeline_text(&journal,RUN_PANEL_MILESTONES,0,card,sizeof(card));
+    score_record_v1 record = {0};
+    run_history_timeline_text(&record,&journal,RUN_PANEL_MILESTONES,0,card,sizeof(card));
     assert(strstr(card,"Падение в пропасть") && strstr(card,"750 фут."));
-    run_history_timeline_text(&journal,RUN_PANEL_MILESTONES,1,card,sizeof(card));
+    run_history_timeline_text(&record,&journal,RUN_PANEL_MILESTONES,1,card,sizeof(card));
     assert(strstr(card,"Клятва нарушена") && strstr(card,"Врата"));
     assert(streq(notes[1].note,"Gates   Broke your oath"));
     size_t count;
@@ -151,6 +188,14 @@ int main(int argc, char **argv)
     int widths[] = {30, 40, 48, 68, 70, 80, 96, 120};
     for (size_t i = 0; i < count; ++i) {
         ui_set_language(locales[i].code);
+        char level[64];
+        player.depth = 0;
+        level_gen_screen_format_depth_label(level, sizeof(level));
+        assert(streq(level, ui_text("The Gates of Angband")));
+        player.depth = 15;
+        level_gen_screen_format_depth_label(level, sizeof(level));
+        assert(streq(level, i ? format(ui_text("%d feet"), 750) : "750 ft."));
+        player.depth = 0;
         assert(streq(run_history_fate(&live), ui_text("Living")));
         for (size_t w = 0; w < N_ELEMENTS(widths); ++w) {
             Term_resize(widths[w], 24);
@@ -186,6 +231,38 @@ int main(int argc, char **argv)
     }
     assert(visits == count * N_ELEMENTS(widths));
     printf("Run History and Monster Encounters: %d layouts passed\n", visits);
+    /* A different live hero is open. The record carries its own owner,
+     * and rejoining a hard-wrapped milestone can leave only one space. */
+    static object_kind kinds[65];
+    static char kind_names[] = "\0& Longsword~";
+    static character_profile heroes[39];
+    static char hero_names[] = "\0Amrod";
+    static player_other options;
+    k_info = kinds; k_name = kind_names;
+    limits.k_max = N_ELEMENTS(kinds);
+    kinds[64].name = 1;
+    kinds[64].tval = TV_SWORD;
+    c_info = heroes; c_name = hero_names;
+    limits.c_max = N_ELEMENTS(heroes);
+    heroes[38].name = 1;
+    op_ptr = &options;
+    SDL_strlcpy(options.full_name, "Another hero", sizeof(options.full_name));
+    record.character_id = 38;
+    SDL_strlcpy(record.player_name, "Amrod", sizeof(record.player_name));
+    SDL_strlcpy(notes[0].note, "Made The Longsword of Amrod (+1,2d5) [+1] 3.0 lb",
+        sizeof(notes[0].note));
+    const char* codes[] = {"ja", "ko", "zh"};
+    const char* swords[] = {"アムロドの長剣", "암로드의 장검", "安罗德之长剑"};
+    for (size_t j = 0; j < N_ELEMENTS(codes); ++j) {
+        ui_set_language(codes[j]);
+        item_set_language(codes[j]);
+        character_set_language(codes[j]);
+        run_history_timeline_text(&record, &journal, RUN_PANEL_MILESTONES, 0, card, sizeof(card));
+        assert(strstr(card, swords[j]) && strstr(card, "(+1,2d5) [+1]") && strstr(card, "3.0"));
+        assert(!strstr(card, "Made ") && !strstr(card, "Another hero"));
+        assert(streq(record.player_name, "Amrod") && streq(options.full_name, "Another hero"));
+    }
+    puts("Archived forge events: recorded owner, item language and wrapped weights PASS");
     return 0;
 }
 '''

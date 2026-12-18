@@ -714,6 +714,21 @@ static int sdl_regional_font_slot(cptr code, int normal_slot)
     return normal_slot;
 }
 
+/* Cinzel needs the Turkish language tag to distinguish small-cap i and
+ * dotless ı. Keep that shaping choice in both the text-fit and face caches
+ * so a language change never reuses a differently shaped glyph. */
+enum { SDL_FONT_REGION_TURKISH = -2 };
+
+static int sdl_story_interface_region(int slot)
+{
+    bool tutorial = slot == SDL_STORY_FONT_SLOT_TUTORIAL_LOCALIZED_TITLE
+        || slot == SDL_STORY_FONT_SLOT_TUTORIAL_MENU
+        || sdl_terminal_menu_font() == SDL_MENU_FONT_HELP;
+    if (streq(tutorial ? tutorial_language() : ui_language(), "tr"))
+        return SDL_FONT_REGION_TURKISH;
+    return sdl_regional_font_slot(ui_language(), -1);
+}
+
 /* Each regional face has its own cache key so a language switch takes
  * effect even when both cards use the same pixel height. */
 int sdl_tutorial_font_slot(int normal_slot)
@@ -883,7 +898,8 @@ static cptr sdl_bundled_story_font(int slot)
  * Load a story font for a slot, applying that slot's style and falling back to
  * the slot's fallback font when the configured path fails to load.
  */
-static TTF_Font* sdl_load_story_font_slot(const char* font_path, int font_size, int slot)
+static TTF_Font* sdl_load_story_font_slot(const char* font_path, int font_size, int slot,
+    bool turkish)
 {
     mono_font_style_key style;
     TTF_Font* font = NULL;
@@ -891,6 +907,12 @@ static TTF_Font* sdl_load_story_font_slot(const char* font_path, int font_size, 
     sdl_story_slot_style(slot, &style);
 
     cptr bundled = sdl_bundled_story_font(slot);
+    /* These bundled small-cap faces use the same glyph for both letters,
+     * even with the correct language tag. Leave saved font choices intact. */
+    if (turkish && (slot == SDL_STORY_FONT_SLOT_TUTORIAL_LOCALIZED_TITLE
+            || (!bundled && font_path && (suffix(font_path, "MarcellusSC-Regular.ttf")
+                || suffix(font_path, "CormorantSC-SemiBold.ttf")))))
+        bundled = "font/Cinzel-Medium.ttf";
     if (bundled) {
         char path[1024];
         path_build(path, sizeof(path), ANGBAND_DIR_XTRA ? ANGBAND_DIR_XTRA : "lib/xtra",
@@ -1101,9 +1123,11 @@ static story_font_entry* sdl_story_font_lookup(int pixel_height, int slot,
     }
 
     font_path = sdl_story_font_path_for_slot(slot);
-    TTF_Font* font = sdl_load_story_font_slot(font_path, pixel_height, slot);
+    bool turkish = interface_region == SDL_FONT_REGION_TURKISH;
+    TTF_Font* font = sdl_load_story_font_slot(font_path, pixel_height, slot, turkish);
     if (!font)
         return NULL;
+    if (turkish) TTF_SetFontLanguage(font, "tr");
     entry.font = font;
 
     bool regional = slot >= SDL_STORY_FONT_SLOT_TUTORIAL_JA
@@ -1155,9 +1179,10 @@ static story_font_entry* sdl_story_font_lookup(int pixel_height, int slot,
 
 TTF_Font* sdl_story_font_for_height_slot(int pixel_height, int slot)
 {
+    slot = sdl_story_slot_resolve(slot);
     story_font_entry* entry = pixel_height > 0
-        ? sdl_story_font_lookup(pixel_height, sdl_story_slot_resolve(slot),
-            sdl_regional_font_slot(ui_language(), -1),
+        ? sdl_story_font_lookup(pixel_height, slot,
+            sdl_story_interface_region(slot),
             sdl_regional_font_slot(monster_language(), -1),
             sdl_regional_font_slot(item_language(), -1),
             sdl_regional_font_slot(ability_language(), -1),
@@ -1177,7 +1202,7 @@ int sdl_ui_fitted_font_px(cptr text, int slot, int maximum_px,
     text = text ? text : "Mg";
     wrapped = wrapped && width > 0.0f;
     slot = sdl_story_slot_resolve(slot);
-    int interface_region = sdl_regional_font_slot(ui_language(), -1);
+    int interface_region = sdl_story_interface_region(slot);
     int monster_region = sdl_regional_font_slot(monster_language(), -1);
     int item_region = sdl_regional_font_slot(item_language(), -1);
     int ability_region = sdl_regional_font_slot(ability_language(), -1);

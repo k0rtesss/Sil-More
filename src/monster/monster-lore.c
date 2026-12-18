@@ -17,6 +17,12 @@ cptr wd_him[3] = { "it", "him", "her" };
 
 #define MANY_MANY_KILLS 10000
 
+/* CJK recall places health and skill labels before the values. */
+static bool recall_label_first(void)
+{
+    return language_is_cjk(ui_language());
+}
+
 /*
  * Determine if the "armour" is known
  * One kill is needed.
@@ -397,7 +403,10 @@ static void describe_monster_toughness(
 
         if (knows_hp)
         {
-            text_out(format(ui_text("%^s has "), ui_text(wd_he[msex])));
+            if (recall_label_first())
+                text_out(ui_text(" hp"));
+            else
+                text_out(format(ui_text("%^s has "), ui_text(wd_he[msex])));
             text_out_c(TERM_GREEN, hp_text);
             if (m_ptr)
             {
@@ -405,7 +414,7 @@ static void describe_monster_toughness(
                 if (hp_loss > 0)
                     text_out_c(TERM_L_RED, format("-%d", hp_loss));
             }
-            text_out(ui_text(" hp"));
+            if (!recall_label_first()) text_out(ui_text(" hp"));
         }
 
         /* Defence */
@@ -447,8 +456,16 @@ static void describe_monster_toughness(
             text_out_c(TERM_SLATE, format("[%+d]", evn));
         }
 
-        text_out(".  ");
+        text_out(ui_sentence_end());
     }
+}
+
+static void describe_recall_skill(cptr label, int score)
+{
+    bool label_first = recall_label_first();
+    if (label_first) text_out(ui_text(label));
+    text_out_c(TERM_L_GREEN, format("%d", score));
+    if (!label_first) text_out(ui_text(label));
 }
 
 static void describe_monster_skills(
@@ -493,27 +510,25 @@ static void describe_monster_skills(
             perception = monster_skill(live, S_PER);
         }
 
-        text_out(format(ui_text("%^s has "), ui_text(wd_he[msex])));
+        if (!recall_label_first())
+            text_out(format(ui_text("%^s has "), ui_text(wd_he[msex])));
         if (knows_will)
         {
-            text_out_c(TERM_L_GREEN, format("%d", will));
-            text_out(ui_text(" Will"));
+            describe_recall_skill(" Will", will);
             printed = true;
         }
         if (knows_stealth)
         {
             if (printed)
-                text_out(", ");
-            text_out_c(TERM_L_GREEN, format("%d", stealth));
-            text_out(ui_text(" Stealth"));
+                text_out(ui_uses_ideographic_punctuation() ? "、" : ", ");
+            describe_recall_skill(" Stealth", stealth);
             printed = true;
         }
         if (knows_normal_skills)
         {
             if (printed)
-                text_out(", ");
-            text_out_c(TERM_L_GREEN, format("%d", perception));
-            text_out(ui_text(" Perception"));
+                text_out(ui_uses_ideographic_punctuation() ? "、" : ", ");
+            describe_recall_skill(" Perception", perception);
         }
 
         if (r_ptr->sleep > 20) // 21 +
@@ -547,7 +562,7 @@ static void describe_monster_skills(
 
         if (!knows_normal_skills || (r_ptr->flags2 & (RF2_MINDLESS)))
         {
-            text_out(".  ");
+            text_out(ui_sentence_end());
         }
         else
         {
@@ -575,7 +590,7 @@ static void describe_monster_song_duel_progress(
     if (lore_knows_lament_stats(l_ptr) && !m_ptr->song_lament_completed)
     {
         if (printed)
-            text_out("; ");
+            text_out(ui_uses_ideographic_punctuation() ? "、" : "; ");
         text_out_c(TERM_YELLOW,
             format(ui_text("Song of Lament pressure: %d/%d"),
                 m_ptr->song_lament_stacks, SONG_DUEL_STACK_LIMIT));
@@ -583,7 +598,7 @@ static void describe_monster_song_duel_progress(
     }
 
     if (printed)
-        text_out(".  ");
+        text_out(ui_sentence_end());
 }
 
 static byte monster_observation_color(int feature, int confidence)
@@ -657,7 +672,7 @@ static void describe_monster_observations(const monster_type* m_ptr)
             continue;
 
         if (printed)
-            text_out("; ");
+            text_out(ui_uses_ideographic_punctuation() ? "、" : "; ");
         text_out_c(monster_observation_color(feature, confidence), ui_text(description));
         text_out_c(TERM_SLATE, format(" (%s)",
             ui_text(ABS(confidence) == 1 ? "weak"
@@ -666,7 +681,7 @@ static void describe_monster_observations(const monster_type* m_ptr)
     }
     if (!printed)
         text_out(ui_text("none remembered"));
-    text_out(".  ");
+    text_out(ui_sentence_end());
 }
 
 static void describe_monster_live_state(const monster_type* m_ptr)
@@ -778,7 +793,8 @@ static void describe_monster_exp(int r_idx, const monster_lore* l_ptr)
             i = adjusted_mon_exp(r_ptr, true);
 
             /* Mention the experience */
-            text_out(format(" %ld.  ", (long)i));
+            text_out(format(streq(ui_language(), "zh") ? ui_text(" %ld experience.  ")
+                : streq(ui_language(), "ja") ? "%ld。  " : " %ld.  ", (long)i));
         }
     }
 }
@@ -799,6 +815,10 @@ static void describe_monster_movement(
     int r_idx, const monster_lore* l_ptr, const monster_type* m_ptr)
 {
     const monster_race* r_ptr = &r_info[r_idx];
+    bool japanese = streq(ui_language(), "ja");
+    bool turkish = streq(ui_language(), "tr");
+    bool korean = streq(ui_language(), "ko");
+    bool verb_last = japanese || korean || turkish;
 
     bool old = false;
 
@@ -861,7 +881,7 @@ static void describe_monster_movement(
             text_out_c(TERM_L_BLUE, kind);
         /* These translations already supply the noun before the parenthetical
          * type, so an unclassified undead needs no second "creature". */
-        else if (!language_is_cyrillic(ui_language()))
+        else if (!language_has_full_translation(ui_language()))
             text_out(ui_text(" creature"));
     }
 
@@ -874,7 +894,7 @@ static void describe_monster_movement(
     else
     {
         if (l_ptr->flags1 & RF1_FORCE_DEPTH)
-            text_out(ui_text(" is found "));
+            text_out(turkish ? " " : ui_text(" is found "));
         else
             text_out(ui_text(" is normally found "));
 
@@ -884,9 +904,12 @@ static void describe_monster_movement(
         }
         else
         {
-            text_out(ui_text("at depths of "));
+            /* Turkish, Japanese and Korean place location and movement verbs after
+             * their modifiers. Keep the same coloured number and speed. */
+            if (!verb_last) text_out(ui_text("at depths of "));
             text_out_c(TERM_YELLOW,
                 format(ui_text("%d feet"), monster_lore_encounter_depth(r_ptr) * 50));
+            if (verb_last) text_out(ui_text("at depths of "));
         }
         old = true;
     }
@@ -913,7 +936,7 @@ static void describe_monster_movement(
     {
         if (old)
             text_out(ui_text(", and"));
-        text_out(ui_text(" moves"));
+        if (!verb_last) text_out(ui_text(" moves"));
 
         /* Random-ness */
         if ((l_ptr->flags1 & RF1_RAND_50) || (l_ptr->flags1 & RF1_RAND_25))
@@ -937,7 +960,15 @@ static void describe_monster_movement(
 
             /* Hack -- Occasional conjunction */
             if (display_speed != 2)
-                text_out(ui_text(", and"));
+            {
+                if (streq(ui_language(), "zh"))
+                {
+                    text_out("，");
+                    text_out(ui_text("Actions"));
+                }
+                else
+                    text_out(japanese ? "、" : korean ? "," : ui_text(", and"));
+            }
         }
 
         /* Speed */
@@ -956,6 +987,7 @@ static void describe_monster_movement(
             text_out_c(TERM_L_BLUE, ui_text(" slowly"));
         }
 
+        if (verb_last) text_out(ui_text(" moves"));
         {
             int speed_index = MAX(0, MIN(display_speed, 7));
             text_out_c(TERM_L_BLUE,
@@ -975,7 +1007,7 @@ static void describe_monster_movement(
     }
 
     /* End this sentence */
-    text_out(".  ");
+    text_out(ui_sentence_end());
 
     /* Known territorial behavior describes local defense, not immobility. */
     if (l_ptr->flags2 & (RF2_TERRITORIAL))

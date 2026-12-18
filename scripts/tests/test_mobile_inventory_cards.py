@@ -29,7 +29,8 @@ parts=[function(x) for x in [
  'static bool equipment_entry_wrapped_values(', 'static int equipment_entry_name_width(',
  'static int equipment_entry_display_rows(',
  'static int display_equipment_slot_entries_wrapped(', 'static void supply_entry_append_metadata(',
- 'static bool supply_entry_wrapped_values(', 'static int display_supply_list_wrapped(',
+ 'static bool supply_entry_wrapped_values(', 'static void supply_draw_turns(',
+ 'static int display_supply_list_wrapped(',
  'static bool inventory_page_use_entry(', 'static bool supply_take_category_return(',
  'static void inventory_browser_group_limit_status(', 'static void inventory_browser_weight_status(',
  'static void inventory_browser_group_status(', 'static void knowledge_reserve_status(',
@@ -124,9 +125,9 @@ static void strnfcat(char *s,size_t n,size_t *used,cptr f,...) {va_list a;va_sta
 static size_t cat(char *s,cptr a,size_t n) {size_t len=strlen(s);if(len<n)snprintf(s+len,n-len,"%s",a);return strlen(s);}
 #define SDL_strlcpy(d,s,n) snprintf(d,n,"%s",s)
 static bool supply_grid_text;
-static int utf8_sequence_len_n(cptr s,int n){return n&&*s?1:0;}
-static int utf8_display_width_n(cptr s,int n){return n;}
-static int utf8_safe_prefix_len(cptr s,int n){return n;}
+typedef unsigned int u32b;
+""" + (ROOT/'src/support/utf8.c').read_text(encoding='utf-8').split('#include "support/utf8.h"')[1] + r"""
+#define SDL_utf8strlcpy SDL_strlcpy
 static void Term_erase(int x,int y,int n){assert(x>=0&&x<draw_w&&y>=0&&y<40);memset(screen[y]+x,' ',MIN(n,draw_w-x));screen[y][draw_w]=0;}
 static void Term_putstr(int x,int y,int n,byte a,cptr s){assert(x>=0&&x<draw_w&&y>=0&&y<40);int len=MIN(n,(int)strlen(s));assert(x+len<=draw_w);memcpy(screen[y]+x,s,len);memset(screen_attr[y]+x,a,len);}
 static void ui_menu_click_add(int id,int x,int y,int w){assert(x>=0&&x+w<=draw_w&&y>=0&&y<40);assert(hit_count<48);hit_cols[hit_count]=x;hit_rows[hit_count]=y;hit_widths[hit_count]=w;hits[hit_count++]=id;}

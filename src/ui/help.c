@@ -9,6 +9,8 @@
 #include "tutorial/tutorial-game.h"
 #include "tutorial/tutorial.h"
 #include "ui/help.h"
+#include "ui/ui-language.h"
+#include "support/utf8.h"
 #include "externs.h"
 #include "log/log.h"
 #include "sdl-config.h"
@@ -328,7 +330,7 @@ void binding_action_label(int binding, char* buf, size_t buflen)
     }
 }
 
-void binding_action_short(int binding, char* buf, size_t buflen)
+static void binding_action_short_key(int binding, char* buf, size_t buflen)
 {
     if (!buf || !buflen)
         return;
@@ -568,12 +570,32 @@ void binding_action_short(int binding, char* buf, size_t buflen)
     }
 }
 
+void binding_action_short(int binding, char* buf, size_t buflen)
+{
+    /* A compass point on a touch control is a direction. The same letter
+     * on a keycap must stay a letter, so avoid global N/E/S/W translations. */
+    static const char* const directions[] = {
+        "Southwest", "South", "Southeast", "West", NULL,
+        "East", "Northwest", "North", "Northeast"
+    };
+    if (!buf || !buflen)
+        return;
+    if (binding >= '1' && binding <= '9' && binding != '5'
+        && language_is_cjk(ui_language()))
+    {
+        SDL_utf8strlcpy(buf, ui_text(directions[binding - '1']), buflen);
+        return;
+    }
+    binding_action_short_key(binding, buf, buflen);
+}
+
 static void help_binding_label(int binding, char *buf, size_t size, bool short_name)
 {
-    if (short_name) binding_action_short(binding, buf, size);
+    if (short_name) binding_action_short_key(binding, buf, size);
     else binding_action_label(binding, buf, size);
+    if (size >= 2 && buf[0] == binding && buf[1] == '\0') return;
     const char *label = tutorial_help_text(buf);
-    if (label != buf) SDL_strlcpy(buf, label, size);
+    if (label != buf) SDL_utf8strlcpy(buf, label, size);
 }
 
 static void help_prompt_label(int binding, const char* fallback, char* buf, size_t buflen)
@@ -1012,7 +1034,8 @@ typedef struct {
     bool use_role;
     color_role_t role;
     byte attr;
-    int x;
+    int x; /* Byte position for the terminal and search reconstruction. */
+    int grid_x; /* Display column for SDL, independent of UTF-8 byte length. */
     const char* text;
 } help_display_span_t;
 
@@ -1042,6 +1065,7 @@ static int g_help_display_spans_n = 0;
 static char g_help_display_string_pool[HELP_DOC_DISPLAY_STRING_POOL_SIZE];
 static size_t g_help_display_string_pool_used = 0;
 
+static bool g_help_grid;
 static bool g_help_record_ops = false;
 static int g_help_record_base_y = 0;
 static int g_help_record_page_min_y = 0;
@@ -1196,6 +1220,7 @@ static void help_display_add_wrapped_row(const help_row_cell_t* cells, int len,
 {
     int row_index;
     int start = 0;
+    int grid_x = 1 + indent;
 
     if (!cells || len <= 0)
     {
@@ -1250,12 +1275,14 @@ static void help_display_add_wrapped_row(const help_row_cell_t* cells, int len,
             g_help_display_spans[g_help_display_spans_n].role = role;
             g_help_display_spans[g_help_display_spans_n].attr = attr;
             g_help_display_spans[g_help_display_spans_n].x = 1 + indent + start;
+            g_help_display_spans[g_help_display_spans_n].grid_x = grid_x;
             g_help_display_spans[g_help_display_spans_n].text =
                 help_display_intern_string(span_buf);
             g_help_display_spans_n++;
             g_help_display_rows[row_index].span_count++;
         }
 
+        grid_x += use_role ? utf8_display_width_n(span_buf, span_len) : span_len;
         start = end;
     }
 }
@@ -1355,6 +1382,11 @@ static int help_localize_row(help_row_cell_t *cells, int length, int capacity)
     if (line != key && strlen(line) <= (size_t)capacity) {
         int n = (int)strlen(line);
         help_row_cell_t style = cells[0];
+        bool inline_terms = language_has_full_translation(tutorial_language());
+        /* A colored English phrase may move away from the start of the row. */
+        if (inline_terms)
+            for (int i = 0; i < length; ++i)
+                if (cells[i].role == ROLE_BODY) { style = cells[i]; break; }
         for (int i = 0; i < n; i++) {
             result[i] = style;
             result[i].ch = line[i];
@@ -1372,9 +1404,29 @@ static int help_localize_row(help_row_cell_t *cells, int length, int capacity)
                 const char *term = tutorial_help_text(key);
                 if (term == key) term = tutorial_translate(key);
                 const char *at = *term ? strstr(line, term) : NULL;
+                if (inline_terms && term != key && *term) {
+                    /* A translated term may now start a sentence. Keep
+                     * repeated terms from recoloring an earlier match. */
+                    at = SDL_strcasestr(line, term);
+                    while (at && result[at - line].role != style.role)
+                        at = SDL_strcasestr(at + utf8_sequence_len(at), term);
+                }
                 if (at) {
                     size_t offset = (size_t)(at - line);
-                    for (size_t j = 0; term[j]; j++) result[offset + j].role = cells[i].role;
+                    size_t end_byte = MIN(offset + strlen(term), (size_t)n);
+                    /* Include inflected endings such as Bulgarian articles
+                     * or Czech case suffixes, but stop before punctuation. */
+                    if (inline_terms && term != key) {
+                        while (end_byte < (size_t)n) {
+                            unsigned char ch = (unsigned char)line[end_byte];
+                            if (!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')
+                                    || (ch >= 0xc3 && ch <= 0xc8) || (ch >= 0xd0 && ch <= 0xd2)))
+                                break;
+                            end_byte += utf8_sequence_len(line + end_byte);
+                        }
+                    }
+                    for (size_t j = offset; j < end_byte; j++)
+                        result[j].role = cells[i].role;
                 }
             }
             i = end;
@@ -1442,6 +1494,26 @@ static int help_build_localized_source_row(int y,
     return help_localize_row(compact_cells, compact_len, HELP_TRANSLATED_ROW_BYTES);
 }
 
+/* Search offsets are bytes, but a coloured SDL row occupies display
+ * columns. Keep raw map tile bytes out of the UTF-8 decoder. */
+static int help_row_limit(const help_row_cell_t* cells, const char* text,
+    int start, int length, int width)
+{
+    if (!g_help_grid) return MIN(start + width, length);
+    int end = start;
+    while (end < length)
+    {
+        int n = cells[end].use_role ? utf8_sequence_len_n(text + end, length - end) : 1;
+        if (n <= 0) n = 1;
+        int columns = cells[end].use_role ? utf8_display_width_n(text + end, n) : 1;
+        /* The SDL menu grid stores up to 255 bytes per run. */
+        if (end > start && (columns > width || end - start + n >= 256)) break;
+        end += n;
+        width -= columns;
+    }
+    return end;
+}
+
 static int help_build_compact_display_rows(int term_wid, int doc_hgt)
 {
     help_display_reset();
@@ -1456,6 +1528,9 @@ static int help_build_compact_display_rows(int term_wid, int doc_hgt)
         bool first_line = true;
         int compact_len = help_build_localized_source_row(y, compact_cells,
             &indent, &is_heading);
+        char text[HELP_TRANSLATED_ROW_BYTES];
+        if (g_help_grid)
+            for (int i = 0; i < compact_len; ++i) text[i] = compact_cells[i].ch;
 
         if (compact_len <= 0)
         {
@@ -1484,14 +1559,14 @@ static int help_build_compact_display_rows(int term_wid, int doc_hgt)
             if (line_start >= compact_len)
                 break;
 
-            if ((compact_len - line_start) <= wrap_width)
+            int limit = help_row_limit(compact_cells, text, line_start, compact_len, wrap_width);
+            if (limit == compact_len)
             {
                 line_end = compact_len;
                 next_pos = compact_len;
             }
             else
             {
-                int limit = line_start + wrap_width;
                 int break_at = -1;
 
                 for (int i = line_start; i < limit; i++)
@@ -1500,7 +1575,13 @@ static int help_build_compact_display_rows(int term_wid, int doc_hgt)
                         break_at = i;
                 }
 
-                if (break_at > line_start)
+                if (g_help_grid)
+                {
+                    line_end = line_start + utf8_wrap_boundary(text + line_start,
+                        compact_len - line_start, limit - line_start, break_at - line_start);
+                    next_pos = line_end;
+                }
+                else if (break_at > line_start)
                 {
                     line_end = break_at;
                     next_pos = break_at + 1;
@@ -1738,6 +1819,28 @@ static int help_dynamic_build_document_pages(
     return page_count;
 }
 
+/* The terminal uses byte offsets. The SDL text grid and its pointer
+ * targets use display columns, including for titles and navigation. */
+static int help_label_width(cptr text)
+{
+    int len = (int)strlen(text);
+    return g_help_grid ? utf8_display_width_n(text, len) : len;
+}
+
+static bool help_draw_header_line(cptr text, int width)
+{
+    if ((int)strlen(text) <= width)
+    {
+        put_role(ROLE_HEADER, text, 0, 1);
+        return true;
+    }
+#ifdef USE_SDL
+    if (g_help_grid && help_label_width(text) <= width)
+        return sdl_menu_grid_text_add(1, 0, HELP_THEME[ROLE_HEADER], text);
+#endif
+    return false;
+}
+
 static void help_draw_document_header(int page, int total_pages)
 {
     char header[512];
@@ -1749,20 +1852,14 @@ static void help_draw_document_header(int page, int total_pages)
     strnfmt(header, sizeof(header),
         lore_text(tutorial_help_text("SIL-MORE: SHINING DARKNESS - HELP [%d/%d]")),
         page, total_pages);
-    if ((int)strlen(header) <= width)
-    {
-        put_role(ROLE_HEADER, header, 0, 1);
+    if (help_draw_header_line(header, width))
         return;
-    }
 
     cptr title = tutorial_help_text("Gameplay Reference");
     strnfmt(counter, sizeof(counter), "[%d/%d]", page, total_pages);
     strnfmt(header, sizeof(header), "%s %s", title, counter);
-    if ((int)strlen(header) <= width)
-    {
-        put_role(ROLE_HEADER, header, 0, 1);
+    if (help_draw_header_line(header, width))
         return;
-    }
 
     /* Both header rows are reserved even on a narrow portrait terminal. A
      * Cyrillic title can exceed the first row's byte storage while fitting
@@ -1846,10 +1943,16 @@ static void show_help_screen_compact_document(
             help_display_span_t* span =
                 &g_help_display_spans[g_help_display_rows[row].span_start + i];
 
+            int x = g_help_grid ? span->grid_x : span->x;
+#ifdef USE_SDL
+            if (g_help_grid && span->use_role && utf8_has_non_ascii(span->text)
+                && sdl_menu_grid_text_add(x, screen_y, HELP_THEME[span->role], span->text))
+                continue;
+#endif
             if (span->use_role)
-                put_role(span->role, span->text, screen_y, span->x);
+                put_role(span->role, span->text, screen_y, x);
             else
-                c_put_str(span->attr, span->text, screen_y, span->x);
+                c_put_str(span->attr, span->text, screen_y, x);
         }
     }
 }
@@ -3795,13 +3898,16 @@ static void help_nav_add(help_nav_layout* nav, int choice, cptr key, cptr label,
     entry->choice = choice;
     if (key)
         strnfmt(entry->text, sizeof(entry->text), "[%s] %s", key, label);
-    if (!key || (int)strlen(entry->text) > width)
+    if (!key || help_label_width(entry->text) > width)
         SDL_strlcpy(entry->text, label, sizeof(entry->text));
 
-    /* The terminal stores UTF-8 bytes before SDL draws the glyphs. */
-    len = utf8_safe_prefix_len(entry->text, MIN((int)strlen(entry->text), width));
-    entry->text[len] = '\0';
-    if (*row && (int)(strlen(row) + strlen(gap)) + len > width)
+    len = help_label_width(entry->text);
+    if (len > width)
+    {
+        entry->text[utf8_safe_prefix_len(entry->text, width)] = '\0';
+        len = help_label_width(entry->text);
+    }
+    if (*row && help_label_width(row) + (int)strlen(gap) + len > width)
         row = nav->rows[nav->row_count++];
     if (*row)
         SDL_strlcat(row, gap, sizeof(nav->rows[0]));
@@ -3851,7 +3957,14 @@ static void help_build_navigation(help_nav_layout* nav, int width)
 static void help_draw_navigation(const help_nav_layout* nav, int first_row)
 {
     for (int row = 0; row < nav->row_count; row++)
+    {
+#ifdef USE_SDL
+        if (g_help_grid && sdl_menu_grid_text_add(1, first_row + row,
+                TERM_WHITE, nav->rows[row]))
+            continue;
+#endif
         c_put_str(TERM_WHITE, nav->rows[row], first_row + row, 1);
+    }
     for (int entry = 0; entry < nav->entry_count; entry++)
     {
         const help_nav_entry* button = &nav->entries[entry];
@@ -4446,6 +4559,10 @@ void do_cmd_help(void)
         /* Get current terminal size before deciding layout */
         Term_get_size(&wid, &hgt);
         source_page_count = help_collect_source_pages(source_pages);
+#ifdef USE_SDL
+        bool use_grid = language_has_full_translation(tutorial_language());
+        if (use_grid || g_help_grid) g_help_grid = sdl_menu_grid_text_reset(use_grid);
+#endif
         help_build_navigation(&nav, MAX(1, wid - 1));
         layout_hgt = hgt - sdl_touch_menu_button_reserved_rows();
         layout_hgt = MAX(layout_hgt, MIN(hgt, nav.row_count + 3));
@@ -4540,6 +4657,12 @@ void do_cmd_help(void)
             ui_scroll_area_set_page_mode(true);
         }
 
+#ifdef USE_SDL
+        /* Polling for touch events may present the grid text immediately.
+         * Commit the cleared terminal first, including on a page made up
+         * entirely of translated grid runs. */
+        if (g_help_grid) Term_fresh();
+#endif
         ch = inkey();
 
         /* Resolve a mouse / touch click into a navigation command. */
@@ -4662,6 +4785,9 @@ void do_cmd_help(void)
     }
 
     /* Load screen */
+#ifdef USE_SDL
+    if (g_help_grid) g_help_grid = sdl_menu_grid_text_reset(false);
+#endif
     sdl_pop_terminal_menu_scale();
     screen_pop_supporting_panes_hidden();
     screen_load();

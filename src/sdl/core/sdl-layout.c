@@ -6304,6 +6304,7 @@ sdl_startup_device_class sdl_prompt_desktop_startup_input_device(
     SDL_Window* window = NULL;
     SDL_Renderer* renderer = NULL;
     TTF_Font* font = NULL;
+    TTF_Font* owned_font = NULL;
     const SDL_FRect rows[] = {
         {24, 96, 592, 40},
         {24, 144, 592, 40},
@@ -6324,11 +6325,19 @@ sdl_startup_device_class sdl_prompt_desktop_startup_input_device(
     if (!SDL_SetRenderLogicalPresentation(renderer, 640, 304,
             SDL_LOGICAL_PRESENTATION_LETTERBOX))
         goto failure;
-    font = TTF_OpenFont(sdl_monospace_font_path(), 16.0f);
-    if (!font)
-        font = TTF_OpenFont("lib/xtra/font/VictorMono-Medium.ttf", 16.0f);
-    if (!font)
-        goto failure;
+    /* This prompt predates the terminal renderer. Borrow the story face
+     * with its interface-language fallbacks for CJK. Only close fonts
+     * opened here, never a face owned by the shared story cache. */
+    if (language_is_cjk(ui_language()))
+        font = sdl_story_font_for_height(16);
+    if (!font) {
+        owned_font = TTF_OpenFont(sdl_monospace_font_path(), 16.0f);
+        if (!owned_font)
+            owned_font = TTF_OpenFont("lib/xtra/font/VictorMono-Medium.ttf", 16.0f);
+        if (!owned_font)
+            goto failure;
+        font = owned_font;
+    }
 
     while (!done) {
         const char* labels[] = {
@@ -6451,8 +6460,8 @@ failure:
     choice = 1;
     remember = false;
 cleanup:
-    if (font)
-        TTF_CloseFont(font);
+    if (owned_font)
+        TTF_CloseFont(owned_font);
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     if (quit_requested)

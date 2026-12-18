@@ -35,6 +35,7 @@ markers = [
     "static bool equipment_entry_wrap_next(",
     "static int equipment_entry_wrapped_rows(",
     "static void supply_put_fitted(",
+    "static void supply_init_columns(",
     "static void supply_draw_column_labels(",
     "static int supply_put_wrapped(",
     "static cptr supply_browser_page_text(",
@@ -67,6 +68,7 @@ production = (utf8[utf8.index("static bool utf8_is_continuation("):] + "\n"
 
 HARNESS = r"""
 #include <assert.h>
+#include <ctype.h>
 #include <stdbool.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -112,10 +114,9 @@ static int sdl_menu_font_button_available_columns(int row,int columns){
  return row<font_controls_rows?MIN(columns,font_controls_start):columns;
 }
 static bool use_bigtile;
-typedef struct {
- int name_col,name_w,weight_col,turns_col,qty_col,sym_hdr_col;
- bool show_sym,show_weight,show_turns,show_qty;
-} supply_list_columns;
+enum {SUPPLY_GROUP_FOOD, SUPPLY_GROUP_LIGHTS, SUPPLY_GROUP_SUPPLY,
+      SUPPLY_GROUP_JEWELRY_PRESETS};
+typedef struct supply_list_columns supply_list_columns;
 typedef struct {cptr where;} equipment_list_entry;
 static cptr equipment_entry_source_text(equipment_list_entry *entry,char *buf,size_t n){
  return entry->where;
@@ -298,9 +299,9 @@ int main(void){
     three Cyrillic letters need six bytes in the quantity column. */
  for(int w=45;w<=100;w+=55){
   Term->wid=w;portrait=w==45;
-  supply_list_columns c={.sym_hdr_col=w==45?0:36,.name_col=w==45?2:38,
-   .name_w=24,.weight_col=w-16,.turns_col=w-10,.qty_col=w-4,
-   .show_sym=true,.show_qty=true,.show_turns=true,.show_weight=true};
+  l.term_wid=w;l.list_col=w==45?0:36;l.list_w=w-l.list_col;
+  supply_list_columns c;
+  supply_init_columns(&l,SUPPLY_GROUP_SUPPLY,&c);
   clear();supply_draw_column_labels(&c,6,ui_text("Item name"));
   assert(!strcmp(header_runs[c.sym_hdr_col],"С"));
   assert(!strcmp(header_runs[c.name_col],"Название"));
@@ -311,6 +312,18 @@ int main(void){
   assert(!strcmp(header_runs[c.name_col],"Набор"));
   supply_put_fitted(2,7,28,14,ui_text("Jewelry Pouch"));
   assert(!strcmp(runs[7],"Мешочек для украшений"));
+  for(int n=0;n<sizeof(catalogs)/sizeof(*catalogs);++n) {
+    translations=catalogs[n];
+    supply_init_columns(&l,SUPPLY_GROUP_LIGHTS,&c);
+    assert(c.turns_col+c.turns_w<c.qty_col && c.qty_col+4==w);
+    assert(c.turns_w>=5 && c.turns_w<=6);
+    if(!strcmp(ui_text("Turns"),"ターン")) {
+      assert(c.turns_w==6);
+      supply_draw_column_labels(&c,6,ui_text("Item name"));
+      assert(!strcmp(header_runs[c.turns_col],"ターン"));
+    }
+  }
+  translations=catalogs[russian];
  }
  puts("Inventory header wrapping, translated columns and tab navigation PASS");
 }
@@ -339,6 +352,9 @@ with tempfile.TemporaryDirectory(prefix="sil-mobile-headers-") as directory:
         "{" + ",".join(json.dumps(value, ensure_ascii=False) for value in row) + "}"
         for row in rows
     ) + "};\n"
-    source.write_text(HARNESS + catalogs + production + MAIN, encoding="utf-8")
+    header = (ROOT / "src/cmd/ui/cmd-ui-internal.h").read_text(encoding="utf-8")
+    start = header.index("struct supply_list_columns\n{")
+    layout = header[start:header.index("};", start) + 2]
+    source.write_text(HARNESS + layout + catalogs + production + MAIN, encoding="utf-8")
     subprocess.run([cc, "-std=c17", str(source), "-o", str(exe)], check=True, env=env)
     subprocess.run([str(exe)], check=True, env=env)

@@ -3193,7 +3193,8 @@ static const char* run_history_format_depth_label(const score_run_milestone_v1* 
     return buffer;
 }
 
-static void run_history_timeline_text(const score_run_detail_block* details,
+static void run_history_timeline_text(const score_record_v1* record,
+    const score_run_detail_block* details,
     run_detail_panel panel, int i, char* card, size_t size)
 {
     if (panel == RUN_PANEL_ABILITIES) {
@@ -3229,7 +3230,10 @@ static void run_history_timeline_text(const score_run_detail_block* details,
                 }
             }
         }
-        character_note_format(note, sizeof(note), event);
+        /* A score can be opened from the title screen or another run.
+         * Use only the recorded hero when identifying a default forge name. */
+        character_note_format_for_hero(note, sizeof(note), event,
+            record->character_id, record->player_name);
         strnfmt(card, size, ui_text("%s\nTurn: %lu | Depth: %s"),
             note[0] ? note : ui_text("No note"), (unsigned long)item.player_turn,
             run_history_format_depth_label(&item, depth, sizeof(depth)));
@@ -3246,7 +3250,8 @@ static void run_history_empty_panel(cptr message, int term_hgt)
 
 /* Timeline entries use the same translated fields as the phone view.
  * Count records for navigation, but register every physical line for clicks. */
-static int run_history_draw_timeline(const score_run_detail_block* details,
+static int run_history_draw_timeline(const score_record_v1* record,
+    const score_run_detail_block* details,
     run_detail_panel panel, run_detail_list_state* state, int term_hgt)
 {
     bool abilities = panel == RUN_PANEL_ABILITIES;
@@ -3263,7 +3268,7 @@ static int run_history_draw_timeline(const score_run_detail_block* details,
     int width = Term->wid - 1;
     int stride = 1;
     for (int i = 0; i < total; ++i) {
-        run_history_timeline_text(details, panel, i, card, sizeof(card));
+        run_history_timeline_text(record, details, panel, i, card, sizeof(card));
         cptr cursor = card;
         int lines = 0;
         while (run_detail_next_line(&cursor, width, line, sizeof(line))) ++lines;
@@ -3277,7 +3282,7 @@ static int run_history_draw_timeline(const score_run_detail_block* details,
         : ui_text(run_detail_panel_names[panel]), 2, 0);
     for (int row = 0; row < rows && state->top + row < total; ++row) {
         int i = state->top + row;
-        run_history_timeline_text(details, panel, i, card, sizeof(card));
+        run_history_timeline_text(record, details, panel, i, card, sizeof(card));
         cptr cursor = card;
         for (int j = 0; j < stride && row * stride + j < height; ++j) {
             int y = 4 + row * stride + j;
@@ -3557,7 +3562,8 @@ static void run_history_native_stats(const score_run_detail_block* details)
     }
 }
 
-static void run_history_native_records(const score_run_detail_block* details,
+static void run_history_native_records(const score_record_v1* record,
+    const score_run_detail_block* details,
     run_detail_panel panel, run_monster_group group, run_monster_sort_mode sort,
     int first, int total)
 {
@@ -3569,7 +3575,7 @@ static void run_history_native_records(const score_run_detail_block* details,
     for (int i = first; i < end; i++) {
         char card[512];
         if (panel == RUN_PANEL_ABILITIES || panel == RUN_PANEL_MILESTONES) {
-            run_history_timeline_text(details, panel, i, card, sizeof(card));
+            run_history_timeline_text(record, details, panel, i, card, sizeof(card));
         } else if (panel == RUN_PANEL_ARTEFACTS) {
             const score_run_artefact_v1* item = &details->artefacts[i];
             object_type object;
@@ -3621,7 +3627,7 @@ static void run_history_show_native_detail(const run_history_entry* entry,
                 status, created, completed, current_run, 0, 24, 80);
             score_ui_native_detail_text = false;
         } else if (panel == RUN_PANEL_STATS) run_history_native_stats(details);
-        else run_history_native_records(details, panel, view.monster_group,
+        else run_history_native_records(&entry->record, details, panel, view.monster_group,
             view.monster_sort_mode, first, total);
         sdl_question_menu_add_button(RUN_DETAIL_CLICK_BACK, ui_text("Back"), TERM_WHITE);
         sdl_question_menu_add_button(RUN_NATIVE_VIEW, ui_text("View section"), TERM_WHITE);
@@ -3843,7 +3849,7 @@ static void run_history_show_detail(const run_history_entry* entry)
             enable_scroll_area = true;
             break;
         case RUN_PANEL_ABILITIES:
-            ability_rows = run_history_draw_timeline(&details, panel, &view.abilities, term_hgt);
+            ability_rows = run_history_draw_timeline(rec, &details, panel, &view.abilities, term_hgt);
             footer = steamdeck
                 ? ui_text("D-pad navigate/view  [%s] back")
                 : ui_text("Dir navigate/view  Esc back");
@@ -3855,7 +3861,7 @@ static void run_history_show_detail(const run_history_entry* entry)
             enable_scroll_area = active_list_total > 0;
             break;
         case RUN_PANEL_MILESTONES:
-            milestone_rows = run_history_draw_timeline(&details, panel, &view.milestones, term_hgt);
+            milestone_rows = run_history_draw_timeline(rec, &details, panel, &view.milestones, term_hgt);
             footer = steamdeck
                 ? ui_text("D-pad navigate/view  [%s] back")
                 : ui_text("Dir navigate/view  Esc back");

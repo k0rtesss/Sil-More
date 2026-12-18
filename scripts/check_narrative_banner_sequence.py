@@ -11,6 +11,9 @@ from qa9_sdl_fixture import BUILD, HARNESS, ROOT
 
 OUT = ROOT / "scripts/output/narrative-banner-sequence"
 CHECKS = r'''
+#include "ui/ui-language.h"
+#include "support/utf8.h"
+extern char g_active_partition_banner_text[1024];
 void reset_level_entry_tracking(void);
 void advance_narrative_banner_turn(void);
 void handle_partition_entry(bool force_message, int narrative_mode);
@@ -22,6 +25,7 @@ static Uint64 clock_ns;
 static unsigned touch_cancels;
 static bool trace_text;
 static char rendered_text[1024];
+static int texture_width, texture_height;
 
 Uint64 __real_SDL_GetTicksNS(void);
 Uint64 __wrap_SDL_GetTicksNS(void)
@@ -50,10 +54,23 @@ SDL_Texture* __wrap_sdl_ui_text_texture(TTF_Font* font, cptr text,
 {
     SDL_Texture* texture = __real_sdl_ui_text_texture(font, text, color, width, height);
     if (trace_text && texture) {
+        texture_width = *width;
+        texture_height = *height;
         if (rendered_text[0]) SDL_strlcat(rendered_text, " ", sizeof(rendered_text));
         SDL_strlcat(rendered_text, text, sizeof(rendered_text));
     }
     return texture;
+}
+
+void __real_sdl_ui_render_text_texture(SDL_Texture*, const SDL_FRect*, const SDL_FRect*);
+void __wrap_sdl_ui_render_text_texture(SDL_Texture* texture, const SDL_FRect* src,
+    const SDL_FRect* dst)
+{
+    if (trace_text && src) {
+        assert(src->w + 0.01f >= texture_width && src->h + 0.01f >= texture_height);
+        assert(dst && dst->x >= 0 && dst->y >= 0);
+    }
+    __real_sdl_ui_render_text_texture(texture, src, dst);
 }
 
 static void tick(unsigned ms)
@@ -109,6 +126,63 @@ static void arm_discovery(byte turns, bool fade, bool initial_entry)
     assert(strstr(active_narrative_banner_text(), "You gain 300 experience."));
     assert(active_narrative_banner_has_followup());
     assert(active_narrative_banner_consumes_input() == (turns == 0));
+}
+
+/* This is a real three-part small cave entry. On a portrait phone the
+ * second and third Chinese fragments used to disappear under the X. */
+static void check_localized_banners(void)
+{
+    static cptr const locales[] = { "en", "ja", "ko", "zh" };
+    static cptr const fragments[] = {
+        "The air grows close and frowsty in a cramped cave.",
+        "Jagged grey stone arches overhead, a cavern untouched by chisel or craft.",
+        "The mountain itself has shaped this hollow, indifferent to the evil that now shelters within."
+    };
+    for (size_t language = 0; language < N_ELEMENTS(locales); ++language) {
+        ui_set_language(locales[language]);
+        char text[1024] = "";
+        for (size_t f = 0; f < N_ELEMENTS(fragments); ++f) {
+            cptr part = ui_text(fragments[f]);
+            if (language) assert(!streq(part, fragments[f]));
+            if (f) SDL_strlcat(text, " ", sizeof(text));
+            SDL_strlcat(text, part, sizeof(text));
+        }
+        for (int px = 18; px <= 42; px += 12) {
+            TTF_Font* font = sdl_story_font_for_height_slot(px, SDL_STORY_FONT_SLOT_MENU);
+            assert(font);
+            int width = 13 * px;
+            char rows[SDL_NARRATIVE_BANNER_MAX_LINES][SDL_NARRATIVE_BANNER_LINE_LEN];
+            char prompt[SDL_TOUCH_YES_NO_MAX_LINES][SDL_TOUCH_YES_NO_LINE_LEN];
+            int n = sdl_narrative_banner_wrap_lines(text, font, width, rows, N_ELEMENTS(rows));
+            assert(n > 1 && n == sdl_touch_pane_wrap_prompt_lines(text, font,
+                width, prompt, N_ELEMENTS(prompt)));
+            cptr cursor = text;
+            for (int j = 0; j < n; ++j) {
+                int bytes = (int)strlen(rows[j]), actual;
+                assert(bytes > 0 && utf8_safe_prefix_len(rows[j], bytes) == bytes);
+                assert(streq(rows[j], prompt[j]));
+                assert(TTF_GetStringSize(font, rows[j], 0, &actual, NULL) && actual <= width);
+                cursor += strspn(cursor, " ");
+                assert(prefix(cursor, rows[j]));
+                cursor += bytes;
+            }
+            assert(!*cursor);
+        }
+        SDL_strlcpy(g_active_partition_banner_text, text, sizeof(g_active_partition_banner_text));
+        g_banner_force_redraw_remaining = 2;
+        sdl_narrative_banner_show(false, false);
+        assert(sdl_narrative_banner_line_count() > 0 && banner_pixels() > 0);
+        cptr source = text;
+        for (cptr drawn = rendered_text; *drawn; ++drawn) {
+            if (*drawn == ' ') continue;
+            source += strspn(source, " ");
+            assert(*source && *source++ == *drawn);
+        }
+        assert(!*source);
+        clear_active_narrative_banner();
+    }
+    ui_set_language("en");
+    puts("Cave banners and prompts in English, Japanese, Korean and Chinese retain every glyph PASS.");
 }
 
 static void check_sequence(void)
@@ -219,6 +293,7 @@ static void check_sequence(void)
     assert(p_ptr->exp == experience && !active_narrative_banner_visible());
     assert(!active_narrative_banner_has_followup());
 
+    check_localized_banners();
     clock_ns = 0;
     puts("Discovery and description: async fade, readable pixels, modal priority, turn lifetime and dismissal PASS.");
 }
@@ -253,7 +328,7 @@ def main():
         "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source), *(str(ROOT / src) for src in sources),
         "@" + str(response), "@CMakeFiles/sil-more.dir/linkLibs.rsp",
         "-Wl,--wrap=SDL_GetTicksNS,--wrap=SDL_Delay,--wrap=sdl_touch_cancel_all_inputs,"
-        "--wrap=sdl_ui_text_texture",
+        "--wrap=sdl_ui_text_texture,--wrap=sdl_ui_render_text_texture",
         "-o", str(exe),
     ], cwd=BUILD, env=env, check=True)
     with tempfile.TemporaryDirectory(dir=OUT, prefix="profile-") as profile:

@@ -165,6 +165,48 @@ static void check_picker_title(cptr title)
     ui_menu_click_clear();
 }
 
+static void check_quick_access_buttons(cptr locale)
+{
+    SDL_strlcpy(fixture_id, "quick-access-buttons", sizeof(fixture_id));
+    const char* const actions[] = {"Change ASCII/Tiles", "Equipped browser",
+        "Inventory browser", "Ranged attack (active weapon)", "Harness horn",
+        "Combat history", "Choose jewelry set"};
+    char title[128];
+    strnfmt(title, sizeof(title), ui_text("Quick Access %d"), 2);
+    /* Also keep the longer Japanese wording which reproduced clipping
+     * in a single row of three buttons on a 720x1600 phone. */
+    for (int variant = 0; variant < (streq(locale, "ja") ? 3 : 2); ++variant) {
+        ui_menu_click_begin();
+        sdl_question_menu_begin(title);
+        for (int i = 0; i < 40; ++i)
+            sdl_question_menu_add_entry(i, "", ui_text(actions[i % N_ELEMENTS(actions)]), TERM_WHITE);
+        sdl_question_menu_add_button(101, ui_text("Size"), TERM_L_WHITE);
+        sdl_question_menu_add_button(102,
+            variant == 2 ? "マスを追加" : ui_text("Add Cell"), TERM_L_WHITE);
+        sdl_question_menu_add_button(103, ui_text(variant == 1 ? "Remove Row" : "Add Row"), TERM_L_WHITE);
+        sdl_question_menu_finish();
+        sdl_question_menu_layout_info layout;
+        fixture_assert(sdl_question_menu_layout(&layout));
+        fixture_assert(layout.button_count == 3);
+        TTF_Font *font = sdl_story_font_for_height_slot(layout.font_px, sdl_question_menu_body_slot());
+        for (int i = 0; i < layout.button_count; ++i) {
+            SDL_FRect b = layout.buttons[i];
+            cptr text = g_question_menu.buttons[i].text;
+            int width = 0, height = 0;
+            fixture_assert(sdl_ui_wrapped_text_texture(font, text,
+                (int)(b.w * 0.84f + 0.5f), g_state.palette[TERM_WHITE], &width, &height));
+            if (height > b.h + 1 || width > b.w * 0.84f + 1)
+                fprintf(stderr, "%s Quick Access '%s': %dx%d in %.1fx%.1f\n",
+                    locale, text, width, height, b.w * 0.84f, b.h);
+            fixture_assert(height <= b.h + 1 && width <= b.w * 0.84f + 1);
+            if (!layout.actions_in_list) inside(b);
+        }
+        sdl_question_menu_render();
+        sdl_question_menu_clear();
+        ui_menu_click_clear();
+    }
+}
+
 static void localized_picker_title(void)
 {
     size_t count;
@@ -177,6 +219,7 @@ static void localized_picker_title(void)
         if (streq(locales[i].code, "ru"))
             fixture_assert(strlen(title) > 79);
         check_picker_title(title);
+        check_quick_access_buttons(locales[i].code);
     }
     ui_set_language("bg");
     check_picker_title(ui_text("Camera Horizontal Recenter Distance"));

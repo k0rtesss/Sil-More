@@ -93,10 +93,17 @@ static void localized_welcome(void)
             for(int i=0;i<count;i++) {
                 const sdl_welcome_intro_line *line=lines[i].source;
                 cptr text=sdl_welcome_display_text(line);
-                bool localized=line->role==SDL_WELCOME_LINE_SUBTITLE
-                    || line->role==SDL_WELCOME_LINE_BODY || line->role==SDL_WELCOME_LINE_ACTION
-                    || (language_is_cyrillic(ui_language()) && line->role!=SDL_WELCOME_LINE_TITLE);
-                fixture_assert((strcmp(text,line->text)!=0)==localized);
+                if (line->role == SDL_WELCOME_LINE_TITLE)
+                    fixture_assert(streq(text, line->text));
+                else {
+                    /* A proper title or a line of Elvish may have the same
+                     * spelling. It must still be a successful lookup. */
+                    fixture_assert(*text && text != line->text);
+                    if (language_is_cjk(ui_language()) ||
+                        (line->role != SDL_WELCOME_LINE_QUOTE &&
+                         line->role != SDL_WELCOME_LINE_ATTRIBUTION))
+                        fixture_assert(!streq(text, line->text));
+                }
                 int w,h;
                 fixture_assert(TTF_GetStringSizeWrapped(lines[i].font,text,0,0,&w,&h));
                 if(lines[i].box.y+lines[i].box.h>metrics.intro_bottom+1) {

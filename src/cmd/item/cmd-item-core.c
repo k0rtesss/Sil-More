@@ -1613,8 +1613,9 @@ static bool open_inventory_replacement_menu_with_action(
     {
         int incoming_weight = incoming->weight * MAX(incoming->number, 1);
 
-        strnfmt(incoming_summary, sizeof(incoming_summary), "%s  %2d.%1d lb",
-            incoming_name, incoming_weight / 10, incoming_weight % 10);
+        strnfmt(incoming_summary, sizeof(incoming_summary), "%s  %s",
+            incoming_name, format(ui_text("%2d.%1d lb"),
+                incoming_weight / 10, incoming_weight % 10));
     }
     else
     {

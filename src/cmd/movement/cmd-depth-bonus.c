@@ -310,13 +310,15 @@ static u32b morgoth_call_stat_sustain_flag(int stat)
 
 static void show_morgoth_call_first_screen(void)
 {
+    /* A zero-length row terminates pause_with_text. A space gives it a
+     * blank line between stanzas without discarding the warning below. */
     const char lines[][100] = {
         { "Then the hour struck its lowest note," },
         { "  and all paths under earth bent toward Angband." },
-        { "" },
+        { " " },
         { "Out of the black seat of the North there came a thought," },
         { "  heavy as iron and cold as the void between stars." },
-        { "" },
+        { " " },
         { "'Come down,' said the Dark Lord, 'for I have marked thee." },
         { "  Tarry above my throne, and a toll shall be taken.'" },
         { "" }

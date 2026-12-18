@@ -102,7 +102,7 @@ static bool drop_object_is_damaged(const object_type* o_ptr)
 
 static const char* DROP_RAW_FILE = "drops";
 static const u32b DROP_RAW_MAGIC = 0x44525053; /* 'DRPS' */
-static const u32b DROP_RAW_VERSION = 25;
+static const u32b DROP_RAW_VERSION = 26;
 static const int DROP_MIN_DIFFICULTY = -15;
 
 typedef struct

@@ -15,13 +15,13 @@
       "effect": "Podstawowy próg trafienia krytycznego w walce wręcz spada z 7 do 5.",
       "lore": "Naśladujesz kunszt szermierczy takich bohaterów jak Fingolfin, który w pojedynku na równinie Anfauglith tańczył przed maczugą Morgotha. Jego miecz Ringil znajdował każdą szczelinę w żelaznej koronie Mrocznego Władcy z precyzją nabytą przez wieki ćwiczeń w Błogosławionym Królestwie.",
       "emberfall": {
-        "lore": "Kreda na ćwiczebnym ostrzu znaczy wąskie miejsca, gdzie cios przedostałby się między płytami. Uczysz się zostawiać właśnie te wąskie kreski, omijając same płyty."
+        "lore": "Kreda na ćwiczebnym ostrzu zostawia ślad tam, gdzie cios prześlizgnąłby się między płytami pancerza. Uczysz się kreślić takie cienkie linie i omijać same płyty."
       }
     },
     "2": {
       "name": "Odepchnięcie",
       "effect": "Szansa na odepchnięcie wroga w walce wręcz o jedno pole, a jeśli stoi na lodzie, o dwa. Twoja Siła przeciw jego Kondycji.",
-      "lore": "Podczas grzmiącej szarży władców Edainów w bitewnym ścisku wrogowie padali na boki. W Nirnaeth Arnoediad Huor i Húrin z takim impetem wpadli między orków, że całe szeregi zachwiały się pod naporem Edainów i cofnęły się, niezdolne utrzymać pozycji.",
+      "lore": "Podczas Nirnaeth Arnoediad grzmiące szarże władców Edainów rozrzucały wrogów na boki w bitewnym ścisku. Huor i Húrin wpadli między orków z takim impetem, że pod naporem Edainów całe szeregi zachwiały się i cofnęły, niezdolne utrzymać pozycji.",
       "emberfall": {
         "lore": "Na pomostach ujęcia wody wróg wyparty z pozycji może przegrać walkę jeszcze przed kolejnym ciosem. Uderzeniem wytrącasz go z równowagi i własną siłą odpychasz w tył."
       }
@@ -37,7 +37,7 @@
     "4": {
       "name": "Mistrzostwo broni drzewcowej",
       "effect": "+2 do ataku bronią drzewcową przy aktywnej walce wręcz. Gdy czekasz (z/5) lub przechodzisz z walki na dystans do walki wręcz, nastawiasz broń i za darmo atakujesz nadchodzących wrogów.",
-      "lore": "Opanowujesz broń o długim drzewcu, jaką nosili strażnicy Gondolinu. Podczas upadku Ukrytego Miasta długie włócznie drużyny Turgona pomagały utrzymać mosty i wąskie przejścia pod naporem Balrogów i ich orczych niewolników.",
+      "lore": "Opanowujesz broń o długim drzewcu, jaką nosili strażnicy Gondolinu podczas upadku Ukrytego Miasta. Korzystając z zasięgu swoich włóczni, wojownicy z drużyny Turgona utrzymywali mosty i wąskie przejścia, nastawiając groty na szarżujące Balrogi i ich orczych niewolników.",
       "emberfall": {
         "lore": "Długie drzewce zamyka korytarz techniczny nawet bez bramy. Trzymasz grot nieruchomo, a nacierający przeciwnik sam na niego wpada."
       }
@@ -71,12 +71,12 @@
       "effect": "Gdy używasz broni jednoręcznej i masz wolną drugą rękę, podstawowy próg trafienia krytycznego w walce wręcz spada o 2.",
       "lore": "W rozbrzmiewających echem grotach nad Narogiem szermierze z Nargothrondu ćwiczyli swój kunszt. Z jednym ostrzem i wolną drugą ręką wykonywali tak subtelne uniki i zwody, że ich ciosy znajdowały najmniejsze luki w obronie wroga.",
       "emberfall": {
-        "lore": "Wolna ręka pomaga utrzymać równowagę i kryje drobne ruchy zdradzające pchnięcie. Pojedyncze ostrze z połowy pary staje się samodzielnym narzędziem wielkiej precyzji."
+        "lore": "Wolna ręka pomaga utrzymać równowagę i kryje drobne ruchy zdradzające zamiar pchnięcia. Pojedyncze ostrze przestaje być połową pary i staje się narzędziem wielkiej precyzji."
       }
     },
     "9": {
       "name": "Wir ciosów",
-      "effect": "Atakując jednego wroga, za darmo atakujesz wszystkich na sąsiednich polach. Wokół ciebie musi być co najmniej 5 kolejnych pól o terenie dostępnym do przejścia. Zajęte pola też się liczą. Działa też przy atakach z flanki i podczas odwrotu.",
+      "effect": "Atakując jednego wroga, za darmo atakujesz wszystkich na sąsiednich polach. Musi cię otaczać co najmniej 5 kolejnych pól o dostępnym terenie. Zajęte pola też się liczą. Działa również przy atakach z flanki i podczas odwrotu.",
       "lore": "Broniąc Vinyamaru, Turgon zamienił się w stalowy wicher i trzymał na dystans cały krąg wrogów. Tak najpotężniejsi z Noldorów razili we wszystkie strony, zataczając klingami śmiercionośne łuki.",
       "emberfall": {
         "lore": "Szeroki podest techniczny daje swobodę, której brakuje w wąskim tunelu. Obracasz się wśród otaczających cię wrogów i jednym płynnym zamachem omijasz obronę każdego z nich."
@@ -87,7 +87,7 @@
       "effect": "Po turze bez ruchu za darmo atakujesz przeciwnika, który przechodzi między dwoma polami sąsiadującymi z tobą.",
       "lore": "Noldorscy wodzowie Ligi Maedhrosa tak pewnie panowali nad polem bitwy, że żaden wróg nie śmiał poruszać się swobodnie w ich pobliżu. Każdego sługę Morgotha, który próbował przemknąć obok czujnej klingi, dosięgał szybki i bolesny cios.",
       "emberfall": {
-        "lore": "Na rozstaju stoisz mocno i pilnujesz drogi, którą wróg zamierza obrać. Ciosem karzesz każdą próbę przejścia w zasięgu twojej broni."
+        "lore": "Pilnując rozstaju, obserwujesz zarówno pole zajmowane przez wroga, jak i drogę, którą zamierza obrać. Stoisz mocno i ciosem karzesz każdą próbę przejścia w zasięgu twojej broni."
       }
     },
     "11": {
@@ -109,23 +109,23 @@
     "13": {
       "name": "Szybki atak",
       "effect": "Dodatkowy atak wręcz z karą -3 do Siły i Zręczności. Przed następną akcją pierwsza zamiana aktywnej broni do walki wręcz na inną tego rodzaju jest darmowa.",
-      "lore": "Gdy padał Gondolin, Glorfindel zasypał Balroga gradem lżejszych cięć, za którymi nie nadążało oko śmiertelnika. Ceną za taką szybkość jest część siły każdego ciosu.",
+      "lore": "Gdy padał Gondolin, Glorfindel rzucił się na Balroga, a jego ostrze poruszało się szybciej, niż nadążało oko śmiertelnika. Takie tempo ma swoją cenę. By zasypać wroga gradem cięć, musisz poświęcić część siły każdego ciosu.",
       "emberfall": {
         "lore": "Przestajesz próbować rozstrzygnąć każdą wymianę jednym potężnym uderzeniem. Krótkie cięcia pozwalają ponowić cios lub zmienić broń bez utraty rytmu."
       }
     },
     "14": {
       "name": "Siła",
-      "effect": "+1 Siła.",
-      "lore": "Synów Fëanora wzmocniły niezłomne przysięgi złożone w salach Tirionu w blasku Dwóch Drzew. Wieki wojen w całym Beleriandzie zahartowały ich ścięgna.",
+      "effect": "+1 do Siły.",
+      "lore": "Twoje ciało nabiera sił niczym ciała synów Fëanora, których wzmocniły niezłomne przysięgi złożone w salach Tirionu w blasku Dwóch Drzew. Wieki wojen w całym Beleriandzie zahartowały ich ścięgna.",
       "emberfall": {
         "lore": "Ciągnięcie mokrych lin i podnoszenie zakleszczonych rygli śluz wzmocniło całe twoje ciało. Dzięki tej długiej pracy masz teraz pewniejsze oparcie przy każdym trudnym ruchu."
       }
     },
     "15": {
       "name": "Strażnik",
-      "effect": "Jeśli podstawowa Walka wręcz przewyższa podstawowe Łucznictwo, do Łucznictwa dodaje się połowę różnicy. Z „Wszechstronnością” zamiast tego dodaje się jedną trzecią podstawowej Walki wręcz, zaokrągloną w górę. Podstawa to zainwestowane punkty bez cech i premii. Przed następną akcją pierwsza zamiana aktywnej broni do walki wręcz na łuk jest darmowa. Z „Rzucaniem” możesz też zmieniać broń do walki wręcz na miotaną i odwrotnie lub na inną do walki wręcz. Z „Wszechstronnością” możesz zamieniać broń do walki wręcz na inną tego rodzaju lub jeden łuk na drugi.",
-      "lore": "Strażnicy pogranicza Doriath strzegli granic Obręczy Meliany i przemierzali cieniste skraje lasu z łukiem i mieczem. Ich dowódca Beleg Mocny Łuk był równie groźny z mieczem jak z wielkim łukiem. Dłoń zaprawiona w szczęku stali nie drżała na cięciwie, a oko nawykłe do czytania każdego ruchu wroga prowadziło strzałę równie pewnie jak miecz.",
+      "effect": "Jeśli podstawowa Walka wręcz przewyższa podstawowe Łucznictwo, do Łucznictwa dodaje się połowę różnicy. Z „Wszechstronnością” zamiast tego dodaje się jedną trzecią podstawowej Walki wręcz, zaokrągloną w górę. Podstawa to zainwestowane punkty bez atrybutów i innych premii. Przed następną akcją pierwsza zamiana aktywnej broni do walki wręcz na łuk jest darmowa. Z „Rzucaniem” możesz też zmieniać broń do walki wręcz na miotaną i odwrotnie lub na inną do walki wręcz. Z „Wszechstronnością” możesz zamieniać broń do walki wręcz na inną tego rodzaju lub jeden łuk na drugi.",
+      "lore": "Strażnicy pogranicza Doriath strzegli granic Obręczy Melian i przemierzali cieniste skraje lasu z łukiem i mieczem. Ich dowódca Beleg Mocny Łuk był równie groźny z mieczem jak z wielkim łukiem. Dłoń zaprawiona w szczęku stali nie drżała na cięciwie, a oko nawykłe do czytania każdego ruchu wroga prowadziło strzałę równie pewnie jak miecz.",
       "emberfall": {
         "lore": "Strażnik nie wybiera, czy zagrożenie dotrze do muru, czy pozostanie w oddali. Dzięki ćwiczeniom z mieczem i łukiem nawyki walki wręcz pomagają mu też przy dalekim strzale."
       }
@@ -143,12 +143,12 @@
       "effect": "+5 do Zręczności przy strzelaniu do uciekających potworów.",
       "lore": "Po Dagor Aglareb, Bitwie Chwalebnej, łucznicy Angroda i Aegnora z Dorthonionu ścigali uciekających orków śmiertelnymi salwami. Słudzy Morgotha poszli w rozsypkę, a uciekający wróg to dla wprawnego oka łatwy cel.",
       "emberfall": {
-        "lore": "Każdy pospieszny krok uciekającego stworzenia zdradza jego dalszy kierunek. Podążasz łukiem za tym ruchem, zostawiając za sobą miejsce, w którym wróg był przed chwilą."
+        "lore": "Każdy pospieszny krok uciekającego stworzenia zdradza jego dalszy kierunek. Prowadzisz łuk za tym ruchem, omijając miejsce, w którym wróg był jeszcze przed chwilą."
       }
     },
     "21": {
       "name": "Wyrób strzał",
-      "effect": "Klawiszem '-' ulepszasz strzały do +3 bez zmiany afiksów (tura na strzałę). Z pochodni wystrugasz 3 strzały, z kostura 6. Luźne strzały zajmują o 20% mniej miejsca w plecaku.",
+      "effect": "Klawiszem '-' ulepszasz strzały do +3 bez zmiany przedrostków i przyrostków (tura na strzałę). Z pochodni wystrugasz 3 strzały, z kostura 6. Luźne strzały zajmują o 20% mniej miejsca w plecaku.",
       "lore": "Elfy Zielone z Ossiriandu strugały strzały z brzozy i jesionu, a pióra na lotki zbierały nad Gelionem. Laiquendi słynęli z jakości strzał. Każdą cierpliwie wyrabiali z drewna o prostych słojach z własnych lasów.",
       "emberfall": {
         "lore": "Gdy pustoszały kołczany, oddziały odsieczy nie mogły za każdym razem czekać na wóz z zaopatrzeniem. Możesz odzyskiwać drzewca ze zwykłego drewnianego ekwipunku i ulepszać strzały, zachowując ich wcześniejszą obróbkę."
@@ -172,16 +172,16 @@
     },
     "24": {
       "name": "Zasadzka",
-      "effect": "Dodatkowa kość obrażeń krytycznych przy trafieniu strzałą niezaalarmowanego lub śpiącego potwora.",
-      "lore": "W Obręczy Meliany łucznicy straży granicznej Thingola kryli się wśród korzeni pradawnych buków lub za omszałymi kamieniami. Czekali bez ruchu, aż niczego niepodejrzewający wrogowie podejdą bliżej. Wtedy zdawało się, że strzela sam las.",
+      "effect": "Dodatkowa kość obrażeń krytycznych przy trafieniu strzałą nieczujnego lub śpiącego potwora.",
+      "lore": "W Obręczy Melian łucznicy straży granicznej Thingola kryli się wśród korzeni pradawnych buków lub za omszałymi kamieniami. Czekali bez ruchu, aż niczego niepodejrzewający wrogowie podejdą bliżej. Wtedy zdawało się, że strzela sam las.",
       "emberfall": {
         "lore": "Gdy cel śpi lub nie spodziewa się zagrożenia, masz czas na przygotowanie celnego strzału. Możesz wybrać wrażliwe miejsce, które ominęłaby strzała wypuszczona w pośpiechu."
       }
     },
     "25": {
       "name": "Wszechstronność",
-      "effect": "Jeśli podstawowe Łucznictwo przewyższa podstawową Walkę wręcz, do Walki wręcz dodaje się połowę różnicy. Ze „Strażnikiem” zamiast tego dodaje się jedną trzecią podstawowego Łucznictwa, zaokrągloną w górę. Podstawa to zainwestowane punkty bez cech i premii. Przed następną akcją pierwsza zamiana aktywnego łuku na broń do walki wręcz jest darmowa. Z „Rzucaniem” możesz też zmieniać łuk na broń miotaną i odwrotnie lub jeden łuk na drugi. Ze „Strażnikiem” możesz zamieniać broń do walki wręcz na inną tego rodzaju lub jeden łuk na drugi.",
-      "lore": "W lasach Nargothrondu Túrin Turambar nosił łuk Belega i czarny miecz Gurthang. Bystre oko służyło obu. Najwięksi wojownicy Pierwszej Ery nie gardzili żadną bronią, a biegłość w łucznictwie dodawała pewności dłoni władającej mieczem.",
+      "effect": "Jeśli podstawowe Łucznictwo przewyższa podstawową Walkę wręcz, do Walki wręcz dodaje się połowę różnicy. Ze „Strażnikiem” zamiast tego dodaje się jedną trzecią podstawowego Łucznictwa, zaokrągloną w górę. Podstawa to zainwestowane punkty bez atrybutów i innych premii. Przed następną akcją pierwsza zamiana aktywnego łuku na broń do walki wręcz jest darmowa. Z „Rzucaniem” możesz też zmieniać łuk na broń miotaną i odwrotnie lub jeden łuk na drugi. Ze „Strażnikiem” możesz zamieniać broń do walki wręcz na inną tego rodzaju lub jeden łuk na drugi.",
+      "lore": "W lasach wokół Nargothrondu Túrin Turambar nosił wielki łuk Belega i czarny miecz Gurthang. Najwięksi wojownicy Pierwszej Ery nie gardzili żadną bronią, a biegłość w łucznictwie dodawała pewności dłoni władającej mieczem. Bystre oko przydaje się w każdym rodzaju walki.",
       "emberfall": {
         "lore": "Śledząc ruch przy celowaniu z łuku, uczysz się oceniać odległość także w walce mieczem. To wyczucie pomaga zmieniać broń i dobywać ostrza już w trakcie zbliżania się do wroga."
       }
@@ -191,7 +191,7 @@
       "effect": "Trafienia krytyczne mogą czasowo spowolnić potwory (poziom trafienia krytycznego przeciw Woli potwora).",
       "lore": "W Dagor-nuin-Giliath, Bitwie pod Gwiazdami, zastęp Fëanora po raz pierwszy zaatakował wojska Morgotha. Strzały łuczników raniły nogi i ścięgna. Kulejący, spowolnieni wrogowie stawali się łatwym łupem dla nadciągających mieczników.",
       "emberfall": {
-        "lore": "Łowcy z kamieniołomu celują w staw, który przyjmie ciężar następnego kroku. Strzała może w ten sposób przerwać krok i oprócz zadania rany spowolnić pościg."
+        "lore": "Łowcy z kamieniołomu rozpoznawali stawy, na których spoczywa ciężar ciała zwierzęcia. Celujesz tak, by udaremnić następny krok. Oprócz zadania rany masz szansę spowolnić pościg."
       }
     },
     "27": {
@@ -204,7 +204,7 @@
     },
     "28": {
       "name": "Zręczność",
-      "effect": "+1 Zręczność.",
+      "effect": "+1 do Zręczności.",
       "lore": "W Amanie w blasku Dwóch Drzew palce Noldorów po raz pierwszy poznały pieśń cięciwy. Tam wielcy łucznicy ćwiczyli szybkość i pewność dłoni.",
       "emberfall": {
         "lore": "Godziny ćwiczeń z ruchomym celem nauczyły twoje dłonie poprawiać błąd, zanim sobie go uświadomisz. Zachowują tę pewność nawet po odłożeniu łuku."
@@ -215,7 +215,7 @@
       "effect": "Po ruchu w poprzedniej turze strzał z łuku kosztuje pół tury, jeśli nosisz wyłącznie lekki pancerz. Przed następną akcją pierwsza zamiana aktywnego łuku na inny jest darmowa.",
       "lore": "Wolni od ciężkich zbroi łucznicy Dorthonionu cofali się tylko na tyle, by obrócić się i wypuścić kolejną strzałę. Swobodnie przemierzali pole bitwy, a każdy odwrót przed silniejszą armią dawał im chwilę na kolejny strzał.",
       "emberfall": {
-        "lore": "Na otwartych przelewach zwiadowca mierzy w kroku i strzela, gdy stopa dotyka ziemi. Nie może zatrzymać się na długą wymianę strzał, więc od razu szykuje się do dalszego ruchu."
+        "lore": "Na otwartych przelewach zwiadowca nie może przystanąć na długą wymianę strzał. Stabilizujesz łuk w trakcie kroku, wypuszczasz strzałę, gdy stopa dotyka ziemi, i od razu szykujesz się do dalszego ruchu."
       }
     },
     "40": {
@@ -231,7 +231,7 @@
       "effect": "Po turze bez ruchu tarcza zapewnia podwójną ochronę.",
       "lore": "W przystaniach Falas lud Círdana mocno zaparł się nogami, a tarcze Falathrimów stały się żelaznym murem. Wrogowie nadciągali falami, ale dzięki niezłomnej woli tarczownicy odpierali ciosy sług Morgotha.",
       "emberfall": {
-        "lore": "Tarcza wytrzyma napór tłumu, dopóki stojące za nią nogi nie ustąpią. Opierasz na niej ciężar ciała, nie wymachując nią w ślad za każdym ciosem."
+        "lore": "Tarcza najlepiej znosi napór tłumu, gdy mocno stoisz na nogach. Zapierasz ją niczym podporę, zamiast wymachiwać nią w ślad za każdym ciosem."
       }
     },
     "42": {
@@ -247,7 +247,7 @@
       "effect": "Zmniejsza o połowę premię, jaką przeciwnicy otrzymują za otoczenie cię.",
       "lore": "W Nirnaeth Arnoediad, Bitwie Nieprzeliczonych Łez, wrogowie napierali ze wszystkich stron. Weterani tamtego strasznego dnia nauczyli się poruszać i walczyć w ścisku, obracając go przeciw tym, którzy ich otoczyli.",
       "emberfall": {
-        "lore": "W ścisku tłum nie potrafi działać jak jeden zgrany przeciwnik. Trzymasz jednego napastnika na drodze drugiego, odbierając tłumowi przewagę liczebną."
+        "lore": "W ścisku tłum nie potrafi działać jak jeden zgrany przeciwnik. Ustawiasz się tak, by jeden napastnik zawadzał drugiemu i by otaczający cię wrogowie nie mogli w pełni wykorzystać przewagi liczebnej."
       }
     },
     "44": {
@@ -260,7 +260,7 @@
     },
     "45": {
       "name": "Sprint",
-      "effect": "Prędkość wzrasta po przebiegnięciu mniej więcej w tym samym kierunku 3+ pól w samym lekkim pancerzu lub 4+ pól w innych przypadkach.",
+      "effect": "Przyspieszasz po przebiegnięciu mniej więcej w tym samym kierunku co najmniej 3 pól w samym lekkim pancerzu lub co najmniej 4 pól w innych przypadkach.",
       "lore": "Gońcy Beleriandu biegli bez wytchnienia z Hithlumu do Nargothrondu, przyspieszając z każdym krokiem. Gdy tylko na otwartej przestrzeni odnajdywali rytm, pędzili z niestrudzoną szybkością Pierworodnych.",
       "emberfall": {
         "lore": "Na wolnej drodze krok podąża śladem poprzedniego, a równy rytm przechodzi w bieg szybszy niż seria pospiesznych zrywów."
@@ -271,7 +271,7 @@
       "effect": "Przy kroku między dwoma polami sąsiadującymi z wrogiem za darmo go atakujesz. Działa wyłącznie w lekkim pancerzu.",
       "lore": "W dziczy na zachód od Doriath banici Túrina urządzali podstępne zasadzki. Unikając czołowego starcia, zachodzili przeciwnika z flanki, omijali jego obronę i uderzali z najmniej spodziewanej strony.",
       "emberfall": {
-        "lore": "Unikasz prostego odwrotu przed osłoniętym ostrzem, przesuwając się w poprzek jego zasięgu. W lekkim rynsztunku ostrze zmienia kąt wraz z twoim krokiem."
+        "lore": "W obliczu nastawionego grotu wykonujesz krok w bok, wciąż pozostając w jego zasięgu. Lekki rynsztunek pozwala ci zmienić kąt uderzenia w tym samym momencie, w którym stawiasz stopę."
       }
     },
     "47": {
@@ -284,10 +284,10 @@
     },
     "48": {
       "name": "Riposta",
-      "effect": "Raz na rundę możesz za darmo kontratakować, jeśli przeciwnikowi do trafienia zabrakło co najmniej 10 + masa twojej broni w funtach zaokrąglona w górę.",
+      "effect": "Raz na rundę możesz za darmo kontratakować, jeśli przeciwnik chybi o co najmniej tyle punktów, ile wynosi 10 plus masa twojej broni w funtach zaokrąglona w górę.",
       "lore": "W pojedynkach na równinach podczas oblężenia Angbandu Najwyższy Król Fingon odpowiadał na każde chybienie błyskawicznym pchnięciem. Taka riposta wymaga cierpliwości i bystrego oka, by wyczekać chwilę, gdy wróg wysunie broń za daleko.",
       "emberfall": {
-        "lore": "Po chybieniu broń na chwilę przestaje osłaniać właściciela. Czekasz, aż chybiająca broń wysunie się za daleko, i odpowiadasz przez powstałą lukę."
+        "lore": "Gdy przeciwnik chybi, jego wysunięta broń na chwilę przestaje go osłaniać. Czekasz na ten moment i odpowiadasz ciosem w powstałą lukę."
       }
     },
     "49": {
@@ -300,7 +300,7 @@
     },
     "50": {
       "name": "Zręczność",
-      "effect": "+1 Zręczność.",
+      "effect": "+1 do Zręczności.",
       "lore": "Pod gwiazdami Neldoreth Lúthien tańczyła lekko i płynnie jak wody Esgalduiny. Gracji jej ruchów na rozświetlonych gwiazdami polanach nie dorównał żaden śmiertelnik ani elf.",
       "emberfall": {
         "lore": "Ćwiczenia równowagi na wąskich szynach inspekcyjnych nadały twoim krokom szybkość i pewność. Teraz ciało reaguje na decyzję bez zbędnych ruchów."
@@ -308,7 +308,7 @@
     },
     "60": {
       "name": "Przebranie",
-      "effect": "Niezaalarmowani wrogowie, którzy nie śpią, mają o połowę mniejszą premię do wykrycia cię w swoim polu widzenia.",
+      "effect": "Nieczujni wrogowie, którzy nie śpią, mają o połowę mniejszą premię do wykrycia cię w swoim polu widzenia.",
       "lore": "Beren i Lúthien przeniknęli do Angbandu pod postaciami wilkołaka Draugluina i wampirzycy Thuringwethil o skrzydłach nietoperza. Mistrzowie kamuflażu nawet wśród czujnych wrogów potrafią tak wtopić się w otoczenie, że umkną nieuważnemu spojrzeniu.",
       "emberfall": {
         "lore": "W dolnych zakładach zapracowany robotnik wszędzie wygląda na swoim miejscu. Ukrywasz pośpiech, zacierasz kontury sylwetki, a nieuważny strażnik sam znajduje zwyczajne wyjaśnienie twojej obecności."
@@ -325,15 +325,15 @@
     "62": {
       "name": "Okrutny cios",
       "effect": "Trafienia krytyczne mogą zdezorientować potwory (poziom trafienia krytycznego przeciw Woli potwora). Jeśli zdolność pochodzi z założonego przedmiotu, nawet wyłączona przyspiesza licznik minimalnej głębokości tak samo jak Zew głębin.",
-      "lore": "W jamach Thangorodrimu słudzy Morgotha poznali ból jednej rany zdolnej zaćmić umysł. Okrutny cios przypomina tamte tortury. Wróg zatacza się z bólu i traci orientację.",
+      "lore": "Zadajesz okrutny cios na wzór tortur, jakim w jamach Thangorodrimu oddawali się słudzy Morgotha, biegli w najmroczniejszych sztukach zadawania bólu. Celne uderzenie w nerw lub staw potrafi zaćmić zmysły. Wróg zatacza się z bólu i traci orientację.",
       "emberfall": {
-        "lore": "Więzienni strażnicy ze straszliwą starannością spisywali miejsca, gdzie ból rozprasza myśli. Wiesz, jak taka rana może zdezorientować przeciwnika, lecz narzędzia kryjące tę wiedzę mogą też budzić mroczniejsze popędy."
+        "lore": "Więzienni strażnicy z przerażającą starannością spisywali najwrażliwsze miejsca na ciele. Wiesz, jak rana w takim miejscu może rozproszyć myśli przeciwnika, choć narzędzia kryjące tę wiedzę mogą też budzić mroczny przymus pośpiechu."
       }
     },
     "63": {
       "name": "Zamiana miejsc",
       "effect": "Klawiszem 'X' zamieniasz się miejscami z sąsiednim wrogiem. Gdy go mijasz, może za darmo cię zaatakować.",
-      "lore": "Zwiadowcy Maedhrosa tak zręcznie przemykali obok wroga, że zostawał zwrócony do nich plecami. Ci śmiałkowie z pogranicza w jednej chwili zamieniali się z nim miejscami.",
+      "lore": "Zwiadowcy służący na Marchii Maedhrosa tak zręcznie przemykali obok wroga, że zostawał zwrócony do nich plecami. Ci śmiałkowie w jednej chwili zamieniali się z nim miejscami.",
       "emberfall": {
         "lore": "Zamiast się cofać, wypatrujesz wolnego miejsca obok przeciwnika. Śmiały krok w bok pozwala zamienić się miejscami, lecz na chwilę trafiasz w zasięg ciosu."
       }
@@ -356,10 +356,10 @@
     },
     "66": {
       "name": "Zręczność",
-      "effect": "+1 Zręczność.",
+      "effect": "+1 do Zręczności.",
       "lore": "Przed pierwszym wschodem Słońca, gdy świat spowijał blask gwiazd, Pierworodni stąpali po młodej ziemi szybko i cicho jak cienie w pradawnych lasach Beleriandu.",
       "emberfall": {
-        "lore": "Stawiasz stopę tam, gdzie podłoga nie ustąpi ani nie skrzypnie, a całe ciało nabiera szybkości."
+        "lore": "Ćwiczysz stawianie stóp tam, gdzie podłoga nie ustąpi ani nie skrzypnie. Dzięki temu całe ciało porusza się ciszej i szybciej."
       }
     },
     "80": {
@@ -381,9 +381,9 @@
     "82": {
       "name": "Wyostrzone zmysły",
       "effect": "Widzisz wrogów tuż poza granicą światła. +5 do wykrywania niewidzialnych istot.",
-      "lore": "Ze szczytów Crissaegrimu orły Manwego dostrzegały najlżejszy cień nad królestwem Morgotha. Z tak ostrymi zmysłami dostrzegasz to, co umyka innym — najlżejszy cień na skraju światła pochodni i migotanie istot ukrytych zaklęciem.",
+      "lore": "Wyostrzasz zmysły na wzór wielkich orłów Manwego, które ze szczytów Crissaegrimu śledziły królestwo Morgotha. Dostrzegasz to, co umyka innym — najlżejszy cień na skraju światła pochodni i migotanie istot ukrytych zaklęciem.",
       "emberfall": {
-        "lore": "Światło rzadko urywa się tak ostro, jak sądzi niedoświadczony obserwator. Na skraju światła ledwie widoczny ruch zdradza ukryte ciało."
+        "lore": "Światło rzadko urywa się tak ostro, jak sądzi niedoświadczony obserwator. Na jego skraju wypatrujesz ruchu i drobnych zmian, które zdradzają czyjąś obecność."
       }
     },
     "83": {
@@ -396,8 +396,8 @@
     },
     "84": {
       "name": "Alchemia",
-      "effect": "Automatycznie rozpoznajesz zioła, mikstury, kostury i rogi. Podczas choroby klejnot samopoznania pokazuje jej nazwę i lecznicze zioło. Miksturami działającymi przy rzucie można szybko cisnąć, opryskując pole trafienia i wszystkie sąsiednie. +50% do zasięgu klejnotów objawienia, wrogów i skarbów.",
-      "lore": "W blasku Laurelinu uczeni Tirionu badali każde zioło i minerał, wsłuchując się w dźwięk zaklętych kryształów. Znając ukryte właściwości rzeczy, uczeni Noldorów na pierwszy rzut oka rozpoznawali przeznaczenie eliksirów i proszków.",
+      "effect": "Automatycznie rozpoznajesz zioła, mikstury, kostury i rogi. Podczas choroby klejnot samopoznania ujawnia jej nazwę i zioło, które ją leczy. Możesz używać szybkiego rzutu do miotania miksturami, które działają przy uderzeniu. Opryskują pole trafienia i wszystkie sąsiednie pola. +50% do zasięgu klejnotów objawień, wrogów i skarbów.",
+      "lore": "W Tirionie, w blasku Laurelinu, uczeni Noldorów zgłębiali naturę każdego zioła i minerału. Taka wiedza pozwala na pierwszy rzut oka rozpoznać przeznaczenie eliksirów i proszków oraz dostroić umysł do drgań zaklętych kryształów.",
       "emberfall": {
         "lore": "Chemik polowy rozpoznaje lek po sposobie przygotowania nawet bez etykiety. Znasz się na zakażonych tkankach, lotnych mieszankach i kryształach służących do badania komór machiny."
       }
@@ -405,7 +405,7 @@
     "85": {
       "name": "Zguba",
       "effect": "Premia do wszystkich testów umiejętności przeciw wybranemu rodzajowi wrogów. Rośnie z liczbą zabitych.",
-      "lore": "Fingon był zgubą orków z Dor-lóminu, a Túrin sług Morgotha, bo znali każdą słabość swoich wrogów. Długie doświadczenie w walce z jednym rodzajem wrogów ujawnia wszystkie ich zwyczaje, a z każdym spotkaniem stajesz się dla nich groźniejszy.",
+      "lore": "Stajesz się zgubą wybranego wroga, jak Fingon był zgubą orków z Dor-lóminu, a Túrin — sług Morgotha na pustkowiach. Walcząc długo z przeciwnikami jednego rodzaju, poznajesz każdy ich zwyczaj i każdą słabość. Z każdym spotkaniem stanowisz dla nich większe zagrożenie.",
       "emberfall": {
         "lore": "Notujesz, dokąd patrzą wrogowie wybranego rodzaju, jak się obracają i co każe im się wahać. Każde spotkanie pozwala sprawdzić i uzupełnić tę wiedzę."
       }
@@ -415,13 +415,13 @@
       "effect": "Gdy otrzymasz trafienie krytyczne, test twojej Spostrzegawczości przeciw Spostrzegawczości napastnika pozwala uniknąć wszystkich obrażeń krytycznych.",
       "lore": "Jak Finrod Felagund przejrzał przebrania Saurona na Tol-in-Gaurhoth, tak wojownik odczytuje zamiar i uskakuje w ostatniej chwili. Cios, który miał zadać ciężką ranę, ledwie go draśnie.",
       "emberfall": {
-        "lore": "Tuż przed trafieniem odgadujesz zamiar napastnika i nie pozwalasz mu zadać szczególnie dotkliwej rany."
+        "lore": "Najgroźniejsze ciosy często dają się rozpoznać tuż przed trafieniem. Odczytujesz zamiar napastnika i udaremniasz tę część ataku, która zadałaby szczególnie dotkliwą ranę."
       }
     },
     "87": {
       "name": "Rezonans",
       "effect": "Co turę wykrywasz wrogów, których nie widzisz. Przy rozpoznawaniu Spostrzegawczość liczy się podwójnie, Gracja nadal tylko raz.",
-      "lore": "Meliana z rodu Majarów wsłuchiwała się w głębokie szepty wewnątrz Obręczy wokół Doriath. Podobnie i ty dostrajasz zmysły do ukrytego brzmienia świata, słysząc krok niewidocznego wroga i cichy ton zaklęcia.",
+      "lore": "Melian z rodu Majarów wsłuchiwała się w głębokie szepty wewnątrz Obręczy wokół Doriath. Podobnie i ty dostrajasz zmysły do ukrytego brzmienia świata, słysząc krok niewidocznego wroga i cichy ton zaklęcia.",
       "emberfall": {
         "lore": "Galerie inspekcyjne zaprojektowano tak, by kroki niosły się dalej niż głos. Uczysz się rozróżniać te ciche echa i po równie subtelnych śladach rozpoznawać właściwości wyrobów."
       }
@@ -429,14 +429,14 @@
     "88": {
       "name": "Mistrz łowów",
       "effect": "+1 do ataku za każdego wcześniej zabitego potwora tego samego rodzaju (maksymalnie Spostrzegawczość/2).",
-      "lore": "Celegorm jeździł z Oromem po lasach Valinoru, potem polował z Huanem w Himladzie, coraz lepiej poznając zwierzynę. Każda upolowana sztuka pogłębia tę wiedzę, co pozwala działać szybciej i pewniej przy kolejnym spotkaniu.",
+      "lore": "Mistrzem łowów był Celegorm, który jeździł z Oromem Łowcą po lasach Valinoru, a potem polował w dolinach Himladu z Huanem u boku. Taki łowca doskonale zna zwyczaje zwierzyny. Każda upolowana sztuka pogłębia tę wiedzę i pozwala działać szybciej i pewniej przy kolejnym spotkaniu.",
       "emberfall": {
-        "lore": "Pierwsze łowy uczą, co potrafi zwierzę, kolejne uczą kiedy. Pamięć o każdej upolowanej sztuce pomaga celniej wymierzyć następny cios."
+        "lore": "Podczas pierwszych łowów uczysz się, co potrafi zwierzę. Podczas kolejnych dowiadujesz się, kiedy to zrobi. Pamięć o każdej upolowanej sztuce pomaga celniej wymierzyć następny cios."
       }
     },
     "89": {
       "name": "Gracja",
-      "effect": "+1 do Gracji. +6.0 qt do pojemności uprzęży.",
+      "effect": "+1 do Gracji. +6,0 qt do pojemności uprzęży.",
       "lore": "W Nieśmiertelnych Krainach orły Manwego niosły wieści w blasku Drzew, który wszystkiemu nadawał grację niespotykaną w Śródziemiu. Dzięki błogosławieństwu godnemu wybrańców Valarów możesz trzymać więcej broni w pogotowiu, a pasy, pochwy i drzewca nie krępują twoich ruchów.",
       "emberfall": {
         "lore": "Nawet pełną uprząż porządkujesz po omacku, mając wszystko pod ręką. Dzięki zgraniu ruchów i uwagi możesz równie łatwo trzymać więcej sprzętu w pogotowiu."
@@ -447,13 +447,13 @@
       "effect": "Zamiast rozbroić odpowiednią pułapkę, zmieniasz jej mechanizm. Tobie już nie zaszkodzi, ale przechodzące potwory mogą ją uruchomić. Im większy margines sukcesu, tym trudniej wrogom zauważyć lub cofnąć zmianę.",
       "lore": "Noldorowie obracali sidła Nieprzyjaciela przeciw jego sługom, oszczędzając dłoń znającą ich sekret. Kto poznał mechanizm na tyle, by go zatrzymać, może uruchomić go na nowo pod innymi rozkazami. Zawiedzie on wtedy tych, którzy ufają znajomej pułapce.",
       "emberfall": {
-        "lore": "Pułapka rozpoznaje cel po kilku cechach, które możesz zmienić na swoją korzyść. Jej groźne części nadal będą działać, tym razem na twoją korzyść."
+        "lore": "Pułapka to maszyna, która rozpoznaje cel po kilku cechach. Możesz zmienić jej sposób rozpoznawania celu i pozostawić groźne mechanizmy w ruchu, by odtąd działały na twoją korzyść."
       }
     },
     "100": {
       "name": "Zdejmowanie klątw",
       "effect": "Zdejmując przedmiot, łamiesz klątwę. Duża premia do rozpoznawania przedmiotów, zwłaszcza przeklętych. Klejnoty świętości mogą usuwać właściwości obciążone urokiem.",
-      "lore": "Wola, dzięki której niektórzy Noldorowie oparli się Wyrokowi Mandosa, kruszy też mroczne zaklęcia sług Morgotha. Zmagania z klątwą wiele mówią o naturze przedmiotów skażonych złem.",
+      "lore": "Siła woli, dzięki której niektórzy Noldorowie oparli się Klątwie Mandosa, kruszy też mroczne zaklęcia nałożone na przedmioty przez sługi Morgotha. Zmagania z klątwą wiele mówią o naturze wszystkiego, czego dotknęło zło.",
       "emberfall": {
         "lore": "Pod zwykłym działaniem przedmiotu rozpoznajesz narzucony splot klątwy. Zdejmując przedmiot, możesz zerwać te więzy, a głębsze skażenie usunąć klejnotem oczyszczenia."
       }
@@ -468,10 +468,10 @@
     },
     "102": {
       "name": "Siła w przeciwnościach",
-      "effect": "+1 do Sił/Zrę/Gra przy 50% zdrowia lub mniej. +3 do Sił/Zrę/Gra przy 25% zdrowia lub mniej.",
+      "effect": "+1 do Siły, Zręczności i Gracji przy 50% HP lub mniej. +3 do Siły, Zręczności i Gracji przy 25% HP lub mniej.",
       "lore": "Wśród pomiotu Ungolianty w Nan Dungortheb zakrwawiony Beren znalazł siłę tam, gdzie inny uległby rozpaczy. Doprowadzony do ostateczności wojownik odkrywa zapasy siły, zwinności i determinacji ukryte w spokojniejszych czasach.",
       "emberfall": {
-        "lore": "Gdy zwykłe zapasy sił się kończą, odrzucasz wszystko, co zbędne. Ból skupia ostatki siły, szybkości i jasności myśli na jednym celu, przetrwaniu."
+        "lore": "Gdy zwykłe zapasy sił się kończą, oszczędzasz je na to, co konieczne do przeżycia. Ból ogranicza ci wybór i pozwala skupić całą siłę, szybkość i jasność myśli na tym, co pozostało do zrobienia."
       }
     },
     "103": {
@@ -479,7 +479,7 @@
       "effect": "Zabójstwa w walce wręcz przerażają wszystkich widocznych wrogów. Twoje rany nie wpływają na ich morale.",
       "lore": "Fingolfin samotnie przemierzył Anfauglith w drodze pod bramy Angbandu, a wojska Morgotha pierzchły przed jego gniewem. Gdy taki wojownik zabija wroga, jego kunszt budzi grozę we wszystkich świadkach i nikomu nie dodają odwagi jego rany.",
       "emberfall": {
-        "lore": "Rozstrzygający śmiertelny cios może położyć kres także innym starciom. Widząc twój pewny, śmiertelny cios, pozostali nie czerpią otuchy z twoich ran."
+        "lore": "Jeden rozstrzygający cios może położyć kres wielu starciom. Zadajesz go z taką pewnością, że obserwującym cię wrogom nawet twoje rany nie dodają otuchy."
       }
     },
     "104": {
@@ -503,7 +503,7 @@
       "effect": "Złóż wielką przysięgę, aby otrzymać nagrodę. Jej złamanie ma konsekwencje.",
       "lore": "Na Taniquetilu Fëanor i jego synowie wezwali Manwego i Vardę na świadków, a wieczny mrok na siebie, gdyby złamali przysięgę. Straszliwa moc takich ślubów daje siłę tym, którzy dotrzymują słowa, a zgubę tym, którzy je łamią.",
       "emberfall": {
-        "lore": "Opiekunowie nie mogą sprawdzać każdej decyzji podjętej w głębinach. Spisane przymierze wiąże ich pomoc z twoją obietnicą i każe zapłacić za czyny sprzeczne z zapisem."
+        "lore": "Strażnicy nie mogą sprawdzać każdej decyzji podjętej w głębinach. Spisane przymierze wiąże ich pomoc z twoją obietnicą i każe zapłacić za czyny sprzeczne z zapisem."
       }
     },
     "107": {
@@ -525,14 +525,14 @@
     "109": {
       "name": "Majestat",
       "effect": "Obniża morale wrogów o połowę różnicy między twoją a ich Wolą.",
-      "lore": "W salach Menegrothu sam majestat Thingola Szarego Płaszcza, najwyższego z Dzieci Ilúvatara, odbierał odwagę słabszym duchem. Wobec jego królewskiej postawy zamierała też wola walki.",
+      "lore": "W salach Menegrothu sam majestat Thingola Szarego Płaszcza, najwyższego i najdostojniejszego z Dzieci Ilúvatara, odbierał odwagę słabszym duchem. Wobec jego królewskiej postawy gasła ich wola walki.",
       "emberfall": {
         "lore": "W chwili kryzysu twój władczy głos brzmi tak, jakby kolejna decyzja już zapadła. Twoja postawa każe mniej stanowczym wrogom wątpić, czy w ogóle mogą ci się przeciwstawić."
       }
     },
     "110": {
       "name": "Kondycja",
-      "effect": "+1 do Kondycji. +6.0 qt do pojemności plecaka.",
+      "effect": "+1 do Kondycji. +6,0 qt do pojemności plecaka.",
       "lore": "Filary Menegrothu wykute przez krasnoludów z Belegostu przetrwały wojny i smutki niewzruszone aż do upadku Doriath. Również ciebie długie trudy nauczyły wędrować i walczyć z większym, mniej poręcznym bagażem.",
       "emberfall": {
         "lore": "Długie naprawy z pełnym plecakiem dały ci siłę do marszu i walki z większym obciążeniem."
@@ -540,7 +540,7 @@
     },
     "120": {
       "name": "Kowal broni",
-      "effect": "Wykuwasz broń w kuźni. Niewielka premia do rozpoznawania broni. Po opanowaniu aktywna zdolność dodaje do Kowalstwa przy każdej pracy połowę stałej wartości Zręczności.",
+      "effect": "Wykuwasz broń w kuźni. Niewielka premia do rozpoznawania broni. Gdy znasz tę zdolność i jest ona aktywna, przy każdej pracy dodajesz do Kowalstwa połowę stałej wartości Zręczności.",
       "lore": "Kowale Nogrodu wykuli nóż Curufina, Angrist, który ciął żelazo jak świeże drewno. Kontynuujesz tradycję tych mistrzów. Znajomość tajników wyrobu broni pozwala rozpoznać jej właściwości na pierwszy rzut oka.",
       "emberfall": {
         "lore": "Od surowego metalu po wyważoną klingę oceniasz każdy etap pracy pod kątem przyszłego zastosowania. Dzięki temu łatwiej ci ocenić też kunszt wykonania cudzej broni."
@@ -548,7 +548,7 @@
     },
     "121": {
       "name": "Płatnerz",
-      "effect": "Wykuwasz pancerze w kuźni. Niewielka premia do rozpoznawania pancerzy. Po opanowaniu aktywna zdolność dodaje do Kowalstwa przy każdej pracy połowę stałej wartości Siły.",
+      "effect": "Wykuwasz pancerze w kuźni. Niewielka premia do rozpoznawania pancerzy. Gdy znasz tę zdolność i jest ona aktywna, przy każdej pracy dodajesz do Kowalstwa połowę stałej wartości Siły.",
       "lore": "Krasnoludowie z Belegostu wykuli Smoczy Hełm Dor-lóminu dla swego władcy Azaghâla, którego kolczuga oparła się nawet ogniowi Glaurunga. Wykuwając zbroję, poznajesz, jak każde ogniwo i każda płyta znoszą siłę ciosu. Dzięki temu rozpoznajesz jakość każdego pancerza dotykiem.",
       "emberfall": {
         "lore": "Łączenia pancerza puszczają wcześniej niż wypolerowane płyty. Uczysz się rozkładać siłę ciosu na te łączenia i rozpoznawać, czy inny kowal postąpił tak samo."
@@ -556,7 +556,7 @@
     },
     "122": {
       "name": "Jubiler",
-      "effect": "Wytwarzasz i automatycznie rozpoznajesz pierścienie, amulety, rogi i źródła światła. Niewielka premia do rozpoznawania biżuterii. Po opanowaniu aktywna zdolność dodaje do Kowalstwa przy każdej pracy połowę stałej wartości Gracji.",
+      "effect": "Wytwarzasz i automatycznie rozpoznajesz pierścienie, amulety, rogi i źródła światła. Niewielka premia do rozpoznawania biżuterii. Gdy znasz tę zdolność i jest ona aktywna, przy każdej pracy dodajesz do Kowalstwa połowę stałej wartości Gracji.",
       "lore": "W ukrytych pracowniach Nargothrondu mistrzowie Noldorów połączyli blask klejnotów i szlachetnych metali w Nauglamirze. Jubiler potrafi nadawać kształt pierścieniom, naszyjnikom, kryształom i naczyniom niosącym światło. Takie wyroby rozpoznaje od razu.",
       "emberfall": {
         "lore": "Precyzyjne mocowania kierują przepływem mocy w przenośnych przyrządach machiny. Uczysz się oprawiać kamienie, formować obręcze i kształtować naczynia niosące światło lub głos."
@@ -564,7 +564,7 @@
     },
     "123": {
       "name": "Zaklinanie",
-      "effect": "Tworzysz {specjalne} przedmioty i rozpoznajesz zaklęcia na przedmiotach. Niewielka premia do rozpoznawania. Po opanowaniu aktywna zdolność dodaje do Kowalstwa przy każdej pracy połowę stałej wartości Gracji.",
+      "effect": "Tworzysz {specjalne} przedmioty i rozpoznajesz zaklęcia na przedmiotach. Niewielka premia do rozpoznawania. Gdy znasz tę zdolność i jest ona aktywna, przy każdej pracy dodajesz do Kowalstwa połowę stałej wartości Gracji.",
       "lore": "Telchar z Nogrodu, największy z kowali krasnoludów, wplatał w dzieła moc przekraczającą właściwości metalu. Tak jak on, wplatasz zaklęcia w samą istotę swoich dzieł i rozpoznajesz je również w pracach innych mistrzów.",
       "emberfall": {
         "lore": "Właściwa kolejność znaków i materiałów nadaje niezwykłe cechy nawet zwykłej rzeczy. Uczysz się tworzyć taki wzór i odczytywać go w pracy innego rzemieślnika."
@@ -572,15 +572,15 @@
     },
     "124": {
       "name": "Biegłość",
-      "effect": "Kucie trwa o połowę krócej i nie kosztuje doświadczenia ani punktów cech. Po opanowaniu aktywna zdolność dodaje do Kowalstwa przy każdej pracy połowę stałej wartości Zręczności.",
-      "lore": "Curufin, najzręczniejszy z synów Fëanora, z pozorną niedbałością nadawał metalowi kształt w kilka chwil zamiast godzin. Taki kunszt pozwala kowalowi pracować bez marnotrawstwa.",
+      "effect": "Kucie trwa o połowę krócej i nie kosztuje PD ani punktów atrybutów. Gdy znasz tę zdolność i jest ona aktywna, przy każdej pracy dodajesz do Kowalstwa połowę stałej wartości Zręczności.",
+      "lore": "Curufin, najbieglejszy w rzemiośle z synów Fëanora, kształtował metal tak szybko i łatwo, że zdawał się pracować niedbale. Taki kunszt pozwala kowalowi uniknąć marnotrawstwa i w kilka chwil dokonać tego, nad czym mniej zdolni trudzą się godzinami.",
       "emberfall": {
-        "lore": "Każdą czynność przygotowujesz przed rozgrzaniem metalu, unikając zbędnych poprawek i powtórzeń. Oszczędzasz w ten sposób czas i zmniejszasz osobisty koszt kucia."
+        "lore": "Każdą czynność przygotowujesz przed rozgrzaniem metalu, unikając zbędnych poprawek i powtórzeń. W ten sposób przy kuciu oszczędzasz zarówno czas, jak i własne siły."
       }
     },
     "125": {
       "name": "Sztuka artefaktów",
-      "effect": "Tworzysz artefakty o szczegółowo dobranych właściwościach. Duża premia do rozpoznawania przedmiotów. Po opanowaniu aktywna zdolność dodaje do Kowalstwa przy każdej pracy połowę stałej wartości Gracji.",
+      "effect": "Tworzysz artefakty o szczegółowo dobranych właściwościach. Duża premia do rozpoznawania przedmiotów. Gdy znasz tę zdolność i jest ona aktywna, przy każdej pracy dodajesz do Kowalstwa połowę stałej wartości Gracji.",
       "lore": "W Błogosławionym Królestwie Fëanor stworzył Silmarile i palantíry, dzieła, których nikt nie zdołał powtórzyć. Takie mistrzostwo pozwala tworzyć niepowtarzalne przedmioty wielkiej mocy i dogłębnie poznawać naturę wszelkich dzieł rzemiosła.",
       "emberfall": {
         "lore": "Najlepsze zapiski techniczne zdradzają zasady pozwalające stworzyć jedyny w swoim rodzaju artefakt bez powielania gotowego wzoru z warsztatu."
@@ -588,7 +588,7 @@
     },
     "126": {
       "name": "Arcydzieło",
-      "effect": "Możesz tworzyć przedmioty o trudności przekraczającej zwykły limit. Za każdy punkt trudności ponad limit tracisz na stałe jeden punkt podstawowego Kowalstwa. Po opanowaniu aktywna zdolność dodaje do Kowalstwa przy każdej pracy połowę stałej wartości Gracji.",
+      "effect": "Możesz tworzyć przedmioty o trudności przekraczającej zwykły limit. Za każdy punkt trudności ponad limit tracisz na stałe jeden punkt podstawowego Kowalstwa. Gdy znasz tę zdolność i jest ona aktywna, przy każdej pracy dodajesz do Kowalstwa połowę stałej wartości Gracji.",
       "lore": "Kowale Pierwszej Ery dokonywali niemożliwego, zostawiając w każdym arcydziele cząstkę siebie. Przekroczenie granic własnego kunsztu wymaga wielkiego poświęcenia i osłabia kowala.",
       "emberfall": {
         "lore": "Przy arcydziele zwykłe metody ledwie wystarczają. Za wykonanie trudnego projektu płacisz częścią umiejętności, która na to pozwoliła."
@@ -596,8 +596,8 @@
     },
     "127": {
       "name": "Gracja",
-      "effect": "+1 Gracja.",
-      "lore": "Przed Zaćmieniem dotyk Vardy Elentári uświęcał największe dzieła Noldorów. To samo błogosławieństwo, którym obdarzała dzieła Eldarów, natchnieniem jest i dla ciebie.",
+      "effect": "+1 do Gracji.",
+      "lore": "Przed Zaćmieniem dotyk Vardy Elentári uświęcał największe dzieła Noldorów. To samo błogosławieństwo, którym obdarzała dzieła Eldarów, jest natchnieniem i dla ciebie.",
       "emberfall": {
         "lore": "Wymagająca praktyka w warsztacie nauczyła cię łączyć cierpliwość z natchnieniem. Twoja uwaga skupia się na właściwym szczególe dokładnie wtedy, gdy praca tego wymaga."
       }
@@ -613,7 +613,7 @@
     },
     "129": {
       "name": "Przekuwanie",
-      "effect": "W kuźni naprawiasz uszkodzone przedmioty. Możesz naprawiać uszkodzone mosty lub dodać brakujący przedrostek do znalezionego przedmiotu. Trudność przekuwania to 1.5 × przyrost trudności.",
+      "effect": "W kuźni naprawiasz uszkodzone przedmioty. Możesz też naprawiać uszkodzone mosty lub dodać brakujący przedrostek do znalezionego przedmiotu. Trudność przekuwania to 1,5 × przyrost trudności.",
       "lore": "Po bitwach mistrzowie Nogrodu prostowali pogięte kolczugi i przywracali ostrość starym mieczom. Cennym przedmiotom nadawali nową moc. Ty też możesz odnowić sprzęt uszkodzony w głębinach lub ulepszyć znaleziony, bez wykonywania go od podstaw.",
       "emberfall": {
         "lore": "Naprawiając narzędzie lub most, najpierw szukasz tego, co ocalało. Możesz odnowić zniszczone narzędzie, odbudować złamane przęsło albo ulepszyć znaleziony przedmiot, zachowując wykonaną już pracę."
@@ -630,7 +630,7 @@
     },
     "141": {
       "name": "Pieśń wyzwania",
-      "effect": "Obniża Wolę i Skradanie wrogów o Śpiew/5 każde. Rozjusza ich i prowokuje do bezmyślnych ataków.",
+      "effect": "Obniża zarówno Wolę, jak i Skradanie wrogów o Śpiew/5. Rozjusza ich i prowokuje do bezmyślnych ataków.",
       "lore": "W twej pieśni brzmi zachowane w dawnych podaniach wyzwanie Fingolfina rzucone Morgothowi u bram Angbandu. Butna melodia rozwściecza słabszych wrogów. Zapominają o ostrożności i rzucają się do walki jak wilki oszalałe od dźwięku myśliwskiego rogu.",
       "emberfall": {
         "lore": "Sygnał naśladuje ostry rytm, którym przez huk szybu rzucano wyzwanie rywalizującej brygadzie. Każe zapomnieć o ostrożności i ukryciu, prowokując do nierozważnej odpowiedzi."
@@ -641,7 +641,7 @@
       "effect": "Stopniowo odsłania pobliskie przejścia i komnaty, zaczynając od zbadanych miejsc.",
       "lore": "W salach Nogrodu i Belegostu w Górach Błękitnych rozbrzmiewały głębokie pieśni krasnoludów. Elfi mędrcy z grot Nargothrondu nadali im nową postać. Splatasz z nich niską melodię, która przemawia do samego kamienia, skłaniając go do ujawnienia dróg ukrytych w podziemnym mroku.",
       "emberfall": {
-        "lore": "Echo melodii do badania pustych przewodów kreśli mapę poza znanymi przejściami."
+        "lore": "Śpiewasz miarową melodię, którą niegdyś badano puste przewody. Powracające tony kreślą mapę, począwszy od znanych ci już przejść."
       }
     },
     "143": {
@@ -655,7 +655,7 @@
     "144": {
       "name": "Pieśń ciszy",
       "effect": "Tłumi dźwięki, utrudniając wrogom wykrycie cię lub wezwanie sojuszników.",
-      "lore": "Otula cię cisza Lúthien na drodze z Doriathu do Angbandu, a ciemność połyka nawet krzyki wrogów. Ściszonym śpiewem tkasz wokół siebie zasłonę, która tłumi wszystkie dźwięki w jej zasięgu i zwodzi słuch wrogów.",
+      "lore": "Ściszonym śpiewem tkasz wokół siebie zasłonę ciszy podobną do zaklęcia, które kryło Lúthien na drodze przez mroczne krainy między Doriathem a Angbandem. Tłumisz wszystkie dźwięki w jej zasięgu. Słuch zawodzi wrogów, a sam mrok zdaje się połykać ich krzyki.",
       "emberfall": {
         "lore": "Przeciwne tony tłumią w szybie i zdradliwy krok, i wołanie o pomoc. Przez całą drogę podtrzymujesz wokół siebie tę ciszę."
       }
@@ -663,7 +663,7 @@
     "145": {
       "name": "Pieśń tamowania krwi",
       "effect": "Natychmiast tamuje krwawienie. Znacznie przyspiesza naturalne gojenie.",
-      "lore": "Pieśni z Tol Galen, gdzie po powrocie ze śmierci żyli Beren i Lúthien, niosą pamięć odrodzenia i zasklepiają rany. To echo łagodnych, uzdrawiających lamentów elfów z Zielonej Wyspy na rzece Adurant. Przywracają życie znużonemu ciału.",
+      "lore": "W twojej pieśni pobrzmiewa łagodny rytm uzdrawiających lamentów elfów z Tol Galen, Zielonej Wyspy na rzece Adurant. Tam po powrocie ze śmierci Beren i Lúthien żyli w pokoju. Te melodie niosą pamięć odrodzenia, zasklepiają rany i przywracają życie znużonemu ciału.",
       "emberfall": {
         "lore": "W zapisach z lecznicy równomierny rytm głosu kieruje gojeniem się ciała. Podtrzymujesz go od chwili zranienia przez cały czas powolnego powrotu do sił."
       }
@@ -671,7 +671,7 @@
     "146": {
       "name": "Pieśń progów",
       "effect": "Zamknięte drzwi stają się zapieczętowanymi przeszkodami, które wrogom trudno sforsować.",
-      "lore": "Strzeżesz progu głosem, jak Finrod za radą Thingola zabezpieczył zaklęciem rzeczną bramę Nargothrondu. Śpiewasz o progach zamkniętych przed wrogiem. Drzwi zamknięte przy tej melodii stają się nie do przebycia, bo twój głos trzyma je równie mocno jak rygle z krasnoludzkiego żelaza.",
+      "lore": "Natchnieniem są ci ochronne zaklęcia wplecione w wielkie wrota Nargothrondu, które Finrod wzniósł za radą Thingola, by strzegły ukrytej bramy nad rzeką. Śpiewasz o progach zapieczętowanych przed wrogiem. Drzwi zamknięte przy tej melodii stają się nie do przebycia, bo twój głos trzyma je równie mocno jak rygle z krasnoludzkiego żelaza.",
       "emberfall": {
         "lore": "Nadajesz zamkniętym drzwiom sygnał blokady na wypadek nagłej zmiany ciśnienia. Rygle reagują na ciągły ton i nie wpuszczają nikogo, póki obowiązuje rozkaz."
       }
@@ -686,23 +686,23 @@
     },
     "148": {
       "name": "Splecione motywy",
-      "effect": "Obok pieśni głównej śpiewasz drugi motyw z połową wartości Śpiewu.",
-      "lore": "Jak Daeron z Doriathu splatasz dwie melodie w jedną, tak jak niegdyś Ainurowie wplatali swe motywy w Wielką Muzykę. Tak brzmiała Wielka Muzyka jeszcze przed stworzeniem świata. Teraz pod pierwszą pieśnią podtrzymujesz drugą i obie wzajemnie się wzmacniają.",
+      "effect": "Obok pieśni głównej śpiewasz motyw poboczny z połową wartości Śpiewu.",
+      "lore": "Jak Daeron, największy z bardów Doriathu, splatasz dwie melodie w jedną, bez śladu łączenia. Jeszcze przed stworzeniem świata Ainurowie wplatali wiele motywów w Wielką Muzykę. Tak też wprawny śpiewak potrafi podtrzymać pod pierwszą pieśnią drugą, a obie wzajemnie się wzmacniają.",
       "emberfall": {
         "lore": "Dwa sygnały dzielą jeden przewód, jeśli cichszy zachowuje własny rytm pod główną melodią. Pilnujesz, by żaden z sygnałów technicznych nie rozpłynął się w szumie."
       }
     },
     "149": {
       "name": "Pieśń pogromu",
-      "effect": "Trafienia krytyczne w walce wręcz zabijają wroga, jeśli ma najwyżej 2 × Śpiew punktów zdrowia.",
-      "lore": "Podejmujesz ponure hymny bojowe wojowników Edainów. W Nirnaeth Arnoediad synowie Hadora śpiewali aż do śmierci, osłaniając odwrót Turgona. W ich rytmie ciężka rana staje się ostatnią.",
+      "effect": "Trafienia krytyczne w walce wręcz zabijają wroga, jeśli jego HP nie przekraczają 2 × Śpiew.",
+      "lore": "Podejmujesz ponure hymny bojowe Edainów z Nirnaeth Arnoediad, gdzie synowie Hadora śpiewali, walcząc i ginąc w tylnej straży osłaniającej odwrót Turgona. W tej pieśni brzmi nieodwołalność śmierci. Gdy w jej rytmie zadasz ciężką ranę, melodia przypieczętuje los wroga.",
       "emberfall": {
         "lore": "Bojowy rytm sprawia, że każdy cios pada w chwili zachwiania obrony wroga. Dostatecznie głęboka rana zadana w takt śpiewu staje się śmiertelna."
       }
     },
     "150": {
       "name": "Pieśń objawienia",
-      "effect": "Co turę test Śpiewu ujawnia pobliskie potwory i przedmioty. +1d5 do rozpoznawania przedmiotów ujawnionych, niesionych i założonych.",
+      "effect": "Co turę wykonujesz test Śpiewu, by ujawnić pobliskie potwory i przedmioty. +1d5 do rozpoznawania przedmiotów ujawnionych, niesionych i założonych.",
       "lore": "Przeciw samej ciemności obracasz przenikliwą pieśń, którą Sauron na Tol-in-Gaurhoth obnażał zdradę. Śpiew przenika cienie i złudzenia, wydobywa wszystko na światło i nie pozwala niczemu pozostać w ukryciu.",
       "emberfall": {
         "lore": "Wysyłasz sygnał poszukiwawczy do pobliskich komnat. Poruszające się istoty i wytworzone przedmioty odpowiadają różnym echem, które zdradza ich położenie i szczegóły budowy."
@@ -719,7 +719,7 @@
     "152": {
       "name": "Pieśń wytrwałości",
       "effect": "+Śpiew/2 do Woli. [2d2] ochrony przed wszystkimi obrażeniami.",
-      "lore": "Przeciw Sauronowi Finrod Felagund śpiewał o niezłomnej wierności, a jego głos stał jak wieża w przypływie mroku. Nawet pod naporem mocy Saurona ta pieśń oporu pozostawała bastionem woli, niewzruszonym jak mury Gondolinu.",
+      "lore": "W twojej pieśni wytrwałości i oporu rozbrzmiewa echo wielkiego pojedynku Finroda Felagunda z Sauronem. Finrod śpiewał o niezachwianej ufności i sile na podobieństwo strzelistej wieży. Nawet pod naporem mocy Saurona jego głos pozostawał bastionem woli pośród fal mroku, niewzruszonym jak mury Gondolinu.",
       "emberfall": {
         "lore": "Ten rytm pozwalał niegdyś ekipom pracować zgodnie mimo wstrząsów wywołanych awarią pompy. Jego miarową siłą wzmacniasz umysł i chronisz ciało przed urazami."
       }
@@ -744,7 +744,7 @@
     "155": {
       "name": "Pieśń roztrzaskania",
       "effect": "Roztrzaskuje broń i pancerze wrogów, a nawet ciała kamiennych istot, osłabiając ich ataki i obronę. Opór zależy od Woli.",
-      "lore": "Pieśń Lúthien zwaliła mury Tol-in-Gaurhoth. W jej dysonansie pękają żelazo i stal. Śpiewasz o pękaniu i rozpadzie, a pod naporem dźwięku słabną broń i pancerze wrogów.",
+      "lore": "Rozlegają się zgrzytliwe tony niczym w pieśni mocy, którą Lúthien wzniosła przed wieżami Tol-in-Gaurhoth, obracając mury w ruinę. Śpiewasz o pękaniu i rozpadzie, o rozdartym żelazie i skruszonej stali. Pod naporem dźwięku słabną broń i pancerze wrogów.",
       "emberfall": {
         "lore": "Odnajdujesz ton, który od środka rozsadza broń, pancerz, a nawet kamienne ciało. Powtarzający się dysonans stopniowo je osłabia."
       }
@@ -759,7 +759,7 @@
     },
     "157": {
       "name": "Gracja",
-      "effect": "+1 Gracja.",
+      "effect": "+1 do Gracji.",
       "lore": "Przed początkiem świata Ilúvatar objawił motywy stworzenia, a każdy z Ainurów dołączył głos do Wielkiej Muzyki, która nadała kształt wszystkiemu, co istnieje. Pamięć o niej podnosi cię na duchu.",
       "emberfall": {
         "lore": "Z pełnych zapisów sygnałów poznajesz, kiedy melodia wymaga umiaru, a kiedy stanowczości. Dzięki tej wiedzy każde wymagające zadanie staje się nieco łatwiejsze."
@@ -768,7 +768,7 @@
     "158": {
       "name": "Pieśń pojedynku",
       "effect": "Wyzywasz wroga na pojedynek głosów. Jeśli wróg przegra, otrzymuje długotrwałe kary do Woli, Skradania, Uniku i Pancerza.",
-      "lore": "Jak Finrod Felagund i Sauron na Tol-in-Gaurhoth mierzycie się głosami w melodiach falujących jak zmienne losy bitwy. Wyzywasz wroga na pojedynek głosów. Jeśli jego duch się załamie, wróg pozostanie osłabiony i wstrząśnięty.",
+      "lore": "Twoje strofy ścierają się z pieśnią wroga niczym w wielkim pojedynku Finroda Felagunda z Sauronem na Tol-in-Gaurhoth, gdzie potężne melodie falowały jak zmienne losy bitwy. Jeśli w tym pojedynku głosów wróg upadnie na duchu, pozostanie osłabiony i wstrząśnięty.",
       "emberfall": {
         "lore": "Na głos wroga odpowiadasz melodią, która ujawnia jego słabości. Przegrana w tym starciu na długo podkopuje pewność siebie wroga i osłabia jego obronę."
       }
@@ -776,7 +776,7 @@
     "159": {
       "name": "Pieśń żałobna",
       "effect": "Trwale obniża zdrowie, zadawane obrażenia i determinację celu.",
-      "lore": "Łzami Nienny nad zranioną Ardą i lamentem Maglora w Noldolantë obarczasz wroga smutkiem wieków. Ten lament po poległych łamie ducha wybranego wroga i wysysa siłę z jego członków.",
+      "lore": "Splatasz lament głęboki jak łzy Nienny nad zranioną Ardą, pełen smutku niczym Noldolantë, którą Maglor ułożył dla poległych. Obarczasz wybranego wroga żalem nagromadzonym przez wieki. Ten ciężar łamie mu ducha i wysysa siłę z jego członków.",
       "emberfall": {
         "lore": "Opadająca melodia przypomina każdy daremny wysiłek, a jej ciężar trwa po ostatnim dźwięku. Skierowana na jednego wroga osłabia jego ciało i determinację."
       }
@@ -786,18 +786,18 @@
       "effect": "Niewrażliwość na strach, halucynacje, trans, szał, ogłuszenie i dezorientację. Nagroda za zadanie.",
       "emberfall": {
         "name": "Dług powrotu",
-        "lore": "Odzyskany zapis opiekunów wiąże twoje reakcje ze stałym wewnętrznym rytmem. Nie zdołają go już zakłócić panika, dezorientacja ani narzucone nastroje."
+        "lore": "Odzyskany zapis Strażników wiąże twoje reakcje ze stałym wewnętrznym rytmem. Nie zdołają go już zakłócić panika, dezorientacja ani narzucone nastroje."
       },
-      "lore": "Na brzegach Aramanu Mandos przepowiedział odchodzącym na wygnanie Noldorom łzy bez miary. Taki straszliwy wyrok hartuje niezłomną wolę. Kogo już osądzono, tym nie wstrząsną mniejsze grozy."
+      "lore": "Nosisz w sobie Wyrok Mandosa, straszliwą przepowiednię wygłoszoną na brzegach Aramanu, gdy Noldorowie odchodzili na wygnanie. Choć zapowiadała łzy bez miary, taki wyrok hartuje niezłomną wolę. Kogo już skazano, tym nie wstrząsną mniejsze grozy."
     },
     "161": {
       "name": "Kuźnia Aulego",
-      "effect": "Możesz przekroczyć efektywne Kowalstwo nawet o dwukrotność podstawowego. Każde 2 punkty trudności ponad limit kosztują 1 punkt podstawowego Kowalstwa. Koszt zaokrągla się w górę. Zastępuje Arcydzieło. Nagroda za zadanie.",
+      "effect": "Możesz przekroczyć bieżący poziom Kowalstwa nawet o dwukrotność poziomu bazowego. Każde 2 punkty trudności ponad limit kosztują 1 punkt bazowego Kowalstwa. Koszt zaokrągla się w górę. Zastępuje Arcydzieło. Nagroda za zadanie.",
       "emberfall": {
         "name": "Kuźnia Korrena",
         "lore": "Dokładne wskazówki z zapisu mistrzowskiej kuźni pozwalają przekroczyć bezpieczne granice zwykłej pracy. Aby zrealizować taki projekt, musisz poświęcić część zdobytego kunsztu."
       },
-      "lore": "Aulë Kowal, najpotężniejszy rzemieślnik wśród Valarów, ukształtował samą Ardę i w tajemnicy stworzył krasnoludów pod górami. Jego błogosławieństwo wynosi śmiertelnego kowala ponad zwykłe granice kunsztu."
+      "lore": "Czerpiesz z twórczego ognia Aulego Kowala, najpotężniejszego rzemieślnika wśród Valarów, który ukształtował samą materię Ardy i w tajemnicy stworzył krasnoludów pod górami. Jego błogosławieństwo wynosi śmiertelnego kowala ponad zwykłe granice kunsztu."
     },
     "162": {
       "name": "Przysięga miłosierdzia",
@@ -812,7 +812,7 @@
     "163": {
       "name": "Przysięga milczenia",
       "effect": "+1 do Zręczności. Złamiesz przysięgę, jeśli zaśpiewasz dowolną pieśń.",
-      "broken": "Jeden dźwięk zagłuszył głęboką ciszę, którą ślubowałeś zachować. Przysięga milczenia została złamana na zawsze w jednej chwili słabości tej ery.",
+      "broken": "Jeden dźwięk zagłuszył głęboką ciszę, której ślubujesz dochować. W tej erze wystarczyła chwila słabości, by na zawsze złamać Przysięgę milczenia.",
       "death": "Odszedłeś ze świata, a twoją opowieść zakończył pusty dźwięk zamiast czynu. Zostaniesz zapamiętany jako ten, którego stanowczość była ulotna jak wypowiedziane słowo.",
       "lore": "Jak wojownicy przemierzający Beleriand bez skargi i pieśni, w milczeniu oszczędzasz siły. Przysięga milczenia hartuje ciało, lecz wymaga, by twój głos zupełnie zamilkł.",
       "emberfall": {
@@ -827,7 +827,7 @@
         "lore": "Umowa zejścia daje ci wytrzymałość pod warunkiem, że zwykłą drogą w górę wrócisz tylko z ogniwem zasilającym — ziarnem świtu."
       },
       "broken": "Porzuciłeś swój wielki cel. Żelazna przysięga pękła na zawsze, dowodząc, że w tej erze wybrałeś ucieczkę przed losem.",
-      "death": "Odszedłeś ze świata po ucieczce przed swoim wielkim przeznaczeniem. Pamięć o tobie przetrwa nie dzięki sile, lecz jako o tym, któremu podczas ostatniej próby zabrakło woli.",
+      "death": "Uciekając przed wielkim przeznaczeniem, odchodzisz ze świata. W pamięci potomnych twoją siłę przesłoni chwila, gdy w ostatniej próbie zabrakło ci woli.",
       "lore": "Jak Fëanor na Taniquetilu przysięgasz nie ustąpić w pogoni za Silmarilami i zyskujesz wytrzymałość gór. Każdemu niebezpieczeństwu trzeba stawić czoło bez wahania. Ucieczka łamie Żelazną przysięgę."
     },
     "165": {
@@ -835,14 +835,14 @@
       "effect": "Do +10 do Skradania zależnie od odsetka oszczędzonych potworów według wzoru 10*(widziane-zabite)/widziane. Nagroda za zadanie.",
       "emberfall": {
         "name": "Dar miłosierdzia Ilyry",
-        "lore": "Rejestr pomocy uwzględnia i zażegnane zagrożenia, i darowane życia. Wyćwiczona powściągliwość pozwala ciszej przechodzić wśród stworzeń w głębinach, mniej je niepokojąc."
+        "lore": "Rejestr pomocy uwzględnia zarówno zażegnane zagrożenia, jak i ocalone istnienia. Wyćwiczona powściągliwość pozwala ciszej przechodzić wśród stworzeń w głębinach, mniej je niepokojąc."
       },
-      "lore": "Nienna płakała nad każdą raną świata, a cicha moc jej litości czyni lżejszym krok tych, którzy darują życie. Dar Nienny, Vali współczucia, niesie mądrość jej łez i łaskę powściągliwości wobec pokusy rzezi."
+      "lore": "Przyjmujesz dar Nienny, która wśród Valarów uosabia współczucie i opłakiwała każdą ranę świata. Jej łzy niosą mądrość i cichą siłę litości. Kto okazuje miłosierdzie i potrafi powstrzymać się od rzezi, temu łaska czyni krok lżejszym."
     },
     "166": {
       "name": "Przysięga kowala",
       "effect": "+5 do Kowalstwa. Złamiesz przysięgę, jeśli podniesiesz broń lub pancerz cudzej roboty.",
-      "broken": "Porzuciłeś samodzielność dla chwilowej wygody cudzej pracy. Przysięga kowala została złamana na zawsze na pamiątkę kunsztu, którego się wyrzekłeś w tej erze.",
+      "broken": "Dla chwilowej wygody płynącej z cudzej pracy wyrzekasz się samodzielności. Przysięga kowala pęka na zawsze, przypominając o kunszcie porzuconym przez ciebie w tej erze.",
       "death": "Odszedłeś ze świata uzbrojony cudzym kunsztem zamiast własnego mistrzostwa. Zostaniesz zapamiętany jako kowal, który stracił wiarę we własne ręce.",
       "lore": "Jak Curufin i jego towarzysze szczycisz się tylko tym, co wykuły twoje własne ręce. Wielcy mistrzowie Noldorów gardzili cudzą bronią. Przysięga kowala nagradza takie oddanie rzemiosłu kunsztem niedostępnym tym, którzy polegają na cudzej pracy.",
       "emberfall": {
@@ -852,8 +852,8 @@
     "167": {
       "name": "Przysięga mężnego serca",
       "effect": "+1 do Siły. Złamiesz przysięgę, jeśli skrzywdzisz widocznego uciekającego wroga.",
-      "broken": "Wybrałeś robotę brutala zamiast honoru wojownika. Przysięga mężnego serca została na zawsze złamana i świadczy o męstwie odrzuconym przez ciebie w tej erze.",
-      "death": "Odszedłeś ze świata, a twoja opowieść jest splamiona. Zapamiętają cię jako wojownika bez honoru, który raził przerażonych zbiegów uciekających przed jego potęgą.",
+      "broken": "Zamiast dochować honoru wojownika, dopuszczasz się okrucieństwa. Złamana na zawsze Przysięga mężnego serca świadczy o męstwie odrzuconym przez ciebie w tej erze.",
+      "death": "Odchodzisz ze świata, a twoja opowieść nosi piętno hańby. Zapamiętają cię jako wojownika bez honoru, który raził tych, co w przerażeniu uciekali przed jego potęgą.",
       "lore": "Dochowujesz Przysięgi mężnego serca wzorem Húrina Thaliona, który w Nirnaeth walczył bez pardonu. Uderzenie uciekającego wroga to dla takiego wojownika hańba. Ten kodeks honorowy dodaje sił jego ramionom w starciu z tymi, którzy zostają i walczą.",
       "emberfall": {
         "lore": "Obiecujesz uczciwie stawić czoło oporowi i nie wykorzystywać ucieczki wroga. Ta zasada nadaje twojej sile w walce jasny cel, dopóki przestrzegasz jej nawet wtedy, gdy zwycięstwo jest najłatwiejsze."
@@ -861,17 +861,17 @@
     },
     "168": {
       "name": "Zguba unikatowych wrogów",
-      "effect": "+3 do ataku i Uniku przeciw wyjątkowym potworom. Nagroda za zadanie.",
+      "effect": "+3 do ataku i Uniku przeciw unikatowym potworom. Nagroda za zadanie.",
       "lore": "U bram Angbandu Beren stanął przed Carcharothem, najpotężniejszym z wilków, uzbrojony w znajomość jego zwyczajów. W walce z tak wyjątkowymi wrogami z trudem zdobyta wiedza o ich słabościach staje się bronią ostrą jak klinga.",
       "emberfall": {
-        "lore": "Z akt opiekunów dowiadujesz się, jak wyjątkowi wrogowie pokonali poprzednie załogi. Znajomość ich niezwykłych zwyczajów pomaga ci w ataku i obronie."
+        "lore": "Jeden ze Strażników udostępnia ci akta unikatowych wrogów, którzy pokonali poprzednie załogi. Poznajesz ich niezwykłe zwyczaje na tyle dobrze, by wykorzystać je w ataku i obronie."
       }
     },
     "169": {
       "name": "Przysięga światła",
       "effect": "+1 do promienia światła. Złamiesz przysięgę, jeśli wyposażysz się w przedmiot osłabiający twoje światło.",
-      "broken": "Własną ręką zdusiłeś płomień, którego ślubowałeś strzec. Przysięga światła została złamana na zawsze i świadczy o blasku odrzuconym przez ciebie w tej erze.",
-      "death": "Odszedłeś ze świata ze światłem zgaszonym przez cień. Zostaniesz zapamiętany jako ten, który niósł dar światła gwiazd, a potem go odrzucił.",
+      "broken": "Własną ręką zduszasz płomień powierzony twojej straży. Złamana na zawsze Przysięga światła świadczy o blasku odrzuconym przez ciebie w tej erze.",
+      "death": "Odchodzisz ze świata, gdy cień gasi twoje światło. W pamięci potomnych pozostanie obraz kogoś, kto niósł dar światła gwiazd, a potem go odrzucił.",
       "lore": "Na pamiątkę Dwóch Drzew strzeżesz ognia jak Noldorowie, którzy nieśli gwiazdy Vardy nawet w mrok Angbandu. Odrzucasz sprzęt, który osłabiałby twoje światło. Dopóki trwa Przysięga światła, wewnętrzny ogień płonie jaśniej w obliczu napierającego cienia.",
       "emberfall": {
         "lore": "Zobowiązujesz się nieść czysty sygnał przez głębiny. Umowa wzmacnia twój blask, lecz zakazuje sprzętu, który celowo go przyćmiewa."

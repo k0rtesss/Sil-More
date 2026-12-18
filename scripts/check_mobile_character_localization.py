@@ -99,9 +99,18 @@ static void check_character_hits(bool* seen)
                 character_sheet_format_vital_description(item->source_label,
                     full, sizeof(full));
                 fixture_assert(streq(hit->desc, full));
-                if (!seen[j] && streq(character_locale, "zh")
-                    && streq(item->source_label, "Health"))
+                if (!seen[j] && language_is_cjk(character_locale)
+                    && streq(item->source_label, "Health")) {
                     check_character_tooltip(hit->desc);
+                    byte attrs[sizeof(full)];
+                    sdl_char_sheet_tooltip_attrs(full, TERM_WHITE, attrs, sizeof(attrs));
+                    fixture_assert(attrs[0] == TERM_L_BLUE);
+                    fixture_assert(memchr(attrs, TERM_L_RED, strlen(full)));
+                    fixture_assert(memchr(attrs, TERM_L_GREEN, strlen(full)));
+                    for (int k = 1; full[k]; ++k)
+                        if (((unsigned char)full[k] & 0xc0) == 0x80)
+                            fixture_assert(attrs[k] == attrs[k-1]);
+                }
             }
             seen[j] = true;
         }
@@ -110,6 +119,7 @@ static void check_character_hits(bool* seen)
 
 static void check_character_frame(void)
 {
+    static int english_body, english_history;
     bool seen[N_ELEMENTS(inspected_rows)] = {0};
     bool preview = g_sdl_character_sheet_screen.context
         == SDL_CHARACTER_SHEET_BIRTH_PREVIEW;
@@ -134,6 +144,26 @@ static void check_character_frame(void)
     record_character = false;
     g_suppress_layout_refresh_present = suppressed;
 
+    if (!preview && !big) {
+        int body = g_sdl_character_sheet_screen.last_body_px;
+        int history = g_sdl_character_sheet_screen.last_desc_px;
+        if (streq(character_locale, "en")) {
+            english_body = body;
+            english_history = history;
+        }
+        /* A long label should fit in its cell without halving the size of
+         * the other stats and the very same biography. */
+        int minimum_percent = fixture_width < fixture_height ? 90 : 70;
+        if (100 * body < minimum_percent * english_body
+            || 100 * history < minimum_percent * english_history)
+            fprintf(stderr, "%s %dx%d body %d/%d history %d/%d\n",
+                character_locale, fixture_width, fixture_height, body,
+                english_body, history, english_history);
+        fixture_assert(english_body > 0 && english_history > 0);
+        fixture_assert(100 * body >= minimum_percent * english_body);
+        fixture_assert(100 * history >= minimum_percent * english_history);
+    }
+
     for (size_t i = 0; i < N_ELEMENTS(inspected_rows); i++) {
         if (!seen[i])
             fprintf(stderr, "%s missing interactive row '%s' (big %d preview %d)\n",
@@ -155,6 +185,19 @@ static void check_birth_details(void)
 {
     birth_compact_flag_line traits[16];
     char label[128], hint[SDL_CHAR_SHEET_TOOLTIP_LEN], expected[128];
+    if (language_is_cjk(character_locale)) {
+        byte attrs[sizeof(hint)];
+        strnfmt(hint, sizeof(hint),
+            ui_text("%s Cost to raise now: %d. Tap to select; tap the selected row to increase, long tap the selected row to decrease."),
+            ui_text("Strength"), 137);
+        cptr number = strstr(hint, "137");
+        fixture_assert(number);
+        sdl_char_sheet_tooltip_attrs(hint, TERM_WHITE, attrs, sizeof(attrs));
+        fixture_assert(attrs[number - hint] == TERM_ORANGE);
+        fixture_assert(attrs[number - hint + 3] == TERM_WHITE);
+        fixture_assert(memchr(attrs, TERM_UMBER, strlen(hint)));
+        fixture_assert(memchr(attrs, TERM_L_GREEN, strlen(hint)));
+    }
     g_sdl_character_sheet_screen.context = SDL_CHARACTER_SHEET_BIRTH_STATS;
     g_sdl_character_sheet_screen.points_left = 1;
     sdl_char_sheet_birth_balance(label, sizeof(label));
@@ -178,6 +221,12 @@ static void check_birth_details(void)
         g_sdl_character_sheet_screen.hover_choice = SDL_CHAR_SHEET_INFO_CHOICE_BASE;
         sdl_char_sheet_add_hit((SDL_FRect){10, 10, 200, 30},
             SDL_CHAR_SHEET_INFO_CHOICE_BASE, full, TERM_WHITE);
+        fixture_assert(g_sdl_character_sheet_screen.hit_count > 0);
+        const sdl_character_sheet_hit* hit = &g_sdl_character_sheet_screen.hits[
+            g_sdl_character_sheet_screen.hit_count - 1];
+        int kept = utf8_safe_prefix_len(full, sizeof(hit->desc) - 1);
+        fixture_assert(strlen(hit->desc) == (size_t)kept);
+        fixture_assert(!memcmp(hit->desc, full, kept));
         fixture_assert(streq(sdl_char_sheet_hover_desc(NULL, NULL), full));
         check_character_tooltip(full);
         sdl_char_sheet_render_hover_tooltip();

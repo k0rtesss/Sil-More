@@ -7,6 +7,7 @@
 #include "cmd/world/cmd-interact-chest.h"
 #include "ui/question.h"
 #include "ui/ui-language.h"
+#include "support/utf8.h"
 
 s16b chest_check(int y, int x)
 {
@@ -1497,12 +1498,26 @@ cptr hint_message_value(cptr value)
     normalized[0] = (char)SDL_tolower((unsigned char)normalized[0]);
     if (prefix(normalized, "a cache within "))
         return format(ui_text("a cache within %s"), ui_text(value + strlen("a cache within ")));
+    /* A clue needs the nominative form. The same item can be the object
+     * of an equip prompt or a prisoner's request in the general UI. */
+    if (prefix(normalized, "a ") || prefix(normalized, "an "))
+    {
+        cptr noun = ui_story_text(normalized);
+        /* An English Emberfall substitution alone is not a translated noun.
+         * The interface can still provide the localized site or material. */
+        if (noun != normalized && !streq(noun, lore_text(normalized))) return noun;
+    }
     cptr display = ui_text(normalized);
-    /* Clue nouns are nominative. A thrall requesting the same object
-     * may use an accusative form in the general interface catalogue. */
-    if (display == normalized || prefix(normalized, "a pair of "))
-        display = ui_story_text(normalized);
+    if (display == normalized) display = ui_story_text(normalized);
     return display == normalized ? lore_text(value) : display;
+}
+
+static void hint_capitalize_value(char* value, size_t size)
+{
+    if (streq(ui_language(), "tr"))
+        utf8_turkish_initial_case(value, size, true);
+    else
+        utf8_initial_case(value, true);
 }
 
 static cptr hint_match_sentence(char* dest, size_t size, cptr text, cptr pattern)
@@ -1510,7 +1525,7 @@ static cptr hint_match_sentence(char* dest, size_t size, cptr text, cptr pattern
     if (!pattern || !*pattern || (*pattern != *text && *pattern != '{'))
         return NULL;
     return lore_translate_template(dest, size, text, pattern,
-        ui_story_text(pattern), hint_message_value);
+        ui_story_text(pattern), hint_message_value, hint_capitalize_value);
 }
 
 /* Reassemble wrapped canonical save lines before translating. A new hint,

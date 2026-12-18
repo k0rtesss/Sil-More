@@ -1,14 +1,16 @@
-"""Replay English clues in every Cyrillic language and both story settings."""
+"""Replay archived English clues in the completed packs and both story settings."""
 
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import subprocess
 import tempfile
 
 from check_new_monsters import BUILD, HARNESS, ROOT
 from check_monster_scent_save import fixture_function
+from check_ui_translation import FULL_TRANSLATIONS
 
 OUT = ROOT / "scripts/output/russian-hints"
 
@@ -32,11 +34,19 @@ def examples(code):
         "bg": dict(DIST="по-нататък (от 14 до 28 клетки)", DIR="на североизток",
                    SITE="тайник", ART="чифт ботуши", ART_CAP="меч", UNIQUE_TYPE="дракон",
                    SIZEWORD="огромен", PART="естествени пещери"),
-    }[code]
+    }.get(code)
+    if translated is None:
+        ui, story = pack["strings"], pack["narrative"]
+        translated = dict(DIST=ui["some distance (%d to %d squares)"] % (14, 28),
+            DIR=ui[english["DIR"]], SITE=ui[english["SITE"]],
+            ART=story[english["ART"]], ART_CAP=story["a sword"],
+            UNIQUE_TYPE=ui[english["UNIQUE_TYPE"]], SIZEWORD=ui[english["SIZEWORD"]],
+            PART=ui[english["PART"]])
     translated["SITE_CAP"] = translated["SITE"]
     metals = {"ru": (" или мифрил", " или светлое серебро"),
               "uk": (" або мітрил", " або світле срібло"),
-              "bg": (" или митрил", " или светлосребро")}[code]
+              "bg": (" или митрил", " или светлосребро")}.get(code,
+                  (pack["strings"][" or mithril"], pack["emberfall"][" or mithril"]))
     templates = []
     for path in ("skeleton_note.txt", "vault.txt"):
         for line in (edit / path).read_text(encoding="utf-8-sig").splitlines():
@@ -47,7 +57,23 @@ def examples(code):
             canonical = source.format(**(english if metal else dict(english, MITHRIL="")))
             expected = []
             for key, suffix in zip((source, variants[source]), metals, strict=True):
-                expected.append(pack["narrative"][key].format(**translated, MITHRIL=suffix if metal else ""))
+                values = dict(translated, MITHRIL=suffix if metal else "")
+                def expand(match):
+                    value = values[match[2]]
+                    if match[1] is not None:
+                        value = value[:1].upper() + value[1:]
+                    particle = match[3] or ""
+                    if code == "ko" and particle:
+                        # The fixture contains 장화 (open syllable), 보물 and
+                        # 동굴 (final ㄹ), and 검, 용, 북동쪽 (other finals).
+                        ending = {"화": 0, "물": 1, "굴": 1, "검": 2, "용": 2, "쪽": 2}
+                        forms = {"이(가)": ("가", "이", "이"), "을(를)": ("를", "을", "을"),
+                                 "은(는)": ("는", "은", "은"), "(으)로": ("로", "로", "으로")}
+                        particle = forms[particle][ending[value[-1]]]
+                    return (match[1] or "") + value + particle
+                expected.append(re.sub(
+                    r"(^|[.!?]\s+)?\{(\w+)\}(이\(가\)|을\(를\)|은\(는\)|\(으\)로)?",
+                    expand, pack["narrative"][key]))
             yield (canonical, *expected)
 
 
@@ -58,6 +84,10 @@ static void check_clues(void)
     assert(init_skeleton_note_info() == 0 && lore_init());
     ui_set_language(language);
     log_set_language("en");
+    if (streq(language, "de")) {
+        assert(streq(ui_text("a staff"), "einen Stab"));
+        assert(streq(hint_message_value("A staff"), "ein Stab"));
+    }
     for (int generic = 0; generic <= 1; ++generic)
     {
         op_ptr->opt[OPT_generic] = generic;
@@ -117,5 +147,5 @@ def check_language(language):
 
 
 if __name__ == "__main__":
-    for language in ("ru", "uk", "bg"):
+    for language in sorted(FULL_TRANSLATIONS):
         check_language(language)

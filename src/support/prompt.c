@@ -388,7 +388,7 @@ static void string_panel_draw(cptr prompt, const char* text, int touch_category,
     bool help = sdl_terminal_menu_font() == SDL_MENU_FONT_HELP;
 #if defined(__ANDROID__)
     if (allow_random_name) {
-        panel_title = "Name:";
+        panel_title = streq(ui_language(), "en") ? "Name:" : "Name";
         random_label = "Random";
     }
 #endif
@@ -1065,7 +1065,10 @@ bool get_check_oath_multiline(cptr prompt)
     char ch;
     int wid, h;
     char confirm_prompt[192];
-    prompt = ui_story_text(prompt);
+    /* Authored oaths are narrative. The short warning used when an oath
+     * lacks its own confirmation text belongs to the interface catalogue. */
+    cptr story = ui_story_text(prompt);
+    prompt = story == prompt ? ui_text(prompt) : story;
     
     /* Paranoia */
     message_flush();
@@ -1091,7 +1094,7 @@ bool get_check_oath_multiline(cptr prompt)
         if (rest[len] && rest[len] != ' ') {
             int split = len;
             while (split > 0 && rest[split] != ' ') --split;
-            if (split) len = split;
+            len = utf8_wrap_boundary(rest, (int)strlen(rest), len, split);
         }
         Term_putstr(MAX(1, (wid - len) / 2), row, len, TERM_WHITE, rest);
         rest += len;

@@ -16,35 +16,35 @@
       "name": "Fëanor",
       "title": "Fëanor, Espíritu de Fuego",
       "welcome": "Te alzas en llamas, Espíritu de Fuego, artífice de los Silmarils. Tu fëa encendió una ira que jamás se apaga.",
-      "description": "Ardía en él un fëa poderoso. El más brillante y orgulloso de los artesanos de los Eldar cayó bajo la sombra, y los Silmarils que labraron sus manos desataron el dolor y la guerra. Su terrible juramento condena a sus hijos a la ruina. Ni la muerte acalla su eco, que resonará entre el fuego y la ira hasta el fin o el renacer del mundo. En Mandos su espíritu arde sin descanso, a la espera de que las Joyas vuelvan o se extingan y sane la belleza herida de Arda. Pero el fuego y la pena dejarán huella eterna en su obra. Fëanor, Espíritu de Fuego, el más luminoso de los Noldor y el que más bajo cayó. Una misma llama fue su gloria y su perdición.",
+      "description": "Su fëa ardía con fuerza. El más brillante y orgulloso de los artesanos de los Eldar cayó bajo la sombra, y los Silmarils que labraron sus manos desataron el dolor y la guerra. Su terrible juramento condena a sus hijos a la ruina. Ni la muerte acalla su eco, que resonará entre el fuego y la ira hasta el fin o el renacer del mundo. En Mandos su espíritu arde sin descanso, a la espera de que las Joyas vuelvan o se extingan y sane la belleza herida de Arda. Pero el fuego y la pena dejarán huella eterna en su obra. Fëanor, Espíritu de Fuego, el más luminoso de los Noldor y el que más bajo cayó. Una misma llama fue su gloria y su perdición.",
       "emberfall": {
         "name": "Caedren",
         "title": "Caedren, Espíritu de Fuego",
-        "welcome": "Vuelves a encarnar a Caedren. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
-        "description": "Caedren diseñaba hornos y había ocultado un peligroso atajo en la máquina que regulaba el clima. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
+        "welcome": "Vuelves a encarnar a Caedren. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "description": "Caedren diseñaba hornos y ocultó un peligroso atajo en la máquina del clima. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "2": {
       "name": "Fingolfin",
-      "title": "Fingolfin, rey supremo de los Noldor",
+      "title": "Fingolfin, Alto Rey de los Noldor",
       "welcome": "Sales a caballo como antaño ante las puertas de Angband, solo, desafiante y sin miedo.",
-      "description": "Solo cabalgó el valeroso rey supremo hasta las puertas de Angband. Su desafío hizo temblar a Morgoth en el trono oscuro. Sin miedo, resplandecía de ira y valor. Cayó, pero su cuerno aún resuena en los yermos del Norte. Su espada rota y su escudo partido dan fe de un orgullo y una desesperación sin fin. Su valor anima a los suyos, aunque aún les aguardan pérdidas más graves antes de que, en días que nadie prevé, estrellas más brillantes rasguen las tinieblas. Fingolfin descansa en Mandos, con el espíritu iluminado por el sacrificio y la gloria.",
+      "description": "El valeroso Alto Rey cabalgó solo hasta las puertas de Angband. Su desafío hizo temblar a Morgoth en el trono oscuro. Sin miedo, resplandecía de ira y valor. Cayó, pero su cuerno aún resuena en los yermos del Norte. Su espada rota y su escudo partido dan fe de un orgullo y una desesperación sin fin. Su valor anima a los suyos, aunque aún les aguardan pérdidas más graves antes de que, en días que nadie prevé, estrellas más brillantes rasguen las tinieblas. Fingolfin descansa en Mandos, con el espíritu iluminado por el sacrificio y la gloria.",
       "emberfall": {
         "name": "Brennek",
-        "title": "Brennek, rey supremo de los Vidrieros",
-        "welcome": "Vuelves a encarnar a Brennek. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "title": "Brennek, Alto Rey de los Vidrieros",
+        "welcome": "Vuelves a encarnar a Brennek. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Brennek, capitán del rompeolas, había desafiado al regente ante las compuertas de admisión. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "3": {
       "name": "Finarfin",
       "title": "Finarfin de Tirion",
-      "welcome": "El más bondadoso de los reyes, por fin te pones en camino. La sabiduría es tu espada y la curación, tu esperanza.",
+      "welcome": "Por fin te pones en camino, tú, el más bondadoso de los reyes. La sabiduría es tu espada y la curación, tu esperanza.",
       "description": "Bondadoso y sabio, el más hermoso de los príncipes volvió sobre sus pasos ante la desgracia que lo aguardaba. Ahora reina en la paz de Valinor. Con paciencia y pesar espera que sanen las heridas que separan a los Noldor de los Valar. A través del mar y del tiempo, las hazañas de sus hijos le traerán honra y dolor. Pero más allá de la ruina, la pena y la pérdida vislumbra una esperanza lejana. Quizá un día la sangre vertida entre hermanos dé paso a la curación, la renovación y el reencuentro. Su corazón anhela esa hora de redención y perdón.",
       "emberfall": {
         "name": "Osriel",
         "title": "Osriel de Tessara",
-        "welcome": "Vuelves a encarnar a Osriel. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Osriel. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Osriel mediaba en las disputas del embalse y conseguía que las cuadrillas rivales siguieran sentadas a la misma mesa. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -56,7 +56,7 @@
       "emberfall": {
         "name": "Rethan",
         "title": "Rethan el Rojo",
-        "welcome": "Vuelves a encarnar a Rethan. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Rethan. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Rethan era un gruista que sobrevivió al derrumbe de un pórtico y volvió a su puesto. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -68,7 +68,7 @@
       "emberfall": {
         "name": "Veskir",
         "title": "Veskir el Astuto",
-        "welcome": "Vuelves a encarnar a Veskir. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Veskir. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Veskir era un mecánico de precisión cuyos ingeniosos arreglos a veces servían a intereses ocultos. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -80,7 +80,7 @@
       "emberfall": {
         "name": "Lereth",
         "title": "Lereth el Valiente",
-        "welcome": "Vuelves a encarnar a Lereth. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Lereth. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Lereth era un rescatista de altura que volvió a buscar a los obreros atrapados. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -92,7 +92,7 @@
       "emberfall": {
         "name": "Darsen",
         "title": "Darsen, señor del Muelle de Aster",
-        "welcome": "Vuelves a encarnar a Darsen. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Darsen. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Darsen era un urbanista que acondicionó refugios dentro de las torres de refrigeración abandonadas. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -100,35 +100,35 @@
       "name": "Galadriel",
       "title": "Galadriel, Dama de la Luz",
       "welcome": "Caminas bajo el crepúsculo, Dama de la Luz. Tu mirada vislumbra peligros y poderes aún por nacer.",
-      "description": "La hija de cabellos de oro de Finarfin lleva con orgullo el exilio y posee una sabiduría superior a sus años. En sus ojos, que ven el porvenir, se adivina la pena por sus seres queridos y los reinos caídos. Vela en silencio en el crepúsculo y percibe entre sombras crecientes el eco de un poder aún por nacer y un peligro insospechado. Sus sueños anuncian los reinos que moldeará y el sutil peligro que los acecha. Anillos de poder aún sin forjar rondan sus visiones y le prometen gloria y pesar en un camino de dolor y esperanza hacia un destino grande y desconocido.",
+      "description": "La hija de Finarfin, de cabellos de oro, lleva con orgullo el exilio y posee una sabiduría superior a sus años. En sus ojos, que ven el porvenir, se adivina la pena por sus seres queridos y los reinos caídos. Vela en silencio en el crepúsculo y percibe entre sombras crecientes el eco de un poder aún por nacer y un peligro insospechado. Sus sueños anuncian los reinos que moldeará y el sutil peligro que los acecha. Anillos de Poder aún sin forjar rondan sus visiones y le prometen gloria y pesar en un camino de dolor y esperanza hacia un destino grande y desconocido.",
       "emberfall": {
         "name": "Yselle",
         "title": "Yselle, Dama de la Luz",
-        "welcome": "Vuelves a encarnar a Yselle. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Yselle. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Yselle era la topógrafa que trazó el mapa de las mareas cuando las viejas cartas dejaron de servir. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "9": {
       "name": "Finrod Felagund",
       "title": "Finrod Felagund, el Amigo de los Hombres",
-      "welcome": "Emprendes el viaje con lealtad, fiel amigo de los mortales cuyo canto resuena más allá de las tinieblas.",
+      "welcome": "Emprendes el viaje con lealtad, fiel amigo de los mortales. Tu canto resuena más allá de las tinieblas.",
       "description": "Bajo las hermosas torres de piedra de Nargothrond edificó grandes salones. Noble y bondadoso, amado por los Hombres, fue fiel a sus amigos hasta la muerte. Por un amigo mortal luchó contra la oscuridad y entregó la vida para cumplir los juramentos hechos por amor, honor y valor. Nadie olvidará su sacrificio. Ha caído, pero su canto resuena dondequiera que los suyos vagan. Su espíritu luminoso contempla desde las estancias de Mandos el destino que anunciaban sus hazañas, la amistad que unirá a mortales e inmortales.",
       "emberfall": {
         "name": "Tavren",
         "title": "Tavren, el Amigo de los Hombres",
-        "welcome": "Vuelves a encarnar a Tavren. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Tavren. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Tavren era un técnico de coro capaz de afinar de oído una línea de control averiada. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "10": {
       "name": "Glorfindel",
-      "title": "Glorfindel de la Flor Dorada",
+      "title": "Glorfindel de la Flor de Oro",
       "welcome": "Te alzas con valor, dorado defensor de Gondolin cuyo arrojo abatió a un Balrog.",
       "description": "El señor de cabellos dorados defendió con arrojo las torres blancas de Gondolin, destinadas a la ruina. En su último combate arrojó a un Balrog al fuego. Su sacrificio en lo alto de las montañas presagia su renacer. Aguarda la llamada de Mandos, pues los Valar le concederán una nueva vida. Volverá para traer esperanza a las sombras venideras. Su espíritu radiante guiará a otros por sendas ocultas y peligrosas. Se alzará de nuevo, siempre vigilante, luz de un valor inmortal.",
       "emberfall": {
         "name": "Eralen",
-        "title": "Eralen de la Flor Dorada",
-        "welcome": "Vuelves a encarnar a Eralen. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "title": "Eralen de la Flor de Oro",
+        "welcome": "Vuelves a encarnar a Eralen. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Eralen había dirigido la defensa contra las inundaciones del Muelle de Aster y, cuando lo trajeron de vuelta, solo recordaba fragmentos de la evacuación. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -140,7 +140,7 @@
       "emberfall": {
         "name": "Cevran",
         "title": "Cevran de la Fuente",
-        "welcome": "Vuelves a encarnar a Cevran. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Cevran. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Cevran era un ingeniero de fuentes que luchó por mantener en marcha las bombas de emergencia. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -152,7 +152,7 @@
       "emberfall": {
         "name": "Arveth",
         "title": "Arveth, señor de las Mareas Quebradas",
-        "welcome": "Vuelves a encarnar a Arveth. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Arveth. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Arveth era el magistrado de los cañaverales y custodiaba el único camino que cruzaba los humedales. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -164,19 +164,19 @@
       "emberfall": {
         "name": "Marvek",
         "title": "Marvek el Carpintero de Ribera",
-        "welcome": "Vuelves a encarnar a Marvek. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Marvek. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Marvek era el carpintero de ribera que reparó los últimos transbordadores de evacuación. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "14": {
       "name": "Mablung",
       "title": "Mablung el de la Mano Pesada",
-      "welcome": "Montas guardia con lealtad, capitán de la Mano Pesada de Doriath, firme en medio del dolor.",
+      "welcome": "Montas guardia con lealtad, capitán de Doriath, el de la Mano Pesada. Te mantienes firme en medio del dolor.",
       "description": "Bravo cazador y fiel capitán de la guardia de Thingol, defendía con su lanza las fronteras de Doriath bajo bosques estrellados. Presenció la ruina y lloró en silencio las tragedias que veía venir sin poder impedirlas. El dolor forjó su amistad con los héroes mortales, a quienes no abandona pese al destino que lo aguarda. Las pérdidas nublaron su visión del futuro, pero hasta en la desesperación le brilla el valor en los ojos. Caerá fiel hasta el fin y lo recordarán en elegías bajo los árboles cada vez más sombríos.",
       "emberfall": {
         "name": "Torren",
         "title": "Torren el de la Mano Pesada",
-        "welcome": "Vuelves a encarnar a Torren. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Torren. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Torren era un paciente guardabosques que vigilaba los diques exteriores. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -188,7 +188,7 @@
       "emberfall": {
         "name": "Nysara",
         "title": "Nysara",
-        "welcome": "Vuelves a encarnar a Nysara. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Nysara. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Nysara, cantora de señales, había aprendido a abrir las puertas de mantenimiento haciendo resonar ciertas notas. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -200,7 +200,7 @@
       "emberfall": {
         "name": "Delvek",
         "title": "Delvek el Firme",
-        "welcome": "Vuelves a encarnar a Delvek. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Delvek. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Delvek era un navegante que regresó con noticias de los puertos sumergidos. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -208,11 +208,11 @@
       "name": "Beleg",
       "title": "Beleg Arcofuerte",
       "welcome": "Acechas sin miedo, Arcofuerte de Doriath, corazón leal al que su amistad condena.",
-      "description": "Las flechas del gran arquero de Doriath cantaban en el crepúsculo. Montaraz intrépido y amigo de lealtad incomparable, protegía los reinos en peligro. El afecto y un destino trágico lo unieron a un compañero mortal. Una traición involuntaria les traería una pena más profunda que la muerte. En la oscuridad la hoja de su amigo le atravesará el corazón. Aun así, sus hazañas inspiran valor incluso en el duelo. Por siempre se honrará al fiel guardián cuya lealtad brilla más que su oscuro destino.",
+      "description": "Las flechas de Arcofuerte de Doriath cantaban en el crepúsculo. Montaraz intrépido y amigo de lealtad incomparable, protegía los reinos en peligro. El afecto y un destino trágico lo unieron a un compañero mortal. Una traición involuntaria les traería una pena más profunda que la muerte. En la oscuridad la hoja de su amigo le atravesará el corazón. Aun así, sus hazañas inspiran valor incluso en el duelo. Por siempre se honrará al fiel guardián cuya lealtad brilla más que su oscuro destino.",
       "emberfall": {
         "name": "Jassel",
         "title": "Jassel Arcofuerte",
-        "welcome": "Vuelves a encarnar a Jassel. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Jassel. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Jassel era un capitán de la guardia que siguió el rastro de las cuadrillas desaparecidas entre los juncos. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -224,7 +224,7 @@
       "emberfall": {
         "name": "Kavren",
         "title": "Kavren, el herrero de la Fortaleza de Dorr",
-        "welcome": "Vuelves a encarnar a Kavren. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Kavren. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Kavren era un maestro fabricante de herramientas que compartía los secretos del taller con todo aprendiz dispuesto a escuchar. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -236,31 +236,31 @@
       "emberfall": {
         "name": "Orvek",
         "title": "Orvek, maestro de herreros",
-        "welcome": "Vuelves a encarnar a Orvek. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Orvek. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Orvek era un viejo maestro de fundición que ponía a prueba cada invento antes de alabarlo. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "20": {
       "name": "Naugladur",
       "title": "Naugladur, señor de Nogrod",
-      "welcome": "Avanzas entre sombras, rey de los enanos cuya codicia enlaza la ruina con la traición.",
+      "welcome": "Avanzas entre sombras, rey de los Enanos. Tu codicia enlaza la ruina con la traición.",
       "description": "La codicia oscureció los ojos de este rico y orgulloso rey de los Enanos. Prendado de la belleza de un Silmaril, se encaminó hacia la traición y la ruina. Su corazón albergaba ya las semillas de una amarga disputa. La avaricia manchó el honor de su pueblo y sus manos, al aferrar el tesoro, atrajeron una desgracia que jamás pretendió. Destinado a caer, vio desmoronarse su orgullo entre engaños e ira. La ambición ensombreció su legado. Los salones de oro lo han olvidado y su nombre se susurra con amargura. Los actos que le dictó el orgullo mancharon su memoria.",
       "emberfall": {
         "name": "Dromek",
         "title": "Dromek, señor de la Fortaleza de Dorr",
-        "welcome": "Vuelves a encarnar a Dromek. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Dromek. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Dromek dirigía el gremio de los túneles y protegía los asentamientos de las profundidades. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "21": {
-      "name": "Rey Azaghal",
-      "title": "Rey Azaghal, señor de Belegost",
+      "name": "Rey Azaghâl",
+      "title": "Rey Azaghâl, señor de Belegost",
       "welcome": "Te mantienes firme, señor de Belegost cuyo valor hirió el orgullo del dragón.",
       "description": "El poderoso señor enano de Belegost defendió sus salones de piedra y desafió a los dragones en medio de las sombras y el fuego rojo. Revestido de valor como de una armadura, luchó con arrojo entre llamas desatadas. Su suerte estaba ligada al aliento de un dragón. Cayó bajo las garras de Glaurung, pero su hoja atravesó las escamas y el orgullo de la bestia. Los lamentos de los Enanos recordarán para siempre su heroísmo sin par. Su honra está grabada en piedra, pues desafió a la oscuridad hasta el último instante de la batalla.",
       "emberfall": {
         "name": "Rey Vrannik",
         "title": "Rey Vrannik, señor de la Fortaleza de Krev",
-        "welcome": "Vuelves a encarnar a Rey Vrannik. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Rey Vrannik. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "El rey Vrannik era un capitán de las minas que mantenía a las bestias de los hornos lejos de los dormitorios. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -272,7 +272,7 @@
       "emberfall": {
         "name": "Kesket",
         "title": "Kesket el Albañil Desterrado",
-        "welcome": "Vuelves a encarnar a Kesket. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Kesket. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Kesket era un albañil desterrado que escondía provisiones en pozos olvidados. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -284,8 +284,8 @@
       "emberfall": {
         "name": "Senvar",
         "title": "Senvar Ravmekek",
-        "welcome": "Vuelves a encarnar a Senvar. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
-        "description": "Senvar era un correo que cruzó las esclusas de marea ocupadas por el enemigo con un mapa de rutas robado. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
+        "welcome": "Vuelves a encarnar a Senvar. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "description": "Senvar era un mensajero que cruzó las esclusas de marea ocupadas por el enemigo con un mapa de rutas robado. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "24": {
@@ -296,7 +296,7 @@
       "emberfall": {
         "name": "Havren",
         "title": "Havren, señor de Yssleshesh",
-        "welcome": "Vuelves a encarnar a Havren. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Havren. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Havren era un capitán de milicia que unió a las aldeas dispersas para organizar una defensa eficaz. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -308,7 +308,7 @@
       "emberfall": {
         "name": "Teralis",
         "title": "Teralis el Medio Elfo",
-        "welcome": "Vuelves a encarnar a Teralis. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Teralis. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Teralis era un piloto que buscó a los custodios al otro lado de los canales de servicio inundados. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -319,8 +319,8 @@
       "description": "Orgullosa guerrera, tomó su escudo y condujo al pueblo de los bosques contra la oscuridad. Su valor no flaqueó al guiar a los suyos entre peligros y pérdidas. El pesar no le quebró el ánimo y su firmeza anunció la fuerza que mostrarían en días de desesperación. Su voluntad forjó el destino de un pueblo celoso de su libertad. Su recuerdo arde como una llama que no se apaga e inspira fortaleza entre las ruinas. El nombre de Haleth resuena con orgullo en los relatos de los mortales que se atrevieron a resistir.",
       "emberfall": {
         "name": "Jorva",
-        "title": "Jorva, señora del pueblo de los diques",
-        "welcome": "Vuelves a encarnar a Jorva. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "title": "Jorva, señora del Pueblo de los Diques",
+        "welcome": "Vuelves a encarnar a Jorva. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Jorva construía diques y se negó a abandonar a una comunidad que había quedado aislada. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -328,11 +328,11 @@
       "name": "Hador",
       "title": "Hador el de los Cabellos de Oro",
       "welcome": "Cargas con nobleza, señor de los cabellos de oro cuyo valor forjó el legado de los mortales.",
-      "description": "Las casas más valerosas de los Edain amaban a este noble señor de cabellos de oro. Su estandarte brillaba en el campo de batalla como su valor en la noche. Generoso y fiero, lo unían el honor y la amistad a los señores de los Eldar. Caería luchando y legaría a una estirpe de héroes su coraje imperecedero, con la pena entrelazada con la gloria futura. Hombres y Elfos atesoran su memoria en sus salones. Símbolo del valor de los mortales, desafía a la sombra y su sangre dará forma al destino oculto de Arda.",
+      "description": "Las casas más valerosas de los Edain amaban a este noble señor de cabellos de oro. Su estandarte brillaba en el campo de batalla como su valor en la noche. Generoso y fiero, estaba unido a los señores de los Eldar por el honor y la amistad. Caería luchando y legaría a una estirpe de héroes su coraje imperecedero, con la pena entrelazada con la gloria futura. Hombres y Elfos atesoran su memoria en sus salones. Símbolo del valor de los mortales, desafía a la sombra y su sangre dará forma al destino oculto de Arda.",
       "emberfall": {
         "name": "Garven",
         "title": "Garven el de los Cabellos de Oro",
-        "welcome": "Vuelves a encarnar a Garven. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Garven. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Garven, comandante del puerto, defendió una estrecha calzada elevada durante toda la evacuación. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -344,7 +344,7 @@
       "emberfall": {
         "name": "Drennar",
         "title": "Drennar, señor del destino",
-        "welcome": "Vuelves a encarnar a Drennar. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Drennar. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Drennar era un veterano cuyas decisiones en la guerra de los hornos dejaron un largo rastro de deudas sin pagar. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -356,19 +356,19 @@
       "emberfall": {
         "name": "Orren",
         "title": "Orren, mensajero de Ossan",
-        "welcome": "Vuelves a encarnar a Orren. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Orren. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Orren era un mensajero de las compuertas que trajo una advertencia desde un distrito sellado. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "30": {
       "name": "Húrin",
       "title": "Húrin el Firme",
-      "welcome": "Resistes con valor, el más poderoso de los guerreros mortales. La oscuridad no ha quebrado tu espíritu.",
+      "welcome": "Resistes con valor, tú, el más poderoso de los guerreros mortales. La oscuridad no ha quebrado tu espíritu.",
       "description": "El más poderoso guerrero mortal desafió las tinieblas de Morgoth. Su arrojo en la llanura de Anfauglith resonó más allá de toda desesperación humana. Un destino cruel lo obligó a contemplar la ruina de su familia y de su reino. Su dolor no tuvo igual, pero el tormento incesante no le quebró el espíritu. La amargura y la pena convertida en ira lo llevarían a cometer actos trágicos. Orgulloso y desafiante hasta el final más amargo, Húrin fue una llama firme frente a la oscuridad.",
       "emberfall": {
         "name": "Vardek",
         "title": "Vardek el Firme",
-        "welcome": "Vuelves a encarnar a Vardek. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Vardek. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Vardek era un defensor tenaz que pasó años cautivo junto a los mareógrafos. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -380,19 +380,19 @@
       "emberfall": {
         "name": "Sereth",
         "title": "Sereth del Muelle de Aster",
-        "welcome": "Vuelves a encarnar a Sereth. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Sereth. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Sereth coordinaba las labores de socorro y preparó vías de escape antes de que el consejo creyera en el peligro. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "32": {
-      "name": "Gil Galad",
-      "title": "Gil Galad, Estrella Radiante",
+      "name": "Gil-galad",
+      "title": "Gil-galad, Estrella Radiante",
       "welcome": "Reinas con pulso firme, rey radiante como una estrella. Tu valor brilla en la hora más oscura.",
       "description": "Brillante como una estrella, este heredero de reyes nació de un noble linaje de los Eldar condenado a la desgracia. Recibiría la corona entre las ruinas del fin de la Primera Edad. Con sabiduría y valor condujo a los supervivientes a costas distantes donde reinaría bajo estrellas que palidecían, aún intacto ante las llamas. Nacido en tiempos de agitación y de duelo, mantuvo su ánimo en la oscuridad. Su memoria brillará mucho después del desastre. En el crepúsculo de los Elfos se susurra con esperanza el nombre de Gil-galad.",
       "emberfall": {
         "name": "Zereth",
         "title": "Zereth, Estrella Radiante",
-        "welcome": "Vuelves a encarnar a Zereth. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Zereth. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Zereth era un joven comandante que heredó una flota de transbordadores averiados. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -404,7 +404,7 @@
       "emberfall": {
         "name": "Talvek",
         "title": "Talvek, príncipe del Cercado de Juncos",
-        "welcome": "Vuelves a encarnar a Talvek. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Talvek. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Talvek custodiaba las reservas de los huertos y racionaba las últimas semillas capaces de germinar. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -416,7 +416,7 @@
       "emberfall": {
         "name": "Lysven",
         "title": "Lysven el Trovador",
-        "welcome": "Vuelves a encarnar a Lysven. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Lysven. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Lysven era el archivero que conservó los cantos de calibración. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -428,7 +428,7 @@
       "emberfall": {
         "name": "Meyra",
         "title": "Meyra, reina del Cercado de Juncos",
-        "welcome": "Vuelves a encarnar a Meyra. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Meyra. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Meyra era una especialista en camuflaje que ocultó un asentamiento tras las interferencias de la máquina. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -436,11 +436,11 @@
       "name": "Celegorm",
       "title": "Celegorm el Cazador",
       "welcome": "Cazas sin descanso, príncipe ardiente a quien el orgullo empuja a la traición.",
-      "description": "El impetuoso tercer hijo de Fëanor cazaba en bosques salvajes. La noble belleza del orgulloso príncipe ocultaba ambición y astucia. La lealtad de su perro superaba a la de su amo, cuyo honor ya se ensombrecía. El ansia de joyas y de gloria lo llevaría a la traición. Su persecución implacable enfrentó a hermanos y lo hizo quebrantar los vínculos sagrados del amor y la amistad. El trágico deseo que perdió a Celegorm, el altivo cazador, aún oscurece su recuerdo.",
+      "description": "El impetuoso tercer hijo de Fëanor cazaba en bosques salvajes. La noble belleza del orgulloso príncipe ocultaba ambición y astucia. La lealtad de su perro superaba a la de su amo, cuyo honor ya se ensombrecía. El ansia de joyas y de gloria lo llevaría a la traición. Su persecución implacable enfrentó a hermanos y lo hizo quebrantar los vínculos sagrados del amor y la amistad. El trágico deseo que llevó a la perdición a Celegorm, el altivo cazador, aún oscurece su recuerdo.",
       "emberfall": {
         "name": "Casken",
         "title": "Casken el Cazador",
-        "welcome": "Vuelves a encarnar a Casken. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Casken. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Casken era un cazador de las canteras capaz de seguir una huella bajo una lluvia de ceniza. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -452,7 +452,7 @@
       "emberfall": {
         "name": "Zavrek",
         "title": "Zavrek el Elfo Oscuro",
-        "welcome": "Vuelves a encarnar a Zavrek. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Zavrek. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Zavrek era un metalúrgico solitario que inventó el acero del ocaso y guardó celosamente el secreto de su fabricación. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -464,7 +464,7 @@
       "emberfall": {
         "name": "Kethren",
         "title": "Kethren, el gemelo cazador del Sur",
-        "welcome": "Vuelves a encarnar a Kethren. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Kethren. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Kethren era un cazador de los pantanos acostumbrado a combatir junto a un compañero de confianza. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -476,7 +476,7 @@
       "emberfall": {
         "name": "Kethra",
         "title": "Kethra, el gemelo cazador del Este",
-        "welcome": "Vuelves a encarnar a Kethra. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Kethra. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Kethra era el otro cazador de los pantanos y sincronizaba a la perfección sus movimientos con los de su compañero. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -488,7 +488,7 @@
       "emberfall": {
         "name": "Sivren",
         "title": "Sivren el Trovador",
-        "welcome": "Vuelves a encarnar a Sivren. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Sivren. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Sivren cantaba endechas para mantener vivos los nombres de las tripulaciones perdidas. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -500,7 +500,7 @@
       "emberfall": {
         "name": "Vordek",
         "title": "Vordek el Oscuro",
-        "welcome": "Vuelves a encarnar a Vordek. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Vordek. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Vordek era un intendente que ocultaba sus reservas particulares tras una fachada de generosidad. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -512,7 +512,7 @@
       "emberfall": {
         "name": "Elvren",
         "title": "Elvren de la Cuenca de Vell",
-        "welcome": "Vuelves a encarnar a Elvren. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Elvren. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Elvren volvía del cautiverio con un recuerdo demasiado vivo de los túneles ocupados. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -524,7 +524,7 @@
       "emberfall": {
         "name": "Perya",
         "title": "Perya, la Dama Blanca del Muelle de Aster",
-        "welcome": "Vuelves a encarnar a Perya. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Perya. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Perya recorría los senderos a caballo y prefería las riberas abiertas a la seguridad del recinto. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -536,8 +536,8 @@
       "emberfall": {
         "name": "Sevra",
         "title": "Sevra la Sabia",
-        "welcome": "Vuelves a encarnar a Sevra. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
-        "description": "Sevra, erudita en mareas, estudiaba el precio de prolongar la vida mediante la máquina de retorno. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
+        "welcome": "Vuelves a encarnar a Sevra. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "description": "Sevra, erudita en mareas, estudiaba el precio de prolongar la vida mediante la máquina de recuperación. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "45": {
@@ -548,7 +548,7 @@
       "emberfall": {
         "name": "Mardis",
         "title": "Mardis Drasukun",
-        "welcome": "Vuelves a encarnar a Mardis. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Mardis. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Mardis estaba al frente de un refugio y organizó el suministro de agua y alimentos durante el asedio. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -556,11 +556,11 @@
       "name": "Celebrimbor",
       "title": "Celebrimbor, heredero del Martillo",
       "welcome": "Empuñas las herramientas, brillante herrero de manos diestras, alerta ante la sombra del orgullo.",
-      "description": "Nieto de Fëanor, herrero de gran talento y corazón menos herido por el orgullo, dará forma en plata y oro a destinos todavía ocultos. Vive en la inocencia de la juventud, pero el sino proyecta su sombra sobre cada golpe de martillo. Los anillos de poder que forjará anuncian gloria y peligro. Más noble de corazón que sus antepasados, compartirá aun así su amarga herencia. Su obra moldeará destinos mucho más allá de una vida mortal y la traición empañará su belleza. Se lo recordará como el mayor herrero después de Fëanor y trágico heredero de su arte.",
+      "description": "Nieto de Fëanor, herrero de gran talento y corazón menos herido por el orgullo, dará forma en plata y oro a destinos todavía ocultos. Vive en la inocencia de la juventud, pero el sino proyecta su sombra sobre cada golpe de martillo. Los Anillos de Poder que forjará anuncian gloria y peligro. Más noble de corazón que sus antepasados, compartirá aun así su amarga herencia. Su obra moldeará destinos mucho más allá de una vida mortal y la traición empañará su belleza. Se lo recordará como el mayor herrero después de Fëanor y trágico heredero de su arte.",
       "emberfall": {
         "name": "Ferrik",
         "title": "Ferrik, heredero del Martillo",
-        "welcome": "Vuelves a encarnar a Ferrik. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Ferrik. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Ferrik era un joven jefe de taller que reconstruía herramientas con piezas rescatadas de los escombros. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -572,19 +572,19 @@
       "emberfall": {
         "name": "Tavrek",
         "title": "Tavrek el de los Ojos de Fuego",
-        "welcome": "Vuelves a encarnar a Tavrek. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Tavrek. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Tavrek era un centinela de las tierras altas que vigilaba los accesos a los hornos. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
     "48": {
       "name": "Angrod",
       "title": "Angrod, mensajero del Norte",
-      "welcome": "Guardián de las fronteras del norte, trajiste duras noticias y soportaste vigilias aún más duras. Ambas te servirán allá abajo.",
+      "welcome": "Guardián de las fronteras del Norte, trajiste duras noticias y soportaste vigilias aún más duras. Ambas te servirán allá abajo.",
       "description": "Firme tercer hijo de Finarfin y atento guardián de las fronteras del Norte, acercó con su consejo a las casas divididas de los Noldor y los Sindar. Anunció en las salas custodiadas de Thingol la llegada de los exiliados y habló sin rodeos de la matanza entre parientes que otros habrían ocultado. Junto a Aegnor defendió Dorthonion durante los largos años de asedio. Cuando las llamas de la Bragollach barrieron los pinos, cayó junto a su hermano. Angrod, fiel de palabra y de espada, acabó su guardia entre fuego y dolor.",
       "emberfall": {
         "name": "Tavrik",
         "title": "Tavrik, mensajero del Norte",
-        "welcome": "Vuelves a encarnar a Tavrik. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Tavrik. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Tavrik era el segundo centinela y mantenía encendidas las hogueras de aviso. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -596,7 +596,7 @@
       "emberfall": {
         "name": "Orsel",
         "title": "Orsel, rey de la Cuenca de Vell",
-        "welcome": "Vuelves a encarnar a Orsel. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Orsel. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Orsel era un administrador prudente al que se había confiado la supervivencia de la cuenca baja. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     },
@@ -608,7 +608,7 @@
       "emberfall": {
         "name": "Dravik",
         "title": "Dravik el Inmortal",
-        "welcome": "Vuelves a encarnar a Dravik. La cámara de la memoria no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
+        "welcome": "Vuelves a encarnar a Dravik. La cámara de recuperación no puede devolverte todos tus recuerdos, pero tus manos expertas están listas.",
         "description": "Dravik era un albañil de las profundidades cuyas marcas de taller se convirtieron en la carta fundacional de una ciudad que perduraría. En la Bóveda de Karth, las habilidades de aquella vida pueden ayudarte a recuperar las semillas del alba. Cada decisión que tomes por el camino es tuya."
       }
     }

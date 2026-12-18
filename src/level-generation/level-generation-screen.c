@@ -67,67 +67,25 @@ void level_gen_screen_build_generated_summary(char* quest_buf,
     size_t quest_buflen, char* roulette_buf, size_t roulette_buflen,
     char* giver_buf, size_t giver_buflen, char* gv_buf, size_t gv_buflen);
 
+/* Term_addstr stores one byte per cell. Measure the visual width for
+ * centering only, and never split an encoded character at the edge. */
 int level_gen_screen_utf8_prefix_len(cptr text, int max_cols)
 {
-    int bytes = 0;
-    int cols = 0;
-
-    if (!text || max_cols <= 0)
-        return 0;
-
-    while (text[bytes])
-    {
-        int char_len = utf8_sequence_len(text + bytes);
-        int char_width;
-
-        if (char_len <= 0)
-            break;
-
-        char_width = utf8_display_width_n(text + bytes, char_len);
-        if (char_width > 0 && cols + char_width > max_cols)
-            break;
-
-        cols += char_width;
-        bytes += char_len;
-    }
-
-    return bytes;
+    if (!text || max_cols <= 0) return 0;
+    return utf8_safe_prefix_len(text, MIN((int)strlen(text), max_cols));
 }
 
 void level_gen_screen_fit_text(char* buf, size_t buflen, cptr text,
     int max_chars)
 {
-    if (!buflen)
-        return;
-
-    if (!text)
-        text = "";
-
-    if (max_chars <= 0)
-    {
-        buf[0] = '\0';
-    }
-    else if (utf8_display_width_n(text, (int)strlen(text)) <= max_chars)
-    {
-        SDL_strlcpy(buf, text, buflen);
-    }
-    else if (max_chars <= 3)
-    {
-        int copy_len = level_gen_screen_utf8_prefix_len(text, max_chars);
-        if (copy_len >= (int)buflen)
-            copy_len = (int)buflen - 1;
-        SDL_memcpy(buf, text, (size_t)copy_len);
-        buf[copy_len] = '\0';
-    }
-    else
-    {
-        int copy_len = level_gen_screen_utf8_prefix_len(text, max_chars - 3);
-        if (copy_len >= (int)buflen)
-            copy_len = (int)buflen - 1;
-        SDL_memcpy(buf, text, (size_t)copy_len);
-        buf[copy_len] = '\0';
-        SDL_strlcat(buf, "...", buflen);
-    }
+    if (!buflen) return;
+    if (!text) text = "";
+    int room = MAX(0, MIN(max_chars, (int)buflen - 1));
+    bool shorten = room > 3 && (int)strlen(text) > room;
+    int bytes = level_gen_screen_utf8_prefix_len(text, room - (shorten ? 3 : 0));
+    memcpy(buf, text, bytes);
+    buf[bytes] = '\0';
+    if (shorten) SDL_strlcat(buf, "...", buflen);
 }
 
 void level_gen_screen_put_centered(int row, byte attr, cptr text)
@@ -143,8 +101,7 @@ void level_gen_screen_put_centered(int row, byte attr, cptr text)
 
     level_gen_screen_fit_text(buf, sizeof(buf), ui_text(text), MAX(1, wid - 2));
     col = (wid - utf8_display_width_n(buf, (int)strlen(buf))) / 2;
-    if (col < 0)
-        col = 0;
+    col = MAX(0, MIN(col, wid - (int)strlen(buf)));
 
     Term_putstr(col, row, -1, attr, buf);
 }
@@ -178,7 +135,6 @@ int level_gen_screen_print_wrapped(int row, int col, int width,
         const char* next_p;
         const char* last_space = NULL;
         int copy_len;
-        int cols = 0;
 
         while (*p == ' ')
             p++;
@@ -192,13 +148,7 @@ int level_gen_screen_print_wrapped(int row, int col, int width,
         while (*line_end && *line_end != '\n')
         {
             int char_len = utf8_sequence_len(line_end);
-            int char_width;
-
-            if (char_len <= 0)
-                break;
-
-            char_width = utf8_display_width_n(line_end, char_len);
-            if (char_width > 0 && cols + char_width > width)
+            if (char_len <= 0 || line_end - start + char_len > width)
             {
                 break;
             }
@@ -206,7 +156,6 @@ int level_gen_screen_print_wrapped(int row, int col, int width,
             if (*line_end == ' ')
                 last_space = line_end;
 
-            cols += char_width;
             line_end += char_len;
         }
 
@@ -290,7 +239,6 @@ int level_gen_screen_count_wrapped_lines(int width, int max_lines,
         const char* start;
         const char* line_end;
         const char* last_space = NULL;
-        int cols = 0;
 
         while (*p == ' ')
             p++;
@@ -304,19 +252,12 @@ int level_gen_screen_count_wrapped_lines(int width, int max_lines,
         while (*line_end && *line_end != '\n')
         {
             int char_len = utf8_sequence_len(line_end);
-            int char_width;
-
-            if (char_len <= 0)
-                break;
-
-            char_width = utf8_display_width_n(line_end, char_len);
-            if (char_width > 0 && cols + char_width > width)
+            if (char_len <= 0 || line_end - start + char_len > width)
                 break;
 
             if (*line_end == ' ')
                 last_space = line_end;
 
-            cols += char_width;
             line_end += char_len;
         }
 
@@ -342,9 +283,14 @@ int level_gen_screen_count_wrapped_lines(int width, int max_lines,
 void level_gen_screen_format_depth_label(char* buf, size_t buflen)
 {
     if (!p_ptr || p_ptr->depth <= 0)
-        SDL_strlcpy(buf, "The Gates of Angband", buflen);
+        SDL_utf8strlcpy(buf, ui_text("The Gates of Angband"), buflen);
     else
-        strnfmt(buf, buflen, "%d ft.", p_ptr->depth * 50);
+    {
+        /* Localize the unit before inserting the depth. Neither the user
+         * screen nor the debug summary can look up an expanded number. */
+        cptr unit = streq(ui_language(), "en") ? "%d ft." : ui_text("%d feet");
+        strnfmt(buf, buflen, unit, p_ptr->depth * 50);
+    }
 }
 
 bool level_gen_screen_capture_category(cptr category)
@@ -540,7 +486,7 @@ const char* level_gen_debug_quest_name(int quest_id)
     case QUEST_ID_NIENA:
         return "Nienna, Lady of Pity";
     case QUEST_ID_OROME:
-        return "Oromë the Hunter";
+        return "Oromë, the Great Hunter";
     case QUEST_ID_VARDA:
         return "Varda, Lady of the Stars";
     default:
@@ -603,6 +549,13 @@ void level_gen_debug_build_failure_reason(char* buf, size_t buflen,
         SDL_strlcpy(buf, reason ? reason : ui_text("Generation failed."), buflen);
 }
 
+/* Keep the underlying generation log canonical. Only translate the
+ * labels and named places or quests on the live progress screen. */
+static void level_gen_screen_field(char* out, size_t size, cptr label, cptr value)
+{
+    strnfmt(out, size, ui_text(label), ui_text(value));
+}
+
 void level_gen_screen_build_generated_summary(char* quest_buf,
     size_t quest_buflen, char* roulette_buf, size_t roulette_buflen,
     char* giver_buf, size_t giver_buflen, char* gv_buf, size_t gv_buflen)
@@ -611,25 +564,25 @@ void level_gen_screen_build_generated_summary(char* quest_buf,
     const char* roulette_name = level_gen_debug_quest_name(roulette_winner);
 
     if (level_gen_debug_active_quest_vault_name[0])
-        strnfmt(quest_buf, quest_buflen, "Quest vaults: 1 (%s)",
+        level_gen_screen_field(quest_buf, quest_buflen, "Quest vaults: 1 (%s)",
             level_gen_debug_active_quest_vault_name);
     else
         SDL_strlcpy(quest_buf, ui_text("Quest vaults: 0"), quest_buflen);
 
     if (roulette_name && roulette_name[0])
-        strnfmt(roulette_buf, roulette_buflen, "Roulette winner: %s",
-            roulette_name);
+        level_gen_screen_field(roulette_buf, roulette_buflen, "Roulette winner: %s",
+            ui_story_text(roulette_name));
     else
         SDL_strlcpy(roulette_buf, ui_text("Roulette winner: none"), roulette_buflen);
 
     if (level_gen_debug_questgiver_name[0])
-        strnfmt(giver_buf, giver_buflen, "Quest giver spawned: 1 (%s)",
-            level_gen_debug_questgiver_name);
+        level_gen_screen_field(giver_buf, giver_buflen, "Quest giver spawned: 1 (%s)",
+            ui_story_text(level_gen_debug_questgiver_name));
     else
         SDL_strlcpy(giver_buf, ui_text("Quest giver spawned: 0"), giver_buflen);
 
     if (g_vault_name[0])
-        strnfmt(gv_buf, gv_buflen, "Greater vaults: 1 (%s)", g_vault_name);
+        level_gen_screen_field(gv_buf, gv_buflen, "Greater vaults: 1 (%s)", g_vault_name);
     else
         SDL_strlcpy(gv_buf, ui_text("Greater vaults: 0"), gv_buflen);
 }
@@ -781,22 +734,24 @@ void level_gen_screen_draw_debug(int wid, int hgt)
 
     level_gen_screen_put_centered(0, TERM_L_BLUE, "Level Generation Debug");
 
-    strnfmt(buf, sizeof(buf), "%s | attempts %d | retries %d | %s",
+    cptr progress = "%s | attempts %d | retries %d | %s";
+    bool done = level_gen_screen.stage == LEVEL_GEN_STAGE_DONE;
+    strnfmt(buf, sizeof(buf), ui_text(progress),
         level_gen_screen.depth_label,
         MAX(level_gen_screen.attempt, 1),
         level_gen_screen.total_failures,
-        (level_gen_screen.stage == LEVEL_GEN_STAGE_DONE) ? "ready" : "running");
-    level_gen_screen_put_fitted(1, 1, width, TERM_L_WHITE, buf);
+        ui_text(done ? "ready" : "running"));
+    level_gen_screen_print_wrapped(1, 1, width, split ? 1 : 2, TERM_L_WHITE, buf);
 
     if (level_gen_debug_active_quest_vault_name[0])
     {
-        strnfmt(qv_status_buf, sizeof(qv_status_buf), "Quest vault status: %s",
+        level_gen_screen_field(qv_status_buf, sizeof(qv_status_buf), "Quest vault status: %s",
             level_gen_debug_active_quest_vault_name);
     }
     else if (level_gen_screen.stage != LEVEL_GEN_STAGE_DONE
         && level_gen_screen.last_quest_vault_failure[0])
     {
-        strnfmt(qv_status_buf, sizeof(qv_status_buf), "Quest vault status: %s",
+        level_gen_screen_field(qv_status_buf, sizeof(qv_status_buf), "Quest vault status: %s",
             level_gen_screen.last_quest_vault_failure);
     }
     else
@@ -809,6 +764,14 @@ void level_gen_screen_draw_debug(int wid, int hgt)
     level_gen_screen_build_generated_summary(quest_buf, sizeof(quest_buf),
         roulette_buf, sizeof(roulette_buf), giver_buf, sizeof(giver_buf),
         gv_buf, sizeof(gv_buf));
+
+    char stage[256], current[256], last_retry[256];
+    level_gen_screen_field(stage, sizeof(stage), "Stage: %s",
+        done ? "Complete" : level_gen_stage_debug_labels[level_gen_screen.stage]);
+    level_gen_screen_field(current, sizeof(current), "Current: %s",
+        level_gen_screen.detail_text[0] ? level_gen_screen.detail_text : "(waiting)");
+    level_gen_screen_field(last_retry, sizeof(last_retry), "Last retry: %s",
+        level_gen_screen.last_failure[0] ? level_gen_screen.last_failure : "(none)");
 
     if (split)
     {
@@ -831,23 +794,11 @@ void level_gen_screen_draw_debug(int wid, int hgt)
         level_gen_screen_put_fitted(right_col, 2, right_w, TERM_L_BLUE,
             "Recent generation events:");
 
-        strnfmt(buf, sizeof(buf), "Stage: %s",
-            (level_gen_screen.stage == LEVEL_GEN_STAGE_DONE)
-                ? "Complete"
-                : level_gen_stage_debug_labels[level_gen_screen.stage]);
-        level_gen_screen_put_fitted(left_col, left_row++, left_w, TERM_YELLOW, buf);
-
-        strnfmt(buf, sizeof(buf), "Current: %s",
-            level_gen_screen.detail_text[0] ? level_gen_screen.detail_text
-                                            : "(waiting)");
+        level_gen_screen_put_fitted(left_col, left_row++, left_w, TERM_YELLOW, stage);
         left_row += level_gen_screen_print_wrapped(
-            left_row, left_col, left_w, 2, TERM_SLATE, buf);
-
-        strnfmt(buf, sizeof(buf), "Last retry: %s",
-            level_gen_screen.last_failure[0] ? level_gen_screen.last_failure
-                                             : "(none)");
+            left_row, left_col, left_w, 2, TERM_SLATE, current);
         left_row += level_gen_screen_print_wrapped(
-            left_row, left_col, left_w, 3, TERM_ORANGE, buf);
+            left_row, left_col, left_w, 3, TERM_ORANGE, last_retry);
 
         if (left_row < footer_row)
         {
@@ -940,21 +891,9 @@ void level_gen_screen_draw_debug(int wid, int hgt)
         int recent_lines;
         int remaining;
 
-        strnfmt(buf, sizeof(buf), "Stage: %s",
-            (level_gen_screen.stage == LEVEL_GEN_STAGE_DONE)
-                ? "Complete"
-                : level_gen_stage_debug_labels[level_gen_screen.stage]);
-        level_gen_screen_put_fitted(1, row++, width, TERM_YELLOW, buf);
-
-        strnfmt(buf, sizeof(buf), "Current: %s",
-            level_gen_screen.detail_text[0] ? level_gen_screen.detail_text
-                                            : "(waiting)");
-        row += level_gen_screen_print_wrapped(row, 1, width, 2, TERM_SLATE, buf);
-
-        strnfmt(buf, sizeof(buf), "Last retry: %s",
-            level_gen_screen.last_failure[0] ? level_gen_screen.last_failure
-                                             : "(none)");
-        row += level_gen_screen_print_wrapped(row, 1, width, 2, TERM_ORANGE, buf);
+        level_gen_screen_put_fitted(1, row++, width, TERM_YELLOW, stage);
+        row += level_gen_screen_print_wrapped(row, 1, width, 2, TERM_SLATE, current);
+        row += level_gen_screen_print_wrapped(row, 1, width, 2, TERM_ORANGE, last_retry);
 
         if (row < footer_row)
         {

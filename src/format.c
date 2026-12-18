@@ -13,10 +13,101 @@ static void capitalize_initial(char* text)
 {
     unsigned char* p = (unsigned char*)text;
     while (*p && *p < 0x80 && isspace(*p)) ++p;
-    if (*p < 0x80)
-        *p = (unsigned char)toupper(*p);
-    else
-        utf8_cyrillic_initial_case((char*)p, true);
+    utf8_initial_case((char*)p, true);
+}
+
+/* Korean particles depend on the sound at the end of the substituted
+ * name. An inventory label can include a quantity, stats and inscriptions.
+ * Ignore trailing annotations when determining the final syllable. */
+enum korean_ending { KOREAN_VOWEL, KOREAN_CONSONANT, KOREAN_RIEUL };
+
+static enum korean_ending korean_word_ending(cptr word)
+{
+    const unsigned char* text = (const unsigned char*)word;
+    size_t n = strlen(word);
+    while (n > 0)
+    {
+        unsigned char c = text[n - 1];
+        if (c == ')' || c == ']' || c == '}' || c == '>')
+        {
+            unsigned char open = c == ')' ? '(' : c == ']' ? '[' : c == '}' ? '{' : '<';
+            size_t i = n - 1;
+            while (i && text[i - 1] != open) --i;
+            if (i > 1 && text[i - 2] == ' ')
+            {
+                n = i - 2;
+                continue;
+            }
+        }
+        if (c < 0x80)
+        {
+            if (isspace(c) || strchr("'\")]}>,.!?", c)) { --n; continue; }
+            /* Sino-Korean digits and spelled-out Latin button names. */
+            if (strchr("178LlRr", c)) return KOREAN_RIEUL;
+            if (strchr("036MmNn", c)) return KOREAN_CONSONANT;
+            return KOREAN_VOWEL;
+        }
+        if (n < 3 || (text[n - 3] & 0xf0) != 0xe0
+            || (text[n - 2] & 0xc0) != 0x80 || (c & 0xc0) != 0x80)
+            break;
+        unsigned cp = ((text[n - 3] & 15u) << 12) | ((text[n - 2] & 63u) << 6)
+            | (c & 63u);
+        if (cp == 0x2019 || cp == 0x201d || cp == 0x300d || cp == 0x300f)
+        {
+            n -= 3;
+            continue;
+        }
+        if (cp >= 0xac00 && cp <= 0xd7a3)
+        {
+            unsigned final = (cp - 0xac00) % 28;
+            if (final == 8) return KOREAN_RIEUL;
+            if (final) return KOREAN_CONSONANT;
+        }
+        break;
+    }
+    return KOREAN_VOWEL;
+}
+
+/* Recognize the paired spellings only in the format literal immediately
+ * following a field. Never rewrite a player's name or a saved inscription. */
+cptr format_append_particle(char* dest, size_t size, size_t* used,
+    cptr next, cptr word)
+{
+    static const struct { cptr pair, consonant, vowel; } forms[] = {
+        { "이(가)", "이", "가" }, { "을(를)", "을", "를" },
+        { "은(는)", "은", "는" }, { "와(과)", "과", "와" },
+        { "과(와)", "과", "와" }, { "(이)라", "이라", "라" },
+        { "(으)로", "으로", "로" },
+    };
+    cptr after = next;
+    while (*after == '\'' || *after == '"' || *after == ']' || *after == ')')
+        ++after;
+    if ((unsigned char)*after >= 0x80 && (!strncmp(after, "’", 3)
+            || !strncmp(after, "”", 3) || !strncmp(after, "」", 3)))
+        after += 3;
+    if ((unsigned char)*after != 0xec && (unsigned char)*after != 0xea
+        && !(*after == '(' && (unsigned char)after[1] == 0xec))
+        return next;
+
+    for (size_t i = 0; i < sizeof(forms) / sizeof(*forms); ++i)
+    {
+        size_t length = strlen(forms[i].pair);
+        if (strncmp(after, forms[i].pair, length)) continue;
+        enum korean_ending final = korean_word_ending(word);
+        bool vowel = final == KOREAN_VOWEL
+            || (final == KOREAN_RIEUL && !strcmp(forms[i].pair, "(으)로"));
+        cptr part = vowel ? forms[i].vowel : forms[i].consonant;
+        size_t close = (size_t)(after - next);
+        size_t bytes = strlen(part);
+        if (*used >= size || close + bytes >= size - *used)
+            return "";
+        memcpy(dest + *used, next, close);
+        memcpy(dest + *used + close, part, bytes);
+        *used += close + bytes;
+        dest[*used] = '\0';
+        return after + length;
+    }
+    return next;
 }
 
 /*
@@ -139,6 +230,21 @@ size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp)
             cptr arg = va_arg(vp, cptr);
             if (!arg)
                 arg = "";
+            /* A single localized paragraph may exceed the numeric scratch
+             * buffer. For unpadded strings the caller's capacity is the only
+             * limit. Copy first so capitalisation never edits the argument. */
+            if (q == 2)
+            {
+                char* field = buf + n;
+                size_t len = 0;
+                while (len < max - n - 1 && arg[len]) ++len;
+                memmove(field, arg, len);
+                field[len] = '\0';
+                if (do_xtra) capitalize_initial(field);
+                n += len;
+                s = format_append_particle(buf, max, &n, s, field);
+                continue;
+            }
             if (aux[q - 1] != 's')
                 aux[q - 1] = 's';
             (void)snprintf(tmp, sizeof(tmp), aux, arg);
@@ -185,6 +291,8 @@ size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp)
                 break;
             buf[n++] = tmp[q];
         }
+
+        s = format_append_particle(buf, max, &n, s, tmp);
     }
 }
 

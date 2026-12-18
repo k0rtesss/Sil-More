@@ -10,6 +10,8 @@ from check_new_monsters import BUILD, HARNESS, ROOT
 OUT = ROOT / "scripts/output/staff-channel-actions"
 
 CHECKS = r'''
+#include "ui/ui-language.h"
+
 static const int raw_charge = CHANNELING_CHARGE_MULTIPLIER;
 static bool accept_channel;
 static int channel_prompts;
@@ -17,7 +19,12 @@ static int description_footers;
 
 bool __wrap_get_check(cptr prompt)
 {
-    assert(strncmp(prompt, "Channel ", 8) == 0);
+    if (streq(ui_language(), "ru"))
+    {
+        assert(streq(prompt, "Перенести заряды из «Посох величия» в «Посох величия» (всего зарядов: 2)?"));
+    }
+    else
+        assert(strncmp(prompt, "Channel ", 8) == 0);
     channel_prompts++;
     return accept_channel;
 }
@@ -52,10 +59,10 @@ static void reset_action(bool accept)
     description_footers = 0;
 }
 
-static int prepare_staffs(object_storage_type storage)
+static int prepare_staffs(object_storage_type storage, int sval)
 {
     object_type donor;
-    int kind = lookup_kind(TV_STAFF, SV_STAFF_IMPRISONMENT);
+    int kind = lookup_kind(TV_STAFF, sval);
     assert(kind > 0);
 
     reset_map(5);
@@ -125,7 +132,7 @@ static void check_success(int floor, int expected_raw_charge)
 
 static void check_available(void)
 {
-    int floor = prepare_staffs(OBJECT_STORAGE_PACK);
+    int floor = prepare_staffs(OBJECT_STORAGE_PACK, SV_STAFF_IMPRISONMENT);
     check_actions(floor, true, true);
     (void)floor_context_perform_action(-floor, FLOOR_CONTEXT_ACTION_DETAILS);
     assert(description_footers == 1);
@@ -136,7 +143,7 @@ static void check_available(void)
     check_success(floor, 2 * raw_charge);
     puts("Floor description exposes Channel and pickup separately; cancel and context shortcut PASS.");
 
-    floor = prepare_staffs(OBJECT_STORAGE_HARNESS);
+    floor = prepare_staffs(OBJECT_STORAGE_HARNESS, SV_STAFF_IMPRISONMENT);
     do_cmd_use_item_by_index(-floor);
     check_cancel(floor);
     reset_action(true);
@@ -145,9 +152,22 @@ static void check_available(void)
     puts("Direct Use channels into a Harness staff and preserves the floor item on No PASS.");
 }
 
+static void check_russian_prompt(void)
+{
+    int floor = prepare_staffs(OBJECT_STORAGE_PACK, SV_STAFF_MAJESTY);
+    ANGBAND_DIR_HELP = getenv("CHANNEL_TEST_HELP");
+    ui_set_language("ru");
+    item_set_language("ru");
+    assert(streq(ui_language(), "ru"));
+    object_aware(&inventory[0]);
+    do_cmd_use_item_by_index(-floor);
+    check_cancel(floor);
+    puts("Russian Channel prompt includes both staff names and charge total PASS.");
+}
+
 static void check_unavailable(void)
 {
-    int floor = prepare_staffs(OBJECT_STORAGE_PACK);
+    int floor = prepare_staffs(OBJECT_STORAGE_PACK, SV_STAFF_IMPRISONMENT);
     object_type* donor = &o_list[floor];
     object_type target = inventory[0];
 
@@ -194,7 +214,7 @@ def main():
         prefix + CHECKS + "int main(int argc,char** argv)"
         + init.split("    check_templates();", 1)[0]
         + "    assert(init_flavor_info()==0); flavor_init();\n"
-        + "    check_available(); check_unavailable();\n"
+        + "    check_available(); check_unavailable(); check_russian_prompt();\n"
         + "    SDL_Quit(); return 0;\n}\n",
         encoding="utf-8",
     )
@@ -206,6 +226,7 @@ def main():
         encoding="utf-8",
     )
     env = os.environ.copy()
+    env["CHANNEL_TEST_HELP"] = str(ROOT / "lib/help")
     env["PATH"] = os.pathsep.join([
         *(str(BUILD / "_deps" / dep) for dep in ("SDL", "SDL_ttf", "SDL_image", "SDL_mixer")),
         "C:/msys64/mingw64/bin", "C:/msys64/usr/bin", env["PATH"],

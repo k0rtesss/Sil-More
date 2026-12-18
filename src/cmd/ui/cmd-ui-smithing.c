@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "ui/ui-language.h"
+#include "ui/character-dump.h"
 #include "object/object-difficulty.h"
 #include "object/object-info.h"
 #include "cave/cave-events.h"
@@ -364,7 +365,7 @@ static bool smith_ui_wrap_next(cptr* cursor, int width, char* line, size_t size)
     {
         int space = take;
         while (space > 0 && !isspace((unsigned char)text[space])) space--;
-        if (space > 0) take = space;
+        take = utf8_wrap_boundary(text, limit, take, space);
     }
     memcpy(line, text, take);
     line[take] = '\0';
@@ -3292,8 +3293,10 @@ static void smith_append_volume_effect(char* text, size_t size, int from, int to
 {
     if (from == to) return;
     size_t used = strlen(text);
-    strnfcat(text, size, &used, "%s%s %d.%d → %d.%d qt.", used ? " " : "",
-        ui_text("Volume per item"), from / 10, from % 10, to / 10, to % 10);
+    strnfcat(text, size, &used, "%s%s %s →", used ? " " : "",
+        ui_text("Volume per item"), format(ui_text("%d.%1d"), from / 10, from % 10));
+    strnfcat(text, size, &used, ui_text(" %d.%d qt"), to / 10, to % 10);
+    strnfcat(text, size, &used, ".");
 }
 
 static int smith_sheet_order_heading(int x, int row, int width, int space, bool draft)
@@ -3640,7 +3643,7 @@ static cptr smith_browser_label(cptr name, int width)
 }
 
 static int smith_browser_label_rows(const smith_picker_grid* grid,
-    const smith_picker_entry* entries, int count)
+    const smith_picker_entry* entries, int count, bool* splits_word)
 {
     /* Measure with a shortcut if an entry can have one while scrolling. */
     int width = smith_sheet_choice_layout(grid, 0, true).text_width;
@@ -3650,6 +3653,20 @@ static int smith_browser_label_rows(const smith_picker_grid* grid,
         cptr name = smith_browser_label(entries[i].name, width);
         int needed = smith_sheet_field_rows((smith_field_text){ name, "" }, width);
         rows = MAX(rows, needed);
+        if (splits_word && !*splits_word && needed > 1)
+        {
+            for (cptr word = name; *word; )
+            {
+                int bytes = (int)strcspn(word, " \t\r\n");
+                if (smith_text_prefix(word, bytes, width) < bytes)
+                {
+                    *splits_word = true;
+                    break;
+                }
+                word += bytes;
+                while (isspace((unsigned char)*word)) word++;
+            }
+        }
     }
     return rows;
 }
@@ -3662,13 +3679,16 @@ static smith_picker_grid smith_browser_grid(const smith_sheet_layout* sheet,
     smith_picker_grid grid = smith_sheet_grid(sheet, count, columns, first, sheet->list_end);
     /* A draft marker must never rearrange the list, move a shortcut or
      * change the scroll range when the player returns from Design. */
-    int rows = smith_browser_label_rows(&grid, entries, count);
-    /* A long material name can need a third line even on the SDL grid.
-     * Keep two columns only if they still show more complete items. */
-    if (columns > 1 && rows > MIN(2, height))
+    bool splits_word = false;
+    int rows = smith_browser_label_rows(&grid, entries, count,
+        columns > 1 && smith_grid_text && language_has_full_translation(item_language())
+            ? &splits_word : NULL);
+    /* A long material name may need a third line, or split a compound
+     * mid-word. Prefer whole words if the wider list is just as usable. */
+    if (columns > 1 && (rows > MIN(2, height) || splits_word))
     {
         smith_picker_grid wide = smith_sheet_grid(sheet, count, 1, first, sheet->list_end);
-        int wide_rows = smith_browser_label_rows(&wide, entries, count);
+        int wide_rows = smith_browser_label_rows(&wide, entries, count, NULL);
         int visible = columns * (height / MAX(rows, grid.stride));
         int wide_visible = height / MAX(wide_rows, wide.stride);
         if (!smith_grid_text || MIN(count, visible) <= MIN(count, wide_visible))
@@ -5187,6 +5207,11 @@ static bool smith_kind_has_property(const object_type* item,
     return (flags[property->flagset] & property->flag) != 0;
 }
 
+static bool smith_is_war_hammer(const object_type* item)
+{
+    return item->tval == TV_HAFTED && item->sval == SV_WAR_HAMMER;
+}
+
 static bool smith_property_applicable(const smithing_flag_desc* property,
     const object_type* item)
 {
@@ -5204,7 +5229,7 @@ static bool smith_property_applicable(const smithing_flag_desc* property,
     /* Warhammers-only: Smithing bonus requires Brand Fire on the same item. */
     if (property->flagset == 1 && property->flag == TR1_SMT)
     {
-        if (item->tval != TV_HAFTED || item->sval != SV_WAR_HAMMER)
+        if (!smith_is_war_hammer(item))
             return false;
         u32b f1, f2, f3;
         object_flags(item, &f1, &f2, &f3);
@@ -5292,7 +5317,7 @@ int artefact_flag_menu_aux(int category, int* highlight)
     struct property_row {
         const smithing_flag_desc* property;
         const smith_number_card* number;
-        bool inherent, added;
+        bool inherent, added, needs_fire_brand;
         byte attr;
     } rows[MAX_SMITHING_FLAGS];
     int num = 0;
@@ -5309,18 +5334,25 @@ int artefact_flag_menu_aux(int category, int* highlight)
 
         bool inherent = smith_kind_has_property(smith_o_ptr, property);
         bool added = !inherent && smith_artefact_has_property(smith2_a_ptr, property);
+        bool needs_fire_brand = false;
         if (!inherent && !added && !smith_property_applicable(property, smith_o_ptr))
-            continue;
+        {
+            if (property->flagset != 1 || property->flag != TR1_SMT
+                || !smith_is_war_hammer(smith_o_ptr))
+                continue;
+            needs_fire_brand = true;
+        }
 
         struct property_row* row = &rows[num++];
         *row = (struct property_row){ .property = property,
-            .inherent = inherent, .added = added, .attr = TERM_L_BLUE };
+            .inherent = inherent, .added = added, .needs_fire_brand = needs_fire_brand,
+            .attr = needs_fire_brand ? TERM_SLATE : TERM_L_BLUE };
         if ((inherent || added) && property->flagset == 1)
         {
             for (int j = 0; j < bonus_count; j++)
                 if (bonuses[j].flags & property->flag) row->number = &bonuses[j];
         }
-        if (!inherent && !added)
+        if (!inherent && !added && !needs_fire_brand)
         {
             add_artefact_flag(property->flag, property->flagset);
             row->attr = smith_artifice_option_color(smith_o_ptr);
@@ -5345,7 +5377,7 @@ int artefact_flag_menu_aux(int category, int* highlight)
                 ? ui_text("Remove") : remove_label;
         }
     }
-    else if (selected && !selected->inherent)
+    else if (selected && !selected->inherent && !selected->needs_fire_brand)
         verb = selected->added ? ui_text("Remove") : ui_text("Add");
 
     char section[192];
@@ -5363,18 +5395,25 @@ int artefact_flag_menu_aux(int category, int* highlight)
     for (int i = grid.top; i < num && i < grid.top + grid.visible; i++)
     {
         const struct property_row* row = &rows[i];
-        cptr value = row->number ? row->number->value : row->inherent ? ui_text("Built in")
+        cptr value = row->needs_fire_brand ? ui_text("Locked")
+            : row->number ? row->number->value : row->inherent ? ui_text("Built in")
             : row->added ? ui_text("Added") : "";
         smith_sheet_choice(&sheet, &grid, i, i + 1, i, ui_text(row->property->desc),
             value, NULL, smith_artifice_highlight(*highlight == i + 1, row->attr), row->attr);
     }
 
     const smithing_flag_desc* property = selected->property;
-    if (!selected->inherent && !selected->added)
-        add_artefact_flag(property->flag, property->flagset);
     char effects[sizeof(smith_description.text)];
-    smith_flag_effect_text(smith_o_ptr, property->flagset, property->flag,
-        effects, sizeof(effects));
+    if (selected->needs_fire_brand)
+        strnfmt(effects, sizeof(effects), "%s %s (%s).", ui_text("Requires"),
+            ui_text("Brand with Fire"), ui_text("Slays"));
+    else
+    {
+        if (!selected->inherent && !selected->added)
+            add_artefact_flag(property->flag, property->flagset);
+        smith_flag_effect_text(smith_o_ptr, property->flagset, property->flag,
+            effects, sizeof(effects));
+    }
     if (!*effects && selected->number)
         strnfmt(effects, sizeof(effects), "%s %s.", selected->number->label,
             selected->number->value);
@@ -5397,6 +5436,8 @@ int artefact_flag_menu_aux(int category, int* highlight)
     if (ch == '\r' || ch == '\n' || ch == ' ' || ch == '6' || ch == '-')
     {
         selected = &rows[*highlight - 1];
+        if (selected->needs_fire_brand)
+            return 0;
         property = selected->property;
         if (ch != '-' && selected->number && selected->number->editable)
         {
@@ -6559,16 +6600,20 @@ static void smith_format_artifice_count(char* out, size_t size, smith_artifice_c
     bool ability, bool compact)
 {
     int total = count.available;
-    bool three_forms = streq(ui_language(), "ru") || streq(ui_language(), "uk");
+    bool east_slavic = streq(ui_language(), "ru") || streq(ui_language(), "uk");
+    bool polish = streq(ui_language(), "pl");
     if (compact)
         strnfmt(out, size, "%d / %d", count.added, total);
-    else if (three_forms && (total % 10 == 0 || total % 10 >= 5
-        || (total % 100 >= 11 && total % 100 <= 14)))
+    else if ((streq(ui_language(), "cs") && (total == 0 || total >= 5))
+        || ((east_slavic || polish) && (total % 10 == 0 || total % 10 >= 5
+            || (total % 100 >= 11 && total % 100 <= 14)))
+        || (polish && total > 1 && total % 10 == 1)
+        || language_count_needs_de(ui_language(), total))
         strnfmt(out, size, ability ? ui_text("%d / %d abilities") : ui_text("%d / %d properties"),
             count.added, total);
     else
     {
-        bool singular = three_forms ? total % 10 == 1 : total == 1;
+        bool singular = east_slavic ? total % 10 == 1 : total == 1;
         cptr unit = ability ? (singular ? ui_text(" ability") : ui_text(" abilities"))
                             : (singular ? ui_text(" property") : ui_text(" properties"));
         strnfmt(out, size, "%d / %d%s", count.added, total, unit);
@@ -7473,7 +7518,10 @@ void create_smithing_item(void)
     object_desc(o_name, sizeof(o_name), smith_o_ptr, true, 3);
 
     // Record the depth where the object was created
-    do_cmd_note(format("Made %s  %d.%d lb", o_name,
+    char journal_name[768];
+    cptr recorded = character_note_item_name(journal_name, sizeof(journal_name),
+        smith_o_ptr, o_name, true);
+    do_cmd_note(format("Made %s  %d.%d lb", recorded,
                     (smith_o_ptr->weight * smith_o_ptr->number) / 10,
                     (smith_o_ptr->weight * smith_o_ptr->number) % 10),
         p_ptr->depth);

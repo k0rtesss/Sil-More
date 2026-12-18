@@ -34,6 +34,14 @@ class DifficultyTests(unittest.TestCase):
             with self.subTest(idx=idx):
                 self.assertEqual(calc.calculate_difficulty(dict(self.artefacts[idx], type='artefact')), expected)
 
+    def test_smithing_bonus_curve(self):
+        hammer = dict(self.artefacts[107], type='artefact')
+        base = calc.calculate_difficulty(dict(hammer, bonus_overrides={'SMITHING': 0}))
+        for bonus, cost in enumerate((10, 21, 34, 49), start=1):
+            with self.subTest(bonus=bonus):
+                item = dict(hammer, bonus_overrides={'SMITHING': bonus})
+                self.assertEqual(calc.calculate_difficulty(item), base + cost)
+
     def test_normal_explicit_negative_bonuses(self):
         variant, = calc.generate_normal_variants([self.kinds[140]])
         self.assertEqual(variant['stat_bonus_values'], dict(STR=0, DEX=0, CON=1, GRA=-2))

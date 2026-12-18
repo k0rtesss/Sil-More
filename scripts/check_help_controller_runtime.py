@@ -1117,6 +1117,39 @@ void check_help_navigation(void)
                 assert(click == entry->choice);
             }
             ui_menu_click_clear();
+
+            if (language_has_full_translation(locales[language].code)) {
+                /* Exercise the UTF-8 grid independently of the fallback
+                 * terminal, including the phone's four text buttons. */
+                g_help_grid = true;
+                memset(&nav, 0, sizeof(nav));
+                nav.row_count = 1;
+                for (size_t i = 0; i < N_ELEMENTS(choices); i++)
+                    help_nav_add(&nav, choices[i], NULL,
+                        tutorial_help_text(labels[i]), widths[w] - 1);
+                if (widths[w] >= 46)
+                    assert(nav.row_count == 1);
+                ui_menu_click_begin();
+                help_draw_navigation(&nav, height - nav.row_count);
+                for (size_t i = 0; i < N_ELEMENTS(choices); i++) {
+                    const help_nav_entry* entry = &nav.entries[i];
+                    cptr line = nav.rows[entry->row];
+                    assert(help_label_width(line) < widths[w]);
+                    assert(streq(entry->text, tutorial_help_text(labels[i])));
+                    cptr start = strstr(line, entry->text);
+                    assert(start);
+                    int col = 1 + utf8_display_width_n(line, (int)(start - line));
+                    int row = height - nav.row_count + entry->row;
+                    int choice;
+                    assert(ui_menu_click_get_cell_choice(col, row, &choice));
+                    assert(choice == choices[i]);
+                    assert(ui_menu_click_get_cell_choice(col +
+                        help_label_width(entry->text) - 1, row, &choice));
+                    assert(choice == choices[i]);
+                }
+                ui_menu_click_clear();
+                g_help_grid = false;
+            }
         }
     }
     assert(Term_resize(saved_w, saved_h) == 0);
@@ -1185,11 +1218,55 @@ static void check_help(void)
     puts("Help source overlap and pagination checks: PASS (15 topics, 6 widths)");
 }
 
+static void check_action_languages(void)
+{
+    const char* languages[] = {"ja", "ko", "zh"};
+    const int commands[] = {'i', 'e', 'w', 'r', 'b', 'J', 'g', 'p', KTRL('A'),
+        KTRL('Q'), TOUCH_BIND_TOP_PANEL_OPEN, TOUCH_BIND_TOP_PANEL_CLOSE,
+        TOUCH_BIND_TOGGLE_TILES};
+    cptr saved_help = ANGBAND_DIR_HELP;
+    ANGBAND_DIR_HELP = getenv("SIL_TEST_UI_DIRECTORY");
+    for (size_t i = 0; i < N_ELEMENTS(languages); ++i) {
+        char english[128], local[128], help[128];
+        ui_set_language(languages[i]);
+        tutorial_set_language("en");
+        for (size_t j = 0; j < N_ELEMENTS(commands); ++j) {
+            binding_action_short(commands[j], english, sizeof(english));
+            assert(!streq(ui_text(english), english));
+            help_binding_label(commands[j], help, sizeof(help), true);
+            assert(streq(help, english));
+        }
+        for (int dir = '1'; dir <= '9'; ++dir) {
+            if (dir == '5') continue;
+            tutorial_set_language("en");
+            ui_set_language(languages[i]);
+            binding_action_short(dir, local, sizeof(local));
+            help_binding_label(dir, english, sizeof(english), true);
+            assert(*local && !streq(local, english));
+            assert(streq(ui_text(english), english));
+            ui_set_language("en");
+            tutorial_set_language(languages[i]);
+            help_binding_label(dir, help, sizeof(help), true);
+            assert(streq(help, local));
+            binding_action_short(dir, local, sizeof(local));
+            assert(streq(english, local));
+            help_binding_label('N', help, sizeof(help), true);
+            assert(streq(help, "N"));
+        }
+    }
+    tutorial_set_language("en");
+    ui_set_language("en");
+    ui_language_cleanup();
+    ANGBAND_DIR_HELP = saved_help;
+    puts("Touch actions, compass directions and independent Help languages PASS");
+}
+
 void check_localized_help(void)
 {
     size_t count;
     const tutorial_locale *locales = tutorial_available_locales(&count);
     assert(tutorial_load_catalogue(getenv("SIL_TEST_HELP_CATALOGUE")));
+    check_action_languages();
     for (size_t i = 1; i < count; i++) {
         tutorial_set_language(locales[i].code);
         for (int page = 1; page <= HELP_SOURCE_PAGE_COUNT; page++) {
@@ -1273,6 +1350,52 @@ void check_localized_help(void)
                     assert(g_help_search_results[0].page == target);
                     assert(SDL_strcasestr(g_help_search_results[0].label, phrase));
                 }
+            }
+            if (language_has_full_translation(locales[i].code)) {
+                /* The terminal fixture above deliberately stores bytes.
+                 * The SDL grid uses display cells and the same search offsets. */
+                g_help_grid = true;
+                const int columns[] = {32, 45, 80, 136};
+                for (int w = 0; w < (int)N_ELEMENTS(columns); ++w) {
+                    int rows = help_build_compact_display_rows(columns[w],
+                        g_help_record_page_max_y + 1);
+                    bool saw_term = false, saw_warning = false;
+                    for (int j = 0; j < rows; ++j) {
+                        const help_display_row_t *row = &g_help_display_rows[j];
+                        if (page == 1 && language_is_cjk(locales[i].code)) {
+                            char visible[HELP_TRANSLATED_ROW_BYTES + 1];
+                            if (help_search_display_row_text(j, visible, sizeof(visible))) {
+                                cptr content = visible + strspn(visible, " ");
+                                assert(!streq(content, "-"));
+                                assert(!prefix(content, "。") && !prefix(content, "、")
+                                    && !prefix(content, "，") && !prefix(content, "）"));
+                            }
+                        }
+                        int byte_x = 0, column = 0;
+                        for (int k = 0; k < row->span_count; ++k) {
+                            const help_display_span_t *span =
+                                &g_help_display_spans[row->span_start + k];
+                            int bytes = (int)strlen(span->text);
+                            assert(span->grid_x == column + span->x - byte_x);
+                            assert(bytes < 256);
+                            byte_x = span->x + bytes;
+                            column = span->grid_x + (span->use_role
+                                ? utf8_display_width_n(span->text, bytes) : bytes);
+                            assert(column < columns[w]);
+                            saw_term |= span->role == ROLE_TERM;
+                            saw_warning |= span->role == ROLE_WARN;
+                        }
+                    }
+                    if (page == 1) {
+                        int starts[HELP_DOC_MAX_PAGES], ends[HELP_DOC_MAX_PAGES], matches;
+                        int pages = help_dynamic_build_display_pages(24, rows, starts, ends);
+                        assert(saw_term && saw_warning);
+                        assert(help_search_collect_dynamic(tutorial_help_text("15 Silmarils"),
+                            true, g_help_record_page_max_y + 1, starts, ends, pages,
+                            &matches) > 0 && matches > 0);
+                    }
+                }
+                g_help_grid = false;
             }
         }
     }
@@ -1494,6 +1617,7 @@ def main():
     response.write_text("\n".join('"' + p + '"' for p in objects), encoding="utf-8")
     env = os.environ.copy()
     env["SIL_TEST_HELP_CATALOGUE"] = str(ROOT / "lib/help/tutorials.json")
+    env["SIL_TEST_UI_DIRECTORY"] = str(ROOT / "lib/help")
     env["PATH"] = os.pathsep.join([
         str(BUILD / "_deps/SDL"), str(BUILD / "_deps/SDL_ttf"),
         str(BUILD / "_deps/SDL_image"), str(BUILD / "_deps/SDL_mixer"),

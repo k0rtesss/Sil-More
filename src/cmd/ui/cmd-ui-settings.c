@@ -15730,7 +15730,8 @@ void do_cmd_colors(void)
     Term_redraw();
 
     if (save_pane_config_to_json())
-        msg_format("Palette preset '%s' saved.", config.palette_preset);
+        msg_format("Palette preset '%s' saved.",
+            log_text(ui_colors_palette_preset_label(choice)));
     else
         msg_print("Palette changed, but saving sil_sdl.json failed.");
 }
