@@ -1,6 +1,8 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "externs.h"
 #include "item_set.h"
+#include "level-generation/level-generation.h"
 #include "log/log.h"
 #include "player/killer.h"
 #include "metarun.h"
@@ -544,12 +546,6 @@ static hint_message_state g_hint_message_state = {
 };
 
 #define SKELETON_TIP_MAX_DEPTH 7
-#define SKELETON_NOTE_LEVEL_BASE_BLOCKS 9
-#define SKELETON_NOTE_LEVEL_RANDOM_ROLL1 17
-#define SKELETON_NOTE_LEVEL_RANDOM_ROLL2 14
-#define SKELETON_NOTE_LEVEL_MIN_BLOCKS 8
-#define SKELETON_NOTE_SMALLER_LEVEL_DELTA 3
-#define SKELETON_NOTE_SMALLER_LEVEL_MIN_BLOCKS 6
 #define SKELETON_NOTE_HOARD_GUARD_RADIUS 10
 #define SKELETON_NOTE_UNBOUNDED_CAP 32767
 #define SKEL_HINT_LIMIT_UNLIMITED -1
@@ -772,51 +768,16 @@ static void skeleton_hint_record_used(skeleton_hint_kind kind)
     g_skeleton_note_state.hint_used_mask |= skeleton_hint_bit(kind);
 }
 
-static int skeleton_note_generated_side_for_depth_rolls(int depth, int roll1,
-    int roll2)
-{
-    int bonus1;
-    int bonus2;
-    int blocks;
-
-    if (depth < 0)
-        depth = 0;
-    if (roll1 < 1)
-        roll1 = 1;
-    if (roll2 < 1)
-        roll2 = 1;
-
-    /* Keep this in sync with cave_gen()'s depth-based level-size formula. */
-    bonus1 = (depth + roll1) / 3;
-    bonus2 = (depth + roll2) / 3;
-    blocks = SKELETON_NOTE_LEVEL_BASE_BLOCKS + MAX(bonus1, bonus2);
-
-    if (blocks > MAX_LEVEL_BLOCKS)
-        blocks = MAX_LEVEL_BLOCKS;
-    if (blocks < SKELETON_NOTE_LEVEL_MIN_BLOCKS)
-        blocks = SKELETON_NOTE_LEVEL_MIN_BLOCKS;
-
-    if (smaller_level_size)
-    {
-        blocks -= SKELETON_NOTE_SMALLER_LEVEL_DELTA;
-        if (blocks < SKELETON_NOTE_SMALLER_LEVEL_MIN_BLOCKS)
-            blocks = SKELETON_NOTE_SMALLER_LEVEL_MIN_BLOCKS;
-    }
-
-    return blocks * PANEL_HGT;
-}
-
 static int skeleton_note_generated_min_side(void)
 {
     int depth = p_ptr ? p_ptr->depth : 0;
-    return skeleton_note_generated_side_for_depth_rolls(depth, 1, 1);
+    return procedural_level_side(depth, 1, 1);
 }
 
 static int skeleton_note_generated_max_side(void)
 {
     int depth = p_ptr ? p_ptr->depth : 0;
-    return skeleton_note_generated_side_for_depth_rolls(depth,
-        SKELETON_NOTE_LEVEL_RANDOM_ROLL1, SKELETON_NOTE_LEVEL_RANDOM_ROLL2);
+    return procedural_level_side(depth, LEVEL_SIZE_ROLL_1, LEVEL_SIZE_ROLL_2);
 }
 
 static int skeleton_note_size_bucket(const level_layout_info* layout)
@@ -875,12 +836,11 @@ static int skeleton_note_size_word_bucket(const level_layout_info* layout)
      * cave_gen() deliberately biases upward by taking the max of two rolls,
      * so width-based buckets overstate how often a level is "huge".
      */
-    for (int roll1 = 1; roll1 <= SKELETON_NOTE_LEVEL_RANDOM_ROLL1; ++roll1)
+    for (int roll1 = 1; roll1 <= LEVEL_SIZE_ROLL_1; ++roll1)
     {
-        for (int roll2 = 1; roll2 <= SKELETON_NOTE_LEVEL_RANDOM_ROLL2; ++roll2)
+        for (int roll2 = 1; roll2 <= LEVEL_SIZE_ROLL_2; ++roll2)
         {
-            int generated_side
-                = skeleton_note_generated_side_for_depth_rolls(depth, roll1, roll2);
+            int generated_side = procedural_level_side(depth, roll1, roll2);
 
             ++total;
             if (generated_side < side)
@@ -1598,6 +1558,43 @@ static void hint_localized_copy(char* dest, size_t size, cptr src)
     }
 }
 
+/* Match whole authored edges after unwrapping, before translation. Old saves
+ * need not use today's template set, so keep unknown text verbatim. */
+static bool hint_trim_frame(char* body, cptr frame, bool opening)
+{
+    if (!frame || !*frame) return false;
+    size_t n = strlen(frame);
+    size_t len = strlen(body);
+    if (len <= n + 1) return false;
+    if (opening && body[n] == ' ' && prefix(body, frame))
+        memmove(body, body + n + 1, len - n);
+    else if (!opening && body[len - n - 1] == ' ' && streq(body + len - n, frame))
+        body[len - n - 1] = '\0';
+    else return false;
+    return true;
+}
+
+static void hint_trim_letter_edge(char* body, skeleton_note_role role)
+{
+    bool opening = role == SKELETON_NOTE_ROLE_OPENING;
+    static const byte kinds[] = { SV_SKELETON_ELF, SV_SKELETON_HUMAN,
+        SV_SKELETON_ORC, SV_SKELETON_NOTE_ANY };
+    for (size_t i = 0; i < N_ELEMENTS(kinds); ++i)
+    {
+        cptr frame = opening ? skeleton_note_fallback_opening(kinds[i])
+                             : skeleton_note_fallback_signoff(kinds[i]);
+        if (hint_trim_frame(body, frame, opening)) return;
+    }
+    if (!z_info || !skeleton_note_info || !skeleton_note_text) return;
+    for (int i = 0; i < z_info->skeleton_note_max; ++i)
+    {
+        const skeleton_note_template* note = &skeleton_note_info[i];
+        if (note->text && note->role == role
+            && hint_trim_frame(body, skeleton_note_text + note->text, opening))
+            return;
+    }
+}
+
 void hint_text_for_current_platform(const char* src, char* out,
     size_t out_sz)
 {
@@ -1609,6 +1606,13 @@ void hint_text_for_current_platform(const char* src, char* out,
     if (!out || out_sz == 0)
         return;
 
+    if (minimum_text_mode && src)
+    {
+        SDL_utf8strlcpy(replaced, src, sizeof(replaced));
+        hint_trim_letter_edge(replaced, SKELETON_NOTE_ROLE_OPENING);
+        hint_trim_letter_edge(replaced, SKELETON_NOTE_ROLE_SIGNOFF);
+        src = replaced;
+    }
     hint_localized_copy(current, sizeof(current), src ? src : "");
     if (!touch && !controller)
     {
@@ -4816,7 +4820,7 @@ void do_cmd_search_skeleton(int y, int x, s16b o_idx)
         if (i_ptr->k_idx)
         {
             int slot = -1;
-            char o_name[80];
+            char o_name[OBJECT_DESC_LOG_SIZE];
 
             if (i_ptr->tval != TV_ARROW)
             {
@@ -5106,7 +5110,7 @@ static bool do_cmd_chest_minigame(int y, int x, s16b o_idx)
     bool looked;
     bool pause_before_prompt = false;
     byte trap;
-    char title[96];
+    char title[OBJECT_DESC_LOG_SIZE];
     char desc[3072];
     char line[240];
     char effects[1536];

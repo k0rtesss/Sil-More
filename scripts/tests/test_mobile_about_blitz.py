@@ -18,7 +18,7 @@ types=re.search(r'typedef struct main_menu_about_line.*?main_menu_about_line;',M
 types+=re.search(r'typedef struct blitz_setup.*?blitz_setup;', (ROOT/'src/blitz.h').read_text(),re.S).group()
 types+=re.search(r'typedef struct ui_question_option.*?ui_question_option;', (ROOT/'src/ui/question.h').read_text(),re.S).group()
 credits=re.search(r'static const main_menu_about_line about_lines\[\] = \{.*?\n    \};',M,re.S).group()
-parts=[function(B,x) for x in ['static cptr blitz_character_mode_name(',
+parts=[function(B,x) for x in ['static cptr blitz_choice_name(', 'static cptr blitz_character_mode_name(',
  'static cptr blitz_effect_mode_name(', 'static void blitz_setup_clamp(',
  'static void blitz_setup_draw_mobile(', 'static NavResult blitz_setup_menu(']]
 parts += [function(M,x) for x in ['static void main_menu_about_semantic_attrs(', 'static void main_menu_about_semantic_build(', 'static bool main_menu_mobile_book_wait(', 'static bool main_menu_about_semantic(',
@@ -61,7 +61,7 @@ typedef const char*cptr;typedef unsigned char byte;typedef int NavResult;
 #define SDL_SELECT_CLICK_CLOSE (-24)
 #define SDL_SELECT_CLICK_PAGE_NEXT (-21)
 #define SDL_SELECT_CLICK_PAGE_PREV (-20)
-static bool hide_cursor,save_game_quietly;
+static bool hide_cursor,save_game_quietly,minimum_text_mode;
 static struct {bool playing,is_dead,quit_to_menu,leaving;} player,*p_ptr=&player;
 static int saves,launches,restores,hidden,scale_depth,pane_depth,book_count,page,page_count=3,question_result;
 static char book[32][256],rows[5][160],confirm[40],description[2048];static byte colors[32],styles[32][256];
@@ -115,7 +115,7 @@ static void Term_fresh(void){}
 static void Term_get_size(int*w,int*h){*w=30;*h=12;}
 static void c_put_str(int a,cptr t,int y,int x){}
 static int count_wrapped_lines(cptr t,int w,int i){return 1;}
-static void main_menu_blitz_text_line(int*r,int w,byte a,cptr t){}
+static void main_menu_blitz_text_line(int*r,int w,bool grid,byte a,cptr t){}
 static void text_out_to_screen(byte a,cptr t){}
 static void(*text_out_hook)(byte,cptr);static int text_out_wrap,text_out_indent;
 static bool run_mode_is_blitz(void){return false;}
@@ -127,6 +127,9 @@ static void blitz_request_launch(void){assert(saves);launches++;}
 static int Term_flush(void){return 0;}
 '''
 glue=r'''
+static bool sdl_menu_grid_text_reset(bool enabled){return false;}
+static int utf8_display_width_n(cptr text,int len){return len;}
+static void menu_text_put(bool grid,int col,int row,byte attr,cptr text){}
 static cptr ui_text(cptr text){return text;}
 static cptr log_text(cptr text){return text;}
 static int utf8_sequence_len(cptr text)
@@ -188,6 +191,15 @@ int main(void){
  }
  memset(&player,0,sizeof(player));player.playing=true;saves=launches=0;question_result=0;
  reset();queue(ESCAPE,-999,1);do_cmd_start_blitz();assert(!saves&&!launches&&player.playing);
+ minimum_text_mode=true;
+ for(int answer=-1;answer<=1;answer++){
+  memset(&player,0,sizeof(player));player.playing=true;question_result=answer;
+  saves=launches=book_count=0;reset();do_cmd_start_blitz();
+  assert(saves==(answer==0)&&launches==(answer==0)&&book_count==0&&event_pos==0);
+  assert(strstr(description,"separate character and score files")&&strstr(description,"living Blitz character")&&strstr(description,"Save your story game"));
+  assert(!restores&&!pane_depth&&!scale_depth);
+ }
+ minimum_text_mode=false;
  puts("Actual semantic About credits/Back, Blitz fields/touch/cycle/limits/Begin, save/cancel passed");
 }
 '''.replace('player=(typeof(player)){.playing=true};','memset(&player,0,sizeof(player));player.playing=true;')

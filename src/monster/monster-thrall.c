@@ -1,8 +1,10 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "externs.h"
 #include "cave/cave-environment.h"
 #include "melee/melee-movement.h"
 #include "monster/monster-routine.h"
+#include "ui/ui-language.h"
 #include "monster/monster-senses.h"
 
 /* Slow speed plus one wandering/inspection action in eight: about 16 normal
@@ -79,7 +81,7 @@ static void thrall_wander(monster_type* m_ptr)
         p_ptr->update |= PU_UPDATE_VIEW | PU_MONSTERS;
         if (m_ptr->ml && player_can_see_bold(y, x))
         {
-            char name[80];
+            char name[MONSTER_DESC_SIZE];
             monster_desc(name, sizeof(name), m_ptr, 0);
             if (quartz)
                 msg_format("%^s chips the quartz into rubble.", name);
@@ -113,7 +115,7 @@ static bool thrallmaster_take_gems(monster_type* m_ptr)
             continue;
         if (m_ptr->ml && player_can_see_bold(y, x))
         {
-            char name[80], item[120];
+            char name[MONSTER_DESC_SIZE], item[OBJECT_DESC_LOG_SIZE];
             monster_desc(name, sizeof(name), m_ptr, 0);
             object_desc(item, sizeof(item), o_ptr, true, 3);
             msg_format("%^s picks up %s.", name, item);
@@ -233,14 +235,15 @@ static bool thrallmaster_idle_turn(monster_type* m_ptr)
 
     if (m_ptr->ml && thrall->ml)
     {
-        char master_name[80], thrall_name[80];
+        char master_name[MONSTER_DESC_SIZE], thrall_name[MONSTER_DESC_SIZE];
         monster_desc(master_name, sizeof(master_name), m_ptr, 0);
-        monster_desc(thrall_name, sizeof(thrall_name), thrall, 0);
+        monster_desc(thrall_name, sizeof(thrall_name), thrall,
+            streq(log_language(), "bg") ? MDESC_OBJE : 0);
         msg_format("%^s strikes %s down.", master_name, thrall_name);
     }
     else if (thrall->ml)
     {
-        char name[80];
+        char name[MONSTER_DESC_SIZE];
         monster_desc(name, sizeof(name), thrall, 0);
         msg_format("%^s is struck down.", name);
     }

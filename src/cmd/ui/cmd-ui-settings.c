@@ -381,6 +381,7 @@ static const struct option_group_marker gameplay_option_groups[] = {
     { OPT_assassination_over_charge, "Combat Behavior" },
     { OPT_lockpick_minigame, "Interaction" },
     { OPT_chest_trap_minigame, "Interaction" },
+    { OPT_show_interaction_rolls, "Interaction" },
     { OPT_stop_singing_on_rest, "Rest and Song" },
     { OPT_ignore_monster_alarms, "Rest and Song" },
     { OPT_visual_recognition, "Monster Behavior" },
@@ -1198,6 +1199,14 @@ static void settings_semantic_line_from_menu_line(char* out, size_t outsz,
         value++;
 
     strnfmt(out, outsz, "%s\t%s", label, value);
+}
+
+static void option_set_bool(int opt, bool enabled)
+{
+    if (opt == OPT_minimum_text_mode)
+        sdl_config_set_minimum_text_mode(enabled);
+    else
+        op_ptr->opt[opt] = enabled;
 }
 
 static void option_apply_side_effects(int opt)
@@ -2506,7 +2515,7 @@ extern void do_cmd_options_aux(int page, cptr info)
             else if (opt[i] == OPT_narrative_banner_turns)
             {
                 byte turns = op_ptr->narrative_banner_turns;
-                char value_str[32];
+                char value_str[128];
 
                 if (turns > NARRATIVE_BANNER_TURNS_MAX)
                     turns = DEFAULT_NARRATIVE_BANNER_TURNS;
@@ -2865,7 +2874,7 @@ extern void do_cmd_options_aux(int page, cptr info)
                     changed = option_pick_value(opt[k], &handled);
                     if (!handled)
                     {
-                        op_ptr->opt[opt[k]] = !op_ptr->opt[opt[k]];
+                        option_set_bool(opt[k], !op_ptr->opt[opt[k]]);
                         option_apply_side_effects(opt[k]);
                         changed = true;
                     }
@@ -3110,7 +3119,7 @@ extern void do_cmd_options_aux(int page, cptr info)
                 }
                 else
                 {
-                    op_ptr->opt[opt[k]] = true;
+                    option_set_bool(opt[k], true);
                     option_apply_side_effects(opt[k]);
                 }
 
@@ -3352,7 +3361,7 @@ extern void do_cmd_options_aux(int page, cptr info)
                 }
                 else
                 {
-                    op_ptr->opt[opt[k]] = false;
+                    option_set_bool(opt[k], false);
                     option_apply_side_effects(opt[k]);
                 }
 
@@ -11989,7 +11998,7 @@ void do_cmd_keybinds(void)
             {
                 if (manual_key)
                 {
-                    char prompt[80];
+                    char prompt[512];
                     char bind_key;
 
                     settings_semantic_menu_hide();
@@ -12058,7 +12067,7 @@ void do_cmd_keybinds(void)
 
     if (dirty)
     {
-        char prompt[80];
+        char prompt[512];
         strnfmt(prompt, sizeof(prompt), ui_text("Save keybinds to %s? "), default_file);
         if (get_check(prompt))
         {

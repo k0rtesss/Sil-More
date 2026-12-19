@@ -1,6 +1,7 @@
 #include "angband.h"
 #include "support/utf8.h"
 #include <ctype.h>
+#include <string.h>
 
 static bool utf8_is_continuation(unsigned char c)
 {
@@ -318,4 +319,42 @@ int utf8_safe_prefix_len(cptr str, int len)
     }
 
     return safe;
+}
+
+bool utf8_wrap_next(cptr* cursor, int width, char* line,
+    size_t size, bool terminal_bytes)
+{
+    cptr text = *cursor;
+    int take = 0, cols = 0, space = -1;
+    if (!text || !*text || size < 2) return false;
+    if (width < 1) width = 1;
+    while (text[take] && text[take] != '\n')
+    {
+        int bytes = utf8_sequence_len(text + take);
+        /* Combat and the plain terminal store one byte per cell. The SDL
+         * menu grid positions prose by displayed columns instead. */
+        int cells = terminal_bytes ? bytes : utf8_display_width_n(text + take, bytes);
+        if (cols + cells > width || (size_t)(take + bytes) >= size) break;
+        if (text[take] == ' ') space = take;
+        take += bytes;
+        cols += cells;
+    }
+    if (text[take] && text[take] != '\n' && text[take] != ' ')
+    {
+        /* A turn and depth may be the only spaces in an entire note.
+         * Keep its first words on that row whenever they fit. */
+        if (!terminal_bytes)
+            take = utf8_wrap_boundary(text, (int)strlen(text), take, space);
+        else if (space > 0)
+            take = space;
+    }
+    if (!take && text[take] != '\n') take = utf8_sequence_len(text);
+    if ((size_t)take >= size) return false;
+    memcpy(line, text, take);
+    line[take] = '\0';
+    text += take;
+    if (*text == '\n') ++text;
+    else while (*text == ' ') ++text;
+    *cursor = text;
+    return true;
 }

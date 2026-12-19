@@ -23,6 +23,8 @@ static bool confirm_travel;
 bool fixture_horn(object_type*);
 bool __wrap_get_check_near(int y,int x,cptr prompt)
 { (void)y;(void)x;(void)prompt;return confirm_travel; }
+bool __wrap_get_check_stairs_near(int y,int x,cptr prompt)
+{ return __wrap_get_check_near(y,x,prompt); }
 bool __wrap_get_aim_dir_vertical(int* dir,int range)
 { (void)range;*dir=DIRECTION_DOWN;return true; }
 void __wrap_object_desc(char* buf,size_t size,const object_type* o,bool pref,int mode)
@@ -230,7 +232,9 @@ static void checks(void)
         const char* mode=scenario+7;
         if(!strcmp(mode,"arrival")) {
             p_ptr->depth=MORGOTH_DEPTH;entry();assert(!earned(target));
-            utumno_corridors=true;down(FEAT_MORE_SHAFT);
+            utumno_corridors=true;confirm_travel=false;down(FEAT_MORE_SHAFT);
+            assert(p_ptr->depth==MORGOTH_DEPTH&&!p_ptr->leaving&&!earned(target));
+            confirm_travel=true;down(FEAT_MORE_SHAFT);
             assert(p_ptr->depth==UTUMNO_DEPTH);positive=true;
         }
         else { p_ptr->depth=!strcmp(mode,"forge")?UTUMNO_FORGE_DEPTH:UTUMNO_DEPTH;restrict_run(mode);entry(); }
@@ -297,7 +301,7 @@ def main():
     wraps = ("sil_achievements_on_event", "handle_stuff", "update_stuff", "msg_print", "message_flush",
              "get_sdl_config_path", "pause_with_text", "quest_typewriter_menu_pages", "ui_question_ask",
              "get_aim_dir", "show_interaction_skill_roll_animation_actor", "hit_roll", "hit_roll_details",
-             "get_check_near", "get_aim_dir_vertical", "object_desc")
+             "get_check_near", "get_check_stairs_near", "get_aim_dir_vertical", "object_desc")
     exe = OUT / "check.exe"
     subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0", "-g",
                     "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source), str(helper), "@" + str(response),

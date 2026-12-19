@@ -83,7 +83,35 @@ static void check_oaths(void)
             assert(description_has(lines, count, "Broken oath"));
             assert(description_has(lines, count, mode ? dead : living));
             assert(!description_has(lines, count, mode ? living : dead));
+            minimum_text_mode = true;
+            count = ability_browser_build_description(S_SPC, &entry, lines, 100);
+            assert(description_has(lines, count, "forever broken in this age"));
+            assert(!description_has(lines, count, living));
+            assert(!description_has(lines, count, dead));
+            minimum_text_mode = false;
         }
+    }
+    const cptr rewards[] = {"", "+1 Grace", "+1 Dexterity", "+1 Constitution",
+        "+5 Smithing", "+1 Strength", "+1 light radius"};
+    for (int id = OATH_MERCY; id <= OATH_LIGHT; ++id)
+    {
+        cptr full = oath_confirmation_prompt(id);
+        cptr reward = oath_reward_text(id);
+        assert(streq(oath_display_reward(id, false), reward));
+        minimum_text_mode = true;
+        cptr prompt = oath_confirmation_prompt(id);
+        assert(strstr(prompt, oath_forbidden(id)));
+        assert(strstr(prompt, "Banned in this tale") && strstr(prompt, "+1 Curse"));
+        assert(!streq(prompt, full) && streq(oath_display_reward(id, false), rewards[id]));
+        assert(streq(oath_display_reward(id, true), rewards[id]));
+        if (id == OATH_IRON) assert(strstr(prompt, "Utumno"));
+        run_mode_set_current(RUN_MODE_BLITZ);
+        prompt = oath_confirmation_prompt(id);
+        assert(!strstr(prompt, "Banned in this tale") && strstr(prompt, "+1 Curse"));
+        assert(streq(oath_compact_broken_status(), "You are an oathbreaker."));
+        run_mode_set_current(RUN_MODE_STORY);
+        minimum_text_mode = false;
+        assert(streq(oath_confirmation_prompt(id), full));
     }
     assert(p_ptr->new_exp == 12345 && turn == 123 && playerturn == 12);
     death_spectator_mode = false; p_ptr->is_dead = false;

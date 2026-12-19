@@ -181,8 +181,8 @@ void choose_difficulty_menu(void)
                 win_goal = runtype_info[i].win_con ? runtype_info[i].win_con : WINCON_SILMARILS;
             }
 
-            char desc_buf[128];
-            char curse_buf[64];
+            char desc_buf[512];
+            char curse_buf[256];
             get_curse_description(i, curse_buf, sizeof(curse_buf));
 
             if (is_locked) {
@@ -193,7 +193,7 @@ void choose_difficulty_menu(void)
                          win_goal, (unsigned long)blessing_thresh, curse_buf);
             }
 
-            char name_buf[128];
+            char name_buf[256];
             if (!menu_letters) {
                 if (is_locked)
                     snprintf(name_buf, sizeof(name_buf), ui_text("   %s [LOCKED]"), rt_name);
@@ -218,9 +218,9 @@ void choose_difficulty_menu(void)
 
         /* Instructions */
         if (steamdeck) {
-            char hint_buf[96];
-            char prompt_full[96];
-            char prompt_short[80];
+            char hint_buf[256];
+            char prompt_full[256];
+            char prompt_short[256];
             const char* variants[2];
 
             strnfmt(prompt_full, sizeof(prompt_full),
@@ -236,7 +236,7 @@ void choose_difficulty_menu(void)
             Term_putstr(2, row + 1, -1, TERM_L_WHITE, hint_buf);
             ui_menu_click_add_text_token(-1, 2, row + 1, hint_buf, ui_text("cancel"));
         } else if (sdl_touch_only_device_active()) {
-            char prompt_text[96];
+            char prompt_text[256];
             const char* variants[] = {
                 ui_text("Tap a row to select, tap away to exit"),
                 ui_text("Tap to select, tap away to exit"),
@@ -247,7 +247,7 @@ void choose_difficulty_menu(void)
                 N_ELEMENTS(variants));
             Term_putstr(2, row + 1, -1, TERM_L_WHITE, prompt_text);
         } else {
-            char prompt_text[96];
+            char prompt_text[256];
             const char* variants[] = {
                 ui_text("Dir navigate  Enter accept  Esc cancel"),
                 ui_text("Enter accept  Esc cancel")
@@ -380,7 +380,7 @@ void choose_difficulty_menu(void)
             }
             Term_putstr(2, 10, -1, TERM_L_RED, ui_text("This change is PERMANENT for this tale!"));
             if (steamdeck) {
-                char prompt_buf[64];
+                char prompt_buf[256];
                 strnfmt(prompt_buf, sizeof(prompt_buf),
                         ui_text("Continue? [%s] yes  [%s] no"), accept_label, back_label);
                 Term_putstr(2, 12, term_wid - 2, TERM_L_WHITE, prompt_buf);

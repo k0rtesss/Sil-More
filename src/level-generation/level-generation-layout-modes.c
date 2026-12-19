@@ -382,7 +382,10 @@ void apply_quadrant_generation_modes(void)
         current_partition_bridge_styles[i] = partition_bridge_styles[i];
     }
 
-    /* Pre-roll for a dedicated greater vault partition (must be interior) */
+    int used_t8 = 0;
+    bool gv_partition_attempted = false;
+
+    /* Prefer a dedicated interior partition for the reserved greater vault. */
     if (budget_t8 > 0)
     {
         int gv_candidates[25];
@@ -427,6 +430,16 @@ void apply_quadrant_generation_modes(void)
                              gv_row, gv_col, gv_partition, grid_rows, grid_cols,
                              used_preferred ? "" : " fallback");
         }
+        else if (smaller_level_size && !g_vault_name[0])
+        {
+            /* Half-size floors have no interior partition. Reserve the vault
+             * near the map center before filling the surrounding partitions. */
+            int margin = p_ptr->cur_map_hgt / 4;
+            gv_partition_attempted = true;
+            place_gv_in_partition(margin, p_ptr->cur_map_hgt - 1 - margin,
+                margin, p_ptr->cur_map_wid - 1 - margin, &budget_t8, &used_t8);
+            budget_t8 = 0;
+        }
         else
         {
             log_trace("Greater vault partition: no eligible interior partitions for %dx%d grid",
@@ -440,8 +453,7 @@ void apply_quadrant_generation_modes(void)
     /* Mode name strings for logging */
     const char *mode_str[] = {"ROOMY", "CAVEY", "RUINED", "LABYRINTH", "CHASM", "BIG_CAVE"};
     const char *density_str[] = {"SPARSE", "NORMAL", "DENSE"};
-    int used_t6 = 0, used_t7 = 0, used_t8 = 0;
-    bool gv_partition_attempted = false;
+    int used_t6 = 0, used_t7 = 0;
     int partitions_skipped = 0;
     int skipped_soft_fill = 0;
     int skip_cap = MAX(2, partition_count / 5); /* cap outright skips to keep coverage */

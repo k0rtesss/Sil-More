@@ -572,18 +572,11 @@ static void binding_action_short_key(int binding, char* buf, size_t buflen)
 
 void binding_action_short(int binding, char* buf, size_t buflen)
 {
-    /* A compass point on a touch control is a direction. The same letter
-     * on a keycap must stay a letter, so avoid global N/E/S/W translations. */
-    static const char* const directions[] = {
-        "Southwest", "South", "Southeast", "West", NULL,
-        "East", "Northwest", "North", "Northeast"
-    };
     if (!buf || !buflen)
         return;
-    if (binding >= '1' && binding <= '9' && binding != '5'
-        && language_is_cjk(ui_language()))
+    if (binding >= '1' && binding <= '9' && binding != '5')
     {
-        SDL_utf8strlcpy(buf, ui_text(directions[binding - '1']), buflen);
+        SDL_utf8strlcpy(buf, ui_compass_label(binding - '0'), buflen);
         return;
     }
     binding_action_short_key(binding, buf, buflen);

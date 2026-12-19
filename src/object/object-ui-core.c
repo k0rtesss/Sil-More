@@ -1,6 +1,7 @@
 /* File: object/object-ui-core.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "externs.h"
 #include "object/object-ui-display.h"
@@ -645,7 +646,7 @@ bool inventory_item_uses_inven_channel(int item)
 void describe_inventory_menu_entry(int item, char* buf, size_t len)
 {
     object_type* o_ptr;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     if (!buf || len == 0)
         return;
@@ -702,7 +703,7 @@ bool item_prompt_is_replace(cptr pmt)
 void log_inventory_selector_state(cptr stage, cptr pmt,
     const int vis_inven[], int vis_inven_cnt)
 {
-    char desc[80];
+    char desc[OBJECT_DESC_LOG_SIZE];
 
     if (!inventory_choice_debug_logging)
         return;
@@ -1222,7 +1223,7 @@ void display_inven(void)
 
     char tmp_val[80];
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     bool floor_item = false;
 
@@ -1389,7 +1390,7 @@ void display_equip(void)
 
     char tmp_val[80];
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     int w = Term->wid;
     int col = w - 11;
@@ -1477,7 +1478,7 @@ void display_equip(void)
         }
         else
         {
-            sprintf(o_name, "%s", describe_empty_slot(i));
+            SDL_strlcpy(o_name, describe_empty_slot(i), sizeof(o_name));
         }
 
         /* Obtain the length of the description */
@@ -2000,7 +2001,7 @@ int equipment_next_occupied_row(int entry_count, const int* out_index,
 }
 
 void draw_equipment_story_rows(int col, int entry_count, int* out_index,
-    byte* out_color, char out_desc[][80], bool highlight_active,
+    byte* out_color, char out_desc[][OBJECT_DESC_LOG_SIZE], bool highlight_active,
     int highlight_index, bool display_weights, int story_term_w)
 {
     int term_wid = (story_term_w > 0) ? story_term_w : menu_term_width();
@@ -2108,13 +2109,13 @@ void show_inven(void)
 
     object_type* o_ptr;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     char tmp_val[80];
 
     int* out_index = mem_alloc_array(MAX(capacity, 1), int);
     byte* out_color = mem_alloc_array(MAX(capacity, 1), byte);
-    char (*out_desc)[80] = SDL_calloc((size_t)MAX(capacity, 1),
+    char (*out_desc)[OBJECT_DESC_LOG_SIZE] = SDL_calloc((size_t)MAX(capacity, 1),
         sizeof(*out_desc));
 
     bool use_story_font = story_inventory_enabled();
@@ -2150,7 +2151,7 @@ void show_inven(void)
     if (include_supplies && !inventory_menu_uses_expanded_supplies()
         && k < capacity)
     {
-        char supply_desc[80];
+        char supply_desc[OBJECT_DESC_LOG_SIZE];
         format_supply_summary(supply_desc, sizeof(supply_desc));
         out_index[k] = SUPPLIES_INDEX;
         out_color[k] = TERM_L_WHITE;
@@ -2453,7 +2454,7 @@ void display_supplies(void)
     for (int i = 0; i < count && i < max_rows; i++)
     {
         object_type* o_ptr = supplies_entry_at(i);
-        char o_name[80];
+        char o_name[OBJECT_DESC_LOG_SIZE];
         char label[4];
         byte attr;
         int row = i + 1;
@@ -2521,11 +2522,11 @@ void show_equip(void)
 
     char tmp_val[80];
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     int out_index[24];
     byte out_color[24];
-    char out_desc[24][80];
+    char out_desc[24][OBJECT_DESC_LOG_SIZE];
 
     int armour_weight = 0;
 
@@ -2761,13 +2762,13 @@ void show_floor(const int* floor_list, int floor_num, int scroll_offset)
 
     object_type* o_ptr;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     char tmp_val[80];
 
     int out_index[MAX_FLOOR_STACK];
     byte out_color[MAX_FLOOR_STACK];
-    char out_desc[MAX_FLOOR_STACK][80];
+    char out_desc[MAX_FLOOR_STACK][OBJECT_DESC_LOG_SIZE];
 
     /* Default length */
     len = 29;

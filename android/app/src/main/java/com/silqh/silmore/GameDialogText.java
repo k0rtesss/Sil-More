@@ -50,7 +50,9 @@ final class GameDialogText {
     }
 
     private static boolean supported(String code) {
-        return "ja".equals(code) || "ko".equals(code) || "zh".equals(code);
+        return "bg".equals(code) || "ja".equals(code) || "ko".equals(code)
+                || "ru".equals(code)
+                || "uk".equals(code) || "zh".equals(code);
     }
 
     private static String language(File config) throws IOException {

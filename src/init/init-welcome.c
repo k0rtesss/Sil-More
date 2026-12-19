@@ -92,9 +92,7 @@ bool show_welcome_setup(void)
                 { 'b', "Back", TERM_SLATE, false }
             };
             choice = ui_question_ask_overlay("How much would you like to read?",
-                "Choose normal text if you enjoy reading and want to follow the story. "
-                "Choose less text if you mainly want to play: it reduces story passages "
-                "and narrative interruptions. Your tutorial choice is independent of this.",
+                option_desc[OPT_minimum_text_mode],
                 options, N_ELEMENTS(options), UI_QUESTION_GLOBAL, UI_QUESTION_GLOBAL,
                 less_text ? 1 : 0);
             if (choice < 0 || choice == 2) { page--; continue; }
@@ -139,7 +137,7 @@ bool show_welcome_setup(void)
             character_set_language(ui_language());
             item_set_language(ui_language());
         }
-        op_ptr->opt[OPT_minimum_text_mode] = less_text;
+        sdl_config_set_minimum_text_mode(less_text);
         op_ptr->opt[OPT_load_blitz_by_default] = prefer_blitz;
         sdl_config_mark_welcome_complete();
         /* This setter persists all app options, including the completion flag. */

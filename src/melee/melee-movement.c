@@ -528,7 +528,7 @@ bool get_move(
  */
 static void make_confused_move(monster_type* m_ptr, int y, int x)
 {
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     int feat;
 
@@ -902,7 +902,7 @@ bool make_move(
                             /* Message if visible */
                             if (m_ptr->ml)
                             {
-                                char m_name[80];
+                                char m_name[MONSTER_DESC_SIZE];
 
                                 /* Get the monster name */
                                 monster_desc(m_name, sizeof(m_name), m_ptr, 0);
@@ -1100,7 +1100,7 @@ bool make_move(
         /* Message if visible */
         if (m_ptr->ml)
         {
-            char m_name[80];
+            char m_name[MONSTER_DESC_SIZE];
 
             /* Get the monster name */
             monster_desc(m_name, sizeof(m_name), m_ptr, 0);

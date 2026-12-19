@@ -120,7 +120,8 @@ def main():
     references = {code: json.loads((help_dir / f"reference.{code}.json").read_text(encoding="utf-8"))
                   for code in LANGUAGES}
     # Include individually coloured phrases and keyboard-only captions.
-    full_help = set(references["ru"]["help"])
+    direction_labels = {"- Yellow", "N", "E", "S", "W"}
+    full_help = set(references["ru"]["help"]) - direction_labels
     assert {"Inventory Browser", "use / equip", "preview details", "15 Silmarils",
             "does not create a checkpoint", "critical dice"} <= full_help
     expected_device = set(references["ru"]["device"]) | set(locales["ru"].get("device", {}))
@@ -155,12 +156,13 @@ def main():
             assert label in reference["help"][help_line], (code, "inventory help", label)
         device = {**reference.get("device", {}), **locale.get("device", {})}
         expected_help = full_help
-        if code in CJK_SCRIPTS:
-            expected_help = full_help | {"- Yellow", "N", "E", "S", "W"}
+        if code in CJK_SCRIPTS or code in ("bg", "ru", "uk"):
+            expected_help = full_help | direction_labels
             for short, key in zip(("N", "NE", "E", "SE", "S", "SW", "W", "NW"),
                                   ("North", "Northeast", "East", "Southeast",
                                    "South", "Southwest", "West", "Northwest")):
                 assert reference["help"][short] == ui[key], (code, short)
+        if code in CJK_SCRIPTS:
             traits, = (value for key, value in device.items() if "<v>UNIQUE</v>" in key)
             assert "<v>" in traits and "UNIQUE" not in traits, code
         assert set(reference["help"]) == expected_help, (code, "help pages")

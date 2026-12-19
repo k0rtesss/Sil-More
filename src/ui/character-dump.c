@@ -21,7 +21,7 @@
 
 /* The save journal has no record IDs. Translate only recognisable game
  * entries, leaving free-form player text and unfamiliar old entries intact. */
-static cptr journal_monster(cptr name)
+static cptr journal_monster(cptr name, bool object)
 {
     cptr bare = prefix(name, "an ") ? name + 3 : prefix(name, "a ") ? name + 2 : name;
     for (int i = 1; z_info && r_info && r_name && i < z_info->r_max; ++i)
@@ -30,6 +30,8 @@ static cptr journal_monster(cptr name)
             continue;
         if (streq(monster_language(), "en") && streq(ui_language(), "en"))
             return lore_text(name);
+        if (object && streq(ui_language(), "bg"))
+            return monster_ui_object_name(i);
         return monster_display_name(i);
     }
     return NULL;
@@ -44,7 +46,7 @@ void character_death_cause(char* out, size_t size, cptr cause)
     if (hallucinating) name[strlen(name) - strlen(hallucination)] = '\0';
     bool distant = suffix(name, offscreen);
     if (distant) name[strlen(name) - strlen(offscreen)] = '\0';
-    cptr monster = journal_monster(name);
+    cptr monster = journal_monster(name, false);
     char display[512];
     strnfmt(display, sizeof(display), "%s%s", monster ? monster : ui_text(name),
         distant ? ui_text(offscreen) : "");
@@ -474,7 +476,7 @@ void character_note_format_for_hero(char* out, size_t size, cptr note,
         else if (prefix(pattern, "Encountered ") || prefix(pattern, "Destroyed ")
             || prefix(pattern, "Slew "))
         {
-            cptr monster = journal_monster(arg);
+            cptr monster = journal_monster(arg, true);
             if (monster) value = monster;
         }
         else if (prefix(pattern, "Varda "))

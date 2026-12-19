@@ -498,6 +498,9 @@ extern void reset_partition_population_metadata(void);
 extern bool place_chest_in_bounds( int pi, int y1, int y2, int x1, int x2, const partition_chest_recipe* recipe, quadrant_mode_t mode, bool require_room_tile);
 extern bool place_chest_in_partition( int pi, int y1, int y2, int x1, int x2, const partition_chest_recipe* recipe, quadrant_mode_t mode);
 extern void apply_quadrant_generation_modes(void);
+/* Explicitly authored setpieces, independent of the ordinary vault lottery. */
+#define UTUMNO_DOORS_VAULT 523
+#define UTUMNO_FORGE_VAULT 524
 extern bool utumno_gen(void);
 extern bool utumno_build_entrance(int cy, int cx);
 extern void utumno_shape_frontiers(void);
@@ -679,7 +682,7 @@ extern bool monster_has_blow_effect(const monster_race* r_ptr, byte effect);
 extern bool monster_counts_toward_labyrinth_fixed_cap(const monster_race* r_ptr);
 extern bool monster_matches_partition_theme( const monster_race* r_ptr, quadrant_mode_t mode, big_cave_type_t cave_type);
 extern bool partition_pool_monster_ok( const partition_population_plan* plan, int r_idx, int min_depth, int max_depth, bool themed, int labyrinth_fixed_remaining);
-extern s16b choose_partition_pool_monster( const partition_population_plan* plan, bool themed, int min_depth, int max_depth, int labyrinth_fixed_remaining);
+extern s16b choose_partition_pool_monster( const partition_population_plan* plan, bool themed, int min_depth, int max_depth, int labyrinth_fixed_remaining, bool vault);
 extern bool place_partition_pool_monster( const partition_population_plan* plan, int y, int x, bool themed, int labyrinth_fixed_remaining);
 extern s16b choose_chasm_theme_monster( int min_depth, int max_depth, bool allow_unique, bool unique_only);
 extern bool place_chasm_theme_monster_at(int y, int x, int r_idx);

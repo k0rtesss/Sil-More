@@ -11,17 +11,21 @@ OUT = ROOT / "scripts/output/staff-channel-actions"
 
 CHECKS = r'''
 #include "ui/ui-language.h"
+#include "tutorial/tutorial.h"
 
 static const int raw_charge = CHANNELING_CHARGE_MULTIPLIER;
 static bool accept_channel;
 static int channel_prompts;
 static int description_footers;
+static char expected_prompt[2048];
 
 bool __wrap_get_check(cptr prompt)
 {
-    if (streq(ui_language(), "ru"))
+    if (*expected_prompt)
     {
-        assert(streq(prompt, "Перенести заряды из «Посох величия» в «Посох величия» (всего зарядов: 2)?"));
+        assert(streq(prompt, expected_prompt));
+        if (streq(ui_language(), "ru") && streq(item_language(), "ru"))
+            assert(streq(prompt, "Перенести заряды из «Посох величия» в «Посох величия» (всего зарядов: 2)?"));
     }
     else
         assert(strncmp(prompt, "Channel ", 8) == 0);
@@ -152,17 +156,33 @@ static void check_available(void)
     puts("Direct Use channels into a Harness staff and preserves the floor item on No PASS.");
 }
 
-static void check_russian_prompt(void)
+static void check_localized_prompts(void)
 {
+    size_t count;
+    const tutorial_locale *locales = tutorial_available_locales(&count);
     int floor = prepare_staffs(OBJECT_STORAGE_PACK, SV_STAFF_MAJESTY);
     ANGBAND_DIR_HELP = getenv("CHANNEL_TEST_HELP");
-    ui_set_language("ru");
-    item_set_language("ru");
-    assert(streq(ui_language(), "ru"));
     object_aware(&inventory[0]);
-    do_cmd_use_item_by_index(-floor);
-    check_cancel(floor);
-    puts("Russian Channel prompt includes both staff names and charge total PASS.");
+    for (size_t i = 0; i < count; ++i) {
+        ui_set_language(locales[i].code);
+        assert(streq(ui_language(), locales[i].code));
+        for (size_t j = 0; j < count; ++j) {
+            char name[1024];
+            item_set_language(locales[j].code);
+            assert(streq(item_language(), locales[j].code));
+            bool english = streq(item_language(), "en");
+            if (!english)
+                assert(object_kind_translated_name(name, sizeof(name), inventory[0].k_idx));
+            strnfmt(expected_prompt, sizeof(expected_prompt),
+                ui_text("Channel %s into your %s (%d charges)?"),
+                english ? "a Staff of Majesty" : name,
+                english ? "Staff of Majesty" : name, 2);
+            reset_action(false);
+            do_cmd_use_item_by_index(-floor);
+            check_cancel(floor);
+        }
+    }
+    printf("%zu UI/item language pairs preserve both staff names and total PASS.\n", count * count);
 }
 
 static void check_unavailable(void)
@@ -214,7 +234,7 @@ def main():
         prefix + CHECKS + "int main(int argc,char** argv)"
         + init.split("    check_templates();", 1)[0]
         + "    assert(init_flavor_info()==0); flavor_init();\n"
-        + "    check_available(); check_unavailable(); check_russian_prompt();\n"
+        + "    check_available(); check_unavailable(); check_localized_prompts();\n"
         + "    SDL_Quit(); return 0;\n}\n",
         encoding="utf-8",
     )

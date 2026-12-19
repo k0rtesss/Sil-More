@@ -1,6 +1,7 @@
 ﻿/* File: player/player-song-effects.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "achievements.h"
 #include "externs.h"
 #include "player/player-song-internal.h"
@@ -761,7 +762,7 @@ void shatter_in_arc(int dir, int score)
 
                     if (m_ptr->ml)
                     {
-                        char m_name[80];
+                        char m_name[MONSTER_DESC_SIZE];
                         monster_desc(m_name, sizeof(m_name), m_ptr, 0);
                         msg_format("The blast splinters %s's weapon.", m_name);
                     }
@@ -782,7 +783,7 @@ void shatter_in_arc(int dir, int score)
 
                     if (m_ptr->ml)
                     {
-                        char m_name[80];
+                        char m_name[MONSTER_DESC_SIZE];
                         monster_desc(m_name, sizeof(m_name), m_ptr, 0);
                         msg_format("The blast warps %s's armour.", m_name);
                     }
@@ -916,7 +917,7 @@ void sing_song_of_shattering(int score)
 
                 if (m_ptr->ml)
                 {
-                    char m_name[80];
+                    char m_name[MONSTER_DESC_SIZE];
                     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
                     msg_format("Your song of sundering rends %s's weapon.", m_name);
                 }
@@ -946,7 +947,7 @@ void sing_song_of_shattering(int score)
 
                 if (m_ptr->ml)
                 {
-                    char m_name[80];
+                    char m_name[MONSTER_DESC_SIZE];
                     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
                     msg_format("Your song of sundering mars %s's armour.", m_name);
                 }
@@ -1012,7 +1013,7 @@ static void shatter_floor_items(int score)
                     {
                         if (panel_contains(y, x) && player_can_see_bold(y, x))
                         {
-                            char o_name[80];
+                            char o_name[OBJECT_DESC_LOG_SIZE];
                             object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
                             msg_format("%s answers your song with a bitter crack.", o_name);
                         }

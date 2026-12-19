@@ -316,7 +316,7 @@ void message_pain(int m_idx, int dam)
     monster_type* m_ptr = &mon_list[m_idx];
     monster_race* r_ptr = &r_info[m_ptr->r_idx];
 
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     // Ignore the monster if it is visible
     if (m_ptr->ml)

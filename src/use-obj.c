@@ -9,6 +9,7 @@
  */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "achievements.h"
 #include "tutorial/tutorial-game.h"
 #include "externs.h"
@@ -332,7 +333,7 @@ bool use_sanctity_gem_on(object_type* target_o_ptr, bool* ident)
     int burden;
     int score;
     int difficulty;
-    char target_name[80];
+    char target_name[OBJECT_DESC_LOG_SIZE];
 
     if (!target_o_ptr || !target_o_ptr->k_idx)
         return false;
@@ -1253,7 +1254,7 @@ static bool play_instrument(object_type* o_ptr, bool* ident)
                     continue;
 
                 monster_type* m_ptr = &mon_list[cave_m_idx[y][x]];
-                char m_name[80];
+                char m_name[MONSTER_DESC_SIZE];
 
                 // Get the monster name
                 monster_desc(m_name, sizeof(m_name), m_ptr, 0);
@@ -1519,7 +1520,7 @@ static bool activate_object(object_type* o_ptr)
         bool did_activation = true;
 
         artefact_type* a_ptr = &a_info[o_ptr->name1];
-        char o_name[80];
+        char o_name[OBJECT_DESC_LOG_SIZE];
 
         /* Get the basic name of the object */
         object_desc(o_name, sizeof(o_name), o_ptr, false, 0);

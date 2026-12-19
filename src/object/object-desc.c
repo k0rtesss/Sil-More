@@ -209,7 +209,7 @@ static void object_desc_mode4_shorten(char* buf, size_t max, const object_type* 
 
     log_debug("mode4_shorten: INPUT buf='%s' max=%zu apply_rules=%d", buf, max, apply_rules);
 
-    char source[256];
+    char source[1024];
     size_t src_idx = 0;
     bool insert_space = false;
 
@@ -258,7 +258,7 @@ static void object_desc_mode4_shorten(char* buf, size_t max, const object_type* 
     log_debug("mode4_shorten: stats_idx=%zu len=%zu", stats_idx, len);
 
     char base[256];
-    char stats[256];
+    char stats[sizeof(source)];
     base[0] = '\0';
     stats[0] = '\0';
 
@@ -353,7 +353,7 @@ static void object_desc_mode4_shorten(char* buf, size_t max, const object_type* 
 
     if (!apply_rules)
     {
-        char rebuilt_basic[256];
+        char rebuilt_basic[sizeof(source)];
         rebuilt_basic[0] = '\0';
         SDL_strlcpy(rebuilt_basic, base, sizeof(rebuilt_basic));
         if (stats[0])
@@ -710,7 +710,7 @@ static void object_desc_mode4_shorten(char* buf, size_t max, const object_type* 
     object_desc_trim_spaces(name_part);
     log_debug("mode4_shorten: final name_part='%s'", name_part);
 
-    char rebuilt[256];
+    char rebuilt[sizeof(source)];
     rebuilt[0] = '\0';
     SDL_strlcpy(rebuilt, name_part, sizeof(rebuilt));
     if (stats[0])
@@ -737,19 +737,9 @@ static bool item_noun(char* buf, size_t max, cptr forms, int count)
     {
         ++plural;
         cptr many = strchr(plural, '|');
-        cptr code = item_language();
-        int last = count % 10, last_two = count % 100;
-        if (many && streq(code, "cs"))
-            forms = count >= 2 && count <= 4 ? plural : many + 1;
-        else if (many && (streq(code, "uk") || streq(code, "ru") || streq(code, "pl")))
-        {
-            bool singular = last == 1 && last_two != 11 && !streq(code, "pl");
-            bool few = last >= 2 && last <= 4 && (last_two < 12 || last_two > 14);
-            if (!singular)
-                forms = few ? plural : many + 1;
-        }
-        else
-            forms = plural;
+        int form = many ? language_count_form(item_language(), count) : 1;
+        if (form == 1) forms = plural;
+        if (form == 2) forms = many + 1;
     }
     size_t bytes = MIN(max - 1, strcspn(forms, "|"));
     bytes = utf8_safe_prefix_len(forms, (int)bytes);
@@ -1934,9 +1924,12 @@ object_desc_details:
     /* Inscription */
     if (u || v)
     {
-        /* Compact English names have a 75-byte budget. A translated noun
-         * alone can exceed it. Keep the note and curse visible in wide views. */
-        char* limit = translated ? end - 1 : b + 75;
+        /* Inscription language is independent of the item name. Reserve
+         * the closing brace and NUL in the caller's buffer. Preserve the
+         * legacy spelling of canonical names used for journal matching. */
+        char* limit = b + MIN(max > 1 ? max - 2 : 0, sizeof(tmp_buf) - 2);
+        if (!localize)
+            limit = MIN(limit, b + 75);
         /* Begin the inscription */
         object_desc_chr_macro(t, ' ');
         object_desc_chr_macro(t, c1);
@@ -1949,7 +1942,7 @@ object_desc_details:
         }
 
         /* Special inscription too */
-        if (u && v && (t < limit))
+        if (u && v && (limit - t > 2))
         {
             /* Separator */
             object_desc_chr_macro(t, ',');

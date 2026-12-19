@@ -1806,6 +1806,7 @@ static const byte app_gameplay_options[] = {
     OPT_load_blitz_by_default,
     OPT_lockpick_minigame,
     OPT_chest_trap_minigame,
+    OPT_show_interaction_rolls,
     OPT_illusory_walls,
     OPT_NONE
 };
@@ -1926,6 +1927,21 @@ static void sdl_config_apply_app_option_defaults(void)
 void sdl_config_reset_app_options_to_defaults(void)
 {
     sdl_config_apply_app_option_defaults();
+}
+
+static void disable_guided_interactions(void)
+{
+    lockpick_minigame = false;
+    chest_trap_minigame = false;
+    op_ptr->opt[OPT_show_interaction_rolls] = false;
+}
+
+/* Accepting unchanged setup choices must preserve individually restored checks. */
+void sdl_config_set_minimum_text_mode(bool enabled)
+{
+    if (enabled && !minimum_text_mode)
+        disable_guided_interactions();
+    minimum_text_mode = enabled;
 }
 
 static void sdl_config_load_app_option_group(cJSON* app_options,
@@ -2241,6 +2257,14 @@ void sdl_config_load_app_options(const char* filename)
     sdl_config_load_app_option_group(app_options, "other", app_other_options);
     sdl_config_load_app_option_group(app_options, "gameplay", app_gameplay_options);
     sdl_config_load_app_option_group(app_options, "visual", app_visual_options);
+
+    /* Older profiles saved both guided checks even when left at their
+     * defaults. The new overlay key is always saved, including when off,
+     * so subsequent loads preserve all three independent choices. */
+    cJSON* gameplay = cJSON_GetObjectItemCaseSensitive(app_options, "gameplay");
+    if (op_ptr && minimum_text_mode && !cJSON_GetObjectItemCaseSensitive(
+            gameplay, option_text[OPT_show_interaction_rolls]))
+        disable_guided_interactions();
 
     /* Migrate settings from their pre-regrouping JSON owners. */
     if (!sdl_config_try_load_app_bool_option(app_options, "input",

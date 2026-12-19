@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "achievements.h"
 #include "achievements-character.h"
@@ -166,8 +167,8 @@ static bool confirm_known_cursed_wield(const object_type* o_ptr, int item)
         { 'e', ui_text("Equip anyway"), TERM_ORANGE, false },
         { 'c', ui_text("Cancel"), TERM_SLATE, false }
     };
-    char o_name[120];
-    char desc[260];
+    char o_name[OBJECT_DESC_LOG_SIZE];
+    char desc[1024];
 
     if (!o_ptr || !o_ptr->k_idx || !cursed_item_known_to_player(o_ptr)
         || player_pack_action_completing(PLAYER_PACK_ACTION_WIELD))
@@ -720,8 +721,8 @@ static bool floor_context_primary_popup_action(int floor_item,
 static int choose_arrow_move_quantity(const object_type* o_ptr,
     cptr destination, int maximum, bool partial_fit)
 {
-    char o_name[256];
-    char prompt[512];
+    char o_name[OBJECT_DESC_LOG_SIZE];
+    char prompt[1024];
 
     if (!o_ptr || !o_ptr->k_idx || o_ptr->number <= 0 || maximum <= 0)
         return 0;
@@ -759,7 +760,7 @@ static bool replace_quiver_arrows(int requested, int item)
     {
         int count = 0;
         int selected = -1;
-        char desc[320];
+        char desc[1024];
 
         for (int i = 0; i < slots; i++)
         {
@@ -781,7 +782,7 @@ static bool replace_quiver_arrows(int requested, int item)
             ui_text("Your quiver would hold %d/%d arrows after the removals chosen "
                 "so far. Moving these arrows requires replacing %d quivered %s."),
             remaining, QUIVER_ARROW_CAPACITY, needed,
-            ui_text(needed == 1 ? "arrow" : "arrows"));
+            ui_count_text(needed, "arrow", "arrows"));
         if (!object_choice_overlay("What to replace?", desc, entries, count, 0,
                 &selected)
             || selected < 0 || selected >= count)
@@ -820,11 +821,12 @@ static bool replace_quiver_arrows(int requested, int item)
     int next_drop = 0;
     for (int i = slots - 1; i >= 0; i--)
     {
-        char name[120];
+        char name[OBJECT_DESC_LOG_SIZE];
 
         if (!amounts[i])
             continue;
         object_desc(name, sizeof(name), &drops[next_drop++], true, 3);
+        item_sentence_case(name, sizeof(name), log_language());
         player_quiver_remove_arrows(handles[i], amounts[i]);
         msg_format("You replace %s from your quiver.", name);
     }
@@ -895,7 +897,7 @@ static void do_cmd_quiver_arrows(object_type* o_ptr, int item)
     p_ptr->redraw |= PR_QUIVER;
     p_ptr->window |= PW_INVEN | PW_EQUIP | PW_PLAYER_0;
     msg_format("You place %d %s in your quiver (%d/%d).", placed,
-        log_text(placed == 1 ? "arrow" : "arrows"), player_quiver_arrow_count(),
+        log_count_text(placed, "arrow", "arrows"), player_quiver_arrow_count(),
         QUIVER_ARROW_CAPACITY);
     sound(MSG_EQUIP_BOW);
     wield_command_succeeded = true;
@@ -945,7 +947,7 @@ bool do_cmd_context_square_action_popup(void)
 {
     char context_label[32];
     int floor_item = first_floor_item_under_player();
-    char title[80];
+    char title[OBJECT_DESC_LOG_SIZE];
     environment_bridge_job bridge_job;
     bool bridge_repairable = p_ptr->active_ability[S_SMT][SMT_REPAIR]
         && cave_environment_bridge_job_at(p_ptr->py, p_ptr->px,
@@ -974,6 +976,14 @@ bool do_cmd_context_square_action_popup(void)
     {
         cptr feature_name = f_name + f_info[
             cave_feat[p_ptr->py][p_ptr->px]].name;
+
+        if (p_ptr->depth == UTUMNO_DEPTH && cave_down_stairs_bold(p_ptr->py, p_ptr->px))
+            feature_name = "Forge ladder";
+        else if (p_ptr->depth == UTUMNO_FORGE_DEPTH && cave_up_stairs_bold(p_ptr->py, p_ptr->px))
+            feature_name = "Private stair";
+        else if (utumno_corridors && p_ptr->depth == MORGOTH_DEPTH
+            && !p_ptr->utumno_forge_visited && cave_feat[p_ptr->py][p_ptr->px] == FEAT_MORE_SHAFT)
+            feature_name = "Utumno";
 
         strnfmt(title, sizeof(title), "%^s", ui_text(feature_name));
     }
@@ -1510,9 +1520,9 @@ static bool open_inventory_replacement_menu_with_action(
     int capacity;
     int count = 0;
     int selected = -1;
-    char desc[480];
-    char incoming_name[120];
-    char incoming_summary[160];
+    char desc[1024];
+    char incoming_name[OBJECT_DESC_LOG_SIZE];
+    char incoming_summary[1024];
 
     if (replacement_item)
         *replacement_item = -1;
@@ -1678,7 +1688,7 @@ static void format_storage_exchange_reason(const object_type* incoming,
     int used;
     int limit;
     int left;
-    char incoming_name[120];
+    char incoming_name[OBJECT_DESC_LOG_SIZE];
 
     if (!buf || buflen == 0)
         return;
@@ -1714,7 +1724,7 @@ static bool open_inventory_storage_exchange_menu(
     enum inventory_limit_group source_group;
     enum inventory_limit_group target_group;
     supply_menu_request request = {0};
-    char reason[280];
+    char reason[1024];
 
     if (exchange_item)
         *exchange_item = -1;
@@ -1927,7 +1937,7 @@ static bool replace_pack_item_for_arrow_move(const object_type* incoming)
     int needed;
     int left;
     int remove_amount;
-    char reason[280];
+    char reason[1024];
 
     if (!incoming || !incoming->k_idx || incoming->number <= 0)
         return false;
@@ -2057,7 +2067,7 @@ static bool do_cmd_unquiver_pack_arrow(int item)
     p_ptr->redraw |= PR_QUIVER;
     p_ptr->window |= PW_INVEN | PW_EQUIP | PW_PLAYER_0;
     msg_format("You move %d %s from your quiver to your Pack.", placed,
-        log_text(placed == 1 ? "arrow" : "arrows"));
+        log_count_text(placed, "arrow", "arrows"));
     return true;
 }
 
@@ -2141,8 +2151,8 @@ static int storage_exchange_max_incoming_quantity(
 static int choose_storage_exchange_quantity(const object_type* incoming,
     int maximum)
 {
-    char incoming_name[120];
-    char prompt[240];
+    char incoming_name[OBJECT_DESC_LOG_SIZE];
+    char prompt[1024];
 
     if (!incoming || !incoming->k_idx || maximum <= 0)
         return 0;
@@ -2198,8 +2208,8 @@ bool do_cmd_move_item_to_storage_exchange(int item, byte target_storage,
     object_type incoming_move;
     bool outgoing_equipped;
     byte source_storage;
-    char incoming_name[120];
-    char outgoing_name[120];
+    char incoming_name[OBJECT_DESC_LOG_SIZE];
+    char outgoing_name[OBJECT_DESC_LOG_SIZE];
     const char* target_name;
     const char* source_name;
 
@@ -2436,7 +2446,7 @@ bool do_cmd_wield_floor_storage_exchange(int item, byte target_storage,
     object_type* incoming;
     object_type* outgoing;
     object_type projected_incoming;
-    char outgoing_name[120];
+    char outgoing_name[OBJECT_DESC_LOG_SIZE];
     int floor_idx;
     bool outgoing_equipped;
 
@@ -2493,6 +2503,7 @@ bool do_cmd_wield_floor_storage_exchange(int item, byte target_storage,
         outgoing->pickup_slot = -1;
     }
 
+    item_sentence_case(outgoing_name, sizeof(outgoing_name), log_language());
     msg_format("You move %s to your Pack to make room.", outgoing_name);
     p_ptr->notice |= PN_COMBINE | PN_REORDER;
     p_ptr->update |= PU_BONUS;
@@ -2511,7 +2522,7 @@ bool do_cmd_move_item_to_storage(int item, byte target_storage)
     if (!tutorial_game_action_allowed(target_storage == OBJECT_STORAGE_HARNESS ? "ready" : "store",
             player_inventory_object(item))) return false;
     object_type* o_ptr;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     if (target_storage == OBJECT_STORAGE_PACK
         && ((item >= QUIVER_INDEX && item < QUIVER_INDEX_END)
@@ -2635,6 +2646,7 @@ bool do_cmd_move_item_to_storage(int item, byte target_storage)
         o_ptr->pickup_slot = -1;
     }
     object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+    item_sentence_case(o_name, sizeof(o_name), log_language());
     if (target_storage == OBJECT_STORAGE_HARNESS)
         msg_format("You ready %s on your Harness.", o_name);
     else
@@ -2677,7 +2689,7 @@ static bool plan_floor_wield_replacements(
         int replacement_item = -1;
         int projected_used = used - staged_volume;
         int left = MAX(limit - projected_used, 0);
-        char reason[280];
+        char reason[1024];
 
         strnfmt(reason, sizeof(reason),
             ui_text("No room in Harness: %d.%d/%d.%d qt used (%d.%d qt left). "
@@ -2753,9 +2765,10 @@ static bool commit_floor_wield_replacements(const wield_replacements* plan,
     for (int i = 0; i < plan->count; i++)
     {
         int item = plan->items[i];
-        char name[120];
+        char name[OBJECT_DESC_LOG_SIZE];
 
         object_desc(name, sizeof(name), &plan->drops[i], true, 3);
+        item_sentence_case(name, sizeof(name), log_language());
         msg_format("You drop %s (%c).", name, player_inventory_label(item));
         inven_item_increase(item, 0 - plan->drops[i].number);
         inven_item_describe(item);
@@ -3245,7 +3258,7 @@ static void report_cursed_equipped_item(int slot, bool moving)
     cptr fmt = moving ? "You cannot bear to move the %s you are %s."
                       : "You cannot bear to give up the %s you are %s.";
     cptr use = describe_use(slot);
-    char name[80];
+    char name[OBJECT_DESC_LOG_SIZE];
     object_desc(name, sizeof(name), &inventory[slot], false, 0);
 
     cptr localized_fmt = ui_message_text(fmt);
@@ -3255,8 +3268,8 @@ static void report_cursed_equipped_item(int slot, bool moving)
         return;
     }
 
-    char english[256];
-    char localized[256];
+    char english[1536];
+    char localized[1536];
     strnfmt(english, sizeof(english), fmt, name, use);
     strnfmt(localized, sizeof(localized), localized_fmt, name, log_text(use));
     msg_print_localized(english, localized);
@@ -3294,7 +3307,7 @@ void do_cmd_wield(object_type* default_o_ptr, int default_item)
 
     bool weapon_less_effective = false;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     bool combine = false;
     bool is_throwing = false;
@@ -3408,6 +3421,7 @@ void do_cmd_wield(object_type* default_o_ptr, int default_item)
         /* Describe it */
         object_desc_floor(o_name, sizeof(o_name), o_ptr, true, 3);
 
+        item_sentence_case(o_name, sizeof(o_name), log_language());
         log_debug("do_cmd_wield: Floor item too heavy - total=%d + item=%d > limit=%d", 
             p_ptr->total_weight, o_ptr->weight, weight_limit() * 3 / 2);
 
@@ -3438,6 +3452,7 @@ void do_cmd_wield(object_type* default_o_ptr, int default_item)
                 object_desc_floor(o_name, sizeof(o_name), o_ptr, true, 3);
             else
                 object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+            item_sentence_case(o_name, sizeof(o_name), log_language());
             msg_format("You cannot put %s there.", o_name);
             return;
         }
@@ -3450,6 +3465,7 @@ void do_cmd_wield(object_type* default_o_ptr, int default_item)
             object_desc_floor(o_name, sizeof(o_name), o_ptr, true, 3);
         else
             object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+        item_sentence_case(o_name, sizeof(o_name), log_language());
         msg_format("You cannot wear or wield %s.", o_name);
         return;
     }
@@ -4267,6 +4283,7 @@ void do_cmd_wield(object_type* default_o_ptr, int default_item)
 
     /* Describe the result */
     object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+    item_sentence_case(o_name, sizeof(o_name), log_language());
 
     /* Message */
     msg_format("%s %s (%c).", act, o_name, index_to_label(slot));
@@ -5003,7 +5020,7 @@ void do_cmd_takeoff(object_type* default_o_ptr, int default_item)
         && (k_info[inventory[INVEN_WIELD].k_idx].flags3
             & (TR3_HAND_AND_A_HALF)))
     {
-        char o_name[80];
+        char o_name[OBJECT_DESC_LOG_SIZE];
 
         /* Describe it */
         object_desc(o_name, sizeof(o_name), &inventory[INVEN_WIELD], false, 0);
@@ -5025,18 +5042,23 @@ void do_cmd_takeoff(object_type* default_o_ptr, int default_item)
     inven_update_current_pack_limits();
 }
 
-static bool confirm_drop_item_amount(object_type* o_ptr, int amt)
+bool confirm_drop_item_amount(const object_type* o_ptr, int amt)
 {
     object_type prompt_obj;
-    char prompt_name[80];
-    char prompt[120];
+    char prompt_name[OBJECT_DESC_LOG_SIZE];
+    char prompt[1024];
 
     if (!o_ptr || !o_ptr->k_idx || amt <= 0)
         return false;
 
     object_copy(&prompt_obj, o_ptr);
     prompt_obj.number = amt;
-    object_desc(prompt_name, sizeof(prompt_name), &prompt_obj, false, 0);
+    /* A Bulgarian count form needs its numeral, including in the
+     * equipment browser and when the item and UI languages differ. */
+    bool count = amt > 1
+        && (streq(item_language(), "bg") || streq(ui_language(), "bg"));
+    object_desc(prompt_name, sizeof(prompt_name), &prompt_obj, count, 0);
+    item_sentence_case(prompt_name, sizeof(prompt_name), ui_language());
     strnfmt(prompt, sizeof(prompt), ui_text("Drop %s? "), prompt_name);
     return get_check(prompt);
 }
@@ -5056,8 +5078,8 @@ bool do_cmd_drop_item_by_index_confirm(int item, bool confirm)
 
     int amt;
     object_type* o_ptr;
-    char o_name[80];
-    char quantity_prompt[160];
+    char o_name[OBJECT_DESC_LOG_SIZE];
+    char quantity_prompt[1024];
 
     if ((item >= QUIVER_INDEX && item < QUIVER_INDEX_END)
         || (item >= 0 && item < INVEN_TOTAL
@@ -5082,6 +5104,7 @@ bool do_cmd_drop_item_by_index_confirm(int item, bool confirm)
         dropped.pickup = false;
         dropped.pickup_slot = -1;
         object_desc(o_name, sizeof(o_name), &dropped, true, 3);
+        item_sentence_case(o_name, sizeof(o_name), log_language());
         player_quiver_remove_arrows(item, amt);
         msg_format("You drop %s (quiver).", o_name);
         drop_near(&dropped, 0, p_ptr->py, p_ptr->px);
@@ -5203,7 +5226,7 @@ void shatter_weapon(int silnum)
 {
     int i;
     object_type* w_ptr = &inventory[INVEN_WIELD];
-    char w_name[80];
+    char w_name[OBJECT_DESC_LOG_SIZE];
     int anger_level;
 
     log_debug("shatter_weapon: called for silmaril #%d", silnum);
@@ -5302,7 +5325,7 @@ static bool prise_silmaril(void)
     int mds = p_ptr->mds;
     int attack_mod = p_ptr->skill_use[S_MEL];
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     // the Crown is on the ground
     o_ptr = &o_list[cave_o_idx[p_ptr->py][p_ptr->px]];
@@ -5532,6 +5555,7 @@ static bool prise_silmaril(void)
             {
                 object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
                 char label = supplies_label_char();
+                item_sentence_case(o_name, sizeof(o_name), log_language());
                 if (!label)
                     label = 'a';
                 msg_format("You add %s to your supplies (%c).", o_name, label);
@@ -5551,6 +5575,7 @@ static bool prise_silmaril(void)
                 object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
 
                 /* Message */
+                item_sentence_case(o_name, sizeof(o_name), log_language());
                 msg_format("You have %s (%c).", o_name,
                     player_inventory_label(slot));
             }
@@ -5625,6 +5650,7 @@ static bool prise_silmaril(void)
                 
                 /* Describe what we dropped */
                 object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+                item_sentence_case(o_name, sizeof(o_name), log_language());
                 msg_format("You have no room, so %s drops to the floor.", o_name);
             }
 
@@ -5672,11 +5698,11 @@ bool do_cmd_delete_item_by_index(int item)
 
     object_type* o_ptr;
 
-    char o_name[80];
-    char prompt_name[80];
-    char quantity_name[80];
-    char quantity_prompt[160];
-    char prompt[160];
+    char o_name[OBJECT_DESC_LOG_SIZE];
+    char prompt_name[OBJECT_DESC_LOG_SIZE];
+    char quantity_name[OBJECT_DESC_LOG_SIZE];
+    char quantity_prompt[1024];
+    char prompt[1024];
 
     if ((item >= QUIVER_INDEX && item < QUIVER_INDEX_END)
         || (item >= 0 && item < INVEN_TOTAL
@@ -5706,6 +5732,7 @@ bool do_cmd_delete_item_by_index(int item)
 
         p_ptr->energy_use = 100;
         p_ptr->previous_action[0] = ACTION_MISC;
+        item_sentence_case(o_name, sizeof(o_name), log_language());
         msg_format("You delete %s.", o_name);
         player_quiver_remove_arrows(item, amt);
         p_ptr->redraw |= PR_QUIVER;
@@ -5817,6 +5844,7 @@ bool do_cmd_delete_item_by_index(int item)
     p_ptr->previous_action[0] = ACTION_MISC;
 
     /* Message */
+    item_sentence_case(o_name, sizeof(o_name), log_language());
     msg_format("You delete %s.", o_name);
 
     /* Eliminate the item (from the pack) */
@@ -5961,7 +5989,7 @@ typedef struct pickup_destination_preview {
     ui_question_option options[PICKUP_PREVIEW_ROWS];
     const object_type* icons[PICKUP_PREVIEW_ROWS];
     floor_context_action_kind actions[PICKUP_PREVIEW_ROWS];
-    char labels[PICKUP_PREVIEW_ROWS][256];
+    char labels[PICKUP_PREVIEW_ROWS][OBJECT_DESC_LOG_SIZE];
     int count;
 } pickup_destination_preview;
 
@@ -6043,7 +6071,7 @@ static int floor_context_pickup_preview_destination(
             strnfmt(preview->labels[heading] + len,
                 sizeof(preview->labels[heading]) - len,
                 ui_text("\n%d %s in Pack"), quantity,
-                ui_text(quantity == 1 ? "arrow" : "arrows"));
+                ui_count_text(quantity, "arrow", "arrows"));
         }
     }
 
@@ -6070,8 +6098,8 @@ static bool floor_context_pickup(int floor_item)
     floor_context_action destinations[FLOOR_CONTEXT_MAX_ACTIONS];
     pickup_destination_preview preview = { 0 };
     object_type* o_ptr;
-    char o_name[120];
-    char desc[180];
+    char o_name[OBJECT_DESC_LOG_SIZE];
+    char desc[1024];
     int destination_count = 0;
     int default_index = 0;
     int count;
@@ -6408,8 +6436,8 @@ void uninscribe(object_type* o_ptr)
     if (!(k_info[o_ptr->k_idx].flags3 & (TR3_INSTA_ART))
         && (get_autoinscription_index(o_ptr->k_idx) != -1))
     {
-        char tmp_val[160];
-        char o_name2[80];
+        char tmp_val[1024];
+        char o_name2[OBJECT_DESC_LOG_SIZE];
 
         /*make a fake object so we can give a proper message*/
         object_type* i_ptr;
@@ -6496,7 +6524,7 @@ void do_cmd_inscribe(void)
 
     object_type* o_ptr;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     char tmp[80];
 
@@ -6539,8 +6567,8 @@ void do_cmd_inscribe(void)
     /* Get a new inscription (possibly empty) */
     if (term_get_string(ui_text("Inscription: "), tmp, sizeof(tmp)))
     {
-        char tmp_val[160];
-        char o_name2[80];
+        char tmp_val[1024];
+        char o_name2[OBJECT_DESC_LOG_SIZE];
 
         /*make a fake object so we can give a proper message*/
         object_type* i_ptr;

@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "tutorial/tutorial-game.h"
 #include "externs.h"
 
@@ -142,7 +143,7 @@ static bool player_pack_action_start_internal(player_pack_action_kind kind,
     int item, int arg, bool flag, const object_type* o_ptr, bool force_pack,
     const object_type* pack_object)
 {
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     /* A floor object's default storage describes where it would be carried.
      * Using it there does not access the Pack; picking it up into Pack does. */

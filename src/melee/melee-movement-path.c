@@ -366,7 +366,7 @@ bool get_move_wander(monster_type* m_ptr, int* ty, int* tx)
             && cave_stair_bold(m_ptr->fy, m_ptr->fx)
             && (m_ptr->wandering_dist == 0))
         {
-            char m_name[80];
+            char m_name[MONSTER_DESC_SIZE];
 
             if (m_ptr->ml)
             {
@@ -1118,7 +1118,7 @@ bool get_move_retreat(monster_type* m_ptr, int* ty, int* tx)
             /* Message if visible */
             if (m_ptr->ml)
             {
-                char m_name[80];
+                char m_name[MONSTER_DESC_SIZE];
 
                 /* Get the monster name */
                 monster_desc(m_name, sizeof(m_name), m_ptr, 0);

@@ -112,7 +112,7 @@ void find_range(monster_type* m_ptr)
 
     if (challenge_check(m_ptr) > 0)
     {
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
         monster_desc(m_name, sizeof(m_name), m_ptr, 0);
         if (m_ptr->ml)
         {
@@ -477,7 +477,7 @@ static void process_monster(monster_type* m_ptr)
     if (m_ptr->song != SNG_NOTHING)
     {
         int dist = flow_dist(FLOW_PLAYER_NOISE, m_ptr->fy, m_ptr->fx);
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
 
         /* Get the monster name */
         monster_desc(m_name, sizeof(m_name), m_ptr, 0x80);
@@ -1000,7 +1000,7 @@ static void process_monster(monster_type* m_ptr)
         {
             if (cave_stair_bold(m_ptr->fy, m_ptr->fx))
             {
-                char m_name[80];
+                char m_name[MONSTER_DESC_SIZE];
 
                 if (m_ptr->ml)
                 {
@@ -1404,7 +1404,7 @@ void calc_stance(monster_type* m_ptr)
     // React to changes in stance
     if (stance != m_ptr->stance)
     {
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
         cptr message = NULL;
 
         /* Get the monster name */
@@ -1517,7 +1517,7 @@ static void recover_monster(monster_type* m_ptr)
         /* Message if visible */
         if ((m_ptr->stunned == 0) && visible)
         {
-            char m_name[80];
+            char m_name[MONSTER_DESC_SIZE];
 
             /* Acquire the monster name */
             monster_desc(m_name, sizeof(m_name), m_ptr, 0);
@@ -1536,7 +1536,7 @@ static void recover_monster(monster_type* m_ptr)
         /* Message if visible */
         if ((m_ptr->confused == 0) && visible)
         {
-            char m_name[80];
+            char m_name[MONSTER_DESC_SIZE];
 
             /* Acquire the monster name */
             monster_desc(m_name, sizeof(m_name), m_ptr, 0);
@@ -1788,7 +1788,7 @@ void process_monsters(s16b minimum_energy)
         {
             if (m_ptr->smite_recovery == 1 && m_ptr->ml)
             {
-                char name[80];
+                char name[MONSTER_DESC_SIZE];
                 monster_desc(name, sizeof(name), m_ptr, 0);
                 msg_format("%^s recovers from the smiting blow.", name);
             }

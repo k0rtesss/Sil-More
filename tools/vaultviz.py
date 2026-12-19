@@ -49,7 +49,7 @@ DEFAULT_GRAF_PRF = ""
 DEFAULT_OUT_DIR = REPO_ROOT / "scripts" / "output" / "vaultviz"
 
 
-_BASE_TERRAIN_SYMBOLS = {" ", ".", "#", "$", "%", "+", "s", ":", ",", ";", "<", ">", "0", "7"}
+_BASE_TERRAIN_SYMBOLS = {" ", ".", "#", "|", "$", "%", "+", "s", ":", ",", ";", "<", ">", "0", "7"}
 
 # Vault symbol to tile coordinate mapping (row, col) for pictogram rendering
 # Coordinates were derived from the old graphics preference data.
@@ -856,7 +856,7 @@ def render_vault_png(
             if symbol == " ":
                 continue
 
-            if symbol in {"#", "$"}:
+            if symbol in {"#", "|", "$"}:
                 base = wall_tile
             elif symbol == ".":
                 base = floor_tile

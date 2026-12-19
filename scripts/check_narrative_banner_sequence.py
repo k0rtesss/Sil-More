@@ -20,7 +20,9 @@ void handle_partition_entry(bool force_message, int narrative_mode);
 void display_partition_narrative_banner(int old_style, int new_style,
     level_partition_kind kind, bool line_delay);
 
-enum { SAVED_PARTITION_MODE_CHASM = 4 };
+enum { SAVED_PARTITION_MODE_CHASM = 4, SAVED_PARTITION_MODE_BIG_CAVE = 5 };
+void gain_discovery_exp(int amount);
+void describe_greater_vault_entry(cptr name);
 static Uint64 clock_ns;
 static unsigned touch_cancels;
 static bool trace_text;
@@ -185,6 +187,90 @@ static void check_localized_banners(void)
     puts("Cave banners and prompts in English, Japanese, Korean and Chinese retain every glyph PASS.");
 }
 
+static void check_compact_caves(void)
+{
+    const struct { int type, depth; cptr warning; } cases[] = {
+        {BIG_CAVE_FIRE, 11, "This cave reduces fire, fear and stun resistance by 1."},
+        {BIG_CAVE_ICE, 11, "This cave reduces cold, fear and stun resistance by 1."},
+        {BIG_CAVE_POIS, 11, "This cave reduces poison, fear and stun resistance by 1."},
+        {BIG_CAVE_FIRE, UTUMNO_DEPTH, "This cave reduces fear and stun resistance by 1."},
+        {BIG_CAVE_ICE, UTUMNO_DEPTH, "This cave reduces fear and stun resistance by 1."},
+        {BIG_CAVE_POIS, UTUMNO_DEPTH, "This cave reduces poison, fear and stun resistance by 1."},
+    };
+    partition_meta_save meta = {
+        .grid_rows = 1, .grid_cols = 1, .partition_count = 1,
+        .modes = { SAVED_PARTITION_MODE_BIG_CAVE },
+    };
+    op_ptr->level_entry_narrative_mode = LEVEL_ENTRY_NARRATIVE_OFF;
+    for (size_t i = 0; i < N_ELEMENTS(cases); ++i) {
+        reset_level_entry_tracking();
+        p_ptr->depth = cases[i].depth;
+        meta.big_cave_types[0] = cases[i].type;
+        level_partition_meta_set(&meta);
+        p_ptr->discovery_lore_flags = 0;
+        s32b before = p_ptr->exp;
+        handle_partition_entry(true, PARTITION_NARRATIVE_OFF);
+        assert(streq(message_str(1), cases[i].warning));
+        assert(streq(message_str(0), "You gain 300 experience."));
+        if (cases[i].depth == UTUMNO_DEPTH)
+            assert(streq(message_str(2),
+                "Fire and cold resistance are reduced by 1 throughout this level."));
+        message_discard_pending();
+        int count = message_num();
+        handle_partition_entry(false, PARTITION_NARRATIVE_BANNER);
+        assert(message_num() == count && p_ptr->exp == before + 300);
+        reset_level_entry_tracking();
+        p_ptr->restoring = true;
+        handle_partition_entry(true, PARTITION_NARRATIVE_OFF);
+        p_ptr->restoring = false;
+        assert(message_num() == count && p_ptr->exp == before + 300);
+    }
+
+    /* A distant unseen guardian gives one bearing, without being marked
+     * or woken. Remaining in the same partition must not repeat the cue. */
+    reset_level_entry_tracking();
+    int saved_max = mon_max;
+    monster_type saved_monster = mon_list[1];
+    mon_max = 2;
+    mon_list[1] = (monster_type){ .r_idx=monster_lookup_guid_text("7222d6d7c82f6571"),
+        .fy=12, .fx=19, .alertness=-5 };
+    handle_partition_entry(true, PARTITION_NARRATIVE_OFF);
+    assert(streq(message_str(0), "You hear ice cracking under heavy footsteps to the east."));
+    int heard = message_num();
+    handle_partition_entry(false, PARTITION_NARRATIVE_OFF);
+    assert(message_num()==heard && !mon_list[1].ml && mon_list[1].alertness==-5);
+    mon_list[1] = saved_monster;
+    mon_max = saved_max;
+    message_discard_pending();
+
+    reset_level_entry_tracking();
+    p_ptr->depth = 11;
+    p_ptr->discovery_lore_flags = 0;
+    int count = message_num();
+    cave_info[12][12] |= CAVE_G_VAULT;
+    handle_partition_entry(false, PARTITION_NARRATIVE_BANNER);
+    assert(message_num() == count && !p_ptr->discovery_lore_flags);
+    op_ptr->partition_narrative_mode = PARTITION_NARRATIVE_BANNER;
+    describe_greater_vault_entry("Test vault");
+    assert(streq(message_str(0), "Test vault") && !active_narrative_banner_visible());
+    log_set_language("ru");
+    describe_greater_vault_entry("The Forge of Grond");
+    assert(!streq(message_str(0), "The Forge of Grond"));
+    assert(streq(message_str(0), log_text("The Forge of Grond")));
+    log_set_language("ui");
+    cave_info[12][12] &= ~CAVE_G_VAULT;
+    message_discard_pending();
+    op_ptr->opt[OPT_birth_fixed_exp] = true;
+    handle_partition_entry(false, PARTITION_NARRATIVE_OFF);
+    assert(streq(message_str(0), cases[2].warning));
+    op_ptr->opt[OPT_birth_fixed_exp] = false;
+    message_discard_pending();
+    gain_discovery_exp(500);
+    assert(streq(message_str(0), "You gain 500 experience."));
+    message_discard_pending();
+    puts("Compact cave penalties, Utumno, discovery XP, vaults and restoration PASS.");
+}
+
 static void check_sequence(void)
 {
     assert(SDL_SetWindowSize(g_state.window, 720, 1000));
@@ -292,6 +378,39 @@ static void check_sequence(void)
     handle_partition_entry(true, PARTITION_NARRATIVE_OFF);
     assert(p_ptr->exp == experience && !active_narrative_banner_visible());
     assert(!active_narrative_banner_has_followup());
+
+    /* Less text keeps the discovery and interrupts auto-movement without
+     * installing a banner or requiring a second input to dismiss it. */
+    p_ptr->restoring = false;
+    reset_level_entry_tracking();
+    p_ptr->discovery_lore_flags &= ~DISC_LORE_CHASM;
+    op_ptr->opt[OPT_minimum_text_mode] = true;
+    p_ptr->command_cmd = '6';
+    p_ptr->command_rep = 4;
+    handle_partition_entry(false, PARTITION_NARRATIVE_BANNER_DELAY);
+    assert(!p_ptr->command_rep && p_ptr->exp == experience + 300);
+    assert(!active_narrative_banner_visible() && !active_narrative_banner_has_followup());
+    assert(streq(message_str(0), "You gain 300 experience."));
+    assert(streq(message_str(1), "Chasm"));
+    message_discard_pending();
+    reset_level_entry_tracking();
+    op_ptr->level_entry_narrative_mode = LEVEL_ENTRY_NARRATIVE_OFF;
+    int messages = message_num();
+    handle_partition_entry(true, PARTITION_NARRATIVE_OFF);
+    assert(message_num() == messages && p_ptr->exp == experience + 300);
+    check_compact_caves();
+
+    /* Style transition prose draws from the gameplay random stream. */
+    rng = 123456;
+    Rand_state_import(rng);
+    display_partition_narrative_banner(0, 1, LEVEL_PART_CHASM, true);
+    u64b compact_rng = Rand_state_export();
+    assert(!active_narrative_banner_visible());
+    op_ptr->opt[OPT_minimum_text_mode] = false;
+    Rand_state_import(rng);
+    display_partition_narrative_banner(0, 1, LEVEL_PART_CHASM, true);
+    assert(Rand_state_export() == compact_rng);
+    clear_active_narrative_banner();
 
     check_localized_banners();
     clock_ns = 0;

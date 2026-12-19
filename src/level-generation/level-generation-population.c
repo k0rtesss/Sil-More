@@ -132,6 +132,10 @@ bool monster_matches_partition_theme(
             return ((r_ptr->flags4 & RF4_BRTH_FIRE) != 0)
                 || monster_has_blow_effect(r_ptr, RBE_FIRE);
         case BIG_CAVE_ICE:
+            /* Great cold-drakes lack both cold breath and a cold blow. */
+            if (p_ptr->depth == UTUMNO_DEPTH && (r_ptr->flags3 & RF3_DRAGON)
+                && monster_name_contains_ci(r_ptr, "cold-drake"))
+                return true;
             return ((r_ptr->flags4 & RF4_BRTH_COLD) != 0)
                 || monster_has_blow_effect(r_ptr, RBE_COLD);
         case BIG_CAVE_POIS:
@@ -148,6 +152,10 @@ bool monster_matches_partition_theme(
         }
 
     case QUAD_MODE_CAVEY:
+        /* Deep caves otherwise draw almost exclusively spiders and vampires. */
+        if (p_ptr->depth == UTUMNO_DEPTH
+            && (r_ptr->flags3 & (RF3_RAUKO | RF3_UNDEAD)))
+            return true;
         return ((r_ptr->flags3
                     & (RF3_WOLF | RF3_SPIDER | RF3_VAMPIRE
                         | RF3_TROLL | RF3_GIANT))
@@ -185,6 +193,22 @@ bool partition_pool_monster_ok(
         return false;
     if (r_ptr->cur_num >= r_ptr->max_num)
         return false;
+    if (p_ptr->depth == UTUMNO_DEPTH)
+    {
+        /* Bring in the old guard, wraiths, fire spirits and ice serpents
+         * without opening the whole lower-depth roster or its uniques. */
+        const u32b reinforcements =
+            RF3_TROLL | RF3_UNDEAD | RF3_RAUKO | RF3_SERPENT;
+        if (r_ptr->level < MORGOTH_DEPTH
+            && ((r_ptr->flags1 & RF1_UNIQUE) || !(r_ptr->flags3 & reinforcements)))
+            return false;
+
+        /* A second regenerating horror can rotate into the same choke while
+         * the first recovers. Count earlier vault rolls against this limit. */
+        if ((r_ptr->flags3 & RF3_HORROR) && (r_ptr->flags2 & RF2_REGENERATE)
+            && r_ptr->cur_num)
+            return false;
+    }
     if (plan->mode == QUAD_MODE_LABYRINTH
         && labyrinth_fixed_remaining <= 0
         && monster_counts_toward_labyrinth_fixed_cap(r_ptr))
@@ -197,9 +221,28 @@ bool partition_pool_monster_ok(
     return true;
 }
 
+static int partition_pool_weight(const alloc_entry* entry, bool vault)
+{
+    if (p_ptr->depth != UTUMNO_DEPTH)
+        return entry->prob1;
+
+    /* Keep a mixture of sentries, melee threats and breath attackers.
+     * The ordinary weights heavily favour stationary watchers and drakes. */
+    const monster_race* race = &r_info[entry->index];
+    /* A random vault guard previously rolled only level 23 uniques.
+     * Leave lower-level uniques for the later regional population. */
+    if (race->flags1 & RF1_UNIQUE)
+        return (vault && race->level <= UTUMNO_DEPTH) ? 0 : 1;
+    if ((race->flags1 & RF1_NEVER_MOVE) || (race->flags3 & RF3_SERPENT))
+        return 1;
+    if (race->flags3 & RF3_RAUKO)
+        return 3;
+    return 2;
+}
+
 s16b choose_partition_pool_monster(
     const partition_population_plan* plan, bool themed, int min_depth,
-    int max_depth, int labyrinth_fixed_remaining)
+    int max_depth, int labyrinth_fixed_remaining, bool vault)
 {
     alloc_entry* table = alloc_race_table;
     long total = 0L;
@@ -221,9 +264,9 @@ s16b choose_partition_pool_monster(
             break;
         if (!partition_pool_monster_ok(plan, r_idx, min_depth, max_depth,
                 themed, labyrinth_fixed_remaining))
-        continue;
+            continue;
 
-        total += table[i].prob1;
+        total += partition_pool_weight(&table[i], vault);
     }
 
     if (total <= 0)
@@ -242,10 +285,11 @@ s16b choose_partition_pool_monster(
                     themed, labyrinth_fixed_remaining))
                 continue;
 
-            if (value < table[i].prob1)
+            int weight = partition_pool_weight(&table[i], vault);
+            if (value < weight)
                 return r_idx;
 
-            value -= table[i].prob1;
+            value -= weight;
         }
     }
 
@@ -260,11 +304,19 @@ bool place_partition_pool_monster(
     int max_depth;
 
     partition_theme_depth_band(p_ptr->depth, &min_depth, &max_depth);
+    if (p_ptr->depth == UTUMNO_DEPTH)
+    {
+        min_depth = MORGOTH_DEPTH - 2;
+        /* Ruined and roomy partitions normally use the Danger-aware
+         * selector. Retain that pressure when drawing from this pool. */
+        if (!partition_mode_uses_monster_pools(plan->mode))
+            min_depth = MIN(UTUMNO_DEPTH, min_depth + p_ptr->danger);
+    }
 
     for (int tries = 0; tries < 24; ++tries)
     {
         s16b r_idx = choose_partition_pool_monster(plan, themed, min_depth,
-            max_depth, labyrinth_fixed_remaining);
+            max_depth, labyrinth_fixed_remaining, false);
 
         if (!r_idx)
             return false;
@@ -1068,6 +1120,12 @@ int run_partition_monster_pass(
                     if (placed_mon && generic_remaining > 0)
                         consume_themed_quota = false;
                 }
+            }
+            else if (p_ptr->depth == UTUMNO_DEPTH)
+            {
+                /* Ruins and ordinary rooms share the same single-guard
+                 * selection and horror limit as the themed partitions. */
+                placed_mon = place_partition_pool_monster(plan, y, x, false, 0);
             }
             else
             {

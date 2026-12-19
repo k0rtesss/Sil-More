@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "achievements-lore.h"
 #include "tutorial/tutorial-game.h"
@@ -16,7 +17,7 @@ static void flush_deferred_pickup_drop(void);
 static void give_player_item_internal(object_type* o_ptr,
     object_storage_type destination)
 {
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     object_type copy = *o_ptr;
     int quiver_before = player_quiver_arrow_count();
 
@@ -35,6 +36,7 @@ static void give_player_item_internal(object_type* o_ptr,
         char label = supplies_label_char();
         if (!label)
             label = 'a';
+        item_sentence_case(o_name, sizeof(o_name), log_language());
         msg_format("You add %s to your supplies (%c).", o_name, label);
         sound(MSG_PICK);
         handle_stuff();
@@ -48,6 +50,7 @@ static void give_player_item_internal(object_type* o_ptr,
         object_copy(&quivered, &copy);
         quivered.number = quiver_added;
         object_desc(o_name, sizeof(o_name), &quivered, true, 3);
+        item_sentence_case(o_name, sizeof(o_name), log_language());
         msg_format("You add %s to your quiver (%d/%d arrows).", o_name,
             player_quiver_arrow_count(), QUIVER_ARROW_CAPACITY);
         sound(MSG_PICK);
@@ -82,6 +85,7 @@ static void give_player_item_internal(object_type* o_ptr,
     }
 
     object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+    item_sentence_case(o_name, sizeof(o_name), log_language());
 
     if (copy.tval == TV_ARROW && quiver_added > 0
         && carried_outside_quiver > 0)
@@ -91,6 +95,7 @@ static void give_player_item_internal(object_type* o_ptr,
         object_copy(&overflow, &copy);
         overflow.number = carried_outside_quiver;
         object_desc(o_name, sizeof(o_name), &overflow, true, 3);
+        item_sentence_case(o_name, sizeof(o_name), log_language());
         msg_format("The remaining %s go into your Pack (%c).", o_name,
             player_inventory_label(slot));
     }
@@ -202,7 +207,7 @@ static bool pickup_partial_volume_stack(object_type* floor_object,
 {
     enum inventory_limit_group group;
     object_type partial;
-    char prompt[160];
+    char prompt[1024];
     cptr capacity_name;
     int max_qty;
     int quiver_quantity;
@@ -308,7 +313,7 @@ static bool pack_item_matches_replacement_type(const object_type* incoming,
 static void format_staff_prompt_name(char* buf, size_t max,
                                      const object_type* o_ptr, bool pref)
 {
-    char full[256];
+    char full[OBJECT_DESC_LOG_SIZE];
     const char* staff_of;
 
     if (!buf || max == 0)
@@ -431,8 +436,8 @@ bool player_channel_floor_staff(object_type* donor, int floor_o_idx)
     long max_pval;
     int gain_uses;
     /* Allow for two UTF-8 item descriptions and the translated question. */
-    char target_name[256];
-    char donor_name[256];
+    char target_name[OBJECT_DESC_LOG_SIZE];
+    char donor_name[OBJECT_DESC_LOG_SIZE];
     char prompt[1024];
 
     if (!player_can_channel_floor_staff(donor, floor_o_idx))
@@ -499,7 +504,7 @@ bool player_channel_floor_staff(object_type* donor, int floor_o_idx)
     p_ptr->redraw |= (PR_EQUIPPY | PR_RESIST);
     p_ptr->window |= (PW_EQUIP | PW_PLAYER_0 | PW_INVEN);
     msg_format("You channel %d %s into your %s (now %d).",
-        gain_uses, log_text(gain_uses == 1 ? "charge" : "charges"),
+        gain_uses, log_count_text(gain_uses, "charge", "charges"),
         target_name, combined_uses);
     delete_object_idx(floor_o_idx);
 
@@ -522,8 +527,8 @@ bool is_smithed_by_player(const object_type* o_ptr)
  */
 static bool prompt_replace_pack_item(const object_type* incoming)
 {
-    char incoming_name[80];
-    char prompt[160];
+    char incoming_name[OBJECT_DESC_LOG_SIZE];
+    char prompt[1024];
 
     /* Ensure story font is disabled before showing messages */
     extern bool sdl_is_story_font_enabled(void);
@@ -750,7 +755,7 @@ static bool queue_deferred_pickup_supply_drop(int supply_idx, int amount,
 {
     object_type* supply_obj = supplies_entry_at(supply_idx);
     object_type deferred;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     int oil_to_drop = 0;
 
     if (!supply_obj || !supply_obj->k_idx || amount <= 0)
@@ -804,7 +809,7 @@ static bool queue_deferred_pickup_pack_drop(int item, int amount,
 {
     object_type* drop_ptr;
     object_type deferred;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     int oil_to_drop = 0;
 
     if (!player_inventory_handle_is_carried(item) || amount <= 0)
@@ -895,8 +900,8 @@ static bool queue_deferred_pickup_equipment_drop(int item, int amount)
 static bool confirm_oil_pickup_overflow_with_bonus(const object_type* o_ptr,
     int oil_amount, int lantern_bonus)
 {
-    char o_name[80];
-    char prompt[160];
+    char o_name[OBJECT_DESC_LOG_SIZE];
+    char prompt[1024];
 
     if (!o_ptr || oil_amount <= 0
         || !player_lamp_oil_would_overflow_with_bonus(oil_amount,
@@ -954,7 +959,7 @@ static void format_inventory_limit_reason(char* buf, size_t max,
 static pickup_failure_result prompt_replace_light_limit_item(
     object_type* incoming, int floor_o_idx, const char* incoming_name)
 {
-    char prompt[160];
+    char prompt[1024];
     cptr label = inven_carry_limit_label();
     int limit = inven_carry_limit_value();
     bool replaced = false;
@@ -983,7 +988,7 @@ static pickup_failure_result prompt_replace_light_limit_item(
         if (menu_group != INVENTORY_MENU_GROUP_ALL)
         {
             bool chose_replacement;
-            char reason[240];
+            char reason[1024];
 
             format_inventory_limit_reason(reason, sizeof(reason), incoming,
                 label, limit, ui_text);
@@ -1064,7 +1069,7 @@ static pickup_failure_result prompt_replace_light_limit_item(
             if (player_equipment_slot_counts_as_equipped(item)
                 && cursed_p(drop_ptr))
             {
-                char equipped_name[80];
+                char equipped_name[OBJECT_DESC_LOG_SIZE];
                 object_desc(equipped_name, sizeof(equipped_name), drop_ptr, true,
                     3);
                 msg_format("You cannot remove %s.", equipped_name);
@@ -1518,7 +1523,7 @@ bool commit_brass_lamp_flask_replacement(int flasks_to_replace, int flask_oil)
             player_gain_lamp_oil(flask_oil, true);
         msg_format("Your lamp replaces %d %s, keeping the oil in "
             "your lamp stores.",
-            discarded, log_text(discarded == 1 ? "oil flask" : "oil flasks"));
+            discarded, log_count_text(discarded, "oil flask", "oil flasks"));
         p_ptr->notice |= (PN_COMBINE | PN_REORDER);
         p_ptr->window |= (PW_INVEN | PW_EQUIP | PW_PLAYER_0);
     }
@@ -1631,7 +1636,7 @@ static void py_pickup_aux_execute(int o_idx, bool allow_channel,
     object_type forced_storage_object;
     object_type* pickup_ptr = NULL;
     object_storage_type pickup_storage;
-    char o_name[120];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     o_ptr = &o_list[o_idx];
 
@@ -1768,7 +1773,7 @@ static void py_pickup_aux_execute(int o_idx, bool allow_channel,
             {
                 object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
                 
-                char prompt[160];
+                char prompt[1024];
                 strnfmt(prompt, sizeof(prompt), 
                         ui_text("Your supply cache can only hold %d of %d. Pick up how many? (0-%d): "),
                         max_qty, o_ptr->number, max_qty);
@@ -1860,7 +1865,7 @@ void do_cmd_pickup_from_pile(void)
 
         ui_question_option options[MAX_FLOOR_STACK];
         const object_type* object_icons[MAX_FLOOR_STACK];
-        char names[MAX_FLOOR_STACK][80];
+        char names[MAX_FLOOR_STACK][OBJECT_DESC_LOG_SIZE];
 
         /*start with everything updated*/
         handle_stuff();
@@ -2029,7 +2034,7 @@ static int supply_weight_replacement_amount(const object_type* incoming,
 static bool prompt_replace_pack_item_limit(const object_type* incoming,
                                            const char* incoming_name)
 {
-    char prompt[160];
+    char prompt[1024];
     cptr label = inven_carry_limit_label();
     int limit = inven_carry_limit_value();
     bool replaced = false;
@@ -2053,7 +2058,7 @@ static bool prompt_replace_pack_item_limit(const object_type* incoming,
     if (inven_carry_limit_group() == INV_LIMIT_PACK
         || inven_carry_limit_group() == INV_LIMIT_HARNESS)
     {
-        char reason[512];
+        char reason[1024];
         int incoming_space = inventory_limit_space_for_object(incoming);
 
         format_inventory_limit_reason(reason, sizeof(reason), incoming, label,
@@ -2087,7 +2092,7 @@ static bool prompt_replace_pack_item_limit(const object_type* incoming,
         if (menu_group != INVENTORY_MENU_GROUP_ALL)
         {
             bool chose_replacement;
-            char reason[240];
+            char reason[1024];
 
             format_inventory_limit_reason(reason, sizeof(reason), incoming,
                 label, limit, ui_text);
@@ -2283,16 +2288,16 @@ static pickup_failure_result handle_zero_limit_pickup(object_type* incoming,
 
     if (player_equipment_slot_counts_as_equipped(slot) && cursed_p(equip_ptr))
     {
-        char equipped_name[80];
+        char equipped_name[OBJECT_DESC_LOG_SIZE];
         object_desc(equipped_name, sizeof(equipped_name), equip_ptr, true, 3);
         msg_format("You cannot remove %s.", equipped_name);
         return PICKUP_FAILURE_ABORT;
     }
 
-    char equipped_name[80];
+    char equipped_name[OBJECT_DESC_LOG_SIZE];
     object_desc(equipped_name, sizeof(equipped_name), equip_ptr, true, 3);
 
-    char prompt[160];
+    char prompt[1024];
     strnfmt(prompt, sizeof(prompt), ui_text("Replace %s with %s? "), equipped_name,
             incoming_name);
 
@@ -2372,7 +2377,7 @@ static pickup_failure_result resolve_pickup_failure(object_type* incoming,
 
 static bool prepare_floor_object_for_pickup(int o_idx, object_type* o_ptr)
 {
-    char o_name[120];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     bool attempted_replacement = false;
     bool pickup_aborted = false;
 
@@ -2429,7 +2434,7 @@ static void py_pickup_with_preference(object_storage_type preferred_storage)
 
     object_type* o_ptr;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     /* Scan the pile of objects */
     for (this_o_idx = cave_o_idx[py][px]; this_o_idx; this_o_idx = next_o_idx)
@@ -2459,6 +2464,7 @@ static void py_pickup_with_preference(object_storage_type preferred_storage)
         // Check whether it would be too heavy
         if (p_ptr->total_weight + o_ptr->weight > weight_limit() * 3 / 2)
         {
+            item_sentence_case(o_name, sizeof(o_name), log_language());
             if (o_ptr->k_idx)
                 msg_format("You cannot lift %s.", o_name);
 

@@ -407,7 +407,7 @@ int place_vault_template_fixtures(int y0, int x0, const vault_type* v_ptr,
 
     if (!v_ptr || !v_text || !(v_ptr->flags & VLT_TORCHES)
         || (v_ptr->flags & (VLT_QUEST | VLT_SURFACE))
-        || v_ptr->typ < 6 || v_ptr->typ > 8
+        || v_ptr->typ < 6 || (v_ptr->typ > 8 && v_ptr->typ != 11)
         || !v_ptr->hgt || !v_ptr->wid)
         return 0;
 
@@ -418,14 +418,27 @@ int place_vault_template_fixtures(int y0, int x0, const vault_type* v_ptr,
     int y2 = MIN(p_ptr->cur_map_hgt - 2, y0 - height / 2 + height - 1);
     int x2 = MIN(p_ptr->cur_map_wid - 2, x0 - width / 2 + width - 1);
 
+    /* A paired gate or colonnade is part of the authored architecture.
+     * Respect those mounts instead of scattering additional random lights. */
+    int mounted = 0;
     for (int y = y1; y <= y2; ++y)
         for (int x = x1; x <= x2; ++x)
-            if (cave_feat[y][x] == FEAT_FLOOR
-                && vault_fixture_symbol(y, x, y0, x0, v_ptr,
-                    flip_v, flip_h, flip_d) != ' ')
+        {
+            char symbol = vault_fixture_symbol(y, x, y0, x0, v_ptr,
+                flip_v, flip_h, flip_d);
+            if (cave_feat[y][x] == FEAT_FLOOR && symbol != ' ')
                 ++floor_area;
+            if (symbol != '|') continue;
+            coord source;
+            if (!wall_fixture_candidate(y, x, true, false, true, &source))
+                continue;
+            cave_fixture_set(y, x, CAVE_FIXTURE_BRAZIER);
+            apply_cave_fixture_glow(y, x, source.y, source.x, true);
+            ++mounted;
+        }
+    if (mounted) return mounted;
 
-    int target = v_ptr->typ == 8 ? VAULT_FIXTURE_LIMIT
+    int target = v_ptr->typ >= 8 ? VAULT_FIXTURE_LIMIT
         : v_ptr->typ == 7 ? (floor_area < 90 ? 3 : floor_area < 180 ? 4 : 5)
         : (floor_area < 20 ? 1 : floor_area < 90 ? 2 : 3);
 

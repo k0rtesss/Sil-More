@@ -11,7 +11,7 @@ from check_ui_translation import available_languages, load
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME_FORMS = {"definite", "indefinite"}
-LOG_NAME_LANGUAGES = {"da", "nb", "nl", "ro", "sv"}
+LOG_NAME_LANGUAGES = {"bg", "da", "nb", "nl", "ro", "sv"}
 
 
 def common_monsters():
@@ -77,6 +77,8 @@ def check(code, source, variants, labels):
         entry = rows[idx]
         alternate = entry["emberfall"]
         forms = NAME_FORMS if code in LOG_NAME_LANGUAGES and idx in common else set()
+        if code in ("bg", "ru", "uk"):
+            forms = forms | {"accusative"}
         assert entry.keys() - {"emberfall"} == original.keys() | forms, (code, idx, entry.keys())
         assert isinstance(alternate, dict) and alternate, (code, idx)
         assert alternate.keys() <= original.keys() | forms, (code, idx, alternate.keys())
@@ -91,7 +93,7 @@ def check(code, source, variants, labels):
                 assert isinstance(text, str) and text and text == text.strip(), where
                 assert not any(unicodedata.category(c).startswith("C") or c in "\ufffd|%"
                                for c in text), where
-                if field == "name" or field in NAME_FORMS:
+                if field in ("name", "accusative") or field in NAME_FORMS:
                     assert len(text.encode("utf-8")) < 80, (where, text)
                 else:
                     assert text != original[field].strip(), (where, "untranslated")
@@ -101,6 +103,10 @@ def check(code, source, variants, labels):
     missing = labels - ui["strings"].keys() - ui["messages"].keys()
     assert not missing, (code, "missing recall labels", missing)
     assert "You attack your foe as it slips past." in ui["messages"], code
+    if code == "bg":
+        for key in ("open, unlock and bash down doors", "open and unlock doors",
+                    "open and bash down doors", "unlock and bash down doors"):
+            assert ui["strings"][key].count("врати") == 1, (code, key)
     assert rows["51"]["name"] != source["51"]["name"], code
     assert rows["6"]["name"] == rows["260"]["name"], code
     assert rows["6"]["emberfall"]["name"] == rows["260"]["emberfall"]["name"], code
@@ -308,6 +314,122 @@ static void check_monsters(bool alternate)
         assert(strstr(name, monster_display_name(51)) == name);
         monster_killer_desc(killer, sizeof(killer), &sample);
         assert(streq(killer, english_killer));
+        if (streq(code, "bg")) {
+            sample.r_idx = 11;
+            /* A list uses the bare name, including in an English log. */
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(prefix(name, "Вълк"));
+            log_set_language(code);
+            assert(streq(monster_log_name(11, false, false), "вълкът"));
+            assert(streq(monster_log_name(11, false, true), "вълка"));
+            assert(streq(monster_log_name(11, true, true), "вълк"));
+            monster_desc(name, sizeof(name), &sample, MDESC_IND2 | MDESC_OBJE);
+            assert(prefix(name, "вълк"));
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(prefix(name, "вълка"));
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_HIDE);
+            assert(streq(name, "него"));
+            monster_desc(name, sizeof(name), &sample, 0);
+            assert(prefix(format("%^s", name), "Вълкът"));
+            monster_ui_desc(name, sizeof(name), &sample, 0);
+            assert(prefix(name, "Вълк"));
+            ui_set_language("bg");
+            monster_lore wolf = l_list[11];
+            op_ptr->opt[OPT_minimum_text_mode] = false;
+            l_list[11].tkills = 1;
+            l_list[11].ranged = MAX_UCHAR;
+            l_list[11].flags2 = RF2_OPEN_DOOR | RF2_BASH_DOOR;
+            recall[0] = 0;
+            describe_monster(11, false, NULL);
+            assert(strstr(recall, "Вид: вълк."));
+            assert(strstr(recall, "Здраве: ") && strstr(recall, ", защита: ["));
+            assert(strstr(recall, format("Воля: %d", r_info[11].wil)));
+            assert(strstr(recall, "да отваря и разбива врати"));
+            assert(!strstr(recall, "отключва"));
+            l_list[11].flags2 |= RF2_UNLOCK_DOOR;
+            recall[0] = 0;
+            describe_monster(11, false, NULL);
+            assert(strstr(recall, "да отваря, отключва и разбива врати"));
+            l_list[11] = wolf;
+            monster_lore dragon = l_list[402];
+            l_list[402].flags1 |= RF1_UNIQUE;
+            l_list[402].deaths = 1;
+            l_list[402].psights = 1;
+            l_list[402].tsights = 1;
+            recall[0] = 0;
+            describe_monster(402, false, NULL);
+            assert(strstr(recall, "Това създание погуби 1 от предшествениците ти"));
+            assert(strstr(recall, "Когато срещна Зеления голям дракон, получи"));
+            assert(!strstr(recall, "с Зеления") && !strstr(recall, " ft."));
+            l_list[402] = dragon;
+            char stored[256], shown[512];
+            strnfmt(stored, sizeof(stored), "Slew %s", r_name + r_info[126].name);
+            character_note_format(shown, sizeof(shown), stored);
+            assert(streq(shown, format(ui_text("Slew %s"), monster_ui_object_name(126))));
+            if (!alternate) assert(strstr(shown, "най-малкия от балрозите"));
+            ui_set_language("en");
+            log_set_language("ui");
+            sample.r_idx = 51;
+        }
+        if (language_is_east_slavic(code)) {
+            bool uk = streq(code, "uk");
+            /* The name setting and the log setting are independent. */
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(prefix(name, "Орк-лучник"));
+            log_set_language(code);
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(prefix(name, "орка-лучника"));
+            monster_desc(name, sizeof(name), &sample, 0);
+            assert(prefix(name, "Орк-лучник"));
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_HIDE);
+            assert(streq(name, uk ? "його" : "его"));
+            p_ptr->image = 1;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(prefix(name, uk ? "вовка" : "волка"));
+            p_ptr->image = 0;
+            sample.r_idx = 101;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(prefix(name, uk ? "тінь-шептунку" : "шепчущую тень"));
+            sample.r_idx = 251;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(prefix(name, alternate ? "Варкеша," : (uk ? "Морґота," : "Моргота,")));
+            monster_ui_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(prefix(name, monster_display_name(251)));
+            if (uk) {
+                monster_lore saved = l_list[251];
+                assert(streq(monster_ui_object_name(251), monster_display_name(251)));
+                log_set_language("en");
+                ui_set_language("uk");
+                monster_lore wolf = l_list[11];
+                op_ptr->opt[OPT_minimum_text_mode] = false;
+                l_list[11].tkills = 1;
+                l_list[11].ranged = MAX_UCHAR;
+                l_list[11].flags1 |= RF1_RAND_25;
+                recall[0] = 0;
+                describe_monster(11, false, NULL);
+                assert(strstr(recall, "Здоров’я: ") && strstr(recall, ", захист: ["));
+                assert(strstr(recall, format("Воля: %d", r_info[11].wil)));
+                assert(strstr(recall, format(", сприйняття: %d", r_info[11].per)));
+                assert(strstr(recall, ". Рухається ") && !strstr(recall, "хаотично, а також"));
+                l_list[11] = wolf;
+                l_list[251].tsights = 1;
+                l_list[251].flags1 |= RF1_UNIQUE;
+                for (int known = 0; known < 2; ++known) {
+                    l_list[251].psights = l_list[251].pkills = known;
+                    recall[0] = 0;
+                    describe_monster(251, false, NULL);
+                    assert(strstr(recall, alternate ? "Зустрівши Варкеша," : "Зустрівши Морґота,"));
+                    assert(strstr(recall, alternate ? "Убивши Варкеша," : "Убивши Морґота,"));
+                    assert(strstr(recall, known ? "ви здобули" : "ви здобудете"));
+                }
+                ui_set_language("en");
+                l_list[251] = saved;
+            }
+            sample.r_idx = 51;
+            monster_killer_desc(killer, sizeof(killer), &sample);
+            assert(streq(killer, english_killer));
+            log_set_language("ui");
+        }
         static const struct {
             cptr code, definite, indefinite, marsh, alternate_marsh;
         } phrases[] = {

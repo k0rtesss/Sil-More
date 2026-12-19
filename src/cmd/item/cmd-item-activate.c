@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "tutorial/tutorial-game.h"
 #include "externs.h"
@@ -361,8 +362,9 @@ static bool choose_harness_activatable(byte tval, cptr prompt, cptr none_msg,
 
 static void msg_print_object_identified(const object_type* o_ptr)
 {
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     object_desc(o_name, sizeof(o_name), o_ptr, true, 0);
+    item_sentence_case(o_name, sizeof(o_name), log_language());
     msg_format("You identify %s.", o_name);
     tutorial_game_identified(o_ptr, "identification.item");
 }
@@ -468,7 +470,7 @@ static bool sanctity_choose_target_from_entries(
 {
     object_choice_entry* choices;
     int selected = -1;
-    char desc[80];
+    char desc[256];
 
     if (!entries || count <= 0 || !out_item)
         return false;
@@ -487,7 +489,7 @@ static bool sanctity_choose_target_from_entries(
     }
 
     strnfmt(desc, sizeof(desc), ui_text("%d eligible %s"), count,
-        ui_text(count == 1 ? "sanctity target" : "sanctity targets"));
+        ui_count_text(count, "sanctity target", "sanctity targets"));
     if (!object_choice_overlay(ui_text("Cleanse which item?"), desc, choices, count, 0,
             &selected))
     {

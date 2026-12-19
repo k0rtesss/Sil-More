@@ -1414,7 +1414,7 @@ void sdl_pointer_aim_select_set_choices(const int* ys, const int* xs,
         g_pointer_aim.select_choice_x[i] = xs ? xs[i] : 0;
     }
 
-    SDL_strlcpy(g_pointer_aim.select_prompt, prompt ? prompt : "",
+    SDL_utf8strlcpy(g_pointer_aim.select_prompt, prompt ? prompt : "",
         sizeof(g_pointer_aim.select_prompt));
     g_state.need_present = true;
 }

@@ -184,16 +184,17 @@ static u16b menu_choose_effects(cptr title, const int *offers, int count, bool b
         const curse_type *cu = &cu_info[id];
         cptr name = blessings ? blessing_display_name(id) : ui_effect_text(cu_name + cu->name);
         u32b power = blessings ? cu->blessing_power : (CURSE_SEEN(id) ? cu->power : 0);
-        u32b lore = blessings ? cu->blessing_text : cu->text;
+        cptr lore = metarun_effect_lore(cu, blessings, power != 0);
         char label[160];
         if (letters)
             strnfmt(label, sizeof(label), "%c) %s", 'a' + row, name);
         else
             SDL_strlcpy(label, name, sizeof(label));
         sdl_poetry_screen_add_choice(row, label, power ? ui_effect_text(cu_text + power) : "",
-            lore ? ui_effect_text(cu_text + lore) : "");
-        if (blessings) {
-            sdl_poetry_screen_set_choice_visible(row, true, blessing_choice_color(cu), TERM_L_WHITE);
+            lore ? lore : "");
+        if (blessings || minimum_text_mode) {
+            sdl_poetry_screen_set_choice_visible(row, true,
+                blessings ? blessing_choice_color(cu) : curse_colors[row], TERM_L_WHITE);
             sdl_poetry_screen_set_choice_alpha(row, 255);
         }
     }
@@ -202,6 +203,8 @@ static u16b menu_choose_effects(cptr title, const int *offers, int count, bool b
         sdl_poetry_screen_update(true, TERM_YELLOW, false, TERM_WHITE, false, TERM_WHITE, false);
         sdl_poetry_screen_set_alpha(255, 0, 0, 255);
         sdl_poetry_screen_set_prompt("", true);
+    } else if (minimum_text_mode) {
+        sdl_poetry_screen_set_alpha(255, 0, 0, 255);
     } else {
         bool fast_forward = false;
         curse_menu_fade_title();
@@ -215,6 +218,8 @@ static u16b menu_choose_effects(cptr title, const int *offers, int count, bool b
             }
             if (row + 1 < count) Term_xtra(TERM_XTRA_DELAY, 1000);
         }
+    }
+    if (!blessings) {
         char prompt[160];
         if (steamdeck) {
             char accept[16], back[16];
@@ -390,16 +395,8 @@ void metarun_clear_all_curses(void)
     save_metaruns();
 }
 
-static int choose_escape_curses_ui_aux(int n, int out[4], bool preview)
+static void show_escape_curse_intro(int n)
 {
-    // int rolls = any_curse_flag_active(CUR_NOCHOICE) ? 1 : n;
-    int taken = 0;
-
-    /* Display intro with fade-in effect */
-    screen_save();
-    screen_push_supporting_panes_hidden();
-    Term_clear();
-
     static const cptr counts[] = {
         "a curse", "two curses", "three curses", "four curses"
     };
@@ -413,7 +410,19 @@ static int choose_escape_curses_ui_aux(int n, int out[4], bool preview)
     metarun_show_poetry_scene(ui_story_text("Judgment of the Valar"), TERM_L_BLUE,
         intro_text, TERM_L_WHITE, "", TERM_SLATE,
         ui_text("[Press any key to face your destiny]"));
+}
+
+static int choose_escape_curses_ui_aux(int n, int out[4], bool preview)
+{
+    int taken = 0;
+
+    screen_save();
+    screen_push_supporting_panes_hidden();
     Term_clear();
+    if (!minimum_text_mode) {
+        show_escape_curse_intro(n);
+        Term_clear();
+    }
 
     for (int i = 0; i < n; i++)
     {
@@ -448,20 +457,8 @@ int metarun_debug_choose_escape_curses(int n, int out[4])
     return choose_escape_curses_ui_aux(n, out, true);
 }
 
-/****************  Oath-breaking curse chooser with fade ************/
-
-/*
- * Shows the oath-specific consequence and Morgoth's response with fade-in,
- * then opens the permanent curse selection menu.
- * Returns the selected curse index.
- */
-int choose_oath_breaking_curse_ui(int oath_id)
+static void show_oath_breaking_intro(int oath_id)
 {
-    /* Display curse message with fade-in effect */
-    screen_save();
-    screen_push_supporting_panes_hidden();
-    Term_clear();
-
     /* Get oath-specific permanent message (E: field from oath.txt) */
     char* perm_msg = oath_permanent_message(oath_id);
     cptr consequence = (perm_msg && perm_msg[0])
@@ -475,7 +472,17 @@ int choose_oath_breaking_curse_ui(int oath_id)
     metarun_show_poetry_scene(ui_story_text("The Sundering of Sacred Vows"), TERM_L_RED,
         consequence, TERM_L_RED, intro_text, TERM_RED,
         ui_story_text("[Press any key to face your judgment]"));
+}
+
+int choose_oath_breaking_curse_ui(int oath_id)
+{
+    screen_save();
+    screen_push_supporting_panes_hidden();
     Term_clear();
+    if (!minimum_text_mode) {
+        show_oath_breaking_intro(oath_id);
+        Term_clear();
+    }
 
     /* Let the player choose 1 curse from 3 options */
     int idx = menu_choose_one_curse(0);
@@ -487,6 +494,16 @@ int choose_oath_breaking_curse_ui(int oath_id)
     /* Restore screen state */
     screen_pop_supporting_panes_hidden();
     screen_load();
+
+    /* A forced break may have no prior warning, and a curse can be assigned
+     * automatically. Report the actual result on the restored play screen. */
+    if (minimum_text_mode) {
+        msg_format("%s: %s%s. %s %s. %s: %s.",
+            log_text("Broken oath"), log_story_text(oath_name_str(oath_id)),
+            run_mode_is_blitz() ? "" : log_text(" (Banned in this tale)"),
+            log_text("Reward:"), log_text("lost"), log_text("Curse"),
+            idx >= 0 ? curse_display_name(idx) : log_text("None"));
+    }
 
     return idx;
 }

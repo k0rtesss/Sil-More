@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "ui/character-dump.h"
 #include "object/object-difficulty.h"
@@ -113,7 +114,7 @@ static int smith_ui_detail_turns;
 static bool smith_ui_detail_valid;
 static bool smith_ui_detail_reforge;
 static bool smith_ui_detail_paid;
-static char smith_ui_detail_name[160];
+static char smith_ui_detail_name[OBJECT_DESC_LOG_SIZE];
 static void smith_show_cost_details(void);
 
 #define CAT_WEAPON 0
@@ -1400,8 +1401,8 @@ bool melt_metal_item(int item_num)
         if (number == item_num)
         {
             {
-                char o_name[256];
-                char prompt[384];
+                char o_name[OBJECT_DESC_LOG_SIZE];
+                char prompt[1024];
 
                 object_desc(o_name, sizeof(o_name), o_ptr, false, 4);
                 strnfmt(prompt, sizeof(prompt), ui_text("Melt %s down? "), o_name);
@@ -3332,7 +3333,8 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
     int y = sheet->summary;
     int space = sheet->footer - y;
     int weight = item->weight * item->number;
-    char desc[384], name[256], weight_text[48], stats[192];
+    char desc[OBJECT_DESC_LOG_SIZE], name[OBJECT_DESC_LOG_SIZE];
+    char weight_text[48], stats[192];
     int skill = smithing_capacity();
     int uses = forge_uses(p_ptr->py, p_ptr->px);
     if (continuing) smith_ui_detail_turns = p_ptr->smithing_leftover;
@@ -5971,7 +5973,7 @@ int melt_menu_aux(int* highlight)
     int i;
     int num = 0;
     object_type* o_ptr;
-    char desc[256];
+    char desc[OBJECT_DESC_LOG_SIZE];
     smith_sheet_layout sheet = smith_sheet_geometry();
     smith_ui_detail_valid = false;
     while (smith_melt_item_handle_for_choice(num + 1) >= 0)
@@ -6402,8 +6404,8 @@ static bool smith_reforge_item(void)
     }
     int slot = -1;
     int prefix_idx = 0;
-    char old_name[256];
-    char new_name[256];
+    char old_name[OBJECT_DESC_LOG_SIZE];
+    char new_name[OBJECT_DESC_LOG_SIZE];
     object_type smith_backup;
     object_type smith2_backup;
     smith_alloy_state alloy_backup = smith_alloy;
@@ -6472,6 +6474,7 @@ static bool smith_reforge_item(void)
         lite_spot(p_ptr->py, p_ptr->px);
 
         object_desc(new_name, sizeof(new_name), target, true, 0);
+        item_sentence_case(new_name, sizeof(new_name), log_language());
         msg_format("You repair %s.", new_name);
     }
     else
@@ -6523,6 +6526,7 @@ static bool smith_reforge_item(void)
         /* Keep the accepted item in saved work, rather than the preview backup. */
         object_copy(smith2_o_ptr, smith_o_ptr);
         smith2_alloy = smith_alloy;
+        item_sentence_case(old_name, sizeof(old_name), log_language());
         msg_format("You set %s aside for reforging.", old_name);
         return true;
     }
@@ -6600,7 +6604,7 @@ static void smith_format_artifice_count(char* out, size_t size, smith_artifice_c
     bool ability, bool compact)
 {
     int total = count.available;
-    bool east_slavic = streq(ui_language(), "ru") || streq(ui_language(), "uk");
+    bool east_slavic = language_is_east_slavic(ui_language());
     bool polish = streq(ui_language(), "pl");
     if (compact)
         strnfmt(out, size, "%d / %d", count.added, total);
@@ -7408,10 +7412,11 @@ void do_cmd_smithing_screen(void)
 
 static void finish_smith_reforge(void)
 {
-    char name[160];
+    char name[OBJECT_DESC_LOG_SIZE];
     object_aware(smith_o_ptr);
     object_known(smith_o_ptr);
     object_desc(name, sizeof(name), smith_o_ptr, true, 3);
+    item_sentence_case(name, sizeof(name), log_language());
 
     /* Delta costs were paid when this exact item entered the work. */
     int slot = inven_carry(smith_o_ptr, true);
@@ -7443,7 +7448,7 @@ void create_smithing_item(void)
     }
     int slot;
     object_type* o_ptr;
-    char o_name[256];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     bool custom_artefact = smith_o_ptr->name1 != 0;
     bool delivered = true;
     int achievement_forge_before = forge_uses(p_ptr->py, p_ptr->px);
@@ -7533,6 +7538,7 @@ void create_smithing_item(void)
     // Get the slot of the forged item
     slot = inven_carry(smith_o_ptr, true);
 
+    item_sentence_case(o_name, sizeof(o_name), log_language());
     /* Supply items are absorbed into the separate supplies store.  inven_carry
      * wipes smith_o_ptr after that transfer, so the returned value is not a
      * real inventory slot and must not be used to index inventory[]. */
@@ -7575,6 +7581,7 @@ void create_smithing_item(void)
 
         // Describe the object
         object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+        item_sentence_case(o_name, sizeof(o_name), log_language());
 
         // Message
         msg_format("You have %s (%c).", o_name, player_inventory_label(slot));

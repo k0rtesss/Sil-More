@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "externs.h"
 
 void display_koff(int k_idx)
@@ -8,7 +9,7 @@ void display_koff(int k_idx)
     object_type* i_ptr;
     object_type object_type_body;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     /* Erase the window */
     for (y = 0; y < Term->hgt; y++)

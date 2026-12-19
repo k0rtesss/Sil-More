@@ -133,27 +133,47 @@ static void books(void)
     }
     sdl_character_sheet_screen_hide();ui_menu_click_clear();
 }
+/* PROMPT BUILDERS */
+static void check_tale_label(cptr prompt)
+{
+    text_record *label=find_text(prompt);
+    if(!label) fprintf(stderr,"%s missing [%s]\n",ui_language(),prompt);
+    expect(label!=NULL,"chronicle prompt missing");
+    if(label) complete(label);
+}
 static void tales(void)
 {
-    static cptr prompts[]={"[Tap to finish passage]  *  [Skip intro]",
-        "[Tap to turn the page]  *  [Skip intro]",
-        "[Tap to close the chronicle]"};
     SDL_strlcpy(fixture_id,"intro-chronicle",sizeof(fixture_id));
+    const char *languages[]={"en","ru","uk"};
+    for(size_t lang=0;lang<N_ELEMENTS(languages);lang++)
     for(int manuscript=0;manuscript<2;manuscript++) {
-        fixture_assert(sdl_tale_screen_begin("The Nameless Chronicle"));
+        ui_set_language(languages[lang]);
+        fixture_assert(sdl_tale_screen_begin(ui_text(manuscript?"Prologue":"The tale so far")));
         sdl_tale_screen_set_manuscript(manuscript);
         sdl_tale_screen_add_entry("","You awaken in darkness.");
         sdl_tale_screen_set_active_entry(0,255);
-        for(int i=0;i<(int)N_ELEMENTS(prompts);i++) {
-            sdl_tale_screen_set_prompt(prompts[i],true,i==2);
+        for(int i=manuscript?0:1;i<=2;i++) {
+            char prompt[192];
+            if(manuscript)
+                story_intro_prompt_text((enum story_intro_prompt)i,prompt,sizeof(prompt));
+            else
+                story_semantic_prompt_text(i==2,prompt,sizeof(prompt));
+            cptr command=i!=2?"Skip":manuscript?"Continue":
+                sdl_touch_only_device_active()?"Tap to continue":"Press any key to continue";
+            if(lang) fixture_assert(!streq(command,ui_text(command)));
+            fixture_assert(strstr(prompt,ui_text(command)));
+            sdl_tale_screen_set_prompt(prompt,true,i==2);
             SDL_Rect canvas={0,0,fixture_width,fixture_height};
             record_count=0;recording=true;
             sdl_tale_screen_render_canvas(&canvas);recording=false;
-            if(!config.bigger_font) {
-                text_record *label=find_text(prompts[i]);
-                expect(label!=NULL,"chronicle prompt missing");
-                if(label) complete(label);
-            }
+            /* Touch and large text draw two separate controls. Check the
+             * complete source texture of both, including the final label. */
+            if(sdl_touch_only_device_active() || get_sdl_menu_bigger_font()) {
+                char parts[2][192];
+                int count=sdl_tale_prompt_parts(prompt,parts);
+                expect(count==(i==2?1:2),"unexpected chronicle controls");
+                for(int part=0;part<count;part++) check_tale_label(parts[part]);
+            } else check_tale_label(prompt);
             if(i<2) {
                 SDL_FRect next=g_sdl_tale_screen.prompt_next_rect;
                 SDL_FRect skip=g_sdl_tale_screen.prompt_skip_rect;
@@ -170,6 +190,7 @@ static void tales(void)
         }
         sdl_tale_screen_hide();
     }
+    ui_set_language("en");
 }
 static void allocation(void)
 {
@@ -256,6 +277,7 @@ int main(int argc,char **argv)
     g_state.safe_area=(SDL_Rect){0,0,fixture_width,fixture_height};
     sdl_view *view=&g_views[PANE_MAIN];term_init(&view->t,80,24,256);Term_activate(&view->t);term_screen=&view->t;character_icky=1;
     for(int i=0;i<16;i++)g_state.palette[i]=(SDL_Color){angband_color_table[i][1],angband_color_table[i][2],angband_color_table[i][3],255};
+    ANGBAND_DIR_HELP=SDL_getenv("SIL_STARTUP_LABEL_HELP");
     books();tales();heroes();allocation();
     printf("%dx%d density%.2f bigger%d: %s (%d issues)\n",fixture_width,fixture_height,fixture_density,config.bigger_font,issues?"FAIL":"PASS",issues);
     return issues?1:0;
@@ -311,7 +333,14 @@ def main():
     selected += ["Fallen " + selected[0]]
     heroes = "static cptr hero_titles[]={" + ",".join(json.dumps(t, ensure_ascii=False) for t in selected) + "};"
     OUT.mkdir(parents=True, exist_ok=True)
-    harness = HARNESS
+    story = (ROOT / "src/ui/story.c").read_text(encoding="utf-8")
+    intro = (ROOT / "src/dungeon/dungeon-story.c").read_text(encoding="utf-8")
+    prompts = 'void morgoth_prompt_controller_label(int, const char*, char*, size_t);\n'
+    prompts += intro[intro.index("enum story_intro_prompt"):intro.index("static bool story_intro_back_key")]
+    prompts += intro[intro.index("static void story_intro_prompt_label"):intro.index("static int story_intro_poll_input")]
+    prompts += intro[intro.index("static void story_intro_prompt_text"):intro.index("static int story_intro_wait_for_key")]
+    prompts += story[story.index("static void story_prompt_label"):story.index("static int story_semantic_transition_key")]
+    harness = HARNESS.replace("/* PROMPT BUILDERS */", prompts)
     if desktop:
         harness = harness.replace("#define SIL_SDL_MOBILE_BUILD 1", "#define SIL_SDL_MOBILE_BUILD 0")
         harness = harness.replace("bool __wrap_sdl_touch_only_device_active(void) { return true; }",
@@ -329,6 +358,7 @@ def main():
     response = OUT / "objects.rsp"
     response.write_text("\n".join('"' + obj + '"' for obj in objects if not obj.endswith(excluded)), encoding="utf-8")
     env = os.environ.copy()
+    env["SIL_STARTUP_LABEL_HELP"] = str(ROOT / "lib/help")
     env["PATH"] = os.pathsep.join([str(BUILD / "_deps" / dep) for dep in ["SDL", "SDL_ttf", "SDL_image", "SDL_mixer"]]
                                   + ["C:/msys64/mingw64/bin", "C:/msys64/usr/bin", env["PATH"]])
     wraps = ["tutorial_get_view", "tutorial_is_active", "tutorial_revision", "get_sdl_gameplay_tutorial_mode", "SDL_WaitEvent",

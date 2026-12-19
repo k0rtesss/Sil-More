@@ -851,7 +851,7 @@ static void report_stair_arrival(cptr name, bool group, bool ascending,
                      : "A group of enemies come down the stair")
         : (ascending ? "%^s comes up the stair" : "%^s comes down the stair");
     char english[1024], translated[1024], original[256], local[256];
-    char who[80] = "";
+    char who[MONSTER_DESC_SIZE] = "";
     strnfmt(original, sizeof(original), arrival, name);
     strnfmt(local, sizeof(local), ui_message_text(arrival), name);
 
@@ -893,7 +893,7 @@ bool alloc_monster(bool on_stairs, bool force_undead)
     int tries = 0;
     int original_monster_level = monster_level;
     bool ascending = false;
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     bool displaced = false;
     bool give_up = false;
     bool placed = false;

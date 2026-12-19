@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "tutorial/tutorial-game.h"
 #include "externs.h"
 #include "log/log.h"
@@ -187,7 +188,7 @@ static bool forge_entry_choice(int y, int x)
     }
     else if (digging_score < TUNNEL_DIFFICULTY_QUARTZ)
     {
-        char o_name[80];
+        char o_name[OBJECT_DESC_LOG_SIZE];
 
         object_desc(o_name, sizeof(o_name), tunneling_item, false, -1);
         strnfmt(tool_status, sizeof(tool_status),
@@ -385,7 +386,7 @@ void move_player(int dir)
         if (exchange_thrall)
         {
             monster_type* m_ptr = &mon_list[cave_m_idx[y][x]];
-            char m_name[80], prompt[160];
+            char m_name[MONSTER_DESC_SIZE], prompt[1024];
 
             disturb(0, 0);
             /* An exchange must leave the thrall on safe, walkable ground. */
@@ -479,7 +480,7 @@ void move_player(int dir)
                             & (CAVE_MARK | CAVE_SEEN))
                         && cave_feat[y + ddy[dir]][x + ddx[dir]] != FEAT_WATER)))
             {
-                char prompt[512];
+                char prompt[1024];
                 bool confirm = true;
 
                 /* A one-tile water, acid, or lava crossing can be handled in
@@ -602,7 +603,7 @@ void move_player(int dir)
                         {
                             monster_type* m_ptr
                                 = &mon_list[cave_m_idx[y_end][x_end]];
-                            char m_name[80];
+                            char m_name[MONSTER_DESC_SIZE];
 
                             /* Get the monster name */
                             monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0);
@@ -705,7 +706,7 @@ void move_player(int dir)
 
             if (cave_feat[y][x] == FEAT_LAVA)
             {
-                char prompt[512];
+                char prompt[1024];
                 int damage = player_lava_damage_at(y, x, false);
                 disturb(0, 0);
                 flush();
@@ -723,7 +724,7 @@ void move_player(int dir)
 
             if (cave_feat[y][x] == FEAT_POISON)
             {
-                char prompt[512];
+                char prompt[1024];
                 disturb(0, 0);
                 flush();
                 strnfmt(prompt, sizeof(prompt),
@@ -903,10 +904,11 @@ void move_player(int dir)
             cave_info[y][x] |= (CAVE_MARK);
             lite_spot(y, x);
             if (utumno_corridors && p_ptr->depth == MORGOTH_DEPTH
+                && !p_ptr->utumno_forge_visited && !p_ptr->morgoth_hall_entered
                 && cave_feat[y][x] == FEAT_MORE_SHAFT)
             {
-                msg_print("An ancient cold rises from the shaft. Below lie the "
-                          "remains of Utumno, and tunnels long forgotten.");
+                msg_print(log_text("An ancient cold rises from the shaft. Below lie the "
+                                   "remains of Utumno, and tunnels long forgotten."));
             }
         }
 

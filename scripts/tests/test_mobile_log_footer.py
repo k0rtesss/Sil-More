@@ -220,6 +220,8 @@ int main(void){
 msys=Path(r'C:\msys64\mingw64\bin');cc=os.environ.get('CC') or shutil.which('gcc') or str(msys/'gcc.exe')
 env=os.environ.copy();env['PATH']=str(msys)+os.pathsep+str(msys.parent/'usr/bin')+os.pathsep+env.get('PATH','')
 with tempfile.TemporaryDirectory(prefix='sil-log-footer-') as tmp:
+ harness += '\n' + next(line for line in (ROOT/'src/defines.h').read_text().splitlines()
+                       if line.startswith('#define MESSAGE_BUF ')) + '\n'
  src=Path(tmp)/'test.c';exe=Path(tmp)/'check.exe';src.write_text(harness+combat_line_type+fixtures+'\n'.join(parts)+main,encoding='utf-8')
  subprocess.run([cc,'-std=c17',str(src),'-o',str(exe)],check=True,env=env)
  subprocess.run([str(exe)],check=True,env=env)

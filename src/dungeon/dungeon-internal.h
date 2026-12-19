@@ -44,6 +44,8 @@ void sdl_narrative_banner_show_followup(bool line_delay, bool fast_fade);
 void display_partition_narrative_banner(int old_sidx, int new_sidx,
     level_partition_kind kind, bool line_delay);
 void describe_greater_vault_entry(cptr vault_name);
+void enter_greater_vault(bool recover_discovery);
+void gain_discovery_exp(int amount);
 void morgoth_prompt_controller_label(int binding, const char* fallback,
     char* buf, size_t buflen);
 bool confirm_enter_morgoth_hall(void);

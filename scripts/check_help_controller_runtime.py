@@ -1218,9 +1218,13 @@ static void check_help(void)
     puts("Help source overlap and pagination checks: PASS (15 topics, 6 widths)");
 }
 
+/* The touch-wheel implementation is linked separately. Its private SDL
+ * header, like help.c, already includes the unguarded legacy externs. */
+extern const char *sdl_touch_round_dir_label(int dir);
+
 static void check_action_languages(void)
 {
-    const char* languages[] = {"ja", "ko", "zh"};
+    const char* languages[] = {"bg", "ja", "ko", "ru", "uk", "zh"};
     const int commands[] = {'i', 'e', 'w', 'r', 'b', 'J', 'g', 'p', KTRL('A'),
         KTRL('Q'), TOUCH_BIND_TOP_PANEL_OPEN, TOUCH_BIND_TOP_PANEL_CLOSE,
         TOUCH_BIND_TOGGLE_TILES};
@@ -1243,6 +1247,7 @@ static void check_action_languages(void)
             binding_action_short(dir, local, sizeof(local));
             help_binding_label(dir, english, sizeof(english), true);
             assert(*local && !streq(local, english));
+            assert(streq(sdl_touch_round_dir_label(dir - '0'), local));
             assert(streq(ui_text(english), english));
             ui_set_language("en");
             tutorial_set_language(languages[i]);

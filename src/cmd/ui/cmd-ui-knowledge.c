@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "ui/character-dump.h"
 #include "support/utf8.h"
@@ -77,11 +78,38 @@ static bool floor_entry_perform_action(int floor_idx,
     }
 }
 
+/* An imperative on a button can need a different form in a question.
+ * Some storage actions already arrive as translated footer labels. */
+static cptr item_confirmation_verb(cptr action)
+{
+    static const cptr destinations[] = {
+        "Pack", "Harness", "Quiver", "Store in Pack", "Move to Harness", "Ready"
+    };
+    cptr label = ui_text(action);
+    char key[96];
+
+    if (!streq(ui_language(), "bg"))
+        return label;
+
+    for (size_t i = 0; i < N_ELEMENTS(destinations); ++i)
+    {
+        if (streq(action, ui_text(destinations[i])))
+        {
+            action = destinations[i];
+            break;
+        }
+    }
+
+    strnfmt(key, sizeof(key), "%s (item question)", action);
+    cptr question = ui_text(key);
+    return question == key ? label : question;
+}
+
 static bool confirm_object_action(cptr action, const object_type* o_ptr,
     bool floor)
 {
-    char o_name[80];
-    char prompt[128];
+    char o_name[OBJECT_DESC_LOG_SIZE];
+    char prompt[1024];
 
     if (!action || !action[0] || !o_ptr || !o_ptr->k_idx)
         return true;
@@ -95,12 +123,44 @@ static bool confirm_object_action(cptr action, const object_type* o_ptr,
         return false;
     }
 
+    /* Describe the one item used or equipped, even when the row denotes
+     * a stack. Do not change the quantity for quivering or moving items. */
+    bool bulgarian = streq(ui_language(), "bg");
+    bool equip = streq(action, "Equip");
+    bool use_one = streq(action, "Eat") || streq(action, "Quaff")
+        || streq(action, "Read") || streq(action, "Refuel")
+        || (streq(action, "Use") && o_ptr->tval == TV_GEM)
+        || (equip && o_ptr->tval != TV_ARROW);
+    object_type single;
+    if (use_one && o_ptr->number > 1
+        && (bulgarian || streq(item_language(), "bg")))
+    {
+        object_copy(&single, o_ptr);
+        single.number = 1;
+        o_ptr = &single;
+    }
     if (floor)
         object_desc_floor(o_name, sizeof(o_name), o_ptr, false, 0);
     else
         object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
 
-    strnfmt(prompt, sizeof(prompt), "%s %s? ", ui_text(action), o_name);
+    if (bulgarian && o_ptr->tval == TV_ARROW)
+    {
+        if (streq(action, "Remove")) action = "Remove from quiver";
+        else if (equip) action = "Quiver";
+    }
+    else if (bulgarian && equip && o_ptr->tval == TV_LIGHT)
+    {
+        action = (o_ptr->sval == SV_LIGHT_TORCH || o_ptr->sval == SV_LIGHT_MALLORN)
+            ? "Light torch" : "Use";
+    }
+
+    /* Keep quotation marks for foreign labels and named equipment. */
+    bool phrase = use_one && bulgarian && streq(item_language(), "bg")
+        && !(o_ptr->name1 && object_known_p(o_ptr));
+    if (phrase) item_sentence_case(o_name, sizeof(o_name), ui_language());
+    strnfmt(prompt, sizeof(prompt), phrase ? "%s %s? " : ui_text("%s %s? "),
+        item_confirmation_verb(action), o_name);
     return get_check(prompt);
 }
 
@@ -115,14 +175,15 @@ static bool confirm_supply_entry_action(cptr action,
 
     if (entry->preset_idx >= 0)
     {
-        char prompt[128];
+        char prompt[1024];
         cptr name = jewelry_preset_name(entry->preset_idx);
+        cptr verb = item_confirmation_verb(action);
 
         if (name && name[0])
-            strnfmt(prompt, sizeof(prompt), ui_text("%s jewelry set %d (%s)? "), action,
+            strnfmt(prompt, sizeof(prompt), ui_text("%s jewelry set %d (%s)? "), verb,
                 entry->preset_idx + 1, name);
         else
-            strnfmt(prompt, sizeof(prompt), ui_text("%s jewelry set %d? "), action,
+            strnfmt(prompt, sizeof(prompt), ui_text("%s jewelry set %d? "), verb,
                 entry->preset_idx + 1);
         return get_check(prompt);
     }
@@ -140,22 +201,6 @@ static bool confirm_supply_entry_action(cptr action,
     }
 
     return confirm_object_action(action, o_ptr, floor);
-}
-
-static bool confirm_drop_amount(const object_type* o_ptr, int amt)
-{
-    object_type prompt_obj;
-    char prompt_name[80];
-    char prompt[120];
-
-    if (!o_ptr || !o_ptr->k_idx || amt <= 0)
-        return false;
-
-    object_copy(&prompt_obj, o_ptr);
-    prompt_obj.number = amt;
-    object_desc(prompt_name, sizeof(prompt_name), &prompt_obj, false, 0);
-    strnfmt(prompt, sizeof(prompt), ui_text("Drop %s? "), prompt_name);
-    return get_check(prompt);
 }
 
 static bool supplies_menu_use_entry(supply_list_entry* entry,
@@ -285,15 +330,15 @@ static bool supplies_menu_drop_entry(supply_list_entry* entry)
     if (max_amt <= 0)
         return false;
 
-    char o_name[80];
-    char quantity_prompt[160];
+    char o_name[OBJECT_DESC_LOG_SIZE];
+    char quantity_prompt[1024];
     object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
     strnfmt(quantity_prompt, sizeof(quantity_prompt), ui_text("Drop how many %s? "),
         o_name);
     int actual_amt = get_quantity_action(quantity_prompt, ui_text("Drop"), max_amt);
     if (actual_amt <= 0)
         return false;
-    if (!confirm_drop_amount(o_ptr, actual_amt))
+    if (!confirm_drop_item_amount(o_ptr, actual_amt))
         return false;
     supplies_begin_action(entry->supply_idx);
     bool dropped = supplies_drop_amount(entry->supply_idx, actual_amt);
@@ -1469,7 +1514,7 @@ static int jewelry_preset_icon_kind(int preset)
 static void jewelry_preset_append_object_name(char* buf, size_t buflen,
     cptr label, const object_type* o_ptr)
 {
-    char name[80];
+    char name[OBJECT_DESC_LOG_SIZE];
 
     if (!buf || buflen == 0)
         return;
@@ -1491,7 +1536,7 @@ static void jewelry_preset_append_object_name(char* buf, size_t buflen,
 
 static void jewelry_preset_summary(char* buf, size_t buflen, int preset)
 {
-    char details[256];
+    char details[3 * OBJECT_DESC_LOG_SIZE + 128];
     cptr name;
 
     if (!buf || buflen == 0)
@@ -1517,7 +1562,7 @@ static void jewelry_preset_summary(char* buf, size_t buflen, int preset)
     jewelry_preset_append_object_name(details, sizeof(details), ui_text("N: "),
         jewelry_preset_object(preset, JEWELRY_PRESET_SLOT_NECK));
     if (name && name[0])
-        strnfmt(buf, buflen, "%s: %s", name, details);
+        SDL_snprintf(buf, buflen, "%s: %s", name, details);
     else
         SDL_strlcpy(buf, details, buflen);
 }
@@ -1616,9 +1661,9 @@ static int jewelry_preset_entries_per_page(const knowledge_browser_layout* layou
 static void jewelry_preset_display_line(char* buf, size_t buflen, int preset,
     int line, int rows_per_entry)
 {
-    char left[80];
-    char right[80];
-    char neck[80];
+    char left[OBJECT_DESC_LOG_SIZE];
+    char right[OBJECT_DESC_LOG_SIZE];
+    char neck[OBJECT_DESC_LOG_SIZE];
 
     if (!buf || buflen == 0)
         return;
@@ -2140,7 +2185,7 @@ static int supply_max_name_len(int current_group, supply_list_entry entries[],
         object_kind* k_ptr;
         object_type fake;
         object_type* o_ptr;
-        char name[128];
+        char name[3 * OBJECT_DESC_LOG_SIZE + 256];
         int len;
 
         if (current_group == SUPPLY_GROUP_JEWELRY_PRESETS)
@@ -3093,7 +3138,7 @@ static bool supply_entry_wrapped_values(
 {
     object_kind* k_ptr;
     object_type* o_ptr;
-    char name[160];
+    char name[OBJECT_DESC_LOG_SIZE];
     char label_prefix[8];
     int max_rows;
     int rows;
@@ -3155,7 +3200,7 @@ static int supply_entry_wrapped_rows(const knowledge_browser_layout* layout,
     object_type fake;
     object_type* o_ptr;
     byte base_attr;
-    char display_name[384];
+    char display_name[OBJECT_DESC_LOG_SIZE + 192];
     int display_rows;
 
     if (!supply_entry_wrapped_values(layout, cols, entry, idx,
@@ -3384,7 +3429,7 @@ static int display_supply_list_wrapped(
         object_type* o_ptr;
         byte base_attr;
         byte attr;
-        char display_name[384];
+        char display_name[OBJECT_DESC_LOG_SIZE + 192];
         cptr cursor;
         int display_rows;
         bool selected;
@@ -3592,8 +3637,8 @@ static int display_supply_list(const knowledge_browser_layout* layout, int row,
                  line++)
             {
                 char label[JEWELRY_PRESET_NAME_MAX + 16];
-                char line_buf[160];
-                char text_buf[180];
+                char line_buf[3 * OBJECT_DESC_LOG_SIZE + 128];
+                char text_buf[sizeof(line_buf) + JEWELRY_PRESET_NAME_MAX + 32];
                 byte base_attr = jewelry_preset_line_attr(entry->preset_idx,
                     set, line, rows_per_entry);
                 byte attr = selected
@@ -3609,7 +3654,7 @@ static int display_supply_list(const knowledge_browser_layout* layout, int row,
                     jewelry_preset_display_label(label, sizeof(label),
                         entry->preset_idx);
                     if (line_buf[0])
-                        strnfmt(text_buf, sizeof(text_buf), "%s: %s", label,
+                        SDL_snprintf(text_buf, sizeof(text_buf), "%s: %s", label,
                             line_buf);
                     else
                         SDL_strlcpy(text_buf, label, sizeof(text_buf));
@@ -3661,8 +3706,8 @@ static int display_supply_list(const knowledge_browser_layout* layout, int row,
         bool aware;
         object_type* o_ptr;
         byte base_attr, attr;
-        char name[128];
-        char display_name[160];
+        char name[OBJECT_DESC_LOG_SIZE];
+        char display_name[OBJECT_DESC_LOG_SIZE + 192];
         char label_prefix[8];
         char cell_buf[16];
         bool selected = (column == 1 && idx == entry_cur);
@@ -4484,8 +4529,8 @@ static int equipment_slot_group_width(void)
 
     for (int i = 0; i < EQUIPMENT_MENU_SLOT_COUNT; i++)
     {
-        int len = (int)strlen(
-            equipment_slot_browser_text(equipment_menu_slots[i])) + 5;
+        cptr label = equipment_slot_browser_text(equipment_menu_slots[i]);
+        int len = utf8_display_width_n(label, (int)strlen(label)) + 5;
         if (len > width)
             width = len;
     }
@@ -5581,7 +5626,7 @@ static bool equipment_entry_display_values(equipment_list_entry* entry,
     object_type** display_obj, byte* base_attr)
 {
     object_type* o_ptr;
-    char name[240];
+    char name[OBJECT_DESC_LOG_SIZE];
     char label_prefix[8];
 
     if (!entry || !display_name || display_name_len == 0 || !display_obj
@@ -5741,7 +5786,7 @@ static int equipment_entry_display_rows(equipment_list_entry* entry, int idx,
 {
     object_type* o_ptr;
     byte base_attr;
-    char display_name[384];
+    char display_name[OBJECT_DESC_LOG_SIZE + 192];
     int rows;
 
     if (!cols || !equipment_entry_wrapped_values(entry,
@@ -5904,7 +5949,7 @@ static int display_equipment_slot_entries_wrapped(
         object_type* o_ptr;
         byte base_attr;
         byte attr;
-        char display_name[384];
+        char display_name[OBJECT_DESC_LOG_SIZE + 192];
         char source_buf[96];
         cptr cursor;
         cptr source_cursor = "";
@@ -6509,8 +6554,8 @@ static bool equipment_menu_drop_entry(equipment_list_entry* entry)
         return false;
 
     {
-        char o_name[80];
-        char quantity_prompt[160];
+        char o_name[OBJECT_DESC_LOG_SIZE];
+        char quantity_prompt[1024];
         int actual_amt;
         bool dropped;
 
@@ -6522,7 +6567,7 @@ static bool equipment_menu_drop_entry(equipment_list_entry* entry)
 
         if (actual_amt <= 0)
             return false;
-        if (!confirm_drop_amount(o_ptr, actual_amt))
+        if (!confirm_drop_item_amount(o_ptr, actual_amt))
             return false;
 
         supplies_begin_action(entry->supply_idx);
@@ -6702,8 +6747,8 @@ static int inventory_browser_group_width(void)
 
     for (int i = 0; i < INVENTORY_BROWSER_GROUP_COUNT; i++)
     {
-        int len = (int)strlen(
-            inventory_browser_group_label(inventory_browser_groups[i])) + 5;
+        cptr label = inventory_browser_group_label(inventory_browser_groups[i]);
+        int len = utf8_display_width_n(label, (int)strlen(label)) + 5;
         if (len > width)
             width = len;
     }
@@ -9420,7 +9465,7 @@ static void knowledge_register_prompt_clicks(
 
 static void knowledge_draw_prompt(const knowledge_browser_layout* layout)
 {
-    char prompt[128];
+    char prompt[1024];
 
     if (steamdeck_controls_active())
     {
@@ -9428,9 +9473,9 @@ static void knowledge_draw_prompt(const knowledge_browser_layout* layout)
         char next_label[16];
         char confirm_label[16];
         char back_label[16];
-        char prompt_full[128];
+        char prompt_full[512];
         char prompt_mid[96];
-        char prompt_short[80];
+        char prompt_short[512];
         const char* variants[3];
 
         controller_prompt_label(steamdeck_prev_page_key(), "L1", prev_label,
@@ -10163,7 +10208,7 @@ static int knowledge_max_artefact_name_len(int artefact_idx[], int artefact_cnt)
     {
         object_type object_type_body;
         object_type* i_ptr = &object_type_body;
-        char o_name[192];
+        char o_name[OBJECT_DESC_LOG_SIZE];
         int len;
 
         object_wipe(i_ptr);
@@ -10185,7 +10230,7 @@ static int knowledge_max_object_name_len(object_list_entry object_idx[],
 
     for (i = 0; i < object_cnt; i++)
     {
-        char buf[192];
+        char buf[OBJECT_DESC_LOG_SIZE];
         int len;
 
         knowledge_object_display_name(buf, sizeof(buf), &object_idx[i]);
@@ -10205,7 +10250,7 @@ static int knowledge_max_monster_name_len(monster_list_entry mon_idx[],
 
     for (i = 0; i < mon_cnt; i++)
     {
-        char race_name[192];
+        char race_name[MONSTER_DESC_SIZE];
         int len;
 
         monster_desc_race(race_name, sizeof(race_name), mon_idx[i].r_idx);
@@ -10253,7 +10298,7 @@ static void knowledge_display_artefacts(const knowledge_browser_layout* layout,
         int idx = artefact_top + i;
         object_type object_type_body;
         object_type* i_ptr = &object_type_body;
-        char o_name[192];
+        char o_name[OBJECT_DESC_LOG_SIZE];
         byte attr;
 
         Term_erase(layout->list_col, row, 255);
@@ -10314,7 +10359,7 @@ static void knowledge_display_objects(const knowledge_browser_layout* layout,
         ego_item_type* e_ptr;
         byte attr;
         byte cursor;
-        char buf[192];
+        char buf[OBJECT_DESC_LOG_SIZE];
         byte icon_attr = TERM_WHITE;
         char icon_chr = '\0';
         bool has_icon;
@@ -10452,7 +10497,7 @@ static void knowledge_display_monsters(const knowledge_browser_layout* layout,
         monster_race* r_ptr;
         monster_lore* l_ptr;
         byte attr;
-        char race_name[192];
+        char race_name[MONSTER_DESC_SIZE];
 
         Term_erase(layout->list_col, row, 255);
 
@@ -10566,36 +10611,82 @@ static void knowledge_display_curses(const knowledge_browser_layout* layout,
     }
 }
 
-static void knowledge_detail_prompt(int row, bool steamdeck, cptr title,
-    cptr accept_label)
+static void knowledge_curse_page_begin(void)
 {
-    Term_erase(0, row, 255);
-    if (steamdeck)
+    Term_clear();
+#ifdef USE_SDL
+    supply_grid_text = sdl_menu_grid_text_reset(true);
+#endif
+    menu_text_put(supply_grid_text, 1, 0, TERM_L_WHITE + TERM_SHADE,
+        ui_text("Known Curse:"));
+}
+
+static void knowledge_detail_prompt(int row)
+{
+    char hint[128];
+    if (steamdeck_controls_active())
     {
-        char hint_buf[48];
-        strnfmt(hint_buf, sizeof(hint_buf), ui_text("(press %s)"), accept_label);
-        Term_putstr(1, row, -1, TERM_L_WHITE, hint_buf);
+        char label[16];
+        controller_prompt_label(steamdeck_confirm_key(), "A", label, sizeof(label));
+        strnfmt(hint, sizeof(hint), ui_text("(press %s)"), label);
     }
     else
-    {
-        Term_putstr(1, row, -1, TERM_L_WHITE, ui_text("(press any key)"));
-    }
+        SDL_strlcpy(hint, ui_text("(press any key)"), sizeof(hint));
 
+    row = MIN(row, Term->hgt - 1);
+    menu_text_put(supply_grid_text, 1, row, TERM_L_WHITE, hint);
     ui_menu_click_begin();
     ui_menu_click_add_full_row('\r', row);
     (void)inkey();
     ui_menu_click_clear();
-    Term_clear();
-    Term_putstr(1, 0, -1, TERM_L_WHITE + TERM_SHADE, title);
+}
+
+/* Page the actual wrapped rows, including a single effect longer than a
+ * screen. Keep the colored label on the same grid as its description. */
+static void knowledge_curse_paragraph(int* row, int col, byte attr, cptr text,
+    byte label_attr)
+{
+    char effect[1024], line[256];
+    cptr label = label_attr ? ui_text("Effect: ") : "";
+    if (label_attr)
+    {
+        strnfmt(effect, sizeof(effect), "%s%s", label, text);
+        text = effect;
+    }
+    cptr body = text + strlen(label);
+    cptr cursor = text;
+    while (*cursor)
+    {
+        cptr start = cursor;
+        if (!utf8_wrap_next(&cursor, Term->wid - col - 2, line, sizeof(line),
+                !supply_grid_text))
+            break;
+        if (*row >= Term->hgt - 2)
+        {
+            knowledge_detail_prompt(*row);
+            knowledge_curse_page_begin();
+            *row = 2;
+        }
+        int x = col;
+        int split = 0;
+        if (start < body)
+        {
+            split = MIN((int)(body - start), (int)strlen(line));
+            char saved = line[split];
+            line[split] = '\0';
+            menu_text_put(supply_grid_text, x, *row, label_attr, line);
+            x += supply_text_width(line);
+            line[split] = saved;
+        }
+        if (line[split])
+            menu_text_put(supply_grid_text, x, *row, attr, line + split);
+        (*row)++;
+    }
 }
 
 static void knowledge_show_curse_detail(int curse_id)
 {
     int row = 2;
-    int wrap_width = Term->wid - 4;
-    int page_limit = Term->hgt - 3;
-    bool steamdeck = steamdeck_controls_active();
-    char accept_label[16] = "";
     curse_type* c = &cu_info[curse_id];
     cptr cname = ui_effect_text(cu_name + c->name);
     cptr cdesc = ui_effect_text(cu_text + c->text);
@@ -10607,78 +10698,32 @@ static void knowledge_show_curse_detail(int curse_id)
     bool has_blessing_effect = bpower && *bpower;
     bool has_blessing_info = has_blessing_text || has_blessing_effect
         || (c->blessing_name != 0);
-    char effect_line[256];
-
-    if (wrap_width < 20)
-        wrap_width = 20;
-
-    if (steamdeck)
-    {
-        controller_prompt_label(steamdeck_confirm_key(), "A", accept_label,
-            sizeof(accept_label));
-    }
+    cptr none = ui_text("[no additional effect listed]");
 
     screen_save();
-    Term_clear();
-    Term_putstr(1, 0, -1, TERM_L_WHITE + TERM_SHADE, ui_text("Known Curse:"));
-
-    text_out_hook = text_out_to_screen;
-    text_out_wrap = wrap_width;
-
-    c_put_str(TERM_L_RED, cname, row++, 1);
-
-    if (row + count_wrapped_lines(cdesc, text_out_wrap, 3) >= page_limit)
-        knowledge_detail_prompt(row, steamdeck, ui_text("Known Curse:"), accept_label);
-    Term_gotoxy(3, row);
-    text_out_c(TERM_WHITE, cdesc);
-    row += count_wrapped_lines(cdesc, text_out_wrap, 3);
-
-    strnfmt(effect_line, sizeof(effect_line), ui_text("Effect: %s"),
-        (*cpower) ? cpower : ui_text("[no additional effect listed]"));
-    if (row + count_wrapped_lines(effect_line, text_out_wrap, 3) >= page_limit)
-        knowledge_detail_prompt(row, steamdeck, ui_text("Known Curse:"), accept_label);
-    Term_gotoxy(3, row);
-    text_out_c(TERM_RED, ui_text("Effect: "));
-    text_out_c(TERM_L_DARK, (*cpower) ? cpower : ui_text("[no additional effect listed]"));
-    row += count_wrapped_lines(effect_line, text_out_wrap, 3);
-
-    row++;
+    knowledge_curse_page_begin();
+    knowledge_curse_paragraph(&row, 1, TERM_L_RED, cname, 0);
+    if (!minimum_text_mode || !*cpower)
+        knowledge_curse_paragraph(&row, 3, TERM_WHITE, cdesc, 0);
+    knowledge_curse_paragraph(&row, 3, TERM_L_DARK, *cpower ? cpower : none,
+        TERM_RED);
 
     if (has_blessing_info)
     {
-        char blessing_line[256];
-
-        if (row + 1 >= page_limit)
-            knowledge_detail_prompt(row, steamdeck, ui_text("Known Curse:"), accept_label);
-
-        Term_putstr(3, row++, -1, TERM_L_GREEN, format(ui_text("Blessing: %s"), bname));
-
-        if (has_blessing_text)
-        {
-            if (row + count_wrapped_lines(bdesc, text_out_wrap, 5) >= page_limit)
-                knowledge_detail_prompt(row, steamdeck, ui_text("Known Curse:"),
-                    accept_label);
-            Term_gotoxy(5, row);
-            text_out_c(TERM_WHITE, bdesc);
-            row += count_wrapped_lines(bdesc, text_out_wrap, 5);
-        }
-
-        strnfmt(blessing_line, sizeof(blessing_line), ui_text("Effect: %s"),
-            has_blessing_effect ? bpower : ui_text("[no additional effect listed]"));
-        if (row + count_wrapped_lines(blessing_line, text_out_wrap, 5) >= page_limit)
-            knowledge_detail_prompt(row, steamdeck, ui_text("Known Curse:"),
-                accept_label);
-        Term_gotoxy(5, row);
-        text_out_c(TERM_L_GREEN, ui_text("Effect: "));
-        text_out_c(TERM_WHITE,
-            has_blessing_effect ? bpower : ui_text("[no additional effect listed]"));
-        row += count_wrapped_lines(blessing_line, text_out_wrap, 5);
+        char blessing[512];
+        strnfmt(blessing, sizeof(blessing), ui_text("Blessing: %s"), bname);
+        row++;
+        knowledge_curse_paragraph(&row, 3, TERM_L_GREEN, blessing, 0);
+        if (has_blessing_text && (!minimum_text_mode || !has_blessing_effect))
+            knowledge_curse_paragraph(&row, 5, TERM_WHITE, bdesc, 0);
+        knowledge_curse_paragraph(&row, 5, TERM_WHITE,
+            has_blessing_effect ? bpower : none, TERM_L_GREEN);
     }
 
-    if (row + 1 >= Term->hgt)
-        row = Term->hgt - 2;
-
-    knowledge_detail_prompt(row + 1, steamdeck, ui_text("Known Curse:"), accept_label);
+    knowledge_detail_prompt(row + 1);
+#ifdef USE_SDL
+    supply_grid_text = sdl_menu_grid_text_reset(false);
+#endif
     screen_load();
 }
 
@@ -10818,7 +10863,8 @@ void do_cmd_knowledge_browser_page(int page)
 
     for (i = 0; object_group_text[i] != NULL; i++)
     {
-        int len = (int)strlen(ui_text(object_group_text[i]));
+        cptr label = ui_text(object_group_text[i]);
+        int len = utf8_display_width_n(label, (int)strlen(label));
 
         if (len > artefact_group_w)
             artefact_group_w = len;
@@ -10833,7 +10879,8 @@ void do_cmd_knowledge_browser_page(int page)
 
     for (i = 0; monster_group_text[i] != NULL; i++)
     {
-        int len = (int)strlen(ui_text(monster_group_text[i]));
+        cptr label = ui_text(monster_group_text[i]);
+        int len = utf8_display_width_n(label, (int)strlen(label));
 
         if (len > monster_group_w)
             monster_group_w = len;
@@ -12425,7 +12472,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
 
     for (i = 0; i < SUPPLY_GROUP_MAX; i++)
     {
-        int len = strlen(supply_group_browser_text(i)) + 5;
+        cptr label = supply_group_browser_text(i);
+        int len = utf8_display_width_n(label, (int)strlen(label)) + 5;
         if (len > max)
             max = len;
     }
@@ -12691,9 +12739,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 char confirm_label[16];
                 char drop_label[16];
                 char back_label[16];
-                char prompt_buf[160];
-                char prompt_full[320];
-                char prompt_mid[256];
+                char prompt_buf[512];
+                char prompt_full[512];
+                char prompt_mid[512];
                 bool info_available;
 
                 controller_prompt_label(steamdeck_prev_page_key(), "L1",
@@ -12741,7 +12789,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
             else if (sdl_touch_only_device_active())
             {
-                char prompt_buf[160];
+                char prompt_buf[512];
 
                 supply_touch_row_prompt(prompt_buf, sizeof(prompt_buf),
                     layout.term_wid, desc_overlay_on, drop_click_mode, false,
@@ -12759,7 +12807,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
             else
             {
-                char prompt_buf[160];
+                char prompt_buf[512];
                 const char* const* variants;
                 size_t variant_count;
                 char letter_full[160];
@@ -13203,7 +13251,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             char harness_header[192] = "";
             char quiver_header[192] = "";
             char jewelry_header[192] = "";
-            char picker_heading[512] = "";
+            char picker_heading[1024] = "";
             char picker_detail[384] = "";
             char primary_action[96] = "use";
             cptr delete_action = "delete";
@@ -13238,7 +13286,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 compute_inventory_browser_group_totals(inventory_totals);
             if (storage_exchange_mode)
             {
-                char incoming_name[120];
+                char incoming_name[OBJECT_DESC_LOG_SIZE];
                 enum inventory_limit_group source_group =
                     inventory_limit_group_for_object(
                         request->storage_exchange_incoming);
@@ -13265,7 +13313,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
             else if (replacement_mode)
             {
-                char incoming_name[120];
+                char incoming_name[OBJECT_DESC_LOG_SIZE];
                 cptr reason = request->replacement_reason;
                 cptr operation = request->replacement_operation
                     && request->replacement_operation[0]
@@ -13290,7 +13338,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
             else if (slot_pick_mode)
             {
-                char incoming_name[120];
+                char incoming_name[OBJECT_DESC_LOG_SIZE];
                 cptr reason = request->slot_pick_reason;
 
                 object_desc(incoming_name, sizeof(incoming_name),
@@ -14070,7 +14118,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             Term_erase(0, layout.prompt_row, 255);
             if (storage_exchange_mode)
             {
-                char prompt[160];
+                char prompt[1024];
                 const char* variants[] = {
                     ui_text("Exchange: select an item to move to the other pool"),
                     ui_text("Exchange: select an item"),
@@ -14086,13 +14134,13 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
             else if (replacement_mode)
             {
-                char prompt[160];
+                char prompt[1024];
 
                 if (steamdeck_controls_active())
                 {
                     char confirm_label[16];
                     char back_label[16];
-                    char prompt_full[160];
+                    char prompt_full[512];
 
                     controller_prompt_label(steamdeck_confirm_key(), "A",
                         confirm_label, sizeof(confirm_label));
@@ -14133,13 +14181,13 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
             else if (slot_pick_mode)
             {
-                char prompt[160];
+                char prompt[1024];
 
                 if (steamdeck_controls_active())
                 {
                     char confirm_label[16];
                     char back_label[16];
-                    char prompt_full[160];
+                    char prompt_full[512];
 
                     controller_prompt_label(steamdeck_confirm_key(), "A",
                         confirm_label, sizeof(confirm_label));
@@ -14180,15 +14228,15 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
             else if (item_select_mode)
             {
-                char prompt[160];
+                char prompt[1024];
 
                 if (steamdeck_controls_active())
                 {
                     char preview_label[16];
                     char confirm_label[16];
                     char back_label[16];
-                    char prompt_full[160];
-                    char prompt_mid[128];
+                    char prompt_full[512];
+                    char prompt_mid[512];
                     bool info_available;
 
                     info_available = supply_controller_info_key(preview_label,
@@ -14231,7 +14279,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 }
                 else
                 {
-                    char full[112], short_hint[80];
+                    char full[384], short_hint[256];
                     const char* variants[] = {
                         full, short_hint
                     };
@@ -14262,9 +14310,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 char confirm_label[16];
                 char drop_label[16];
                 char back_label[16];
-                char prompt_buf[160];
-                char prompt_full[320];
-                char prompt_mid[256];
+                char prompt_buf[512];
+                char prompt_full[512];
+                char prompt_mid[512];
                 bool info_available;
 
                 controller_prompt_label(steamdeck_prev_page_key(), "L1",
@@ -14316,7 +14364,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
             else if (sdl_touch_only_device_active())
             {
-                char prompt_buf[160];
+                char prompt_buf[512];
 
                 supply_touch_row_prompt(prompt_buf, sizeof(prompt_buf),
                     layout.term_wid, desc_overlay_on, drop_click_mode,
@@ -14339,7 +14387,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
             else
             {
-                char prompt_buf[160];
+                char prompt_buf[512];
                 char letter_full[512];
                 char letter_mid[384];
                 char letter_short[256];
@@ -15368,9 +15416,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             char confirm_label[16];
             char drop_label[16];
             char back_label[16];
-            char prompt_buf[160];
-            char prompt_full[160];
-            char prompt_mid[128];
+            char prompt_buf[512];
+            char prompt_full[512];
+            char prompt_mid[512];
             char prompt_short[96];
             const char* variants[3];
             bool jewelry_presets =
@@ -15460,7 +15508,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 supply_highlight_prompt_token(&draw_layout, prompt_buf, ui_text("drop"),
                     TERM_YELLOW);
         } else if (sdl_touch_only_device_active()) {
-            char prompt_buf[160];
+            char prompt_buf[512];
             bool jewelry_presets =
                 grp_idx[grp_cur] == SUPPLY_GROUP_JEWELRY_PRESETS;
 
@@ -15490,7 +15538,7 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                     supply_touch_mode_button_attr(drop_click_mode));
             }
         } else {
-            char prompt_buf[160];
+            char prompt_buf[512];
             const char* const* variants;
             size_t variant_count;
             const char* jewelry_variants[] = {

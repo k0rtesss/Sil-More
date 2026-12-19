@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "externs.h"
 #include "tutorial-game.h"
 #include "tutorial-world.h"
@@ -161,7 +162,7 @@ static void observe_extra_states(bool seed)
             tutorial_context context = {0};
             const char *name = !strcmp(ids[i], "status.sunlight") ? "sunlight" : ids[i] + 7;
             SDL_strlcpy(context.subject_type, name, sizeof(context.subject_type));
-            SDL_strlcpy(context.subject, name, sizeof(context.subject));
+            SDL_utf8strlcpy(context.subject, name, sizeof(context.subject));
             tutorial_observe(lesson_id, &context);
         }
         /* The sunlight card is shared with the map-feature observer. Its
@@ -185,8 +186,8 @@ static void observe_at(const char *id, const char *type, const char *subject,
     tutorial_context context = {0};
     if (!gameplay_available() || !tutorial_enabled()) return;
     SDL_strlcpy(context.subject_type, type ? type : "", sizeof(context.subject_type));
-    SDL_strlcpy(context.subject, subject ? subject : "", sizeof(context.subject));
-    SDL_strlcpy(context.text, detail ? detail : "", sizeof(context.text));
+    SDL_utf8strlcpy(context.subject, subject ? subject : "", sizeof(context.subject));
+    SDL_utf8strlcpy(context.text, detail ? detail : "", sizeof(context.text));
     if (in_bounds(map_y, map_x)) {
         context.map_y = map_y;
         context.map_x = map_x;
@@ -363,7 +364,7 @@ static void offer_remedy(const char *condition, const char *name)
 
 static void tutorial_game_item_at(const object_type *item, int map_y, int map_x)
 {
-    char name[160], id[80], detail[384];
+    char name[OBJECT_DESC_LOG_SIZE], id[80], detail[OBJECT_DESC_LOG_SIZE + 128];
     const char *type;
     if (!gameplay_available() || !item || !item->k_idx || p_ptr->image) return;
     if (item->tval == TV_SKELETON || item->tval == TV_CHEST) {
@@ -408,7 +409,7 @@ void tutorial_game_item(const object_type *item)
 
 void tutorial_game_item_described(const object_type *item)
 {
-    char name[160];
+    char name[OBJECT_DESC_LOG_SIZE];
     const char *lesson;
     if (!item || !item->k_idx || !gameplay_available() || p_ptr->image) return;
     if (item->tval == TV_SKELETON || item->tval == TV_CHEST) {
@@ -446,7 +447,7 @@ void tutorial_game_item_description_closed(void)
 
 void tutorial_game_identified(const object_type *item, const char *reason)
 {
-    char name[160], id[80];
+    char name[OBJECT_DESC_LOG_SIZE], id[80];
     if (!gameplay_available() || !item || !item->k_idx || p_ptr->image) return;
     if (item->tval == TV_SKELETON || item->tval == TV_CHEST) return;
     reached_kinds[(u16b)item->k_idx] = true;
@@ -903,7 +904,7 @@ static void observe_item_action(const char *id, const char *type,
 
 static void offer_item_actions(const object_type *item, bool hostile_target)
 {
-    char id[80], name[160];
+    char id[80], name[OBJECT_DESC_LOG_SIZE];
     const char *type;
     bool ready;
     if (!item || !item->k_idx) return;
@@ -1343,7 +1344,7 @@ void tutorial_game_checkpoint(void)
     for (int i = 1; i < mon_max; ++i) {
         monster_type *monster = &mon_list[i];
         if (!tutorial_monster_observable(monster)) continue;
-        char name[160];
+        char name[MONSTER_DESC_SIZE];
         monster_ui_desc(name, sizeof(name), monster, 0);
         visible_hostile = true;
         bool beside = abs(monster->fy - p_ptr->py) <= 1
@@ -1640,8 +1641,8 @@ void tutorial_game_lifecycle(const char *id)
     if (!started || !p_ptr || p_ptr->tutorial_deferred
         || run_mode_is_blitz() || !tutorial_enabled()) return;
     tutorial_invalidate_context();
-    SDL_strlcpy(context.subject, p_ptr->escaped ? "Escape" : "Death", sizeof(context.subject));
-    SDL_strlcpy(context.text, p_ptr->escaped
+    SDL_utf8strlcpy(context.subject, p_ptr->escaped ? "Escape" : "Death", sizeof(context.subject));
+    SDL_utf8strlcpy(context.text, p_ptr->escaped
         ? "This hero's escape has ended the expedition. Review the recovered Silmarils and the Tale's remaining objective."
         : "This hero's run has ended. Review the cause of death and combat history before choosing the next hero in this Tale.", sizeof(context.text));
     tutorial_observe(id, &context);

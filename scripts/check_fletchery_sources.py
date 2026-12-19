@@ -35,6 +35,7 @@ CHECKS = r'''
 #include "object/object-ui-select.h"
 #include "object/object-internal.h"
 #include "supplies.h"
+#include "ui/ui-language.h"
 bool inventory_menu_uses_expanded_supplies(void);
 #ifndef USE_QUIVER
 #define USE_QUIVER 0x08
@@ -43,6 +44,7 @@ static int wanted, offered[64], offered_count, quantity_max;
 static bool cancel_choice;
 static int active_change_reports;
 static char active_change_message[160];
+static char carving_message[256];
 bool fixture_choice(cptr title,cptr desc,const object_choice_entry entries[],
     int count,int default_index,int *selected)
 {
@@ -69,7 +71,9 @@ void __wrap_msg_print(cptr text) { capture_message(text); }
 void __wrap_msg_format(cptr format,...)
 {
     char text[256];va_list args;va_start(args,format);
-    vsnprintf(text,sizeof(text),format,args);va_end(args);capture_message(text);
+    vstrnfmt(text,sizeof(text),ui_message_text(format),args);va_end(args);capture_message(text);
+    if(streq(format,"You carve %d +3 %s from %s."))
+        SDL_strlcpy(carving_message,text,sizeof(carving_message));
 }
 bool __wrap_tutorial_game_action_allowed(cptr action,const object_type *obj)
 { (void)action;(void)obj;return true; }
@@ -232,7 +236,10 @@ static void checks(void)
     assert(!inventory_menu_set_include_equip(false));
 
     prepare();wanted=SUPPLIES_INDEX;
+    log_set_language("ru");
     do_cmd_fletchery();
+    assert(prefix(carving_message,"Вы вырезали 3 стрелы +3.") && streq(ui_language(),"en"));
+    log_set_language("ui");
     assert(quantity_max==3); /* Actual torch total, not the food summary. */
     assert(supplies_count(TV_LIGHT,SV_LIGHT_TORCH)==2);
     assert(supplies_count(TV_FOOD,SV_FOOD_LEMBAS)==2);
@@ -262,7 +269,9 @@ def main():
     init = ENGINE_FIXTURE[ENGINE_FIXTURE.index("int main(int argc,char** argv)"):]
     init = init[:init.index("    check_templates();")]
     source = OUT / "check.c"
-    source.write_text(prefix + CHECKS + init + "checks(); SDL_Quit(); return 0;\n}\n")
+    init = init.replace("assert(argc==3);", "assert(argc==4);")
+    source.write_text(prefix + CHECKS + init + "ANGBAND_DIR_HELP=argv[3];\n"
+                      "checks(); ui_language_cleanup(); SDL_Quit(); return 0;\n}\n", encoding="utf-8")
     # Keep real entry construction/filtering; substitute only the modal choice
     # boundary so tests can inspect the offered handles and select/cancel one.
     selector = (ROOT / "src/object/object-ui-select.c").read_text()
@@ -275,7 +284,7 @@ def main():
     body = body.replace("bool object_item_select_overlay(", "bool __wrap_object_item_select_overlay(")
     body = body.replace("object_choice_overlay(reason", "fixture_choice(reason")
     adapter.write_text('#include "angband.h"\n#include "externs.h"\n#include "object/object-ui-select.h"\n'
-        '#include "object/object-internal.h"\n#include "supplies.h"\n'
+        '#include "object/object-internal.h"\n#include "supplies.h"\n#include "ui/ui-language.h"\n'
         'bool inventory_menu_uses_expanded_supplies(void);\n'
         'bool fixture_choice(cptr,cptr,const object_choice_entry[],int,int,int*);\n'
         + function(selector, "static bool object_item_select_add_entry(") + "\n" + body)
@@ -295,7 +304,7 @@ def main():
         ("object_item_select_overlay", "get_quantity_action", "handle_stuff", "msg_print", "msg_format",
          "tutorial_game_action_allowed")), "-o", str(exe)], cwd=BUILD, env=env, check=True)
     with tempfile.TemporaryDirectory(prefix="fixture-", dir=OUT) as state:
-        subprocess.run([str(exe), str(ROOT / "lib/edit"), state], cwd=state,
+        subprocess.run([str(exe), str(ROOT / "lib/edit"), state, str(ROOT / "lib/help")], cwd=state,
                        env=env, check=True, timeout=30)
 
 

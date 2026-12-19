@@ -6,6 +6,7 @@
 #include "achievements-lore.h"
 #include "dungeon-internal.h"
 #include "tutorial/tutorial-game.h"
+#include "ui/ui-language.h"
 
 /*
  * Interact with the current dungeon level.
@@ -87,6 +88,10 @@ void dungeon(void)
         log_info("Player reached new maximum depth: %d", p_ptr->depth);
         for (i = p_ptr->max_depth + 1; i <= p_ptr->depth; i++)
         {
+            /* Depth 21 is a gap in the level numbering, not a floor
+             * crossed by the shaft. Ordinary shafts still credit both. */
+            if (i > MORGOTH_DEPTH && i < UTUMNO_DEPTH)
+                continue;
             if (i > 1)
             {
                 int new_exp = i * 50;
@@ -244,6 +249,13 @@ void dungeon(void)
             p_ptr->depth * 50);
     }
 
+    bool in_vault = (cave_info[p_ptr->py][p_ptr->px] & CAVE_G_VAULT) != 0;
+    was_in_morgoth_vault = p_ptr->depth == MORGOTH_DEPTH && in_vault;
+    bool private_landing = was_in_morgoth_vault && p_ptr->utumno_forge_visited
+        && cave_feat[p_ptr->py][p_ptr->px] == FEAT_MORE;
+    bool vault_arrival = in_vault && g_vault_name[0] && (private_landing
+        || (!p_ptr->restoring && p_ptr->depth == UTUMNO_FORGE_DEPTH));
+
     /*
      * Show partition entry messages/XP after the initial draw so they can't be
      * cleared by the setup flush.  Restoring a save is not a new level entry;
@@ -251,7 +263,7 @@ void dungeon(void)
      */
     {
         int entry_mode = PARTITION_NARRATIVE_OFF;
-        if (!p_ptr->restoring
+        if (!p_ptr->restoring && !vault_arrival
             && op_ptr->level_entry_narrative_mode
                 == LEVEL_ENTRY_NARRATIVE_MESSAGE)
             entry_mode = PARTITION_NARRATIVE_MESSAGE;
@@ -292,9 +304,8 @@ void dungeon(void)
     {
         msg_print("There is a strange tension in the air.");
         if (p_ptr->skill_use[S_PER] >= 15)
-            msg_print("You feel that Morgoth's servants are reluctant to "
-                      "attack before he "
-                      "delivers judgment.");
+            msg_print(log_text("You feel that Morgoth's servants are reluctant to "
+                               "attack before he delivers judgment."));
     }
 
     /*** Process this dungeon level ***/
@@ -310,9 +321,10 @@ void dungeon(void)
      * unique first-entry description.  A fresh character's first frame belongs
      * to the opening tutorial, so do not cover it with the welcome banner.  If
      * that tutorial is still queued or in progress, keep the banner suppressed
-     * until the tutorial has had its turn.
+     * until the tutorial has had its turn. The corridors and their vault
+     * arrivals have their own introductions.
      */
-    if (!p_ptr->restoring
+    if (!p_ptr->restoring && !vault_arrival && p_ptr->depth != UTUMNO_DEPTH
         && !suppress_fresh_character_level_entry_banner
         && !tutorial_game_opening_pending()
         && ((op_ptr->level_entry_narrative_mode
@@ -333,7 +345,25 @@ void dungeon(void)
 
     varda_quest_notice_bastion_level_entry();
 
-    was_in_morgoth_vault = (p_ptr->depth == MORGOTH_DEPTH) && (cave_info[p_ptr->py][p_ptr->px] & CAVE_G_VAULT);
+    /* Both the forge landing and the confirmed private stair start inside
+     * a vault. Complete discovery before the first monster can act. */
+    if (vault_arrival)
+    {
+        /* A save can resume on the landing itself. Only an untouched
+         * hall can begin a truce, never one already entered or fought in. */
+        bool recover = private_landing && (p_ptr->morgoth_hall_entered
+            || p_ptr->on_the_run || p_ptr->morgoth_slain || p_ptr->morgoth_state
+            || has_iron_crown() || silmarils_possessed());
+        enter_greater_vault(recover);
+    }
+    else if (p_ptr->restoring && p_ptr->depth == MORGOTH_DEPTH
+        && p_ptr->utumno_forge_visited && p_ptr->morgoth_hall_entered
+        && g_vault_name[0])
+    {
+        /* Older private entries locked the hall but left its name pending.
+         * Repair the note and XP without restarting a fight or a truce. */
+        enter_greater_vault(true);
+    }
     if (was_in_morgoth_vault && !p_ptr->restoring)
         sil_achievement_lore_on_throne_entry();
     if ((p_ptr->depth == MORGOTH_DEPTH) && !p_ptr->morgoth_hall_entered

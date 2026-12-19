@@ -1,4 +1,5 @@
 #include "score/score_ui.h"
+#include "object/object-desc.h"
 
 #include "angband.h"
 #include "ui/ui-language.h"
@@ -3362,7 +3363,7 @@ static int run_history_draw_artefact_panel(const score_run_detail_block* details
         if (idx >= total)
             break;
         const score_run_artefact_v1* entry = &details->artefacts[idx];
-        char full_desc[120];
+        char full_desc[OBJECT_DESC_LOG_SIZE];
         SDL_strlcpy(full_desc, ui_text("<unknown artefact>"), sizeof(full_desc));
         byte color = TERM_WHITE;
         byte pict_attr = TERM_WHITE;
@@ -3386,8 +3387,8 @@ static int run_history_draw_artefact_panel(const score_run_detail_block* details
         Term_putch(2, y, pict_attr, pict_char);
         if (use_bigtile)
             Term_putch(3, y, 255, -1);
-        c_prt(selected ? TERM_L_GREEN : color,
-            format("%-72.72s", full_desc), y, 4);
+        score_ui_put_fit(selected ? TERM_L_GREEN : color, full_desc, y, 4,
+            Term->wid);
     }
 
     return rows;
@@ -3778,7 +3779,7 @@ static void run_history_show_detail(const run_history_entry* entry)
         char back_label[16] = "";
         char sort_label[16] = "";
         char group_label[16] = "";
-        char footer_buf[192] = "";
+        char footer_buf[512] = "";
         int active_list_rows = 0;
         int active_list_total = 0;
         int scroll_first_row = 3;
@@ -3903,7 +3904,7 @@ static void run_history_show_detail(const run_history_entry* entry)
 
         if (footer) {
             if (sdl_touch_only_device_active()) {
-                SDL_strlcpy(footer_buf,
+                SDL_utf8strlcpy(footer_buf,
                     ui_text("Swipe up/down to scroll, left/right to switch tabs, tap away to close"),
                     sizeof(footer_buf));
             } else if (steamdeck) {
@@ -3918,7 +3919,7 @@ static void run_history_show_detail(const run_history_entry* entry)
                         confirm_label, sort_label, group_label, back_label);
                 }
             } else {
-                SDL_strlcpy(footer_buf, footer, sizeof(footer_buf));
+                SDL_utf8strlcpy(footer_buf, footer, sizeof(footer_buf));
             }
 
             /* Prefer the gap between shortcuts over a space between a
@@ -3935,7 +3936,7 @@ static void run_history_show_detail(const run_history_entry* entry)
                 }
             }
             cptr cursor = footer_buf;
-            char line[256];
+            char line[sizeof(footer_buf)];
             for (int y = term_hgt - 2; y < term_hgt
                 && run_detail_next_line(&cursor, term_wid, line, sizeof(line)); ++y) {
                 score_ui_put_fit(TERM_L_DARK, line, y, 0, term_wid);

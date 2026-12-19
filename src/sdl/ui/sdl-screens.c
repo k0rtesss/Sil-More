@@ -96,7 +96,7 @@ typedef struct sdl_poetry_screen_state {
     char title[160];
     char body[2048];
     char transition[512];
-    char prompt[160];
+    char prompt[512];
     int block_count;
     int choice_count;
     int highlight;
@@ -4730,7 +4730,7 @@ static void sdl_debug_sheet_add_row(cptr text, byte attr, float indent)
     row->choice = -1;
     row->table_index = -1;
     row->units = 1;
-    SDL_strlcpy(row->text, text, sizeof(row->text));
+    SDL_utf8strlcpy(row->text, text, sizeof(row->text));
     row->attr = attr;
     row->indent = indent;
 }
@@ -5386,7 +5386,7 @@ static void sdl_debug_sheet_render(const SDL_Rect* canvas)
                 row->table_index = table_index++;
                 row->entry_index = i;
                 row->choice = entries[i].choice;
-                SDL_strlcpy(row->desc, entries[i].desc, sizeof(row->desc));
+                SDL_utf8strlcpy(row->desc, entries[i].desc, sizeof(row->desc));
                 row->units = layout->inline_table ? 1
                     : label_rows + (layout->cell_count - 3 + layout->detail_columns)
                         / layout->detail_columns;
@@ -7501,13 +7501,13 @@ void sdl_char_sheet_draw_prompt(TTF_Font* font, cptr prompt, float x,
     sdl_char_sheet_prompt_item birth_controller_items[2];
     sdl_char_sheet_prompt_item select_controller_items[2];
     sdl_char_sheet_prompt_item beginner_items[3];
-    char beginner_label[48];
+    char beginner_label[128];
     char controller_back_label[16];
     char controller_confirm_label[16];
-    char birth_controller_back_text[32];
-    char birth_controller_confirm_text[32];
-    char select_controller_back_text[32];
-    char select_controller_confirm_text[32];
+    char birth_controller_back_text[128];
+    char birth_controller_confirm_text[128];
+    char select_controller_back_text[128];
+    char select_controller_confirm_text[128];
     float cursor_x = x;
     int text_widths[16];
     float item_widths[16];
@@ -8645,7 +8645,7 @@ static void sdl_char_sheet_draw_book_page_controls(TTF_Font* prompt_font,
         bool narrative = (g_sdl_character_sheet_screen.context
             == SDL_CHARACTER_SHEET_NARRATIVE);
         bool final_page = (page >= page_count - 1);
-        char prompt[160];
+        char prompt[512];
 
         prompt[0] = '\0';
         if (controller)
@@ -8807,7 +8807,7 @@ static void sdl_char_sheet_draw_book_page_controls(TTF_Font* prompt_font,
         SDL_FRect r = { content_x + content_w - bw, prompt_y, bw, bh };
         byte a = (hov == SDL_SELECT_CLICK_PAGE_NEXT)
             ? TERM_WHITE : TERM_L_BLUE;
-        char controller_label[64];
+        char controller_label[128];
         cptr next_page_label = ui_text("Turn the page \xe2\x80\xba");
 
         if (steamdeck_controls_active())
@@ -8886,7 +8886,7 @@ static void sdl_char_sheet_draw_book_page_controls(TTF_Font* prompt_font,
         byte a = (hov == SDL_SELECT_CLICK_CLOSE) ? TERM_WHITE
             : (jump_to_last_page ? TERM_L_BLUE
                 : (emphasized_close ? TERM_L_GREEN : TERM_SLATE));
-        char controller_jump_label[48];
+        char controller_jump_label[128];
         cptr label = ui_text(display_close_label);
 
         /* The race-book shortcut needs a full third of a portrait footer.
@@ -17537,11 +17537,11 @@ static void sdl_character_sheet_screen_render_content(
             const sdl_character_sheet_select_row* r =
                 &g_sdl_character_sheet_screen.select_rows[i];
 
-            SDL_strlcpy(list_lines[i].text, r->label,
+            SDL_utf8strlcpy(list_lines[i].text, r->label,
                 sizeof(list_lines[i].text));
             list_lines[i].attr = r->attr;
             list_lines[i].choice = r->choice;
-            SDL_strlcpy(list_lines[i].desc, r->desc,
+            SDL_utf8strlcpy(list_lines[i].desc, r->desc,
                 sizeof(list_lines[i].desc));
         }
         for (int i = 0; i < detail_count; i++)
@@ -17549,7 +17549,7 @@ static void sdl_character_sheet_screen_render_content(
             const sdl_character_sheet_select_detail* d =
                 &g_sdl_character_sheet_screen.select_detail[i];
 
-            SDL_strlcpy(detail_lines[i].text, d->text,
+            SDL_utf8strlcpy(detail_lines[i].text, d->text,
                 sizeof(detail_lines[i].text));
             detail_lines[i].attr = d->attr;
 #if !SIL_SDL_MOBILE_BUILD
@@ -18376,12 +18376,12 @@ void sdl_character_sheet_screen_begin_select(int focus_choice, cptr title)
     g_sdl_character_sheet_screen.select_book_mode = false;
     g_sdl_character_sheet_screen.select_menu_style = false;
     g_sdl_character_sheet_screen.narrative_close_enabled = false;
-    SDL_strlcpy(g_sdl_character_sheet_screen.narrative_close_label, "Close",
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.narrative_close_label, "Close",
         sizeof(g_sdl_character_sheet_screen.narrative_close_label));
     g_sdl_select_choice_page_only = false;
     g_sdl_select_dynamic_description = false;
     g_sdl_select_menu_rows_per_column = 0;
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_title, title ? title : "",
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_title, title ? title : "",
         sizeof(g_sdl_character_sheet_screen.select_title));
 }
 
@@ -18400,7 +18400,7 @@ void sdl_character_sheet_screen_set_select_confirm_label(cptr label)
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
 
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_confirm_label,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_confirm_label,
         label ? label : "",
         sizeof(g_sdl_character_sheet_screen.select_confirm_label));
     g_state.need_present = true;
@@ -18471,11 +18471,11 @@ void sdl_character_sheet_screen_begin_book_update(cptr title, bool keep_view)
     g_sdl_character_sheet_screen.narrative_lamp_active = false;
     g_sdl_character_sheet_screen.narrative_quit_enabled = false;
     g_sdl_character_sheet_screen.narrative_close_enabled = false;
-    SDL_strlcpy(g_sdl_character_sheet_screen.narrative_close_label, "Close",
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.narrative_close_label, "Close",
         sizeof(g_sdl_character_sheet_screen.narrative_close_label));
     g_sdl_character_sheet_screen.narrative_paginated_for_h = -1;
     g_sdl_character_sheet_screen.narrative_paginated_for_w = -1;
-    SDL_strlcpy(g_sdl_character_sheet_screen.narrative_title,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.narrative_title,
         title ? title : "",
         sizeof(g_sdl_character_sheet_screen.narrative_title));
     sdl_character_sheet_narrative_layout_changed();
@@ -18522,7 +18522,7 @@ void sdl_character_sheet_screen_add_book_paragraph(cptr text)
     if (n >= SDL_BOOK_MAX_PARAS)
         return;
 
-    SDL_strlcpy(g_sdl_character_sheet_screen.narrative_paras[n], text,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.narrative_paras[n], text,
         SDL_BOOK_PARA_LEN);
     g_sdl_character_sheet_screen.narrative_icon_row[n] = -1;
     g_sdl_character_sheet_screen.narrative_icon_col[n] = -1;
@@ -18969,7 +18969,7 @@ void sdl_character_sheet_screen_add_book_action_described(cptr text, int choice,
             g_sdl_character_sheet_screen.narrative_paras[n]);
         g_sdl_character_sheet_screen.narrative_para_choice[n] = choice;
         if (description)
-            SDL_strlcpy(g_sdl_character_sheet_screen.narrative_para_desc[n], description,
+            SDL_utf8strlcpy(g_sdl_character_sheet_screen.narrative_para_desc[n], description,
                 sizeof(g_sdl_character_sheet_screen.narrative_para_desc[n]));
         g_sdl_character_sheet_screen.narrative_para_attr[n] = (byte)attr;
         SDL_memset(g_sdl_character_sheet_screen.narrative_para_char_attr[n],
@@ -18989,7 +18989,7 @@ void sdl_character_sheet_screen_add_book_contents(cptr label, int choice,
     n = g_sdl_character_sheet_screen.narrative_contents_count;
     if (n >= SDL_BOOK_MAX_CONTENTS)
         return;
-    SDL_strlcpy(g_sdl_character_sheet_screen.narrative_contents_label[n],
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.narrative_contents_label[n],
         label, sizeof(g_sdl_character_sheet_screen.narrative_contents_label[n]));
     g_sdl_character_sheet_screen.narrative_contents_choice[n] = choice;
     g_sdl_character_sheet_screen.narrative_contents_page[n] = MAX(0, page);
@@ -19044,7 +19044,7 @@ void sdl_character_sheet_screen_set_book_close_label(cptr label)
     label = ui_render_text(label);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_NARRATIVE)
         return;
-    SDL_strlcpy(g_sdl_character_sheet_screen.narrative_close_label,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.narrative_close_label,
         (label && label[0]) ? label : "Close",
         sizeof(g_sdl_character_sheet_screen.narrative_close_label));
 }
@@ -19150,7 +19150,7 @@ void sdl_character_sheet_screen_add_select_row(int choice, cptr label,
     row->confirmable = true;
     row->is_heading = false;
     SDL_utf8strlcpy(row->label, label ? label : "", sizeof(row->label));
-    SDL_strlcpy(row->desc, desc ? desc : "", sizeof(row->desc));
+    SDL_utf8strlcpy(row->desc, desc ? desc : "", sizeof(row->desc));
 }
 
 /*
@@ -19212,7 +19212,7 @@ void sdl_character_sheet_screen_add_select_heading(cptr label)
     row->attr = TERM_L_DARK;
     row->confirmable = false;
     row->is_heading = true;
-    SDL_strlcpy(row->label, label, sizeof(row->label));
+    SDL_utf8strlcpy(row->label, label, sizeof(row->label));
     row->desc[0] = '\0';
 }
 
@@ -19223,7 +19223,7 @@ void sdl_character_sheet_screen_set_select_intro(cptr text)
     text = ui_render_text(text);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_intro, text ? text : "",
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_intro, text ? text : "",
         sizeof(g_sdl_character_sheet_screen.select_intro));
     g_sdl_character_sheet_screen.select_book_mode = true;
     g_sdl_character_sheet_screen.select_page_count =
@@ -19305,9 +19305,9 @@ void sdl_character_sheet_screen_set_select_frame(cptr top, cptr bottom)
     bottom = ui_render_text(bottom);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_frame_top, top ? top : "",
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_frame_top, top ? top : "",
         sizeof(g_sdl_character_sheet_screen.select_frame_top));
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_frame_bottom,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_frame_bottom,
         bottom ? bottom : "",
         sizeof(g_sdl_character_sheet_screen.select_frame_bottom));
 }
@@ -19320,10 +19320,10 @@ void sdl_character_sheet_screen_set_select_title_detail(cptr title,
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
 
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_focus_title,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_focus_title,
         title ? title : "",
         sizeof(g_sdl_character_sheet_screen.select_focus_title));
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_title_suffix,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_title_suffix,
         suffix ? suffix : "",
         sizeof(g_sdl_character_sheet_screen.select_title_suffix));
     g_sdl_character_sheet_screen.select_title_suffix_attr = (byte)suffix_attr;
@@ -19348,8 +19348,8 @@ void sdl_character_sheet_screen_add_select_title_candidate(cptr title,
 
     candidate = &g_sdl_character_sheet_screen.select_title_candidates[
         g_sdl_character_sheet_screen.select_title_candidate_count++];
-    SDL_strlcpy(candidate->title, title, sizeof(candidate->title));
-    SDL_strlcpy(candidate->suffix, suffix ? suffix : "",
+    SDL_utf8strlcpy(candidate->title, title, sizeof(candidate->title));
+    SDL_utf8strlcpy(candidate->suffix, suffix ? suffix : "",
         sizeof(candidate->suffix));
     g_sdl_character_sheet_screen.select_title_power_px = 0;
 }
@@ -19361,7 +19361,7 @@ void sdl_character_sheet_screen_begin_select_rating_summary(cptr title)
         return;
 
     g_sdl_character_sheet_screen.select_rating_count = 0;
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_rating_title,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_rating_title,
         title ? title : "",
         sizeof(g_sdl_character_sheet_screen.select_rating_title));
 }
@@ -19386,9 +19386,9 @@ void sdl_character_sheet_screen_add_select_rating(cptr group, cptr stars,
                .select_ratings[g_sdl_character_sheet_screen.select_rating_count++];
     row->attr = (byte)attr;
     row->count = count;
-    SDL_strlcpy(row->group, group, sizeof(row->group));
-    SDL_strlcpy(row->stars, stars, sizeof(row->stars));
-    SDL_strlcpy(row->desc, desc ? desc : "", sizeof(row->desc));
+    SDL_utf8strlcpy(row->group, group, sizeof(row->group));
+    SDL_utf8strlcpy(row->stars, stars, sizeof(row->stars));
+    SDL_utf8strlcpy(row->desc, desc ? desc : "", sizeof(row->desc));
 }
 
 void sdl_character_sheet_screen_add_select_detail(cptr text, int attr,
@@ -19411,8 +19411,8 @@ void sdl_character_sheet_screen_add_select_detail(cptr text, int attr,
     d = &g_sdl_character_sheet_screen
              .select_detail[g_sdl_character_sheet_screen.select_detail_count++];
     d->attr = (byte)attr;
-    SDL_strlcpy(d->text, text, sizeof(d->text));
-    SDL_strlcpy(d->desc, desc ? desc : "", sizeof(d->desc));
+    SDL_utf8strlcpy(d->text, text, sizeof(d->text));
+    SDL_utf8strlcpy(d->desc, desc ? desc : "", sizeof(d->desc));
 }
 
 void sdl_character_sheet_screen_set_select_detail_size_hint(int stat_rows,
@@ -19459,7 +19459,7 @@ void sdl_character_sheet_screen_set_select_size_hint(cptr longest_desc)
 {
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_desc_sizing,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_desc_sizing,
         longest_desc ? longest_desc : "",
         sizeof(g_sdl_character_sheet_screen.select_desc_sizing));
 }
@@ -19484,7 +19484,7 @@ void sdl_character_sheet_screen_add_select_description_candidate(cptr text)
         return;
     }
 
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_desc_candidates[idx],
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_desc_candidates[idx],
         text, sizeof(g_sdl_character_sheet_screen.select_desc_candidates[idx]));
     hash = g_sdl_character_sheet_screen.select_desc_candidate_hash;
     p = (const unsigned char*)
@@ -19528,7 +19528,7 @@ void sdl_character_sheet_screen_add_select_welcome(cptr text)
         SDL_strlcpy(first, text, sizeof(first));
         body = text;
     }
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_welcome[idx], first,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_welcome[idx], first,
         sizeof(g_sdl_character_sheet_screen.select_welcome[idx]));
     g_sdl_character_sheet_screen.select_welcome_count = idx + 1;
     lore_output_localized(sdl_character_sheet_screen_add_select_description_candidate,
@@ -19541,7 +19541,7 @@ void sdl_character_sheet_screen_set_select_description(cptr text)
         text = ui_render_text(text);
     if (g_sdl_character_sheet_screen.context != SDL_CHARACTER_SHEET_BIRTH_SELECT)
         return;
-    SDL_strlcpy(g_sdl_character_sheet_screen.select_description,
+    SDL_utf8strlcpy(g_sdl_character_sheet_screen.select_description,
         text ? text : "",
         sizeof(g_sdl_character_sheet_screen.select_description));
 }

@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "tutorial/tutorial-game.h"
 #include "externs.h"
@@ -38,7 +39,7 @@ extern void ident_on_wield(object_type* o_ptr)
 
     bool notice = false;
 
-    char o_full_name[80];
+    char o_full_name[OBJECT_DESC_LOG_SIZE];
 
     object_kind* k_ptr = &k_info[o_ptr->k_idx];
 
@@ -555,8 +556,8 @@ extern void ident_resist(u32b flag)
     bool notice = false;
 
     char effect_string[512];
-    char o_full_name[80];
-    char o_short_name[80];
+    char o_full_name[OBJECT_DESC_LOG_SIZE];
+    char o_short_name[OBJECT_DESC_LOG_SIZE];
 
     object_type* o_ptr;
     object_kind* k_ptr;
@@ -746,9 +747,9 @@ extern void ident_passive(void)
 
     bool notice = false;
 
-    char effect_string[80];
-    char o_full_name[80];
-    char o_short_name[80];
+    char effect_string[512];
+    char o_full_name[OBJECT_DESC_LOG_SIZE];
+    char o_short_name[OBJECT_DESC_LOG_SIZE];
 
     object_type* o_ptr;
 
@@ -831,9 +832,9 @@ extern void ident_see_invisible(const monster_type* m_ptr)
 
     bool notice = false;
 
-    char m_name[80];
-    char o_full_name[80];
-    char o_short_name[80];
+    char m_name[MONSTER_DESC_SIZE];
+    char o_full_name[OBJECT_DESC_LOG_SIZE];
+    char o_short_name[OBJECT_DESC_LOG_SIZE];
 
     object_type* o_ptr;
 
@@ -901,8 +902,8 @@ extern void ident_haunted(void)
 
     bool notice = false;
 
-    char o_full_name[80];
-    char o_short_name[80];
+    char o_full_name[OBJECT_DESC_LOG_SIZE];
+    char o_short_name[OBJECT_DESC_LOG_SIZE];
 
     object_type* o_ptr;
 
@@ -967,8 +968,8 @@ void ident_hunger(void)
     u32b f1, f2, f3;
     int i;
     bool notice = false;
-    char o_full_name[80];
-    char o_short_name[80];
+    char o_full_name[OBJECT_DESC_LOG_SIZE];
+    char o_short_name[OBJECT_DESC_LOG_SIZE];
     object_type* o_ptr;
 
     /* Scan the equipment */
@@ -1042,8 +1043,8 @@ extern void ident_f2(u32b flag, object_type* supplied_object)
 
     bool notice = false;
 
-    char o_full_name[80];
-    char o_short_name[80];
+    char o_full_name[OBJECT_DESC_LOG_SIZE];
+    char o_short_name[OBJECT_DESC_LOG_SIZE];
 
     object_type* o_ptr = supplied_object;
 
@@ -1111,8 +1112,8 @@ extern void ident_f3(u32b flag, object_type* supplied_object)
 
     bool notice = false;
 
-    char o_full_name[80];
-    char o_short_name[80];
+    char o_full_name[OBJECT_DESC_LOG_SIZE];
+    char o_short_name[OBJECT_DESC_LOG_SIZE];
 
     object_type* o_ptr = supplied_object;
 

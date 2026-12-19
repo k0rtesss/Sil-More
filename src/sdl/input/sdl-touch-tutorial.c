@@ -3411,7 +3411,7 @@ static void birth_coach_run_overlay(int stage)
         SDL_Rect screen = sdl_get_layout_screen_rect();
         const birth_coach_step* steps[8];
         SDL_FRect zone = { 0.0f, 0.0f, 0.0f, 0.0f };
-        char title[80];
+        char title[256];
         char body[2048];
         cptr body_text;
         bool have_zone;
@@ -3440,7 +3440,7 @@ static void birth_coach_run_overlay(int stage)
             strnfmt(title, sizeof(title), "%s  (%d/%d)", tutorial_device_text(steps[idx]->title),
                 idx + 1, count);
         else
-            SDL_strlcpy(title, tutorial_device_text(steps[idx]->title), sizeof(title));
+            SDL_utf8strlcpy(title, tutorial_device_text(steps[idx]->title), sizeof(title));
 
         body_text = birth_coach_body_for_step(steps[idx], body,
             sizeof(body));

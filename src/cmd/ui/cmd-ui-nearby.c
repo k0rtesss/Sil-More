@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "tutorial/tutorial-game.h"
 #include "sdl-config.h"
@@ -72,7 +73,7 @@ struct view_monster_data_line
     int monster_color;
     int alert_color;
     char direction[32];
-    char name[80];
+    char name[MONSTER_DESC_SIZE];
     char stance[64];
 };
 
@@ -84,7 +85,7 @@ struct view_object_data_line
     int object_color;
     int name_color;
     char direction[32];
-    char name[80];
+    char name[OBJECT_DESC_LOG_SIZE];
 };
 
 static byte look_object_name_color(const object_type* o_ptr)
@@ -137,7 +138,7 @@ void show_nearby_monsters(bool line_of_sight_only)
         int m_idx = cave_m_idx[temp_y[i]][temp_x[i]];
         monster_type* m_ptr = &mon_list[m_idx];
         monster_race* r_ptr = &r_info[m_ptr->r_idx];
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
         int name_length;
 
         if (j >= max_lines)
@@ -265,7 +266,7 @@ void show_nearby_objects(bool line_of_sight_only)
     {
         int o_idx = cave_o_idx[temp_y[i]][temp_x[i]];
         object_type* o_ptr = &o_list[o_idx];
-        char o_name[80];
+        char o_name[OBJECT_DESC_LOG_SIZE];
         int name_length;
 
         if (j >= max_lines)
@@ -823,8 +824,8 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
     }
 
     {
-        char base_full[256];
-        char stats_text[256];
+        char base_full[OBJECT_DESC_LOG_SIZE];
+        char stats_text[OBJECT_DESC_LOG_SIZE];
         int base_copy_len;
         int base_width;
         int stats_width;
@@ -866,8 +867,8 @@ static void sidebar_compact_name(const char* src, int max_len, char* dest, size_
         {
             int base_share = MAX(3, max_len / 2);
             int stats_share = max_len - base_share;
-            char base_buf[64];
-            char stats_buf[64];
+            char base_buf[OBJECT_DESC_LOG_SIZE];
+            char stats_buf[OBJECT_DESC_LOG_SIZE];
             int copy_len;
 
             if (stats_share < 3)
@@ -942,7 +943,7 @@ typedef struct unified_sidebar_compact_entry
     byte symbol_attr;
     byte text_attr;
     char symbol[2];
-    char text[128];
+    char text[OBJECT_DESC_LOG_SIZE + 64];
     s16b health_m_idx;
     byte health_offset;
     byte health_len;
@@ -1065,8 +1066,8 @@ static int unified_sidebar_compact_build_entries(
             monster_type* m_ptr;
             monster_race* r_ptr;
             unified_sidebar_compact_entry* entry;
-            char m_name[80];
-            char name_buf[80];
+            char m_name[MONSTER_DESC_SIZE];
+            char name_buf[MONSTER_DESC_SIZE];
             char hp_bar[10];
             char suffix[24];
             char status_suffix[12];
@@ -1147,9 +1148,9 @@ static int unified_sidebar_compact_build_entries(
             unified_sidebar_sorted_object* sorted = &objects[i];
             object_type* o_ptr = sorted->o_ptr;
             unified_sidebar_compact_entry* entry;
-            char o_name[256];
-            char name_source[256];
-            char name_buf[128];
+            char o_name[OBJECT_DESC_LOG_SIZE];
+            char name_source[OBJECT_DESC_LOG_SIZE + 64];
+            char name_buf[OBJECT_DESC_LOG_SIZE + 64];
             char suffix[40];
             char weight_buf[16];
             char smith_buf[16];
@@ -1577,7 +1578,7 @@ void show_unified_sidebar(unified_look_state* state)
             int m_idx = cave_m_idx[temp_y[i]][temp_x[i]];
             monster_type* m_ptr = &mon_list[m_idx];
             monster_race* r_ptr = &r_info[m_ptr->r_idx];
-            char m_name[80];
+            char m_name[MONSTER_DESC_SIZE];
             char morale_text[8];
             bool show_health;
 
@@ -1611,7 +1612,7 @@ void show_unified_sidebar(unified_look_state* state)
             entity_char[0] = monster_char(r_ptr);
 
             /* Build the complete display string: name + health + morale */
-            char display_name[128];
+            char display_name[OBJECT_DESC_LOG_SIZE + 64];
             char hp_display[12];
             char morale_display[12];
 
@@ -1643,7 +1644,7 @@ void show_unified_sidebar(unified_look_state* state)
             }
 
             /* Truncate monster name if needed */
-            char truncated_name[80];
+            char truncated_name[MONSTER_DESC_SIZE];
             int truncated_name_len = settings_utf8_prefix_len(m_name,
                 max_name_len);
             if (truncated_name_len >= (int)sizeof(truncated_name))
@@ -1808,8 +1809,8 @@ void show_unified_sidebar(unified_look_state* state)
         {
             unified_sidebar_sorted_object* entry = &objects[i];
             object_type* o_ptr = entry->o_ptr;
-            char o_name[256];
-            char name_source[256];
+            char o_name[OBJECT_DESC_LOG_SIZE];
+            char name_source[OBJECT_DESC_LOG_SIZE + 64];
             byte base_color = TERM_WHITE;
 
             if (state->limit_objects_top_five && group_display_counts[entry->group] >= 5)
@@ -1866,7 +1867,7 @@ void show_unified_sidebar(unified_look_state* state)
             int max_name_len = available_name_width - weight_len - smith_len - 1; /* Reserve space for suffixes */
             if (max_name_len < 4) max_name_len = 4;
 
-            char display_name[128];
+            char display_name[OBJECT_DESC_LOG_SIZE + 64];
             if (max_name_len > (int)sizeof(display_name) - weight_len - 1)
                 max_name_len = (int)sizeof(display_name) - weight_len - 1;
 

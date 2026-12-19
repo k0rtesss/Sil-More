@@ -68,8 +68,8 @@ static void world_observe_at(const char *id, const char *type,
     tutorial_context context = {0};
     if (!tutorial_enabled()) return;
     SDL_strlcpy(context.subject_type,type?type:"",sizeof(context.subject_type));
-    SDL_strlcpy(context.subject,subject?subject:"",sizeof(context.subject));
-    SDL_strlcpy(context.text,text?text:"",sizeof(context.text));
+    SDL_utf8strlcpy(context.subject,subject?subject:"",sizeof(context.subject));
+    SDL_utf8strlcpy(context.text,text?text:"",sizeof(context.text));
     if (in_bounds(map_y, map_x)) {
         context.map_y = map_y;
         context.map_x = map_x;
@@ -181,7 +181,7 @@ static void observe_monsters(void)
         if (selected < 0) selected = (int)j;
         /* Refresh already queued subjects as well as the one new offer. */
         if ((int)j == selected || status == TUTORIAL_IN_PROGRESS) {
-            char name[160];
+            char name[MONSTER_DESC_SIZE];
             monster_ui_desc(name,sizeof(name),subjects[j],0);
             world_observe_at(id,"monster",name,
                 "This trait is already known about the visible creature. Inspect its recall before choosing your next action.",

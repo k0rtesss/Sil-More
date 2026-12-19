@@ -162,8 +162,7 @@ static bool prompt_confirm_key(int ch)
     if (steamdeck_controls_active() && ch == steamdeck_confirm_key())
         return true;
 
-    /* Space/Enter always confirm a yes/no question, on every platform, so the
-     * modal panel behaves the same regardless of the active control scheme. */
+    /* General yes/no panels accept the usual confirmation shortcuts. */
     return (ch == ' ') || (ch == '\r') || (ch == '\n');
 }
 
@@ -382,7 +381,7 @@ static void string_panel_add_action(int choice, cptr label, byte attr)
 static void string_panel_draw(cptr prompt, const char* text, int touch_category,
     bool allow_random_name, bool default_selected)
 {
-    char line[120];
+    char line[1024];
     cptr panel_title = prompt;
     cptr random_label = "Random name";
     bool help = sdl_terminal_menu_font() == SDL_MENU_FONT_HELP;
@@ -619,7 +618,7 @@ bool get_string_panel(cptr prompt, char* buf, size_t len)
 static void quantity_prompt_draw(cptr prompt, cptr action, int current,
     int max, int touch_category)
 {
-    char line[80];
+    char line[512];
 
     ui_menu_click_begin();
     ui_menu_click_set_hover_enabled(true);
@@ -686,7 +685,7 @@ static s16b get_quantity_aux(cptr prompt, cptr action, int max,
 
     else if (force_prompt || max != 1)
     {
-        char prompt_buf[80];
+        char prompt_buf[256];
         char entry_buf[16] = "";
         int entry_len = 0;
         int current = amt;
@@ -980,7 +979,8 @@ s16b get_quantity_touch_category_force_prompt_action(cptr prompt, cptr action,
  * already draw their own descriptive text pass lower=true so the panel sits at
  * the bottom of the screen instead of covering that text.
  */
-static bool get_check_aux(cptr prompt, int anchor_y, int anchor_x, bool lower)
+static bool get_check_aux(cptr prompt, int anchor_y, int anchor_x, bool lower,
+    bool explicit_answer)
 {
     char ch;
     bool saved_hide_cursor = hide_cursor;
@@ -1009,6 +1009,10 @@ static bool get_check_aux(cptr prompt, int anchor_y, int anchor_x, bool lower)
         ch = inkey();
         if (ch == UI_MENU_CLICK_WAKE_KEY)
             continue;
+        /* Do not let a queued message acknowledgement take a one-way
+         * stair. Mouse, touch and gamepad buttons already send y or n. */
+        if (explicit_answer && prompt_confirm_key(ch))
+            continue;
         if (quick_messages)
             break;
         if (prompt_cancel_key(ch))
@@ -1034,7 +1038,7 @@ static bool get_check_aux(cptr prompt, int anchor_y, int anchor_x, bool lower)
 
 bool get_check(cptr prompt)
 {
-    return get_check_aux(prompt, -1, -1, false);
+    return get_check_aux(prompt, -1, -1, false, false);
 }
 
 /*
@@ -1044,7 +1048,7 @@ bool get_check(cptr prompt)
  */
 bool get_check_lower(cptr prompt)
 {
-    return get_check_aux(prompt, -1, -1, true);
+    return get_check_aux(prompt, -1, -1, true, false);
 }
 
 /*
@@ -1053,7 +1057,16 @@ bool get_check_lower(cptr prompt)
  */
 bool get_check_near(int y, int x, cptr prompt)
 {
-    return get_check_aux(prompt, y, x, false);
+    return get_check_aux(prompt, y, x, false, false);
+}
+
+bool get_check_stairs_near(int y, int x, cptr prompt)
+{
+#ifdef STEAMDECK_SUPPORT
+    return get_check_near(y, x, prompt);
+#else
+    return get_check_aux(prompt, y, x, false, true);
+#endif
 }
 
 /*
@@ -1235,7 +1248,7 @@ void any_key_prompt_text(char* buf, size_t len, cptr action)
  */
 void pause_line(int row)
 {
-    char buf[48];
+    char buf[256];
 
     any_key_prompt_text(buf, sizeof(buf), NULL);
     prt("", row, 0);

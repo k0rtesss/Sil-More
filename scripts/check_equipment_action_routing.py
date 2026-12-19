@@ -25,6 +25,8 @@ static bool pack_disabled, belt_disabled;
 static character_profile characters[1];
 static player_race race;
 static bool confirmation;
+static char last_prompt[1024];
+static int shown_count, described_quantity;
 extern bool test_choose_active_item(int item, int* chosen_item, int* action,
     int* shield_item);
 extern bool test_apply_active_item(int item);
@@ -49,12 +51,21 @@ bool __wrap_do_cmd_move_item_to_storage(int item, byte storage)
 { storage_item_seen = item; storage_seen = storage; return true; }
 void __wrap_do_cmd_use_item_by_index(int item)
 { assert(item == 0); use_calls++; }
-bool __wrap_get_check(cptr prompt) { (void)prompt; return confirmation; }
+bool __wrap_get_check(cptr prompt)
+{
+    SDL_strlcpy(last_prompt, prompt, sizeof(last_prompt));
+    return confirmation;
+}
 bool __wrap_player_pack_item_action_blocked(const object_type* obj)
 { (void)obj; return false; }
 void __wrap_object_desc(char* buf, size_t size, const object_type* obj,
     int pref, int mode)
-{ (void)obj; (void)pref; (void)mode; SDL_strlcpy(buf, "test item", size); }
+{
+    (void)mode;
+    described_quantity = obj ? obj->number : 0;
+    shown_count = pref ? described_quantity : 0;
+    SDL_strlcpy(buf, "test item", size);
+}
 int __wrap_ui_question_ask_objects_with_help(cptr title, cptr desc,
     const ui_question_option* options, const object_type* const icons[],
     int count, int y, int x, int def)
@@ -157,6 +168,68 @@ static void check_floor_rows(void)
     o_list = previous_floor;
     o_max = previous_max;
     puts("PASS: Floor labels retain both shortcuts in equipment and wrapped supplies; floor finds do not inflate carried counts.");
+}
+
+static void check_bulgarian_questions(void)
+{
+    supply_list_entry preset = {0};
+    confirmation = false;
+    ANGBAND_DIR_HELP = SDL_getenv("SIL_CONFIRMATION_HELP");
+    assert(ANGBAND_DIR_HELP);
+    ui_set_language("bg");
+    assert(streq(ui_text("Play"), "Надуй"));
+    assert(streq(item_confirmation_verb("Play"), "Да надуеш ли"));
+    assert(streq(item_confirmation_verb(ui_text("Quiver")), "Да прибереш ли в колчана"));
+    assert(streq(item_confirmation_verb("Use"), "Да използваш ли"));
+    assert(streq(item_confirmation_verb("Other"), ui_text("Other")));
+
+    jewelry_presets_reset();
+    assert(!confirm_supply_entry_action("Equip", &preset));
+    assert(streq(last_prompt, "Да сложиш ли комплект бижута № 1? "));
+    assert(jewelry_preset_set_name(0, "Злато 50%"));
+    assert(!confirm_supply_entry_action("Equip", &preset));
+    assert(streq(last_prompt, "Да сложиш ли комплект бижута № 1 („Злато 50%“)? "));
+
+    set_item(0, 4);
+    held[0].number = 24;
+    assert(!confirm_object_action(ui_text("Pack"), &held[0], false));
+    assert(streq(last_prompt, "Да прибереш ли в раницата „test item“? "));
+    assert(!confirm_drop_item_amount(&held[0], 21));
+    assert(shown_count == 21 && held[0].number == 24);
+    assert(!confirm_drop_item_amount(&held[0], 1));
+    assert(!shown_count && held[0].number == 24);
+
+    item_set_language("bg");
+    held[0].tval = TV_POTION;
+    assert(!confirm_object_action("Quaff", &held[0], false));
+    assert(streq(last_prompt, "Да изпиеш ли test item? "));
+    assert(described_quantity == 1 && held[0].number == 24);
+    held[0].tval = TV_FOOD;
+    assert(!confirm_object_action("Eat", &held[0], false));
+    assert(described_quantity == 1 && held[0].number == 24);
+    held[0].tval = TV_GEM;
+    assert(!confirm_object_action("Use", &held[0], false));
+    assert(described_quantity == 1 && held[0].number == 24);
+    held[0].tval = TV_LIGHT;
+    held[0].sval = SV_LIGHT_TORCH;
+    assert(!confirm_object_action("Equip", &held[0], false));
+    assert(streq(last_prompt, "Да запалиш ли test item? "));
+    assert(described_quantity == 1 && held[0].number == 24);
+    held[0].tval = TV_ARROW;
+    assert(!confirm_object_action("Equip", &held[0], false));
+    assert(streq(last_prompt, "Да прибереш ли в колчана „test item“? "));
+    assert(described_quantity == 24 && held[0].number == 24);
+    assert(!confirm_object_action("Remove", &held[0], false));
+    assert(streq(last_prompt, "Да извадиш ли от колчана „test item“? "));
+    assert(described_quantity == 24 && held[0].number == 24);
+    ui_set_language("en");
+    item_set_language("bg");
+    assert(!confirm_drop_item_amount(&held[0], 2));
+    assert(shown_count == 2 && held[0].number == 24);
+    assert(streq(item_confirmation_verb("Play"), "Play"));
+    item_set_language("en");
+    ui_language_cleanup();
+    puts("PASS: Bulgarian item questions, jewelry names and counted drop previews.");
 }
 
 int main(void)
@@ -495,6 +568,7 @@ int main(void)
         &attack, &dd, &ds, &throwing));
     assert(attack == 12 && dd == 1 && ds == 10 && !throwing);
     puts("PASS: Unarmed/armed previews report calculated melee stats, preserve state, and do not invent ranged or offhand attacks.");
+    check_bulgarian_questions();
     return 0;
 }
 '''
@@ -537,6 +611,7 @@ def main():
         *["-Wl,--wrap=" + s for s in wrapped], "-o", str(exe)],
         cwd=BUILD, env=env, check=True)
     with tempfile.TemporaryDirectory(prefix="equipment-routing-") as state:
+        env["SIL_CONFIRMATION_HELP"] = str(ROOT / "lib/help")
         subprocess.run([str(exe)], cwd=state, env=env, check=True, timeout=30)
 
 

@@ -11,7 +11,7 @@ static void display_monlist_with_health_bars(void)
     {
         monster_type* m_ptr = &mon_list[idx];
         monster_race* r_ptr;
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
         int symbol_cols;
         int name_col;
         int name_cols;
@@ -270,7 +270,10 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
             res = "it";
             break;
         case 0x01:
-            res = "it";
+            /* All three Cyrillic catalogues share a masculine and neuter
+             * object pronoun. Do not reveal an unseen creature's sex. */
+            res = context == MON_DESC_LOG && language_is_cyrillic(log_language())
+                ? "him" : "it";
             break;
         case 0x02:
             res = "its";
@@ -376,8 +379,9 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
         cptr name;
         if (canonical)
             name = original;
-        else if (context == MON_DESC_LOG && !(r_ptr->flags1 & RF1_UNIQUE) && !(mode & 0x02))
-            name = monster_log_name(r_idx, (mode & 0x08) != 0);
+        else if (context == MON_DESC_LOG && !(mode & MDESC_POSS))
+            name = monster_log_name(r_idx, (mode & MDESC_IND2) != 0,
+                (mode & MDESC_OBJE) != 0);
         else
             name = monster_display_name(r_idx);
         bool english = canonical

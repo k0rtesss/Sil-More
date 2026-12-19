@@ -19,7 +19,7 @@ from check_disease import function
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build-standard"
 OUT = ROOT / "scripts/output/blessing-knowledge"
-CASES = ("inline", "menu", "blitz", "visibility", "discovery", "persistence")
+CASES = ("inline", "menu", "blitz", "visibility", "minimum", "discovery", "persistence")
 
 WRAPPERS = {
     "src/metarun/metarun-blessing-ui.c": r'''
@@ -36,8 +36,8 @@ void fixture_blitz_preview(int id, bool blessing, bool descriptions) {
 int fixture_effect(int id) {
     Term_clear();
     int stacks = CURSE_GET(id);
-    int rows = metarun_render_active_effect_block(id, stacks, 0, 100);
-    assert(rows == metarun_active_effect_block_lines(id, stacks, 100));
+    int rows = metarun_effect_block(id, stacks, 0, 100, false);
+    assert(rows == metarun_effect_block(id, stacks, -1, 100, false));
     return rows;
 }
 ''',
@@ -282,6 +282,39 @@ static void check_visibility(void) {
     puts("Visibility: active effects, matched row heights, hints and tutorial counts PASS");
 }
 
+static void check_minimum(void) {
+    fresh();
+    minimum_text_mode = true;
+    CHECK(streq(major_blessing_detail_desc(0), "Cache limit raised to 50 lbs."));
+    CHECK(streq(major_blessing_detail_desc(1), "Heroes begin with an artefact."));
+    CURSE_SET(2, 1);
+    int unknown_rows = fixture_effect(2);
+    CHECK(screen_has("Your heart feels") && screen_has("not yet identified"));
+    CHECK(!screen_has("Constitution -1"));
+    CURSE_SEEN_SET(2);
+    CHECK(fixture_effect(2) < unknown_rows);
+    CHECK(!screen_has("Your heart feels") && screen_has("Constitution -1"));
+    CURSE_SET(2, -1);
+    fixture_effect(2);
+    CHECK(!screen_has("Warmth floods") && screen_has("Constitution +1"));
+    run_mode_set_current(RUN_MODE_BLITZ);
+    capture_blitz_preview = true;
+    for (int show = 0; show < 2; ++show) {
+        preview[0] = '\0';
+        fixture_blitz_preview(2, false, show);
+        CHECK(!strstr(preview, "Your heart feels") && strstr(preview, "Constitution -1"));
+        preview[0] = '\0';
+        fixture_blitz_preview(2, true, show);
+        CHECK(!!strstr(preview, "Warmth floods") == !show);
+        CHECK(!!strstr(preview, "Constitution +1") == show);
+    }
+    capture_blitz_preview = false;
+    run_mode_reset();
+    minimum_text_mode = false;
+    CHECK(strstr(major_blessing_detail_desc(0), "A provision is sworn"));
+    puts("Minimum: identified effects, unknown clues, major blessings and Blitz previews PASS");
+}
+
 static void check_discovery(void) {
     fresh(); offer(2);
     CHECK(metarun_inline_choose_minor_blessing(2));
@@ -364,6 +397,7 @@ static int run_checks(cptr which) {
     if (!strcmp(which,"all") || !strcmp(which,"menu")) check_menu();
     if (!strcmp(which,"all") || !strcmp(which,"blitz")) check_blitz();
     if (!strcmp(which,"all") || !strcmp(which,"visibility")) check_visibility();
+    if (!strcmp(which,"all") || !strcmp(which,"minimum")) check_minimum();
     if (!strcmp(which,"all") || !strcmp(which,"discovery")) check_discovery();
     if (!strcmp(which,"all") || !strcmp(which,"persistence")) check_persistence();
     printf("Blessing/curse knowledge: %d checks PASS\n", checks);
@@ -412,7 +446,10 @@ def main():
             content = '#include "' + owner.as_posix() + '"\n'
             if path == "src/metarun/metarun-effects-ui.c":
                 exports = exports.replace("    int stacks = CURSE_GET(id);\n", "")
-                exports = exports.replace("(id, stacks,", "(id,")
+                exports = exports.replace("metarun_effect_block(id, stacks, 0, 100, false)",
+                                          "metarun_render_active_effect_block(id, 0, 100)")
+                exports = exports.replace("metarun_effect_block(id, stacks, -1, 100, false)",
+                                          "metarun_active_effect_block_lines(id, 100)")
         wrapper = out / (Path(path).stem + "-fixture.c")
         wrapper.write_text('#include <assert.h>\n' + content + exports,
                            encoding="utf-8")

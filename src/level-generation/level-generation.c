@@ -9,6 +9,7 @@
 #include "cave/cave-fixtures.h"
 #include "cave/cave-water-flow.h"
 #include "level-generation/level-generation-internal.h"
+#include "level-generation/level-generation.h"
 #include "level-generation/level-generation-terrain-vaults.h"
 #include "level-generation/level-generation-terrain-history.h"
 #include "blitz.h"
@@ -101,6 +102,28 @@ static bool tutorial_start_triggers_tutorial(void)
     return triggered;
 }
 
+int procedural_level_side(int depth, int roll1, int roll2)
+{
+    /* The larger of the two depth bonuses biases the roll toward larger floors. */
+    int blocks = 9 + (depth + MAX(roll1, roll2)) / 3;
+    blocks = MAX(8, MIN(blocks, MAX_LEVEL_BLOCKS));
+
+    if (smaller_level_size)
+    {
+        if (depth != MORGOTH_DEPTH && depth != UTUMNO_DEPTH)
+            return (blocks * PANEL_HGT) / 2;
+
+        /* Preserve the space reserved around the throne and Utumno vaults. */
+        blocks = MAX(6, blocks - 3);
+    }
+
+    /* Six branch shafts need six distinct regions outside the throne room. */
+    if (utumno_corridors && depth == MORGOTH_DEPTH)
+        blocks = MAX(11, blocks);
+
+    return blocks * PANEL_HGT;
+}
+
 bool cave_gen(void)
 {
     if (p_ptr->depth == UTUMNO_FORGE_DEPTH)
@@ -108,8 +131,6 @@ bool cave_gen(void)
 
     terrain_history_reset();
     int i;
-
-    int l;
 
     int y, x;
 
@@ -154,37 +175,11 @@ bool cave_gen(void)
     s16b mon_gen, obj_room_gen;
     memset(dun, 0, sizeof(*dun));
 
-    /* Sil - determine the dungeon size */
-    /* Generate square levels: 4*11 to 15*11 (44x44 to 165x165) */
-    /* Probability increases with depth, larger sizes more probable */
-
-    // Base size: 9 blocks (increased from 7 for larger level sizes)
-    // Size increases with depth, with bias toward larger sizes
-    // Formula: Use multiple dice rolls and take the maximum (biases upward)
-    // Two independent uniform rolls: X1 = dieroll(17) (1..17), X2 = dieroll(14) (1..14)
-    int base_size = 9;  // Increased from 7 for larger starting levels
-    int depth_factor = p_ptr->depth + dieroll(17);  // Higher ceiling (1-17)
-    int bonus1 = depth_factor / 3;  // First roll (uses X1)
-    int bonus2 = (p_ptr->depth + dieroll(14)) / 3;  // Second roll (uses X2)
-    int depth_bonus = MAX(bonus1, bonus2);  // Take maximum (biases larger)
-
-    l = base_size + depth_bonus;
-    if (l > MAX_LEVEL_BLOCKS) l = MAX_LEVEL_BLOCKS;  // Hard cap at MAX_LEVEL_BLOCKS
-    if (l < 8) l = 8;    // Hard floor at 8 blocks (88x88)
-
-    if (smaller_level_size)
-    {
-        l -= 3;
-        if (l < 6) l = 6; /* Allow 6x6 and 7x7 block maps */
-    }
-
-    /* Six branch shafts need six distinct regions outside the throne room. */
-    if (utumno_corridors && is_morgoth_level && l < 11)
-        l = 11;
-
-    // Square levels: same dimension for both height and width
-    p_ptr->cur_map_hgt = l * (PANEL_HGT);
-    p_ptr->cur_map_wid = l * (PANEL_HGT);  // Use PANEL_HGT for both to make square
+    int size_roll1 = dieroll(LEVEL_SIZE_ROLL_1);
+    int size_roll2 = dieroll(LEVEL_SIZE_ROLL_2);
+    int side = procedural_level_side(p_ptr->depth, size_roll1, size_roll2);
+    int l = side / PANEL_HGT;
+    p_ptr->cur_map_hgt = p_ptr->cur_map_wid = side;
 
     /* Fewer room attempts to reduce long regen loops; vault bias handled later */
     room_attempts = l * l * l * 2;
@@ -1602,7 +1597,7 @@ void generate_cave(void)
 
     /* The SDL story renderer wraps the whole greeting, including words with
      * hyphens and languages that do not use spaces. */
-    if (playerturn == 0) {
+    if (playerturn == 0 && !minimum_text_mode) {
         char title[160];
         character_format_title(title, sizeof(title), p_ptr->pcharacter, NULL);
         SDL_strlcat(title, "!", sizeof(title));

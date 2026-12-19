@@ -17,10 +17,11 @@ cptr wd_him[3] = { "it", "him", "her" };
 
 #define MANY_MANY_KILLS 10000
 
-/* CJK recall places health and skill labels before the values. */
+/* These catalogues put health and skill labels before their values. */
 static bool recall_label_first(void)
 {
-    return language_is_cjk(ui_language());
+    return language_is_cjk(ui_language()) || streq(ui_language(), "uk")
+        || streq(ui_language(), "bg");
 }
 
 /*
@@ -217,9 +218,12 @@ static void describe_monster_kills(int r_idx, const monster_lore* l_ptr)
         /* We've been killed... */
         if (l_ptr->deaths)
         {
-            /* Killed predecessors */
+            /* The Bulgarian noun need not share the race's innate sex,
+             * especially with a different story or name language. */
+            cptr subject = streq(ui_language(), "bg")
+                ? ui_text("This creature") : ui_text(wd_he[msex]);
             text_out(format(ui_text("%^s has slain %d of your predecessors"),
-                ui_text(wd_he[msex]), l_ptr->deaths));
+                subject, l_ptr->deaths));
 
             /* But we've also killed it */
             if (dead)
@@ -721,8 +725,10 @@ static void describe_unique_monster_exp(cptr english, int r_idx, cptr pronoun)
         return;
     }
 
-    char name[80];
-    monster_desc_race(name, sizeof(name), r_idx);
+    /* A Bulgarian epithet can take a short article after a preposition.
+     * Ukrainian also supplies separate names for objects of a verb. */
+    cptr name = (streq(ui_language(), "uk") || streq(ui_language(), "bg"))
+        ? monster_ui_object_name(r_idx) : monster_display_name(r_idx);
     text_out(format(phrase, name));
 }
 
@@ -793,7 +799,8 @@ static void describe_monster_exp(int r_idx, const monster_lore* l_ptr)
             i = adjusted_mon_exp(r_ptr, true);
 
             /* Mention the experience */
-            text_out(format(streq(ui_language(), "zh") ? ui_text(" %ld experience.  ")
+            text_out(format((streq(ui_language(), "zh") || streq(ui_language(), "bg"))
+                ? ui_text(" %ld experience.  ")
                 : streq(ui_language(), "ja") ? "%ld。  " : " %ld.  ", (long)i));
         }
     }
@@ -812,13 +819,15 @@ static int monster_lore_encounter_depth(const monster_race* race)
 }
 
 static void describe_monster_movement(
-    int r_idx, const monster_lore* l_ptr, const monster_type* m_ptr)
+    int r_idx, const monster_lore* l_ptr, const monster_type* m_ptr,
+    bool compact)
 {
     const monster_race* r_ptr = &r_info[r_idx];
     bool japanese = streq(ui_language(), "ja");
     bool turkish = streq(ui_language(), "tr");
     bool korean = streq(ui_language(), "ko");
     bool verb_last = japanese || korean || turkish;
+    bool separate_kind = streq(ui_language(), "bg");
 
     bool old = false;
 
@@ -870,7 +879,7 @@ static void describe_monster_movement(
 
     if (!kind && !(l_ptr->flags3 & RF3_UNDEAD))
     {
-        text_out(ui_text("This creature"));
+        if (!separate_kind) text_out(ui_text("This creature"));
     }
     else
     {
@@ -883,6 +892,7 @@ static void describe_monster_movement(
          * type, so an unclassified undead needs no second "creature". */
         else if (!language_has_full_translation(ui_language()))
             text_out(ui_text(" creature"));
+        if (separate_kind) text_out(ui_sentence_end());
     }
 
     /* Describe location */
@@ -915,7 +925,7 @@ static void describe_monster_movement(
     }
 
     /* Deal with non-moving creatures */
-    if (l_ptr->flags1 & RF1_NEVER_MOVE)
+    if (!compact && (l_ptr->flags1 & RF1_NEVER_MOVE))
     {
         if (old)
             text_out(ui_text(", and"));
@@ -923,7 +933,7 @@ static void describe_monster_movement(
     }
 
     /* Deal with non-moving creatures */
-    else if (l_ptr->flags1 & RF1_HIDDEN_MOVE)
+    else if (!compact && (l_ptr->flags1 & RF1_HIDDEN_MOVE))
     {
         if (old)
             text_out(ui_text(", and"));
@@ -931,8 +941,8 @@ static void describe_monster_movement(
     }
 
     /* most other creatures display their speed */
-    else if ((display_speed != 2) || (l_ptr->flags1 & RF1_RAND_50)
-        || (l_ptr->flags1 & RF1_RAND_25))
+    else if (!compact && ((display_speed != 2) || (l_ptr->flags1 & RF1_RAND_50)
+        || (l_ptr->flags1 & RF1_RAND_25)))
     {
         if (old)
             text_out(ui_text(", and"));
@@ -967,7 +977,8 @@ static void describe_monster_movement(
                     text_out(ui_text("Actions"));
                 }
                 else
-                    text_out(japanese ? "、" : korean ? "," : ui_text(", and"));
+                    text_out(japanese ? "、" : recall_label_first()
+                        ? "," : ui_text(", and"));
             }
         }
 
@@ -1163,28 +1174,7 @@ void describe_monster_mode(int r_idx, bool spoilers, const monster_type* m_ptr,
     {
         describe_monster_minimum_text(r_idx);
         describe_monster_compact(r_idx, &lore, m_ptr);
-        /* The summary is a quick index, not a substitute for the original
-         * gameplay wording: retain every learned rule and live detail. */
         text_out("\n");
-        if (!spoilers)
-        {
-            describe_monster_kills(r_idx, &lore);
-            describe_monster_exp(r_idx, &lore);
-        }
-        describe_monster_movement(r_idx, &lore, m_ptr);
-        describe_monster_spells(r_idx, &lore);
-        describe_monster_abilities(r_idx, &lore);
-        describe_monster_attack(r_idx, &lore, m_ptr);
-        describe_monster_toughness(r_idx, &lore, m_ptr);
-        describe_monster_skills(r_idx, &lore, m_ptr);
-        describe_monster_song_duel_progress(&lore, m_ptr);
-        describe_monster_drop(r_idx, &lore);
-        if (!spoilers && m_ptr && m_ptr->r_idx == r_idx)
-            describe_monster_live_state(m_ptr);
-        text_out("\n");
-        if (cheat_know || know_monster_info)
-            memcpy(l_ptr, &save_mem, sizeof(monster_lore));
-        return;
     }
 
     /* Show kills of monster vs. player(s) */
@@ -1196,19 +1186,22 @@ void describe_monster_mode(int r_idx, bool spoilers, const monster_type* m_ptr,
         describe_monster_exp(r_idx, &lore);
 
     /* Monster description */
-    describe_monster_desc(r_idx);
+    if (!compact)
+        describe_monster_desc(r_idx);
 
     /* Describe the movement and level of the monster */
-    describe_monster_movement(r_idx, &lore, m_ptr);
+    describe_monster_movement(r_idx, &lore, m_ptr, compact);
 
     /* Describe spells and innate attacks */
-    describe_monster_spells(r_idx, &lore);
+    if (!compact)
+        describe_monster_spells(r_idx, &lore);
 
     /* Describe the abilities of the monster */
-    describe_monster_abilities(r_idx, &lore);
+    describe_monster_abilities(r_idx, &lore, compact);
 
     /* Describe the known attacks */
-    describe_monster_attack(r_idx, &lore, m_ptr);
+    if (!compact)
+        describe_monster_attack(r_idx, &lore, m_ptr);
 
     /* Describe monster "toughness" */
     describe_monster_toughness(r_idx, &lore, m_ptr);

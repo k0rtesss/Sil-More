@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "support/utf8.h"
+#include "ui/status/status-internal.h"
 #include "ui/ui-language.h"
 #include "sdl/main-sdl-private.h"
 
@@ -107,7 +108,7 @@ typedef struct {
     size_t length;
     int width;
     size_t fit;
-    char text[96];
+    char text[512];
 } log_measurement;
 
 static log_measurement log_measurements[128];
@@ -906,11 +907,7 @@ int sdl_overlay_log_wrap(const char* msg, int max_segs, int* out_off,
         - SDL_OVERLAY_LOG_TEXT_RIGHT_PAD(d) - SDL_OVERLAY_LOG_TEXT_LEFT_PAD(d);
 
     if (!font || band_px <= 0.0f)
-    {
-        out_off[0] = 0;
-        out_len[0] = len;
-        return 1;
-    }
+        return 0; /* The caller can still wrap by terminal cells. */
 
     sdl_cover_log_glyphs(font, msg, (size_t)len);
     int font_h = TTF_GetFontHeight(font);
@@ -919,7 +916,7 @@ int sdl_overlay_log_wrap(const char* msg, int max_segs, int* out_off,
     while (pos < len && n < max_segs)
     {
         int remain = len - pos;
-        int limit = utf8_safe_prefix_len(msg + pos, MIN(remain, 95));
+        int limit = utf8_safe_prefix_len(msg + pos, MIN(remain, PANE_LOG_ROW_BYTES - 1));
         size_t fit = 0;
         /* SDL_ttf returns the byte offset of the first cluster that does
          * not fit. Shape each line once instead of shaping every prefix. */

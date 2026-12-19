@@ -189,7 +189,7 @@ cptr option_text[OPT_MAX] = {
     "ignore_monster_alarms", /* OPT_ignore_monster_alarms */
     "minimum_text_mode", /* OPT_minimum_text_mode */
     NULL, /* reserved legacy slot: dungeon_stair */
-    NULL, /* reserved legacy slot */
+    "show_interaction_rolls", /* OPT_show_interaction_rolls */
     NULL, /* reserved legacy slot */
     NULL, /* reserved legacy slot: track_follow */
     NULL, /* reserved legacy slot: track_target */
@@ -425,9 +425,9 @@ cptr option_desc[OPT_MAX] = {
     "Warn before making direct attacks (useful for pacifist runs)", /* OPT_pacifist_attack_warning */
     "Confirm before paid melee/ranged active switches", /* OPT_active_weapon_switch_confirm */
     "Keep resting, running and working through monster warning calls and shrieks for help; their messages and effects remain", /* OPT_ignore_monster_alarms */
-    "Skip introductions, shorten descriptive lore, and show compact quests and monster traits; gameplay details remain visible", /* OPT_minimum_text_mode */
+    "Less text skips most story scenes and shortens descriptions. It turns off guided door and chest checks and the dice overlay. You can turn them back on in Gameplay Options. Tutorials are separate.", /* OPT_minimum_text_mode */
     NULL, /* reserved legacy slot: dungeon_stair */
-    NULL, /* reserved legacy slot */
+    "Dice Roll Overlay", /* OPT_show_interaction_rolls */
     NULL, /* reserved legacy slot */
     NULL, /* reserved legacy slot: track_follow */
     NULL, /* reserved legacy slot: track_target */
@@ -471,7 +471,7 @@ cptr option_desc[OPT_MAX] = {
     "Render monster description overlays with the story font", /* OPT_story_monster_desc */
     "Render monster descriptions in the monster pane with the story font", /* OPT_story_monster_desc_pane */
     "Disable tutorial messages in skeleton notes", /* OPT_disable_skeleton_note_tutorial */
-    "Generate smaller dungeon floors; applies to newly generated floors", /* OPT_smaller_level_size */
+    "Halves both the width and height of newly generated ordinary floors", /* OPT_smaller_level_size */
     "More stairs (50% more; double max)", /* OPT_more_stairs */
     "Show unidentified items in slate color", /* OPT_unidentified_items_slate */
     "Environmental effects speed (Slow, Normal, Fast)", /* OPT_environment_speed */
@@ -681,7 +681,7 @@ const bool option_norm[OPT_MAX] = {
     false, /* OPT_ignore_monster_alarms */
     false, /* OPT_minimum_text_mode */
     false, /* reserved legacy slot: dungeon_stair */
-    false, /* reserved legacy slot */
+    true, /* OPT_show_interaction_rolls */
     false, /* reserved legacy slot */
     false, /* reserved legacy slot: track_follow */
     false, /* reserved legacy slot: track_target */
@@ -766,7 +766,7 @@ const bool option_norm[OPT_MAX] = {
     true, /* OPT_lockpick_minigame */
     true, /* OPT_chest_trap_minigame */
     true, /* OPT_torch_animation_always */
-    false, /* OPT_utumno_corridors */
+    true, /* OPT_utumno_corridors */
     false, /* reserved legacy slot: birth_point_based */
     false, /* reserved legacy slot: birth_auto_roller */
     false, /* reserved legacy slot: birth_maximize */
@@ -927,13 +927,14 @@ const byte option_page[OPT_PAGE_MAX][OPT_PAGE_PER] = {
         OPT_active_weapon_switch_confirm,
         OPT_forgo_attacking_unwary, OPT_assassination_over_charge,
         OPT_lockpick_minigame, OPT_chest_trap_minigame,
+        OPT_show_interaction_rolls,
         OPT_stop_singing_on_rest, OPT_ignore_monster_alarms,
         OPT_visual_recognition, OPT_know_monster_info,
         OPT_disable_skeleton_note_tutorial, OPT_smaller_level_size, OPT_more_stairs,
         OPT_utumno_corridors, OPT_illusory_walls,
         OPT_vault_drop_frequency, OPT_noble_item_spawn_mode,
         OPT_min_depth_timer_mode, OPT_environment_speed, OPT_load_blitz_by_default,
-        OPT_NONE, OPT_NONE },
+        OPT_NONE },
 
     /*** Display ***/
 

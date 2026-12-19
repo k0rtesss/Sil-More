@@ -1,6 +1,7 @@
 /* File: object/object-inventory.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "externs.h"
 #include "object/object-inventory.h"
@@ -288,6 +289,18 @@ void inven_item_charges(int item)
         : "You have %d charges remaining.", visible_charges);
 }
 
+/* Bulgarian describes an empty stack by naming the last item.
+ * Rebuild the singular without changing the stack or its visibility. */
+static void describe_last_item(char* name, size_t size,
+    const object_type* obj, bool floor)
+{
+    object_type last;
+    object_copy(&last, obj);
+    last.number = 1;
+    if (floor) object_desc_floor(name, size, &last, false, 3);
+    else object_desc(name, size, &last, false, 3);
+}
+
 /*
  * Describe an item in the inventory.
  */
@@ -298,14 +311,14 @@ void inven_item_describe(int item)
 
     object_type* o_ptr = player_inventory_object(item);
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
-    if (artefact_p(o_ptr) && object_known_p(o_ptr))
+    bool last = !o_ptr->number && streq(log_language(), "bg");
+    if (last || (artefact_p(o_ptr) && object_known_p(o_ptr)))
     {
-        /* Get a description */
-        object_desc(o_name, sizeof(o_name), o_ptr, false, 3);
-
-        /* Print a message */
+        if (last) describe_last_item(o_name, sizeof(o_name), o_ptr, false);
+        else object_desc(o_name, sizeof(o_name), o_ptr, false, 3);
+        item_sentence_case(o_name, sizeof(o_name), log_language());
         msg_format(
             "You no longer have the %s (%c).", o_name,
             player_inventory_label(item));
@@ -314,6 +327,7 @@ void inven_item_describe(int item)
     {
         /* Get a description */
         object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+        item_sentence_case(o_name, sizeof(o_name), log_language());
 
         /* Print a message */
         msg_format("You have %s (%c).", o_name, player_inventory_label(item));
@@ -488,7 +502,7 @@ void floor_item_describe(int item)
 {
     object_type* o_ptr = &o_list[item];
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     if (p_ptr->image)
     {
@@ -504,11 +518,11 @@ void floor_item_describe(int item)
     if (p_ptr->blind)
         return;
 
-    /* Get a description */
-    object_desc_floor(o_name, sizeof(o_name), o_ptr, true, 3);
-
-    /* Print a message */
-    msg_format("You see %s.", o_name);
+    bool last = !o_ptr->number && streq(log_language(), "bg");
+    if (last) describe_last_item(o_name, sizeof(o_name), o_ptr, true);
+    else object_desc_floor(o_name, sizeof(o_name), o_ptr, true, 3);
+    item_sentence_case(o_name, sizeof(o_name), log_language());
+    msg_format(last ? "There is no more %s here." : "You see %s.", o_name);
 }
 
 /*
@@ -574,9 +588,10 @@ void check_pack_overflow(void)
     {
         if (player_carried_extra_add(&moving) < 0)
         {
-            char o_name[80];
+            char o_name[OBJECT_DESC_LOG_SIZE];
 
             object_desc(o_name, sizeof(o_name), &moving, true, 3);
+            item_sentence_case(o_name, sizeof(o_name), log_language());
             msg_format("Unable to expand carried inventory; you drop %s.",
                 o_name);
             drop_near(&moving, 0, p_ptr->py, p_ptr->px);
@@ -874,7 +889,7 @@ static void player_quiver_remove_arrows_impl(int handle, int amount,
         {
             object_type* selected
                 = &quiver_arrow_store[quiver_selected_arrow_index];
-            char selected_name[120];
+            char selected_name[OBJECT_DESC_LOG_SIZE];
 
             object_desc(selected_name, sizeof(selected_name), selected, true,
                 3);
@@ -1241,13 +1256,14 @@ int inven_carry(object_type* o_ptr, bool combine_ammo)
             }
             else
             {
-                char j_name[80];
+                char j_name[OBJECT_DESC_LOG_SIZE];
 
                 // combination message
                 msg_print("You combine them with some items in your pack.");
 
                 /* Describe the object */
                 object_desc(j_name, sizeof(j_name), j_ptr, true, 3);
+                item_sentence_case(j_name, sizeof(j_name), log_language());
 
                 /* Message */
                 msg_format("You have %s (%c).", j_name,
@@ -1452,7 +1468,7 @@ int inven_takeoff(int item, int amt)
 
     cptr act;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     int oil_to_drop = 0;
 
     /* Paranoia */
@@ -1501,6 +1517,7 @@ int inven_takeoff(int item, int amt)
 
     /* Describe the object */
     object_desc(o_name, sizeof(o_name), i_ptr, true, 3);
+    item_sentence_case(o_name, sizeof(o_name), log_language());
 
     const bool discard_spent_light = (item == INVEN_LITE)
         && player_light_destroyed_on_drop(i_ptr);
@@ -1718,7 +1735,7 @@ static void inven_drop_equipped_supply_light(int item, int amt, int py, int px)
 {
     object_type* o_ptr = &inventory[item];
     object_type drop;
-    char o_name[120];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     int oil_to_drop = 0;
 
     object_copy(&drop, o_ptr);
@@ -1729,6 +1746,7 @@ static void inven_drop_equipped_supply_light(int item, int amt, int py, int px)
     if (player_light_destroyed_on_drop(&drop))
     {
         object_desc(o_name, sizeof(o_name), &drop, true, 3);
+        item_sentence_case(o_name, sizeof(o_name), log_language());
         msg_format(drop.number > 1
                 ? "You discard %s; they are too spent to keep."
                 : "You discard %s; it is too spent to keep.",
@@ -1757,6 +1775,7 @@ static void inven_drop_equipped_supply_light(int item, int amt, int py, int px)
     }
 
     object_desc(o_name, sizeof(o_name), &drop, true, 3);
+    item_sentence_case(o_name, sizeof(o_name), log_language());
     msg_format("You drop %s (%c).", o_name, index_to_label(item));
 
     if (player_oil_container_object(&drop) && oil_to_drop > 0)
@@ -1800,7 +1819,7 @@ void inven_drop(int item, int amt)
     object_type* i_ptr;
     object_type object_type_body;
 
-    char o_name[120];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     if (!inven_index_valid(item, "inven_drop"))
         return;
@@ -1858,6 +1877,7 @@ void inven_drop(int item, int amt)
 
     /* Describe local object */
     object_desc(o_name, sizeof(o_name), i_ptr, true, 3);
+    item_sentence_case(o_name, sizeof(o_name), log_language());
 
     if (player_light_destroyed_on_drop(i_ptr))
     {

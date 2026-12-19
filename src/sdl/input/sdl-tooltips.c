@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "cave/cave-environment.h"
 #include "sdl/main-sdl-private.h"
 #include "ui/ui-language.h"
@@ -321,7 +322,8 @@ static void sdl_object_tooltip_append_text(char* buf, size_t buflen,
         return;
 
     old_len = strlen(buf);
-    SDL_strlcat(buf, text, buflen);
+    if (old_len < buflen)
+        SDL_utf8strlcpy(buf + old_len, text, buflen - old_len);
 
     if (!attrs)
         return;
@@ -476,13 +478,14 @@ bool sdl_object_tooltip_feature_name(int y, int x, cptr* out_name)
     else if (feat == FEAT_BROKEN)
         name = "broken door";
     else if (feat == FEAT_LESS)
-        name = "up staircase";
+        name = p_ptr->depth == UTUMNO_FORGE_DEPTH ? "Private stair" : "up staircase";
     else if (feat == FEAT_MORE)
-        name = "down staircase";
+        name = p_ptr->depth == UTUMNO_DEPTH ? "Forge ladder" : "down staircase";
     else if (feat == FEAT_LESS_SHAFT)
         name = "up shaft";
     else if (feat == FEAT_MORE_SHAFT)
-        name = "down shaft";
+        name = utumno_corridors && p_ptr->depth == MORGOTH_DEPTH
+            && !p_ptr->utumno_forge_visited ? "Utumno" : "down shaft";
     else if (feat == FEAT_SUNLIGHT)
         name = "patch of sunlight";
     else if (feat == FEAT_WATER)
@@ -585,7 +588,7 @@ bool sdl_object_tooltip_format_grid(int y, int x, char* out,
 
     if (sdl_mouse_grid_has_visible_monster(y, x, &m_idx)) {
         monster_type* m_ptr = &mon_list[m_idx];
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
         char hp_bar[10];
         char morale_text[96];
         char state_prefix[96];
@@ -642,7 +645,7 @@ bool sdl_object_tooltip_format_grid(int y, int x, char* out,
         for (o_ptr = get_first_object(y, x); o_ptr;
              o_ptr = get_next_object(o_ptr))
         {
-            char o_name[80];
+            char o_name[OBJECT_DESC_LOG_SIZE];
 
             if (!o_ptr->k_idx || !object_is_visible(o_ptr))
                 continue;
@@ -658,7 +661,7 @@ bool sdl_object_tooltip_format_grid(int y, int x, char* out,
         }
 
         if (object_count > 2) {
-            char more[32];
+            char more[128];
 
             strnfmt(more, sizeof(more), ui_text("+%d more"), object_count - 2);
             sdl_object_tooltip_append_part(buf, buflen, attrs, more,
@@ -676,7 +679,7 @@ bool sdl_object_tooltip_format_grid(int y, int x, char* out,
     if (aim_selection)
         return buf[0] != '\0';
 
-    char environment[256];
+    char environment[512];
     if (cave_environment_describe(y, x, environment, sizeof(environment)))
         sdl_object_tooltip_append_part(buf, buflen, attrs, environment,
             TERM_YELLOW);
@@ -726,7 +729,7 @@ bool sdl_object_tooltip_show_grid(int map_y, int map_x, bool touch)
     g_object_tooltip.rect = (SDL_FRect){ 0 };
     g_object_tooltip.expires_at = expires_at;
     g_object_tooltip.persistent = persistent;
-    SDL_strlcpy(g_object_tooltip.text, name, sizeof(g_object_tooltip.text));
+    SDL_utf8strlcpy(g_object_tooltip.text, name, sizeof(g_object_tooltip.text));
     g_state.need_present = true;
     return true;
 }
@@ -775,7 +778,7 @@ bool sdl_object_tooltip_show_text_at_cell_ex(int col, int row, int cols,
     g_object_tooltip.rect = (SDL_FRect){ 0 };
     g_object_tooltip.expires_at = expires_at;
     g_object_tooltip.persistent = persistent;
-    SDL_strlcpy(g_object_tooltip.text, text, sizeof(g_object_tooltip.text));
+    SDL_utf8strlcpy(g_object_tooltip.text, text, sizeof(g_object_tooltip.text));
     g_state.need_present = true;
     return true;
 }
@@ -834,7 +837,7 @@ bool sdl_object_tooltip_show_text_at_rect(const SDL_FRect* rect, cptr text,
     g_object_tooltip.rect = *rect;
     g_object_tooltip.expires_at = expires_at;
     g_object_tooltip.persistent = persistent;
-    SDL_strlcpy(g_object_tooltip.text, text, sizeof(g_object_tooltip.text));
+    SDL_utf8strlcpy(g_object_tooltip.text, text, sizeof(g_object_tooltip.text));
     g_state.need_present = true;
     return true;
 }
@@ -1397,7 +1400,7 @@ void sdl_object_tooltip_render(void)
             return;
         }
         if (SDL_strcmp(g_object_tooltip.text, current) != 0)
-            SDL_strlcpy(g_object_tooltip.text, current,
+            SDL_utf8strlcpy(g_object_tooltip.text, current,
                 sizeof(g_object_tooltip.text));
 
         if (styled_monster_health_bars)
@@ -1923,7 +1926,7 @@ void sdl_description_overlay_set_footer(cptr text, bool always)
     if (text && text[0])
     {
         changed = !streq(g_description_overlay.footer_text, text);
-        SDL_strlcpy(g_description_overlay.footer_text, text,
+        SDL_utf8strlcpy(g_description_overlay.footer_text, text,
             sizeof(g_description_overlay.footer_text));
         if (changed)
             g_description_overlay.footer_hover_key = 0;
@@ -1966,7 +1969,7 @@ void sdl_description_overlay_add_footer_action(int key, cptr token)
         &g_description_overlay.footer_actions[
             g_description_overlay.footer_action_count++];
     action->key = key;
-    SDL_strlcpy(action->token, token, sizeof(action->token));
+    SDL_utf8strlcpy(action->token, token, sizeof(action->token));
 }
 
 static cptr sdl_description_overlay_footer_action_token(int key)
@@ -2041,7 +2044,7 @@ bool sdl_description_overlay_footer_action_label(int key, char* buf,
     }
     else
     {
-        SDL_strlcpy(buf, label, buflen);
+        SDL_utf8strlcpy(buf, label, buflen);
         if (buf[0] && islower((unsigned char)buf[0]))
             buf[0] = (char)toupper((unsigned char)buf[0]);
     }
@@ -2340,7 +2343,7 @@ bool sdl_description_overlay_layout(description_overlay_layout* out)
     }
     if (overlay->has_view_toggle)
     {
-        char label[96];
+        char label[256];
         sdl_description_overlay_view_label(label, sizeof(label));
         /* Fit the button to the label without reducing the label's font. */
         sdl_description_overlay_view_button_size(label, cell_w, cell_h,
@@ -2539,7 +2542,7 @@ bool sdl_description_overlay_capture_flow(bool story, bool interactive,
         /* Changing input device while the popup is open may add a controller
          * hint. Reserve its measured width without enlarging the button. */
         int hint_width, hint_height;
-        char label[96];
+        char label[256];
         sdl_description_overlay_format_view_label(label, sizeof(label),
             "<Y> ", comparison_view);
         sdl_description_overlay_view_button_size(label, layout.cell_w,
@@ -3349,7 +3352,7 @@ void sdl_description_overlay_render(void)
     {
         SDL_FRect rect = layout.view_toggle_rect;
         bool hover = overlay->view_toggle_hover;
-        char label[96];
+        char label[256];
         sdl_description_overlay_view_label(label, sizeof(label));
         SDL_SetRenderDrawColor(g_state.renderer, hover ? 35 : 18,
             hover ? 60 : 30, hover ? 85 : 44, 255);
@@ -4089,6 +4092,7 @@ bool sdl_mouse_recall_process_pending(void)
             size_t len = strlen(desc);
             cptr ending = (len && strchr(".!?", desc[len - 1])) ? "" : ".";
 
+            item_sentence_case(desc, sizeof(desc), log_language());
             msg_format("You see %s%s", desc, ending);
             return true;
         }

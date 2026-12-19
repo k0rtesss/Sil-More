@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "achievements.h"
 #include "externs.h"
 #include "log/log.h"
@@ -509,7 +510,7 @@ static int prompt_varda_reward_choice_menu(const int* choices,
     int choice_count, cptr* completion_texts, int text_count)
 {
     cptr labels[3];
-    char descriptions[3][120];
+    char descriptions[3][OBJECT_DESC_LOG_SIZE];
 
     for (int i = 0; i < choice_count; i++)
     {
@@ -560,7 +561,10 @@ static bool grant_varda_reward(cptr* completion_texts, int completion_count)
 
     if (selected > 0) {
         char note[256];
-        msg_print("Starlight gathers at your feet, coalescing into a shining relic.");
+        if (minimum_text_mode)
+            msg_print("Your gift is at your feet.");
+        else
+            msg_print("Starlight gathers at your feet, coalescing into a shining relic.");
         sil_achievements_on_event(SIL_ACH_A_STAR_AGAINST_THE_BALROG);
         strnfmt(note, sizeof(note),
             "Varda blessed me with the radiant artefact %s and unlocked the Oath of Light.",
@@ -665,6 +669,12 @@ void varda_quest_notice_bastion_level_entry(void)
 {
     if (!varda_quest_bastion_level_active()) return;
 
+    if (minimum_text_mode)
+    {
+        msg_print(log_text("This is the first level you have reached after 500 ft. Slay Duruin before leaving, or Varda's quest is lost."));
+        return;
+    }
+
     msg_print("Varda's quest presses upon you.");
     msg_print("This is the first level you have reached after 500 ft.");
     msg_print("Duruin, least of the Balrogs, waits here.");
@@ -676,9 +686,13 @@ bool varda_quest_confirm_leave_bastion(void)
 {
     if (!varda_quest_bastion_level_active()) return true;
 
-    msg_print("Duruin's Bastion lies on this level.");
-    msg_print("It is the first level you reached after 500 ft.");
-    msg_print("Leaving now will fail Varda's quest.");
+    /* The confirmation itself names both the location and the penalty. */
+    if (!minimum_text_mode)
+    {
+        msg_print("Duruin's Bastion lies on this level.");
+        msg_print("It is the first level you reached after 500 ft.");
+        msg_print("Leaving now will fail Varda's quest.");
+    }
 
     return get_check("Leave Duruin's Bastion and fail Varda's quest? ");
 }
@@ -690,7 +704,8 @@ void varda_quest_fail_if_bastion_missed(void)
     p_ptr->varda_quest = VARDA_QUEST_FAILED;
     p_ptr->varda_vault_ready = 0;
 
-    msg_print("You have left Duruin's Bastion behind.");
+    if (!minimum_text_mode)
+        msg_print("You have left Duruin's Bastion behind.");
     msg_print("Varda's quest is lost.");
     do_cmd_note("Failed Varda's quest by leaving Duruin's Bastion behind.", p_ptr->depth);
     log_trace("Varda quest: FAILED - player left Duruin's Bastion at depth %d", p_ptr->depth);
@@ -702,7 +717,10 @@ void check_varda_quest_completion(int r_idx)
         p_ptr->varda_quest = VARDA_QUEST_SUCCESS;
         p_ptr->varda_vault_ready = 0;
         p_ptr->varda_level = p_ptr->depth;
-        msg_print("Duruin falls. The Bastion's shadows unravel under starlight!");
+        if (minimum_text_mode)
+            msg_print("Duruin defeated. Return to Varda for your reward.");
+        else
+            msg_print("Duruin falls. The Bastion's shadows unravel under starlight!");
         try_place_varda_near_player();
     }
 }
@@ -756,6 +774,11 @@ void varda_quest_interaction(void)
     }
 
     if (p_ptr->varda_quest == VARDA_QUEST_ACTIVE) {
+        if (minimum_text_mode)
+        {
+            msg_print(log_story_text("Defeat Duruin on the first level reached after 500 ft; leaving that level first fails the quest."));
+            return;
+        }
         msg_print("Varda's whisper:");
         msg_print("\"Find Duruin's Bastion on the first level");
         msg_print("you reach after 500 ft.\"");
@@ -790,7 +813,7 @@ void varda_quest_interaction(void)
         return;
     }
 
-    if (p_ptr->varda_quest == VARDA_QUEST_REWARDED) {
+    if (p_ptr->varda_quest == VARDA_QUEST_REWARDED && !minimum_text_mode) {
         msg_print("Varda's blessing still follows the path you walk.");
     }
 }

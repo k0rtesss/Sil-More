@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "monster/monster-routine.h"
 #include "monster/monster-senses.h"
 #include "monster/monster-social.h"
@@ -15,7 +16,7 @@ void warning_message(monster_type* m_ptr)
 {
     monster_race* r_ptr = &r_info[m_ptr->r_idx];
     char c = r_ptr->d_char;
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     /* Get the monster name */
     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
@@ -122,7 +123,7 @@ static void pursuit_message(monster_type* m_ptr)
 {
     monster_race* r_ptr = &r_info[m_ptr->r_idx];
     char c = r_ptr->d_char;
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     int dist = distance(p_ptr->py, p_ptr->px, m_ptr->fy, m_ptr->fx);
 
     /* Get the monster name */
@@ -191,7 +192,7 @@ void monster_exchange_places(monster_type* m_ptr)
 {
     if (!monster_routine_allows(m_ptr, p_ptr->py, p_ptr->px)) return;
     monster_lore* l_ptr = &l_list[m_ptr->r_idx];
-    char m_name1[80];
+    char m_name1[MONSTER_DESC_SIZE];
 
     int y = m_ptr->fy;
     int x = m_ptr->fx;
@@ -248,7 +249,7 @@ void monster_exchange_places(monster_type* m_ptr)
                 msg_print_localized(key, translated);
             else
             {
-                char object[80], subject[80];
+                char object[MONSTER_DESC_SIZE], subject[MONSTER_DESC_SIZE];
                 monster_desc(object, sizeof(object), m_ptr, 0x21);
                 monster_desc(subject, sizeof(subject), m_ptr, 0x20);
                 msg_format("You attack %s as %s slips past.", object, subject);
@@ -385,7 +386,7 @@ void process_move(monster_type* m_ptr, int ty, int tx, bool bash)
             {
                 if (p_ptr->stand_fast)
                 {
-                    char m_name[80];
+                    char m_name[MONSTER_DESC_SIZE];
                     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
                     msg_format("%^s attempts to exchange places with you, but "
                                "you stand fast.",
@@ -734,7 +735,7 @@ void process_move(monster_type* m_ptr, int ty, int tx, bool bash)
             && (m_ptr->stance != STANCE_FLEEING) && !m_ptr->confused
             && !did_swap && monster_abilities_can_react(m_ptr))
         {
-            char m_name[80];
+            char m_name[MONSTER_DESC_SIZE];
 
             monster_desc(m_name, sizeof(m_name), m_ptr, 0);
 
@@ -869,7 +870,7 @@ void process_move(monster_type* m_ptr, int ty, int tx, bool bash)
                 /* Monster passes through doors */
                 if (r_ptr->flags2 & (RF2_PASS_DOOR))
                 {
-                    char m_name[80];
+                    char m_name[MONSTER_DESC_SIZE];
 
                     /* Always disturb */
                     disturb(0, 0);
@@ -896,8 +897,8 @@ void process_move(monster_type* m_ptr, int ty, int tx, bool bash)
         if ((r_ptr->flags2 & (RF2_TAKE_ITEM))
             || (r_ptr->flags2 & (RF2_KILL_ITEM)))
         {
-            char m_name[80];
-            char o_name[120];
+            char m_name[MONSTER_DESC_SIZE];
+            char o_name[OBJECT_DESC_LOG_SIZE];
 
             s16b this_o_idx, next_o_idx = 0;
 

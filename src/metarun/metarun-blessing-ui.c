@@ -282,21 +282,17 @@ static bool blessing_remove_curse(char *result_msg, size_t msg_size, byte *resul
         metarun_prompt_label(steamdeck_back_key(), "B", back_label, sizeof(back_label));
     }
 
-    /* Setup text wrapping */
-    text_out_hook = text_out_to_screen;
-    text_out_indent = 6;  /* Indent wrapped lines to match description column */
-    int wrap_width = metarun_term_width() - 8;  /* Leave margin for indentation */
-    text_out_wrap = wrap_width;
-
     while (choice < 0) {
         screen_save();
         Term_clear();
+        bool grid = sdl_menu_grid_text_reset(true);
+        int width = metarun_term_width() - 8;
         ui_menu_click_begin();
         ui_menu_click_set_hover_enabled(true);
         ui_menu_click_set_outside_cancel_enabled(true);
 
-        Term_putstr(2, 1, -1, TERM_YELLOW, ui_text("Remove a Curse (cost 1 blessing point)"));
-        Term_putstr(2, 3, -1, TERM_L_WHITE, ui_text("Choose which curse to lift:"));
+        menu_text_put(grid, 2, 1, TERM_YELLOW, ui_text("Remove a Curse (cost 1 blessing point)"));
+        menu_text_put(grid, 2, 3, TERM_L_WHITE, ui_text("Choose which curse to lift:"));
 
         int click_width = (metarun_term_width() > 6) ? metarun_term_width() - 4 : 76;
         int line = 5;
@@ -318,29 +314,24 @@ static bool blessing_remove_curse(char *result_msg, size_t msg_size, byte *resul
 
             if (i == selected) {
                 Term_putstr(2, line, -1, TERM_L_BLUE, ">");
-                Term_putstr(4, line++, -1, TERM_L_RED, buf);
+                menu_text_put(grid, 4, line++, TERM_L_RED, buf);
 
-                /* Always show description (D:) with wrapping */
-                if (c->text) {
-                    cptr desc = ui_effect_text(cu_text + c->text);
-                    Term_gotoxy(6, line);
-                    text_out_c(TERM_L_WHITE, desc);
-                    line += count_wrapped_lines(desc, wrap_width, 6);
+                bool is_seen = CURSE_SEEN(id);
+                cptr desc = metarun_effect_lore(c, false, is_seen);
+                if (desc) {
+                    line += menu_text_wrap(grid, 6, line, width, TERM_L_WHITE, desc);
                 }
 
                 /* Show power (P:) ONLY if curse is identified, with wrapping */
-                bool is_seen = CURSE_SEEN(id);
                 log_debug("blessing_remove_curse: curse %d (%s) seen=%d power=%d",
                           id, curse_display_name(id), is_seen, (c->power != 0));
                 if (is_seen && c->power) {
                     cptr power = ui_effect_text(cu_text + c->power);
-                    Term_gotoxy(6, line);
-                    text_out_c(TERM_SLATE, power);
-                    line += count_wrapped_lines(power, wrap_width, 6);
+                    line += menu_text_wrap(grid, 6, line, width, TERM_SLATE, power);
                 }
             } else {
                 Term_putstr(2, line, -1, TERM_L_DARK, " ");
-                Term_putstr(4, line++, -1, TERM_RED, buf);
+                menu_text_put(grid, 4, line++, TERM_RED, buf);
             }
             ui_menu_click_add(i, 2, option_line, click_width);
         }
@@ -348,6 +339,7 @@ static bool blessing_remove_curse(char *result_msg, size_t msg_size, byte *resul
         blessing_put_choice_prompt(line + 1, steamdeck, menu_letters,
             accept_label, back_label, ui_text("cancel"));
         char key = metarun_inkey_hidden();
+        sdl_menu_grid_text_reset(false);
 
         {
             int clicked_choice = 0;
@@ -386,9 +378,6 @@ static bool blessing_remove_curse(char *result_msg, size_t msg_size, byte *resul
         /* Handle back/cancel - ESC or B button in Steam Deck mode */
         if (key == ESCAPE || (steamdeck && key == steamdeck_back_key()) || (!steamdeck && (key == 'h' || key == 'H'))) {
             ui_menu_click_clear();
-            /* Reset text wrapping */
-            text_out_wrap = 0;
-            text_out_indent = 0;
             return false;
         } else if (key == '\r' || key == '\n' || (steamdeck && key == steamdeck_confirm_key()) || key == '6') {
             choice = selected;
@@ -428,10 +417,6 @@ static bool blessing_remove_curse(char *result_msg, size_t msg_size, byte *resul
         CURSE_SET(curse_id, 0);
     }
     CURSE_SEEN_SET(curse_id);
-
-    /* Reset text wrapping */
-    text_out_wrap = 0;
-    text_out_indent = 0;
 
     blessing_spend_points(1);
 
@@ -583,12 +568,14 @@ static bool blessing_gain_minor(char *result_msg, size_t msg_size, byte *result_
     while (choice < 0) {
         screen_save();
         Term_clear();
+        bool grid = sdl_menu_grid_text_reset(true);
+        int width = metarun_term_width() - 8;
         ui_menu_click_begin();
         ui_menu_click_set_hover_enabled(true);
         ui_menu_click_set_outside_cancel_enabled(true);
 
-        Term_putstr(2, 1, -1, TERM_YELLOW, ui_text("Receive a Blessing (cost 1 blessing point)"));
-        Term_putstr(2, 3, -1, TERM_L_WHITE, ui_text("Select a gift to accept:"));
+        menu_text_put(grid, 2, 1, TERM_YELLOW, ui_text("Receive a Blessing (cost 1 blessing point)"));
+        menu_text_put(grid, 2, 3, TERM_L_WHITE, ui_text("Select a gift to accept:"));
 
         int click_width = (metarun_term_width() > 6) ? metarun_term_width() - 4 : 76;
         int line = 5;
@@ -604,20 +591,19 @@ static bool blessing_gain_minor(char *result_msg, size_t msg_size, byte *result_
                 snprintf(buf, sizeof buf, "%c) %-30s", 'a' + i, name);
             if (i == selected) {
                 Term_putstr(2, line, -1, TERM_L_BLUE, ">");
-                Term_putstr(4, line++, -1, TERM_L_GREEN, buf);
+                menu_text_put(grid, 4, line++, TERM_L_GREEN, buf);
 
-                /* Show both poetic description (E:) and mechanical effect (H:) for selected item */
-                if (c->blessing_text) {
-                    cptr desc = ui_effect_text(cu_text + c->blessing_text);
-                    Term_putstr(6, line++, -1, TERM_L_WHITE, desc);
+                cptr desc = metarun_effect_lore(c, true, true);
+                if (desc) {
+                    line += menu_text_wrap(grid, 6, line, width, TERM_L_WHITE, desc);
                 }
                 if (c->blessing_power) {
                     cptr power = ui_effect_text(cu_text + c->blessing_power);
-                    Term_putstr(6, line++, -1, TERM_L_GREEN, power);
+                    line += menu_text_wrap(grid, 6, line, width, TERM_L_GREEN, power);
                 }
             } else {
                 Term_putstr(2, line, -1, TERM_L_DARK, " ");
-                Term_putstr(4, line++, -1, TERM_L_GREEN, buf);
+                menu_text_put(grid, 4, line++, TERM_L_GREEN, buf);
             }
             ui_menu_click_add(i, 2, option_line, click_width);
         }
@@ -625,6 +611,7 @@ static bool blessing_gain_minor(char *result_msg, size_t msg_size, byte *result_
         blessing_put_choice_prompt(line + 1, steamdeck, menu_letters,
             accept_label, back_label, ui_text("cancel"));
         char key = metarun_inkey_hidden();
+        sdl_menu_grid_text_reset(false);
 
         {
             int clicked_choice = 0;
@@ -979,7 +966,7 @@ static bool blessing_unlock_major(char *result_msg, size_t msg_size, byte *resul
         blessing_commit_changes(true);
 
         if (result_msg && msg_size > 0) {
-            const char *msg = major_blessing_unlock_msg(choice_idx);
+            const char *msg = minimum_text_mode ? NULL : major_blessing_unlock_msg(choice_idx);
             if (msg && *msg) {
                 SDL_strlcpy(result_msg, msg, msg_size);
             } else {

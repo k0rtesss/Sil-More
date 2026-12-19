@@ -3157,7 +3157,7 @@ void sdl_touch_pane_begin_yes_no_prompt_impl(cptr prompt,
 {
     size_t len;
 
-    SDL_strlcpy(g_touch_pane_yes_no_prompt_text,
+    SDL_utf8strlcpy(g_touch_pane_yes_no_prompt_text,
         (prompt && prompt[0]) ? prompt : ui_text("Are you sure?"),
         sizeof(g_touch_pane_yes_no_prompt_text));
     len = strlen(g_touch_pane_yes_no_prompt_text);

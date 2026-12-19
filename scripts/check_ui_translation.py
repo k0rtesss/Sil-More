@@ -57,6 +57,8 @@ def available_languages():
 
 FULL_TRANSLATIONS = frozenset(available_languages()[1:])
 CJK = frozenset({"ja", "ko", "zh"})
+# Expanded packs also cover short controls, the roll log and journal.
+EXPANDED_PACKS = CJK | {"bg", "ru", "uk"}
 
 
 @lru_cache(maxsize=1)
@@ -169,53 +171,52 @@ def check_game_sources(code, catalogue):
     assert device["(pick)"] == labels["(pick)"], (code, "touch pane", "(pick)")
 
     # Carry-limit names reach the log as arguments rather than format strings.
-    if code not in ("bg", "ru", "uk"):
-        # These diagnostics go through msg_print with a framing marker.
-        # The oath text is used when a banned oath has no authored warning.
-        monster = (ROOT / "src/monster/monster-attr.c").read_text(encoding="utf-8")
-        for warning in re.findall(r'\bmsg_debug\("([^"]+)"\)', monster):
-            framed = f"<< {warning} >>"
-            assert framed in messages and messages[framed] != framed, (code, framed)
-        fallback = "Thy oath lies shattered, and thy name is marked in shame for this age."
-        assert fallback in story and story[fallback] != fallback, (code, fallback)
-        limits = (ROOT / "src/object/object-inventory-limits.c").read_text(encoding="utf-8")
-        names = set(re.findall(r'SDL_strlcpy\(carry_limit_last_label,\s*"([^"]+)"', limits))
-        names.update(re.findall(r'return "([^"]+)";',
-            limits.split("cptr inventory_limit_group_name(", 1)[1].split("\n}", 1)[0]))
-        assert {"torches", "permanent lights", "oil container slots"} <= names
-        assert not names - labels.keys(), (code, "capacity labels", names - labels.keys())
-        assert "lesser jewels or Feanorian lamps" in catalogue["emberfall"]
-        assert labels["no "].rstrip() == labels["no"], (code, "inconsistent settings toggle")
+    # These diagnostics go through msg_print with a framing marker.
+    # The oath text is used when a banned oath has no authored warning.
+    monster = (ROOT / "src/monster/monster-attr.c").read_text(encoding="utf-8")
+    for warning in re.findall(r'\bmsg_debug\("([^"]+)"\)', monster):
+        framed = f"<< {warning} >>"
+        assert framed in messages and messages[framed] != framed, (code, framed)
+    fallback = "Thy oath lies shattered, and thy name is marked in shame for this age."
+    assert fallback in story and story[fallback] != fallback, (code, fallback)
+    limits = (ROOT / "src/object/object-inventory-limits.c").read_text(encoding="utf-8")
+    names = set(re.findall(r'SDL_strlcpy\(carry_limit_last_label,\s*"([^"]+)"', limits))
+    names.update(re.findall(r'return "([^"]+)";',
+        limits.split("cptr inventory_limit_group_name(", 1)[1].split("\n}", 1)[0]))
+    assert {"torches", "permanent lights", "oil container slots"} <= names
+    assert not names - labels.keys(), (code, "capacity labels", names - labels.keys())
+    assert "lesser jewels or Feanorian lamps" in catalogue["emberfall"]
+    assert labels["no "].rstrip() == labels["no"], (code, "inconsistent settings toggle")
 
-        # These screen labels are selected dynamically, before numbers,
-        # vault names and quest names are interpolated.
-        generation = ROOT / "src/level-generation"
-        screen = (generation / "level-generation-screen.c").read_text(encoding="utf-8")
-        level_labels = {"ready", "running", "Complete", "(waiting)", "(none)"}
-        for array in ("level_gen_stage_debug_labels", "level_gen_stage_user_labels", "level_gen_stage_status"):
-            body = screen.split(array + "[LEVEL_GEN_STAGE_COUNT] = {", 1)[1].split("};", 1)[0]
-            level_labels.update(re.findall(r'"([^"]+)"', body))
-        level_labels.update(re.findall(r'level_gen_screen_field\([^;]*?"([^"]+)"', screen))
-        state = (generation / "level-generation-state.c").read_text(encoding="utf-8")
-        modes = state.split("const char* level_gen_partition_mode_name(", 1)[1].split("\n}", 1)[0]
-        level_labels.update(re.findall(r'return "([^"]+)"', modes))
-        planning = (generation / "level-generation.c").read_text(encoding="utf-8")
-        level_labels.update(re.findall(r'cptr (?:progress|plan|summary|pending|breakdown) = "([^"]+)"',
-                                       screen + state + planning))
-        assert not level_labels - labels.keys(), (code, "generation screen", level_labels - labels.keys())
-        # wizard2.c prints the next bit-field at column +32. Term cells
-        # store bytes, so an accented heading can otherwise overwrite it.
-        for key in ("+------------FLAGS1------------+", "+------------FLAGS2------------+",
-                    "+------------FLAGS3------------+", "AFFECT..........SLAY.......BRAND",
-                    "SUST.......IMM..RESIST........."):
-            assert len(labels[key].encode("utf-8")) <= 32, (code, "wide flag heading", key)
-        # prt_state() has COL_SPEED - COL_STATE bytes. Spaces used for
-        # padding can fall outside the field, but the label and count must fit.
-        for key in ("Stealth   ", "Smithing  ", "Fletching ", "Rage      ", "Entranced!", "Pack %5d"):
-            text = labels[key] % 3 if key == "Pack %5d" else labels[key].rstrip()
-            assert len(text.encode("utf-8")) <= 13, (code, "wide status", key, text)
-        assert len({labels[key] for key in ("St", "St (stun)", "St (starving)")}) == 3, (
-            code, "ambiguous status")
+    # These screen labels are selected dynamically, before numbers,
+    # vault names and quest names are interpolated.
+    generation = ROOT / "src/level-generation"
+    screen = (generation / "level-generation-screen.c").read_text(encoding="utf-8")
+    level_labels = {"ready", "running", "Complete", "(waiting)", "(none)"}
+    for array in ("level_gen_stage_debug_labels", "level_gen_stage_user_labels", "level_gen_stage_status"):
+        body = screen.split(array + "[LEVEL_GEN_STAGE_COUNT] = {", 1)[1].split("};", 1)[0]
+        level_labels.update(re.findall(r'"([^"]+)"', body))
+    level_labels.update(re.findall(r'level_gen_screen_field\([^;]*?"([^"]+)"', screen))
+    state = (generation / "level-generation-state.c").read_text(encoding="utf-8")
+    modes = state.split("const char* level_gen_partition_mode_name(", 1)[1].split("\n}", 1)[0]
+    level_labels.update(re.findall(r'return "([^"]+)"', modes))
+    planning = (generation / "level-generation.c").read_text(encoding="utf-8")
+    level_labels.update(re.findall(r'cptr (?:progress|plan|summary|pending|breakdown) = "([^"]+)"',
+                                   screen + state + planning))
+    assert not level_labels - labels.keys(), (code, "generation screen", level_labels - labels.keys())
+    # wizard2.c prints the next bit-field at column +32. Term cells
+    # store bytes, so an accented heading can otherwise overwrite it.
+    for key in ("+------------FLAGS1------------+", "+------------FLAGS2------------+",
+                "+------------FLAGS3------------+", "AFFECT..........SLAY.......BRAND",
+                "SUST.......IMM..RESIST........."):
+        assert len(labels[key].encode("utf-8")) <= 32, (code, "wide flag heading", key)
+    # prt_state() has COL_SPEED - COL_STATE bytes. Spaces used for
+    # padding can fall outside the field, but the label and count must fit.
+    for key in ("Stealth   ", "Smithing  ", "Fletching ", "Rage      ", "Entranced!", "Pack %5d"):
+        text = labels[key] % 3 if key == "Pack %5d" else labels[key].rstrip()
+        assert len(text.encode("utf-8")) <= 13, (code, "wide status", key, text)
+    assert len({labels[key] for key in ("St", "St (stun)", "St (starving)")}) == 3, (
+        code, "ambiguous status")
 
     edit = ROOT / "lib/edit"
     for line in (edit / "terrain.txt").read_text(encoding="utf-8-sig").splitlines():
@@ -236,8 +237,21 @@ def check(code, catalogue, reference):
     if code != "de":
         assert catalogue["language"] == code, (code, "language metadata")
     assert catalogue["strings"].keys().isdisjoint(catalogue["messages"]), code
-    if code in FULL_TRANSLATIONS and code not in {"ru", "uk", "bg"}:
+    if code in FULL_TRANSLATIONS:
         assert catalogue.get("hint_terms"), (code, "missing inflected hint terms")
+    counts = catalogue.get("count_forms", {})
+    assert counts.keys() <= catalogue["strings"].keys(), (code, "unknown count label")
+    if code in ("bg", "ru", "uk"):
+        required = {"arrows", "charges", "oil flasks", "wolves", "spiders",
+                    "serpents", "vampires", "starting curse stacks", "curses"}
+        if code in ("bg", "uk"):
+            required.update(("turns", "sanctity targets"))
+        assert required <= counts.keys(), (code, "missing count forms", required - counts.keys())
+    for key, forms in counts.items():
+        assert isinstance(forms, list) and len(forms) == 3, (code, key, forms)
+        for form in forms:
+            assert isinstance(form, str) and form == form.strip() and form.isprintable()
+            assert form and not re.search(r"[%|\ufffd]", form), (code, key, form)
     if "hint_terms" in catalogue:
         rules = (ROOT / "src/sdl/ui/sdl-hint-quest-menu.c").read_text(encoding="utf-8")
         rules = rules.split("sdl_hint_quest_context_rules[] = {")[1].split("};")[0]
@@ -257,12 +271,15 @@ def check(code, catalogue, reference):
     check_effects(code, catalogue["effects"])
     if code in FULL_TRANSLATIONS:
         check_game_sources(code, catalogue)
-        # Indirect formats and alternate story variants may have no literal
-        # call site. Preserve the additional coverage of the completed packs.
-        if code != "ru":
-            russian = load(ROOT / "lib/help/ui.ru.json")
+        # All packs must cover the original core, including new indirect
+        # keys. Compare expanded packs with an independent peer as well.
+        peers = ["fr"] if code == "de" else []
+        if code in EXPANDED_PACKS:
+            peers.append("ja" if code == "ru" else "ru")
+        for peer in peers:
+            shared = load(ROOT / f"lib/help/ui.{peer}.json")
             for section in ("strings", "messages", "narrative", "emberfall"):
-                gaps = russian[section].keys() - catalogue[section].keys()
+                gaps = shared[section].keys() - catalogue[section].keys()
                 assert not gaps, (code, section, "missing game entries", sorted(gaps)[:5])
     for key in welcome_translation_keys():
         assert key in catalogue["strings"], (code, "missing welcome translation", key)
@@ -347,8 +364,8 @@ def check(code, catalogue, reference):
         entries = catalogue[group]
         # A locale may cover additional English source strings before the
         # rest catch up. Require every shared key and check all extra values.
-        assert reference[group].keys() <= entries.keys(), (
-            code, group, "missing", reference[group].keys() - entries.keys())
+        missing = reference[group].keys() - entries.keys()
+        assert not missing, (code, group, "missing", missing)
         for source, text in entries.items():
             where = (code, group, source)
             assert isinstance(text, str) and text.strip(), (*where, "empty translation")
@@ -394,11 +411,9 @@ def main():
     args = parser.parse_args()
     help_dir = ROOT / "lib/help"
     reference = load(help_dir / "ui.de.json")
-    cyrillic = load(help_dir / "ui.ru.json")
     codes = [args.language] if args.language else available_languages()[1:]
     for code in codes:
-        check(code, load(help_dir / f"ui.{code}.json"),
-              cyrillic if code in {"bg", "uk", "ru"} else reference)
+        check(code, load(help_dir / f"ui.{code}.json"), reference)
 
 
 if __name__ == "__main__":

@@ -84,6 +84,7 @@ static void count_score_flush_error(log_Event* event)
 int fixture_run_rating(int curses);
 int fixture_history_probe(void);
 int fixture_capture_tail(char s[][200], char t[][1024], bool good[], int count);
+void fixture_localized_capture(cptr code);
 void fixture_score_view(const high_score* entry)
 {
     assert(score_file_active_ctx()!=score_file_global_ctx());
@@ -111,6 +112,13 @@ static void check_self_knowledge(void)
         if (!p_ptr->have_ability[ability->skilltype][ability->abilitynum]) added++;
         p_ptr->have_ability[ability->skilltype][ability->abilitynum]=true;
     }
+    report_count=-1;
+    self_knowledge_defer_display_push();
+    self_knowledge();
+    self_knowledge_defer_display_pop();
+    assert(report_count==-1);
+    assert(self_knowledge_display_pending() && report_count==base+added);
+    assert(!self_knowledge_display_pending());
     assert(base+added>100); self_knowledge(); assert(report_count==base+added);
     char summary[320][200], detail[320][1024]; bool good[320];
     for(int i=0;i<320;i++) {
@@ -158,6 +166,7 @@ static void check_localized_knowledge(void)
         ui_set_language(code);
         item_set_language(code);
         assert(streq(ui_language(),code) && streq(item_language(),code));
+        fixture_localized_capture(code);
         for (int world=0;world<2;world++) {
             assert(lore_set_generic(world!=0));
             int checked=0;
@@ -209,7 +218,9 @@ static void check_localized_knowledge(void)
     ui_set_language("fr"); item_set_language("ro"); log_set_language("de");
     self_knowledge();
     assert(strstr(report[0],ui_text("Karth Vault Plague")));
-    assert(strstr(details[0],"Elixir de primăvară"));
+    char romanian_potion[256];
+    assert(object_kind_translated_name(romanian_potion,sizeof(romanian_potion),313));
+    assert(strstr(romanian_potion,"primăvară") && strstr(details[0],romanian_potion));
     assert(!streq(log_text("Barrow Fever"),"Barrow Fever"));
     assert(!streq(log_text("Barrow Fever"),ui_text("Barrow Fever")));
     ui_language_cleanup();
@@ -453,11 +464,69 @@ static void check_parsers(void)
     utility=out/"utility.c"
     utility.write_text((ROOT/"src/spell/spell-utility.c").read_text(encoding="utf-8").replace(
         "    display_attributes(s, t, good, i);","    fixture_display_attributes(s, t, good, i);").replace(
+        "    display_attributes(lines->summary,", "    fixture_display_attributes(lines->summary,").replace(
         "// Function declarations","void fixture_display_attributes(char s[][200], char t[][1024], bool good[], int count);\n// Function declarations")+r'''
+#include <assert.h>
+#include "support/utf8.h"
+void fixture_localized_capture(cptr code)
+{
+    char s[3][200]={"","You resist fire (x3), cold, poison, blindness, confusion",""};
+    char t[3][1024]={"","",""};
+    bool good[]={true,true,false};
+    SDL_strlcpy(s[0],ui_text("Character trait"),sizeof(s[0]));
+    SDL_strlcpy(t[0],streq(code,"ru")
+        ? "На создание артефакта уходит 2 заряда кузницы. Предметы со свойствами огня или света изготовить проще."
+        : ui_text("A healing herb restores only the attributes lost to the disease. "
+            "It provides no nourishment or other effects when used as a cure."),sizeof(t[0]));
+    SDL_strlcpy(s[2],ui_text("You are heavily stunned."),sizeof(s[2]));
+    SDL_strlcpy(t[2],"漢字かな漢字かな漢字かな漢字かな漢字かな漢字かなEND",sizeof(t[2]));
+    for(int cols=16;cols<=48;cols+=16) {
+        self_knowledge_capture c={0};
+        assert(self_knowledge_capture_build(s,t,good,3,cols,&c));
+        assert(c.target_cols==cols && c.width>cols);
+        int widest=0, title_len=0;
+        char title[256]={0}, end[256]={0};
+        int end_len=0;
+        bool red=false,blue=false;
+        for(int y=0;y<c.height;y++) {
+            cptr line=c.chars+y*c.width;
+            byte *attrs=c.attrs+y*c.width;
+            int n=c.width;
+            while(n && line[n-1]==' ') --n;
+            int cells=utf8_display_width_n(line,n);
+            assert(cells<=cols);
+            if(y>=2 && attrs[1]==TERM_GREEN) widest=MAX(widest,cells);
+            for(int x=0;x<n;) {
+                int bytes=utf8_sequence_len_n(line+x,n-x);
+                assert(bytes>0 && ((unsigned char)line[x]<128 || bytes>1));
+                for(int k=0;k<bytes;k++) {
+                    assert(attrs[x+k]==attrs[x]);
+                    if(line[x+k]==' ') continue;
+                    if(attrs[x]==TERM_L_WHITE+TERM_SHADE) title[title_len++]=line[x+k];
+                    if(attrs[x]==TERM_L_RED)
+                        end[end_len++]=line[x+k];
+                }
+                if(attrs[x]==TERM_L_RED) red=true;
+                if(attrs[x]==TERM_L_BLUE) blue=true;
+                x+=bytes;
+            }
+        }
+        cptr expected=ui_text("Your Attributes:");
+        int pos=0;
+        for(;*expected;expected++) if(*expected!=' ') assert(*expected==title[pos++]);
+        assert(pos==title_len && red && blue && strstr(end,t[2]));
+        if(streq(code,"ru") && cols==32) {
+            assert(widest>=28);
+            assert(!memcmp(c.chars,"Ваши характеристики:",strlen("Ваши характеристики:")));
+            printf("Russian Self Knowledge at %d columns, widest trait row %d\n",cols,widest);
+        }
+        self_knowledge_capture_free(&c);
+    }
+}
 int fixture_capture_tail(char s[][200], char t[][1024], bool good[], int count)
 {
     self_knowledge_capture capture={0};
-    if(!self_knowledge_capture_build(s,t,good,count,&capture))return 0;
+    if(!self_knowledge_capture_build(s,t,good,count,32,&capture))return 0;
     bool tail=false,detail=false;
     for(int y=0;y<capture.height;y++)for(int x=0;x<capture.width;x++) {
         const char* cell=capture.chars+y*capture.width+x;

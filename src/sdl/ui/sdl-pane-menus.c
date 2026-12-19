@@ -533,8 +533,8 @@ void sdl_log_pane_menu_add_entry(log_pane_menu_entry* entries,
     entry->action = action;
     entry->filter = filter;
     entry->row_delta = row_delta;
-    SDL_strlcpy(entry->label, label ? label : "", sizeof(entry->label));
-    SDL_strlcpy(entry->hint, hint ? hint : "", sizeof(entry->hint));
+    SDL_utf8strlcpy(entry->label, label ? label : "", sizeof(entry->label));
+    SDL_utf8strlcpy(entry->hint, hint ? hint : "", sizeof(entry->hint));
     (*count)++;
 }
 
@@ -544,7 +544,7 @@ int sdl_log_pane_menu_collect(enum pane_type pane,
     int count = 0;
     int rows = sdl_log_pane_current_rows(pane);
     enum pane_type other = sdl_log_pane_other(pane);
-    char rows_hint[32];
+    char rows_hint[sizeof(entries[0].hint)];
 
     strnfmt(rows_hint, sizeof(rows_hint), ui_text("currently %d"), rows);
 

@@ -1,6 +1,7 @@
 /* File: object/object-place.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "cave/cave-flood.h"
 #include "externs.h"
 #include "object/object-place.h"
@@ -293,7 +294,7 @@ static s16b drop_near_aux(object_type* j_ptr, int chance, int y, int x,
 {
     int by, bx;
     int ty, tx;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     bool plural = false;
     const bool is_silmaril = (j_ptr->tval == TV_LIGHT) && (j_ptr->sval == SV_LIGHT_SILMARIL);
@@ -937,7 +938,8 @@ void place_forge(int y, int x)
     }
 
     // unique forge
-    if ((power >= 1000) && !p_ptr->unique_forge_made && !utumno_corridors)
+    if ((power >= 1000) && !p_ptr->unique_forge_made && !utumno_corridors
+        && p_ptr->depth < UTUMNO_DEPTH)
     {
         uses = 3;
         cave_set_feat(y, x, FEAT_FORGE_UNIQUE_HEAD + uses);

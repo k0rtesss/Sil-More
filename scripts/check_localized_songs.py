@@ -191,7 +191,11 @@ static void check_localized_songs(void)
         char lockout[256];
         p_ptr->song_lockout_timer = 23;
         strnfmt(lockout, sizeof(lockout), ui_text("You cannot sing for %d more %s."),
-            p_ptr->song_lockout_timer, ui_text("turns"));
+            p_ptr->song_lockout_timer, ui_count_text(p_ptr->song_lockout_timer, "turn", "turns"));
+        if (streq(ui_language(), "uk"))
+            fixture_assert(strstr(lockout, "23 ходи") != NULL);
+        if (streq(ui_language(), "bg"))
+            fixture_assert(strstr(lockout, "23 хода") != NULL);
         song_message = lockout;
         do_cmd_change_song();
         song_message = NULL;

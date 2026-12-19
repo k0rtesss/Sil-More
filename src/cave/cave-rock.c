@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "externs.h"
 #include "log/log.h"
 
@@ -63,7 +64,7 @@ void cave_quartz_release(int y, int x)
     s16b gem_idx = drop_near(&gem, -1, y, x);
     if (gem_idx && player_can_see_bold(y, x))
     {
-        char name[80];
+        char name[OBJECT_DESC_LOG_SIZE];
         object_desc_spoil(name, sizeof(name), &gem, false, 0);
         msg_format("A %s glitters in the broken quartz!", name);
     }

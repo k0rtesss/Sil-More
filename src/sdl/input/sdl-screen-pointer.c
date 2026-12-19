@@ -3951,8 +3951,8 @@ cptr sdl_character_panel_click_tooltip_text(int click_action, bool touch)
 cptr sdl_character_panel_attack_tooltip_text(int attack_mode, bool quiver_only,
     bool touch)
 {
-    static char text[640];
-    char active_weapon[256];
+    static char text[sizeof(g_object_tooltip.text)];
+    char active_weapon[2048];
 
     if (quiver_only)
     {
@@ -4563,7 +4563,7 @@ void sdl_character_panel_set_controller_focus(int click_action)
 
 void sdl_character_panel_set_controller_attack_focus(int encoded_attack)
 {
-    static char prompt[640];
+    static char prompt[sizeof(g_object_tooltip.text)];
     int mode = encoded_attack & SDL_CONTROLLER_ATTACK_MODE_MASK;
     bool quiver = (encoded_attack & SDL_CONTROLLER_ATTACK_QUIVER_FLAG) != 0;
     bool combat = (encoded_attack & SDL_CONTROLLER_ATTACK_COMBAT_FLAG) != 0;
@@ -4638,7 +4638,7 @@ void sdl_character_panel_set_controller_attack_focus(int encoded_attack)
     }
     else
     {
-        char active_weapon[256];
+        char active_weapon[2048];
 
         player_active_weapon_name(active_weapon, sizeof(active_weapon));
         strnfmt(prompt, sizeof(prompt),

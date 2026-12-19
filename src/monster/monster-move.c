@@ -6,6 +6,8 @@
 #include "cave/cave.h"
 #include "cave/cave-events.h"
 #include "object/object-knowledge.h"
+#include "object/object-desc.h"
+#include "ui/ui-language.h"
 
 static void monster_link_carried_object(int m_idx, int o_idx)
 {
@@ -103,7 +105,7 @@ bool monster_pickup_orcish_liquor(monster_type* m_ptr)
             continue;
         if (m_ptr->ml && player_can_see_bold(y, x))
         {
-            char name[80], item[120];
+            char name[MONSTER_DESC_SIZE], item[OBJECT_DESC_LOG_SIZE];
             monster_desc(name, sizeof(name), m_ptr, 0);
             object_desc(item, sizeof(item), o_ptr, true, 3);
             msg_format("%^s picks up %s.", name, item);
@@ -125,7 +127,7 @@ static bool m_fall_in_chasm(int fy, int fx)
 {
     monster_type* m_ptr;
     monster_race* r_ptr;
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     int dice;
     int dam;
@@ -213,7 +215,7 @@ static void mon_trigger_rewired_trap(int m_idx, int fy, int fx)
 {
     monster_type* m_ptr = &mon_list[m_idx];
     int feat = cave_feat[fy][fx];
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     int dd = 0, ds = 0, dam;
     bool died;
     bool to_rubble = false;
@@ -317,7 +319,7 @@ void m_engage_rewired_trap(int fy, int fx)
     monster_type* m_ptr;
     monster_race* r_ptr;
     int difficulty, detect, disarm;
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     bool seen;
 
     /* Only monsters, and only a live, rewired trap */
@@ -393,7 +395,7 @@ void m_engage_rewired_trap(int fy, int fx)
 void describe_floor_object(void)
 {
     object_type* o_ptr;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     char smith_buf[20];
     bool disturb_for_underfoot_notice = !p_ptr->resting && !p_ptr->running;
 
@@ -443,6 +445,7 @@ void describe_floor_object(void)
 
     // generate the object's name
     object_desc_floor(o_name, sizeof(o_name), o_ptr, true, 3);
+    item_sentence_case(o_name, sizeof(o_name), log_language());
 
     smith_buf[0] = '\0';
     if (op_ptr->opt[OPT_show_smithing_difficulty_look]
@@ -518,7 +521,7 @@ void monster_swap_observing_falls(int y1, int x1, int y2, int x2,
     monster_race* r_ptr = NULL; // default to soother compiler warnings
     monster_lore* l_ptr = NULL; // default to soother compiler warnings
 
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     bool monster1 = false;
 
@@ -825,7 +828,7 @@ void monster_swap_observing_falls(int y1, int x1, int y2, int x2,
             && (p_ptr->focused
                 || p_ptr->previous_action[0] == ACTION_READY_MELEE))
         {
-            char o_name[80];
+            char o_name[OBJECT_DESC_LOG_SIZE];
 
             /* Get the basic name of the object */
             object_desc(o_name, sizeof(o_name), o_ptr, false, 0);

@@ -1,6 +1,8 @@
 /* File: object/object-ui-select.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
+#include "support/utf8.h"
 #include "ui/ui-language.h"
 #include "externs.h"
 #include "object/object-ui-select.h"
@@ -15,9 +17,9 @@
 
 static bool verify_item(cptr prompt, int item)
 {
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
-    char out_val[160];
+    char out_val[1024];
 
     object_type* o_ptr;
 
@@ -163,7 +165,7 @@ static void object_choice_append_weight(char* text, size_t text_size,
     text_len = strlen(text);
     if (text_len + suffix_len >= text_size)
     {
-        keep_len = text_size - suffix_len - 1;
+        keep_len = utf8_safe_prefix_len(text, (int)(text_size - suffix_len - 1));
         while (keep_len > 0 && isspace((unsigned char)text[keep_len - 1]))
             keep_len--;
         text[keep_len] = '\0';
@@ -201,7 +203,7 @@ static void object_choice_append_volume(char* text, size_t text_size,
     text_len = strlen(text);
     if (text_len + suffix_len >= text_size)
     {
-        keep_len = text_size - suffix_len - 1;
+        keep_len = utf8_safe_prefix_len(text, (int)(text_size - suffix_len - 1));
         while (keep_len > 0 && isspace((unsigned char)text[keep_len - 1]))
             keep_len--;
         text[keep_len] = '\0';
@@ -226,7 +228,7 @@ static void object_choice_copy_title(char* out, size_t out_size, cptr title)
 void object_choice_entry_make(object_choice_entry* entry, int item,
     object_type* o_ptr, cptr label, cptr prefix)
 {
-    char desc[80];
+    char desc[OBJECT_DESC_LOG_SIZE];
     char text[OBJECT_CHOICE_TEXT_LEN];
     int weight = -1;
 
@@ -371,7 +373,7 @@ static void object_choice_show(cptr title, cptr desc,
     const object_choice_entry entries[], int count, int highlight,
     int* scroll_offset, bool scroll_follow_highlight)
 {
-    char clean_title[80];
+    char clean_title[1024];
 
     object_choice_copy_title(clean_title, sizeof(clean_title), title);
     sdl_question_menu_begin(clean_title);
@@ -888,8 +890,8 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
     bool saved_hide_cursor = false;
     bool saved_cursor = false;
 
-    char tmp_val[160];
-    char out_val[160];
+    char tmp_val[2048];
+    char out_val[1024];
 
     int floor_list[MAX_FLOOR_STACK];
     int floor_num;
@@ -1219,7 +1221,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
         int visible_rows = inventory_menu_visible_rows_for_height(menu_term_height());\
         int len = 29;                                                                \
         int lim = term_wid - 3;                                                     \
-        char tmp[80];                                                               \
+        char tmp[OBJECT_DESC_LOG_SIZE];                                                               \
         DRAW_HIGHLIGHT_STORY_VARS()                                                 \
         DRAW_HIGHLIGHT_STORY_UPDATE()                                               \
         if (show_weights && lim > (weight_col - 1)) lim = weight_col - 1;          \
@@ -1231,7 +1233,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             for (int r=0;r<vis_inven_cnt;r++){                                      \
                 int entry = vis_inven[r];                                           \
                 describe_inventory_menu_entry(entry, tmp, sizeof(tmp));             \
-                tmp[lim]='\0';                                                     \
+                tmp[utf8_safe_prefix_len(tmp, lim)]='\0';                                                     \
                 int l=strlen(tmp)+5 + (show_weights?9:0);                           \
                 if (l>len) len=l;                                                   \
             }                                                                       \
@@ -1242,7 +1244,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                     object_desc_display(tmp, sizeof(tmp), o_ptr, true, 3);                  \
                 else                                                                \
                     SDL_strlcpy(tmp, describe_empty_slot(vis_equip[r]), sizeof(tmp)); \
-                tmp[lim]='\0';                                                     \
+                tmp[utf8_safe_prefix_len(tmp, lim)]='\0';                                                     \
                 int l=strlen(tmp)+(2+3)+(12+2)+(show_weights?9:0);                  \
                 if (l>len) len=l;                                                   \
             }                                                                       \
@@ -1250,7 +1252,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             for (int r=0;r<vis_floor_cnt;r++){                                      \
                 object_type* o_ptr=&o_list[floor_list[vis_floor[r]]];               \
                 object_desc_floor_display(tmp, sizeof(tmp), o_ptr, true, 3);                \
-                tmp[lim]='\0';                                                     \
+                tmp[utf8_safe_prefix_len(tmp, lim)]='\0';                                                     \
                 int l=strlen(tmp)+5 + (show_weights?9:0);                           \
                 if (l>len) len=l;                                                   \
             }                                                                       \
@@ -1272,7 +1274,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                 if (!label && slot >= 0) label = inventory_visible_label_for_item(slot); \
                 if (!label) label = 'a';                                            \
                 format_supply_summary(tmp, sizeof(tmp));                            \
-                tmp[lim]='\0';                                                     \
+                tmp[utf8_safe_prefix_len(tmp, lim)]='\0';                                                     \
                 DRAW_HIGHLIGHT_IF_STORY({                                           \
                     char lab[8]; sprintf(lab, "(%c)", label);                       \
                     char wbuf[16]; cptr wptr = NULL;                                \
@@ -1298,7 +1300,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                 object_type* o_ptr = inventory_item_to_object_ptr(item_index);      \
                 if (!o_ptr || (!o_ptr->k_idx && !inventory_item_is_equipment(item_index))) break; \
                 describe_inventory_menu_entry(item_index, tmp, sizeof(tmp));        \
-                tmp[lim]='\0';                                                      \
+                tmp[utf8_safe_prefix_len(tmp, lim)]='\0';                                                      \
                 DRAW_HIGHLIGHT_IF_STORY({                                           \
                     char lab[8]; sprintf(lab, "(%c)", inventory_visible_label_for_item(item_index));  \
                     char wbuf[16]; cptr wptr = NULL;                                \
@@ -1324,7 +1326,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
                 object_desc_display(tmp,sizeof(tmp),o_ptr,true,3);                          \
             else                                                                    \
                 SDL_strlcpy(tmp, describe_empty_slot(item_index), sizeof(tmp));     \
-            tmp[lim]='\0';                                                          \
+            tmp[utf8_safe_prefix_len(tmp, lim)]='\0';                                                          \
             Term_erase(menu_overlay_clear_col(col), row+1, 255);                    \
             { char usebuf[32]; strnfmt(usebuf,sizeof(usebuf),"%-12s: ", mention_use(item_index)); \
               DRAW_HIGHLIGHT_IF_STORY({                                             \
@@ -1357,7 +1359,7 @@ bool get_item(int* cp, cptr pmt, cptr str, int mode)
             floor_slot = vis_floor[highlight_row];                                   \
             int obj_idx = floor_list[floor_slot];                                   \
             object_type* o_ptr=&o_list[obj_idx];                                    \
-            object_desc_floor_display(tmp,sizeof(tmp),o_ptr,true,3); tmp[lim]='\0';         \
+            object_desc_floor_display(tmp,sizeof(tmp),o_ptr,true,3); tmp[utf8_safe_prefix_len(tmp, lim)]='\0';         \
             prt("", row+1, col);                                                    \
             int label_col = label_col_base;                                         \
             DRAW_HIGHLIGHT_IF_STORY({                                               \

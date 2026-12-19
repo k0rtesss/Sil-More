@@ -67,7 +67,7 @@ static int utumno_stair_destination(bool ascending)
         {
             if (min_depth() < MORGOTH_DEPTH && !p_ptr->on_the_run)
                 return UTUMNO_DEPTH;
-            msg_print("You cannot resist the call to go straight to the Silmaril.");
+            msg_print(log_text("You cannot resist the call to go straight to the Silmaril."));
         }
         else
         {
@@ -103,6 +103,10 @@ void do_cmd_go_up(void)
     utumno_destination = utumno_stair_destination(true);
     if (utumno_destination < 0)
         return;
+    if (utumno_destination == MORGOTH_DEPTH
+        && !get_check_stairs_near(p_ptr->py, p_ptr->px,
+            "Climb the private stair to the throne room behind Morgoth?"))
+        return;
 
     /* The private stair completes the detour towards Morgoth, even for an
      * Ironman or an Oath of Iron character; it is not a retreat. */
@@ -129,7 +133,8 @@ void do_cmd_go_up(void)
     {
         msg_print("Nienna's voice echoes in your mind:");
         msg_print("'If you leave now, you will have failed the mercy quest.'");
-        msg_print("'All the compassion you have shown will be for naught.'");
+        if (!minimum_text_mode)
+            msg_print("'All the compassion you have shown will be for naught.'");
         if (!get_check_near(p_ptr->py, p_ptr->px, "Are you sure you wish to abandon the quest and ascend? "))
         {
             return;
@@ -139,7 +144,8 @@ void do_cmd_go_up(void)
     // warn player if they have an active Aulë quest and are trying to leave
     if (p_ptr->aule_quest >= AULE_QUEST_ACTIVE && p_ptr->aule_quest < AULE_QUEST_REWARDED)
     {
-        msg_print("The forge fires dim as you prepare to leave...");
+        if (!minimum_text_mode)
+            msg_print("The forge fires dim as you prepare to leave...");
         msg_print("Abandoning Aulë's forge will mean failure of the quest.");
         if (!get_check_near(p_ptr->py, p_ptr->px, "Are you sure you wish to abandon the forge and ascend? "))
         {
@@ -150,7 +156,8 @@ void do_cmd_go_up(void)
     // warn player if they have an active Mandos quest and are trying to leave
     if (p_ptr->mandos_quest >= MANDOS_QUEST_ACTIVE && p_ptr->mandos_quest < MANDOS_QUEST_REWARDED)
     {
-        msg_print("The spirits in the tomb grow restless as you prepare to leave...");
+        if (!minimum_text_mode)
+            msg_print("The spirits in the tomb grow restless as you prepare to leave...");
         msg_print("Abandoning the tomb will mean failure of Mandos' quest.");
         if (!get_check_near(p_ptr->py, p_ptr->px, "Are you sure you wish to abandon the tomb and ascend? "))
         {
@@ -180,7 +187,7 @@ void do_cmd_go_up(void)
         combat_roll_special_char = f_info[cave_feat[p_ptr->py][p_ptr->px]].d_char;
         combat_roll_special_attr = f_info[cave_feat[p_ptr->py][p_ptr->px]].d_attr;
         message(MSG_STAIRS, 0,
-            "You climb Morgoth's private stair towards his throne.");
+            log_text("You climb Morgoth's private stair towards his throne."));
         goto finish_ascent;
     }
 
@@ -414,6 +421,11 @@ void do_cmd_go_down(void)
     utumno_destination = utumno_stair_destination(false);
     if (utumno_destination < 0)
         return;
+    if (utumno_destination == UTUMNO_DEPTH
+        && !get_check_stairs_near(p_ptr->py, p_ptr->px,
+            "This shaft is one-way. In the corridors of Utumno, fire and cold "
+            "resistance each fall by 1. The only exit leads behind Morgoth. Descend?"))
+        return;
 
     /* Reaching these stairs completes Nienna's trial even before the next world tick. */
     check_niena_quest_completion();
@@ -421,7 +433,8 @@ void do_cmd_go_down(void)
     // warn player if they have an active Aulë quest and are trying to leave
     if (p_ptr->aule_quest >= AULE_QUEST_ACTIVE && p_ptr->aule_quest < AULE_QUEST_REWARDED)
     {
-        msg_print("The forge fires dim as you prepare to leave...");
+        if (!minimum_text_mode)
+            msg_print("The forge fires dim as you prepare to leave...");
         msg_print("Abandoning Aulë's forge will mean failure of the quest.");
         if (!get_check_near(p_ptr->py, p_ptr->px, "Are you sure you wish to abandon the forge and descend? "))
         {
@@ -432,7 +445,8 @@ void do_cmd_go_down(void)
     // warn player if they have an active Mandos quest and are trying to leave
     if (p_ptr->mandos_quest >= MANDOS_QUEST_ACTIVE && p_ptr->mandos_quest < MANDOS_QUEST_REWARDED)
     {
-        msg_print("The spirits in the tomb grow restless as you prepare to leave...");
+        if (!minimum_text_mode)
+            msg_print("The spirits in the tomb grow restless as you prepare to leave...");
         msg_print("Abandoning the tomb will mean failure of Mandos' quest.");
         if (!get_check_near(p_ptr->py, p_ptr->px, "Are you sure you wish to abandon the tomb and descend? "))
         {
@@ -492,9 +506,9 @@ void do_cmd_go_down(void)
 
     if (utumno_destination)
     {
-        message(MSG_STAIRS, 0, new == UTUMNO_DEPTH
+        message(MSG_STAIRS, 0, log_text(new == UTUMNO_DEPTH
             ? "You descend into the freezing remnants of Utumno."
-            : "You climb down the ladder into the lost forge.");
+            : "You climb down the ladder into the lost forge."));
         goto finish_descent;
     }
 
@@ -526,8 +540,12 @@ void do_cmd_go_down(void)
 finish_descent:
     quests_on_level_departure();
 
-    // make a note if the player loses a greater vault
-    note_lost_greater_vault();
+    /* Utumno's only exit leads into this very hall. Seeing its walls
+     * before taking the shaft does not mean the player missed it. */
+    if (utumno_destination == UTUMNO_DEPTH)
+        g_vault_name[0] = '\0';
+    else
+        note_lost_greater_vault();
 
     /* New depth */
     sil_achievements_on_level_travel(p_ptr->depth, new, cave_feat[p_ptr->py][p_ptr->px]);

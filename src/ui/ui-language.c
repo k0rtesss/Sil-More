@@ -247,9 +247,14 @@ static const char *find_text(const ui_catalogue_index *index, const char *englis
     return english;
 }
 
+bool language_is_east_slavic(const char *code)
+{
+    return streq(code, "ru") || streq(code, "uk");
+}
+
 bool language_is_cyrillic(const char *code)
 {
-    return streq(code, "ru") || streq(code, "uk") || streq(code, "bg");
+    return language_is_east_slavic(code) || streq(code, "bg");
 }
 
 bool language_is_cjk(const char *code)
@@ -265,6 +270,22 @@ bool ui_uses_ideographic_punctuation(void)
     return streq(code, "ja") || streq(code, "zh");
 }
 
+/* Directions use the keypad layout. Literal keycaps such as N and E
+ * are separate, even when the localized compass uses another alphabet. */
+const char *ui_compass_label(int dir)
+{
+    static const char *const names[] = {
+        "", "Southwest", "South", "Southeast", "West", "",
+        "East", "Northwest", "North", "Northeast"
+    };
+    static const char *const short_names[] = {
+        "", "SW", "S", "SE", "W", "", "E", "NW", "N", "NE"
+    };
+    if (dir < 1 || dir > 9 || dir == 5) return "";
+    return language_is_cjk(ui_language()) || language_is_cyrillic(ui_language())
+        ? ui_text(names[dir]) : short_names[dir];
+}
+
 const char *ui_sentence_end(void)
 {
     return ui_uses_ideographic_punctuation() ? "。  " : ".  ";
@@ -276,6 +297,19 @@ bool language_count_needs_de(const char *code, int count)
 {
     return streq(code, "ro") && count >= 20
         && (count % 100 == 0 || count % 100 >= 20);
+}
+
+int language_count_form(const char *code, int count)
+{
+    if (count == 1) return 0;
+    if (streq(code, "cs")) return count >= 2 && count <= 4 ? 1 : 2;
+    if (language_is_east_slavic(code) || streq(code, "pl")) {
+        int last = count % 10, last_two = count % 100;
+        if (last == 1 && last_two != 11 && !streq(code, "pl")) return 0;
+        if (last >= 2 && last <= 4 && (last_two < 12 || last_two > 14)) return 1;
+        return 2;
+    }
+    return 1;
 }
 
 const char *ui_language(void)
@@ -548,7 +582,11 @@ static const char *monster_field(int r_idx, const char *field)
         const cJSON *alternate = cJSON_GetObjectItemCaseSensitive(entry, "emberfall");
         if (!cJSON_IsObject(alternate)) return NULL;
         const cJSON *replacement = cJSON_GetObjectItemCaseSensitive(alternate, field);
-        if (replacement || streq(field, "description")) value = replacement;
+        bool name_form = streq(field, "accusative") || streq(field, "definite")
+            || streq(field, "indefinite");
+        if (replacement || streq(field, "description")
+            || (name_form && cJSON_GetObjectItemCaseSensitive(alternate, "name")))
+            value = replacement;
     }
     return cJSON_IsString(value) && value->valuestring[0] ? value->valuestring : NULL;
 }
@@ -559,15 +597,39 @@ const char *monster_display_name(int r_idx)
     return name ? name : lore_text(r_name + r_info[r_idx].name);
 }
 
+/* A direct object in interface prose follows the UI, even if the player
+ * has selected a different language for the message log. */
+const char *monster_ui_object_name(int r_idx)
+{
+    if (streq(monster_language(), ui_language())) {
+        const char *target = monster_field(r_idx, "accusative");
+        if (target) return target;
+    }
+    return monster_display_name(r_idx);
+}
+
 /* A label such as "Wolf" can have different forms in running text.
  * Only use these when the sentence and monster name share a language.
  * The ordinary display name is still used for lists and mixed settings. */
-const char *monster_log_name(int r_idx, bool indefinite)
+const char *monster_log_name(int r_idx, bool indefinite, bool objective)
 {
     if (streq(monster_language(), log_language()))
     {
-        const char *phrase = monster_field(r_idx, indefinite ? "indefinite" : "definite");
-        if (phrase) return phrase;
+        /* A Bulgarian object can carry the short definite article. An
+         * explicit request for an indefinite name still omits the article. */
+        bool common = !(r_info[r_idx].flags1 & RF1_UNIQUE);
+        if (common && indefinite) {
+            const char *bare = monster_field(r_idx, "indefinite");
+            if (bare) return bare;
+        }
+        if (objective) {
+            const char *target = monster_field(r_idx, "accusative");
+            if (target) return target;
+        }
+        if (common && !indefinite) {
+            const char *phrase = monster_field(r_idx, "definite");
+            if (phrase) return phrase;
+        }
     }
     return monster_display_name(r_idx);
 }
@@ -753,6 +815,14 @@ void item_lowercase_initial(char *name, size_t size)
         utf8_initial_case(name, false);
 }
 
+/* In Bulgarian, an inventory heading becomes a common noun after a
+ * verb. Keep names in another item language as displayed in the list. */
+void item_sentence_case(char *name, size_t size, const char *language)
+{
+    if (streq(language, "bg") && streq(item_language(), "bg"))
+        item_lowercase_initial(name, size);
+}
+
 void disease_remedy_list(char *out, size_t size, cptr specific, cptr conjunction)
 {
     /* No identification or inventory lookup. The diagnosis reveals the
@@ -801,6 +871,31 @@ static const char *catalogue_text(size_t index, const char *english)
 const char *ui_text(const char *english)
 {
     return catalogue_text(language_index, english);
+}
+
+/* Optional count forms are plain %s arguments, keyed by the English plural.
+ * The noun belongs to the surrounding sentence, not the item-name locale. */
+static const char *count_text(size_t index, int count, const char *one,
+    const char *plural)
+{
+    const ui_catalogue *catalogue = load_catalogue(index);
+    if (catalogue && catalogue->document) {
+        const cJSON *group = cJSON_GetObjectItemCaseSensitive(catalogue->document, "count_forms");
+        const cJSON *forms = cJSON_GetObjectItemCaseSensitive(group, plural);
+        if (cJSON_IsArray(forms) && cJSON_GetArraySize(forms) == 3) {
+            size_t n;
+            const char *code = tutorial_available_locales(&n)[index].code;
+            const cJSON *value = cJSON_GetArrayItem(forms, language_count_form(code, count));
+            if (cJSON_IsString(value) && value->valuestring[0])
+                return value->valuestring;
+        }
+    }
+    return catalogue_text(index, count == 1 ? one : plural);
+}
+
+const char *ui_count_text(int count, const char *one, const char *plural)
+{
+    return count_text(language_index, count, one, plural);
 }
 
 const char *ui_space_action_label(const char *token)
@@ -905,6 +1000,11 @@ void log_set_language(const char *code)
 const char *log_text(const char *english)
 {
     return catalogue_text(active_log_language(), english);
+}
+
+const char *log_count_text(int count, const char *one, const char *plural)
+{
+    return count_text(active_log_language(), count, one, plural);
 }
 
 const char *log_story_text(const char *english)

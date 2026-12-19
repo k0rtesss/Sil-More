@@ -2,106 +2,55 @@
 #include "ui/ui-language.h"
 #include "metarun-internal.h"
 
-static int metarun_effect_wrap_width(int term_width)
-{
-    int wrap_width = term_width - 2;
-    if (wrap_width < 5) wrap_width = 5;
-    return wrap_width;
-}
-
-static int metarun_count_effect_lines(cptr text, int wrap_width, int indent)
+static int metarun_effect_text(bool grid, int row, int width, byte attr, cptr text)
 {
     if (!text || !*text) return 0;
+    const int col = 4;
+    if (!sdl_is_story_font_enabled())
+        return menu_text_wrap(grid, col, row, width - col, attr, text);
 
-    if (sdl_is_story_font_enabled()) {
-        return count_wrapped_lines_story(text, wrap_width, indent);
+    if (row >= 0)
+    {
+        text_out_indent = col;
+        text_out_wrap = width;
+        Term_gotoxy(col, row);
+        text_out_to_screen(attr, text);
     }
-
-    return count_wrapped_lines(text, wrap_width, indent);
+    return count_wrapped_lines_story(text, width, col);
 }
 
-static int metarun_active_effect_block_lines(int id, int stacks, int term_width)
+/* Use the same layout for pagination (row < 0) and rendering. */
+static int metarun_effect_block(int id, int stacks, int row, int term_width,
+    bool grid)
 {
-    const int text_col = 4;
-    const int wrap_width = metarun_effect_wrap_width(term_width);
-    const curse_type *cu = &cu_info[id];
-    bool is_blessing = (stacks < 0);
-    bool seen = is_blessing || CURSE_SEEN(id);
-    int lines = 1; /* Name */
+    int width = MAX(5, term_width - 2);
+    const curse_type* cu = &cu_info[id];
+    bool blessing = stacks < 0;
+    bool seen = blessing || CURSE_SEEN(id);
+    byte attr = blessing ? TERM_L_GREEN : TERM_L_RED;
+    char name[256];
+    strnfmt(name, sizeof(name), "%s x%d",
+        blessing ? blessing_display_name(id) : curse_display_name(id), abs(stacks));
+    int lines = menu_text_wrap(grid, 2, row, width - 2, attr, name);
+    lines += metarun_effect_text(grid, row < 0 ? -1 : row + lines, width,
+        TERM_SLATE, metarun_effect_lore(cu, blessing, seen));
 
-    cptr desc = is_blessing
-        ? (cu->blessing_text ? ui_effect_text(cu_text + cu->blessing_text) : NULL)
-        : (cu->text ? ui_effect_text(cu_text + cu->text) : NULL);
-    if (desc && *desc) {
-        lines += metarun_count_effect_lines(desc, wrap_width, text_col);
-    }
-
-    if (seen) {
-        cptr power = is_blessing
-            ? (cu->blessing_power ? ui_effect_text(cu_text + cu->blessing_power) : NULL)
-            : (cu->power ? ui_effect_text(cu_text + cu->power) : NULL);
-
-        if (power && *power) {
-            char effect_line[1024];
-            strnfmt(effect_line, sizeof(effect_line), ui_text("Effect: %s"), power);
-            lines += metarun_count_effect_lines(effect_line, wrap_width, text_col);
+    if (!seen)
+        lines += metarun_effect_text(grid, row < 0 ? -1 : row + lines, width,
+            TERM_L_DARK, ui_text("(Effect not yet identified)"));
+    else
+    {
+        u32b power = blessing ? cu->blessing_power : cu->power;
+        if (power && cu_text[power])
+        {
+            char effect[1024];
+            strnfmt(effect, sizeof(effect), ui_text("Effect: %s"),
+                ui_effect_text(cu_text + power));
+            lines += metarun_effect_text(grid, row < 0 ? -1 : row + lines,
+                width, attr, effect);
         }
-    } else {
-        lines += 1;
     }
-
-    lines += 1; /* Blank line between effects */
-    return lines;
-}
-
-static int metarun_render_active_effect_block(int id, int stacks, int row, int term_width)
-{
-    const int name_col = 2;
-    const int text_col = 4;
-    const int wrap_width = metarun_effect_wrap_width(term_width);
-    bool is_blessing = (stacks < 0);
-    int magnitude = is_blessing ? -stacks : stacks;
-    bool seen = is_blessing || CURSE_SEEN(id);
-
-    const curse_type *cu = &cu_info[id];
-    cptr name = is_blessing ? blessing_display_name(id) : curse_display_name(id);
-    byte name_attr = is_blessing ? TERM_L_GREEN : TERM_L_RED;
-
-    char buf[120];
-    strnfmt(buf, sizeof(buf), "%s x%d", name, magnitude);
-    Term_putstr(name_col, row++, -1, name_attr, buf);
-
-    text_out_hook = text_out_to_screen;
-    text_out_indent = text_col;
-    text_out_wrap = wrap_width;
-
-    cptr desc = is_blessing
-        ? (cu->blessing_text ? ui_effect_text(cu_text + cu->blessing_text) : NULL)
-        : (cu->text ? ui_effect_text(cu_text + cu->text) : NULL);
-    if (desc && *desc) {
-        Term_gotoxy(text_col, row);
-        text_out_c(TERM_SLATE, desc);
-        row += metarun_count_effect_lines(desc, wrap_width, text_col);
-    }
-
-    if (seen) {
-        cptr power = is_blessing
-            ? (cu->blessing_power ? ui_effect_text(cu_text + cu->blessing_power) : NULL)
-            : (cu->power ? ui_effect_text(cu_text + cu->power) : NULL);
-
-        if (power && *power) {
-            char effect_line[1024];
-            strnfmt(effect_line, sizeof(effect_line), ui_text("Effect: %s"), power);
-            Term_gotoxy(text_col, row);
-            text_out_c(name_attr, effect_line);
-            row += metarun_count_effect_lines(effect_line, wrap_width, text_col);
-        }
-    } else {
-        Term_putstr(text_col, row++, -1, TERM_L_DARK, ui_text("(Effect not yet identified)"));
-    }
-
-    row++;
-    return row;
+    return lines + 1;
 }
 
 /* Show all active curses in a dedicated screen with pagination */
@@ -131,23 +80,25 @@ void show_all_active_curses(void)
             active[active_count++] = (struct active_effect){ id, -blessing };
     }
 
+    bool grid = sdl_menu_grid_text_reset(!sdl_is_story_font_enabled());
     if (active_count == 0) {
         Term_clear();
-        Term_putstr(2, 1, -1, TERM_YELLOW, ui_text("=== All Active Effects ==="));
-        Term_putstr(2, 3, -1, TERM_L_DARK, ui_text("No active curses or blessings"));
+        menu_text_put(grid, 2, 1, TERM_YELLOW, ui_text("=== All Active Effects ==="));
+        menu_text_put(grid, 2, 3, TERM_L_DARK, ui_text("No active curses or blessings"));
         if (steamdeck) {
             char hint_buf[64];
             strnfmt(hint_buf, sizeof(hint_buf), ui_text("Press [%s] to return."), accept_label);
-            Term_putstr(2, 5, -1, TERM_L_DARK, hint_buf);
+            menu_text_put(grid, 2, 5, TERM_L_DARK, hint_buf);
         } else if (sdl_touch_only_device_active()) {
-            Term_putstr(2, 5, -1, TERM_L_DARK, ui_text("Tap to return"));
+            menu_text_put(grid, 2, 5, TERM_L_DARK, ui_text("Tap to return"));
         } else {
-            Term_putstr(2, 5, -1, TERM_L_DARK, ui_text("Press any key to return."));
+            menu_text_put(grid, 2, 5, TERM_L_DARK, ui_text("Press any key to return."));
         }
         ui_menu_click_begin();
         ui_menu_click_add_full_row('\r', 5);
         metarun_wait_hidden();
         ui_menu_click_clear();
+        sdl_menu_grid_text_reset(false);
         screen_load();
         return;
     }
@@ -161,8 +112,8 @@ void show_all_active_curses(void)
     page_starts[0] = 0;
 
     for (int i = 0; i < active_count; i++) {
-        int block_lines = metarun_active_effect_block_lines(active[i].id,
-            active[i].stacks, term_width);
+        int block_lines = metarun_effect_block(active[i].id,
+            active[i].stacks, -1, term_width, grid);
 
         if (lines_used > 0 && lines_used + block_lines > available_lines) {
             total_pages++;
@@ -182,26 +133,27 @@ void show_all_active_curses(void)
 
     while (true) {
         Term_clear();
+        if (grid) grid = sdl_menu_grid_text_reset(true);
         ui_menu_click_begin();
         ui_menu_click_set_hover_enabled(true);
 
         /* Title with page info */
-        char title_buf[80];
+        char title_buf[256];
         if (total_pages > 1) {
             snprintf(title_buf, sizeof title_buf, ui_text("=== Active Effects (Page %d/%d) ==="),
                      current_page + 1, total_pages);
         } else {
             SDL_strlcpy(title_buf, ui_text("=== All Active Effects ==="), sizeof title_buf);
         }
-        Term_putstr(2, 1, -1, TERM_YELLOW, title_buf);
+        menu_text_put(grid, 2, 1, TERM_YELLOW, title_buf);
 
         int start_idx = page_starts[current_page];
         int end_idx = (current_page + 1 < total_pages) ? page_starts[current_page + 1] : active_count;
 
         int row = 3;
         for (int i = start_idx; i < end_idx; i++) {
-            row = metarun_render_active_effect_block(active[i].id,
-                active[i].stacks, row, term_width);
+            row += metarun_effect_block(active[i].id, active[i].stacks,
+                row, term_width, grid);
         }
 
         /* Footer with navigation instructions */
@@ -244,7 +196,7 @@ void show_all_active_curses(void)
             }
         }
 
-        Term_putstr(0, term_height - 1, -1, TERM_L_DARK, footer_buf);
+        menu_text_put(grid, 0, term_height - 1, TERM_L_DARK, footer_buf);
         ui_menu_click_add_text_token(-1, 0, term_height - 1, footer_buf,
             ui_text("back"));
         ui_menu_click_add_text_token(-1, 0, term_height - 1, footer_buf,
@@ -307,6 +259,7 @@ void show_all_active_curses(void)
     text_out_wrap = old_text_out_wrap;
 
     ui_menu_click_clear();
+    sdl_menu_grid_text_reset(false);
     screen_load();
 }
 

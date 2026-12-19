@@ -3286,17 +3286,7 @@ void sdl_touch_round_render_target_square(int dir, bool ctrl, bool run)
 
 const char* sdl_touch_round_dir_label(int dir)
 {
-    switch (dir) {
-    case 1: return "SW";
-    case 2: return "S";
-    case 3: return "SE";
-    case 4: return "W";
-    case 6: return "E";
-    case 7: return "NW";
-    case 8: return "N";
-    case 9: return "NE";
-    default: return "";
-    }
+    return ui_compass_label(dir);
 }
 
 const char* sdl_touch_round_ctrl_action_for_dir(int dir)

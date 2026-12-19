@@ -527,7 +527,7 @@ void earthquake(int cy, int cx, int pit_y, int pit_x, int r, int who)
                 monster_type* m_ptr = &mon_list[cave_m_idx[y][x]];
                 monster_race* r_ptr = &r_info[m_ptr->r_idx];
 
-                char m_name[80];
+                char m_name[MONSTER_DESC_SIZE];
 
                 /* Describe the monster */
                 monster_desc(m_name, sizeof(m_name), m_ptr, 0);

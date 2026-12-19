@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "achievements.h"
 #include "achievements-character.h"
@@ -878,7 +879,7 @@ int crit_bonus(int hit_result, int weight, const monster_race* r_ptr,
 static void slay_desc(char* description, size_t size, u32b flag,
     const monster_type* m_ptr, bool localized)
 {
-    char monster[80];
+    char monster[MONSTER_DESC_SIZE];
     bool possessive = flag == TR3_WILL_DRAIN || flag == TR4_ARMOR_SHATTER;
     cptr format;
 
@@ -933,7 +934,8 @@ static void slay_desc(char* description, size_t size, u32b flag,
         }
     }
 
-    monster_desc(monster, sizeof(monster), m_ptr, possessive ? 0x22 : 0);
+    monster_desc(monster, sizeof(monster), m_ptr,
+        possessive ? 0x22 : (localized ? MDESC_OBJE : 0));
     cptr display_format = localized ? log_text(format) : format;
     cptr target = monster;
     if (display_format != format)
@@ -944,9 +946,9 @@ static void slay_desc(char* description, size_t size, u32b flag,
 static void report_slay(cptr object_name, const monster_type* m_ptr, u32b flag,
     cptr context)
 {
-    char description[160];
-    char english[300];
-    char localized[300];
+    char description[512];
+    char english[1536];
+    char localized[1536];
     cptr format = context ? "Your %s %s %s."
                          : object_name ? "Your %s %s." : "Your shot %s.";
     cptr display_format = ui_message_text(format);
@@ -982,8 +984,8 @@ static void report_slay(cptr object_name, const monster_type* m_ptr, u32b flag,
 void ident_weapon_by_use_context(object_type* o_ptr,
     const monster_type* m_ptr, u32b flag, cptr context)
 {
-    char o_short_name[80];
-    char o_full_name[80];
+    char o_short_name[OBJECT_DESC_LOG_SIZE];
+    char o_full_name[OBJECT_DESC_LOG_SIZE];
 
     /* Short, pre-identification object description */
     object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
@@ -1018,10 +1020,10 @@ void ident_bow_arrow_by_use(object_type* j_ptr, object_type* i_ptr,
     object_type* o_ptr, const monster_type* m_ptr, u32b bow_flag,
     u32b arrow_flag)
 {
-    char i_short_name[80];
-    char i_full_name[80];
-    char j_short_name[80];
-    char j_full_name[80];
+    char i_short_name[OBJECT_DESC_LOG_SIZE];
+    char i_full_name[OBJECT_DESC_LOG_SIZE];
+    char j_short_name[OBJECT_DESC_LOG_SIZE];
+    char j_full_name[OBJECT_DESC_LOG_SIZE];
 
     /* Short, pre-identification bow and arrow description */
     object_desc(j_short_name, sizeof(j_short_name), j_ptr, false, 0);
@@ -1129,9 +1131,9 @@ void apply_weapon_combat_effects(object_type* o_ptr, monster_type* m_ptr,
 
                     if (m_ptr->ml)
                     {
-                        char m_poss[80];
-                        char english[160];
-                        char localized[160];
+                        char m_poss[MONSTER_DESC_SIZE];
+                        char english[1536];
+                        char localized[1536];
                         cptr noun = armor_shatter_noun
                             ? armor_shatter_noun : "attack";
                         cptr format = "Your %s shatters %s armor!";
@@ -1168,9 +1170,9 @@ void apply_weapon_combat_effects(object_type* o_ptr, monster_type* m_ptr,
 
                 if (m_ptr->ml)
                 {
-                    char m_poss[80];
-                    char english[120];
-                    char localized[120];
+                    char m_poss[MONSTER_DESC_SIZE];
+                    char english[1536];
+                    char localized[1536];
                     cptr format = "You drain %s will!";
                     cptr display_format = ui_message_text(format);
 
@@ -1692,7 +1694,7 @@ void hit_trap(int y, int x)
     {
         if (p_ptr->depth == UTUMNO_DEPTH || p_ptr->depth == UTUMNO_FORGE_DEPTH)
         {
-            msg_print("The crumbling floor rests on the unbroken foundations of Utumno.");
+            msg_print(log_text("The crumbling floor rests on the unbroken foundations of Utumno."));
             cave_set_feat(y, x, FEAT_FLOOR);
             break;
         }
@@ -2846,7 +2848,7 @@ static bool handle_peaceful_attack_target(int y, int x, int attack_type)
     int m_idx = cave_m_idx[y][x];
     monster_type* m_ptr;
     monster_race* r_ptr;
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     if (m_idx <= 0)
         return false;
@@ -2925,7 +2927,8 @@ void py_attack_aux(int y, int x, int attack_type)
 
     object_type* o_ptr;
 
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
+    char m_target[MONSTER_DESC_SIZE];
     char punctuation[20];
 
     bool abort_attack = false;
@@ -2964,6 +2967,7 @@ void py_attack_aux(int y, int x, int attack_type)
 
     /* Extract monster name (or "it") */
     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+    monster_desc(m_target, sizeof(m_target), m_ptr, MDESC_OBJE);
 
     /* Auto-Recall if possible and visible */
     if (m_ptr->ml)
@@ -2984,7 +2988,7 @@ void py_attack_aux(int y, int x, int attack_type)
     if (p_ptr->afraid)
     {
         /* Message */
-        msg_format("You are too afraid to attack %s!", m_name);
+        msg_format("You are too afraid to attack %s!", m_target);
 
         abort_attack = true;
     }
@@ -3201,7 +3205,7 @@ void py_attack_aux(int y, int x, int attack_type)
 
         if (hit_result <= 0 && (f3 & TR3_ACCURATE))
         {
-            char m_name[80];
+            char m_name[MONSTER_DESC_SIZE];
             monster_desc(m_name, sizeof(m_name), m_ptr, 0x00);
 
             hit_result = hit_roll(
@@ -3290,26 +3294,26 @@ void py_attack_aux(int y, int x, int attack_type)
             /* Special message for visible unalert creatures */
             if (stealth_bonus)
             {
-                msg_format("You stealthily attack %s%s", m_name, punctuation);
+                msg_format("You stealthily attack %s%s", m_target, punctuation);
             }
             else
             {
                 /* Message */
                 if (charge)
                 {
-                    msg_format("You charge %s%s", m_name, punctuation);
+                    msg_format("You charge %s%s", m_target, punctuation);
                 }
                 else if (smite)
                 {
-                    msg_format("You smite %s%s", m_name, punctuation);
+                    msg_format("You smite %s%s", m_target, punctuation);
                 }
                 else if (attack_type == ATT_IMPALE)
                 {
-                    msg_format("You impale %s%s", m_name, punctuation);
+                    msg_format("You impale %s%s", m_target, punctuation);
                 }
                 else
                 {
-                    msg_format("You hit %s%s", m_name, punctuation);
+                    msg_format("You hit %s%s", m_target, punctuation);
                 }
             }
 
@@ -3551,7 +3555,7 @@ void py_attack_aux(int y, int x, int attack_type)
             sound(weapon_swing_type);
 
             /* Message - no additional sound for miss */
-            msg_format("You miss %s.", m_name);
+            msg_format("You miss %s.", m_target);
             update_combat_rolls_no_damage();
 
             // Occasional warning about fighting from within a pit

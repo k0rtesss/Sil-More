@@ -438,6 +438,28 @@ static void check(void){
     if(th>button.h-4)fprintf(stderr,"two lines: px%d th%d h%.1f fontheight%d big%d\n",px,th,button.h,TTF_GetFontHeight(font),config.bigger_font); assert(th<=button.h-4);
     sdl_touch_pane_draw_button_text_scaled(&button,"Wait\nRest","z",g_state.palette[TERM_WHITE],0,0);
     snapshot("two-line-button");
+    /* A narrow portrait control should keep a word intact even when the
+     * button is tall enough for SDL_ttf to wrap just the last letter. */
+    const char *action="Вскрыть";
+    int action_w,action_h;
+    assert(TTF_GetStringSize(font,action,0,&action_w,&action_h));
+    int narrow=action_w-3;
+    int fitted=sdl_touch_label_font_px(action,px,narrow,3*action_h);
+    assert(fitted>0 && fitted<px);
+    TTF_Font *small=sdl_story_font_for_height_slot(fitted,SDL_STORY_FONT_SLOT_MENU);
+    assert(TTF_GetStringSize(small,action,0,&tw,&th) && tw<=narrow);
+    assert(sdl_touch_label_font_px(action,px,action_w+2,action_h+2)==px);
+    /* Prefer a natural line break to shrinking a whole phrase to one line. */
+    const char *phrase="Чинить мост";
+    font=sdl_story_font_for_height_slot(px,SDL_STORY_FONT_SLOT_MENU);
+    assert(TTF_GetStringSize(font,"Чинить",0,&tw,&th));
+    int phrase_w=tw+4;
+    assert(TTF_GetStringSizeWrapped(font,phrase,0,phrase_w,&tw,&th));
+    assert(th>action_h && sdl_touch_label_font_px(phrase,px,phrase_w,th)==px);
+    fitted=sdl_touch_label_font_px(phrase,px,phrase_w,action_h);
+    small=sdl_story_font_for_height_slot(fitted,SDL_STORY_FONT_SLOT_MENU);
+    assert(TTF_GetStringSizeWrapped(small,phrase,0,phrase_w,&tw,&th));
+    assert(tw<=phrase_w && th<=action_h);
     assert(sdl_object_tooltip_font_px()==sdl_ui_role_font_px(SDL_UI_FONT_BODY));
     assert(sdl_description_overlay_font_px()==sdl_ui_role_font_px(SDL_UI_FONT_BODY));
     byte attrs[4000];char chars[4000];memset(attrs,TERM_WHITE,sizeof(attrs));memset(chars,'x',sizeof(chars));

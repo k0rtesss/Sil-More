@@ -182,7 +182,9 @@ static void object_info_list_separator(int i, int n, bool alternatives)
         p_text_out(", ");
         return;
     }
-    p_text_out(n == 2 ? " " : ", ");
+    bool final_conjunction = i == n - 1
+        && (streq(ui_language(), "uk") || streq(ui_language(), "bg"));
+    p_text_out(n == 2 || final_conjunction ? " " : ", ");
     if (i == n - 1)
         p_text_out(alternatives ? ui_text("or ") : ui_text("and "));
 }
@@ -878,21 +880,33 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
             deep_call_equipped_bonus, deep_call_inventory_bonus);
         good[gc++] = deep_call_desc;
     }
-    if ((f4 & (TR4_PROT_FIRE)) && (o_ptr->pd > 0))
-        good[gc++] = "uses its protection against fire";
-    if ((f4 & (TR4_PROT_COLD)) && (o_ptr->pd > 0))
-        good[gc++] = "uses its protection against cold";
-    if ((f4 & (TR4_PROT_POIS)) && (o_ptr->pd > 0))
-        good[gc++] = "uses its protection against poison";
-    if ((f4 & (TR4_PROT_DARK)) && (o_ptr->pd > 0))
-        good[gc++] = "uses its protection against darkness";
+    /* Bulgarian and Ukrainian name the elements together, then start
+     * a new sentence for each additional property. */
+    bool group_elements = streq(ui_language(), "uk") || streq(ui_language(), "bg");
+    cptr protection[4];
+    int pc = 0;
+    if (o_ptr->pd > 0)
+    {
+        static const struct { u32b flag; cptr element, clause; } types[] = {
+            { TR4_PROT_FIRE, "fire", "uses its protection against fire" },
+            { TR4_PROT_COLD, "cold", "uses its protection against cold" },
+            { TR4_PROT_POIS, "poison", "uses its protection against poison" },
+            { TR4_PROT_DARK, "darkness", "uses its protection against darkness" },
+        };
+        for (size_t i = 0; i < N_ELEMENTS(types); ++i)
+        {
+            if (!(f4 & types[i].flag)) continue;
+            if (group_elements) protection[pc++] = types[i].element;
+            else good[gc++] = types[i].clause;
+        }
+    }
     if ((f4 & (TR4_WEIGHT)) && !(f4 & (TR4_NEG_WEIGHT)))
         good[gc++] = "is unusually heavy for its kind";
     if ((f4 & (TR4_NEG_WEIGHT)) && !(f4 & (TR4_WEIGHT)))
         good[gc++] = "is unusually light for its kind";
 
     /* Describe */
-    bool separate_clauses = language_is_cjk(ui_language());
+    bool separate_clauses = group_elements || language_is_cjk(ui_language());
     if (separate_clauses)
     {
         for (int i = 0; i < gc; i++)
@@ -905,7 +919,12 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
         output_desc_list(ui_text("It "), good, gc);
 
     /* Set "something" */
-    if (gc)
+    if (pc)
+    {
+        p_text_out(ui_text("Protection"));
+        output_desc_list(": ", protection, pc);
+    }
+    if (gc || pc)
         something = true;
 
     /* Collect granted powers */
@@ -974,7 +993,7 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
     {
         /* Output intro */
         if (gc)
-            p_text_out(ui_text(", but it also "));
+            p_text_out(group_elements ? ui_sentence_end() : ui_text(", but it also "));
         else if (!separate_clauses)
             p_text_out(ui_text("It "));
 
@@ -1103,7 +1122,7 @@ static bool describe_activation(const object_type* o_ptr, u32b f3)
 static bool describe_abilities(const object_type* o_ptr)
 {
     cptr ability[8];
-    static char ability_buf[8][80]; /* Static buffer for modified ability names */
+    static char ability_buf[8][256]; /* Static buffer for modified ability names */
     char cruel_blow_bonus[16];
     char cruel_blow_desc[1024];
     int ac = 0;

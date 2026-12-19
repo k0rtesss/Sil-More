@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "achievements.h"
 #include "achievements-lore.h"
@@ -14,9 +15,9 @@
 
 static void report_shot_effect(cptr format, const monster_type* m_ptr)
 {
-    char m_poss[80];
-    char english[120];
-    char localized[120];
+    char m_poss[MONSTER_DESC_SIZE];
+    char english[1536];
+    char localized[1536];
     cptr display_format = ui_message_text(format);
 
     monster_desc(m_poss, sizeof(m_poss), m_ptr, 0x22);
@@ -33,8 +34,8 @@ static void report_shot_effect(cptr format, const monster_type* m_ptr)
 static void report_power_throw_attack(cptr format, cptr weapon, bool hit,
     cptr target)
 {
-    char english[240];
-    char localized[240];
+    char english[1536];
+    char localized[1536];
     cptr verb = hit ? "hits" : "misses";
     cptr display_format = ui_message_text(format);
 
@@ -520,7 +521,7 @@ void do_cmd_fire(int quiver)
     monster_type* m_ptr;
     monster_race* r_ptr;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     char punctuation[20];
 
     int path_n;
@@ -953,7 +954,7 @@ void do_cmd_fire(int quiver)
                     /* Assume a default death */
                     cptr note_dies = "%^s dies.";
 
-                    char m_name[80];
+                    char m_name[MONSTER_DESC_SIZE];
 
                     /* Get the monster name (or "it") */
                     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
@@ -1063,10 +1064,10 @@ void do_cmd_fire(int quiver)
                     /* Handle visible monster */
                     else
                     {
-                        char m_name[80];
+                        char m_name[MONSTER_DESC_SIZE];
 
                         /* Get "the monster" or "it" */
-                        monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+                        monster_desc(m_name, sizeof(m_name), m_ptr, MDESC_OBJE);
 
                         // determine the punctuation for the attack ("...", ".",
                         // "!" etc)
@@ -1284,7 +1285,9 @@ void do_cmd_fire(int quiver)
                                     monster_skill(m_ptr, S_WIL), m_ptr)
                                 > 0)
                             {
-                                msg_format("Your shot cripples %s!", m_name);
+                                char target[MONSTER_DESC_SIZE];
+                                monster_desc(target, sizeof(target), m_ptr, MDESC_OBJE);
+                                msg_format("Your shot cripples %s!", target);
 
                                 // slow the monster
                                 // The +1 is needed as a turn of this wears off
@@ -1341,8 +1344,8 @@ void do_cmd_fire(int quiver)
 
         if (!object_known_p(j_ptr) && noticed_radiance)
         {
-            char j_short_name[80];
-            char j_full_name[80];
+            char j_short_name[OBJECT_DESC_LOG_SIZE];
+            char j_full_name[OBJECT_DESC_LOG_SIZE];
 
             object_desc(j_short_name, sizeof(j_short_name), j_ptr, false, 0);
             object_aware(j_ptr);
@@ -1553,7 +1556,7 @@ static bool thrown_potion_effects(object_type* o_ptr, int center_y, int center_x
             monster_type* m_ptr;
             monster_race* r_ptr;
             monster_lore* l_ptr;
-            char m_name[80];
+            char m_name[MONSTER_DESC_SIZE];
 
             if (!in_bounds(y, x) || distance(center_y, center_x, y, x) > 1)
                 continue;
@@ -1670,7 +1673,7 @@ static bool thrown_potion_effects(object_type* o_ptr, int center_y, int center_x
     /* An observed effect identifies the potion. */
     if (ident && !k_info[o_ptr->k_idx].aware)
     {
-        char o_name[80];
+        char o_name[OBJECT_DESC_LOG_SIZE];
 
         object_aware(o_ptr);
         object_known(o_ptr);
@@ -1830,14 +1833,14 @@ static bool select_throw_slot(int* item)
             ui_question_option);
         const object_type** object_icons = mem_alloc_array(count,
             const object_type*);
-        char (*labels)[80] = SDL_calloc((size_t)count, sizeof(*labels));
+        char (*labels)[OBJECT_DESC_LOG_SIZE + 128] = SDL_calloc((size_t)count, sizeof(*labels));
         int i;
         int choice;
 
         for (i = 0; i < count; i++)
         {
             object_type* o_ptr = throw_item_object(slots[i]);
-            char o_name[80];
+            char o_name[OBJECT_DESC_LOG_SIZE];
 
             if (!o_ptr || !o_ptr->k_idx)
             {
@@ -1975,7 +1978,7 @@ bool monster_throw_orcish_liquor(int m_idx)
 
     if (!p_ptr->blind && m_ptr->ml)
     {
-        char name[80];
+        char name[MONSTER_DESC_SIZE];
         int leader_idx = m_ptr->squad.commander;
         monster_desc(name, sizeof(name), m_ptr, 0);
 
@@ -1983,7 +1986,7 @@ bool monster_throw_orcish_liquor(int m_idx)
             && m_ptr->squad.role == MON_SQUAD_SOLDIER && leader_idx != m_idx
             && monster_squad_order_valid(m_ptr) && mon_list[leader_idx].ml)
         {
-            char leader[80];
+            char leader[MONSTER_DESC_SIZE];
             monster_desc(leader, sizeof(leader), &mon_list[leader_idx], 0);
             msg_format("%^s signals for the throw.", leader);
         }
@@ -2066,7 +2069,7 @@ void do_cmd_throw(bool automatic)
     bool spatial_target = false;
     bool mercy_confirmed = false;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     char punctuation[20];
 
     int path_n;
@@ -2250,8 +2253,8 @@ void do_cmd_throw(bool automatic)
 
         if (r_ptr->flags1 & (RF1_PEACEFUL))
         {
-            char m_name[80];
-            monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+            char m_name[MONSTER_DESC_SIZE];
+            monster_desc(m_name, sizeof(m_name), m_ptr, MDESC_OBJE);
 
             msg_format("You stop before you hit %s.", m_name);
 
@@ -2512,9 +2515,9 @@ void do_cmd_throw(bool automatic)
             int throw_evasion_die = 0;
             int melee_attack_die = 0;
             int melee_evasion_die = 0;
-            char thrown_weapon_name[80];
-            char melee_weapon_name[80];
-            char power_throw_target_name[80];
+            char thrown_weapon_name[OBJECT_DESC_LOG_SIZE];
+            char melee_weapon_name[OBJECT_DESC_LOG_SIZE];
+            char power_throw_target_name[MONSTER_DESC_SIZE];
 
             // Unaware targets are easier to hit with well-placed throws too.
             int stealth_bonus = stealth_melee_bonus(m_ptr, true);
@@ -2580,7 +2583,7 @@ void do_cmd_throw(bool automatic)
                 object_desc(melee_weapon_name, sizeof(melee_weapon_name),
                     melee_o_ptr, false, 0);
                 monster_desc(power_throw_target_name,
-                    sizeof(power_throw_target_name), m_ptr, 0);
+                    sizeof(power_throw_target_name), m_ptr, MDESC_OBJE);
                 msg_format("Power Throw! You hurl your %s, then strike with "
                            "your %s.",
                     thrown_weapon_name, melee_weapon_name);
@@ -2816,7 +2819,7 @@ void do_cmd_throw(bool automatic)
                 /* Handle visible monster */
                 else
                 {
-                    char m_name[80];
+                    char m_name[MONSTER_DESC_SIZE];
 
                     /* Get "the monster" or "it" */
                     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
@@ -2852,6 +2855,7 @@ void do_cmd_throw(bool automatic)
                     /* Message */
                     if (!power_throw_hit)
                     {
+                        monster_desc(m_name, sizeof(m_name), m_ptr, MDESC_OBJE);
                         if (thrown_hit && melee_hit)
                         {
                             msg_format("You strike %s as the %s hits%s",

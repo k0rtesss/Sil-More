@@ -77,7 +77,7 @@ void monster_melting_ice_exposure(int m_idx)
     cave_set_feat(m_ptr->fy, m_ptr->fx, feat);
     if (m_ptr->ml)
     {
-        char name[80];
+        char name[MONSTER_DESC_SIZE];
         monster_desc(name, sizeof(name), m_ptr, 0);
         msg_format("The ice breaks beneath %s!", name);
     }

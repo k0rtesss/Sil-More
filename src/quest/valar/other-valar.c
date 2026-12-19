@@ -119,7 +119,8 @@ void aule_quest_interaction(void)
         p_ptr->aule_level = p_ptr->depth;
         quest_note_initiated(QUEST_ID_AULE);
         /* Don't start the actual quest conversation yet, let them talk again */
-        msg_print("You encounter Aulë the Smith, Maker of Mountains.");
+        if (!minimum_text_mode)
+            msg_print("You encounter Aulë the Smith, Maker of Mountains.");
         msg_print("'Speak with me again to learn of the challenges that await.'");
         return;
     }
@@ -207,7 +208,8 @@ void aule_quest_interaction(void)
         apply_quest_rewards(2); /* Aulë is quest index 2 */
         sil_achievements_on_event(SIL_ACH_AULES_APPRENTICE);
 
-        msg_print("Aulë smiles with approval and returns to his eternal labors.");
+        if (!minimum_text_mode)
+            msg_print("Aulë smiles with approval and returns to his eternal labors.");
 
         /* Remove the quest giver after giving reward */
         remove_quest_giver_silent(R_IDX_AULE);
@@ -218,13 +220,19 @@ void aule_quest_interaction(void)
     /* Handle other quest states */
     if (p_ptr->aule_quest == AULE_QUEST_ACTIVE)
     {
-        msg_print("Aulë watches you with eyes like glowing coals:");
-        msg_print("'The forge awaits your skill. Show me what you can create.'");
+        if (minimum_text_mode)
+            msg_print(log_story_text("Forge an item of difficulty above 20, then return to Aulë."));
+        else
+        {
+            msg_print("Aulë watches you with eyes like glowing coals:");
+            msg_print("'The forge awaits your skill. Show me what you can create.'");
+        }
         return;
     }
 
     /* Default message */
-    msg_print("Aulë the Smith regards you with interest.");
+    if (!minimum_text_mode)
+        msg_print("Aulë the Smith regards you with interest.");
 }
 
 /*
@@ -255,7 +263,8 @@ void mandos_quest_interaction(void)
         quest_note_initiated(QUEST_ID_MANDOS);
         /* Don't start the actual quest conversation yet, let them talk again */
         msg_print("You encounter Mandos, the Doomsman of the Valar.");
-        msg_print("His stern gaze weighs upon your soul, as if judging your worth.");
+        if (!minimum_text_mode)
+            msg_print("His stern gaze weighs upon your soul, as if judging your worth.");
         return;
     }
 
@@ -339,6 +348,11 @@ void mandos_quest_interaction(void)
 
             log_trace("Mandos quest completed successfully");
         }
+        else if (minimum_text_mode)
+        {
+            msg_print(log_story_text("Defeat Brodda and return to Mandos."));
+            msg_print("Abandoning the tomb will mean failure of Mandos' quest.");
+        }
         else
         {
             msg_print("Mandos gazes at you with penetrating eyes:");
@@ -387,14 +401,15 @@ void mandos_quest_interaction(void)
         apply_quest_rewards(3); /* Mandos is quest index 3 */
         sil_achievements_on_event(SIL_ACH_THE_DOOMSMANS_DUE);
 
-        msg_print("Mandos bows deeply and fades into shadow, his task complete.");
+        if (!minimum_text_mode)
+            msg_print("Mandos bows deeply and fades into shadow, his task complete.");
 
         /* Remove the quest giver after giving reward */
         remove_quest_giver_silent(R_IDX_MANDOS);
 
         log_trace("Mandos quest reward given");
     }
-    else if (p_ptr->mandos_quest == MANDOS_QUEST_REWARDED)
+    else if (p_ptr->mandos_quest == MANDOS_QUEST_REWARDED && !minimum_text_mode)
     {
         log_trace("Mandos quest already rewarded - giving acknowledgment");
         msg_print("Mandos nods with solemn respect:");
@@ -478,8 +493,11 @@ void check_mandos_quest_completion(int r_idx)
         {
             p_ptr->mandos_quest = MANDOS_QUEST_SUCCESS;
 
-            msg_print("Brodda the Easterling falls! His tyranny is ended at last.");
-            msg_print("The spirits of Dor-lomin can finally know peace.");
+            if (!minimum_text_mode)
+            {
+                msg_print("Brodda the Easterling falls! His tyranny is ended at last.");
+                msg_print("The spirits of Dor-lomin can finally know peace.");
+            }
             msg_print("Return to Mandos the Doomsman to claim your reward.");
 
             log_trace("Mandos quest completed - Brodda slain");
@@ -521,11 +539,18 @@ void check_orome_quest_completion(void)
 
         if (quest_complete) {
             p_ptr->orome_quest = OROME_QUEST_SUCCESS;
+            cptr prey = log_count_text(kill_count, monster_name, monster_name);
 
-            msg_format("The hunt is complete! You have slain %d %s, proving your prowess!",
-                       kill_count, log_text(monster_name));
-            msg_print("Oromë the Huntsman will be pleased with your mastery.");
-            msg_print("Seek him out to claim your reward - the knowledge of Unique Bane!");
+            if (minimum_text_mode)
+                msg_format("Hunt complete. %d %s slain. Return to Oromë for Unique Bane.",
+                    kill_count, prey);
+            else
+            {
+                msg_format("The hunt is complete! You have slain %d %s, proving your prowess!",
+                           kill_count, prey);
+                msg_print("Oromë the Huntsman will be pleased with your mastery.");
+                msg_print("Seek him out to claim your reward - the knowledge of Unique Bane!");
+            }
 
             log_trace("Oromë quest completed - %d %s slain (wolves=%d, spiders=%d, serpents=%d, vampires=%d)",
                      kill_count, monster_name,
@@ -607,7 +632,8 @@ void niena_quest_interaction(void)
         }
 
         msg_print("The stairs throughout the level become clearly visible to you.");
-        msg_print("Nienna fades away, but her presence lingers in your heart.");
+        if (!minimum_text_mode)
+            msg_print("Nienna fades away, but her presence lingers in your heart.");
 
         /* Update display */
         p_ptr->update |= (PU_FORGET_VIEW | PU_UPDATE_VIEW | PU_MONSTERS);
@@ -679,7 +705,8 @@ void niena_quest_interaction(void)
         metarun_mark_quest_completed(METARUN_QUEST_NIENA);
         log_trace("Nienna quest marked complete in metarun and Mercy oath unlocked");
 
-        msg_print("Nienna smiles sadly and fades away, leaving you with her blessing.");
+        if (!minimum_text_mode)
+            msg_print("Nienna smiles sadly and fades away, leaving you with her blessing.");
 
         /* Keep Nienna's custom farewell message without appending the
          * generic quest giver departure line.
@@ -760,9 +787,14 @@ void check_niena_quest_completion(void)
 
         p_ptr->niena_quest = NIENA_QUEST_SUCCESS;
 
-        msg_print("As you step onto the stairs, you feel Nienna's presence return.");
-        msg_print("'You have done well, showing mercy where others would show only violence.'");
-        msg_print("Wait here a moment - she wishes to speak with you.");
+        if (minimum_text_mode)
+            msg_print("Wait here for Nienna to grant your reward.");
+        else
+        {
+            msg_print("As you step onto the stairs, you feel Nienna's presence return.");
+            msg_print("'You have done well, showing mercy where others would show only violence.'");
+            msg_print("Wait here a moment - she wishes to speak with you.");
+        }
 
         ensure_reward_quest_giver_near_player(
             R_IDX_NIENA, 3, "Nienna", NULL, NULL, NULL);
@@ -831,10 +863,13 @@ void orome_quest_interaction(void)
          */
         remove_quest_giver_silent(R_IDX_OROME);
 
-        msg_print("Hunt 100 wolves, 80 spiders, 60 serpents, or 30 vampires.");
-        msg_print("Complete any one of these counts to prove your prowess.");
-        msg_print("Return when the hunt is complete to claim your reward.");
-        msg_print("Oromë fades into the wild, but his presence lingers in your soul.");
+        if (!minimum_text_mode)
+        {
+            msg_print("Hunt 100 wolves, 80 spiders, 60 serpents, or 30 vampires.");
+            msg_print("Complete any one of these counts to prove your prowess.");
+            msg_print("Return when the hunt is complete to claim your reward.");
+            msg_print("Oromë fades into the wild, but his presence lingers in your soul.");
+        }
 
         log_trace("Oromë quest started - any kindred total qualifies, depth=%d", p_ptr->depth);
         sdl_popup_notification_show(ui_text("New quest added"));
@@ -860,8 +895,11 @@ void orome_quest_interaction(void)
             QUEST_PRESENT_DIALOGUE(QUEST_ID_OROME, true, "Oromë the Huntsman", fallback_texts, 2, TERM_GREEN, TERM_WHITE);
         }
 
-        msg_print("You have completed the great hunt as commanded.");
-        msg_print("You learn the secret of hunting unique creatures!");
+        if (!minimum_text_mode)
+        {
+            msg_print("You have completed the great hunt as commanded.");
+            msg_print("You learn the secret of hunting unique creatures!");
+        }
 
         /* Clear quest state */
         p_ptr->orome_quest = OROME_QUEST_REWARDED;

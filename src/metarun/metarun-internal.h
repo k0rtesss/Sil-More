@@ -78,6 +78,7 @@ char metarun_inkey_hidden(void);
 void metarun_wait_hidden(void);
 cptr curse_display_name(int idx);
 cptr blessing_display_name(int idx);
+cptr metarun_effect_lore(const curse_type *effect, bool blessing, bool revealed);
 cptr metarun_display_pad(char *buf, size_t size, cptr name, int cols);
 void open_blessing_exchange(void);
 int metarun_inline_minor_blessing_choices(int out[3]);

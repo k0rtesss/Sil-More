@@ -4,6 +4,7 @@
 #define INCLUDED_OBJECT_INTERNAL_H
 
 #include "angband.h"
+#include "object/object-desc.h"
 
 #define ENHANCED_MAX_LIST 80
 
@@ -75,7 +76,7 @@ int equipment_first_occupied_row(int entry_count, const int* out_index);
 int equipment_next_occupied_row(int entry_count, const int* out_index,
     int current, int direction);
 void draw_equipment_story_rows(int col, int entry_count, int* out_index,
-    byte* out_color, char out_desc[][80], bool highlight_active,
+    byte* out_color, char out_desc[][OBJECT_DESC_LOG_SIZE], bool highlight_active,
     int highlight_index, bool display_weights, int story_term_w);
 
 void clear_inventory_limit_failure(void);

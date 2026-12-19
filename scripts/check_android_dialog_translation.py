@@ -13,7 +13,7 @@ import tempfile
 from check_cloud_sync import COMMON, PLAY, ROOT, SOURCES
 from check_ui_translation import FULL_TRANSLATIONS, load
 
-LANGUAGES = sorted(FULL_TRANSLATIONS & {"ja", "ko", "zh"})
+LANGUAGES = sorted(FULL_TRANSLATIONS & {"bg", "ja", "ko", "ru", "uk", "zh"})
 LITERAL = r'"(?:\\.|[^"\\])*"'
 
 

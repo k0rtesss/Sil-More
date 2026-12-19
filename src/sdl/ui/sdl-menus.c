@@ -16,6 +16,14 @@ cptr sdl_depth_menu_partition_label(void)
     if (!p_ptr || !character_dungeon)
         return "";
 
+    if (p_ptr->depth == UTUMNO_DEPTH)
+        return ui_text("Utumno");
+    if (p_ptr->depth == UTUMNO_FORGE_DEPTH)
+        return ui_text("Lost forge");
+    if (p_ptr->depth == MORGOTH_DEPTH && in_bounds(p_ptr->py, p_ptr->px)
+        && (cave_info[p_ptr->py][p_ptr->px] & CAVE_G_VAULT))
+        return ui_text("Morgoth's throne room");
+
     switch (level_partition_kind_for_point(p_ptr->py, p_ptr->px))
     {
     case LEVEL_PART_ROOMY:
@@ -996,6 +1004,27 @@ static bool sdl_narrative_banner_layout(SDL_FRect* out_panel,
     if (panel.x + panel.w > (float)(rect.x + rect.w) - 4.0f)
         panel.x = (float)(rect.x + rect.w) - 4.0f - panel.w;
 
+    /* On a short display the top HUD can push an arrival banner right
+     * over the player. Keep the landing, nearby hazards and guards in view
+     * when the lower part of the map has room for the whole banner. */
+    if (p_ptr && (p_ptr->depth == UTUMNO_DEPTH || p_ptr->depth == UTUMNO_FORGE_DEPTH
+        || (p_ptr->depth == MORGOTH_DEPTH && p_ptr->utumno_forge_visited)))
+    {
+        SDL_FRect player;
+        if (sdl_map_grid_cell_rect(p_ptr->py, p_ptr->px, &player)
+            && panel.y < player.y + player.h * 2
+            && panel.y + panel.h > player.y - player.h)
+        {
+            depth_pane_layout depth;
+            float bottom = (float)(rect.y + rect.h) - top_gap;
+            if (sdl_depth_menu_pane_layout(&depth) && depth.panel.y > player.y)
+                bottom = MIN(bottom, depth.panel.y - top_gap);
+            float below = MIN(player.y + player.h * 5, bottom - panel.h);
+            if (below >= player.y + player.h * 2)
+                panel.y = below;
+        }
+    }
+
     if (out_panel)
         *out_panel = panel;
     if (out_pad_x)
@@ -1694,6 +1723,40 @@ void sdl_touch_pane_draw_arrow(const SDL_FRect* rect, int binding, SDL_Color col
         tip_y - dy * head_len - py * head_len * 0.55f);
 }
 
+static int sdl_touch_label_font_px(cptr label, int font_px,
+    float available_w, float available_h)
+{
+    /* A tap/hold pair needs one line per action. A single action can
+     * wrap between words, but SDL_ttf also breaks oversized words. */
+    cptr separator = strchr(label, '\n');
+    if (separator) {
+        char first[256];
+        SDL_strlcpy(first, label, MIN(sizeof(first), (size_t)(separator - label) + 1));
+        font_px = sdl_ui_fitted_font_px(first, SDL_STORY_FONT_SLOT_MENU,
+            font_px, available_w, available_h / 2, false);
+        font_px = sdl_ui_fitted_font_px(separator + 1, SDL_STORY_FONT_SLOT_MENU,
+            font_px, available_w, available_h / 2, false);
+    } else if (!language_is_cjk(ui_language())) {
+        /* In CJK, a run without spaces can span several natural lines. */
+        for (cptr start = label; *start; ) {
+            char word[256];
+            start += strspn(start, " \t");
+            size_t len = strcspn(start, " \t");
+            if (!len)
+                break;
+            if (len < sizeof(word)) {
+                memcpy(word, start, len);
+                word[len] = '\0';
+                font_px = sdl_ui_fitted_font_px(word, SDL_STORY_FONT_SLOT_MENU,
+                    font_px, available_w, available_h, false);
+            }
+            start += len;
+        }
+    }
+    return sdl_ui_fitted_font_px(label, SDL_STORY_FONT_SLOT_MENU,
+        font_px, available_w, available_h, true);
+}
+
 static void sdl_touch_pane_draw_readable_label(const SDL_FRect* rect,
     cptr label, SDL_Color color, int font_px)
 {
@@ -1704,19 +1767,9 @@ static void sdl_touch_pane_draw_readable_label(const SDL_FRect* rect,
     TTF_HorizontalAlignment previous_alignment;
     SDL_Texture* texture;
 
-    /* Fit each action on its own line. A wrapped measurement alone can
-     * leave the last letter of a long word on a line by itself. */
-    cptr separator = label ? strchr(label, '\n') : NULL;
-    if (separator) {
-        char first[256];
-        SDL_strlcpy(first, label, MIN(sizeof(first), (size_t)(separator - label) + 1));
-        font_px = sdl_ui_fitted_font_px(first, SDL_STORY_FONT_SLOT_MENU,
-            font_px, available_w, available_h / 2, false);
-        font_px = sdl_ui_fitted_font_px(separator + 1, SDL_STORY_FONT_SLOT_MENU,
-            font_px, available_w, available_h / 2, false);
-        font_px = sdl_ui_fitted_font_px(label, SDL_STORY_FONT_SLOT_MENU,
-            font_px, available_w, available_h, true);
-    }
+    if (!label || !label[0])
+        return;
+    font_px = sdl_touch_label_font_px(label, font_px, available_w, available_h);
     TTF_Font* font = sdl_story_font_for_height_slot(font_px,
         SDL_STORY_FONT_SLOT_MENU);
     if (!font)
@@ -2654,7 +2707,7 @@ static void sdl_unified_look_prompt_copy_label(char* dst, cptr src)
     if (!dst)
         return;
 
-    SDL_strlcpy(dst, src ? src : "", SDL_UNIFIED_LOOK_PROMPT_LABEL_LEN);
+    SDL_utf8strlcpy(dst, src ? src : "", SDL_UNIFIED_LOOK_PROMPT_LABEL_LEN);
 }
 
 void sdl_unified_look_prompt_add(int choice, cptr full, cptr medium,
@@ -3233,7 +3286,7 @@ void sdl_unified_look_sidebar_add_header(cptr text)
     item->kind = SDL_UNIFIED_LOOK_SIDEBAR_ITEM_HEADER;
     item->choice = -1;
     item->text_attr = TERM_WHITE;
-    SDL_strlcpy(item->text, text, sizeof(item->text));
+    SDL_utf8strlcpy(item->text, text, sizeof(item->text));
     g_state.need_present = true;
 }
 
@@ -3259,7 +3312,7 @@ void sdl_unified_look_sidebar_add_entry(int choice, int entity_type, int y,
     item->symbol_attr = symbol_attr;
     item->text_attr = text_attr;
     SDL_strlcpy(item->symbol, symbol ? symbol : "", sizeof(item->symbol));
-    SDL_strlcpy(item->text, text, sizeof(item->text));
+    SDL_utf8strlcpy(item->text, text, sizeof(item->text));
     if (styled_monster_health_bars && entity_type == 1
         && in_bounds(y, x) && cave_m_idx[y][x] > 0
         && monster_health_bar_allowed(&mon_list[cave_m_idx[y][x]]))

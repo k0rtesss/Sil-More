@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "achievements.h"
 #include "tutorial/tutorial-game.h"
@@ -251,7 +252,8 @@ void show_interaction_skill_roll_pair(cptr title, int y, int x,
     cptr first_label, const skill_roll_details* first,
     cptr second_label, const skill_roll_details* second)
 {
-    if (!Term || character_icky || !first || !second)
+    if (!Term || character_icky || !op_ptr->opt[OPT_show_interaction_rolls]
+        || !first || !second)
         return;
 
     sdl_question_menu_begin(ui_text(title));
@@ -275,7 +277,8 @@ void show_interaction_skill_roll_status(cptr title, int y, int x,
     cptr roll_label, const skill_roll_details* roll, cptr status,
     byte status_attr)
 {
-    if (!Term || character_icky || !roll || !status)
+    if (!Term || character_icky || !op_ptr->opt[OPT_show_interaction_rolls]
+        || !roll || !status)
         return;
 
     sdl_question_menu_begin(ui_text(title));
@@ -310,7 +313,7 @@ static int show_interaction_skill_roll_animation_actor_sided(
     int prev_difficulty_die = 0;
     int result;
     u32b visual_seed;
-    char actor_label[80];
+    char actor_label[MONSTER_DESC_SIZE];
 
     if (!roll)
         roll = &local_roll;
@@ -320,7 +323,7 @@ static int show_interaction_skill_roll_animation_actor_sided(
     if (difficulty_sides < 1)
         difficulty_sides = 1;
 
-    if (!Term || character_icky
+    if (!Term || character_icky || !op_ptr->opt[OPT_show_interaction_rolls]
         || interaction_roll_is_guaranteed(actor, skill, difficulty,
             skill_sides, difficulty_sides))
         return skill_check_details_sided(actor, skill, difficulty, NULL,
@@ -1608,7 +1611,7 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
     if (visible_monster && is_alert_thrall(&mon_list[cave_m_idx[y][x]]))
     {
         monster_type* m_ptr = &mon_list[cave_m_idx[y][x]];
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
 
         monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0);
         strnfmt(title, sizeof(title), "%^s", m_name);
@@ -1818,7 +1821,7 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
 
             if (digger)
             {
-                char o_name[80];
+                char o_name[OBJECT_DESC_LOG_SIZE];
                 bool can_tunnel = (digging_score >= difficulty)
                     && (p_ptr->stat_use[A_STR] >= difficulty);
 
@@ -1863,7 +1866,7 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
     else if (chest_o_idx)
     {
         object_type* o_ptr = &o_list[chest_o_idx];
-        char o_name[80];
+        char o_name[OBJECT_DESC_LOG_SIZE];
 
         object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
         strnfmt(title, sizeof(title), "%^s", o_name);
@@ -1897,7 +1900,7 @@ bool grid_interact_question(int y, int x, int* out_command, int* out_dir)
     /* --- Skeletons --- */
     else if (grid_has_searchable_skeleton(y, x))
     {
-        char o_name[80];
+        char o_name[OBJECT_DESC_LOG_SIZE];
 
         object_desc(o_name, sizeof(o_name), &o_list[cave_o_idx[y][x]], true,
             3);
@@ -2252,7 +2255,7 @@ static bool do_cmd_tunnel_aux(int y, int x)
     bool digger_choice = false;
     int difficulty;
     int digging_score = 0;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     cptr success_message;
     cptr failure_message;
     object_type* o_ptr;
@@ -2452,7 +2455,7 @@ static bool do_cmd_tunnel_aux(int y, int x)
         // Possibly identify the digger
         if (!object_known_p(digger_ptr) && (f1 & (TR1_TUNNEL)))
         {
-            char o_short_name[80];
+            char o_short_name[OBJECT_DESC_LOG_SIZE];
 
             /* Short, pre-identification object description */
             object_desc(
@@ -2468,7 +2471,7 @@ static bool do_cmd_tunnel_aux(int y, int x)
             }
             else
             {
-                char o_full_name[80];
+                char o_full_name[OBJECT_DESC_LOG_SIZE];
 
                 ident(digger_ptr);
 
@@ -3319,6 +3322,7 @@ void do_cmd_alter(void)
 {
     if (tutorial_is_active() && strcmp(tutorial_current_action(), "attack")) return;
     int y, x, dir;
+    byte previous_action = p_ptr->previous_action[0];
     s16b chest_o_idx = 0;
 
     int feat;
@@ -3513,8 +3517,10 @@ void do_cmd_alter(void)
         /* Confirming travel delegates its cost to the stairs command.
          * Cancelling must not inherit alter's default action cost. */
         p_ptr->energy_use = 0;
-        /* Ascend */
-        if (get_check_near(y, x, "Are you sure you wish to ascend? "))
+        p_ptr->previous_action[0] = previous_action;
+        /* The private stair has its own destination prompt for all inputs. */
+        if (p_ptr->depth == UTUMNO_FORGE_DEPTH
+            || get_check_stairs_near(y, x, "Are you sure you wish to ascend? "))
             do_cmd_go_up();
     }
 
@@ -3523,8 +3529,13 @@ void do_cmd_alter(void)
     {
         /* The stairs command charges only after its own legality checks. */
         p_ptr->energy_use = 0;
-        /* Descend */
-        if (get_check_near(y, x, "Are you sure you wish to descend? "))
+        p_ptr->previous_action[0] = previous_action;
+        /* On the throne level, let the command check the seal and ask
+         * about the one-way shaft exactly once. */
+        if (p_ptr->depth == MORGOTH_DEPTH
+            || get_check_stairs_near(y, x, p_ptr->depth == UTUMNO_DEPTH
+                ? "Climb down the ladder to the lost forge?"
+                : "Are you sure you wish to descend? "))
             do_cmd_go_down();
     }
 

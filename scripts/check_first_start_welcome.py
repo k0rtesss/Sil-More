@@ -135,8 +135,11 @@ int __wrap_ui_question_ask_overlay(cptr title, cptr desc,
         return choose(TUTORIAL, highlighted);
     }
     assert(count == 3);
-    if (streq(title, "How much would you like to read?"))
+    if (streq(title, "How much would you like to read?")) {
+        assert(streq(desc, option_desc[OPT_minimum_text_mode]));
+        if (!streq(ui_language(), "en")) assert(!streq(ui_text(desc), desc));
         return choose(TEXT, highlighted);
+    }
     assert(streq(title, "Finally, a word about Blitz"));
     return choose(BLITZ, highlighted);
 }
@@ -197,8 +200,12 @@ static void check_completion(int tutorial_choice, tutorial_mode expected_mode,
     };
     assert(play(sequence, N_ELEMENTS(sequence)) && saves == 1);
     expect_settings("fr", "fr", expected_mode, less, blitz, true);
+    assert(lockpick_minigame == !less && chest_trap_minigame == !less);
+    assert(op_ptr->opt[OPT_show_interaction_rolls] == !less);
     sdl_config_load_app_options(settings_path);
     expect_settings("fr", "fr", expected_mode, less, blitz, true);
+    assert(lockpick_minigame == !less && chest_trap_minigame == !less);
+    assert(op_ptr->opt[OPT_show_interaction_rolls] == !less);
     assert(play(sequence, 0) && saves == 1);
 }
 
@@ -225,6 +232,7 @@ static void check_back_and_cancel(void)
         {LANGUAGE, next, -1, "de"},
     };
     assert(!play(sequence, N_ELEMENTS(sequence)) && saves == 0);
+    assert(lockpick_minigame && chest_trap_minigame && op_ptr->opt[OPT_show_interaction_rolls]);
     expect_settings("en", "pl", TUTORIAL_MODE_EXTENDED, false, false, false);
     assert(!SDL_GetPathInfo(settings_path, NULL));
 
@@ -273,11 +281,18 @@ static void check_old_config(void)
     assert(fputs("{\"appOptions\":{\"uiLanguage\":\"de\","
         "\"tutorialLanguage\":\"fr\",\"gameplayTutorialMode\":\"Normal\","
         "\"gameplay\":{\"minimum_text_mode\":true,"
+        "\"lockpick_minigame\":true,\"chest_trap_minigame\":true,"
         "\"load_blitz_by_default\":true}}}", file) >= 0);
     assert(!fclose(file));
     saves = 0;
     sdl_config_load_app_options(settings_path);
     expect_settings("de", "fr", TUTORIAL_MODE_NORMAL, true, true, true);
+    assert(!lockpick_minigame && !chest_trap_minigame && !op_ptr->opt[OPT_show_interaction_rolls]);
+    lockpick_minigame = true;
+    assert(sdl_config_save(settings_path, &config, NULL, 0));
+    sdl_config_load_app_options(settings_path);
+    assert(minimum_text_mode && lockpick_minigame && !chest_trap_minigame);
+    assert(!op_ptr->opt[OPT_show_interaction_rolls]);
     const struct step unused = {0};
     assert(play(&unused, 0) && saves == 0);
 

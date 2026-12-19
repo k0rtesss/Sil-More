@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "achievements.h"
 #include "externs.h"
 #include "log/log.h"
@@ -7,6 +8,7 @@
 #include "supplies.h"
 #include "item_set.h"
 #include "ui/character-dump.h"
+#include "ui/ui-language.h"
 
 /*
  * Handle "p_ptr->notice"
@@ -363,8 +365,9 @@ bool player_try_identify_smithing_object(
     {
         ident(o_ptr);
         {
-            char o_name[80];
+            char o_name[OBJECT_DESC_LOG_SIZE];
             object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+            item_sentence_case(o_name, sizeof(o_name), log_language());
             msg_format("You identify %s.", o_name);
         }
         return true;
@@ -429,8 +432,9 @@ bool player_auto_identify_smithing_object(
     {
         ident(o_ptr);
         {
-            char o_name[80];
+            char o_name[OBJECT_DESC_LOG_SIZE];
             object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+            item_sentence_case(o_name, sizeof(o_name), log_language());
             if (dist > 1)
                 msg_format("You identify %s from afar.", o_name);
             else

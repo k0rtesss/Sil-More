@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "externs.h"
 #include "log/log.h"
 #include "metarun.h"
@@ -79,7 +80,7 @@ void calc_bonuses(void)
         if ((o_ptr->tval == TV_SWORD) || (o_ptr->tval == TV_POLEARM)
             || (o_ptr->tval == TV_HAFTED) || (o_ptr->tval == TV_DIGGING))
         {
-            char o_name[80];
+            char o_name[OBJECT_DESC_LOG_SIZE];
 
             /* Full object description */
             object_desc(o_name, sizeof(o_name), o_ptr, false, 0);

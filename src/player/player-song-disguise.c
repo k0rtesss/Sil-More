@@ -243,7 +243,7 @@ void sing_song_of_disguise(int score)
     for (int i = mon_max - 1; i >= 1; i--)
     {
         monster_type* m_ptr = &mon_list[i];
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
 
         if (!m_ptr->r_idx)
             continue;

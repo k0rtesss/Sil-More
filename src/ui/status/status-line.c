@@ -471,7 +471,7 @@ void prt_state(void)
     {
         attr = TERM_RED;
 
-        SDL_strlcpy(text, ui_text("Entranced!"), sizeof(text));
+        SDL_utf8strlcpy(text, ui_text("Entranced!"), sizeof(text));
     }
 
     /* Searching the Pack */
@@ -484,17 +484,17 @@ void prt_state(void)
     /* Smithing */
     else if (p_ptr->smithing)
     {
-        SDL_strlcpy(text, ui_text("Smithing  "), sizeof(text));
+        SDL_utf8strlcpy(text, ui_text("Smithing  "), sizeof(text));
     }
 
     if (p_ptr->fletching)
     {
-        SDL_strlcpy(text, ui_text("Fletching "), sizeof(text));
+        SDL_utf8strlcpy(text, ui_text("Fletching "), sizeof(text));
     }
     else if (p_ptr->rage)
     {
         attr = TERM_RED;
-        SDL_strlcpy(text, ui_text("Rage      "), sizeof(text));
+        SDL_utf8strlcpy(text, ui_text("Rage      "), sizeof(text));
     }
 
     /* Resting */
@@ -522,13 +522,13 @@ void prt_state(void)
     else if (p_ptr->diseased)
     {
         attr = TERM_ORANGE;
-        SDL_strlcpy(text, status_field_label("Diseased", "Dis", STATUS_STATE_WIDTH), sizeof(text));
+        SDL_utf8strlcpy(text, status_field_label("Diseased", "Dis", STATUS_STATE_WIDTH), sizeof(text));
     }
 
     /* Stealth mode */
     else if (p_ptr->stealth_mode)
     {
-        SDL_strlcpy(text, ui_text("Stealth   "), sizeof(text));
+        SDL_utf8strlcpy(text, ui_text("Stealth   "), sizeof(text));
     }
 
     /* Nothing interesting */
@@ -1204,7 +1204,7 @@ void prt_status_line_compact(void)
     bool state_required = status_state_is_critical(state_long);
 
     char cut_long[64] = "";
-    char cut_short[8] = "";
+    char cut_short[32] = "";
     byte cut_attr = TERM_WHITE;
     if (fold_wounds)
     {
@@ -1224,7 +1224,7 @@ void prt_status_line_compact(void)
     }
 
     char pois_long[64] = "";
-    char pois_short[8] = "";
+    char pois_short[32] = "";
     byte pois_attr = TERM_WHITE;
     if (fold_wounds)
     {
@@ -1288,7 +1288,7 @@ void prt_status_line_compact(void)
     byte depth_attr = status_depth_attr();
 
     char song_long[192] = "";
-    char song_short[12] = "";
+    char song_short[32] = "";
     if (fold_song)
         format_active_songs(song_long, sizeof(song_long), song_short, sizeof(song_short));
 

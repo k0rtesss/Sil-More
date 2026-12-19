@@ -1,6 +1,7 @@
 /* File: object/object-ui-enhanced.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "support/utf8.h"
 #include "externs.h"
@@ -50,10 +51,10 @@ static bool enhanced_menu_format_prompt(char* out, size_t out_size,
     const bool examine_mode = (current_menu_command == 'x');
     const char* context = equipment ? ui_text(" (Equipped)") : ui_text(" (Inventory)");
     const char* action = ui_text(equipment ? "remove" : (examine_mode ? "examine" : "use"));
-    char full[192];
-    char medium[192];
-    char short_form[160];
-    char tiny[128];
+    char full[384];
+    char medium[384];
+    char short_form[384];
+    char tiny[384];
     const char* variants[4];
 
     if (!out || out_size == 0)
@@ -61,8 +62,8 @@ static bool enhanced_menu_format_prompt(char* out, size_t out_size,
 
     if (sdl_touch_only_device_active())
     {
-        char touch_long[96];
-        char touch_mid[64];
+        char touch_long[384];
+        char touch_mid[384];
         const char* touch_variants[3];
 
         /* The callers register tappable tokens by scanning this string for
@@ -798,7 +799,7 @@ comparisons_done:
 
         floor_context_action context_actions[FLOOR_CONTEXT_MAX_ACTIONS];
         object_info_screen_action actions[FLOOR_CONTEXT_MAX_ACTIONS];
-        char prompt[160] = "";
+        char prompt[1024] = "";
         int action_count = floor_context_collect_item_actions(item_index,
             false, true, context_actions,
             (int)N_ELEMENTS(context_actions));
@@ -880,7 +881,7 @@ void show_inven_enhanced(void)
     bool done = false;
     bool saved_hide_cursor = hide_cursor;
     bool saved_cursor = false;
-    char out_val[160];
+    char out_val[1024];
 
     bool use_story_font = story_inventory_enabled();
     story_font_term_state story_state;
@@ -921,13 +922,13 @@ void show_inven_enhanced(void)
     bool include_supplies = !inventory_menu_include_equip && supplies_visible_for_current_filter();
     
     object_type* o_ptr;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     char tmp_val[80];
     
     /* Arrays exactly matching show_inven() - expanded to include floor items */
     int out_index[ENHANCED_MAX_LIST];
     byte out_color[ENHANCED_MAX_LIST];
-    char out_desc[ENHANCED_MAX_LIST][80];
+    char out_desc[ENHANCED_MAX_LIST][OBJECT_DESC_LOG_SIZE];
     bool out_is_floor[ENHANCED_MAX_LIST];  /* Track which entries are floor items */
     bool out_is_supply[ENHANCED_MAX_LIST]; /* Track which entries are supply items */
     
@@ -1008,7 +1009,7 @@ void show_inven_enhanced(void)
 
     if (include_supplies && k < (int)N_ELEMENTS(out_index))
     {
-        char supply_desc[80];
+        char supply_desc[OBJECT_DESC_LOG_SIZE];
         format_supply_summary(supply_desc, sizeof(supply_desc));
         out_index[k] = SUPPLIES_INDEX;
         out_is_floor[k] = false;
@@ -1105,7 +1106,7 @@ void show_inven_enhanced(void)
         int compare_count = 0;
         char compare_label[MAX_COMPARE_LINES][4];
         char compare_prefix[MAX_COMPARE_LINES][20];
-        char compare_desc[MAX_COMPARE_LINES][80];
+        char compare_desc[MAX_COMPARE_LINES][OBJECT_DESC_LOG_SIZE];
         byte compare_attr[MAX_COMPARE_LINES];
         bool compare_has_weight[MAX_COMPARE_LINES];
         int compare_weight[MAX_COMPARE_LINES];
@@ -1232,7 +1233,7 @@ void show_inven_enhanced(void)
                     {
                         compare_obj[idx] = equipped_obj; /* Store for tile display */
                         object_desc_display(compare_desc[idx], sizeof(compare_desc[idx]), equipped_obj, true, 3);
-                        compare_desc[idx][compare_lim] = '\0';
+                        compare_desc[idx][utf8_safe_prefix_len(compare_desc[idx], compare_lim)] = '\0';
                         log_debug("COMPARE SETUP slot=%d: orig_len=%d, compare_lim=%d, truncated='%s'",
                             slot, (int)strlen(compare_desc[idx]), compare_lim, compare_desc[idx]);
                         compare_attr[idx] = weapon_glows(equipped_obj) 
@@ -1250,7 +1251,7 @@ void show_inven_enhanced(void)
                         cptr empty_text = describe_empty_slot(slot);
                         SDL_strlcpy(compare_desc[idx], empty_text, sizeof(compare_desc[idx]));
                         if (compare_lim < (int)sizeof(compare_desc[idx]))
-                            compare_desc[idx][compare_lim] = '\0';
+                            compare_desc[idx][utf8_safe_prefix_len(compare_desc[idx], compare_lim)] = '\0';
                         compare_attr[idx] = TERM_SLATE;
                     }
                 }
@@ -2007,7 +2008,7 @@ void show_equip_enhanced(void)
     bool done = false;
     bool saved_hide_cursor = hide_cursor;
     bool saved_cursor = false;
-    char out_val[160];
+    char out_val[1024];
     bool drop_click_mode = false;
     
     log_debug("show_equip_enhanced: Starting equipment enhanced menu");
@@ -2041,12 +2042,12 @@ void show_equip_enhanced(void)
     
     object_type* o_ptr;
     char tmp_val[80];
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     
     /* Arrays exactly matching show_equip() */
     int out_index[24];        /* Slot numbers of equipped items */
     byte out_color[24];
-    char out_desc[24][80];
+    char out_desc[24][OBJECT_DESC_LOG_SIZE];
     int armour_weight = 0;    /* Total armour weight */
     
     /* Default length (exactly like show_equip) */

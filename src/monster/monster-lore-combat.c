@@ -8,11 +8,37 @@ static cptr recall_comma(void)
     return ui_uses_ideographic_punctuation() ? "、" : ", ";
 }
 
-/* CJK descriptions omit repeated subjects in continuous descriptions. */
+/* Some catalogues use standalone clauses and labels after the opening
+ * description, without repeating the creature as the subject. */
+static bool recall_omits_subject(void)
+{
+    return language_is_cjk(ui_language()) || streq(ui_language(), "uk")
+        || streq(ui_language(), "bg");
+}
+
 static cptr recall_subject(int msex)
 {
-    return language_is_cjk(ui_language())
-        ? "" : ui_text(wd_he[msex]);
+    return recall_omits_subject() ? "" : ui_text(wd_he[msex]);
+}
+
+static void describe_monster_projectile_damage(int attack, int power)
+{
+    int dice;
+
+    switch (attack)
+    {
+    case 96 + 0: dice = 1; break;
+    case 96 + 1: dice = 2; break;
+    case 96 + 2: dice = 6; break;
+    case 96 + 23:
+        text_out_c(TERM_UMBER, format(" (%+d)", power));
+        return;
+    default:
+        return;
+    }
+
+    text_out_c(TERM_UMBER, format(" (%+d, %dd%d)", power, dice,
+        get_sides(attack)));
 }
 
 void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
@@ -87,35 +113,7 @@ void describe_monster_spells(int r_idx, const monster_lore* l_ptr)
             text_out_c(TERM_L_RED, ui_text(vp[n]));
         }
 
-        /* Damage */
-        if (attack > -1)
-        {
-            // RF4_ARROW1
-            if (attack == 96 + 0)
-            {
-                text_out_c(TERM_UMBER,
-                    format(
-                        " (%+d, 1d%d)", r_ptr->spell_power, get_sides(attack)));
-            }
-            // RF4_ARROW2
-            else if (attack == 96 + 1)
-            {
-                text_out_c(TERM_UMBER,
-                    format(
-                        " (%+d, 2d%d)", r_ptr->spell_power, get_sides(attack)));
-            }
-            // GF_BOULDER
-            else if (attack == 96 + 2)
-            {
-                text_out_c(TERM_UMBER,
-                    format(
-                        " (%+d, 6d%d)", r_ptr->spell_power, get_sides(attack)));
-            }
-            else if (attack == 96 + 23)
-            {
-                text_out_c(TERM_UMBER, format(" (%+d)", r_ptr->spell_power));
-            }
-        }
+        describe_monster_projectile_damage(attack, spower);
 
         /* End */
         text_out(ui_sentence_end());
@@ -564,7 +562,32 @@ void describe_monster_attack(
     }
 }
 
-void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
+/* A catalogue may group several verbs under a single noun. Match only
+ * the learned door skills and fall back to the individual phrases. */
+static cptr combined_door_phrase(u32b flags)
+{
+    cptr key;
+    switch (flags & (RF2_OPEN_DOOR | RF2_UNLOCK_DOOR | RF2_BASH_DOOR))
+    {
+        case RF2_OPEN_DOOR | RF2_UNLOCK_DOOR | RF2_BASH_DOOR:
+            key = "open, unlock and bash down doors";
+            break;
+        case RF2_OPEN_DOOR | RF2_UNLOCK_DOOR:
+            key = "open and unlock doors";
+            break;
+        case RF2_OPEN_DOOR | RF2_BASH_DOOR:
+            key = "open and bash down doors";
+            break;
+        case RF2_UNLOCK_DOOR | RF2_BASH_DOOR:
+            key = "unlock and bash down doors";
+            break;
+        default: return NULL;
+    }
+    return ui_text(key) != key ? key : NULL;
+}
+
+void describe_monster_abilities(int r_idx, const monster_lore* l_ptr,
+    bool compact)
 {
     const monster_race* r_ptr = &r_info[r_idx];
 
@@ -636,8 +659,8 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
     if (l_ptr->flags4 & (RF4_RALLY))
         vp[vn++] = "rally foes";
 
-    /* Describe Abilities */
-    if (vn)
+    /* Compact recall already lists these abilities. */
+    if (vn && !compact)
     {
         /* Intro */
         text_out(format("%^s", recall_subject(msex)));
@@ -719,21 +742,24 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
     }
     if (r_ptr->light < 0)
         vp[vn++] = "produce an unnatural darkness";
-    if (l_ptr->flags2 & RF2_FLYING)
+    if (!compact && (l_ptr->flags2 & RF2_FLYING))
         vp[vn++] = "fly over chasms and water without slowing";
-    if (l_ptr->flags2 & RF2_OPEN_DOOR)
+    cptr doors = compact ? NULL : combined_door_phrase(l_ptr->flags2);
+    if (doors)
+        vp[vn++] = doors;
+    else if (!compact && (l_ptr->flags2 & RF2_OPEN_DOOR))
         vp[vn++] = "open doors";
-    if (l_ptr->flags2 & RF2_PASS_DOOR)
+    if (!compact && (l_ptr->flags2 & RF2_PASS_DOOR))
         vp[vn++] = "pass through doors";
-    if (l_ptr->flags2 & RF2_UNLOCK_DOOR)
+    if (!compact && !doors && (l_ptr->flags2 & RF2_UNLOCK_DOOR))
         vp[vn++] = "unlock doors";
-    if (l_ptr->flags2 & RF2_BASH_DOOR)
+    if (!compact && !doors && (l_ptr->flags2 & RF2_BASH_DOOR))
         vp[vn++] = "bash down doors";
-    if (l_ptr->flags2 & RF2_PASS_WALL)
+    if (!compact && (l_ptr->flags2 & RF2_PASS_WALL))
         vp[vn++] = "pass through walls";
-    if (l_ptr->flags2 & RF2_KILL_WALL)
+    if (!compact && (l_ptr->flags2 & RF2_KILL_WALL))
         vp[vn++] = "bore through walls";
-    if (l_ptr->flags2 & RF2_TUNNEL_WALL)
+    if (!compact && (l_ptr->flags2 & RF2_TUNNEL_WALL))
         vp[vn++] = "tunnel through walls";
     if (l_ptr->flags2 & RF2_KILL_BODY)
         vp[vn++] = "destroy weaker monsters";
@@ -768,23 +794,23 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
     }
 
     /* Describe special abilities. */
-    if (l_ptr->flags2 & RF2_INVISIBLE)
+    if (!compact && (l_ptr->flags2 & RF2_INVISIBLE))
     {
         text_out(format(ui_text("%^s is very difficult to see.  "), recall_subject(msex)));
     }
-    if (l_ptr->flags2 & RF2_MULTIPLY)
+    if (!compact && (l_ptr->flags2 & RF2_MULTIPLY))
     {
         text_out(format(ui_text("%^s breeds explosively.  "), recall_subject(msex)));
     }
-    if (l_ptr->flags2 & RF2_REGENERATE)
+    if (!compact && (l_ptr->flags2 & RF2_REGENERATE))
     {
         text_out(format(ui_text("%^s regenerates quickly.  "), recall_subject(msex)));
     }
-    if (l_ptr->flags1 & RF1_NO_CRIT)
+    if (!compact && (l_ptr->flags1 & RF1_NO_CRIT))
     {
         text_out(format(ui_text("%^s cannot be critically hit.  "), recall_subject(msex)));
     }
-    if (l_ptr->flags1 & RF1_RES_CRIT)
+    if (!compact && (l_ptr->flags1 & RF1_RES_CRIT))
     {
         text_out(format(ui_text("%^s is resistant to critical hits.  "), recall_subject(msex)));
     }
@@ -854,7 +880,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
         vp[vn++] = "cold";
 
     /* Describe susceptibilities */
-    if (vn)
+    if (vn && !compact)
     {
         /* Intro */
         text_out(format("%^s", recall_subject(msex)));
@@ -890,7 +916,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
         vp[vn++] = "poison";
 
     /* Describe immunities */
-    if (vn)
+    if (vn && !compact)
     {
         /* Intro */
         text_out(format("%^s", recall_subject(msex)));
@@ -928,7 +954,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
         vp[vn++] = "put to sleep";
 
     /* Describe non-effects */
-    if (vn)
+    if (vn && !compact)
     {
         /* Intro */
         text_out(format("%^s", recall_subject(msex)));
@@ -942,8 +968,7 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr)
             else if (n < vn - 1)
                 text_out(recall_comma());
             else
-                text_out(language_is_cjk(ui_language())
-                    ? recall_comma() : ui_text(" or "));
+                text_out(recall_omits_subject() ? recall_comma() : ui_text(" or "));
 
             /* Dump */
             text_out_c(TERM_YELLOW, ui_text(vp[n]));
@@ -1097,9 +1122,10 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
         {RF2_OPPORTUNIST, "Opportunist"}, {RF2_ZONE_OF_CONTROL, "Zone of Control"},
         {RF2_EXCHANGE_PLACES, "Exchange Places"}, {RF2_RIPOSTE, "Riposte"},
         {RF2_FLANKING, "Flanking"}, {RF2_INVISIBLE, "Invisible"},
-        {RF2_MULTIPLY, "Multiplies"}, {RF2_REGENERATE, "Regenerates"},
+        {RF2_MULTIPLY, "Multiplies rapidly"}, {RF2_REGENERATE, "Regenerates quickly"},
         {RF2_CLOUD_SURROUND, "Damaging cloud"},
-        {RF2_TERRITORIAL, "Territorial"}, {RF2_FLYING, "Flies"},
+        {RF2_TERRITORIAL, "Territorial"},
+        {RF2_FLYING, "fly over chasms and water without slowing"},
         {RF2_OPEN_DOOR, "Opens doors"}, {RF2_UNLOCK_DOOR, "Unlocks doors"},
         {RF2_BASH_DOOR, "Bashes doors"}, {RF2_PASS_DOOR, "Passes doors"},
         {RF2_PASS_WALL, "Passes walls"}, {RF2_KILL_WALL, "Destroys walls"},
@@ -1130,7 +1156,12 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
         text_out(format(ui_text("%d (%d%% of normal)"), speed,
             (extract_energy[speed_index] * 100) / extract_energy[2]));
     if (lore->flags1 & (RF1_RAND_25 | RF1_RAND_50))
+    {
+        int chance = ((lore->flags1 & RF1_RAND_25) ? 25 : 0)
+            + ((lore->flags1 & RF1_RAND_50) ? 50 : 0);
         text_out(ui_text(", erratic"));
+        text_out(format(" (%d%%)", chance));
+    }
     if (live && live->hasted) text_out(ui_text(", hasted"));
     if (live && live->slowed) text_out(ui_text(", slowed"));
     text_out("\n");
@@ -1159,7 +1190,8 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
         effect = compact_blow_effect(blow->effect);
         if (effect)
             text_out(format(ui_uses_ideographic_punctuation() ? "（%s）"
-                : streq(ui_language(), "ko") ? "(%s)" : ": %s",
+                : streq(ui_language(), "ko") ? "(%s)"
+                : recall_omits_subject() ? " — %s" : ": %s",
                 ui_text(effect)));
         attack = blow->att; dice = blow->dd; sides = blow->ds;
         if (live)
@@ -1170,7 +1202,8 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
             if (sides > 0 && live->blow_ds_reduction[i] > 0)
                 sides = MAX(1, sides - live->blow_ds_reduction[i]);
         }
-        if (know_damage(lore, i) || lore_knows_lament_stats(lore))
+        if (know_damage(lore, i) || lore_knows_lament_stats(lore)
+            || lore->tsights == MAX_SHORT || lore->ranged == MAX_UCHAR)
         {
             if (dice > 0 && sides > 0)
                 text_out(format(" (%+d, %dd%d)", attack, dice, sides));
@@ -1184,8 +1217,38 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
             ? ui_text("no physical attacks") : ui_text("unknown"));
     text_out("\n");
 
-    compact_monster_flags("Ranged and spells: ", lore->flags4, ranged,
-        N_ELEMENTS(ranged), TERM_L_RED);
+    text_out_c(TERM_L_BLUE, ui_text("Ranged and spells: "));
+    found = false;
+    for (size_t i = 0; i < N_ELEMENTS(ranged); ++i)
+    {
+        u32b flag = ranged[i].flag;
+        if (!(lore->flags4 & flag)) continue;
+        if (found) text_out(recall_comma());
+        text_out_c(TERM_L_RED, ui_text(ranged[i].label));
+
+        switch (flag)
+        {
+        case RF4_ARROW1:
+            describe_monster_projectile_damage(96 + 0, race->spell_power);
+            break;
+        case RF4_ARROW2:
+            describe_monster_projectile_damage(96 + 1, race->spell_power);
+            break;
+        case RF4_BOULDER:
+            describe_monster_projectile_damage(96 + 2, race->spell_power);
+            break;
+        case RF4_THROW_WEB:
+            describe_monster_projectile_damage(96 + 23, race->spell_power);
+            break;
+        case RF4_BRTH_FIRE: case RF4_BRTH_COLD:
+        case RF4_BRTH_POIS: case RF4_BRTH_DARK:
+            text_out(format(" (%dd4)", race->spell_power));
+            break;
+        }
+        found = true;
+    }
+    if (!found) text_out_c(TERM_SLATE, ui_text("unknown"));
+    text_out("\n");
     text_out_c(TERM_L_BLUE, ui_text("Abilities: "));
     found = false;
     if (race->flags2 & RF2_ELFBANE)

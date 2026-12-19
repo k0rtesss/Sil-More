@@ -217,7 +217,7 @@ void song_duel_learn_target_stats(monster_type* m_ptr, int song)
 
 void song_duel_reveal_target_stats(monster_type* m_ptr, int song)
 {
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
 
@@ -471,7 +471,7 @@ static song_contest_penalties song_duel_apply_contest_penalties(
 
 static void song_duel_finish_monster_loss(monster_type* m_ptr, int song, int song_skill)
 {
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
 
     if (song == SNG_CONTEST)
@@ -583,7 +583,7 @@ bool song_duel_process_contest(int song_skill)
         return false;
     }
 
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
 
     song_duel_learn_target_stats(m_ptr, SNG_CONTEST);
@@ -649,7 +649,7 @@ bool song_duel_process_lament(int song_skill)
         return false;
     }
 
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
 
     song_duel_learn_target_stats(m_ptr, SNG_LAMENT);

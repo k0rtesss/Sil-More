@@ -241,7 +241,7 @@ static void check_turkish_titles(void)
 
 static void check_picker(void)
 {
-    const char *regions[] = {"en", "ja", "ko", "zh", "uk"};
+    const char *regions[] = {"en", "ja", "ko", "zh", "uk", "bg"};
     size_t count;
     const tutorial_locale *locales = tutorial_available_locales(&count);
     for (size_t i = 0; i < N_ELEMENTS(regions); i++) {
@@ -351,6 +351,8 @@ static void capture_pickers(cptr out_dir)
     const struct { cptr code, title, description; } cases[] = {
         {"en", "Interface language", "Choose the language for menus, controls, and status text."},
         {"ru", "Язык интерфейса", "Выберите язык меню, управления и описаний состояний."},
+        {"bg", "Език на интерфейса", "Избери език за менютата, командите и описанията на състоянията."},
+        {"uk", "Мова інтерфейсу", "Виберіть мову меню, керування й описів станів."},
         {"ja", "インターフェースの言語", "メニュー、操作、ステータス表示の言語を選びます。"},
         {"ko", "인터페이스 언어", "메뉴, 조작 및 상태 표시의 언어를 선택합니다."},
         {"zh", "界面语言", "选择菜单、操作和状态文字的语言。"},
@@ -628,6 +630,7 @@ int main(int argc, char **argv)
     sdl_set_present_suppressed(true);
     check_turkish_titles();
     check_sample(view, "ro", "Inițializare și opțiuni", "Ș");
+    check_sample(view, "bg", "Ръце и оръжия", "ѝ");
     check_sample(view, "uk", "Спорядження й зброя", "Ї");
     check_sample(view, "ja", "持ち物と装備", "持");
     check_sample(view, "ko", "소지품과 장비", "품");

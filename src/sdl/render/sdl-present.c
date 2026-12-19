@@ -21,7 +21,7 @@ static left_panel_render_cache g_left_panel_render_cache;
 typedef struct {
     int col, row;
     byte attr;
-    char text[256];
+    char text[UTF8_GRID_ROW_SIZE];
 } menu_grid_run;
 
 static struct {

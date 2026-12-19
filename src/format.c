@@ -6,7 +6,23 @@
 #include <SDL3/SDL.h>
 #include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+
+/* A byte limit can land inside the last UTF-8 character. Inspect just
+ * that character, including for precision fields without a trailing NUL. */
+static size_t complete_prefix(const char* text, size_t len)
+{
+    if (!len || (unsigned char)text[len - 1] < 0x80) return len;
+    size_t start = len - 1;
+    while (start && len - start < 4 && (text[start] & 0xc0) == 0x80)
+        --start;
+    unsigned char lead = (unsigned char)text[start];
+    size_t need = lead >= 0xf0 && lead <= 0xf4 ? 4 :
+        lead >= 0xe0 && lead < 0xf0 ? 3 :
+        lead >= 0xc2 && lead < 0xe0 ? 2 : 1;
+    return len - start < need ? start : len;
+}
 
 /* %^ works on the first non-space character. */
 static void capitalize_initial(char* text)
@@ -130,6 +146,7 @@ size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp)
         /* All done */
         if (!*s || (n == max - 1))
         {
+            if (n == max - 1) n = complete_prefix(buf, n);
             buf[n] = '\0';
             return n;
         }
@@ -245,10 +262,24 @@ size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp)
                 s = format_append_particle(buf, max, &n, s, field);
                 continue;
             }
-            if (aux[q - 1] != 's')
-                aux[q - 1] = 's';
-            (void)snprintf(tmp, sizeof(tmp), aux, arg);
-            break;
+            aux[q - 1] = 's';
+            char* precision = strchr(aux, '.');
+            if (precision)
+            {
+                size_t limit = strtoul(++precision, NULL, 10);
+                size_t len = 0;
+                while (len < limit && arg[len]) ++len;
+                if (len == limit)
+                    snprintf(precision, sizeof(aux) - (size_t)(precision - aux),
+                        "%zus", complete_prefix(arg, len));
+            }
+            /* A padded field can also exceed the numeric scratch buffer. */
+            char* field = buf + n;
+            snprintf(field, max - n, aux, arg);
+            if (do_xtra) capitalize_initial(field);
+            n += strlen(field);
+            s = format_append_particle(buf, max, &n, s, field);
+            continue;
         }
 
         case 'd':

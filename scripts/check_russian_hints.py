@@ -28,7 +28,7 @@ def examples(code):
         "ru": dict(DIST="поодаль (от 14 до 28 клеток)", DIR="к северо-востоку",
                    SITE="тайник", ART="пара сапог", ART_CAP="меч", UNIQUE_TYPE="дракон",
                    SIZEWORD="огромный", PART="естественные пещеры"),
-        "uk": dict(DIST="віддалік (від 14 до 28 клітинок)", DIR="на північний схід",
+        "uk": dict(DIST="віддалік (14–28 кл.)", DIR="на північний схід",
                    SITE="схованка", ART="пара чобіт", ART_CAP="меч", UNIQUE_TYPE="дракон",
                    SIZEWORD="величезний", PART="природні печери"),
         "bg": dict(DIST="по-нататък (от 14 до 28 клетки)", DIR="на североизток",
@@ -99,6 +99,14 @@ static void check_clues(void)
                 fprintf(stderr, "clue %zu in world %d: %s vs %s\n", i, generic,
                     text, clues[i][generic + 1]);
             assert(streq(text, clues[i][generic + 1]));
+            char framed[2048];
+            strnfmt(framed, sizeof(framed),
+                "If you find these bones, listen: %s May you see the sun again.",
+                clues[i][0]);
+            minimum_text_mode = true;
+            hint_text_for_current_platform(framed, text, sizeof(text));
+            assert(streq(text, clues[i][generic + 1]));
+            minimum_text_mode = false;
         }
     }
     /* A multi-part note in an existing save must remain readable after
@@ -109,6 +117,23 @@ static void check_clues(void)
     hint_text_for_current_platform(saved, text, sizeof(text));
     assert(strstr(text, clues[0][1]) && strstr(text, clues[1][1]) && !strstr(text, "warning"));
     ui_set_language("en");
+    minimum_text_mode = true;
+    const char lines[][100] = {"Hint: Forge & Stairs", "Read fast. No time:",
+        "First", "clue.", "More scratched below:", "Second clue.", "Run. Run."};
+    hint_message_meta meta = {.source_y = 17, .source_x = 24}, after;
+    int index = hint_messages_add_for_load(lines, N_ELEMENTS(lines), &meta);
+    hint_message_body_text(index, text, sizeof(text));
+    assert(streq(text, "First clue.\n\nSecond clue."));
+    hint_messages_message_meta(index, &after);
+    assert(after.source_y == 17 && after.source_x == 24);
+    for (size_t i = 0; i < N_ELEMENTS(lines); ++i)
+        assert(streq(hint_messages_message_line(index, i), lines[i]));
+    hint_text_for_current_platform("Unknown old opening. Keep this clue. Old signoff.",
+        text, sizeof(text));
+    assert(streq(text, "Unknown old opening. Keep this clue. Old signoff."));
+    minimum_text_mode = false;
+    hint_message_body_text(index, text, sizeof(text));
+    assert(streq(text, "Read fast. No time: First clue.\n\nMore scratched below: Second clue. Run. Run."));
     hint_text_for_current_platform(saved, text, sizeof(text));
     assert(streq(text, saved));
     printf("%s: %zu archived clue cases in both worlds and English roundtrip PASS\n",
@@ -120,6 +145,9 @@ static void check_clues(void)
 def check_language(language):
     OUT.mkdir(parents=True, exist_ok=True)
     prefix = HARNESS[:HARNESS.index("static const char* guids[]")] + fixture_function("terminal_extra")
+    menu = (ROOT / "src/cmd/ui/cmd-ui-main-menu.c").read_text(encoding="utf-8")
+    prefix += menu[menu.index("static bool hint_message_is_skeleton_body_separator"):
+                   menu.index("static int skeleton_tip_template_count(void)")]
     init = HARNESS[HARNESS.index("int main(int argc,char** argv)"):HARNESS.index("    check_templates();")]
     init = init.replace("assert(argc==3);", "assert(argc==5);")
     cases = ",\n".join("{" + ", ".join(json.dumps(t, ensure_ascii=False) for t in case) + "}"

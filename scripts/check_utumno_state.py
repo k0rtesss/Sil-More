@@ -141,8 +141,8 @@ static void check_options(void)
 {
     assert(OPT_utumno_corridors == 127);
     assert(option_text[OPT_utumno_corridors]);
-    assert(!option_norm[OPT_utumno_corridors]);
-    assert(!op_ptr->opt[OPT_utumno_corridors]); /* actual init_other default */
+    assert(option_norm[OPT_utumno_corridors]);
+    assert(op_ptr->opt[OPT_utumno_corridors]); /* actual init_other default */
     for (int enabled = 0; enabled < 2; ++enabled)
     {
         op_ptr->opt[OPT_utumno_corridors] = enabled;
@@ -157,7 +157,34 @@ static void check_options(void)
         }
     }
     op_ptr->opt[OPT_utumno_corridors] = false;
-    puts("Real options record: initialized default off, .13 false/true, .12 forced off including a stale reserved bit, stream alignment PASS.");
+    puts("Real options record: initialized default on, .13 false/true, .12 forced off including a stale reserved bit, stream alignment PASS.");
+}
+
+static void check_story_options(void)
+{
+    /* A new Tale inherits the default. A continuing Tale keeps its own
+     * selection even when the new-character default changes. */
+    player_other saved = *op_ptr;
+    const int word = OPT_utumno_corridors / 32;
+    const u32b mask = (u32b)1U << (OPT_utumno_corridors % 32);
+    byte initialized = metar.persistent_options_initialized;
+    u32b old = metar.persistent_options[word];
+    metar.persistent_options_initialized = 0;
+    utumno_corridors = option_norm[OPT_utumno_corridors];
+    metarun_load_persistent_settings();
+    assert(utumno_corridors);
+    metar.persistent_options_initialized = 1;
+    metar.persistent_options[word] &= ~mask;
+    utumno_corridors = true;
+    metarun_load_persistent_settings();
+    assert(!utumno_corridors);
+    metar.persistent_options[word] |= mask;
+    metarun_load_persistent_settings();
+    assert(utumno_corridors);
+    metar.persistent_options[word] = old;
+    metar.persistent_options_initialized = initialized;
+    *op_ptr = saved;
+    puts("New Tale default and continuing Tale explicit off/on PASS.");
 }
 
 static void check_dungeon_depths(void)
@@ -316,6 +343,7 @@ def main():
     prefix += '#include "cave/cave-water-flow.h"\n#include "cave/cave-environment.h"\n'
     prefix += '#include "player/player-upkeep-internal.h"\n'
     prefix += '#include "score/score_logic.h"\n'
+    prefix += '#include "metarun.h"\n'
     helpers = ""
     for name in ("decode", "encode", "fresh_map"):
         first = DUNGEON_TESTS.index("static void " + name + "(")
@@ -327,7 +355,7 @@ def main():
     # scent offset helpers that depend on that suite's private plaintext buffer.
     harness += helpers + TESTS + init
     harness += """
-    check_options(); check_flags(); check_dungeon_depths();
+    check_options(); check_story_options(); check_flags(); check_dungeon_depths();
     check_resistance(); check_forbidden_travel(); check_loot_and_score();
     puts("Utumno state integration: PASS.");
     SDL_Quit(); return 0;

@@ -1,7 +1,9 @@
 ﻿/* File: spell/spell-utility.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
+#include "ui/story_font.h"
 #include "object/object-info.h"
 #include "achievements.h"
 #include "externs.h"
@@ -29,28 +31,29 @@ void analyze_weapon_properties(int* count, char s[][200], char t[][1024], bool g
 void display_attributes(char s[][200], char t[][1024], bool good[], int count);
 void identify_revealed_items(bool identify[]);
 
+/* All 64 character traits, every equipment-granted ability, and up to
+ * 128 state/equipment/weapon rows can be reported at once. */
+enum { KNOWLEDGE_MAX_ROWS = 64 + S_MAX * ABILITIES_MAX + 128 };
+typedef struct {
+    char summary[KNOWLEDGE_MAX_ROWS][200];
+    char detail[KNOWLEDGE_MAX_ROWS][1024];
+    bool good[KNOWLEDGE_MAX_ROWS];
+    int count;
+} knowledge_lines;
+
 typedef struct self_knowledge_capture
 {
-    int width;
+    int width; /* UTF-8 byte stride */
+    int target_cols;
     int height;
     byte* attrs;
     char* chars;
-    byte* story;
 } self_knowledge_capture;
 
-static void self_knowledge_capture_free(self_knowledge_capture* capture);
-static bool self_knowledge_capture_build(char s[][200], char t[][1024],
-    bool good[], int count, self_knowledge_capture* capture);
-static bool self_knowledge_capture_reflow(self_knowledge_capture* capture,
-    int width);
-static void self_knowledge_capture_view(self_knowledge_capture* capture);
 static bool render_resistance_summary(const char* text);
 
-static self_knowledge_capture pending_self_knowledge_capture;
-static bool pending_self_knowledge_capture_active = false;
+static knowledge_lines* pending_knowledge;
 static int self_knowledge_defer_display_depth = 0;
-
-#define SELF_KNOWLEDGE_CAPTURE_MARGIN_COLS 4
 
 #define TR1 0
 #define TR2 1
@@ -93,9 +96,9 @@ static void self_knowledge_capture_free(self_knowledge_capture* capture)
 
     mem_free_null(capture->attrs);
     mem_free_null(capture->chars);
-    mem_free_null(capture->story);
 
     capture->width = 0;
+    capture->target_cols = 0;
     capture->height = 0;
 }
 
@@ -112,46 +115,30 @@ void self_knowledge_defer_display_pop(void)
 
 bool self_knowledge_display_pending(void)
 {
-    self_knowledge_capture capture;
-
-    if (!pending_self_knowledge_capture_active)
+    knowledge_lines* lines = pending_knowledge;
+    if (!lines)
         return false;
 
-    capture = pending_self_knowledge_capture;
-    SDL_memset(&pending_self_knowledge_capture, 0,
-        sizeof(pending_self_knowledge_capture));
-    pending_self_knowledge_capture_active = false;
-
-    sdl_push_description_overlay_main_anchor();
-    character_icky++;
-    self_knowledge_capture_view(&capture);
-    character_icky--;
-    sdl_pop_description_overlay_main_anchor();
-
-    self_knowledge_capture_free(&capture);
+    pending_knowledge = NULL;
+    display_attributes(lines->summary, lines->detail, lines->good, lines->count);
+    mem_free(lines);
     return true;
 }
 
 static bool self_knowledge_capture_render_body(char s[][200], char t[][1024],
-    bool good[], int count)
+    bool good[], int count, int cols)
 {
-    int term_wid = 80;
-    int term_hgt = 24;
-    int line = 2;
+    int line, x;
 
-    Term_get_size(&term_wid, &term_hgt);
-    (void)term_hgt;
-    if (term_wid < 20)
-        term_wid = 20;
+    text_out_hook = text_out_to_screen_overlay_mono;
+    text_out_wrap = cols;
+    text_out_indent = 0;
+    Term_gotoxy(0, 0);
+    text_out_c(TERM_L_WHITE + TERM_SHADE, ui_text("Your Attributes:"));
+    Term_locate(&x, &line);
+    line += 2;
 
-    Term_putstr(0, 0, -1, TERM_L_WHITE + TERM_SHADE, ui_text("Your Attributes:"));
-
-    text_out_hook = text_out_to_screen;
     text_out_indent = 1;
-    text_out_wrap = term_wid - 4;
-    if (text_out_wrap < 10)
-        text_out_wrap = 10;
-
     for (int j = 0; j < count; j++)
     {
         int cx;
@@ -185,7 +172,7 @@ static bool self_knowledge_capture_render_body(char s[][200], char t[][1024],
 }
 
 static bool self_knowledge_capture_build(char s[][200], char t[][1024],
-    bool good[], int count, self_knowledge_capture* capture)
+    bool good[], int count, int cols, self_knowledge_capture* capture)
 {
     term scratch;
     term* saved_term = Term;
@@ -194,20 +181,15 @@ static bool self_knowledge_capture_build(char s[][200], char t[][1024],
     int old_indent = text_out_indent;
     bool scratch_ready = false;
     bool success = false;
-    int term_wid = 80;
+    /* Like item and monster recall, allow four bytes per visible cell. */
+    int term_wid = cols * 4 + 1;
     int used_rows;
 
-    if (!capture || !saved_term)
+    if (!capture || !saved_term || cols < 2)
         return false;
 
     SDL_memset(capture, 0, sizeof(*capture));
     SDL_memset(&scratch, 0, sizeof(scratch));
-
-    term_wid = sdl_description_overlay_max_cols();
-    if (term_wid > SELF_KNOWLEDGE_CAPTURE_MARGIN_COLS)
-        term_wid -= SELF_KNOWLEDGE_CAPTURE_MARGIN_COLS;
-    if (term_wid < 20)
-        term_wid = 20;
 
     if (term_init(&scratch, term_wid, MAX(24, count + 4), 16) != 0)
         goto cleanup;
@@ -219,7 +201,7 @@ static bool self_knowledge_capture_build(char s[][200], char t[][1024],
     for (;;)
     {
         Term_clear();
-        if (self_knowledge_capture_render_body(s, t, good, count))
+        if (self_knowledge_capture_render_body(s, t, good, count, cols))
             break;
         if (Term_resize(term_wid, scratch.hgt * 2) != 0)
             goto cleanup;
@@ -229,21 +211,16 @@ static bool self_knowledge_capture_build(char s[][200], char t[][1024],
     if (used_rows < 1)
         used_rows = 1;
 
+    capture->target_cols = cols;
     capture->width = term_wid;
     capture->height = used_rows;
     capture->attrs = mem_alloc_array(capture->width * capture->height, byte);
     capture->chars = mem_alloc_array(capture->width * capture->height, char);
-    capture->story = mem_alloc_array(capture->width * capture->height, byte);
 
     for (int y = 0; y < capture->height; y++)
     {
-        for (int x = 0; x < capture->width; x++)
-        {
-            int idx = y * capture->width + x;
-            capture->attrs[idx] = scratch.scr->a[y][x];
-            capture->chars[idx] = scratch.scr->c[y][x];
-            capture->story[idx] = scratch.scr->story[y][x];
-        }
+        memcpy(capture->attrs + y * term_wid, scratch.scr->a[y], term_wid);
+        memcpy(capture->chars + y * term_wid, scratch.scr->c[y], term_wid);
     }
 
     success = true;
@@ -265,131 +242,15 @@ cleanup:
     return success;
 }
 
-/*
- * The scratch terminal is sized before the SDL popup becomes active.  Some
- * layouts can reserve additional space once the popup is shown, leaving fewer
- * visible columns than the capture contains.  Rewrap each captured row before
- * it is displayed so the overlay never clips text on the right.
- */
-static bool self_knowledge_capture_reflow(self_knowledge_capture* capture,
-    int width)
+static void self_knowledge_capture_view(char s[][200], char t[][1024],
+    bool good[], int count)
 {
-    int max_rows;
-    int out_row = 0;
-    byte* attrs;
-    char* chars;
-    byte* story;
-
-    if (!capture || !capture->attrs || !capture->chars || !capture->story
-        || width < 2 || width >= capture->width)
-    {
-        return false;
-    }
-
-    max_rows = capture->height * (capture->width / (width - 1) + 2);
-    attrs = mem_alloc_array(max_rows * width, byte);
-    chars = mem_alloc_array(max_rows * width, char);
-    story = mem_alloc_array(max_rows * width, byte);
-
-    for (int row = 0; row < max_rows; row++)
-    {
-        for (int col = 0; col < width; col++)
-        {
-            int index = row * width + col;
-
-            attrs[index] = TERM_WHITE;
-            chars[index] = ' ';
-            story[index] = 0;
-        }
-    }
-
-    for (int row = 0; row < capture->height; row++)
-    {
-        int source = row * capture->width;
-        int last = capture->width - 1;
-        int pos = 0;
-        bool first = true;
-
-        while (last >= 0 && capture->chars[source + last] == ' '
-            && capture->story[source + last] == 0)
-        {
-            last--;
-        }
-
-        if (last < 0)
-        {
-            out_row++;
-            continue;
-        }
-
-        while (pos <= last)
-        {
-            int dest_col = first ? 0 : 1;
-            int available = width - dest_col;
-            int end = MIN(pos + available, last + 1);
-            int next = end;
-
-            if (end <= last)
-            {
-                int break_at = -1;
-
-                for (int col = end - 1; col >= pos; col--)
-                {
-                    if (capture->chars[source + col] == ' ')
-                    {
-                        break_at = col;
-                        break;
-                    }
-                }
-
-                if (break_at >= pos)
-                {
-                    end = break_at;
-                    next = break_at + 1;
-                }
-            }
-
-            if (end > pos)
-            {
-                for (int col = pos; col < end; col++)
-                {
-                    int dest = out_row * width + dest_col + col - pos;
-
-                    attrs[dest] = capture->attrs[source + col];
-                    chars[dest] = capture->chars[source + col];
-                    story[dest] = capture->story[source + col];
-                }
-                out_row++;
-            }
-
-            pos = next;
-            while (pos <= last && capture->chars[source + pos] == ' ')
-                pos++;
-            first = false;
-        }
-    }
-
-    mem_free_null(capture->attrs);
-    mem_free_null(capture->chars);
-    mem_free_null(capture->story);
-    capture->attrs = attrs;
-    capture->chars = chars;
-    capture->story = story;
-    capture->width = width;
-    capture->height = out_row;
-
-    return true;
-}
-
-static void self_knowledge_capture_view(self_knowledge_capture* capture)
-{
+    self_knowledge_capture capture = { 0 };
     int scroll = 0;
     bool done = false;
     bool saved_hide_cursor = hide_cursor;
 
-    if (!capture)
-        return;
-
+    if (!Term) return;
     hide_cursor = true;
 
     while (!done)
@@ -442,20 +303,26 @@ static void self_knowledge_capture_view(self_knowledge_capture* capture)
         sdl_description_overlay_clear_footer_actions();
         sdl_description_overlay_add_footer_action(ESCAPE, ui_text("Esc close"));
 
-        if (!sdl_description_overlay_present(capture->attrs, capture->chars,
-                NULL, NULL, capture->story, NULL, capture->width,
-                capture->height,
-                capture->width, scroll, true, &visible_rows, &max_scroll))
+        /* Measure with the current controls in place, including when a gem
+         * was used in another menu. Rebuild from unwrapped text on resize. */
+        int cols = sdl_description_overlay_capture_cols(Term->wid, true);
+        cols = MAX(2, cols);
+        if (cols != capture.target_cols)
         {
-            break;
+            if (capture.chars)
+            {
+                sdl_description_overlay_clear();
+                self_knowledge_capture_free(&capture);
+                continue;
+            }
+            if (!self_knowledge_capture_build(s, t, good, count, cols, &capture))
+                break;
         }
 
-        if (self_knowledge_capture_reflow(capture,
-                sdl_description_overlay_visible_cols()))
-        {
-            scroll = 0;
-            continue;
-        }
+        if (!sdl_description_overlay_present(capture.attrs, capture.chars,
+                NULL, NULL, NULL, NULL, capture.width, capture.height,
+                capture.target_cols, scroll, true, &visible_rows, &max_scroll))
+            break;
 
         if (scroll < 0)
             scroll = 0;
@@ -535,6 +402,7 @@ static void self_knowledge_capture_view(self_knowledge_capture* capture)
     }
 
     sdl_description_overlay_clear();
+    self_knowledge_capture_free(&capture);
     sdl_description_overlay_clear_footer_actions();
     sdl_description_overlay_set_footer_gap(false);
     sdl_description_overlay_set_footer(NULL, false);
@@ -1029,10 +897,6 @@ static bool render_resistance_summary(const char* text)
     if (!list[0])
         return false;
 
-    text_out_hook = text_out_to_screen;
-    text_out_indent = 1;
-    text_out_wrap = Term->wid - 4;
-
     /* Parse the canonical list first. Translated names may contain
      * spaces or punctuation and must not determine a resistance's color. */
     text_out_c(TERM_WHITE, prefix == prefix_resist ? ui_text("Resists: ")
@@ -1089,14 +953,6 @@ void self_knowledge(void)
     u32b f2 = 0L, f3 = 0L;
     object_type* o_ptr;
 
-    /* All 64 character traits, every equipment-granted ability, and up to
-     * 128 state/equipment/weapon rows can be reported at once. */
-    enum { MAX_ROWS = 64 + S_MAX * ABILITIES_MAX + 128 };
-    typedef struct {
-        char summary[MAX_ROWS][200];
-        char detail[MAX_ROWS][1024];
-        bool good[MAX_ROWS];
-    } knowledge_lines;
     knowledge_lines* lines = mem_alloc(knowledge_lines);
     if (!lines)
     {
@@ -1128,7 +984,7 @@ void self_knowledge(void)
     }
 
     // Initialize arrays
-    for (j = 0; j < MAX_ROWS; j++) {
+    for (j = 0; j < KNOWLEDGE_MAX_ROWS; j++) {
         s[j][0] = '\0';
         t[j][0] = '\0';
         good[j] = true;
@@ -1250,7 +1106,10 @@ void self_knowledge(void)
         cptr cpower = ui_effect_text(cu_text + c->power);
 
         strnfmt(s[i], sizeof(s[i]), ui_text("A shadow upon you: %s"), cname);
-        strnfmt(t[i], sizeof(t[i]), "%s  %s", cdesc, cpower);
+        if (minimum_text_mode && cpower[0])
+            SDL_utf8strlcpy(t[i], cpower, sizeof(t[i]));
+        else
+            strnfmt(t[i], sizeof(t[i]), "%s  %s", cdesc, cpower);
         good[i] = false;
         i++;
         CURSE_SEEN_SET(pick);
@@ -1541,12 +1400,22 @@ void self_knowledge(void)
         }
     }
 
-    // Display the information
-    display_attributes(s, t, good, i);
+    /* A gem used from Supplies is shown after that menu closes. Retain the
+     * report until its actual popup width is known. */
+    if (self_knowledge_defer_display_depth > 0)
+    {
+        mem_free_null(pending_knowledge);
+        lines->count = i;
+        pending_knowledge = lines;
+    }
+    else
+    {
+        display_attributes(s, t, good, i);
+        mem_free(lines);
+    }
 
     // Identify items that revealed information
     identify_revealed_items(identify);
-    mem_free(lines);
 }
 
 // Helper function to analyze weapon properties
@@ -1637,38 +1506,13 @@ void analyze_weapon_properties(int* count, char s[][200], char t[][1024], bool g
 // Helper function to display attributes with scrolling.
 void display_attributes(char s[][200], char t[][1024], bool good[], int count)
 {
-    self_knowledge_capture capture;
-
-    SDL_memset(&capture, 0, sizeof(capture));
     ui_menu_click_clear();
     ui_scroll_area_clear();
-
     sdl_push_description_overlay_main_anchor();
-
-    if (!self_knowledge_capture_build(s, t, good, count, &capture))
-    {
-        sdl_pop_description_overlay_main_anchor();
-        return;
-    }
-
-    if (self_knowledge_defer_display_depth > 0)
-    {
-        if (pending_self_knowledge_capture_active)
-            self_knowledge_capture_free(&pending_self_knowledge_capture);
-        pending_self_knowledge_capture = capture;
-        pending_self_knowledge_capture_active = true;
-        sdl_pop_description_overlay_main_anchor();
-        ui_menu_click_clear();
-        ui_scroll_area_clear();
-        return;
-    }
-
     character_icky++;
-    self_knowledge_capture_view(&capture);
+    self_knowledge_capture_view(s, t, good, count);
     character_icky--;
-
     sdl_pop_description_overlay_main_anchor();
-    self_knowledge_capture_free(&capture);
     ui_menu_click_clear();
     ui_scroll_area_clear();
 }
@@ -1687,7 +1531,7 @@ void identify_revealed_items(bool identify[])
 
             if (!object_known_p(o_ptr))
             {
-                char o_short_name[80], o_full_name[80];
+                char o_short_name[OBJECT_DESC_LOG_SIZE], o_full_name[OBJECT_DESC_LOG_SIZE];
 
                 object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
                 ident(o_ptr);

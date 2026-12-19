@@ -1,6 +1,7 @@
 /* File: birth/birth-setup.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "achievements.h"
 #include "birth/birth-internal.h"
 
@@ -421,7 +422,7 @@ static void give_start_items(const start_item *list)
 
         if (carry_slot == SUPPLIES_INDEX)
         {
-            char name[80];
+            char name[OBJECT_DESC_LOG_SIZE];
             object_desc(name, sizeof(name), &carry_obj, true, 3);
             char label = supplies_label_char();
             if (!label)

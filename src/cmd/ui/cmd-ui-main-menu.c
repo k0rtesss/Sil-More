@@ -1380,45 +1380,12 @@ static void log_history_wrapped_entry_text(int filter, int idx, char* out,
 static bool log_history_wrap_next(cptr* cursor, int width, char* line,
     size_t size, bool terminal_bytes)
 {
-    cptr text = *cursor;
-    int take = 0, cols = 0, space = -1;
-    if (!text || !*text || size < 2) return false;
-    width = MAX(1, width - 1);
-    while (text[take] && text[take] != '\n')
-    {
-        int bytes = utf8_sequence_len(text + take);
-        /* Combat and the plain terminal store one byte per cell. The SDL
-         * menu grid positions prose by displayed columns instead. */
-        int cells = terminal_bytes ? bytes : utf8_display_width_n(text + take, bytes);
-        if (cols + cells > width) break;
-        if (text[take] == ' ') space = take;
-        take += bytes;
-        cols += cells;
-    }
-    if (text[take] && text[take] != '\n' && text[take] != ' ')
-    {
-        /* A turn and depth may be the only spaces in an entire note.
-         * Keep its first words on that row whenever they fit. */
-        if (!terminal_bytes)
-            take = utf8_wrap_boundary(text, (int)strlen(text), take, space);
-        else if (space > 0)
-            take = space;
-    }
-    if (!take && text[take] != '\n') take = utf8_sequence_len(text);
-    int copy = MIN(take, (int)size - 1);
-    copy = utf8_safe_prefix_len(text, copy);
-    memcpy(line, text, copy);
-    line[copy] = '\0';
-    text += take;
-    if (*text == '\n') ++text;
-    else while (*text == ' ') ++text;
-    *cursor = text;
-    return true;
+    return utf8_wrap_next(cursor, width - 1, line, size, terminal_bytes);
 }
 
 static int log_history_wrapped_entry_rows(int filter, int idx, int width)
 {
-    char text[1024];
+    char text[MESSAGE_BUF / 4];
     byte attr;
 
     log_history_wrapped_entry_text(filter, idx, text, sizeof(text), &attr);
@@ -1631,12 +1598,10 @@ static void do_cmd_hint_quest_menu(hint_quest_page initial_page,
  * session is ended via quit_to_menu so the engine comes back up in Blitz mode
  * (see blitz_launch_requested() handling in initial_menu() and close_game()).
  */
-static void main_menu_blitz_text_line(int* row, int wrap, byte attr, cptr text)
+static void main_menu_blitz_text_line(int* row, int wrap, bool grid,
+    byte attr, cptr text)
 {
-    text = ui_text(text);
-    Term_gotoxy(2, *row);
-    text_out_c(attr, text);
-    *row += count_wrapped_lines(text, wrap, 2) + 1;
+    *row += menu_text_wrap(grid, 2, *row, wrap - 2, attr, ui_text(text)) + 1;
 }
 
 static void main_menu_blitz_intro_mobile_build(void)
@@ -1708,10 +1673,23 @@ static bool main_menu_blitz_confirm_mobile(void)
         { 'y', ui_text("Yes, save and switch"), TERM_L_GREEN, false },
         { 'n', ui_text("No, return to tale"), TERM_WHITE, false }
     };
-    main_menu_blitz_intro_mobile_build();
-    if (!main_menu_mobile_book_wait()) return false;
+    char compact_description[2048];
+    cptr description = ui_text("Save your story game and switch to Blitz now?");
+    if (minimum_text_mode)
+    {
+        strnfmt(compact_description, sizeof(compact_description), "%s\n\n%s\n\n%s",
+            ui_text("Blitz keeps its own separate character and score files, so your tale character stays safe and can be resumed at any time."),
+            ui_text("If you already have a living Blitz character, it will be resumed."),
+            description);
+        description = compact_description;
+    }
+    else
+    {
+        main_menu_blitz_intro_mobile_build();
+        if (!main_menu_mobile_book_wait()) return false;
+    }
     return ui_question_ask_overlay(ui_text("Switch to Blitz?"),
-        ui_text("Save your story game and switch to Blitz now?"),
+        description,
         choices, N_ELEMENTS(choices), UI_QUESTION_GLOBAL,
         UI_QUESTION_GLOBAL, 1) == 0;
 }
@@ -1745,7 +1723,8 @@ static void do_cmd_start_blitz(void)
     screen_push_touch_pane_hidden();
     sdl_push_terminal_menu_scale_for(SDL_MENU_FONT_BIRTH);
 
-    if (get_sdl_menu_bigger_font() && sdl_touch_only_device_active())
+    if (minimum_text_mode
+        || (get_sdl_menu_bigger_font() && sdl_touch_only_device_active()))
         confirmed = main_menu_blitz_confirm_mobile();
     else
     {
@@ -1756,30 +1735,32 @@ static void do_cmd_start_blitz(void)
         if (hgt < 1)
             hgt = 24;
 
-        wrap = MAX(20, wid - 4);
-        c_put_str(TERM_YELLOW, ui_text("Blitz Mode"), row, MAX((wid - (int)strlen(ui_text("Blitz Mode"))) / 2, 0));
+        bool grid = sdl_menu_grid_text_reset(true);
+        cptr title = ui_text("Blitz Mode");
+        int length = (int)strlen(title);
+        if (grid)
+            length = utf8_display_width_n(title, length);
+        menu_text_put(grid, MAX((wid - length) / 2, 0), row, TERM_YELLOW, title);
         row += 2;
+        wrap = wid - 4;
 
-        text_out_hook = text_out_to_screen;
-        text_out_wrap = wrap;
-        text_out_indent = 2;
-
-        main_menu_blitz_text_line(&row, wrap, TERM_L_WHITE,
+        main_menu_blitz_text_line(&row, wrap, grid, TERM_L_WHITE,
             "Blitz is a self-contained run, played entirely apart from your "
             "tale.");
-        main_menu_blitz_text_line(&row, wrap, TERM_WHITE,
+        main_menu_blitz_text_line(&row, wrap, grid, TERM_WHITE,
             "Use it to play outside of your metaprogress, or to practise freely: "
             "nothing you do in Blitz touches your normal tale, saves or score.");
-        main_menu_blitz_text_line(&row, wrap, TERM_WHITE,
+        main_menu_blitz_text_line(&row, wrap, grid, TERM_WHITE,
             "Blitz keeps its own separate character and score files, so your tale "
             "character stays safe and can be resumed at any time.");
-        main_menu_blitz_text_line(&row, wrap, TERM_WHITE,
+        main_menu_blitz_text_line(&row, wrap, grid, TERM_WHITE,
             "If you already have a living Blitz character, it will be resumed.");
-        main_menu_blitz_text_line(&row, wrap, TERM_SLATE,
+        main_menu_blitz_text_line(&row, wrap, grid, TERM_SLATE,
             "Switching to Blitz will save your current tale game first.");
 
         Term_fresh();
         confirmed = get_check_lower(ui_text("Save your story game and switch to Blitz now? "));
+        sdl_menu_grid_text_reset(false);
     }
 
     if (!confirmed)
@@ -2184,14 +2165,11 @@ static void hint_message_body_text(int index, char* out, size_t out_sz)
             skipped_title = true;
             continue;
         }
-        if (out[0])
-        {
-            SDL_strlcat(out,
-                hint_message_is_skeleton_body_separator(line)
-                    ? "\n\n" : " ",
-                out_sz);
-        }
-        SDL_strlcat(out, line, out_sz);
+        bool separator = hint_message_is_skeleton_body_separator(line);
+        if (out[0] && out[strlen(out) - 1] != '\n')
+            SDL_strlcat(out, separator ? "\n\n" : " ", out_sz);
+        if (!minimum_text_mode || !separator)
+            SDL_strlcat(out, line, out_sz);
     }
 
     hint_text_for_current_platform(out, platform_text, sizeof(platform_text));
@@ -3470,7 +3448,7 @@ void do_cmd_messages_with_filter(int initial_filter)
 
     int i, j, n;
     int wid, hgt;
-    char prompt[160];
+    char prompt[512];
 
     char shower[80];
     char finder[80];
@@ -3580,7 +3558,7 @@ void do_cmd_messages_with_filter(int initial_filter)
         /* Dump log entries */
         for (j = 0; (i + j < n); j++)
         {
-            char wrapped_text[1024];
+            char wrapped_text[MESSAGE_BUF / 4];
             byte wrapped_attr;
             int wrapped_rows = log_history_wrapped_entry_rows(filter,
                 i + j, wid);
@@ -3623,7 +3601,7 @@ void do_cmd_messages_with_filter(int initial_filter)
         log_history_draw_filters(filter, hover_filter, wid);
 
         {
-            char full[128], compact[48];
+            char full[256], compact[48];
             cptr label = log_history_filter_label(filter);
             strnfmt(full, sizeof(full), ui_text("Log (%s, %d-%d of %d)"),
                 label, range_first, range_last, n);
@@ -3641,10 +3619,10 @@ void do_cmd_messages_with_filter(int initial_filter)
                 char prev_label[16];
                 char next_label[16];
                 char back_label[16];
-                char prompt_full[160];
-                char prompt_mid[128];
-                char prompt_short[80];
-                char prompt_compact[80];
+                char prompt_full[sizeof(prompt)];
+                char prompt_mid[sizeof(prompt)];
+                char prompt_short[sizeof(prompt)];
+                char prompt_compact[sizeof(prompt)];
                 const char* variants[4];
 
                 controller_prompt_label(steamdeck_prev_page_key(), "L1",
@@ -3857,18 +3835,13 @@ void do_cmd_messages_with_filter(int initial_filter)
             /* Scan log entries */
             for (z = i + 1; z < n; z++)
             {
-                char search_text[1024];
+                char search_text[MESSAGE_BUF / 4];
 
                 if (notes_mode)
                 {
-                    const log_history_note_line* nl =
-                        &log_history_note_lines[z];
-                    int len = nl->len;
-
-                    if (len > (int)sizeof(search_text) - 1)
-                        len = (int)sizeof(search_text) - 1;
-                    memcpy(search_text, nl->text, len);
-                    search_text[len] = '\0';
+                    byte attr;
+                    log_history_wrapped_entry_text(filter, z, search_text,
+                        sizeof(search_text), &attr);
                 }
                 else
                 {

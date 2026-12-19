@@ -1,6 +1,7 @@
 #include "angband.h"
 #include "externs.h"
 #include "monster/monster-social.h"
+#include "ui/ui-language.h"
 #include "monster/monster-routine.h"
 #include "monster/monster-senses.h"
 #include "monster/monster-ai.h"
@@ -293,7 +294,7 @@ static void attack(monster_type* m, int victim, int b)
     monster_type* n = &mon_list[victim];
     const monster_race* r = &r_info[n->r_idx];
     const monster_blow* blow = &r_info[m->r_idx].blow[b];
-    char attacker[80], defender[80];
+    char attacker[MONSTER_DESC_SIZE], defender[MONSTER_DESC_SIZE];
     bool visible = m->ml && n->ml;
     m->visual_facing_dir = rough_direction(m->fy, m->fx, n->fy, n->fx);
     m->previous_action[0] = ACTION_MISC;
@@ -320,7 +321,10 @@ static void attack(monster_type* m, int victim, int b)
     if (visible)
     {
         monster_desc(attacker, sizeof(attacker), m, 0);
-        monster_desc(defender, sizeof(defender), n, 0);
+        /* Bulgarian names the defender as a direct object. The Russian
+         * and Ukrainian translations give it a separate subject clause. */
+        monster_desc(defender, sizeof(defender), n,
+            streq(log_language(), "bg") ? MDESC_OBJE : 0);
         msg_format(hit ? "%^s strikes %s." : "%^s misses %s.", attacker, defender);
     }
     /* Even a miss wakes a sleeper. ALERTNESS_ALERT means noticing the player
@@ -395,9 +399,9 @@ static void social_message(monster_type* m, const monster_type* n, const char* f
 {
     if (m->ml && n->ml)
     {
-        char a[80], b[80];
+        char a[MONSTER_DESC_SIZE], b[MONSTER_DESC_SIZE];
         monster_desc(a, sizeof(a), m, 0);
-        monster_desc(b, sizeof(b), n, 0);
+        monster_desc(b, sizeof(b), n, streq(log_language(), "bg") ? MDESC_OBJE : 0);
         msg_format(format, a, b);
     }
     p_ptr->window |= PW_MONLIST | PW_MONSTER;

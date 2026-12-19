@@ -200,6 +200,14 @@ cptr major_blessing_detail_desc(int idx)
 {
     const major_blessing_type *def = major_blessing_def(idx);
     if (!def || !mb_text || !def->detail_desc) return NULL;
+    if (minimum_text_mode) {
+        switch (def->effect) {
+        case METARUN_MAJOR_EFFECT_SUPPLY_LIMIT:
+            return ui_text("Cache limit raised to 50 lbs.");
+        case METARUN_MAJOR_EFFECT_START_ARTIFACT:
+            return ui_text("Heroes begin with an artefact.");
+        }
+    }
     return ui_story_text(mb_text + def->detail_desc);
 }
 

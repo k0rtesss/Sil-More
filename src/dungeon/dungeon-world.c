@@ -1,6 +1,7 @@
 /* File: dungeon/dungeon-world.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "achievements.h"
 #include "cave/cave-environment.h"
 #include "cave/cave-events.h"
@@ -247,7 +248,7 @@ void scan_artifacts_near_player(void)
                     /* Optional: log for debugging */
                     if (cheat_peek)
                     {
-                        char o_name[80];
+                        char o_name[OBJECT_DESC_LOG_SIZE];
                         object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
                         msg_format("Artifact marked as seen: %s", o_name);
                     }
@@ -349,9 +350,12 @@ void process_world(void)
     if (bones_selector)
         was_ghost = true;
 
-    /* Vastly more wandering monsters during the endgame when you have 2 or 3
-     * Silmarils */
-    if (silmarils_possessed() >= 2)
+    /* Utumno's only stairs are the hoist and the King's private passage.
+     * Leave them clear of random reinforcements, even during the escape.
+     * Deliberate summoning and the Haunted curse still work. */
+    bool wandering = p_ptr->depth != UTUMNO_DEPTH
+        && p_ptr->depth != UTUMNO_FORGE_DEPTH;
+    if (wandering && silmarils_possessed() >= 2)
     {
         int percent = (p_ptr->cur_map_hgt * p_ptr->cur_map_wid)
             / (PANEL_HGT * PANEL_WID_FIXED);
@@ -364,7 +368,7 @@ void process_world(void)
     }
 
     /* Check for normal wandering monster generation */
-    else if (one_in_(MAX_M_ALLOC_CHANCE))
+    else if (wandering && one_in_(MAX_M_ALLOC_CHANCE))
     {
         /* Make a new monster */
         (void)alloc_monster(true, false);

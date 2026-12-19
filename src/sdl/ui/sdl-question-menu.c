@@ -504,7 +504,7 @@ static int sdl_question_menu_split_columns(cptr text,
             size_t column_length = i - start;
 
             if (column_length >= SDL_QUESTION_MENU_TEXT_LEN)
-                column_length = SDL_QUESTION_MENU_TEXT_LEN - 1;
+                column_length = utf8_safe_prefix_len(text + start, SDL_QUESTION_MENU_TEXT_LEN - 1);
             memcpy(columns[count], text + start, column_length);
             columns[count][column_length] = '\0';
             count++;
@@ -525,7 +525,8 @@ static int sdl_question_menu_display_columns(cptr text, bool compact,
     if (get_sdl_menu_bigger_font() && compact && count > 1) {
         for (int column = 1; column < count; column++) {
             SDL_strlcat(columns[0], "  ", SDL_QUESTION_MENU_TEXT_LEN);
-            SDL_strlcat(columns[0], columns[column], SDL_QUESTION_MENU_TEXT_LEN);
+            size_t used = strlen(columns[0]);
+            SDL_utf8strlcpy(columns[0] + used, columns[column], SDL_QUESTION_MENU_TEXT_LEN - used);
         }
         return 1;
     }
@@ -2170,7 +2171,7 @@ void sdl_question_menu_set_desc(cptr text)
     sdl_question_menu_reset_description();
     g_question_full_description = text ? SDL_strdup(text) : NULL;
 
-    SDL_strlcpy(g_question_menu.desc, text ? text : "",
+    SDL_utf8strlcpy(g_question_menu.desc, text ? text : "",
         sizeof(g_question_menu.desc));
     g_state.need_present = true;
 }
@@ -2198,7 +2199,7 @@ static void sdl_question_menu_add_entry_aux(int choice, cptr letter,
         entry->has_icon = true;
     }
     SDL_strlcpy(entry->letter, letter ? letter : "", sizeof(entry->letter));
-    SDL_strlcpy(entry->text, text, sizeof(entry->text));
+    SDL_utf8strlcpy(entry->text, text, sizeof(entry->text));
     g_state.need_present = true;
 }
 
@@ -2218,7 +2219,7 @@ void sdl_question_menu_add_button(int choice, cptr text, byte attr)
     memset(button, 0, sizeof(*button));
     button->choice = choice;
     button->text_attr = attr;
-    SDL_strlcpy(button->text, text, sizeof(button->text));
+    SDL_utf8strlcpy(button->text, text, sizeof(button->text));
     g_state.need_present = true;
 }
 
@@ -2375,7 +2376,7 @@ void sdl_question_menu_set_help(cptr text)
     g_question_full_description = text ? SDL_strdup(text) : NULL;
 
     g_question_menu.help_mode = true;
-    SDL_strlcpy(g_question_menu.desc, text ? text : "",
+    SDL_utf8strlcpy(g_question_menu.desc, text ? text : "",
         sizeof(g_question_menu.desc));
     g_state.need_present = true;
 }

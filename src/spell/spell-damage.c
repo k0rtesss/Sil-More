@@ -1,6 +1,7 @@
 ﻿/* File: spell/spell-damage.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "achievements.h"
 #include "monster/monster-ai.h"
 #include "externs.h"
@@ -15,7 +16,7 @@
 
 void attempt_to_cheat_death(void)
 {
-    char o_name[512];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     /* Scan the equipment */
     for (int i = INVEN_WIELD; i < INVEN_TOTAL; i++)
@@ -425,7 +426,7 @@ typedef struct elemental_item_debug_info
     double stack_factor;
     bool acid_roll_made;
     int acid_roll;
-    char selected_name[512];
+    char selected_name[OBJECT_DESC_LOG_SIZE];
     cptr outcome;
 } elemental_item_debug_info;
 
@@ -1159,6 +1160,21 @@ static void elemental_describe_quantity(char* buf, size_t buf_size,
     object_copy(&desc_obj, candidate->o_ptr);
     desc_obj.number = (byte)amount;
     object_desc(buf, buf_size, &desc_obj, false, 3);
+    /* The log supplies the numeral separately. Use the same lower case
+     * as the counted item name, preserving named artefacts. */
+    if ((candidate->o_ptr->number > 1 || streq(log_language(), "bg"))
+        && !desc_obj.name1 && language_is_cyrillic(item_language())
+        && streq(item_language(), log_language()))
+        item_lowercase_initial(buf, buf_size);
+}
+
+static void elemental_describe_single_loss(char* buf, size_t size,
+    const elemental_item_candidate* candidate)
+{
+    /* English "one of your potions" names the original stack. The three
+     * Cyrillic catalogues count the single affected item directly. */
+    int count = language_is_cyrillic(log_language()) ? 1 : candidate->o_ptr->number;
+    elemental_describe_quantity(buf, size, candidate, count);
 }
 
 static void elemental_format_item_message(char* text, size_t size,
@@ -1259,7 +1275,7 @@ static void elemental_remove_quantity_from_candidate(
 static void elemental_destroy_candidate_quantity(
     const elemental_item_candidate* candidate, int attack_type, int amount)
 {
-    char o_name[512];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     int original_number;
 
     if (!candidate || !candidate->o_ptr || (amount <= 0))
@@ -1629,7 +1645,7 @@ static void elemental_attack_affect_multiple_items(int attack_type,
     {
         elemental_item_candidate candidate;
         int amount;
-        char o_name[512];
+        char o_name[OBJECT_DESC_LOG_SIZE];
 
         if (!elemental_select_size_candidate(attack_type, total, &candidate,
                 NULL, NULL, NULL))
@@ -2096,9 +2112,9 @@ static cptr elemental_corrode_candidate(const elemental_item_candidate* candidat
     object_type* source = candidate->o_ptr;
     object_type split;
     int original_number = source->number;
-    char o_name[512];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
-    object_desc(o_name, sizeof(o_name), source, false, 3);
+    elemental_describe_single_loss(o_name, sizeof(o_name), candidate);
 
     if (original_number > 1)
     {
@@ -2161,9 +2177,9 @@ static cptr elemental_destroy_candidate(
     object_type split;
     object_type* target = source;
     int original_number = source->number;
-    char o_name[512];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
-    object_desc(o_name, sizeof(o_name), source, false, 3);
+    elemental_describe_single_loss(o_name, sizeof(o_name), candidate);
 
     if (original_number > 1)
     {
@@ -2925,7 +2941,7 @@ bool apply_disenchant(int mode)
 
     object_kind* k_ptr;
 
-    char o_name[512];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     /* Unused parameter */
     (void)mode;

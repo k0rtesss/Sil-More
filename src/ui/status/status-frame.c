@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "support/utf8.h"
 #include "ui/ui-language.h"
 #include "externs.h"
 #include "log/log.h"
@@ -374,103 +375,6 @@ static int pane_log_display_collect_entries(
     return (count < visible_limit) ? count : visible_limit;
 }
 
-static void display_messages_in_pane(void)
-{
-    int i;
-    int w, h;
-    int x, y;
-
-    Term_get_size(&w, &h);
-
-    for (i = 0; i < h; i++)
-    {
-        byte color = message_color((s16b)i);
-
-        Term_putstr(0, (h - 1) - i, -1, color, message_str((s16b)i));
-        Term_locate(&x, &y);
-        Term_erase(x, y, 255);
-    }
-}
-
-#define PANE_LOG_WRAP_MAX_SEGS 8
-#define PANE_LOG_WRAP_SEG_MAX 96
-
-/*
- * Split a message into segments that each fit `avail` cells, breaking on
- * spaces where possible.  Returns the number of segments produced.
- */
-static int pane_log_wrap_message(cptr msg, int avail,
-    char segs[PANE_LOG_WRAP_MAX_SEGS][PANE_LOG_WRAP_SEG_MAX])
-{
-    int len = msg ? (int)strlen(msg) : 0;
-    int pos = 0;
-    int n = 0;
-
-    if (avail < 1)
-        avail = 1;
-
-    while (pos < len && n < PANE_LOG_WRAP_MAX_SEGS)
-    {
-        int remain = len - pos;
-        int take = (remain <= avail) ? remain : avail;
-        int copy;
-
-        if (take < remain)
-        {
-            /* Prefer to break at the last space inside the window. */
-            for (int k = take; k > 0; k--)
-            {
-                if (msg[pos + k] == ' ')
-                {
-                    take = k;
-                    break;
-                }
-            }
-        }
-
-        copy = take;
-        if (copy >= PANE_LOG_WRAP_SEG_MAX)
-            copy = PANE_LOG_WRAP_SEG_MAX - 1;
-        memcpy(segs[n], msg + pos, copy);
-        segs[n][copy] = '\0';
-        n++;
-
-        pos += take;
-        while (pos < len && msg[pos] == ' ')
-            pos++;
-    }
-
-    return n;
-}
-
-static int pane_log_wrap_message_pixels(cptr msg, int fallback_avail,
-    char segs[PANE_LOG_WRAP_MAX_SEGS][PANE_LOG_WRAP_SEG_MAX])
-{
-    msg = ui_render_text(msg);
-    int offsets[PANE_LOG_WRAP_MAX_SEGS];
-    int lengths[PANE_LOG_WRAP_MAX_SEGS];
-    int nseg;
-
-    nseg = sdl_overlay_log_wrap(msg, PANE_LOG_WRAP_MAX_SEGS, offsets,
-        lengths);
-    if (nseg < 1)
-        return pane_log_wrap_message(msg, fallback_avail, segs);
-
-    for (int i = 0; i < nseg; i++)
-    {
-        int copy = lengths[i];
-
-        if (copy >= PANE_LOG_WRAP_SEG_MAX)
-            copy = PANE_LOG_WRAP_SEG_MAX - 1;
-        if (copy < 0)
-            copy = 0;
-        memcpy(segs[i], msg + offsets[i], copy);
-        segs[i][copy] = '\0';
-    }
-
-    return nseg;
-}
-
 /*
  * Per-row combat-roll tokens for the overlay log, captured independently of the
  * cell grid so the SDL renderer can re-pack the full line in pixels even when
@@ -483,7 +387,7 @@ static int g_pane_log_row_token_count[PANE_LOG_COMBAT_ROW_MAX];
 static bool g_pane_log_row_message_active[PANE_LOG_COMBAT_ROW_MAX];
 static byte g_pane_log_row_message_attr[PANE_LOG_COMBAT_ROW_MAX];
 static char
-    g_pane_log_row_message_text[PANE_LOG_COMBAT_ROW_MAX][PANE_LOG_WRAP_SEG_MAX];
+    g_pane_log_row_message_text[PANE_LOG_COMBAT_ROW_MAX][PANE_LOG_ROW_BYTES];
 
 static void pane_log_row_state_reset(int h)
 {
@@ -493,17 +397,6 @@ static void pane_log_row_state_reset(int h)
         g_pane_log_row_message_active[r] = false;
         g_pane_log_row_message_text[r][0] = '\0';
     }
-}
-
-static void pane_log_store_overlay_message_row(int row, byte attr, cptr text)
-{
-    if (row < 0 || row >= PANE_LOG_COMBAT_ROW_MAX)
-        return;
-
-    g_pane_log_row_message_active[row] = true;
-    g_pane_log_row_message_attr[row] = attr;
-    SDL_strlcpy(g_pane_log_row_message_text[row], text ? text : "",
-        sizeof(g_pane_log_row_message_text[row]));
 }
 
 static void pane_log_mark_overlay_message_row(int row, int margin, byte attr)
@@ -589,52 +482,67 @@ static int pane_log_current_overlay_left_margin(int term_cols)
 #endif
 }
 
-static void display_overlay_messages_in_pane(void)
+/* Keep offsets until we know where to put the first line. Only the overlay
+ * needs to retain copies for later pixel rendering. A plain log stores one
+ * byte per terminal cell, including the bytes of a multibyte character. */
+static int pane_log_display_message(s16b age, int row, int margin, bool overlay)
+{
+    cptr msg = ui_render_text(message_str(age));
+    byte attr = message_color(age);
+    int offsets[PANE_LOG_COMBAT_ROW_MAX], lengths[PANE_LOG_COMBAT_ROW_MAX];
+    int available = MIN(row + 1, PANE_LOG_COMBAT_ROW_MAX);
+    int count = overlay ? sdl_overlay_log_wrap(msg, available, offsets, lengths) : 0;
+    char line[PANE_LOG_ROW_BYTES];
+
+    if (!count)
+    {
+        cptr cursor = msg;
+        while (count < available && cursor && *cursor)
+        {
+            offsets[count] = (int)(cursor - msg);
+            if (!utf8_wrap_next(&cursor, Term->wid - margin, line, sizeof(line), true))
+                break;
+            lengths[count++] = (int)strlen(line);
+        }
+    }
+
+    int top = row - count + 1;
+    for (int i = 0; i < count; i++)
+    {
+        int y = top + i;
+        if (overlay && y < PANE_LOG_COMBAT_ROW_MAX)
+        {
+            g_pane_log_row_message_active[y] = true;
+            g_pane_log_row_message_attr[y] = attr;
+            memcpy(g_pane_log_row_message_text[y], msg + offsets[i], lengths[i]);
+            g_pane_log_row_message_text[y][lengths[i]] = '\0';
+            pane_log_mark_overlay_message_row(y, margin, attr);
+        }
+        else
+        {
+            memcpy(line, msg + offsets[i], lengths[i]);
+            line[lengths[i]] = '\0';
+            Term_putstr(margin, y, lengths[i], attr, line);
+        }
+    }
+    return row - MAX(1, count);
+}
+
+static void display_messages_in_pane(void)
 {
     int w, h;
-    int margin;
-    int avail;
-    int row;
-    s16b num;
-
+    bool overlay = pane_log_current_term_is_overlay();
     Term_get_size(&w, &h);
     for (int r = 0; r < h; r++)
         Term_erase(0, r, 255);
-    pane_log_row_state_reset(h);
+    if (overlay)
+        pane_log_row_state_reset(h);
 
-    margin = pane_log_current_overlay_left_margin(w);
-    avail = w - margin;
-    if (avail < 1)
-        avail = 1;
-
-    num = message_num();
-    row = h - 1;
-    for (s16b age = 0; (age < num) && (row >= 0); age++)
-    {
-        byte attr = message_color(age);
-        char segs[PANE_LOG_WRAP_MAX_SEGS][PANE_LOG_WRAP_SEG_MAX];
-        int nseg = pane_log_wrap_message_pixels(message_str(age), avail,
-            segs);
-        int top;
-
-        if (nseg < 1)
-        {
-            row--;
-            continue;
-        }
-
-        top = row - nseg + 1;
-        for (int k = 0; k < nseg; k++)
-        {
-            int ry = top + k;
-
-            if (ry < 0 || ry >= h)
-                continue;
-            pane_log_store_overlay_message_row(ry, attr, segs[k]);
-            pane_log_mark_overlay_message_row(ry, margin, attr);
-        }
-        row = top - 1;
-    }
+    int margin = overlay ? pane_log_current_overlay_left_margin(w) : 0;
+    s16b num = message_num();
+    int row = h - 1;
+    for (s16b age = 0; age < num && row >= 0; age++)
+        row = pane_log_display_message(age, row, margin, overlay);
 }
 
 static void display_combined_log_in_pane(int filter)
@@ -642,7 +550,6 @@ static void display_combined_log_in_pane(int filter)
     int w, h;
     int count;
     int margin;
-    int avail;
     bool overlay;
     int row;
 
@@ -668,9 +575,6 @@ static void display_combined_log_in_pane(int filter)
     if (overlay)
         pane_log_row_state_reset(h);
     margin = overlay ? pane_log_current_overlay_left_margin(w) : 0;
-    avail = w - margin;
-    if (avail < 1)
-        avail = 1;
 
     count = pane_log_display_collect_entries(pane_log_display_entries,
         PANE_LOG_DISPLAY_MAX_ENTRIES, h, filter);
@@ -683,40 +587,7 @@ static void display_combined_log_in_pane(int filter)
 
         if (entry->kind == PANE_LOG_DISPLAY_MESSAGE)
         {
-            cptr msg = message_str(entry->message_age);
-            byte attr = message_color(entry->message_age);
-            char segs[PANE_LOG_WRAP_MAX_SEGS][PANE_LOG_WRAP_SEG_MAX];
-            int nseg;
-            int top;
-
-            if (!overlay)
-            {
-                Term_putstr(margin, row, -1, attr, msg ? msg : "");
-                Term_locate(&x, &y);
-                Term_erase(x, y, 255);
-                row--;
-                continue;
-            }
-
-            nseg = pane_log_wrap_message_pixels(msg, avail, segs);
-            if (nseg < 1)
-            {
-                row--;
-                continue;
-            }
-
-            /* Lay the wrapped lines top-to-bottom ending at the current row. */
-            top = row - nseg + 1;
-            for (int k = 0; k < nseg; k++)
-            {
-                int ry = top + k;
-
-                if (ry < 0 || ry >= h)
-                    continue;
-                pane_log_store_overlay_message_row(ry, attr, segs[k]);
-                pane_log_mark_overlay_message_row(ry, margin, attr);
-            }
-            row = top - 1;
+            row = pane_log_display_message(entry->message_age, row, margin, overlay);
         }
         else
         {
@@ -752,10 +623,7 @@ static void display_log_pane_with_filter(int pane, int default_filter)
 
     if (filter == LOG_HISTORY_FILTER_MESSAGES)
     {
-        if (pane_log_current_term_is_overlay())
-            display_overlay_messages_in_pane();
-        else
-            display_messages_in_pane();
+        display_messages_in_pane();
     }
     else if (filter == LOG_HISTORY_FILTER_COMBAT)
     {

@@ -303,6 +303,97 @@ static void show_run_blood_demanded_screen(cptr fallen_names[], int count,
     }
 }
 
+/* Keep the actual outcomes until the survivor and blessing ledgers have
+ * been refreshed. The first failed kinslaying roll ends the sequence. */
+typedef struct run_outcome {
+    bool morgoth;
+    int kept;
+    int stolen;
+    int curses[4];
+    int curse_count;
+    bool kinslaying_checked;
+    cptr victim;
+    int points_before;
+} run_outcome;
+
+static void resolve_run_end(const run_outcome *outcome);
+
+static int tale_win_goal(void)
+{
+    if (runtype_info && metar.type < z_info->rt_max && runtype_info[metar.type].win_con)
+        return runtype_info[metar.type].win_con;
+    return WINCON_SILMARILS;
+}
+
+static void show_compact_outcome(const run_outcome *outcome, int win_goal,
+    int total, int alive, int needed, cptr prompt)
+{
+    char jewels[256], names[768] = "", curses[1024], kin[512], heroes[256], gain[256];
+    cptr blocks[6];
+    byte attrs[6];
+    int count = 0;
+    bool defeat = alive < needed;
+    bool victory = !defeat && total >= win_goal;
+    cptr title = defeat ? ui_text("Tale defeat") : victory ? ui_text("Tale victory")
+        : outcome && outcome->morgoth ? ui_text("Morgoth's illusory defeat") : ui_text("Escaped");
+
+    if (outcome) {
+        strnfmt(jewels, sizeof(jewels),
+            ui_text("Silmarils kept: %d. Stolen: %d. Tale total: %d/%d."),
+            outcome->kept, outcome->stolen, total, win_goal);
+        blocks[count] = jewels;
+        attrs[count++] = TERM_L_GREEN;
+        for (int i = 0; i < outcome->curse_count; ++i) {
+            if (i) SDL_strlcat(names, ", ", sizeof(names));
+            SDL_strlcat(names, curse_display_name(outcome->curses[i]), sizeof(names));
+        }
+        if (names[0]) {
+            strnfmt(curses, sizeof(curses), ui_text("Curses: %s"), names);
+            blocks[count] = curses;
+            attrs[count++] = TERM_L_RED;
+        }
+        if (outcome->kinslaying_checked) {
+            strnfmt(kin, sizeof(kin), ui_text("Kinslaying: %s"),
+                outcome->victim ? outcome->victim : ui_text("None"));
+            blocks[count] = kin;
+            attrs[count++] = outcome->victim ? TERM_L_RED : TERM_WHITE;
+        }
+        int delta = metar.blessing_points - outcome->points_before;
+        if (delta > 0) {
+            strnfmt(gain, sizeof(gain),
+                ui_text(delta == 1 ? "You gain %d blessing point. (%d available)"
+                                   : "You gain %d blessing points. (%d available)"),
+                delta, MAX(0, metar.blessing_points - metar.blessing_points_spent));
+            blocks[count] = gain;
+            attrs[count++] = TERM_L_GREEN;
+        }
+    } else {
+        strnfmt(jewels, sizeof(jewels), "%s: %d/%d", ui_text("Silmarils"), total, win_goal);
+        blocks[count] = jewels;
+        attrs[count++] = victory ? TERM_L_GREEN : TERM_WHITE;
+    }
+    if (outcome || !victory) {
+        strnfmt(heroes, sizeof(heroes), ui_text("Living heroes: %d (need %d).   Deaths: %d."),
+            alive, needed, metar.deaths);
+        blocks[count] = heroes;
+        attrs[count++] = defeat ? TERM_L_RED : TERM_WHITE;
+    }
+    if (victory) {
+        blocks[count] = ui_story_text("(This final trial is yet to be implemented.)");
+        attrs[count++] = TERM_SLATE;
+    }
+
+    screen_save();
+    screen_push_supporting_panes_hidden();
+    screen_push_touch_pane_hidden();
+    Term_clear();
+    metarun_show_poetry_blocks(title, defeat ? TERM_L_RED : TERM_YELLOW,
+        blocks, attrs, NULL, count, prompt, 0, true, true, NULL);
+    screen_pop_touch_pane_hidden();
+    screen_pop_supporting_panes_hidden();
+    screen_load();
+}
+
 void metarun_debug_show_run_summary(int silmarils, int stolen_silmarils,
     bool show_treachery, int kinslaying_attempt)
 {
@@ -330,6 +421,21 @@ void metarun_debug_show_run_summary(int silmarils, int stolen_silmarils,
         kinslaying_failed[kinslaying_attempt - 1] = true;
     }
     kinslaying_occurred = (kinslaying_attempt > 0);
+
+    if (minimum_text_mode) {
+        run_outcome preview = {
+            .kept = final_sils, .stolen = stolen_silmarils,
+            .kinslaying_checked = show_kinslaying,
+            .victim = kinslaying_occurred ? ui_story_text("of a former tale") : NULL,
+            .points_before = metar.blessing_points,
+        };
+        preview.curse_count = metarun_debug_choose_escape_curses(curse_count, preview.curses);
+        int goal = tale_win_goal();
+        int total = MIN(255, metar.silmarils + final_sils);
+        show_compact_outcome(&preview, goal, total, metar.alive_characters,
+            required_survivor_target(goal - final_sils), run_prompt(PROMPT_CONTINUE_GENERIC));
+        return;
+    }
 
     screen_save();
     screen_push_supporting_panes_hidden();
@@ -444,20 +550,22 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
     if (morgoth_victory)
     {
         log_info("Metarun: Morgoth victory branch (sil_count=%d)", sil_count);
-        /* Let the poetry renderer wrap each translated paragraph. Fixed
-         * terminal rows can overwrite the end of the preceding paragraph. */
-        const run_scene_block blocks[] = {
-            { ui_story_text("The illusion of Morgoth lies shattered at your feet."),
-              TERM_WHITE, false },
-            { ui_story_text("From Valinor, the Valar proclaim your impossible triumph and pour out their blessing."),
-              TERM_L_BLUE, false },
-            { ui_story_text("Though the true Dark Enemy waits beyond this trial, three Silmarils are counted to your name."),
-              TERM_L_BLUE, false }
-        };
-        screen_save();
-        show_run_scene("Beyond Fate", TERM_YELLOW, blocks, N_ELEMENTS(blocks),
-            run_prompt(PROMPT_CONTINUE_TALE), 0, true, false, &fast_forward);
-        screen_load();
+        if (!minimum_text_mode) {
+            /* Let the poetry renderer wrap each translated paragraph. Fixed
+             * terminal rows can overwrite the end of the preceding paragraph. */
+            const run_scene_block blocks[] = {
+                { ui_story_text("The illusion of Morgoth lies shattered at your feet."),
+                  TERM_WHITE, false },
+                { ui_story_text("From Valinor, the Valar proclaim your impossible triumph and pour out their blessing."),
+                  TERM_L_BLUE, false },
+                { ui_story_text("Though the true Dark Enemy waits beyond this trial, three Silmarils are counted to your name."),
+                  TERM_L_BLUE, false }
+            };
+            screen_save();
+            show_run_scene("Beyond Fate", TERM_YELLOW, blocks, N_ELEMENTS(blocks),
+                run_prompt(PROMPT_CONTINUE_TALE), 0, true, false, &fast_forward);
+            screen_load();
+        }
 
         byte awarded = (sil_count < 3) ? 3 : sil_count;
         metarun_gain_silmarils(awarded);
@@ -465,24 +573,18 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
                  awarded, (int)metar.silmarils);
         refresh_current_metar_score();
         compute_blessing_pool();
-        announce_blessing_gain(blessing_points_before);
-        blessing_points_before = (metar.blessing_points < 0) ? 0 : metar.blessing_points;
-        check_run_end();
+        run_outcome outcome = {
+            .morgoth = true, .kept = awarded, .points_before = blessing_points_before,
+        };
+        if (!minimum_text_mode)
+            announce_blessing_gain(blessing_points_before);
+        resolve_run_end(minimum_text_mode ? &outcome : NULL);
         metarun_save_persistent_settings();
         save_metaruns();
         return;
     }
     else if (died)
     {
-        log_info("Player died - displaying death narrative");
-        /*****  NEW DEATH-NARRATIVE *****/
-        screen_save();
-        /* A poetic death scene is a self-contained full-screen interlude;
-         * do not leave the live combat/log panes over its text. */
-        screen_push_supporting_panes_hidden();
-        screen_push_touch_pane_hidden();
-        Term_clear();
-
         /* Pick correct sequence number: 0 when Gift-of-Eru fires,
          * otherwise 1-based death counter that was just incremented. */
         byte target_order = has_gift_eru ? 0 : metar.deaths;
@@ -490,24 +592,6 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
         /* Build a pool of candidate story entries.                    */
         int *pool = mem_alloc_array(z_info->st_max, int);
         int pool_sz = 0;
-        if (!pool) {
-            screen_pop_touch_pane_hidden();
-            screen_pop_supporting_panes_hidden();
-            screen_load();                 /* restore game view            */
-            u32b pool_before = metar.fallen_score_total;
-            refresh_current_metar_score();
-            compute_blessing_pool();
-            if (final_score > 0 && metar.fallen_score_total == pool_before) {
-                metar.fallen_score_total += (u32b)final_score;
-                update_blessing_ledger(&metar);
-                (void)sync_current_metarun_slot(false);
-            }
-            announce_blessing_gain(blessing_points_before);
-            blessing_points_before = (metar.blessing_points < 0) ? 0 : metar.blessing_points;
-            check_run_end();
-            save_metaruns();
-            return;
-        }
         for (int i = 0; i < z_info->st_max && pool; i++) {
             story_type *st = &st_info[i];
             if (!st->name)            continue;                /* unused slot   */
@@ -530,9 +614,15 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
             }
         }
 
-        /* Display the chosen fragment with the usual fade-in style.  */
-        if (pool_sz) {
-            story_type *pick = &st_info[ pool[rand_int(pool_sz)] ];
+        /* Keep the same random draw in both modes. Only the presentation
+         * is optional, including its screen save and pane changes. */
+        story_type *pick = pool_sz ? &st_info[pool[rand_int(pool_sz)]] : NULL;
+        pool = mem_free(pool);
+        if (pick && !minimum_text_mode) {
+            screen_save();
+            screen_push_supporting_panes_hidden();
+            screen_push_touch_pane_hidden();
+            Term_clear();
             cptr title = ui_story_text(st_name + pick->name);
             cptr text  = ui_story_text(st_text + pick->text);
             cptr transition_text = ui_story_text(
@@ -542,12 +632,11 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
             metarun_show_poetry_scene(title, TERM_RED, text, TERM_WHITE,
                 transition_text, TERM_L_BLUE,
                 run_prompt(PROMPT_RETURN_MIDDLE_EARTH));
+            screen_pop_touch_pane_hidden();
+            screen_pop_supporting_panes_hidden();
+            screen_load();
         }
 
-        screen_pop_touch_pane_hidden();
-        screen_pop_supporting_panes_hidden();
-        screen_load();                 /* restore game view            */
-        pool = mem_free(pool);
         u32b pool_before = metar.fallen_score_total;
         refresh_current_metar_score();
         compute_blessing_pool();
@@ -557,7 +646,6 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
             (void)sync_current_metarun_slot(false);
         }
         announce_blessing_gain(blessing_points_before);
-        blessing_points_before = (metar.blessing_points < 0) ? 0 : metar.blessing_points;
         check_run_end();
         save_metaruns();
         return;
@@ -567,7 +655,6 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
         refresh_current_metar_score();
         compute_blessing_pool();
         announce_blessing_gain(blessing_points_before);
-        blessing_points_before = (metar.blessing_points < 0) ? 0 : metar.blessing_points;
         save_metaruns();
         return;                        /* no further narrative needed  */
     }
@@ -575,30 +662,22 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
     /* ------------------------------------------------------------- */
     /*        Enhanced Narrative Path - escaped with >=1 Silmaril     */
     /* ------------------------------------------------------------- */
-    log_info("Player escaped with %d Silmarils - displaying victory narrative", sil_count);
-    screen_save();
-    sdl_poetry_sequence_layout_begin();
+    log_info("Player escaped with %d Silmarils", sil_count);
+    if (!minimum_text_mode) {
+        screen_save();
+        sdl_poetry_sequence_layout_begin();
+    }
 
-    /* ============================================================= */
-    /* SCENE 1: Escape Curse Selection                              */
-    /* ============================================================= */
-    int curse_count = sil_count;
-    int chosen[4] = { -1, -1, -1, -1 };
-
-    if (sil_count == 3) curse_count = 4;
-
-    int chosen_cnt = choose_escape_curses_ui(curse_count, chosen);
-
-    /* ============================================================= */
-    /* SCENE 2: The Binding of Fate                                 */
-    /* ============================================================= */
-    if (chosen_cnt > 0)
-        show_run_binding_screen(chosen_cnt, chosen, &fast_forward);
-
-    /* ============================================================= */
-    /* SCENE 3: Victory Declaration                                  */
-    /* ============================================================= */
-    show_run_victory_screen(sil_count, allow_treachery, &fast_forward);
+    run_outcome outcome = {
+        .points_before = blessing_points_before,
+        .kinslaying_checked = allow_kinslay,
+    };
+    int curse_count = sil_count == 3 ? 4 : sil_count;
+    outcome.curse_count = choose_escape_curses_ui(curse_count, outcome.curses);
+    if (!minimum_text_mode) {
+        show_run_binding_screen(outcome.curse_count, outcome.curses, &fast_forward);
+        show_run_victory_screen(sil_count, allow_treachery, &fast_forward);
+    }
 
     /* ============================================================= */
     /* SCENE 4: Temptation of Treachery (Enhanced Messages)        */
@@ -616,8 +695,9 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
             if (fail) stolen++;
         }
 
-        show_run_treachery_screen(sil_count, treachery_failed, stolen,
-            &fast_forward);
+        if (!minimum_text_mode)
+            show_run_treachery_screen(sil_count, treachery_failed, stolen,
+                &fast_forward);
     }
 
     byte final_sils = sil_count - stolen;
@@ -626,8 +706,9 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
     /* ============================================================= */
     /* SCENE 5: The Weight of Victory                               */
     /* ============================================================= */
-    show_run_weight_screen(sil_count, final_sils, treachery_occurred,
-        allow_kinslay, &fast_forward);
+    if (!minimum_text_mode)
+        show_run_weight_screen(sil_count, final_sils, treachery_occurred,
+            allow_kinslay, &fast_forward);
 
     /* ============================================================= */
     /* SCENE 6: Echoes of Kinslaying (Enhanced Notifications)      */
@@ -651,8 +732,9 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
             if (fail) break;
         }
 
-        show_run_kinslaying_screen(sil_count, deferred_kill,
-            kinslaying_victims > 0, &fast_forward);
+        if (!minimum_text_mode)
+            show_run_kinslaying_screen(sil_count, deferred_kill,
+                kinslaying_victims > 0, &fast_forward);
     }
 
     /* ============================================================= */
@@ -660,22 +742,23 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
     /* ============================================================= */
     bool has_post_summary_scene = allow_kinslay && (kinslaying_victims > 0);
 
-    show_run_summary_screen(final_sils, treachery_occurred,
-        kinslaying_victims > 0,
-        run_prompt(PROMPT_RETURN_MIDDLE_EARTH), 3000,
-        !has_post_summary_scene, &fast_forward);
+    if (!minimum_text_mode)
+        show_run_summary_screen(final_sils, treachery_occurred,
+            kinslaying_victims > 0,
+            run_prompt(PROMPT_RETURN_MIDDLE_EARTH), 3000,
+            !has_post_summary_scene, &fast_forward);
 
     /* ============================================================= */
     /* SCENE 8: Kinslaying Execution & Notifications               */
     /* ============================================================= */
-    if (has_post_summary_scene)
+    if (!minimum_text_mode && has_post_summary_scene)
         show_run_price_screen(kinslaying_victims, &fast_forward);
 
     /* ------------------------------------------------------------- */
     /*  SCENE 8-bis: actual executions with cinematic feedback       */
     /* ------------------------------------------------------------- */
+    char fallen_names[3][160];
     if (has_post_summary_scene) {
-        char fallen_names[3][160];
         cptr fallen_name_ptrs[3];
         int fallen_count = 0;
 
@@ -702,23 +785,27 @@ void metarun_update_on_exit(bool died, bool escaped, byte sil_count, s32b final_
             fallen_count++;
         }
 
-        show_run_blood_demanded_screen(fallen_name_ptrs, fallen_count,
-            &fast_forward);
+        if (fallen_count) outcome.victim = fallen_name_ptrs[0];
+        if (!minimum_text_mode)
+            show_run_blood_demanded_screen(fallen_name_ptrs, fallen_count,
+                &fast_forward);
     }
 
     metarun_gain_silmarils(final_sils);
     log_info("Added %d Silmarils to metarun total (now %d)", final_sils, metar.silmarils);
     refresh_current_metar_score();
-    print_story(3, true);
-
-    /* Restore the saved play-screen only after every narrative beat */
-    sdl_poetry_sequence_layout_end();
-    screen_load();
+    if (!minimum_text_mode) {
+        print_story(3, true);
+        sdl_poetry_sequence_layout_end();
+        screen_load();
+    }
 
     compute_blessing_pool();
-    announce_blessing_gain(blessing_points_before);
-    blessing_points_before = (metar.blessing_points < 0) ? 0 : metar.blessing_points;
-    check_run_end();
+    outcome.kept = final_sils;
+    outcome.stolen = stolen;
+    if (!minimum_text_mode)
+        announce_blessing_gain(blessing_points_before);
+    resolve_run_end(minimum_text_mode ? &outcome : NULL);
     /* Save persistent settings when exiting */
     metarun_save_persistent_settings();
 
@@ -797,6 +884,12 @@ void metarun_debug_show_run_result(bool victory, int silmarils, int alive,
     if (alive < 0)
         alive = 0;
 
+    if (minimum_text_mode) {
+        int total = MAX(0, silmarils);
+        show_compact_outcome(NULL, victory ? total : tale_win_goal(), total, alive,
+            victory ? 0 : required_survivors, ui_text("[Press any key to return to the game]"));
+        return;
+    }
     show_run_result_screen(victory, alive, required_survivors,
         MAX(0, silmarils),
         "[Press any key to return to the game]");
@@ -809,12 +902,12 @@ void metarun_debug_show_run_result(bool victory, int silmarils, int alive,
  * ------------------------------------------------------------------ */
 void check_run_end(void)
 {
-    int win_goal = WINCON_SILMARILS;   /* fallback */
+    resolve_run_end(NULL);
+}
 
-    if (runtype_info && metar.type < z_info->rt_max)
-    {
-        win_goal = runtype_info[metar.type].win_con ? runtype_info[metar.type].win_con : WINCON_SILMARILS;
-    }
+static void resolve_run_end(const run_outcome *outcome)
+{
+    int win_goal = tale_win_goal();
 
     /* Keep blessing and survivor data aligned with the score file */
     compute_blessing_pool();
@@ -825,14 +918,21 @@ void check_run_end(void)
 
     int required_survivors = required_survivor_target(win_goal);
 
+    bool ended = alive < required_survivors || metar.silmarils >= win_goal;
+    if (minimum_text_mode && (outcome || ended)) {
+        show_compact_outcome(outcome, win_goal, metar.silmarils, alive, required_survivors,
+            ended ? ui_text("[Press any key to begin anew]") : run_prompt(PROMPT_CONTINUE_GENERIC));
+    }
+
     /* Loss takes precedence over victory */
     if (alive < required_survivors) {
         sil_achievements_on_tale_discarded(metar.id);
         log_info("Metarun DEFEAT: alive=%d required=%d (remaining silmarils=%d)",
                  alive, required_survivors, remaining_silmarils);
 
-        show_run_result_screen(false, alive, required_survivors, win_goal,
-            "[Press any key to begin anew]");
+        if (!minimum_text_mode)
+            show_run_result_screen(false, alive, required_survivors, win_goal,
+                "[Press any key to begin anew]");
 
         if (!start_new_metarun())
             report_tale_rollover_failure();
@@ -842,8 +942,9 @@ void check_run_end(void)
     if (metar.silmarils >= win_goal) {
         sil_achievements_on_tale_completed();
         log_info("Metarun VICTORY: %d Silmarils collected (goal: %d)", metar.silmarils, win_goal);
-        show_run_result_screen(true, alive, required_survivors, win_goal,
-            "[Press any key to begin anew]");
+        if (!minimum_text_mode)
+            show_run_result_screen(true, alive, required_survivors, win_goal,
+                "[Press any key to begin anew]");
 
         if (!start_new_metarun())
             report_tale_rollover_failure();

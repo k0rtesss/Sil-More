@@ -555,12 +555,12 @@ int main(void)
     log_set_language("bg");
     check_localized_pickup(&arrows, "Сагайдак", "Рюкзак", "Немає стріл");
     check_localized_pickup(&dagger, "Перев’язь", "Рюкзак", "Порожньо");
-    check_localized_exchange("Тактически колан", "Раница");
+    check_localized_exchange("Боен колан", "Раница");
     clear_items();
     ui_set_language("bg");
     log_set_language("uk");
     check_localized_pickup(&arrows, "Колчан", "Раница", "Няма стрели");
-    check_localized_pickup(&dagger, "Тактически колан", "Раница", "Празно");
+    check_localized_pickup(&dagger, "Боен колан", "Раница", "Празно");
     check_localized_exchange("Перев’язь", "Рюкзак");
     puts("PASS: Ukrainian and Bulgarian pickup previews and independent exchange logs.");
 

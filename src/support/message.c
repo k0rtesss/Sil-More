@@ -4,6 +4,9 @@
 #include "externs.h"
 #include "ui/ui-language.h"
 
+/* Match the history ring's per-entry limit and the save reader. */
+#define MESSAGE_TEXT_SIZE (MESSAGE_BUF / 4)
+
 /*
  * The "message memorization" package.
  *
@@ -124,7 +127,7 @@ s16b message_num(void)
  */
 cptr message_str(s16b age)
 {
-    static char buf[1024];
+    static char buf[MESSAGE_TEXT_SIZE];
     s16b x;
     u16b o;
     cptr s;
@@ -145,8 +148,14 @@ cptr message_str(s16b age)
     /* HACK - Handle repeated messages */
     if (message__count[x] > 1)
     {
-        strnfmt(buf, sizeof(buf), "%s <%dx>", s, message__count[x]);
-        s = buf;
+        /* Preserve the original text if the repeat counter won't fit. */
+        char count[32];
+        strnfmt(count, sizeof(count), " <%dx>", message__count[x]);
+        if (strlen(s) + strlen(count) < sizeof(buf))
+        {
+            strnfmt(buf, sizeof(buf), "%s%s", s, count);
+            s = buf;
+        }
     }
 
     /* Return the message text */
@@ -913,7 +922,7 @@ static void msg_print_aux(u16b type, cptr msg, cptr canonical)
 {
     int n;
     char* t;
-    char buf[1024];
+    char buf[MESSAGE_TEXT_SIZE];
     byte color;
     int w, h;
     int available_width;
@@ -957,10 +966,6 @@ static void msg_print_aux(u16b type, cptr msg, cptr canonical)
         return;
     }
 
-    /* Paranoia */
-    if (strlen(canonical ? canonical : msg) > 1000)
-        return;
-
     /* Memorize the message (if legal) */
     if (character_generated && !p_ptr->is_dead) {
         int color = canonical && canonical != msg ? message_log_text_color(canonical) : -1;
@@ -987,32 +992,26 @@ static void msg_print_aux(u16b type, cptr msg, cptr canonical)
     if (auto_more && (n > available_width))
     {
         t += (n - available_width);
-        n = available_width;
+        while ((*t & 0xc0) == 0x80) ++t;
+        n = (int)strlen(t);
     }
 
     /* Split message */
     while (n > available_width)
     {
-        char oops;
-
-        int check, split;
-
-        /* Default split */
-        split = available_width;
+        int check, space = 0;
+        int fit = utf8_safe_prefix_len(t, available_width);
+        if (!fit) fit = utf8_sequence_len(t);
 
         /* Find the "best" split point */
-        for (check = (w / 2); check < available_width; check++)
+        for (check = (w / 2); check < fit; check++)
         {
             /* Found a valid split point */
             if (t[check] == ' ')
-                split = check;
+                space = check;
         }
 
-        /* Save the split character */
-        oops = t[split];
-
-        /* Split the message */
-        t[split] = '\0';
+        int split = utf8_wrap_boundary(t, n, fit, space);
 
         /* Display part of the message */
         Term_putstr(0, 0, split, color, t);
@@ -1020,13 +1019,8 @@ static void msg_print_aux(u16b type, cptr msg, cptr canonical)
         /* Flush it */
         msg_flush(split + 1);
 
-        /* Restore the split character */
-        t[split] = oops;
-
-        /* Insert a space */
-        t[--split] = ' ';
-
-        /* Prepare to recurse on the rest of "buf" */
+        /* Advance a whole character even on a very narrow terminal. */
+        if (t[split] == ' ') ++split;
         t += split;
         n -= split;
     }
@@ -1059,7 +1053,7 @@ void msg_print_localized(cptr english, cptr localized)
         return;
     }
 
-    char text[1024];
+    char text[MESSAGE_TEXT_SIZE];
     size_t len = strnfmt(text, sizeof(text), "%s", localized);
     text[utf8_safe_prefix_len(text, (int)len)] = '\0';
     msg_print_aux(MSG_GENERIC, text, english);
@@ -1067,7 +1061,7 @@ void msg_print_localized(cptr english, cptr localized)
 
 static void msg_vformat(u16b type, cptr fmt, va_list args)
 {
-    char buf[1024];
+    char buf[MESSAGE_TEXT_SIZE];
     const char *localized = ui_message_text(fmt);
     if (localized == fmt) {
         vstrnfmt(buf, sizeof(buf), fmt, args);
@@ -1075,7 +1069,7 @@ static void msg_vformat(u16b type, cptr fmt, va_list args)
         return;
     }
 
-    char canonical[1024];
+    char canonical[MESSAGE_TEXT_SIZE];
     va_list copy;
     va_copy(copy, args);
     vstrnfmt(canonical, sizeof(canonical), fmt, copy);

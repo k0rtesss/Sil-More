@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "externs.h"
 #include "log/log.h"
 #include "supplies.h"
@@ -1664,7 +1665,7 @@ bool supplies_drop_amount(int idx, int amount)
         amount = obj->number;
 
     object_type drop;
-    char o_name[120];
+    char o_name[OBJECT_DESC_LOG_SIZE];
     object_wipe(&drop);
     object_copy(&drop, obj);
     drop.number = amount;
@@ -1848,7 +1849,7 @@ int supplies_damage(int (*typ)(const object_type*), int perc, int resistance)
 {
     int i, j, k, amt;
     object_type* o_ptr;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     /* Count the casualties */
     k = 0;
@@ -1923,7 +1924,7 @@ int supplies_damage_cold(int perc, int resistance)
 {
     int i, j, k, amt;
     object_type* o_ptr;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     k = 0;
 

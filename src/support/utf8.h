@@ -3,6 +3,9 @@
 
 #include "h-basic.h"
 
+/* A full terminal row can occupy up to 256 display cells. */
+#define UTF8_GRID_ROW_SIZE (4 * 256 + 1)
+
 int utf8_sequence_len_n(cptr str, int len);
 int utf8_sequence_len(cptr str);
 bool utf8_has_non_ascii(cptr str);
@@ -14,6 +17,11 @@ bool utf8_is_word_char(u32b ch);
 /* Byte count at a safe line break. 'fit' is a complete, measured prefix
  * and 'space' is the caller's preferred whitespace break, or <= 0. */
 int utf8_wrap_boundary(cptr text, int len, int fit, int space);
+
+/* Return one whole UTF-8 line within both the width and buffer limits.
+ * Raw terminal rows use one column per byte, SDL text uses glyph cells. */
+bool utf8_wrap_next(cptr* cursor, int width, char* line, size_t size,
+    bool terminal_bytes);
 
 /* Only convert pairs of equal byte length. Search results and formatter
  * offsets still refer to the original text. Leave expansions untouched. */

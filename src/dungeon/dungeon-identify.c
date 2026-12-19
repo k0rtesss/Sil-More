@@ -1,6 +1,7 @@
 /* File: dungeon/dungeon-identify.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "dungeon-internal.h"
 #include "supplies.h"
 
@@ -94,7 +95,7 @@ void pseudo_id(object_type* o_ptr)
 {
     int feel;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     /* Skip non-sense machines */
     if (!can_be_pseudo_ided(o_ptr))

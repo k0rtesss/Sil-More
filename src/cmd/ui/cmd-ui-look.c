@@ -928,7 +928,7 @@ static bool unified_look_target_monster_at(int y, int x)
 {
     int m_idx;
     monster_type* m_ptr;
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     if (!unified_look_can_show_monster_at(y, x))
         return false;
@@ -2434,7 +2434,7 @@ cycle_display_modes:
                     target_set_monster(m_idx);
                     
                     /* Get monster description for message */
-                    char m_name[80];
+                    char m_name[MONSTER_DESC_SIZE];
                     monster_desc(m_name, sizeof(m_name), &mon_list[m_idx], 0x80);
                     msg_format("Target set to %s.", m_name);
                     

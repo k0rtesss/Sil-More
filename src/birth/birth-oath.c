@@ -103,7 +103,9 @@ static void oath_add_semantic_details(int oath_id)
 
     if (oath_banned(oath_id) && oath_id > 0)
     {
-        cptr banned_text = ui_story_text(oath_banned_text(oath_id));
+        cptr banned_text = minimum_text_mode
+            ? ui_story_text("Your oath is forever broken in this age.")
+            : ui_story_text(oath_banned_text(oath_id));
         if (!banned_text || !banned_text[0])
         {
             cptr fallback = "Thy oath lies shattered, and thy name is marked in shame for this age.";
@@ -119,17 +121,21 @@ static void oath_add_semantic_details(int oath_id)
     {
         oath_add_semantic_detail_line(NULL, ui_story_text("No binding oath"),
             TERM_SLATE);
-        oath_add_semantic_detail_line(NULL,
-            ui_text("Take no oath and remain unbound by sacred vows."), TERM_SLATE);
+        if (!minimum_text_mode)
+            oath_add_semantic_detail_line(NULL,
+                ui_text("Take no oath and remain unbound by sacred vows."), TERM_SLATE);
         return;
     }
 
-    oath_add_semantic_detail_line(ui_text("Description"), ui_story_text(oath_description(oath_id)),
-        TERM_SLATE);
-    oath_add_semantic_detail_line(ui_text("Pledge"), ui_story_text(oath_pledge(oath_id)),
-        TERM_L_BLUE);
-    oath_add_semantic_detail_line(ui_text("Reward"), ui_story_text(oath_reward_text(oath_id)),
-        TERM_L_GREEN);
+    if (!minimum_text_mode)
+    {
+        oath_add_semantic_detail_line(ui_text("Description"), ui_story_text(oath_description(oath_id)),
+            TERM_SLATE);
+        oath_add_semantic_detail_line(ui_text("Pledge"), ui_story_text(oath_pledge(oath_id)),
+            TERM_L_BLUE);
+    }
+    oath_add_semantic_detail_line(ui_text("Reward"),
+        oath_display_reward(oath_id, false), TERM_L_GREEN);
     oath_add_semantic_detail_line(ui_text("Forbidden"), ui_story_text(oath_forbidden(oath_id)),
         TERM_L_RED);
 }

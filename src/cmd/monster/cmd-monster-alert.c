@@ -215,7 +215,7 @@ void make_alert(monster_type* m_ptr)
  */
 void set_alertness(monster_type* m_ptr, int alertness)
 {
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     monster_race* r_ptr = &r_info[m_ptr->r_idx];
     bool redisplay = false;
     bool became_alert;

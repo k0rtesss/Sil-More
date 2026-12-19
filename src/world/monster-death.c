@@ -59,7 +59,7 @@ extern void break_truce(bool obvious)
     monster_type* m_ptr;
     monster_type* witness = NULL;
 
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     if (p_ptr->truce)
     {
@@ -693,6 +693,11 @@ static const char morgoth_second_wind_text[][100]
 static void morgoth_second_wind_message(void)
 {
     flush();
+    if (minimum_text_mode)
+    {
+        msg_print("Morgoth enters his final phase with 20% HP.");
+        return;
+    }
     pause_with_text(morgoth_second_wind_text, 4, 8, NULL, 0);
 }
 
@@ -1267,10 +1272,12 @@ bool mon_take_hit(int m_idx, int dam, cptr note, int who)
             return (false);
         }
 
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
 
-        /* Extract monster name */
-        monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+        /* Physical player kills take a direct object. Spell and monster
+         * death notices describe the victim as the subject. */
+        monster_desc(m_name, sizeof(m_name), m_ptr,
+            !note && who < 0 ? MDESC_OBJE : 0);
 
         /* Death by Missile/Spell attack */
         if (note)

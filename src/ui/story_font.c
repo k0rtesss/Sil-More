@@ -362,7 +362,7 @@ static void text_out_to_screen_overlay(byte a, cptr str, bool story)
 
         /* Would the spaces + word fit on the current line? Measure the whole
          * prospective line, not the word alone. */
-        bool fits = true;
+        bool fits = x + space_bytes + word_bytes < wid;
         if (line_len > text_out_indent)
         {
             if (line_len + space_bytes + word_bytes >= (int)sizeof(line))
@@ -379,16 +379,33 @@ static void text_out_to_screen_overlay(byte a, cptr str, bool story)
                 int probe_total = probe_len + space_bytes + word_bytes;
                 line[probe_total] = '\0';
                 int probe_width = overlay_text_width(line, probe_total, slot, story);
-                line[probe_len] = saved;
-                line[line_len] = '\0';
                 if (probe_width > wrap)
+                {
                     fits = false;
+                    /* A translated sentence may have no spaces. Keep the
+                     * part that fits beside a colored label if there is a
+                     * natural line break within the next word. */
+                    if (!story && utf8_has_non_ascii_n(word_start, word_bytes))
+                    {
+                        int fit = probe_len + space_bytes;
+                        int cells = utf8_display_width_n(line, fit);
+                        while (fit < probe_total)
+                        {
+                            int n = utf8_sequence_len_n(line + fit, probe_total - fit);
+                            cells += utf8_display_width_n(line + fit, n);
+                            if (cells > wrap) break;
+                            fit += n;
+                        }
+                        int split = utf8_wrap_boundary(line, probe_total, fit,
+                            probe_len);
+                        fits = split > probe_len + space_bytes && split < wid;
+                    }
+                }
+                line[probe_len] = saved;
             }
         }
 
-        bool exceeds_columns = (x + space_bytes + word_bytes >= wid);
-
-        if ((!fits || exceeds_columns) && line_len > text_out_indent)
+        if (!fits && line_len > text_out_indent)
         {
             /* Wrap: drop the inter-word spaces, start the word on a new line. */
             x = text_out_indent;
@@ -441,7 +458,7 @@ static void text_out_to_screen_overlay(byte a, cptr str, bool story)
                         break;
                     prefix += bytes;
                 }
-                take = prefix;
+                take = utf8_wrap_boundary(part, remaining, prefix, 0);
             }
             line[line_len] = '\0';
             if (!take && line_len <= text_out_indent

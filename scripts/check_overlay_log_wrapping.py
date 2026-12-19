@@ -6,7 +6,11 @@ base.OUT = base.ROOT / "scripts/output/overlay-log-wrapping"
 base.EXTRA_MOBILE_SOURCES = ["src/sdl/render/sdl-text.c"]
 base.EXTRA_WRAPS = ["TTF_MeasureString", "pane_log_combat_row_tokens"]
 base.CHECK = r'''
+#include "ui/ui-language.h"
+#include "tutorial/tutorial.h"
+
 static int measures;
+static int measured_width;
 static bool test_roll;
 static const combat_roll_token roll[] = {
     {.text="+17", .attr=TERM_WHITE}, {.text=" vs ", .attr=TERM_SLATE},
@@ -17,6 +21,7 @@ bool __wrap_TTF_MeasureString(TTF_Font* font, const char* text, size_t length,
     int maximum, int* width, size_t* fit)
 {
     ++measures;
+    measured_width = maximum;
     return __real_TTF_MeasureString(font, text, length, maximum, width, fit);
 }
 int __real_pane_log_combat_row_tokens(int, const combat_roll_token**);
@@ -88,9 +93,28 @@ static void check_wrap(void)
         "Character achievement available: The Oath He Should Have Sworn. "
             "As Fëanor, escape with a Silmaril and an unbroken Oath of Mercy.",
         "Character achievement available: His Father's Light. "
-            "As Fëanor, use Finwë's lamp to lift the curse on Fëanor's crown."
+            "As Fëanor, use Finwë's lamp to lift the curse on Fëanor's crown.",
+        "Перед вами Кольцо кузни Ангбанда (гелиотроп) [+0,1d2] {проклято}."
     };
     sdl_view *log=&g_views[PANE_ROLLS];
+    size_t count;
+    const tutorial_locale *locales = tutorial_available_locales(&count);
+    ANGBAND_DIR_HELP = "../../../lib/help";
+    char (*rings)[1024] = calloc(count, sizeof(*rings));
+    assert(rings);
+    for (size_t i = 0; i < count; ++i) {
+        item_set_language(locales[i].code);
+        log_set_language(locales[i].code);
+        assert(streq(item_language(), locales[i].code) && streq(log_language(), locales[i].code));
+        cptr name = streq(item_language(), "en") ? "Ring of Angband's Forge" : item_entry("K", 163, false);
+        assert(name && *name);
+        char item[512];
+        strnfmt(item, sizeof(item), "%.*s [+0,1d2] {%s}", (int)strcspn(name, "|"), name, item_text("cursed"));
+        strnfmt(rings[i], sizeof(*rings), ui_message_text("You see %s."), item);
+        assert(strstr(rings[i], item));
+    }
+    item_set_language("en");
+    log_set_language("en");
     pane_config_count=1;
     pane_config[0]=(struct pane_config){.pane=PANE_ROLLS,
         .where=PLACE_TOP_RIGHT,.enabled=true,.rect.rows=8};
@@ -104,8 +128,8 @@ static void check_wrap(void)
         assert(font);
         float budget=(float)(log->cols-sdl_overlay_log_left_margin(log->cols))*log->cell_w
             -SDL_OVERLAY_LOG_TEXT_LEFT_PAD(log)-SDL_OVERLAY_LOG_TEXT_RIGHT_PAD(log);
-        for(int m=0;m<N_ELEMENTS(messages);m++) {
-            const char *message=messages[m];
+        for(size_t m=0;m<N_ELEMENTS(messages)+count;m++) {
+            const char *message=m<N_ELEMENTS(messages) ? messages[m] : rings[m-N_ELEMENTS(messages)];
             int offsets[8], lengths[8], pos=0;
             sdl_ui_text_cache_clear_font(font);
             measures=0;
@@ -116,11 +140,18 @@ static void check_wrap(void)
             assert(sdl_overlay_log_wrap(message,8,hot_offsets,hot_lengths)==n);
             assert(!memcmp(offsets,hot_offsets,n*sizeof(int)));
             assert(!memcmp(lengths,hot_lengths,n*sizeof(int)));
-            /* Hash collisions may cause a miss but must not change the fit. */
-            assert(measures<n);
+            /* Two lines can evict each other on every redraw. Require a
+             * cache hit for every segment with a unique cache slot. */
+            int slots[128]={0}, unique=0;
             for(int i=0;i<n;i++) {
-                char segment[256]; int tw=0,th=0;
-                assert(offsets[i]==pos && lengths[i]>0 && lengths[i]<96);
+                const char *tail=message+offsets[i];
+                ++slots[SDL_murmur3_32(tail,strlen(tail),(Uint32)measured_width)%N_ELEMENTS(slots)];
+            }
+            for(int i=0;i<N_ELEMENTS(slots);i++) unique+=slots[i]==1;
+            assert(measures<=n-unique);
+            for(int i=0;i<n;i++) {
+                char segment[1024]; int tw=0,th=0;
+                assert(offsets[i]==pos && lengths[i]>0 && lengths[i]<(int)sizeof(segment));
                 assert(utf8_safe_prefix_len(message+offsets[i],lengths[i])==lengths[i]);
                 memcpy(segment,message+offsets[i],lengths[i]); segment[lengths[i]]='\0';
                 assert(sdl_ui_text_texture(font,segment,(SDL_Color){255,255,255,255},&tw,&th));
@@ -129,6 +160,19 @@ static void check_wrap(void)
                 while(message[pos]==' ') pos++;
             }
             assert(pos==(int)strlen(message));
+        }
+        if (cell_h == 20) {
+            /* Give the line a known wide pixel budget, independent of the
+             * device's normal margin and the selected font's advance. */
+            char narrow[129];
+            memset(narrow, 'i', sizeof(narrow)-1);
+            narrow[sizeof(narrow)-1]='\0';
+            int offsets[8], lengths[8];
+            int original_width = log->cell_w;
+            log->cell_w = 128;
+            assert(sdl_overlay_log_wrap(narrow,8,offsets,lengths)==1);
+            assert(lengths[0]==128);
+            log->cell_w = original_width;
         }
         char mutable[]="iiiiiiii iiiiiiii iiiiiiii iiiiiiii";
         int off[8],len[8],expected_off[8],expected_len[8];
@@ -140,7 +184,8 @@ static void check_wrap(void)
         assert(!memcmp(off,expected_off,n*sizeof(int)) && !memcmp(len,expected_len,n*sizeof(int)));
         term_nuke(&log->t); log->term_ready=false; Term=NULL;
     }
-    puts("Overlay log: both achievement messages preserve UTF-8 and every segment fits the rendered band at 16 font sizes PASS");
+    free(rings);
+    printf("Overlay log: achievements and rings in %zu languages fit at 16 font sizes PASS\n", count);
 }
 
 int main(int argc,char **argv)

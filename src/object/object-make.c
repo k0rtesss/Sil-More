@@ -1,6 +1,7 @@
 /* File: object/object-make.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "externs.h"
 #include "object/object-make.h"
 #include "object/object-internal.h"
@@ -10,7 +11,7 @@
 
 static void object_mention(const object_type* o_ptr)
 {
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     /* Describe */
     object_desc_spoil(o_name, sizeof(o_name), o_ptr, false, 0);

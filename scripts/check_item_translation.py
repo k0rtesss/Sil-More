@@ -144,6 +144,7 @@ CHECKS = r'''
 #include "object/object-desc.h"
 #include "spell/spell-damage.h"
 #include "spell/spell-projection-internal.h"
+#include "supplies.h"
 #include "tutorial/tutorial.h"
 #include "support/utf8.h"
 static char captured[32768];
@@ -244,7 +245,7 @@ static void check_elemental_rolls(void)
 {
     /* A low damage percentile cannot damage equipment or advance the RNG.
      * Exercise both roll formats independently from the interface language. */
-    const char* logs[] = { "ja", "ko", "zh", "en" };
+    const char* logs[] = { "ja", "ko", "ru", "uk", "zh", "en" };
     character_generated = true;
     show_elemental_item_rolls = true;
     for (size_t j = 0; j < N_ELEMENTS(logs); ++j) {
@@ -276,6 +277,54 @@ static void check_elemental_rolls(void)
     character_generated = false;
 }
 
+static void check_counted_nouns(void)
+{
+    const struct { int count; cptr arrow, charge; } examples[] = {
+        {0, "стрел", "зарядов"}, {1, "стрелу", "заряд"}, {2, "стрелы", "заряда"},
+        {5, "стрел", "зарядов"}, {11, "стрел", "зарядов"}, {12, "стрел", "зарядов"},
+        {14, "стрел", "зарядов"}, {21, "стрелу", "заряд"}, {24, "стрелы", "заряда"},
+        {25, "стрел", "зарядов"}, {111, "стрел", "зарядов"}, {112, "стрел", "зарядов"}
+    };
+    /* A Russian sentence can contain an English item name, and vice versa. */
+    log_set_language("ru");
+    for (size_t i = 0; i < N_ELEMENTS(examples); ++i) {
+        int n = examples[i].count;
+        assert(streq(log_count_text(n, "arrow", "arrows"), examples[i].arrow));
+        assert(streq(log_count_text(n, "charge", "charges"), examples[i].charge));
+        assert(streq(ui_count_text(n, "arrow", "arrows"), n == 1 ? "arrow" : "arrows"));
+    }
+    assert(streq(log_count_text(60, "serpents", "serpents"), "змеев"));
+    assert(streq(log_count_text(2, "oil flask", "oil flasks"), "фляги с маслом"));
+    ui_set_language("ru");
+    log_set_language("en");
+    assert(streq(ui_count_text(21, "arrow", "arrows"), "стрелу"));
+    assert(streq(ui_text("arrow"), "стрела"));
+    assert(streq(ui_count_text(3, "curse", "curses"), "проклятия"));
+    assert(streq(log_count_text(5, "charge", "charges"), "charges"));
+    log_set_language("ui");
+    assert(streq(log_count_text(5, "charge", "charges"), "зарядов"));
+    assert(streq(log_count_text(2, "item", "items"), log_text("items")));
+    /* Two to four charges take the plural in Ukrainian. The quiver
+     * prompt and the item list use different cases for one arrow. */
+    ui_set_language("uk");
+    assert(streq(ui_text("arrow"), "стріла"));
+    assert(streq(ui_count_text(21, "arrow", "arrows"), "стрілу"));
+    assert(streq(ui_count_text(22, "arrow", "arrows"), "стріли"));
+    assert(streq(ui_count_text(12, "arrow", "arrows"), "стріл"));
+    assert(streq(log_count_text(1, "charge", "charges"), "заряд"));
+    assert(streq(log_count_text(24, "charge", "charges"), "заряди"));
+    assert(streq(log_count_text(14, "charge", "charges"), "зарядів"));
+    assert(streq(log_count_text(100, "wolves", "wolves"), "вовків"));
+    assert(streq(log_count_text(2, "oil flask", "oil flasks"), "пляшки олії"));
+    assert(streq(ui_count_text(5, "curse", "curses"), "проклять"));
+    assert(streq(ui_count_text(1, "sanctity target", "sanctity targets"), "предмет"));
+    assert(streq(ui_count_text(3, "sanctity target", "sanctity targets"), "предмети"));
+    assert(streq(ui_count_text(11, "sanctity target", "sanctity targets"), "предметів"));
+    assert(streq(ui_count_text(21, "turn", "turns"), "хід"));
+    assert(streq(ui_count_text(12, "turn", "turns"), "ходів"));
+    ui_set_language("en");
+}
+
 static void check_items(void)
 {
     size_t count;
@@ -289,6 +338,7 @@ static void check_items(void)
     object_prep(&o, 64);
     object_desc(buf, sizeof(buf), &o, true, 0);
     assert(streq(buf, "a Longsword"));
+    check_counted_nouns();
     check_elemental_rolls();
     object_prep(&o, 411);
     assert(lore_set_generic(true));
@@ -413,6 +463,7 @@ static void check_items(void)
             }
         }
         static const struct { cptr code, lamps; } lamps[] = {
+            { "bg", "2 лампи на Феанор" },
             { "cs", "2 Fëanorovy lampy" }, { "da", "2 Fëanors lamper" },
             { "hu", "2 Fëanor lámpása" }, { "nb", "2 Fëanors lamper" },
             { "fi", "2 Fëanorin lamppua" },
@@ -515,6 +566,24 @@ static void check_items(void)
         assert(!strstr(captured, "It is bound by the Oath"));
         char original[4096];
         SDL_strlcpy(original, captured, sizeof(original));
+        if (streq(item_language(), "uk")) {
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, 0, 0, TR4_PROT_FIRE | TR4_PROT_COLD
+                | TR4_PROT_POIS | TR4_PROT_DARK));
+            assert(strstr(captured, "Захист: вогонь, холод, отрута та темрява."));
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, TR2_FREE_ACT | TR2_FEAR, TR3_THROWING, 0));
+            assert(strstr(captured, "Дає вам свободу дій.  Викликає у вас паніку в бою."));
+        }
+        if (streq(item_language(), "bg")) {
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, 0, 0, TR4_PROT_FIRE | TR4_PROT_COLD
+                | TR4_PROT_POIS | TR4_PROT_DARK));
+            assert(strstr(captured, "Защита: огън, студ, отрова и мрак."));
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, TR2_FREE_ACT | TR2_FEAR, TR3_THROWING, 0));
+            assert(strstr(captured, "Дава ти свобода на движение.  В бой те обзема паника."));
+        }
         assert(lore_set_generic(true));
         captured[0] = 0;
         assert(describe_misc_magic(&o, TR2_FEAR, TR3_PERMA_CURSE,
@@ -696,6 +765,128 @@ static void check_items(void)
     object_prep(&o, 64);
     object_desc(buf, sizeof(buf), &o, true, 0);
     assert(streq(item_language(), "en") && streq(buf, "a Longsword"));
+
+    /* A sound attack shatters one bottle. The name must agree with the
+     * loss, even when the original stack of five took a different form. */
+    object_type bottles;
+    object_prep(&bottles, 318);
+    object_known(&bottles);
+    k_info[bottles.k_idx].aware = true;
+    bottles.number = 5;
+    item_set_language("ru");
+    log_set_language("ru");
+    character_generated = true;
+    /* A complete translated ring description exceeds the old 80-byte limit. */
+    object_type *ring = &o_list[1];
+    object_prep(ring, 163);
+    k_info[ring->k_idx].aware = true;
+    object_known(ring);
+    ring->obj_note = quark_add("проверить после кузни");
+    cave_o_idx[p_ptr->py][p_ptr->px] = 1;
+    op_ptr->opt[OPT_show_smithing_difficulty_look] = false;
+    char description[1024];
+    extern void describe_floor_object(void);
+    inventory[0] = *ring;
+    for (size_t i = 0; i < count; ++i) {
+        item_set_language(locales[i].code);
+        object_desc_floor(description, sizeof(description), ring, false, 4);
+        assert(strstr(description, "после кузни"));
+        object_desc_floor(description, sizeof(description), ring, true, 3);
+        assert(strstr(description, "после кузни") && strlen(description) < OBJECT_DESC_LOG_SIZE);
+        for (size_t j = 0; j < count; ++j) {
+            log_set_language(locales[j].code);
+            assert(streq(log_language(), locales[j].code));
+            char phrase[sizeof(description)];
+            SDL_strlcpy(phrase, description, sizeof(phrase));
+            if (streq(item_language(), "bg") && streq(log_language(), "bg")) {
+                assert(prefix(description, "Пръстен "));
+                utf8_initial_case(phrase, false);
+                assert(prefix(phrase, "пръстен "));
+            }
+            strnfmt(expected, sizeof(expected), ui_message_text("You see %s%s."), phrase, "");
+            if (streq(item_language(), "ru") && streq(log_language(), "ru")) {
+                assert(strlen(description) > 80 && prefix(expected, "Перед вами "));
+            }
+            /* Separate identical messages so history doesn't add a repeat count. */
+            msg_print("----");
+            describe_floor_object();
+            assert(streq(message_str(0), expected));
+            inven_item_describe(0);
+            assert(strstr(message_str(0), phrase));
+            strnfmt(expected, sizeof(expected), ui_message_text("You see %s."), phrase);
+            floor_item_describe(1);
+            assert(streq(message_str(0), expected));
+        }
+    }
+    printf("%zu item/log language pairs retain floor and inventory descriptions PASS.\n", count * count);
+    item_set_language("ru");
+    log_set_language("ru");
+    object_wipe(&inventory[0]);
+    cave_o_idx[p_ptr->py][p_ptr->px] = 0;
+    object_wipe(ring);
+
+    /* A translated message may exceed 1 KiB even before a repeat suffix. */
+    char long_message[2048] = "";
+    for (int i = 0; i < 36; ++i)
+        SDL_strlcat(long_message, "Кольцо кузни Ангбанда ", sizeof(long_message));
+    assert(strlen(long_message) > 1024);
+    msg_format("%s", long_message);
+    assert(streq(message_str(0), long_message));
+    msg_format("%s", long_message);
+    assert(prefix(message_str(0), long_message) && strstr(message_str(0), "<2x>"));
+
+    supplies_reset_store();
+    assert(supplies_absorb_object(&bottles));
+    sound_dam(6, 1, 6, 1000000); /* Maximum roll and guaranteed trigger. */
+    assert(supplies_entry_count() == 1 && supplies_entry_at(0)->number == 4);
+    assert(strstr(message_str(0), "(1 зелье исцеления"));
+    assert(strstr(message_str(0), ") в припасах уничтожено!"));
+    assert(streq(ui_language(), "en"));
+    log_set_language("ui");
+    item_set_language("en");
+    sound_dam(6, 1, 6, 1000000);
+    assert(supplies_entry_count() == 1 && supplies_entry_at(0)->number == 3);
+    assert(strstr(message_str(0), "1 of your ")
+        && strstr(message_str(0), "Potions of Healing"));
+    item_set_language("uk");
+    log_set_language("uk");
+    sound_dam(6, 1, 6, 1000000);
+    assert(supplies_entry_count() == 1 && supplies_entry_at(0)->number == 2);
+    assert(strstr(message_str(0), "(1 зілля зцілення"));
+    assert(strstr(message_str(0), ") у припасах знищено!"));
+    /* Bulgarian counts the lost item, both from a stack and on its own. */
+    item_set_language("bg");
+    log_set_language("bg");
+    for (int remaining = 1; remaining >= 0; --remaining) {
+        sound_dam(6, 1, 6, 1000000);
+        assert(supplies_entry_count() == remaining);
+        if (remaining) assert(supplies_entry_at(0)->number == remaining);
+        assert(prefix(message_str(0), "1 отвара за изцеление"));
+        assert(strstr(message_str(0), " от запасите ти не оцеля!"));
+    }
+    char label[128];
+    assert(object_kind_translated_name(label, sizeof(label), 130));
+    item_sentence_case(label, sizeof(label), "en");
+    assert(streq(label, "Лампа на Феанор"));
+    item_sentence_case(label, sizeof(label), "bg");
+    assert(streq(label, "лампа на Феанор"));
+    assert(object_kind_translated_name(label, sizeof(label), 131));
+    item_sentence_case(label, sizeof(label), "bg");
+    assert(streq(label, "Силмарил"));
+    object_prep(&inventory[0], 116);
+    inventory[0].number = 0;
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Вече нямаш стрела"));
+    assert(inventory[0].number == 0);
+    o_list[1] = inventory[0];
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "На земята вече няма стрела"));
+    assert(o_list[1].number == 0);
+    object_wipe(&o_list[1]);
+    object_wipe(&inventory[0]);
+    log_set_language("ui");
+    item_set_language("en");
+    character_generated = false;
 
     /* A missing or mislabelled pack cannot supply a different item's name. */
     ui_language_cleanup();

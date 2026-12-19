@@ -5,13 +5,23 @@
 #include "sdl-config.h"
 #include "birth/birth-internal.h"
 
+/* A choice offered before the run can differ from "Selected" on a
+ * settings screen. Fall back to the shared labels in other catalogues. */
+static cptr blitz_choice_name(bool selected)
+{
+    cptr key = selected ? "Selected (Blitz setup)" : "Random (Blitz setup)";
+    cptr label = ui_text(key);
+    if (label != key) return label;
+    return selected ? ui_text("Selected") : ui_text("Random");
+}
+
 static cptr blitz_character_mode_name(byte mode)
 {
     switch (mode)
     {
     case BLITZ_CHARACTER_RANDOM_STATS: return ui_text("Random with stats");
-    case BLITZ_CHARACTER_SELECTED: return ui_text("Selected");
-    default: return ui_text("Random");
+    case BLITZ_CHARACTER_SELECTED: return blitz_choice_name(true);
+    default: return blitz_choice_name(false);
     }
 }
 
@@ -19,9 +29,9 @@ static cptr blitz_effect_mode_name(byte mode)
 {
     switch (mode)
     {
-    case BLITZ_EFFECT_SELECTED: return ui_text("Selected");
+    case BLITZ_EFFECT_SELECTED: return blitz_choice_name(true);
     case BLITZ_EFFECT_SELECTED_DESCR: return ui_text("Selected + descriptions");
-    default: return ui_text("Random");
+    default: return blitz_choice_name(false);
     }
 }
 
@@ -535,7 +545,8 @@ static void blitz_add_effect_details(int id, bool blessing,
     reveal_power = (!blessing || show_effects) && power && power[0];
 
     blitz_add_effect_detail_line(name, TERM_WHITE);
-    blitz_add_effect_detail_line(desc, TERM_SLATE);
+    if (!minimum_text_mode || !reveal_power)
+        blitz_add_effect_detail_line(desc, TERM_SLATE);
     if (reveal_power)
     {
         char power_line[1024];

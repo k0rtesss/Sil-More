@@ -548,6 +548,7 @@ static void check_minimum_quests_and_monsters(void)
     r_info[race_id].flags3 = RF3_RES_FIRE | RF3_HURT_COLD | RF3_NO_SLEEP;
     r_info[race_id].flags4 = RF4_BRTH_FIRE | RF4_SCARE;
     r_info[race_id].flags2 = RF2_CHARGE;
+    r_info[race_id].spell_power = 8;
     r_info[race_id].speed = 4;
     r_info[race_id].blow[0] = (monster_blow){.method=RBM_CLAW,
         .effect=RBE_POISON, .att=9, .dd=2, .ds=5};
@@ -569,6 +570,7 @@ static void check_minimum_quests_and_monsters(void)
     l_list[race_id].flags3 = RF3_RES_FIRE | RF3_NO_SLEEP;
     l_list[race_id].flags4 = RF4_BRTH_FIRE;
     l_list[race_id].flags2 = RF2_CHARGE;
+    l_list[race_id].flags5 = RF5_SMITE;
     l_list[race_id].blows[0] = 1;
     monster_lore observed = l_list[race_id];
     generic_object_output[0] = '\0';
@@ -577,11 +579,15 @@ static void check_minimum_quests_and_monsters(void)
     assert(strstr(generic_object_output, "Vulnerable: unknown"));
     assert(strstr(generic_object_output, "Immune to: sleep"));
     assert(strstr(generic_object_output, "claw: poison (+9, 2d5)"));
-    assert(strstr(generic_object_output, "fire breath"));
-    /* The original mechanics remain below the compact summary. */
-    assert(strstr(generic_object_output, "can claw to poison"));
-    assert(strstr(generic_object_output, "may breathe fire"));
+    assert(strstr(generic_object_output, "fire breath (8d4)"));
+    /* Each attack, speed and resistance appears once. Detailed timing and
+     * counterplay information that the ability names cannot convey remains. */
+    assert(!strstr(generic_object_output, "can claw to poison"));
+    assert(!strstr(generic_object_output, "may breathe fire"));
+    assert(!strstr(generic_object_output, "resists fire"));
+    assert(!strstr(generic_object_output, "speed 4;"));
     assert(strstr(generic_object_output, "Abilities: Charge"));
+    assert(strstr(generic_object_output, "Smite spends"));
     assert(!memcmp(&l_list[race_id], &observed, sizeof(observed)));
 
     op_ptr->opt[OPT_know_monster_info] = true;
@@ -593,6 +599,8 @@ static void check_minimum_quests_and_monsters(void)
     generic_object_output[0] = '\0';
     describe_monster_mode(race_id, false, NULL, false);
     assert(strstr(generic_object_output, r_text + r_info[race_id].text));
+    assert(strstr(generic_object_output, "can claw to poison"));
+    assert(strstr(generic_object_output, "may breathe fire"));
     assert(Rand_state_export() == random_before);
     r_info[race_id] = saved_race;
     l_list[race_id] = saved_lore;

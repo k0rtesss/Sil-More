@@ -4,8 +4,9 @@
 #define INCLUDED_OBJECT_UI_SELECT_H
 
 #include "angband.h"
+#include "object/object-desc.h"
 
-#define OBJECT_CHOICE_TEXT_LEN 96
+#define OBJECT_CHOICE_TEXT_LEN (OBJECT_DESC_LOG_SIZE + 192)
 #define OBJECT_CHOICE_LABEL_LEN 8
 typedef struct object_choice_entry
 {

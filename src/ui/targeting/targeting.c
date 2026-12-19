@@ -940,7 +940,7 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
             {
                 bool recall = false;
 
-                char m_name[80];
+                char m_name[MONSTER_DESC_SIZE];
 
                 bool show_more = false;
 

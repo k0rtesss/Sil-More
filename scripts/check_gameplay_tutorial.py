@@ -439,9 +439,9 @@ int main(int argc, char **argv)
         }
         char localized[2048];
         assert(!strcmp(context_translation("Severity 15; at this value the next damage tick is 3 Health.",localized,sizeof(localized)),
-            "Тяжесть: 15. Потеря здоровья при следующем срабатывании: 3."));
+            "Тяжесть — 15. Если она не изменится, следующая потеря здоровья составит 3."));
         assert(!strcmp(context_translation("Pack space: 12.5/24.0 qt.",localized,sizeof(localized)),
-            "Объём рюкзака: 12,5/24,0 кварты."));
+            "В рюкзаке занято 12,5 из 24,0 кварты."));
         assert(strstr(context_translation("Strength drain changed from -1 to -2. Check the attribute breakdown; drain differs from equipment penalties or an expiring buff.",localized,sizeof(localized)),"Сила"));
         assert(strstr(context_translation("Your hit margin was 12 with a 3.0 lb weapon, adding 1 critical dice. Damage now rolls 3d5 before Protection.",localized,sizeof(localized)),"3d5"));
         assert(!strcmp(context_translation("Unknown public item",localized,sizeof(localized)),"Unknown public item"));
@@ -488,10 +488,23 @@ int main(int argc, char **argv)
             assert(strstr(view.body,tutorial_translate("This creature")));
             assert(tutorial_lesson_status(view.id)==old_status);
             const char *space=context_translation("Pack space: 12.5/24.0 qt.",localized,sizeof(localized));
-            const bool decimal_point = !strcmp(argv[i],"ja") || !strcmp(argv[i],"ko") || !strcmp(argv[i],"zh");
-            assert(strstr(space,decimal_point ? "12.5/24.0" : "12,5/24,0"));
+            if (!strcmp(argv[i],"ko"))
+                assert(!strcmp(space,"배낭 공간: 12.5/24.0 qt."));
+            else if (!strcmp(argv[i],"ru"))
+                assert(strstr(space,"12,5 из 24,0"));
+            else if (!strcmp(argv[i],"uk"))
+                assert(strstr(space,"12,5 із 24,0"));
+            else {
+                const bool decimal_point = !strcmp(argv[i],"ja") || !strcmp(argv[i],"zh");
+                assert(strstr(space,decimal_point ? "12.5/24.0" : "12,5/24,0"));
+            }
             const char *damage=context_translation("Your hit margin was 12 with a 3.0 lb weapon, adding 1 critical dice. Damage now rolls 3d5 before Protection.",localized,sizeof(localized));
             assert(strstr(damage,"3d5"));
+            if (!strcmp(argv[i],"ko")) {
+                assert(!strcmp(damage, "명중 차이 12점, 무기 무게 3.0 lb로 치명타 주사위가 1개 추가됩니다. 방호를 빼기 전 피해는 3d5입니다."));
+                assert(!strcmp(context_translation("Severity 15; at this value the next damage tick is 3 Health.",localized,sizeof(localized)),
+                    "현재 수치가 15이므로 다음 피해로 생명력을 3만큼 잃습니다."));
+            }
             const cJSON *lessons=cJSON_GetObjectItemCaseSensitive(translations[language_index],"lessons");
             int alternate_pages=0, alternate_titles=0;
             for (int lesson=0;lesson<catalogue_count;++lesson) {

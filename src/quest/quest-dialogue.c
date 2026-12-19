@@ -614,7 +614,8 @@ void remove_quest_giver(int quest_giver_r_idx)
             log_trace("Found quest giver at (%d, %d), removing", m_ptr->fy, m_ptr->fx);
 
             /* Add a message about the quest giver departing */
-            msg_print("The quest giver nods approvingly and fades away, their task complete.");
+            if (!minimum_text_mode)
+                msg_print("The quest giver nods approvingly and fades away, their task complete.");
 
             /* Remove the monster */
             delete_monster_idx(i);

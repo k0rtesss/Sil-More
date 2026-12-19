@@ -5,6 +5,9 @@
 
 #include "angband.h"
 
+/* UTF-8 item names, stats and inscriptions in gameplay messages. */
+#define OBJECT_DESC_LOG_SIZE 512
+
 void strip_name(char* buf, int k_idx);
 bool object_kind_translated_name(char* buf, size_t max, int k_idx);
 bool object_special_translated_name(char* buf, size_t max, int e_idx, cptr base);

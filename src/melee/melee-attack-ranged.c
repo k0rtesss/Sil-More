@@ -374,7 +374,7 @@ static void mon_arc(int m_idx, int typ, bool noharm, int dd, int ds, int dif,
 void shriek(monster_type* m_ptr)
 {
     monster_race* r_ptr = &r_info[m_ptr->r_idx];
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     /* Get the monster name (or "it") */
     monster_desc(m_name, sizeof(m_name), m_ptr, 0x00);
@@ -448,7 +448,7 @@ bool make_attack_ranged(monster_type* m_ptr, int attack)
     monster_race* r_ptr = &r_info[m_ptr->r_idx];
     monster_lore* l_ptr = &l_list[m_ptr->r_idx];
 
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     char m_poss[80];
 
     char ddesc[80];
@@ -487,7 +487,7 @@ bool make_attack_ranged(monster_type* m_ptr, int attack)
     monster_desc(m_name, sizeof(m_name), m_ptr, 0x00);
 
     /* Get the monster possessive ("his"/"her"/"its") */
-    monster_desc(m_poss, sizeof(m_name), m_ptr, 0x22);
+    monster_desc(m_poss, sizeof(m_poss), m_ptr, 0x22);
 
     /* Hack -- Get the "died from" name */
     monster_killer_desc(ddesc, sizeof(ddesc), m_ptr);

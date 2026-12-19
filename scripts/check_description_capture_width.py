@@ -22,6 +22,143 @@ HARNESS = HARNESS.replace(
 }''')
 HARNESS += r'''
 bool __wrap_sdl_mobile_portrait_layout_active(void) { return width<height; }
+#include "ui/ui-language.h"
+#include "tutorial/tutorial.h"
+void display_attributes(char s[][200], char t[][1024], bool good[], int count);
+static int knowledge_views;
+static int longest_entry;
+static char expected_report[4096];
+
+/* Wrapping can drop inter-word spaces. All other bytes, including the end
+ * of the heading and each colored resistance, must survive in order. */
+static void check_report_text(cptr chars, int stride, int rows, int cols)
+{
+    cptr expected=expected_report;
+    int widest=0;
+    for(int y=0;y<rows;y++) {
+        cptr line=chars+y*stride;
+        int n=stride;
+        while(n && line[n-1]==' ') --n;
+        int cells=utf8_display_width_n(line,n);
+        assert(cells<=cols);
+        if(y>=2) widest=MAX(widest,cells);
+        if(n>1 && line[0]==' ') {
+            /* Never put a Japanese or Chinese stop at the start of a line. */
+            assert(strncmp(line+1,"、",3) && strncmp(line+1,"。",3));
+        }
+        for(int x=0;x<n;) {
+            if(line[x]==' ') { x++; continue; }
+            while(*expected==' ') expected++;
+            int bytes=utf8_sequence_len_n(line+x,n-x);
+            assert(bytes>0 && ((unsigned char)line[x]<128 || bytes>1));
+            assert(!strncmp(line+x,expected,bytes));
+            expected+=bytes;
+            x+=bytes;
+        }
+    }
+    assert(!*expected);
+    /* Some translations fit even the longest entry on one line. */
+    int available=MIN(cols,longest_entry);
+    if(widest<=3*available/4)
+        fprintf(stderr,"%s: widest row %d of %d\n",ui_language(),widest,cols);
+    assert(widest>3*available/4);
+}
+
+bool __wrap_sdl_description_overlay_present(const byte *attrs, const char *chars,
+    const byte *ta, const char *tc, const byte *story, const byte *health,
+    int stride, int rows, int cols, int scroll, bool interactive,
+    int *visible, int *maximum)
+{
+    assert(interactive && g_description_overlay.footer_action_count==1);
+    description_overlay_state *o=&g_description_overlay;
+    o->active=o->interactive=true;
+    o->attrs=attrs; o->chars=chars;
+    o->width=stride; o->height=rows; o->target_cols=cols;
+    description_overlay_layout layout;
+    assert(sdl_description_overlay_layout(&layout));
+    assert(cols<=layout.visible_cols && stride>cols);
+    check_report_text(chars,stride,rows,cols);
+    if(cols>=28 && (streq(ui_language(),"ja") || streq(ui_language(),"zh"))) {
+        /* A long unspaced trait can start beside its label even when the
+         * entire sentence needs more bytes than one row can store. */
+        assert(rows>2 && memchr(attrs+2*stride,TERM_GREEN,stride));
+    }
+    {
+        int cw=layout.cell_w, ch=layout.cell_h;
+        SDL_Surface *surface=SDL_CreateSurface(cols*cw,rows*ch,SDL_PIXELFORMAT_RGBA32);
+        assert(surface);
+        g_state.renderer=SDL_CreateSoftwareRenderer(surface);
+        assert(g_state.renderer);
+        SDL_Texture *atlas=sdl_load_ttf_font_cells(config.monospace_font,cw,ch,NULL);
+        assert(atlas);
+        SDL_SetRenderDrawColor(g_state.renderer,0,0,0,255);
+        SDL_RenderClear(g_state.renderer);
+        description_overlay_layout grid={.cell_w=cw,.cell_h=ch};
+        for(int y=0;y<rows;y++)
+            sdl_description_overlay_render_row(o,&grid,atlas,cw,ch,y,y*ch);
+        SDL_Surface *pixels=SDL_RenderReadPixels(g_state.renderer,NULL);
+        assert(pixels);
+        if(width==720 && height==1600) {
+            char path[128];
+            strnfmt(path,sizeof(path),"self-knowledge-%s%s.png",ui_language(),
+                config.bigger_font ? "-large" : "");
+            assert(IMG_SavePNG(pixels,path));
+        }
+        SDL_DestroySurface(pixels);
+        SDL_DestroyTexture(atlas);
+        sdl_ui_text_cache_clear();
+        SDL_DestroyRenderer(g_state.renderer);
+        g_state.renderer=NULL;
+        SDL_DestroySurface(surface);
+    }
+    knowledge_views++;
+    return false; /* close before waiting for input */
+}
+
+static void check_knowledge(void)
+{
+    ANGBAND_DIR_HELP="HELP_FIXTURE_PATH";
+    ANGBAND_DIR_XTRA="XTRA_FIXTURE_PATH";
+    SDL_strlcpy(config.monospace_font,"MONO_FIXTURE_PATH",sizeof(config.monospace_font));
+    size_t count;
+    const tutorial_locale *locales=tutorial_available_locales(&count);
+    int before=knowledge_views;
+    for(size_t i=0;i<count;i++) {
+        ui_set_language(locales[i].code);
+        assert(streq(ui_language(),locales[i].code));
+        char s[5][200]={"","","","You resist fire (x3), cold, poison, blindness, confusion",""};
+        char t[5][1024]={{0}};
+        bool good[]={true,true,true,true,true};
+        SDL_strlcpy(s[0],ui_text("Character trait"),sizeof(s[0]));
+        SDL_strlcpy(s[1],s[0],sizeof(s[1]));
+        SDL_strlcpy(s[2],ui_text("You can see invisible creatures."),sizeof(s[2]));
+        SDL_strlcpy(t[0],character_sheet_trait_description("Master Artisan"),sizeof(t[0]));
+        SDL_strlcpy(t[1],character_sheet_trait_description("Kinslayer"),sizeof(t[1]));
+        strnfmt(s[4],sizeof(s[4]),ui_text("Disease: %s"),ui_text("Unknown disease"));
+        SDL_strlcpy(t[4],ui_text("A healing herb restores only the attributes lost to the disease. "
+            "It provides no nourishment or other effects when used as a cure."),sizeof(t[4]));
+        longest_entry=0;
+        for(int j=0;j<5;j++) {
+            if(j==3) continue; /* Canonical resistance tokens are translated later. */
+            int cells=utf8_display_width_n(s[j],(int)strlen(s[j]))
+                +utf8_display_width_n(t[j],(int)strlen(t[j]));
+            longest_entry=MAX(longest_entry,cells);
+        }
+        cptr title=ui_text("Your Attributes:");
+        assert(*title && *t[0] && *t[1]);
+        if(!streq(ui_language(),"en")) assert(!streq(title,"Your Attributes:"));
+        strnfmt(expected_report,sizeof(expected_report),
+            "%s %s %s %s %s %s %s%s (x3), %s, %s, %s, %s %s %s",
+            title,s[0],t[0],s[1],t[1],s[2],ui_text("Resists: "),ui_text("fire"),
+            ui_text("cold"),ui_text("poison"),ui_text("blindness"),ui_text("confusion"),s[4],t[4]);
+        display_attributes(s,t,good,5);
+        assert(!g_description_overlay.active);
+    }
+    assert(knowledge_views==before+(int)count);
+    printf("Self Knowledge: %zu languages, complete headings, traits and resistances PASS\n",count);
+    ui_set_language("en");
+}
+
 static void check_capture(bool interactive) {
     term scratch;
     term *previous=Term;
@@ -196,6 +333,7 @@ int main(int argc,char **argv){
         config.bigger_font=big;
         check_capture(true);check_capture(false);
         check_mixed_item_capture();
+        check_knowledge();
     }
     check_recall_color_spacing();
     Term_activate(NULL);term_nuke(&base);
@@ -209,14 +347,16 @@ int main(int argc,char **argv){
 def main():
     driver = overlays.runner
     driver.HARNESS = HARNESS.replace('MONO_FIXTURE_PATH',
-        (driver.ROOT / 'lib/xtra/font/VictorMono-Medium.ttf').as_posix())
+        (driver.ROOT / 'lib/xtra/font/VictorMono-Medium.ttf').as_posix()).replace(
+            'HELP_FIXTURE_PATH', (driver.ROOT / 'lib/help').as_posix()).replace(
+                'XTRA_FIXTURE_PATH', (driver.ROOT / 'lib/xtra').as_posix())
     driver.OUT = driver.ROOT / 'scripts/output/description-capture-check'
     code = inspect.getsource(driver.main)
     code = code.replace('"/src/sdl/ui/sdl-halls-screen.c.obj",',
         '"/src/sdl/ui/sdl-menus.c.obj", "/src/sdl/input/sdl-tooltips.c.obj", '
         '"/src/sdl/ui/sdl-hint-quest-menu.c.obj", "/src/sdl/ui/sdl-pane-menus.c.obj",')
     code = code.replace('--wrap=Term_keypress",',
-        '--wrap=Term_keypress,--wrap=SDL_GetTicksNS,--wrap=sdl_overlay_pane_anchor_rect,--wrap=sdl_touch_thumb_current_bounds,--wrap=sdl_mobile_portrait_layout_active,--wrap=sdl_apply_config,--wrap=save_pane_config_to_json,--wrap=sdl_touch_only_device_active,--wrap=player_active_weapon_is_ranged,--wrap=player_quick_throw_available,--wrap=sdl_gamepad_send_key,--wrap=do_cmd_queue_floor_context_action,--wrap=floor_context_collect_square_actions,--wrap=touch_shortcut_context_action",')
+        '--wrap=Term_keypress,--wrap=sdl_description_overlay_present,--wrap=SDL_GetTicksNS,--wrap=sdl_overlay_pane_anchor_rect,--wrap=sdl_touch_thumb_current_bounds,--wrap=sdl_mobile_portrait_layout_active,--wrap=sdl_apply_config,--wrap=save_pane_config_to_json,--wrap=sdl_touch_only_device_active,--wrap=player_active_weapon_is_ranged,--wrap=player_quick_throw_available,--wrap=sdl_gamepad_send_key,--wrap=do_cmd_queue_floor_context_action,--wrap=floor_context_collect_square_actions,--wrap=touch_shortcut_context_action",')
     scope = driver.__dict__.copy()
     exec(code, scope)
     scope['main']()

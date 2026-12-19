@@ -15,8 +15,9 @@ typedef enum tutorial_mode {
  * is safe to copy because it is only a public location, not an object handle. */
 typedef struct tutorial_context {
     char subject_type[48];
-    char subject[160];
-    char text[384];
+    /* A full item description, plus room for the observation around it. */
+    char subject[512];
+    char text[768];
     int map_y;
     int map_x;
     bool has_map_square;

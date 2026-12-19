@@ -1,6 +1,8 @@
 /* File: object/object-knowledge.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
+#include "ui/ui-language.h"
 #include "externs.h"
 #include "object/object-knowledge.h"
 #include "object/object-internal.h"
@@ -86,14 +88,19 @@ void object_aware(object_type* o_ptr)
     {
         if (!quiet_awareness)
         {
-            char o_name[120];
+            char o_name[OBJECT_DESC_LOG_SIZE];
 
             // gain experience for identification
             int new_exp = 75;
             gain_exp(new_exp);
             p_ptr->ident_exp += new_exp;
 
-            object_desc(o_name, sizeof(o_name), o_ptr, true, 0);
+            /* The Bulgarian reward names the newly learned kind.
+             * The following identification message describes the stack. */
+            if (!streq(log_language(), "bg") || !streq(item_language(), "bg")
+                || o_ptr->name1 || !object_kind_translated_name(o_name,
+                    sizeof(o_name), o_ptr->k_idx))
+                object_desc(o_name, sizeof(o_name), o_ptr, true, 0);
             msg_format("The true virtue of %s is unveiled to you, and 75 experience is won.",
                 o_name);
         }

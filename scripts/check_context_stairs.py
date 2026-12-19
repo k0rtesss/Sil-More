@@ -23,7 +23,7 @@ static bool answer, travel_refuses, expected_up;
 static int confirmations, travel_calls, inherited_energy;
 static int requested_direction=5;
 bool __wrap_get_rep_dir(int *direction) { *direction=requested_direction;return true; }
-bool __wrap_get_check_near(int y,int x,cptr prompt)
+bool __wrap_get_check_stairs_near(int y,int x,cptr prompt)
 {
     assert(y==p_ptr->py && x==p_ptr->px);
     assert(strstr(prompt,expected_up?"ascend":"descend"));
@@ -123,7 +123,7 @@ def main():
     subprocess.run(["C:/msys64/mingw64/bin/cc.exe", "-DUSE_SDL", "-std=c17", "-O0",
         "@CMakeFiles/sil-more.dir/includes_C.rsp", str(source), str(command), "@" + str(response),
         "@CMakeFiles/sil-more.dir/linkLibs.rsp", *("-Wl,--wrap=" + name for name in
-        ("get_rep_dir", "get_check_near", "do_cmd_go_up", "do_cmd_go_down", "handle_stuff",
+        ("get_rep_dir", "get_check_stairs_near", "do_cmd_go_up", "do_cmd_go_down", "handle_stuff",
          "msg_print", "tutorial_game_command_allowed")), "-o", str(exe)],
         cwd=BUILD, env=env, check=True)
     with tempfile.TemporaryDirectory(prefix="fixture-", dir=OUT) as state:

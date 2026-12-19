@@ -7,11 +7,15 @@
  * its own preference. Unsupported codes select English. */
 const char *ui_language(void);
 bool language_is_cyrillic(const char *code);
+bool language_is_east_slavic(const char *code);
 bool language_is_cjk(const char *code);
 bool ui_uses_ideographic_punctuation(void);
 const char *ui_sentence_end(void);
+const char *ui_compass_label(int dir);
 bool language_has_full_translation(const char *code);
 bool language_count_needs_de(const char *code, int count);
+/* Index into a three-form noun, in the order one, few, many. */
+int language_count_form(const char *code, int count);
 const char *ui_preferred_language(void);
 void ui_set_language(const char *code);
 void ui_preview_language(const char *code);
@@ -23,6 +27,7 @@ const char *log_language(void);
 const char *log_preferred_language(void);
 void log_set_language(const char *code);
 const char *log_text(const char *english);
+const char *log_count_text(int count, const char *one, const char *plural);
 
 /* "ui" follows the interface. An explicit selection, including English,
  * stays independent. Only pass definitions from the b_info template pool. */
@@ -45,7 +50,8 @@ const char *ability_broken_oath_text(const struct ability_type *ability,
 const char *monster_language(void);
 void monster_set_language(const char *code);
 const char *monster_display_name(int r_idx);
-const char *monster_log_name(int r_idx, bool indefinite);
+const char *monster_ui_object_name(int r_idx);
+const char *monster_log_name(int r_idx, bool indefinite, bool objective);
 const char *monster_translated_description(int r_idx, bool minimum);
 
 /* Character serials identify the original template even when the displayed
@@ -69,6 +75,7 @@ void item_set_language(const char *code);
 const char *item_translation(const char *key, bool description);
 const char *item_entry(const char *prefix, int id, bool description);
 void item_lowercase_initial(char *name, size_t size);
+void item_sentence_case(char *name, size_t size, const char *language);
 const char *item_text(const char *english);
 /* Diagnosis and reward messages list the names the player sees in supplies.
  * Pass NULL when the disease-specific herb has not been learned. */
@@ -79,6 +86,8 @@ void disease_remedy_list(char *out, size_t size, const char *specific,
  * before formatting so names, bindings, and other arguments stay intact.
  * Translated strings remain valid until ui_language_cleanup(). */
 const char *ui_text(const char *english);
+/* Only for nouns following a number. Standalone labels keep their own case. */
+const char *ui_count_text(int count, const char *one, const char *plural);
 /* Additional inflected forms for coloured terms in Hints & Quests.
  * The forms are separated by | and are never shown as a label. */
 const char *ui_hint_terms(const char *english);

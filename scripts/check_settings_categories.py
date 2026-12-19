@@ -380,6 +380,9 @@ static void check_welcome_setup(void)
     tutorial_set_language("fr");
     set_sdl_gameplay_tutorial_mode(TUTORIAL_MODE_NORMAL);
     op_ptr->opt[OPT_minimum_text_mode] = true;
+    chest_trap_minigame = true;
+    lockpick_minigame = false;
+    op_ptr->opt[OPT_show_interaction_rolls] = true;
     op_ptr->opt[OPT_load_blitz_by_default] = true;
     app_saves = 0;
 
@@ -400,6 +403,7 @@ static void check_welcome_setup(void)
     /* Accept the current selections without changing the separate Help locale. */
     keys("sc\r\r\ro"); do_cmd_options(); consumed();
     assert(app_saves == 1 && character_icky == depth);
+    assert(chest_trap_minigame && !lockpick_minigame && op_ptr->opt[OPT_show_interaction_rolls]);
     assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
     assert(get_sdl_gameplay_tutorial_mode() == TUTORIAL_MODE_NORMAL);
     assert(minimum_text_mode && load_blitz_by_default);
@@ -470,6 +474,7 @@ static void check_localized_settings_capacity(void)
     static const int gameplay[] = {
         OPT_active_weapon_switch_confirm, OPT_assassination_over_charge,
         OPT_lockpick_minigame, OPT_chest_trap_minigame,
+        OPT_utumno_corridors,
     };
     static const cptr locales[] = { "bg", "ru", "uk" };
     int width, height;
@@ -493,13 +498,19 @@ static void check_localized_settings_capacity(void)
 #endif
 
         inspect(GAMEPLAY_PAGE);
+        size_t longest = 0;
         for (size_t opt = 0; opt < N_ELEMENTS(gameplay); opt++)
-            require_full_settings_pair(option_desc[gameplay[opt]],
+        {
+            int row = require_full_settings_pair(option_desc[gameplay[opt]],
                 op_ptr->opt[gameplay[opt]] ? "yes" : "no ");
+            longest = MAX(longest, strlen(labels[row]));
+        }
         inspect(VISUAL_PAGE);
         int facing = require_full_settings_pair(option_desc[OPT_mirror_monster_tile_facing],
             op_ptr->opt[OPT_mirror_monster_tile_facing] ? "yes" : "no ");
-        assert(strlen(labels[facing]) > 159);
+        /* Translations change length. Exercise the old 159-byte boundary in
+         * each locale while checking every label and value in full. */
+        assert(MAX(longest, strlen(labels[facing])) > 159);
     }
     force_semantic_active = force_handheld = false;
     ui_set_language("en");
@@ -697,15 +708,39 @@ static void check_minimum_text_option(void)
 {
     assert(!option_norm[OPT_minimum_text_mode]);
     assert(option_is_app_persistent(OPT_minimum_text_mode));
+    assert(option_is_app_persistent(OPT_show_interaction_rolls));
     op_ptr->opt[OPT_minimum_text_mode] = true;
     sdl_config_load_app_options(config_file);
     assert(!op_ptr->opt[OPT_minimum_text_mode]);
+    assert(lockpick_minigame && chest_trap_minigame && op_ptr->opt[OPT_show_interaction_rolls]);
     inspect(GAMEPLAY_PAGE);
     int row = find_row("Minimum text mode");
     assert(row >= 0);
     next_click = choices[row];
     page(GAMEPLAY_PAGE, "\177\033");
     assert(op_ptr->opt[OPT_minimum_text_mode]);
+    assert(!lockpick_minigame && !chest_trap_minigame && !op_ptr->opt[OPT_show_interaction_rolls]);
+    int dice = find_row("Dice Roll Overlay");
+    assert(dice >= 0);
+    next_click = choices[dice];
+    page(GAMEPLAY_PAGE, "\177\177\033");
+    assert(minimum_text_mode && op_ptr->opt[OPT_show_interaction_rolls]);
+    int chest = find_row("chest");
+    if (chest < 0) chest = find_row("Chest");
+    assert(chest >= 0);
+    next_click = choices[chest];
+    page(GAMEPLAY_PAGE, "\177\177\033");
+    page(GAMEPLAY_PAGE, "y\033");
+    assert(minimum_text_mode && !lockpick_minigame && chest_trap_minigame);
+    assert(sdl_config_save(config_file, &config, NULL, 0));
+    sdl_config_load_app_options(config_file);
+    assert(minimum_text_mode && !lockpick_minigame && chest_trap_minigame);
+    assert(op_ptr->opt[OPT_show_interaction_rolls]);
+    page(GAMEPLAY_PAGE, "n\033");
+    assert(!minimum_text_mode && !lockpick_minigame && chest_trap_minigame);
+    page(GAMEPLAY_PAGE, "y\033");
+    assert(minimum_text_mode && !lockpick_minigame && !chest_trap_minigame);
+    assert(!op_ptr->opt[OPT_show_interaction_rolls]);
     next_click = SETTINGS_CLICK_RESET_ROW_BASE + choices[row];
     page(GAMEPLAY_PAGE, "\177\033");
     assert(!op_ptr->opt[OPT_minimum_text_mode]);

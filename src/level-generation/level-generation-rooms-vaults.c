@@ -116,6 +116,33 @@ bool vault_is_valid_for_depth(const vault_type* v_ptr, int depth)
     return true;
 }
 
+/* Numeric and '?' tokens request random guards. Named tokens and requests
+ * for a particular monster family have their own placement paths. */
+static void place_random_vault_monster(int y, int x, int bonus)
+{
+    /* Keep an explicit level-24 request on the normal selector. These
+     * monsters require special vault permission, even on this branch. */
+    if (p_ptr->depth == UTUMNO_DEPTH
+        && player_generation_depth() + bonus != MORGOTH_DEPTH + 4)
+    {
+        /* There are only two ordinary races above level 22. Draw from the
+         * upper part of the corridor pool instead of repeating those two
+         * across every vault. Danger and higher tokens narrow the band. */
+        const partition_population_plan plan = { .mode = QUAD_MODE_ROOMY };
+        int min_depth = MIN(UTUMNO_DEPTH, MORGOTH_DEPTH + bonus - 1 + p_ptr->danger);
+        s16b r_idx = choose_partition_pool_monster(&plan, false,
+            min_depth, MORGOTH_DEPTH + 3, 0, true);
+        if (r_idx)
+            place_monster_one(y, x, r_idx, true, false, NULL);
+        return;
+    }
+
+    int saved_level = monster_level;
+    monster_level = player_generation_depth() + bonus;
+    place_monster(y, x, true, true, true);
+    monster_level = saved_level;
+}
+
 /*
  * Hack -- fill in "vault" rooms
  */
@@ -133,8 +160,6 @@ bool build_vault(int y0, int x0, vault_type* v_ptr, bool flip_d)
     bool flip_v = false;
     bool flip_h = false;
     int multiplier;
-
-    int original_monster_level = monster_level;
 
     log_trace("build_vault: Building vault '%s' with color=%d at center (%d,%d), size %dx%d",
               v_name + v_ptr->name, v_ptr->color, y0, x0, xmax, ymax);
@@ -260,6 +285,7 @@ bool build_vault(int y0, int x0, vault_type* v_ptr, bool flip_d)
             }
             /* Granite wall (inner) */
             case '#':
+            case '|': /* Wall-mounted brazier, lit after the style pass. */
             {
                 cave_set_feat_with_color(y, x, FEAT_WALL_INNER, 0);
                 break;
@@ -331,7 +357,10 @@ bool build_vault(int y0, int x0, vault_type* v_ptr, bool flip_d)
             /* Forge */
             case '0':
             {
-                place_forge(y, x);
+                /* The workshop owns its forge. Do not roll a second, random
+                 * unique if the option was switched off during the descent. */
+                if (terrain_vault_id_at(y, x) != UTUMNO_FORGE_VAULT)
+                    place_forge(y, x);
                 break;
             }
 
@@ -537,39 +566,13 @@ bool build_vault(int y0, int x0, vault_type* v_ptr, bool flip_d)
             /* Analyze the symbol */
             switch (*t)
             {
-            /* A monster from 1 level deeper */
+            /* A monster from 1 to 4 levels deeper */
             case '1':
-            {
-                monster_level = player_generation_depth() + 1;
-                place_monster(y, x, true, true, true);
-                monster_level = original_monster_level;
-                break;
-            }
-
-            /* A monster from 2 levels deeper */
             case '2':
-            {
-                monster_level = player_generation_depth() + 2;
-                place_monster(y, x, true, true, true);
-                monster_level = original_monster_level;
-                break;
-            }
-
-            /* A monster from 3 levels deeper */
             case '3':
-            {
-                monster_level = player_generation_depth() + 3;
-                place_monster(y, x, true, true, true);
-                monster_level = original_monster_level;
-                break;
-            }
-
-            /* A monster from 4 levels deeper */
             case '4':
             {
-                monster_level = player_generation_depth() + 4;
-                place_monster(y, x, true, true, true);
-                monster_level = original_monster_level;
+                place_random_vault_monster(y, x, *t - '0');
                 break;
             }
 
@@ -638,11 +641,23 @@ bool build_vault(int y0, int x0, vault_type* v_ptr, bool flip_d)
             /* A chest from 5 levels deeper */
             case '~':
             {
-                if (!vault_drop_passes(VDG_CHEST))
+                int serial = terrain_vault_id_at(y, x);
+                bool workshop = serial == UTUMNO_DOORS_VAULT
+                    || serial == UTUMNO_FORGE_VAULT;
+                bool full_roll = vault_drop_passes(VDG_CHEST);
+                if (!workshop && !full_roll)
                     break;
 
                 int chest_depth = player_generation_depth() + 5;
 
+                /* The receiving court and forge have fixed chest positions.
+                 * Scale size here instead of refilling rejected rolls with
+                 * large steel chests on the scarcest loot settings. */
+                if (workshop)
+                {
+                    bool plentiful = op_ptr->vault_drop_frequency == VDF_PLENTIFUL;
+                    drop_set_chest_mode(plentiful ? 2 : (full_roll ? 0 : 1));
+                }
                 /* Set vault type context for chest material distribution */
                 drop_set_chest_vault_type(v_ptr->typ);
 
@@ -652,6 +667,11 @@ bool build_vault(int y0, int x0, vault_type* v_ptr, bool flip_d)
                 place_object_with_profile_params(
                     y, x, chest_depth, chest_depth, DROP_QUALITY_NORMAL,
                     DROP_TYPE_CHEST, false, 1, 0, &active_profile);
+                if (workshop)
+                {
+                    drop_set_chest_mode(0);
+                    drop_set_chest_vault_type(0);
+                }
                 break;
             }
 
@@ -752,9 +772,7 @@ bool build_vault(int y0, int x0, vault_type* v_ptr, bool flip_d)
 
                 if (r <= 2)
                 {
-                    monster_level = player_generation_depth() + 1;
-                    place_monster(y, x, true, true, true);
-                    monster_level = original_monster_level;
+                    place_random_vault_monster(y, x, 1);
                 }
                 if (r >= 2)
                 {

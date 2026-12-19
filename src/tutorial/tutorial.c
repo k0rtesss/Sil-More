@@ -847,7 +847,7 @@ static const char *context_translation(const char *english, char *out, size_t si
     const cJSON *pattern;
     if (!language_index || exact != english) return exact;
     cJSON_ArrayForEach(pattern, cJSON_GetObjectItemCaseSensitive(translations[language_index], "patterns")) {
-        char values[16][384];
+        char values[16][sizeof(((tutorial_context *)0)->text)];
         int count = 0;
         const char *p = pattern->string, *input = english;
         if (!p || !cJSON_IsString(pattern)) continue;
@@ -901,7 +901,12 @@ static const char *context_translation(const char *english, char *out, size_t si
                     while (*p && strchr("+-.0123456789", *p)) ++p;
                     if (!*p || index >= count) break;
                     ++p;
-                    SDL_strlcat(out, tutorial_translate(values[index++]), size);
+                    const char *value = tutorial_translate(values[index++]);
+                    if (strlen(value) >= size - strlen(out)) {
+                        matched = false;
+                        break;
+                    }
+                    SDL_strlcat(out, value, size);
                     continue;
                 }
             }
@@ -909,7 +914,7 @@ static const char *context_translation(const char *english, char *out, size_t si
             if (used + 1 >= size) break;
             out[used] = *p++; out[used + 1] = '\0';
         }
-        if (!*p && index == count) return out;
+        if (matched && !*p && index == count) return out;
     }
     return english;
 }
@@ -927,12 +932,19 @@ static void render_text(char *out, size_t size, const char *text,
         if (replacement) {
             char localized[2048];
             replacement = context_translation(replacement, localized, sizeof(localized));
-            size_t length = strlen(replacement);
-            if (length > size - used - 1) length = size - used - 1;
-            memcpy(out + used, replacement, length);
+            size_t length = SDL_utf8strlcpy(out + used, replacement, size - used);
             used += length;
+            if (replacement[length]) break;
             text += skip;
-        } else out[used++] = *text++;
+        } else {
+            /* Keep the next literal span intact even at the byte limit. */
+            size_t length = 1 + strcspn(text + 1, "{");
+            size_t copied = SDL_utf8strlcpy(out + used, text,
+                MIN(size - used, length + 1));
+            used += copied;
+            if (copied < length) break;
+            text += length;
+        }
     }
     out[used] = '\0';
 }

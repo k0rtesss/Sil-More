@@ -95,7 +95,7 @@ bool monster_lava_exposure(int m_idx)
 {
     monster_type* m_ptr;
     monster_race* r_ptr;
-    char name[80];
+    char name[MONSTER_DESC_SIZE];
     bool flying;
     if (m_idx <= 0 || m_idx >= mon_max)
         return false;

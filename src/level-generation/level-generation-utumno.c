@@ -8,8 +8,6 @@
 #include "cave/cave-fixtures.h"
 
 /* These templates are selected explicitly, never by the ordinary vault lottery. */
-#define UTUMNO_DOORS_VAULT 523
-#define UTUMNO_FORGE_VAULT 524
 #define UTUMNO_ICE_STYLE 62
 #define UTUMNO_FIRE_STYLE 63
 
@@ -50,32 +48,35 @@ static bool utumno_build_setpiece(int index, int cy, int cx)
             int x = dun->corner[slot].x1 + col;
             char token = v_text[vault->text + row * vault->wid + col];
             if (token == ' ') continue;
-            if (cave_feat[y][x] >= FEAT_TRAP_HEAD
-                && cave_feat[y][x] <= FEAT_TRAP_TAIL)
+            if (FEAT_IS_TRAP(cave_feat[y][x]))
                 cave_set_feat(y, x, FEAT_FLOOR);
             cave_info[y][x] &= ~CAVE_HIDDEN;
             if (token == '+') cave_set_feat(y, x, FEAT_DOOR_HEAD);
+            if (token == '~' && !cave_o_idx[y][x]) return false;
+            /* The furnace mouths and frozen troughs catch the firelight.
+             * Keep the service passages dark so a thief can still slip by. */
+            if (token == '`' || token == '{' || token == '>')
+                cave_info[y][x] |= CAVE_GLOW;
             if (p_ptr->depth == UTUMNO_FORGE_DEPTH && token == '<')
                 cave_info[y][x] &= ~CAVE_G_VAULT;
             if (token == '0')
             {
-                cave_set_feat(y, x, FEAT_FORGE_UNIQUE_TAIL);
+                /* The option can change after a natural Orodruth was rolled.
+                 * Never replenish that unique, even if it went unnoticed. */
+                bool spent = p_ptr->unique_forge_made || p_ptr->unique_forge_seen;
+                cave_set_feat(y, x, spent ? FEAT_FORGE_GOOD_HEAD + 3
+                                         : FEAT_FORGE_UNIQUE_TAIL);
                 p_ptr->unique_forge_made = true;
-            }
-            if (token == '~' && !cave_o_idx[y][x])
-            {
-                partition_population_meta meta;
-                memset(&meta, 0, sizeof(meta));
-                set_partition_chest_recipe(&meta, 0, 2, 0, 100, 0,
-                    PARTITION_CHEST_ANCHOR_ANY);
-                u16b info = cave_info[y][x];
-                cave_info[y][x] &= ~CAVE_G_VAULT;
-                bool placed = place_partition_chest_at(-1, y, x,
-                    &meta.chest_recipes[0], QUAD_MODE_ROOMY, false);
-                cave_info[y][x] = info;
-                drop_clear_chest_material_weights();
-                drop_set_chest_mode(0);
-                if (!placed) return false;
+                apply_fixture_light_area(y, x, 3, true);
+
+                /* One draught at the guarded workbench opposite the chest. */
+                int kind = lookup_kind(TV_POTION, SV_POTION_HEALING);
+                if (kind && in_bounds_fully(y, x - 2) && cave_clean_bold(y, x - 2))
+                {
+                    object_type draught;
+                    object_prep(&draught, kind);
+                    floor_carry(y, x - 2, &draught);
+                }
             }
         }
     return true;
@@ -92,7 +93,7 @@ static bool utumno_forge_gen(void)
             cave_set_feat_style(y, x, FEAT_WALL_PERM, UTUMNO_FIRE_STYLE);
     if (!utumno_build_setpiece(UTUMNO_FORGE_VAULT, 33, 33)) return false;
     /* A sheltered northern landing, with the guardian deeper in the workshop. */
-    player_place(dun->corner[0].y1 + 2, 33);
+    if (!player_place(dun->corner[0].y1 + 2, 33)) return false;
     cave_water_flow_build();
     return true;
 }
@@ -100,6 +101,7 @@ static bool utumno_forge_gen(void)
 bool utumno_build_entrance(int cy, int cx)
 {
     g_vault_name[0] = '\0';
+    if (UTUMNO_DOORS_VAULT >= z_info->v_max) return false;
     vault_type *vault = &v_info[UTUMNO_DOORS_VAULT];
     int y1 = cy - vault->hgt / 2, x1 = cx - vault->wid / 2;
     if (!solid_rock(y1 - 1, x1 - 1, y1 + vault->hgt, x1 + vault->wid))
@@ -173,32 +175,180 @@ void utumno_shape_frontiers(void)
     log_debug("Utumno: %d glacial bank tiles around the lava networks", shelves);
 }
 
-/* The mandatory ladder must be reachable on foot. The general room flood can
- * cross vault interiors abstractly and permits jumps over elemental gaps;
- * neither proves that a character can actually enter these guarded doors. */
-static bool utumno_ladder_reachable(int ladder_y, int ladder_x)
+/* The ordinary connectivity flood allows leaps, hidden doors and abstract
+ * vault crossings. A one-way expedition needs a path that works for an
+ * ordinary walker. Search once from the destination on the finished map. */
+static int walk_steps[MAX_DUNGEON_HGT][MAX_DUNGEON_WID];
+static coord walk_queue[MAX_DUNGEON_HGT * MAX_DUNGEON_WID];
+
+static bool utumno_walkable(int y, int x)
 {
-    static byte reached[MAX_DUNGEON_HGT][MAX_DUNGEON_WID];
-    static coord queue[MAX_DUNGEON_HGT * MAX_DUNGEON_WID];
+    if (!terrain_generation_walkable(y, x, NULL)) return false;
+    int f = cave_feat[y][x];
+    if (f == FEAT_SECRET || f == FEAT_ILLUSORY_WALL || f == FEAT_DEEP_WATER
+        || FEAT_IS_TRAP(f) || (f > FEAT_DOOR_HEAD && f <= FEAT_DOOR_TAIL)
+        || (f >= FEAT_WARDED && f <= FEAT_WARDED3))
+        return false;
+    if (p_ptr->depth == MORGOTH_DEPTH && (cave_info[y][x] & CAVE_G_VAULT))
+        return false; /* Entering the hall seals every shaft. */
+    int mi = cave_m_idx[y][x];
+    return mi <= 0 || !(r_info[mon_list[mi].r_idx].flags1 & RF1_NEVER_MOVE);
+}
+
+static int utumno_walk_distances(int y0, int x0)
+{
     int head = 0, tail = 0;
-    memset(reached, 0, sizeof(reached));
-    reached[p_ptr->py][p_ptr->px] = 1;
-    queue[tail++] = (coord){p_ptr->py, p_ptr->px};
+    if (!in_bounds_fully(y0, x0)) return 0;
+    memset(walk_steps, -1, sizeof(walk_steps));
+    walk_steps[y0][x0] = 0;
+    walk_queue[tail++] = (coord){y0, x0};
     while (head < tail)
     {
-        coord cell = queue[head++];
-        if (cell.y == ladder_y && cell.x == ladder_x) return true;
-        for (int dy = -1; dy <= 1; ++dy)
-            for (int dx = -1; dx <= 1; ++dx)
-            {
-                int y = cell.y + dy, x = cell.x + dx;
-                if (!terrain_generation_walkable(y, x, NULL) || reached[y][x])
-                    continue;
-                reached[y][x] = 1;
-                queue[tail++] = (coord){y, x};
-            }
+        coord cell = walk_queue[head++];
+        for (int d = 0; d < 8; ++d)
+        {
+            int y = cell.y + ddy_ddd[d], x = cell.x + ddx_ddd[d];
+            if (!in_bounds_fully(y, x) || walk_steps[y][x] >= 0
+                || !utumno_walkable(y, x)) continue;
+            walk_steps[y][x] = walk_steps[cell.y][cell.x] + 1;
+            walk_queue[tail++] = (coord){y, x};
+        }
     }
+    return tail;
+}
+
+/* Physical sight, not alertness or current player light. Never start within
+ * reach of a pack, or in a firing lane that a better lantern would expose. */
+static bool sheltered_landing(int y, int x)
+{
+    for (int i = 1; i < mon_max; ++i)
+    {
+        monster_type *m = &mon_list[i];
+        if (!m->r_idx) continue;
+        int range = distance(y, x, m->fy, m->fx);
+        if (range < 6 || (range <= MAX_SIGHT
+                && (los(m->fy, m->fx, y, x) || los(y, x, m->fy, m->fx))))
+            return false;
+    }
+    return true;
+}
+
+/* Prefer a sheltered overlook where the player can see both sides of the
+ * thermal front by lamplight. Keep a dry foothold and more than one way off. */
+static int landing_quality(int y, int x)
+{
+    int exits = 0;
+    bool ice = false, lava = false;
+    for (int dy = -3; dy <= 3; ++dy)
+        for (int dx = -3; dx <= 3; ++dx)
+        {
+            int yy = y + dy, xx = x + dx;
+            if ((!dy && !dx) || !in_bounds_fully(yy, xx)) continue;
+            int f = cave_feat[yy][xx];
+            if (ABS(dy) <= 1 && ABS(dx) <= 1)
+            {
+                if (f == FEAT_LAVA || f == FEAT_DEEP_WATER || FEAT_IS_TRAP(f))
+                    return -1;
+                if (utumno_walkable(yy, xx)) ++exits;
+            }
+            if ((FEAT_IS_ICE(f) || f == FEAT_LAVA)
+                && distance(y, x, yy, xx) <= 3 && los(y, x, yy, xx))
+            {
+                if (f == FEAT_LAVA) lava = true;
+                else ice = true;
+            }
+        }
+    if (exits < 2) return -1;
+    return (ice ? 1 : 0) + (lava ? 1 : 0);
+}
+
+static bool choose_utumno_landing(int count)
+{
+    int best = -1, ties = 0, sy = -1, sx = -1;
+    int target = rand_range(smaller_level_size ? 55 : 75,
+        smaller_level_size ? 100 : 130);
+    for (int i = 0; i < count; ++i)
+    {
+        int y = walk_queue[i].y, x = walk_queue[i].x;
+        int steps = walk_steps[y][x];
+        if (steps < 40) continue;
+        if (steps > 165) break;
+        if ((cave_feat[y][x] != FEAT_FLOOR && cave_feat[y][x] != FEAT_ICE)
+            || cave_m_idx[y][x] > 0 || cave_o_idx[y][x]
+            || (cave_info[y][x] & (CAVE_ICKY | CAVE_G_VAULT))
+            || terrain_generation_reserved(y, x) || cave_fixture_at(y, x))
+            continue;
+
+        int view = landing_quality(y, x);
+        if (view < 0) continue;
+        int score = 130 * (1 + view) - ABS(steps - target);
+        if (score < best || !sheltered_landing(y, x)) continue;
+        if (score > best) { best = score; ties = 0; }
+        if (one_in_(++ties)) { sy = y; sx = x; }
+    }
+    if (sy < 0) return false;
+    /* The procedural start was used to generate the surrounding floor. Only
+     * relocate once the final monsters, traps and vault doors are known. */
+    cave_m_idx[p_ptr->py][p_ptr->px] = 0;
+    if (cave_feat[sy][sx] == FEAT_ICE)
+        cave_set_feat_style(sy, sx, FEAT_FLOOR, UTUMNO_ICE_STYLE);
+    return player_place(sy, sx) != 0;
+}
+
+/* Use existing walls only. Across open ice, look a little farther to either
+ * side of the road instead of blocking the crossing with a new pillar. */
+static bool light_road_brazier(int y, int x, int reach)
+{
+    for (int r = 1; r <= reach; ++r)
+        for (int dy = -r; dy <= r; ++dy)
+            for (int dx = -r; dx <= r; ++dx)
+            {
+                if (MAX(ABS(dy), ABS(dx)) != r) continue;
+                int wy = y + dy, wx = x + dx;
+                if (!in_bounds_fully(wy, wx) || !FEAT_IS_GRANITE(cave_feat[wy][wx])
+                    || (cave_info[wy][wx] & (CAVE_ICKY | CAVE_G_VAULT))
+                    || cave_fixture_at(wy, wx) || !los(y, x, wy, wx)) continue;
+                cave_fixture_set(wy, wx, CAVE_FIXTURE_BRAZIER);
+                cave_info[wy][wx] |= CAVE_MARK;
+                return true;
+            }
     return false;
+}
+
+/* Remember lamps along one approach without revealing the intervening
+ * rooms or creatures. The paired gate and hoist lights finish the trail
+ * inside the court, even if it is approached through a side gallery. */
+static bool light_ore_road(void)
+{
+    int y = p_ptr->py, x = p_ptr->px, gap = 6;
+    bool approach_lit = false;
+    for (int steps = walk_steps[y][x]; steps > 0; --steps)
+    {
+        if (terrain_vault_id_at(y, x) == UTUMNO_DOORS_VAULT)
+        {
+            for (int wy = y - 5; wy <= y + 5; ++wy)
+                for (int wx = x - 5; wx <= x + 5; ++wx)
+                    if (in_bounds_fully(wy, wx)
+                        && terrain_vault_id_at(wy, wx) == UTUMNO_DOORS_VAULT
+                        && cave_fixture_at(wy, wx) == CAVE_FIXTURE_BRAZIER)
+                        cave_info[wy][wx] |= CAVE_MARK;
+        }
+        else if (gap >= 6 && light_road_brazier(y, x, gap >= 8 ? 3 : 1))
+        {
+            approach_lit = true;
+            gap = 0;
+        }
+        ++gap;
+        for (int d = 0; d < 8; ++d)
+        {
+            int yy = y + ddy_ddd[d], xx = x + ddx_ddd[d];
+            if (walk_steps[yy][xx] != steps - 1) continue;
+            y = yy;
+            x = xx;
+            break;
+        }
+    }
+    return approach_lit;
 }
 
 bool utumno_finalize_corridors(void)
@@ -216,6 +366,15 @@ bool utumno_finalize_corridors(void)
         for (int x = 1; x < p_ptr->cur_map_wid - 1; ++x)
         {
             int feature = cave_feat[y][x];
+            /* The shared scatter pass runs after the authored vault. */
+            if (terrain_vault_id_at(y, x) == UTUMNO_DOORS_VAULT)
+            {
+                if (FEAT_IS_TRAP(feature))
+                    cave_set_feat(y, x, FEAT_FLOOR);
+                else if (terrain_vault_symbol_at(y, x) == '+')
+                    cave_set_feat(y, x, FEAT_DOOR_HEAD);
+                cave_info[y][x] &= ~CAVE_HIDDEN;
+            }
             if (feature >= FEAT_STAIR_HEAD && feature <= FEAT_STAIR_TAIL)
             {
                 if (terrain_vault_id_at(y, x) == UTUMNO_DOORS_VAULT
@@ -241,38 +400,48 @@ bool utumno_finalize_corridors(void)
         log_debug("Utumno: central entrance ladder missing");
         return false;
     }
-    if (!utumno_ladder_reachable(ladder_y, ladder_x))
+    int count = utumno_walk_distances(ladder_y, ladder_x);
+    if (!choose_utumno_landing(count))
     {
-        log_debug("Utumno: arrival (%d,%d) cannot reach ladder (%d,%d)",
-            p_ptr->py, p_ptr->px, ladder_y, ladder_x);
+        log_debug("Utumno: no sheltered walking approach to the hoist");
+        return false;
+    }
+    if (!light_ore_road())
+    {
+        log_debug("Utumno: no wall for a brazier on the approach to the court");
         return false;
     }
 
-    /* Add the authored unique to the ordinary depth-22 population. */
+    /* Helcamo belongs to a reachable, icy side court, preferably near the
+     * copper glow of the route but never on the landing or beside the ladder. */
     int helcamo = monster_lookup_guid_text("7222d6d7c82f6571");
     if (helcamo > 0 && r_info[helcamo].max_num > 0)
     {
-        int sy = -1, sx = -1;
-        for (int pass = 0; pass < 2 && sy < 0; ++pass)
+        int sy = -1, sx = -1, best = -1, ties = 0;
+        for (int i = 0; i < count; ++i)
         {
-            int count = 0;
-            for (int y = 1; y < p_ptr->cur_map_hgt - 1; ++y)
-                for (int x = 1; x < p_ptr->cur_map_wid - 1; ++x)
-                {
-                    if (!cave_empty_bold(y, x) || cave_feat[y][x] != FEAT_FLOOR
-                        || (cave_info[y][x] & CAVE_ICKY)
-                        || distance(y, x, p_ptr->py, p_ptr->px) < 12
-                        || distance(y, x, ladder_y, ladder_x) < 20) continue;
-                    if (!pass && level_partition_big_cave_type_for_point(y, x) != BIG_CAVE_ICE)
-                        continue;
-                    if (one_in_(++count)) { sy = y; sx = x; }
-                }
+            int y = walk_queue[i].y, x = walk_queue[i].x;
+            if (cave_feat[y][x] != FEAT_FLOOR || cave_m_idx[y][x]
+                || cave_o_idx[y][x] || (cave_info[y][x] & CAVE_ICKY)
+                || distance(y, x, p_ptr->py, p_ptr->px) < 14
+                || distance(y, x, ladder_y, ladder_x) < 20
+                || los(p_ptr->py, p_ptr->px, y, x)
+                || los(y, x, p_ptr->py, p_ptr->px)) continue;
+            bool icy = level_partition_big_cave_type_for_point(y, x) == BIG_CAVE_ICE;
+            int open = 0;
+            for (int d = 0; d < 8; ++d)
+            {
+                int yy = y + ddy_ddd[d], xx = x + ddx_ddd[d];
+                if (FEAT_IS_ICE(cave_feat[yy][xx])) icy = true;
+                if (walk_steps[yy][xx] >= 0) ++open;
+            }
+            int score = (icy ? 4 : 0) + (open >= 5 ? 2 : 0)
+                + (walk_steps[y][x] < walk_steps[p_ptr->py][p_ptr->px] ? 1 : 0);
+            if (score < best) continue;
+            if (score > best) { best = score; ties = 0; }
+            if (one_in_(++ties)) { sy = y; sx = x; }
         }
-        if (sy < 0)
-        {
-            log_debug("Utumno: no empty outer floor for Helcamo");
-            return false;
-        }
+        if (sy < 0) return false;
         bool old_exact = current_build_vault_exact_token;
         current_build_vault_exact_token = true;
         bool placed = place_monster_one(sy, sx, helcamo, true, true, NULL);
@@ -285,8 +454,31 @@ bool utumno_finalize_corridors(void)
 bool utumno_place_morgoth_route(void)
 {
     int candidates[PARTITION_META_MAX], count = 0, shafts = 0;
+    int first_partition = -1;
+    if (utumno_corridors && !p_ptr->utumno_forge_visited)
+    {
+        /* Reserve one shaft on the player's side of the sealed hall. Pick
+         * from the reachable component before sampling the other regions. */
+        int n = utumno_walk_distances(p_ptr->py, p_ptr->px);
+        int sy = -1, sx = -1, ties = 0;
+        for (int i = 1; i < n; ++i)
+        {
+            int y = walk_queue[i].y, x = walk_queue[i].x;
+            if (walk_steps[y][x] > 80 && sy >= 0) break;
+            if (cave_feat[y][x] != FEAT_FLOOR || cave_m_idx[y][x]
+                || cave_o_idx[y][x] || (cave_info[y][x] & CAVE_ICKY)
+                || coord_in_morgoth_region(y, x, 0)) continue;
+            int pi = level_partition_index_for_point(y, x);
+            if (pi < 0 || pi == morgoth_partition_index) continue;
+            if (one_in_(++ties)) { sy = y; sx = x; first_partition = pi; }
+        }
+        if (sy < 0) return false;
+        cave_set_feat(sy, sx, FEAT_MORE_SHAFT);
+        ++shafts;
+    }
     for (int pi = 0; utumno_corridors && pi < current_partition_count; ++pi)
-        if (pi != morgoth_partition_index) candidates[count++] = pi;
+        if (pi != morgoth_partition_index && pi != first_partition)
+            candidates[count++] = pi;
     for (int i = count - 1; i > 0; --i)
     {
         int j = rand_int(i + 1), swap = candidates[i];

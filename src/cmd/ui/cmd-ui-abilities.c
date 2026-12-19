@@ -263,7 +263,7 @@ static void ability_menu_render_prerequisites_block(int skilltype,
     int j;
     int row = ability_menu_next_row_after_text(desc_col, 3);
     int info_width = ability_menu_text_width(desc_col, 2);
-    char buf[80];
+    char buf[512];
 
     Term_putstr(desc_col, row, -1, TERM_YELLOW, ui_text("Prerequisites:"));
 
@@ -967,7 +967,7 @@ void do_cmd_change_song()
 
         strnfmt(buf, sizeof(buf), ui_text("You cannot sing for %d more %s."),
             p_ptr->song_lockout_timer,
-            ui_text(p_ptr->song_lockout_timer == 1 ? "turn" : "turns"));
+            ui_count_text(p_ptr->song_lockout_timer, "turn", "turns"));
         song_menu_show_message(buf);
         return;
     }
@@ -1550,7 +1550,7 @@ int bane_menu(int* highlight)
     bool steamdeck = steamdeck_controls_active();
     bool menu_letters = sdl_menu_letters_enabled();
 
-    char buf[80];
+    char buf[512];
     char prefix[8];
 
     byte attr;
@@ -1813,6 +1813,17 @@ bool chosen_oath(int oath)
 char* oath_confirmation_prompt(int oath_id)
 {
     if (oath_id < 0 || oath_id >= z_info->oath_max) return "";
+    if (minimum_text_mode && oath_id > 0)
+    {
+        static char warning[1024];
+        /* The confirmation panel supplies the question and input labels. */
+        strnfmt(warning, sizeof(warning), "%s%s. %s %s. +1 %s. %s %s",
+            ui_story_text(oath_name_str(oath_id)),
+            run_mode_is_blitz() ? "" : ui_text(" (Banned in this tale)"),
+            ui_text("Reward:"), ui_text("lost"), ui_text("Curse"),
+            ui_text("Restriction:"), ui_story_text(oath_forbidden(oath_id)));
+        return warning;
+    }
     if (!oath_info[oath_id].confirmation_prompt) return "";
     return oath_name_text + oath_info[oath_id].confirmation_prompt;
 }
@@ -1882,6 +1893,30 @@ char* oath_reward_text(int oath_id)
     return oath_name_text + oath_info[oath_id].reward_text;
 }
 
+/* Parse only the canonical R: bonus, then localize its label in the menu's
+ * language. Translated and alternate-world prose need not use a dash. */
+cptr oath_display_reward(int oath_id, bool ability_menu)
+{
+    cptr reward = oath_reward_text(oath_id);
+    cptr space = minimum_text_mode ? strchr(reward, ' ') : NULL;
+    cptr dash = space ? strstr(space, "\xe2\x80\x94") : NULL;
+    if (dash && dash > space + 1 && reward[0] == '+')
+    {
+        char label[80];
+        strnfmt(label, sizeof(label), "%.*s", (int)(dash - space - 1), space + 1);
+        cptr key = streq(label, "Light radius") ? "light radius" : label;
+        return format("%.*s %s", (int)(space - reward), reward,
+            ability_menu ? ability_text(key) : ui_text(key));
+    }
+    return ability_menu ? ability_story_text(reward) : ui_story_text(reward);
+}
+
+static cptr oath_compact_broken_status(void)
+{
+    return run_mode_is_blitz() ? ability_text("You are an oathbreaker.")
+        : ability_story_text("Your oath is forever broken in this age.");
+}
+
 static int oath_menu_put_wrapped(int desc_col, int row, byte attr, cptr text)
 {
     text = ui_render_text(text);
@@ -1914,7 +1949,7 @@ int oath_menu(int* highlight)
     bool menu_letters = sdl_menu_letters_enabled();
     /* Support up to 16 oaths without realloc. */
     int visible_oaths[16]; // Map display letters to oath indices
-    char buf[80];
+    char buf[512];
     byte attr;
 
     // Clear the abilities and description area (following abilities_menu2 pattern)
@@ -1984,14 +2019,18 @@ int oath_menu(int* highlight)
             Term_putstr(desc_col, row++, term_wid - desc_col, TERM_L_RED,
                 ui_text("OATH BROKEN"));
             (void)oath_menu_put_wrapped(desc_col, row, TERM_RED,
-                ability_story_text(oath_banned_text(oath_idx)));
+                minimum_text_mode ? oath_compact_broken_status()
+                                  : ability_story_text(oath_banned_text(oath_idx)));
         }
         else
         {
-            Term_putstr(desc_col, row++, term_wid - desc_col, TERM_YELLOW,
-                ability_text("Vow:"));
-            row = oath_menu_put_wrapped(desc_col, row, TERM_SLATE,
-                ability_story_text(oath_pledge(oath_idx)));
+            if (!minimum_text_mode)
+            {
+                Term_putstr(desc_col, row++, term_wid - desc_col, TERM_YELLOW,
+                    ability_text("Vow:"));
+                row = oath_menu_put_wrapped(desc_col, row, TERM_SLATE,
+                    ability_story_text(oath_pledge(oath_idx)));
+            }
             Term_putstr(desc_col, row++, term_wid - desc_col, TERM_L_RED,
                 ability_text("Restriction:"));
             row = oath_menu_put_wrapped(desc_col, row, TERM_L_RED,
@@ -2001,7 +2040,7 @@ int oath_menu(int* highlight)
                 Term_putstr(desc_col, row++, term_wid - desc_col, TERM_L_GREEN,
                     ability_text("Reward:"));
                 (void)oath_menu_put_wrapped(desc_col, row, TERM_L_GREEN,
-                    ability_story_text(oath_reward_text(oath_idx)));
+                    oath_display_reward(oath_idx, true));
             }
         }
 
@@ -3118,7 +3157,7 @@ static bool ability_browser_train_skill(int skilltype)
     if (!tutorial_game_action_allowed("train", NULL)) return false;
     int cost;
     int old_base;
-    char prompt[120];
+    char prompt[512];
 
     if (skilltype < 0 || skilltype >= S_MAX || skilltype == S_SPC)
     {
@@ -3603,7 +3642,7 @@ static void ability_browser_size_entry_cards(ability_browser_layout* layout,
     layout->ability_name_rows = 0;
     for (int i = 0; i < count; ++i)
     {
-        char state[32];
+        char state[192];
         ability_browser_entry_state(state, sizeof(state), skilltype, &entries[i]);
         layout->ability_state_w = MAX(layout->ability_state_w,
             ability_browser_cell_width_n(state, (int)strlen(state)));
@@ -3655,7 +3694,7 @@ static void ability_browser_size_entry_cards(ability_browser_layout* layout,
     {
         for (int i = 0; i < count; ++i)
         {
-            char state[32], level[8], metadata[96];
+            char state[192], level[8], metadata[96];
             name_rows = MAX(name_rows,
                 ability_browser_wrapped_rows(entries[i].name, card_w, NULL));
             ability_browser_entry_state(state, sizeof(state), skilltype, &entries[i]);
@@ -3733,7 +3772,7 @@ static void ability_browser_draw_ability_list(
         int idx = entry_top + i;
         int y = layout->ability_row + i * entry_rows;
         const ability_browser_entry* entry;
-        char state[32];
+        char state[192];
         char level[8];
         char prefix[8];
         bool selected;
@@ -4242,7 +4281,7 @@ static void ability_browser_add_current_blocks(
         else
         {
             strnfmt(buf, sizeof(buf), "%s %s", ability_text("Reward:"),
-                ability_story_text(oath_reward_text(p_ptr->oath_type)));
+                oath_display_reward(p_ptr->oath_type, true));
             ability_desc_add_wrapped(lines, line_count, TERM_L_GREEN, buf,
                 width);
         }
@@ -4278,7 +4317,7 @@ static int ability_browser_build_description(int skilltype,
     int width)
 {
     ability_type* b_ptr;
-    char status[160];
+    char status[512];
     char desc_controller_text[2048];
     char effect_controller_text[2048];
     const char* desc_text;
@@ -4328,12 +4367,12 @@ static int ability_browser_build_description(int skilltype,
     if (p_ptr->have_ability[skilltype][b_ptr->abilitynum]
         && p_ptr->active_ability[skilltype][b_ptr->abilitynum])
     {
-        char reason[128];
+        char reason[192];
 
         if (ability_inactive_reason(skilltype, b_ptr->abilitynum, reason,
                 sizeof(reason)))
         {
-            char blocked[160];
+            char blocked[512];
 
             ability_desc_add_blank(lines, &line_count);
             strnfmt(blocked, sizeof(blocked), ui_text("Not active now: %s"), reason);
@@ -4347,8 +4386,10 @@ static int ability_browser_build_description(int skilltype,
         : 0;
     if (oath_id > 0 && oath_invalid(oath_id))
     {
-        cptr broken_message = ability_broken_oath_text(b_ptr, oath_id,
-            p_ptr->is_dead || death_spectator_active());
+        cptr broken_message = minimum_text_mode
+            ? oath_compact_broken_status()
+            : ability_broken_oath_text(b_ptr, oath_id,
+                p_ptr->is_dead || death_spectator_active());
 
         ability_desc_add_blank(lines, &line_count);
         if (broken_message && broken_message[0])
@@ -5255,7 +5296,7 @@ static int ability_browser_move_skill(int skill_cur, int skill_options,
 static void ability_menu_draw_skills(int highlight, int options, int click_base)
 {
     int i;
-    char buf[80];
+    char buf[512];
 
     Term_putstr(COL_SKILL, 2, -1, TERM_WHITE, ui_text("Skills"));
 
@@ -5393,7 +5434,7 @@ int abilities_menu2(int skilltype, int* highlight)
     int top_visible = 0;
     int highlight_display_index = -1;
 
-    char buf[80];
+    char buf[512];
 
     byte attr;
 
@@ -5612,7 +5653,7 @@ int abilities_menu2(int skilltype, int* highlight)
         if ((skilltype == S_PER) && (b_ptr->abilitynum == PER_BANE)
             && (p_ptr->bane_type > 0))
         {
-            char name_buf[80];
+            char name_buf[256];
             ability_format_bane(name_buf, sizeof(name_buf), b_ptr,
                 bane_name[p_ptr->bane_type]);
             indexed_menu_entry_label(buf, sizeof(buf), i, name_buf);
@@ -5653,7 +5694,9 @@ int abilities_menu2(int skilltype, int* highlight)
                 int oath_id = skilltype == S_SPC
                     ? ability_browser_oath_for_special(b_ptr->abilitynum) : 0;
                 cptr description_text = oath_id > 0 && oath_invalid(oath_id)
-                    ? ability_broken_oath_text(b_ptr, oath_id, true) : NULL;
+                    ? (minimum_text_mode
+                        ? oath_compact_broken_status()
+                        : ability_broken_oath_text(b_ptr, oath_id, true)) : NULL;
 
                 /* Clear description area first */
                 wipe_screen_from(desc_col);
@@ -5746,7 +5789,7 @@ int abilities_menu2(int skilltype, int* highlight)
                             int mercy_ratio_times_10 = (10 * (total_monsters_seen - total_monsters_killed));
                             int stealth_bonus = (mercy_ratio_times_10 + total_monsters_seen - 1) / total_monsters_seen;
 
-                            char bonus_text[100];
+                            char bonus_text[384];
                             strnfmt(bonus_text, sizeof(bonus_text),
                                    ability_text("\n\nCurrent bonus: +%d stealth (%d seen, %d spared)"),
                                    stealth_bonus, total_monsters_seen,
@@ -5768,7 +5811,7 @@ int abilities_menu2(int skilltype, int* highlight)
                             heavy_armour_desc_current_evasion_bonus();
                         const bool learned =
                             p_ptr->have_ability[skilltype][b_ptr->abilitynum];
-                        char bonus_text[160];
+                        char bonus_text[384];
 
                         strnfmt(bonus_text, sizeof(bonus_text),
                             learned
@@ -5839,7 +5882,7 @@ int abilities_menu2(int skilltype, int* highlight)
                         ability_text("You are an oathbreaker."));
                 else
                     (void)oath_menu_put_wrapped(desc_col, oath_row, TERM_L_GREEN,
-                        ability_story_text(oath_reward_text(p_ptr->oath_type)));
+                        oath_display_reward(p_ptr->oath_type, true));
             }
             // if you have the unique bane special ability
             else if (p_ptr->have_ability[skilltype][b_ptr->abilitynum]
@@ -6201,13 +6244,13 @@ void do_cmd_ability_screen(void)
 
         if (layout.status_row != layout.prompt_row)
         {
-            char status[180];
+            char status[512];
 
             Term_erase(layout.visible_col, layout.status_row,
                 layout.visible_w);
             if (entry_count > 0)
             {
-                char state[32];
+                char state[192];
 
                 ability_browser_entry_state(state, sizeof(state), skilltype,
                     &entries[entry_cur]);
@@ -6218,9 +6261,9 @@ void do_cmd_ability_screen(void)
                 }
                 else
                 {
-                    char status_full[180];
-                    char status_mid[180];
-                    char status_short[180];
+                    char status_full[512];
+                    char status_mid[512];
+                    char status_short[512];
                     const char* variants[] = {
                         status_full, status_mid, status_short
                     };

@@ -281,6 +281,17 @@ static void display_narrative_text(cptr text, int narrative_mode,
     if (!text || !text[0])
         return;
 
+    /* Build the prose even in compact mode: style descriptions and
+     * transition templates draw from the gameplay RNG. The area label
+     * already appeared on entry, so only retain the movement interruption. */
+    if (minimum_text_mode)
+    {
+        if (command_transition && (narrative_mode == PARTITION_NARRATIVE_BANNER
+                || banner_with_delay))
+            disturb(0, 0);
+        return;
+    }
+
     if (narrative_mode == PARTITION_NARRATIVE_MESSAGE)
     {
         msg_print(text);
@@ -400,22 +411,30 @@ static cptr partition_entry_message(level_partition_kind kind)
     }
 }
 
-static cptr partition_popup_name(level_partition_kind kind)
+static cptr partition_label(level_partition_kind kind, bool for_log)
 {
+    cptr name;
     switch (kind)
     {
     case LEVEL_PART_ROOMY:
-        return ui_text("Rooms");
+        name = "Rooms";
+        break;
     case LEVEL_PART_CAVEY:
-        return ui_text("Caves");
+        name = "Caves";
+        break;
     case LEVEL_PART_RUINED:
-        return ui_text("Ruins");
+        name = "Ruins";
+        break;
     case LEVEL_PART_LABYRINTH:
-        return ui_text("Labyrinth");
+        name = "Labyrinth";
+        break;
     case LEVEL_PART_CHASM:
-        return ui_text("Chasm");
+        name = "Chasm";
+        break;
     case LEVEL_PART_BIG_CAVE:
-        if (p_ptr)
+        name = "Big Cave";
+        /* In compact mode the penalty warning names the element. */
+        if (p_ptr && !for_log)
         {
             switch (level_partition_big_cave_type_for_point(
                 p_ptr->py, p_ptr->px))
@@ -424,17 +443,20 @@ static cptr partition_popup_name(level_partition_kind kind)
                 /* The plain UI label "Fire" is the ranged attack command. */
                 return ui_story_text("Fire");
             case BIG_CAVE_ICE:
-                return ui_text("Cold");
+                name = "Cold";
+                break;
             case BIG_CAVE_POIS:
-                return ui_text("Poison");
+                name = "Poison";
+                break;
             default:
                 break;
             }
         }
-        return ui_text("Big Cave");
+        break;
     default:
         return NULL;
     }
+    return for_log ? log_text(name) : ui_text(name);
 }
 
 static byte partition_discovery_lore_flag(level_partition_kind kind)
@@ -505,6 +527,15 @@ static cptr partition_discovery_lore_text(level_partition_kind kind)
     return partition_config_get_discovery_text(kind, cave_type);
 }
 
+void gain_discovery_exp(int amount)
+{
+    s32b before = p_ptr->exp;
+    gain_exp(amount);
+    /* Fixed experience and the experience cap can reduce the award. */
+    if (minimum_text_mode && p_ptr->exp > before)
+        msg_format("You gain %d experience.", (int)(p_ptr->exp - before));
+}
+
 static void maybe_award_partition_discovery_xp(level_partition_kind kind,
     int narrative_mode, bool line_delay)
 {
@@ -518,7 +549,9 @@ static void maybe_award_partition_discovery_xp(level_partition_kind kind,
         return;
 
     p_ptr->discovery_lore_flags |= bit;
-    gain_exp(300);
+    gain_discovery_exp(300);
+    if (minimum_text_mode)
+        return;
     display_narrative_text(text, narrative_mode, line_delay);
     if ((narrative_mode == PARTITION_NARRATIVE_BANNER
             || narrative_mode == PARTITION_NARRATIVE_BANNER_DELAY) && text[0])
@@ -578,7 +611,35 @@ void describe_greater_vault_entry(cptr vault_name)
 {
     int narrative_mode = op_ptr ? op_ptr->partition_narrative_mode
                                 : PARTITION_NARRATIVE_MESSAGE;
+    if (op_ptr && minimum_text_mode && vault_name && vault_name[0])
+    {
+        /* Vault names used in the journal are labels. Older catalogues
+         * also have names in their narrative section. */
+        cptr label = log_text(vault_name);
+        if (streq(label, vault_name))
+            label = log_story_text(vault_name);
+        if (narrative_mode == PARTITION_NARRATIVE_OFF)
+            queue_message_recall_only(label);
+        else
+        {
+            if (narrative_mode != PARTITION_NARRATIVE_MESSAGE && p_ptr->command_cmd)
+                disturb(0, 0);
+            msg_print(label);
+        }
+        return;
+    }
     cptr text = vault_entry_message_for_name(vault_name);
+
+    /* A player who found the unique forge before enabling the detour
+     * reaches its old site, with an ordinary enchanted anvil instead. */
+    if (p_ptr && p_ptr->depth == UTUMNO_FORGE_DEPTH)
+    {
+        for (int y = 1; y < p_ptr->cur_map_hgt - 1; ++y)
+            for (int x = 1; x < p_ptr->cur_map_wid - 1; ++x)
+                if (cave_feat[y][x] >= FEAT_FORGE_GOOD_HEAD
+                    && cave_feat[y][x] <= FEAT_FORGE_GOOD_TAIL)
+                    text = "The great anvil lies cold. An enchanted forge still burns beside it.";
+    }
 
     if (!text)
         return;
@@ -597,6 +658,42 @@ void describe_greater_vault_entry(cptr vault_name)
     msg_print(text);
 }
 
+/* Utumno already applies the elemental loss across the whole floor. */
+static void warn_big_cave_penalty(big_cave_type_t type)
+{
+    if (type == BIG_CAVE_FIRE && p_ptr->depth != UTUMNO_DEPTH)
+        msg_print("This cave reduces fire, fear and stun resistance by 1.");
+    else if (type == BIG_CAVE_ICE && p_ptr->depth != UTUMNO_DEPTH)
+        msg_print("This cave reduces cold, fear and stun resistance by 1.");
+    else if (type == BIG_CAVE_POIS)
+        msg_print("This cave reduces poison, fear and stun resistance by 1.");
+    else if (type != BIG_CAVE_NONE)
+        msg_print("This cave reduces fear and stun resistance by 1.");
+}
+
+/* A sound in the adjoining ice gives a bearing to the optional guardian.
+ * Use the partition's first visit, without waking him or revealing his tile. */
+static void hint_hoarfrost_court(int pi)
+{
+    int helcamo = monster_lookup_guid_text("7222d6d7c82f6571");
+    if (helcamo <= 0) return;
+    for (int i = 1; i < mon_max; ++i)
+    {
+        const monster_type *m = &mon_list[i];
+        if (m->r_idx != helcamo || m->ml
+            || level_partition_index_for_point(m->fy, m->fx) != pi) continue;
+
+        int dy = m->fy - p_ptr->py, dx = m->fx - p_ptr->px;
+        cptr direction = ABS(dy) > ABS(dx)
+            ? (dy < 0 ? "to the north" : "to the south")
+            : (dx < 0 ? "to the west" : "to the east");
+        msg_format("You hear %s %s.", log_text("ice cracking under heavy footsteps"),
+            log_text(direction));
+        sound_at(MSG_ICE, m->fy, m->fx);
+        return;
+    }
+}
+
 void handle_partition_entry(bool force_message, int narrative_mode)
 {
     if (!p_ptr || p_ptr->is_dead)
@@ -605,14 +702,32 @@ void handle_partition_entry(bool force_message, int narrative_mode)
     int pi = level_partition_index_for_point(p_ptr->py, p_ptr->px);
     level_partition_kind kind = level_partition_kind_for_point(p_ptr->py, p_ptr->px);
     int sidx = styles_decode_color_style(cave_color[p_ptr->py][p_ptr->px]);
+    big_cave_type_t hazard = minimum_text_mode && kind == LEVEL_PART_BIG_CAVE
+        ? level_partition_big_cave_type_for_point(p_ptr->py, p_ptr->px)
+        : BIG_CAVE_NONE;
 
-    if ((pi >= 0) && (pi != last_partition_pi) && !p_ptr->restoring)
+    bool arrival = force_message && !p_ptr->restoring
+        && p_ptr->depth == UTUMNO_DEPTH;
+    bool vault = cave_info[p_ptr->py][p_ptr->px] & CAVE_G_VAULT;
+    if ((pi >= 0) && (pi != last_partition_pi) && !p_ptr->restoring
+        && !arrival && !vault && p_ptr->depth != UTUMNO_FORGE_DEPTH)
     {
-        cptr message = partition_entry_message(kind);
-        cptr popup_name = partition_popup_name(kind);
-        queue_message_recall_only(message);
-        if (popup_name)
-            sdl_popup_notification_show(popup_name);
+        if (minimum_text_mode)
+        {
+            cptr label = partition_label(kind, true);
+            if (label && hazard == BIG_CAVE_NONE
+                && !(cave_info[p_ptr->py][p_ptr->px] & CAVE_MORGOTH_TUNNEL)
+                && discovery_narrative_mode(force_message, narrative_mode)
+                    != PARTITION_NARRATIVE_OFF)
+                msg_print(label);
+        }
+        else
+        {
+            cptr popup_name = partition_label(kind, false);
+            queue_message_recall_only(partition_entry_message(kind));
+            if (popup_name)
+                sdl_popup_notification_show(popup_name);
+        }
     }
 
     /*
@@ -621,7 +736,7 @@ void handle_partition_entry(bool force_message, int narrative_mode)
      * misleading on both first entry and later re-entry after the vault name
      * has been cleared.
      */
-    if (cave_info[p_ptr->py][p_ptr->px] & CAVE_G_VAULT)
+    if (vault)
     {
         if (pi >= 0 && pi < 32)
             partition_narrated_mask |= (u32b)(1U << pi);
@@ -646,10 +761,29 @@ void handle_partition_entry(bool force_message, int narrative_mode)
             entered_big = true;
     }
 
+    if (arrival)
+        msg_print(log_text("Fire and cold resistance are reduced by 1 throughout this level."));
+
+    if (entered_big && !p_ptr->restoring && hazard != BIG_CAVE_NONE)
+        warn_big_cave_penalty(hazard);
+
+    int mode = discovery_narrative_mode(force_message, narrative_mode);
     if (entered_big)
         maybe_award_partition_discovery_xp(
-            kind, discovery_narrative_mode(force_message, narrative_mode),
+            kind, arrival && mode != PARTITION_NARRATIVE_OFF
+                ? PARTITION_NARRATIVE_MESSAGE : mode,
             discovery_narrative_line_delay(force_message));
+
+    if (arrival)
+    {
+        cptr intro = "The hoist chains are frozen fast. Beneath the ice the furnaces still burn. "
+                     "Follow the iron braziers to the ladder.";
+        if (!minimum_text_mode && mode != PARTITION_NARRATIVE_MESSAGE)
+            queue_message_recall_only(intro);
+        display_narrative_text(intro, mode, discovery_narrative_line_delay(true));
+        /* The hoist introduction replaces the generic arrival text. */
+        narrative_mode = PARTITION_NARRATIVE_OFF;
+    }
 
     if ((pi >= 0) && (pi < 25) && (sidx >= 0))
     {
@@ -664,8 +798,11 @@ void handle_partition_entry(bool force_message, int narrative_mode)
             else if (narrative_mode == PARTITION_NARRATIVE_MESSAGE)
                 display_partition_narrative(last_narrated_style_idx, sidx, kind);
 
-            if (is_small_cave_partition_kind(kind))
+            if (is_small_cave_partition_kind(kind) && !(minimum_text_mode && p_ptr->restoring))
                 msg_print("In the natural caves here, torch and lamp drink their fuel twice as fast.");
+
+            if (p_ptr->depth == UTUMNO_DEPTH && !p_ptr->restoring)
+                hint_hoarfrost_court(pi);
 
             partition_narrated_mask |= bit;
             last_narrated_style_idx = sidx;

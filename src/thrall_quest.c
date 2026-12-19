@@ -5,6 +5,7 @@
  */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "achievements.h"
 #include "externs.h"
@@ -1739,8 +1740,8 @@ bool repair_damaged_item(int slot)
  */
 bool upgrade_broken_item(int slot)
 {
-    char old_name[80];
-    char new_name[80];
+    char old_name[OBJECT_DESC_LOG_SIZE];
+    char new_name[OBJECT_DESC_LOG_SIZE];
 
     if (!repair_damaged_item_internal(
             slot, old_name, sizeof(old_name), new_name, sizeof(new_name)))
@@ -1805,7 +1806,7 @@ static bool sanctify_item(int slot)
     bool can_remove_curse;
     bool removed_curse = false;
     bool removed_jinx = false;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     if (!o_ptr || !o_ptr->k_idx)
         return false;
@@ -1874,7 +1875,7 @@ bool reveal_random_artifact(void)
     int* candidates;
     int reveal_count;
     int selected[THRALL_ARTEFACT_REVEAL_COUNT];
-    char o_names[THRALL_ARTEFACT_REVEAL_COUNT][120];
+    char o_names[THRALL_ARTEFACT_REVEAL_COUNT][OBJECT_DESC_LOG_SIZE];
 
     /* Count unrevealed artifacts */
     count = count_revealable_artifacts();
@@ -1984,7 +1985,7 @@ static bool thrall_can_provide_cure_herb(void)
 static bool thrall_provide_cure_herb(void)
 {
     object_type herb, known_herb;
-    char name[160];
+    char name[OBJECT_DESC_LOG_SIZE];
 
     if (!thrall_can_provide_cure_herb())
         return false;
@@ -2135,7 +2136,7 @@ static int choose_thrall_reward(monster_type* m_ptr, bool pending_reward)
 
 static bool offer_thrall_reward(monster_type* m_ptr, bool pending_reward)
 {
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     if (!m_ptr)
         return false;
@@ -2293,7 +2294,7 @@ void complete_thrall_quest(monster_type* m_ptr, int item_slot)
  */
 bool handle_thrall_interaction(monster_type* m_ptr)
 {
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     int item_slot;
     bool showed_request = false;
     

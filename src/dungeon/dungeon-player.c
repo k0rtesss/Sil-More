@@ -1,6 +1,7 @@
 /* File: dungeon/dungeon-player.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "achievements.h"
 #include "achievements-lore.h"
@@ -144,7 +145,7 @@ void continue_leap(void)
     else if (cave_m_idx[y_end][x_end] > 0)
     {
         monster_type* m_ptr = &mon_list[cave_m_idx[y_end][x_end]];
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
 
         /* Get the monster name */
         monster_desc(m_name, sizeof(m_name), m_ptr, 0);
@@ -260,6 +261,52 @@ static bool upkeep_damage_ends_turn(int damage, cptr cause)
         return false;
     playerturn++;
     return true;
+}
+
+/* The pending name is saved with the level. Both a boundary crossing and
+ * the private stair consume it here, before any subsequent player action. */
+void enter_greater_vault(bool recover_discovery)
+{
+    bool throne = p_ptr->depth == MORGOTH_DEPTH;
+    char note[120];
+    if (!g_vault_name[0]) return;
+
+    strnfmt(note, sizeof(note), "Entered %s", g_vault_name);
+    do_cmd_note(note, p_ptr->depth);
+    if (throne)
+        p_ptr->morgoth_hall_entered = true;
+
+    if (!recover_discovery)
+    {
+        describe_greater_vault_entry(g_vault_name);
+        if (throne)
+            msg_print(log_text("From within you hear the harsh din of feasting in Morgoth's own hall."));
+    }
+
+    if (!streq(greater_vault_xp_name, g_vault_name))
+    {
+        SDL_strlcpy(greater_vault_xp_name, g_vault_name, sizeof(greater_vault_xp_name));
+        greater_vault_xp_awarded = false;
+    }
+    if (!greater_vault_xp_awarded)
+    {
+        gain_discovery_exp(500);
+        greater_vault_xp_awarded = true;
+    }
+
+    /* Commit before opening the poem, which can wait for input. */
+    g_vault_name[0] = '\0';
+    greater_vault_xp_name[0] = '\0';
+    greater_vault_xp_awarded = false;
+
+    if (throne && !recover_discovery)
+    {
+        p_ptr->truce = true;
+        pause_with_text(throne_poetry, 5, 13, NULL, 0);
+        msg_print("There is a strange tension in the air.");
+        if (p_ptr->skill_use[S_PER] >= 15)
+            msg_print(log_text("You feel that Morgoth's servants are reluctant to attack before he delivers judgment."));
+    }
 }
 
 /*
@@ -423,9 +470,8 @@ void process_player(void)
                 if ((m_ptr->r_idx == R_IDX_MORGOTH)
                     && (m_ptr->alertness >= ALERTNESS_ALERT))
                 {
-                    msg_print("With a voice as of rolling thunder, Morgoth, "
-                              "Lord of Darkness, "
-                              "speaks:");
+                    msg_print(log_text("With a voice as of rolling thunder, Morgoth, "
+                                       "Lord of Darkness, speaks:"));
                     msg_print("'You dare challenge me in mine own hall? Now is "
                               "your death upon "
                               "you!'");
@@ -736,8 +782,8 @@ void process_player(void)
         /* Normal command */
         else
         {
-            char out_val[160];
-            char o_name[80];
+            char out_val[OBJECT_DESC_LOG_SIZE + 128];
+            char o_name[OBJECT_DESC_LOG_SIZE];
             object_type* o_ptr;
             bool context_popup_handled = false;
 
@@ -845,75 +891,11 @@ void process_player(void)
         if ((cave_info[p_ptr->py][p_ptr->px] & (CAVE_G_VAULT))
             && (g_vault_name[0] != '\0') && !was_in_morgoth_vault)
         {
-            bool clear_vault_name = true;
-
-            if (strcmp(greater_vault_xp_name, g_vault_name) != 0)
-            {
-                SDL_strlcpy(greater_vault_xp_name, g_vault_name, sizeof(greater_vault_xp_name));
-                greater_vault_xp_awarded = false;
-            }
-
-            if (in_morgoth_vault)
-            {
-                bool allow_entry = morgoth_entry_preconfirmed;
-                if (!allow_entry)
-                    allow_entry = confirm_enter_morgoth_hall();
-
-                if (!allow_entry)
-                {
-                    clear_vault_name = false;
-
-                    if (restore_player_position_after_denied_move(last_player_y, last_player_x))
-                    {
-                        in_morgoth_vault = (p_ptr->depth == MORGOTH_DEPTH)
-                            && (cave_info[p_ptr->py][p_ptr->px] & (CAVE_G_VAULT));
-                    }
-                }
-                else
-                {
-                    const int vault_xp = 500;
-                    char note[120];
-                    strnfmt(note, sizeof(note), "Entered %s", g_vault_name);
-                    do_cmd_note(note, p_ptr->depth);
-
-                    p_ptr->morgoth_hall_entered = true;
-
-                    describe_greater_vault_entry(g_vault_name);
-                    msg_print("From within you hear the harsh din of feasting in Morgoth's own hall.");
-                    if (!greater_vault_xp_awarded)
-                    {
-                        gain_exp(vault_xp);
-                        greater_vault_xp_awarded = true;
-                    }
-
-                    pause_with_text(throne_poetry, 5, 13, NULL, 0);
-                    p_ptr->truce = true;
-                    msg_print("There is a strange tension in the air.");
-                    if (p_ptr->skill_use[S_PER] >= 15)
-                        msg_print("You feel that Morgoth's servants are reluctant to attack before he delivers judgment.");
-                }
-            }
+            if (in_morgoth_vault && !morgoth_entry_preconfirmed
+                && !confirm_enter_morgoth_hall())
+                restore_player_position_after_denied_move(last_player_y, last_player_x);
             else
-            {
-                const int vault_xp = 500;
-                char note[120];
-                strnfmt(note, sizeof(note), "Entered %s", g_vault_name);
-
-                do_cmd_note(note, p_ptr->depth);
-                describe_greater_vault_entry(g_vault_name);
-                if (!greater_vault_xp_awarded)
-                {
-                    gain_exp(vault_xp);
-                    greater_vault_xp_awarded = true;
-                }
-            }
-
-            if (clear_vault_name)
-            {
-                g_vault_name[0] = '\0';
-                greater_vault_xp_name[0] = '\0';
-                greater_vault_xp_awarded = false;
-            }
+                enter_greater_vault(false);
         }
 
         in_morgoth_vault = (p_ptr->depth == MORGOTH_DEPTH)
@@ -1405,8 +1387,8 @@ void process_player(void)
             {
                 if (!object_known_p(o_ptr) && one_in_(10))
                 {
-                    char o_short_name[80];
-                    char o_full_name[80];
+                    char o_short_name[OBJECT_DESC_LOG_SIZE];
+                    char o_full_name[OBJECT_DESC_LOG_SIZE];
 
                     object_desc(
                         o_short_name, sizeof(o_short_name), o_ptr, false, 0);

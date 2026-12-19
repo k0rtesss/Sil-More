@@ -195,9 +195,18 @@ static void blitz_present_end_summary(byte sil_count)
         strnfmt(result_line, sizeof(result_line), ui_text("%u Silmarils were stolen."),
             (unsigned)sil_count);
 
-    metarun_show_poetry_scene(ui_text("Blitz Result"), TERM_YELLOW,
-        result_line, TERM_L_WHITE, "", TERM_L_BLUE,
-        ui_text("[Press any key to continue]"));
+    if (minimum_text_mode)
+    {
+        cptr blocks[] = { result_line };
+        const byte attrs[] = { TERM_L_WHITE };
+        metarun_show_poetry_blocks(ui_text("Blitz Result"), TERM_YELLOW,
+            blocks, attrs, NULL, 1, ui_text("[Press any key to continue]"),
+            0, true, true, NULL);
+    }
+    else
+        metarun_show_poetry_scene(ui_text("Blitz Result"), TERM_YELLOW,
+            result_line, TERM_L_WHITE, "", TERM_L_BLUE,
+            ui_text("[Press any key to continue]"));
     screen_load();
 }
 

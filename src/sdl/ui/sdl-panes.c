@@ -741,7 +741,7 @@ void sdl_status_pane_add(status_pane_entry* entries, int max_entries,
 
     entry = &entries[*count];
     SDL_strlcpy(entry->label, label, sizeof(entry->label));
-    SDL_strlcpy(entry->detail, detail ? detail : "", sizeof(entry->detail));
+    SDL_utf8strlcpy(entry->detail, detail ? detail : "", sizeof(entry->detail));
     entry->attr = attr;
     (*count)++;
 }
@@ -765,7 +765,7 @@ bool sdl_status_pane_current_song_detail(char* out, size_t out_sz)
 int sdl_status_pane_collect(status_pane_entry* entries, int max_entries)
 {
     int count = 0;
-    char detail[64];
+    char detail[sizeof(entries[0].detail)];
     int movement_energy;
     int movement_speed;
 
@@ -1028,7 +1028,7 @@ void sdl_status_pane_entry_line(const status_pane_entry* entry,
     if (entry->detail[0])
         strnfmt(out, out_sz, "%s %s", ui_text(entry->label), entry->detail);
     else
-        SDL_strlcpy(out, ui_text(entry->label), out_sz);
+        SDL_utf8strlcpy(out, ui_text(entry->label), out_sz);
 }
 
 int sdl_status_pane_text_width(TTF_Font* font, cptr text)
@@ -1509,7 +1509,7 @@ static int sdl_status_depth_pane_pack(TTF_Font* font,
         int right;
 
         if (token == 0) {
-            SDL_strlcpy(item.line, depth_label, sizeof(item.line));
+            SDL_utf8strlcpy(item.line, depth_label, sizeof(item.line));
             item.attr = TERM_L_WHITE;
         } else if (token <= visible_count) {
             sdl_status_pane_entry_line(&entries[token - 1], item.line,

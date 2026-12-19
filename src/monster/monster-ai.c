@@ -301,7 +301,7 @@ static void monster_ai_report_action(monster_type* m_ptr, int old_y, int old_x,
             || m_ptr->previous_action[0] == ACTION_ARCHERY) return;
     }
     else if (!moved) return;
-    char name[80];
+    char name[MONSTER_DESC_SIZE];
     monster_desc(name, sizeof(name), m_ptr, 0);
     msg_format(message, name);
     m_ptr->ai.feedback_cooldown = 8;
@@ -336,7 +336,7 @@ static void monster_ai_report_command(monster_type* m)
             ? "%^s leads its pack forward."
         : r_info[m->r_idx].command_grade >= MON_COMMAND_COMMANDER
             ? "%^s orders its allies to advance." : "%^s leads its group forward.";
-    char name[80];
+    char name[MONSTER_DESC_SIZE];
     monster_desc(name, sizeof(name), m, 0);
     msg_format(message, name);
     m->ai.reported_role = m->squad.role;

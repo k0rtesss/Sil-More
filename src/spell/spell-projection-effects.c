@@ -1,6 +1,8 @@
 ﻿/* File: spell/spell-projection-effects.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
+#include "ui/ui-language.h"
 #include "achievements.h"
 #include "monster/monster-ai.h"
 #include "externs.h"
@@ -350,7 +352,7 @@ static bool project_floor_objects(int y, int x, int typ, s16b first_o_idx)
 
     u32b f1, f2, f3;
 
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     /* Scan all objects in the grid */
     for (this_o_idx = first_o_idx; this_o_idx; this_o_idx = next_o_idx)
@@ -516,7 +518,10 @@ static bool project_floor_objects(int y, int x, int typ, s16b first_o_idx)
             if (o_ptr->marked)
             {
                 obvious = true;
-                object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+                /* Bulgarian masculine nouns use a special form after a
+                 * quantity. Keep its numeral when a whole pile is hit. */
+                object_desc(o_name, sizeof(o_name), o_ptr,
+                    plural && streq(item_language(), "bg"), 0);
             }
 
             /* Artefacts, and other objects, get to resist */
@@ -662,7 +667,7 @@ bool project_m(
     int do_fear = 0;
 
     /* Hold the monster name */
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     /* Assume no note */
     cptr note = NULL;
@@ -1698,7 +1703,7 @@ bool project_p(int who, int y, int x, int dd, int ds, int dif, int typ)
     monster_race* r_ptr;
 
     /* Monster name (for attacks) */
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     /* Monster name (for damage) */
     char killer[80];

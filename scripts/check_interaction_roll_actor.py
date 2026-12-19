@@ -16,6 +16,7 @@ CHECKS=r'''
 #define assert(expr) do { if(!(expr)) { fprintf(stderr,"Assertion failed: %s line %d\n",#expr,__LINE__);exit(1); } } while(0)
 static cptr expected;
 static int actor_rows;
+static int overlay_lines;
 static monster_type* refresh_actor;
 static bool refresh_visibility;
 static int visibility_refreshes;
@@ -36,6 +37,7 @@ void __wrap_handle_stuff(void)
 void __wrap_sdl_question_menu_add_text(cptr text,byte attr)
 {
     (void)attr;
+    overlay_lines++;
     if(!strstr(text," d10 ") || !strncmp(text,"Difficulty",10))return;
     if(strncmp(text,expected,strlen(expected)))
         fprintf(stderr,"Expected actor '%s' after %d visibility refreshes; got: %s\n",
@@ -61,7 +63,25 @@ static void checks(void)
 {
     monster_type wolf={0};
     for(int i=1;i<z_info->r_max;i++)if(!strcmp(r_name+r_info[i].name,"Wolf"))wolf.r_idx=i;
-    assert(wolf.r_idx);hide_cursor=false;wolf.ml=true;check_actor(&wolf,"the Wolf");
+    assert(wolf.r_idx);
+    character_icky=0;
+    minimum_text_mode=true;
+    op_ptr->opt[OPT_show_interaction_rolls]=false;
+    skill_roll_details first={0},second={0};
+    int result=show_interaction_skill_roll_animation_sided("Inspecting chest",
+        "Looking for traps",5,5,2,27,10,5,&first);
+    assert(result==first.result && first.skill_sides==10 && first.difficulty_sides==5);
+    assert(first.skill_die>=1 && first.skill_die<=10 && first.difficulty_die>=1 && first.difficulty_die<=5);
+    result=show_interaction_skill_roll_animation_actor(&wolf,"Disarming trap",
+        "Testing the mechanism",5,5,2,27,&second);
+    assert(result==second.result && second.skill_die>=1 && second.difficulty_die>=1);
+    show_interaction_skill_roll_pair("Opening the chest",5,5,"Lockpick",&first,"Disarm",&second);
+    show_interaction_skill_roll_status("Opening the chest",5,5,"Lockpick",&first,"Trap",TERM_L_RED);
+    assert(!overlay_lines);
+    puts("Hidden interaction overlay: player and monster dice resolved without animation or final throws PASS.");
+    op_ptr->opt[OPT_show_interaction_rolls]=true;
+    hide_cursor=false;wolf.ml=true;check_actor(&wolf,"the Wolf");
+    minimum_text_mode=false;
     wolf.ml=false;check_actor(&wolf,"it");
     check_actor(PLAYER,"You");
     hide_cursor=true;wolf.ml=true;refresh_actor=&wolf;refresh_visibility=false;

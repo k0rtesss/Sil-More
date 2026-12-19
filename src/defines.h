@@ -60,7 +60,7 @@
 #define VERSION_MAJOR 1
 #define VERSION_MINOR 0
 #define VERSION_PATCH 1
-#define VERSION_EXTRA 13
+#define VERSION_EXTRA 15
 /* Earlier saves omit optional version-gated fields. */
 #define MIN_VERSION_EXTRA 0  /* New reads are version-gated; accept earlier saves. */
 
@@ -1956,6 +1956,9 @@
 #define AIM_SELECT_EVENT_TAP 3
 #define AIM_SELECT_EVENT_PAN 4
 
+/* UTF-8 monster name, article, possessive and offscreen suffix. */
+#define MONSTER_DESC_SIZE 256
+
 /*
  * Bit flags for the "monster_desc" function
  */
@@ -3025,7 +3028,7 @@
 #define OPT_ignore_monster_alarms (OPT_GAME_PLAY + 7)
 #define OPT_minimum_text_mode (OPT_GAME_PLAY + 8)
 // reserved legacy slot: auto_haggle
-// reserved legacy slot: auto_scum
+#define OPT_show_interaction_rolls (OPT_GAME_PLAY + 10)
 // reserved legacy slot: allow_themed_levels
 // reserved legacy slot: testing_carry
 // reserved legacy slot: expand_look

@@ -23,7 +23,7 @@ def main():
  declarations+=function(menu,'static void main_menu_about_semantic_attrs(')
  declarations+=function(menu,'static void main_menu_about_semantic_build(')
  declarations+=function(menu,'static void main_menu_blitz_intro_mobile_build(')
- for marker in ['static cptr blitz_character_mode_name(', 'static cptr blitz_effect_mode_name(', 'static void blitz_setup_draw_mobile(']:
+ for marker in ['static cptr blitz_choice_name(', 'static cptr blitz_character_mode_name(', 'static cptr blitz_effect_mode_name(', 'static void blitz_setup_draw_mobile(']:
   declarations+=function(blitz,marker)
  checks=r'''
 static void check_book_exit(void)
@@ -171,8 +171,28 @@ static void check_actual_about_blitz(void)
     bool choose=false;for(int i=0;i<record_count;i++)if(!strcmp(records[i].text,"Choose"))choose=true;
     expect(choose,"ordinary menu fails to restore Choose glyph");
     sdl_character_sheet_screen_hide();
+
+    ANGBAND_DIR_HELP="HELP_DIRECTORY";
+    ui_set_language("bg");
+    expect(!strcmp(blitz_character_mode_name(BLITZ_CHARACTER_RANDOM),"Случаен избор"),
+        "Bulgarian random hero choice");
+    expect(!strcmp(blitz_effect_mode_name(BLITZ_EFFECT_SELECTED),"Ти избираш"),
+        "Bulgarian player-selected effects");
+    SDL_strlcpy(fixture_id,"bulgarian-blitz",sizeof(fixture_id));
+    for(int selected=0;selected<=4;selected+=4) {
+        reached[0]=0;
+        ui_menu_click_begin();blitz_setup_draw_mobile(&setup,selected);frame();
+        const char *label=selected ? "Ефекти: Ти избираш (с описания)"
+            : "Герой: Случаен, точки по избор";
+        expect(!strcmp(g_sdl_character_sheet_screen.select_rows[selected].label,label),
+            "Bulgarian setup describes the wrong choice");
+        expect(strstr(reached,label)!=NULL,"Bulgarian setup value unreachable");
+        sdl_character_sheet_screen_hide();
+    }
+    ui_set_language("en");
 }
 '''
+ checks=checks.replace("HELP_DIRECTORY",(ROOT/"lib/help").as_posix())
  # Existing production native glyph measurement records every drawn word,
  # body viewport, footer and hit target; only fixtures are replaced here.
  books.HARNESS=books.HARNESS.replace('int main(int argc,char **argv)',declarations+checks+'\nint main(int argc,char **argv)')

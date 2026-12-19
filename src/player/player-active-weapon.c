@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "tutorial/tutorial-game.h"
 #include "externs.h"
 #include "log/log.h"
@@ -353,8 +354,8 @@ static const char* active_weapon_mode_log_name(int mode)
 
 static void active_weapon_mode_prompt_name(char* buf, size_t buflen, int mode)
 {
-    char weapon_name[80];
-    char arrow_name[160];
+    char weapon_name[OBJECT_DESC_LOG_SIZE];
+    char arrow_name[OBJECT_DESC_LOG_SIZE];
     SDL_utf8strlcpy(arrow_name, ui_text("no arrows"), sizeof(arrow_name));
     object_type* weapon_ptr = NULL;
 
@@ -373,7 +374,7 @@ static void active_weapon_mode_prompt_name(char* buf, size_t buflen, int mode)
         }
         else
         {
-            SDL_strlcpy(buf, ui_text("your melee weapon"), buflen);
+            SDL_utf8strlcpy(buf, ui_text("your melee weapon"), buflen);
         }
         return;
 
@@ -419,8 +420,8 @@ void player_active_weapon_name(char* buf, size_t buflen)
     int kind;
     const object_type* weapon_ptr = NULL;
     const object_type* arrow_ptr = NULL;
-    char weapon_name[80] = "";
-    char arrow_name[160];
+    char weapon_name[OBJECT_DESC_LOG_SIZE] = "";
+    char arrow_name[OBJECT_DESC_LOG_SIZE];
     SDL_utf8strlcpy(arrow_name, ui_text("no arrows"), sizeof(arrow_name));
 
     if (!buf || buflen == 0)
@@ -440,7 +441,7 @@ void player_active_weapon_name(char* buf, size_t buflen)
         }
         else
         {
-            SDL_strlcpy(buf, ui_text("Melee"), buflen);
+            SDL_utf8strlcpy(buf, ui_text("Melee"), buflen);
         }
         return;
     }
@@ -456,7 +457,7 @@ void player_active_weapon_name(char* buf, size_t buflen)
         }
         else
         {
-            SDL_strlcpy(buf, ui_text("Throwing"), buflen);
+            SDL_utf8strlcpy(buf, ui_text("Throwing"), buflen);
         }
         return;
     }
@@ -478,9 +479,9 @@ void player_active_weapon_name(char* buf, size_t buflen)
 
 static bool confirm_active_weapon_switch(int new_mode)
 {
-    char target[480];
+    char target[2 * OBJECT_DESC_LOG_SIZE + 128];
     char preview[64];
-    char prompt[768];
+    char prompt[sizeof(target) + 256];
 
     msg_print("Changing the active weapon takes one turn unless an ability makes it free; inactive weapon attack, damage, evasion, and armour bonuses do not apply.");
     msg_print("This confirmation can be removed in Gameplay Options.");
@@ -501,7 +502,7 @@ static bool confirm_active_weapon_switch(int new_mode)
 static void ranged_slot_choice_name(char* buf, size_t buflen, int slot)
 {
     object_type* arrow = player_quiver_arrow_object(slot);
-    char arrow_name[120];
+    char arrow_name[OBJECT_DESC_LOG_SIZE];
 
     if (!arrow)
     {
@@ -530,7 +531,7 @@ typedef struct active_weapon_choice
     /* The secondary item in INVEN_ARM: a shield or a second melee weapon. */
     int shield_item;
     object_type shield_object;
-    char label[400];
+    char label[3 * OBJECT_DESC_LOG_SIZE + 512];
 } active_weapon_choice;
 
 static int active_weapon_preview_curse_adjusted_ds(int ds)
@@ -1105,19 +1106,16 @@ static char active_weapon_menu_key(int index)
 static void active_weapon_object_choice_name(char* buf, size_t buflen,
     const object_type* o_ptr)
 {
-    char object_name[120];
-
     if (!buf || buflen == 0)
         return;
 
     if (!o_ptr || !o_ptr->k_idx)
     {
-        SDL_strlcpy(buf, ui_text("no bow"), buflen);
+        SDL_utf8strlcpy(buf, ui_text("no bow"), buflen);
         return;
     }
 
-    object_desc(object_name, sizeof(object_name), o_ptr, true, 3);
-    SDL_strlcpy(buf, object_name, buflen);
+    object_desc(buf, buflen, o_ptr, true, 3);
 }
 
 static bool add_active_weapon_choice(active_weapon_choice choices[],
@@ -1128,7 +1126,7 @@ static bool add_active_weapon_choice(active_weapon_choice choices[],
 {
     active_weapon_choice* choice;
     active_weapon_preview preview;
-    char source_label[300];
+    char source_label[3 * OBJECT_DESC_LOG_SIZE + 256];
     cptr role_label;
     cptr active_label;
 
@@ -1221,10 +1219,10 @@ static void add_ranged_active_weapon_choices(active_weapon_choice choices[],
     int arrow_slots[QUIVER_ARROW_CAPACITY + 1];
     int arrow_count = player_quiver_arrow_slots(arrow_slots,
         (int)N_ELEMENTS(arrow_slots));
-    char bow_name[160];
-    char quiver_name[160];
-    char current_shield_name[120];
-    char label[240];
+    char bow_name[OBJECT_DESC_LOG_SIZE];
+    char quiver_name[OBJECT_DESC_LOG_SIZE + 128];
+    char current_shield_name[OBJECT_DESC_LOG_SIZE];
+    char label[sizeof(bow_name) + sizeof(quiver_name) + 2];
     bool has_current_shield;
     bool active_bow = item == INVEN_BOW
         && active_mode == PLAYER_ACTIVE_WEAPON_RANGED_1
@@ -1268,7 +1266,7 @@ static void add_ranged_active_weapon_choices(active_weapon_choice choices[],
                 {
                     int shield_item = shield_items[shield_index];
                     object_type* shield = player_inventory_object(shield_item);
-                    char shield_name[120];
+                    char shield_name[OBJECT_DESC_LOG_SIZE];
 
                     if (!active_weapon_choice_allows_shield(
                             PLAYER_ACTIVE_WEAPON_RANGED_1, INVEN_BOW, bow,
@@ -1324,7 +1322,7 @@ static void add_ranged_active_weapon_choices(active_weapon_choice choices[],
                 {
                     int shield_item = shield_items[shield_index];
                     object_type* shield = player_inventory_object(shield_item);
-                    char shield_name[120];
+                    char shield_name[OBJECT_DESC_LOG_SIZE];
 
                     if (!active_weapon_choice_allows_shield(
                             PLAYER_ACTIVE_WEAPON_RANGED_1, INVEN_BOW, bow,
@@ -1413,8 +1411,8 @@ static void add_melee_and_throwing_active_weapon_choices(
     int* count, int item, object_type* o_ptr, int current_mode,
     const int shield_items[], int shield_count, int* default_index)
 {
-    char label[200];
-    char current_shield_name[120];
+    char label[OBJECT_DESC_LOG_SIZE];
+    char current_shield_name[OBJECT_DESC_LOG_SIZE];
     bool active;
     int choice_index;
     bool has_current_shield;
@@ -1459,7 +1457,7 @@ static void add_melee_and_throwing_active_weapon_choices(
         {
             int shield_item = shield_items[i];
             object_type* shield = player_inventory_object(shield_item);
-            char shield_name[120];
+            char shield_name[OBJECT_DESC_LOG_SIZE];
 
             if (!shield || !shield->k_idx
                 || !active_weapon_shield_candidate(shield))
@@ -1510,7 +1508,7 @@ static void add_melee_and_throwing_active_weapon_choices(
         {
             int shield_item = shield_items[i];
             object_type* shield = player_inventory_object(shield_item);
-            char shield_name[120];
+            char shield_name[OBJECT_DESC_LOG_SIZE];
 
             if (!active_weapon_choice_allows_shield(
                     PLAYER_ACTIVE_WEAPON_RANGED_1, INVEN_WIELD, o_ptr,
@@ -1559,8 +1557,8 @@ static void add_two_weapon_active_weapon_choices(active_weapon_choice choices[],
         int item = items[main_index];
         object_type* weapon = player_inventory_object(item);
         object_type single_weapon;
-        char weapon_name[120];
-        char main_label[140];
+        char weapon_name[OBJECT_DESC_LOG_SIZE];
+        char main_label[OBJECT_DESC_LOG_SIZE + 64];
 
         if (!active_weapon_is_one_handed(weapon)
             || ((item != INVEN_WIELD || weapon->number > 1)
@@ -1579,8 +1577,8 @@ static void add_two_weapon_active_weapon_choices(active_weapon_choice choices[],
             int offhand_item = items[off_index];
             object_type* offhand = player_inventory_object(offhand_item);
             object_type single_offhand;
-            char offhand_name[120];
-            char offhand_label[140];
+            char offhand_name[OBJECT_DESC_LOG_SIZE];
+            char offhand_label[OBJECT_DESC_LOG_SIZE + 64];
             bool active;
             int choice_index = *count;
 
@@ -2570,7 +2568,7 @@ static void player_polearm_switch_attack(void)
 {
     object_type* o_ptr = &inventory[INVEN_WIELD];
     u32b f1 = 0, f2 = 0, f3 = 0;
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     if (!p_ptr->active_ability[S_MEL][MEL_POLEARMS])
         return;
@@ -2594,7 +2592,7 @@ static void player_polearm_switch_attack(void)
         int x = p_ptr->px + ddx_ddd[d];
         int m_idx;
         monster_type* m_ptr;
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
 
         if (!in_bounds(y, x))
             continue;
@@ -2944,7 +2942,7 @@ static void apply_active_weapon_choice_internal(const active_weapon_choice* choi
         {
             object_type* arrow = player_quiver_arrow_object(
                 player_quiver_selected_arrow_slot());
-            char arrow_name[120];
+            char arrow_name[OBJECT_DESC_LOG_SIZE];
 
             object_desc(arrow_name, sizeof(arrow_name), arrow, true, 3);
             msg_format("Your active arrows are now %s.", arrow_name);

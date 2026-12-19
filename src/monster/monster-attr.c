@@ -212,7 +212,7 @@ void set_monster_haste(s16b m_idx, s16b counter, bool message)
 
     bool recalc = false;
 
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     if (monster_race_is_vala(m_ptr->r_idx))
     {
@@ -267,7 +267,7 @@ void set_monster_slow(s16b m_idx, s16b counter, bool message)
 
     bool recalc = false;
 
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     if (monster_race_is_vala(m_ptr->r_idx))
     {

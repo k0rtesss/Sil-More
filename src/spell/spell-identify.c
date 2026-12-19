@@ -1,6 +1,7 @@
 ﻿/* File: spell/spell-identify.c */
 
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "externs.h"
 #include "object/object-ui-identify.h"
@@ -463,7 +464,7 @@ bool mass_identify(int rad)
  */
 void do_ident_item(int item, object_type* o_ptr)
 {
-    char o_name[80];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     /* Identify it */
     object_aware(o_ptr);

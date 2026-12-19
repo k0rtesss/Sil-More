@@ -3,6 +3,9 @@
 
 #include "angband.h"
 
+/* The pixel log can fit more UTF-8 bytes than the terminal has cells. */
+#define PANE_LOG_ROW_BYTES 1024
+
 typedef struct hidden_overlay_line {
     char text[32];
     char short_text[16];

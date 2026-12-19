@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "monster/monster-ai.h"
 #include "monster/monster-tactics.h"
@@ -448,7 +449,7 @@ void do_betrayal_ring_amulet(void)
     {
         int i;
         bool fell_in_chasm = false;
-        char o_name[120];
+        char o_name[OBJECT_DESC_LOG_SIZE];
         object_type* i_ptr;
         int near_y = p_ptr->py;
         int near_x = p_ptr->px;
@@ -539,7 +540,7 @@ void do_betrayal_helm_crown(void)
         && health_level(p_ptr->chp, p_ptr->mhp) <= HEALTH_BADLY_WOUNDED)
     {
         object_type* o_ptr = &inventory[INVEN_HEAD];
-        char o_name[120];
+        char o_name[OBJECT_DESC_LOG_SIZE];
 
         /* Describe */
         object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
@@ -758,9 +759,9 @@ static bool make_attack_melee(monster_type* m_ptr, bool ordinary)
 
     object_type* o_ptr;
 
-    char o_name[120];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     char ddesc[80];
 
@@ -1883,7 +1884,7 @@ static bool make_attack_melee(monster_type* m_ptr, bool ordinary)
                     break;
 
                 object_type* o_ptr = &inventory[INVEN_WIELD];
-                char o_name[120];
+                char o_name[OBJECT_DESC_LOG_SIZE];
                 object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
 
                 int difficulty = two_handed_melee() ? -2 : 2;
@@ -2062,7 +2063,7 @@ static bool make_attack_melee(monster_type* m_ptr, bool ordinary)
                     {
                         if (p_ptr->stand_fast)
                         {
-                            char m_name[80];
+                            char m_name[MONSTER_DESC_SIZE];
                             monster_desc(m_name, sizeof(m_name), m_ptr, 0);
                             msg_format("%^s attempts to knock you back, but "
                                        "you stand fast.",

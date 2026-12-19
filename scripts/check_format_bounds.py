@@ -53,6 +53,13 @@ int main(void)
     assert(strstr(document, lesson) && strstr(document, "검을 확인"));
     assert(strnfmt(document, sizeof(document), "%^s", lesson) == strlen(lesson));
     assert(!strcmp(document, lesson));
+    assert(strnfmt(document, sizeof(document), "%-8s", lesson) == strlen(lesson));
+    assert(!strcmp(document, lesson));
+    assert(strnfmt(output, 4, "%s", "ёж") == 2 && !strcmp(output, "ё"));
+    assert(strnfmt(output, 5, "中文") == 3 && !strcmp(output, "中"));
+    assert(strnfmt(output, 5, "a%s", "🌿") == 1 && !strcmp(output, "a"));
+    strnfmt(output, sizeof(output), "[%-5.3s] %.*s!", "ёж", 5, "中文");
+    assert(!strcmp(output, "[ё   ] 中!"));
     char tight[] = "Işık";
     utf8_turkish_initial_case(tight, sizeof(tight), false);
     assert(strcmp(tight, "Işık") == 0);

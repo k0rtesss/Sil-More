@@ -32,6 +32,46 @@ int text_out_row_pixels(int row, int full_width)
         ? MIN(full_width, MAX(1, wrap_region.pixels)) : full_width;
 }
 
+void menu_text_put(bool grid, int col, int row, byte attr, cptr text)
+{
+    if (!text || !Term || row < 0 || row >= Term->hgt || col >= Term->wid)
+        return;
+
+#ifdef USE_SDL
+    if (grid && utf8_has_non_ascii(text))
+    {
+        char run[UTF8_GRID_ROW_SIZE];
+        int cells = 0, bytes = 0;
+        while (text[bytes])
+        {
+            int n = utf8_sequence_len(text + bytes);
+            cells += utf8_display_width_n(text + bytes, n);
+            if (col + cells > Term->wid || bytes + n >= (int)sizeof(run))
+                break;
+            bytes += n;
+        }
+        memcpy(run, text, bytes);
+        run[bytes] = '\0';
+        if (sdl_menu_grid_text_add(col, row, attr, run))
+            return;
+    }
+#endif
+    Term_putstr(col, row, -1, attr, text);
+}
+
+int menu_text_wrap(bool grid, int col, int row, int width, byte attr, cptr text)
+{
+    char line[UTF8_GRID_ROW_SIZE];
+    int lines = 0;
+    while (utf8_wrap_next(&text, width, line, sizeof(line), !grid))
+    {
+        if (row >= 0)
+            menu_text_put(grid, col, row + lines, attr, line);
+        lines++;
+    }
+    return lines;
+}
+
 /*
  * Print some (colored) text to the screen at the current cursor position,
  * automatically "wrapping" existing text (at spaces) when necessary to

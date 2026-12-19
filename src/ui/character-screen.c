@@ -1567,190 +1567,34 @@ static bool display_player_compact_can_embed_traits(int row_start)
     return true;
 }
 
-static int display_player_compact_wrapped_line_count(const char* text, int col,
-    int wrap_col)
+/* The compact terminal stores one byte per cell. Use the same UTF-8
+ * boundaries for the height estimate and the scrolled history columns. */
+static int display_player_compact_history_rows(int col, int wrap_col,
+    int row, int row_limit, int skip_lines)
 {
-    int wid = 80;
-    int hgt = 24;
-    int max_width;
-    int line_pos = 0;
-    int line_count = 0;
-    const char* p = text;
-    char line_buf[512];
-
-    if (!text || !text[0])
-        return 0;
-
-    Term_get_size(&wid, &hgt);
-    if (wid < 1)
-        wid = 80;
-    if (hgt < 1)
-        hgt = 24;
-
+    cptr text = character_display_history();
+    char line[512];
+    int lines = 0;
     if (wrap_col <= col)
-        wrap_col = wid - COMPACT_RIGHT_PAD;
+        wrap_col = Term->wid - COMPACT_RIGHT_PAD;
 
-    max_width = wrap_col - col;
-    if (max_width < 10)
-        max_width = 10;
-
-    while (*p)
+    while (text && *text)
     {
-        while (*p == ' ' && line_pos == 0)
-            p++;
-
-        if (*p == '\n')
-        {
-            line_buf[line_pos] = '\0';
-            if (line_pos > 0)
-                line_count++;
-            line_pos = 0;
-            p++;
-            continue;
-        }
-
-        if (line_pos >= max_width)
-        {
-            int wrap_pos = line_pos - 1;
-            while (wrap_pos > 0 && line_buf[wrap_pos] != ' ')
-                wrap_pos--;
-
-            if (wrap_pos > 0)
-            {
-                int remaining;
-
-                line_buf[wrap_pos] = '\0';
-                line_count++;
-
-                remaining = line_pos - wrap_pos - 1;
-                for (int i = 0; i < remaining; i++)
-                    line_buf[i] = line_buf[wrap_pos + 1 + i];
-                line_pos = remaining;
-            }
-            else
-            {
-                line_buf[line_pos] = '\0';
-                line_count++;
-                line_pos = 0;
-            }
-
-            continue;
-        }
-
-        if (line_pos < (int)sizeof(line_buf) - 2)
-            line_buf[line_pos++] = *p;
-        p++;
+        while (*text == ' ' || *text == '\n')
+            text++;
+        if (!utf8_wrap_next(&text, MAX(10, wrap_col - col), line,
+                sizeof(line), true))
+            break;
+        if (row >= 0 && lines >= skip_lines && row < row_limit)
+            Term_putstr(col, row++, -1, TERM_WHITE, line);
+        lines++;
     }
-
-    if (line_pos > 0)
-        line_count++;
-
-    return line_count;
+    return lines;
 }
 
 static int display_player_compact_history_line_count(int wrap_col, int indent)
 {
-    /*
-     * Keep the height estimate aligned with the compact renderer below.
-     * If these diverge, the birth compact sheet can incorrectly keep the
-     * top summary block and clip long biographies such as Glorfindel's.
-     */
-    return display_player_compact_wrapped_line_count(character_display_history(), indent,
-        wrap_col);
-}
-
-static int display_player_compact_wrapped_offset(const char* text, int start_row,
-    int col, int wrap_col, int row_limit, int skip_lines, byte attr)
-{
-    int wid = 80;
-    int hgt = 24;
-    int row = start_row;
-    int max_width;
-    int line_pos = 0;
-    int line_idx = 0;
-    const char* p = text;
-    char line_buf[512];
-
-    if (!text || !text[0])
-        return start_row;
-
-    Term_get_size(&wid, &hgt);
-    if (wid < 1)
-        wid = 80;
-    if (hgt < 1)
-        hgt = 24;
-
-    if (wrap_col <= col)
-        wrap_col = wid - COMPACT_RIGHT_PAD;
-
-    max_width = wrap_col - col;
-    if (max_width < 10)
-        max_width = 10;
-
-    if (skip_lines < 0)
-        skip_lines = 0;
-
-    while (*p)
-    {
-        while (*p == ' ' && line_pos == 0)
-            p++;
-
-        if (*p == '\n')
-        {
-            line_buf[line_pos] = '\0';
-            if (line_pos > 0)
-            {
-                if (line_idx >= skip_lines && row < row_limit)
-                    Term_putstr(col, row++, -1, attr, line_buf);
-                line_idx++;
-            }
-            line_pos = 0;
-            p++;
-            continue;
-        }
-
-        if (line_pos >= max_width)
-        {
-            int wrap_pos = line_pos - 1;
-            while (wrap_pos > 0 && line_buf[wrap_pos] != ' ')
-                wrap_pos--;
-
-            if (wrap_pos > 0)
-            {
-                line_buf[wrap_pos] = '\0';
-                if (line_idx >= skip_lines && row < row_limit)
-                    Term_putstr(col, row++, -1, attr, line_buf);
-
-                int remaining = line_pos - wrap_pos - 1;
-                for (int i = 0; i < remaining; i++)
-                    line_buf[i] = line_buf[wrap_pos + 1 + i];
-                line_pos = remaining;
-            }
-            else
-            {
-                line_buf[line_pos] = '\0';
-                if (line_idx >= skip_lines && row < row_limit)
-                    Term_putstr(col, row++, -1, attr, line_buf);
-                line_pos = 0;
-            }
-
-            line_idx++;
-            continue;
-        }
-
-        if (line_pos < (int)sizeof(line_buf) - 2)
-            line_buf[line_pos++] = *p;
-        p++;
-    }
-
-    if (line_pos > 0)
-    {
-        line_buf[line_pos] = '\0';
-        if (line_idx >= skip_lines && row < row_limit)
-            Term_putstr(col, row++, -1, attr, line_buf);
-    }
-
-    return row;
+    return display_player_compact_history_rows(indent, wrap_col, -1, 0, 0);
 }
 
 static void display_player_compact_history_column(int row_start, int col, int wrap_col,
@@ -1771,8 +1615,8 @@ static void display_player_compact_history_column(int row_start, int col, int wr
     if (story_character_enabled())
         sdl_story_font_enable();
 
-    (void)display_player_compact_wrapped_offset(character_display_history(), row_start, col,
-        wrap_col, row_limit, skip_lines, TERM_WHITE);
+    (void)display_player_compact_history_rows(col, wrap_col, row_start,
+        row_limit, skip_lines);
 
     if (story_character_enabled())
         sdl_story_font_disable();

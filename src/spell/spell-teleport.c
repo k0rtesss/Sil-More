@@ -5,6 +5,7 @@
 #include "externs.h"
 #include "log/log.h"
 #include "player/killer.h"
+#include "ui/ui-language.h"
 #include "metarun.h"
 #include "sdl-config.h"
 #include "supplies.h"
@@ -439,7 +440,7 @@ void teleport_player_level()
 
     if (p_ptr->depth == UTUMNO_DEPTH || p_ptr->depth == UTUMNO_FORGE_DEPTH)
     {
-        msg_print("The ancient foundations of Utumno bar your passage.");
+        msg_print(log_text("The ancient foundations of Utumno bar your passage."));
         return;
     }
 

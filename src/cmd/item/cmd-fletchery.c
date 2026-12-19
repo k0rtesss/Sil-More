@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "externs.h"
 #include "item_set.h"
@@ -47,7 +48,7 @@ static bool fletchery_source_in_quiver = false;
 static void log_fletchery_object_state(
     const char* tag, const object_type* o_ptr, int slot)
 {
-    char o_name[160];
+    char o_name[OBJECT_DESC_LOG_SIZE];
 
     if (!tag)
         tag = "state";
@@ -490,8 +491,9 @@ static void distribute_fletchered_arrows(const object_type* arrows)
 
     if (carry_slot == SUPPLIES_INDEX)
     {
-        char arrow_name[80];
+        char arrow_name[OBJECT_DESC_LOG_SIZE];
         object_desc(arrow_name, sizeof(arrow_name), &carry_obj, true, 3);
+        item_sentence_case(arrow_name, sizeof(arrow_name), log_language());
         char label = supplies_label_char();
         if (!label)
             label = 'a';
@@ -508,8 +510,9 @@ static void distribute_fletchered_arrows(const object_type* arrows)
         else
         {
             log_fletchery_object_state("carry_slot_object", carried, carry_slot);
-            char arrow_name[80];
+            char arrow_name[OBJECT_DESC_LOG_SIZE];
             object_desc(arrow_name, sizeof(arrow_name), carried, true, 3);
+            item_sentence_case(arrow_name, sizeof(arrow_name), log_language());
             msg_format("You have %s (%c).", arrow_name,
                 player_inventory_label(carry_slot));
         }
@@ -685,14 +688,14 @@ void do_cmd_fletchery(void)
         object_type source = *o_ptr;
         source.number = amount;
 
-        char source_name[80];
+        char source_name[OBJECT_DESC_LOG_SIZE];
         object_desc(source_name, sizeof(source_name), &source, true, 3);
 
         int arrows_per = is_staff ? 6 : 3;
         int produced_total = amount * arrows_per;
 
         msg_format("You carve %d +3 %s from %s.", produced_total,
-            log_text(produced_total == 1 ? "arrow" : "arrows"), source_name);
+            log_count_text(produced_total, "arrow", "arrows"), source_name);
 
         /* Remove the raw materials */
         if (from_floor)

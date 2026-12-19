@@ -287,6 +287,18 @@ void metarun_show_poetry_blocks(cptr title, byte title_attr,
     sdl_story_font_disable();
 }
 
+/* Unidentified curses still need their authored clue. Never substitute a
+ * hidden power, or leave a template without a power description blank. */
+cptr metarun_effect_lore(const curse_type *effect, bool blessing, bool revealed)
+{
+    u32b lore = blessing ? effect->blessing_text : effect->text;
+    u32b power = blessing ? effect->blessing_power : effect->power;
+
+    if (minimum_text_mode && revealed && power)
+        return NULL;
+    return lore ? ui_effect_text(cu_text + lore) : NULL;
+}
+
 cptr curse_display_name(int idx)
 {
     cptr raw = ui_effect_text(cu_name + cu_info[idx].name);

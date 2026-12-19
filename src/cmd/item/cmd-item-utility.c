@@ -13,7 +13,7 @@ void do_cmd_exchange(void)
 
     monster_type* m_ptr;
     monster_race* r_ptr;
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
 
     if (!p_ptr->active_ability[S_STL][STL_EXCHANGE_PLACES])
     {

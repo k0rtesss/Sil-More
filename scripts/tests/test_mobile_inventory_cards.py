@@ -375,6 +375,8 @@ with tempfile.TemporaryDirectory(prefix='sil-mobile-cards-') as directory:
  palettes=json.loads((ROOT/'lib/pref/palette_presets.json').read_text())['presets']
  initializer=','.join('{'+','.join('{'+','.join(map(str,rgb))+'}' for rgb in p['colors'])+'}' for p in palettes)
  palette_data='static const byte test_palettes[][16][3]={'+initializer+'};\n'
+ harness += '\n' + next(line for line in (ROOT/'src/object/object-desc.h').read_text().splitlines()
+                       if line.startswith('#define OBJECT_DESC_LOG_SIZE ')) + '\n'
  source.write_text(constants+harness+types+palette_data+'\n'.join(parts)+main)
  subprocess.run([cc,'-std=c17',str(source),'-o',str(exe),'-lm'],check=True,env=env)
  subprocess.run([str(exe)],check=True,env=env)

@@ -132,7 +132,7 @@ bool confirm_enter_morgoth_hall(void)
 
     /* Prompt */
     {
-        char prompt[80];
+        char prompt[256];
 
         if (steamdeck)
         {

@@ -44,7 +44,7 @@ void song_of_binding(monster_type* m_ptr)
     int resistance;
     int result;
     int dist = flow_dist(FLOW_PLAYER_NOISE, m_ptr->fy, m_ptr->fx);
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     cptr description;
 
     int song_skill = r_info[m_ptr->r_idx].wil; // Use Will as song skill
@@ -203,7 +203,7 @@ void song_of_piercing(monster_type* m_ptr)
     int resistance;
     int result;
     int dist = flow_dist(FLOW_PLAYER_NOISE, m_ptr->fy, m_ptr->fx);
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     cptr description;
 
     int song_skill = r_info[m_ptr->r_idx].wil; // Use Will as song skill
@@ -298,7 +298,7 @@ void song_of_oaths(monster_type* m_ptr)
     int result;
     int range;
     int dist = flow_dist(FLOW_PLAYER_NOISE, m_ptr->fy, m_ptr->fx);
-    char m_name[80];
+    char m_name[MONSTER_DESC_SIZE];
     cptr description;
 
     int song_skill = 21; // Gorthaur's song skill. If more monsters get songs
@@ -416,7 +416,7 @@ bool hatch_spider(monster_type* m_ptr)
 
     if (m_ptr->ml)
     {
-        char m_name[80];
+        char m_name[MONSTER_DESC_SIZE];
         monster_desc(m_name, sizeof(m_name), m_ptr, 0x80);
         msg_format("An egg on %s's back hatches.", m_name);
     }

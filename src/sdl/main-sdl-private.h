@@ -67,7 +67,7 @@ enum {
     SDL_STARTUP_ISSUE_MAX = 1024,
     SDL_TOUCH_YES_NO_MAX_LINES = 64,
     SDL_TOUCH_YES_NO_LINE_LEN = 160,
-    SDL_TOUCH_YES_NO_TEXT_LEN = 1024,
+    SDL_TOUCH_YES_NO_TEXT_LEN = 4096,
     SDL_TOUCH_TUTORIAL_MAX_LINES = 14,
     SDL_TOUCH_TUTORIAL_LINE_LEN = 192,
     SDL_STATUS_PANE_MAX_ENTRIES = 48,
@@ -554,8 +554,8 @@ typedef struct sdl_character_sheet_select_rating {
 } sdl_character_sheet_select_rating;
 
 typedef struct sdl_character_sheet_title_candidate {
-    char title[128];
-    char suffix[64];
+    char title[256];
+    char suffix[128];
 } sdl_character_sheet_title_candidate;
 
 typedef struct menu_scroll_drag_state {
@@ -606,10 +606,10 @@ typedef struct sdl_character_sheet_screen_state {
     int select_ability_rows;
     int select_trait_rows_hint;
     char select_description[4096];
-    char select_title[96];
-    char select_confirm_label[32];
-    char select_focus_title[96];
-    char select_title_suffix[64];
+    char select_title[256];
+    char select_confirm_label[128];
+    char select_focus_title[256];
+    char select_title_suffix[128];
     byte select_title_suffix_attr;
     sdl_character_sheet_title_candidate select_title_candidates[96];
     int select_title_candidate_count;
@@ -685,7 +685,7 @@ typedef struct sdl_character_sheet_screen_state {
     Uint64 narrative_paginated_font_generation;
     Uint64 narrative_layout_generation;
     Uint64 narrative_paginated_layout_generation;
-    char narrative_contents_label[SDL_BOOK_MAX_CONTENTS][48];
+    char narrative_contents_label[SDL_BOOK_MAX_CONTENTS][128];
     int narrative_contents_choice[SDL_BOOK_MAX_CONTENTS];
     int narrative_contents_page[SDL_BOOK_MAX_CONTENTS];
     int narrative_contents_count;
@@ -699,7 +699,7 @@ typedef struct sdl_character_sheet_screen_state {
     bool narrative_lamp_active;
     bool narrative_quit_enabled;
     bool narrative_close_enabled;  /* show an on-screen exit button (mouse/touch) */
-    char narrative_close_label[48]; /* context-specific exit button label */
+    char narrative_close_label[128]; /* context-specific exit button label */
     touch_swipe_state birth_swipe;
     character_sheet_touch_press_state touch_press;
     int last_body_px;          /* last column/list body font px for tooltips */
@@ -830,7 +830,7 @@ typedef struct side_pane_menu_state {
 
 typedef struct status_pane_entry {
     char label[32];
-    char detail[64];
+    char detail[192];
     byte attr;
 } status_pane_entry;
 
@@ -839,7 +839,7 @@ typedef struct status_pane_layout_item {
     int row;
     int x;
     int w;
-    char line[96];
+    char line[320];
     byte attr;
 } status_pane_layout_item;
 
@@ -860,7 +860,7 @@ typedef struct status_depth_pane_layout_item {
     int row_from_bottom;
     int right;
     int w;
-    char line[96];
+    char line[320];
     byte attr;
 } status_depth_pane_layout_item;
 
@@ -887,8 +887,8 @@ typedef struct log_pane_menu_entry {
     log_pane_menu_action action;
     int filter;
     int row_delta;
-    char label[32];
-    char hint[32];
+    char label[128];
+    char hint[128];
     SDL_FRect rect;
 } log_pane_menu_entry;
 
@@ -936,13 +936,13 @@ typedef struct object_tooltip_state {
     SDL_FRect rect;
     Uint64 expires_at;
     bool persistent;
-    char text[640];
+    char text[3072]; /* Weapon summary, or monster, two items and terrain. */
 } object_tooltip_state;
 
 enum
 {
-    SDL_DESCRIPTION_OVERLAY_FOOTER_LEN = 160,
-    SDL_DESCRIPTION_OVERLAY_ACTION_TOKEN_LEN = 64,
+    SDL_DESCRIPTION_OVERLAY_FOOTER_LEN = 512,
+    SDL_DESCRIPTION_OVERLAY_ACTION_TOKEN_LEN = 128,
     SDL_DESCRIPTION_OVERLAY_MAX_ACTIONS = 8
 };
 
@@ -1005,10 +1005,10 @@ typedef struct description_overlay_layout {
 enum {
     SDL_UNIFIED_LOOK_PROMPT_MAX_BUTTONS = 16,
     SDL_UNIFIED_LOOK_PROMPT_LABEL_VARIANTS = 4,
-    SDL_UNIFIED_LOOK_PROMPT_LABEL_LEN = 32,
+    SDL_UNIFIED_LOOK_PROMPT_LABEL_LEN = 128,
     SDL_UNIFIED_LOOK_SIDEBAR_MAX_ITEMS = 256,
     SDL_UNIFIED_LOOK_SIDEBAR_SYMBOL_LEN = 8,
-    SDL_UNIFIED_LOOK_SIDEBAR_TEXT_LEN = 128
+    SDL_UNIFIED_LOOK_SIDEBAR_TEXT_LEN = 768
 };
 
 typedef struct sdl_unified_look_prompt_button_state {
@@ -1081,8 +1081,8 @@ enum {
     SDL_QUESTION_MENU_MAX_ENTRIES = 320,
     SDL_QUESTION_MENU_MAX_BUTTONS = 4,
     SDL_QUESTION_MENU_LETTER_LEN = 4,
-    SDL_QUESTION_MENU_TEXT_LEN = 400,
-    SDL_QUESTION_MENU_TITLE_LEN = 256,
+    SDL_QUESTION_MENU_TEXT_LEN = 2048, /* Includes weapons, ammunition and stats. */
+    SDL_QUESTION_MENU_TITLE_LEN = 1024,
     SDL_QUESTION_MENU_DESC_LEN = 1024
 };
 
@@ -1482,7 +1482,7 @@ typedef struct pointer_aim_state {
     int select_choice_count;
     int select_choice_y[9];
     int select_choice_x[9];
-    char select_prompt[64];
+    char select_prompt[256];
 } pointer_aim_state;
 
 enum {

@@ -310,6 +310,12 @@ static u32b morgoth_call_stat_sustain_flag(int stat)
 
 static void show_morgoth_call_first_screen(void)
 {
+    if (minimum_text_mode)
+    {
+        msg_print("Morgoth summons you. Further delays risk stat drain.");
+        return;
+    }
+
     /* A zero-length row terminates pause_with_text. A space gives it a
      * blank line between stanzas without discarding the warning below. */
     const char lines[][100] = {
@@ -330,6 +336,16 @@ static void show_morgoth_call_first_screen(void)
 static void show_morgoth_call_drain_screen(int stat,
     morgoth_call_drain_result result)
 {
+    if (minimum_text_mode)
+    {
+        cptr stat_label = log_text(morgoth_call_stat_name(stat));
+        if (result == MORGOTH_CALL_DRAIN_TAKEN)
+            msg_format("Morgoth drains your %s.", stat_label);
+        else
+            msg_format("You resist Morgoth's attempt to drain your %s.", stat_label);
+        return;
+    }
+
     char lines[10][100];
     int n = 0;
     cptr stat_name = ui_text(morgoth_call_stat_name(stat));
