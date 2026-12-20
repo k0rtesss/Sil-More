@@ -226,6 +226,14 @@ static void check_navigation(void)
     int focus = 1;
     p_ptr->noscore = 0; keys("p"); assert(options_menu(&focus) == 9); consumed();
     assert(find_row("Developer Settings") >= 0 && find_row("Debugging Options") < 0);
+    assert(find_row("Languages") >= 0);
+    for (int i = 0; i < SETTINGS_LANGUAGE_RETURN - 1; i++)
+        assert(find_row(language_rows[i].label) < 0);
+    next_click = SETTINGS_CLICK_RETURN;
+    keys("\177"); assert(language_settings_menu(&focus) == SETTINGS_LANGUAGE_RETURN); consumed();
+    assert(streq(title, "Languages") && row_count == SETTINGS_LANGUAGE_RETURN);
+    for (int i = 0; i < SETTINGS_LANGUAGE_RETURN; i++)
+        assert(find_row(language_rows[i].label) >= 0);
     keys("\033"); assert(options_menu(&focus) == OPTIONS_RETURN); consumed();
     keys("\177"); next_click = SETTINGS_CLICK_RETURN;
     assert(options_menu(&focus) == OPTIONS_RETURN); consumed();
@@ -246,64 +254,67 @@ static void check_languages(void)
     language_picker_calls = 0;
     tutorial_set_language("fr");
     ui_set_language("en");
-    keys("l\033o"); do_cmd_options(); consumed();
+    keys("ll\033oo"); do_cmd_options(); consumed();
     assert(streq(ui_language(), "en") && !app_saves);
-    keys("l\ro"); do_cmd_options(); consumed();
+    keys("ll\roo"); do_cmd_options(); consumed();
     assert(streq(ui_language(), "en") && !app_saves);
-    keys("ldo"); do_cmd_options(); consumed();
+    next_click = OPTIONS_LANGUAGES;
+    keys("\177ld\033o"); do_cmd_options(); consumed();
     assert(streq(ui_language(), "de") && streq(tutorial_language(), "fr"));
     assert(streq(title, "Optionen") && app_saves == 1);
+    keys("\033"); assert(language_settings_menu(&focus) == SETTINGS_LANGUAGE_RETURN); consumed();
+    assert(streq(title, "Sprachen"));
     assert(find_row("Français") >= 0 && find_row("Deutsch") >= 0);
-    next_click = OPTIONS_TUTORIAL_LANGUAGE;
-    keys("\177"); assert(options_menu(&focus) == OPTIONS_TUTORIAL_LANGUAGE); consumed();
+    next_click = SETTINGS_LANGUAGE_TUTORIAL;
+    keys("\177"); assert(language_settings_menu(&focus) == SETTINGS_LANGUAGE_TUTORIAL); consumed();
     /* Select English (index 0) in the real tutorial language picker. */
     next_click = 0;
-    keys("t\177o"); do_cmd_options(); consumed();
+    keys("t\177o"); do_cmd_language_settings(); consumed();
     assert(streq(ui_language(), "de") && streq(tutorial_language(), "en"));
     assert(app_saves == 2);
-    keys("leo"); do_cmd_options(); consumed();
+    keys("leo"); do_cmd_language_settings(); consumed();
     assert(streq(ui_language(), "en") && app_saves == 3);
 
     size_t count;
     const tutorial_locale *locales = tutorial_available_locales(&count);
     tutorial_set_language("fr");
-    keys("l2\ro"); do_cmd_options(); consumed();
+    keys("l2\ro"); do_cmd_language_settings(); consumed();
     assert(streq(ui_language(), locales[1].code) && app_saves == 4);
     for (size_t i = 2; i < count; ++i) {
         next_click = (int)i;
-        keys("l\177o"); do_cmd_options(); consumed();
+        keys("l\177o"); do_cmd_language_settings(); consumed();
         assert(streq(ui_language(), locales[i].code));
         assert(streq(tutorial_language(), "fr") && app_saves == 3 + (int)i);
         assert(find_row(locales[i].name) >= 0);
     }
     next_click = 0;
-    keys("l\177o"); do_cmd_options(); consumed();
+    keys("l\177o"); do_cmd_language_settings(); consumed();
     assert(streq(ui_language(), "en") && app_saves == 3 + (int)count);
     assert(language_picker_calls == 4 + (int)count);
     assert(streq(monster_language(), "en"));
     int saved = app_saves;
-    keys("m\033o"); do_cmd_options(); consumed();
-    keys("m\ro"); do_cmd_options(); consumed();
+    keys("m\033o"); do_cmd_language_settings(); consumed();
+    keys("m\ro"); do_cmd_language_settings(); consumed();
     assert(streq(monster_language(), "en") && app_saves == saved);
-    next_click = OPTIONS_MONSTER_LANGUAGE;
-    keys("\177"); assert(options_menu(&focus) == OPTIONS_MONSTER_LANGUAGE); consumed();
+    next_click = SETTINGS_LANGUAGE_MONSTER;
+    keys("\177"); assert(language_settings_menu(&focus) == SETTINGS_LANGUAGE_MONSTER); consumed();
     for (size_t i = 1; i <= count; ++i) {
         next_click = (int)(i % count);
-        keys("m\177o"); do_cmd_options(); consumed();
+        keys("m\177o"); do_cmd_language_settings(); consumed();
         assert(streq(monster_language(), locales[i % count].code));
         assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
         assert(app_saves == saved + (int)i);
         assert(find_row(settings_language_name(monster_language())) >= 0);
     }
     saved = app_saves;
-    keys("n\033o"); do_cmd_options(); consumed();
-    keys("n\ro"); do_cmd_options(); consumed();
+    keys("n\033o"); do_cmd_language_settings(); consumed();
+    keys("n\ro"); do_cmd_language_settings(); consumed();
     assert(streq(item_language(), "en") && app_saves == saved);
-    next_click = OPTIONS_ITEM_LANGUAGE;
-    keys("\177"); assert(options_menu(&focus) == OPTIONS_ITEM_LANGUAGE); consumed();
+    next_click = SETTINGS_LANGUAGE_ITEM;
+    keys("\177"); assert(language_settings_menu(&focus) == SETTINGS_LANGUAGE_ITEM); consumed();
     for (size_t i = 1; i <= count; ++i) {
         next_click = (int)(i % count);
-        keys("n\177o"); do_cmd_options(); consumed();
+        keys("n\177o"); do_cmd_language_settings(); consumed();
         assert(streq(item_language(), locales[i % count].code));
         assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
         assert(streq(monster_language(), "en") && app_saves == saved + (int)i);
@@ -311,14 +322,14 @@ static void check_languages(void)
     }
     saved = app_saves;
     assert(streq(ability_preferred_language(), "ui"));
-    keys("v\033o"); do_cmd_options(); consumed();
-    keys("v\ro"); do_cmd_options(); consumed();
+    keys("v\033o"); do_cmd_language_settings(); consumed();
+    keys("v\ro"); do_cmd_language_settings(); consumed();
     assert(app_saves == saved && streq(ability_preferred_language(), "ui"));
-    next_click = OPTIONS_ABILITY_LANGUAGE;
-    keys("\177"); assert(options_menu(&focus) == OPTIONS_ABILITY_LANGUAGE); consumed();
+    next_click = SETTINGS_LANGUAGE_ABILITY;
+    keys("\177"); assert(language_settings_menu(&focus) == SETTINGS_LANGUAGE_ABILITY); consumed();
     for (size_t i = 0; i < count; ++i) {
         next_click = (int)i + 1;
-        keys("v\177o"); do_cmd_options(); consumed();
+        keys("v\177o"); do_cmd_language_settings(); consumed();
         assert(streq(ability_preferred_language(), locales[i].code));
         assert(streq(ability_language(), locales[i].code));
         assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
@@ -327,19 +338,19 @@ static void check_languages(void)
         assert(find_row(settings_language_name(ability_language())) >= 0);
     }
     next_click = 0;
-    keys("v\177o"); do_cmd_options(); consumed();
+    keys("v\177o"); do_cmd_language_settings(); consumed();
     assert(streq(ability_preferred_language(), "ui"));
     assert(find_row(ui_text("Follow interface language")) >= 0);
     assert(app_saves == saved + (int)count + 1);
     saved = app_saves;
-    keys("r\033o"); do_cmd_options(); consumed();
-    keys("r\ro"); do_cmd_options(); consumed();
+    keys("r\033o"); do_cmd_language_settings(); consumed();
+    keys("r\ro"); do_cmd_language_settings(); consumed();
     assert(streq(character_language(), "en") && app_saves == saved);
-    next_click = OPTIONS_CHARACTER_LANGUAGE;
-    keys("\177"); assert(options_menu(&focus) == OPTIONS_CHARACTER_LANGUAGE); consumed();
+    next_click = SETTINGS_LANGUAGE_CHARACTER;
+    keys("\177"); assert(language_settings_menu(&focus) == SETTINGS_LANGUAGE_CHARACTER); consumed();
     for (size_t i = 1; i <= count; ++i) {
         next_click = (int)(i % count);
-        keys("r\177o"); do_cmd_options(); consumed();
+        keys("r\177o"); do_cmd_language_settings(); consumed();
         assert(streq(character_language(), locales[i % count].code));
         assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
         assert(streq(monster_language(), "en") && streq(item_language(), "en"));
@@ -347,14 +358,14 @@ static void check_languages(void)
         assert(find_row(settings_language_name(character_language())) >= 0);
     }
     saved = app_saves;
-    keys("j\033o"); do_cmd_options(); consumed();
-    keys("j\ro"); do_cmd_options(); consumed();
+    keys("j\033o"); do_cmd_language_settings(); consumed();
+    keys("j\ro"); do_cmd_language_settings(); consumed();
     assert(streq(log_preferred_language(), "ui") && app_saves == saved);
-    next_click = OPTIONS_LOG_LANGUAGE;
-    keys("\177"); assert(options_menu(&focus) == OPTIONS_LOG_LANGUAGE); consumed();
+    next_click = SETTINGS_LANGUAGE_LOG;
+    keys("\177"); assert(language_settings_menu(&focus) == SETTINGS_LANGUAGE_LOG); consumed();
     for (size_t i = 0; i < count; ++i) {
         next_click = (int)i + 1;
-        keys("j\177o"); do_cmd_options(); consumed();
+        keys("j\177o"); do_cmd_language_settings(); consumed();
         assert(streq(log_preferred_language(), locales[i].code));
         assert(streq(log_language(), locales[i].code));
         assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
@@ -364,10 +375,10 @@ static void check_languages(void)
         assert(find_row(settings_language_name(log_language())) >= 0);
     }
     next_click = 0;
-    keys("j\177o"); do_cmd_options(); consumed();
+    keys("j\177o"); do_cmd_language_settings(); consumed();
     assert(streq(log_preferred_language(), "ui") && app_saves == saved + (int)count + 1);
     tutorial_set_language("en");
-    printf("All %zu locales selectable through Options, including independent log messages. Keyboard, click and cancel PASS\n", count);
+    printf("All %zu locales selectable through Options > Languages, including independent log messages. Keyboard, click and cancel PASS\n", count);
 }
 
 static void check_welcome_setup(void)

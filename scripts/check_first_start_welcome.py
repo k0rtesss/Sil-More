@@ -139,7 +139,12 @@ int __wrap_ui_question_ask_page(cptr title, cptr desc,
     assert(picker == (page == LANGUAGE));
     if (picker) {
         assert(count == (int)locale_count + 3);
-        if (streq(ui_language(), "en")) assert(prefix(desc, "We recommend"));
+        assert(strstr(desc, "the.two.tree.production@gmail.com"));
+        if (streq(ui_language(), "en")) {
+            assert(prefix(desc, "We recommend"));
+            assert(strstr(desc, "machine translation and may contain errors. "
+                "Please send suggested corrections"));
+        }
         for (int i = 0; i < (int)locale_count; ++i) {
             assert(!options[i].disabled);
             cptr label = options[i].label;
@@ -187,16 +192,13 @@ static int language_index(const char* code)
 static void reset(void)
 {
     remove(settings_path);
-    saves = selected_tutorial = selected_text = 0;
+    saves = 0;
     sdl_config_load_app_options(settings_path);
     sdl_config_apply_new_game_world_options();
     assert(!smaller_level_size && !more_stairs);
     assert(!sdl_config_welcome_complete());
-    initial_mode = get_sdl_gameplay_tutorial_mode();
-    assert(initial_mode == TUTORIAL_MODE_EXTENDED);
-    initial_less = minimum_text_mode;
-    initial_blitz = load_blitz_by_default;
-    assert(!initial_less && !initial_blitz);
+    assert(get_sdl_gameplay_tutorial_mode() == TUTORIAL_MODE_EXTENDED);
+    assert(!minimum_text_mode && !load_blitz_by_default);
 }
 
 static bool play(const struct step* sequence, size_t count)
@@ -205,6 +207,12 @@ static bool play(const struct step* sequence, size_t count)
     last_step = sequence + count;
     initial_ui = ui_preferred_language();
     initial_tutorial = tutorial_language();
+    initial_mode = get_sdl_gameplay_tutorial_mode();
+    initial_less = minimum_text_mode;
+    initial_blitz = load_blitz_by_default;
+    selected_tutorial = initial_mode == TUTORIAL_MODE_EXTENDED ? 0
+        : initial_mode == TUTORIAL_MODE_NORMAL ? 1 : 2;
+    selected_text = initial_less;
     bool complete = first_start_welcome();
     assert(next_step == last_step && overlay_depth == 0);
     return complete;
@@ -382,18 +390,72 @@ static void check_defaults(void)
     }
 }
 
-static void check_old_config(void)
+static void load_profile(cptr json)
 {
     FILE* file = fopen(settings_path, "w");
     assert(file);
-    assert(fputs("{\"appOptions\":{\"uiLanguage\":\"de\","
-        "\"tutorialLanguage\":\"fr\",\"gameplayTutorialMode\":\"Normal\","
-        "\"gameplay\":{\"minimum_text_mode\":true,"
-        "\"lockpick_minigame\":true,\"chest_trap_minigame\":true,"
-        "\"load_blitz_by_default\":true}}}", file) >= 0);
+    assert(fputs(json, file) >= 0);
     assert(!fclose(file));
     saves = 0;
     sdl_config_load_app_options(settings_path);
+    sdl_config_apply_new_game_world_options();
+}
+
+static void check_upgrade(void)
+{
+    const struct step unused = {0};
+    /* A production 1.0.0.1 profile has gameplay preferences and completed control guides,
+     * but no language fields or welcome flag. */
+    load_profile("{\"appOptions\":{\"introSeen\":true,\"mouseTutorialSeen\":true,"
+        "\"keyboardPresetPromptSeen\":true,\"gameplayTutorialMode\":\"Normal\","
+        "\"gameplay\":{\"minimum_text_mode\":true,\"load_blitz_by_default\":true}}}");
+    assert(!sdl_config_should_force_intro_flame());
+    assert(sdl_config_mouse_tutorial_seen() && sdl_config_keyboard_preset_prompt_seen());
+    if (VERSION_MAJOR != 1 || VERSION_MINOR != 0 || VERSION_PATCH != 1) {
+        assert(play(&unused, 0) && saves == 0);
+        return;
+    }
+
+    assert(!sdl_config_welcome_complete());
+    const struct step cancel[] = {{NOTE, 0, -1, "en"}};
+    assert(!play(cancel, N_ELEMENTS(cancel)) && saves == 0);
+    /* A normal exit now writes language fields. Explicit false must still
+     * win so that an interrupted upgrade is offered again. */
+    assert(sdl_config_save(settings_path, &config, NULL, 0));
+    sdl_config_load_app_options(settings_path);
+    assert(!sdl_config_welcome_complete());
+    const struct step accept[] = {
+        {NOTE, 0, 0}, {LANGUAGE, 0, continue_choice()}, {TUTORIAL, 3, 3},
+        {TEXT, 2, 2}, {LEVELS, 2, 2}, {BLITZ, 2, 2}
+    };
+    assert(play(accept, N_ELEMENTS(accept)) && saves == 1);
+    sdl_config_load_app_options(settings_path);
+    expect_settings("en", "en", TUTORIAL_MODE_NORMAL, true, true, true);
+    assert(sdl_config_mouse_tutorial_seen() && sdl_config_keyboard_preset_prompt_seen());
+    assert(play(&unused, 0) && saves == 1);
+
+    /* Even older files predate the entire appOptions object. */
+    load_profile("{\"sdl\":{}}");
+    const struct step defaults[] = {{NOTE, 0, 1, "en"}};
+    assert(play(defaults, N_ELEMENTS(defaults)) && saves == 1);
+    sdl_config_load_app_options(settings_path);
+    assert(play(&unused, 0) && saves == 1);
+}
+
+static void check_existing_101_profile(void)
+{
+    const struct step unused = {0};
+    /* 1.0.1.0 already wrote tutorialLanguage, including for English, before
+     * the later 1.0.1 builds added the setup menu and welcomeComplete. */
+    load_profile("{\"appOptions\":{\"tutorialLanguage\":\"en\"}}");
+    assert(play(&unused, 0) && saves == 0);
+    load_profile("{\"appOptions\":{\"welcomeComplete\":true}}");
+    assert(play(&unused, 0) && saves == 0);
+    load_profile("{\"appOptions\":{\"uiLanguage\":\"de\","
+        "\"tutorialLanguage\":\"fr\",\"gameplayTutorialMode\":\"Normal\","
+        "\"gameplay\":{\"minimum_text_mode\":true,"
+        "\"lockpick_minigame\":true,\"chest_trap_minigame\":true,"
+        "\"load_blitz_by_default\":true}}}");
     expect_settings("de", "fr", TUTORIAL_MODE_NORMAL, true, true, true);
     assert(!lockpick_minigame && !chest_trap_minigame && !op_ptr->opt[OPT_show_interaction_rolls]);
     lockpick_minigame = true;
@@ -401,15 +463,6 @@ static void check_old_config(void)
     sdl_config_load_app_options(settings_path);
     assert(minimum_text_mode && lockpick_minigame && !chest_trap_minigame);
     assert(!op_ptr->opt[OPT_show_interaction_rolls]);
-    const struct step unused = {0};
-    assert(play(&unused, 0) && saves == 0);
-
-    file = fopen(settings_path, "w");
-    assert(file);
-    assert(fputs("{\"sdl\":{}}", file) >= 0);
-    assert(!fclose(file));
-    sdl_config_load_app_options(settings_path);
-    assert(sdl_config_welcome_complete());
     assert(play(&unused, 0) && saves == 0);
 }
 
@@ -425,8 +478,9 @@ int main(int argc, char** argv)
     check_back_and_cancel();
     check_world_choices();
     check_defaults();
-    check_old_config();
-    puts("Five setup pages, all world combinations, Back/cancel, defaults on every page, completed and legacy config: PASS");
+    check_upgrade();
+    check_existing_101_profile();
+    puts("Five setup pages, all world combinations, Back/cancel, defaults, one-time upgrades and existing 1.0.1 profiles: PASS");
     return 0;
 }
 '''

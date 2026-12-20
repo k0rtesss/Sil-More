@@ -10131,20 +10131,25 @@ static void do_cmd_about_actions(void)
 
 
 enum {
-    OPTIONS_TUTORIAL_LANGUAGE = 10,
-    OPTIONS_UI_LANGUAGE,
-    OPTIONS_MONSTER_LANGUAGE,
-    OPTIONS_ITEM_LANGUAGE,
-    OPTIONS_ABILITY_LANGUAGE,
-    OPTIONS_CHARACTER_LANGUAGE,
-    OPTIONS_LOG_LANGUAGE,
+    OPTIONS_LANGUAGES = 10,
     OPTIONS_GAME_SETUP,
     OPTIONS_RETURN
 };
 
+enum {
+    SETTINGS_LANGUAGE_TUTORIAL = 1,
+    SETTINGS_LANGUAGE_UI,
+    SETTINGS_LANGUAGE_MONSTER,
+    SETTINGS_LANGUAGE_ITEM,
+    SETTINGS_LANGUAGE_ABILITY,
+    SETTINGS_LANGUAGE_CHARACTER,
+    SETTINGS_LANGUAGE_LOG,
+    SETTINGS_LANGUAGE_RETURN
+};
+
 static cptr settings_language_name(cptr language)
 {
-    /* The picker has fonts for all endonyms. In the Options summary, use the
+    /* The picker has fonts for all endonyms. In the settings summary, use the
      * interface spelling for CJK locales other than the active interface. */
     if (!streq(language, ui_language())) {
         if (streq(language, "ja")) return ui_text("Japanese");
@@ -10160,11 +10165,13 @@ static cptr settings_language_name(cptr language)
     return language;
 }
 
-static const struct {
+struct settings_list_row {
     char key;
     cptr label;
     cptr description;
-} options_rows[] = {
+};
+
+static const struct settings_list_row options_rows[] = {
     { 'a', "Input Options", "Keyboard, controller, and mouse input settings and tutorials." },
     { 'b', "Display and Layout", "Window and map layout, zoom, fullscreen, tiles, and supporting panes." },
     { 'c', "Interface Options", "How information is presented and how menus and the HUD behave." },
@@ -10174,6 +10181,12 @@ static const struct {
     { 'g', "Sound Options", "Sound effects, music, and volume." },
     { 'i', "About and Actions", "Privacy policy, journal notes, and ending the current character." },
     { 'p', "Developer Settings", "Generation, item and dungeon diagnostics, and raw configuration access." },
+    { 'l', "Languages", "Choose languages for menus, tutorials, game content, and the message log." },
+    { 's', "Game Setup", "Choose your language, tutorial, text, level size, stairs, and default game mode." },
+    { 'o', "Return to Game", "Close the menu and return to play." },
+};
+
+static const struct settings_list_row language_rows[] = {
     { 't', "Tutorial and help language", "Choose the language for tutorials and help pages." },
     { 'l', "Interface language", "Choose the language for menus, controls, and status text." },
     { 'm', "Monster language", "Choose the language for monster names and descriptions." },
@@ -10181,8 +10194,7 @@ static const struct {
     { 'v', "Ability language", "Choose the language for ability names, effects, and lore." },
     { 'r', "Character language", "Choose the language for character names, titles and stories." },
     { 'j', "Message log language", "Choose the language for new messages in the game log." },
-    { 's', "Game Setup", "Choose your language, tutorial, text, level size, stairs, and default game mode." },
-    { 'o', "Return to Game", "Close the menu and return to play." },
+    { 'o', "Return to Options", "Return to the Options menu." },
 };
 
 static void settings_choose_language(int setting, cptr language,
@@ -10191,7 +10203,7 @@ static void settings_choose_language(int setting, cptr language,
     size_t count;
     const tutorial_locale *locales = tutorial_available_locales(&count);
     /* These preferences can follow the interface or pin any locale. */
-    int offset = setting == OPTIONS_ABILITY_LANGUAGE || setting == OPTIONS_LOG_LANGUAGE;
+    int offset = setting == SETTINGS_LANGUAGE_ABILITY || setting == SETTINGS_LANGUAGE_LOG;
     ui_question_option *options = calloc(count + offset, sizeof(*options));
     if (!options) return;
 
@@ -10209,8 +10221,8 @@ static void settings_choose_language(int setting, cptr language,
         if (streq(language, locales[i].code)) current = (int)i + offset;
     }
     int choice = ui_question_ask_language(
-        ui_text(options_rows[setting - 1].label),
-        ui_text(options_rows[setting - 1].description),
+        ui_text(language_rows[setting - 1].label),
+        ui_text(language_rows[setting - 1].description),
         options, (int)count + offset, current);
     free(options);
     if (choice >= 0 && choice < (int)count + offset && choice != current)
@@ -10220,47 +10232,31 @@ static void settings_choose_language(int setting, cptr language,
     }
 }
 
-int options_menu(int* highlight)
+/* The last row is the Back action on each settings list. */
+static int settings_list_menu(cptr title, const struct settings_list_row* rows,
+    int options, const cptr* values, int* highlight)
 {
-    tutorial_game_menu("settings", "Input, presentation and gameplay options are separate. Gameplay tutorial mode and Tale tutorial history are managed from Tutorial cards; controls tutorials and skeleton tips retain their separate settings.");
     int ch;
-    int options = (int)N_ELEMENTS(options_rows);
     int clicked_choice = 0;
     bool steamdeck = steamdeck_controls_active();
     bool menu_letters = sdl_menu_letters_enabled();
 
     *highlight = MAX(1, MIN(*highlight, options));
-    settings_semantic_menu_begin("Options", *highlight);
+    settings_semantic_menu_begin(title, *highlight);
 
     for (int i = 0; i < options; i++)
     {
         char label[128];
-        cptr value = NULL;
+        cptr value = values ? values[i] : NULL;
         int choice = i + 1;
-        keyed_menu_entry_label(label, sizeof(label), options_rows[i].key, ui_text(options_rows[i].label));
-        if (choice == OPTIONS_TUTORIAL_LANGUAGE)
-            value = settings_language_name(tutorial_language());
-        else if (choice == OPTIONS_UI_LANGUAGE)
-            value = settings_language_name(ui_language());
-        else if (choice == OPTIONS_MONSTER_LANGUAGE)
-            value = settings_language_name(monster_language());
-        else if (choice == OPTIONS_ITEM_LANGUAGE)
-            value = settings_language_name(item_language());
-        else if (choice == OPTIONS_ABILITY_LANGUAGE)
-            value = streq(ability_preferred_language(), "ui")
-                ? ui_text("Follow interface language") : settings_language_name(ability_language());
-        else if (choice == OPTIONS_CHARACTER_LANGUAGE)
-            value = settings_language_name(character_language());
-        else if (choice == OPTIONS_LOG_LANGUAGE)
-            value = streq(log_preferred_language(), "ui")
-                ? ui_text("Follow interface language") : settings_language_name(log_language());
+        keyed_menu_entry_label(label, sizeof(label), rows[i].key, ui_text(rows[i].label));
         byte attr = *highlight == choice ? TERM_L_BLUE : TERM_WHITE;
         if (value)
             settings_semantic_add_pair_row(choice, label, value, attr);
         else
             settings_semantic_add_row(choice, label, attr);
     }
-    sdl_character_sheet_screen_set_select_description(ui_text(options_rows[*highlight - 1].description));
+    sdl_character_sheet_screen_set_select_description(ui_text(rows[*highlight - 1].description));
     sdl_character_sheet_screen_commit_select(*highlight);
 
     /* Get key (while allowing menu commands) */
@@ -10275,12 +10271,10 @@ int options_menu(int* highlight)
         {
             if (click_action == UI_MENU_CLICK_HOVER && clicked_choice < 0)
                 return (0);
-            if (clicked_choice == -1)
-                clicked_choice = OPTIONS_RETURN;
+            if (clicked_choice == -1 || clicked_choice == SETTINGS_CLICK_RETURN)
+                clicked_choice = options;
             else if (clicked_choice == -2)
                 clicked_choice = *highlight;
-            if (clicked_choice == SETTINGS_CLICK_RETURN)
-                clicked_choice = OPTIONS_RETURN;
             if (clicked_choice < 1 || clicked_choice > options)
                 return (0);
             *highlight = clicked_choice;
@@ -10295,13 +10289,13 @@ int options_menu(int* highlight)
     if (ch == ESCAPE || (steamdeck && ch == steamdeck_back_key())
         || (menu_letters && ch == 'q'))
     {
-        *highlight = OPTIONS_RETURN;
+        *highlight = options;
         return *highlight;
     }
     if (menu_letters)
     {
         for (int i = 0; i < options; i++)
-            if (tolower((unsigned char)ch) == options_rows[i].key)
+            if (tolower((unsigned char)ch) == rows[i].key)
             {
                 *highlight = i + 1;
                 return *highlight;
@@ -10328,6 +10322,67 @@ int options_menu(int* highlight)
     }
 
     return (0);
+}
+
+static int options_menu(int* highlight)
+{
+    tutorial_game_menu("settings", "Input, presentation and gameplay options are separate. Gameplay tutorial mode and Tale tutorial history are managed from Tutorial cards; controls tutorials and skeleton tips retain their separate settings.");
+    return settings_list_menu("Options", options_rows, N_ELEMENTS(options_rows),
+        NULL, highlight);
+}
+
+static int language_settings_menu(int* highlight)
+{
+    const cptr values[] = {
+        settings_language_name(tutorial_language()),
+        settings_language_name(ui_language()),
+        settings_language_name(monster_language()),
+        settings_language_name(item_language()),
+        streq(ability_preferred_language(), "ui") ? ui_text("Follow interface language")
+            : settings_language_name(ability_language()),
+        settings_language_name(character_language()),
+        streq(log_preferred_language(), "ui") ? ui_text("Follow interface language")
+            : settings_language_name(log_language()),
+        NULL
+    };
+    return settings_list_menu("Languages", language_rows, N_ELEMENTS(language_rows),
+        values, highlight);
+}
+
+static void do_cmd_language_settings(void)
+{
+    int highlight = SETTINGS_LANGUAGE_TUTORIAL;
+    for (;;) {
+        int choice = language_settings_menu(&highlight);
+        if (!choice) continue;
+
+        settings_semantic_menu_hide();
+        switch (choice) {
+        case SETTINGS_LANGUAGE_TUTORIAL:
+            tutorial_game_select_language();
+            break;
+        case SETTINGS_LANGUAGE_UI:
+            settings_choose_language(choice, ui_language(), ui_set_language);
+            break;
+        case SETTINGS_LANGUAGE_MONSTER:
+            settings_choose_language(choice, monster_language(), monster_set_language);
+            break;
+        case SETTINGS_LANGUAGE_ITEM:
+            settings_choose_language(choice, item_language(), item_set_language);
+            break;
+        case SETTINGS_LANGUAGE_ABILITY:
+            settings_choose_language(choice, ability_preferred_language(), ability_set_language);
+            break;
+        case SETTINGS_LANGUAGE_CHARACTER:
+            settings_choose_language(choice, character_language(), character_set_language);
+            break;
+        case SETTINGS_LANGUAGE_LOG:
+            settings_choose_language(choice, log_preferred_language(), log_set_language);
+            break;
+        case SETTINGS_LANGUAGE_RETURN:
+            return;
+        }
+    }
 }
 
 static void do_cmd_keyboard_input_settings(void)
@@ -10884,26 +10939,9 @@ void do_cmd_options(void)
             Term_clear();
             break;
         }
-        case OPTIONS_TUTORIAL_LANGUAGE:
-            tutorial_game_select_language();
-            break;
-        case OPTIONS_UI_LANGUAGE:
-            settings_choose_language(choice, ui_language(), ui_set_language);
-            break;
-        case OPTIONS_MONSTER_LANGUAGE:
-            settings_choose_language(choice, monster_language(), monster_set_language);
-            break;
-        case OPTIONS_ITEM_LANGUAGE:
-            settings_choose_language(choice, item_language(), item_set_language);
-            break;
-        case OPTIONS_ABILITY_LANGUAGE:
-            settings_choose_language(choice, ability_preferred_language(), ability_set_language);
-            break;
-        case OPTIONS_CHARACTER_LANGUAGE:
-            settings_choose_language(choice, character_language(), character_set_language);
-            break;
-        case OPTIONS_LOG_LANGUAGE:
-            settings_choose_language(choice, log_preferred_language(), log_set_language);
+        case OPTIONS_LANGUAGES:
+            do_cmd_language_settings();
+            Term_clear();
             break;
         case OPTIONS_GAME_SETUP:
             (void)show_welcome_setup();

@@ -17,9 +17,9 @@ The catalogue contains 556 lessons, including 107 ability previews. Every live a
 The button showing the current language on each gameplay tutorial card opens a
 list of languages in their native spelling. Select a row with the keyboard,
 controller, mouse or touch. The current page updates immediately and keeps its
-place in the Tale. The same picker is available under **Options → Tutorial and
-help language** and in Tutorial settings. The archive uses the selected
-language.
+place in the Tale. The same picker is available under **Options → Languages →
+Tutorial and help language** and in Tutorial settings. The archive uses the
+selected language.
 
 The available languages are English, Bulgarian, Simplified Chinese, Czech,
 Danish, Dutch, Finnish, French, German, Hungarian, Italian, Japanese, Korean,
@@ -63,38 +63,38 @@ The same check accepts the other translation codes.
 
 ### Interface language
 
-**Options → Interface language** sets the language for menus, controls and status labels. Choose any of the 22 supported languages independently of tutorial and help language. The app saves the choice as `appOptions.uiLanguage` in `sil_sdl.json` and defaults to English.
+**Options → Languages → Interface language** sets the language for menus, controls and status labels. Choose any of the 22 supported languages independently of tutorial and help language. The app saves the choice as `appOptions.uiLanguage` in `sil_sdl.json` and defaults to English.
 
 The catalogues are `lib/help/ui.<language>.json`. Missing or invalid entries use the English source text.
 New UI packs are marked `machine-assisted` and need native-speaker review. They reuse existing terminology and reviewed navigation labels. Run `python scripts/check_ui_translation.py` to check all catalogue keys, UTF-8 text, language scripts, newlines, and ordered format arguments. The runtime rejects invalid format entries and falls back to English. Run `python scripts/check_ui_language_fonts.py --capture` for glyph coverage, language switching, terminal rendering, and desktop/touch language-picker captures. `python tools/apply_ui_translation_overrides.py --check` verifies the reviewed label overrides; omit `--check` to reapply them to the authoritative shipped catalogues.
 
 ### Message log language
 
-**Options → Message log language** (`j`) sets the language of new gameplay messages. **Follow interface language** is the default for new and existing installations. Choose any of the 22 languages to keep the log independent of the interface. Monster and item names retain their own settings. History keeps the wording recorded when the message appeared.
+**Options → Languages → Message log language** (`j`) sets the language of new gameplay messages. **Follow interface language** is the default for new and existing installations. Choose any of the 22 languages to keep the log independent of the interface. Monster and item names retain their own settings. History keeps the wording recorded when the message appeared.
 
 The game stores the locale code or `ui` in `appOptions.logLanguage` in `sil_sdl.json`.
 
 ### Monster language
 
-**Options → Monster language** sets the language of monster names and descriptions in both story settings. Choose any of the 22 languages independently of the interface. Learned traits and controls use the interface language. The setting defaults to English and is saved as `appOptions.monsterLanguage` in `sil_sdl.json`.
+**Options → Languages → Monster language** sets the language of monster names and descriptions in both story settings. Choose any of the 22 languages independently of the interface. Learned traits and controls use the interface language. The setting defaults to English and is saved as `appOptions.monsterLanguage` in `sil_sdl.json`.
 
 The files `lib/help/monsters.<language>.json` use the serials from `lib/edit/monster.txt`. Each entry can include a full description, the short version for Minimum text mode and Emberfall replacements. Run `python scripts/check_monster_translation.py --runtime` after a standard build to check both settings and font coverage.
 
 ### Item language
 
-**Options → Item language** controls object names, unidentified appearances, artefacts and special item modifiers, including full and Minimum text descriptions. Choose any of the 22 languages independently of the interface. Player-chosen names and inscriptions keep their original wording.
+**Options → Languages → Item language** controls object names, unidentified appearances, artefacts and special item modifiers, including full and Minimum text descriptions. Choose any of the 22 languages independently of the interface. Player-chosen names and inscriptions keep their original wording.
 
 The app stores this choice as `appOptions.itemLanguage` in `sil_sdl.json` and defaults to English. English comes from the game templates. The other languages use `lib/help/items.<language>.json`. Run `python scripts/check_item_translation.py` to check the catalogues and identification rules.
 
 ### Ability language
 
-**Options → Ability language** controls ability names, effects and lore, including songs and broken oaths. **Follow interface language** is the default. Choose a specific language to keep it when the interface changes.
+**Options → Languages → Ability language** controls ability names, effects and lore, including songs and broken oaths. **Follow interface language** is the default. Choose a specific language to keep it when the interface changes.
 
 The app stores the locale code or `ui` in `appOptions.abilityLanguage` in `sil_sdl.json`. The files `lib/help/abilities.<language>.json` use the serials from `lib/edit/ability.txt`. English comes from the game templates. Run `python scripts/check_ability_translations.py` to check coverage for both story settings.
 
 ### Character language
 
-**Options → Character language** (`r`) controls character names, titles, greetings and stories in both story settings. Choose any of the 22 languages independently of the interface. The setting defaults to English and is saved as `appOptions.characterLanguage` in `sil_sdl.json`.
+**Options → Languages → Character language** (`r`) controls character names, titles, greetings and stories in both story settings. Choose any of the 22 languages independently of the interface. The setting defaults to English and is saved as `appOptions.characterLanguage` in `sil_sdl.json`.
 
 The files `lib/help/characters.<language>.json` use the serials from `lib/edit/character.txt`. Each entry includes its Emberfall text. Run `python scripts/check_character_translation.py --runtime` after a standard Windows build to check both stories and English fallback.
 

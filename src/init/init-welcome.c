@@ -74,7 +74,8 @@ bool show_welcome_setup(void)
         else if (page == WELCOME_LANGUAGE) {
             heading = "Choose your language";
             desc = "We recommend playing in English if you can. It's the original version. "
-                "Other languages use machine translation and may contain errors.\n\n"
+                "Other languages use machine translation and may contain errors. "
+                "Please send suggested corrections to the.two.tree.production@gmail.com.\n\n"
                 "Choose a language to preview it.";
             rows = (int)count;
             for (int i = 0; i < rows; ++i) {

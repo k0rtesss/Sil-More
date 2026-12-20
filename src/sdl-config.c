@@ -2136,6 +2136,24 @@ static tutorial_mode sdl_config_gameplay_tutorial_mode_from_json(const cJSON *ap
     return cJSON_IsFalse(item) ? TUTORIAL_MODE_DISABLED : TUTORIAL_MODE_EXTENDED;
 }
 
+static bool sdl_config_welcome_complete_from_json(const cJSON* app_options)
+{
+    const cJSON* complete = cJSON_GetObjectItemCaseSensitive(
+        app_options, "welcomeComplete");
+    /* A saved false keeps an interrupted setup pending, even after a config save. */
+    if (cJSON_IsBool(complete))
+        return cJSON_IsTrue(complete);
+
+    /* Production 1.0.0.x and older profiles predate translations. Starting
+     * with 1.0.1.0 even English installs saved tutorialLanguage, including
+     * early 1.0.1 builds that did not yet write welcomeComplete. */
+    if (VERSION_MAJOR == 1 && VERSION_MINOR == 0 && VERSION_PATCH == 1)
+        return cJSON_IsString(cJSON_GetObjectItemCaseSensitive(
+            app_options, "tutorialLanguage"));
+
+    return true;
+}
+
 /* The first device guide can open before the player has seen a language
  * picker. Use the device's primary language when it has a translated guide. */
 static const char *sdl_default_tutorial_language(void)
@@ -2170,8 +2188,7 @@ void sdl_config_load_app_options(const char* filename)
         config_exists = SDL_GetPathInfo(filename, NULL);
 
     g_app_intro_seen = config_exists;
-    /* Existing installations keep their preferences without another setup.
-     * An explicit false survives an interrupted first launch. */
+    /* New installations start with setup pending. */
     g_app_welcome_complete = config_exists;
     sdl_config_set_new_game_world_options(option_norm[OPT_smaller_level_size],
         option_norm[OPT_more_stairs]);
@@ -2209,6 +2226,8 @@ void sdl_config_load_app_options(const char* filename)
     }
 
     app_options = cJSON_GetObjectItemCaseSensitive(root, "appOptions");
+    /* The oldest configurations have no appOptions group at all. */
+    g_app_welcome_complete = sdl_config_welcome_complete_from_json(app_options);
     if (!cJSON_IsObject(app_options)) {
         cJSON_Delete(root);
         return;
@@ -2222,10 +2241,6 @@ void sdl_config_load_app_options(const char* filename)
     item = cJSON_GetObjectItemCaseSensitive(app_options, "introSeen");
     if (cJSON_IsBool(item))
         g_app_intro_seen = cJSON_IsTrue(item);
-
-    item = cJSON_GetObjectItemCaseSensitive(app_options, "welcomeComplete");
-    if (cJSON_IsBool(item))
-        g_app_welcome_complete = cJSON_IsTrue(item);
 
     g_app_gameplay_tutorial_mode = sdl_config_gameplay_tutorial_mode_from_json(app_options);
     {

@@ -25,6 +25,7 @@ def launch(game, audio_driver, case, usable_bounds=None):
     if usable_bounds:
         env["SDL_DISPLAY_USABLE_BOUNDS"] = usable_bounds
     log = game / "log.txt"
+    first_launch = not (game / "lib/user/sil_sdl.json").exists()
     with subprocess.Popen([str(game / "sil-more.exe")], cwd=game, env=env) as process:
         try:
             deadline = time.monotonic() + 30
@@ -36,6 +37,8 @@ def launch(game, audio_driver, case, usable_bounds=None):
                 if time.monotonic() >= deadline:
                     raise AssertionError(f"{case} never reached an input prompt")
                 time.sleep(.05)
+            if first_launch:
+                control.key("d", capture=False)  # Go all default on the setup screen.
             for _ in range(5):
                 if "play_game: FUNCTION ENTERED" in log.read_text(errors="replace"):
                     break
