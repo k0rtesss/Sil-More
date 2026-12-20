@@ -124,10 +124,92 @@ char __wrap_inkey(void)
     case 16:
         contains("Held:"); contains("Todesursache: FATE_END_MARKER"); return '6';
     case 17:
-        contains("Basis: 7 | Verlust: -2 | Aktuell: 5");
+        contains("Grundwert: 7 | Verlust: -2 | Aktuell: 5");
         screenshot("detail-stats-de"); return click(-1);
     case 18:
         fixture_assert(streq(g_question_menu.title,ui_text("Run History"))); return click(-2);
+    case 19:
+        fixture_assert(streq(g_question_menu.title,"Historia wypraw"));
+        contains("Fixture Hero 2"); contains("Głębokość: 950 stóp"); contains("Ocena:");
+        contains("FATE_END_MARKER"); return click(-3);
+    case 20:
+        contains("Gracz:"); contains("Przyczyna śmierci: FATE_END_MARKER"); return '6';
+    case 21:
+        contains("Podstawa: 7 | Osłabienie: -2 | Obecnie: 5");
+        contains("Premia z atrybutu: 3 | Przedmioty i inne: 4");
+        screenshot("detail-stats-pl"); return click(-1);
+    case 22:
+        fixture_assert(streq(g_question_menu.title,"Historia wypraw")); return click(-2);
+    case 23:
+        fixture_assert(streq(g_question_menu.title,"Historie výprav"));
+        contains("Fixture Hero 2"); contains("Hloubka: 950 stop"); contains("Hodnocení:");
+        contains("FATE_END_MARKER"); return click(-3);
+    case 24:
+        contains("Hráč:"); contains("Příčina smrti: FATE_END_MARKER"); return '6';
+    case 25:
+        fixture_assert(streq(g_question_menu.desc,"Vlastnosti a dovednosti"));
+        contains("Vlastnosti"); contains("Dovednosti");
+        contains("Základ: 7 | Oslabení: -2 | Nyní: 5");
+        contains("Bonus za vlastnost: 3 | Výbava a ostatní: 4");
+        screenshot("detail-stats-cs"); return click(-1);
+    case 26:
+        fixture_assert(streq(g_question_menu.title,"Historie výprav")); return click(-2);
+    case 27:
+        fixture_assert(streq(g_question_menu.title,"Eerdere tochten"));
+        contains("Fixture Hero 2"); contains("Diepte: 950 voet"); contains("Waardering:");
+        contains("FATE_END_MARKER"); return click(-3);
+    case 28:
+        contains("Speler:"); contains("Doodsoorzaak: FATE_END_MARKER"); return '6';
+    case 29:
+        fixture_assert(streq(g_question_menu.desc,"Eigenschappen en vaardigheden"));
+        contains("Eigenschappen"); contains("Vaardigheden");
+        contains("Basis: 7 | Verzwakking: -2 | Nu: 5");
+        contains("Bonus van eigenschap: 3 | Uitrusting en overige bonussen: 4");
+        screenshot("detail-stats-nl"); return click(-1);
+    case 30:
+        fixture_assert(streq(g_question_menu.title,"Eerdere tochten")); return click(-2);
+    case 31:
+        fixture_assert(streq(g_question_menu.title,"Tidligere togter"));
+        contains("Fixture Hero 2"); contains("Dybde: 950 fod"); contains("Vurdering:");
+        contains("FATE_END_MARKER"); return click(-3);
+    case 32:
+        contains("Spiller:"); contains("Dødsårsag: FATE_END_MARKER"); return '6';
+    case 33:
+        fixture_assert(streq(g_question_menu.desc,"Egenskaber og færdigheder"));
+        contains("Egenskaber"); contains("Færdigheder");
+        contains("Grundværdi: 7 | Svækkelse: -2 | Nu: 5");
+        contains("Egenskabsbonus: 3 | Udstyr og andet: 4");
+        screenshot("detail-stats-da"); return click(-1);
+    case 34:
+        fixture_assert(streq(g_question_menu.title,"Tidligere togter")); return click(-2);
+    case 35:
+        fixture_assert(streq(g_question_menu.title,"Tidligere ferder"));
+        contains("Fixture Hero 2"); contains("Dybde: 950 fot"); contains("Vurdering:");
+        contains("FATE_END_MARKER"); return click(-3);
+    case 36:
+        contains("Spiller:"); contains("Dødsårsak: FATE_END_MARKER"); return '6';
+    case 37:
+        fixture_assert(streq(g_question_menu.desc,"Egenskaper og ferdigheter"));
+        contains("Egenskaper"); contains("Ferdigheter");
+        contains("Grunnverdi: 7 | Tap: -2 | Nå: 5");
+        contains("Egenskapsbonus: 3 | Gjenstander og annet: 4");
+        screenshot("detail-stats-nb"); return click(-1);
+    case 38:
+        fixture_assert(streq(g_question_menu.title,"Tidligere ferder")); return click(-2);
+    case 39:
+        fixture_assert(streq(g_question_menu.title,"Tidigare äventyr"));
+        contains("Fixture Hero 2"); contains("Djup: 950 fot"); contains("Betyg:");
+        contains("FATE_END_MARKER"); return click(-3);
+    case 40:
+        contains("Spelare:"); contains("Dödsorsak: FATE_END_MARKER"); return '6';
+    case 41:
+        fixture_assert(streq(g_question_menu.desc,"Egenskaper och färdigheter"));
+        contains("Egenskaper"); contains("Färdigheter");
+        contains("Grundvärde: 7 | Förlust: -2 | Nu: 5");
+        contains("Egenskapsbonus: 3 | Föremål och övrigt: 4");
+        screenshot("detail-stats-sv"); return click(-1);
+    case 42:
+        fixture_assert(streq(g_question_menu.title,"Tidigare äventyr")); return click(-2);
     default: fixture_assert(false); return ESCAPE;
     }
 }
@@ -202,6 +284,24 @@ static void write_db(void)
         ui_set_language("de");
         do_cmd_run_history();
         fixture_assert(modal_stage==19 && !g_question_menu.active);
+        ui_set_language("pl");
+        do_cmd_run_history();
+        fixture_assert(modal_stage==23 && !g_question_menu.active);
+        ui_set_language("cs");
+        do_cmd_run_history();
+        fixture_assert(modal_stage==27 && !g_question_menu.active);
+        ui_set_language("nl");
+        do_cmd_run_history();
+        fixture_assert(modal_stage==31 && !g_question_menu.active);
+        ui_set_language("da");
+        do_cmd_run_history();
+        fixture_assert(modal_stage==35 && !g_question_menu.active);
+        ui_set_language("nb");
+        do_cmd_run_history();
+        fixture_assert(modal_stage==39 && !g_question_menu.active);
+        ui_set_language("sv");
+        do_cmd_run_history();
+        fixture_assert(modal_stage==43 && !g_question_menu.active);
         printf("Run History DB/modal %dx%d @%.3f terminal%sx%s %s font: PASS\n",
             fixture_width,fixture_height,fixture_density,argv[7],argv[8],
             big ? "Big" : "Normal");

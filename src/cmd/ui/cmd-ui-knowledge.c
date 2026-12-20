@@ -78,29 +78,31 @@ static bool floor_entry_perform_action(int floor_idx,
     }
 }
 
-/* An imperative on a button can need a different form in a question.
- * Some storage actions already arrive as translated footer labels. */
-static cptr item_confirmation_verb(cptr action)
+/* Some storage actions arrive as translated footer labels. */
+static cptr item_confirmation_action(cptr action)
 {
     static const cptr destinations[] = {
         "Pack", "Harness", "Quiver", "Store in Pack", "Move to Harness", "Ready"
     };
+    for (size_t i = 0; i < N_ELEMENTS(destinations); ++i)
+        if (streq(action, ui_text(destinations[i]))) return destinations[i];
+    return action;
+}
+
+/* An imperative on a button can need a different form in a question. */
+static cptr item_confirmation_verb(cptr action)
+{
     cptr label = ui_text(action);
     char key[96];
 
-    if (!streq(ui_language(), "bg"))
+    if (!streq(ui_language(), "bg") && !streq(ui_language(), "it")
+        && !language_is_west_slavic(ui_language()) && !streq(ui_language(), "pt")
+        && !streq(ui_language(), "nl") && !language_uses_nordic_articles(ui_language())
+        && !streq(ui_language(), "tr") && !streq(ui_language(), "fi")
+        && !streq(ui_language(), "hu") && !streq(ui_language(), "ro"))
         return label;
 
-    for (size_t i = 0; i < N_ELEMENTS(destinations); ++i)
-    {
-        if (streq(action, ui_text(destinations[i])))
-        {
-            action = destinations[i];
-            break;
-        }
-    }
-
-    strnfmt(key, sizeof(key), "%s (item question)", action);
+    strnfmt(key, sizeof(key), "%s (item question)", item_confirmation_action(action));
     cptr question = ui_text(key);
     return question == key ? label : question;
 }
@@ -125,7 +127,15 @@ static bool confirm_object_action(cptr action, const object_type* o_ptr,
 
     /* Describe the one item used or equipped, even when the row denotes
      * a stack. Do not change the quantity for quivering or moving items. */
-    bool bulgarian = streq(ui_language(), "bg");
+    bool decline = language_is_west_slavic(ui_language());
+    bool dutch = streq(ui_language(), "nl");
+    bool nordic = language_uses_nordic_articles(ui_language());
+    bool romanian = streq(ui_language(), "ro");
+    bool finnish = streq(ui_language(), "fi");
+    bool hungarian = streq(ui_language(), "hu");
+    bool separate_name = streq(ui_language(), "tr") || finnish || hungarian;
+    bool question_form = streq(ui_language(), "bg") || streq(ui_language(), "it")
+        || decline || nordic || dutch || romanian || streq(ui_language(), "pt") || separate_name;
     bool equip = streq(action, "Equip");
     bool use_one = streq(action, "Eat") || streq(action, "Quaff")
         || streq(action, "Read") || streq(action, "Refuel")
@@ -133,32 +143,145 @@ static bool confirm_object_action(cptr action, const object_type* o_ptr,
         || (equip && o_ptr->tval != TV_ARROW);
     object_type single;
     if (use_one && o_ptr->number > 1
-        && (bulgarian || streq(item_language(), "bg")))
+        && (question_form || streq(item_language(), "bg")))
     {
         object_copy(&single, o_ptr);
         single.number = 1;
         o_ptr = &single;
     }
+    bool counted = o_ptr->number > 1
+        && (nordic || dutch || romanian || finnish || hungarian
+            || (decline && streq(item_language(), ui_language())));
     if (floor)
-        object_desc_floor(o_name, sizeof(o_name), o_ptr, false, 0);
+        object_desc_floor(o_name, sizeof(o_name), o_ptr, counted, 0);
     else
-        object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+        object_desc(o_name, sizeof(o_name), o_ptr, counted, 0);
 
-    if (bulgarian && o_ptr->tval == TV_ARROW)
+    if (question_form && o_ptr->tval == TV_ARROW)
     {
         if (streq(action, "Remove")) action = "Remove from quiver";
         else if (equip) action = "Quiver";
     }
-    else if (bulgarian && equip && o_ptr->tval == TV_LIGHT)
+    else if (question_form && equip && o_ptr->tval == TV_LIGHT)
     {
         action = (o_ptr->sval == SV_LIGHT_TORCH || o_ptr->sval == SV_LIGHT_MALLORN)
             ? "Light torch" : "Use";
     }
 
-    /* Keep quotation marks for foreign labels and named equipment. */
-    bool phrase = use_one && bulgarian && streq(item_language(), "bg")
+    else if ((decline || nordic || dutch || romanian || separate_name) && equip
+        && o_ptr->tval >= TV_BOW && o_ptr->tval <= TV_SWORD)
+    {
+        action = "Wield";
+    }
+
+    if (nordic || dutch)
+    {
+        if (equip || streq(action, "Remove"))
+        {
+            switch (o_ptr->tval)
+            {
+            case TV_RING:
+            case TV_AMULET:
+                action = equip ? "Wear jewelry" : "Remove jewelry";
+                break;
+            case TV_HELM:
+            case TV_CROWN:
+                action = equip ? "Wear headgear" : "Remove headgear";
+                break;
+            case TV_CLOAK:
+                if (equip) action = "Wear cloak";
+                break;
+            case TV_SHIELD:
+                if (equip) action = "Wield";
+                break;
+            case TV_MAIL:
+            case TV_SOFT_ARMOR:
+            case TV_GLOVES:
+            case TV_BOOTS:
+                if (!equip) action = "Take off clothing";
+                break;
+            }
+        }
+        if (nordic)
+        {
+            /* The item can split the verb: "tage ringen på", "samle
+             * sværdet op". Only catalogue formats contain placeholders. */
+            char key[96];
+            strnfmt(key, sizeof(key), "%s %%s? ", item_confirmation_action(action));
+            cptr question = ui_text(key);
+            if (question == key)
+                strnfmt(prompt, sizeof(prompt), ui_text("%s %s? "), ui_text(action), o_name);
+            else if (streq(item_language(), ui_language()))
+            {
+                item_inflect(o_name, sizeof(o_name), ui_language(), "definite");
+                strnfmt(prompt, sizeof(prompt), question, o_name);
+            }
+            else
+            {
+                char quoted[sizeof(o_name) + 8];
+                strnfmt(quoted, sizeof(quoted), streq(ui_language(), "sv") ? "”%s”"
+                    : streq(ui_language(), "nb") ? "«%s»" : "‘%s’", o_name);
+                strnfmt(prompt, sizeof(prompt), question, quoted);
+            }
+            return get_check(prompt);
+        }
+        /* Dutch usually puts the infinitive last. Keep the noun after
+         * a preposition in questions such as "Ladingen overnemen van ...?" */
+        bool first = !(streq(action, "Channel") || streq(action, "Prise")
+            || streq(action, "Refuel"));
+        bool known = item_inflect(o_name, sizeof(o_name), "nl", first ? "subject" : "definite");
+        cptr verb = item_confirmation_verb(action);
+        if (first)
+            strnfmt(prompt, sizeof(prompt), known ? "%s %s? " : ui_text("%s %s? "), o_name, verb);
+        else
+            strnfmt(prompt, sizeof(prompt), known ? "%s %s? " : "%s ‘%s’? ", verb, o_name);
+        return get_check(prompt);
+    }
+
+    /* Both languages need a full sentence around the item. Unknown
+     * labels and independently selected item languages remain separate. */
+    if ((finnish || hungarian) && streq(item_language(), ui_language()))
+    {
+        cptr verb = item_confirmation_action(action);
+        cptr form;
+        if (finnish)
+            form = streq(verb, "Pick up") ? "nominative"
+                : (streq(verb, "Use") || streq(verb, "Handle") || streq(verb, "Play"))
+                    ? "partitive" : "genitive";
+        else
+        {
+            if (equip && o_ptr->tval == TV_SHIELD) verb = "Wield";
+            if (streq(verb, "Remove") && (o_ptr->tval == TV_SHIELD
+                    || (o_ptr->tval >= TV_BOW && o_ptr->tval <= TV_SWORD)))
+                verb = "Remove weapon";
+            form = streq(verb, "Refuel") ? "instrumental"
+                : (streq(verb, "Channel") || streq(verb, "Disarm")
+                    || streq(verb, "Make active")) ? "nominative" : "accusative";
+        }
+        char key[96];
+        strnfmt(key, sizeof(key), "%s %%s? ", verb);
+        cptr question = ui_text(key);
+        if (question != key && item_inflect(o_name, sizeof(o_name), ui_language(), form))
+        {
+            strnfmt(prompt, sizeof(prompt), question, o_name);
+            return get_check(prompt);
+        }
+    }
+
+    /* A complete question can keep a separate, unmodified item label. */
+    bool phrase = use_one && question_form && !separate_name && streq(item_language(), ui_language())
         && !(o_ptr->name1 && object_known_p(o_ptr));
-    if (phrase) item_sentence_case(o_name, sizeof(o_name), ui_language());
+    if (decline)
+    {
+        bool genitive = streq(action, "Channel") || streq(action, "Prise")
+            || (streq(ui_language(), "pl")
+                && (streq(action, "Use") || streq(action, "Make active")));
+        phrase = counted || item_inflect(o_name, sizeof(o_name), ui_language(),
+            genitive ? "genitive" : "accusative");
+    }
+    else if (romanian)
+        phrase = item_inflect(o_name, sizeof(o_name), ui_language(), "definite");
+    else if (phrase) item_sentence_case(o_name, sizeof(o_name), ui_language());
     strnfmt(prompt, sizeof(prompt), phrase ? "%s %s? " : ui_text("%s %s? "),
         item_confirmation_verb(action), o_name);
     return get_check(prompt);
@@ -177,6 +300,8 @@ static bool confirm_supply_entry_action(cptr action,
     {
         char prompt[1024];
         cptr name = jewelry_preset_name(entry->preset_idx);
+        if ((language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl")) && streq(action, "Equip"))
+            action = "Equip jewelry set";
         cptr verb = item_confirmation_verb(action);
 
         if (name && name[0])
@@ -332,7 +457,9 @@ static bool supplies_menu_drop_entry(supply_list_entry* entry)
 
     char o_name[OBJECT_DESC_LOG_SIZE];
     char quantity_prompt[1024];
-    object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+    object_desc(o_name, sizeof(o_name), o_ptr, streq(ui_language(), "fi"), 0);
+    if (streq(ui_language(), "hu"))
+        hungarian_item_question_name(o_name, sizeof(o_name), "bare_accusative");
     strnfmt(quantity_prompt, sizeof(quantity_prompt), ui_text("Drop how many %s? "),
         o_name);
     int actual_amt = get_quantity_action(quantity_prompt, ui_text("Drop"), max_amt);
@@ -6559,7 +6686,9 @@ static bool equipment_menu_drop_entry(equipment_list_entry* entry)
         int actual_amt;
         bool dropped;
 
-        object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+        object_desc(o_name, sizeof(o_name), o_ptr, streq(ui_language(), "fi"), 0);
+        if (streq(ui_language(), "hu"))
+            hungarian_item_question_name(o_name, sizeof(o_name), "bare_accusative");
         strnfmt(quantity_prompt, sizeof(quantity_prompt),
             ui_text("Drop how many %s? "), o_name);
         actual_amt = get_quantity_action(quantity_prompt, ui_text("Drop"),
@@ -7031,6 +7160,7 @@ static void inventory_browser_section_header(inventory_menu_group group,
 static void inventory_browser_group_status(inventory_menu_group group,
     int entry_cnt, char* buf, size_t buflen)
 {
+    cptr sep = ui_label_separator();
     char limits[160];
     char weight[32];
 
@@ -7086,15 +7216,15 @@ static void inventory_browser_group_status(inventory_menu_group group,
                 player_quiver_arrow_count(), QUIVER_ARROW_CAPACITY,
                 player_quiver_arrow_space(), weight);
         else
-            strnfmt(buf, buflen, "%s: %d\n%s: %s", ui_text("Choices"), entry_cnt,
-                ui_text("Weight"), weight);
+            strnfmt(buf, buflen, "%s%s%d\n%s%s%s", ui_text("Choices"), sep, entry_cnt,
+                ui_text("Weight"), sep, weight);
         return;
     }
 
     if (group == INVENTORY_MENU_GROUP_ALL)
     {
-        strnfmt(buf, buflen, "%s: %d. %s: %s.", ui_text("Choices"), entry_cnt,
-            ui_text("Weight"), weight);
+        strnfmt(buf, buflen, "%s%s%d. %s%s%s.", ui_text("Choices"), sep, entry_cnt,
+            ui_text("Weight"), sep, weight);
         return;
     }
 
@@ -7105,23 +7235,24 @@ static void inventory_browser_group_status(inventory_menu_group group,
         strnfmt(quiver, sizeof(quiver), ui_text("Quiver: %d/%d arrows (%d free)"),
             player_quiver_arrow_count(), QUIVER_ARROW_CAPACITY,
             player_quiver_arrow_space());
-        strnfmt(buf, buflen, "%s: %d. %s. %s: %s.", ui_text("Choices"), entry_cnt,
-            quiver, ui_text("Weight"), weight);
+        strnfmt(buf, buflen, "%s%s%d. %s. %s%s%s.",
+            ui_text("Choices"), sep, entry_cnt, quiver,
+            ui_text("Weight"), sep, weight);
         return;
     }
 
     inventory_browser_group_limit_status(group, limits, sizeof(limits));
     if (limits[0])
     {
-        strnfmt(buf, buflen, "%s - %s: %d. %s: %s. %s: %s.",
-            inventory_browser_group_text(group), ui_text("Choices"), entry_cnt,
-            ui_text("Volume"), limits, ui_text("Weight"), weight);
+        strnfmt(buf, buflen, "%s - %s%s%d. %s%s%s. %s%s%s.",
+            inventory_browser_group_text(group), ui_text("Choices"), sep, entry_cnt,
+            ui_text("Volume"), sep, limits, ui_text("Weight"), sep, weight);
     }
     else
     {
-        strnfmt(buf, buflen, "%s - %s: %d. %s: %s.",
-            inventory_browser_group_text(group), ui_text("Choices"), entry_cnt,
-            ui_text("Weight"), weight);
+        strnfmt(buf, buflen, "%s - %s%s%d. %s%s%s.",
+            inventory_browser_group_text(group), ui_text("Choices"), sep, entry_cnt,
+            ui_text("Weight"), sep, weight);
     }
 }
 
@@ -8019,8 +8150,8 @@ static void inventory_storage_exchange_volume_status(
     else
     {
         strnfmt(buf, buflen,
-            "%s - %s: %d. ", inventory_browser_group_text(selected_group),
-            ui_text("Choices"), candidate_count);
+            "%s - %s%s%d. ", inventory_browser_group_text(selected_group),
+            ui_text("Choices"), ui_label_separator(), candidate_count);
         size_t used = strlen(buf);
         strnfcat(buf, buflen, &used,
             ui_text("Move the incoming item to %s; the selected item moves to %s."),
@@ -8353,7 +8484,8 @@ static void inventory_replacement_volume_status(
     else
     {
         int left = MAX(limit - used, 0);
-        strnfmt(buf, buflen, "%s: %d. ", ui_text("Choices"), candidate_count);
+        strnfmt(buf, buflen, "%s%s%d. ", ui_text("Choices"),
+            ui_label_separator(), candidate_count);
         size_t len = strlen(buf);
         strnfcat(buf, buflen, &len,
             ui_text("No room in %s: %d.%d/%d.%d qt used (%d.%d qt left). "
@@ -12599,8 +12731,8 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
                 knowledge_expand_entry_view(&layout);
 
             cptr heading = equipment_slot_text(selected_slot);
-            strnfmt(status_buf, sizeof(status_buf), "%s - %s: %d",
-                heading, ui_text("Choices"), equip_entry_cnt);
+            strnfmt(status_buf, sizeof(status_buf), "%s - %s%s%d",
+                heading, ui_text("Choices"), ui_label_separator(), equip_entry_cnt);
             knowledge_reserve_status(&layout, status_buf);
             equipment_entry_init_columns(&layout, equip_entries, equip_entry_cnt,
                 selected_slot == EQUIPMENT_MENU_ALL, true, true, &entry_cols);
@@ -13602,9 +13734,9 @@ bool do_cmd_knowledge_supplies(const supply_menu_request* request)
             }
             else if (slot_pick_mode || item_select_mode)
             {
-                strnfmt(status_buf, sizeof(status_buf), "%s - %s: %d",
+                strnfmt(status_buf, sizeof(status_buf), "%s - %s%s%d",
                     inventory_browser_group_text(selected_group), ui_text("Choices"),
-                    inventory_entry_cnt);
+                    ui_label_separator(), inventory_entry_cnt);
             }
             else
             {

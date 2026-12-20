@@ -11,7 +11,10 @@ from check_ui_translation import available_languages, load
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME_FORMS = {"definite", "indefinite"}
-LOG_NAME_LANGUAGES = {"bg", "da", "nb", "nl", "ro", "sv"}
+LOG_NAME_LANGUAGES = {"bg", "cs", "da", "de", "es", "fr", "hu", "it", "nb", "nl", "pl", "pt", "ro", "sv"}
+CASE_FORMS = {"accusative", "dative"}
+WEST_SLAVIC_CASES = CASE_FORMS | {"genitive", "instrumental"}
+FINNISH_CASES = {"partitive", "illative", "genitive"}
 
 
 def common_monsters():
@@ -77,15 +80,31 @@ def check(code, source, variants, labels):
         entry = rows[idx]
         alternate = entry["emberfall"]
         forms = NAME_FORMS if code in LOG_NAME_LANGUAGES and idx in common else set()
+        if code == "de" and idx in common:
+            forms = forms | CASE_FORMS
+        if code in ("cs", "pl"):
+            forms = forms | WEST_SLAVIC_CASES
+        if code == "tr":
+            forms = forms | {"accusative", "genitive"}
+        if code == "fi":
+            forms = forms | FINNISH_CASES
+        if code == "hu":
+            forms = forms | {"accusative", "instrumental"}
         if code in ("bg", "ru", "uk"):
             forms = forms | {"accusative"}
         assert entry.keys() - {"emberfall"} == original.keys() | forms, (code, idx, entry.keys())
         assert isinstance(alternate, dict) and alternate, (code, idx)
+        if code == "ro" and idx == "331":
+            # Emberfall's Veylan replaces Nessa in this role.
+            assert alternate.get("gender") == "m"
+            alternate = {k: v for k, v in alternate.items() if k != "gender"}
         assert alternate.keys() <= original.keys() | forms, (code, idx, alternate.keys())
         if "description" in original:
             assert "description" in alternate, (code, idx, "missing Emberfall lore")
         alternate_forms = forms if "name" in alternate else set()
-        assert alternate.keys() == variants[idx]["emberfall"].keys() | alternate_forms, (code, idx)
+        # Strip language-specific inflections from the reference.
+        base = variants[idx]["emberfall"].keys() - NAME_FORMS - WEST_SLAVIC_CASES
+        assert alternate.keys() == base | alternate_forms, (code, idx)
         for layer in (entry, alternate):
             for field in layer.keys() - {"emberfall"}:
                 text = layer[field]
@@ -93,7 +112,7 @@ def check(code, source, variants, labels):
                 assert isinstance(text, str) and text and text == text.strip(), where
                 assert not any(unicodedata.category(c).startswith("C") or c in "\ufffd|%"
                                for c in text), where
-                if field in ("name", "accusative") or field in NAME_FORMS:
+                if field == "name" or field in forms:
                     assert len(text.encode("utf-8")) < 80, (where, text)
                 else:
                     assert text != original[field].strip(), (where, "untranslated")
@@ -132,6 +151,7 @@ static void capture(byte color, cptr s)
 void describe_monster_attack(int, const monster_lore *, const monster_type *);
 void describe_monster_spells(int, const monster_lore *);
 void describe_monster_drop(int, const monster_lore *);
+void describe_monster_mode(int, bool, const monster_type *, bool);
 
 static void check_attack_phrases(void)
 {
@@ -146,11 +166,101 @@ static void check_attack_phrases(void)
     describe_monster_attack(51, &known, NULL);
     assert(strstr(recall, "mușca pentru a te otrăvi"));
     assert(streq(ui_text(" to "), " la ") && streq(ui_text("poison"), "otravă"));
+    {
+        monster_lore saved_lore = l_list[51];
+        l_list[51] = known;
+        l_list[51].tkills = l_list[51].pkills = l_list[51].psights = 1;
+        l_list[51].ranged = MAX_UCHAR;
+        l_list[51].flags3 |= RF3_ORC;
+        recall[0] = 0;
+        describe_monster_mode(51, false, NULL, true);
+        assert(strstr(recall, "mușcătură — otravă"));
+        assert(strstr(recall, "Tip: orc.") && strstr(recall, "Voință: "));
+        assert(strstr(recall, "Percepție: ") && !strstr(recall, " și doarme"));
+        recall[0] = 0;
+        r_info[51].blow[0].effect = RBE_HURT;
+        describe_monster_attack(51, &known, NULL);
+        assert(strstr(recall, "Poate mușca (") && !strstr(recall, "pentru a provoca daune"));
+        l_list[51] = saved_lore;
+    }
     ui_set_language("fr");
     recall[0] = 0;
     r_info[51].blow[0].effect = RBE_HURT;
     describe_monster_attack(51, &known, NULL);
     assert(strstr(recall, "mordre pour infliger des dégâts"));
+    ui_set_language("it");
+    recall[0] = 0;
+    describe_monster_attack(51, &known, NULL);
+    assert(strstr(recall, "Attacchi in mischia: morso — danni fisici"));
+    {
+        monster_lore saved_lore = l_list[51];
+        l_list[51].tkills = l_list[51].pkills = l_list[51].psights = 1;
+        l_list[51].flags3 |= RF3_ORC;
+        recall[0] = 0;
+        describe_monster(51, false, NULL);
+        assert(strstr(recall, "Uccisioni: 1. Incontri: 1."));
+        assert(strstr(recall, "Tipo: orco."));
+        assert(strstr(recall, "Ha ") && !strstr(recall, "Lui ha "));
+        l_list[51] = saved_lore;
+    }
+    ui_set_language("cs");
+    recall[0] = 0;
+    describe_monster_attack(51, &known, NULL);
+    assert(strstr(recall, "Útoky zblízka: kousnutí – fyzické zranění"));
+    {
+        monster_lore saved_lore = l_list[51];
+        l_list[51].tkills = l_list[51].pkills = l_list[51].psights = 1;
+        l_list[51].ranged = MAX_UCHAR;
+        l_list[51].flags3 |= RF3_ORC;
+        recall[0] = 0;
+        describe_monster(51, false, NULL);
+        assert(strstr(recall, "Zabití: 1. Setkání: 1."));
+        assert(strstr(recall, "Druh: skřet."));
+        assert(strstr(recall, "ŽB: ") && strstr(recall, ", obrana: ["));
+        assert(strstr(recall, format("Vůle: %d", r_info[51].wil)));
+        l_list[51] = saved_lore;
+    }
+    ui_set_language("pl");
+    recall[0] = 0;
+    describe_monster_attack(51, &known, NULL);
+    assert(strstr(recall, "Ataki wręcz: ugryzienie — obrażenia fizyczne"));
+    {
+        monster_lore saved_lore = l_list[51];
+        l_list[51].tkills = l_list[51].pkills = l_list[51].psights = 1;
+        l_list[51].ranged = MAX_UCHAR;
+        l_list[51].flags3 |= RF3_ORC;
+        recall[0] = 0;
+        describe_monster(51, false, NULL);
+        assert(strstr(recall, "Pokonano: 1. Spotkania: 1."));
+        assert(strstr(recall, "Rodzaj: ork."));
+        assert(strstr(recall, "HP: ") && strstr(recall, ", obrona: ["));
+        assert(strstr(recall, format("Wola: %d", r_info[51].wil)));
+        l_list[51] = saved_lore;
+    }
+    ui_set_language("pt");
+    recall[0] = 0;
+    describe_monster_attack(51, &known, NULL);
+    assert(strstr(recall, "Ataques corpo a corpo: mordida — dano físico"));
+    {
+        monster_lore saved_lore = l_list[51];
+        l_list[51].tkills = l_list[51].pkills = l_list[51].psights = 1;
+        l_list[51].flags3 |= RF3_ORC;
+        recall[0] = 0;
+        describe_monster(51, false, NULL);
+        assert(strstr(recall, "Abates: 1. Encontros: 1."));
+        assert(strstr(recall, "Tipo: orc."));
+        assert(strstr(recall, "Tem ") && !strstr(recall, "Ele tem "));
+        bool old_compact = op_ptr->opt[OPT_minimum_text_mode];
+        op_ptr->opt[OPT_minimum_text_mode] = true;
+        l_list[51].flags2 = RF2_OPEN_DOOR | RF2_BASH_DOOR;
+        l_list[51].flags3 = RF3_ORC;
+        recall[0] = 0;
+        describe_monster(51, false, NULL);
+        assert(strstr(recall, "Resistências: sem dados"));
+        assert(strstr(recall, "Abrir portas, Arrombar portas"));
+        op_ptr->opt[OPT_minimum_text_mode] = old_compact;
+        l_list[51] = saved_lore;
+    }
     ui_set_language("en");
     recall[0] = 0;
     describe_monster_attack(51, &known, NULL);
@@ -162,8 +272,43 @@ static void check_attack_phrases(void)
     r_info[51].speed = 3;
     r_info[51].flags1 &= ~(RF1_FORCE_DEPTH | RF1_RAND_25 | RF1_RAND_50);
     describe_monster(51, true, NULL);
-    assert(strstr(recall, "genellikle 200 fit derinlikte görülür ve hızlı hareket eder"));
+    assert(strstr(recall, "Bu ork genellikle 200 fit derinlikte görülür ve hızlı hareket eder"));
+    assert(strstr(recall, "normale oranı %150"));
+    assert(strstr(recall, "Yakın dövüş saldırıları: ısırık — fiziksel hasar"));
+    assert(strstr(recall, "Can: ") && strstr(recall, ", savunma: ["));
+    assert(strstr(recall, format("İrade: %d", r_info[51].wil)));
+    assert(!strstr(recall, "O şunları") && !strstr(recall, "O: "));
+    r_info[51].flags1 |= RF1_RAND_25;
+    recall[0] = 0;
+    describe_monster(51, true, NULL);
+    assert(strstr(recall, "ara sıra rastgele yön değiştirerek hızlı hareket eder"));
+    r_info[51].flags1 |= RF1_RAND_50;
+    recall[0] = 0;
+    describe_monster(51, true, NULL);
+    assert(strstr(recall, "çoğu adımında rastgele yön değiştirerek hızlı hareket eder"));
     r_info[51] = saved;
+    {
+        monster_lore orc = l_list[51], peaceful = l_list[R_IDX_VARDA];
+        l_list[51].psights = l_list[51].tsights = 1;
+        l_list[51].pkills = l_list[51].tkills = 0;
+        recall[0] = 0;
+        describe_monster(51, false, NULL);
+        cptr encounter = strstr(recall, "Sonraki karşılaşma: ");
+        cptr kill = strstr(recall, "İlk öldürme ödülü: ");
+        assert(encounter && kill && encounter < kill);
+        assert(strstr(encounter, " XP.") && strstr(encounter, " XP.") < kill);
+        assert(strstr(kill, " XP."));
+        int max_num = r_info[R_IDX_VARDA].max_num;
+        r_info[R_IDX_VARDA].max_num = 1;
+        l_list[R_IDX_VARDA].psights = l_list[R_IDX_VARDA].tsights = 1;
+        recall[0] = 0;
+        describe_monster(R_IDX_VARDA, false, NULL);
+        assert(strstr(recall, "Onunla karşılaştın.") && strstr(recall, " XP."));
+        assert(!strstr(recall, "Bu düşmanla") && !strstr(recall, "Öldürme ödülü"));
+        r_info[R_IDX_VARDA].max_num = max_num;
+        l_list[51] = orc;
+        l_list[R_IDX_VARDA] = peaceful;
+    }
 
     ui_set_language("de");
     recall[0] = 0;
@@ -190,7 +335,7 @@ static void check_attack_phrases(void)
     ui_set_language("da");
     recall[0] = 0;
     describe_monster(51, true, NULL);
-    assert(strstr(recall, "Den forsvarer sin hule"));
+    assert(strstr(recall, "Væsenet forsvarer sin hule"));
     assert(strstr(recall, "følge dit duftspor"));
     monster_type sample = {0};
     sample.r_idx = 51;
@@ -314,6 +459,221 @@ static void check_monsters(bool alternate)
         assert(strstr(name, monster_display_name(51)) == name);
         monster_killer_desc(killer, sizeof(killer), &sample);
         assert(streq(killer, english_killer));
+        if (streq(code, "hu")) {
+            bool generated = character_generated;
+            int height = p_ptr->cur_map_hgt, width = p_ptr->cur_map_wid;
+            int wx = p_ptr->wx, wy = p_ptr->wy;
+            p_ptr->cur_map_hgt = p_ptr->cur_map_wid = 10;
+            p_ptr->wx = p_ptr->wy = 0;
+            character_generated = true;
+            log_set_language("hu");
+            sample.r_idx = 11;
+            monster_desc(name, sizeof(name), &sample, 0);
+            msg_format("%^s bites you%s", name, "!");
+            assert(streq(message_str(0), "A farkas megharap!"));
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_PARTITIVE);
+            msg_format("You hit %s%s", name, "!!");
+            assert(streq(message_str(0), "Eltalálod a farkast!!"));
+            msg_format("You have slain %s.", name);
+            assert(streq(message_str(0), "Megölted a farkast."));
+            monster_desc(name, sizeof(name), &sample, MDESC_DATIVE | MDESC_INSTRUMENTAL);
+            msg_format("The ice breaks beneath %s!", name);
+            assert(streq(message_str(0), "Beszakad a jég a farkas alatt!"));
+            monster_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+            msg_format("You exchange places with %s.", name);
+            assert(streq(message_str(0), "Helyet cserélsz a farkassal."));
+            monster_desc(name, sizeof(name), &sample, MDESC_HIDE | MDESC_OBJE);
+            assert(streq(name, "az ellenfelet"));
+            sample.r_idx = 51;
+            sample.fx = 12;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(streq(name, "az ork íjászt (képernyőn kívül)"));
+            sample.fx = 0;
+            p_ptr->image = 1;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(streq(name, "a farkast"));
+            p_ptr->image = 0;
+            assert(streq(monster_log_name(71, false, MDESC_OBJE),
+                alternate ? "a horogszövőt" : "a méregpókot"));
+            assert(streq(monster_log_name(251, false, MDESC_OBJE),
+                alternate ? "Varkesht" : "Morgothot"));
+            ui_set_language("hu");
+            log_set_language("en");
+            monster_ui_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+            assert(streq(name, "az ork íjásszal"));
+            recall[0] = 0;
+            describe_monster(51, true, NULL);
+            assert(strstr(recall, "Faj: ork.") && strstr(recall, "250 láb mélyen."));
+            assert(strstr(recall, "Közelharc: ütés – közvetlen sebzés"));
+            assert(strstr(recall, "ÉP 7d4, védelem ["));
+            assert(strstr(recall, format("Akarat %d, ", r_info[51].wil)));
+            assert(!strstr(recall, "Ő jellemzői") && !strstr(recall, "Ő képes"));
+            recall[0] = 0;
+            describe_monster(11, true, NULL);
+            assert(strstr(recall, "harapás – vérző seb"));
+            assert(strstr(recall, "gyakran alszik") || strstr(recall, "Gyakran alszik"));
+            monster_set_language("en");
+            monster_ui_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+            assert(streq(name, "a lénnyel (Orc archer)"));
+            ui_set_language("en");
+            log_set_language("hu");
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(streq(name, "a lényt (Orc archer)"));
+            monster_set_language(code);
+            p_ptr->cur_map_hgt = height;
+            p_ptr->cur_map_wid = width;
+            p_ptr->wx = wx;
+            p_ptr->wy = wy;
+            character_generated = generated;
+            monster_killer_desc(killer, sizeof(killer), &sample);
+            assert(streq(killer, english_killer));
+            log_set_language("ui");
+        }
+        if (streq(code, "fi")) {
+            bool generated = character_generated;
+            int height = p_ptr->cur_map_hgt, width = p_ptr->cur_map_wid;
+            int wx = p_ptr->wx, wy = p_ptr->wy;
+            p_ptr->cur_map_hgt = p_ptr->cur_map_wid = 10;
+            p_ptr->wx = p_ptr->wy = 0;
+            character_generated = true;
+            log_set_language("fi");
+            sample.r_idx = 11;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_PARTITIVE);
+            msg_format("You hit %s%s", name, "!!");
+            assert(streq(message_str(0), "Lyöt sutta!!"));
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_ILLATIVE);
+            msg_format("You miss %s.", name);
+            assert(streq(message_str(0), "Et osu suteen."));
+            msg_format("The %s hits %s%s", "Nuoli", name, ".");
+            assert(streq(message_str(0), "Nuoli osuu suteen."));
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            msg_format("You have slain %s.", name);
+            assert(streq(message_str(0), "Surmasit suden."));
+            monster_desc(name, sizeof(name), &sample, MDESC_DATIVE | MDESC_INSTRUMENTAL);
+            msg_format("The ice breaks beneath %s!", name);
+            assert(streq(message_str(0), "Jää murtuu suden alta!"));
+            monster_desc(name, sizeof(name), &sample, MDESC_HIDE | MDESC_OBJE | MDESC_PARTITIVE);
+            assert(streq(name, "jotakin"));
+            monster_desc(name, sizeof(name), &sample, MDESC_HIDE | MDESC_GENITIVE);
+            assert(streq(name, "jonkin"));
+            sample.fx = 12;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_ILLATIVE);
+            assert(streq(name, "suteen (ruudun ulkopuolella)"));
+            sample.fx = 0;
+            sample.r_idx = 51;
+            p_ptr->image = 1;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_PARTITIVE);
+            assert(streq(name, "sutta"));
+            p_ptr->image = 0;
+            assert(streq(monster_log_name(51, false, MDESC_OBJE | MDESC_ILLATIVE),
+                "örkkijousimieheen"));
+            assert(streq(monster_log_name(71, false, MDESC_OBJE | MDESC_PARTITIVE),
+                alternate ? "koukkukehrääjää" : "myrkkyhämähäkkiä"));
+            assert(streq(monster_log_name(63, false, MDESC_OBJE),
+                alternate ? "kuonavarisparven" : "crebainin"));
+            assert(streq(monster_log_name(251, false, MDESC_GENITIVE),
+                alternate ? "pimeyden ruhtinaan Varkeshin" : "pimeyden ruhtinaan Morgothin"));
+            /* UI, log and name languages can all be different. */
+            monster_ui_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+            assert(streq(name, monster_display_name(51)));
+            ui_set_language("fi");
+            log_set_language("en");
+            monster_ui_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+            assert(streq(name, "örkkijousimiehen"));
+            /* Recall joins several coloured fragments into one sentence.
+             * Check the final text, including the independent UI setting. */
+            recall[0] = 0;
+            describe_monster(51, true, NULL);
+            assert(strstr(recall, "Laji: örkki.") && strstr(recall, "jalan syvyydessä."));
+            assert(strstr(recall, "Lähitaistelu: isku — fyysinen vahinko"));
+            assert(strstr(recall, "HP ") && strstr(recall, ", puolustus ["));
+            assert(strstr(recall, format("Tahto %d, ", r_info[51].wil)));
+            assert(!strstr(recall, "Hän: ") && !strstr(recall, "Se: "));
+            recall[0] = 0;
+            describe_monster(11, true, NULL);
+            assert(strstr(recall, "Lähitaistelu: purema — haava"));
+            assert(strstr(recall, "arvaamattomasti ja nopeasti"));
+            recall[0] = 0;
+            describe_monster(251, true, NULL);
+            assert(strstr(recall, "Immuniteetit: pelko."));
+            ui_set_language("en");
+            log_set_language("fi");
+            monster_set_language("en");
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_PARTITIVE);
+            assert(streq(name, "olentoa (Orc archer)"));
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_ILLATIVE);
+            assert(streq(name, "olentoon (Orc archer)"));
+            monster_set_language(code);
+            /* Compare the canonical cause with the same panel bounds:
+             * monster_killer_desc() also records the offscreen marker. */
+            p_ptr->cur_map_hgt = height;
+            p_ptr->cur_map_wid = width;
+            p_ptr->wx = wx;
+            p_ptr->wy = wy;
+            character_generated = generated;
+            monster_killer_desc(killer, sizeof(killer), &sample);
+            assert(streq(killer, english_killer));
+            log_set_language("ui");
+        }
+        if (streq(code, "tr")) {
+            bool generated = character_generated;
+            int height = p_ptr->cur_map_hgt, width = p_ptr->cur_map_wid;
+            int wx = p_ptr->wx, wy = p_ptr->wy;
+            p_ptr->cur_map_hgt = p_ptr->cur_map_wid = 10;
+            p_ptr->wx = p_ptr->wy = 0;
+            character_generated = true;
+            sample.r_idx = 11;
+            log_set_language("tr");
+            sample.fx = 12;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(streq(name, "kurdu (ekran dışında)"));
+            sample.fx = 0;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_TR_INITIAL);
+            assert(streq(name, "Kurdu"));
+            msg_format("You hit %s%s", name, "!!");
+            assert(streq(message_str(0), "Kurdu vuruyorsun!!"));
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            msg_format("The %s hits %s%s", "Ok", name, ".");
+            assert(streq(message_str(0), "Ok kurdu vuruyor."));
+            monster_desc(name, sizeof(name), &sample,
+                MDESC_DATIVE | MDESC_GENITIVE | MDESC_TR_INITIAL);
+            msg_format("You move through %s's zone of control.", name);
+            assert(streq(message_str(0), "Kurdun denetim alanından geçiyorsun."));
+            assert(streq(monster_log_name(91, false, MDESC_OBJE), "ork yüzbaşısını"));
+            assert(streq(monster_log_name(71, false, MDESC_GENITIVE),
+                alternate ? "çengel örümceğinin" : "zehirli örümceğin"));
+            assert(streq(monster_log_name(251, false, MDESC_OBJE), alternate
+                ? "Karanlığın Efendisi Varkesh’i" : "Karanlığın Efendisi Morgoth’u"));
+            sample.r_idx = 194;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_TR_INITIAL);
+            assert(streq(name, "İsimsiz şeyi"));
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_HIDE);
+            assert(streq(name, "onu"));
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_IND1 | MDESC_HIDE);
+            assert(streq(name, "bir şeyi"));
+            monster_desc(name, sizeof(name), &sample, MDESC_GENITIVE | MDESC_HIDE);
+            assert(streq(name, "bir şeyin"));
+            sample.r_idx = 51;
+            p_ptr->image = 1;
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(streq(name, "kurdu"));
+            p_ptr->image = 0;
+            monster_set_language("en");
+            monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+            assert(streq(name, "“Orc archer” adlı yaratığı"));
+            monster_set_language(code);
+            assert(streq(log_count_text(3, "arrow", "arrows"), "ok"));
+            assert(streq(log_count_text(4, "wolves", "wolves"), "kurt"));
+            assert(streq(log_text("wolves"), "kurtlar"));
+            p_ptr->cur_map_hgt = height;
+            p_ptr->cur_map_wid = width;
+            p_ptr->wx = wx;
+            p_ptr->wy = wy;
+            character_generated = generated;
+            monster_killer_desc(killer, sizeof(killer), &sample);
+            assert(streq(killer, english_killer));
+            log_set_language("ui");
+        }
         if (streq(code, "bg")) {
             sample.r_idx = 11;
             /* A list uses the bare name, including in an English log. */
@@ -433,7 +793,14 @@ static void check_monsters(bool alternate)
         static const struct {
             cptr code, definite, indefinite, marsh, alternate_marsh;
         } phrases[] = {
+            { "cs", "skřetí lučištník", "skřetí lučištník", "mlaskoun", "bahenní číhavec" },
             { "da", "orkbueskytten", "en orkbueskytte", "mewlippen", "slamlureren" },
+            { "de", "der Orkbogenschütze", "ein Orkbogenschütze", "der Mewlip", "der Schlammlauerer" },
+            { "es", "el arquero orco", "un arquero orco", "el Mewlip", "el acechador del limo" },
+            { "fr", "l’archer orque", "un archer orque", "le Mewlip", "le rôdeur de la vase" },
+            { "it", "l’arciere orco", "un arciere orco", "il Mewlip", "il predatore del limo" },
+            { "pl", "orczy łucznik", "orczy łucznik", "mewlip", "mułowy czyhacz" },
+            { "pt", "o arqueiro orc", "um arqueiro orc", "o Mewlip", "o espreitador do lodo" },
             { "nl", "de orkse boogschutter", "een orkse boogschutter", "de mewlip", "de slibloerder" },
             { "nb", "orkebueskytteren", "en orkebueskytter", "mewlipen", "slamlureren" },
             { "ro", "orcul arcaș", "un orc arcaș", "mewlipul", "pândarul mâlului" },
@@ -446,6 +813,358 @@ static void check_monsters(bool alternate)
             assert(prefix(name, phrases[j].definite));
             monster_desc(name, sizeof(name), &sample, 0x88);
             assert(prefix(name, phrases[j].indefinite));
+            if (streq(code, "ro")) {
+                bool generated = character_generated;
+                character_generated = true;
+                msg_format("You hit %s%s", monster_log_name(51, false, MDESC_OBJE), "!");
+                assert(streq(message_str(0), "Lovești orcul arcaș!"));
+                cptr king = monster_log_name(251, false, MDESC_OBJE);
+                cptr spider = monster_log_name(224, false, MDESC_OBJE);
+                msg_format("You hit %s%s", king, "!!");
+                assert(streq(message_str(0), format("Îl lovești pe %s!!", king)));
+                msg_format("You have slain %s.", spider);
+                assert(streq(message_str(0), format("Ai răpus-o pe %s.", spider)));
+                msg_format("You have slain %s.", king);
+                assert(streq(message_str(0), format("L-ai răpus pe %s.", king)));
+                msg_format("The %s hits %s%s", "Săgeata", spider, ".");
+                assert(streq(message_str(0), format("Săgeata o lovește pe %s.", spider)));
+                msg_format("You exchange places with %s.", king);
+                assert(streq(message_str(0), format("Schimbi locul cu %s.", king)));
+                sample.r_idx = 331;
+                msg_format("You hit %s%s", monster_log_name(331, false, MDESC_OBJE), ".");
+                assert(streq(message_str(0), alternate ? "Îl lovești pe Veylan, Dansatorul."
+                    : "O lovești pe Nessa, Dansatoarea."));
+                monster_desc(name, sizeof(name), &sample, MDESC_PRO2 | MDESC_POSS);
+                assert(streq(name, alternate ? "lui" : "ei"));
+                sample.r_idx = 224;
+                monster_desc(name, sizeof(name), &sample, MDESC_HIDE | MDESC_OBJE);
+                msg_format("You hit %s%s", name, ".");
+                assert(!strstr(message_str(0), spider) && !strstr(message_str(0), " pe "));
+                sample.r_idx = 44;
+                monster_desc(name, sizeof(name), &sample, MDESC_PRO2 | MDESC_POSS);
+                assert(streq(name, "lui")); /* păianjen is masculine */
+                sample.r_idx = 51;
+                ui_set_language("ro");
+                monster_ui_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_IND2);
+                assert(prefix(name, "un orc arcaș"));
+                monster_set_language("en");
+                msg_format("You hit %s%s", king, ".");
+                assert(streq(message_str(0), format("Lovești %s.", king)));
+                monster_set_language(code);
+                ui_set_language("en");
+                character_generated = generated;
+            }
+            if (streq(code, "nb") || streq(code, "sv")) {
+                bool swedish = streq(code, "sv");
+                ui_set_language(code);
+                log_set_language("en");
+                monster_ui_desc(name, sizeof(name), &sample, MDESC_OBJE);
+                assert(prefix(name, phrases[j].definite));
+                monster_ui_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_IND2);
+                assert(prefix(name, phrases[j].indefinite));
+                monster_ui_desc(name, sizeof(name), &sample, 0);
+                assert(prefix(name, swedish ? "Orchbågskytt" : "Orkebueskytter"));
+                monster_lore wolf = l_list[11];
+                op_ptr->opt[OPT_minimum_text_mode] = false;
+                l_list[11].tkills = 1;
+                l_list[11].ranged = MAX_UCHAR;
+                l_list[11].flags2 = RF2_OPEN_DOOR | RF2_BASH_DOOR;
+                recall[0] = 0;
+                describe_monster(11, false, NULL);
+                assert(strstr(recall, swedish ? "Art: varg." : "Art: ulv."));
+                if (swedish) {
+                    assert(strstr(recall, "på 50 fots djup."));
+                    assert(strstr(recall, "Rör sig "));
+                }
+                assert(strstr(recall, "HP: ") && strstr(recall, swedish ? ", försvar: [" : ", forsvar: ["));
+                assert(strstr(recall, swedish ? "Kan öppna och slå in dörrar." : "Kan åpne og slå inn dører."));
+                assert(!strstr(recall, swedish ? "låsa upp" : "låse opp"));
+                l_list[11].flags2 |= RF2_UNLOCK_DOOR;
+                recall[0] = 0;
+                describe_monster(11, false, NULL);
+                assert(strstr(recall, swedish ? "Kan öppna, låsa upp och slå in dörrar."
+                                              : "Kan åpne, låse opp og slå inn dører."));
+                l_list[11] = wolf;
+                ui_set_language("en");
+                log_set_language(code);
+            }
+            if (streq(code, "da")) {
+                ui_set_language("da");
+                log_set_language("en");
+                monster_ui_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+                assert(prefix(name, "orkbueskytten"));
+                monster_ui_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_IND2);
+                assert(prefix(name, "en orkbueskytte"));
+                monster_ui_desc(name, sizeof(name), &sample, 0);
+                assert(prefix(name, "Orkbueskytte"));
+                monster_lore wolf = l_list[11];
+                op_ptr->opt[OPT_minimum_text_mode] = false;
+                l_list[11].tkills = 1;
+                l_list[11].ranged = MAX_UCHAR;
+                l_list[11].flags2 = RF2_OPEN_DOOR | RF2_BASH_DOOR;
+                recall[0] = 0;
+                describe_monster(11, false, NULL);
+                assert(strstr(recall, "Art: ulv."));
+                assert(strstr(recall, "HP: ") && strstr(recall, ", forsvar: ["));
+                assert(strstr(recall, "Kan åbne og slå døre ind."));
+                assert(!strstr(recall, "låse op"));
+                l_list[11].flags2 |= RF2_UNLOCK_DOOR;
+                recall[0] = 0;
+                describe_monster(11, false, NULL);
+                assert(strstr(recall, "Kan åbne, låse op og slå døre ind."));
+                l_list[11] = wolf;
+                ui_set_language("en");
+                log_set_language(code);
+            }
+            if (streq(code, "nl")) {
+                ui_set_language("nl");
+                log_set_language("en");
+                monster_ui_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+                assert(prefix(name, "de orkse boogschutter"));
+                monster_ui_desc(name, sizeof(name), &sample, MDESC_OBJE | MDESC_IND2);
+                assert(prefix(name, "een orkse boogschutter"));
+                monster_ui_desc(name, sizeof(name), &sample, 0);
+                assert(prefix(name, "Orkse boogschutter"));
+                monster_lore wolf = l_list[11];
+                op_ptr->opt[OPT_minimum_text_mode] = false;
+                l_list[11].tkills = 1;
+                l_list[11].ranged = MAX_UCHAR;
+                l_list[11].flags2 = RF2_OPEN_DOOR | RF2_BASH_DOOR;
+                recall[0] = 0;
+                describe_monster(11, false, NULL);
+                assert(strstr(recall, "Soort: wolf."));
+                assert(strstr(recall, "HP: ") && strstr(recall, ", verdediging: ["));
+                assert(strstr(recall, "Kan deuren openen en intrappen."));
+                assert(!strstr(recall, "van het slot halen"));
+                l_list[11].flags2 |= RF2_UNLOCK_DOOR;
+                recall[0] = 0;
+                describe_monster(11, false, NULL);
+                assert(strstr(recall, "Kan deuren openen, van het slot halen en intrappen."));
+                l_list[11] = wolf;
+                ui_set_language("en");
+                log_set_language(code);
+            }
+            if (streq(code, "de")) {
+                bool generated = character_generated;
+                character_generated = true;
+                monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+                assert(prefix(name, "den Orkbogenschützen"));
+                monster_desc(name, sizeof(name), &sample, MDESC_DATIVE);
+                assert(prefix(name, "dem Orkbogenschützen"));
+                msg_format("You hit %s%s", monster_log_name(11, false, MDESC_OBJE), ".");
+                assert(streq(message_str(0), "Du triffst den Wolf."));
+                msg_format("You exchange places with %s.", monster_log_name(51, false, MDESC_DATIVE));
+                assert(streq(message_str(0), "Du tauschst mit dem Orkbogenschützen den Platz."));
+                msg_format("You move through %s's zone of control.", monster_log_name(11, false, MDESC_DATIVE));
+                assert(streq(message_str(0), "Du durchquerst die Kontrollzone vom Wolf."));
+                msg_format("%^s yields to %s.", monster_log_name(11, false, 0),
+                    monster_log_name(44, false, MDESC_DATIVE));
+                assert(streq(message_str(0), "Der Wolf lässt der Brutspinne den Vortritt."));
+                sample.r_idx = 6;
+                monster_desc(name, sizeof(name), &sample, 0x22);
+                assert(streq(name, "ihr"));
+                msg_format("You drain %s will!", name);
+                assert(streq(message_str(0), "Du schwächst ihren Willen!"));
+                /* die Giftspinne / der Hakenspinner */
+                sample.r_idx = 71;
+                monster_desc(name, sizeof(name), &sample, 0x22);
+                assert(streq(name, alternate ? "sein" : "ihr"));
+                msg_format("Your shot shatters %s armor!", name);
+                assert(streq(message_str(0), alternate
+                    ? "Dein Schuss zerschmettert seine Rüstung!"
+                    : "Dein Schuss zerschmettert ihre Rüstung!"));
+                sample.r_idx = 51;
+                monster_desc(name, sizeof(name), &sample, MDESC_DATIVE | MDESC_HIDE);
+                assert(streq(name, "etwas"));
+                character_generated = generated;
+            }
+            if (streq(code, "es")) {
+                bool generated = character_generated;
+                character_generated = true;
+                msg_format("You hit %s%s", monster_log_name(11, false, true), ".");
+                assert(streq(message_str(0), "Golpeas al lobo."));
+                msg_format("%^s bites you%s", monster_log_name(44, false, false), "!!");
+                assert(streq(message_str(0), "¡La araña madre te muerde!!"));
+                msg_format("The %s hits %s%s", "flecha", monster_log_name(51, false, true), ".");
+                assert(streq(message_str(0), "Tu flecha alcanza al arquero orco."));
+                msg_format("You move through %s's zone of control.", monster_log_name(11, false, false));
+                assert(streq(message_str(0), "Atraviesas la zona de control del lobo."));
+                character_generated = generated;
+            }
+            if (streq(code, "cs")) {
+                bool generated = character_generated;
+                character_generated = true;
+                monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+                assert(prefix(name, "skřetího lučištníka"));
+                msg_format("You hit %s%s", monster_log_name(51, false, MDESC_OBJE), ".");
+                assert(streq(message_str(0), "Zasahuješ skřetího lučištníka."));
+                msg_format("%^s yields to %s.", monster_log_name(51, false, 0),
+                    monster_log_name(44, false, MDESC_DATIVE));
+                assert(streq(message_str(0), "Skřetí lučištník ustupuje pavoučí matce."));
+                msg_format("You exchange places with %s.",
+                    monster_log_name(51, false, MDESC_DATIVE | MDESC_INSTRUMENTAL));
+                assert(streq(message_str(0), "Vyměňuješ si místo se skřetím lučištníkem."));
+                msg_format("You cannot get past %s.", monster_log_name(11, false, MDESC_INSTRUMENTAL));
+                assert(streq(message_str(0), "Nemůžeš si vyměnit místo s vlkem."));
+                msg_format("The ice breaks beneath %s!",
+                    monster_log_name(44, false, MDESC_DATIVE | MDESC_INSTRUMENTAL));
+                assert(streq(message_str(0), "Pod pavoučí matkou praská led!"));
+                log_format(name, sizeof(name), log_text("drains life from %s"),
+                    monster_log_name(121, false, MDESC_GENITIVE));
+                assert(prefix(name, "vysává život ze špeha "));
+                sample.r_idx = 44;
+                monster_desc(name, sizeof(name), &sample, 0x22);
+                assert(prefix(name, "pavoučí matky"));
+                monster_desc(name, sizeof(name), &sample, 0x22 | MDESC_HIDE);
+                assert(streq(name, "cíle"));
+                monster_desc(name, sizeof(name), &sample, MDESC_GENITIVE | MDESC_HIDE);
+                assert(streq(name, "něčeho"));
+                monster_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL | MDESC_HIDE);
+                assert(streq(name, "něčím"));
+                monster_desc(name, sizeof(name), &sample, MDESC_DATIVE | MDESC_HIDE);
+                assert(streq(name, "něčemu"));
+                ui_set_language(code);
+                log_set_language("en");
+                monster_ui_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+                assert(prefix(name, "pavoučí matkou"));
+                monster_desc(name, sizeof(name), &sample, MDESC_GENITIVE);
+                assert(prefix(name, "Pavoučí matka"));
+                char stored[256], shown[512];
+                strnfmt(stored, sizeof(stored), "Slew %s", r_name + r_info[251].name);
+                character_note_format(shown, sizeof(shown), stored);
+                assert(streq(shown, alternate ? "Zabíjím Varkeshe, Pána temnot"
+                                             : "Zabíjím Morgotha, Pána temnot"));
+                ui_set_language("en");
+                log_set_language(code);
+                sample.r_idx = 51;
+                character_generated = generated;
+            }
+            if (streq(code, "pl")) {
+                bool generated = character_generated;
+                character_generated = true;
+                monster_desc(name, sizeof(name), &sample, MDESC_OBJE);
+                assert(prefix(name, "orczego łucznika"));
+                msg_format("You hit %s%s", monster_log_name(51, false, MDESC_OBJE), ".");
+                assert(streq(message_str(0), "Trafiasz orczego łucznika."));
+                msg_format("%^s yields to %s.", monster_log_name(51, false, 0),
+                    monster_log_name(44, false, MDESC_DATIVE));
+                assert(streq(message_str(0), "Orczy łucznik ustępuje pajęczej matce."));
+                msg_format("You exchange places with %s.",
+                    monster_log_name(121, false, MDESC_DATIVE | MDESC_INSTRUMENTAL));
+                assert(streq(message_str(0), alternate ? "Zamieniasz się miejscami ze szpiegiem znad brzegów."
+                                                       : "Zamieniasz się miejscami ze szpiegiem ze Wschodu."));
+                msg_format("The ice breaks beneath %s!",
+                    monster_log_name(44, false, MDESC_DATIVE | MDESC_INSTRUMENTAL));
+                assert(streq(message_str(0), "Lód pęka pod pajęczą matką!"));
+                msg_format("You move through %s's zone of control.",
+                    monster_log_name(44, false, MDESC_DATIVE | MDESC_GENITIVE));
+                assert(streq(message_str(0), "Przechodzisz przez strefę kontroli pajęczej matki."));
+                sample.r_idx = 44;
+                monster_desc(name, sizeof(name), &sample, 0x22);
+                assert(prefix(name, "pajęczej matki"));
+                monster_desc(name, sizeof(name), &sample, 0x22 | MDESC_HIDE);
+                assert(streq(name, "celu"));
+                monster_desc(name, sizeof(name), &sample, MDESC_GENITIVE | MDESC_HIDE);
+                assert(streq(name, "czegoś"));
+                monster_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL | MDESC_HIDE);
+                assert(streq(name, "czymś"));
+                monster_desc(name, sizeof(name), &sample, MDESC_DATIVE | MDESC_HIDE);
+                assert(streq(name, "czemuś"));
+                p_ptr->image = 1;
+                monster_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+                assert(prefix(name, "wilkiem"));
+                p_ptr->image = 0;
+                monster_ui_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+                assert(prefix(name, "Pajęcza matka"));
+                ui_set_language(code);
+                log_set_language("en");
+                monster_ui_desc(name, sizeof(name), &sample, MDESC_INSTRUMENTAL);
+                assert(prefix(name, "pajęczą matką"));
+                monster_desc(name, sizeof(name), &sample, MDESC_GENITIVE);
+                assert(prefix(name, "Pajęcza matka"));
+                char stored[256], shown[512];
+                strnfmt(stored, sizeof(stored), "Slew %s", r_name + r_info[251].name);
+                character_note_format(shown, sizeof(shown), stored);
+                assert(streq(shown, alternate ? "Zabijam Varkesha, Władcę Ciemności"
+                                             : "Zabijam Morgotha, Władcę Ciemności"));
+                character_note_format(shown, sizeof(shown), "Moja notatka: 50% — Morgoth.");
+                assert(streq(shown, "Moja notatka: 50% — Morgoth."));
+                ui_set_language("en");
+                log_set_language(code);
+                sample.r_idx = 51;
+                character_generated = generated;
+            }
+            if (streq(code, "pt")) {
+                bool generated = character_generated;
+                character_generated = true;
+                msg_format("You hit %s%s", monster_log_name(11, false, MDESC_OBJE), ".");
+                assert(streq(message_str(0), "Você acerta o lobo."));
+                msg_format("You move through %s's zone of control.", monster_log_name(11, false, 0));
+                assert(streq(message_str(0), "Você atravessa a zona de controle do lobo."));
+                msg_format("You move through %s's zone of control.", monster_log_name(44, false, 0));
+                assert(streq(message_str(0), "Você atravessa a zona de controle da aranha-mãe."));
+                msg_format("%^s yields to %s.", monster_log_name(51, false, 0),
+                    monster_log_name(44, false, MDESC_DATIVE));
+                assert(streq(message_str(0), "O arqueiro orc cede passagem à aranha-mãe."));
+                log_format(name, sizeof(name), "De %s a %s, em %s, por %s.",
+                    "os orcs", "Morgoth", "as salas", "o portão");
+                assert(streq(name, "Dos orcs a Morgoth, nas salas, pelo portão."));
+                log_format(name, sizeof(name), "%s %s, encara %s.", "de", "o lobo", "a aranha");
+                assert(streq(name, "de o lobo, encara a aranha."));
+                sample.r_idx = 71;
+                monster_desc(name, sizeof(name), &sample, 0x22);
+                assert(streq(name, alternate ? "dela" : "dele"));
+                msg_format("You drain %s will!", name);
+                assert(streq(message_str(0), alternate ? "Você enfraquece a Vontade dela!"
+                                                       : "Você enfraquece a Vontade dele!"));
+                monster_desc(name, sizeof(name), &sample, 0x22 | MDESC_HIDE);
+                assert(streq(name, "do alvo"));
+                sample.r_idx = 51;
+                character_generated = generated;
+            }
+            if (streq(code, "it")) {
+                bool generated = character_generated;
+                character_generated = true;
+                msg_format("You hit %s%s", monster_log_name(11, false, MDESC_OBJE), ".");
+                assert(streq(message_str(0), "Colpisci il lupo."));
+                msg_format("You move through %s's zone of control.", monster_log_name(11, false, 0));
+                assert(streq(message_str(0), "Attraversi la zona di controllo del lupo."));
+                msg_format("You move through %s's zone of control.", monster_log_name(51, false, 0));
+                assert(streq(message_str(0), "Attraversi la zona di controllo dell’arciere orco."));
+                msg_format("%^s yields to %s.", monster_log_name(11, false, 0),
+                    monster_log_name(21, false, MDESC_DATIVE));
+                assert(streq(message_str(0), "Il lupo cede il passo allo schermagliatore orco."));
+                msg_format("%^s yields to %s.", monster_log_name(51, false, 0),
+                    monster_log_name(42, false, MDESC_DATIVE));
+                assert(streq(message_str(0), "L’arciere orco cede il passo alla spina della follia."));
+                log_format(name, sizeof(name), "Da %s a %s, in %s, su %s.",
+                    "gli orchi", "Morgoth", "le sale", "i monti");
+                assert(streq(name, "Dagli orchi a Morgoth, nelle sale, sui monti."));
+                log_format(name, sizeof(name), "%s %s, sfida %s.", "di", "il lupo", "il lupo");
+                assert(streq(name, "di il lupo, sfida il lupo."));
+                sample.r_idx = 6;
+                monster_desc(name, sizeof(name), &sample, 0x22);
+                assert(streq(name, "la sua"));
+                msg_format("You drain %s will!", name);
+                assert(streq(message_str(0), "Fiacchi la sua Volontà!"));
+                sample.r_idx = 51;
+                character_generated = generated;
+            }
+            if (streq(code, "fr")) {
+                bool generated = character_generated;
+                character_generated = true;
+                msg_format("You hit %s%s", monster_log_name(11, false, true), ".");
+                assert(streq(message_str(0), "Vous touchez le loup."));
+                msg_format("The %s hits %s%s", "flèche", monster_log_name(51, false, true), "!!");
+                assert(streq(message_str(0), "Votre flèche touche l’archer orque !!"));
+                msg_format("You move through %s's zone of control.", monster_log_name(11, false, false));
+                assert(streq(message_str(0), "Vous traversez la zone de contrôle du loup."));
+                sample.r_idx = 6;
+                monster_desc(name, sizeof(name), &sample, 0x22);
+                assert(streq(name, "sa"));
+                sample.r_idx = 51;
+                character_generated = generated;
+            }
             monster_ui_desc(name, sizeof(name), &sample, 0);
             assert(prefix(name, monster_display_name(51)));
             sample.r_idx = 23;

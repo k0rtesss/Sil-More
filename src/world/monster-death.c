@@ -1277,7 +1277,7 @@ bool mon_take_hit(int m_idx, int dam, cptr note, int who)
         /* Physical player kills take a direct object. Spell and monster
          * death notices describe the victim as the subject. */
         monster_desc(m_name, sizeof(m_name), m_ptr,
-            !note && who < 0 ? MDESC_OBJE : 0);
+            !note && who < 0 ? MDESC_OBJE | MDESC_TR_INITIAL : 0);
 
         /* Death by Missile/Spell attack */
         if (note)

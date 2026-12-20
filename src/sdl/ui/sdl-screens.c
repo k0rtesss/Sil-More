@@ -3485,7 +3485,7 @@ void sdl_char_sheet_format_tenths(char* buf, size_t buflen,
         return;
     if (tenths < 0)
         tenths = 0;
-    strnfmt(buf, buflen, "%ld.%ld", tenths / 10L, tenths % 10L);
+    strnfmt(buf, buflen, ui_text("%d.%d"), (int)(tenths / 10L), (int)(tenths % 10L));
 }
 
 byte sdl_char_sheet_format_deep_call(char* buf, size_t buflen)
@@ -3507,12 +3507,12 @@ byte sdl_char_sheet_format_deep_call(char* buf, size_t buflen)
             / base_increment;
         if (pct > 999L)
             pct = 999L;
-        strnfmt(buf, buflen, "%ld%%", pct);
+        strnfmt(buf, buflen, ui_text("%d%%"), (int)pct);
     }
     else if (effective_total > 0)
-        SDL_strlcpy(buf, "∞%", buflen);
+        SDL_strlcpy(buf, ui_text("∞%"), buflen);
     else
-        SDL_strlcpy(buf, "0%", buflen);
+        strnfmt(buf, buflen, ui_text("%d%%"), 0);
 
     if (base_increment <= 0)
         return (effective_total > 0) ? TERM_L_GREEN : TERM_YELLOW;
@@ -3672,7 +3672,7 @@ static int sdl_char_sheet_collect_vitals(sdl_char_sheet_line* lines,
             : ((vital_desc[0] && sdl_char_sheet_birth_assignment_context())
                 ? SDL_CHAR_SHEET_BIRTH_VITAL_INFO_BASE + count : -1);
         if (depth_percent)
-            strnfmt(value, sizeof(value), "%d%%",
+            strnfmt(value, sizeof(value), ui_text("%d%%"),
                 (int)(sdl_char_sheet_min_depth_progress() * 100.0f));
         else
             value[0] = '\0';
@@ -3687,7 +3687,7 @@ static int sdl_char_sheet_collect_vitals(sdl_char_sheet_line* lines,
         ADD_VITAL("Deep Call", value, attr);
     }
 
-    comma_number(value, playerturn);
+    ui_grouped_number(value, sizeof(value), playerturn);
     ADD_VITAL("Turn", value, TERM_L_GREEN);
 
     strnfmt(value, sizeof(value), "%d", p_ptr->cur_light);
@@ -3883,7 +3883,7 @@ void sdl_char_sheet_draw_heading(TTF_Font* font, cptr heading,
  * match the text and birth skill tables: the total in bright green, the base
  * ability in green, and the "=" plus every modifier column in slate.
  */
-static void sdl_char_sheet_draw_skill_value(TTF_Font* font, cptr value,
+static float sdl_char_sheet_draw_skill_value(TTF_Font* font, cptr value,
     bool focused, float x, float y, float w, float h)
 {
     int point_px = MAX(1, (int)TTF_GetFontSize(font));
@@ -3891,9 +3891,10 @@ static void sdl_char_sheet_draw_skill_value(TTF_Font* font, cptr value,
         point_px, w, h, false);
     font = sdl_story_font_for_height_slot(fitted_px, SDL_STORY_FONT_SLOT_CHAR_NUM);
     if (!font)
-        return;
+        return 0.0f;
     int space_w = sdl_char_sheet_text_width(font, " ");
     float cursor = x;
+    float right = x;
     const char* p = value;
     int idx = 0;
 
@@ -3922,15 +3923,29 @@ static void sdl_char_sheet_draw_skill_value(TTF_Font* font, cptr value,
             attr = TERM_SLATE;            /* stat / equip / misc modifiers */
 
         tok_w = sdl_char_sheet_text_width(font, tok);
-        (void)sdl_char_sheet_draw_text(font, tok,
+        SDL_FRect rect = sdl_char_sheet_draw_text(font, tok,
             sdl_char_sheet_focus_text_attr(attr, focused), cursor, y,
             (float)tok_w + 1.0f, h, false);
+        right = MAX(right, rect.x + rect.w);
         cursor += (float)tok_w + (float)space_w;
         idx++;
     }
+    return right - x;
 }
 
-void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text,
+static bool sdl_char_sheet_is_depth_timer(cptr text)
+{
+    const char* tab = strchr(text, '\t');
+
+    if (!tab || tab[1])
+        return false;
+
+    const char* label = ui_text("Depth timer");
+    return (size_t)(tab - text) == strlen(label)
+        && strncmp(text, label, (size_t)(tab - text)) == 0;
+}
+
+float sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text,
     byte attr, int choice, cptr desc, float x, float y, float w, float line_h,
     float label_fraction)
 {
@@ -3939,6 +3954,7 @@ void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text,
     char value[160];
     SDL_FRect hit_rect = { x, y, 0.0f, line_h };
     bool depth_timer = false;
+    float drawn_w;
     /* Only pressable rows get the highlight; the hit (and thus the hover
      * tooltip) is still registered for informational rows below. */
     bool focused = sdl_char_sheet_choice_focused(choice)
@@ -3947,7 +3963,7 @@ void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text,
         || g_sdl_character_sheet_screen.context == SDL_CHARACTER_SHEET_BIRTH_PREVIEW;
 
     if (!text || !text[0])
-        return;
+        return 0.0f;
 
     tab = strchr(text, '\t');
     if (tab)
@@ -3965,7 +3981,7 @@ void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text,
         value[0] = '\0';
     }
 
-    depth_timer = tab && !value[0] && streq(label, ui_text("Depth timer"));
+    depth_timer = sdl_char_sheet_is_depth_timer(text);
 
     if (value[0] || depth_timer)
     {
@@ -4003,10 +4019,11 @@ void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text,
         if (overview)
             label_font = sdl_char_sheet_fit_label_font(font, label,
                 SDL_STORY_FONT_SLOT_DEFAULT, false, label_w, line_h * 0.92f);
-        (void)sdl_char_sheet_draw_text(label_font, label,
+        SDL_FRect label_rect = sdl_char_sheet_draw_text(label_font, label,
             sdl_char_sheet_focus_text_attr(
                 depth_timer ? attr : TERM_WHITE, focused), x, y,
             label_w, line_h * 0.92f, false);
+        drawn_w = label_rect.w;
         if (depth_timer)
         {
             float bar_h = line_h * 0.42f;
@@ -4022,6 +4039,7 @@ void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text,
             SDL_SetRenderDrawColor(g_state.renderer, color.r, color.g,
                 color.b, 235);
             SDL_RenderFillRect(g_state.renderer, &fg);
+            drawn_w = w;
         }
         else
         {
@@ -4032,17 +4050,22 @@ void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text,
             /* Skill rows carry a "total = base mods" breakdown; colour each
              * column instead of painting the whole value one shade. */
             if (strstr(value, " = "))
-                sdl_char_sheet_draw_skill_value(value_font, value, focused,
+            {
+                float value_w = sdl_char_sheet_draw_skill_value(value_font, value, focused,
                     x + label_w, y, w - label_w, line_h * 0.92f);
+                drawn_w = MAX(drawn_w, label_w + value_w);
+            }
             else
             {
                 if (overview)
                     value_font = sdl_char_sheet_fit_label_font(value_font, value,
                         SDL_STORY_FONT_SLOT_CHAR_NUM, false, w - label_w,
                         line_h * 0.92f);
-                (void)sdl_char_sheet_draw_text(value_font, value,
+                SDL_FRect value_rect = sdl_char_sheet_draw_text(value_font, value,
                     sdl_char_sheet_focus_text_attr(attr, focused), x + label_w,
                     y, w - label_w, line_h * 0.92f, false);
+                if (value_rect.w > 0.0f)
+                    drawn_w = MAX(drawn_w, value_rect.x + value_rect.w - x);
             }
         }
     }
@@ -4059,10 +4082,12 @@ void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text,
         if (overview)
             font = sdl_char_sheet_fit_label_font(font, label,
                 SDL_STORY_FONT_SLOT_DEFAULT, false, w, line_h * 0.92f);
-        (void)sdl_char_sheet_draw_text(font, label,
+        SDL_FRect label_rect = sdl_char_sheet_draw_text(font, label,
             sdl_char_sheet_focus_text_attr(attr, focused), x, y, w,
             line_h * 0.92f, false);
+        drawn_w = label_rect.w;
     }
+    return drawn_w;
 }
 
 void sdl_char_sheet_draw_lines(TTF_Font* font, cptr heading,
@@ -4070,14 +4095,38 @@ void sdl_char_sheet_draw_lines(TTF_Font* font, cptr heading,
     float h, float line_h, float label_fraction)
 {
     float row_y = y + line_h;
+    float widest = 0.0f;
+    float timer_y = 0.0f;
+    int timer_row = -1;
 
     sdl_char_sheet_draw_heading(font, heading, x, y, w, line_h);
     for (int i = 0; i < count && row_y + line_h * 0.2f <= y + h; i++)
     {
-        sdl_char_sheet_draw_labeled_line(font, lines[i].text, lines[i].attr,
-            lines[i].choice, lines[i].desc, x, row_y, w, line_h,
-            label_fraction);
+        if (sdl_char_sheet_is_depth_timer(lines[i].text))
+        {
+            timer_row = i;
+            timer_y = row_y;
+        }
+        else
+        {
+            float drawn_w = sdl_char_sheet_draw_labeled_line(font,
+                lines[i].text, lines[i].attr, lines[i].choice, lines[i].desc,
+                x, row_y, w, line_h, label_fraction);
+            widest = MAX(widest, drawn_w);
+        }
         row_y += line_h;
+    }
+    if (timer_row >= 0 && w > 0.0f)
+    {
+        /* End the gauge at the longest rendered row in this panel. Keep its
+         * usual value-column alignment when there is room for the bar. */
+        float timer_w = widest > 0.0f ? MIN(w, widest) : w;
+        float timer_label_w = MIN(w * label_fraction, timer_w * 0.75f);
+        const sdl_char_sheet_line* timer = &lines[timer_row];
+
+        sdl_char_sheet_draw_labeled_line(font, timer->text, timer->attr,
+            timer->choice, timer->desc, x, timer_y, timer_w, line_h,
+            timer_label_w / timer_w);
     }
 }
 

@@ -306,6 +306,9 @@ PlayResult play_game(void)
           character_dungeon = false;
           character_loaded = false;
           character_loaded_dead = false;
+          /* Seed creation before its Options menu can open. A living save or
+           * the continuing Tale's settings still take precedence. */
+          sdl_config_apply_new_game_world_options();
      }
 
     bool resume_character_selection = false;
@@ -371,6 +374,7 @@ PlayResult play_game(void)
 
             /* Wipe player data - this will restore prace/pcharacter/stats from dead char */
             player_wipe();
+            sdl_config_apply_new_game_world_options();
 
             /* Re-initialize global race/character pointers to match restored values */
             rp_ptr = &p_info[p_ptr->prace];

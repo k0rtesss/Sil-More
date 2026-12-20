@@ -15,7 +15,7 @@ BUILD = ROOT / "build-standard"
 TARGET = "CMakeFiles/sil-more.dir"
 SHELL = Path("C:/msys64")
 WRAPS = (
-    "ui_question_ask_language", "ui_question_ask_overlay", "save_pane_config_to_json",
+    "ui_question_ask_page", "save_pane_config_to_json",
     "screen_save", "screen_load", "screen_push_supporting_panes_hidden",
     "screen_pop_supporting_panes_hidden", "screen_push_touch_pane_hidden",
     "screen_pop_touch_pane_hidden",
@@ -31,7 +31,7 @@ HARNESS = r'''
 
 #include <assert.h>
 
-enum page { LANGUAGE, TUTORIAL, TEXT, BLITZ };
+enum page { NOTE, LANGUAGE, TUTORIAL, TEXT, LEVELS, BLITZ };
 struct step {
     enum page page;
     int highlighted;
@@ -46,6 +46,7 @@ static cptr initial_ui, initial_tutorial;
 static tutorial_mode initial_mode;
 static bool initial_less;
 static bool initial_blitz;
+static int selected_tutorial, selected_text;
 static int saves;
 static int overlay_depth;
 
@@ -62,6 +63,13 @@ static int continue_choice(void)
 
 static void check_translations(void)
 {
+    /* Both destinations are named in setup and must be distinguishable. */
+    assert(!streq(ui_text("Game Setup"), ui_text("Gameplay Options")));
+    assert(!streq(ui_text("Continue"), ui_text("Back")));
+    assert(!streq(ui_text("Customize"), ui_text("Go all default")));
+    assert(!streq(ui_text("Normal tutorial"), ui_text("Extended tutorial")));
+    assert(!streq(ui_text("Normal tutorial"), ui_text("No tutorial")));
+    assert(!streq(ui_text("Extended tutorial"), ui_text("No tutorial")));
     for (size_t i = 0; i < N_ELEMENTS(welcome_keys); ++i) {
         cptr translated = ui_text(welcome_keys[i]);
         assert(translated && translated[0]);
@@ -95,6 +103,7 @@ static int choose(enum page page, int highlighted)
     assert(!sdl_config_welcome_complete() && saves == 0);
     assert(get_sdl_gameplay_tutorial_mode() == initial_mode);
     assert(minimum_text_mode == initial_less && load_blitz_by_default == initial_blitz);
+    assert(!smaller_level_size && !more_stairs);
     assert(streq(ui_preferred_language(), initial_ui));
     assert(streq(tutorial_language(), initial_tutorial));
     const struct step* step = next_step++;
@@ -104,44 +113,65 @@ static int choose(enum page page, int highlighted)
     return step->choice;
 }
 
-int __wrap_ui_question_ask_language(cptr title, cptr desc,
-    const ui_question_option* options, int count, int highlighted)
+int __wrap_ui_question_ask_page(cptr title, cptr desc,
+    const ui_question_option* options, int count, ui_question_page* layout, int highlighted, bool picker)
 {
+    int footer = layout->footer_count;
     size_t locale_count;
     const tutorial_locale* locales = tutorial_available_locales(&locale_count);
     check_translations();
-    assert(streq(title, ui_text("A word from the developer")));
-    assert(strstr(desc, ui_text("Select a language to preview this message, then choose Continue.")));
-    assert(count == (int)locale_count + 1);
-    for (int i = 0; i < (int)locale_count; ++i) {
-        assert(!options[i].disabled);
-        if (streq(locales[i].code, "en"))
-            assert(streq(options[i].label, ui_text("English (strongly recommended)")));
-        else
-            assert(streq(options[i].label, locales[i].name));
+    assert(desc && desc[0]);
+    assert(streq(options[count-1].label, ui_text("Go all default")));
+    assert(options[count-1].key == 'd' && !options[count-1].disabled);
+    if (streq(title, ui_text("A word from the developers"))) {
+        assert(footer == 2 && count == 2 && !picker);
+        assert(streq(options[0].label, ui_text("Customize")));
+        if (streq(ui_language(), "en")) assert(strstr(desc, "We want"));
+        return choose(NOTE, highlighted);
     }
-    assert(streq(options[locale_count].label, ui_text("Continue")));
-    return choose(LANGUAGE, highlighted);
-}
-
-int __wrap_ui_question_ask_overlay(cptr title, cptr desc,
-    const ui_question_option* options, int count, int y, int x, int highlighted)
-{
-    check_translations();
-    assert(desc[0] && y == UI_QUESTION_GLOBAL && x == UI_QUESTION_GLOBAL);
-    assert(streq(options[count - 1].label, "Back"));
-    if (streq(title, "Choose your tutorial")) {
-        assert(count == 4);
-        return choose(TUTORIAL, highlighted);
+    const char* headings[] = {NULL, "Choose your language", "Choose your tutorial",
+        "How much would you like to read?", "Level size and stairs", "Default game mode"};
+    int page = title[0] - '0';
+    assert(page >= LANGUAGE && page <= BLITZ && prefix(title+1, "/5  "));
+    assert(streq(title+5, ui_text(headings[page])));
+    assert(footer == 3 && streq(options[count-2].label, ui_text("Back")));
+    assert(streq(options[count-3].label, ui_text(page == BLITZ ? "Finish setup" : "Continue")));
+    assert(picker == (page == LANGUAGE));
+    if (picker) {
+        assert(count == (int)locale_count + 3);
+        if (streq(ui_language(), "en")) assert(prefix(desc, "We recommend"));
+        for (int i = 0; i < (int)locale_count; ++i) {
+            assert(!options[i].disabled);
+            cptr label = options[i].label;
+            bool selected = streq(ui_language(), locales[i].code);
+            assert(prefix(label,"[x] ") == selected);
+            assert(streq(label + (selected ? 4 : 0), locales[i].name));
+        }
     }
-    assert(count == 3);
-    if (streq(title, "How much would you like to read?")) {
-        assert(streq(desc, option_desc[OPT_minimum_text_mode]));
-        if (!streq(ui_language(), "en")) assert(!streq(ui_text(desc), desc));
-        return choose(TEXT, highlighted);
+    else {
+        assert(count == (page == TUTORIAL ? 6 : 5));
+        if (page == TUTORIAL || page == TEXT) {
+            const char* tutorials[] = {"Extended tutorial", "Normal tutorial", "No tutorial"};
+            const char* texts[] = {"Normal text - story and reading", "Minimum text - focus on gameplay"};
+            int selected = page == TUTORIAL ? selected_tutorial : selected_text;
+            for (int i = 0; i < count - footer; ++i) {
+                cptr label = options[i].label;
+                assert(prefix(label, i == selected ? "[x]\t" : "[ ]\t"));
+                assert(streq(label + 4, ui_text(page == TUTORIAL ? tutorials[i] : texts[i])));
+            }
+        }
+        if (page == BLITZ) {
+            assert(prefix(options[0].label, "[x]\t") != prefix(options[1].label, "[x]\t"));
+            assert(streq(options[0].label + 4, ui_text("Story")));
+            assert(streq(options[1].label + 4, ui_text("Blitz")));
+        }
     }
-    assert(streq(title, "Finally, a word about Blitz"));
-    return choose(BLITZ, highlighted);
+    int choice = choose(page, highlighted);
+    if (choice >= 0 && choice < count - footer) {
+        if (page == TUTORIAL) selected_tutorial = choice;
+        if (page == TEXT) selected_text = choice;
+    }
+    return choice;
 }
 
 static int language_index(const char* code)
@@ -157,8 +187,10 @@ static int language_index(const char* code)
 static void reset(void)
 {
     remove(settings_path);
-    saves = 0;
+    saves = selected_tutorial = selected_text = 0;
     sdl_config_load_app_options(settings_path);
+    sdl_config_apply_new_game_world_options();
+    assert(!smaller_level_size && !more_stairs);
     assert(!sdl_config_welcome_complete());
     initial_mode = get_sdl_gameplay_tutorial_mode();
     assert(initial_mode == TUTORIAL_MODE_EXTENDED);
@@ -192,17 +224,25 @@ static void check_completion(int tutorial_choice, tutorial_mode expected_mode,
 {
     reset();
     struct step sequence[] = {
+        {NOTE, 0, 0, NULL},
         {LANGUAGE, language_index("en"), language_index("fr"), NULL},
         {LANGUAGE, continue_choice(), continue_choice(), "fr"},
-        {TUTORIAL, 0, tutorial_choice, "fr"},
-        {TEXT, 0, less, "fr"},
-        {BLITZ, 0, blitz, "fr"},
+        {TUTORIAL, 3, tutorial_choice, "fr"}, {TUTORIAL, 3, 3, "fr"},
+        {TEXT, 2, less, "fr"}, {TEXT, 2, 3, "fr"},
+        {TUTORIAL, 3, 3, "fr"}, {TEXT, 2, 2, "fr"},
+        {LEVELS, 2, 0, "fr"}, {LEVELS, 0, 1, "fr"}, {LEVELS, 1, 2, "fr"},
+        {BLITZ, 2, blitz, "fr"}, {BLITZ, 2, 2, "fr"},
     };
     assert(play(sequence, N_ELEMENTS(sequence)) && saves == 1);
     expect_settings("fr", "fr", expected_mode, less, blitz, true);
     assert(lockpick_minigame == !less && chest_trap_minigame == !less);
     assert(op_ptr->opt[OPT_show_interaction_rolls] == !less);
+    assert(smaller_level_size && more_stairs);
+    smaller_level_size = false; more_stairs = false;
     sdl_config_load_app_options(settings_path);
+    assert(!smaller_level_size && !more_stairs); /* Existing save remains authoritative. */
+    sdl_config_apply_new_game_world_options();
+    assert(smaller_level_size && more_stairs);
     expect_settings("fr", "fr", expected_mode, less, blitz, true);
     assert(lockpick_minigame == !less && chest_trap_minigame == !less);
     assert(op_ptr->opt[OPT_show_interaction_rolls] == !less);
@@ -219,17 +259,17 @@ static void check_back_and_cancel(void)
     const int de = language_index("de");
     const int next = continue_choice();
     const struct step sequence[] = {
-        {LANGUAGE, en, fr, NULL},
-        {LANGUAGE, next, next, "fr"},
-        {TUTORIAL, 0, 1, "fr"},
-        {TEXT, 0, 1, "fr"},
-        {BLITZ, 0, 2, "fr"},
-        {TEXT, 1, 2, "fr"},
-        {TUTORIAL, 1, 3, "fr"},
-        {LANGUAGE, next, de, "fr"},
-        {LANGUAGE, next, next, "de"},
-        {TUTORIAL, 1, -1, "de"},
-        {LANGUAGE, next, -1, "de"},
+        {NOTE, 0, 0, NULL},
+        {LANGUAGE, en, fr, NULL}, {LANGUAGE, next, next, "fr"},
+        {TUTORIAL, 3, 1, "fr"}, {TUTORIAL, 3, 3, "fr"},
+        {TEXT, 2, 1, "fr"}, {TEXT, 2, 2, "fr"},
+        {LEVELS, 2, 0, "fr"}, {LEVELS, 0, 2, "fr"},
+        {BLITZ, 2, 1, "fr"}, {BLITZ, 2, 3, "fr"},
+        {LEVELS, 2, 3, "fr"}, {TEXT, 2, 3, "fr"}, {TUTORIAL, 3, 4, "fr"},
+        {LANGUAGE, fr, de, "fr"}, {LANGUAGE, next, next, "de"},
+        {TUTORIAL, 3, 3, "de"}, {TEXT, 2, -1, "de"},
+        {TUTORIAL, 3, -1, "de"}, {LANGUAGE, de, -1, "de"},
+        {NOTE, 0, -1, "de"},
     };
     assert(!play(sequence, N_ELEMENTS(sequence)) && saves == 0);
     assert(lockpick_minigame && chest_trap_minigame && op_ptr->opt[OPT_show_interaction_rolls]);
@@ -241,7 +281,7 @@ static void check_back_and_cancel(void)
     assert(sdl_config_save(settings_path, &config, NULL, 0));
     sdl_config_load_app_options(settings_path);
     expect_settings("en", "pl", TUTORIAL_MODE_EXTENDED, false, false, false);
-    const struct step retry[] = {{LANGUAGE, en, -1, NULL}};
+    const struct step retry[] = {{NOTE, 0, -1, NULL}};
     assert(!play(retry, N_ELEMENTS(retry)) && saves == 0);
 }
 
@@ -254,15 +294,19 @@ static void check_every_locale(void)
         const char* code = locales[i].code;
         const int next = (int)count;
         const struct step sequence[] = {
+            {NOTE, 0, 0, NULL},
             {LANGUAGE, 0, (int)i, NULL},
             {LANGUAGE, next, next, code},
-            {TUTORIAL, 0, 0, code},
-            {TEXT, 0, 0, code},
-            {BLITZ, 0, 0, code},
+            {TUTORIAL, 3, 3, code}, {TEXT, 2, 2, code},
+            {LEVELS, 2, 2, code}, {BLITZ, 2, 2, code},
         };
         assert(play(sequence, N_ELEMENTS(sequence)) && saves == 1);
         sdl_config_load_app_options(settings_path);
         expect_settings(code, code, TUTORIAL_MODE_EXTENDED, false, false, true);
+        bool old_variant = op_ptr->opt[OPT_generic];
+        op_ptr->opt[OPT_generic] = true;
+        check_translations();
+        op_ptr->opt[OPT_generic] = old_variant;
         const char* content = "en";
         for (size_t j = 0; j < N_ELEMENTS(full_translations); ++j)
             if (streq(code, full_translations[j])) content = code;
@@ -271,6 +315,70 @@ static void check_every_locale(void)
         assert(streq(item_language(), content));
         assert(streq(ability_language(), code) && streq(log_language(), code));
         printf("%s: instant welcome preview, setup translations, saved locale PASS\n", code);
+    }
+}
+
+static void check_world_choices(void)
+{
+    for (int mask = 0; mask < 4; ++mask) {
+        reset();
+        int next = continue_choice();
+        struct step steps[] = {
+            {NOTE, 0, 0}, {LANGUAGE, 0, next}, {TUTORIAL, 3, 3},
+            {TEXT, 2, 1}, {TEXT, 2, 2},
+            {LEVELS, 2, 0}, {LEVELS, 0, 1}, {LEVELS, 1, 2},
+            {BLITZ, 2, 1}, {BLITZ, 2, 3}, {LEVELS, 2, 3},
+            {TEXT, 2, 2}, /* Move forward again without changing the text. */
+            {0}, {0}, {0}, {0}
+        };
+        int n = N_ELEMENTS(steps) - 4, focus = 2;
+        if (!(mask & 1)) {
+            steps[n++] = (struct step){LEVELS, focus, 0};
+            focus = 0;
+        }
+        if (!(mask & 2)) {
+            steps[n++] = (struct step){LEVELS, focus, 1};
+            focus = 1;
+        }
+        steps[n++] = (struct step){LEVELS, focus, 2};
+        steps[n++] = (struct step){BLITZ, 2, 2};
+        assert(play(steps, n) && saves == 1);
+        assert(minimum_text_mode && load_blitz_by_default);
+        assert(smaller_level_size == !!(mask & 1) && more_stairs == !!(mask & 2));
+        /* An ordinary save load must not apply new-run options to an existing hero. */
+        smaller_level_size = !smaller_level_size;
+        more_stairs = !more_stairs;
+        sdl_config_load_app_options(settings_path);
+        assert(smaller_level_size == !(mask & 1) && more_stairs == !(mask & 2));
+        sdl_config_apply_new_game_world_options();
+        assert(smaller_level_size == !!(mask & 1) && more_stairs == !!(mask & 2));
+        assert(!option_is_app_persistent(OPT_smaller_level_size));
+        assert(!option_is_app_persistent(OPT_more_stairs));
+    }
+}
+
+static void check_defaults(void)
+{
+    int next = continue_choice();
+    for (int page = NOTE; page <= BLITZ; ++page) {
+        reset();
+        struct step steps[] = {
+            {NOTE, 0, 0, NULL},
+            {LANGUAGE, 0, language_index("ja"), NULL}, {LANGUAGE, next, next, "ja"},
+            {TUTORIAL, 3, 2, "ja"}, {TUTORIAL, 3, 3, "ja"},
+            {TEXT, 2, 1, "ja"}, {TEXT, 2, 2, "ja"},
+            {LEVELS, 2, 0, "ja"}, {LEVELS, 0, 1, "ja"}, {LEVELS, 1, 2, "ja"},
+            {BLITZ, 2, 1, "ja"}, {BLITZ, 2, 2, "ja"}
+        };
+        int ends[] = {0, 2, 4, 6, 9, 11};
+        int actions[] = {1, next+2, 5, 4, 4, 4};
+        steps[ends[page]].choice = actions[page];
+        assert(play(steps, ends[page]+1) && saves == 1);
+        sdl_config_load_app_options(settings_path);
+        sdl_config_apply_new_game_world_options();
+        expect_settings("en", "en", TUTORIAL_MODE_EXTENDED, false, false, true);
+        assert(!smaller_level_size && !more_stairs);
+        assert(lockpick_minigame && chest_trap_minigame && op_ptr->opt[OPT_show_interaction_rolls]);
     }
 }
 
@@ -315,8 +423,10 @@ int main(int argc, char** argv)
     check_completion(1, TUTORIAL_MODE_NORMAL, true, false);
     check_completion(2, TUTORIAL_MODE_DISABLED, false, true);
     check_back_and_cancel();
+    check_world_choices();
+    check_defaults();
     check_old_config();
-    puts("First-start preferences, Back/cancel, completed and legacy config: PASS");
+    puts("Five setup pages, all world combinations, Back/cancel, defaults on every page, completed and legacy config: PASS");
     return 0;
 }
 '''
@@ -359,10 +469,10 @@ def welcome_translation_keys():
     keys = set()
     for group in re.findall(r'(?:"(?:\\.|[^"\\])*"\s*)+', source):
         value = ''.join(json.loads(token) for token in re.findall(r'"(?:\\.|[^"\\])*"', group))
-        if value in ("Back", "Continue") or (len(value) > 6 and '%' not in value):
+        if value in ("Back", "Continue", "Story") or (len(value) > 6 and '%' not in value):
             keys.add(value)
     keys.update(("Game Setup",
-                 "Choose your language, tutorial, reading preferences, and default game mode.",
+                 "Choose your language, tutorial, text, level size, stairs, and default game mode.",
                  "Blitz default", "Prefer Blitz",
                  "Prefer Blitz when resuming; start Blitz if no living character exists"))
     return sorted(keys)

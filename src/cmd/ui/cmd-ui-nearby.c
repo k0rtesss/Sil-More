@@ -1179,7 +1179,7 @@ static int unified_sidebar_compact_build_entries(
             }
 
             weight_total = o_ptr->weight * o_ptr->number;
-            strnfmt(weight_buf, sizeof(weight_buf), " %d.%1d",
+            strnfmt(weight_buf, sizeof(weight_buf), ui_text(" %d.%1d"),
                 weight_total / 10, weight_total % 10);
 
             smith_buf[0] = '\0';
@@ -1844,7 +1844,8 @@ void show_unified_sidebar(unified_look_state* state)
 
             int weight_total = o_ptr->weight * o_ptr->number;
             char weight_buf[16];
-            strnfmt(weight_buf, sizeof(weight_buf), " %d.%1d", weight_total / 10, weight_total % 10);
+            strnfmt(weight_buf, sizeof(weight_buf), ui_text(" %d.%1d"),
+                weight_total / 10, weight_total % 10);
 
             char smith_buf[16];
             smith_buf[0] = '\0';

@@ -147,6 +147,8 @@ static void fixture_russian_browser(void)
         .alloy_mastery = true, .star_iron = 70 };
     smith_ui_detail_turns = 340;
     smith_sheet_order(&sheet, &sword, 34, false, false, SMITH_NAME_READ_ONLY);
+    smith_sheet_action bill;
+    assert(smith_bill_link.incomplete && !smith_sheet_bill_action(&sheet, &bill, false));
     int left = sheet.divider + sheet.margin, right = sheet.width - sheet.margin;
     int start = sheet.summary + 1;
     fixture_expect_smith_text(entry.name, start, start + 3, left + 5, right, 0);
@@ -175,8 +177,8 @@ static void fixture_artifice_categories(void)
     {
         bool skill = j >= MAX_CATS;
         cards[j].label = ui_text(skill ? skill_names_full[j - MAX_CATS] : smithing_flag_cats[j].desc);
-        smith_format_artifice_count(cards[j].value, sizeof(cards[j].value),
-            (smith_artifice_count){ 0, totals[j] }, skill, false);
+        smith_artifice_card_count(&cards[j], (smith_artifice_count){ 0, totals[j] }, skill,
+            smith_sheet_choice_layout(&grid, 0, false).text_width);
     }
     smith_artifice_fit_fields(&grid, N_ELEMENTS(cards), cards, N_ELEMENTS(cards));
     if (grid.stride != 1)
@@ -318,7 +320,8 @@ void fixture_bulgarian_fields(int handle, int prefix)
     fixture_expect_bulgarian_forge_uses(1);
 
     smith_editor_card cards[SMITH_EDITOR_MAX] = { 0 };
-    int count = smith_artifice_cards(true, false, cards);
+    /* Exercise continuation targets with fully spelled-out counts. */
+    int count = smith_artifice_cards(true, INT_MAX, cards);
     smith_sheet_begin(&sheet, false);
     smith_picker_grid grid = smith_sheet_grid(&sheet, count, 1, sheet.body, sheet.list_end);
     smith_artifice_fit_fields(&grid, sheet.list_end, cards, count);
@@ -355,9 +358,9 @@ void fixture_detail_bill(int* uses, int* turns)
 void fixture_details(int item, int prefix, int mode)
 {
     object_type saved_object = *smith_o_ptr;
+    reforge_preview_type preview;
     if (mode < 2 || mode == 4)
     {
-        reforge_preview_type preview;
         const object_type* source = player_inventory_object(item);
         assert(reforge_preview_build(source, prefix, &preview));
         smith_sheet_layout sheet = smith_sheet_geometry();
@@ -392,11 +395,13 @@ void fixture_details(int item, int prefix, int mode)
     if (mode == 1 || mode == 4)
     {
         smith_sheet_layout sheet = smith_sheet_geometry();
+        /* Two work order rows cannot fit the core bill at the bottom. */
+        sheet.summary = sheet.footer - 2;
         smith_sheet_begin(&sheet, false);
-        const smith_sheet_action costs[] = {
-            { SMITH_CLICK_CALC, "Costs", TERM_WHITE },
-        };
-        smith_sheet_actions(&sheet, costs, N_ELEMENTS(costs), 0);
+        prt_reforge_preview(&sheet, &preview, player_inventory_object(item));
+        smith_sheet_action costs;
+        assert(smith_sheet_bill_action(&sheet, &costs, false));
+        smith_sheet_actions(&sheet, &costs, 1, 0);
         int col = 0;
         while (col < sheet.width)
         {
@@ -461,7 +466,7 @@ extern void fixture_localized_layout(void);
 extern void fixture_bulgarian_fields(int handle, int prefix);
 extern cptr fixture_effects(void);
 typedef enum { DRAFT_UNCHECKED, DRAFT_PLAIN, DRAFT_PREFIX, DRAFT_ARTEFACT } draft_check;
-typedef enum { NEW_WORK, INTERRUPTED_WORK, PAID_REFORGE } work_check;
+typedef enum { NEW_WORK, INTERRUPTED_WORK, RESUME_WORK, PAID_REFORGE, RESUME_REFORGE } work_check;
 typedef struct editor_step {
     cptr label;
     char key;
@@ -689,7 +694,7 @@ static void editor_check_inline(int col, int row, cptr label, cptr value,
 
 static void editor_check_geometry(void)
 {
-    int tab_col, tab_row, details_target, details_row, primary_target;
+    int tab_col, tab_row, action_row;
     bool browser = editor_frame_find("Weapons", &tab_col, &tab_row, true);
     bool editor = !browser &&
         editor_frame_find("Enhancements", &tab_col, &tab_row, true);
@@ -697,14 +702,9 @@ static void editor_check_geometry(void)
 
     int heading_row = editor_require("Smithing", false, NULL);
     assert(heading_row < tab_row);
-    details_row = editor_require_action("Costs", &details_target);
-    assert(tab_row < details_row && details_row < Term->hgt);
-
-    int* footer = browser ? &browser_footer_row : &design_footer_row;
-    if (*footer < 0) *footer = details_row;
-    assert(details_row == *footer);
     if (browser)
     {
+        action_row = editor_require_action("Design", NULL);
         bool replace = editor_frame_find("Change base item", NULL, NULL, false);
         if (editor_touch)
         {
@@ -714,28 +714,42 @@ static void editor_check_geometry(void)
         }
         if (!replace)
         {
-            assert(editor_require_action("Melt", NULL) == details_row);
-            assert(editor_require_action("Reforge", NULL) == details_row);
+            assert(editor_require_action("Melt", NULL) == action_row);
+            assert(editor_require_action("Reforge", NULL) == action_row);
         }
         if (replace || Term->wid >= 48)
-            assert(editor_require_action("Inspect", NULL) == details_row);
-        assert(editor_require_action("Design", &primary_target) == details_row);
+            assert(editor_require_action("Inspect", NULL) == action_row);
+        assert(!editor_frame_find("Enter Design", NULL, NULL, false));
     }
     else
     {
         bool choosing = editor_touch_button("Apply", NULL)
             || editor_frame_find("Apply", NULL, NULL, true);
         cptr primary = choosing ? "Apply" : p_ptr->smithing_leftover ? "Resume" : "Craft";
-        assert(editor_require_action(primary, &primary_target) == details_row);
+        action_row = editor_require_action(primary, NULL);
         if (!choosing)
-            assert(editor_require_action("Inspect", NULL) == details_row);
+            assert(editor_require_action("Inspect", NULL) == action_row);
         if (editor_touch)
         {
             assert(!ui_menu_click_touch_exit_button_active());
-            assert(editor_require_action("Back", NULL) == details_row);
+            assert(editor_require_action("Back", NULL) == action_row);
         }
+        assert(!editor_frame_find("Enter Apply", NULL, NULL, false));
     }
-    assert(primary_target != details_target);
+    assert(tab_row < action_row && action_row < Term->hgt);
+    int* footer = browser ? &browser_footer_row : &design_footer_row;
+    if (*footer < 0) *footer = action_row;
+    assert(action_row == *footer);
+    int links = editor_touch_button("Costs", NULL);
+    for (int y = 0; y < Term->hgt; y++)
+    {
+        char line[256];
+        editor_frame_line(y, line);
+        links += strstr(line, "See full bill") != NULL || strstr(line, "Costs") != NULL;
+        if (!editor_touch && y == action_row)
+            assert(!strstr(line, "Back") && !strstr(line, "Exit"));
+    }
+    assert(links <= 1);
 
     int difficulty_col, uses_col, turns_col, uses_row;
     int difficulty_row = editor_require("Difficulty", false, &difficulty_col);
@@ -746,9 +760,9 @@ static void editor_check_geometry(void)
         uses_row = editor_require(uses_label, false, &uses_col);
     }
     int turns_row = editor_require("Turns", false, &turns_col);
-    assert(tab_row < difficulty_row && difficulty_row < details_row);
-    assert(tab_row < uses_row && uses_row < details_row);
-    assert(tab_row < turns_row && turns_row < details_row);
+    assert(tab_row < difficulty_row && difficulty_row < action_row);
+    assert(tab_row < uses_row && uses_row < action_row);
+    assert(tab_row < turns_row && turns_row < action_row);
     char line[256];
     int difficulty, capacity, uses, available, turns, expected_uses, expected_turns;
     fixture_detail_bill(&expected_uses, &expected_turns);
@@ -828,7 +842,8 @@ static char editor_step_key(void)
     {
         int description_col;
         int first = editor_require("Description", true, &description_col);
-        int end = editor_require_action("Costs", NULL);
+        cptr primary = editor_frame_find("Weapons", NULL, NULL, true) ? "Design" : "Craft";
+        int end = editor_require_action(primary, NULL);
         assert(!ui_scroll_area_has_cell(description_col, first));
         for (int y = first + 1; y < end; y++)
         {
@@ -850,7 +865,11 @@ static char editor_step_key(void)
     }
     if (step->also && !editor_touch_button(step->also, NULL))
         editor_require(step->also, false, NULL);
-    if (step->missing) assert(!editor_frame_find(step->missing, NULL, NULL, false));
+    if (step->missing)
+    {
+        assert(!editor_frame_find(step->missing, NULL, NULL, false));
+        assert(!editor_touch_button(step->missing, NULL));
+    }
     if (step->missing_choice)
         assert(!editor_frame_find(step->missing_choice, NULL, NULL, true));
     if (step->skill)
@@ -956,13 +975,13 @@ static void run_editor_steps(cptr name, int width, int height,
         assert(!Term_resize(width, height));
     prepare(3);
     p_ptr->skill_use[S_SMT] = 30;
-    if (work_mode == INTERRUPTED_WORK)
+    if (work_mode == INTERRUPTED_WORK || work_mode == RESUME_WORK)
     {
         object_prep(smith_o_ptr, lookup_kind(TV_SOFT_ARMOR, SV_ROBE));
         smith_o_ptr->number = 1;
         p_ptr->smithing_leftover = 1;
     }
-    if (work_mode == PAID_REFORGE)
+    if (work_mode == PAID_REFORGE || work_mode == RESUME_REFORGE)
     {
         int prefix, turns, dex;
         assert(fixture_reforge_plan(selected_item, &prefix, &turns, &dex) >= 0);
@@ -984,7 +1003,9 @@ static void run_editor_steps(cptr name, int width, int height,
     do_cmd_smithing_screen();
     assert(!editor_steps->label);
     editor_steps = NULL;
-    assert(!p_ptr->smithing && p_ptr->smithing_leftover == remaining);
+    bool resumed = work_mode == RESUME_WORK || work_mode == RESUME_REFORGE;
+    assert(p_ptr->smithing == (resumed ? remaining : 0));
+    assert(p_ptr->smithing_leftover == remaining);
     if (work_mode != NEW_WORK)
         assert(!memcmp(&work, smith_o_ptr, sizeof(work)));
     else
@@ -1013,8 +1034,8 @@ static void editor_checks(void)
     const editor_step steps[] = {
         { "Choose base item", 'b', .also = "Dagger" },
         { "Attack", 'a', false, DRAFT_PLAIN, .current_attack = true },
-        { "Choose Attack", '6', false, DRAFT_PLAIN, .also = "Costs" },
-        { "Costs", 0, true, DRAFT_PLAIN, .also = "Choose Attack" },
+        { "Choose Attack", '6', false, DRAFT_PLAIN },
+        { "Choose Attack", '?', false, DRAFT_PLAIN },
         { "COMPLETE COSTS", ESCAPE, false, DRAFT_PLAIN, .report_bill = true },
         { "Choose Attack", '\r', false, DRAFT_PLAIN, .also = "Simple" },
         { "Attack", 'a', false, DRAFT_PLAIN, 1, .current_attack = true },
@@ -1037,7 +1058,7 @@ static void editor_checks(void)
         { "Stat bonuses", '[', false, DRAFT_PLAIN, 1 },
         { "Prefix", '\t', false, DRAFT_PLAIN, 1 },
         { "Simple", 0, true, DRAFT_PLAIN, 1 },
-        { "Costs", 0, true, DRAFT_PLAIN, 1 },
+        { "Attack", '?', false, DRAFT_PLAIN, 1 },
         { "COMPLETE COSTS", ESCAPE, false, DRAFT_PLAIN, 1, .report_bill = true },
         { "Attack", ESCAPE, false, DRAFT_PLAIN, 1 },
         { "Jewellery", 0, true, .also = "Draft" },
@@ -1231,7 +1252,7 @@ static void editor_checks(void)
         { "Tunneling", ']', .row_value = "+2 (Fixed)", .tunneling = 2 },
         { "Suffix", 0, true },
         { "of the Stone-hewers", 0, true },
-        { "of the Stone-hewers", 0, true, .effect = "your Tunneling by 3", .tunneling = 2 },
+        { "of the Stone-hewers", 0, true, .effect = "your Tunneling by 1", .tunneling = 2 },
         { "Suffix", '[', .row_value = "of the Stone-hewers", .tunneling = 3, .suffix = 51 },
         { "Tunneling", ESCAPE, .row_value = "+3 (Fixed)", .tunneling = 3 },
         { "Choose base item", ESCAPE },
@@ -1276,10 +1297,19 @@ static void editor_checks(void)
         { 0 },
     };
     const editor_step prepaid_steps[] = {
-        { "Costs", 0, true, .also = "Resume", .missing = "Edit item" },
+        { "Resume", '?', .missing = "Edit item", .check_target = true },
         { "Costs already paid.", ESCAPE, .report_bill = true },
         { "Resume", ESCAPE, .also = "Shortsword",
             .missing = "Change base item", .check_target = true },
+        { 0 },
+    };
+    const editor_step resume_steps[] = {
+        { "Resume", 0, true, .also = "Paid", .missing = "Costs" },
+        { 0 },
+    };
+    const editor_step resume_normal_steps[] = {
+        { "Resume", '2', .also = "Edit item", .missing = "Costs", .check_target = true },
+        { "Resume", 0, true, .also = "Robe" },
         { 0 },
     };
     const editor_step scroll_steps[] = {
@@ -1296,7 +1326,7 @@ static void editor_checks(void)
         { "Arrow", 0, true, .missing_choice = "Dagger" },
         { "Enhancements", 0, true, .also = "Simple" },
         { "Simple", 0, true, .also = "Prefix" },
-        { "Costs", 0, true },
+        { "Simple", '?' },
         { "Back", 0, true, .also = "Arrows", .report_bill = true },
         { "Simple", ESCAPE },
         { "Armour", 0, true, .also = "Arrow", .missing_choice = "Dagger" },
@@ -1311,7 +1341,7 @@ static void editor_checks(void)
         { "Apply", 0, true, .also = "Choose Attack" },
         { "Attack", 0, true, .row_value = "+1" },
         { "Back", 0, true, .also = "Choose Attack" },
-        { "Costs", 0, true, .also = "Craft" },
+        { "Craft", '?' },
         { "Back", 0, true, .report_bill = true },
         { "Back", 0, true, .also = "Simple" },
         { "Choose base item", ESCAPE },
@@ -1364,10 +1394,13 @@ static void editor_checks(void)
     run_editor_steps("Smithing browser reaches items below the fold and preserves scroll", 30, 12, scroll_steps, NEW_WORK);
     run_editor_steps("Smithing browser reaches items below the fold and preserves scroll", 80, 10, scroll_steps, NEW_WORK);
     run_editor_steps("Smithing cancelled replacement preserves interrupted work", 80, 24, interrupted_steps, INTERRUPTED_WORK);
+    run_editor_steps("Smithing Resume click restarts ordinary work from another selection", 80, 24, resume_normal_steps, RESUME_WORK);
     run_editor_steps("Smithing prepaid reforge can resume at an exhausted forge", 30, 12, prepaid_steps, PAID_REFORGE);
+    run_editor_steps("Smithing Resume click restarts prepaid work", 30, 12, resume_steps, RESUME_REFORGE);
     run_editor_steps("Smithing full description opens and pages on a short screen", 30, 12, description_reader_steps, NEW_WORK);
     run_editor_steps("Fixed Lantern weight and unavailable Craft keep the sheet", 80, 70, fixed_weight_steps, NEW_WORK);
     editor_touch = true;
+    run_editor_steps("Smithing Resume touch button restarts prepaid work", 30, 15, resume_steps, RESUME_REFORGE);
     run_editor_steps("Touching fixed Lantern weight and unavailable Craft keeps the sheet", 58, 70, fixed_weight_steps, NEW_WORK);
     run_editor_steps("Smithing touch suffix previews show real effects and preserve the applied affix", 44, 45, affix_effect_steps, NEW_WORK);
     run_editor_steps("Smithing touch Mattock edits inherent tunneling through Artifice and Simple", 44, 45, mattock_steps, NEW_WORK);

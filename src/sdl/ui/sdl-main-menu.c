@@ -1582,8 +1582,16 @@ static void sdl_quick_access_suggest_unlocked_shortcut(cptr unlock_name,
     if (!has_room)
         return;
 
+    /* A skill and its shortcut may share a name (e.g. Smithing).
+     * Catalogues can then refer back to it without repeating the label. */
+    cptr single_key = character_wheel_available
+        ? "You acquired %s. Add a shortcut to Quick Access? You can also use it through the character wheel."
+        : "You acquired %s. Add a shortcut to Quick Access?";
+    cptr single = streq(unlock_name, action_name) ? ui_text(single_key) : single_key;
     if (custom_desc && custom_desc[0]) {
         SDL_strlcpy(desc, custom_desc, sizeof(desc));
+    } else if (single != single_key) {
+        strnfmt(desc, sizeof(desc), single, ui_text(unlock_name));
     } else if (character_wheel_available) {
         strnfmt(desc, sizeof(desc),
             ui_text("You acquired %s. Add %s to Quick Access? You can also use it "

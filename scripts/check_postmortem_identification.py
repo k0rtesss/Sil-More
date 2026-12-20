@@ -12,6 +12,7 @@ import check_new_monsters as engine
 ROOT, BUILD = engine.ROOT, engine.BUILD
 OUT=ROOT/'scripts/output/postmortem-identification'
 CHECKS=r'''
+#include "object/object-desc.h"
 #undef assert
 #define assert(condition) do { if (!(condition)) { fprintf(stderr, "FAIL line %d: %s\n", __LINE__, #condition); exit(1); } } while(0)
 static int reward_messages;
@@ -94,6 +95,73 @@ static void check_awareness_controls(void) {
     puts("Existing leaving, birth and temporary projection awareness controls preserved PASS");
 }
 
+static void check_unseen_affixes(void)
+{
+    const struct {
+        int tval, sval, prefix_id;
+        const char* name;
+    } jewellery[] = {
+        { TV_RING, SV_RING_FROST, 144, "Tainted" },
+        { TV_AMULET, SV_AMULET_PRESERVATION, 143, "Shadowed" },
+    };
+
+    for (size_t i = 0; i < sizeof(jewellery) / sizeof(jewellery[0]); i++)
+    {
+        seed(0);
+        object_type* item = &inventory[0];
+        int kind = lookup_kind(jewellery[i].tval, jewellery[i].sval);
+        int prefix_id = jewellery[i].prefix_id;
+        char name[256];
+
+        object_prep(item, kind);
+        k_info[kind].aware = true;
+        e_info[prefix_id].aware = false;
+        assert(object_known_p(item));
+
+        object_set_ego_prefix(item, prefix_id);
+        assert(object_apply_ego_affix(item, prefix_id, false));
+        assert(!object_known_p(item) && !e_info[prefix_id].aware);
+        object_desc(name, sizeof(name), item, false, 0);
+        assert(!strstr(name, jewellery[i].name));
+        assert(!player_try_identify_smithing_object(item, false, -1000));
+        update_lore_aux(item);
+        assert(!object_known_p(item) && !e_info[prefix_id].aware && !p_ptr->ident_exp);
+
+        assert(player_try_identify_smithing_object(item, false, 1000));
+        assert(item->ident & IDENT_KNOWN);
+        update_lore_aux(item);
+        assert(e_info[prefix_id].aware && p_ptr->ident_exp == 75);
+        object_desc(name, sizeof(name), item, false, 0);
+        assert(strstr(name, jewellery[i].name));
+
+        item->ident &= ~IDENT_KNOWN;
+        assert(object_known_p(item));
+        object_known(item);
+        e_info[prefix_id].aware = false;
+        assert(object_known_p(item));
+    }
+
+    object_type bow;
+    int bow_kind = lookup_kind(TV_BOW, SV_SHORT_BOW);
+    object_prep(&bow, bow_kind);
+    k_info[bow_kind].aware = true;
+    object_set_ego_prefix(&bow, 177); /* Warped */
+    assert(object_known_p(&bow));
+    object_set_ego_suffix(&bow, 92); /* of Lammoth */
+    e_info[92].aware = false;
+    assert(!object_known_p(&bow));
+    object_known(&bow);
+    assert(object_known_p(&bow));
+
+    object_type arrow;
+    int arrow_kind = lookup_kind(TV_ARROW, SV_NORMAL_ARROW);
+    object_prep(&arrow, arrow_kind);
+    k_info[arrow_kind].aware = true;
+    assert(object_known_p(&arrow));
+
+    puts("Unseen difficult affixes require identification; familiar affixes, known items and ordinary arrows retain knowledge PASS");
+}
+
 '''
 
 def main():
@@ -103,8 +171,10 @@ def main():
     setup=body.split('    check_templates();',1)[0]
     setup=setup.replace('assert(init_a_info()==0);', 'assert(init_flavor_info()==0); flavor_init(); assert(init_a_info()==0);')
     calls={'all':'check_death_reveal(); check_lore_rewards(); check_awareness_controls();','reveal':'skip_dead_probe=true; check_death_reveal();','lore':'check_lore_rewards();'}[options.case]
+    if options.case == 'all' and not options.baseline:
+        calls += ' check_unseen_affixes();'
     source=OUT/'check.c'; source.write_text(prefix+CHECKS+'int main(int argc,char** argv)'+setup+calls+' SDL_Quit(); return 0; }\n')
-    changed=['src/object/object-knowledge.c','src/player/player-lore.c','src/dungeon/dungeon-startup.c','src/dungeon/dungeon-spectator.c']
+    changed=['src/object/object-knowledge.c','src/player/player-lore.c','src/dungeon/dungeon-startup.c','src/dungeon/dungeon-spectator.c','src/object/object-desc.c','src/cmd/item/cmd-identify.c']
     wrappers=[]
     for path,call in [(changed[2],'death_knowledge'),(changed[3],'death_spectator_prepare_display')]:
         wrap=OUT/(Path(path).stem+'-fixture.c')
@@ -116,7 +186,7 @@ def main():
     objects=shlex.split((BUILD/'CMakeFiles/sil-more.dir/objects1.rsp').read_text())
     response=OUT/'objects.rsp'; response.write_text('\n'.join('"'+o+'"' for o in objects if not any(o.endswith('/'+p+'.obj') for p in ['src/main.c',*changed])))
     env=os.environ.copy(); env['PATH']=os.pathsep.join([*(str(BUILD/'_deps'/n) for n in ['SDL','SDL_ttf','SDL_image','SDL_mixer']),'C:/msys64/mingw64/bin','C:/msys64/usr/bin',env['PATH']])
-    production=[]
+    production=[str(ROOT/path) for path in changed[4:]]
     for path in changed[:2]:
         if options.baseline:
             dst=OUT/(Path(path).stem+'-baseline.c')

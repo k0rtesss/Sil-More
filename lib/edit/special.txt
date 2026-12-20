@@ -316,7 +316,7 @@ D: finds less easy passage through it.
 
 N:15:(Wrathful)
 W:0:100:0:0
-C:0:0:0:0:0:0:1:2
+C:0:0:0:0:0:0:1:1
 T:34:0:9
 # also valid on helms (helm and great helm)
 T:32:5:6
@@ -1494,8 +1494,8 @@ D: quicker, more willing thing.
 ##### Amulet Prefixes #####
 
 
-# Good amulets only (object numbers 132-136, 139, 143-144)
-# Excludes Morgoth-themed amulets (Haunted Dreams 6, Slave Pits 8, Shadow 9, Orc-captain 10)
+# Good amulets only (object numbers 132-136, 139, 143-144, 153)
+# Excludes Morgoth-themed amulets (Haunted Dreams 6, Slave Pits 8, Shadow 9, Orc-captain 17)
 
 N:142:(Starlit)
 W:0:30:0:3000

@@ -274,6 +274,22 @@ static cptr morgoth_call_stat_name(int stat)
     }
 }
 
+/* Only the displayed sentence needs a possessive. Keep the saved journal
+ * entry and diagnostic log keyed by the original stat name. */
+static cptr morgoth_call_stat_phrase(int stat, cptr language)
+{
+    if (!streq(language, "hu")) return morgoth_call_stat_name(stat);
+
+    switch (stat)
+    {
+    case A_STR: return "your strength";
+    case A_DEX: return "your dexterity";
+    case A_CON: return "your constitution";
+    case A_GRA: return "your grace";
+    default:    return "your spirit";
+    }
+}
+
 static int morgoth_call_stat_sustain(int stat)
 {
     switch (stat)
@@ -338,7 +354,7 @@ static void show_morgoth_call_drain_screen(int stat,
 {
     if (minimum_text_mode)
     {
-        cptr stat_label = log_text(morgoth_call_stat_name(stat));
+        cptr stat_label = log_text(morgoth_call_stat_phrase(stat, log_language()));
         if (result == MORGOTH_CALL_DRAIN_TAKEN)
             msg_format("Morgoth drains your %s.", stat_label);
         else
@@ -348,7 +364,7 @@ static void show_morgoth_call_drain_screen(int stat,
 
     char lines[10][100];
     int n = 0;
-    cptr stat_name = ui_text(morgoth_call_stat_name(stat));
+    cptr stat_name = ui_text(morgoth_call_stat_phrase(stat, ui_language()));
 
     strnfmt(lines[n++], sizeof(lines[0]),
         "Again the Dark Lord's summons rose.");

@@ -2360,7 +2360,7 @@ static bool do_cmd_tunnel_aux(int y, int x)
     }
 
     // get the short name of the item
-    object_desc(o_name, sizeof(o_name), digger_ptr, false, -1);
+    object_desc_log_phrase(o_name, sizeof(o_name), digger_ptr, false, -1);
 
     /* Granite */
     if (FEAT_IS_GRANITE(cave_feat[y][x]))
@@ -2458,7 +2458,7 @@ static bool do_cmd_tunnel_aux(int y, int x)
             char o_short_name[OBJECT_DESC_LOG_SIZE];
 
             /* Short, pre-identification object description */
-            object_desc(
+            object_desc_log_phrase(
                 o_short_name, sizeof(o_short_name), digger_ptr, false, 0);
 
             msg_format(
@@ -2476,7 +2476,7 @@ static bool do_cmd_tunnel_aux(int y, int x)
                 ident(digger_ptr);
 
                 /* Full object description */
-                object_desc(o_full_name, sizeof(o_full_name), digger_ptr, true, 3);
+                object_desc_log_phrase(o_full_name, sizeof(o_full_name), digger_ptr, true, 3);
 
                 msg_format("You are wielding %s.", o_full_name);
             }
@@ -2722,8 +2722,17 @@ bool do_cmd_disarm_aux(int y, int x)
     if (!do_cmd_disarm_test(y, x))
         return (false);
 
-    /* Get the trap name */
-    name = log_text(f_name + f_info[cave_feat[y][x]].name);
+    /* Every message below names the trap as a direct object. The
+     * independent terrain label remains nominative in Look and on maps. */
+    cptr terrain = f_name + f_info[cave_feat[y][x]].name;
+    name = log_text(terrain);
+    if (streq(log_language(), "hu") || streq(log_language(), "ro"))
+    {
+        char key[96];
+        strnfmt(key, sizeof(key), "%s (trap object)", terrain);
+        cptr object = log_text(key);
+        if (object != key) name = object;
+    }
 
     /* Get the score in favour (=perception), including trap mastery. */
     score = trap_disarm_score();

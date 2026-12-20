@@ -8,6 +8,8 @@ import unittest
 from unittest.mock import patch
 
 import calc_artefact_difficulty as calc
+import drop_viewer as viewer
+import list_ego_combinations as combinations
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,8 +24,9 @@ class DifficultyTests(unittest.TestCase):
         calc.populate_objects_dict(cls.objects)
         calc.parse_ability_file(ROOT / 'lib/edit/ability.txt')
 
-    def test_insta_art_base_kinds_and_first_duplicate(self):
+    def test_insta_art_base_kinds_and_unique_orc_captain_subtype(self):
         self.assertEqual(calc.OBJECTS_BY_TYPE[40, 10]['k_idx'], 3)
+        self.assertEqual(calc.OBJECTS_BY_TYPE[40, 17]['k_idx'], 142)
         self.assertEqual({self.kinds[i]['k_idx'] for i in (19, 104, 108, 109)}, {19, 104, 108, 109})
         self.assertEqual(calc.generate_normal_variants([self.kinds[104]]), [])
         self.assertEqual(calc.generate_special_variants(self.egos[11], [self.kinds[104]]), [])
@@ -48,7 +51,7 @@ class DifficultyTests(unittest.TestCase):
         self.assertEqual(variant['skill_bonus_values']['WILL'], -2)
         self.assertEqual(calc.calculate_difficulty(variant), -16)
 
-    def test_duplicate_kind_variant_uses_own_flags(self):
+    def test_orc_captain_variant_uses_own_flags(self):
         variant, = calc.generate_normal_variants([self.kinds[142]])
         self.assertEqual(variant['stat_bonus_values']['GRA'], -1)
         self.assertIn('LIGHT_CURSE', variant['flags'])
@@ -84,6 +87,73 @@ class DifficultyTests(unittest.TestCase):
         second = dict(flags=[], max_pval=0, bonus_overrides={'STEALTH': (1, 2)})
         variants = calc.component_bonus_variants(base, first, second)
         self.assertEqual([v['skill_bonus_values']['STEALTH'] for v in variants], [-2, -1, 0, 1])
+
+    def test_explicit_and_omitted_ego_pval_minima(self):
+        great_helm = calc.generate_special_variants(self.egos[166], [self.kinds[101]])
+        self.assertEqual({v['skill_bonus_values']['WILL'] for v in great_helm}, {2, 3})
+        robe = calc.generate_special_variants(self.egos[167], [self.kinds[22]])
+        self.assertEqual({v['skill_bonus_values']['SONG'] for v in robe}, {2, 3})
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'special.txt'
+            path.write_text('N:1:Omitted\nC:0:0:0:0:0:0:2\nN:2:Zero\nC:0:0:0:0:0:0:2:0\n',
+                            encoding='utf-8')
+            self.assertEqual([e['min_pval'] for e in calc.parse_special_file(path)], [1, 0])
+            self.assertEqual([e.min_pval for e in combinations.parse_special_txt(path)], [1, 0])
+            path.write_text('N:1:Inverted\nC:0:0:0:0:0:0:1:2\n', encoding='utf-8')
+            for parser in (calc.parse_special_file, combinations.parse_special_txt):
+                with self.assertRaisesRegex(ValueError, 'Invalid ego pval range 2..1'):
+                    parser(path)
+
+    def test_signed_combat_range_and_damage_dice(self):
+        hammer = self.kinds[89]
+        weighted = calc.generate_special_variants(self.egos[146], [hammer])
+        self.assertEqual({v['att'] for v in weighted}, {-4, -3, -2})
+        fire = calc.generate_special_variants(self.egos[148], [hammer])
+        self.assertEqual({(v['dd'], v['ds']) for v in fire}, {(3, 1), (4, 1)})
+
+    def test_damage_sides_pval_excludes_hithlum_will(self):
+        variants = calc.generate_special_variants(self.egos[16], [self.kinds[46]])
+        self.assertEqual({(v['pval'], v['skill_bonus_values']['WILL']) for v in variants},
+                         {(1, 1), (1, 2)})
+
+    def test_innate_ability_remains_on_an_affixed_kind(self):
+        base = self.kinds[139]
+        normals = calc.generate_normal_variants([base])
+        affixed = calc.generate_special_variants(self.egos[142], [base])
+        self.assertTrue(normals and affixed)
+        self.assertEqual({tuple(v['ability_list']) for v in normals + affixed}, {((4, 2),)})
+
+    def test_pair_rarity_modifier_and_rounding(self):
+        for kind_id, prefix_id, suffix_id, weight in ((22, 83, 184, 26), (71, 49, 41, 29)):
+            with self.subTest(kind=kind_id):
+                _, schedule, _ = calc.effective_dual_ego_schedule(
+                    self.kinds[kind_id], self.egos[prefix_id], self.egos[suffix_id])
+                self.assertEqual(calc.rarity_from_schedule_py(schedule, 10), weight)
+        schedule = calc.combine_affix_allocations([(3, 0), (8, 40)], [(5, 33), (9, 0)])
+        self.assertEqual(calc.schedule_max_depth_cap_py(schedule), 9)
+        self.assertEqual([calc.rarity_from_schedule_py(schedule, d) for d in (2, 3, 8, 9)],
+                         [0, 14, 14, 14])
+
+    def test_viewer_group_keys_preserve_kind_and_effective_affix_weight(self):
+        cloak = dict(type='ego', is_prefix=True, special_idx=82, weight_at_depth=50)
+        shadow_cloak = dict(cloak, weight_at_depth=8)
+        self.assertNotEqual(viewer._c_merge_key(cloak), viewer._c_merge_key(shadow_cloak))
+        normal_jewel = dict(type='normal', k_idx=142, weight_at_depth=50)
+        starlit = dict(cloak, special_idx=142)
+        self.assertNotEqual(viewer._c_merge_key(normal_jewel), viewer._c_merge_key(starlit))
+        self.assertNotEqual(viewer._c_merge_key(normal_jewel),
+                            viewer._c_merge_key(dict(normal_jewel, k_idx=143)))
+
+    def test_viewer_classifies_aligned_lights_by_combined_flags(self):
+        normals = calc.generate_normal_variants([self.kinds[21]])
+        duals = calc.generate_dual_ego_variants([self.egos[135], self.egos[73]], [self.kinds[129]])
+        self.assertEqual(len(normals), 1)
+        self.assertTrue(duals)
+        for item in [*normals, *duals]:
+            item['difficulty'] = calc.calculate_difficulty(item)
+        groups = viewer.build_drop_groups(normals, [], duals, [])
+        self.assertEqual({g['category'] for g in groups}, {viewer.DROP_CAT_JEWELRY})
+        self.assertEqual(viewer.get_drop_category(39, 1), viewer.DROP_CAT_SUPPLY)
 
     def test_artefact_arrays_replace_base_arrays(self):
         art = dict(self.artefacts[3], type='artefact')

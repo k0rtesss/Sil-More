@@ -1074,7 +1074,7 @@ static void msg_vformat(u16b type, cptr fmt, va_list args)
     va_copy(copy, args);
     vstrnfmt(canonical, sizeof(canonical), fmt, copy);
     va_end(copy);
-    size_t len = vstrnfmt(buf, sizeof(buf), localized, args);
+    size_t len = log_vformat(buf, sizeof(buf), localized, args);
     buf[utf8_safe_prefix_len(buf, (int)len)] = '\0';
     msg_print_aux(type, buf, canonical);
 }

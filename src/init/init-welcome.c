@@ -1,144 +1,212 @@
 #include "angband.h"
 #include "externs.h"
 #include "init-lifecycle.h"
+#include "metarun.h"
 #include "sdl-config.h"
 #include "ui/question.h"
 #include "ui/ui-language.h"
 
-/* App-wide setup shared by startup and Options. The last page applies the draft. */
+enum welcome_page {
+    WELCOME_NOTE,
+    WELCOME_LANGUAGE,
+    WELCOME_TUTORIAL,
+    WELCOME_TEXT,
+    WELCOME_LEVELS,
+    WELCOME_MODE
+};
+
+static const struct {
+    char key;
+    cptr label;
+    tutorial_mode mode;
+} welcome_tutorials[] = {
+    { 'e', "Extended tutorial", TUTORIAL_MODE_EXTENDED },
+    { 'o', "Normal tutorial", TUTORIAL_MODE_NORMAL },
+    { 'n', "No tutorial", TUTORIAL_MODE_DISABLED }
+};
+
+/* The focus rectangle moves independently of the current selection. */
+static ui_question_option welcome_choice(char key, cptr label, bool selected,
+    char* buffer, size_t size)
+{
+    /* A separate column keeps proportional text from rewrapping on toggle. */
+    strnfmt(buffer, size, "[%c]\t%s", selected ? 'x' : ' ', ui_text(label));
+    return (ui_question_option){ key, buffer, selected ? TERM_L_GREEN : TERM_WHITE, false };
+}
+
+/* Startup and Options share one draft. Only the language is previewed live. */
 bool show_welcome_setup(void)
 {
     size_t count;
     const tutorial_locale* locales = tutorial_available_locales(&count);
-    ui_question_option* languages;
     const char* original_ui = ui_preferred_language();
-    int language_highlight = 0;
-    int page = 0;
+    bool first = !sdl_config_welcome_complete();
+    bool use_shared_language = first;
     tutorial_mode mode = get_sdl_gameplay_tutorial_mode();
     bool less_text = minimum_text_mode;
-    bool prefer_blitz = load_blitz_by_default;
-    /* Returning players can keep their separately configured tutorial language
-     * by continuing from the language page without selecting a language. */
-    bool use_shared_language = !sdl_config_welcome_complete();
+    bool small = smaller_level_size;
+    bool extra = more_stairs;
+    bool blitz = load_blitz_by_default;
+    bool defaults = false;
     bool complete = false;
-
-    languages = calloc(count + 1, sizeof(*languages));
-    if (!languages) return false;
-    for (size_t i = 0; i < count; ++i) {
-        bool english = streq(locales[i].code, "en");
-        languages[i].key = english ? 'e' : 0;
-        languages[i].label = english ? "English (strongly recommended)" : locales[i].name;
-        languages[i].attr = english ? TERM_L_GREEN : TERM_WHITE;
-        if (streq(locales[i].code, original_ui)) language_highlight = (int)i;
-    }
+    int page = WELCOME_NOTE;
+    int focus = 0;
+    ui_question_page layout = { 0 };
+    ui_question_option* options = calloc(MAX(count, N_ELEMENTS(welcome_tutorials)) + 3,
+        sizeof(*options));
+    if (!options) return false;
 
     screen_save();
     screen_push_supporting_panes_hidden();
     screen_push_touch_pane_hidden();
     while (!complete) {
-        int choice;
-        if (page == 0) {
-            char description[8192];
-            /* Rebuild translated chrome after every language selection, including
-             * when returning here from a later page. Keep endonyms unchanged. */
-            for (size_t i = 0; i < count; ++i)
-                if (streq(locales[i].code, "en"))
-                    languages[i].label = ui_text("English (strongly recommended)");
-            languages[count] = (ui_question_option){
-                'c', ui_text("Continue"), TERM_L_GREEN, false };
-            strnfmt(description, sizeof(description), "%s\n\n%s",
-                ui_text("Welcome to Sil-More, and thank you for playing! Before you begin, "
-                    "let's choose the experience that suits you.\n\n"
-                    "I strongly recommend English if you can comfortably read it. "
-                    "Other languages use machine translation and may contain errors, "
-                    "awkward wording, or untranslated passages.\n\n"
-                    "Choose a language for the interface, tutorials, and Help. "
-                    "You can change these preferences later in Options."),
-                ui_text("Select a language to preview this message, then choose Continue."));
-            choice = ui_question_ask_language(ui_text("A word from the developer"),
-                description, languages, (int)count + 1, language_highlight);
-            if (choice < 0) break;
-            language_highlight = (int)count;
-            /* Let players read the developer's message in their chosen language
-             * before moving on to tutorial, reading and Blitz preferences. */
-            if ((size_t)choice < count) {
-                ui_preview_language(locales[choice].code);
-                use_shared_language = true;
+        char title[512], labels[N_ELEMENTS(welcome_tutorials)][512];
+        cptr heading, desc;
+        int rows;
+        if (page == WELCOME_NOTE) {
+            heading = "A word from the developers";
+            desc = "Welcome, and thanks for playing! We want you to play your way. "
+                "Customize the game now, or jump straight in with the defaults.\n\n"
+                "You can revisit these choices in Options under Game Setup.";
+            options[0] = (ui_question_option){ 'c', ui_text("Customize"), TERM_L_GREEN, false };
+            rows = 1;
+        }
+        else if (page == WELCOME_LANGUAGE) {
+            heading = "Choose your language";
+            desc = "We recommend playing in English if you can. It's the original version. "
+                "Other languages use machine translation and may contain errors.\n\n"
+                "Choose a language to preview it.";
+            rows = (int)count;
+            for (int i = 0; i < rows; ++i) {
+                bool selected = streq(locales[i].code, ui_language());
+                if (selected) {
+                    strnfmt(labels[0], sizeof(labels[0]), "[x] %s", locales[i].name);
+                    if (focus < 0) focus = i;
+                }
+                options[i] = (ui_question_option){
+                    streq(locales[i].code, "en") ? 'e' : 0,
+                    selected ? labels[0] : locales[i].name, selected ? TERM_L_GREEN : TERM_WHITE, false };
             }
-            else page++;
         }
-        else if (page == 1) {
-            const ui_question_option options[] = {
-                { 'e', "Expanded - for beginners", TERM_L_GREEN, false },
-                { 'o', "Ordinary - for RPG lovers", TERM_WHITE, false },
-                { 'n', "No tutorial - discover it yourself", TERM_WHITE, false },
-                { 'b', "Back", TERM_SLATE, false }
-            };
-            choice = ui_question_ask_overlay("Choose your tutorial",
-                "Expanded offers extra guidance for beginners. Ordinary suits players "
-                "familiar with RPGs. Choose no tutorial if you are a seasoned player "
-                "or would rather figure things out for yourself.",
-                options, N_ELEMENTS(options), UI_QUESTION_GLOBAL, UI_QUESTION_GLOBAL,
-                mode == TUTORIAL_MODE_EXTENDED ? 0 : mode == TUTORIAL_MODE_NORMAL ? 1 : 2);
-            if (choice < 0 || choice == 3) { page--; continue; }
-            mode = choice == 0 ? TUTORIAL_MODE_EXTENDED
-                : choice == 1 ? TUTORIAL_MODE_NORMAL : TUTORIAL_MODE_DISABLED;
-            page++;
+        else if (page == WELCOME_TUTORIAL) {
+            heading = "Choose your tutorial";
+            desc = "The normal tutorial covers the controls and the basics of survival. "
+                "The extended tutorial adds detailed lessons on how the game works. "
+                "Choose no tutorial to explore on your own.";
+            rows = N_ELEMENTS(welcome_tutorials);
+            for (int i = 0; i < rows; ++i) {
+                options[i] = welcome_choice(welcome_tutorials[i].key,
+                    welcome_tutorials[i].label, mode == welcome_tutorials[i].mode,
+                    labels[i], sizeof(labels[i]));
+            }
         }
-        else if (page == 2) {
-            const ui_question_option options[] = {
-                { 'n', "Normal text - story and reading", TERM_L_GREEN, false },
-                { 'l', "Less text - focus on gameplay", TERM_WHITE, false },
-                { 'b', "Back", TERM_SLATE, false }
-            };
-            choice = ui_question_ask_overlay("How much would you like to read?",
-                option_desc[OPT_minimum_text_mode],
-                options, N_ELEMENTS(options), UI_QUESTION_GLOBAL, UI_QUESTION_GLOBAL,
-                less_text ? 1 : 0);
-            if (choice < 0 || choice == 2) { page--; continue; }
-            less_text = choice == 1;
-            page++;
+        else if (page == WELCOME_TEXT) {
+            heading = "How much would you like to read?";
+            desc = "Minimum text skips most story scenes and shortens descriptions. "
+                "It also turns off guided door and chest checks and the dice overlay. "
+                "You can turn these back on in Gameplay Options. Your tutorial setting stays the same.";
+            options[0] = welcome_choice('n', "Normal text - story and reading",
+                !less_text, labels[0], sizeof(labels[0]));
+            options[1] = welcome_choice('l', "Minimum text - focus on gameplay",
+                less_text, labels[1], sizeof(labels[1]));
+            rows = 2;
+        }
+        else if (page == WELCOME_LEVELS) {
+            heading = "Level size and stairs";
+            desc = "The default level size is what the original developers intended. "
+                "For quicker runs with less grinding, try smaller levels, extra stairs, or both.\n\n"
+                "Smaller levels halve the width and height of ordinary floors. "
+                "Extra stairs give you more ways to move between floors.";
+            options[0] = welcome_choice('s', "Smaller levels", small, labels[0], sizeof(labels[0]));
+            options[1] = welcome_choice('e', "Extra stairs", extra, labels[1], sizeof(labels[1]));
+            rows = 2;
         }
         else {
-            const ui_question_option options[] = {
-                { 's', "Keep Story as default", TERM_WHITE, false },
-                { 'z', "Make Blitz default", TERM_L_GREEN, false },
-                { 'b', "Back", TERM_SLATE, false }
-            };
-            choice = ui_question_ask_overlay("Finally, a word about Blitz",
-                "Story mode follows a Tale with progression across runs. Blitz is a "
-                "self-contained run outside that metaprogression, with its own character "
-                "and scores. It leaves your Tale's progress and saves untouched.\n\n"
-                "I recommend Blitz if you don't enjoy metaprogression, or want to "
-                "experiment freely. You can configure your character, blessings, and "
-                "curses before a new run.\n\n"
-                "Make Blitz default to resume a living Blitz character first, or start "
-                "a new Blitz run if there are no living characters to resume. "
-                "A living Story character is still resumed if no Blitz character exists. "
-                "You can change this in Gameplay Options.\n\n"
-                "Choose your default to finish setup. Enjoy your journey!",
-                options, N_ELEMENTS(options), UI_QUESTION_GLOBAL, UI_QUESTION_GLOBAL,
-                prefer_blitz ? 1 : 0);
-            if (choice < 0 || choice == 2) { page--; continue; }
-            prefer_blitz = choice == 1;
+            heading = "Default game mode";
+            desc = "Story connects your characters in one Tale. Some progress carries over "
+                "from one run to the next. This is called metaprogression.\n\n"
+                "Blitz gives you a fresh start every run. Choose your blessings and curses "
+                "up front. Your Story saves and progress stay untouched.";
+            options[0] = welcome_choice('s', "Story", !blitz, labels[0], sizeof(labels[0]));
+            options[1] = welcome_choice('z', "Blitz", blitz, labels[1], sizeof(labels[1]));
+            rows = 2;
+        }
+
+        int total = rows;
+        if (page == WELCOME_NOTE) {
+            SDL_strlcpy(title, ui_text(heading), sizeof(title));
+        }
+        else {
+            strnfmt(title, sizeof(title), "%d/%d  %s", page, WELCOME_MODE, ui_text(heading));
+            bool last = page == WELCOME_MODE;
+            options[total++] = (ui_question_option){ last ? 'f' : 'c',
+                ui_text(last ? "Finish setup" : "Continue"), TERM_L_GREEN, false };
+            options[total++] = (ui_question_option){ 'b', ui_text("Back"), TERM_WHITE, false };
+        }
+        options[total++] = (ui_question_option){ 'd', ui_text("Go all default"), TERM_WHITE, false };
+        layout.footer_count = page == WELCOME_NOTE ? total : total - rows;
+        int choice = ui_question_ask_page(title, ui_text(desc), options, total,
+            &layout, focus < 0 ? rows : focus, page == WELCOME_LANGUAGE);
+        /* Only a page change or a new language needs a fresh reading position. */
+        if (choice < 0 || choice >= rows || page <= WELCOME_LANGUAGE)
+            layout.scroll = 0;
+        focus = -1;
+        if (choice < 0 || (page != WELCOME_NOTE && choice == rows + 1)) {
+            if (page == WELCOME_NOTE) break;
+            if (--page == WELCOME_NOTE) focus = 0;
+        }
+        else if (choice == total - 1) {
+            defaults = true;
             complete = true;
         }
+        else if (page == WELCOME_NOTE || choice == rows) {
+            if (page == WELCOME_MODE) complete = true;
+            else ++page;
+        }
+        else if (page == WELCOME_LANGUAGE) {
+            ui_preview_language(locales[choice].code);
+            use_shared_language = true;
+            focus = rows;
+        }
+        else if (page == WELCOME_TUTORIAL) mode = welcome_tutorials[choice].mode;
+        else if (page == WELCOME_TEXT) less_text = choice == 1;
+        else if (page == WELCOME_LEVELS) {
+            if (choice == 0) small = !small;
+            else extra = !extra;
+            focus = choice;
+        }
+        else blitz = choice == 1;
     }
+    free(options);
 
-    free(languages);
     if (complete) {
-        ui_set_language(ui_language());
-        if (use_shared_language) tutorial_set_language(ui_language());
-        /* Apply a complete language pack only on initial setup. Reopening
-         * Game Setup must preserve separately chosen content languages.
-         * Abilities and the log already follow the interface by default. */
-        if (!sdl_config_welcome_complete() && language_has_full_translation(ui_language())) {
+        if (defaults) {
+            mode = TUTORIAL_MODE_EXTENDED;
+            less_text = option_norm[OPT_minimum_text_mode];
+            small = option_norm[OPT_smaller_level_size];
+            extra = option_norm[OPT_more_stairs];
+            blitz = option_norm[OPT_load_blitz_by_default];
+            lockpick_minigame = option_norm[OPT_lockpick_minigame];
+            chest_trap_minigame = option_norm[OPT_chest_trap_minigame];
+            op_ptr->opt[OPT_show_interaction_rolls] = option_norm[OPT_show_interaction_rolls];
+        }
+        ui_set_language(defaults ? "en" : ui_language());
+        if (defaults || use_shared_language) tutorial_set_language(ui_language());
+        /* Reopening Game Setup preserves separately chosen content languages. */
+        if (first) {
             monster_set_language(ui_language());
             character_set_language(ui_language());
             item_set_language(ui_language());
         }
         sdl_config_set_minimum_text_mode(less_text);
-        op_ptr->opt[OPT_load_blitz_by_default] = prefer_blitz;
+        load_blitz_by_default = blitz;
+        bool world_changed = small != smaller_level_size || extra != more_stairs;
+        if (first || defaults || world_changed) {
+            sdl_config_set_new_game_world_options(small, extra);
+            sdl_config_apply_new_game_world_options();
+            if (!first && world_changed && character_generated && !run_mode_is_blitz())
+                metarun_save_persistent_settings();
+        }
         sdl_config_mark_welcome_complete();
         /* This setter persists all app options, including the completion flag. */
         set_sdl_gameplay_tutorial_mode(mode);

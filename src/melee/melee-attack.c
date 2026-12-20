@@ -464,7 +464,7 @@ void do_betrayal_ring_amulet(void)
             o_ptr = &o_list[0 - item];
 
         /* Describe */
-        object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+        object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, false, 0);
 
         if (item == INVEN_NECK)
             msg_format("Your %s comes loose from its chain and falls!", o_name);
@@ -543,7 +543,7 @@ void do_betrayal_helm_crown(void)
         char o_name[OBJECT_DESC_LOG_SIZE];
 
         /* Describe */
-        object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+        object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, false, 0);
 
         set_blind(p_ptr->blind + damroll(3, 2));
         msg_format("Your %s twists to cover your eyes!", o_name);
@@ -1111,7 +1111,7 @@ static bool make_attack_melee(monster_type* m_ptr, bool ordinary)
                                            : &inventory[INVEN_ARM];
 
                     /* Describe */
-                    object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+                    object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, false, 0);
 
                     prt = min_prt;
                     net_dam = p_ptr->chp - dieroll(4);
@@ -1490,7 +1490,7 @@ static bool make_attack_melee(monster_type* m_ptr, bool ordinary)
                         continue;
 
                     /* Get a description */
-                    object_desc(o_name, sizeof(o_name), o_ptr, false, 3);
+                    object_desc_log_loss(o_name, sizeof(o_name), o_ptr, 1, 3);
 
                     // Sil-y: perhaps need a PER check to notice?
 
@@ -1548,7 +1548,7 @@ static bool make_attack_melee(monster_type* m_ptr, bool ordinary)
                         continue;
 
                     /* Get a description */
-                    object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+                    object_desc_log_loss(o_name, sizeof(o_name), o_ptr, 1, 0);
 
                     /* Message */
                     msg_format(o_ptr->number > 1 ? "One of your %s (%c) was eaten!"
@@ -1885,7 +1885,7 @@ static bool make_attack_melee(monster_type* m_ptr, bool ordinary)
 
                 object_type* o_ptr = &inventory[INVEN_WIELD];
                 char o_name[OBJECT_DESC_LOG_SIZE];
-                object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+                object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, false, 0);
 
                 int difficulty = two_handed_melee() ? -2 : 2;
                 if (skill_check(

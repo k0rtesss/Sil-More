@@ -2,6 +2,7 @@
 
 #include "monster-internal.h"
 #include "ui/ui-language.h"
+#include "support/utf8.h"
 
 static void display_monlist_with_health_bars(void)
 {
@@ -216,6 +217,9 @@ void display_monlist(void)
  *   0x20 --> Pronominalize visible monsters
  *   0x40 --> Assume the monster is hidden
  *   0x80 --> Assume the monster is visible
+ *   0x100 -> Indirect object in languages with a dative form
+ *   0x200 -> Genitive complement
+ *   0x400 -> Instrumental complement
  *
  * Useful Modes:
  *   0x00 --> Full nominative name ("the kobold") or "it"
@@ -243,6 +247,91 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
     /* Sexed Pronouns (seen and forced, or unseen and allowed) */
     pron = ((seen && (mode & (0x20))) || (!seen && (mode & (0x10))));
 
+    /* Finnish takes the genitive before kanssa, ohi and alta. Ordinary
+     * Look headings still use the display name, independent of the log. */
+    bool finnish = (context == MON_DESC_LOG && streq(log_language(), "fi"))
+        || (context == MON_DESC_UI && (mode & MDESC_INSTRUMENTAL)
+            && streq(ui_language(), "fi"));
+    if (finnish && (mode & MDESC_INSTRUMENTAL)) mode |= MDESC_GENITIVE;
+    if (finnish && !seen && !(mode & MDESC_POSS))
+    {
+        cptr key = (mode & MDESC_PARTITIVE) ? "something (partitive)"
+            : (mode & MDESC_ILLATIVE) ? "something (illative)"
+            : (mode & MDESC_GENITIVE) ? "something's"
+            : (mode & MDESC_OBJE) ? "something (accusative)" : NULL;
+        if (key)
+        {
+            cptr word = translate(key);
+            SDL_utf8strlcpy(desc, word == key ? translate("something") : word, max);
+            return;
+        }
+    }
+
+    /* The visible noun may have an independent language. An unseen
+     * object still needs to agree with the definite Hungarian verb. */
+    bool hungarian = (context == MON_DESC_LOG && streq(log_language(), "hu"))
+        || (context == MON_DESC_UI && (mode & MDESC_INSTRUMENTAL)
+            && streq(ui_language(), "hu"));
+    bool companion = (mode & MDESC_INSTRUMENTAL) && !(mode & MDESC_DATIVE);
+    if (hungarian && !seen && !(mode & MDESC_POSS))
+    {
+        cptr key = companion ? "something (instrumental)"
+            : (mode & MDESC_OBJE) ? "something (accusative)" : "something";
+        cptr word = translate(key);
+        SDL_utf8strlcpy(desc, word == key ? translate("something") : word, max);
+        return;
+    }
+
+    /* The Czech and Polish templates name the owner after "armour" and "will".
+     * A hidden target must stay anonymous even if a pronoun was requested. */
+    if (context == MON_DESC_LOG && language_is_west_slavic(log_language()))
+    {
+        if ((mode & 0x07) == MDESC_POSS)
+        {
+            if (!seen || !streq(monster_language(), log_language()))
+            {
+                SDL_utf8strlcpy(desc, log_text("its"), max);
+                return;
+            }
+            mode = (mode & ~(MDESC_POSS | MDESC_PRO2)) | MDESC_GENITIVE;
+            pron = false;
+        }
+        if (!seen)
+        {
+            cptr key = (mode & MDESC_GENITIVE) ? "something's"
+                : (mode & MDESC_INSTRUMENTAL) ? "something (instrumental)"
+                : (mode & MDESC_DATIVE) ? "something (dative)" : NULL;
+            if (key)
+            {
+                cptr word = log_text(key);
+                SDL_utf8strlcpy(desc, word == key ? log_text("something") : word, max);
+                return;
+            }
+        }
+    }
+
+    /* A hidden target takes the same Turkish ending regardless of its sex.
+     * The owner of a zone or a weapon is in the genitive. */
+    bool turkish = context == MON_DESC_LOG && streq(log_language(), "tr");
+    if (turkish && (!seen || pron) && !(mode & MDESC_POSS))
+    {
+        if (mode & MDESC_GENITIVE)
+        {
+            SDL_utf8strlcpy(desc, log_text(seen ? "its" : "something's"), max);
+            return;
+        }
+        if (mode & MDESC_OBJE)
+        {
+            cptr key = (mode & MDESC_IND1) ? "something (accusative)" : "him";
+            cptr word = log_text(key);
+            SDL_utf8strlcpy(desc, word == key ? log_text("something") : word, max);
+            return;
+        }
+    }
+
+    bool romanian = seen && context == MON_DESC_LOG && streq(log_language(), "ro")
+        && streq(monster_language(), "ro");
+
     /* First, try using pronouns, or describing hidden monsters */
     if (!seen || pron)
     {
@@ -254,6 +343,20 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
             kind = 0x20;
         else if (r_ptr->flags1 & (RF1_MALE))
             kind = 0x10;
+
+        /* A visible noun can determine the pronoun even without a sex flag. */
+        if (romanian && pron)
+            kind = romanian_monster_feminine(r_idx) ? 0x20 : 0x10;
+        else if (seen && pron && context == MON_DESC_LOG
+            && (streq(log_language(), "de") || streq(log_language(), "pt"))
+            && streq(monster_language(), log_language())
+            && !(r_ptr->flags1 & RF1_UNIQUE))
+        {
+            cptr subject = monster_log_name(r_idx, false, 0);
+            if (prefix(subject, "die ") || prefix(subject, "a ")) kind = 0x20;
+            else if (prefix(subject, "der ") || prefix(subject, "o ")) kind = 0x10;
+            else if (prefix(subject, "das ")) kind = 0x00;
+        }
 
         /* Ignore the gender (if desired) */
         if (!m_ptr || !pron)
@@ -359,7 +462,11 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
             break;
         }
 
-        /* Copy the result */
+        /* German needs a neutral indirect object when the target is
+         * hidden. Do not infer identity or gender from an unseen race. */
+        if (!seen && context == MON_DESC_LOG && (mode & MDESC_DATIVE)
+            && streq(log_language(), "de"))
+            res = "something";
         SDL_utf8strlcpy(desc, canonical ? res : translate(res), max);
     }
 
@@ -367,7 +474,8 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
     else if ((mode & 0x02) && (mode & 0x01))
     {
         /* The monster is visible, so use its gender */
-        res = (r_ptr->flags1 & RF1_FEMALE) ? "herself"
+        res = romanian ? (romanian_monster_feminine(r_idx) ? "herself" : "himself")
+            : (r_ptr->flags1 & RF1_FEMALE) ? "herself"
             : (r_ptr->flags1 & RF1_MALE) ? "himself" : "itself";
         SDL_utf8strlcpy(desc, canonical ? res : translate(res), max);
     }
@@ -381,9 +489,43 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
             name = original;
         else if (context == MON_DESC_LOG && !(mode & MDESC_POSS))
             name = monster_log_name(r_idx, (mode & MDESC_IND2) != 0,
-                (mode & MDESC_OBJE) != 0);
+                mode & (MDESC_OBJE | MDESC_DATIVE | MDESC_GENITIVE | MDESC_INSTRUMENTAL
+                    | MDESC_PARTITIVE | MDESC_ILLATIVE));
+        else if (context == MON_DESC_UI && ((mode & MDESC_INSTRUMENTAL)
+            || ((mode & MDESC_OBJE) && (language_uses_nordic_articles(ui_language())
+                || streq(ui_language(), "nl") || streq(ui_language(), "ro")))))
+            name = monster_ui_case_name(r_idx, mode);
         else
             name = monster_display_name(r_idx);
+        /* For a missing form or a name in another language, inflect
+         * the surrounding noun and keep the original name intact. */
+        char mixed[MONSTER_DESC_SIZE];
+        if (hungarian && (companion || (mode & MDESC_OBJE))
+            && name == monster_display_name(r_idx) && !(mode & MDESC_POSS))
+        {
+            cptr key = companion ? "the creature %s (instrumental)"
+                                 : "the creature %s (accusative)";
+            cptr phrase = translate(key);
+            if (phrase != key)
+            {
+                strnfmt(mixed, sizeof(mixed), phrase, name);
+                name = mixed;
+            }
+        }
+        else if ((turkish || finnish) && (mode & (MDESC_OBJE | MDESC_GENITIVE))
+            && name == monster_display_name(r_idx))
+        {
+            cptr key = finnish && (mode & MDESC_PARTITIVE) ? "the creature %s (partitive)"
+                : finnish && (mode & MDESC_ILLATIVE) ? "the creature %s (illative)"
+                : (mode & MDESC_GENITIVE) ? "the creature %s (genitive)"
+                : "the creature %s (accusative)";
+            cptr phrase = translate(key);
+            if (phrase != key)
+            {
+                strnfmt(mixed, sizeof(mixed), phrase, name);
+                name = mixed;
+            }
+        }
         bool english = canonical
             || streq(context == MON_DESC_UI ? ui_language() : log_language(), "en");
         cptr article = "";
@@ -404,6 +546,8 @@ static void monster_desc_aux(char* desc, size_t max, const monster_type* m_ptr,
 void monster_desc(char* desc, size_t max, const monster_type* m_ptr, int mode)
 {
     monster_desc_aux(desc, max, m_ptr, mode, MON_DESC_LOG);
+    if ((mode & MDESC_TR_INITIAL) && streq(log_language(), "tr"))
+        utf8_turkish_initial_case(desc, max, true);
 }
 
 /* Prompts, tooltips and tutorial subject matching keep interface grammar. */

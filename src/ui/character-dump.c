@@ -21,7 +21,7 @@
 
 /* The save journal has no record IDs. Translate only recognisable game
  * entries, leaving free-form player text and unfamiliar old entries intact. */
-static cptr journal_monster(cptr name, bool object)
+static cptr journal_monster(cptr name, int object_case)
 {
     cptr bare = prefix(name, "an ") ? name + 3 : prefix(name, "a ") ? name + 2 : name;
     for (int i = 1; z_info && r_info && r_name && i < z_info->r_max; ++i)
@@ -30,7 +30,11 @@ static cptr journal_monster(cptr name, bool object)
             continue;
         if (streq(monster_language(), "en") && streq(ui_language(), "en"))
             return lore_text(name);
-        if (object && streq(ui_language(), "bg"))
+        if (object_case && streq(ui_language(), "hu"))
+            return monster_ui_case_name(i, object_case);
+        if (object_case && (streq(ui_language(), "bg") || language_uses_nordic_articles(ui_language())
+            || streq(ui_language(), "nl")
+            || language_is_west_slavic(ui_language())))
             return monster_ui_object_name(i);
         return monster_display_name(i);
     }
@@ -46,7 +50,7 @@ void character_death_cause(char* out, size_t size, cptr cause)
     if (hallucinating) name[strlen(name) - strlen(hallucination)] = '\0';
     bool distant = suffix(name, offscreen);
     if (distant) name[strlen(name) - strlen(offscreen)] = '\0';
-    cptr monster = journal_monster(name, false);
+    cptr monster = journal_monster(name, 0);
     char display[512];
     strnfmt(display, sizeof(display), "%s%s", monster ? monster : ui_text(name),
         distant ? ui_text(offscreen) : "");
@@ -184,9 +188,24 @@ static cptr journal_artefact(char* out, size_t size, cptr name, bool owner_only)
         bool seen = k_info[k].everseen;
         object_desc_spoil(out, size, &obj, true, 0);
         k_info[k].everseen = seen;
+        /* Known named weapons take the definite form in these journals.
+         * Leave unknown labels and mixed item languages alone. */
+        if (streq(ui_language(), "nb") || streq(ui_language(), "sv"))
+            item_inflect(out, size, ui_language(), "definite");
         return out;
     }
     return name;
+}
+
+/* Older notes may already contain the local item name. Inflect a copy
+ * only when a catalogued Hungarian noun is visible in the journal. */
+static cptr journal_found_item(char* out, size_t size, cptr name)
+{
+    cptr item = journal_artefact(out, size, name, false);
+    if (!streq(ui_language(), "hu")) return item;
+    if (item != out) SDL_utf8strlcpy(out, item, size);
+    hungarian_item_question_name(out, size, "accusative");
+    return out;
 }
 
 /* An archived Ring of Strength can include a material from an earlier
@@ -476,8 +495,18 @@ void character_note_format_for_hero(char* out, size_t size, cptr note,
         else if (prefix(pattern, "Encountered ") || prefix(pattern, "Destroyed ")
             || prefix(pattern, "Slew "))
         {
-            cptr monster = journal_monster(arg, true);
+            bool hu = streq(ui_language(), "hu");
+            bool with = hu && prefix(pattern, "Encountered ");
+            cptr monster = journal_monster(arg, with ? MDESC_INSTRUMENTAL : MDESC_OBJE);
+            if (hu && !monster) break;
             if (monster) value = monster;
+            if (hu && !streq(monster_language(), "hu"))
+            {
+                strnfmt(translated, sizeof(translated), ui_text(with
+                    ? "the creature %s (instrumental)" : "the creature %s (accusative)"),
+                    monster);
+                value = translated;
+            }
         }
         else if (prefix(pattern, "Varda "))
         {
@@ -491,8 +520,14 @@ void character_note_format_for_hero(char* out, size_t size, cptr note,
         }
         else
         {
-            value = ui_text(arg);
-            if (value == arg && !streq(ui_language(), "en")) break;
+            cptr key = arg;
+            if (streq(ui_language(), "hu") && prefix(pattern, "Dark Lord's summons"))
+            {
+                strnfmt(translated, sizeof(translated), "my %s", arg);
+                key = translated;
+            }
+            value = ui_text(key);
+            if (value == key && !streq(ui_language(), "en")) break;
         }
         strnfmt(out, size, ui_text(pattern), value);
         return;
@@ -508,11 +543,11 @@ void character_note_format_for_hero(char* out, size_t size, cptr note,
         {
             *from = '\0';
             strnfmt(out, size, ui_text("Found %s (from %d ft)"),
-                journal_artefact(translated, sizeof(translated), name, false), depth);
+                journal_found_item(translated, sizeof(translated), name), depth);
         }
         else
             strnfmt(out, size, ui_text("Found %s"),
-                journal_artefact(translated, sizeof(translated), name, false));
+                journal_found_item(translated, sizeof(translated), name));
         return;
     }
     if (prefix(note, "Made ") && suffix(note, " lb"))
@@ -598,8 +633,20 @@ static void journal_line(char* out, size_t size, cptr line, bool first)
             }
             else SDL_utf8strlcpy(display, ui_text(depth), sizeof(display));
             character_note_format(body, sizeof(body), end + 3);
-            strnfmt(out, size, "%.*s  %*s%s   %s", (int)(after_turn - line), line,
-                MAX(0, 8 - utf8_display_width_n(display, (int)strlen(display))), "", display, body);
+            size_t used = strnfmt(out, size, "%.*s  %*s%s   ", (int)(after_turn - line), line,
+                MAX(0, 8 - utf8_display_width_n(display, (int)strlen(display))), "", display);
+            /* Only localize the archived number columns, never a player's note. */
+            if (language_uses_nordic_articles(ui_language())
+                || streq(ui_language(), "nl") || streq(ui_language(), "hu"))
+            {
+                bool spaced = streq(ui_language(), "nb") || streq(ui_language(), "sv")
+                || streq(ui_language(), "hu");
+                char separator = spaced ? ' ' : '.';
+                for (size_t i = 1; i + 1 < used; ++i)
+                    if (out[i] == ',' && SDL_isdigit(out[i-1]) && SDL_isdigit(out[i+1]))
+                        out[i] = separator;
+            }
+            strnfcat(out, size, &used, "%s", body);
             return;
         }
     }

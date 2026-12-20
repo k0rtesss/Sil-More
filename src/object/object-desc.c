@@ -765,8 +765,13 @@ static bool item_insert(char* buf, size_t max, cptr pattern, cptr value)
     memcpy(result, pattern, prefix);
     result[prefix] = '\0';
     SDL_strlcat(result, value, sizeof(result));
+    /* A Nordic owner replaces the article but still governs the
+     * adjective, e.g. "Morgoths massive jernkrone". */
+    if (prefix && !slot[1] && language_uses_nordic_articles(item_language()))
+        item_inflect(result + prefix, sizeof(result) - prefix, item_language(), "weak");
     if (prefix && !slot[1] && (streq(item_language(), "da") || streq(item_language(), "nb")
-            || streq(item_language(), "fi") || streq(item_language(), "sv")))
+            || streq(item_language(), "fi") || streq(item_language(), "hu")
+            || streq(item_language(), "sv")))
         item_lowercase_initial(result + prefix, sizeof(result) - prefix);
     SDL_strlcat(result, slot + 1, sizeof(result));
     if (!value[0])
@@ -786,6 +791,20 @@ bool object_special_translated_name(char* buf, size_t max, int e_idx, cptr base)
  * and never expose an unidentified kind by looking up its possessed form. */
 static bool item_insert_owner(char* name, size_t size, int k_idx, cptr pattern)
 {
+    /* Hungarian marks an owner on the visible noun (Azaghâl tőre).
+     * Quoted names are labels, not possessors. */
+    if (pattern && streq(item_language(), "hu") && suffix(pattern, " #")
+        && !prefix(pattern, "„"))
+    {
+        if (item_inflect(name, size, "hu", "possessive"))
+            return item_insert(name, size, pattern, name);
+        /* A custom base may have no possessive in the catalogue. */
+        char label[1024];
+        strnfmt(label, sizeof(label), "%s (%.*s)", name,
+            (int)strlen(pattern) - 2, pattern);
+        SDL_utf8strlcpy(name, label, size);
+        return true;
+    }
     if (pattern && streq(item_language(), "tr") && suffix(pattern, " #"))
     {
         /* An identified artefact can still have an unknown base kind.
@@ -924,11 +943,15 @@ static bool object_translated_name(char* buf, size_t max, const object_type* o_p
     cptr forms = generic ? item_translation(type, false)
                          : item_entry("K", o_ptr->k_idx, false);
     char name[768];
-    if (!item_noun(name, sizeof(name), forms, o_ptr->number))
+    /* A Czech plural without a numeral is always the ordinary plural:
+     * "šípy" on its own, but "5 šípů" on a counted stack. */
+    int noun_count = !pref && o_ptr->number > 1 && streq(item_language(), "cs")
+        ? 2 : o_ptr->number;
+    if (!item_noun(name, sizeof(name), forms, noun_count))
         return false;
     /* German keeps noun capitals after a numeral. Lowercase the common
      * noun in the other complete packs before attaching authored names. */
-    if (pref && o_ptr->number != 1 && !o_ptr->name1
+    if (pref && o_ptr->number != 1 && (!o_ptr->name1 || streq(item_language(), "fi"))
         && language_has_full_translation(item_language()) && !streq(item_language(), "de"))
         item_lowercase_initial(name, sizeof(name));
 
@@ -944,7 +967,7 @@ static bool object_translated_name(char* buf, size_t max, const object_type* o_p
     if (type && streq(type, "Easter Egg") && !generic)
     {
         char egg[96];
-        if (item_noun(egg, sizeof(egg), item_translation(type, false), o_ptr->number))
+        if (item_noun(egg, sizeof(egg), item_translation(type, false), noun_count))
         {
             SDL_strlcat(name, " (", sizeof(name));
             SDL_strlcat(name, egg, sizeof(name));
@@ -983,6 +1006,12 @@ static bool object_translated_name(char* buf, size_t max, const object_type* o_p
     if (known && object_ego_prefix(o_ptr) && !object_special_translated_name(
             name, sizeof(name), object_ego_prefix(o_ptr), name))
         return false;
+    if (o_ptr->number != 1 && known && streq(item_language(), "fi")
+        && (object_ego_prefix(o_ptr) || object_ego_suffix(o_ptr)))
+        item_inflect(name, sizeof(name), "fi", "counted");
+    if (pref && o_ptr->number != 1 && known && object_ego_prefix(o_ptr)
+        && streq(item_language(), "hu"))
+        item_lowercase_initial(name, sizeof(name));
     if (pref && o_ptr->number != 1)
         object_counted_name(buf, max, o_ptr, name);
     else

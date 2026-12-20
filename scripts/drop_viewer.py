@@ -2,10 +2,8 @@
 """
 Drop Group Viewer -- shows all eligible drop groups for a given depth.
 
-Groups match the C drop system logic (drop-system-catalog.c / drop-system-selection.c):
-  - Normal items: grouped by (tval, sval) -- one group per base item type
-  - Ego items:   grouped by (ego_combo, tval, sval) -- one group per ego + base type
-  - Artefacts:   each is its own group
+Browse mode lists each base kind, affixed kind or artefact separately.
+Simulation merges eligible affixed kinds with the same affixes and depth weight.
 
 Usage:
   python drop_viewer.py [depth]          -- show groups at depth (must be 1-20+)
@@ -61,7 +59,7 @@ DROP_CAT_JEWELRY = 2
 DROP_CAT_SUPPLY  = 3
 DROP_CAT_NAMES   = ["Weapon", "Armor", "Jewelry", "Supply"]
 
-# Mirrors drop_category_for_kind() in src/drop/drop-system-catalog.c exactly.
+# Categories from src/drop_system.c.
 # TV_* and SV_* values from src/defines.h.
 _TV_ARROW     = 17
 _TV_SWORD     = 23
@@ -80,9 +78,9 @@ _TV_CROWN     = 33
 _TV_RING      = 45
 _TV_AMULET    = 40
 _TV_LIGHT     = 39
-_TV_HORN      = 66   # JEWELRY (not supply)
+_TV_HORN      = 66
 _TV_POTION    = 75
-_TV_STAFF     = 70
+_TV_STAFF     = 55
 _TV_GEM       = 56
 _TV_FOOD      = 80   # Herbs
 _TV_FLASK     = 77
@@ -100,8 +98,8 @@ _SV_SHOVEL  = 1
 _SV_MATTOCK = 3
 
 
-def get_drop_category(tval, sval=None):
-    """Mirror C drop_category_for_kind() from drop-system-catalog.c."""
+def get_drop_category(tval, sval=None, flags=()):
+    """Mirror the category rules for the base and its light alignment."""
     if tval in (_TV_ARROW, _TV_SWORD, _TV_HAFTED, _TV_POLEARM, _TV_BOW):
         return DROP_CAT_WEAPON
     if tval == _TV_DIGGING:
@@ -112,16 +110,17 @@ def get_drop_category(tval, sval=None):
     if tval in (_TV_MAIL, _TV_SOFT_ARMOR, _TV_SHIELD, _TV_CLOAK,
                 _TV_BOOTS, _TV_GLOVES, _TV_HELM, _TV_CROWN):
         return DROP_CAT_ARMOR
-    if tval in (_TV_RING, _TV_AMULET, _TV_HORN):
+    if tval in (_TV_RING, _TV_AMULET):
         return DROP_CAT_JEWELRY
     if tval == _TV_LIGHT:
-        if sval in (_SV_LIGHT_FEANORIAN, _SV_LIGHT_SILMARIL):
+        if (sval in (_SV_LIGHT_FEANORIAN, _SV_LIGHT_SILMARIL)
+                or {'NOBLE_ITEM', 'EVIL_ITEM'}.intersection(flags)):
             return DROP_CAT_JEWELRY
         if sval in (_SV_LIGHT_TORCH, _SV_LIGHT_LANTERN,
                     _SV_LIGHT_LESSER_JEWEL, _SV_LIGHT_MALLORN):
             return DROP_CAT_SUPPLY
         return None  # unknown light sval -- excluded
-    if tval in (_TV_POTION, _TV_STAFF, _TV_GEM, _TV_FOOD, _TV_FLASK):
+    if tval in (_TV_POTION, _TV_STAFF, _TV_HORN, _TV_GEM, _TV_FOOD, _TV_FLASK):
         return DROP_CAT_SUPPLY
     return None  # unknown / excluded
 
@@ -152,16 +151,18 @@ def build_drop_groups(normals, specials, dual_egos, artefacts):
     """
     groups = {}   # group_key -> record
 
-    # --- Normal items: grouped by (tval, sval) ---
+    # --- Normal items: grouped by kind ---
     for item in normals:
-        key = ('normal', item['tval'], item['sval'])
+        key = ('normal', item['k_idx'])
         if key not in groups:
             sched = item['rarity_schedule']
             groups[key] = {
                 'group_key'       : key,
                 'type'            : 'normal',
                 'name'            : item['name'],
-                'category'        : get_drop_category(item['tval'], item['sval']),
+                'category'        : (DROP_CAT_SUPPLY if item['tval'] == _TV_ARROW else
+                                     get_drop_category(item['tval'], item['sval'], item['flags'])),
+                'k_idx'           : item['k_idx'],
                 'tval'            : item['tval'],
                 'sval'            : item['sval'],
                 'rarity_schedule' : sched,
@@ -170,32 +171,30 @@ def build_drop_groups(normals, specials, dual_egos, artefacts):
                 'diff_min'        : item['difficulty'],
                 'diff_max'        : item['difficulty'],
                 'variant_count'   : 0,
+                'variant_difficulties': [],
             }
         g = groups[key]
         g['variant_count'] += 1
+        g['variant_difficulties'].append(item['difficulty'])
         if item['difficulty'] < g['diff_min']:
             g['diff_min'] = item['difficulty']
         if item['difficulty'] > g['diff_max']:
             g['diff_max'] = item['difficulty']
 
-    # --- Single ego items: grouped by (special_idx, tval, sval) ---
+    # --- Single ego items: grouped by (special_idx, k_idx) ---
     for item in specials:
-        key = ('ego', item['special_idx'], item['tval'], item['sval'])
+        key = ('ego', item['special_idx'], item['k_idx'])
         if key not in groups:
             is_pfx  = item.get('is_prefix', False)
             base_nm = item.get('base_name', clean_obj_name(item['name']))
             ego_nm  = item.get('special_name', '')
             name    = f"{ego_nm} {base_nm}" if is_pfx else f"{base_nm} {ego_nm}"
             sched   = item['rarity_schedule']
-            cat = get_drop_category(item['tval'], item['sval'])
+            cat = get_drop_category(item['tval'], item['sval'], item['flags'])
             # Mirror C add_drop_entry overrides:
             # Ego digging tools go to weapon (normals stay in supply)
             if item['tval'] == _TV_DIGGING:
                 cat = DROP_CAT_WEAPON
-            # Lesser Jewel of Grace goes to jewelry (EGO_GRACE = 75)
-            if (item['tval'] == _TV_LIGHT and item['sval'] == _SV_LIGHT_LESSER_JEWEL
-                    and item.get('special_idx') == 75):
-                cat = DROP_CAT_JEWELRY
             groups[key] = {
                 'group_key'       : key,
                 'type'            : 'ego',
@@ -212,24 +211,26 @@ def build_drop_groups(normals, specials, dual_egos, artefacts):
                 'diff_min'        : item['difficulty'],
                 'diff_max'        : item['difficulty'],
                 'variant_count'   : 0,
+                'variant_difficulties': [],
             }
         g = groups[key]
         g['variant_count'] += 1
+        g['variant_difficulties'].append(item['difficulty'])
         if item['difficulty'] < g['diff_min']:
             g['diff_min'] = item['difficulty']
         if item['difficulty'] > g['diff_max']:
             g['diff_max'] = item['difficulty']
 
-    # --- Dual ego items: grouped by (prefix_idx, suffix_idx, tval, sval) ---
+    # --- Dual ego items: grouped by (prefix_idx, suffix_idx, k_idx) ---
     for item in dual_egos:
-        key = ('dual_ego', item['prefix_idx'], item['suffix_idx'], item['tval'], item['sval'])
+        key = ('dual_ego', item['prefix_idx'], item['suffix_idx'], item['k_idx'])
         if key not in groups:
             base_nm  = item.get('base_name', '')
             pfx_nm   = item.get('prefix_name', '')
             sfx_nm   = item.get('suffix_name', '')
             name     = f"{pfx_nm} {base_nm} {sfx_nm}".strip()
             sched    = item['rarity_schedule']
-            cat = get_drop_category(item['tval'], item['sval'])
+            cat = get_drop_category(item['tval'], item['sval'], item['flags'])
             # Mirror C add_drop_entry overrides:
             # Ego digging tools go to weapon (normals stay in supply)
             if item['tval'] == _TV_DIGGING:
@@ -249,9 +250,11 @@ def build_drop_groups(normals, specials, dual_egos, artefacts):
                 'diff_min'        : item['difficulty'],
                 'diff_max'        : item['difficulty'],
                 'variant_count'   : 0,
+                'variant_difficulties': [],
             }
         g = groups[key]
         g['variant_count'] += 1
+        g['variant_difficulties'].append(item['difficulty'])
         if item['difficulty'] < g['diff_min']:
             g['diff_min'] = item['difficulty']
         if item['difficulty'] > g['diff_max']:
@@ -262,14 +265,12 @@ def build_drop_groups(normals, specials, dual_egos, artefacts):
         key = ('artefact', art.get('idx', id(art)))
         sched = art.get('rarity_schedule', [(art.get('depth', 1), art.get('rarity', 0))])
         cap = schedule_max_depth_cap_py(sched)
-        art_cat = get_drop_category(art['tval'], art['sval'])
+        flags = set(art['flags']) | _cad.get_base_flags(art['tval'], art['sval'])
+        art_cat = get_drop_category(art['tval'], art['sval'], flags)
         # Mirror C add_drop_entry overrides:
         # Artefact digging tools go to weapon
         if art['tval'] == _TV_DIGGING:
             art_cat = DROP_CAT_WEAPON
-        # Artefact lesser jewels go to jewelry
-        if art['tval'] == _TV_LIGHT and art['sval'] == _SV_LIGHT_LESSER_JEWEL:
-            art_cat = DROP_CAT_JEWELRY
         groups[key] = {
             'group_key'       : key,
             'type'            : 'artefact',
@@ -284,6 +285,7 @@ def build_drop_groups(normals, specials, dual_egos, artefacts):
             'diff_min'        : art['difficulty'],
             'diff_max'        : art['difficulty'],
             'variant_count'   : 1,
+            'variant_difficulties': [art['difficulty']],
         }
 
     return list(groups.values())
@@ -430,35 +432,26 @@ _DEFAULT_CAT_WEIGHT = 25
 
 
 def _c_merge_key(g):
-    """Compute the C equivalence key for drop_entries_share_group().
-
-    C ego rule:    same prefix + same suffix + same weight at depth.
-    C normal rule: same sval + same weight at depth.
-    C artefact rule: each artefact is its own group (unique idx).
-    """
+    """Match the C picker: base kind, artefact ID, or affixes and depth weight."""
     w     = g['weight_at_depth']
     gtype = g['type']
     if gtype == 'artefact':
         return ('artefact', g.get('idx', id(g)))
     if gtype == 'normal':
-        return ('normal', w)
+        return ('normal', g['k_idx'])
     if gtype == 'ego':
         pfx = g['special_idx'] if g.get('is_prefix') else -1
         sfx = g['special_idx'] if not g.get('is_prefix') else -1
         return ('ego', pfx, sfx, w)
     # dual_ego
-    return ('dual_ego', g['prefix_idx'], g['suffix_idx'], w)
+    return ('ego', g['prefix_idx'], g['suffix_idx'], w)
 
 
 def _merge_c_groups(glst):
-    """Merge eligible groups the way C's drop_entries_share_group() would.
+    """Merge eligible groups using the picker's depth-specific grouping rule.
 
-    Items that share the same C merge key form one group; within that group
-    the game picks uniformly (rand_int(entry_count)).
-
-    Returns a list of merged-group dicts, each adding:
-      'member_count'  -- number of original groups merged (N in the 1/N column)
-      'names'         -- list of all constituent group names
+    The simplified simulation gives each eligible stat variant equal weight
+    within its group. Track how many eligible variants belong to each base.
     """
     from collections import OrderedDict
     merged = OrderedDict()
@@ -466,16 +459,11 @@ def _merge_c_groups(glst):
         key = _c_merge_key(g)
         if key in merged:
             m = merged[key]
-            m['member_count'] += 1
-            m['names'].append(g['name'])
+            m['members'].append(g)
             m['variant_count'] += g['variant_count']
-            m['eff_diff_min'] = min(m['eff_diff_min'], g['eff_diff_min'])
-            m['eff_diff_max'] = max(m['eff_diff_max'], g['eff_diff_max'])
-            m['min_depth']    = min(m['min_depth'],    g['min_depth'])
         else:
             mg = dict(g)
-            mg['member_count'] = 1
-            mg['names'] = [g['name']]
+            mg['members'] = [g]
             merged[key] = mg
     return list(merged.values())
 
@@ -485,17 +473,11 @@ def show_drop_simulation(all_groups, depth, throw):
     Simulate a single drop at 'depth' after a difficulty roll of 'throw'.
 
     Eligible items: effective difficulty in [throw-2, throw+2].
-    Groups are merged the same way C does (same ego combo + same weight -> one group;
-    item within group chosen uniformly). The 1/N column shows this split.
+    Groups are merged by the C picker key, with a uniform draw over eligible
+    stat variants. The Within column gives each base's share of its group.
     """
     diff_lo = throw - 2
     diff_hi = throw + 2
-
-    def _eff_diff_min(g):
-        return g['diff_min'] + max(0, 2 * (g['min_depth'] - depth))
-
-    def _eff_diff_max(g):
-        return g['diff_max'] + max(0, 2 * (g['min_depth'] - depth))
 
     eligible_by_cat = _eligible_groups(all_groups, depth)
 
@@ -504,13 +486,15 @@ def show_drop_simulation(all_groups, depth, throw):
     for cat_id, glst in eligible_by_cat.items():
         kept = []
         for g in glst:
-            eff_min = _eff_diff_min(g)
-            eff_max = _eff_diff_max(g)
-            if eff_max < diff_lo or eff_min > diff_hi:
+            penalty = max(0, 2 * (g['min_depth'] - depth))
+            eligible = [d + penalty for d in g['variant_difficulties']
+                        if diff_lo <= d + penalty <= diff_hi]
+            if not eligible:
                 continue
             g2 = dict(g)
-            g2['eff_diff_min'] = eff_min
-            g2['eff_diff_max'] = eff_max
+            g2['eff_diff_min'] = min(eligible)
+            g2['eff_diff_max'] = max(eligible)
+            g2['variant_count'] = len(eligible)
             kept.append(g2)
         filtered_by_cat[cat_id] = _merge_c_groups(kept)
 
@@ -544,45 +528,38 @@ def show_drop_simulation(all_groups, depth, throw):
             continue
 
         print()
-        hdr = (f"  {'GrpWt':>6}  {'%cat':>5}  {'%drop':>5}  {'1/N':>4}  "
+        hdr = (f"  {'GrpWt':>6}  {'%cat':>5}  {'%drop':>5}  {'Within':>6}  "
                f"{'MinDp':>5}  {'EffDiff':>10}  {'Vars':>4}  "
                f"{'Type':<9}  Name")
         print(_dim(hdr))
         print(_dim("  " + "-" * (W - 2)))
 
-        glst_sorted = sorted(glst, key=lambda g: (-g['weight_at_depth'], g['names'][0]))
+        glst_sorted = sorted(glst, key=lambda g: (-g['weight_at_depth'], g['name']))
         for g in glst_sorted:
             w        = g['weight_at_depth']
-            n        = g['member_count']
             pct_grp  = 100.0 * w / total_group_w if total_group_w > 0 else 0.0
-            # P(this item) = P(cat) * P(group|cat) * P(item|group) = pct_cat * pct_grp/100 / n
-            pct_drop = pct_cat * pct_grp / 100.0 / n
-
-            ed_min_d = max(g['eff_diff_min'], diff_lo)
-            ed_max_d = min(g['eff_diff_max'], diff_hi)
-            ed_str   = f"{ed_min_d}" if ed_min_d == ed_max_d else f"{ed_min_d}-{ed_max_d}"
-
-            in_ratio = f"1/{n}" if n > 1 else "    "
-            gtype    = g['type'].replace('_', '-')
-            name     = " / ".join(g['names'])
-            max_name = W - 62
-            if len(name) > max_name:
-                name = name[:max_name - 1] + '...'
-
-            color_fn = TYPE_COLORS.get(g['type'], lambda t: t)
-            row = (f"  {w:>6}  {pct_grp:>4.1f}%  {pct_drop:>4.1f}%  {in_ratio:>4}  "
-                   f"{g['min_depth']:>5}  {ed_str:>10}  {g['variant_count']:>4}  "
-                   f"{gtype:<9}  {name}")
-            print(color_fn(row))
+            for member in sorted(g['members'], key=lambda m: m['name']):
+                count = member['variant_count']
+                pct_drop = pct_cat * pct_grp / 100.0 * count / g['variant_count']
+                in_ratio = f"{count}/{g['variant_count']}" if len(g['members']) > 1 else ""
+                ed_min_d = member['eff_diff_min']
+                ed_max_d = member['eff_diff_max']
+                ed_str = f"{ed_min_d}" if ed_min_d == ed_max_d else f"{ed_min_d}-{ed_max_d}"
+                gtype = member['type'].replace('_', '-')
+                color_fn = TYPE_COLORS.get(member['type'], lambda t: t)
+                row = (f"  {w:>6}  {pct_grp:>4.1f}%  {pct_drop:>4.1f}%  {in_ratio:>6}  "
+                       f"{member['min_depth']:>5}  {ed_str:>10}  {count:>4}  "
+                       f"{gtype:<9}  {member['name']}")
+                print(color_fn(row))
 
     print()
     print(_dim("=" * W))
     print(_dim("  %cat = P(group selected within category)  "
                "| %drop = P(this specific item from any drop)  "
-               "| 1/N = uniform selection within C-group"))
+               "| Within = eligible variants for this base / eligible variants in its group"))
     print(_dim(f"  EffDiff = difficulty within throw band [{diff_lo}, {diff_hi}]"))
-    print(_dim("  C-group merges: ego items with same ego+weight; "
-               "normal items with same sval+weight"))
+    print(_dim("  Affixed items share a group at equal depth weight. "
+               "Each plain base and artefact has its own group."))
     print(_dim("  Colors:  normal | " + _green("ego") + " | " + _cyan("dual-ego") +
                " | " + _yellow("artefact")))
     print()

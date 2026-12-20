@@ -434,7 +434,7 @@ struct ego_item_type
     byte to_pd; /* bonus protection dice */
     byte to_ps; /* bonus protection sides */
     byte max_pval; /* Maximum pval */
-    byte min_pval; /* Minimum pval (0 = use default) */
+    byte min_pval; /* Inclusive minimum contribution, including explicit zero */
 
     /* Explicit M: bonuses. min arrays store the floor, max arrays the ceiling. */
     s16b stat_bonus_min[A_MAX];

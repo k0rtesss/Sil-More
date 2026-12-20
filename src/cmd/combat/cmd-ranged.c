@@ -13,6 +13,17 @@
 #include "metarun.h"
 #include "ui/question.h"
 
+/* Projectile sentences supply a possessive ("tu flecha", "votre flèche").
+ * Keep inventory headings and names in other languages as authored. */
+static void ranged_log_item(char* name, size_t size, const object_type* item,
+    int mode)
+{
+    object_desc(name, size, item, false, mode);
+    if ((streq(log_language(), "es") || streq(log_language(), "fr"))
+        && streq(item_language(), log_language()))
+        item_lowercase_initial(name, size);
+}
+
 static void report_shot_effect(cptr format, const monster_type* m_ptr)
 {
     char m_poss[MONSTER_DESC_SIZE];
@@ -45,8 +56,13 @@ static void report_power_throw_attack(cptr format, cptr weapon, bool hit,
     else
     {
         cptr target_name = prefix(target, "the ") ? target + 4 : log_text(target);
-        strnfmt(localized, sizeof(localized), display_format, weapon,
-            log_text(verb), target_name);
+        /* The Turkish sentence ends in the verb, after the target. */
+        if (streq(log_language(), "tr"))
+            log_format(localized, sizeof(localized), display_format, weapon,
+                target_name, log_text(verb));
+        else
+            log_format(localized, sizeof(localized), display_format, weapon,
+                log_text(verb), target_name);
         msg_print_localized(english, localized);
     }
 }
@@ -683,7 +699,7 @@ void do_cmd_fire(int quiver)
     }
 
     /* Describe the object */
-    object_desc(o_name, sizeof(o_name), i_ptr, false, 3);
+    ranged_log_item(o_name, sizeof(o_name), i_ptr, 3);
 
     /* Skirmishing makes the shot a half-energy action after movement. */
     if (p_ptr->active_ability[S_ARC][ARC_SKIRMISHING]
@@ -1066,8 +1082,10 @@ void do_cmd_fire(int quiver)
                     {
                         char m_name[MONSTER_DESC_SIZE];
 
-                        /* Get "the monster" or "it" */
-                        monster_desc(m_name, sizeof(m_name), m_ptr, MDESC_OBJE);
+                        /* Piercing, tearing and hitting use different cases. */
+                        int target_case = pierce ? 0
+                            : deadly_hail_bonus ? MDESC_PARTITIVE : MDESC_ILLATIVE;
+                        monster_desc(m_name, sizeof(m_name), m_ptr, MDESC_OBJE | target_case);
 
                         // determine the punctuation for the attack ("...", ".",
                         // "!" etc)
@@ -1235,6 +1253,7 @@ void do_cmd_fire(int quiver)
                                 || object_known_p(o_ptr) || noticed_radiance;
                             if (m_ptr->ml && known_radiance)
                             {
+                                monster_desc(m_name, sizeof(m_name), m_ptr, 0);
                                 msg_format("%^s contorts as the shining arrow "
                                            "strikes it!",
                                     m_name);
@@ -1347,7 +1366,7 @@ void do_cmd_fire(int quiver)
             char j_short_name[OBJECT_DESC_LOG_SIZE];
             char j_full_name[OBJECT_DESC_LOG_SIZE];
 
-            object_desc(j_short_name, sizeof(j_short_name), j_ptr, false, 0);
+            object_desc_log_phrase(j_short_name, sizeof(j_short_name), j_ptr, false, 0);
             object_aware(j_ptr);
             object_known(j_ptr);
             object_desc(j_full_name, sizeof(j_full_name), j_ptr, true, 3);
@@ -1677,7 +1696,7 @@ static bool thrown_potion_effects(object_type* o_ptr, int center_y, int center_x
 
         object_aware(o_ptr);
         object_known(o_ptr);
-        object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+        object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, true, 3);
         msg_format("You threw %s.", o_name);
         p_ptr->notice |= PN_COMBINE | PN_REORDER;
         p_ptr->window |= PW_INVEN | PW_EQUIP | PW_PLAYER_0;
@@ -2254,7 +2273,7 @@ void do_cmd_throw(bool automatic)
         if (r_ptr->flags1 & (RF1_PEACEFUL))
         {
             char m_name[MONSTER_DESC_SIZE];
-            monster_desc(m_name, sizeof(m_name), m_ptr, MDESC_OBJE);
+            monster_desc(m_name, sizeof(m_name), m_ptr, MDESC_OBJE | MDESC_PARTITIVE);
 
             msg_format("You stop before you hit %s.", m_name);
 
@@ -2395,7 +2414,7 @@ void do_cmd_throw(bool automatic)
     }
 
     /* Description */
-    object_desc(o_name, sizeof(o_name), i_ptr, false, 3);
+    ranged_log_item(o_name, sizeof(o_name), i_ptr, 3);
 
     /* Find the color and symbol for the object for throwing */
     u16b missile = thrown_item_pict(i_ptr);
@@ -2578,12 +2597,10 @@ void do_cmd_throw(bool automatic)
 
             if (power_throw_hit && !(r_ptr->flags1 & (RF1_PEACEFUL)))
             {
-                object_desc(thrown_weapon_name, sizeof(thrown_weapon_name),
-                    i_ptr, false, 0);
-                object_desc(melee_weapon_name, sizeof(melee_weapon_name),
-                    melee_o_ptr, false, 0);
+                ranged_log_item(thrown_weapon_name, sizeof(thrown_weapon_name), i_ptr, 0);
+                ranged_log_item(melee_weapon_name, sizeof(melee_weapon_name), melee_o_ptr, 0);
                 monster_desc(power_throw_target_name,
-                    sizeof(power_throw_target_name), m_ptr, MDESC_OBJE);
+                    sizeof(power_throw_target_name), m_ptr, MDESC_OBJE | MDESC_ILLATIVE);
                 msg_format("Power Throw! You hurl your %s, then strike with "
                            "your %s.",
                     thrown_weapon_name, melee_weapon_name);
@@ -2657,8 +2674,8 @@ void do_cmd_throw(bool automatic)
                         m_ptr, false, &melee_attack_die, &melee_evasion_die);
                     if (melee_hit_result > 0)
                     {
-                        object_desc(melee_weapon_name,
-                            sizeof(melee_weapon_name), melee_o_ptr, false, 0);
+                        ranged_log_item(melee_weapon_name,
+                            sizeof(melee_weapon_name), melee_o_ptr, 0);
                         msg_format(
                             "Your wielded %s strikes true.",
                             melee_weapon_name);
@@ -2855,7 +2872,7 @@ void do_cmd_throw(bool automatic)
                     /* Message */
                     if (!power_throw_hit)
                     {
-                        monster_desc(m_name, sizeof(m_name), m_ptr, MDESC_OBJE);
+                        monster_desc(m_name, sizeof(m_name), m_ptr, MDESC_OBJE | MDESC_ILLATIVE);
                         if (thrown_hit && melee_hit)
                         {
                             msg_format("You strike %s as the %s hits%s",

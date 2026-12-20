@@ -14,6 +14,9 @@ static bool record_character;
 static bool check_character_command;
 static cptr character_locale;
 static char character_text[32768];
+static SDL_FRect character_text_rects[512];
+static int character_text_rect_count;
+static SDL_FRect character_timer_bar;
 static void check_character_frame(void);
 
 static void record_character_text(cptr text, int width, int height,
@@ -30,6 +33,8 @@ static void record_character_text(cptr text, int width, int height,
         SDL_FRect shortcut = sdl_menu_font_button_bounds();
         fixture_assert(!SDL_HasRectIntersectionFloat(target, &shortcut));
     }
+    fixture_assert(character_text_rect_count < N_ELEMENTS(character_text_rects));
+    character_text_rects[character_text_rect_count++] = *target;
     SDL_strlcat(character_text, text, sizeof(character_text));
     SDL_strlcat(character_text, "\n", sizeof(character_text));
 }
@@ -99,6 +104,28 @@ static void check_character_hits(bool* seen)
                 character_sheet_format_vital_description(item->source_label,
                     full, sizeof(full));
                 fixture_assert(streq(hit->desc, full));
+                if (streq(item->source_label, "Minimum depth progress")
+                    && character_timer_bar.w > 0) {
+                    SDL_FRect panel;
+                    fixture_assert(sdl_char_sheet_panel_rect("Vitals", &panel));
+                    float right = panel.x;
+                    for (int k = 0; k < character_text_rect_count; k++) {
+                        SDL_FRect r = character_text_rects[k];
+                        /* Only compare the text in the other Vitals rows. */
+                        if (r.x >= panel.x && r.x < panel.x + panel.w
+                            && r.y >= panel.y + hit->rect.h - 1
+                            && r.y < panel.y + panel.h
+                            && fabsf(r.y - hit->rect.y) > 1)
+                            right = MAX(right, r.x + r.w);
+                    }
+                    float bar_right = character_timer_bar.x + character_timer_bar.w;
+                    if (bar_right > right + 1)
+                        fprintf(stderr, "%s %dx%d timer ends at %.1f, widest row at %.1f\n",
+                            character_locale, fixture_width, fixture_height,
+                            bar_right, right);
+                    fixture_assert(bar_right <= right + 1);
+                    fixture_assert(fabsf(hit->rect.x + hit->rect.w - bar_right) < 1);
+                }
                 if (!seen[j] && language_is_cjk(character_locale)
                     && streq(item->source_label, "Health")) {
                     check_character_tooltip(hit->desc);
@@ -134,9 +161,13 @@ static void check_character_frame(void)
     record_character = true;
     for (int page = 0; ; page++) {
         g_sdl_character_sheet_screen.debug_page = page;
+        character_text_rect_count = 0;
+        SDL_zero(character_timer_bar);
         fixture_assert(sdl_render_current_window_frame());
+        if (!big)
+            fixture_assert(character_timer_bar.w > 0);
         check_character_hits(seen);
-        if (streq(character_locale, "ru") && !preview && page == 0)
+        if (streq(ui_language(), "ru") && !preview && page == 0)
             capture("character-ru");
         if (!big || page + 1 >= g_sdl_character_sheet_screen.debug_page_count)
             break;
@@ -337,6 +368,14 @@ static void check_character_localization(void)
             check_character_command = false;
             char text[sizeof(character_text)];
             normalize_character_text(character_text, text, sizeof(text));
+            if (streq(character_locale, "tr")) {
+                char grouped[32];
+                ui_grouped_number(grouped, sizeof(grouped), 1234567);
+                fixture_assert(streq(grouped, "1.234.567"));
+                fixture_assert(strstr(character_text, "0,0 / 100,0"));
+                fixture_assert(strstr(character_text, "%100"));
+                if (big) fixture_assert(strstr(character_text, "%0"));
+            }
             const cptr* expected = big ? big_font : normal;
             int count = big ? N_ELEMENTS(big_font) : N_ELEMENTS(normal);
             for (int j = 0; j < count; j++)
@@ -365,7 +404,7 @@ static void check_character_localization(void)
      * biographies in both the regular and paged layouts. */
     ui_set_language("en");
     p_ptr->pcharacter = 1;
-    const char* samples[] = { "ru", "ja", "zh", "ko" };
+    const char* samples[] = { "ru", "ja", "zh", "ko", "tr" };
     for (size_t i = 0; i < N_ELEMENTS(samples); i++) {
         character_locale = samples[i];
         character_set_language(character_locale);
@@ -381,10 +420,14 @@ static void check_character_localization(void)
             char text[sizeof(character_text)];
             normalize_character_text(character_text, text, sizeof(text));
             check_character_label(text, title);
-            /* Ignore headings and navigation between pages. Every wrapped
-             * line of the biography must appear in order, through its end. */
+            /* A wrapped title may end with the first word of the story
+             * (e.g. Fëanor above Fëanor’un). Start at the Background page
+             * in the paged layout, then check every line through the end. */
+            char* history = big ? strstr(character_text, "\nBackground\n")
+                                : character_text;
+            fixture_assert(history);
             cptr remaining = story;
-            for (char* line = strtok(character_text, "\n"); line && *remaining;
+            for (char* line = strtok(history, "\n"); line && *remaining;
                  line = strtok(NULL, "\n")) {
                 while (*remaining == ' ') remaining++;
                 size_t len = strlen(line);
@@ -411,6 +454,11 @@ def main():
     index = screens.index(render, start)
     screens = (screens[:index]
                + "record_character_text(text, text_w, text_h, &src, &dst);\n    "
+               + screens[index:])
+    start = screens.index("float sdl_char_sheet_draw_labeled_line(")
+    index = screens.index("SDL_RenderFillRect(g_state.renderer, &bg);", start)
+    screens = (screens[:index]
+               + "if (record_character) character_timer_bar = bg;\n            "
                + screens[index:])
     # SDL already includes the unguarded externs.h declarations.
     birth = (fixture.ROOT / "src/birth/birth-internal.h").read_text(

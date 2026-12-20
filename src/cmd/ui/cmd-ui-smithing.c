@@ -1,4 +1,5 @@
 #include "angband.h"
+#include "object/object-affix.h"
 #include "object/object-desc.h"
 #include "ui/ui-language.h"
 #include "ui/character-dump.h"
@@ -158,6 +159,13 @@ static struct {
     bool active, effects;
 } smith_description;
 
+/* A complete work order needs no link. On the shortest sheets an
+ * incomplete order uses the action strip if it has no room for the link. */
+static struct {
+    bool incomplete;
+    int row;
+} smith_bill_link;
+
 static void smith_show_description(void);
 
 static int smith_ui_term_wid(void)
@@ -276,7 +284,7 @@ static void smith_ui_fit_text(char* buf, size_t buflen, cptr text, int width)
 static void smith_ui_fill_row(int col, int row, int width, byte attr);
 
 static void smith_ui_draw_fitted(int col, int row, int width, byte attr,
-    cptr text, bool erase)
+    cptr text, bool erase, bool align_right)
 {
     char fitted[256];
 
@@ -291,24 +299,28 @@ static void smith_ui_draw_fitted(int col, int row, int width, byte attr,
     if (erase)
         Term_erase(col, row, width);
 #ifdef USE_SDL
-    /* Section captions that fit the terminal retain Smithing's story face
-     * and divider. Longer ones use the same grid as the items below them. */
+    /* With the default font, keep section captions in the backing grid
+     * when they fit so the presenter can add the decorative rule. */
     bool heading = attr == TERM_WHITE + TERM_SHADE;
-    if (smith_grid_text && utf8_has_non_ascii(fitted)
-        && (!heading || (int)strlen(fitted) > width)
-        && sdl_menu_grid_text_add(col, row, heading ? TERM_L_BLUE : attr, fitted))
+    if (smith_grid_text && *fitted
+        && (get_sdl_smithing_story_font() || (utf8_has_non_ascii(fitted)
+            && (!heading || (int)strlen(fitted) > width)))
+        && sdl_menu_grid_text_add_aligned(col, row, heading ? TERM_L_BLUE : attr,
+            fitted, align_right))
     {
         if (erase && attr >= TERM_UI_SELECTED)
             smith_ui_fill_row(col, row, smith_text_width(fitted), attr);
         return;
     }
+#else
+    (void)align_right;
 #endif
     Term_putstr(col, row, width, attr, fitted);
 }
 
 static void smith_ui_put_fitted(int col, int row, int width, byte attr, cptr text)
 {
-    smith_ui_draw_fitted(col, row, width, attr, text, true);
+    smith_ui_draw_fitted(col, row, width, attr, text, true, false);
 }
 
 static void smith_ui_build_object_stats(char* stats, size_t stats_size,
@@ -447,9 +459,9 @@ static bool smith_ui_take_click_action(int* choice, int* action)
 {
     if (!ui_menu_click_take_action(choice, action))
         return false;
-    if (*choice == SMITH_CLICK_CALC)
+    if (*choice == SMITH_CLICK_CALC && *action != UI_MENU_CLICK_SECONDARY)
     {
-        if (*action != UI_MENU_CLICK_HOVER)
+        if (*action == UI_MENU_CLICK_PRIMARY)
             smith_show_cost_details();
         *choice = 0;
         *action = UI_MENU_CLICK_HOVER;
@@ -1196,24 +1208,24 @@ static void smithing_set_protection_combo(object_type* o_ptr, int combo_idx)
     o_ptr->ps = smithing_amulet_protection_combos[combo_idx].ps;
 }
 
-/*
- * Determines the maximum legal pval for an item.
- * Uses data-driven max_pval from object.txt R: lines, ego sums,
- * and the artifice table for custom artefacts.
- */
+/* When an affix introduces a scalar property, the kind's unrelated
+ * stat and skill values stay in their own fields. */
+static bool smith_pval_uses_kind(const object_type* item)
+{
+    return item->name1 || object_pval_uses_component(object_pval_flags1(item),
+        object_kind_pval_flags1(&k_info[item->k_idx]));
+}
+
 int pval_max(void)
 {
     object_kind* k_ptr = &k_info[smith_o_ptr->k_idx];
-    u32b f1, f2, f3;
     int max_pval_sum = 0;
-    int max_pval_min_inc = 0;
 
-    object_flags(smith_o_ptr, &f1, &f2, &f3);
     smithing_ego_bonus_sums(
-        smith_o_ptr, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &max_pval_sum, &max_pval_min_inc);
+        smith_o_ptr, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &max_pval_sum, NULL);
 
     /* Start with the data-driven max from R: line */
-    int pval = k_ptr->max_pval;
+    int pval = smith_pval_uses_kind(smith_o_ptr) ? k_ptr->max_pval : 0;
 
     /* Artefact bonus from the centralized artifice table */
     if (smith_o_ptr->name1)
@@ -1222,17 +1234,7 @@ int pval_max(void)
         pval += al->pval_bonus;
     }
 
-    /* Ego items have pvals limited by their 'special.txt' C: entries. */
-    if (cursed_p(smith_o_ptr))
-    {
-        pval -= max_pval_min_inc;
-    }
-    else
-    {
-        pval += max_pval_sum;
-    }
-
-    return (pval);
+    return pval + max_pval_sum;
 }
 
 /*
@@ -1242,30 +1244,10 @@ int pval_max(void)
 int pval_min(void)
 {
     object_kind* k_ptr = &k_info[smith_o_ptr->k_idx];
-    int base_min = k_ptr->pval;
-
-    /* Check both prefix and suffix egos for min_pval requirements */
-    byte egos[2] = { object_ego_prefix(smith_o_ptr), object_ego_suffix(smith_o_ptr) };
-    for (int i = 0; i < 2; i++)
-    {
-        byte e_idx = egos[i];
-        if (!e_idx)
-            continue;
-
-        ego_item_type* e_ptr = &e_info[e_idx];
-        if (e_ptr->min_pval > 0)
-        {
-            /* Ego requires a minimum pval contribution */
-            base_min += e_ptr->min_pval;
-        }
-        else if (e_ptr->max_pval > 0)
-        {
-            /* Default: at least +1 pval when ego grants pval */
-            base_min += 1;
-        }
-    }
-
-    return base_min;
+    int increase = 0;
+    smithing_ego_bonus_sums(
+        smith_o_ptr, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &increase);
+    return (smith_pval_uses_kind(smith_o_ptr) ? k_ptr->pval : 0) + increase;
 }
 
 static void smithing_ego_bonus_sums(const object_type* o_ptr,
@@ -1302,36 +1284,21 @@ static void smithing_ego_bonus_sums(const object_type* o_ptr,
         int max_evn = (int)(int8_t)e_ptr->max_evn;
         int to_ps = (int)(int8_t)e_ptr->to_ps;
 
-        if (max_att)
-        {
-            if (max_att_sum) *max_att_sum += max_att;
-            if (max_att_min_inc)
-                (*max_att_min_inc) += (max_att > 0) ? 1 : -1;
-        }
-        if (to_ds)
-        {
-            if (to_ds_sum) *to_ds_sum += to_ds;
-            if (to_ds_min_inc)
-                (*to_ds_min_inc) += (to_ds > 0) ? 1 : -1;
-        }
-        if (max_evn)
-        {
-            if (max_evn_sum) *max_evn_sum += max_evn;
-            if (max_evn_min_inc)
-                (*max_evn_min_inc) += (max_evn > 0) ? 1 : -1;
-        }
-        if (to_ps)
-        {
-            if (to_ps_sum) *to_ps_sum += to_ps;
-            if (to_ps_min_inc)
-                (*to_ps_min_inc) += (to_ps > 0) ? 1 : -1;
-        }
+        if (max_att_sum) *max_att_sum += ego_bonus_max(max_att);
+        if (max_att_min_inc) *max_att_min_inc += ego_bonus_min(max_att);
+        if (to_ds_sum) *to_ds_sum += ego_bonus_max(to_ds);
+        if (to_ds_min_inc) *to_ds_min_inc += ego_bonus_min(to_ds);
+        if (max_evn_sum) *max_evn_sum += ego_bonus_max(max_evn);
+        if (max_evn_min_inc) *max_evn_min_inc += ego_bonus_min(max_evn);
+        if (to_ps_sum) *to_ps_sum += ego_bonus_max(to_ps);
+        if (to_ps_min_inc) *to_ps_min_inc += ego_bonus_min(to_ps);
 
-        if (e_ptr->max_pval > 0)
+        if ((max_pval_sum || max_pval_min_inc) && e_ptr->max_pval > 0
+            && object_pval_uses_component(object_pval_flags1(o_ptr),
+                ego_item_pval_flags1(e_ptr)))
         {
             if (max_pval_sum) *max_pval_sum += e_ptr->max_pval;
-            if (max_pval_min_inc)
-                (*max_pval_min_inc) += (e_ptr->min_pval > 0) ? e_ptr->min_pval : 1;
+            if (max_pval_min_inc) *max_pval_min_inc += e_ptr->min_pval;
         }
     }
 }
@@ -1404,7 +1371,9 @@ bool melt_metal_item(int item_num)
                 char o_name[OBJECT_DESC_LOG_SIZE];
                 char prompt[1024];
 
-                object_desc(o_name, sizeof(o_name), o_ptr, false, 4);
+                object_desc(o_name, sizeof(o_name), o_ptr, streq(ui_language(), "hu"), 4);
+                if (streq(ui_language(), "hu"))
+                    hungarian_item_question_name(o_name, sizeof(o_name), "accusative");
                 strnfmt(prompt, sizeof(prompt), ui_text("Melt %s down? "), o_name);
                 if (!get_check(prompt))
                     return (false);
@@ -2538,7 +2507,6 @@ enum {
 enum {
     SMITH_EDITOR_TAB = 33100,
     SMITH_EDITOR_INSPECT = 33110,
-    SMITH_EDITOR_COSTS,
     SMITH_EDITOR_CRAFT,
     SMITH_EDITOR_APPLY,
     SMITH_EDITOR_REMOVE,
@@ -2596,7 +2564,8 @@ static smith_sheet_layout smith_sheet_geometry(void)
 #ifdef USE_SDL
     /* Every sheet measures its tabs and fields before smith_sheet_begin().
      * Start a fresh overlay at the current modal depth before measuring. */
-    smith_grid_text = sdl_menu_grid_text_reset(!streq(ui_language(), "en")
+    smith_grid_text = sdl_menu_grid_text_reset(get_sdl_smithing_story_font()
+        || !streq(ui_language(), "en")
         || !streq(item_language(), "en") || !streq(ability_language(), "en"));
 #endif
     int width = smith_ui_term_wid();
@@ -2644,6 +2613,8 @@ static void smith_sheet_begin(const smith_sheet_layout* sheet, bool root)
     bool show_status = status_x + smith_text_width(location) + 17 <= end;
 
     smith_description.active = false;
+    smith_bill_link.incomplete = false;
+    smith_bill_link.row = -1;
     sdl_smithing_artwork_clear();
     Term_clear();
     ui_menu_click_begin();
@@ -2651,9 +2622,10 @@ static void smith_sheet_begin(const smith_sheet_layout* sheet, bool root)
     ui_scroll_area_clear();
     if (root)
         ui_menu_click_set_touch_exit_button(true);
+    int title_end = show_status ? status_x - 1 : end;
     sdl_smithing_sheet_set(sheet->tabs + sheet->tab_rows - 1, sheet->body, sheet->divider,
-        sheet->divider >= 0 ? -1 : sheet->summary, sheet->footer);
-    int title_width = (show_status ? status_x - 1 : end) - x;
+        sheet->divider >= 0 ? -1 : sheet->summary, sheet->footer, title_end);
+    int title_width = title_end - x;
     /* The story-font renderer recognises the title in the backing grid. */
     if (smith_grid_text && (int)strlen(title) <= title_width)
         Term_putstr(x, y, title_width, TERM_L_WHITE, title);
@@ -2741,7 +2713,7 @@ static int smith_sheet_flow_tabs(const smith_sheet_layout* sheet, const cptr* na
             if (first_id > 0 || selected >= 0)
             {
                 smith_ui_draw_fitted(x, row, length,
-                    i == selected ? TERM_L_BLUE : TERM_L_WHITE, line, false);
+                    i == selected ? TERM_L_BLUE : TERM_L_WHITE, line, false, false);
                 if (first_id > 0) ui_menu_click_add(first_id + i, x, row, length);
             }
             while (isspace((unsigned char)*rest)) rest++;
@@ -2810,7 +2782,7 @@ static void smith_sheet_tabs(const smith_sheet_layout* sheet, const cptr* names,
         if (w <= 0)
             break;
         smith_ui_draw_fitted(x + pad, sheet->tabs, w - pad,
-            i == selected ? TERM_L_BLUE : TERM_L_WHITE, label, false);
+            i == selected ? TERM_L_BLUE : TERM_L_WHITE, label, false, false);
         if (first_id > 0) ui_menu_click_add(first_id + i, x, sheet->tabs, w);
         x += w + 1;
         letters -= text_width;
@@ -2854,7 +2826,7 @@ static void smith_sheet_draw_action_row(const smith_sheet_layout* sheet,
             : actions[i].attr;
         if (attr >= TERM_UI_SELECTED) smith_ui_fill_row(x, row, w, attr);
         smith_ui_draw_fitted(x + pad, row, w - pad, attr,
-            actions[i].label, false);
+            actions[i].label, false, false);
         ui_menu_click_add(actions[i].id, x, row, w);
         x += w + 1;
         letters -= text_width;
@@ -2868,9 +2840,8 @@ static void smith_sheet_actions(const smith_sheet_layout* sheet,
     {
         for (int i = 0; i < count; i++)
         {
-            if (actions[i].id != SMITH_CLICK_BACK)
-                ui_menu_click_add_touch_button(actions[i].id, actions[i].label,
-                    actions[i].attr == TERM_SLATE ? TERM_L_DARK : TERM_DARK);
+            ui_menu_click_add_touch_button(actions[i].id, actions[i].label,
+                actions[i].attr == TERM_SLATE ? TERM_L_DARK : TERM_DARK);
         }
         if (!ui_menu_click_touch_exit_button_active())
             ui_menu_click_add_touch_button(SMITH_CLICK_BACK, ui_text("Back"), TERM_DARK);
@@ -2886,6 +2857,30 @@ static void smith_sheet_actions(const smith_sheet_layout* sheet,
             sheet->footer + row);
         first += entries;
     }
+}
+
+/* Draw the link in the order, or return the action the caller adds to its footer. */
+static bool smith_sheet_bill_action(const smith_sheet_layout* sheet,
+    smith_sheet_action* action, bool focused)
+{
+    if (!smith_bill_link.incomplete) return false;
+    cptr label = ui_text("See full bill");
+    if (smith_bill_link.row < 0)
+    {
+        *action = (smith_sheet_action){ SMITH_CLICK_CALC, ui_text("Costs"), TERM_WHITE };
+        return true;
+    }
+
+    int x = (sheet->divider >= 0 ? sheet->divider : 0) + sheet->margin;
+    int width = MIN(sheet->width - sheet->margin - x, 43);
+    if (smith_text_width(label) > width) label = ui_text("Costs");
+    int row = smith_bill_link.row;
+    int length = MIN(width, smith_text_width(label));
+    byte attr = focused ? TERM_UI_SELECTED + TERM_L_BLUE : TERM_L_BLUE;
+    if (focused) smith_ui_fill_row(x, row, length, attr);
+    smith_ui_draw_fitted(x, row, length, attr, label, false, false);
+    ui_menu_click_add(SMITH_CLICK_CALC, x, row, width);
+    return false;
 }
 
 static void smith_sheet_navigation(const smith_sheet_layout* sheet, bool root,
@@ -2918,7 +2913,7 @@ static void smith_sheet_navigation(const smith_sheet_layout* sheet, bool root,
     int width = sheet->width - sheet->margin;
 #ifdef USE_SDL
     char fitted[256];
-    if (smith_grid_text && utf8_has_non_ascii(text))
+    if (smith_grid_text && (get_sdl_smithing_story_font() || utf8_has_non_ascii(text)))
     {
         smith_ui_fit_text(fitted, sizeof(fitted), text, width);
         if (sdl_menu_grid_text_add(sheet->margin, row, TERM_SLATE, fitted))
@@ -2946,9 +2941,9 @@ static void smith_sheet_field(int x, int row, int width, cptr label, cptr value,
     int label_min = MIN(smith_text_width(label), MAX(3, width / 2));
     int value_width = MIN(MAX(0, width - label_min - (label_min > 0)), smith_text_width(value));
     int label_width = MAX(0, width - value_width - (label_min > 0 && value_width > 0));
-    smith_ui_draw_fitted(x, row, label_width, label_attr, label, false);
+    smith_ui_draw_fitted(x, row, label_width, label_attr, label, false, false);
     smith_ui_draw_fitted(x + width - value_width, row, value_width, value_attr,
-        value, false);
+        value, false, true);
 }
 
 typedef struct {
@@ -3096,7 +3091,7 @@ static void smith_sheet_heading(const smith_sheet_layout* sheet, cptr title,
         if (!smith_ui_wrap_next(&title, sheet->list_width, line, sizeof(line)))
             break;
         smith_ui_draw_fitted(sheet->margin, row++, sheet->list_width,
-            TERM_WHITE + TERM_SHADE, line, false);
+            TERM_WHITE + TERM_SHADE, line, false, false);
         while (isspace((unsigned char)*title)) title++;
     }
     smith_sheet_field(sheet->margin, row, sheet->list_width, title,
@@ -3135,7 +3130,7 @@ static void smith_sheet_choice(const smith_sheet_layout* sheet,
     if (layout.shortcut_width)
     {
         char key[4] = { (char)('a' + shortcut), ')', 0 };
-        smith_ui_draw_fitted(col, row, 2, selected ? attr : TERM_SLATE, key, false);
+        smith_ui_draw_fitted(col, row, 2, selected ? attr : TERM_SLATE, key, false, false);
         col += layout.shortcut_width;
     }
     if (icon)
@@ -3177,7 +3172,7 @@ static void smith_sheet_choice(const smith_sheet_layout* sheet,
         }
         else if (rest && smith_ui_wrap_next(&rest, layout.text_width, first, sizeof(first)))
         {
-            smith_ui_draw_fitted(col, row++, layout.text_width, attr, first, false);
+            smith_ui_draw_fitted(col, row++, layout.text_width, attr, first, false, false);
             while (isspace((unsigned char)*rest)) rest++;
             if (selected) smith_ui_fill_row(x, row, layout.width, attr);
             label = rest;
@@ -3253,14 +3248,13 @@ static void smith_show_description(void)
         smith_sheet_caption(&sheet, name);
         int max_top = smith_description_viewport(sheet.margin, sheet.body, width,
             sheet.footer, &top, false);
-        smith_sheet_action actions[3];
+        smith_sheet_action actions[2];
         int count = 0;
         if (max_top)
         {
             actions[count++] = (smith_sheet_action){ DESC_PREVIOUS, ui_text("Previous"), top ? TERM_WHITE : TERM_SLATE };
             actions[count++] = (smith_sheet_action){ DESC_NEXT, ui_text("Next"), top < max_top ? TERM_WHITE : TERM_SLATE };
         }
-        actions[count++] = (smith_sheet_action){ SMITH_CLICK_BACK, ui_text("Back"), TERM_L_BLUE };
         smith_sheet_actions(&sheet, actions, count, 0);
         smith_sheet_navigation(&sheet, false, NULL, false);
         Term_fresh();
@@ -3382,8 +3376,8 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
     smith_field_text charges = { ui_text("Forge uses"),
         smith_ui_detail_paid ? ui_text("Paid") : use_count };
     int charge_rows = smith_sheet_field_rows(charges, measure);
-    /* Protect difficulty, charges and turns, plus a link each for the
-     * remaining costs and the description, before expanding the preview. */
+    /* Protect difficulty, charges, turns and the description before
+     * expanding the preview. An incomplete bill also gets its own link. */
     int item_end = sheet->footer - (2 + charge_rows) - 1 - smith_description.active;
     byte name_attr = item->name1 ? TERM_YELLOW : object_has_ego(item) ? TERM_L_BLUE : TERM_WHITE;
     if (name_mode == SMITH_NAME_EDITABLE) name_attr = TERM_L_BLUE;
@@ -3437,7 +3431,11 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
     else if (y + 1 < sheet->footer)
     {
         int rows = charge_rows;
-        if (y + rows >= sheet->footer) rows = 1;
+        if (y + rows >= sheet->footer)
+        {
+            rows = 1;
+            smith_bill_link.incomplete = true;
+        }
         for (int i = 0; i < rows; i++)
         {
             char wrapped[180];
@@ -3447,6 +3445,8 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
         }
         smith_sheet_field(x, y++, measure, ui_text("Turns"), format("%d", turns), TERM_WHITE, TERM_VIOLET);
     }
+    else
+        smith_bill_link.incomplete = true;
 
     int room = sheet->footer - y;
     int detail_rows = smith_description.effects ? 5 : room >= 4 ? 3 : 2;
@@ -3455,21 +3455,15 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
     smith_bill_line extra[SMITH_BILL_EXTRAS_MAX];
     int n = smith_bill_extras(cost, smith_ui_detail_reforge && !smith_ui_detail_paid
         && !p_ptr->active_ability[S_SMT][SMT_REPAIR], extra);
-    for (int i = 0; i < n && y < extra_end; i++)
+    int i = 0;
+    for (; i < n && y < extra_end; i++)
     {
         const smith_bill_line* line = &extra[i];
         int label_width = smith_text_width(line->label);
         int value_width = smith_text_width(line->value);
         int rows = label_width + value_width + 1 <= measure ? 1 : 2;
-        if (label_width > measure || value_width > measure
-            || y + rows + (i + 1 < n) > extra_end)
-        {
-            cptr link = ui_text("See full bill");
-            if (smith_text_width(link) > measure) link = ui_text("Costs");
-            smith_ui_put_fitted(x, y, measure, TERM_L_BLUE, link);
-            ui_menu_click_add(SMITH_CLICK_CALC, x, y++, measure);
+        if (label_width > measure || value_width > measure || y + rows > extra_end)
             break;
-        }
         byte attr = line->requirement ? TERM_L_RED : TERM_YELLOW;
         if (rows == 1)
             smith_sheet_field(x, y++, measure, line->label, line->value,
@@ -3477,10 +3471,13 @@ static void smith_sheet_order_with_effects(const smith_sheet_layout* sheet,
         else
         {
             smith_ui_put_fitted(x, y++, measure, TERM_WHITE, line->label);
-            smith_ui_put_fitted(x + measure - value_width, y++, value_width,
-                attr, line->value);
+            smith_ui_draw_fitted(x + measure - value_width, y++, value_width,
+                attr, line->value, true, true);
         }
     }
+    smith_bill_link.incomplete |= i < n;
+    if (smith_bill_link.incomplete && y < sheet->footer)
+        smith_bill_link.row = y++;
     if (smith_description.active && y < sheet->footer)
     {
         smith_description.rows = sheet->footer - y - 1;
@@ -3599,14 +3596,13 @@ static void smith_show_cost_details(void)
             smith_sheet_stock(x, sheet.body, MIN(sheet.width - x - sheet.margin, 43),
                 sheet.footer);
         }
-        smith_sheet_action actions[3];
+        smith_sheet_action actions[2];
         int n = 0;
         if (max_top)
         {
             actions[n++] = (smith_sheet_action){ BILL_PREVIOUS, ui_text("Previous"), top ? TERM_WHITE : TERM_SLATE };
             actions[n++] = (smith_sheet_action){ BILL_NEXT, ui_text("Next"), top < max_top ? TERM_WHITE : TERM_SLATE };
         }
-        actions[n++] = (smith_sheet_action){SMITH_CLICK_BACK, ui_text("Back"), TERM_L_BLUE};
         smith_sheet_actions(&sheet, actions, n, 0);
         smith_sheet_navigation(&sheet, false, NULL, false);
         Term_fresh();
@@ -3833,11 +3829,10 @@ static int smith_item_browser(smith_browser_state* browser, bool replace, int* k
     if (sheet.width >= 48 || replace)
         actions[num_actions++] = (smith_sheet_action){SMITH_BROWSER_INSPECT_CLICK,
             keys ? ui_text("[I] Inspect") : ui_text("Inspect"), TERM_WHITE};
-    actions[num_actions++] = (smith_sheet_action){SMITH_CLICK_CALC,
-        keys ? ui_text("[?] Costs") : ui_text("Costs"), TERM_WHITE};
-    actions[num_actions++] = (smith_sheet_action){SMITH_BROWSER_DESIGN_CLICK, ui_text("Design"),
+    smith_sheet_action design = {SMITH_BROWSER_DESIGN_CLICK, ui_text("Design"),
         count ? TERM_L_GREEN : TERM_SLATE};
-    smith_sheet_reserve_action_rows(&sheet, actions, num_actions);
+    actions[num_actions] = design;
+    smith_sheet_reserve_action_rows(&sheet, actions, num_actions + 1);
     smith_sheet_reserve_tab_rows(&sheet, groups, SMITH_BROWSER_GROUP_COUNT);
     int columns = sheet.list_width >= (group == CAT_JEWELRY ? 56 : 40) ? 2 : 1;
     cptr heading = replace ? ui_text("Change base item") : ui_text("Choose base item");
@@ -3856,7 +3851,6 @@ static int smith_item_browser(smith_browser_state* browser, bool replace, int* k
         smith_ui_scroll_top[SMITH_SCROLL_SVAL] = (*highlight - 1) / grid.columns;
     }
     int item = MAX(1, MIN(ABS(*highlight), count));
-    *highlight = cost_focus ? -item : item;
 
     smith_sheet_begin(&sheet, !replace);
     smith_sheet_tabs(&sheet, groups, SMITH_BROWSER_GROUP_COUNT, group,
@@ -3875,13 +3869,18 @@ static int smith_item_browser(smith_browser_state* browser, bool replace, int* k
         smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width,
             TERM_SLATE, ui_text("No items in this category."));
     }
+    cost_focus = cost_focus && smith_bill_link.incomplete;
+    *highlight = cost_focus ? -item : item;
+    if (smith_sheet_bill_action(&sheet, &actions[num_actions], cost_focus))
+        num_actions++;
+    actions[num_actions++] = design;
     smith_sheet_actions(&sheet, actions, num_actions, cost_focus ? SMITH_CLICK_CALC : 0);
-    smith_sheet_navigation(&sheet, !replace, ui_text("Design"), true);
+    smith_sheet_navigation(&sheet, !replace, NULL, true);
     Term_fresh();
 
     int ch = smith_sheet_read_key('[', ']');
 
-    if (ch == '?')
+    if (ch == '?' && count)
     {
         smith_show_cost_details();
         goto done;
@@ -3979,7 +3978,7 @@ static int smith_item_browser(smith_browser_state* browser, bool replace, int* k
             if (ch == '2')
                 smith_picker_move(ch, count, grid.columns, highlight);
         }
-        else if (controller && ch == '2'
+        else if (controller && smith_bill_link.incomplete && ch == '2'
             && (item - 1) / grid.columns == (count - 1) / grid.columns)
             *highlight = -item;
         else if (!cost_focus)
@@ -4271,6 +4270,62 @@ static int smith_collect_simple_numbers(smith_number_card* cards)
     return count;
 }
 
+/* A C: roll contributes only to the flags owned by that affix. Negative
+ * stat flags reverse the endpoints, including a compulsory penalty. */
+static void smith_add_bonus_range(int* low, int* high, u32b mask,
+    u32b positive, u32b negative, int first, int last)
+{
+    int sign = ((mask & positive) != 0) - ((mask & negative) != 0);
+    *low += MIN(sign * first, sign * last);
+    *high += MAX(sign * first, sign * last);
+}
+
+static void smith_set_bonus_card(smith_number_card* card, cptr label,
+    smith_number_kind kind, int index, u32b positive, u32b negative)
+{
+    const object_type* item = smith_o_ptr;
+    const object_kind* base = &k_info[item->k_idx];
+    bool stat = kind == SMITH_NUMBER_STAT;
+    int current = stat ? item->stat_bonus[index] : item->skill_bonus[index];
+    int low, high;
+
+    if (item->name1)
+    {
+        /* Artifice uses its own limits and allows optional drawbacks. */
+        low = negative ? -pval_max() : pval_min();
+        high = positive ? pval_max() : 0;
+    }
+    else
+    {
+        /* The kind's initial bonuses already include its minimum pval
+         * and any fixed M: overrides. Only add the remaining variation. */
+        low = high = stat ? base->stat_bonus[index] : base->skill_bonus[index];
+        smith_add_bonus_range(&low, &high, object_kind_pval_flags1(base),
+            positive, negative, 0, base->max_pval - base->pval);
+        byte egos[] = { object_ego_prefix(item), object_ego_suffix(item) };
+        for (size_t i = 0; i < N_ELEMENTS(egos); i++)
+        {
+            if (!egos[i]) continue;
+            const ego_item_type* ego = &e_info[egos[i]];
+            if (stat && ego->stat_bonus_set[index])
+            {
+                low += ego->stat_bonus_min[index];
+                high += ego->stat_bonus[index];
+            }
+            else if (!stat && ego->skill_bonus_set[index])
+            {
+                low += ego->skill_bonus_min[index];
+                high += ego->skill_bonus[index];
+            }
+            else
+                smith_add_bonus_range(&low, &high, ego_item_pval_flags1(ego),
+                    positive, negative, ego->min_pval, ego->max_pval);
+        }
+    }
+    smith_set_number_card(card, label, kind, index, current, low, high, 1);
+    card->flags = positive | negative;
+}
+
 static int smith_collect_bonus_numbers(smith_number_card* cards)
 {
     const object_type* item = smith_o_ptr;
@@ -4278,8 +4333,6 @@ static int smith_collect_bonus_numbers(smith_number_card* cards)
     u32b f1, f2, f3;
     if (!item->k_idx) return 0;
 
-    int floor_bonus = pval_min();
-    int max_bonus = pval_max();
     object_flags(item, &f1, &f2, &f3);
     static const struct
     {
@@ -4294,15 +4347,11 @@ static int smith_collect_bonus_numbers(smith_number_card* cards)
     };
     for (int i = 0; i < A_MAX; i++)
     {
-        bool positive = (f1 & stats[i].positive) != 0;
-        bool negative = (f1 & stats[i].negative) != 0;
+        u32b positive = f1 & stats[i].positive;
+        u32b negative = f1 & stats[i].negative;
         if (positive || negative)
-        {
-            smith_set_number_card(&cards[count], ui_text(stats[i].label),
-                SMITH_NUMBER_STAT, i, item->stat_bonus[i],
-                negative ? -max_bonus : floor_bonus, positive ? max_bonus : 0, 1);
-            cards[count++].flags = f1 & (stats[i].positive | stats[i].negative);
-        }
+            smith_set_bonus_card(&cards[count++], ui_text(stats[i].label),
+                SMITH_NUMBER_STAT, i, positive, negative);
     }
 
     static const struct
@@ -4318,18 +4367,14 @@ static int smith_collect_bonus_numbers(smith_number_card* cards)
     {
         int skill = skills[i].skill;
         if (f1 & skills[i].flag)
-        {
-            smith_set_number_card(&cards[count], ui_text(skill_names_full[skill]),
-                SMITH_NUMBER_SKILL, skill, item->skill_bonus[skill],
-                floor_bonus, max_bonus, 1);
-            cards[count++].flags = skills[i].flag;
-        }
+            smith_set_bonus_card(&cards[count++], ui_text(skill_names_full[skill]),
+                SMITH_NUMBER_SKILL, skill, skills[i].flag, 0);
     }
 
     if (f1 & TR1_DAMAGE_SIDES)
     {
         smith_set_number_card(&cards[count], ui_text("Damage bonus"), SMITH_NUMBER_PVAL,
-            0, item->pval, floor_bonus, max_bonus, 1);
+            0, item->pval, pval_min(), pval_max(), 1);
         cards[count++].flags = TR1_DAMAGE_SIDES;
     }
     if (f1 & TR1_TUNNEL)
@@ -4503,12 +4548,11 @@ static bool smith_number_card_menu(const smith_number_card* card, smith_page pag
         smith_alloy = smith3_alloy;
         smithing_cost = original_cost;
 
-        const smith_sheet_action actions[] = {
-            { SMITH_CLICK_BACK, ui_text("Back"), TERM_WHITE }, { SMITH_EDITOR_COSTS, ui_text("Costs"), TERM_WHITE },
-            { SMITH_EDITOR_APPLY, ui_text("Apply"), TERM_L_GREEN }
-        };
-        smith_sheet_actions(&sheet, actions, N_ELEMENTS(actions), 0);
-        smith_sheet_navigation(&sheet, false, ui_text("Apply"), page_out != NULL);
+        smith_sheet_action actions[2];
+        int n = smith_sheet_bill_action(&sheet, &actions[0], false);
+        actions[n++] = (smith_sheet_action){ SMITH_EDITOR_APPLY, ui_text("Apply"), TERM_L_GREEN };
+        smith_sheet_actions(&sheet, actions, n, 0);
+        smith_sheet_navigation(&sheet, false, NULL, page_out != NULL);
         Term_fresh();
         int key = smith_sheet_read_key(page_out ? '[' : 0, page_out ? ']' : 0);
 
@@ -4529,7 +4573,6 @@ static bool smith_number_card_menu(const smith_number_card* card, smith_page pag
             {
                 if (page_out && clicked >= SMITH_EDITOR_TAB && clicked < SMITH_EDITOR_TAB + SMITH_PAGE_COUNT)
                     *page_out = clicked - SMITH_EDITOR_TAB;
-                else if (clicked == SMITH_EDITOR_COSTS) key = '?';
                 else if (clicked == SMITH_EDITOR_APPLY) key = '\r';
             }
         }
@@ -4539,7 +4582,7 @@ static bool smith_number_card_menu(const smith_number_card* card, smith_page pag
             if (key == ']' || key == '\t') *page_out = (page + 1) % SMITH_PAGE_COUNT;
         }
         if (key == ESCAPE || (page_out && *page_out >= 0)) break;
-        if (key == '?')
+        if (key == '?' || (steamdeck_controls_active() && key == steamdeck_info_key()))
         {
             smith_show_cost_details();
         }
@@ -4605,8 +4648,7 @@ static void ego_name_for_enchant_menu(int e_idx, char* buf, size_t buflen)
 }
 
 static smith_picker_grid smith_sheet_sublist(smith_sheet_layout* sheet,
-    smith_ui_scroll_id id, int count, int focus, cptr section, cptr heading,
-    cptr verb, cptr remove)
+    smith_ui_scroll_id id, int count, int focus, cptr section, cptr heading)
 {
     smith_sheet_reserve_tab_rows(sheet, &section, 1);
     smith_sheet_reserve_heading(sheet, heading, count);
@@ -4618,19 +4660,21 @@ static smith_picker_grid smith_sheet_sublist(smith_sheet_layout* sheet,
         smith_sheet_list_first(sheet), sheet->list_end);
     smith_sheet_open_list(sheet, &grid, id, count, focus);
     smith_sheet_heading(sheet, heading, &grid, count);
-    smith_sheet_action actions[4];
-    int n = 0;
-    actions[n++] = (smith_sheet_action){ SMITH_CLICK_BACK, ui_text("Back"), TERM_WHITE };
-    if (count && id != SMITH_SCROLL_MELT)
-        actions[n++] = (smith_sheet_action){ SMITH_CLICK_CALC, ui_text("Costs"), TERM_WHITE };
+    return grid;
+}
+
+static void smith_sheet_sublist_actions(const smith_sheet_layout* sheet, cptr verb,
+    cptr remove, bool available)
+{
+    smith_sheet_action actions[3];
+    int n = smith_sheet_bill_action(sheet, &actions[0], false);
     if (remove)
         actions[n++] = (smith_sheet_action){ SMITH_EDITOR_REMOVE, remove, TERM_L_RED };
     if (verb)
         actions[n++] = (smith_sheet_action){ SMITH_EDITOR_APPLY, verb,
-            count ? TERM_L_GREEN : TERM_SLATE };
+            available ? TERM_L_GREEN : TERM_SLATE };
     smith_sheet_actions(sheet, actions, n, 0);
-    smith_sheet_navigation(sheet, false, verb, false);
-    return grid;
+    smith_sheet_navigation(sheet, false, NULL, false);
 }
 
 static int smith_sheet_read_choice(int* highlight, int count)
@@ -4648,7 +4692,8 @@ static int smith_sheet_read_choice(int* highlight, int count)
             return smith_ui_pointer_choice_confirms(id, action, highlight) ? '\r' : 0;
         return 0;
     }
-    if (key == '?' && smith_ui_detail_valid)
+    if (smith_ui_detail_valid
+        && (key == '?' || (steamdeck_controls_active() && key == steamdeck_info_key())))
     {
         smith_show_cost_details();
         return 0;
@@ -4661,11 +4706,15 @@ static void smith_affix_effects(const object_type* item, const object_type* base
 {
     const ego_item_type* ego = &e_info[affix];
     u32b mask[4] = { ego->flags1, ego->flags2, ego->flags3, ego->flags4 };
-    if (item->pval != base->pval)
-        mask[0] |= object_kind_pval_flags1(&k_info[item->k_idx])
-            | TR1_TUNNEL | TR1_DAMAGE_SIDES;
-
+    /* The order describes the finished item. This panel describes just
+     * the selected affix, even when it improves an existing property. */
     object_type changed = *item;
+    if (object_pval_uses_component(object_pval_flags1(item), object_pval_flags1(base)))
+        changed.pval -= base->pval;
+    for (int i = 0; i < A_MAX; i++)
+        changed.stat_bonus[i] -= base->stat_bonus[i];
+    for (int i = 0; i < S_MAX; i++)
+        changed.skill_bonus[i] -= base->skill_bonus[i];
     changed.abilities = 0;
     for (int i = 0; i < item->abilities; i++)
     {
@@ -4774,13 +4823,13 @@ static int reforge_prefix_menu(const object_type* source)
 
         highlight = MAX(1, MIN(highlight, entry_count));
         smith_picker_grid grid = smith_sheet_sublist(&sheet, SMITH_SCROLL_REFORGE,
-            entry_count, highlight - 1, ui_text("Reforging"), ui_text("Prefix"),
-            entry_count ? ui_text("Reforge") : NULL, NULL);
+            entry_count, highlight - 1, ui_text("Reforging"), ui_text("Prefix"));
         if (!entry_count)
         {
             smith_ui_detail_valid = false;
             smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width,
                 TERM_SLATE, ui_text("No legal prefixes available."));
+            smith_sheet_sublist_actions(&sheet, NULL, NULL, false);
             ch = smith_sheet_read_choice(&highlight, 0);
             if (ch == ESCAPE || ch == '4') break;
             continue;
@@ -4798,6 +4847,7 @@ static int reforge_prefix_menu(const object_type* source)
         (void)reforge_preview_build(source, choice[highlight - 1],
             &previews[highlight - 1]);
         prt_reforge_preview(&sheet, &previews[highlight - 1], source);
+        smith_sheet_sublist_actions(&sheet, ui_text("Reforge"), NULL, valid[highlight - 1]);
         int detail = grid.first + entry_count * grid.stride + 1;
         if (detail < sheet.list_end)
             smith_sheet_field(sheet.margin, detail, sheet.list_width, ui_text("Raw difficulty increase"),
@@ -4978,7 +5028,7 @@ static int enchant_menu_aux(int* highlight, int fixed_prefix, int fixed_suffix,
     cptr verb = !affix && selected_affix ? ui_text("Remove") : ui_text("Apply");
     smith_picker_grid grid = smith_sheet_sublist(&sheet, SMITH_SCROLL_ENCHANT,
         entry_count, *highlight - 1, ui_text("Enhancements"),
-        selecting_prefix ? ui_text("Prefix") : ui_text("Suffix"), verb, NULL);
+        selecting_prefix ? ui_text("Prefix") : ui_text("Suffix"));
     for (i = grid.top; i < entry_count && i < grid.top + grid.visible; i++)
     {
         char label[160];
@@ -5014,6 +5064,7 @@ static int enchant_menu_aux(int* highlight, int fixed_prefix, int fixed_suffix,
     *smith_o_ptr = original;
     smith_alloy = original_alloy;
     smithing_cost = original_cost;
+    smith_sheet_sublist_actions(&sheet, verb, NULL, true);
     ch = smith_sheet_read_choice(highlight, entry_count);
 
     /* Choose by letter */
@@ -5385,12 +5436,13 @@ int artefact_flag_menu_aux(int category, int* highlight)
     char section[192];
     strnfmt(section, sizeof(section), ui_text("Artifice  /  %s"), ui_text(smithing_flag_cats[category - 1].desc));
     smith_picker_grid grid = smith_sheet_sublist(&sheet, SMITH_SCROLL_FLAG,
-        num, *highlight - 1, section, ui_text("Property"), verb, remove);
+        num, *highlight - 1, section, ui_text("Property"));
     if (!selected)
     {
         smith_ui_detail_valid = false;
         smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width, TERM_SLATE,
             ui_text("No properties can be added."));
+        smith_sheet_sublist_actions(&sheet, NULL, NULL, false);
         int key = smith_sheet_read_choice(highlight, 0);
         return key == ESCAPE || key == '4' ? -1 : 0;
     }
@@ -5424,6 +5476,7 @@ int artefact_flag_menu_aux(int category, int* highlight)
         *effects ? effects : ui_text("No additional effects."));
     prepare_artefact();
     smithing_cost = original_cost;
+    smith_sheet_sublist_actions(&sheet, verb, remove, true);
     int ch = smith_sheet_read_choice(highlight, num);
     if (steamdeck_controls_active() && ch == steamdeck_alt_action_key()) ch = '-';
 
@@ -5744,12 +5797,13 @@ int artefact_ability_menu_aux(int skill, int* highlight)
     cptr verb = num && ability_valid[selected]
         ? (ability_present[selected] ? ui_text("Remove") : ui_text("Add")) : NULL;
     smith_picker_grid grid = smith_sheet_sublist(&sheet, SMITH_SCROLL_ABILITY,
-        num, selected, section, ui_text("Ability"), verb, NULL);
+        num, selected, section, ui_text("Ability"));
     if (!num)
     {
         smith_ui_detail_valid = false;
         smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width, TERM_SLATE,
             ui_text("No abilities can be added."));
+        smith_sheet_sublist_actions(&sheet, NULL, NULL, false);
         int key = smith_sheet_read_choice(highlight, 0);
         mem_free(ability_present);
         mem_free(ability_valid);
@@ -5787,6 +5841,7 @@ int artefact_ability_menu_aux(int skill, int* highlight)
     b_ptr = &b_info[ability_index(skill, ability_nums[selected])];
     smith_sheet_order_with_effects(&sheet, smith_o_ptr, smith_measure_design(),
         false, false, SMITH_NAME_READ_ONLY, ability_display_effect(b_ptr));
+    smith_sheet_sublist_actions(&sheet, verb, NULL, true);
     ch = smith_sheet_read_choice(highlight, num);
 
     /* Choose by letter */
@@ -5981,8 +6036,8 @@ int melt_menu_aux(int* highlight)
 
     *highlight = MAX(1, MIN(*highlight, num));
     smith_picker_grid grid = smith_sheet_sublist(&sheet, SMITH_SCROLL_MELT, num,
-        *highlight - 1, ui_text("Melting"), ui_text("Carried metalwork"),
-        num ? ui_text("Melt") : NULL, NULL);
+        *highlight - 1, ui_text("Melting"), ui_text("Carried metalwork"));
+    smith_sheet_sublist_actions(&sheet, num ? ui_text("Melt") : NULL, NULL, num > 0);
     if (!num)
     {
         smith_ui_put_fitted(sheet.margin, grid.first, sheet.list_width, TERM_SLATE,
@@ -6345,13 +6400,12 @@ static int smith_work_actions(int actions[5])
     }
     int count = 0;
     if (smith_o_ptr->k_idx)
-    {
         actions[count++] = SMT_MENU_NUMBERS;
-        actions[count++] = SMT_MENU_ACCEPT;
-    }
     actions[count++] = SMT_MENU_CREATE;
     actions[count++] = SMT_MENU_MELT;
     actions[count++] = SMT_MENU_REPAIR;
+    if (smith_o_ptr->k_idx)
+        actions[count++] = SMT_MENU_ACCEPT;
     return count;
 }
 
@@ -6624,7 +6678,15 @@ static void smith_format_artifice_count(char* out, size_t size, smith_artifice_c
     }
 }
 
-static int smith_artifice_cards(bool allowed, bool compact, smith_editor_card* cards)
+static void smith_artifice_card_count(smith_editor_card* card, smith_artifice_count count,
+    bool ability, int width)
+{
+    smith_format_artifice_count(card->value, sizeof(card->value), count, ability, false);
+    if (smith_text_width(card->label) + 1 + smith_text_width(card->value) > width)
+        smith_format_artifice_count(card->value, sizeof(card->value), count, ability, true);
+}
+
+static int smith_artifice_cards(bool allowed, int width, smith_editor_card* cards)
 {
     smith_artifice_count properties[MAX_CATS] = { 0 }, abilities[S_SPC] = { 0 };
     object_type item = *smith_o_ptr;
@@ -6666,7 +6728,7 @@ static int smith_artifice_cards(bool allowed, bool compact, smith_editor_card* c
         smith_artifice_count count = properties[i];
         card->label = ui_text(smithing_flag_cats[i].desc);
         card->enabled = allowed;
-        smith_format_artifice_count(card->value, sizeof(card->value), count, false, compact);
+        smith_artifice_card_count(card, count, false, width);
     }
     for (int i = 0; i < S_SPC; i++)
     {
@@ -6674,12 +6736,12 @@ static int smith_artifice_cards(bool allowed, bool compact, smith_editor_card* c
         smith_artifice_count count = abilities[i];
         card->label = ui_text(skill_names_full[i]);
         card->enabled = allowed;
-        smith_format_artifice_count(card->value, sizeof(card->value), count, true, compact);
+        smith_artifice_card_count(card, count, true, width);
     }
     return MAX_CATS + S_SPC;
 }
 
-static int smith_editor_cards(smith_page page, bool allowed, bool compact,
+static int smith_editor_cards(smith_page page, bool allowed, int width,
     smith_number_card *numbers, smith_editor_card *cards)
 {
     if (page == SMITH_SIMPLE)
@@ -6729,7 +6791,7 @@ static int smith_editor_cards(smith_page page, bool allowed, bool compact,
         return count;
     }
 
-    return smith_artifice_cards(allowed, compact, cards);
+    return smith_artifice_cards(allowed, width, cards);
 }
 
 static void smith_artifice_fit_fields(smith_picker_grid* grid, int end,
@@ -6817,14 +6879,13 @@ static bool smith_editor(smith_page page, bool death_view)
         smith_editor_card cards[SMITH_EDITOR_MAX] = { 0 };
         smith_sheet_layout sheet = smith_sheet_geometry();
         int cols = page == SMITH_ARTIFICE && sheet.list_width >= 62 ? 2 : 1;
-        bool compact = sheet.list_width / cols < (sdl_menu_letters_enabled() ? 38 : 35);
-        int count = smith_editor_cards(page, allowed, compact, numbers, cards);
+        smith_picker_grid columns = { .columns = cols, .step = sheet.list_width / cols };
+        int width = smith_sheet_choice_layout(&columns, 0, false).text_width;
+        int count = smith_editor_cards(page, allowed, width, numbers, cards);
         bool can_rename = page == SMITH_ARTIFICE ? allowed
             : smith_o_ptr->name1 == smith_a_name && smith_design_allows(SMT_MENU_ARTEFACT);
         int name_focus = can_rename ? count : -1;
         int first_action = count + can_rename;
-        int last = first_action + 2;
-        focus = MIN(focus, last);
         const smith_editor_card* card = focus < count ? &cards[focus] : NULL;
         int notes = note[0] ? 1 : 0;
         static const cptr headings[] = { "Item attributes", "Affix slots", "Artefact design" };
@@ -6878,20 +6939,22 @@ static bool smith_editor(smith_page page, bool death_view)
             name_mode = focus == name_focus ? SMITH_NAME_FOCUSED : SMITH_NAME_EDITABLE;
         smith_sheet_order(&sheet, smith_o_ptr, difficulty, p_ptr->smithing_leftover > 0,
             false, name_mode);
+        int cost_action = smith_bill_link.incomplete ? first_action + 1 : -1;
+        int last = first_action + 1 + smith_bill_link.incomplete;
+        focus = MIN(focus, last);
         bool keys = sheet.width >= 68 && !sdl_touch_only_device_active() && !steamdeck_controls_active();
         cptr accept = p_ptr->smithing_leftover ? ui_text("Resume") : ui_text("Craft");
-        const smith_sheet_action actions[] = {
-            { SMITH_EDITOR_INSPECT, keys ? ui_text("[I] Inspect") : ui_text("Inspect"), TERM_WHITE },
-            { SMITH_EDITOR_COSTS, keys ? ui_text("[?] Costs") : ui_text("Costs"), TERM_WHITE },
-            { SMITH_EDITOR_CRAFT, keys ? format("[F] %s", accept) : accept,
-                craftable ? TERM_L_GREEN : TERM_SLATE },
+        smith_sheet_action actions[3] = {
+            { SMITH_EDITOR_INSPECT, keys ? ui_text("[I] Inspect") : ui_text("Inspect"), TERM_WHITE }
         };
-        smith_sheet_actions(&sheet, actions, N_ELEMENTS(actions),
-            focus >= first_action ? actions[focus - first_action].id : 0);
+        int n = 1;
+        if (smith_sheet_bill_action(&sheet, &actions[n], focus == cost_action)) n++;
+        actions[n++] = (smith_sheet_action){ SMITH_EDITOR_CRAFT,
+            keys ? format("[F] %s", accept) : accept, craftable ? TERM_L_GREEN : TERM_SLATE };
+        int active = focus == first_action ? SMITH_EDITOR_INSPECT
+            : focus == last ? SMITH_EDITOR_CRAFT : focus == cost_action ? SMITH_CLICK_CALC : 0;
+        smith_sheet_actions(&sheet, actions, n, active);
         cptr confirm = focus == name_focus ? ui_text("Rename")
-            : focus == first_action ? ui_text("Inspect")
-            : focus == first_action + 1 ? ui_text("Costs")
-            : focus == last ? accept
             : card && card->enabled ? (card->number ? ui_text("Edit") : ui_text("Choose")) : NULL;
         smith_sheet_navigation(&sheet, false, confirm, true);
         Term_fresh();
@@ -6908,9 +6971,9 @@ static bool smith_editor(smith_page page, bool death_view)
             {
                 if (click != UI_MENU_CLICK_HOVER) next_page = choice - SMITH_EDITOR_TAB;
             }
-            else if (choice >= SMITH_EDITOR_INSPECT && choice <= SMITH_EDITOR_CRAFT)
+            else if (choice == SMITH_EDITOR_INSPECT || choice == SMITH_EDITOR_CRAFT)
             {
-                focus = first_action + choice - SMITH_EDITOR_INSPECT;
+                focus = choice == SMITH_EDITOR_INSPECT ? first_action : last;
                 activate = click != UI_MENU_CLICK_HOVER;
             }
             else if (choice == SMITH_EDITOR_RENAME && can_rename)
@@ -6939,7 +7002,7 @@ static bool smith_editor(smith_page page, bool death_view)
             else if (focus + cols < count)
                 focus += cols;
             else
-                focus = can_rename ? name_focus : first_action + MIN(2, focus % cols);
+                focus = can_rename ? name_focus : MIN(last, first_action + focus % cols);
         }
         if (key == '8')
         {
@@ -6949,17 +7012,22 @@ static bool smith_editor(smith_page page, bool death_view)
             else if (focus == name_focus)
                 focus = count - 1;
             else
-                focus = focus >= cols ? focus - cols : first_action + MIN(2, focus);
+                focus = focus >= cols ? focus - cols : MIN(last, first_action + focus);
         }
         if (sdl_menu_letters_enabled() && key >= 'a' && key <= 'z' && key - 'a' < count)
         {
             focus = key - 'a';
             activate = true;
         }
-        if (key == 'I' || key == 'F' || key == '?'
+        if (key == '?')
+        {
+            smith_show_cost_details();
+            continue;
+        }
+        if (key == 'I' || key == 'F'
             || (steamdeck_controls_active() && key == steamdeck_info_key()))
         {
-            focus = key == 'F' ? last : key == '?' ? first_action + 1 : first_action;
+            focus = key == 'F' ? last : first_action;
             activate = true;
         }
         if (!activate && key != '\r' && key != '\n' && key != ' ') continue;
@@ -6982,7 +7050,7 @@ static bool smith_editor(smith_page page, bool death_view)
             smith_sheet_clear();
         if (focus == first_action)
             describe_object_with_comparisons(smith_o_ptr, true);
-        else if (focus == first_action + 1)
+        else if (focus == cost_action)
             smith_show_cost_details();
         else if (focus == last)
         {
@@ -7020,7 +7088,7 @@ static bool smith_editor(smith_page page, bool death_view)
 /*
  * Performs the interface and selection work for the smithing screen.
  */
-int smithing_menu_aux(int* highlight)
+static int smithing_menu_aux(int* highlight)
 {
     bool valid[SMT_MENU_MAX];
     byte menu_attr[SMT_MENU_MAX];
@@ -7030,26 +7098,34 @@ int smithing_menu_aux(int* highlight)
     smith_root_build_entries(valid, menu_attr, labels);
     int actions[5];
     int count = smith_work_actions(actions);
+    bool can_resume = actions[count - 1] == SMT_MENU_ACCEPT;
+    int list_count = count - can_resume;
     int index = 0;
     for (int i = 0; i < count; i++)
         if (actions[i] == *highlight) index = i;
     *highlight = actions[index];
-    smith_sheet_fit_list(&sheet, count, 1, 1);
+    cptr caption = smith_pending_reforge() ? ui_text("Reforging") : ui_text("Smithing in progress");
+    smith_sheet_reserve_tab_rows(&sheet, &caption, 1);
+    sheet.heading_rows = 0;
+    if (list_count)
+        smith_sheet_fit_list(&sheet, list_count, 1, 1);
     smith_sheet_begin(&sheet, true);
-    smith_ui_put_fitted(sheet.margin, sheet.tabs, sheet.list_width, TERM_L_BLUE,
-        smith_pending_reforge() ? ui_text("Reforging") : ui_text("Smithing in progress"));
-    smith_picker_grid grid = smith_sheet_grid(&sheet, count, 1,
-        smith_sheet_list_first(&sheet), sheet.list_end);
-    smith_sheet_open_list(&sheet, &grid, SMITH_SCROLL_EDITOR, count, index);
-    smith_sheet_heading(&sheet, ui_text("Work in progress"), &grid, count);
-    for (int i = grid.top; i < count && i < grid.top + grid.visible; i++)
+    smith_sheet_caption(&sheet, caption);
+    int detail = sheet.body;
+    if (list_count)
     {
-        int id = actions[i];
-        smith_sheet_choice(&sheet, &grid, i, id, id - 1, labels[id - 1],
-            "", NULL, id == *highlight ? TERM_L_BLUE : TERM_DARK, menu_attr[id - 1]);
+        smith_picker_grid grid = smith_sheet_grid(&sheet, list_count, 1,
+            sheet.body, sheet.list_end);
+        int current = index < list_count ? index : smith_ui_scroll_top[SMITH_SCROLL_EDITOR];
+        smith_sheet_open_list(&sheet, &grid, SMITH_SCROLL_EDITOR, list_count, current);
+        for (int i = grid.top; i < list_count && i < grid.top + grid.visible; i++)
+        {
+            int id = actions[i];
+            smith_sheet_choice(&sheet, &grid, i, id, id - 1, labels[id - 1],
+                "", NULL, id == *highlight ? TERM_L_BLUE : TERM_DARK, menu_attr[id - 1]);
+        }
+        detail += MIN(list_count, grid.visible) * grid.stride + 1;
     }
-    int detail = MAX(grid.first + count * grid.stride + 1,
-        sheet.body + (sheet.list_end - sheet.body) / 2);
     char note[256];
     smith_root_note_for_choice(*highlight, valid[*highlight - 1], note, sizeof(note));
     if (detail < sheet.list_end && *note)
@@ -7062,11 +7138,13 @@ int smithing_menu_aux(int* highlight)
         smith_sheet_order(&sheet, smith_o_ptr, difficulty, true, false,
             SMITH_NAME_READ_ONLY);
     }
-    const smith_sheet_action footer[] = {
-        { SMITH_CLICK_BACK, ui_text("Exit"), TERM_WHITE }, { SMITH_CLICK_CALC, ui_text("Costs"), TERM_WHITE }
-    };
-    smith_sheet_actions(&sheet, footer, N_ELEMENTS(footer), 0);
-    smith_sheet_navigation(&sheet, true, ui_text("Select"), false);
+    smith_sheet_action footer[2];
+    int n = smith_sheet_bill_action(&sheet, &footer[0], false);
+    if (can_resume)
+        footer[n++] = (smith_sheet_action){ SMT_MENU_ACCEPT, labels[SMT_MENU_ACCEPT - 1],
+            valid[SMT_MENU_ACCEPT - 1] ? TERM_L_GREEN : TERM_SLATE };
+    smith_sheet_actions(&sheet, footer, n, *highlight);
+    smith_sheet_navigation(&sheet, true, *highlight == SMT_MENU_ACCEPT ? NULL : ui_text("Select"), false);
     Term_fresh();
 
     int ch = smith_sheet_read_key(0, 0);
@@ -7077,7 +7155,12 @@ int smithing_menu_aux(int* highlight)
         ch = 0;
         if (clicked == SMITH_CLICK_BACK || how == UI_MENU_CLICK_SECONDARY)
             return how == UI_MENU_CLICK_HOVER ? 0 : -1;
-        for (int i = 0; i < count; i++)
+        if (can_resume && clicked == SMT_MENU_ACCEPT)
+        {
+            *highlight = clicked;
+            if (how == UI_MENU_CLICK_PRIMARY) ch = '\r';
+        }
+        for (int i = 0; i < list_count; i++)
         {
             if (actions[i] != clicked) continue;
             if (!smith_ui_pointer_choice_confirms(clicked, how, highlight)) return 0;
@@ -7095,12 +7178,15 @@ int smithing_menu_aux(int* highlight)
                 break;
             }
     }
-    if (ch == '?' && smith_o_ptr->k_idx) smith_show_cost_details();
+    if (smith_o_ptr->k_idx
+        && (ch == '?' || (steamdeck_controls_active() && ch == steamdeck_info_key())))
+        smith_show_cost_details();
     if (ch == ESCAPE || ch == '4') return -1;
     if (ch == '\r' || ch == '\n' || ch == ' ' || ch == '6')
     {
         if (valid[*highlight - 1]) return *highlight;
-        bell("Invalid choice.");
+        smith_root_note_for_choice(*highlight, false, note, sizeof(note));
+        bell(*note ? note : "Invalid choice.");
         return 0;
     }
     if (ch == '8') *highlight = actions[(index + count - 1) % count];

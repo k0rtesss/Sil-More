@@ -24,6 +24,14 @@ void __wrap_msg_format(cptr f, ...) {(void)f;}
 bool __wrap_get_check(cptr p) {(void)p;return true;}
 bool __wrap_tutorial_game_action_allowed(const char* a,const object_type* o) {(void)a;(void)o;return true;}
 void __wrap_tutorial_game_explain(const char* i,const char* t,const char* d) {(void)i;(void)t;(void)d;}
+static int exchange_target;
+bool __wrap_do_cmd_move_item_to_storage_exchange(int item, byte storage,
+    int exchange_item, int quantity)
+{
+    assert(item == 0 && storage == OBJECT_STORAGE_PACK && quantity == 1);
+    exchange_target = exchange_item;
+    return true;
+}
 static object_type initial;
 static int old_mode;
 static void prepare(int slot,bool shield) {
@@ -81,6 +89,44 @@ static void checks(void) {
  int n=0;for(int i=0;i<player_pack_entry_count();i++) {object_type* o=player_pack_entry_at(i);if(o->k_idx==kind)n+=o->number;}assert(n==0);
  puts("Failed completion preserves mode/stock; full Throwing stack remains ranged PASS");
 }
+
+static void check_prefix_identity(void)
+{
+    const int nimble = 141;
+    const int chipped = 174;
+
+    for (int moved = 0; moved <= 1; moved++)
+    {
+        prepare(INVEN_WIELD, false);
+        object_set_ego_prefix(&inventory[0], nimble);
+        assert(fixture_equip(0, INVEN_WIELD));
+        if (moved)
+            object_copy(&inventory[1], &inventory[0]);
+        object_set_ego_prefix(&inventory[0], chipped);
+
+        finish();
+        assert(object_ego_prefix(&inventory[INVEN_WIELD]) == (moved ? nimble : 0));
+        assert(object_ego_prefix(&inventory[0]) == chipped && inventory[0].number == 2);
+    }
+
+    for (int moved = 0; moved <= 1; moved++)
+    {
+        prepare(INVEN_WIELD, false);
+        object_copy(&inventory[1], &inventory[0]);
+        object_set_ego_prefix(&inventory[1], nimble);
+        assert(player_pack_action_start_storage_exchange(0, OBJECT_STORAGE_PACK,
+            &inventory[0], 1, &inventory[1], 1));
+        if (moved)
+            object_copy(&inventory[2], &inventory[1]);
+        object_set_ego_prefix(&inventory[1], chipped);
+
+        exchange_target = -1;
+        finish();
+        assert(exchange_target == (moved ? 2 : -1));
+    }
+
+    puts("Deferred equip and storage exchange follow moved prefixes and reject replacements PASS");
+}
 '''
 
 def main():
@@ -98,11 +144,12 @@ def main():
  wrapper=OUT/'ui.c';wrapper.write_text('#include "'+ui_file.as_posix()+'"\nbool fixture_equip(int item,int slot) {equipment_list_entry e;equipment_entry_clear(&e);e.item_idx=item;return equipment_menu_use_entry(&e,slot,SUPPLY_FLOOR_ACTION_DEFAULT);}\n')
  prefix,body=engine.HARNESS.split('int main(int argc,char** argv)',1)
  setup=body.split('    check_templates();',1)[0].replace('assert(init_a_info()==0);','assert(init_flavor_info()==0);flavor_init();assert(init_a_info()==0);')
- source=OUT/'check.c';source.write_text(prefix+CHECKS+'int main(int argc,char** argv)'+setup+'checks();SDL_Quit();return 0;}\n')
+ calls='checks();' if args.baseline else 'checks();check_prefix_identity();'
+ source=OUT/'check.c';source.write_text(prefix+CHECKS+'int main(int argc,char** argv)'+setup+calls+'SDL_Quit();return 0;}\n')
  objects=shlex.split((BUILD/'CMakeFiles/sil-more.dir/objects1.rsp').read_text());response=OUT/'objects.rsp'
  response.write_text('\n'.join('"'+o+'"' for o in objects if not any(o.endswith('/'+p+'.obj') for p in ['src/main.c','src/cmd/ui/cmd-ui-knowledge.c','src/player/player-pack-action.c'])))
  env=os.environ.copy();env['PATH']=os.pathsep.join([*(str(BUILD/'_deps'/n) for n in ['SDL','SDL_ttf','SDL_image','SDL_mixer']),'C:/msys64/mingw64/bin','C:/msys64/usr/bin',env['PATH']])
- wraps=['handle_stuff','update_stuff','redraw_stuff','message_flush','msg_print','msg_format','get_check','tutorial_game_action_allowed','tutorial_game_explain']
+ wraps=['handle_stuff','update_stuff','redraw_stuff','message_flush','msg_print','msg_format','get_check','tutorial_game_action_allowed','tutorial_game_explain','do_cmd_move_item_to_storage_exchange']
  exe=OUT/('baseline.exe' if args.baseline else 'check.exe')
  subprocess.run(['C:/msys64/mingw64/bin/cc.exe','-DUSE_SDL','-std=c17','-O0','@CMakeFiles/sil-more.dir/includes_C.rsp',str(source),str(wrapper),str(pack_file),'@'+str(response),'@CMakeFiles/sil-more.dir/linkLibs.rsp',*('-Wl,--wrap='+w for w in wraps),'-o',str(exe)],cwd=BUILD,env=env,check=True)
  with tempfile.TemporaryDirectory(prefix='data-',dir=OUT) as data:subprocess.run([str(exe),str(ROOT/'lib/edit'),data],env=env,cwd=data,check=True,timeout=20)

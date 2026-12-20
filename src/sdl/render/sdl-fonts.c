@@ -1776,6 +1776,18 @@ bool sdl_view_create(sdl_view* d, SDL_Rect rect, const char* font_path, int font
         d->cell_w = d->cell_h / 2;
     }
 
+    if (scale && sdl_terminal_menu_font() == SDL_MENU_FONT_SMITHING
+        && config.smithing_story_font) {
+        /* Grow the grid as well as the face so Smithing can reflow its text.
+         * Keep room for the compact list, work order, and actions. */
+        const int min_cols = 30;
+        const int min_rows = 12;
+        int fit_height = MIN(2 * (rect.w / min_cols) + 1, rect.h / min_rows);
+        int reading_height = d->cell_h + (d->cell_h + 2) / 4;
+        d->cell_h = MAX(d->cell_h, MIN(reading_height, fit_height));
+        d->cell_w = MAX(1, d->cell_h / 2);
+    }
+
     d->rect = rect;
     d->cols = rect.w / d->cell_w;
     if (scale)

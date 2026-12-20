@@ -177,6 +177,115 @@ int main(int argc, char** argv)
     assert(strstr(mixed,"Находка — The Longsword 'Orcrist'"));
     assert(!strcmp(original,notes_buffer));
     SDL_free(mixed);
+    /* Only presentation changes. The next launch can use another language. */
+    ui_set_language("nl");
+    ability_set_language("nl");
+    assert(strstr(original,"1,461") && strstr(original,"1,000 ft"));
+    char grouped[32];
+    ui_grouped_number(grouped, sizeof(grouped), 1234567);
+    assert(streq(grouped,"1.234.567"));
+    for (int generic = 0; generic < 2; ++generic) {
+        assert(lore_set_generic(generic));
+        char *dutch = character_notes_display();
+        assert(dutch && strstr(dutch,"1.461") && strstr(dutch,"1.000 voet"));
+        assert(strstr(dutch,"(Eed van genade)"));
+        assert(strstr(dutch,generic ? "Ik betrad de troonzaal van Varkesh"
+                                    : "Ik betrad de troonzaal van Morgoth"));
+        assert(strstr(dutch,"Entered my own note, please keep it."));
+        assert(streq(original,notes_buffer));
+        SDL_free(dutch);
+    }
+    ui_set_language("da");
+    ability_set_language("da");
+    ui_grouped_number(grouped, sizeof(grouped), 1234567);
+    assert(streq(grouped,"1.234.567"));
+    for (int generic = 0; generic < 2; ++generic) {
+        assert(lore_set_generic(generic));
+        char *danish = character_notes_display();
+        assert(danish && strstr(danish,"1.461") && strstr(danish,"1.000 fod"));
+        assert(strstr(danish,"(Barmhjertighedens ed)"));
+        assert(strstr(danish,generic ? "Jeg trådte ind i Varkeshs tronsal"
+                                     : "Jeg trådte ind i Morgoths tronsal"));
+        assert(strstr(danish,"Entered my own note, please keep it."));
+        assert(streq(original,notes_buffer));
+        SDL_free(danish);
+    }
+    ui_set_language("nb");
+    ability_set_language("nb");
+    ui_grouped_number(grouped, sizeof(grouped), 1234567);
+    assert(streq(grouped,"1 234 567"));
+    for (int generic = 0; generic < 2; ++generic) {
+        assert(lore_set_generic(generic));
+        char *bokmal = character_notes_display();
+        assert(bokmal && strstr(bokmal,"1 461") && strstr(bokmal,"1 000 fot"));
+        assert(strstr(bokmal,"(Barmhjertighetens ed)"));
+        assert(strstr(bokmal,generic ? "Jeg gikk inn i Varkeshs tronsal"
+                                     : "Jeg gikk inn i Morgoths tronsal"));
+        assert(strstr(bokmal,"3. mars 2026"));
+        assert(strstr(bokmal,"Entered my own note, please keep it."));
+        assert(streq(original,notes_buffer));
+        SDL_free(bokmal);
+    }
+    ui_set_language("sv");
+    ability_set_language("sv");
+    ui_grouped_number(grouped, sizeof(grouped), 1234567);
+    assert(streq(grouped,"1 234 567"));
+    for (int generic = 0; generic < 2; ++generic) {
+        assert(lore_set_generic(generic));
+        char *swedish = character_notes_display();
+        assert(swedish && strstr(swedish,"1 461") && strstr(swedish,"1 000 fot"));
+        assert(strstr(swedish,"(Barmhärtighetens ed)"));
+        assert(strstr(swedish,generic ? "Jag gick in i Varkeshs tronsal"
+                                      : "Jag gick in i Morgoths tronsal"));
+        assert(strstr(swedish,"3 mars 2026"));
+        assert(strstr(swedish,"Entered my own note, please keep it."));
+        assert(streq(original,notes_buffer));
+        SDL_free(swedish);
+    }
+    ui_set_language("hu");
+    item_set_language("hu");
+    monster_set_language("hu");
+    log_set_language("de");
+    for (int generic = 0; generic < 2; ++generic) {
+        char row[1024];
+        assert(lore_set_generic(generic));
+        character_note_format(row, sizeof(row), "Encountered Nienna, Lady of Pity");
+        assert(streq(row, generic ? "Találkoztam Ilyrával, az Irgalom Úrnőjével"
+                                  : "Találkoztam Niennával, az Irgalom Úrnőjével"));
+        character_note_format(row, sizeof(row), "Slew Gorgol, the Butcher");
+        assert(streq(row, generic ? "Megöltem Urzheket" : "Megöltem Gorgolt"));
+        character_note_format(row, sizeof(row), "Destroyed Duruin, Least of the Balrogs");
+        assert(streq(row, generic ? "Elpusztítottam Ashveket" : "Elpusztítottam Duruint"));
+        character_note_format(row, sizeof(row), "Dark Lord's summons drained dexterity");
+        assert(suffix(row, "megfogyatkozott az ügyességem"));
+        character_note_format(row, sizeof(row), "Found The Longsword 'Orcrist' (from 350 ft)");
+        assert(streq(row, generic ? "Megtaláltam a „Réstépő agyar” hosszúkardot (350 láb mélyről)"
+                                  : "Megtaláltam az „Orcrist” hosszúkardot (350 láb mélyről)"));
+        character_note_format(row, sizeof(row), "Found Azaghâl tőre");
+        assert(streq(row, "Megtaláltam Azaghâl tőrét"));
+        character_note_format(row, sizeof(row), "Encountered my own note 100% %s");
+        assert(streq(row, "Encountered my own note 100% %s"));
+        char *hungarian = character_notes_display();
+        assert(hungarian && strstr(hungarian, "Entered my own note, please keep it."));
+        ui_grouped_number(grouped, sizeof(grouped), 1234567);
+        assert(streq(grouped, "1 234 567"));
+        assert(strstr(hungarian, "1 461") && strstr(hungarian, "1 000 láb"));
+        assert(strstr(hungarian, "2026. március 3."));
+        assert(streq(ui_text("%d.%d"), "%d,%d"));
+        assert(streq(ui_text(" %d.%1d"), " %d,%1d"));
+        assert(strstr(hungarian, generic ? "Ilyrával" : "Niennával"));
+        assert(strstr(hungarian,"100%") && streq(original,notes_buffer));
+        SDL_free(hungarian);
+    }
+    assert(lore_set_generic(false));
+    monster_set_language("en"); item_set_language("en");
+    char foreign[512];
+    character_note_format(foreign, sizeof(foreign), "Encountered Nienna, Lady of Pity");
+    assert(streq(foreign, "Találkoztam a lénnyel (Nienna, Lady of Pity)"));
+    character_note_format(foreign, sizeof(foreign), "Found The Longsword 'Orcrist'");
+    assert(streq(foreign, "Megtaláltam ezt a tárgyat (The Longsword 'Orcrist')"));
+    assert(streq(original,notes_buffer));
+    puts("Hungarian journal cases, names, summons and mixed languages PASS");
     SDL_free(original); ui_language_cleanup(); lore_cleanup();
     Term_activate(NULL); term_nuke(&caller); SDL_Quit();
     return 0;

@@ -779,7 +779,7 @@ static void character_sheet_format_value_item(const character_sheet_item* item,
     case CHARACTER_SHEET_VALUE_TURN:
     {
         char turns[32];
-        comma_number(turns, playerturn);
+        ui_grouped_number(turns, sizeof(turns), playerturn);
         strnfmt(buf, buflen,
             ui_text("Turn: %s player turns elapsed. This clock drives regeneration, timed effects, and the changing base rate of minimum-depth pressure."),
             turns);

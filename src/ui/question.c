@@ -10,6 +10,7 @@ enum ui_question_locale {
     UI_QUESTION_INTERFACE,
     UI_QUESTION_TUTORIAL,
     UI_QUESTION_LANGUAGE_PICKER,
+    UI_QUESTION_PAGE,
 };
 
 cptr ui_question_interaction_help_once(void)
@@ -30,16 +31,21 @@ static void ui_question_show(cptr title, cptr desc,
     const object_type* const object_icons[], int count, int anchor_y,
     int anchor_x, int highlight, int* scroll_offset,
     bool scroll_follow_highlight, const ui_question_button* buttons,
-    int button_count, bool desc_on_demand, enum ui_question_locale locale)
+    int button_count, bool desc_on_demand, enum ui_question_locale locale,
+    int footer_count)
 {
     char letter[4];
     bool localize = locale == UI_QUESTION_INTERFACE;
+    bool show_keys = !footer_count || (sdl_menu_letters_enabled()
+        && !sdl_touch_only_device_active());
 
     if (localize) {
         title = ui_text(title);
         desc = ui_text(desc);
     }
     sdl_question_menu_begin(title);
+    if (footer_count)
+        sdl_question_menu_use_page_buttons();
     if (locale == UI_QUESTION_TUTORIAL)
         sdl_question_menu_use_tutorial_fonts();
     if (locale == UI_QUESTION_LANGUAGE_PICKER)
@@ -63,6 +69,18 @@ static void ui_question_show(cptr title, cptr desc,
         cptr label = options[i].label;
         if (localize && !icon) label = ui_text(label);
 
+        if (i >= count - footer_count)
+        {
+            char shortcut[512];
+            if (show_keys && options[i].key)
+            {
+                strnfmt(shortcut, sizeof(shortcut), "%c) %s", options[i].key, label);
+                label = shortcut;
+            }
+            sdl_question_menu_add_button(i, label, attr);
+            continue;
+        }
+
         /* Keyless disabled rows describe the choices without becoming mouse
          * or controller targets. Keep their informational text readable. */
         if (!options[i].key && options[i].disabled)
@@ -72,7 +90,7 @@ static void ui_question_show(cptr title, cptr desc,
             continue;
         }
 
-        if (options[i].key)
+        if (show_keys && options[i].key)
         {
             strnfmt(letter, sizeof(letter), "%c)", options[i].key);
             if (icon)
@@ -146,15 +164,16 @@ static int ui_question_ask_aux(cptr title, cptr desc,
     int anchor_x, int default_index, bool repaint_background,
     const ui_question_button* buttons, int button_count,
     bool desc_on_demand, const cptr disabled_reasons[],
-    enum ui_question_locale locale)
+    enum ui_question_locale locale, ui_question_page* page)
 {
     int highlight;
     int result = -1;
     bool done = false;
     bool steamdeck = steamdeck_controls_active();
     bool saved_hide_cursor = hide_cursor;
-    bool scroll_follow_highlight = true;
     int scroll_offset = 0;
+    int* scroll = page ? &page->scroll : &scroll_offset;
+    bool scroll_follow_highlight = *scroll == 0;
     char which;
 
     if (!options || count <= 0)
@@ -176,7 +195,10 @@ static int ui_question_ask_aux(cptr title, cptr desc,
         p_ptr->redraw |= (PR_MAP);
         handle_stuff();
     }
-    Term_fresh();
+    /* A setup page replaces its predecessor in the same modal. Presenting
+     * the bare terminal here or on return flashes its zoom controls between
+     * choices. inkey() refreshes once the new page has been assembled. */
+    if (!page) Term_fresh();
 
     /* The overlay panel owns the selection; never show the term cursor */
     hide_cursor = true;
@@ -188,8 +210,8 @@ static int ui_question_ask_aux(cptr title, cptr desc,
         ui_menu_click_set_outside_cancel_enabled(true);
         ui_menu_click_set_touch_category(SDL_TOUCH_MENU_CATEGORY_OTHER);
         ui_question_show(title, desc, options, object_icons, count, anchor_y,
-            anchor_x, highlight, &scroll_offset, scroll_follow_highlight,
-            buttons, button_count, desc_on_demand, locale);
+            anchor_x, highlight, scroll, scroll_follow_highlight,
+            buttons, button_count, desc_on_demand, locale, page ? page->footer_count : 0);
 
         which = inkey();
         if (sdl_question_menu_take_touch_scrolled())
@@ -367,7 +389,7 @@ static int ui_question_ask_aux(cptr title, cptr desc,
     hide_cursor = saved_hide_cursor;
     sdl_question_menu_clear();
     ui_menu_click_clear();
-    Term_fresh();
+    if (!page) Term_fresh();
 
     return result;
 }
@@ -376,7 +398,7 @@ int ui_question_ask(cptr title, cptr desc, const ui_question_option* options,
     int count, int anchor_y, int anchor_x, int default_index)
 {
     return ui_question_ask_aux(title, desc, options, NULL, count, anchor_y,
-        anchor_x, default_index, true, NULL, 0, false, NULL, UI_QUESTION_INTERFACE);
+        anchor_x, default_index, true, NULL, 0, false, NULL, UI_QUESTION_INTERFACE, NULL);
 }
 
 int ui_question_ask_with_reasons(cptr title, cptr desc,
@@ -385,7 +407,7 @@ int ui_question_ask_with_reasons(cptr title, cptr desc,
 {
     return ui_question_ask_aux(title, desc, options, NULL, count, anchor_y,
         anchor_x, default_index, true, NULL, 0, false, disabled_reasons,
-        UI_QUESTION_INTERFACE);
+        UI_QUESTION_INTERFACE, NULL);
 }
 
 int ui_question_ask_objects(cptr title, cptr desc,
@@ -394,7 +416,7 @@ int ui_question_ask_objects(cptr title, cptr desc,
     int anchor_x, int default_index)
 {
     return ui_question_ask_aux(title, desc, options, object_icons, count,
-        anchor_y, anchor_x, default_index, true, NULL, 0, false, NULL, UI_QUESTION_INTERFACE);
+        anchor_y, anchor_x, default_index, true, NULL, 0, false, NULL, UI_QUESTION_INTERFACE, NULL);
 }
 
 int ui_question_ask_objects_with_help(cptr title, cptr desc,
@@ -403,7 +425,7 @@ int ui_question_ask_objects_with_help(cptr title, cptr desc,
     int anchor_x, int default_index)
 {
     return ui_question_ask_aux(title, desc, options, object_icons, count,
-        anchor_y, anchor_x, default_index, true, NULL, 0, true, NULL, UI_QUESTION_INTERFACE);
+        anchor_y, anchor_x, default_index, true, NULL, 0, true, NULL, UI_QUESTION_INTERFACE, NULL);
 }
 
 int ui_question_ask_overlay(cptr title, cptr desc,
@@ -411,7 +433,7 @@ int ui_question_ask_overlay(cptr title, cptr desc,
     int default_index)
 {
     return ui_question_ask_aux(title, desc, options, NULL, count, anchor_y,
-        anchor_x, default_index, false, NULL, 0, false, NULL, UI_QUESTION_INTERFACE);
+        anchor_x, default_index, false, NULL, 0, false, NULL, UI_QUESTION_INTERFACE, NULL);
 }
 
 int ui_question_ask_tutorial(cptr title, cptr desc,
@@ -419,7 +441,7 @@ int ui_question_ask_tutorial(cptr title, cptr desc,
 {
     return ui_question_ask_aux(title, desc, options, NULL, count,
         UI_QUESTION_GLOBAL, UI_QUESTION_GLOBAL, default_index, false,
-        NULL, 0, false, NULL, UI_QUESTION_TUTORIAL);
+        NULL, 0, false, NULL, UI_QUESTION_TUTORIAL, NULL);
 }
 
 int ui_question_ask_language(cptr title, cptr desc,
@@ -427,7 +449,18 @@ int ui_question_ask_language(cptr title, cptr desc,
 {
     return ui_question_ask_aux(title, desc, options, NULL, count,
         UI_QUESTION_GLOBAL, UI_QUESTION_GLOBAL, default_index, false,
-        NULL, 0, false, NULL, UI_QUESTION_LANGUAGE_PICKER);
+        NULL, 0, false, NULL, UI_QUESTION_LANGUAGE_PICKER, NULL);
+}
+
+int ui_question_ask_page(cptr title, cptr desc,
+    const ui_question_option* options, int count, ui_question_page* page,
+    int default_index, bool language_picker)
+{
+    return ui_question_ask_aux(title, desc, options, NULL, count,
+        UI_QUESTION_GLOBAL, UI_QUESTION_GLOBAL, default_index, false,
+        NULL, 0, false, NULL,
+        language_picker ? UI_QUESTION_LANGUAGE_PICKER : UI_QUESTION_PAGE,
+        page);
 }
 
 int ui_question_ask_overlay_buttons(cptr title, cptr desc,
@@ -436,5 +469,5 @@ int ui_question_ask_overlay_buttons(cptr title, cptr desc,
     int anchor_x, int default_index)
 {
     return ui_question_ask_aux(title, desc, options, NULL, count, anchor_y,
-        anchor_x, default_index, false, buttons, button_count, false, NULL, UI_QUESTION_INTERFACE);
+        anchor_x, default_index, false, buttons, button_count, false, NULL, UI_QUESTION_INTERFACE, NULL);
 }

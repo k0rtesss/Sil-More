@@ -434,7 +434,7 @@ static bool project_floor_objects(int y, int x, int typ, s16b first_o_idx)
                 if (o_ptr->marked)
                 {
                     obvious = true;
-                    object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+                    object_desc_log_subject(o_name, sizeof(o_name), o_ptr, false, 0);
                 }
 
                 if (object_break_brass_lantern(o_ptr))
@@ -520,7 +520,7 @@ static bool project_floor_objects(int y, int x, int typ, s16b first_o_idx)
                 obvious = true;
                 /* Bulgarian masculine nouns use a special form after a
                  * quantity. Keep its numeral when a whole pile is hit. */
-                object_desc(o_name, sizeof(o_name), o_ptr,
+                object_desc_log_subject(o_name, sizeof(o_name), o_ptr,
                     plural && streq(item_language(), "bg"), 0);
             }
 

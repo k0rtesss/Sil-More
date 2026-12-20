@@ -183,7 +183,10 @@ static void object_info_list_separator(int i, int n, bool alternatives)
         return;
     }
     bool final_conjunction = i == n - 1
-        && (streq(ui_language(), "uk") || streq(ui_language(), "bg"));
+        && (streq(ui_language(), "uk") || streq(ui_language(), "bg")
+            || language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl") || streq(ui_language(), "tr")
+            || streq(ui_language(), "fi") || streq(ui_language(), "hu") || streq(ui_language(), "ro")
+            || language_is_west_slavic(ui_language()));
     p_text_out(n == 2 || final_conjunction ? " " : ", ");
     if (i == n - 1)
         p_text_out(alternatives ? ui_text("or ") : ui_text("and "));
@@ -814,8 +817,9 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
     /* Throwing weapons. */
     if (f3 & (TR3_THROWING))
     {
-        good[gc++] = format(ui_text("can be thrown effectively (%d squares)"),
-            throwing_range(o_ptr));
+        int range = throwing_range(o_ptr);
+        good[gc++] = format(ui_distance_format("can be thrown effectively (%d squares)", range),
+            range);
         if (object_is_belt_weapon(o_ptr))
             good[gc++] = "can be placed at the belt (belt passive abilities remain active)";
         else if (!(f4 & TR4_HARNESS_STOWABLE))
@@ -880,9 +884,12 @@ static bool describe_misc_magic(const object_type* o_ptr, u32b f2, u32b f3, u32b
             deep_call_equipped_bonus, deep_call_inventory_bonus);
         good[gc++] = deep_call_desc;
     }
-    /* Bulgarian and Ukrainian name the elements together, then start
+    /* These translations name the elements together, then start
      * a new sentence for each additional property. */
-    bool group_elements = streq(ui_language(), "uk") || streq(ui_language(), "bg");
+    bool group_elements = streq(ui_language(), "uk") || streq(ui_language(), "bg")
+        || streq(ui_language(), "fi") || streq(ui_language(), "hu") || streq(ui_language(), "ro")
+        || language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl") || streq(ui_language(), "tr")
+        || language_is_west_slavic(ui_language());
     cptr protection[4];
     int pc = 0;
     if (o_ptr->pd > 0)
@@ -1199,9 +1206,9 @@ static bool describe_archery(const object_type* o_ptr)
 {
     if (o_ptr->tval == TV_BOW)
     {
-        p_text_out(format(
-            ui_text("It can shoot arrows %d squares (with your current strength)."),
-            archery_range(o_ptr)));
+        int range = archery_range(o_ptr);
+        p_text_out(format(ui_distance_format(
+            "It can shoot arrows %d squares (with your current strength).", range), range));
         return (true);
     }
     if (o_ptr->tval == TV_ARROW)
@@ -1209,18 +1216,11 @@ static bool describe_archery(const object_type* o_ptr)
         if (inventory[INVEN_BOW].k_idx
             && player_equipment_slot_counts_as_equipped(INVEN_BOW))
         {
-            if (o_ptr->number == 1)
-            {
-                p_text_out(format(ui_text("It can be shot %d squares (with your "
-                                  "current strength and bow)."),
-                    archery_range(&inventory[INVEN_BOW])));
-            }
-            else
-            {
-                p_text_out(format(ui_text("They can be shot %d squares (with your "
-                                  "current strength and bow)."),
-                    archery_range(&inventory[INVEN_BOW])));
-            }
+            int range = archery_range(&inventory[INVEN_BOW]);
+            cptr pattern = o_ptr->number == 1
+                ? "It can be shot %d squares (with your current strength and bow)."
+                : "They can be shot %d squares (with your current strength and bow).";
+            p_text_out(format(ui_distance_format(pattern, range), range));
         }
         else
         {

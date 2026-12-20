@@ -162,6 +162,25 @@ static inline bool object_has_ego_idx(const object_type* o_ptr, int e_idx)
         || object_ego_suffix(o_ptr) == (byte)e_idx;
 }
 
+static inline bool object_known_by_awareness(const object_type* o_ptr,
+    const object_kind* kind, const ego_item_type* egos)
+{
+    if (!kind->aware)
+        return false;
+
+    byte ego_pfx = object_ego_prefix(o_ptr);
+    byte ego_sfx = object_ego_suffix(o_ptr);
+    u32b prefix_flags = ego_pfx ? egos[ego_pfx].flags3 : 0;
+    u32b suffix_flags = ego_sfx ? egos[ego_sfx].flags3 : 0;
+
+    if (((prefix_flags & TR3_DIF_ID) && !egos[ego_pfx].aware)
+        || ((suffix_flags & TR3_DIF_ID) && !egos[ego_sfx].aware))
+        return false;
+
+    return ((kind->flags3 | prefix_flags | suffix_flags) & TR3_EASY_KNOW)
+        || (o_ptr->tval == TV_ARROW && !o_ptr->name1 && !ego_pfx && !ego_sfx);
+}
+
 static inline s32b object_runtime_state(const object_type* o_ptr)
 {
     if (!o_ptr)

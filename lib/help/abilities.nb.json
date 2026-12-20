@@ -4,8 +4,8 @@
   "abilities": {
     "0": {
       "name": "Kraft",
-      "effect": "+1 side på skadeterningene i nærkamp. Grunnterskelen for kritiske treff øker med 1.",
-      "lore": "Slik kjempet noldors mektige krigere i de store slagene i Beleriand. Fingolfins hær felte både orker og troll med slag så kraftige at skjold splintret og hjelmer kløvnet. Rå kraft ga lite rom for fektekunstens finesser.",
+      "effect": "Hver skadeterning i nærkamp får +1 side. Grunnterskelen for kritiske treff øker med 1.",
+      "lore": "Slik kjempet Noldors mektige krigere i de store slagene i Beleriand. Fingolfins menn felte både orker og troll med hogg så kraftige at skjold splintret og hjelmer kløvnet. Rå kraft ga lite rom for fektekunstens finesser.",
       "emberfall": {
         "lore": "Støperivaktene lærte å legge hele tyngden i hvert hogg når de kløyvde stabler med skrap. Den samme kraften bryter gjennom en levende motstanders forsvar, men gjør det vanskeligere å styre eggen."
       }
@@ -13,49 +13,49 @@
     "1": {
       "name": "Presisjon",
       "effect": "Grunnterskelen for kritiske treff i nærkamp senkes fra 7 til 5.",
-      "lore": "Du etterligner Fingolfins grasiøse sverdkunst. På Anfaugliths sletter danset han unna Morgoths klubbe i tvekamp. Med en presisjon vunnet gjennom tidsaldre med øvelse i Det velsignede riket fant klingen hans, Ringil, hver sprekk i mørkeherrens jernkrone.",
+      "lore": "Du fører sverdet med Fingolfins letthet. I tvekampen på Anfaugliths sletter danset han unna Morgoths klubbe. Gjennom lange tidsaldre hadde han øvd i Det velsignede riket. Nå fant klingen hans, Ringil, hver åpning i Mørkeherrens jernkrone.",
       "emberfall": {
         "lore": "Øvingsklingen setter krittstreker på verneplatene der et hogg ville ha sluppet gjennom. Du lærer å sette slike smale merker uten å hamre løs på platene."
       }
     },
     "2": {
       "name": "Tilbakestøt",
-      "effect": "I nærkamp kan du skyve fiender én rute tilbake, to hvis de står på is. Styrken din prøves mot fiendens Utholdenhet.",
-      "lore": "Som torden lød edainfyrstenes stormløp i Nirnaeth Arnoediad. Huor og Húrin brøt gjennom orkenes rekker med slik kraft at fiendene ble slynget til side og tumlet bakover, ute av stand til å holde stand i trengselen.",
+      "effect": "I nærkamp kan du slå fiender én rute tilbake, eller to hvis de har føttene på is. Din Styrke prøves mot fiendens Utholdenhet.",
+      "lore": "Som torden lød stormløpet til Edains fyrster i Nirnaeth Arnoediad. Huor og Húrin brøt gjennom orkenes rekker med slik kraft at fiendene ble slynget til side og tumlet bakover. Ingen kunne stå imot Edains vrede.",
       "emberfall": {
-        "lore": "På plattformene ved inntaket kan en fiende som presses ut av stilling, tape kampen før neste slag. Med din egen styrke slår du fienden ut av balanse og driver den tilbake."
+        "lore": "På plattformene ved inntaket kan ett feiltrinn koste en fiende seieren før neste slag faller. Du legger all din styrke i å slå fienden ut av balanse og drive den tilbake."
       }
     },
     "3": {
       "name": "Kast",
-      "effect": "+1 i angrep med kastevåpen. Avstandsfradraget halveres, og det blir lettere å få kritiske treff med kast. Kastevåpen tar 20 % mindre plass i bæreselen. Du kan hurtigkaste dolker derfra hvis du ikke har et nærkampvåpen i hånden, eller hvis det aktive våpenet er et enhånds- eller halvannenhåndsvåpen til nærkamp, et kastevåpen eller en kortbue. Første bytte av aktivt våpen før neste handling er gratis mellom kastevåpen. Med Vokter gjelder det også mellom nærkamp- og kastevåpen eller mellom nærkampvåpen. Med Allsidighet gjelder det også mellom bue og kastevåpen eller mellom buer. Med begge evnene er det første byttet alltid gratis.",
-      "lore": "Da sindar forsvarte Doriaths grenser, lærte Thingols grensevakter å kaste spyd med dødelig presisjon over lange avstander. De felte inntrengere før noen rakk å sette foten under Neldoreths fortryllede trær.",
+      "effect": "+1 i angrep med kastevåpen. Avstandsfradraget halveres, og det blir lettere å få kritiske treff med kast. Kastevåpen tar 20 % mindre plass på bærereima. Du kan hurtigkaste dolker derfra hvis du ikke har noe nærkampvåpen på deg, eller hvis det aktive våpenet er et enhånds- eller halvannenhåndsvåpen til nærkamp, et kastevåpen eller en kortbue. Før neste handling kan du bytte aktivt kastevåpen én gang gratis. Med Vokter kan du også bytte mellom nærkamp- og kastevåpen eller mellom to nærkampvåpen. Med Allsidighet kan du også bytte mellom bue og kastevåpen eller mellom to buer. Med begge evnene er første bytte gratis uansett våpen.",
+      "lore": "Da Sindar forsvarte Doriaths grenser, lærte Thingols grensevakter å kaste spyd med dødelig presisjon over lange avstander. De felte inntrengere før noen rakk å sette foten under Neldoreths fortryllede trær.",
       "emberfall": {
-        "lore": "Speiderne på kaia nådde både korte klinger og kastespyd med begge hender. Kast, trekk og våpenbytte gikk i ett."
+        "lore": "Speiderne på kaia bar korte klinger og kastespyd slik at de kunne nå dem med begge hender. De øvde til kast, trekk og våpenbytte gikk i én bevegelse."
       }
     },
     "4": {
       "name": "Stangvåpenmester",
-      "effect": "+2 i angrep med stangvåpen når nærkamp er aktiv. Når du venter (z/5) eller bytter fra avstandskamp til nærkamp, holder du stangvåpenet klart og får gratis angrep mot fiender som rykker frem.",
-      "lore": "Da Gondolin, Den skjulte byen, falt, holdt Turgons spydmenn broene og de trange veiene. De lange spydene holdt de fremstormende balrogene og orketrellene deres på avstand.",
+      "effect": "+2 i angrep med stangvåpen når nærkampvåpenet er aktivt. Når du venter (z/5) eller bytter fra avstandskamp til nærkamp, gjør du stangvåpenet klart og får gratis angrep mot fiender som rykker fram.",
+      "lore": "Da Gondolin, Den skjulte byen, falt, holdt Turgons livvakt stand på broene og i de trange gatene. Spydmennene felte de lange spydene mot balrogene som stormet fram med sine orketreller.",
       "emberfall": {
-        "lore": "Et langt skaft kan stenge en servicegang like godt som en port. Du holder spissen støtt i fiendens vei."
+        "lore": "Et langt spyd kan stenge en servicegang like godt som en port. Du holder spissen støtt og lar fienden løpe rett på den."
       }
     },
     "5": {
       "name": "Stormangrep",
       "effect": "+3 i Styrke og Smidighet når du angriper rett etter å ha beveget deg mot målet.",
-      "lore": "I Dagor Aglareb feide Fingolfins ryttere fra Hithlum ned over Ard-galen. Hele rittets kraft lå i hvert hugg. Ingenting kunne stanse noldors stormløp, for i hvert slag forentes fart og raseri.",
+      "lore": "I Dagor Aglareb feide Fingolfins ryttere fra Hithlum ned over slettene i Ard-galen. Ingenting kunne stanse Noldors stormløp. I hvert hogg lå både rittets fart og krigerens raseri.",
       "emberfall": {
-        "lore": "Første skritt gir angrepet retning, det neste legger hele kroppen bak slaget. Du lærer å nå fram samtidig med våpenet, uten å stanse foran fienden for så å svinge det."
+        "lore": "Med første skritt velger du angrepsretning. Med det neste legger du hele kroppen bak slaget. Du lærer å la våpenet treffe i samme øyeblikk som du når fram til fienden."
       }
     },
     "6": {
       "name": "Følgehugg",
       "effect": "Når du dreper en fiende, fortsetter angrepet mot neste fiende i en naborute.",
-      "lore": "I Brethils skoger hugget Beleg Sterkbue seg gjennom orkenes rekker. Hugget som felte én fiende, fortsatte mot den neste. De store krigerne i første tideverv stanset aldri for å nyte en seier. Bak dem lå et spor av falne fiender.",
+      "lore": "I Brethils skoger hogg Beleg Sterkbue seg gjennom orkenes rekker. Hogget som felte én fiende, fortsatte mot den neste. De store krigerne i første tideverv stanset aldri for å nyte en seier. Bak dem lå et spor av falne fiender.",
       "emberfall": {
-        "lore": "En fallende fiende åpner et øyeblikk en vei gjennom trengselen. Du fører hogget videre før åpningen lukkes."
+        "lore": "Når en fiende faller, åpner det seg et gap i trengselen. Du fører hogget videre før neste fiende rekker å tette det."
       }
     },
     "7": {
@@ -63,7 +63,7 @@
       "effect": "Stikk gjennom en motstander og treff en fiende bak. Bare med stangvåpen og storsverd.",
       "lore": "I trengselen på de brennende slettene i Dagor Bragollach sto fiendene tett i tett. Noldors spydmenn lærte å støte våpnene tvers gjennom én fiende og inn i den neste. Mange falt for slike støt.",
       "emberfall": {
-        "lore": "I en full døråpning er andre rekke like utsatt som den første. Det lange støtet går gjennom den fremste og rammer fienden bak."
+        "lore": "Når fiendene står tett i en døråpning, kan den andre rekken være like utsatt som den første. Du sikter et langt støt gjennom den fremste og mot fienden bak."
       }
     },
     "8": {
@@ -71,21 +71,21 @@
       "effect": "Grunnterskelen for kritiske treff i nærkamp senkes med 2 når du bruker et enhåndsvåpen og holder den andre hånden fri.",
       "lore": "I de rungende grottene ved Narog øvde Nargothronds fektere med én klinge og den andre hånden fri. Så lette var unnamanøvrene og fintene deres at de fant selv de minste åpninger i motstanderens forsvar.",
       "emberfall": {
-        "lore": "Den frie hånden gir deg bedre balanse og skjuler vektforskyvningen som ellers røper støtet. Den ene klingen treffer presist."
+        "lore": "Den frie hånden holder deg i balanse og skjuler den lille forskyvningen av tyngden som ellers ville røpet støtet. Med én klinge kan du treffe desto mer presist."
       }
     },
     "9": {
       "name": "Virvelangrep",
-      "effect": "Når du angriper én fiende, får du et gratis angrep mot alle fiender i naborutene. Krever minst 5 farbare naboruter på rad rundt deg. Opptatte ruter teller også. Virker også ved flankeangrep og angrep under retrett.",
-      "lore": "Da Turgon forsvarte Vinyamar og fiendene trengte på fra alle kanter, ble han en virvel av stål. De mektigste blant noldor kunne holde en hel ring av fiender på avstand ved å svinge klingene i dødelige buer til alle kanter.",
+      "effect": "Når du angriper én fiende, får du et gratis angrep mot alle fiender i naborutene. Minst 5 naboruter på rad må være farbare. Opptatte ruter teller med. Virker også ved flankeangrep og angrep under retrett.",
+      "lore": "Da Turgon forsvarte Vinyamar og fiendene trengte på fra alle kanter, ble han en virvel av stål. De mektigste blant Noldor kunne holde en hel ring av fiender på avstand med klinger som sveipet i dødelige buer.",
       "emberfall": {
-        "lore": "På en bred arbeidsplattform har du plass til å svinge deg rundt, slik du ikke kan i en trang tunnel. I én lang bevegelse fører du klingen forbi garden til hver av fiendene som omringer deg."
+        "lore": "En bred arbeidsplattform gir deg spillerommet du savner i en trang tunnel. Du svinger deg rundt og fører klingen forbi hver fiendes garde i ett sammenhengende sveip."
       }
     },
     "10": {
       "name": "Kontrollsone",
       "effect": "Hvis du sto stille forrige trekk, får du et gratis angrep når en motstander beveger seg mellom to ruter ved siden av deg.",
-      "lore": "Hærførerne i Maedhros’ forbund holdt stand med slik myndighet at ingen fiende våget å bevege seg fritt i nærheten av dem. Den av Morgoths tjenere som prøvde å smyge seg forbi en årvåken hærfører av noldorfolket, ble straks straffet med et hardt hugg.",
+      "lore": "Hærførerne i Maedhros’ forbund sto så fast at ingen fiende våget å røre seg fritt i deres nærhet. Prøvde en av Morgoths tjenere å smyge seg forbi en av Noldors årvåkne hærførere, falt hogget raskt og hardt.",
       "emberfall": {
         "lore": "Den som vokter et veikryss, må forutse fiendens vei. Med godt fotfeste straffer du hvert forsøk på å smette forbi."
       }
@@ -93,7 +93,7 @@
     "11": {
       "name": "Knusende slag",
       "effect": "Første nærkampangrep med et tohåndsvåpen gir maksimal skade. Etterpå bruker du ett trekk på å komme til hektene.",
-      "lore": "Ved Gondolins fontener felte Ecthelion Gothmog, balrogenes herre. Slik samler du begge armers styrke i ett knusende slag som kan splintre skjold og knekke selv de mektigstes vilje.",
+      "lore": "Ved Gondolins fontener felte Ecthelion Gothmog, balrogenes herre. Slik griper du et mektig våpen med begge hender og samler all din styrke i ett knusende slag. Det kan splintre skjold og knekke selv de mektigstes vilje.",
       "emberfall": {
         "lore": "De som slo ned påler, la all sin kraft i ett slag nedover og hentet seg inn før neste løft. Du bruker samme rytme med tohåndsvåpenet."
       }
@@ -101,39 +101,39 @@
     "12": {
       "name": "Kamp med to våpen",
       "effect": "Bruk et enhåndsvåpen i den andre hånden for å få et ekstra angrep med -3 i Styrke og Smidighet.",
-      "lore": "Fëanors tvillingsønner Amrod og Amras jaktet i Ossiriand med en klinge i hver hånd. Få blant eldar mestret den kunsten. Det krevde både smidighet i den uvante hånden og styrke til å styre begge klingene i kampens hete.",
+      "lore": "Fëanors tvillingsønner Amrod og Amras jaktet i Ossiriand med en klinge i hver hånd. Få blant Eldar mestret den kunsten. Det krevde både smidighet i den uvante hånden og styrke til å styre begge klingene i kampens hete.",
       "emberfall": {
-        "lore": "To korte våpen krever hver sin avstand, men samme rytme. Den svake hånden finner en åpning mens den sterke holder fienden opptatt."
+        "lore": "Med to korte våpen må du bedømme avstanden for hvert av dem og likevel holde samme takt. Du lærer den svakere hånden å finne en åpning mens den sterkere holder fienden opptatt."
       }
     },
     "13": {
       "name": "Hurtigangrep",
-      "effect": "Et ekstra nærkampangrep med -3 i Styrke og Smidighet. Første bytte av aktivt våpen før neste handling er gratis mellom nærkampvåpen.",
-      "lore": "Da Gondolin falt, hugget Glorfindel mot balrogen raskere enn øyet kunne følge. Hvert hugg mistet litt kraft, men det neste falt straks etter.",
+      "effect": "Du får et ekstra nærkampangrep med -3 i Styrke og Smidighet. Før neste handling kan du bytte aktivt nærkampvåpen én gang gratis.",
+      "lore": "Da Gondolin falt, fór Glorfindels klinge mot balrogen raskere enn noe dødelig øye kunne følge. Slik fart koster krefter. Hvert hogg blir svakere, men det neste følger straks etter.",
       "emberfall": {
-        "lore": "Du slutter å prøve å avgjøre hver kamp med ett mektig hogg. Med kortere hogg kan du slå igjen og bytte våpen uten å miste takten."
+        "lore": "Du gir slipp på tanken om å avgjøre hver kamp med ett mektig hogg. Med kortere hogg kan du slå igjen og bytte våpen uten å miste takten."
       }
     },
     "14": {
       "name": "Styrke",
       "effect": "+1 i Styrke.",
-      "lore": "Eden i Tirion under de to trærnes lys bandt Fëanors sønner, og lange kriger i Beleriand herdet senene deres.",
+      "lore": "Under lyset fra de to trærne i Tirions haller sverget Fëanors sønner en ubrytelig ed. Den ga dem kraft i kroppen, og lange tider med krig i Beleriand herdet senene deres.",
       "emberfall": {
-        "lore": "Arbeidet med våte kabler og fastkilte slusebommer har gitt deg krefter som nå kommer til nytte i hver tung bevegelse."
+        "lore": "Du har halt i våte kabler og løftet slusebommer som har kilt seg fast. Slitet har styrket mer enn grepet. Nå kjenner du det i hele kroppen hver gang du tar i."
       }
     },
     "15": {
       "name": "Vokter",
-      "effect": "Er grunnverdien i Nærkamp høyere enn i Bueskyting, får du halve forskjellen i bonus til Bueskyting. Har du også Allsidighet, får du i stedet en tredjedel av grunnverdien i Nærkamp, rundet opp. Grunnverdien teller bare investerte ferdighetspoeng, før egenskaper og andre bonuser. Første bytte av aktivt våpen før neste handling er gratis fra nærkampvåpen til bue. Med Kast gjelder det også mellom nærkamp- og kastevåpen eller mellom nærkampvåpen. Med Allsidighet gjelder det også mellom nærkampvåpen eller mellom buer.",
-      "lore": "Doriaths grensevakter patruljerte de skyggefulle skogbrynene langs Melians belte med både bue og klinge. Føreren deres, Beleg Sterkbue, var like dødelig med sverdet som med den store buen. Hånden som var vant til stålets klang i nærkamp, skalv aldri på buestrengen. Det samme trente blikket for fiendens bevegelser styrte både pil og klinge.",
+      "effect": "Er grunnverdien i Nærkamp høyere enn i Bueskyting, får du halve forskjellen i bonus til Bueskyting. Har du også Allsidighet, får du i stedet en tredjedel av grunnverdien i Nærkamp, rundet opp. Bare poeng du selv har brukt på ferdigheten, teller med i grunnverdien. Før neste handling kan du bytte fra nærkampvåpen til bue én gang gratis. Med Kast kan du i stedet bytte mellom nærkamp- og kastevåpen eller mellom to nærkampvåpen. Med Allsidighet kan du i stedet bytte mellom to nærkampvåpen eller to buer.",
+      "lore": "Doriaths grensevakter streifet langs Melians belte med bue og klinge i skyggen av skogbrynet. Føreren deres, Beleg Sterkbue, var like dødelig med sverdet som med den store buen. Hånden som var vant til stålets klang i nærkamp, skalv aldri på buestrengen. Det samme øyet som leste fiendens minste bevegelse, styrte både pil og klinge.",
       "emberfall": {
-        "lore": "En vakt må møte faren både ved muren og langt utenfor. Trening med sverd og bue lar erfaringene fra nærkamp styre pilen."
+        "lore": "En vakt vet aldri om faren vil nå helt fram til muren eller holde seg på avstand. Øver du med både klinge og bue, kan det du har lært i nærkamp, lede pilen på langt hold."
       }
     },
     "16": {
       "name": "Kraftkast",
-      "effect": "Etter ett trekk der du har gjort nærkampvåpenet klart eller ventet, kan du kaste et spyd eller en håndøks fra bæreselen mot en fiende i en naborute samtidig som du slår i nærkamp. Kast for hvert angrep mot Unnvikelse, legg sammen skaden fra treffene og kast for beskyttelse én gang. Nærkampvåpenet forblir aktivt.",
-      "lore": "Du lar hugget falle idet spydet eller øksen forlater hånden. Fienden rekker aldri å skifte forsvar.",
+      "effect": "Bruk ett trekk på å gjøre nærkampvåpenet klart eller vente. Da kan du kaste et spyd eller en håndøks fra bærereima mot en fiende i en naborute samtidig som du slår i nærkamp. Hvert angrep prøves for seg mot Unnvikelse. Skaden fra treffene legges sammen før det kastes én gang for beskyttelse. Nærkampvåpenet forblir aktivt.",
+      "lore": "Du holder klingen klar og lar hogget falle idet spydet eller øksen forlater hånden. Begge slagene rammer før fienden rekker å skifte forsvar.",
       "emberfall": {
         "lore": "Med klingen klar veier du kastevåpenet i den andre hånden. Kast og hogg kommer samtidig, så fienden må verge seg mot begge."
       }
@@ -141,87 +141,87 @@
     "20": {
       "name": "Forfølgelse",
       "effect": "+5 i Smidighet når du skyter på flyktende monstre.",
-      "lore": "Etter Dagor Aglareb lot Angrods og Aegnors bueskyttere fra Dorthonion pilene regne over de flyktende orkene. I det berømte slaget brøt Morgoths tjenere sammen, og en flyktende fiende var et lett mål for et øvet øye.",
+      "lore": "Etter Dagor Aglareb, det ærerike slaget, brøt Morgoths tjenere rekkene og flyktet. Angrods og Aegnors bueskyttere fra Dorthonion fulgte etter og lot pilene regne over orkene. For et øvet øye er en fiende på flukt et lett mål.",
       "emberfall": {
         "lore": "Hvert hastige skritt røper hvor den flyktende er på vei. Du følger bevegelsen med buen og sikter litt foran."
       }
     },
     "21": {
       "name": "Pilmaking",
-      "effect": "Bruk '-' for å forbedre piler til +3 uten å endre affiksene. Det tar ett trekk per pil. Spikk 3 piler av en fakkel eller 6 av en stav. Løse piler tar 20 % mindre plass i ryggsekken.",
-      "lore": "Laiquendi var berømte for pilene sine og formet hver enkelt med tålmodig omhu. Ossiriands grønnalver valgte rettvokst bjørk og ask til pilskaftene og fjær fra Gelions bredder til styrefjær.",
+      "effect": "Trykk '-' for å forbedre piler til +3 uten å endre affiksene. Det tar ett trekk per pil. Du kan spikke 3 piler av en fakkel eller 6 av en stav. Løse piler tar 20 % mindre plass i ryggsekken.",
+      "lore": "Laiquendi, grønnalvene i Ossiriand, var berømte for pilene sine. De valgte ut rettfibret virke av bjørk og ask i skogene sine, formet hvert skaft med tålmodig omhu og satte på styrefjær sanket langs Gelions bredder.",
       "emberfall": {
-        "lore": "Hjelpemannskapene kunne ikke vente på forsyningsvogna hver gang pilkoggeret var tomt. Du lager pilskaft av vanlige treredskaper og forbedrer pilene uten å ødelegge det de allerede er behandlet med."
+        "lore": "Hjelpemannskapene kunne ikke vente på forsyningsvogna hver gang koggeret var tomt. Du lærer å lage pilskaft av vanlige treredskaper og å forbedre pilene uten å skade den behandlingen de alt har fått."
       }
     },
     "22": {
       "name": "Skudd på kloss hold",
-      "effect": "Når du skyter på et monster i en naborute, får det ikke et gratis angrep mot deg. Andre fiender på vakt i naborutene kan fortsatt angripe. Du kan bruke et rundskjold sammen med en kortbue.",
+      "effect": "Skyter du på et monster i en naborute, får det ikke noe gratis angrep mot deg. Andre fiender på vakt i naborutene kan fortsatt slå til. Du kan ha et rundskjold aktivt sammen med en kortbue.",
       "lore": "Da dvergene fra Nogrod stormet Menegroth, lærte alvebueskytterne å skyte på kloss hold. I de trange gangene i De tusen hulene lot de pilene fly før fiendene som stormet mot dem, rakk å slå.",
       "emberfall": {
-        "lore": "På et trangt ferjedekk er det farlig å senke buen. Du lærer å skyte på kloss hold med et lite skjold klart."
+        "lore": "På et overfylt ferjedekk kan det være farligere å senke buen enn å slippe pilen. Du lærer å skyte på kloss hold med et lite skjold klart ved siden av buen."
       }
     },
     "23": {
       "name": "Gjennomslag",
-      "effect": "Hvis rustningen til fienden ville ha stanset all skaden fra bueskuddet, gjør du likevel 5 i skade.",
-      "lore": "Hithlums bueskyttere kjente hver skjøt i en rustning. Selv Angbands jernkledde uruk-hai var ikke trygge for pilene deres.",
+      "effect": "Du gjør 5 i skade med buen selv når rustningen ellers ville ha stanset all skaden.",
+      "lore": "Selv Angbands jernkledde uruk-hai var sårbare for pilene til Hithlums skarpsynte bueskyttere. Hver brynje har sine gliper og hver plate sin skjøt, bare en vet hvor en skal sikte.",
       "emberfall": {
         "lore": "Selv en solid rustning leder støtet fra en velrettet pil videre. Du sikter på de stive skjøtene når spissen ikke kan trenge gjennom."
       }
     },
     "24": {
       "name": "Bakhold",
-      "effect": "Du får en ekstra skadeterning for kritiske treff når du treffer intetanende eller sovende monstre med piler.",
-      "lore": "I ly av røttene til eldgamle bøketrær og mosegrodde steiner innenfor Melians belte lå Thingols grensevakter helt urørlige. Så snart en uoppmerksom fiende kom nær, skjøt de. Pilene syntes å komme fra selve skogen.",
+      "effect": "Du får en ekstra terning for kritisk skade når du treffer et intetanende eller sovende monster med en pil.",
+      "lore": "Innenfor Melians belte lå Thingols bueskyttere urørlige mellom røttene på eldgamle bøketrær eller bak mosegrodde steiner. Først når en intetanende fiende kom nær, skjøt de. Pilene syntes å komme fra selve skogen.",
       "emberfall": {
-        "lore": "Du gjør skuddet klart mens byttet ennå føler seg trygt. Søvn eller uoppmerksomhet gir deg tid til å velge hvor pila skal treffe."
+        "lore": "Du gjør skuddet klart mens byttet ennå føler seg trygt. Sover det eller vender seg intetanende bort, får du tid til å sikte mot et sårbart punkt du ellers ville ha bommet på."
       }
     },
     "25": {
       "name": "Allsidighet",
-      "effect": "Er grunnverdien i Bueskyting høyere enn i Nærkamp, får du halve forskjellen i bonus til Nærkamp. Har du også Vokter, får du i stedet en tredjedel av grunnverdien i Bueskyting, rundet opp. Grunnverdien teller bare investerte ferdighetspoeng, før egenskaper og andre bonuser. Første bytte av aktivt våpen før neste handling er gratis fra bue til nærkampvåpen. Med Kast gjelder det også mellom bue og kastevåpen eller mellom buer. Med Vokter gjelder det også mellom nærkampvåpen eller mellom buer.",
+      "effect": "Er grunnverdien i Bueskyting høyere enn i Nærkamp, får du halve forskjellen i bonus til Nærkamp. Har du også Vokter, får du i stedet en tredjedel av grunnverdien i Bueskyting, rundet opp. Bare poeng du selv har brukt på ferdigheten, teller med i grunnverdien. Før neste handling kan du bytte fra bue til nærkampvåpen én gang gratis. Med Kast kan du i stedet bytte mellom bue og kastevåpen eller mellom to buer. Med Vokter kan du i stedet bytte mellom to nærkampvåpen eller to buer.",
       "lore": "I skogene ved Nargothrond bar Túrin Turambar både Belegs bue og det svarte sverdet Gurthang. Skytterens sikre blikk styrte også sverdet. Første tidevervs største krigere forsmådde ikke noe våpen. Et skarpt blikk tjente dem i all strid.",
       "emberfall": {
-        "lore": "Når du følger en bevegelse over pilspissen, lærer du også å bedømme rekkevidden til klingen. Du trekker våpenet på vei fram."
+        "lore": "Gjennom buesiktet lærer du å lese bevegelsene som også avgjør hvor langt klingen rekker. Med det samme sikre avstandsmålet trekker du våpenet mens du går fienden i møte."
       }
     },
     "26": {
       "name": "Hemmende skudd",
-      "effect": "Kritiske treff kan midlertidig gjøre monstre tregere. Treffets kritiske nivå prøves mot monsterets Vilje.",
+      "effect": "Kritiske treff kan gjøre monstre tregere en stund. Treffets kritiske nivå prøves mot monsterets Vilje.",
       "lore": "Da Fëanors hær for første gang angrep Morgoths styrker i Dagor-nuin-Giliath, slaget under stjernene, traff bueskytterne fiendenes bein og sener. Haltende ble de et lett bytte for sverdmennene som fulgte etter.",
       "emberfall": {
-        "lore": "Jegerne i steinbruddet kjente leddene som bar dyrets vekt. Der setter du pila for å stanse neste skritt."
+        "lore": "Jegerne i steinbruddet visste hvilke ledd som bar dyrets vekt. Du setter pilen der, så den som følger etter deg, kan bli halt i neste skritt."
       }
     },
     "27": {
       "name": "Dødelig hagl",
       "effect": "Piler gjør dobbel skade trekket etter at du har drept en fiende med en pil.",
-      "lore": "I Dagor Aglareb brøt orkehæren sammen under noldors ødeleggende pilregn. Bueskytterne holdt et fryktinngytende tempo. For hver fiende som falt, sang buestrengene enda raskere og med desto større kraft.",
+      "lore": "I Dagor Aglareb brøt orkehæren sammen under Noldors dødelige pilregn. Bueskytterne holdt et fryktinngytende tempo. For hver fiende som falt, sang buestrengene enda raskere og med desto større kraft.",
       "emberfall": {
-        "lore": "Når et mål faller, får du fri sikt og vet avstanden. I det øyeblikket sender du neste pil av gårde med uvanlig kraft."
+        "lore": "Når et mål faller, får du fri sikt og vet hvor langt det er fram. Du griper øyeblikket og sender neste pil av gårde med uvanlig kraft."
       }
     },
     "28": {
       "name": "Smidighet",
       "effect": "+1 i Smidighet.",
-      "lore": "Under lyset fra de to trærne i Aman lærte noldors store bueskyttere buestrengens sang med fingrene. Du fører hånden like raskt og sikkert som dem.",
+      "lore": "Under lyset fra de to trærne i Aman øvde Noldors store bueskyttere til fingrene kjente buestrengens sang. Du er like rask og sikker på hånden som de var.",
       "emberfall": {
-        "lore": "Timer med bevegelige mål har lært hendene å rette siktet før tanken. De er like stødige når du legger bort buen."
+        "lore": "Etter timevis med øving på bevegelige mål retter hendene inn siktet før du rekker å tenke. De er like stødige når du legger bort buen."
       }
     },
     "29": {
       "name": "Bevegelig skytter",
-      "effect": "Hvis du beveget deg forrige trekk og bare bærer lett rustning, tar et bueskudd et halvt trekk. Første bytte av aktivt våpen før neste handling er gratis mellom buer.",
-      "lore": "Dorthonions bueskyttere vek for overmakten, snudde seg og skjøt på ny. Uten tung rustning kunne de bevege seg fritt over slagmarken. Hvert skritt bakover ga dem det hjerteslaget de trengte til enda en pil.",
+      "effect": "Hvis du beveget deg forrige trekk og bare bærer lett rustning, tar et bueskudd et halvt trekk. Før neste handling kan du bytte aktiv bue én gang gratis.",
+      "lore": "Dorthonions bueskyttere vek for overmakten, snudde seg og skjøt på ny. Uten tung rustning kunne de bevege seg fritt over slagmarken. Hvert skritt bakover vant dem et hjerteslags tid til enda en pil.",
       "emberfall": {
-        "lore": "En speider på de åpne overløpene har ikke råd til å stanse. Du sikter i steget og skyter når foten treffer bakken."
+        "lore": "En speider som krysser de åpne overløpene, har ikke råd til å stanse for å kjempe. Du sikter i steget og skyter idet foten treffer bakken, alt klar til å gå videre."
       }
     },
     "40": {
       "name": "Unnamanøver",
       "effect": "+3 i Unnvikelse hvis du beveget deg forrige trekk. Krever at du bare bærer lett rustning.",
-      "lore": "I Ossiriands skyggefulle skoger gled laiquendi som vind gjennom løv mellom slagene fra sine tregere fiender. Grønnalvene sto aldri stille lenge nok til at klo eller klinge traff. Under en tung rustning går slik ynde tapt.",
+      "lore": "I Ossiriands skyggefulle skoger fór Laiquendi som vinden gjennom løvet. Grønnalvene smatt unna slagene fra sine tregere fiender og sto aldri stille lenge nok til at klo eller klinge traff. Under en tung rustning går slik ynde tapt.",
       "emberfall": {
         "lore": "De løse platene på treningsstativet svinger i utakt. Du lærer å holde kroppen i bevegelse så slaget treffer der du nettopp sto."
       }
@@ -229,7 +229,7 @@
     "41": {
       "name": "Blokkering",
       "effect": "Skjoldet gir dobbel beskyttelse hvis du sto stille forrige trekk.",
-      "lore": "Ved havnene i Falas stemte Círdans skjoldbærere føttene mot bakken og sto som en jernmur mot bølge etter bølge av fiender. Slik lærte falathrim å holde skjoldene fast og avverge slagene fra Morgoths tjenere med urokkelig vilje.",
+      "lore": "Ved havnene i Falas stemte Círdans skjoldbærere føttene mot bakken og sto som en jernmur mot bølge etter bølge av fiender. Slik lærte Falathrim å holde skjoldene fast og avverge slagene fra Morgoths tjenere med urokkelig vilje.",
       "emberfall": {
         "lore": "Når en folkemengde stormer fram, er skjoldet sterkest med fast fotfeste. Du støtter det slik at det tåler hele presset."
       }
@@ -237,17 +237,17 @@
     "42": {
       "name": "Parering",
       "effect": "Dobler bonusen til Unnvikelse fra hovedvåpenet ditt i nærkamp.",
-      "lore": "Før formørkelsen lærte noldors sverdmestere i Tirions øvingssaler å bruke klingen som skjold og lede fiendens stål til side.",
+      "lore": "I Tirions øvingssaler finslipte Noldors sverdmestere kunsten sin før formørkelsen. De lærte å bruke klingen som skjold. Med øvet letthet fanget de fiendens stål og ledet det til side.",
       "emberfall": {
-        "lore": "Små bevegelser leder en angripende egg til siden. Et godt plassert våpen beskytter og gir samtidig en åpning for et hogg."
+        "lore": "Du øver inn de små bevegelsene som leder fiendens egg bort fra kroppen. Et våpen i riktig stilling kan både verne deg og gi deg en åpning til å slå."
       }
     },
     "43": {
       "name": "Kamp mot flere",
       "effect": "Halverer bonusen fiender får for å omringe deg.",
-      "lore": "I trengselen under Nirnaeth Arnoediad, de utallige tårers slag, lærte veteranene å få fiendene rundt seg til å stå i veien for hverandre.",
+      "lore": "Under Nirnaeth Arnoediad, de utallige tårers slag, trengte fiendene på fra alle kanter. Veteranene fra den fryktelige dagen lærte å bevege seg og slåss i trengselen slik at fiendene rundt dem sto i veien for hverandre.",
       "emberfall": {
-        "lore": "Du får angriperne til å stå i veien for hverandre. Da får de mindre nytte av overtallet."
+        "lore": "En hel flokk angripere slår sjelden til som én. Du holder den ene i veien for den andre, så de får mindre nytte av overtallet."
       }
     },
     "44": {
@@ -255,15 +255,15 @@
       "effect": "Hopp over kløfter og feller hvis du beveget deg mot dem forrige trekk. Gjelder ikke reir eller spindelvev.",
       "lore": "På flukt fra Dorthonion etter Dagor Bragollach tok Beren rennefart og hoppet over kløftene. Med tilløp kan en smidig kriger forsere farer som ville ha fanget en mer forsiktig sjel. Men mot alene overvinner ikke alle hindringer.",
       "emberfall": {
-        "lore": "Ødelagte gangbroer lærte reparatørene å bedømme avstanden før kanten. Med riktig tilløp kommer du over faren."
+        "lore": "På de ødelagte gangbroene lærte reparatørene å bedømme avstanden lenge før de nådde kanten. Med riktig tilløp kan du ta hele spranget over det farlige partiet."
       }
     },
     "45": {
       "name": "Spurt",
-      "effect": "Du blir raskere etter å ha løpt i omtrent samme retning i minst 3 ruter hvis du bare bærer lett rustning, ellers minst 4 ruter.",
-      "lore": "Budbringerne løp uten hvile fra Hithlum til Nargothrond med nytt fra Beleriand. Når de fant rytmen på de åpne viddene, økte de farten for hvert skritt med de førstefødtes utrettelige kraft.",
+      "effect": "Du får høyere fart etter å ha løpt minst 3 ruter i omtrent samme retning med bare lett rustning. Ellers må du løpe minst 4 ruter.",
+      "lore": "Budbærerne som brakte nytt gjennom Beleriand, løp uten hvile fra Hithlum til Nargothrond. Så snart de fant rytmen i åpent lende, økte de farten for hvert skritt med de førstefødtes utrettelige kraft.",
       "emberfall": {
-        "lore": "Når hvert skritt følger det forrige, finner du rytmen. På fri vei bygger du opp en fart som mange raske starter aldri kan gi."
+        "lore": "Når hvert skritt følger retningen til det forrige, finner du rytmen. Med fri vei kan du holde en fart du aldri når om du stadig må sette av på nytt."
       }
     },
     "46": {
@@ -271,31 +271,31 @@
       "effect": "Du får et gratis angrep når du tar et skritt mellom to ruter ved siden av samme motstander. Krever at du bare bærer lett rustning.",
       "lore": "I villmarken vest for Doriath la de fredløse i Túrins følge seg i bakhold. De snek seg rundt fienden, smatt forbi garden og slo til fra den kanten der ingen ventet dem.",
       "emberfall": {
-        "lore": "Du tar et skritt til siden forbi fiendens spiss. Med lett utstyr kan klingen følge den nye vinkelen med det samme."
+        "lore": "Du tar et skritt til siden langs fiendens våpen i stedet for å rygge rett unna spissen. Med lett utstyr kan klingen skifte retning like fort som føttene."
       }
     },
     "47": {
       "name": "Tung rustning",
       "effect": "[Xd1] ekstra beskyttelse bare mot fysisk skade, ikke mot elementangrep. X = rustningens samlede vekt / 15 lb. +1 i Unnvikelse med kort brynje eller ringbrynje.",
-      "lore": "Dvergene i Blåfjellene, noldors allierte, var kjent for å kjempe med rak rygg i tunge ringbrynjer og platerustninger fra de store smiene i Belegost. Tyngden som ville ha bøyd andre, ble deres vern.",
+      "lore": "Dvergene i Blåfjellene, Noldors allierte, var kjent for å kjempe med rak rygg i tunge ringbrynjer og platerustninger fra de store smiene i Belegost. Tyngden som ville ha bøyd andre, ble deres vern.",
       "emberfall": {
         "lore": "Rustningssmedene lærte vaktene å ta imot slag med rustningens sterkeste deler. Du lar tyngden beskytte deg og kan fortsatt snu deg."
       }
     },
     "48": {
       "name": "Ripost",
-      "effect": "Du får et gratis angrep når motstanderen bommer med minst 10 + vekten av våpenet ditt i pund, rundet opp. Høyst én gang per runde.",
-      "lore": "I tvekamp på slettene under beleiringen av Angband besvarte høykong Fingons klinge hvert feilslått hugg med et sviende motstøt. Med tålmodighet og et skarpt blikk ventet han til motstanderen strakte seg for langt, før han svarte med stål.",
+      "effect": "Én gang per runde kan du slå tilbake gratis hvis en fiende bommer med minst 10 pluss våpenets vekt i pund, rundet opp.",
+      "lore": "I tvekampene på slettene under beleiringen av Angband besvarte høykong Fingons klinge hvert feilslått hogg med et sviende motstøt. Med tålmodighet og et skarpt blikk ventet han til motstanderen strakte seg for langt, før han svarte med stål.",
       "emberfall": {
         "lore": "Når et hogg bommer, er våpenet for langt framme til å beskytte eieren. Du venter på åpningen og svarer straks."
       }
     },
     "49": {
       "name": "Ordnet retrett",
-      "effect": "Du får et gratis angrep når du tar et skritt bort fra en motstander, hvis du sto stille forrige runde.",
-      "lore": "Da Gondolin falt, trakk Turgons hærførere baktroppen tilbake i god orden. Hver kriger snudde seg og ga et siste hugg før han tok skrittet tilbake. Slik vant de tid med disiplinert motstand.",
+      "effect": "Sto du stille forrige runde, får du et gratis angrep når du tar et skritt bort fra en motstander.",
+      "lore": "Da Gondolin falt, førte Turgons hærførere baktroppen tilbake i god orden. Hver kriger snudde seg og ga et siste hogg før han vek et skritt. Slik vant de tid.",
       "emberfall": {
-        "lore": "Noen ganger må du gi fra deg litt plass for å holde en gang. Du står fast til fienden angriper, og hogger på vei tilbake."
+        "lore": "For å holde en gang må du av og til gi fra deg noen skritt. Du står fast til du lokker fienden til å angripe, så hogger du idet du viker."
       }
     },
     "50": {
@@ -303,15 +303,15 @@
       "effect": "+1 i Smidighet.",
       "lore": "Under stjernene i Neldoreths lysninger danset Lúthien med skritt så lette og flytende som Esgalduins vann. Verken dødelige eller alver kunne måle seg med hennes ynde.",
       "emberfall": {
-        "lore": "Balansetrening på de smale inspeksjonsskinnene har gjort skrittene raske og sikre. Kroppen følger straks beslutningen din."
+        "lore": "Balansetrening på de smale inspeksjonsskinnene har gjort skrittene dine raske og sikre. Kroppen lystrer uten en overflødig bevegelse."
       }
     },
     "60": {
       "name": "Forkledning",
-      "effect": "Halverer bonusen våkne, men intetanende fiender får for å oppdage deg når du er innen synsvidde.",
-      "lore": "Beren tok varulven Draugluins skikkelse og Lúthien vampyrflaggermusen Thuringwethils. Slik kom de inn i Angband for øynene på vaktene. Med den rette forkledningen vekker du ingen oppsikt når noen kaster et flyktig blikk på deg.",
+      "effect": "Våkne, men intetanende fiender får bare halv bonus for å oppdage deg når de har fri sikt til deg.",
+      "lore": "Beren tok varulven Draugluins skikkelse, og Lúthien kledde seg i hammen til vampyrflaggermusen Thuringwethil. Slik kom de inn i Angband for øynene på vaktene. Med den rette forkledningen vekker du ingen oppsikt hos den som bare kaster et flyktig blikk på deg.",
       "emberfall": {
-        "lore": "En travel arbeider hører hjemme nesten overalt i de nedre anleggene. Du skjuler hastverket, visker ut omrisset ditt og lar en uoppmerksom vakt finne en helt vanlig forklaring på at du er der."
+        "lore": "En travel arbeider hører hjemme nesten overalt i de nedre anleggene. Du skjuler hastverket, visker ut omrisset ditt og lar en distré vakt finne en helt vanlig forklaring på at du er der."
       }
     },
     "61": {
@@ -319,20 +319,20 @@
       "effect": "Mot skapninger som ikke er på vakt, og mot monstre som er lurt av Forkledningens sang, får du en bonus i Nærkamp lik verdien din i Sniking.",
       "lore": "I Dorthonions høyland slo Barahirs fredløse til mot Morgoths tjenere fra skyggene. Den som ferdes usett, lærer å gripe øyeblikket da fienden blir overrasket. Da treffer klingen sikrere enn i åpen kamp.",
       "emberfall": {
-        "lore": "Du nærmer deg uten å røpe når kampen begynner. Mot en intetanende fiende leder de lydløse skrittene dine til et presist hogg."
+        "lore": "Du nærmer deg uten å røpe når du vil slå til. Så lenge fienden ikke aner fare, kan du la de lydløse skrittene lede deg til et presist hogg."
       }
     },
     "62": {
       "name": "Grusomt slag",
       "effect": "Kritiske treff kan forvirre monstre. Treffets kritiske nivå prøves mot monsterets Vilje. Utstyr som gir deg denne evnen, fremskynder økningen i minstedybden like mye som Dypets kall, selv når evnen er slått av.",
-      "lore": "I Thangorodrims dyp lærte Morgoths tjenere smertens mørkeste kunster. Ett slag mot en nerve eller et ledd kunne få offeret til å vakle, sanseløst av smerte og ute av stand til å orientere seg.",
+      "lore": "I Thangorodrims dyp lærte Morgoths tjenere smertens mørkeste kunster. Ett velrettet slag mot en nerve eller et ledd kan få selv en sterk fiende til å vakle, fra sans og samling av smerte.",
       "emberfall": {
-        "lore": "Fangevokterne kartla kroppens ømme punkter med uhyggelig omhu. Et sår der forvirrer fienden, men redskaper med den kunnskapen kan drive deg mot mørket."
+        "lore": "Fangevokterne kartla kroppens ømme punkter med uhyggelig omhu. Du vet hvor du skal slå for å forvirre en fiende. Men redskaper som bærer denne kunnskapen i seg, kan også drive deg raskere ned i mørket."
       }
     },
     "63": {
       "name": "Bytt plass",
-      "effect": "Bruk 'X' for å bytte plass med en fiende i en naborute. Fienden får et gratis angrep når du passerer.",
+      "effect": "Trykk 'X' for å bytte plass med en fiende i en naborute. Fienden får et gratis angrep når du passerer.",
       "lore": "Speiderne i Maedhros’ grenseland smatt så lett og dristig forbi fienden at de hadde byttet plass før motstanderen rakk å snu seg.",
       "emberfall": {
         "lore": "Du ser åpningen ved fiendens side. Med et bestemt skritt til siden kan dere bytte plass, men du kommer innenfor rekkevidden av et hogg."
@@ -341,7 +341,7 @@
     "64": {
       "name": "Opportunist",
       "effect": "Du får et gratis angrep når en motstander i en naborute beveger seg bort fra deg.",
-      "lore": "Det første tidevervets jegere slo til straks fienden snudde ryggen til. Når en av Morgoths tjenere prøvde å trekke seg ut av kampen, rammet klingen før han rakk å slippe unna. Flukten ble like farlig som kampen.",
+      "lore": "Jegerne i første tideverv slo til straks fienden snudde ryggen til. Når en av Morgoths tjenere prøvde å trekke seg ut av kampen, rammet klingen før han rakk å slippe unna. Flukten ble like farlig som kampen.",
       "emberfall": {
         "lore": "Den som trekker seg tilbake, blottlegger det garden skjulte. Du hogger før fienden slipper unna."
       }
@@ -349,7 +349,7 @@
     "65": {
       "name": "Forsvinn",
       "effect": "+10 i Sniking for å få fiender til å senke garden når du er ute av syne.",
-      "lore": "Etter Nirnaeth Arnoediad forsvant restene av Haleths folk i Brethils dype skoger. Ute av syne ble de så stille at selv de beste jegerne ga opp.",
+      "lore": "Etter nederlaget i Nirnaeth Arnoediad forsvant de som var igjen av Haleths folk, i Brethils dype skoger. Så snart de var ute av syne, kunne de bli så stille at selv de skarpsynteste jegerne mistet sporet og ga opp jakten.",
       "emberfall": {
         "lore": "Ute av syne bryter du rytmen forfølgeren forventer. Du holder pusten og står stille til visshet blir til tvil."
       }
@@ -357,54 +357,54 @@
     "66": {
       "name": "Smidighet",
       "effect": "+1 i Smidighet.",
-      "lore": "Før solen sto opp, vandret de førstefødte lydløst på den unge jorden, lette som skyggene i Beleriands stjernebelyste skoger.",
+      "lore": "Før Solen sto opp for første gang, vandret de førstefødte lydløst på den unge jorden. Du er rask og stille som skyggene i Beleriands gamle skoger den gang hele verden lå i stjernelys.",
       "emberfall": {
         "lore": "Du setter foten der gulvet verken svikter eller knirker. Den kontrollen gjør deg både stillere og raskere."
       }
     },
     "80": {
       "name": "Hurtiglæring",
-      "effect": "Lær avanserte evner uten å oppfylle forkunnskapskravene. Liten bonus til å identifisere gjenstander.",
-      "lore": "I den skjulte byen Gondolin samlet de lærde noldors visdom og tok vare på den. De studerte alle kunster og vitenskaper med slik iver at de så sammenhenger andre overså, og grep raskt nye fag.",
+      "effect": "Du kan lære avanserte evner uten først å lære evnene de bygger på. Gir en liten bonus når du identifiserer gjenstander.",
+      "lore": "I den skjulte byen Gondolin samlet de lærde Noldors visdom og tok vare på den. De studerte alle kunster og vitenskaper med slik iver at de så sammenhenger andre overså, og satte seg raskt inn i nye fag.",
       "emberfall": {
-        "lore": "De bevarte håndbøkene ble skrevet for arbeidere som måtte lære midt i en krise. Du ser raskt sammenhenger og oppdager hva som gjør et nytt redskap nyttig."
+        "lore": "De bevarte håndbøkene ble skrevet for arbeidere som måtte lære midt i en krise. Du ser raskt hvordan ukjente arbeidsmetoder henger sammen og hva som gjør et nyfunnet redskap nyttig."
       }
     },
     "81": {
       "name": "Fokusert angrep",
-      "effect": "Hvis du ventet forrige trekk, får du en angrepsbonus på Oppfatning/2.",
-      "lore": "Som hauken over Ard-galen ventet den første tidsalders klokeste krigere et øyeblikk. I stillheten så de åpningen den utålmodige overså.",
+      "effect": "Hvis du ventet forrige trekk, får du en angrepsbonus på Årvåkenhet/2.",
+      "lore": "Som hauken som kretser over slettene i Ard-galen, tok de klokeste krigerne i første tideverv seg tid til å se før de slo til. I et øyeblikks stillhet fant de åpningen et utålmodig blikk ville ha oversett. Slik ble årvåkenhet til dødelig presisjon.",
       "emberfall": {
         "lore": "I en kort pause studerer du skuldre, føtter og våpenets vinkel. Da kan du velge neste hogg med større sikkerhet."
       }
     },
     "82": {
       "name": "Skarpe sanser",
-      "effect": "Se fiender like utenfor lysets rekkevidde. +5 for å oppdage usynlige skapninger.",
-      "lore": "Fra Crissaegrims tinder speidet Manwës ørner over Morgoths rike. De så den minste skygge ved randen av fakkellyset og det svakeste glimt av skapninger skjult av trolldom.",
+      "effect": "Du ser fiender like utenfor lysets rekkevidde. +5 for å oppdage usynlige skapninger.",
+      "lore": "Fra Crissaegrims tinder speidet Manwës store ørner over Morgoths rike. Med sanser så skarpe som deres merker du det andre overser, den minste skygge i utkanten av fakkelskinnet, det svakeste glimt av en skapning skjult av trolldom.",
       "emberfall": {
-        "lore": "Lyset slutter sjelden brått. Du ser bevegelser i utkanten og små forstyrrelser som røper en skjult kropp."
+        "lore": "Lyset ender sjelden så brått som en uøvd vakt tror. Du følger bevegelsene i utkanten av lysskjæret og de små krusningene som røper en skjult skikkelse."
       }
     },
     "83": {
       "name": "Konsentrasjon",
-      "effect": "+1 i angrep for hver runde på rad du angriper samme fiende, høyst Oppfatning/2.",
-      "lore": "Fëanor løftet ikke blikket fra silmarillene før de var fullendte. Med samme konsentrasjon finner du nye svakheter hos fienden for hvert slag.",
+      "effect": "+1 i angrep for hver runde på rad du angriper samme fiende. Bonusen kan ikke overstige Årvåkenhet/2.",
+      "lore": "Fëanor løftet ikke blikket fra silmarillene før de var fullendte. Retter du samme urokkelige oppmerksomhet mot én fiende, ser du stadig flere svakheter. Hvert slag faller sikrere enn det forrige.",
       "emberfall": {
         "lore": "Hvert slag lærer deg litt mer om motstanderens rytme. Så lenge du holder deg til samme fiende, treffer du stadig bedre."
       }
     },
     "84": {
       "name": "Alkymi",
-      "effect": "Du identifiserer automatisk urter, drikker, staver og horn. Er du syk, viser Selvinnsiktens edelstein navnet på sykdommen og hvilken urt som kurerer den. Drikker med kastevirkning kan hurtigkastes og spruter over treffruten og alle naborutene. Åpenbaringenes, Fiendenes og Skattenes edelsteiner får +50 % rekkevidde.",
-      "lore": "I Laurelins skjær studerte de lærde blant noldor i Tirion urter og mineraler. De så straks hva eliksirer og pulver kunne brukes til, og fornemmet klangen i fortryllede krystaller.",
+      "effect": "Du identifiserer automatisk urter, drikker, staver og horn. Er du syk, viser Selvinnsiktens edelstein hva sykdommen heter, og hvilken urt som kurerer den. Du kan hurtigkaste drikker som virker ved kast. De spruter over ruta de treffer, og alle naborutene. Åpenbaringenes, Fiendenes og Skattenes edelsteiner får 50 % lengre rekkevidde.",
+      "lore": "I Tirion studerte de lærde blant Noldor hver urt og hvert mineral i skjæret fra Laurelin. Med slik kunnskap ser du straks hva eliksirer og pulver kan brukes til, og fornemmer klangen i fortryllede krystaller.",
       "emberfall": {
-        "lore": "En feltkjemiker kjenner et botemiddel på hvordan det er laget. Du forstår også infisert vev, flyktige blandinger og krystallene som kartlegger maskinsalene."
+        "lore": "En feltkjemiker kjenner et botemiddel på hvordan det er laget. Du har også lært å kjenne infisert vev, flyktige blandinger og krystallene som brukes til å kartlegge maskinsalene."
       }
     },
     "85": {
       "name": "Bane",
-      "effect": "Bonus på alle ferdighetskast mot en valgt fiendetype. Bonusen øker jo flere du dreper.",
+      "effect": "Du får en bonus på alle ferdighetskast mot én fiendetype du velger. Jo flere av dem du dreper, desto større blir bonusen.",
       "lore": "Fingon ble orkenes bane i Dor-lómin, og i villmarken ble Túrin en svøpe for Morgoths tjenere. Med lang erfaring lærer du å kjenne fiendens minste vane og svakhet. For hvert møte blir du farligere.",
       "emberfall": {
         "lore": "Du noterer tålmodig hvor en bestemt type fiende ser, hvordan den snur seg, og hva som får den til å nøle. Hvert møte lærer deg mer."
@@ -412,82 +412,82 @@
     },
     "86": {
       "name": "Overlist",
-      "effect": "Får fienden inn et kritisk treff, prøves din Oppfatning mot angriperens Oppfatning. Lykkes du, unngår du all kritisk skade.",
-      "lore": "Finrod Felagund gjennomskuet Saurons forkledninger på Tol-in-Gaurhoth. Den som like klart ser hensikten bak et hugg, rekker å vri seg unna. Et alvorlig sår blir til en skramme.",
+      "effect": "Får en fiende inn et kritisk treff, prøves din Årvåkenhet mot fiendens. Lykkes du, unngår du all den kritiske skaden.",
+      "lore": "På Tol-in-Gaurhoth gjennomskuet Finrod Felagund Saurons forkledninger. Den som ser like klart hva fienden har i sinne, rekker å vri seg unna det farligste hogget i siste øyeblikk. Et alvorlig sår blir til en skramme.",
       "emberfall": {
-        "lore": "Et farlig slag kan anes et øyeblikk før det treffer. Du leser hensikten og avverger det som ville gjort såret ekstra stygt."
+        "lore": "Et farlig slag røper seg ofte like før det treffer. Du ser hva angriperen vil, og avverger akkurat den delen av slaget som ville gjort såret ekstra stygt."
       }
     },
     "87": {
       "name": "Resonans",
-      "effect": "Oppdag usette fiender hvert trekk. Ved identifisering teller Oppfatning dobbelt, mens Ynde fortsatt bare teller én gang.",
-      "lore": "Du stemmer sansene etter verdens skjulte klang slik maiaen Melian lyttet til den dype hviskingen innenfor beltet sitt rundt Doriath. Slik merker du selv de fineste skjelvinger, fra skrittene til en usett fiende til en fortryllelses svake overtone.",
+      "effect": "Hvert trekk prøver du å oppdage fiender du ikke kan se. Ved identifisering teller Årvåkenhet dobbelt, mens Ynde fortsatt bare teller én gang.",
+      "lore": "Maiaen Melian lyttet til den dype hviskingen innenfor beltet hun la om Doriath. Som henne stemmer du sansene etter verdens skjulte klang. Du merker selv de fineste skjelvinger, fra skrittene til en usett fiende til en fortryllelses svake overtone.",
       "emberfall": {
-        "lore": "Inspeksjonsgangene bærer lyden av skritt lenger enn stemmer. Du skjelner svake ekko og leser like små tegn i håndverket bak en gjenstand."
+        "lore": "Inspeksjonsgangene er bygd slik at lyden av skritt bærer lenger enn stemmer. Du lærer å skjelne svake ekko og tyde like små tegn i håndverket bak en gjenstand."
       }
     },
     "88": {
       "name": "Mesterjeger",
-      "effect": "+1 i angrep for hvert monster av samme type du har drept tidligere, høyst Oppfatning/2.",
-      "lore": "Celegorm red med jegeren Oromë i Valinor og jaktet med Huan i Himlads daler. For hvert bytte han felte, lærte han mer om arten. Neste gang ble jakten raskere og sikrere.",
+      "effect": "+1 i angrep for hvert monster av samme type du har drept tidligere. Bonusen kan ikke overstige Årvåkenhet/2.",
+      "lore": "Celegorm red med jegeren Oromë i Valinors skoger og jaktet siden i Himlads daler med Huan ved sin side. En slik mesterjeger kjenner byttets vaner til bunns. Hvert dyr han feller, gjør den neste jakten raskere og sikrere.",
       "emberfall": {
-        "lore": "Den første jakten viser hva et dyr kan gjøre, den neste viser når. Minnet om hvert bytte leder neste hogg."
+        "lore": "Den første jakten lærer deg hva dyret kan gjøre. De neste lærer deg når. Minnet om hvert bytte du har felt, hjelper deg å plassere neste hogg."
       }
     },
     "89": {
       "name": "Ynde",
-      "effect": "+1 i Ynde. Bæreselen rommer 6,0 qt mer.",
-      "lore": "Du er velsignet som valarenes yndlinger i de udødelige landene. Der bar Manwës ørner bud, og lyset fra trærne ga alt en ynde uten like i Midgard. Med årvåken ro bærer du flere våpen klare til bruk uten at remmer, slirer eller skaft hemmer deg.",
+      "effect": "+1 i Ynde. Du får plass til 6,0 qt mer på bærereima.",
+      "lore": "Du er velsignet som Valars yndlinger i de udødelige landene. Der bar Manwës ørner bud, og lyset fra trærne ga alt en ynde uten like i Midgard. Med årvåken ro bærer du flere våpen klare til bruk uten at reimer, slirer eller skaft hemmer deg.",
       "emberfall": {
-        "lore": "Du har lært å ordne en full bæresele uten å se ned. Hånd og tanke samarbeider så godt at du kan ha mer utstyr for hånden."
+        "lore": "Du har lært å holde orden på alt som henger på bærereima uten å se ned. Hånd og tanke arbeider så godt sammen at du like lett kan ha enda mer utstyr for hånden."
       }
     },
     "90": {
       "name": "Still om feller",
-      "effect": "Når du desarmerer en egnet felle, stiller du i stedet om mekanismen. Den skader ikke lenger deg, men monstre som passerer, kan utløse den. Jo større margin du lykkes med, desto vanskeligere blir endringen å oppdage eller gjøre om.",
-      "lore": "Noldor vendte fiendens snarer mot ham selv. Den som kan få en felle til å tie, kan vekke den til live under en ny herre. Den skåner hånden som kjenner hemmeligheten, og svikter dem som stoler på gammel vane.",
+      "effect": "Når du desarmerer en egnet felle, stiller du i stedet om mekanismen. Fella skader ikke lenger deg, men monstre som passerer, kan utløse den. Jo større margin du lykkes med, desto vanskeligere blir det for fienden å oppdage endringen eller stille fella tilbake.",
+      "lore": "Med kløkt vendte Noldor Fiendens snarer mot hans egne tjenere. Den som kjenner en mekanisme godt nok til å få den til å tie, kan like lett gi den mæle igjen under en ny herre. Fella skåner hånden som kjenner hemmeligheten, og svikter dem som stoler på gammel vane.",
       "emberfall": {
-        "lore": "En felle er en maskin med en enkel oppfatning av målet sitt. Du endrer hva den reagerer på, og lar de farlige delene arbeide for deg."
+        "lore": "En felle er en maskin med enkle regler for hvem den skal ramme. Du kan endre hva den reagerer på, og la de farlige delene arbeide for deg."
       }
     },
     "100": {
       "name": "Bryt forbannelser",
-      "effect": "Bryt forbannelser når du tar av deg gjenstander. Stor bonus til å identifisere gjenstander, særlig forbannede. Hellighetens edelsteiner kan bryte forhekselser på gjenstander med spesielle egenskaper.",
-      "lore": "Med viljen som lot noen av noldor trosse Mandos’ dom, bryter du forbannelsene Morgoths tjenere har lagt på gjenstander. I kampen mot trolldommen lærer du å kjenne sporene etter ondskap.",
+      "effect": "Du bryter forbannelser når du tar av deg utstyr. Du får en stor bonus når du identifiserer gjenstander, særlig forbannede. Hellighetens edelsteiner kan bryte forhekselser på gjenstander med spesielle egenskaper.",
+      "lore": "Med samme viljestyrke som lot enkelte blant Noldor trosse Mandos’ dom, bryter du forbannelsene Morgoths tjenere har lagt på gjenstander. I kampen mot trolldommen lærer du å kjenne sporene etter ondskap.",
       "emberfall": {
-        "lore": "En forbannelse etterlater et fremmed mønster under redskapets overflate. Du bryter grepet når du tar av deg gjenstanden, og bruker en rensende edelstein mot dypere fordervelse."
+        "lore": "En forbannelse setter et fremmed mønster i redskapets virkemåte. Du kjenner det igjen, bryter grepet når du tar av deg gjenstanden, og kan bruke en rensende edelstein mot dypere fordervelse."
       }
     },
     "101": {
       "name": "Kanalisering",
-      "effect": "Identifiser staver og horn automatisk. Horn koster halvparten så mye Stemme. Kanaliser ladninger uten risiko.",
-      "lore": "I Valinor hjalp maiar eldar med å lede trolldom gjennom kar de selv hadde laget. Den som mestrer kunsten, forstår instinktivt hvordan staver og horn virker, og kan kalle fram kraften uten fare for de voldsomme utladningene som truer den uøvde.",
+      "effect": "Du identifiserer automatisk staver og horn. Det koster halvparten så mange stemmepoeng å blåse i horn. Du kan kanalisere ladninger uten risiko.",
+      "lore": "I Valinor hjalp Maiar Eldar med å lede trolldom gjennom kar de selv hadde laget. Den som mestrer kunsten, forstår instinktivt hvordan staver og horn virker, og kan kalle fram kraften uten fare for de voldsomme utladningene som truer den uøvde.",
       "emberfall": {
-        "lore": "En overbelastet kanal kan tappe brukeren like lett som sin egen ladning. Du lærer å lede kraft gjennom staver og horn uten den risikoen."
+        "lore": "En overbelastet kanal kan tappe brukeren for krefter like lett som den kan tømme sin egen ladning. Du lærer å lede kraft gjennom staver og horn uten den risikoen."
       }
     },
     "102": {
       "name": "Styrke i motgang",
-      "effect": "+1 i Styrke, Smidighet og Ynde ved høyst 50 % HP. +3 i de samme egenskapene ved høyst 25 % HP.",
-      "lore": "Da Ungoliants yngel angrep Beren i Nan Dungortheb, fant han, blodig og nær fortvilelse, styrke, smidighet og viljekraft som hadde ligget skjult i tryggere tider.",
+      "effect": "Du får +1 i Styrke, Smidighet og Ynde når du har 50 % helse eller mindre. Ved 25 % eller mindre øker bonusen til +3.",
+      "lore": "Da Ungoliants yngel falt over Beren i Nan Dungortheb, ville en svakere sjel ha fortvilt. Blodig og hardt presset fant han krefter, smidighet og vilje som hadde ligget skjult i tryggere tider.",
       "emberfall": {
         "lore": "Når reservene svikter, samler du kreftene om å overleve. Smerten skjerper sinnet og gir de siste bevegelsene styrke og fart."
       }
     },
     "103": {
       "name": "Fryktinngytende",
-      "effect": "Drap i nærkamp skremmer alle synlige fiender. Skadene dine påvirker ikke fiendenes kampmoral.",
-      "lore": "Fingolfin red alene over Anfauglith mot Angbands porter. Morgoths hærer flyktet for vreden hans og fant ingen trøst i sårene hans. Når en slik kriger feller en fiende, gripes alle som ser det, av frykt.",
+      "effect": "Når du dreper en fiende i nærkamp, skremmer du alle synlige fiender. Skadene dine påvirker ikke fiendenes kampmoral.",
+      "lore": "Fingolfin red alene over Anfauglith mot Angbands porter. Så fryktelig var hans vrede at Morgoths hærer flyktet for ham. Når en slik kriger feller en fiende, gripes alle som ser det, av frykt. Ingen fatter mot ved synet av sårene hans.",
       "emberfall": {
-        "lore": "Et bestemt dødelig hogg kan avgjøre flere kamper. Du viser slik sikkerhet at synet av sårene dine ikke gir fiendene mot."
+        "lore": "Et dødelig hogg kan avgjøre mer enn én kamp. Du lar hogget falle med slik sikkerhet at synet av sårene dine ikke gir fiendene mot."
       }
     },
     "104": {
       "name": "Indre lys",
       "effect": "+2 i lysstyrke innenfor lysradiusen din. Radiusen øker ikke.",
-      "lore": "Slik silmarillene bevarte de to trærnes glans, bar noldor fra det velsignede riket Valinors ild i seg og lyste opp mørket.",
+      "lore": "Slik silmarillene bar de to trærnes glans i seg, bar de av Noldor som lenge hadde bodd i Det velsignede riket, en indre ild. Valinors lys skinte gjennom dem og lyste opp mørket omkring dem.",
       "emberfall": {
-        "lore": "Tilbakekallingens register beholder litt ladning mellom hver hjemkomst. Du henter den fram og gjør lyset fra lampen sterkere."
+        "lore": "Loggen over tilbakekallingene holder på litt av ladningen mellom hver hjemkomst. Du lærer å hente den fram og gjøre lyset sterkere der lampen allerede når."
       }
     },
     "105": {
@@ -508,16 +508,16 @@
     },
     "107": {
       "name": "Hardførhet",
-      "effect": "Gir ett nivå med giftmotstand. Halverer smittefaren og dobler tiden mellom sykdomsfradragene til 300 spillertrekk.",
-      "lore": "I Ered Gorgoroths fjellpass ble Haleths folk herdet mot giften fra Ungoliants yngel og dypets tærende feber. Med en sterk konstitusjon eller etter lang tids påvirkning lærer kroppen å stå imot begge deler.",
+      "effect": "Gir ett nivå med giftmotstand og halverer smittefaren. Det går dobbelt så lang tid mellom hver gang sykdommen svekker deg, altså 300 av dine trekk.",
+      "lore": "I Ered Gorgoroths fjellpass holdt Haleths folk stand mot giften fra Ungoliants yngel. Noen er hardføre av natur, andre herdes etter lang tids prøvelser. Slik lærer kroppen å stå imot både gift og dypets tærende feber.",
       "emberfall": {
         "lore": "Arbeid ved forurensede oppsamlingskummer har styrket kroppens forsvar mot gift og feber fra stillestående vann og bedervet mat."
       }
     },
     "108": {
       "name": "Hevn",
-      "effect": "+1 skadeterning ved neste treff i nærkamp etter at du har tatt skade i nærkamp. Kan ikke stables.",
-      "lore": "Etter frendedrapet i Alqualondë og de brente skipene ved Losgar drev hevnen noldor over den knusende isen. Slik gir sårets smerte kraft til ditt svar.",
+      "effect": "Tar du skade i nærkamp, får du +1 skadeterning neste gang du treffer i nærkamp. Flere treff mot deg gir ingen ekstra bonus.",
+      "lore": "Etter frendedrapet i Alqualondë og skipsbrannen ved Losgar drev hevntørsten Noldor over den knusende isen. Når fienden sårer deg, flammer den samme vreden opp. Smerten gir slaget du svarer med, en fryktelig kraft.",
       "emberfall": {
         "lore": "Fiendens slag røper hvor nær den er kommet. Du lar smerten gi kraft til et svar før åpningen lukkes."
       }
@@ -525,46 +525,46 @@
     "109": {
       "name": "Majestet",
       "effect": "Fiendens kampmoral synker med halve forskjellen mellom din Vilje og fiendens.",
-      "lore": "I Menegroths saler sto Thingol Gråkappe, den høyeste og staseligste av Ilúvatars barn. Hans blotte nærvær fikk svake sjeler til å miste motet.",
+      "lore": "I Menegroths saler sto Thingol Gråkappe, den høyeste og mest majestetiske av alle Ilúvatars barn. Hans blotte nærvær var nok til at svakere sjeler mistet motet og viljen til kamp.",
       "emberfall": {
-        "lore": "I en krise lyder en myndig stemme som om neste avgjørelse allerede er tatt. Holdningen din får mindre besluttsomme motstandere til å tvile."
+        "lore": "I en krise lyder en myndig stemme som om neste avgjørelse allerede er tatt. Holdningen din får mindre besluttsomme fiender til å tvile på om de i det hele tatt kan stå imot deg."
       }
     },
     "110": {
       "name": "Utholdenhet",
       "effect": "+1 i Utholdenhet. Ryggsekken rommer 6,0 qt mer.",
-      "lore": "Belegosts dverger hugget Menegroths søyler, som sto urokkelige til Doriaths fall. Lange strabaser har også lært deg å reise og kjempe med en tyngre bør.",
+      "lore": "I fordums tid hogg Belegosts dverger ut Menegroths mektige søyler. Urokkelige sto de gjennom krig og sorg helt til Doriaths fall. Lange strabaser har lært deg å holde ut, å ferdes og kjempe med en tyngre bør.",
       "emberfall": {
-        "lore": "Lange reparasjoner med full oppakning har gjort deg utholdende. Nå kan du reise og kjempe med en tyngre byrde."
+        "lore": "Mange lange timer med reparasjoner og full sekk på ryggen har gjort deg utholdende. Nå kan du ferdes og kjempe med en tyngre bør."
       }
     },
     "120": {
       "name": "Våpensmed",
-      "effect": "Smi våpen i smia. Liten bonus til å identifisere våpen. Når evnen er lært og aktiv, legges halve den permanente verdien din i Smidighet til all Smiing.",
-      "lore": "Nogrods smeder skapte Curufins kniv Angrist, som skar i jern som i ferskt tre. Den som kan smi en klinge, kjenner dens art ved første øyekast.",
+      "effect": "Du kan smi våpen og får en liten bonus når du identifiserer dem. Når du har lært evnen og den er aktiv, får du en bonus til all Smiing lik halvparten av din varige Smidighet.",
+      "lore": "I Nogrod smidde de store mestrene Angrist, kniven Curufin bar. Eggen skar i jern som i friskt tre. Den som vet hvordan et våpen blir til, kjenner dets egenskaper ved første øyekast.",
       "emberfall": {
-        "lore": "Fra råmetall til balansert egg prøver du hvert trinn i praksis. Nå ser du også hvordan andre smeder har arbeidet."
+        "lore": "Fra råmetall til ferdig klinge prøver du på hvert trinn om våpenet tåler påkjenningene i kamp. Slik blir det lettere å se hvordan andre smeder har arbeidet."
       }
     },
     "121": {
       "name": "Rustningssmed",
-      "effect": "Smi rustninger i smia. Liten bonus til å identifisere rustninger. Når evnen er lært og aktiv, legges halve den permanente verdien din i Styrke til all Smiing.",
-      "lore": "I Belegost ble Dor-lómins dragehjelm smidd til Azaghâl, hvis brynje sto imot Glaurungs ild. Den som vet hvordan hver ring og plate tar imot et slag, kan kjenne rustningens kvalitet med fingrene.",
+      "effect": "Du kan smi rustninger og får en liten bonus når du identifiserer dem. Når du har lært evnen og den er aktiv, får du en bonus til all Smiing lik halvparten av din varige Styrke.",
+      "lore": "Dvergene i Belegost smidde Dor-lómins dragehjelm til sin herre Azaghâl, hvis brynje sto imot selv Glaurungs ild. Den som vet hvordan hver ring og plate tar imot et slag, kjenner rustningens kvalitet ved en berøring.",
       "emberfall": {
         "lore": "En rustning svikter først i skjøtene. Når du lærer å fordele slaget mellom dem, ser du også om en annen smed har gjort det samme."
       }
     },
     "122": {
       "name": "Juveler",
-      "effect": "Lag ringer, amuletter, horn og lyskilder og identifiser dem automatisk. Liten bonus til å identifisere smykker. Når evnen er lært og aktiv, legges halve den permanente verdien din i Ynde til all Smiing.",
-      "lore": "I Nargothronds skjulte verksteder formet noldor Nauglamír. Kunsten deres omfattet ringer, halskjeder, krystaller og lysbærere, som de straks kjente igjen.",
+      "effect": "Du kan lage ringer, amuletter, horn og lyskilder og identifiserer dem automatisk. Gir en liten bonus når du identifiserer smykker. Når du har lært evnen og den er aktiv, får du en bonus til all Smiing lik halvparten av din varige Ynde.",
+      "lore": "I Nargothronds skjulte verksteder formet Noldors håndverkere Nauglamír av edle steiner og metaller. Juvelerens kunst omfatter både ringer og halskjeder, sliping av krystaller og kar som bærer lys. En kyndig juveler kjenner straks igjen slike verk.",
       "emberfall": {
         "lore": "Små innfatninger styrer kraften i maskinens bærbare instrumenter. Du lærer å fatte inn steiner, forme ringer og lage beholdere for lys og stemme."
       }
     },
     "123": {
       "name": "Fortryllelse",
-      "effect": "Lag {spesielle} gjenstander og finn ut hvilke fortryllelser gjenstander har. Liten bonus til identifisering. Når evnen er lært og aktiv, legges halve den permanente verdien din i Ynde til all Smiing.",
+      "effect": "Du kan lage {spesielle} gjenstander, se hvilke fortryllelser en gjenstand har, og får en liten bonus ved identifisering. Når du har lært evnen og den er aktiv, får du en bonus til all Smiing lik halvparten av din varige Ynde.",
       "lore": "Telchar fra Nogrod, den største av dvergenes smeder, bandt kraft i selve metallet. Den som kan veve inn trolldom, kan også skjelne den i andres verk.",
       "emberfall": {
         "lore": "Et nøye avstemt mønster av materialer og tegn gir enkle ting nye krefter. Du lærer å skape mønsteret og tyde det i andres verk."
@@ -572,7 +572,7 @@
     },
     "124": {
       "name": "Fagkunnskap",
-      "effect": "Halverer smitiden. Smiing koster verken erfaring eller egenskapspoeng. Når evnen er lært og aktiv, legges halve den permanente verdien din i Smidighet til all Smiing.",
+      "effect": "Du smir på halve tiden uten å bruke erfaring eller egenskapspoeng. Når du har lært evnen og den er aktiv, får du en bonus til all Smiing lik halvparten av din varige Smidighet.",
       "lore": "Av Fëanors sønner var Curufin den dyktigste håndverkeren. Så lett og raskt formet han metallet at han kunne virke skjødesløs. Ingenting gikk til spille i smia hans, og han utrettet på et øyeblikk det andre slet med i timevis.",
       "emberfall": {
         "lore": "Du planlegger hvert trinn før metallet varmes opp. Når du slipper å gjøre arbeidet om igjen, sparer du både tid og egne krefter."
@@ -580,7 +580,7 @@
     },
     "125": {
       "name": "Artefaktsmiing",
-      "effect": "Lag artefakter etter eget design. Stor bonus til å identifisere gjenstander. Når evnen er lært og aktiv, legges halve den permanente verdien din i Ynde til all Smiing.",
+      "effect": "Du kan lage artefakter etter eget ønske og får en stor bonus når du identifiserer gjenstander. Når du har lært evnen og den er aktiv, får du en bonus til all Smiing lik halvparten av din varige Ynde.",
       "lore": "I Det velsignede riket skapte Fëanor silmarillene og palantírene. Ingen kunne gjenskape slike verk. Den som når så langt i kunsten, kan skape enestående ting med stor kraft og får dyp innsikt i alt som er laget av kyndige hender.",
       "emberfall": {
         "lore": "De beste håndbøkene forklarer prinsippene bak tegningen. Med dem kan du skape en unik artefakt i stedet for å gjenta en kjent modell."
@@ -588,35 +588,35 @@
     },
     "126": {
       "name": "Mesterverk",
-      "effect": "Lag gjenstander over den vanlige vanskelighetsgrensen. For hvert poeng over grensen mister du ett grunnpoeng i Smiing for godt. Når evnen er lært og aktiv, legges halve den permanente verdien din i Ynde til all Smiing.",
-      "lore": "Den første tidsalders mesterverk krevde store ofre. Smeden la noe av sitt eget vesen i det umulige verket og forlot smia svekket.",
+      "effect": "Du kan lage gjenstander som er vanskeligere å smi enn du vanligvis klarer. For hvert poeng over grensen mister du ett grunnpoeng i Smiing for godt. Når du har lært evnen og den er aktiv, får du en bonus til all Smiing lik halvparten av din varige Ynde.",
+      "lore": "De store mesterverkene fra første tideverv krevde tunge ofre. Smeden la noe av sitt eget vesen i verket og maktet det umulige, men gikk svekket fra smia.",
       "emberfall": {
-        "lore": "Et mesterverk krever mer enn vante grep. Du kan tvinge det vanskelige verket fram, men mister noe av ferdigheten din underveis."
+        "lore": "Et mesterverk krever mer enn vante grep. Du kan tvinge fram et verk som overgår alt du før har laget, men det koster deg noe av den ferdigheten som gjorde forsøket mulig."
       }
     },
     "127": {
       "name": "Ynde",
       "effect": "+1 i Ynde.",
-      "lore": "Før formørkelsen helliget Varda Elentári noldors største verk. Ennå hviler velsignelsen hennes over eldars håndverk.",
+      "lore": "Før formørkelsen helliget Varda Elentári Noldors største verk. Ennå hviler velsignelsen hennes over Eldars håndverk.",
       "emberfall": {
         "lore": "Krevende verkstedarbeid har forent tålmodighet og inspirasjon. Når det gjelder, ser du akkurat den detaljen som betyr mest."
       }
     },
     "128": {
       "name": "Legeringskunst",
-      "effect": "Leger våpen og rustninger med mithril eller stjernejern uten ekstra kostnad. Smi utstyr av mithril eller stjernejern.",
-      "lore": "I det første tidevervet lærte smedene å forene vanlig stål med mithril eller stjernejern. Dvergene i Blåfjellene voktet hemmeligheten nidkjært, for slike våpen fikk egenskaper som langt overgikk vanlige våpens.",
+      "effect": "Du kan legere våpen og rustninger med mithril eller stjernejern uten ekstra kostnad. Du kan også smi utstyr av disse metallene.",
+      "lore": "I første tideverv lærte de kyndigste smedene å forene vanlig stål med mithril eller stjernejern. Dvergene i Blåfjellene voktet hemmeligheten nidkjært, for slike våpen hadde egenskaper som vanlig stål aldri kunne gi dem.",
       "emberfall": {
         "lore": "Du lærer metallet å kjenne mens det ennå er flytende. Nå kan du forene lyssølv og stjernejern med vanlig metall uten at særtrekkene går tapt.",
-        "effect": "Leger våpen og rustninger med lyssølv eller stjernejern uten ekstra kostnad. Smi utstyr av lyssølv eller stjernejern."
+        "effect": "Du kan legere våpen og rustninger med lyssølv eller stjernejern uten ekstra kostnad. Du kan også smi utstyr av disse metallene."
       }
     },
     "129": {
       "name": "Omsmiing",
-      "effect": "Reparer skadde gjenstander i en smie, sett skadde broer i stand eller legg til et manglende prefiks på en gjenstand du har funnet. Vanskelighetsgraden for omsmiing er 1,5 ganger økningen i vanskelighetsgrad.",
-      "lore": "Etter harde slag rettet Nogrods tålmodige smeder bøyde brynjeringer, slipte gamle egger og ga verdifulle stykker ny kraft. Med denne kunsten kan du bøte på skader fra dypet og forbedre utstyr du finner, uten å lage det på nytt.",
+      "effect": "Du kan reparere skadde gjenstander i en smie, sette broer i stand eller gi en funnet gjenstand et prefiks hvis den mangler det. Ved omsmiing er vanskelighetsgraden 1,5 ganger forskjellen mellom ny og gammel vanskelighetsgrad.",
+      "lore": "Etter harde slag rettet Nogrods tålmodige smeder ut bøyde brynjeringer, slipte opp sløve egger og ga kostbare våpen ny kraft. Med denne kunsten kan du bøte på skader fra dypet og forbedre utstyr du finner, uten å lage det på nytt.",
       "emberfall": {
-        "lore": "Reparasjonen begynner med det som ennå holder. Du kan redde et slitt redskap eller en ødelagt bro og bygge videre på en gjenstand du har funnet."
+        "lore": "Enhver reparasjon begynner med å finne ut hva som ennå holder. Du kan sette et medtatt redskap eller et ødelagt brospenn i stand eller bygge videre på en gjenstand du har funnet, uten at noe av det gamle arbeidet går tapt."
       }
     },
     "140": {
@@ -624,30 +624,30 @@
       "effect": "Driver fiender på flukt. Senker fiendenes Vilje med Sang/5.",
       "lore": "Du låner Lúthiens kall til stjernene fra Leithians kvad og lovsynger stjernedronningen Varda. Intet ord var mer fryktet i Angbands dyp enn navnet hennes. Lyden alene drev Morgoths tjenere på flukt, for de tålte ikke minnet om det hellige lyset de hadde sviktet.",
       "emberfall": {
-        "lore": "Du lar det gamle evakueringssignalet lyde. De stigende tonene forteller fienden at gangen er tapt, og at bare flukt gjenstår.",
+        "lore": "I de gamle signalarkivene finner du alarmen som varslet evakuering. Når du lar de stigende tonene lyde, tror fiendene at gangen er tapt og at det bare er én utvei igjen. De flykter.",
         "name": "Sangen om Solen"
       }
     },
     "141": {
       "name": "Utfordringens sang",
       "effect": "Senker både Vilje og Sniking hos fiendene med Sang/5. Gjør dem så rasende at de angriper overilt.",
-      "lore": "I gamle kvad er de dristige versene bevart som Fingolfin utfordret Morgoth med ved Angbands porter. Når du lar den trassige melodien lyde, kaster de svakere fiendene all forsiktighet over bord og stormer frem som ulver drevet til vanvidd av jegerens horn.",
+      "lore": "De gamle kvadene har bevart de djerve versene Fingolfin utfordret Morgoth med ved Angbands porter. Du lar den samme trassige melodien lyde. De svakere fiendene glemmer all forsiktighet og stormer rasende fram som ulver drevet til vanvidd av jegerens horn.",
       "emberfall": {
-        "lore": "Den harde rytmen bar en gang en utfordring tvers over larmende sjakter. Den lokker fienden til å glemme forsiktigheten og svare i overmot."
+        "lore": "Med denne harde rytmen utfordret arbeidslagene rivalene sine på den andre siden av larmende sjakter. Den lokker fienden ut av skjul og egger til et overilt svar."
       }
     },
     "142": {
       "name": "Dypets sang",
-      "effect": "Avslører gradvis ganger og kamre rundt deg med utgangspunkt i utforskede områder.",
-      "lore": "Dvergenes dype sanger fra Nogrod og Belegost i Blåfjellene levde videre hos Nargothronds lærde. Den lave tonen lokker steinen til å røpe sine skjulte veier.",
+      "effect": "Avslører gradvis nye ganger og kamre rundt områdene du har utforsket.",
+      "lore": "I Blåfjellene runget dvergenes dype sanger gjennom hallene i Nogrod og Belegost. De lærde alvene i Nargothronds huler gjorde sangene til sine. Du vever en lav melodi som taler til selve steinen og lokker den til å røpe stiene som slynger seg gjennom mørket der nede.",
       "emberfall": {
-        "lore": "Du synger melodien som oppmålerne en gang brukte til å prøve tomme rør. Ekkoet tegner et kart utover fra gangene du kjenner."
+        "lore": "Du synger i rytmen oppmålerne en gang brukte til å prøve tomme rør. Med hvert ekko vokser kartet ut fra gangene du allerede kjenner."
       }
     },
     "143": {
       "name": "Frihetens sang",
       "effect": "Avslører skjulte dører, uskadeliggjør feller og rydder bort steinrøyser. Beskytter mot virkninger som gjør deg tregere.",
-      "lore": "I sangstriden mot Sauron på Tol-in-Gaurhoth sang Finrod Felagund om brutte lenker, vinden over Vesterhavet og frie fugler høyt over fengselstårnene.",
+      "lore": "I den store sangduellen mot Sauron på Tol-in-Gaurhoth sang Finrod Felagund om snarer ingen ble fanget i, og lenker som brast. Fra disse trassige versene henter du den ubundne vinden over Vesterhavet og fuglene som flyr fritt over fengselstårnene.",
       "emberfall": {
         "lore": "En gammel vedlikeholdsordre får klemmer til å slippe og hindringer til å vike. Stemmen din løsner skjulte låser og motstår det som vil holde deg fast."
       }
@@ -655,31 +655,31 @@
     "144": {
       "name": "Stillhetens sang",
       "effect": "Demper lyder slik at fiender får vanskeligere for å oppdage deg eller tilkalle hjelp.",
-      "lore": "Som Lúthien på veien fra Doriath til Angband vever du stillhet rundt deg. Alle lyder i nærheten dempes og forvirrer fiendenes hørsel. Selve mørket synes å sluke fiendenes rop.",
+      "lore": "Med dempet røst vever du et teppe av stillhet om deg, slik Lúthien skjulte sin ferd gjennom skyggerikene mellom Doriath og Angband. Under teppet stilner alle lyder. Fiendene kan ikke lenger stole på ørene sine, og selve mørket synes å sluke ropene deres.",
       "emberfall": {
-        "lore": "Motsatte toner opphever lydene i sjakten. Stillheten rundt deg kveler både avslørende skritt og rop om hjelp."
+        "lore": "Mottoner opphever lydene som ellers ville ha båret ned gjennom servicesjakten. Du holder stillheten ved like rundt deg. Den sluker både avslørende fottrinn og rop om hjelp."
       }
     },
     "145": {
-      "name": "Blodstansingens sang",
-      "effect": "Stanser blødninger straks. Påskynder naturlig heling betydelig.",
-      "lore": "På Tol Galen i Adurant levde Beren og Lúthien i fred etter hjemkomsten fra døden. Alvenes milde klagesanger derfra lukker sår og vekker nytt liv.",
+      "name": "Legedommens sang",
+      "effect": "Stanser blødninger straks og gir deg helse tilbake mens du synger, uavhengig av naturlig heling.",
+      "lore": "På Tol Galen, den grønne øya i elva Adurant, levde Beren og Lúthien i fred etter at de vendte tilbake fra døden. I din sang klinger de milde klagesangene alvene sang der. Minnet om nytt liv lukker sår og lokker livskraften tilbake i en trett kropp.",
       "emberfall": {
-        "lore": "Sykestuens opptegnelser beskriver en jevn puls som hjelper kroppen å lege seg. Du holder den med stemmen fra den første skaden til såret gror."
+        "lore": "Sykestuas opptegnelser beskriver en jevn puls i stemmen som hjelper kroppen å lege seg. Du holder takten fra såret er ferskt og gjennom den langsomme tilhelingen."
       }
     },
     "146": {
       "name": "Tersklenes sang",
       "effect": "Lukkede dører forsegles, slik at fiender får vanskeligere for å ta seg gjennom dem.",
-      "lore": "På Thingols råd vernet Finrod den skjulte elveporten i Nargothrond med trolldom. Stemmen din forsegler dører som lukkes under sangen, like sikkert som slåer av dvergejern.",
+      "lore": "På Thingols råd reiste Finrod de veldige dørene i Nargothrond for å verne den skjulte elveporten og vevde trolldom inn i dem. Du synger om terskler stengt for fienden. Dører som lukkes mens du synger, forsegler du med stemmen like sikkert som med slåer av dvergejern.",
       "emberfall": {
-        "lore": "Du synger låsesignalet som beskyttet mot brå trykkendringer. Så lenge tonen lyder, holder den lukkede døren stand."
+        "lore": "Du gir en lukket dør låsesignalet som ble brukt ved farlige trykkfall. Låseverket svarer på den lange tonen og holder fienden ute så lenge den lyder."
       }
     },
     "147": {
       "name": "Trærnes sang",
       "effect": "+1 i lysradius ved 0–5 i Sang, +2 ved 6–11, +3 ved 12–18 og så videre. Mørkets skapninger kan bli fortumlet eller såret (prøve mot Vilje).",
-      "lore": "Før Morgoth og Ungoliant ødela dem, lyste sølvtreet Telperion og gulltreet Laurelin over Valinor. Minnet om lyset deres svir mørkets skapninger.",
+      "lore": "En gang blandet Valinors to trær sitt lys over Det velsignede riket, sølvtreet Telperion og gulltreet Laurelin. Morgoth og Ungoliant la dem øde, men minnet om den hellige glansen lever i sangen. Det lyset svir mørkets skapninger.",
       "emberfall": {
         "lore": "En melodi fra kalibreringen av lampene sprer det lagrede lyset stadig lenger. Når tonen blir sikrere, gjør lyset vondt for mørkets skapninger."
       }
@@ -687,47 +687,47 @@
     "148": {
       "name": "Sammenvevde temaer",
       "effect": "Syng et bitema samtidig med hovedsangen. Bitemaet bruker halve verdien din i Sang.",
-      "lore": "Doriaths sanger Daeron flettet to melodier til én, slik ainur vevde sammen temaer i den store musikken før verden ble til. Med øvelse kan du holde en annen sang i gang under den første, slik at de styrker hverandre.",
+      "lore": "Daeron, den største av Doriaths skalder, kunne flette to melodier sammen så ingen hørte skjøten. Slik Ainur vevde mange temaer sammen i Den store musikken før verden ble til, kan du la en annen sang klinge under den første, så de begge vinner i styrke.",
       "emberfall": {
-        "lore": "To signaler kan dele ledning om rytmene holdes atskilt. Under hovedmelodien bærer du en stillere stemme, klar og tydelig."
+        "lore": "To vedlikeholdssignaler kan gå i samme ledning så lenge rytmene holdes atskilt. Under hovedmelodien lar du et stillere mønster klinge uten at tonene flyter sammen i støy."
       }
     },
     "149": {
       "name": "Drapets sang",
-      "effect": "Et kritisk treff i nærkamp dreper fienden hvis gjenværende HP er høyst 2 ganger verdien din i Sang.",
-      "lore": "Denne dystre krigssalmen minner om sangene til edains krigere i Nirnaeth Arnoediad. Der sang Hadors sønner mens de kjempet og døde for å dekke Turgons retrett. Sangen bærer dødens visshet i seg og besegler skjebnen til den som blir hardt såret i takt med melodien.",
+      "effect": "Et kritisk treff i nærkamp dreper fienden hvis den gjenværende helsen er høyst 2 ganger verdien din i Sang.",
+      "lore": "Du synger en dyster kampsang som den Edains krigere sang i Nirnaeth Arnoediad. Der sang Hadors sønner mens de kjempet og døde for å dekke Turgons retrett. Sangen bærer dødens visshet i seg. Når et hardt hogg faller i takt med tonene, er den såredes skjebne beseglet.",
       "emberfall": {
-        "lore": "Kamprytmen lar hvert hogg falle når fiendens forsvar svikter. Et dypt sår i takt med sangen blir det siste."
+        "lore": "Kamprytmen lar hvert hogg falle idet fiendens forsvar svikter. Går hogget dypt nok og faller i takt med sangen, blir det fiendens siste sår."
       }
     },
     "150": {
       "name": "Avsløringens sang",
-      "effect": "Kast for Sang hvert trekk for å avsløre monstre og gjenstander i nærheten. +1d5 til identifisering av gjenstander du avslører, bærer med deg eller bruker som utstyr.",
-      "lore": "På Tol-in-Gaurhoth sang Sauron for å avsløre svik. Du vender de skarpe tonene hans mot selve mørket og trekker det skjulte frem i lyset.",
+      "effect": "Hvert trekk kaster du for Sang for å avsløre monstre og gjenstander i nærheten. Du får +1d5 ved identifisering av gjenstander du avslører, bærer med deg eller har på deg.",
+      "lore": "På Tol-in-Gaurhoth sang Sauron en trolldomssang med skarpe toner som la alt svik åpent for dagen. Du vender de samme tonene mot selve mørket. Sangen skjærer gjennom skygge og bedrag og trekker alt som ligger skjult, fram i lyset.",
       "emberfall": {
-        "lore": "Du sender et søkesignal gjennom salene og lytter til svarene. Kropper i bevegelse og bearbeidede ting gir ulike ekko som røper sted og form."
+        "lore": "Du sender et søkesignal gjennom kamrene rundt deg og lytter etter svar. Kropper i bevegelse og ting formet av menneskehender gir ulike ekko som røper hvor de er, og hvordan de er bygd."
       }
     },
     "151": {
       "name": "Alvenes sang",
       "effect": "+1 i Ynde. +1 i Unnvikelse ved 0–7 i Sang, +2 ved 8–15, +3 ved 16–24 og så videre.",
-      "lore": "I klagesangen over frendedrapet ved Alqualondë møtes sorg og skjønnhet. Når du synger om Valinors strender og Eldamars stjernevann, svøper fortidens glans seg om deg.",
+      "lore": "I klagesangene over frendedrapet ved Alqualondës strender er sorg og skjønnhet uløselig vevd sammen. Du vekker Det velsignede rikets gamle trolldom med sangen om Valinors tidløse strender og det stjerneklare vannet ved Eldamar. De eldste dagers ynde faller om deg som en skinnende kappe.",
       "emberfall": {
-        "lore": "En myk melodi fra balanseøvelsene gir bevegelsene stødighet og lar kroppen flyte lett i takt."
+        "lore": "En myk melodi fra opptegnelsene om balansetrening gir deg stødige bevegelser uten å binde dem. Ynden faller kroppen like naturlig som en innøvd rytme."
       }
     },
     "152": {
       "name": "Standhaftighetens sang",
       "effect": "+Sang/2 i Vilje. [2d2] beskyttelse mot all skade.",
-      "lore": "Mot Sauron sang Finrod Felagund om ubrutt troskap og styrke som et tårn. Stemmen hans sto fast mot mørket som Gondolins murer.",
+      "lore": "I den store duellen mot Sauron sang Finrod Felagund om ubrutt troskap og styrke som et kneisende tårn. Selv da Sauron lot hele sin makt bryte inn over ham, sto stemmen fast. Mot mørkets flom reiste viljen et vern like urokkelig som Gondolins murer.",
       "emberfall": {
-        "lore": "Takten holdt en gang arbeidslagene samlet når pumpene begynte å svikte. Nå gir den sinnet ro og beskytter kroppen."
+        "lore": "En gang holdt denne takten arbeidslagene samlet gjennom rystelsene når en pumpe sviktet. Nå gir den sinnet ditt ro og verner kroppen mot skade."
       }
     },
     "153": {
       "name": "Forkledningens sang",
-      "effect": "Fiender på vakt tar deg for en av sine egne. Hver runde prøves din Sang mot fiendenes Oppfatning og Vilje, med -1 for hver fiende som har lagt merke til deg.",
-      "lore": "I Thuringwethils skikkelse gikk Lúthien gjennom Angbands porter, og selv Saurons ulver tok henne for en av sine egne. Men vaktsomme øyne kan gjennomskue sangens blendverk.",
+      "effect": "Fiender på vakt tar deg for en av sine egne. Hver runde prøves din Sang mot fiendenes Årvåkenhet og Vilje, med -1 for hver fiende som har lagt merke til deg.",
+      "lore": "I Thuringwethils skikkelse gikk Lúthien uhindret gjennom Angbands porter. Selv Saurons ulver tok henne for en av sine egne. Sangen legger et slikt slør av trolldom om deg, men årvåkne øyne kan se gjennom det.",
       "emberfall": {
         "lore": "Du etterligner arbeidslagets kjente rytme så alle tror du hører til. For hvert nytt par øyne blir det vanskeligere å holde masken."
       }
@@ -735,7 +735,7 @@
     "154": {
       "name": "Lóriens sang",
       "effect": "Får gradvis motstandere i nærheten til å sovne.",
-      "lore": "Lúthien sang Morgoth i søvn på jerntronen, tynget av silmarillene i kronen. Slik Lóriens hager i Valinor lar folk glemme sine sorger, svøper sangen din alle som hører den, i en tung, uimotståelig døsighet.",
+      "lore": "Lúthien sang selveste Morgoth i søvn der han satt på jerntronen, tynget av silmarillene i kronen. I Lóriens hager i Valinor finner vandreren hvile og glemmer sine sorger. Slik synker en tung, uimotståelig søvnighet over alle som hører sangen din.",
       "emberfall": {
         "lore": "Hvileperiodens langsomme melodi sløver årvåkenheten tone for tone. Til slutt har fiendene lettere for å sovne enn å holde seg våkne.",
         "name": "Sangen om Nareth"
@@ -743,16 +743,16 @@
     },
     "155": {
       "name": "Knusingens sang",
-      "effect": "Knuser fienders våpen og rustninger, selv steinskapningers kropper, og svekker angrep og forsvar. Vilje gir motstand.",
-      "lore": "Lúthien sang så murene på Tol-in-Gaurhoth raste sammen. Du synger om jern som revner og stål som brister, og fiendens våpen og rustning gir etter.",
+      "effect": "Knuser fiendens våpen og rustning, ja selv kroppen på skapninger av stein. Det svekker både angrep og forsvar. Fienden kan stå imot med Vilje.",
+      "lore": "Foran tårnene på Tol-in-Gaurhoth hevet Lúthien røsten i en mektig sang så murene styrtet i grus. Du synger med skurrende toner om jern som revner og stål som brister. Under lydens angrep gir fiendens våpen og rustning etter.",
       "emberfall": {
-        "lore": "Du finner tonen som får en fast gjenstand til å riste seg selv i stykker. Mislyden løsner våpen, rustninger og selv kropper av stein."
+        "lore": "Du finner tonen som får en fast gjenstand til å riste seg selv i stykker. Gang på gang lar du mislyden svekke våpen, rustninger og selv kropper av stein."
       }
     },
     "156": {
       "name": "Herredømmets sang",
       "effect": "Kan overmanne fienders sinn slik at de verken kan bevege seg eller handle.",
-      "lore": "Morgoth kuet sine tjenere med sang, men Lúthien betvang selv ulvenes herre. Stemmen din binder de svakes vilje og gjør dem ute av stand til å handle.",
+      "lore": "Morgoth kuet sine tjenere med den fryktelige sangen sin. Men den samme makten kan tjene edlere mål. Lúthiens røst betvang selv ulvenes herre. Du lar sangen fylle svakere sinn og binde viljen så fienden ikke kan handle.",
       "emberfall": {
         "lore": "Befalingen trenger gjennom alle andre tanker. Den som ikke kan motstå tonene, mister friheten til å bevege seg eller handle."
       }
@@ -760,7 +760,7 @@
     "157": {
       "name": "Ynde",
       "effect": "+1 i Ynde.",
-      "lore": "Før verdens grunnvoll ble lagt, viste Ilúvatar ainur skapelsens temaer. Hver ånd lånte stemmen sin til sangen som formet alt.",
+      "lore": "Før verdens grunnvoll ble lagt, åpenbarte Ilúvatar skapelsens temaer for Ainur. Hver ånd lånte stemmen sin til sangen som formet alt. Ennå løfter Den store musikken sinnet ditt.",
       "emberfall": {
         "lore": "Når du lytter til hele signalarkivet, hører du hvor melodien krever måtehold og hvor den krever kraft. Den innsikten gjør vanskelige oppgaver lettere."
       }
@@ -768,114 +768,114 @@
     "158": {
       "name": "Duellens sang",
       "effect": "Utfordre en fiende til sangduell. Taper fienden, får den varige fradrag i Vilje, Sniking, Unnvikelse og rustning.",
-      "lore": "Som Finrod Felagund og Sauron på Tol-in-Gaurhoth lar du sang møte sang. Vakler motstanderens ånd, går den svekket ut av kampen.",
+      "lore": "I den store sangduellen på Tol-in-Gaurhoth brøt Finrod Felagunds og Saurons mektige melodier mot hverandre, og overtaket skiftet som i et slag. Slik utfordrer du en fiende til kamp med stemmen. Svikter motet, går fienden rystet og svekket fra striden.",
       "emberfall": {
         "lore": "Du svarer på fiendens sang med toner som avslører svakhetene i den. Et nederlag i den striden setter varige spor i både mot og forsvar."
       }
     },
     "159": {
       "name": "Klagesang",
-      "effect": "Reduserer målets helse, skade og besluttsomhet permanent.",
-      "lore": "Du vever en klagesang like dyp som Niennas sorg over det sårede Arda og like vemodig som Noldolantë, som Maglor diktet for de falne. På én utvalgt fiende legger du tidsaldrenes samlede sorg til den knuser motet og tapper kroppen for livskraft.",
+      "effect": "Fienden mister helse for godt, gjør mindre skade og får svekket kampvilje. Alle tre virkningene er varige.",
+      "lore": "Du vever en klagesang like dyp som Niennas sorg over det sårede Arda og like vemodig som Noldolantë, som Maglor diktet for de falne. På én utvalgt fiende legger du tidsaldrenes samlede sorg. Tyngden knuser motet og tapper kroppen for livskraft.",
       "emberfall": {
         "lore": "De fallende tonene vekker minnet om alt forgjeves slit. Hos den sangen rettes mot, blir byrden igjen i kropp og vilje når siste tone har stilnet."
       }
     },
     "160": {
-      "name": "Mandos’ domsavsigelse",
+      "name": "Mandos’ dom",
       "effect": "Immun mot frykt, hallusinasjoner, transe, raseri, fortumling og forvirring. Oppdragsbelønning.",
-      "lore": "Du bærer Mandos’ dom, den fryktelige spådommen som lød på Aramans strender da noldor dro i landflyktighet. Den varslet tårer uten tall, men herdet viljen så den aldri kunne knekkes. Den som allerede er dømt, lar seg ikke rokke av mindre redsler.",
+      "lore": "Du bærer Mandos’ dom, den fryktelige spådommen som lød på Aramans strender da Noldor dro i landflyktighet. Den varslet tårer uten tall, men herdet viljen så den aldri kunne knekkes. Den som alt er dømt, lar seg ikke rokke av mindre redsler.",
       "emberfall": {
-        "lore": "En gjenfunnet opptegnelse fra vokterne forankrer reaksjonene dine i en stødig indre rytme. Verken panikk, forvirring eller påtvungne følelser kan rokke den.",
+        "lore": "En gjenfunnet opptegnelse fra vokterne gir sinnet ditt en fast rytme å vende tilbake til. Verken panikk, forvirring eller følelser andre påtvinger deg, kan forstyrre den.",
         "name": "Tilbakekallingsgjeld"
       }
     },
     "161": {
       "name": "Aulës smie",
-      "effect": "Overskrid den effektive smiverdien din med opptil det dobbelte av grunnverdien i Smiing. Du betaler 1 grunnpoeng i Smiing per 2 poeng over grensen. Kostnaden rundes opp. Erstatter Mesterverk. Oppdragsbelønning.",
-      "lore": "Aulë, den største håndverkeren blant Valar, formet selve Arda og skapte dvergene i hemmelighet under fjellene. Hans velsignelse lar en dødelig smed bruke denne skapende ilden til å overgå alle vanlige grenser for smedkunsten.",
+      "effect": "Vanskelighetsgraden kan overstige verdien din i Smiing med opptil det dobbelte av grunnverdien. Du mister 1 grunnpoeng i Smiing per 2 poeng over grensen. Kostnaden rundes opp. Erstatter Mesterverk. Oppdragsbelønning.",
+      "lore": "Smeden Aulë, den fremste håndverkeren blant Valar, formet selve Arda og skapte dvergene i lønndom under fjellene. Når han velsigner en dødelig smed, tennes den samme skaperilden ved essa, og smeden makter mer enn all hans kunst skulle tilsi.",
       "emberfall": {
-        "lore": "Mestersmias anvisninger lar deg overskride de trygge grensene for arbeidet. Du må ofre noe av din egen kunnskap for å følge dem.",
+        "lore": "I mestersmias opptegnelser finner du nøyaktige anvisninger for arbeid langt utover det som vanligvis er trygt. For å følge dem må du gi avkall på noe av det du selv har lært.",
         "name": "Korrens smie"
       }
     },
     "162": {
       "name": "Barmhjertighetens ed",
-      "effect": "+1 i Ynde. Brytes hvis du skader et synlig menneske eller en synlig alv.",
+      "effect": "+1 i Ynde. Eden brytes hvis du skader et menneske eller en alv du kan se.",
       "lore": "Finrod Felagund tok imot Beren som venn i Nargothrond og hedret båndet mellom alle frie folk. Du sverger å skåne mennesker og alver og får del i den samme milde nåden. Sårer du én av dem, bryter du eden.",
       "emberfall": {
-        "lore": "Du inngår en pakt som setter liv foran rask seier. Hjelpen varer så lenge du skåner dem pakten beskytter."
+        "lore": "Du inngår en pakt om å sette menneskeliv høyere enn en rask seier. Pakten står ved lag så lenge du skåner dem den skal verne."
       },
-      "broken": "Ekkoet av din barmhjertighet er blitt til hån. Barmhjertighetens ed er brutt for alltid og vitner om medfølelsen du kastet vrak på i denne tidsalderen.",
-      "death": "Du forlot verden, men minnet om dine siste gjerninger består. Du vil bli husket som den som sverget å vise medfølelse, men valgte grusomhet."
+      "broken": "Nå lyder selv gjenklangen av din barmhjertighet som hån. Barmhjertighetens ed er brutt for alltid. Slik skal denne tidsalderen minnes at du vendte medfølelsen ryggen.",
+      "death": "Du har forlatt verden, men dine siste gjerninger lever i minnet. Du vil bli husket som den som sverget å vise miskunn og likevel valgte grusomhet."
     },
     "163": {
-      "name": "Stillhetens ed",
-      "effect": "+1 i Smidighet. Brytes hvis du synger en sang.",
-      "lore": "Krigerne på de lange marsjene gjennom Beleriand sparte kreftene i stillhet. Verken klage eller sang kom over leppene deres. Slik disiplin herder kroppen, men eden krever fullstendig taushet.",
+      "name": "Taushetens ed",
+      "effect": "+1 i Smidighet. Eden brytes så snart du synger.",
+      "lore": "På de lange marsjene gjennom Beleriand sparte krigerne på kreftene. Verken klage eller sang kom over leppene deres. Du sverger den samme strenge eden. Den herder kroppen, men krever at stemmen tier.",
       "emberfall": {
-        "lore": "Du lover at stemmen din aldri skal lyde blant anleggets mange signaler. Stillheten skjerper bevegelsene dine, men én sang bryter løftet."
+        "lore": "Du lover å krysse anlegget uten å blande stemmen din med alle signalene som kjemper om å bli hørt. Disiplinen gjør deg smidigere, men én sang er nok til å bryte løftet."
       },
-      "broken": "En eneste lyd overdøver den dype stillheten du sverget å bevare. Stillhetens ed er brutt for alltid, tapt i et øyeblikks svakhet i denne tidsalderen.",
-      "death": "Du forlot verden, og fortellingen din endte med en hul lyd fremfor en dåd. Du vil bli husket som den hvis besluttsomhet var like flyktig som et talt ord."
+      "broken": "Én lyd var nok til å bryte den dype stillheten du sverget å bevare. I et svakt øyeblikk i denne tidsalderen brøt du Taushetens ed for alltid.",
+      "death": "Du har forlatt verden. En hul klang ble slutten på din saga, der en dåd skulle ha stått. Du vil bli husket for en vilje som svant like fort som lyden av et ord."
     },
     "164": {
       "name": "Jernets ed",
-      "effect": "+1 i Utholdenhet. Brytes hvis du går opp en vanlig trapp uten en silmaril. Returtrapper fra Utumno er unntatt.",
-      "lore": "På Taniquetil sverget Fëanor aldri å vike i jakten på silmarillene. Eden gir deg fjellenes utholdenhet, men tillater ingen flukt.",
+      "effect": "+1 i Utholdenhet. Eden brytes hvis du går opp en vanlig trapp uten en silmaril. Trappene tilbake fra Utumno er unntatt.",
+      "lore": "På Taniquetil sverget Fëanor aldri å vike eller gi opp jakten på silmarillene. Du binder deg med en like ubøyelig ed. Den gir deg fjellenes utholdenhet, men hver fare må du møte uten å vakle. Flykter du, bryter du ditt ord.",
       "emberfall": {
-        "lore": "Pakten gir deg større utholdenhet til nedstigningen og knytter hjemkomsten til funnet av en kraftcelle. Du får ikke snu og gå tomhendt opp de vanlige trappene.",
-        "effect": "+1 i Utholdenhet. Brytes hvis du går opp en vanlig trapp uten et daggryfrø. Returtrapper fra De sunkne anleggene er unntatt."
+        "lore": "Pakten gir deg større utholdenhet på vei ned i dypet. Til gjengjeld må du hente en kraftcelle før du kan vende tilbake opp de vanlige trappene uten å bryte pakten.",
+        "effect": "+1 i Utholdenhet. Eden brytes hvis du går opp en vanlig trapp uten et daggryfrø. Trappene tilbake fra De sunkne anleggene er unntatt."
       },
-      "broken": "Du har oppgitt ditt store mål. Jernets ed er knust for alltid, et bevis på at du valgte flukt fremfor skjebnen i denne tidsalderen.",
-      "death": "Du forlot verden på flukt fra din store skjebne. Folk vil huske hvordan viljen din sviktet i den siste prøven, mer enn de vil huske styrken din."
+      "broken": "Du har gitt opp ditt store mål. Jernets ed er brutt for alltid. Slik skal denne tidsalderen minnes at du flyktet fra din skjebne.",
+      "death": "Du har forlatt verden på flukt fra den store skjebnen som ventet deg. Din styrke vil gå i glemmeboken. Det som blir husket, er at viljen sviktet da det gjaldt som mest."
     },
     "165": {
       "name": "Niennas nådegave",
       "effect": "Opptil +10 i Sniking avhengig av andelen monstre du har skånet. Bonus = 10 × (antall sett − antall drept) / antall sett. Oppdragsbelønning.",
       "lore": "Nienna, medfølelsens vala, gråt over hvert sår i verden. Tårene hennes gir visdom og medlidenhetens stille styrke. Den som viser barmhjertighet og skåner liv, går med lettere skritt.",
       "emberfall": {
-        "lore": "Registeret teller også livene du skåner. Varsomheten din vekker stadig mindre uro hos skapningene i dypet, og du går stille forbi.",
+        "lore": "Registeret teller både livene du skåner, og farene du overvinner. Jo oftere du holder igjen, desto stillere kan du ferdes blant skapningene i dypet uten å skremme dem.",
         "name": "Ilyras nådegave"
       }
     },
     "166": {
       "name": "Smedens ed",
-      "effect": "+5 i Smiing. Brytes hvis du plukker opp våpen eller rustninger laget av andre.",
-      "lore": "Du avlegger smedens ed, slik de store håndverkerne blant noldor bare satte sin ære i egne henders verk. Curufin og følget hans fant det under sin verdighet å bære våpen de ikke selv hadde smidd. Slik troskap mot eget håndverk gir et mesterskap som den som stoler på andres arbeid, aldri kan nå.",
+      "effect": "+5 i Smiing. Eden brytes hvis du plukker opp våpen eller rustning som andre har laget.",
+      "lore": "De store smedene blant Noldor satte sin ære i egne henders verk. Curufin og hans følge fant det under sin verdighet å bære våpen de ikke selv hadde smidd. Med Smedens ed kan du nå lenger i kunsten enn den som setter sin lit til andres arbeid.",
       "emberfall": {
-        "lore": "Du overlater livet ditt til ditt eget håndverk. Pakten styrker ferdighetene dine om du lar andres våpen og rustninger ligge."
+        "lore": "På ferden ned i dypet setter du livet i pant på at ditt eget håndverk holder mål. Pakten gjør deg til en bedre smed så lenge du lar andres våpen og rustninger ligge."
       },
-      "broken": "Du ga avkall på selvstendigheten for den korte lettelsen en annens arbeid ga. Smedens ed er brutt for alltid, et minne om håndverket du sviktet i denne tidsalderen.",
-      "death": "Du forlot verden væpnet med en annens håndverk fremfor din egen kunst. Du vil bli husket som smeden som mistet troen på sine egne hender."
+      "broken": "For en stakket stund var det lettere å ty til en annens verk enn å stole på egne hender. Smedens ed er brutt for alltid. Slik skal denne tidsalderen minnes at du sviktet ditt håndverk.",
+      "death": "Du har forlatt verden med en annens verk i hånden. Du vil bli husket som smeden som mistet troen på sine egne hender."
     },
     "167": {
       "name": "Det tapre hjertets ed",
-      "effect": "+1 i Styrke. Brytes hvis du skader en synlig fiende på flukt.",
-      "lore": "Húrin Thalion kjempet uten nåde i Nirnaeth, men anså det for å være under sin verdighet å slå en flyktende fiende. Slik ære styrker armen mot den som blir stående.",
+      "effect": "+1 i Styrke. Eden brytes hvis du skader en flyktende fiende du kan se.",
+      "lore": "Húrin Thalion kjempet uten nåde i slaget ved Nirnaeth. Likevel holdt slike helter det for en skam å slå til mot en fiende på flukt. Det samme æresbudet gir armen din styrke mot dem som blir stående og kjemper.",
       "emberfall": {
-        "lore": "Du lover å møte motstand og skåne den som flykter. Løftet gir deg styrke så lenge du holder det, selv når seieren er nær."
+        "lore": "Du lover å møte den som tar opp kampen, og skåne den som flykter. Løftet gir deg styrke så lenge du holder det, selv når seieren er lettest å vinne."
       },
-      "broken": "Du valgte bøllens gjerning fremfor krigerens ære. Det tapre hjertets ed er brutt for alltid og vitner om tapperheten du kastet vrak på i denne tidsalderen.",
-      "death": "Du forlot verden med en flekk på ettermælet ditt. Du vil bli husket som en æreløs kriger som hogg ned dem som flyktet i redsel for styrken din."
+      "broken": "Du satte råskap høyere enn en krigers ære. Det tapre hjertets ed er brutt for alltid. Slik skal denne tidsalderen minnes at du sviktet tapperhetens bud.",
+      "death": "Du har forlatt verden med en flekk på ditt ettermæle. Du vil bli husket som en æreløs kriger som hogg ned dem som flyktet i redsel for din styrke."
     },
     "168": {
       "name": "Unike fienders bane",
       "effect": "+3 i angrep og Unnvikelse mot unike monstre. Oppdragsbelønning.",
-      "lore": "Før Beren møtte den veldige ulven Carcharoth ved Angbands porter, lærte han dens vaner å kjenne. Mot en slik fiende er kunnskap skarp som stål.",
+      "lore": "Før Beren møtte Carcharoth ved Angbands porter, hadde han lært vanene til den mektigste ulven som noen gang har vandret på jorden. En jeger vet hvor selv en slik fiende er sårbar. Dyrkjøpt kunnskap biter like skarpt som stål.",
       "emberfall": {
-        "lore": "En vokter gir deg rapportene om de usedvanlige fiendene som beseiret tidligere arbeidslag. Særtrekkene deres veileder både angrepet og forsvaret ditt."
+        "lore": "En vokter gir deg rapportene om de særegne fiendene som overvant tidligere arbeidslag. Du lærer vanene deres så godt å kjenne at du vet både når du skal slå til, og hvordan du skal verge deg."
       }
     },
     "169": {
       "name": "Lysets ed",
-      "effect": "+1 lysradius. Brytes hvis du utstyrer deg med en gjenstand som demper lyset ditt.",
-      "lore": "Til minne om de to trærne holdt trofaste noldor Vardas stjerner lysende selv i Angbands dyp. Du avstår fra det som demper skinnet ditt, og din indre ild brenner klarere.",
+      "effect": "+1 i lysradius. Eden brytes hvis du tar i bruk utstyr som demper lyset ditt.",
+      "lore": "Du sverger ved minnet om de to trærne, slik de trofaste blant Noldor holdt Vardas stjerner tent selv i Angbands dypeste mørke. Du avstår fra alt utstyr som demper lyset ditt. Så lenge eden står ved lag, brenner ilden i deg klarere mot skyggen som trenger seg på.",
       "emberfall": {
         "lore": "Du lover å bære et klart signal gjennom dypet. Pakten styrker lyset ditt og forbyr utstyr som demper det."
       },
-      "broken": "Du kvalte med egen hånd flammen du sverget å vokte. Lysets ed er brutt for alltid og vitner om stråleglansen du sviktet i denne tidsalderen.",
-      "death": "Du forlot verden med lyset ditt slukket av skygge. Du vil bli husket som den som bar stjernelysets gave og kastet den fra seg."
+      "broken": "Med egen hånd kvalte du flammen du sverget å vokte. Lysets ed er brutt for alltid. Slik skal denne tidsalderen minnes at du vendte lyset ryggen.",
+      "death": "Du har forlatt verden. Skyggen har slukt ditt lys. Du vil bli husket som den som fikk stjernelyset i gave og kastet det fra seg."
     }
   }
 }

@@ -4,81 +4,114 @@
   "monsters": {
     "6": {
       "name": "Nienna, säälin valtiatar",
-      "description": "Edessäsi seisoo Nienna, säälin valtiatar, joka suree jokaista Ardan kärsimää haavaa. Hänen kyynelensä kastelivat kuolevia Puita. Häntä kuuntelevat oppivat tuntemaan sääliä ja pysymään toivossa. Hänen vakava, lempeä katseensa lepää sinussa täynnä surua vailla epätoivoa.",
-      "minimum": "Edessäsi seisoo Nienna, säälin valtiatar, joka suree jokaista Ardan kärsimää haavaa.",
+      "description": "Edessäsi seisoo Nienna, säälin valtiatar, joka suree jokaista Ardan saamaa haavaa. Hänen kyynelensä kastelivat kuolevia Puita. Häntä kuuntelevat oppivat säälimään ja pitämään kiinni toivosta. Hänen vakava, lempeä katseensa lepää sinussa. Siinä on syvää surua, vailla epätoivoa.",
+      "minimum": "Edessäsi seisoo Nienna, säälin valtiatar, joka suree jokaista Ardan saamaa haavaa.",
       "emberfall": {
         "name": "Ilyra, säälin valtiatar",
-        "description": "Ilyra kirjaa hukkuneiden nimet purjekankaaseen sidottuun kirjaan. Vuorovesikaupunkien eloonjääneet kertovat hänelle menetyksistä, jotka ovat liian raskaita lausua ääneen. Hän odottaa tyynen veden äärellä ja kuuntelee kärsivällisesti. Hän on kantanut monta tällaista tarinaa hyvyyttään menettämättä.",
-        "minimum": "Edessäsi seisoo Ilyra, säälin valtiatar, joka suree jokaista Emberfallin kärsimää haavaa."
-      }
+        "description": "Ilyra merkitsee hukkuneiden nimet purjekankaisiin kansiin sidottuun kirjaan. Vuorovesikaupungeista eloon jääneet tulevat hänen luokseen, kun menetys on liian raskas sanoiksi pukea. Hän odottaa tyynen veden äärellä ja kuuntelee kärsivällisesti. Monta sellaista tarinaa hän on kantanut menettämättä lempeyttään.",
+        "minimum": "Edessäsi seisoo Ilyra, säälin valtiatar, joka suree jokaista Emberfallin saamaa haavaa.",
+        "partitive": "säälin valtiatarta Ilyraa",
+        "illative": "säälin valtiattareen Ilyraan",
+        "genitive": "säälin valtiattaren Ilyran"
+      },
+      "partitive": "säälin valtiatarta Niennaa",
+      "illative": "säälin valtiattareen Niennaan",
+      "genitive": "säälin valtiattaren Niennan"
     },
     "11": {
       "name": "Susi",
       "description": "Laiha, nälkäinen susi, joka on kasvatettu Angbandin tarhoissa juoksemaan örkkilaumojen mukana. Keltaisissa silmissä kiiluu villi viekkaus.",
       "minimum": "Laiha, nälkäinen susi, joka on kasvatettu Angbandin tarhoissa juoksemaan örkkilaumojen mukana.",
       "emberfall": {
-        "description": "Laihat kupeet ja karkea turkki paljastavat tarhasuden kovan elämän. Se seuraa sotilaita tähteiden toivossa ja liittyy sitten laumaansa repimään haavoittunutta saalista terävin puremin. Keltaiset silmät seuraavat jokaista liikettä kidan edessä.",
+        "description": "Laihat kupeet ja karkea turkki kertovat tarhasuden kovasta elämästä. Se seuraa sotilaita tähteiden toivossa ja liittyy sitten laumaansa repimään haavoittunutta saalista. Sen keltaiset silmät seuraavat jokaista liikettä aivan kuonon edessä.",
         "minimum": "Laiha, nälkäinen susi, joka on kasvatettu Kartholvin tarhoissa juoksemaan örkkilaumojen mukana."
-      }
+      },
+      "partitive": "sutta",
+      "illative": "suteen",
+      "genitive": "suden"
     },
     "12": {
       "name": "Takertujapiikki",
-      "description": "»… valtavat takkuiset piikkipensaikot kiemurtelivat pitkin maata. Toisissa oli pitkiä pistäviä piikkejä, toisissa väkäsiä, jotka repivät kuin veitset.»",
+      "description": "»… valtavat takkuiset piikkipensaikot kiemurtelivat pitkin maata. Toisissa oli pitkiä, teräviä piikkejä, toisissa väkäsiä, jotka repivät kuin veitset.»",
       "minimum": "Piikkien peittämä kasvi.",
       "emberfall": {
-        "description": "Takkuinen piikkipensaikko täyttää käytävän. Sen juuret ulottuvat syvälle lattian halkeamiin. Suorat piikit pistävät väkästen lomasta. Väkäset tarttuvat vaatteisiin ja repivät ihoa, kun kulkija yrittää päästä irti. Kuivat varret näyttävät syttyvän helposti, mutta elävässä vyyhdissä ei ole turvallista aukkoa."
-      }
+        "description": "Käytävän täyttää takkuinen piikkipensaikko, jonka juuret pureutuvat lattian halkeamiin. Suorat piikit pistävät, käyrät takertuvat vaatteisiin ja repivät ihoa, kun kulkija tempoo itseään irti. Kuivat varret näyttävät syttyvän helposti, mutta elävästä vyyhdistä ei löydy turvallista kulkutietä."
+      },
+      "partitive": "takertujapiikkiä",
+      "illative": "takertujapiikkiin",
+      "genitive": "takertujapiikin"
     },
     "13": {
-      "name": "Alakuloinen ihmisorja",
-      "description": "Arpinen, likainen mies yllään pelkkä lannevaate. Kaulassa on metallipanta. Hän laahustaa hitaasti kaivoksessa, hakkaa kvartsia murskaksi valvojien silmien alla ja raivaa mennessään kivimurskan pois.",
+      "name": "Lannistunut ihmisvanki",
+      "description": "Arpinen, likainen mies yllään pelkkä lannevaate. Hänen kaulaansa kiertää metallipanta. Hän laahustaa kaivoksessa, hakkaa kvartsia murskaksi valvojien silmien alla ja raivaa mennessään kivimurskan pois.",
       "minimum": "Arpinen, likainen mies yllään pelkkä lannevaate.",
       "emberfall": {
-        "description": "Kaivosmies likaisessa lannevaatteessa hakkaa kvartsia hitain, uupunein liikkein. Rautapanta on hiertänyt kaulan vereslihalle. Hän raivaa kivimurskaa säästellen vähäisiä voimia, jotka valvojat ovat hänelle jättäneet."
-      }
+        "description": "Likaisessa lannevaatteessa kulkeva kaivosmies nakuttaa kvartsia hitain, uupunein liikkein. Rautapanta on hiertänyt kaulan vereslihalle. Hän raivaa kivimurskaa säästellen niitä vähäisiä voimia, jotka valvojat ovat hänelle jättäneet."
+      },
+      "partitive": "lannistunutta ihmisvankia",
+      "illative": "lannistuneeseen ihmisvankiin",
+      "genitive": "lannistuneen ihmisvangin"
     },
     "14": {
-      "name": "Alakuloinen haltiaorja",
-      "description": "Kahlittu haltia louhii hitaasti kvartsia, katse tyhjänä ja likaiset hiukset hartioille valuen. Selässä ja käsivarsissa näkyvät ruoskan jäljet. Hän hakkaa kvartsia irti ja raivaa kivimurskan pois.",
+      "name": "Lannistunut haltiavanki",
+      "description": "Kahlittu haltia louhii hitaasti kvartsia, katse tyhjänä ja likaiset hiukset hartioille valuen. Selässä ja käsivarsissa näkyvät ruoskanjäljet. Hän hakkaa kvartsia irti ja raivaa kivimurskan pois.",
       "minimum": "Kahlittu haltia louhii hitaasti kvartsia, katse tyhjänä ja likaiset hiukset hartioille valuen.",
       "emberfall": {
-        "description": "Kahlittu haltia louhii kvartsiseinämää ja raivaa kivimurskan katsomatta ylös. Kivipölyn takuttamat hiukset kätkevät ilmeen. Tuoreiden mustelmien alla hartioita halkovat vanhat ruoskanjäljet. Jokainen hakun nosto näyttää vaativan erillisen tahdonponnistuksen."
-      }
+        "description": "Kahlittu haltia louhii kvartsia ja raivaa kivimurskaa katsettaan nostamatta. Takkuiset, kivipölyn harmaiksi värjäämät hiukset peittävät kasvot. Tuoreiden mustelmien alla hartioita halkovat vanhat ruoskanjäljet. Joka kerta kun hän kohottaa hakkunsa, se näyttää vaativan häneltä kaiken tahdonvoiman."
+      },
+      "partitive": "lannistunutta haltiavankia",
+      "illative": "lannistuneeseen haltiavankiin",
+      "genitive": "lannistuneen haltiavangin"
     },
     "15": {
-      "name": "Örkkien orjavalvoja",
+      "name": "Orjia valvova örkki",
       "description": "Raaka örkki, joka valvoo Morgothin kaivoksissa raatavia kurjia orjia. Se käyttää nuijaa ja ruoskaa yhtä julmasti, nauttii orjien kärsimyksistä ja kerää heidän esiin kaivamansa jalokivet.",
       "minimum": "Raaka örkki, joka valvoo Morgothin kaivoksissa raatavia kurjia orjia.",
       "emberfall": {
-        "description": "Valvoja mittaa työläistensä arvon kivikasasta heidän jaloissaan ja kerää esiin tulleet jalokivet. Toisessa nyrkissä on nuija, toisessa kiepillä ruoska, joka nappaa aseen yhtä helposti kuin vangin käsivarren. Avaimet ja huollettu haarniska kertovat julmuudella ansaituista eduista.",
+        "description": "Kaivoksen valvoja mittaa kunkin vangin työpanoksen tämän jalkoihin kertyneestä kivimurskasta ja kerää talteen löydetyt jalokivet. Toisessa nyrkissä on nuija, toisessa kiepillä ruoska, joka kietoutuu yhtä herkästi aseen kuin vangin käsivarren ympärille. Avaimet ja hyvin hoidettu haarniska kertovat julmuudella ansaituista etuoikeuksista.",
         "minimum": "Raaka örkki, joka valvoo Varkeshin kaivoksissa raatavia kurjia orjia."
-      }
+      },
+      "partitive": "orjia valvovaa örkkiä",
+      "illative": "orjia valvovaan örkkiin",
+      "genitive": "orjia valvovan örkin"
     },
     "16": {
-      "name": "Valpas ihmisorja",
-      "description": "Arpinen, likainen mies, joka on kahlittu seinään pitkällä ketjulla. Pää koholla hän tarkkailee valppaasti ympäristöään.",
+      "name": "Valpas ihmisvanki",
+      "description": "Arpinen, likainen mies, joka on kahlittu seinään pitkällä ketjulla. Hän pitää päätään pystyssä ja tarkkailee valppaasti ympäristöään.",
       "minimum": "Arpinen, likainen mies, joka on kahlittu seinään pitkällä ketjulla.",
       "emberfall": {
-        "description": "Pitkä ketju sitoo kaivosmiehen seinään. Vaikka lika ja arvet peittävät hänen ruumistaan, kohotettu pää ja tutkiva katse kertovat, ettei uupumus ole turruttanut valppautta. Hän tutkii käytävää takanasi ja kuuntelee valvojan paluuta."
-      }
+        "description": "Pitkä ketju kahlitsee kaivosmiehen seinään. Lika ja arvet peittävät hänen ruumistaan, mutta kohotettu pää ja tutkiva katse kertovat, ettei uupumus ole turruttanut hänen valppauttaan. Hän tähyilee käytävää takanasi ja kuuntelee, joko valvoja palaa."
+      },
+      "partitive": "valpasta ihmisvankia",
+      "illative": "valppaaseen ihmisvankiin",
+      "genitive": "valppaan ihmisvangin"
     },
     "17": {
-      "name": "Valpas haltiaorja",
+      "name": "Valpas haltiavanki",
       "description": "Tässä kyyhöttää kahlittu haltia, likaiset hiukset hartioille valuen. Kuivunut veri peittää jaloja kasvoja. Hänen silmänsä tuijottavat sinua.",
       "minimum": "Tässä kyyhöttää kahlittu haltia, likaiset hiukset hartioille valuen.",
       "emberfall": {
-        "description": "Haltian poskelle on kuivunut verta likaisten hiusten alle. Hän kyyhöttää kahleiden sallimassa ahtaassa tilassa ja tarkkailee sinua. Liikkumattomuus tuntuu harkitulta, kuin hän säästäisi jokaisen liikkeen vielä koittamattomaan tilaisuuteen."
-      }
+        "description": "Likaisten hiusten alla haltian poskella on kuivunutta verta. Hän kyyhöttää kahleiden sallimassa ahtaassa tilassa ja tarkkailee sinua herkeämättä. Hän pysyttelee aivan liikkumatta kuin säästäisi jokaisen liikkeen oikeaa hetkeä varten."
+      },
+      "partitive": "valpasta haltiavankia",
+      "illative": "valppaaseen haltiavankiin",
+      "genitive": "valppaan haltiavangin"
     },
     "18": {
       "name": "Alaston Tulkas",
-      "description": "Tässä seisoo Tulkas Väkevä, viimeisenä Mahdeista Ardaan laskeutunut ja voimantöissä suurin. Hän ei kanna asetta, sillä hänen kätensä riittävät. Nauru kaikuu kivestä, kunnes näkymättömästä katosta varisee pölyä.",
+      "description": "Tässä seisoo Tulkas Väkevä. Hän laskeutui Ardaan viimeisenä Mahdeista, eikä voimantöissä ole hänen vertaistaan. Hän ei kanna asetta, sillä hänen kätensä riittävät. Nauru kimpoaa kiviseinistä niin että näkymättömissä olevasta katosta varisee pölyä.",
       "minimum": "Tulkas Väkevä, voiman Vala.",
       "emberfall": {
         "name": "Alaston Drevan",
-        "description": "Drevan veti kerran särkyneet sulkuportit paikoilleen pelastusveneiden kulkiessa alta. Nyt hän lepää tyhjin käsin kokeneen työmiehen rennossa asennossa. Jylisevä nauru kaikuu kammiossa ja ravistaa pölyä kattopalkeista.",
-        "minimum": "Drevan Väkevä, voiman vartija."
-      }
+        "description": "Drevan kiskoi kerran särkyneet sulkuportit paikoilleen pelastusveneiden kulkiessa alta. Nyt hän levähtää tässä tyhjin käsin, rennosti kuin kokenut työmies. Jylisevä nauru kaikuu kammiossa ja ravistaa pölyä kattopalkeista.",
+        "minimum": "Drevan Väkevä, voiman vartija.",
+        "partitive": "alastonta Drevania",
+        "illative": "alastomaan Drevaniin",
+        "genitive": "alastoman Drevanin"
+      },
+      "partitive": "alastonta Tulkasia",
+      "illative": "alastomaan Tulkasiin",
+      "genitive": "alastoman Tulkasin"
     },
     "19": {
       "name": "Aulë Seppä",
@@ -86,9 +119,15 @@
       "minimum": "Tässä seisoo Aulë, valarin suuri seppä, kärsivällisenä ja keskittyneenä.",
       "emberfall": {
         "name": "Korren Seppä",
-        "description": "Korren hoitaa vuorovesikaupunkien työpajojen säilyneistä osista koottua ahjoa. Hän arvioi joka työkalusta ensin tasapainon ja vasta sitten koristeet. Hän tarkkailee käsiäsi yhtä tarkasti. Tuli odottaa työtä, joka on siihen kuluvan metallin arvoista.",
-        "minimum": "Tässä seisoo Korren, yhdeksän vartijan suuri seppä, kärsivällisenä ja keskittyneenä."
-      }
+        "description": "Korren hoitaa ahjoa, joka on koottu vuorovesikaupunkien pajoista pelastetuista osista. Hän tutkii ensin työkalun tasapainon ja vasta sitten koristeet. Yhtä huolellisesti hän seuraa käsiäsi. Tuli odottaa työtä, joka on siihen kuluvan metallin arvoista.",
+        "minimum": "Tässä seisoo Korren, yhdeksän vartijan suuri seppä, kärsivällisenä ja keskittyneenä.",
+        "partitive": "Korren Seppää",
+        "illative": "Korren Seppään",
+        "genitive": "Korren Sepän"
+      },
+      "partitive": "Aulë Seppää",
+      "illative": "Aulë Seppään",
+      "genitive": "Aulë Sepän"
     },
     "20": {
       "name": "Mandos Tuomari",
@@ -96,51 +135,75 @@
       "minimum": "Mandos, Kuolleiden huoneiden vartija.",
       "emberfall": {
         "name": "Nareth Tuomari",
-        "description": "Nareth ylläpitää Palautuskammioita, joissa hauras kristalli säilyttää kuolleiden viimeiset todistukset. Hän vertaa nimiä tulva-alueilta pelastettuihin asiakirjoihin. Hän vaikenee kuin harkitseva tuomari, joka ei anna mukavuudenhalun eikä arvoaseman pyyhkiä pois yhtäkään elämää.",
-        "minimum": "Nareth, Palautuskammioiden vartija."
-      }
+        "description": "Nareth huolehtii Paluukammioista, joissa kuolleiden viimeiset todistukset säilyvät hauraissa kiteissä. Hän vertaa nimiä tulva-alueilta pelastettuihin asiakirjoihin. Hänen vaikenemisessaan on harkitsevan tuomarin painoa. Mukavuudenhalun tai arvoaseman tähden hän ei anna pyyhkiä pois yhtäkään elämää.",
+        "minimum": "Nareth, Paluukammioiden vartija.",
+        "partitive": "Nareth Tuomaria",
+        "illative": "Nareth Tuomariin",
+        "genitive": "Nareth Tuomarin"
+      },
+      "partitive": "Mandos Tuomaria",
+      "illative": "Mandos Tuomariin",
+      "genitive": "Mandos Tuomarin"
     },
     "21": {
       "name": "Örkkikahakoitsija",
-      "description": "Kurja olento nahkariekaleissa, tuskin aseistettu mutta epätoivoissaan raivoisa. Näitä vähäisiä sotilaita lähetetään sotajoukon edelle koettelemaan puolustusta ja ahdistamaan varomattomia karkeilla terillään.",
-      "minimum": "Kurja olento nahkariekaleissa, tuskin aseistettu mutta epätoivoissaan raivoisa.",
+      "description": "Nahkariekaleisiin pukeutunut kurja olento, lähes aseeton mutta epätoivoissaan raivoisa. Näitä vähäisiä sotilaita lähetetään pääjoukon edelle koettelemaan puolustusta ja ahdistamaan varomattomia karkeilla terillään.",
+      "minimum": "Nahkariekaleisiin pukeutunut kurja olento, lähes aseeton mutta epätoivoissaan raivoisa.",
       "emberfall": {
-        "description": "Nahkariekaleet riippuvat aliravitun kahakoitsijan yllä. Karkea terä on saanut yhtä paljon lovia ruoka-annoksista tapellessa kuin sodassa. Paremmin varustettujen joukkojen edellä se etsii heikkouksia sellaisen sotilaan epätoivoisella raivolla, jota kukaan ei odota takaisin."
-      }
+        "description": "Nahkariekaleet riippuvat nälkiintyneen kahakoitsijan yllä. Sen karkea terä on saanut yhtä paljon lovia ruoka-annoksista tapellessa kuin sodassa. Se kulkee paremmin varustettujen joukkojen edellä ja etsii heikkoja kohtia sellaisen sotilaan epätoivoisella raivolla, jota kukaan ei odota takaisin."
+      },
+      "partitive": "örkkikahakoitsijaa",
+      "illative": "örkkikahakoitsijaan",
+      "genitive": "örkkikahakoitsijan"
     },
     "22": {
       "name": "Kalmanhaukka",
       "description": "Angbandin pesäpaikoilla kasvatettu petolintu, örkkitiedustelijoiden suosima ratsu ja viestinviejä. Kynsien kärjissä on julmat rautaväkäset. Teräviltä silmiltä ei juuri mikään syvyyksissä liikkuva jää huomaamatta.",
       "minimum": "Angbandin pesäpaikoilla kasvatettu petolintu, örkkitiedustelijoiden suosima ratsu ja viestinviejä.",
       "emberfall": {
-        "description": "Rauta välkkyy tunnelien petolinnun koukkukynsissä. Kartholvin ilmanvaihtotorneissa kasvatettu lintu kiertelee paikoissa, joihin hoitajat tuskin pääsevät. Kapea pää seuraa liikettä alhaalla. Sitten lintu syöksyy terävä nokka edellä.",
+        "description": "Rauta välkkyy tunneleissa saalistavan petolinnun koukkukynsissä. Kartholvin ilmanvaihtotorneissa kasvatettu lintu kaartelee paikoissa, joihin sen hoitajien on vaikea päästä. Kapea pää seuraa liikettä alhaalla. Sitten lintu syöksyy terävä nokka edellä.",
         "minimum": "Kartholvin pesäpaikoilla kasvatettu petolintu, örkkitiedustelijoiden suosima ratsu ja viestinviejä."
-      }
+      },
+      "partitive": "kalmanhaukkaa",
+      "illative": "kalmanhaukkaan",
+      "genitive": "kalmanhaukan"
     },
     "23": {
       "name": "Mewlip",
-      "description": "Merlockvuorten ja Toden suon takana asuvat mewlipit. Nämä kalpeat, hämähäkkisormiset olennot vaanivat tummissa lammissa ja syövät varomattomien kulkijoiden luita. Niiden silmät kiiluvat nälkäisinä pimeässä.",
+      "description": "Tuolla puolen Merlockvuorten, tuolla puolen Toden suon asuvat mewlipit. Nämä kalpeat, hämähäkkisormiset olennot vaanivat tummissa lammissa ja kaluavat varomattomien kulkijoiden luita. Niiden silmät kiiluvat nälkäisinä pimeässä.",
       "minimum": "Soilla vaaniva olento.",
       "emberfall": {
         "name": "Lieteväijyjä",
-        "description": "Kalpeat sormet harittavat kuin hämähäkin jalat seisovan veden yllä. Lieteväijyjä on ryöminyt hylätyistä viemärialtaista mukanaan hukkuneiden kulkijoiden luilta poimittuja aarteita. Nälkäisten silmien ympärillä valo näyttää heikkenevän."
-      }
+        "description": "Kalpeat sormet harittavat kuin hämähäkin jalat seisovan veden yllä. Lieteväijyjä on ryöminyt hylätyistä viemärialtaista mukanaan hukkuneiden kulkijoiden luilta poimittuja aarteita. Nälkäisten silmien ympärillä valo näyttää heikkenevän.",
+        "partitive": "lieteväijyjää",
+        "illative": "lieteväijyjään",
+        "genitive": "lieteväijyjän"
+      },
+      "partitive": "mewlipiä",
+      "illative": "mewlipiin",
+      "genitive": "mewlipin"
     },
     "31": {
       "name": "Örkkitiedustelija",
       "description": "Teräväsilmäinen örkki hiipii tottuneesti pimeissä käytävissä etsien tunkeilijoita. Jos se huomaa sinut, se varoittaa kirkaisulla kaikkia kuuloetäisyydellä olevia iljetyksiä ennen kuin luikahtaa varjoihin.",
       "minimum": "Hiiviskelevä örkkitiedustelija.",
       "emberfall": {
-        "description": "Tiedustelija pysähtyy joka risteyksessä kuuntelemaan pieni terä tiukasti vartaloa vasten. Se tuntee huoltotunnelit ja niiden lukot. Tunkeilijan nähdessään se päästää vihlovan hälytyksen, joka kuuluu kauas seuraavan mutkan taa."
-      }
+        "description": "Tiedustelija pysähtyy joka risteyksessä kuuntelemaan pieni terä tiukasti vartaloa vasten. Se tuntee huoltotunnelit ja niiden lukot. Jos se näkee tunkeilijan, sen kimeä varoitushuuto kuuluu kauas seuraavan mutkan taa."
+      },
+      "partitive": "örkkitiedustelijaa",
+      "illative": "örkkitiedustelijaan",
+      "genitive": "örkkitiedustelijan"
     },
     "32": {
       "name": "Hämähäkinpoikanen",
       "description": "Hirviömäisiä vastakuoriutuneita hämähäkkejä, jo koiran korkuisia. Tuskin niistä olisi suurta vaaraa, ellei puremassa olisi myrkkyä…",
       "minimum": "Hirviömäisiä vastakuoriutuneita hämähäkkejä, jo koiran korkuisia.",
       "emberfall": {
-        "description": "Vastakuoriutunut hämähäkki on jo tarhakoiran korkuinen. Jalat näyttävät liian pitkiltä, mutta hampaat ovat täysin kehittyneet ja märät myrkystä. Lähistöllä saman poikueen muut jäsenet koettelevat lattiaa horjuvin askelin."
-      }
+        "description": "Vastakuoriutunut hämähäkki on jo tarhakoiran korkuinen. Jalat näyttävät ruumiiseen nähden liian pitkiltä, mutta teräväkärkisistä hampaista tihkuu jo myrkkyä. Lähistöllä saman poikueen muut hämähäkit koettelevat lattiaa horjuvin askelin."
+      },
+      "partitive": "hämähäkinpoikasta",
+      "illative": "hämähäkinpoikaseen",
+      "genitive": "hämähäkinpoikasen"
     },
     "33": {
       "name": "Sininen käärme",
@@ -148,192 +211,273 @@
       "minimum": "Miehenmittainen käärme, jonka kovat siniset suomut kimaltelevat kuin jää.",
       "emberfall": {
         "description": "Siniset suomut limittyvät tiiviisti miehenmittaisen käärmeen selässä. Sen makuusijoille jää huurteisia renkaita, ja leukojen väliin kertyy vaalea pilvi. Käärme kestää oman henkäyksensä kylmyyden, mutta tulta se sietää huonommin."
-      }
+      },
+      "partitive": "sinistä käärmettä",
+      "illative": "siniseen käärmeeseen",
+      "genitive": "sinisen käärmeen"
     },
     "41": {
       "name": "Örkkisotilas",
-      "description": "Yksi Morgothin esikoisista tekemistä julmista irvikuvista. Mustaan nahkaan pukeutuneena, karkea miekka ja kilpi kädessään se palvelee Bauglirin pimeissä sotajoukoissa.",
-      "minimum": "Yksi Morgothin esikoisista tekemistä julmista irvikuvista.",
+      "description": "Yksi niistä julmista irvikuvista, jotka Morgoth loi esikoisten pilkaksi. Se palvelee Bauglirin pimeissä sotajoukoissa mustaan nahkaan puettuna, aseinaan karkea miekka ja kilpi.",
+      "minimum": "Yksi niistä julmista irvikuvista, jotka Morgoth loi esikoisten pilkaksi.",
       "emberfall": {
-        "description": "Musta nahka, kolhiintunut kilpi ja käyttökelpoinen miekka kuuluvat holvin varuskunnan rivisotilaalle. Se pysyy toveriensa tahdissa ovien, kivikasojen ja hajonneiden ylityspaikkojen halki. Rykmentin kuri säilyy tässäkin unohdetussa käytävässä.",
-        "minimum": "Yksi Varkeshin esikoisista tekemistä julmista irvikuvista."
-      }
+        "description": "Mustasta nahasta, kolhiintuneesta kilvestä ja kelvollisesta miekasta tunnistaa holvin varuskunnan rivisotilaan. Se pysyy toveriensa tahdissa oviaukoissa, kivimurskan keskellä ja särkyneillä silloilla. Rykmentin kuri pitää tässäkin unohdetussa käytävässä.",
+        "minimum": "Yksi niistä julmista irvikuvista, jotka Varkesh loi esikoisten pilkaksi."
+      },
+      "partitive": "örkkisotilasta",
+      "illative": "örkkisotilaaseen",
+      "genitive": "örkkisotilaan"
     },
     "42": {
       "name": "Hulluudenpiikki",
       "description": "Se kasvaa etenkin Taur-nu-Fuinin syvyyksissä. Kulkijat pelkäävät sitä susiakin enemmän, sillä piikkien myrkky voi viedä järjen.",
       "minimum": "Taur-nu-Fuinissa kasvava piikkikasvi.",
       "emberfall": {
-        "description": "Piikkipensas on työntynyt tulvan alle jääneen yrttitarhan raunioista. Kärkiin kertyneet pisarat kantavat myrkkyä, joka sekoittaa ajatukset ihon rikkoutuessa. Pensas ei voi seurata kulkijaa, mutta hipaisu ohimennen voi riittää.",
+        "description": "Piikkipensas on puskenut esiin tulvan tuhoaman yrttitarhan jäänteistä. Piikkien kärjissä helmeilee myrkkyä, joka sekoittaa ajatukset päästessään ihon alle. Pensas ei voi lähteä kulkijan perään, mutta pelkkä hipaisu saattaa riittää.",
         "minimum": "Ruostotarhassa kasvava piikkikasvi."
-      }
+      },
+      "partitive": "hulluudenpiikkiä",
+      "illative": "hulluudenpiikkiin",
+      "genitive": "hulluudenpiikin"
     },
     "43": {
       "name": "Raatovaris",
       "description": "Morgothin iljettävä lintu, joka kasvatettiin crebainien rinnalla ahdistamaan ja piinaamaan vihollisia. Se käy epäröimättä paljaan ihon kimppuun ja nokkii julmalla nokallaan kasvoja ja silmiä.",
       "minimum": "Morgothin iljettävä lintu, joka kasvatettiin crebainien rinnalla ahdistamaan ja piinaamaan vihollisia.",
       "emberfall": {
-        "description": "Linnun koukkunokka on kärjestä tumma ja naarmuinen. Lähietäisyydeltä ahdistelemaan kasvatettu lintu räpistelee panssaroitujen raajojen ohi paljaille kasvoille. Pieni kumppani odottaa lähellä seuraavaa tilaisuutta iskeä silmiin.",
+        "description": "Linnun koukkunokka on kärjestä tumma ja naarmuinen. Se on kasvatettu ahdistamaan saalista aivan läheltä. Lintu räpistelee panssaroitujen raajojen ohi suoraan paljaille kasvoille. Sen pieni kumppani odottaa lähellä tilaisuutta iskeä silmiin.",
         "minimum": "Varkeshin iljettävä lintu, joka kasvatettiin kuonavaristen rinnalla ahdistamaan ja piinaamaan vihollisia."
-      }
+      },
+      "partitive": "raatovarista",
+      "illative": "raatovarikseen",
+      "genitive": "raatovariksen"
     },
     "44": {
       "name": "Emohämähäkki",
-      "description": "Valtava, raskasliikkeinen hämähäkki, jonka selässä on munaryppäitä. Karvaiset leuat ovat märät tummasta nesteestä.",
+      "description": "Valtava, raskasliikkeinen hämähäkki, jonka selässä on munaryppäitä. Karvaisista leuoista tihkuu tummaa nestettä.",
       "minimum": "Valtava, raskasliikkeinen hämähäkki, jonka selässä on munaryppäitä.",
       "emberfall": {
         "description": "Munaryppäät peittävät raskaan hämähäkin selän kuin vaaleat hedelmätertut. Tumma myrkky kostuttaa harjaksiset suuosat. Hämähäkin liikkuessa munat värisevät ja halkeavat. Poikaset leviävät valtavan emonsa ympärille."
-      }
+      },
+      "partitive": "emohämähäkkiä",
+      "illative": "emohämähäkkiin",
+      "genitive": "emohämähäkin"
     },
     "51": {
       "name": "Örkkijousimies",
       "description": "Lyhytjousen käyttöön koulutettu örkki, jonka ase on karkea jäljitelmä eldarin jousista. Se ampuu pimeyden suojista. Se ei tähtää yhtä sulavasti kuin esikoiset, mutta ylivoima ja ilkeys korvaavat puuttuvan taidon.",
       "minimum": "Morgothin armeijan örkki.",
       "emberfall": {
-        "description": "Jousimies jännittää karkean lyhytjousen ahtaissa käytävissä hankitulla varmuudella. Toverit tekevät tilaa ampua hartioidensa ohi. Lähelle ehtivää odottaa huotrassa lepäävä terä.",
+        "description": "Jousimies jännittää karkean lyhytjousensa ahtaissa käytävissä hankitulla varmuudella. Toverit väistävät sen verran, että nuoli mahtuu sujahtamaan heidän olkapäittensä ohi. Lähelle ehtivää odottaa huotrassa lepäävä terä.",
         "minimum": "Varkeshin armeijan örkki."
-      }
+      },
+      "partitive": "örkkijousimiestä",
+      "illative": "örkkijousimieheen",
+      "genitive": "örkkijousimiehen"
     },
     "52": {
       "name": "Valkoinen susi",
       "description": "Suuri valkoinen susi Angbandin pohjoispuolen jäisiltä autiomailta, joille örkitkin pelkäävät astua. Paksu turkki suojaa purevalta pakkaselta. Leuat murskaavat luuta.",
       "minimum": "Suuri valkoinen susi Angbandin pohjoispuolen jäisiltä autiomailta, joille örkitkin pelkäävät astua.",
       "emberfall": {
-        "description": "Vahvaa sutta peittää avoimille pohjoisrannoille riittävän paksu valkoinen turkki. Huurre viiksissä ei sitä haittaa. Se pysyy lauman lähellä ja avaa syviä haavoja repivät leukansa saaliin kääntyessä pois.",
+        "description": "Voimakkaan suden valkoinen turkki on kyllin paksu pohjoisen tuulisille rannoille. Huurre viiksissä ei sitä haittaa. Se pysyttelee laumansa tuntumassa. Kun saalis kääntää selkänsä, kita aukeaa repimään syviä haavoja.",
         "minimum": "Suuri valkoinen susi Kartholvin pohjoispuolen jäisiltä autiomailta, joille örkitkin pelkäävät astua."
-      }
+      },
+      "partitive": "valkoista sutta",
+      "illative": "valkoiseen suteen",
+      "genitive": "valkoisen suden"
     },
     "53": {
       "name": "Punainen käärme",
       "description": "Miehenmittainen käärme, jonka himmeänpunaiset suomut hohkaavat rajua kuumuutta. Ilma väreilee ja vääristyy sen ympärillä. Vatsan alla kivi on kärventynyt tummaksi.",
       "minimum": "Miehenmittainen käärme, jonka himmeänpunaiset suomut hohkaavat rajua kuumuutta.",
       "emberfall": {
-        "description": "Himmeänpunaiset suomut kiiltävät uunin noen mustuttaman vatsan yllä. Kuumuus vääristää ilmaa käärmeen ympärillä. Sen avokidassa häilähtää liekki. Kuumat putket ovat sen koti. Kylmyys ottaisi sen tylymmin vastaan."
-      }
+        "description": "Uunin noki on mustannut käärmeen vatsan. Sen yllä kiiltävät himmeänpunaiset suomut. Kuumuus saa ilman väreilemään käärmeen ympärillä, ja avokidassa häilähtää liekki. Kuumien putkien vieressä se on kotonaan. Kylmyys ottaisi sen tylymmin vastaan."
+      },
+      "partitive": "punaista käärmettä",
+      "illative": "punaiseen käärmeeseen",
+      "genitive": "punaisen käärmeen"
     },
     "54": {
       "name": "Gorgol Teurastaja",
-      "description": "Gorgol sai lisänimensä teurastamalla vankeja joukkonsa silmien edessä. Näin se pitää väkensä vihansa pelossa. Örkkipäälliköksi se on kookas ja kantaa vanhan veren tummentamaa raskasta lihakirvestä. Lauma seuraa sitä pelosta pikemmin kuin uskollisuudesta.",
+      "description": "Gorgol sai lisänimensä teurastamalla vankeja joukkonsa silmien edessä. Näin se pitää väkensä kauhun vallassa. Örkkipäälliköksi se on kookas ja kantaa vanhan veren tummentamaa raskasta lihakirvestä. Lauma seuraa sitä pikemmin pelosta kuin uskollisuudesta.",
       "minimum": "Örkkipäällikkö, jota oma joukkokin pelkää.",
       "emberfall": {
         "name": "Urzhek Teurastaja",
-        "description": "Urzhek johti ennen holvin keittiöihin lihaa toimittavaa teurastamoa ja vei lihakirveensä rykmentin kilpailuihin. Julmat voitot toivat päällikkyyden. Sotilaat vastaavat kutsuun nopeasti nähtyään, mitä veren tummentama terä tekee hänen uhreilleen."
-      }
+        "description": "Urzhek johti ennen holvin keittiöihin lihaa toimittavaa teurastamoa ja vei lihakirveensä rykmentin kilpailuihin. Julmat voitot toivat päällikkyyden. Sotilaat vastaavat kutsuun nopeasti nähtyään, mitä veren tummentama terä tekee hänen uhreilleen.",
+        "partitive": "Urzhek Teurastajaa",
+        "illative": "Urzhek Teurastajaan",
+        "genitive": "Urzhek Teurastajan"
+      },
+      "partitive": "Gorgol Teurastajaa",
+      "illative": "Gorgol Teurastajaan",
+      "genitive": "Gorgol Teurastajan"
     },
     "61": {
       "name": "Örkkisoturi",
-      "description": "Tavallista örkkiä suurempi ja hurjempi soturi on selvinnyt Angbandin julmista harjoitusmontuista. Se ryntää raskaan kirveen kanssa suin päin taisteluun ja paljastaa muristen rautapäällysteiset hampaat.",
+      "description": "Tavallista örkkiä suurempi ja hurjempi soturi on selvinnyt hengissä Angbandin harjoituskuoppien julmuuksista. Se ryntää raskas kirves kourassa suin päin taisteluun ja paljastaa muristen rautapäällysteiset hampaansa.",
       "minimum": "Taisteluissa karaistunut örkkisoturi.",
       "emberfall": {
-        "description": "Kolhiintuneen kypärän alta paljastuvat murisevan soturin rautapäiset hampaat. Raskas kirves otteessaan se kumartuu kuin arvioiden rynnäkkömatkaa. Harjoituskenttä opetti panemaan koko painon iskuun ennen kuin vastustaja ehtii suojautua."
-      }
+        "description": "Kolhiintuneen kypärän alta paljastuvat murisevan soturin rautapäällysteiset hampaat. Raskas kirves otteessaan se kumartuu kuin mittaillen matkaa rynnäkköön. Harjoituskentällä se oppi panemaan koko painonsa iskuun ennen kuin vastustaja ehtii suojautua."
+      },
+      "partitive": "örkkisoturia",
+      "illative": "örkkisoturiin",
+      "genitive": "örkkisoturin"
     },
     "62": {
       "name": "Miekkahämähäkki",
       "description": "Angbandin alla pimeissä kuiluissa kasvatettu jättiläismäinen musta hämähäkki, jonka leuat ovat terävät kuin miekat. Se liikkuu karmivan nopeasti ja puraisee niin nahan kuin lihankin halki.",
       "minimum": "Angbandin alla pimeissä kuiluissa kasvatettu jättiläismäinen musta hämähäkki, jonka leuat ovat terävät kuin miekat.",
       "emberfall": {
-        "description": "Kiiltävänmusta hämähäkki levittää jalkansa käytävän poikki. Pitkät leuat yhtyvät kuin kaksi terää, reunat puhtaina alle takertuneista nahkariekaleista huolimatta. Valitsemallaan kohdalla se odottaa tarpeeksi isoa purtavaa.",
+        "description": "Kiiltävänmusta hämähäkki levittää jalkansa käytävän poikki. Sen pitkät leuat sulkeutuvat vastakkain kuin kaksi terää. Leikkuureunat ovat puhtaat, vaikka leukojen alla roikkuu nahkariekaleita. Se odottaa paikoillaan, kunnes kohdalle osuu kyllin suuri suupala.",
         "minimum": "Kartholvin alla pimeissä kuiluissa kasvatettu jättiläismäinen musta hämähäkki, jonka leuat ovat terävät kuin miekat."
-      }
+      },
+      "partitive": "miekkahämähäkkiä",
+      "illative": "miekkahämähäkkiin",
+      "genitive": "miekkahämähäkin"
     },
     "63": {
       "name": "Crebain",
-      "description": "Crebainit ovat tummia variksia, joita Morgothin palvelijat kasvattavat vakoojiksi ja tiedustelijoiksi. Rääkynä paljastaa sinut lähivihollisille. Teräviltä silmiltä ei jää huomaamatta pieninkään liike alapuolen varjoissa.",
+      "description": "Crebainit ovat tummia variksia, joita Morgothin palvelijat kasvattavat vakoojiksi ja tiedustelijoiksi. Niiden rääkyminen paljastaa sinut lähistön vihollisille. Teräviltä silmiltä ei jää huomaamatta pieninkään liike alhaalla varjoissa.",
       "minimum": "Crebainit ovat tummia variksia, joita Morgothin palvelijat kasvattavat vakoojiksi ja tiedustelijoiksi.",
       "emberfall": {
-        "name": "Kuonavarikset",
-        "description": "Kuonavarikset kuljettivat ennen viestinauhoja valimoiden välillä. Tämä parvi on oppinut kovemman työn. Se tähystää vieraita käytävillä ja ilmoittaa heistä kähein rääkäisyin. Läheltä nokat viiltävät yllättävän syviä haavoja.",
-        "minimum": "Kuonavarikset ovat tummia variksia, joita Varkeshin palvelijat kasvattavat vakoojiksi ja tiedustelijoiksi."
-      }
+        "name": "Kuonavarisparvi",
+        "description": "Kuonavarikset kuljettivat ennen viestinauhoja valimoiden välillä. Tämä parvi on oppinut karumman tehtävän. Se vahtii käytäviä ja ilmoittaa vieraista kähein rääkäisyin. Läheltä nokat viiltävät yllättävän syviä haavoja.",
+        "minimum": "Kuonavarikset ovat tummia variksia, joita Varkeshin palvelijat kasvattavat vakoojiksi ja tiedustelijoiksi.",
+        "partitive": "kuonavarisparvea",
+        "illative": "kuonavarisparveen",
+        "genitive": "kuonavarisparven"
+      },
+      "partitive": "crebainia",
+      "illative": "crebainiin",
+      "genitive": "crebainin"
     },
     "64": {
       "name": "Häive",
-      "description": "Häilyvä hahmo, ehkä ennen ihminen tai haltia, nyt Morgothin palveluksessa harjoitetun mustan magian sitoma varjomaailmaan. Se kulkee saleissa näkymättömänä. Sen kosketus herättää kauhun, josta järki ei voi vapauttaa.",
-      "minimum": "Varjomaailmaan sidottu haalistunut henki.",
+      "description": "Häilyvä hahmo on ehkä kerran ollut ihminen tai haltia. Morgothin palvelijoiden mustat loitsut sitovat sen nyt varjojen maailmaan. Se kulkee saleissa näkymättömänä. Sen kosketus herättää kauhun, josta järki ei voi vapauttaa.",
+      "minimum": "Varjojen maailmaan sidottu, häipyvä henki.",
       "emberfall": {
-        "description": "Jokin hipaisee tajuntaasi, vaikka ruumista ei näy. Häive on elämän runneltu jäänne, joka jäi vangiksi epäonnistuneeseen palautukseen. Se ajelehtii käytävillä, jotka kerran johtivat kotiin. Kosketus tuo äkillisen kauhun ympäröivän valon hiipuessa."
-      }
+        "description": "Jokin hipaisee tajuntaasi, vaikka et näe ketään. Häive on runneltu jäänne elämästä, joka jäi vangiksi paluun epäonnistuessa. Se ajelehtii käytävillä, jotka kerran johtivat kotiin. Sen kosketuksesta kauhu tarttuu sinuun ja valo hiipuu ympäriltäsi."
+      },
+      "partitive": "häivettä",
+      "illative": "häiveeseen",
+      "genitive": "häiveen"
     },
     "71": {
       "name": "Myrkkyhämähäkki",
-      "description": "Myrkkyhämähäkki, kuten kansa sitä kutsuu, ajokoiran kokoinen ja tiheiden tummien harjasten peittämä. Se vangitsee varomattomat kuolettaviin silkkiverkkoihin. Kalpeissa mulkosilmissä kiiluu lähes tietoinen nälkä.",
+      "description": "Ajokoiran kokoinen hämähäkki, jota kansa kutsuu myrkkyhämähäkiksi. Sitä peittävät tiheät tummat harjakset. Se kutoo kuolettavasta silkistä verkkoja varomattomien pään menoksi. Kalpeissa, pullottavissa silmissä kiiluu nälkä, jossa on miltei älyn häivä.",
       "minimum": "Suuri tummien harjasten peittämä hämähäkki.",
       "emberfall": {
         "name": "Koukkukehrääjä",
-        "description": "Harjakset peittävät koirankokoisen koukkukehrääjän kalpeita pullottavia silmiä lukuun ottamatta. Se tunnustelee ilmaa ennen kuin viskaa lankoja todennäköisen tuloreitin poikki. Purema voi jättää saaliin avuttomaksi, kunnes silkki sulkeutuu sen ympärille."
-      }
+        "description": "Koirankokoista koukkukehrääjää peittävät harjakset. Vain kalpeat, pullottavat silmät jäävät paljaiksi. Se tunnustelee ilmaa ja viskaa sitten lankoja saaliin oletetulle kulkureitille. Yksi purema voi tehdä saaliin avuttomaksi siksi aikaa, että silkki ehtii kietoutua sen ympärille.",
+        "partitive": "koukkukehrääjää",
+        "illative": "koukkukehrääjään",
+        "genitive": "koukkukehrääjän"
+      },
+      "partitive": "myrkkyhämähäkkiä",
+      "illative": "myrkkyhämähäkkiin",
+      "genitive": "myrkkyhämähäkin"
     },
     "72": {
       "name": "Yöpiikki",
       "description": "Morgothin pahuudesta syntynyt kieroutunut piikkikasvi imee valon ilmasta ja jättää jälkeensä kylmän pimeyden. Ensin sen nähtiin matelevan Angbandin valottomissa saleissa. Sittemmin se on juurtunut moneen luolaan.",
       "minimum": "Morgothin pahuudesta syntynyt kieroutunut kasvi.",
       "emberfall": {
-        "description": "Mustat varret solmiutuvat koukkupiikkien alla. Kasvi on vallannut käytöstä poistetun kanavan niin tiheästi, että juurille pääsee tuskin valoa. Se pysyy paikallaan, mutta jykevät piikit rankaisevat kaikkia ulottuville tulevia.",
+        "description": "Mustat varret kiertyvät solmuun koukkumaisten piikkien alla. Kasvi on vallannut hylätyn kanavan ja kasvaa niin tiheässä, ettei juurille juuri pääse valoa. Se pysyy paikoillaan, mutta jykevät piikit raatelevat jokaista ulottuville eksyvää.",
         "minimum": "Varkeshin pahuudesta syntynyt kieroutunut kasvi."
-      }
+      },
+      "partitive": "yöpiikkiä",
+      "illative": "yöpiikkiin",
+      "genitive": "yöpiikin"
     },
     "73": {
       "name": "Vihreä käärme",
-      "description": "Miehenmittainen käärme, jonka vihreälaikkuiset suomut ovat inhottavan eritteen liukastamat. Sitä ympäröi mädän löyhkä. Sen hengittämä ilmakin käy kuvottavaksi ja myrkylliseksi.",
-      "minimum": "Miehenmittainen käärme, jonka vihreälaikkuiset suomut ovat inhottavan eritteen liukastamat.",
+      "description": "Miehenmittainen käärme, jonka vihreälaikkuiset suomut kiiltävät iljettävästä eritteestä. Sitä ympäröi mädän löyhkä. Sen hengityskin myrkyttää ilman ja saa voimaan pahoin.",
+      "minimum": "Miehenmittainen käärme, jonka vihreälaikkuiset suomut kiiltävät iljettävästä eritteestä.",
       "emberfall": {
-        "description": "Märkä kiilto peittää miehenmittaisen käärmeen vihreälaikkuiset suomut. Pää kohoaa kidan ympärille kertyvästä happamasta höyrystä. Hampaat näyttävät tavallisilta, mutta myrkyllinen henkäys kantaa monta kertaa käärmeen oman pituuden päähän."
-      }
+        "description": "Miehenmittaisen käärmeen vihreälaikkuiset suomut kiiltävät märkinä. Se nostaa päänsä kidan ympärille kertyvästä happamasta höyrystä. Hampaat näyttävät tavallisilta, mutta myrkyllinen henkäys kantaa monta kertaa käärmeen oman pituuden päähän."
+      },
+      "partitive": "vihreää käärmettä",
+      "illative": "vihreään käärmeeseen",
+      "genitive": "vihreän käärmeen"
     },
     "74": {
       "name": "Vuorenpeikko",
       "description": "Pitkä peikko Angbandin pohjoispuolen vuorilta, joilla Morgothin palvelijat loivat sen suvun. Nahka on kovaa kuin kivi. Se pelkää vain päivänvaloa, joka muuttaisi sen takaisin kiveksi.",
       "minimum": "Pitkä peikko Angbandin pohjoispuolen vuorilta, joilla Morgothin palvelijat loivat sen suvun.",
       "emberfall": {
-        "description": "Vuorenpeikko kumartuu katon alla, karkea nahka kuin rapautunutta kalliota. Vanhat haavat kuroutuvat umpeen paksuissa käsivarsissa. Isku heittää vihollisen taaksepäin, mutta käytävän valo saa peikon säpsähtämään.",
+        "description": "Vuorenpeikko joutuu kulkemaan kumarassa katon alla. Sen karkea nahka muistuttaa rapautunutta kalliota. Vanhat haavat kuroutuvat umpeen paksuissa käsivarsissa. Peikon isku voi lennättää vihollisen taaksepäin, mutta käytävään lankeava valo saa sen säpsähtämään.",
         "minimum": "Pitkä peikko Kartholvin pohjoispuolen vuorilta, joilla Varkeshin palvelijat loivat sen suvun."
-      }
+      },
+      "partitive": "vuorenpeikkoa",
+      "illative": "vuorenpeikkoon",
+      "genitive": "vuorenpeikon"
     },
     "75": {
       "name": "Rähjäinen vainaja",
       "description": "Kurja epäkuollut, jonka yllä on riekaleiksi lahonnut käärinliina. Kaikki hauta-aarteet on ryöstetty. Onton raivon vallassa se vaeltaa saleissa ja tarttuu eläviin sormilla, jotka imevät notkeuden lihasta ja luusta.",
       "minimum": "Kurja epäkuollut, jonka yllä on riekaleiksi lahonnut käärinliina.",
       "emberfall": {
-        "description": "Käärinliinan riekaleita riippuu levottomasta ruumiista. Hauta-aarteet vietiin jo kauan sitten. Ruumis vahtii niitä yhä raivokkaasti, vaikka mitään ei ole jäljellä. Kuihtuneet sormet tekevät elävistä käsistä kömpelöitä ja hitaita luonnottoman pimeyden kerääntyessä."
-      }
+        "description": "Levottoman vainajan yllä riippuvat käärinliinan riekaleet. Hauta-aarteet vietiin jo kauan sitten, mutta yhä se vahtii tyhjää raivon vallassa. Kuihtuneiden sormien kosketus tekee elävien käsistä hitaat ja kömpelöt. Ympärille kerääntyy luonnoton pimeys."
+      },
+      "partitive": "rähjäistä vainajaa",
+      "illative": "rähjäiseen vainajaan",
+      "genitive": "rähjäisen vainajan"
     },
     "76": {
       "name": "Baugon Armoton",
-      "description": "Vuosien ryöstöretket eldaria vastaan ovat karaisseet örkkipäällikkö Baugonin, joka hallitsee joukkoaan pelolla. Se ylpeilee elävänä Angbandiin tuoduilla vangeilla. Seuraajat tietävät, mitä epäonnistujia odottaa. Julma voima on örkin omaa. Yksikään henki ei sitä vahvista.",
-      "minimum": "Vuosien ryöstöretket eldaria vastaan ovat karaisseet örkkipäällikkö Baugonin, joka hallitsee joukkoaan pelolla.",
+      "description": "Vuosien ryöstöretket eldarin maille ovat karaisseet örkkipäällikkö Baugonin, joka hallitsee joukkoaan pelolla. Se ylpeilee elävänä Angbandiin tuoduilla vangeilla. Sen väki tietää, mikä niitä odottaa, jotka tuottavat päällikölle pettymyksen. Julma voima on örkin omaa. Yksikään henki ei sitä vahvista.",
+      "minimum": "Vuosien ryöstöretket eldarin maille ovat karaisseet örkkipäällikkö Baugonin, joka hallitsee joukkoaan pelolla.",
       "emberfall": {
         "name": "Krask Armoton",
-        "description": "Krask johtaa vankisaattueita alakaivoksiin. Hän pitää jousensa käsillä. Kun vanki liikahtaa, Krask näkee vain uuden maalitaulun, arvioi etäisyyden ja ampuu. Saattajat tietävät kärsivällisyyden loppuvan heti aikataulun pettäessä.",
-        "minimum": "Vuosien ryöstöretket ensiasukkaita vastaan ovat karaisseet örkkipäällikkö Kraskin, joka hallitsee joukkoaan pelolla."
-      }
+        "description": "Krask johtaa vankisaattueita alakaivoksiin. Hän pitää jousensa käsillä. Kun vanki liikahtaa, Krask näkee vain uuden maalitaulun, arvioi etäisyyden ja ampuu. Saattajat tietävät, että Kraskin kärsivällisyys loppuu heti, kun saattue jää jälkeen aikataulusta.",
+        "minimum": "Vuosien ryöstöretket ensiasukkaiden maille ovat karaisseet örkkipäällikkö Kraskin, joka hallitsee joukkoaan pelolla.",
+        "partitive": "Krask Armotonta",
+        "illative": "Krask Armottomaan",
+        "genitive": "Krask Armottoman"
+      },
+      "partitive": "Baugon Armotonta",
+      "illative": "Baugon Armottomaan",
+      "genitive": "Baugon Armottoman"
     },
     "81": {
       "name": "Örkkien esitaistelija",
-      "description": "Mestari Angbandin julmista taistelumontuista, joissa örkit näyttävät kykynsä Morgothin päälliköille. Se kantaa lukemattomia arpia ja taitavasti tehtyä haarniskaa. Lovisen sotakirveen on tummentanut yhtä lailla oman suvun kuin vihollistenkin veri.",
-      "minimum": "Örkkien taistelumonttujen mestari.",
+      "description": "Mestari Angbandin julmista taistelukuopista, joissa örkit näyttävät kykynsä Morgothin päälliköille. Taidokkaasti taotun haarniskan alla on arpia lukemattomista otteluista. Lovisen sotakirveen on tummentanut yhtä lailla oman väen kuin vihollistenkin veri.",
+      "minimum": "Örkkien taistelukuoppien mestari.",
       "emberfall": {
-        "description": "Hieno haarniska istuu huonosti areenan arpeuttaman ruumiin yllä. Mestarin lovinen kirves on elänyt kauemmin kuin monet kilpailijat ja useat omistajat. Mestari tarkastelee sinua kiireettä. Se on tottunut kohtaamaan uuden haastajan heti, kun edellinen on kannettu pois."
-      }
+        "description": "Hieno haarniska istuu huonosti areenalla arpeutuneen ruumiin yllä. Mestarin lovinen kirves on elänyt kauemmin kuin moni vastustaja ja useampikin omistaja. Mestari tarkastelee sinua kiireettä. Se on tottunut kohtaamaan uuden haastajan heti, kun edellinen on kannettu pois."
+      },
+      "partitive": "örkkien esitaistelijaa",
+      "illative": "örkkien esitaistelijaan",
+      "genitive": "örkkien esitaistelijan"
     },
     "82": {
       "name": "Itäläissoturi",
-      "description": "Itäläissoturi eräästä niistä kansoista, jotka saapuivat Beleriandiin ja vannoivat uskollisuutta eldarin ruhtinaille, mutta rikkoivat valansa Morgothin luvattua enemmän. Karkea terä ja kilpi kädessään hän palvelee enää Mustaa Ruhtinasta.",
+      "description": "Itäläissoturi eräästä niistä kansoista, jotka saapuivat Beleriandiin ja vannoivat uskollisuutta eldarin ruhtinaille. Kun Morgoth lupasi enemmän, he rikkoivat valansa. Karkea terä ja kilpi kädessään soturi palvelee enää Mustaa ruhtinasta.",
       "minimum": "Itäläisten soturi.",
       "emberfall": {
         "name": "Rantamaan soturi",
         "description": "Rantamaan jalkamies kantaa viljalla ja velkahelpotuksilla ostetun nostoväen tunnusta. Kulunut kilpi on huolellisesti kiinnitetty, lyhyt terä ahkerassa käytössä. Hän pitää asemansa toverien vierellä kilpi itsensä ja vihollisen välissä.",
-        "minimum": "Rantamaan kansan soturi."
-      }
+        "minimum": "Rantamaan soturi.",
+        "partitive": "Rantamaan soturia",
+        "illative": "Rantamaan soturiin",
+        "genitive": "Rantamaan soturin"
+      },
+      "partitive": "itäläissoturia",
+      "illative": "itäläissoturiin",
+      "genitive": "itäläissoturin"
     },
     "83": {
       "name": "Surinasarvi",
-      "description": "Luonnon hyönteisiä suurempi hirviömäinen ampiainen Angbandin alaisista myrkkykuiluista. Siipien surina raastaa hermoja. Pistimen myrkky voi syöstä vahvankin hämmennykseen ja epätoivoon.",
-      "minimum": "Luonnon hyönteisiä suurempi hirviömäinen ampiainen Angbandin alaisista myrkkykuiluista.",
+      "description": "Angbandin myrkkykuiluissa kasvatettu hirviömäinen ampiainen on suurempi kuin yksikään luonnon hyönteinen. Siipien surina raastaa hermoja. Pistimen myrkky voi syöstä vahvankin sekavuuteen ja epätoivoon.",
+      "minimum": "Angbandin myrkkykuiluissa kasvatettu hirviömäinen ampiainen on suurempi kuin yksikään luonnon hyönteinen.",
       "emberfall": {
-        "description": "Valtavan ampiaisen siivistä lähtee korvia raastava surina. Se poukkoilee arvaamatta toveriensa ympärillä ja syöksyy terävä takaruumis edellä. Pistimen myrkky hämmentää uhrit niin, että ympäristön arviointi käy vaikeaksi.",
-        "minimum": "Luonnon hyönteisiä suurempi hirviömäinen ampiainen Kartholvin alaisista myrkkykuiluista."
-      }
+        "description": "Valtavan ampiaisen siivistä lähtee korvia raastava surina. Se poukkoilee arvaamattomasti toveriensa lomassa ja syöksyy sitten pistin edellä hyökkäykseen. Myrkky sekoittaa uhrin pään niin, että tämän on vaikea hahmottaa ympäristöään.",
+        "minimum": "Kartholvin myrkkykuiluissa kasvatettu hirviömäinen ampiainen on suurempi kuin yksikään luonnon hyönteinen."
+      },
+      "partitive": "surinasarvea",
+      "illative": "surinasarveen",
+      "genitive": "surinasarven"
     },
     "84": {
       "name": "Balcmeg Hellittämätön",
@@ -341,8 +485,14 @@
       "minimum": "Valtava örkkitaistelija paksussa mustassa haarniskassa, varusteinaan kilpi ja lovinen kirves.",
       "emberfall": {
         "name": "Drezhak Hellittämätön",
-        "description": "Lyödyiltä kilpailijoilta otetut levyt paikkaavat Drezhakin raskasta mustaa haarniskaa. Kilpi ja syvälovinen kirves sopivat valtavaan varteen. Ennen hän peri maksamatta jääneitä pajakymmenyksiä. Nyt hän ratkoo varuskunnan suurempia riitoja."
-      }
+        "description": "Drezhakin raskasta mustaa haarniskaa on paikattu lyödyiltä kilpailijoilta riistetyillä levyillä. Kilpi ja syvälovinen kirves on mitoitettu hänen valtavan vartensa mukaan. Ennen hän peri maksamatta jääneitä pajakymmenyksiä. Nyt hän ratkoo varuskunnan suurempia riitoja.",
+        "partitive": "Drezhak Hellittämätöntä",
+        "illative": "Drezhak Hellittämättömään",
+        "genitive": "Drezhak Hellittämättömän"
+      },
+      "partitive": "Balcmeg Hellittämätöntä",
+      "illative": "Balcmeg Hellittämättömään",
+      "genitive": "Balcmeg Hellittämättömän"
     },
     "85": {
       "name": "Lug Irvokas",
@@ -350,34 +500,49 @@
       "minimum": "Pieni, poikkeuksellisen ruma örkki, Morgothin irvikuvista vääristynein.",
       "emberfall": {
         "name": "Ozzek Irvokas",
-        "description": "Pienikokoista ja vääräraajaista Ozzekia ei uskoisi leveän veitsen käyttäjäksi, ennen kuin hän liikahtaa. Terä vaihtaa kättä hermostuttavan tarkasti etsien haarniskan paljastamia pehmeitä kohtia. Holvin kirurgit tunnistavat työn haavojen julmuudesta.",
-        "minimum": "Pieni, poikkeuksellisen ruma örkki, Varkeshin irvikuvista vääristynein."
-      }
+        "description": "Pientä, vääräraajaista Ozzekia ei uskoisi leveän veitsen käyttäjäksi, ennen kuin hän liikahtaa. Terä vaihtaa kättä pelottavan varmasti. Hän etsii arkoja kohtia, jotka haarniska jättää paljaiksi. Holvin kirurgit tuntevat hänen työnsä jäljen haavojen julmuudesta.",
+        "minimum": "Pieni, poikkeuksellisen ruma örkki, Varkeshin irvikuvista vääristynein.",
+        "partitive": "Ozzek Irvokasta",
+        "illative": "Ozzek Irvokkaaseen",
+        "genitive": "Ozzek Irvokkaan"
+      },
+      "partitive": "Lug Irvokasta",
+      "illative": "Lug Irvokkaaseen",
+      "genitive": "Lug Irvokkaan"
     },
     "91": {
       "name": "Örkkipäällikkö",
-      "description": "Örkki, joka on raivannut tiensä asemaansa verellä ja viekkaudella. Sen itsevarmasta askelluksesta näkee, miten monta vähäisempää örkkiä se on polkenut jalkoihinsa. Lovinen terä kertoo voitoista Angbandin pimeissä saleissa.",
-      "minimum": "Örkki, joka on raivannut tiensä asemaansa verellä ja viekkaudella.",
+      "description": "Örkki, joka on raivannut tiensä päälliköksi verellä ja viekkaudella. Sen itsevarmasta askelluksesta näkee, miten monta vähäisempää örkkiä se on polkenut jalkoihinsa. Lovinen terä kertoo voitoista Angbandin pimeissä saleissa.",
+      "minimum": "Örkki, joka on raivannut tiensä päälliköksi verellä ja viekkaudella.",
       "emberfall": {
         "description": "Veteraanin kolhiintuneeseen haarniskaan on taottu päällikön merkki. Miekassa on lovi jokaisesta sotaretkestä viemäriteillä. Läheiset sotilaat tarkkailevat sen merkkejä, valmiina keräämään rohkeutensa, kun se kutsuu heidät takaisin taisteluun."
-      }
+      },
+      "partitive": "örkkipäällikköä",
+      "illative": "örkkipäällikköön",
+      "genitive": "örkkipäällikön"
     },
     "92": {
       "name": "Hukka",
       "description": "Angbandin kuiluissa tavallisia susia suuremmaksi ja viekkaammaksi jalostettu hukka. Örkkipäälliköt käyttävät hukkia ratsuina. Terävä äly tekee niistä vaarallisia metsästäjiä.",
       "minimum": "Angbandin kuiluissa tavallisia susia suuremmaksi ja viekkaammaksi jalostettu hukka.",
       "emberfall": {
-        "description": "Tarhasutta suurempi leveäselkäinen peto kasvatettiin kantamaan haarniskoituja ratsastajia. Se tutkii ovia ja esteitä levottomuutta herättävällä älyllä. Lauma rohkaisee sitä tunkeutumaan lähelle, missä pitkät hampaat repivät lihaa suojaamattomasta raajasta.",
+        "description": "Tarhasutta suurempi, leveäselkäinen peto on kasvatettu kantamaan haarniskoituja ratsastajia. Tavassa, jolla se tutkii ovia ja esteitä, on jotakin pelottavan älykästä. Laumansa rohkaisemana se uskaltautuu niin lähelle, että pitkät hampaat yltävät repimään lihaa suojattomasta raajasta.",
         "minimum": "Kartholvin kuiluissa tavallisia susia suuremmaksi ja viekkaammaksi jalostettu hukka."
-      }
+      },
+      "partitive": "hukkaa",
+      "illative": "hukkaan",
+      "genitive": "hukan"
     },
     "93": {
       "name": "Hautahaamu",
-      "description": "Mätänevään käärinliinaan verhottu henki, jonka Morgothin palveluksessa harjoitettu kuolleidenmanaus sitoo maahan. Se vartioi hauta-aarteitaan. Kuihtuneen käden kosketus imee voiman elävästä lihasta.",
+      "description": "Mätänevään käärinliinaan verhottu henki, jonka Morgothin palvelijat ovat mananneet ja sitoneet maan päälle. Se vartioi hauta-aarteitaan. Kuihtuneen käden kosketus imee voiman elävästä lihasta.",
       "minimum": "Mätänevään käärinliinaan verhottu henki.",
       "emberfall": {
-        "description": "Mätänevään käärinliinaan verhottu ruumis seisoo hauta-aarteidensa vieressä. Sitä liikuttava viallinen koneisto on säilyttänyt kiintymyksen aarteisiin. Sen ote imee lihasvoiman. Hiljaa lausutut loitsut vetävät puoleensa pimeyttä ja hidastavat uhrin askelia."
-      }
+        "description": "Mätänevään käärinliinaan verhottu ruumis seisoo hauta-aarteidensa vieressä. Mikä viallinen koneisto sitä liikuttaakin, aarteistaan se ei vieläkään luovu. Sen ote vie lihaksista voiman. Kun se mutisee rituaalin sanoja, pimeys tihenee ja uhrin askel käy raskaaksi."
+      },
+      "partitive": "hautahaamua",
+      "illative": "hautahaamuun",
+      "genitive": "hautahaamun"
     },
     "94": {
       "name": "Pimeyden käärme",
@@ -386,53 +551,77 @@
       "emberfall": {
         "description": "Käärmeen suomut nielevät heijastukset, ja kohonneesta hahmosta erottuvat vain ääriviivat. Paksu musta höyry valuu hampaiden lomasta. Puremakin on vaarallinen, mutta sen kidasta purkautuva pimeys yltää siihenkin, joka luulee olevansa turvallisen matkan päässä.",
         "minimum": "Varkeshin pimeydessä luotu käärme, jonka suomut nielevät kaiken niihin osuvan valon."
-      }
+      },
+      "partitive": "pimeyden käärmettä",
+      "illative": "pimeyden käärmeeseen",
+      "genitive": "pimeyden käärmeen"
     },
     "95": {
       "name": "Orcobal, örkkien esitaistelija",
-      "description": "Käsivarren voimalla ja häikäilemättömällä viekkaudella Orcobal nousi Morgothin örkkijoukoissa. Sillä on arpia sadasta taistelusta eldaria vastaan. Jopa sitä inhoavat päälliköt kunnioittavat sitä. Noldor kiroavat sen nimen lauluissaan, sillä se surmasi monia heidän sukulaisiaan Thangorodrimin varjossa.",
-      "minimum": "Käsivarren voimalla ja häikäilemättömällä viekkaudella Orcobal nousi Morgothin örkkijoukoissa.",
+      "description": "Käsivarren voima ja häikäilemätön viekkaus nostivat Orcobalin korkealle Morgothin örkkijoukoissa. Se kantaa arpia sadasta taistelusta eldaria vastaan. Jopa ne päälliköt, jotka inhoavat sitä, osoittavat sille kunnioitusta. Noldor kiroavat sen nimen lauluissaan, sillä se surmasi monia heidän heimolaisiaan Thangorodrimin varjossa.",
+      "minimum": "Käsivarren voima ja häikäilemätön viekkaus nostivat Orcobalin korkealle Morgothin örkkijoukoissa.",
       "emberfall": {
         "name": "Karzhek, örkkien esitaistelija",
-        "description": "Karzhek nousi mestariksi vallattuaan kadonneen palkkakassan takaisin alatehtaiden kapinallisilta. Hän kantaa yhä heidän parhaita haarniskanosiaan vahvaan ruumiiseensa sovitettuina. Saattue tottelee teräviä käskyjä. Raskas ase selittää, miksi kapina päättyi.",
-        "minimum": "Käsivarren voimalla ja häikäilemättömällä viekkaudella Karzhek nousi Varkeshin örkkijoukoissa."
-      }
+        "description": "Karzhek nousi esitaistelijaksi vallattuaan kadonneen palkkakassan takaisin alatehtaiden kapinallisilta. Hän kantaa yhä heidän haarniskojensa parhaita osia, jotka on sovitettu hänen rotevaan varteensa. Saattue tottelee teräviä käskyjä. Raskas ase selittää, miksi kapina päättyi.",
+        "minimum": "Käsivarren voima ja häikäilemätön viekkaus nostivat Karzhekin korkealle Varkeshin örkkijoukoissa.",
+        "partitive": "örkkien esitaistelijaa Karzhekia",
+        "illative": "örkkien esitaistelijaan Karzhekiin",
+        "genitive": "örkkien esitaistelijan Karzhekin"
+      },
+      "partitive": "örkkien esitaistelijaa Orcobalia",
+      "illative": "örkkien esitaistelijaan Orcobaliin",
+      "genitive": "örkkien esitaistelijan Orcobalin"
     },
     "101": {
       "name": "Kuiskaava varjo",
       "description": "Läikän tavoin saleissa leviävä lepattava pimeys, joka lisääntyy syödessään. Sen sisältä kuuluu hiljaisia ääniä, kaipaavia, kutsuvia. Pimeyden jo nielemät kuiskaavat ja kutsuvat muita luokseen kylmyyteen.",
       "minimum": "Läikän tavoin saleissa leviävä lepattava pimeys, joka lisääntyy syödessään.",
       "emberfall": {
-        "description": "Lattialla häilyvässä pimeässä läikässä on kuin monta suuta. Kuiskaukset limittyvät, kunnes ääniä ei enää erota toisistaan. Läikkä jakautuu levitessään. Kosketus tuo kiinteän pimeyden kylmän kivun."
-      }
+        "description": "Lattialla häilyvässä pimeässä läikässä on kuin monta suuta. Kuiskaukset limittyvät, kunnes ääniä ei enää erota toisistaan. Läikkä jakautuu levitessään. Sen kosketus sattuu kuin kylmä, käsin kosketeltava pimeys."
+      },
+      "partitive": "kuiskaavaa varjoa",
+      "illative": "kuiskaavaan varjoon",
+      "genitive": "kuiskaavan varjon"
     },
     "102": {
       "name": "Turvonnut hämähäkki",
-      "description": "Ungoliantin jälkeläisiin kuuluva hirviömäinen hämähäkki, jonka ruumis on turvonnut myrkystä. Yksi purema voi halvaannuttaa saaliin, kun ruuansulatusnesteet liuottavat sitä hitaasti sisältä.",
+      "description": "Ungoliantin jälkeläisiin kuuluva hirviömäinen hämähäkki, jonka ruumis on turvonnut myrkystä. Yksi purema voi halvaannuttaa saaliin. Sitten ruoansulatusnesteet alkavat hitaasti liuottaa uhria sisältäpäin.",
       "minimum": "Ungoliantin suvun turvonnut hämähäkki.",
       "emberfall": {
         "description": "Myrkky on turvottanut hämähäkin takaruumiin niin, että jalat näyttävät liian ohuilta kantamaan sitä. Se odottaa matalana vanhaan silkkiin kiedotun aterian vierellä. Leukojen avautuessa jokaisen hampaan kärkeen ilmestyy tumma pisara.",
         "minimum": "Uzzaran suvun turvonnut hämähäkki."
-      }
+      },
+      "partitive": "turvonnutta hämähäkkiä",
+      "illative": "turvonneeseen hämähäkkiin",
+      "genitive": "turvonneen hämähäkin"
     },
     "103": {
       "name": "Itäläisjousimies",
-      "description": "Itäläisten armeijan jousimies, joka on vannonut uskollisuutta Morgothille. Hänen kansansa tuli Beleriandiin kaunein sanoin, mutta synkät lupaukset ostivat sen uskollisuuden. Hän jännittää jousensa tottuneesti. Hänen nuolensa ovat kaataneet varjoista monta haltiaruhtinasta.",
+      "description": "Itäläisten armeijan jousimies, joka on vannonut uskollisuutta Morgothille. Hänen kansansa saapui Beleriandiin kauniita sanoja lausuen, mutta sen uskollisuus ostettiin synkin lupauksin. Hän jännittää jousensa tottuneesti. Varjojen suojista hän on kaatanut nuolillaan monta haltiaruhtinasta.",
       "minimum": "Itäläisten armeijan jousimies, joka on vannonut uskollisuutta Morgothille.",
       "emberfall": {
         "name": "Rantamaan jousimies",
         "description": "Rantamaan jousimies on kietonut jousensa kankaaseen suojaksi kosteudelta. Harkittu asento kertoo vuosista patoteiden vartijana. Vyöllä riippuu veitsi, mutta hän tarkkailee herkeämättä esteetöntä ampumalinjaa.",
-        "minimum": "Rantamaan armeijan jousimies, joka on vannonut uskollisuutta Varkeshille."
-      }
+        "minimum": "Rantamaan armeijan jousimies, joka on vannonut uskollisuutta Varkeshille.",
+        "partitive": "Rantamaan jousimiestä",
+        "illative": "Rantamaan jousimieheen",
+        "genitive": "Rantamaan jousimiehen"
+      },
+      "partitive": "itäläisjousimiestä",
+      "illative": "itäläisjousimieheen",
+      "genitive": "itäläisjousimiehen"
     },
     "104": {
       "name": "Epämuodostunut lepakko",
       "description": "Morgothin turmelus on vääristänyt lepakon luonnottomaksi. Irvokkaassa päässä on pitkät kaarevat kulmahampaat, jotka imevät voiman lävistämästään lihasta. Ruhjoutuneesta ruumiista ei arvaisi sen nopeutta.",
       "minimum": "Morgothin turmelus on vääristänyt lepakon luonnottomaksi.",
       "emberfall": {
-        "description": "Epätasainen kallo ja vinot siivet saavat lepakon näyttämään huonosti kootulta näytteeltä. Se lentää paljon nopeammin kuin muoto antaa ymmärtää. Pitkät kaarevat hampaat uuvuttavat uhrit ja heikentävät niiden kykyä kestää seuraavaa hyökkäystä.",
+        "description": "Vinoine siipineen ja muhkuraisine kalloineen lepakko näyttää siltä kuin se olisi koottu väärin. Se lentää paljon nopeammin kuin ulkomuodosta arvaisi. Pitkät kaarevat hampaat uuvuttavat uhrin niin, että tämän on vaikeampi kestää seuraavaa hyökkäystä.",
         "minimum": "Varkeshin turmelus on vääristänyt lepakon luonnottomaksi."
-      }
+      },
+      "partitive": "epämuodostunutta lepakkoa",
+      "illative": "epämuodostuneeseen lepakkoon",
+      "genitive": "epämuodostuneen lepakon"
     },
     "105": {
       "name": "Othrod, örkkiruhtinas",
@@ -441,52 +630,76 @@
       "emberfall": {
         "name": "Orrhod, örkkiruhtinas",
         "description": "Orrhod hallitsee varuskunnan varastoja. Hänen saattajansa syövät paremmin kuin useimmat holvin sotilaat. Raskas haarniska peittää suuren ruumiin. Miekalla ja ruoskalla hän rankaisee vastarinnasta ja riistää aseet käsistä. Paineen kasvaessa hän huutaa joukkonsa eteen.",
-        "minimum": "Hyvin viekas örkkiruhtinas, joka on palvellut Varkeshia kyllin kauan ansaitakseen tämän suosion."
-      }
+        "minimum": "Hyvin viekas örkkiruhtinas, joka on palvellut Varkeshia kyllin kauan ansaitakseen tämän suosion.",
+        "partitive": "örkkiruhtinas Orrhodia",
+        "illative": "örkkiruhtinas Orrhodiin",
+        "genitive": "örkkiruhtinas Orrhodin"
+      },
+      "partitive": "örkkiruhtinas Othrodia",
+      "illative": "örkkiruhtinas Othrodiin",
+      "genitive": "örkkiruhtinas Othrodin"
     },
     "111": {
       "name": "Lumipeikko",
       "description": "Lumipeikko kaukaisen pohjoisen jäisiltä autiomailta. Valkoinen nahka sulautuu lumeen ja jäähän. Kynnet repivät terästä. Heikommat olennot tappava pakkanen vain vahvistaa sitä.",
       "minimum": "Lumipeikko kaukaisen pohjoisen jäisiltä autiomailta.",
       "emberfall": {
-        "description": "Valkoinen nahka peittää peikon kuin pakkautunut lumi. Kädet työntävät vastustajan taaksepäin ja hampaiden ympärille kertyy huurretta. Kylmyys ei juuri haittaa, mutta liekki polttaa vaaleaa nahkaa odotettua helpommin."
-      }
+        "description": "Peikon valkoinen nahka on kuin tiiviiksi pakkautunutta lunta. Käsillään se voi sysätä vastustajan taaksepäin. Hampaiden ympärille kertyy huurretta. Kylmyys ei peikkoa juuri haittaa, mutta liekki polttaa vaaleaa nahkaa odotettua helpommin."
+      },
+      "partitive": "lumipeikkoa",
+      "illative": "lumipeikkoon",
+      "genitive": "lumipeikon"
     },
     "112": {
       "name": "Hautakummun haamu",
       "description": "Musta magia kahlitsee hengen maahan ja estää sen pääsyn Mandosin saleihin. Repaleisissa hautavaatteissa se kummittelee hautakammiossaan. Siitä huokuva kylmyys tunkeutuu sieluun asti.",
       "minimum": "Musta magia kahlitsee hengen maahan ja estää sen pääsyn Mandosin saleihin.",
       "emberfall": {
-        "description": "Hautakammio on estänyt haamun vaatteita mätänemästä kokonaan. Keskeneräinen palautusriitti sitoo sen tänne. Pimeys ja hidastavat sanat ympäröivät sitä. Kosketus sumentaa sisäisen kirkkauden, josta ääni ja päättäväisyys riippuvat.",
+        "description": "Hautakammiossa haamun vaatteet eivät ole täysin lahonneet. Kesken jäänyt paluuriitti sitoo sen tänne. Sitä ympäröivät pimeys ja askelia hidastavat sanat. Sen kosketus sumentaa mielen kirkkauden, josta ääni ja päättäväisyys kumpuavat.",
         "minimum": "Musta magia kahlitsee hengen maahan ja estää sen pääsyn Paluun saliin."
-      }
+      },
+      "partitive": "hautakummun haamua",
+      "illative": "hautakummun haamuun",
+      "genitive": "hautakummun haamun"
     },
     "113": {
       "name": "Vaaniva kauhu",
       "description": "Kärsivällisenä ja liikkumatta se odottaa tyrmän mustimmassa pimeydessä, pelkkää kynttä ja hammasta. Kun se on upottanut hampaansa saaliiseen, se ei hellitä. Sen levittämä kauhu voi murtaa rohkeimmankin tahdon.",
       "minimum": "Vaaniva olento, jolla on kynnet ja hampaat.",
       "emberfall": {
-        "description": "Kynnet raapaisevat kerran pimeässä ja vaikenevat. Vaaniva kauhu odottaa, kunnes hahmo on niin lähellä, että sen erottaa heikoillakin silmillä. Tiukka puruote voi jättää uhrin avuttomaksi. Sen levittämä kauhu vaikeuttaa lähestymistä."
-      }
+        "description": "Pimeästä kuuluu yksi kynsien raapaisu. Sitten on hiljaista. Vaaniva kauhu odottaa, kunnes saalis tulee niin lähelle, että se erottuu heikoillakin silmillä. Pedon leukoihin puristunut uhri voi jäädä täysin avuttomaksi. Jo sen lähelle pääseminen vaatii kauhun voittamista."
+      },
+      "partitive": "vaanivaa kauhua",
+      "illative": "vaanivaan kauhuun",
+      "genitive": "vaanivan kauhun"
     },
     "114": {
       "name": "Jättiläinen",
-      "description": "Kolmen miehen korkuinen jättiläinen Morgothin armeijasta aseistettuna valtavalla nuijalla. Nämä pedot ovat palvelleet Mustaa Ruhtinasta jo ennen ensimmäistä auringonnousua. Niiden voima on hirvittävää katsella. Ne viskovat kaukaa lohkareita vihollistensa päälle.",
-      "minimum": "Kolmen miehen korkuinen jättiläinen Morgothin armeijasta aseistettuna valtavalla nuijalla.",
+      "description": "Kolmen miehen korkuinen jättiläinen Morgothin sotajoukoista, aseenaan valtava nuija. Nämä pedot ovat palvelleet Mustaa ruhtinasta jo ennen Auringon ensimmäistä nousua. Niiden voima on hirvittävää katsella. Ne viskovat kaukaa lohkareita vihollistensa päälle.",
+      "minimum": "Kolmen miehen korkuinen jättiläinen Morgothin sotajoukoista, aseenaan valtava nuija.",
       "emberfall": {
         "description": "Jättiläisen nuija on tehty tukipalkista, jonka syissä näkyvät vielä vanhat pultinreiät. Hän kohoaa ihmissotilaiden ylle ja kantaa kiviä kuin linkoammuksia. Kaukaa lähestyvä vihollinen voi saada lohkareesta jo ennen kuin ehtii suuren nuijan ulottuville.",
-        "minimum": "Kolmen miehen korkuinen jättiläinen Varkeshin armeijasta aseistettuna valtavalla nuijalla."
-      }
+        "minimum": "Kolmen miehen korkuinen jättiläinen Varkeshin sotajoukoista, aseenaan valtava nuija."
+      },
+      "partitive": "jättiläistä",
+      "illative": "jättiläiseen",
+      "genitive": "jättiläisen"
     },
     "115": {
       "name": "Uldor Kirottu",
-      "description": "Ulfang Mustan poika Uldor johti itäläisten petosta Nirnaeth Arnoediadissa. Taistelun kiivaimmalla hetkellä, kun voitto näytti läheiseltä, hänen joukkonsa kääntyivät Fëanorin poikia vastaan. Petos tuhosi Maedhroksen liiton ja toi hänelle ikuisen häpeän. Maglor surmasi hänet, mutta nimen kirous pysyy – Uldor Kirottu.",
-      "minimum": "Ulfang Mustan poika Uldor johti itäläisten petosta Nirnaeth Arnoediadissa.",
+      "description": "Ulfang Mustan poika Uldor oli itäläisten petoksen alkuunpanija Nirnaeth Arnoediadissa. Taistelun kiivaimmalla hetkellä, kun voitto oli käden ulottuvilla, hänen joukkonsa kääntyivät Fëanorin poikia vastaan. Petos tuhosi Maedhroksen liiton ja toi Uldorille ikuisen häpeän. Maglor surmasi hänet, mutta nimen kirous pysyy – Uldor Kirottu.",
+      "minimum": "Ulfang Mustan poika Uldor oli itäläisten petoksen alkuunpanija Nirnaeth Arnoediadissa.",
       "emberfall": {
         "name": "Varrek Kirottu",
         "description": "Varrek vartioi tullisiltoja nälänhädän aikana ja oppi näkemään jokaisen ylityspaikan ampumalinjana. Hän pitää saattueen lähellä ja jousen vireessä. Nuolet voivat rampauttaa matkalaisen ja antaa aikaa periä sen, minkä maailma hänen mielestään yhä on velkaa.",
-        "minimum": "Zarvok Mustan poika Varrek johti rantamaalaisten petosta sortuneiden patojen taistelussa."
-      }
+        "minimum": "Zarvok Mustan poika Varrek oli rantamaalaisten petoksen alkuunpanija sortuneiden patojen taistelussa.",
+        "partitive": "Varrek Kirottua",
+        "illative": "Varrek Kirottuun",
+        "genitive": "Varrek Kirotun"
+      },
+      "partitive": "Uldor Kirottua",
+      "illative": "Uldor Kirottuun",
+      "genitive": "Uldor Kirotun"
     },
     "117": {
       "name": "Brodda, itäläisten herra",
@@ -494,19 +707,31 @@
       "minimum": "Julma itäläinen, joka hallitsi Dor-lóminia rautakourin Nirnaeth Arnoediadin jälkeen.",
       "emberfall": {
         "name": "Borruk, Rantamaan herra",
-        "description": "Borruk omisti ennen kolmen kanavakorttelin velkakirjat. Epäonnistuneen palautuksen jälkeen hän vartioi sinetöityjä tilejä lahoavassa ruumiissa. Hänen kosketuksensa heikentää kuntoa ja voimaa. Hänen käskynsä hidastavat eläviä tai jähmettävät heidät hyllyjen eteen.",
-        "minimum": "Julma rantamaalainen, joka hallitsi Kiviröykkiörantoja rautakourin sortuneiden patojen taistelun jälkeen."
-      }
+        "description": "Borruk omisti ennen kolmen kanavakorttelin velkaluettelot. Paluu epäonnistui, ja nyt hän vartioi sinetöityjä tilikirjoja lahoavassa ruumiissa. Hänen kosketuksensa heikentää kuntoa ja voimaa. Hänen käskynsä hidastavat eläviä tai jähmettävät heidät hyllyjen eteen.",
+        "minimum": "Julma rantamaalainen, joka hallitsi Kiviröykkiörantoja rautakourin sortuneiden patojen taistelun jälkeen.",
+        "partitive": "Rantamaan herraa Borrukia",
+        "illative": "Rantamaan herraan Borrukiin",
+        "genitive": "Rantamaan herran Borrukin"
+      },
+      "partitive": "itäläisten herraa Broddaa",
+      "illative": "itäläisten herraan Broddaan",
+      "genitive": "itäläisten herran Broddan"
     },
     "121": {
       "name": "Itäläisvakooja",
-      "description": "Itäläisten sotajoukon vakooja, tummiin pukeutunut ja hiljaiseen työhön varustautunut. Morgoth sijoitti nämä petolliset ihmiset eldarin joukkoon kuiskimaan ja raportoimaan. He ovat hioneet taitonsa synkkään täydellisyyteen.",
+      "description": "Itäläisten sotajoukon vakooja, tummiin pukeutunut ja hiljaiseen työhön varustautunut. Morgoth solutti nämä petolliset ihmiset eldarin joukkoon kuiskimaan ja keräämään tietoja. He ovat hioneet synkän taitonsa täydelliseksi.",
       "minimum": "Itäläisten sotajoukon vakooja, tummiin pukeutunut ja hiljaiseen työhön varustautunut.",
       "emberfall": {
         "name": "Rantamaan vakooja",
         "description": "Rantamaan vakooja peittää varusteidensa metalliosat tummalla kankaalla. Hän liikkuu varovaisin askelin, sillä hänelle maksetaan keskustelujen salakuuntelemisesta. Pieni jousi palvelee hiljaista työtä, mutta paljastuessaan hän hälyttää nopeasti.",
-        "minimum": "Rantamaan sotajoukon vakooja, tummiin pukeutunut ja hiljaiseen työhön varustautunut."
-      }
+        "minimum": "Rantamaan sotajoukon vakooja, tummiin pukeutunut ja hiljaiseen työhön varustautunut.",
+        "partitive": "Rantamaan vakoojaa",
+        "illative": "Rantamaan vakoojaan",
+        "genitive": "Rantamaan vakoojan"
+      },
+      "partitive": "itäläisvakoojaa",
+      "illative": "itäläisvakoojaan",
+      "genitive": "itäläisvakoojan"
     },
     "122": {
       "name": "Varjolepakko",
@@ -515,7 +740,10 @@
       "emberfall": {
         "description": "Noenmustia siipiä on vaikea erottaa yläpuolisesta holvista. Lepakko kaartelee pimeissä käytävissä ja näykkii jokaista metsästysalueensa ylittäjää. Kirkas valo paljastaa ääriviivat ja saa sen perääntymään.",
         "minimum": "Varkeshin mahti on vääristänyt lepakon villiksi ja luonnottomaksi."
-      }
+      },
+      "partitive": "varjolepakkoa",
+      "illative": "varjolepakkoon",
+      "genitive": "varjolepakon"
     },
     "123": {
       "name": "Sulrauko",
@@ -523,27 +751,42 @@
       "minimum": "Tuulen henki, joka vieteltiin Morgothin palvelukseen ennen Auringon aikaa.",
       "emberfall": {
         "name": "Myrskyvainaja",
-        "description": "Myrskyvainaja pyörittää pölystä ja sorasta liikkuvan pylvään. Se syntyi painekammion revetessä ja säilyttää vihaisen sirpaleen koneen käskystä pitää ilma liikkeessä. Näkymättömät iskut ruhjovat kaiken tielle osuvan. Ovet tärisevät sen lähestyessä.",
-        "minimum": "Tuulen henki, joka vieteltiin Varkeshin palvelukseen ennen Auringon aikaa."
-      }
+        "description": "Myrskyvainaja nostattaa pölyn ja irtosoran pyöriväksi patsaaksi. Se syntyi painekammion revetessä. Siinä elää yhä raivokas kaiku koneen käskystä pitää ilma liikkeessä. Näkymättömät iskut ruhjovat kaiken tielle osuvan. Ovet tärisevät sen lähestyessä.",
+        "minimum": "Tuulen henki, joka vieteltiin Varkeshin palvelukseen ennen Auringon aikaa.",
+        "partitive": "myrskyvainajaa",
+        "illative": "myrskyvainajaan",
+        "genitive": "myrskyvainajan"
+      },
+      "partitive": "sulraukoa",
+      "illative": "sulraukoon",
+      "genitive": "sulraukon"
     },
     "124": {
       "name": "Tulilohikäärmeen poikanen",
-      "description": "Vastakuoriutunut lohikäärme Morgothin kasvatusahjoista on jo miehen kokoinen. Sieraimista kiemurtelee ohuita savujuovia. Suomut hohtavat vielä nuoruuden pehmeää valoa, mutta henkäyksen liekit riittävät polttamaan lihan luista.",
+      "description": "Morgothin tulikuiluissa vastikään kuoriutunut lohikäärme on jo miehen kokoinen. Sieraimista kiemurtelee ohuita savujuovia. Suomut hohtavat vielä nuoruuden pehmeää valoa, mutta henkäyksen liekit riittävät polttamaan lihan luista.",
       "minimum": "Vastakuoriutunut tulilohikäärme.",
       "emberfall": {
         "description": "Nuori tulilohikäärme on jo miehen kokoinen, vaikka suomut hohtavat vielä pehmeinä. Sieraimista karkaa savua joka hengityksellä. Alauunien vieressä kasvanut peto vastaa tunkeilijoille polttavin hampain ja lyhyin tulenlieskoin."
-      }
+      },
+      "partitive": "tulilohikäärmeen poikasta",
+      "illative": "tulilohikäärmeen poikaseen",
+      "genitive": "tulilohikäärmeen poikasen"
     },
     "125": {
       "name": "Ulfang Musta",
-      "description": "Itäläisten päällikkö Ulfang Musta vannoi väärän uskollisuudenvalan Fëanorin pojille ollessaan salaa Morgothin palkollisena. Petos Nirnaeth Arnoediadissa murskasi Maedhroksen liiton ja tuomitsi lukemattomia eldarin ja edainin edustajia kuolemaan tai orjuuteen. Viekas ja häikäilemätön Ulfang iskee jokaisen tilaisuuden tullen.",
+      "description": "Itäläisten päällikkö Ulfang Musta vannoi uskollisuutta Fëanorin pojille, vaikka oli salaa Morgothin palkkaama. Nirnaeth Arnoediadissa hänen petoksensa murskasi Maedhroksen liiton. Lukemattomia eldarin ja edainin sotureita odotti kuolema tai orjuus. Viekas ja häikäilemätön Ulfang iskee jokaisen tilaisuuden tullen.",
       "minimum": "Morgothin kanssa liittoutunut itäläispäällikkö.",
       "emberfall": {
         "name": "Zarvok Musta",
-        "description": "Zarvok rakensi valtansa ostamalla syrjäisten Rantamaan kylien velat ja tarjoamalla asukkaille paikkaa seurueessaan. Hän etsii joka kohtaamisessa omaa etuaan. Hänen äänensä kokoaa seuraajat, ja terä rankaisee vastustajaa, joka varomattomasti astuu sen ulottuville.",
-        "minimum": "Varkeshin kanssa liittoutunut Rantamaan päällikkö."
-      }
+        "description": "Zarvok lujitti valtaansa ostamalla Rantamaan syrjäkylien velat ja tarjoamalla asukkaille paikkaa seurueessaan. Hän etsii joka kohtaamisessa omaa etuaan. Hänen äänensä kokoaa rivit, ja terä rankaisee vastustajaa, joka varomattomasti astuu sen ulottuville.",
+        "minimum": "Varkeshin kanssa liittoutunut Rantamaan päällikkö.",
+        "partitive": "Zarvok Mustaa",
+        "illative": "Zarvok Mustaan",
+        "genitive": "Zarvok Mustan"
+      },
+      "partitive": "Ulfang Mustaa",
+      "illative": "Ulfang Mustaan",
+      "genitive": "Ulfang Mustan"
     },
     "126": {
       "name": "Duruin, vähäisin balrogeista",
@@ -551,69 +794,99 @@
       "minimum": "Valaraukar, mahdin demonit, kuuluvat Morgothin mahtavimpiin ja pelätyimpiin palvelijoihin.",
       "emberfall": {
         "name": "Ashvek, vähäisin hiilloshirviöistä",
-        "description": "Ashvek jätettiin valvomaan uunia käyttäjien paettua. Vuosien kuumuus on sulattanut hänen haarniskansa kiinni sen alla olevaan tuliseen hahmoon. Palava miekka ja aseita sieppaava ruoska käsissään hän toteuttaa vanhaa velvollisuuttaan tuhoisan kirjaimellisesti.",
-        "minimum": "Hiilloshirviöt, mahdin demonit, kuuluvat Varkeshin mahtavimpiin ja pelätyimpiin palvelijoihin."
-      }
+        "description": "Ashvek jäi valvomaan uunia, kun sen hoitajat pakenivat. Vuosien kuumuus on sulattanut haarniskan kiinni hänen tuliseen hahmoonsa. Käsissään palava miekka ja aseita sieppaava ruoska hän noudattaa yhä vanhaa käskyään kirjaimellisesti, tuhoisin seurauksin.",
+        "minimum": "Hiilloshirviöt, mahdin demonit, kuuluvat Varkeshin mahtavimpiin ja pelätyimpiin palvelijoihin.",
+        "partitive": "Ashvekia",
+        "illative": "Ashvekiin",
+        "genitive": "Ashvekin"
+      },
+      "partitive": "Duruinia",
+      "illative": "Duruiniin",
+      "genitive": "Duruinin"
     },
     "131": {
       "name": "Ihmissusi",
-      "description": "Ei tavallinen susi vaan paha henki, jonka Sauronin musta magia sitoi suden hahmoon. Nämä olennot palvelivat vartijoina ja metsästäjinä Tol-in-Gaurhothilla. Niiden myrkky tuottaa hitaan ja tuskallisen kuoleman.",
-      "minimum": "Ei tavallinen susi vaan paha henki, jonka Sauronin musta magia sitoi suden hahmoon.",
+      "description": "Sauron sitoi mustilla loitsuillaan pahan hengen suden hahmoon. Nämä olennot palvelivat vartijoina ja metsästäjinä Tol-in-Gaurhothilla. Niiden myrkky tuottaa hitaan ja tuskallisen kuoleman.",
+      "minimum": "Sauronin mustilla loitsuilla suden hahmoon sidottu paha henki.",
       "emberfall": {
-        "description": "Susihahmoinen olento käsittelee ovia lähes ihmisen taidolla. Varastettu muistijälki ohjaa eläimen ruumista metsästäjän määrätietoisuudella. Kynnet repivät pitkiä haavoja ja kohonneiden huulten takana hampaissa kiiltää myrkky.",
-        "minimum": "Ei tavallinen susi vaan paha henki, jonka Sarethin musta magia sitoi suden hahmoon."
-      }
+        "description": "Suden hahmoinen olento avaa ovia miltei yhtä taitavasti kuin ihminen. Varastettu muistijälki ohjaa eläimen ruumista metsästäjän määrätietoisuudella. Kynnet repivät pitkiä haavoja. Kun huulet vetäytyvät irveen, hampaissa kiiltää myrkky.",
+        "minimum": "Sarethin mustilla loitsuilla suden hahmoon sidottu paha henki."
+      },
+      "partitive": "ihmissutta",
+      "illative": "ihmissuteen",
+      "genitive": "ihmissuden"
     },
     "132": {
       "name": "Varjohämähäkki",
-      "description": "Suuri musta hämähäkki, johon varjot takertuvat, Ungoliantin jälkeläisten sukua. Se vaanii pimeässä. Purema voi riistää valon silmistäsi.",
-      "minimum": "Suuri musta hämähäkki, johon varjot takertuvat, Ungoliantin jälkeläisten sukua.",
+      "description": "Varjoihin kietoutunut suuri musta hämähäkki, sukua Ungoliantin jälkeläisille. Se vaanii pimeässä. Purema voi riistää valon silmistäsi.",
+      "minimum": "Varjoihin kietoutunut suuri musta hämähäkki, sukua Ungoliantin jälkeläisille.",
       "emberfall": {
-        "description": "Musta hämähäkki kyyhöttää takertuvan varjon reunalla. Ruumista tuskin erottaa hämärästä ennen kuin jalat liikkuvat. Sen hampaat repivät lihaa, ja niiden purema voi myös viedä uhrilta näön.",
-        "minimum": "Suuri musta hämähäkki, johon varjot takertuvat, Uzzaran jälkeläisten sukua."
-      }
+        "description": "Mustan hämähäkin ympärillä riippuu varjojen verho. Ruumista tuskin erottaa hämärästä ennen kuin jalat liikkuvat. Sen hampaat repivät lihaa, ja purema voi myös viedä uhrilta näön.",
+        "minimum": "Varjoihin kietoutunut suuri musta hämähäkki, sukua Uzzaran jälkeläisille."
+      },
+      "partitive": "varjohämähäkkiä",
+      "illative": "varjohämähäkkiin",
+      "genitive": "varjohämähäkin"
     },
     "133": {
       "name": "Varjo",
       "description": "Se näyttää vain tihentyneeltä pimeydeltä, heikkoa valoa vasten liikkuvalta varjoläikältä. Silti sisältä tarkkailee jokin, ehkä kerran elävä henki, jolta Morgothin palvelijoiden musta magia vei kaiken paitsi pahuuden ja nälän. Sen kosketus tuo pimeyden, jota mikään liekki ei karkota.",
       "minimum": "Liikkuva varjoläikkä.",
       "emberfall": {
-        "description": "Syvempi varjoläikkä liikkuu soihdunvalosta riippumatta. Epäonnistunut palautus ei jättänyt näkyvää ruumista, vain suljettujen ovien läpi livahtavan nälkäisen jäljen. Kosketus haavoittaa pimeydellä. Kirkas valo paljastaa jäänteen haurauden."
-      }
+        "description": "Soihdun valo heilahtelee, mutta tumma varjoläikkä liikkuu omaan tahtiinsa. Paluu epäonnistui. Näkyvää ruumista ei jäänyt, vain nälkäinen jälki, joka luikahtaa suljettujen ovien läpi. Sen kosketuksessa on haavoittavaa pimeyttä. Kirkkaassa valossa paljastuu, miten hauras se on."
+      },
+      "partitive": "varjoa",
+      "illative": "varjoon",
+      "genitive": "varjon"
     },
     "134": {
       "name": "Safiirikäärme",
       "description": "Ikivanha ja kauhistuttava suurkäärme, jonka suomut ovat säihkyvää safiiria. Jäinen kylmyys ympäröi sitä. Ilma tyyntyy ja kylmenee sen kulkiessa kuin talvi itse olisi saapunut pimeisiin saleihin.",
       "minimum": "Ikivanha ja kauhistuttava suurkäärme, jonka suomut ovat säihkyvää safiiria.",
       "emberfall": {
-        "description": "Kovat safiirisuomut heijastavat valoa kylmänsinisinä pintoina. Suuren käärmeen purema tuo vihlovan kylmyyden ja sen vetäessä henkeä muodostuu jääpilvi. Se viihtyy pakkasessa, joka ajaisi lämpimämmät olennot pakoon."
-      }
+        "description": "Valo taittuu kovista safiirisuomuista kylmänsinisinä välähdyksinä. Suuren käärmeen purema vihloo kylmästä, ja kun se vetää henkeä, sen ympärille kertyy jäinen pilvi. Se viihtyy pakkasessa, joka ajaisi lämpöön tottuneet olennot pakoon."
+      },
+      "partitive": "safiirikäärmettä",
+      "illative": "safiirikäärmeeseen",
+      "genitive": "safiirikäärmeen"
     },
     "135": {
       "name": "Gilim, Erumanin jättiläinen",
-      "description": "Gilim tuli Erumanista, Valinorin eteläpuolen synkiltä jäisiltä mailta, kun Melkor ensi kerran kohotti lippunsa. Talven jättiläistä seuraa pakkanen. Hengitys jäädyttää ilman, askeleet järisyttävät kiveä. Kauan hän on palvellut Mustaa Ruhtinasta, ja kauan pohjoisen asukkaat kiroavat hänen nimeään.",
+      "description": "Gilim tuli Erumanista, Valinorin eteläpuolen synkiltä, jäisiltä mailta, kun Melkor ensi kerran kohotti lippunsa. Talven jättiläistä seuraa pakkanen. Hengitys jäädyttää ilman, askeleet järisyttävät kiveä. Kauan hän on palvellut Mustaa ruhtinasta, ja kauan Pohjoisen asukkaat kiroavat hänen nimeään.",
       "minimum": "Jättiläinen Erumanin mailta.",
       "emberfall": {
         "name": "Orrusk, Kuivan kruunun jättiläinen",
         "description": "Orrusk kantoi ennen jäälohkareita jäähdytysaltaisiin paljain käsin. Työväki on poissa, mutta jättiläinen kiertää yhä huoltoreittejä nuija ja heittokivet mukanaan. Huurre peittää haarniskan. Iskujen kylmyys viipyy kivuliaana lihassa.",
-        "minimum": "Jättiläinen Kuivan kruunun mailta."
-      }
+        "minimum": "Jättiläinen Kuivan kruunun mailta.",
+        "partitive": "Kuivan kruunun jättiläistä Orruskia",
+        "illative": "Kuivan kruunun jättiläiseen Orruskiin",
+        "genitive": "Kuivan kruunun jättiläisen Orruskin"
+      },
+      "partitive": "Erumanin jättiläistä Gilimiä",
+      "illative": "Erumanin jättiläiseen Gilimiin",
+      "genitive": "Erumanin jättiläisen Gilimin"
     },
     "141": {
       "name": "Rubiinikäärme",
       "description": "Suuri käärme, jonka suomut ovat säihkyvää rubiinia, on sukua muinaisille tulilohikäärmeille ja syöksee niiden tavoin tulta. Sen kiepit hohkaavat niin rajua kuumuutta, että kivi sen alla halkeilee ja vääntyy.",
       "minimum": "Suuri rubiinisuomuinen käärme.",
       "emberfall": {
-        "description": "Rubiininpunaiset pinnat peittävät uunikäärmeen leveät kiepit. Kipinät hehkuvat hampaiden takana kidan avautuessa. Sekä purema että ulos puhallettu liekki kantavat kotikammioiden kuumuutta."
-      }
+        "description": "Uunikäärmeen paksuilla kiepeillä välkehtivät rubiininpunaiset suomut. Kun kita aukeaa, hampaiden takana hehkuu kipinöitä. Niin puremassa kuin käärmeen syöksemässä liekissäkin tuntuu sen kotikammioiden kuumuus."
+      },
+      "partitive": "rubiinikäärmettä",
+      "illative": "rubiinikäärmeeseen",
+      "genitive": "rubiinikäärmeen"
     },
     "142": {
       "name": "Ryömivä kauhu",
       "description": "Matalana ja nopeana se luikertelee lattiaa pitkin sinua kohti, kauhun ja syövyttävän pahuuden olento. Kynnet liuottavat niin lihan kuin kivenkin. Sen levittämä kauhu raastaa mieltä jo kauan ennen kuin se tavoittaa sinut.",
       "minimum": "Matalana ryömivä kauhu.",
       "emberfall": {
-        "description": "Matala hahmo kipittää sinua kohti epätasaisesti harottavin raajoin. Kynsiin pisaroituva happo syövyttää lattiaa aina sen pysähtyessä. Jo ennen kuin se yltää iskemään, sinut valtaa kauhu, ikään kuin ruumis olisi vain uhan lähin osa."
-      }
+        "description": "Matala hahmo kipittää sinua kohti oudosti harottavin raajoin. Kynsissä helmeilevä happo syövyttää lattiaa aina kun olento pysähtyy. Kauhu valtaa sinut jo ennen kuin se yltää iskemään, aivan kuin näkyvä ruumis olisi vain lähin osa sinua uhkaavasta vaarasta."
+      },
+      "partitive": "ryömivää kauhua",
+      "illative": "ryömivään kauhuun",
+      "genitive": "ryömivän kauhun"
     },
     "143": {
       "name": "Ringrauko",
@@ -621,9 +894,15 @@
       "minimum": "Langennut henki Morgothin palveluksessa.",
       "emberfall": {
         "name": "Huurrevainaja",
-        "description": "Huurrevainaja kantaa kalpeaa terää jääkiteiden usvassa. Jäähdytyssuojan yhä voimassa oleva käsky on saanut siinä vihamielisen hahmon. Terästä pitkin virtaa kylmyyttä kaikkeen, mihin se osuu. Kuumuus hajottaa jäisen hahmon.",
-        "minimum": "Langennut henki Varkeshin palveluksessa."
-      }
+        "description": "Huurrevainaja kantaa kalpeaa terää jääkiteiden usvassa. Siinä on saanut vihamielisen hahmon jäähdytyssuojan käsky, joka ei koskaan rauennut. Terästä pitkin virtaa kylmyyttä kaikkeen, mihin se osuu. Kuumuus hajottaa jäisen hahmon.",
+        "minimum": "Langennut henki Varkeshin palveluksessa.",
+        "partitive": "huurrevainajaa",
+        "illative": "huurrevainajaan",
+        "genitive": "huurrevainajan"
+      },
+      "partitive": "ringraukoa",
+      "illative": "ringraukoon",
+      "genitive": "ringraukon"
     },
     "145": {
       "name": "Delthaur, kauhun balrog",
@@ -631,44 +910,65 @@
       "minimum": "Balrogeja on kutsuttu »kauhun demoneiksi», mutta kukaan ei herätä sellaista pelkoa kuin Delthaur.",
       "emberfall": {
         "name": "Cindrek, kauhun hiilloshirviö",
-        "description": "Cindrek valvoi ennen kaivajia koneen alla. Hiilloshirviö pitää yhä kaivostyökaluja merkkinä tottelemattomuudesta. Tuli juoksee miekkaa pitkin, ruoska sieppaa aseita ja kauhu hajottaa työläiset ennen kuin hän tavoittaa heidät.",
-        "minimum": "Hiilloshirviöitä on kutsuttu »kauhun demoneiksi», mutta kukaan ei herätä sellaista pelkoa kuin Cindrek."
-      }
+        "description": "Cindrek valvoi ennen koneen alla työskenteleviä kaivajia. Hiilloshirviö pitää yhä kaivostyökaluja merkkinä tottelemattomuudesta. Tuli nuolee sen miekkaa, ruoska sieppaa aseita ja työläiset hajaantuvat kauhuissaan jo ennen kuin se ehtii heidän luokseen.",
+        "minimum": "Hiilloshirviöitä on kutsuttu »kauhun demoneiksi», mutta kukaan ei herätä sellaista pelkoa kuin Cindrek.",
+        "partitive": "Cindrekiä",
+        "illative": "Cindrekiin",
+        "genitive": "Cindrekin"
+      },
+      "partitive": "Delthauria",
+      "illative": "Delthauriin",
+      "genitive": "Delthaurin"
     },
     "146": {
       "name": "Nan Jättiläinen",
-      "description": "Nan, Gilimin veli, on kesän ja eteläisten maiden jättiläinen. Missä Gilim tuo pakkasen, Nan tuo polttavan helteen ja kuihduttavan kuivuuden. Hän kohoaa kuin valtava puu, oikeassa kädessään pisin koskaan näkemäsi terä. Veljekset vannoivat Melkorille uskollisuutta maailman nuoruudessa ja ovat palvelleet häntä siitä asti.",
+      "description": "Nan, Gilimin veli, on kesän ja eteläisten maiden jättiläinen. Gilimin mukana tulee pakkanen, Nanin mukana polttava helle ja kaiken kuihduttava kuivuus. Hän kohoaa kuin valtava puu, oikeassa kädessään pisin koskaan näkemäsi terä. Veljekset vannoivat Melkorille uskollisuutta maailman nuoruudessa ja ovat palvelleet häntä siitä asti.",
       "minimum": "Nan, Gilimin veli, on kesän ja eteläisten maiden jättiläinen.",
       "emberfall": {
         "name": "Borrath Jättiläinen",
         "description": "Borrath raahasi puutavaraa ennen kuin valtionhoitaja värväsi jättiläisiä varuskuntaan. Miekka on lähes laivan maston mittainen. Hän heiluttaa sitä esteitä raivaavan työmiehen kiireettömällä voimalla. Terän ulottumattomissa pysytteleviä hän viskoo irtonaisilla muurin kivillä.",
-        "minimum": "Borrath, Orruskin veli, on kesän ja eteläisten maiden jättiläinen."
-      }
+        "minimum": "Borrath, Orruskin veli, on kesän ja eteläisten maiden jättiläinen.",
+        "partitive": "Borrath Jättiläistä",
+        "illative": "Borrath Jättiläiseen",
+        "genitive": "Borrath Jättiläisen"
+      },
+      "partitive": "Nan Jättiläistä",
+      "illative": "Nan Jättiläiseen",
+      "genitive": "Nan Jättiläisen"
     },
     "151": {
       "name": "Luolapeikko",
       "description": "Peikko Angbandin syvimmistä kuiluista, joihin valo ei ole koskaan yltänyt. Nahka on harmaa kuin märkä kivi. Aikakaudet musertavassa pimeydessä muovasivat sen paksut, väkevät raajat. Se pelkää valoa ja taistelee pelossaan entistä raivokkaammin.",
       "minimum": "Peikko Angbandin syvimmistä kuiluista, joihin valo ei ole koskaan yltänyt.",
       "emberfall": {
-        "description": "Harmaa nahka laskostuu raskaana luolapeikon vahvoille raajoille. Silmät siristyvät valoa vasten ja puoliparantuneet arvet kiristyvät käsien noustessa. Se lyö tunkeilijat syrjään ja puree kaikkea ulottuville jäänyttä.",
+        "description": "Harmaa nahka laskostuu raskaana luolapeikon vahvoille raajoille. Se siristää silmiään valossa. Kun se kohottaa käsivartensa, puoliksi parantuneet arvet kiristyvät. Se lyö tunkeilijat syrjään ja puree kaikkea ulottuville jäänyttä.",
         "minimum": "Peikko Kartholvin syvimmistä kuiluista, joihin valo ei ole koskaan yltänyt."
-      }
+      },
+      "partitive": "luolapeikkoa",
+      "illative": "luolapeikkoon",
+      "genitive": "luolapeikon"
     },
     "152": {
       "name": "Smaragdikäärme",
       "description": "Suuri smaragdisuomuinen käärme on kasvatettu myrkyllisissä syvyyksissä, joissa Morgothin turmelus tihkuu maahan. Sitä ympäröivät myrkkyhöyryt voivat kuihduttaa lihan jo ennen kuin hampaat iskevät.",
       "minimum": "Suuri smaragdisuomuinen käärme.",
       "emberfall": {
-        "description": "Smaragdisuomut liukuvat happaman höyryn verhossa. Käärme viihtyy vuotavien puhdistusaltaiden luona vanhojen kaupunkien alla. Myrkky kertyy hampaille ja virtaa suusta sen hengittäessä uhkaa kohti."
-      }
+        "description": "Smaragdisuomut liukuvat happaman höyryn verhossa. Käärme viihtyy vuotavien puhdistusaltaiden luona vanhojen kaupunkien alla. Myrkkyä kertyy sen hampaisiin ja ryöppyää kidasta, kun se puhaltaa kohti uhkaajaansa."
+      },
+      "partitive": "smaragdikäärmettä",
+      "illative": "smaragdikäärmeeseen",
+      "genitive": "smaragdikäärmeen"
     },
     "153": {
       "name": "Valanrikkojan haamu",
       "description": "Pyhän valan rikkoneen henki, joka kirottiin vaeltamaan ikuisesti pimeydessä. Se janoaa kyltymättä elävien lämpöä. Sen kosketus vie kaiken elinvoiman. Valan vannoneet vetävät sitä puoleensa, sillä se tahtoo kiskoa heidät omaan kadotukseensa.",
       "minimum": "Pyhän valan rikkoneen henki, joka kirottiin vaeltamaan ikuisesti pimeydessä.",
       "emberfall": {
-        "description": "Valanrikkojan haamu on palautuksen jäänne, joka joutuu toistamaan lupausta, jota ei enää ymmärrä. Se kurottaa eläviä kohti kuin etsien todistajaa. Kosketus herättää kalvavan nälän. Sitkeät sanat voivat sitoa kuulijan paikoilleen, kunnes ne kuuluvat uudestaan."
-      }
+        "description": "Valanrikkojan haamusta jäi paluussa jäljelle vain hahmo, joka toistaa loputtomiin lupausta ymmärtämättä enää sen merkitystä. Se kurottaa eläviä kohti kuin etsien todistajaa. Kosketus herättää kalvavan nälän. Hellittämättömät sanat voivat jähmettää kuulijan paikoilleen niin pitkäksi aikaa, että hän kuulee ne uudestaan."
+      },
+      "partitive": "valanrikkojan haamua",
+      "illative": "valanrikkojan haamuun",
+      "genitive": "valanrikkojan haamun"
     },
     "154": {
       "name": "Kissasoturi",
@@ -677,15 +977,21 @@
       "emberfall": {
         "description": "Pystyssä kulkeva kissasoturi tasapainoilee kevyesti takajaloillaan pitkät kynnet irti lattiasta. Nämä sotilaat suojelivat viljavarastoja ennen kuin Razzek teki komppaniasta oman hovinsa. Kissasoturi liikkuu sulavasti vastustajien lomassa ja vaihtaa paikkaa niin, että paljas iho on aina kynsien ulottuvilla.",
         "minimum": "Suuri kissa ja Razzekin hovin soturi."
-      }
+      },
+      "partitive": "kissasoturia",
+      "illative": "kissasoturiin",
+      "genitive": "kissasoturin"
     },
     "161": {
       "name": "Ametistikäärme",
       "description": "Suuri käärme, jonka suomut ovat tummana kimaltelevaa ametistia. Se lipuu saleissa syvenevien varjojen verhoamana. Hämärässä sen nähneet usein katuvat, sillä pimeys seuraa aivan kannoilla.",
       "minimum": "Suuri käärme, jonka suomut ovat tummana kimaltelevaa ametistia.",
       "emberfall": {
-        "description": "Ametisti välähtää raskaissa kiepeissä vain valon osuessa hiottuun pintaan. Pimeyttä pulppuaa käärmeen suuhun ennen hampaiden erkanemista. Samaa pimeyttä tihkuu sen puremasta, joten lähelle uskaltautuvaa uhkaa muukin kuin sen henkäys."
-      }
+        "description": "Ametisti välähtää raskaissa kiepeissä vain valon osuessa hiottuun pintaan. Käärmeen kita täyttyy pimeydestä jo ennen kuin leuat erkanevat. Samaa pimeyttä tihkuu sen puremasta, joten lähelle uskaltautuvaa uhkaa muukin kuin sen henkäys."
+      },
+      "partitive": "ametistikäärmettä",
+      "illative": "ametistikäärmeeseen",
+      "genitive": "ametistikäärmeen"
     },
     "162": {
       "name": "Kemenrauko",
@@ -693,25 +999,37 @@
       "minimum": "Maan ja kiven henki, jonka Morgoth turmeli syvien saliensa vartijaksi.",
       "emberfall": {
         "name": "Kivivainaja",
-        "description": "Kivivainaja nousee koneen romahduksessa vaurioituneista perustuksista. Sen ruumis on liikkuvaa kiveä, jota pitää koossa käsky rakentaa uudelleen. Se murtaa tiensä seinien läpi käytäviä seuraamatta, ja sen iskut voivat särkeä maan.",
-        "minimum": "Maan ja kiven henki, jonka Varkesh turmeli syvien saliensa vartijaksi."
-      }
+        "description": "Kivivainaja nousee koneen romahduksessa vaurioituneista perustuksista. Sen ruumiissa kivet vaihtavat paikkaa. Vain käsky rakentaa uudelleen pitää ne koossa. Se oikaisee seinien läpi, ja sen iskuista maakin voi haljeta.",
+        "minimum": "Maan ja kiven henki, jonka Varkesh turmeli syvien saliensa vartijaksi.",
+        "partitive": "kivivainajaa",
+        "illative": "kivivainajaan",
+        "genitive": "kivivainajan"
+      },
+      "partitive": "kemenraukoa",
+      "illative": "kemenraukoon",
+      "genitive": "kemenraukon"
     },
     "163": {
       "name": "Kivihirviö",
-      "description": "»Valtavat hahmot seisoivat kuin suunnattomat peikot, särkyneestä kalliosta veistetyt kuolevaisten irvikuvat. Hirviömäisinä ja uhkaavina, kuin hautaan suljettuina ne kohosivat vaiti joka mutkassa valon leimahtaessa ja sammuessa.»",
+      "description": "»Kuin suunnattomat peikot nousivat hahmot, särkyneestä kalliosta veistetyt kuolevaisten irvikuvat. Uhkaavina, hirveinä, kuin hautaan suljettuina ne kohosivat vaiti joka mutkassa. Valo leimahti ja sammui, leimahti ja sammui.»",
       "minimum": "Patsasta muistuttava hirviömäinen kauhu.",
       "emberfall": {
-        "description": "Veistetty hahmo odottaa särkyneiden patsaiden keskellä kynnet kivipolvilla. Se muistuttaa peikkoa, jonka veistäjä ymmärsi uhkaavuutta paremmin kuin anatomiaa. Katseen kääntyessä se liikahtaa ja jättää tuoreita uurteita liikkumattoman kiven paikalle."
-      }
+        "description": "Veistetty hahmo odottaa särkyneiden patsaiden keskellä kynnet kivipolvilla. Se muistuttaa peikkoa, jonka veistäjä ymmärsi uhkaavuudesta enemmän kuin anatomiasta. Kun käännät katseesi, hahmo liikahtaa. Paikkaan, jossa piti olla pelkkää liikkumatonta kiveä, jää tuoreita uurteita."
+      },
+      "partitive": "kivihirviötä",
+      "illative": "kivihirviöön",
+      "genitive": "kivihirviön"
     },
     "164": {
       "name": "Nuori kylmälohikäärme",
       "description": "Kaikilla lohikäärmeillä ei ole tulen lahjaa, mutta täällä sitä ei tarvita. Piiskaava häntä, valtavat kynnet, terävät hampaat – ja ennen kaikkea lumoavat silmät. Kohdatessasi sen katseen tunnet tahtosi haihtuvan kuin usva lohikäärmeen ikivanhan, kauhean mielen vallassa.",
       "minimum": "Nuori kylmälohikäärme.",
       "emberfall": {
-        "description": "Tämä nuori lohikäärme ei tarvitse ahjon henkäystä puolustaakseen kammiotaan. Raskaat kynnet ja pitkät hampaat palvelevat lähitaistelussa. Sen vakaa katse on vaarallisempi kuin nuoresta iästä uskoisi. Se sekoittaa ajatukset, herättää kauhua ja sitoo saaliin paikoilleen."
-      }
+        "description": "Tämä nuori lohikäärme puolustaa kammiotaan ilman ahjon hehkuvaa henkäystäkin. Läheltä riittävät raskaat kynnet ja pitkät hampaat. Vakaa katse on vaarallisempi kuin nuoresta iästä uskoisi. Se sekoittaa ajatukset, herättää kauhua ja sitoo saaliin paikoilleen."
+      },
+      "partitive": "nuorta kylmälohikäärmettä",
+      "illative": "nuoreen kylmälohikäärmeeseen",
+      "genitive": "nuoren kylmälohikäärmeen"
     },
     "165": {
       "name": "Umuiyan, portinvartija",
@@ -719,9 +1037,15 @@
       "minimum": "Harmaantunut ja viekas Umuiyan on vartioinut Tevildon linnoituksen portteja alkuajoista lähtien.",
       "emberfall": {
         "name": "Murrik, portinvartija",
-        "description": "Murrik on vartioinut viljapihaa siitä asti, kun sen ovet avautuivat vilkkaalle laiturille. Harmaantunut turkki ja kärsivällinen ilme peittävät vartijan arvioivan katseen. Kynnyksen takana hän pitää jousen valmiina. Kynnekkäät palvelijat odottavat lähelle pääseviä.",
-        "minimum": "Harmaantunut ja viekas Murrik on vartioinut Razzekin linnoituksen portteja alkuajoista lähtien."
-      }
+        "description": "Murrik on vartioinut viljavarastojen pihaa siitä asti, kun sen portit vielä avautuivat vilkkaalle laiturille. Harmaantuneen turkin ja kärsivällisen ilmeen takana piilee valpas mieli. Hän pitää jousta valmiina kynnyksen takana. Jos joku pääsee sinne asti, vastassa ovat palvelijoiden kynnet.",
+        "minimum": "Harmaantunut ja viekas Murrik on vartioinut Razzekin linnoituksen portteja alkuajoista lähtien.",
+        "partitive": "portinvartija Murrikia",
+        "illative": "portinvartija Murrikiin",
+        "genitive": "portinvartija Murrikin"
+      },
+      "partitive": "portinvartija Umuiyania",
+      "illative": "portinvartija Umuiyaniin",
+      "genitive": "portinvartija Umuiyanin"
     },
     "166": {
       "name": "Belegwath, varjon balrog",
@@ -730,16 +1054,25 @@
       "emberfall": {
         "name": "Vozhrek, varjon hiilloshirviö",
         "description": "Vozhrek huolsi pimennysluukkuja, jotka suojasivat uunityöläisiä häikäisyltä. Nyt noki ja varjo takertuvat hiilloshirviön tuliydintä ympäröivään haarniskaan. Hänen miekkansa loimottaa hämärässä, ja koukkupäinen ruoska heilahtaa sieppaamaan vastustajan aseen.",
-        "minimum": "Pimeyden verhoama hiilloshirviö."
-      }
+        "minimum": "Pimeyden verhoama hiilloshirviö.",
+        "partitive": "Vozhrekia",
+        "illative": "Vozhrekiin",
+        "genitive": "Vozhrekin"
+      },
+      "partitive": "Belegwathia",
+      "illative": "Belegwathiin",
+      "genitive": "Belegwathin"
     },
     "167": {
       "name": "Aave",
       "description": "Aineeton haamu, tuskin muuta kuin muodon saanut varjonriekale. Silmät ovat kaksi pimeää kuoppaa turmeltuneilla kasvoilla. Siitä huokuva kylmyys on eläville kirous. Se lipuu seinien läpi kuin niitä ei olisi.",
       "minimum": "Aineeton haamu, tuskin muuta kuin muodon saanut varjonriekale.",
       "emberfall": {
-        "description": "Aaveen ruhjoutuneet kasvot lipuvat seinän läpi. Vasta sitten seuraa muu osa sen häilyvästä hahmosta. Se on yksi niistä palautuksen jäänteistä, jotka eivät enää erota huonetta käytävästä. Sen kädet ovat kivuliaan kylmät, ja niiden kosketus heikentää elävien sisäistä voimaa."
-      }
+        "description": "Ensin seinän läpi lipuvat aaveen ruhjoutuneet kasvot, sitten muu häilyvä hahmo. Se on yksi niistä paluusta jäljelle jääneistä olennoista, jotka eivät enää erota huonetta käytävästä. Sen kädet ovat kivuliaan kylmät, ja niiden kosketus heikentää elävien sisäistä voimaa."
+      },
+      "partitive": "aavetta",
+      "illative": "aaveeseen",
+      "genitive": "aaveen"
     },
     "171": {
       "name": "Gorgorothin hämähäkki",
@@ -747,25 +1080,37 @@
       "minimum": "Suuri hämähäkki Ungoliantin suvusta.",
       "emberfall": {
         "name": "Skadrounin hämähäkki",
-        "description": "Suuri hämähäkki pesii haljenneissa kanavissa Basalttiharjanteiden alla. Liikkumattomuus tuntuu miltei tietoiselta harkinnalta. Murskaava purema voi jättää saaliin avuttomaksi. Valon osuessa verkkoon se puolustaa pimeyttään erityisen raivokkaasti.",
-        "minimum": "Suuri hämähäkki Uzzaran suvusta."
-      }
+        "description": "Suuri hämähäkki pesii haljenneissa kanavissa basalttiharjanteiden alla. Se pysyttelee paikoillaan niin harkitusti, että sen voisi kuvitella ajattelevan. Murskaava purema voi jättää saaliin avuttomaksi. Valon osuessa verkkoon se puolustaa pimeyttään erityisen raivokkaasti.",
+        "minimum": "Suuri hämähäkki Uzzaran suvusta.",
+        "partitive": "Skadrounin hämähäkkiä",
+        "illative": "Skadrounin hämähäkkiin",
+        "genitive": "Skadrounin hämähäkin"
+      },
+      "partitive": "Gorgorothin hämähäkkiä",
+      "illative": "Gorgorothin hämähäkkiin",
+      "genitive": "Gorgorothin hämähäkin"
     },
     "172": {
       "name": "Suuri ihmissusi",
       "description": "Hirviömäisen suuri ja viekas ihmissusi, kenties mahtava soturi ennen kuin Sauron sitoi sen hengen suden hahmoon. Silmissä välkkyy hirvittävä äly. Kulmahampaista tippuu tappavaa myrkkyä.",
       "minimum": "Suuri ihmissusi.",
       "emberfall": {
-        "description": "Valtava sudenruumis liikkuu kokeneen taistelijan harkinnalla. Sisään sidottu muisto on elänyt kyllin kauan hallitakseen lainatut raajat. Kynnet avaavat syviä haavoja ja suuret hampaat kantavat vaarallista myrkkyä."
-      }
+        "description": "Valtava susi liikkuu kokeneen taistelijan harkinnalla. Sen ruumiiseen sidottu muisto on elänyt kyllin kauan oppiakseen hallitsemaan lainattuja raajoja. Kynnet repivät syviä haavoja, ja suurissa kulmahampaissa on vaarallista myrkkyä."
+      },
+      "partitive": "suurta ihmissutta",
+      "illative": "suureen ihmissuteen",
+      "genitive": "suuren ihmissuden"
     },
     "173": {
       "name": "Adamanttikäärme",
-      "description": "Suuri käärme, jonka kaikkea maallista kiveä kovemmat suomut säihkyvät valossa kaikissa sateenkaaren väreissä. Se syöksee tulta, kylmää, myrkkyä ja varjoa. Harva elävä olento vetää vertoja sen kauhealle monipuolisuudelle.",
+      "description": "Suuri käärme, jonka kaikkea maallista kiveä kovemmat suomut säihkyvät valossa kaikissa sateenkaaren väreissä. Se syöksee tulta, kylmää, myrkkyä ja varjoa. Harva elävä olento on vaarallinen niin monella tapaa.",
       "minimum": "Suuri käärme, jonka suomut säihkyvät kirjavina.",
       "emberfall": {
-        "description": "Hiotut suomut limittyvät kuin jalokivikauppiaan kovimman kiven palat. Käärmeen suussa sekoittuvat epävakaasti koneen vanhat tuotokset – tuli, pakkanen, myrkky ja pimeys. Oma nahka kestää tulta, kylmää ja myrkkyä, joten se on vaarallinen myös lähietäisyydeltä."
-      }
+        "description": "Viisteiset suomut limittyvät kuin korusepän kovimman jalokiven palaset. Käärmeen kidassa kuohuu epävakaa seos kaikkea, mitä kone ennen syöksi uumenistaan – tulta, pakkasta, myrkkyä ja pimeyttä. Käärmeen oma nahka kestää tulta, kylmää ja myrkkyä, joten se on vaarallinen myös lähietäisyydeltä."
+      },
+      "partitive": "adamanttikäärmettä",
+      "illative": "adamanttikäärmeeseen",
+      "genitive": "adamanttikäärmeen"
     },
     "174": {
       "name": "Vähäinen vampyyri",
@@ -774,16 +1119,22 @@
       "emberfall": {
         "description": "Laiha siivekäs hahmo taittaa pitkät lepakkomaiset siipensä kylkiään vasten. Vähäinen vampyyri tarkkailee nälkäisenä eläviä. Se on unohtanut, kuka kerran oli, mutta nälkä on säilynyt. Kynnet viiltävät syvälle ja purema uuvuttaa saaliin, jolloin se kestää vammoja entistä huonommin.",
         "minimum": "Nerezzan palvelija."
-      }
+      },
+      "partitive": "vähäistä vampyyria",
+      "illative": "vähäiseen vampyyriin",
+      "genitive": "vähäisen vampyyrin"
     },
     "175": {
       "name": "Kissasalamurhaaja",
-      "description": "Tevildon hovin äänetön metsästäjä, sysimusta kissa, liikkuu kuin varjosta syntynyt. Näkymättömänä ja kärsivällisenä se ampuu julmat nuolensa pimeydestä monesti vaanineen ja surmanneen tyynellä tarkkuudella.",
+      "description": "Tevildon hovin äänetön metsästäjä, sysimusta kissa, liikkuu kuin varjosta syntynyt. Se vaanii näkymättömissä ja ampuu julmat nuolensa pimeydestä tyynesti ja tarkasti. Monta saalista se on jäljittänyt ja surmannut ennen sinua.",
       "minimum": "Musta kissa Tevildon hovista.",
       "emberfall": {
         "description": "Mustaturkkinen jousimies liikkuu tyhjiltä näyttävissä varjoissa. Kissasalamurhaaja kuuluu hovin salaisiin velanperijöihin, jotka lähetetään asialle, kun saatavia ei voi periä julkisesti. Se ampuu piilosta pitkät kynnet valmiina lähestyjiä varten.",
         "minimum": "Musta kissa Razzekin hovista."
-      }
+      },
+      "partitive": "kissasalamurhaajaa",
+      "illative": "kissasalamurhaajaan",
+      "genitive": "kissasalamurhaajan"
     },
     "176": {
       "name": "Scatha Käärme",
@@ -791,8 +1142,14 @@
       "minimum": "Nuori, pitkä ja notkea kylmälohikäärme kiemurtelee kivilattialla.",
       "emberfall": {
         "name": "Skareth Käärme",
-        "description": "Skareth kiemurtelee pumppuhuoneista ja varastetuista saattuearkuista kerätyn aarteen päällä. Nuori lohikäärme kasvaa yhä valtaamassaan kammiossa. Huurre virtaa leuoista. Järkkymätön katse voi hämmentää, kauhistuttaa tai sitoa tunkeilijan ennen kynsien iskua."
-      }
+        "description": "Skareth on kiertynyt kerälle saattueista ryöstettyjen arkkujen ja pumppuhuoneista haalittujen aarteiden päälle. Nuorella lohikäärmeellä on valtaamassaan kammiossa vielä kasvunvaraa. Kidasta huokuu huurretta. Järkkymätön katse voi sekoittaa tunkeilijan pään, kauhistuttaa tai jähmettää hänet paikoilleen jo ennen kuin kynnet iskevät.",
+        "partitive": "Skareth Käärmettä",
+        "illative": "Skareth Käärmeeseen",
+        "genitive": "Skareth Käärmeen"
+      },
+      "partitive": "Scatha Käärmettä",
+      "illative": "Scatha Käärmeeseen",
+      "genitive": "Scatha Käärmeen"
     },
     "177": {
       "name": "Oikeroi, Tevildon vartija",
@@ -800,33 +1157,48 @@
       "minimum": "Yksi Tevildon vartijoista.",
       "emberfall": {
         "name": "Keshak, Razzekin vartija",
-        "description": "Keshak kohosi viljavartijoiden joukosta havaittuaan myrkyttäjän keittiöväen parissa. Siitä asti hän on suojellut Razzekia henkilökohtaisesti. Liikettäkään tuhlaamatta hän odottaa kynnet teroitettuina hallitsijan vieressä. Tämän hengissä pitäminen on hänen ammattinsa.",
-        "minimum": "Yksi Razzekin vartijoista."
-      }
+        "description": "Keshak vartioi viljavarastoja, kunnes paljasti myrkyttäjän keittiöväen joukosta. Siitä lähtien hän on toiminut Razzekin henkivartijana. Nyt hän odottaa kynnet teroitettuina hallitsijan vieressä tekemättä turhaakaan liikettä. Razzekin pitäminen hengissä on hänen ammattinsa.",
+        "minimum": "Yksi Razzekin vartijoista.",
+        "partitive": "Razzekin vartijaa Keshakia",
+        "illative": "Razzekin vartijaan Keshakiin",
+        "genitive": "Razzekin vartijan Keshakin"
+      },
+      "partitive": "Tevildon vartijaa Oikeroita",
+      "illative": "Tevildon vartijaan Oikeroihin",
+      "genitive": "Tevildon vartijan Oikeroin"
     },
     "181": {
       "name": "Nuori tulilohikäärme",
-      "description": "… askelia hän ei kuullut, vaikka maa järisi nuoren lohikäärmeen sammuttaessa janoaan ja puro höyrysi sen pimeällä ovella. Liekit sihisivät kostealla lattialla. Yksin hän kuoli punaiseen tuleen, luut tuhkana kuumassa liejussa.",
+      "description": "… ei hän kuullut askeltakaan, vaikka maa järisi. Nuori lohikäärme joi janonsa pois, ja puro höyrysi sen pimeällä ovella. Kostealla kivellä sihisivät liekit. Yksin hän kuoli punaiseen tuleen, luut tuhkaksi paloivat kuumassa liejussa.",
       "minimum": "Nuori tulilohikäärme.",
       "emberfall": {
-        "description": "Vesi sihisee nuoren tulilohikäärmeen painon alla. Kynnet uurtelevat kosteaa lattiaa ja tulta valuu hampaiden välistä sen kääntyessä tunkeilijaan päin. Se vartioi pientä aarretta juuri omistamisen ilon löytäneen raivolla."
-      }
+        "description": "Vesi sihisee nuoren tulilohikäärmeen alla. Kynnet piirtävät uria kosteaan lattiaan, ja kun peto kääntyy kohti tunkeilijaa, hampaiden välistä valuu tulta. Se on vasta oppinut omistamisen ilon ja vartioi pientä aarrettaan sitäkin raivokkaammin."
+      },
+      "partitive": "nuorta tulilohikäärmettä",
+      "illative": "nuoreen tulilohikäärmeeseen",
+      "genitive": "nuoren tulilohikäärmeen"
     },
     "182": {
       "name": "Singahtava kauhu",
-      "description": "Ei sutta suurempi, mutta paljon nopeampi, käsittämätön raajojen ja pahuuden vilinä. Kukaan ei tiedä, mikä paha ajatus sen toi maailmaan. Purema haavoittaa ja täyttää mielen niin hirvittävillä näyillä, että järki murenee.",
+      "description": "Tuskin sutta suurempi, mutta niin nopea, että silmä erottaa vain välähdyksiä raajoista ja silkasta pahuudesta. Kukaan ei tiedä, mikä paha ajatus sen toi maailmaan. Purema lyö haavan ja täyttää mielen niin hirvittävillä näyillä, että järki murenee.",
       "minimum": "Pieni moniraajainen kauhu.",
       "emberfall": {
-        "description": "Singahtava kauhu on tuskin sutta suurempi, mutta raajat liikkuvat hämäävänä vilinänä. Purema täyttää aistit mahdottomilla näyillä. Uusi kauhun aalto voi seurata ennen kuin mieli erottaa näyt yhä hyökkäävästä olennosta."
-      }
+        "description": "Singahtava kauhu on tuskin sutta suurempi, mutta raajojen vilinä eksyttää silmän. Purema täyttää mielen mahdottomilla näyillä. Uusi kauhun aalto voi vyöryä päälle ennen kuin uhri erottaa näkyjen seasta yhä hyökkäävän olennon."
+      },
+      "partitive": "singahtavaa kauhua",
+      "illative": "singahtavaan kauhuun",
+      "genitive": "singahtavan kauhun"
     },
     "183": {
       "name": "Haamu",
-      "description": "Viittaan verhottu tyhjyyden hahmo, ehkä ennen ihminen tai haltia, nyt Morgothin mahtavimman palvelijan Gorthaurin kuolleidenmanauksella tunnistamattomaksi vääristynyt. Nenättömänä se nuuhkii eri suuntiin elävien lämmön vetämänä. Kosketus tuo sieluun tihkuvan pimeyden. Sen tahto voi jähmettää uhrin yhtä avuttomaksi kuin haudassa lepäävä vainaja.",
+      "description": "Viittaan verhottu tyhjyyden hahmo, ehkä ennen ihminen tai haltia. Morgothin mahtavin palvelija Gorthaur vääristi sen manauksillaan tuntemattomaksi. Vailla nenääkin se nuuhkii ilmaa ja kääntyilee elävien lämmön houkuttamana. Sen kosketuksesta pimeys tihkuu sieluun asti. Pelkällä tahdollaan se voi jähmettää uhrin yhtä avuttomaksi kuin haudassa lepäävä vainaja.",
       "minimum": "Viittaan verhottu tyhjyyden hahmo, ehkä ennen ihminen tai haltia.",
       "emberfall": {
-        "description": "Tyhjä viitta kääntyy kuin kuuntelemaan tuttua ääntä. Palautus vei haamulta nimen ja ruumiin. Jäljelle jäi käsky pidättää jokainen vastaantulija. Kosketuksessa pimeys haavoittaa. Kuiskatut käskyt hidastavat eläviä tai sitovat heidät paikoilleen."
-      }
+        "description": "Tyhjä viitta kääntyy kuin kuuntelemaan tuttua ääntä. Paluussa haamu menetti nimensä ja ruumiinsa. Jäljelle jäi käsky pidättää jokainen vastaantulija. Haamun kosketuksesta pimeys haavoittaa. Kuiskatut käskyt hidastavat eläviä tai sitovat heidät paikoilleen."
+      },
+      "partitive": "haamua",
+      "illative": "haamuun",
+      "genitive": "haamun"
     },
     "184": {
       "name": "Ururauko",
@@ -834,8 +1206,14 @@
       "minimum": "Hirvittävän muodon saanut tulen henki, joka palaa niin kirkkaasti, että hahmo tuskin erottuu.",
       "emberfall": {
         "name": "Hiillosvainaja",
-        "description": "Hiillosvainajassa palaa kaikki rikkoutuneen sytytyskammion kuumuus. Häilyvässä liekissä elää vihamielinen äly. Sen ajamana vainaja käy kaiken kimppuun, mikä häiritsee vanhaa sytytysjärjestystä. Iskut polttavat lihaa, mutta kova pakkanen hajottaa liekkihahmon."
-      }
+        "description": "Hiillosvainajassa palaa kaikki rikkoutuneen sytytyskammion kuumuus. Häilyvässä liekissä elää vihamielinen äly. Sen ajamana vainaja käy kaiken kimppuun, mikä häiritsee vanhaa sytytysjärjestystä. Iskut polttavat lihaa, mutta kova pakkanen hajottaa liekkihahmon.",
+        "partitive": "hiillosvainajaa",
+        "illative": "hiillosvainajaan",
+        "genitive": "hiillosvainajan"
+      },
+      "partitive": "ururaukoa",
+      "illative": "ururaukoon",
+      "genitive": "ururaukon"
     },
     "185": {
       "name": "Tevildo, kissojen ruhtinas",
@@ -843,63 +1221,93 @@
       "minimum": "Tevildo on mahtava keijuolento Melkon palveluksessa ja kaikkien kissojen herra.",
       "emberfall": {
         "name": "Razzek, kissojen ruhtinas",
-        "description": "Razzek kantaa viljavarastokorttelin viimeisiltä kultasepiltä tilattua kultapantaa. Hän muutti ruokavarastot vallaksi ja vartijat hoviksi. Neuvottelujen pettäessä nopeat kynnet ja paljasta lihaa etsivä julma silmä ylläpitävät valtaa. Hän kiertää vastustajat saalistajan vaivattomuudella.",
-        "minimum": "Razzek on mahtava keijuolento Varkeshin palveluksessa ja kaikkien kissojen herra."
-      }
+        "description": "Razzek kantaa kultapantaa, jonka hän tilasi viljavarastojen korttelin viimeisiltä kultasepiltä. Ruokavarojen turvin hän hankki valtaa ja teki vartijoista itselleen hovin. Kun sanat eivät tehoa, hänen valtaansa tukevat nopeat kynnet ja julma silmä, joka löytää paljaan ihon. Hän kiertää vastustajansa saalistajan vaivattomuudella.",
+        "minimum": "Razzek on mahtava keijuolento Varkeshin palveluksessa ja kaikkien kissojen herra.",
+        "partitive": "kissojen ruhtinasta Razzekia",
+        "illative": "kissojen ruhtinaaseen Razzekiin",
+        "genitive": "kissojen ruhtinaan Razzekin"
+      },
+      "partitive": "kissojen ruhtinasta Tevildoa",
+      "illative": "kissojen ruhtinaaseen Tevildoon",
+      "genitive": "kissojen ruhtinaan Tevildon"
     },
     "186": {
       "name": "Turkano, sotajoukkojen balrog",
-      "description": "Balrog, joka ansaitsi asemansa sekä kauhulla että taisteluvoitoilla. Turkano komentaa kylmällä arvovallalla vähäisemmistä raukar-hengistä koostuvaa joukkoa. Hänen johdollaan ne ovat murskanneet eldarin armeijoita Thangorodrimin rinteillä. Miekassa palaa Aurinkoa vanhempi liekki.",
+      "description": "Balrog, joka ansaitsi asemansa sekä kauhulla että taisteluvoitoilla. Turkano komentaa kylmän varmasti vähäisempien raukar-henkien joukkoa. Hänen johdollaan ne ovat murskanneet eldarin armeijoita Thangorodrimin rinteillä. Miekassa palaa Aurinkoa vanhempi liekki.",
       "minimum": "Balrog, joka ansaitsi asemansa sekä kauhulla että taisteluvoitoilla.",
       "emberfall": {
         "name": "Zhavrek, sotajoukkojen hiilloshirviö",
         "description": "Zhavrek ohjasi ennen uuneja merkkivalojen reunustamalta parvelta. Samalla lyhytsanaisella varmuudella hiilloshirviö järjestää eloon jääneet avustajansa taistelumuodostelmaan. Palava miekka ja tarttuva ruoska pakottavat tottelemaan käskyjä, joista ei enää ole hyötyä.",
-        "minimum": "Hiilloshirviö, joka ansaitsi asemansa sekä kauhulla että taisteluvoitoilla."
-      }
+        "minimum": "Hiilloshirviö, joka ansaitsi asemansa sekä kauhulla että taisteluvoitoilla.",
+        "partitive": "Zhavrekia",
+        "illative": "Zhavrekiin",
+        "genitive": "Zhavrekin"
+      },
+      "partitive": "Turkanoa",
+      "illative": "Turkanoon",
+      "genitive": "Turkanon"
     },
     "191": {
       "name": "Muinainen safiirikäärme",
-      "description": "Tämä valtava käärme on maannut kerällä Angbandin jäisissä syvyyksissä jo ensimmäistä auringonnousua edeltäneistä ajoista asti. Safiirisuomut hohtavat sisäistä huurretta. Ilma kiteytyy ympärillä säihkyviksi hiukkasiksi. Henkäys voi jäädyttää soturin paikoilleen haarniskoineen.",
-      "minimum": "Tämä valtava käärme on maannut kerällä Angbandin jäisissä syvyyksissä jo ensimmäistä auringonnousua edeltäneistä ajoista asti.",
+      "description": "Tämä valtava käärme makasi kerällä Angbandin jäisissä syvyyksissä jo ennen Auringon ensimmäistä nousua. Safiirisuomut hohtavat kuin niiden sisään olisi jäätynyt huurretta. Ilma kiteytyy käärmeen ympärillä säihkyviksi hiukkasiksi. Henkäys voi jäädyttää soturin niille sijoilleen haarniskoineen päivineen.",
+      "minimum": "Tämä valtava käärme makasi kerällä Angbandin jäisissä syvyyksissä jo ennen Auringon ensimmäistä nousua.",
       "emberfall": {
-        "description": "Sukupolvien ajan jatkunut pakkanen on himmentänyt lattian valtavan safiirikäärmeen ympäriltä. Suomut ovat edelleen kirkkaat ja vangittu valo kiiltää sinisen pinnan alla. Jäädyttävä purema ja voimakas jäähengitys suojaavat vuosia asuttua kammiota.",
-        "minimum": "Tämä valtava käärme on maannut kerällä Kartholvin jäisissä syvyyksissä jo ensimmäistä auringonnousua edeltäneistä ajoista asti."
-      }
+        "description": "Sukupolvien mittainen pakkanen on himmentänyt lattian valtavan safiirikäärmeen ympäriltä. Suomut ovat edelleen kirkkaat. Niihin vangittu valo kiiltää sinisen pinnan alla. Käärme on asuttanut kammiota vuosikausia ja puolustaa sitä jäätävällä puremallaan ja hyisellä henkäyksellään.",
+        "minimum": "Tämä valtava käärme makasi kerällä Kartholvin jäisissä syvyyksissä jo ennen ensimmäistä auringonnousua."
+      },
+      "partitive": "muinaista safiirikäärmettä",
+      "illative": "muinaiseen safiirikäärmeeseen",
+      "genitive": "muinaisen safiirikäärmeen"
     },
     "192": {
       "name": "Peikkovartija",
-      "description": "Vain suurimmat ja sitkeimmät peikot valitaan Angbandin ylipäällikön Gothmogin henkivartijoiksi. Hellittämättä sotaan koulutettuina ne kantavat alhaalla taottuja haarniskoja ja kiven murskaavia aseita. Vain kuolema pysäyttää ne.",
+      "description": "Vain suurimmat ja sitkeimmät peikot valitaan Angbandin ylipäällikön Gothmogin henkivartijoiksi. Niitä on harjoitettu sotaan säälimättä. Ne kantavat syvyyksien pajoissa taottuja haarniskoja ja aseita, jotka murskaavat kiveä. Vain kuolema pysäyttää ne.",
       "minimum": "Peikko Gothmogin henkivartiostosta.",
       "emberfall": {
-        "description": "Levyhaarniska tekee valtavasta peikosta liikkuvan sulun. Valtionhoitajan sisävartiostoon valittuna se on oppinut taistelemaan kivusta huolimatta. Raskas ase ajaa vihollisia taaksepäin samalla kun haavat sulkeutuvat paksussa nahassa metallin alla.",
+        "description": "Levyhaarniska tekee valtavasta peikosta liikkuvan muurin. Valtionhoitajan sisävartiostossa se on oppinut taistelemaan kivusta huolimatta. Raskas ase ajaa vihollisia taaksepäin samalla kun haavat kuroutuvat umpeen metallin alla paksussa nahassa.",
         "minimum": "Peikko Korravin henkivartiostosta."
-      }
+      },
+      "partitive": "peikkovartijaa",
+      "illative": "peikkovartijaan",
+      "genitive": "peikkovartijan"
     },
     "193": {
       "name": "Vampyyri",
-      "description": "Painajaismainen olento pimeydessä asuvien Sauronin palvelijoiden, vampyyrien, suvusta. Lepakonsiivet kantavat sitä ääneti saleissa. Purema imee uhreista sekä voiman että elinvoiman.",
-      "minimum": "Painajaismainen olento pimeydessä asuvien Sauronin palvelijoiden, vampyyrien, suvusta.",
+      "description": "Painajaismainen vampyyri, yksi pimeydessä asuvista Sauronin palvelijoista. Lepakonsiivet kantavat sitä ääneti saleissa. Purema imee uhreista sekä voiman että elinvoiman.",
+      "minimum": "Painajaismainen vampyyri, yksi pimeydessä asuvista Sauronin palvelijoista.",
       "emberfall": {
         "description": "Vampyyri liitää käytävää pitkin tummilla nahkasiivillä. Kynnet voivat avata pitkiä haavoja, mutta nälkäinen katse pysyy kurkussa. Purema heikentää saaliin voimaa ja kuntoa.",
-        "minimum": "Painajaismainen olento pimeydessä asuvien Sarethin palvelijoiden, vampyyrien, suvusta."
-      }
+        "minimum": "Painajaismainen vampyyri, yksi pimeydessä asuvista Sarethin palvelijoista."
+      },
+      "partitive": "vampyyria",
+      "illative": "vampyyriin",
+      "genitive": "vampyyrin"
     },
     "194": {
       "name": "Nimetön olento",
       "description": "»Kaukana, kaukana kääpiöiden syvimpien kaivosten alla nimettömät olennot kalvavat maailmaa…» Valtavan toukan tavoin se syö tiensä maan juurten läpi.",
       "minimum": "Valtava toukkamainen nimetön olento.",
       "emberfall": {
-        "description": "Valtava vaalea toukka työntyy kiven läpi lihasten aaltoillessa. Happo liukastaa ruumiin ja syövyttää painon murskaamia pintoja. Pehmeän lihan haavat sulkeutuvat päämäärättömän kaivamisen viedessä toukan uusiin kammioihin."
-      }
+        "description": "Valtava vaalea toukka työntyy kiven läpi lihasten aaltoillessa. Sen ruumista peittää liukas happo, joka syövyttää kaikkea toukan painon alle murskautuvaa. Haavat umpeutuvat pehmeässä lihassa samalla kun toukka kaivaa umpimähkään tietään uusiin kammioihin."
+      },
+      "partitive": "nimetöntä olentoa",
+      "illative": "nimettömään olentoon",
+      "genitive": "nimettömän olennon"
     },
     "195": {
       "name": "Smaug Kultainen",
-      "description": "Jopa ahneeseen sukuunsa nähden poikkeuksellisen ahnas tulilohikäärme Smaug hamstraa jo Morgothin omista holveista varastettuja aarteita. Nuoren, kunnianhimoisen lohikäärmeen kultaiset suomut hohtavat pimeässä sen katsellessa kaikkea, minkä se uskoo oikeastaan kuuluvan itselleen. Aikanaan siitä voi kasvaa todellinen kauhu, mutta jo nyt se on tappava vihollinen.",
+      "description": "Tulilohikäärme Smaug on ahneudessaan vailla vertaa jopa oman sukunsa joukossa. Jo nyt se kasaa itselleen Morgothin omista holveista varastettuja aarteita. Nuoren, kunnianhimoisen lohikäärmeen kultaiset suomut hohtavat pimeässä, kun se katselee kaikkea sitä, mikä sille sen mielestä oikeuden mukaan kuuluu. Aikanaan siitä voi kasvaa todellinen kauhu, mutta jo nyt se on tappava vihollinen.",
       "minimum": "Varastettuja aarteita keräävä tulilohikäärme.",
       "emberfall": {
         "name": "Ravaz Kultainen",
-        "description": "Ravazin kultasuomuissa näkyvät aarrekammion ahtaiden tuuletuskanavien naarmut. Hylättyjen korttelien kolikoista ja heloista hän on koonnut säihkyvän pesän. Siivekäs lohikäärme puolustaa omaansa tulella ja katseella, joka sumentaa ajatukset tai sitoo varkaan avuttomaksi."
-      }
+        "description": "Ravazin kultasuomuihin on tullut naarmuja, kun se on ahtautunut aarrekammion tuuletuskanaviin. Hylätyistä kortteleista keräämistään kolikoista ja heloista se on koonnut säihkyvän pesän. Siivekäs lohikäärme puolustaa omaansa tulella ja katseella, joka sumentaa ajatukset tai jähmettää varkaan avuttomaksi.",
+        "partitive": "Ravaz Kultaista",
+        "illative": "Ravaz Kultaiseen",
+        "genitive": "Ravaz Kultaisen"
+      },
+      "partitive": "Smaug Kultaista",
+      "illative": "Smaug Kultaiseen",
+      "genitive": "Smaug Kultaisen"
     },
     "196": {
       "name": "Maeglin, Gondolinin pettäjä",
@@ -907,33 +1315,48 @@
       "minimum": "Maeglin, pimentohaltia Eölin ja Gondolinin Aredhelin poika, kohosi korkealle kuningas Turgonin neuvostossa.",
       "emberfall": {
         "name": "Ossresar, Asterin laiturin pettäjä",
-        "description": "Ossresar suunnitteli Asterin laiturin tarkastusovet ja myi myöhemmin avainten jäljennökset valtionhoitajan asiamiehille. Palkkiona oli paikka holvissa, missä jokainen käytävä muistuttaa lukon arvosta. Hän viiltää julman tarkasti ja iskee heti takaisin, jos vastustaja lyö ohi.",
-        "minimum": "Ossresar, pimentohaltia Zavrekin ja Asterin laiturin Peryan poika, kohosi korkealle kuningas Darsenin neuvostossa."
-      }
+        "description": "Ossresar suunnitteli Asterin laiturin tarkastusovet ja myi myöhemmin avainten jäljennökset valtionhoitajan asiamiehille. Palkakseen hän sai paikan holvissa, jossa jokainen käytävä muistuttaa häntä lukon arvosta. Hän viiltää julman tarkasti ja iskee heti takaisin, jos vastustaja lyö ohi.",
+        "minimum": "Ossresar, pimentohaltia Zavrekin ja Asterin laiturin Peryan poika, kohosi korkealle kuningas Darsenin neuvostossa.",
+        "partitive": "Ossresaria",
+        "illative": "Ossresariin",
+        "genitive": "Ossresarin"
+      },
+      "partitive": "Maeglinia",
+      "illative": "Maegliniin",
+      "genitive": "Maeglinin"
     },
     "201": {
       "name": "Muinainen rubiinikäärme",
-      "description": "Maailman nuoruudesta asti Angbandin pätsien lämmössä valtavaksi kasvaneen käärmeen rubiinisuomut hehkuvat kuin sisältä valaistuina. Sieraimista kiemurtelee savua. Sen säteilemä kuumuus tekee hengittämisestä tuskaa.",
+      "description": "Käärme on lämmitellyt Angbandin pätseissä maailman nuoruudesta asti ja kasvanut valtavaksi. Sen rubiinisuomut hehkuvat kuin sisältä valaistuina. Sieraimista kiemurtelee savua. Pedosta hohkaava kuumuus tekee hengittämisestä tuskaa.",
       "minimum": "Muinainen rubiinisuomuinen käärme.",
       "emberfall": {
         "description": "Savu kiemurtelee valtavan käärmeen hehkuvien rubiinisuomujen välisissä raoissa. Vuosia se on kasvanut uunikanavien kuumuudessa, jota muut karttavat. Polttava purema ja syvät tulenhenkäykset tekevät leveiden kieppien lähestymisestä vaarallista."
-      }
+      },
+      "partitive": "muinaista rubiinikäärmettä",
+      "illative": "muinaiseen rubiinikäärmeeseen",
+      "genitive": "muinaisen rubiinikäärmeen"
     },
     "202": {
       "name": "Suuri kylmälohikäärme",
       "description": "Valtavan suuri muinainen kylmälohikäärme, yhtä tappava ilman urulókien tultakin. Lumoava katse voi jähmettää saaliin paikoilleen. Kynnet ja hampaat ovat surmanneet lukemattomia sotureita. Vuosisatojen pimeys on hionut sen viekkauden kuolevaisten käsityskyvyn tuolle puolen.",
       "minimum": "Valtavan suuri muinainen kylmälohikäärme.",
       "emberfall": {
-        "description": "Suunnaton lohikäärme vartioi liikkeidensä sileäksi hiomaa kammiota. Aika on terävöittänyt viekkautta, kynsiä ja hampaita. Kylmää kärsivällisyyttä vastaa katse, joka hajottaa ajatukset, täyttää mielen kauhulla tai sitoo uhrin paikoilleen."
-      }
+        "description": "Suunnaton lohikäärme vartioi kammiota, jonka se on kulkiessaan hionut sileäksi. Aika on teroittanut niin sen älyä kuin kynsiä ja hampaitakin. Yhtä kylmä kuin sen kärsivällisyys on sen katse, joka sekoittaa ajatukset, täyttää mielen kauhulla tai jähmettää uhrin paikoilleen."
+      },
+      "partitive": "suurta kylmälohikäärmettä",
+      "illative": "suureen kylmälohikäärmeeseen",
+      "genitive": "suuren kylmälohikäärmeen"
     },
     "203": {
       "name": "Hiljainen vartija",
-      "description": "Ne olivat kuin valtavia hahmoja valtaistuimilla. Kullakin oli kolme yhteen kasvanutta ruumista ja kolme päätä, jotka katsoivat ulos, sisään ja portin poikki. Jokaisella päällä oli korppikotkan kasvot. Suurilla polvilla lepäsivät kynsimäiset kädet. Ne näyttivät valtavista kivipaasista veistetyiltä, liikkumattomilta mutta tietoisilta. Niissä asui hirvittävä pahan valppauden henki. Ne tunnistivat vihollisen. Näkyvänä tai näkymättömänä kukaan ei päässyt huomaamatta ohi. Ne estäisivät niin sisäänpääsyn kuin paonkin.",
+      "description": "Ne olivat kuin valtavia hahmoja valtaistuimilla. Kullakin oli kolme yhteen kasvanutta ruumista ja kolme päätä. Yksi katsoi ulos, toinen sisään, kolmas poikki porttikäytävän. Päillä oli korppikotkan kasvot, ja suurilla polvilla lepäsivät kynsimäiset kädet. Ne näyttivät valtavista kivipaasista veistetyiltä ja pysyivät liikkumatta. Silti ne tiesivät. Niissä asui jokin hirvittävä henki, paha ja alati valpas. Ne tunsivat vihollisen. Kukaan ei päässyt huomaamatta ohi, näkyvä sen enempää kuin näkymätönkään. Ne estäisivät hänen tiensä sisään ja hänen pakonsa ulos.",
       "minimum": "Hiljainen hahmo valtaistuimella.",
       "emberfall": {
-        "description": "Kolme yhteen kasvanutta kiviruumista istuu kynnyksellä, koukkukasvot eri tulosuuntiin käännettyinä. Kynsikkäät kädet lepäävät yhteisillä polvilla. Vartija ei koskaan nouse istuimeltaan, mutta veistoksessa asuu hirvittävä tietoisuus valmiina kirkaisemaan vieraan tullessa näkyviin."
-      }
+        "description": "Kolme yhteen kasvanutta kiviruumista istuu kynnyksellä, koukkunokkaiset kasvot kukin eri suuntaan kääntyneinä. Kynsikkäät kädet lepäävät yhteisillä polvilla. Vartija ei koskaan nouse istuimeltaan, mutta veistoksessa asuu hirvittävä tietoisuus. Vieraan tullessa näkyviin se on valmiina kirkaisemaan."
+      },
+      "partitive": "hiljaista vartijaa",
+      "illative": "hiljaiseen vartijaan",
+      "genitive": "hiljaisen vartijan"
     },
     "204": {
       "name": "Gwathrauko",
@@ -941,36 +1364,57 @@
       "minimum": "Langennut varjon henki.",
       "emberfall": {
         "name": "Varjovainaja",
-        "description": "Varjovainaja kerääntyy hylätyn pimennyssuojan ääriviivoihin. Pinnassa ei ole heijastusta, vain liikkuvan pimeyden syvyys. Pimeys haavoittaa osuessaan, mutta voimakas valo syö epävakaata hahmoa."
-      }
+        "description": "Varjovainaja hahmottuu hylätyn pimennyssuojan ympärille. Sen pinnasta ei heijastu mitään. Näkyy vain syvyyksiin asti liikkuvaa pimeyttä, joka haavoittaa kaikkea, mihin osuu. Voimakas valo syö epävakaata hahmoa.",
+        "partitive": "varjovainajaa",
+        "illative": "varjovainajaan",
+        "genitive": "varjovainajan"
+      },
+      "partitive": "gwathraukoa",
+      "illative": "gwathraukoon",
+      "genitive": "gwathraukon"
     },
     "205": {
       "name": "Draugluin, ihmissusien kantaisä",
-      "description": "Morgoth kasvatti kaikkien ihmissusien kantaisän Draugluinin Angbandin kuiluissa ja antoi sen Sauronille susijoukkojen päälliköksi. Ihmissusien saarella se asui lajinsa suurimpana ja kauheimpana, kunnes Valinorin Huan kukisti sen. Kuolema ei kauan pidellyt Mustan Ruhtinaan palvelijaa. Taas se vaanii näissä saleissa.",
+      "description": "Morgoth kasvatti kaikkien ihmissusien kantaisän Draugluinin Angbandin kuiluissa ja antoi sen Sauronille susijoukkojen päälliköksi. Ihmissusien saarella se asui lajinsa suurimpana ja kauheimpana, kunnes Valinorin Huan kukisti sen. Kuolema ei kauan pidellyt Mustan ruhtinaan palvelijaa. Taas se vaanii näissä saleissa.",
       "minimum": "Ihmissusien kantaisä.",
       "emberfall": {
         "name": "Grozhak, ihmissusien kantaisä",
-        "description": "Holvissa yritettiin sitoa koulutettuja vartijoita metsästävien petojen ruumiisiin. Grozhak oli koeolennoista suurin. Hän mursi tarhan ovet ja otti eloonjääneen lauman komentoonsa. Pitkät kynnet ja myrkkyhampaat suojaavat valtaa. Hän on viekas kuin ihminen, eikä häneltä pääse turvaan käytävilläkään."
-      }
+        "description": "Holvissa yritettiin sitoa koulutettuja vartijoita metsästävien petojen ruumiisiin. Grozhak oli koeolennoista suurin. Hän mursi tarhan ovet ja otti eloonjääneen lauman komentoonsa. Pitkät kynnet ja myrkkyhampaat suojaavat valtaa. Hän on viekas kuin ihminen, eikä häneltä pääse turvaan käytävilläkään.",
+        "partitive": "Grozhakia",
+        "illative": "Grozhakiin",
+        "genitive": "Grozhakin"
+      },
+      "partitive": "Draugluinia",
+      "illative": "Draugluiniin",
+      "genitive": "Draugluinin"
     },
     "206": {
       "name": "Vallach, äkkiliekin balrog",
-      "description": "Vallach kuului balrogeihin, jotka syöksyivät esiin Dagor Bragollachissa, äkkiliekin taistelussa, kun tulivirrat syöksyivät Thangorodrimilta. Valtava tulen ja varjon hahmo liikkuu kauhistuttavan nopeasti. Tulikirves niittää kaikki tielle osuvat ennen kuin nämä ehtivät nostaa aseensa. Hänen hillitön vihansa saattaa kerran viedä hänet ja kultaisen ruhtinaan yhteiseen tuhoon.",
+      "description": "Vallach kuului balrogeihin, jotka syöksyivät esiin Dagor Bragollachissa, äkkiliekin taistelussa, kun tulivirrat vyöryivät Thangorodrimilta. Valtava tulen ja varjon hahmo liikkuu kauhistuttavan nopeasti. Tulikirves niittää kaikki tielle osuvat ennen kuin nämä ehtivät nostaa aseensa. Hänen hillitön vihansa saattaa kerran viedä hänet ja kultaisen ruhtinaan yhteiseen tuhoon.",
       "minimum": "Vallach, äkkiliekin balrog.",
       "emberfall": {
         "name": "Verrusk, äkkiliekin hiilloshirviö",
         "description": "Verrusk joutui lieskahdukseen, joka tuhosi eteläisten uunien ohjauslaitteet. Hiilloshirviö liikkuu yhä yhtä kiireesti kuin koneenkäyttäjä, joka yrittää estää järjestelmän romahduksen. Palava kirves ja aseita sieppaava ruoska raivaavat tietä tehtävään, joka ei koskaan valmistu.",
-        "minimum": "Verrusk, äkkiliekin hiilloshirviö."
-      }
+        "minimum": "Verrusk, äkkiliekin hiilloshirviö.",
+        "partitive": "Verruskia",
+        "illative": "Verruskiin",
+        "genitive": "Verruskin"
+      },
+      "partitive": "Vallachia",
+      "illative": "Vallachiin",
+      "genitive": "Vallachin"
     },
     "211": {
       "name": "Muinainen hämähäkki",
-      "description": "Yksi Ungoliant Hämäryydenkutojan vanhimmista elävistä jälkeläisistä on kasvanut lukemattomien vuosien aikana valtavaksi ja viekkaaksi. Turvonneesta ruumiista tippuu niin vahvaa myrkkyä, että lohikäärmeetkin pelkäävät puremaa. Se on vaaninut pimeydessä jo ensimmäistä auringonnousua edeltäneistä ajoista asti.",
+      "description": "Tämä muinainen hämähäkki on Ungoliant Hämäryydenkutojan vanhimpia elossa olevia jälkeläisiä. Aikojen saatossa se on kasvanut valtavaksi ja viekkaaksi. Sen turvonneesta ruumiista tippuu niin vahvaa myrkkyä, että lohikäärmeetkin pelkäävät sen puremaa. Jo ennen Auringon ensimmäistä nousua se väijyi pimeydessä.",
       "minimum": "Muinainen hämähäkki Ungoliantin suvusta.",
       "emberfall": {
-        "description": "Muinaisen hämähäkin takaruumis hipoo lattiaa sen siirtäessä valtavaa painoaan. Metsästysvuodet opettivat kärsivällisyyttä ja kapean tuloreitin arvon. Hampaille kertyy sakeaa myrkkyä, ja vahva ruumis voi murtaa reviirin halkaisevan oven.",
+        "description": "Muinaisen hämähäkin liikkuessa sen raskas takaruumis hipoo lattiaa. Pitkät saalistusvuodet ovat opettaneet sille kärsivällisyyttä ja sen, mikä etu ahtaasta tuloreitistä on väijyjälle. Hampaille kertyy sakeaa myrkkyä. Jos reviirin poikki osuu ovi, hämähäkillä on voimaa murtaa se.",
         "minimum": "Muinainen hämähäkki Uzzaran suvusta."
-      }
+      },
+      "partitive": "muinaista hämähäkkiä",
+      "illative": "muinaiseen hämähäkkiin",
+      "genitive": "muinaisen hämähäkin"
     },
     "212": {
       "name": "Muinainen smaragdikäärme",
@@ -978,15 +1422,21 @@
       "minimum": "Valtava smaragdisuomuinen käärme.",
       "emberfall": {
         "description": "Myrkyllinen hengitys vyöryy valtavan smaragdikäärmeen edellä. Kirkkaat suomut ovat paksuuntuneet vuotavan puhdistamon vieressä. Sekä hampaat että höyry uhkaavat elävää lihaa, kun käärme itse liikkuu vapaasti myrkkyjen keskellä."
-      }
+      },
+      "partitive": "muinaista smaragdikäärmettä",
+      "illative": "muinaiseen smaragdikäärmeeseen",
+      "genitive": "muinaisen smaragdikäärmeen"
     },
     "213": {
       "name": "Vampyyriruhtinas",
       "description": "Muinainen mahtava vampyyri, sulava ja kauhea. Kenties se palveli itse Thuringwethiliä ennen tämän kukistumista. Mustat silmät näkevät kaiken elävän saaliina. Kosketus imee itse elämän.",
       "minimum": "Muinainen mahtava vampyyri, sulava ja kauhea.",
       "emberfall": {
-        "description": "Vampyyriruhtinaan hillityn sulavista liikkeistä näkee, että se on tottunut kuuliaisuuteen. Siivet taittuvat kuin juhlaviitta paljastaen pitkät tarkat kynnet. Purema heikentää uhrin kaikkia ominaisuuksia, vaikka tämä olisi kuinka vahva ja kirkasjärkinen."
-      }
+        "description": "Vampyyriruhtinas liikkuu hillityn sulavasti kuin ainakin se, jota on totuttu tottelemaan. Siivet taittuvat kuin juhlaviitta ja paljastavat pitkät, tarkasti iskevät kynnet. Purema heikentää uhrin kaikkia ominaisuuksia, vaikka tämä olisi kuinka vahva ja kirkasjärkinen."
+      },
+      "partitive": "vampyyriruhtinasta",
+      "illative": "vampyyriruhtinaaseen",
+      "genitive": "vampyyriruhtinaan"
     },
     "214": {
       "name": "Dagorhir, haltioiden turma",
@@ -994,8 +1444,14 @@
       "minimum": "Valtava rautaan puettu peikko.",
       "emberfall": {
         "name": "Drazken, haltioiden turma",
-        "description": "Drazken johti työryhmiä, jotka keräsivät raskasta kalustoa tulvan alle jääneistä kortteleista. Rautalevyt peittävät peikon valtavan ruumiin. Sen vasara tehtiin irrottamaan heloja kivestä. Nyt hän johtaa haarniskoituja vartijoita alasaleissa ja ajaa vihollisia taakse iskuilla, joita harva kestää paikoillaan."
-      }
+        "description": "Drazken johti työryhmiä, jotka keräsivät raskasta kalustoa tulvan alle jääneistä kortteleista. Rautalevyt peittävät peikon valtavan ruumiin. Hänen vasaransa tehtiin takomaan heloja irti kivestä. Nyt hän johtaa haarniskoituja vartijoita alasaleissa ja ajaa vihollisia taaksepäin iskuilla, joiden voimasta harva pysyy jaloillaan.",
+        "partitive": "Drazkenia",
+        "illative": "Drazkeniin",
+        "genitive": "Drazkenin"
+      },
+      "partitive": "Dagorhiria",
+      "illative": "Dagorhiriin",
+      "genitive": "Dagorhirin"
     },
     "215": {
       "name": "Gostir, kauhunkatse",
@@ -1003,17 +1459,26 @@
       "minimum": "Gostir, pohjoisen kylmälohikäärme.",
       "emberfall": {
         "name": "Ozhar, kauhunkatse",
-        "description": "Ozhar oppi vahtimaan varaston ovia jäähdytysaltaan viereisestä kammiosta. Suuri lohikäärme tuskin liikkuu ennen kuin tunkeilija kohtaa sen silmät. Katse hämmentää, kauhistuttaa ja sitoo saaliin antaen pitkille kynsille ja repiville hampaille aikaa ratkaista taistelu.",
-        "minimum": "Ozhar, pohjoisen kylmälohikäärme."
-      }
+        "description": "Ozhar oppi vahtimaan varaston ovia jäähdytysaltaan viereisestä kammiosta. Suuri lohikäärme tuskin liikahtaa ennen kuin tunkeilija kohtaa sen katseen. Se sekoittaa saaliin pään, täyttää sen kauhulla ja jähmettää sen paikoilleen. Pitkillä kynsillä ja repivillä hampailla on aikaa tehdä tehtävänsä.",
+        "minimum": "Ozhar, pohjoisen kylmälohikäärme.",
+        "partitive": "Ozharia",
+        "illative": "Ozhariin",
+        "genitive": "Ozharin"
+      },
+      "partitive": "Gostiria",
+      "illative": "Gostiriin",
+      "genitive": "Gostirin"
     },
     "221": {
       "name": "Muinainen ametistikäärme",
       "description": "Pimeys takertuu tähän muinaiseen käärmeeseen kuin elävä käärinliina. Ametistisuomut tuntuvat juovan syvyyksiin yltävän vähäisen valon. Varjot syvenevät sen kulkiessa. Tarkkasilmäisenkin on vaikea erottaa hahmoa ennen kuin hampaat jo iskeytyvät sinuun.",
       "minimum": "Pimeys takertuu tähän muinaiseen käärmeeseen kuin elävä käärinliina.",
       "emberfall": {
-        "description": "Ikä on tummentanut käärmeen ametistisuomut lähes mustiksi. Pää kohoaa varjojen pesästä paljastaen kurkkuun kerääntyvän voiman tummentamat hampaat. Sekä purema että hengitys kantavat tuota tuskallista pimeyttä ulospäin."
-      }
+        "description": "Ikä on tummentanut käärmeen ametistisuomut lähes mustiksi. Se nostaa päänsä varjojen pesästä. Kurkkuun kerääntyvä voima tummentaa sen paljastamat hampaat. Samaa piinaavaa pimeyttä on niin puremassa kuin henkäyksessäkin."
+      },
+      "partitive": "muinaista ametistikäärmettä",
+      "illative": "muinaiseen ametistikäärmeeseen",
+      "genitive": "muinaisen ametistikäärmeen"
     },
     "222": {
       "name": "Suuri tulilohikäärme",
@@ -1022,7 +1487,10 @@
       "emberfall": {
         "description": "Valtava tulilohikäärme makaa vuosien uunikuumuuden mustuttaman aarteen päällä. Hehkuvat suomut liikkuvat vahvojen raajojen yllä sen noustessa. Katse voi jähmettää tunkeilijan tai ajaa tämän paniikkiin. Sitten seuraavat tulivirta ja polttavat hampaat.",
         "minimum": "Mahtava ahjolohikäärme, Kartholvin tulilohikäärme, joka on kasvanut valtavaksi ja kauheaksi vuosisatojen teurastuksissa."
-      }
+      },
+      "partitive": "suurta tulilohikäärmettä",
+      "illative": "suureen tulilohikäärmeeseen",
+      "genitive": "suuren tulilohikäärmeen"
     },
     "223": {
       "name": "Hithrauko",
@@ -1030,9 +1498,15 @@
       "minimum": "Sumun rauko.",
       "emberfall": {
         "name": "Sumuvainaja",
-        "description": "Sumuvainaja tihkuu ruumiittomana suljetun oven läpi. Se syntyi pettäneen höyrysuojan ympärille ja kantaa yhä kammion vaarallisia jäämiä. Näkymättömään usvaan joutuvat hukkuvat eläviin, eksyttäviin näkyihin.",
-        "minimum": "Sumusta syntynyt vainaja."
-      }
+        "description": "Sumuvainaja tihkuu aineettomana suljetun oven läpi. Se syntyi pettäneen höyrysuojan ympärille ja kantaa yhä mukanaan kammion vaarallisia jäämiä. Kun näkymätön usva kietoutuu uhrin ympärille, tämän mieli täyttyy elävistä, sekavista näyistä.",
+        "minimum": "Sumusta syntynyt vainaja.",
+        "partitive": "sumuvainajaa",
+        "illative": "sumuvainajaan",
+        "genitive": "sumuvainajan"
+      },
+      "partitive": "hithraukoa",
+      "illative": "hithraukoon",
+      "genitive": "hithraukon"
     },
     "224": {
       "name": "Lukitari, pimeyden hämähäkki",
@@ -1040,9 +1514,15 @@
       "minimum": "Hirviömäinen hämähäkki, Ungoliantin lapsi.",
       "emberfall": {
         "name": "Trevethor, pimeyden hämähäkki",
-        "description": "Trevethor valtasi tulvan laskettua pimeän huoltokammion ja sulki tuloreitit vanhalla silkillä. Suuri hämähäkki odottaa pitkään hiljaa arvokasta saalista. Purema tekee uhreista avuttomia. Kirkas valo ärsyttää syvän piilopaikan vartijaa.",
-        "minimum": "Hirviömäinen hämähäkki, Uzzaran lapsi."
-      }
+        "description": "Trevethor valtasi tulvan laskettua pimeän huoltokammion ja sulki tuloreitit vanhalla seitillä. Suuri hämähäkki jaksaa odottaa ääneti, kunnes kohdalle osuu vaivan arvoinen saalis. Purema tekee uhrin avuttomaksi. Kirkas valo ärsyttää syvän piilopaikan vartijaa.",
+        "minimum": "Hirviömäinen hämähäkki, Uzzaran lapsi.",
+        "partitive": "Trevethoria",
+        "illative": "Trevethoriin",
+        "genitive": "Trevethorin"
+      },
+      "partitive": "Lukitaria",
+      "illative": "Lukitariin",
+      "genitive": "Lukitarin"
     },
     "225": {
       "name": "Lungorthin, balrogien herra",
@@ -1051,43 +1531,67 @@
       "emberfall": {
         "name": "Kharvek, hiilloshirviöiden herra",
         "description": "Kharvek komentaa tulikammion jäljellä olevia vartijoita. Pätsin kuumuus vyöryy hiilloshirviön suuresta haarniskasta ja kerääntyy kurkkuun ennen purkautumistaan liekkeinä. Palava ase ja koukkuruoska jättävät lähelle tulevalle hyökkääjälle niukasti tilaa.",
-        "minimum": "Vain Korrav on hiilloshirviöiden joukossa Kharvekia ylempänä, ja Kharvek komentaa itse Kartholvin vartiostoa."
-      }
+        "minimum": "Vain Korrav on hiilloshirviöiden joukossa Kharvekia ylempänä, ja Kharvek komentaa itse Kartholvin vartiostoa.",
+        "partitive": "hiilloshirviöiden herraa Kharvekia",
+        "illative": "hiilloshirviöiden herraan Kharvekiin",
+        "genitive": "hiilloshirviöiden herran Kharvekin"
+      },
+      "partitive": "balrogien herraa Lungorthinia",
+      "illative": "balrogien herraan Lungorthiniin",
+      "genitive": "balrogien herran Lungorthinin"
     },
     "231": {
       "name": "Muinainen adamanttikäärme",
       "description": "Suurista käärmeistä mahtavinta suojaavat adamanttisuomut, joita kuolevaisen takoma terä ei leikkaa. Sateenkaaren värit vaihtuvat kyljissä, kun se syöksee vuoroin tulta, kylmää, myrkkyä ja varjoa. Sen sanotaan olevan yhtä vanha kuin Angband.",
       "minimum": "Suuri adamanttisuomuinen käärme.",
       "emberfall": {
-        "description": "Suunnattoman käärmeen suomut muodostavat kovien väripintojen mosaiikin. Se on selvinnyt koneen vaihtelevasta kuumuudesta, pakkasesta ja kemikaalivuodoista ja kantaa vaaroja hengityksessään. Tuli, kylmä, myrkky ja pimeys purkautuvat vuorollaan samasta voimakkaasta kidasta."
-      }
+        "description": "Suunnattoman käärmeen suomut ovat kuin kovista värikkäistä kivistä koottu mosaiikki. Se on kestänyt koneen kuumuutta, pakkasta ja kemikaalivuotoja. Nyt sen omassa hengityksessä piilevät samat vaarat. Samasta valtavasta kidasta purkautuu vuoroin tulta, kylmää, myrkkyä ja pimeyttä."
+      },
+      "partitive": "muinaista adamanttikäärmettä",
+      "illative": "muinaiseen adamanttikäärmeeseen",
+      "genitive": "muinaisen adamanttikäärmeen"
     },
     "232": {
       "name": "Hellittämätön kauhu",
-      "description": "Et arvaa, mikä on voinut luoda sinua kohti laahustavan olennon, jos olento on oikea sana. Se näyttää ahmivan jatkuvasti itseään käymättä silti pienemmäksi. Miten sellaisen voisi surmata?",
+      "description": "Et osaa kuvitellakaan, mikä olisi voinut luoda sinua kohti laahustavan olennon – jos sitä voi olennoksi kutsua. Se näyttää ahmivan lakkaamatta itseään kutistumatta silti lainkaan. Miten sellaisen voisi surmata?",
       "minimum": "Tunnistamaton kauhu.",
       "emberfall": {
-        "description": "Hellittämätön kauhu pureskelee omaa ruumistaan edetessään. Revitty liha kasvaa heti hampaiden jäljessä takaisin. Myrkkypurema ja ympärillä riippuva kauhu tekevät itseään ahmivan massan lähestymisestä vaarallista."
-      }
+        "description": "Hellittämätön kauhu pureskelee omaa ruumistaan edetessään. Tuskin hampaat ovat repäisseet palan irti, kun liha on jo kasvanut takaisin. Myrkyllisen pureman ja ympärillä väijyvän kauhun tähden tuota itseään ahmivaa massaa on vaarallista lähestyä."
+      },
+      "partitive": "hellittämätöntä kauhua",
+      "illative": "hellittämättömään kauhuun",
+      "genitive": "hellittämättömän kauhun"
     },
     "233": {
       "name": "Ancalagon Musta",
-      "description": "Angbandin kuiluista tuli siivekkäitä lohikäärmeitä, jollaisia ei ennen ollut nähty. Niin äkillinen ja tuhoisa oli tuon kauhean laivaston hyökkäys, että valarin sotajoukko perääntyi, sillä lohikäärmeiden mukana tuli valtava ukkonen, salamointi ja tulimyrsky.",
+      "description": "Angbandin kuiluista syöksyivät siivekkäät lohikäärmeet, jollaisia ei ennen ollut nähty. Niin äkisti ja tuhoisasti iski tuo hirvittävä laivasto, että valarin sotajoukon oli väistyttävä. Lohikäärmeet tulivat ukkosen jylistessä, salamoiden leimussa ja tulimyrskyn keskellä.",
       "minimum": "Suunnaton siivekäs lohikäärme.",
       "emberfall": {
         "name": "Vorrakash Musta",
-        "description": "Vorrakash pesii kuilussa, johon sääkoneen suurimmat paineiskut ennen purkautuivat. Valtavat tummat siivet kantavat lohikäärmeen aukosta romahtavan purjeneulomon rytinällä. Tuli virtaa kidasta, ja aarteeseen kuuluu kaupunginporttia suuremmista koneista raahattuja heloja."
-      }
+        "description": "Vorrakash pesii kuilussa, johon sääkoneen suurimmat paineiskut ennen purkautuivat. Kun lohikäärme lennähtää aukosta valtavin tummin siivin, kuuluu rytinä kuin kokonainen purjeneulomo romahtaisi. Sen kidasta virtaa tulta. Sen aarteiden joukossa on heloja, jotka se on raahannut tänne kaupunginporttia suuremmista koneista.",
+        "partitive": "Vorrakash Mustaa",
+        "illative": "Vorrakash Mustaan",
+        "genitive": "Vorrakash Mustan"
+      },
+      "partitive": "Ancalagon Mustaa",
+      "illative": "Ancalagon Mustaan",
+      "genitive": "Ancalagon Mustan"
     },
     "234": {
       "name": "Thuringwethil, vampyyriviestinviejä",
-      "description": "Thuringwethil, Salaisen varjon nainen, kuljettaa viestejä Tol-in-Gaurhothin Sauronin ja Angbandin Morgothin välillä. Vampyyreista mahtavin kantaa rautaväkäsistä lepakonnahkaa, joka antaa lentokyvyn. Kauneus kätkee kauhean nälän. Kynnet ovat repineet auki monen hänen viehätykseensä luottaneen kurkun.",
+      "description": "Thuringwethil, Salaisen varjon nainen, kuljettaa viestejä Tol-in-Gaurhothin Sauronin ja Angbandin Morgothin välillä. Hän on vampyyreista mahtavin. Rautaväkäsillä reunustettu lepakonnahka antaa hänelle lentokyvyn. Kauneutensa taakse hän kätkee kauhean nälän. Moni on luottanut hänen viehkeään hahmoonsa ja tuntenut kynsien repivän kurkkunsa auki.",
       "minimum": "Sauronin ja Morgothin viestejä kuljettava vampyyri.",
       "emberfall": {
         "name": "Nerezza, vampyyriviestinviejä",
         "description": "Nerezza kuljetti ennen sinetöityjä ohjeita koneen valvomoiden ja vuorovesikaupunkien välillä. Vampyyrin yllä ovat yhä hänen virkaansa kuuluvat rautaväkäsin varustetut siipivaljaat. Kohtelias ilme kätkee nälän. Jos kohtaaminen kääntyy hänelle epäedulliseksi, sen ratkaisevat terävät kynnet ja uhrin kaikkia ominaisuuksia heikentävä purema.",
-        "minimum": "Sarethin ja Varkeshin viestejä kuljettava vampyyri."
-      }
+        "minimum": "Sarethin ja Varkeshin viestejä kuljettava vampyyri.",
+        "partitive": "Nerezzaa",
+        "illative": "Nerezzaan",
+        "genitive": "Nerezzan"
+      },
+      "partitive": "Thuringwethilia",
+      "illative": "Thuringwethiliin",
+      "genitive": "Thuringwethilin"
     },
     "241": {
       "name": "Gothmog, balrogien ylipäällikkö",
@@ -1096,17 +1600,29 @@
       "emberfall": {
         "name": "Korrav, hiilloshirviöiden ylipäällikkö",
         "description": "Korrav johti valtionhoitajan pelastusryhmiä ennen kuin niistä tuli armeija. Vuosikymmenet koneen vieressä ovat kärventäneet hiillospäällikön haarniskan. Palavalla aseellaan ja aseita sieppaavalla ruoskallaan hän toteuttaa viimeistä hyväksymäänsä käskyä. Sisäholvi on pidettävä hallussa, kävi sen ulkopuolella miten hyvänsä.",
-        "minimum": "Korrav, hiilloshirviöiden herra, on Kartholvin ylipäällikkö ja Varkeshin sotajoukkojen marsalkka."
-      }
+        "minimum": "Korrav, hiilloshirviöiden herra, on Kartholvin ylipäällikkö ja Varkeshin sotajoukkojen marsalkka.",
+        "partitive": "hiilloshirviöiden ylipäällikköä Korravia",
+        "illative": "hiilloshirviöiden ylipäällikköön Korraviin",
+        "genitive": "hiilloshirviöiden ylipäällikön Korravin"
+      },
+      "partitive": "balrogien ylipäällikköä Gothmogia",
+      "illative": "balrogien ylipäällikköön Gothmogiin",
+      "genitive": "balrogien ylipäällikön Gothmogin"
     },
     "242": {
       "name": "Ungoliant, Hämäryydenkutoja",
-      "description": "Kammottava henki ulommasta pimeydestä, nyt hirviömäisen suuren hämähäkin hahmossa. Valottomuuden pilvi ympäröi sitä, sillä se juo kaiken elävän valon turvonneeseen ruumiiseensa ja kutoo sen takaisin tukahduttavaksi pimeydeksi. Sen nälkä on pohjaton ja loputon. Sanotaan, että äärimmäisessä nälässään se lopulta ahmii itsensäkin.",
+      "description": "Kammottava henki ulommasta pimeydestä, nyt hirviömäisen suuren hämähäkin hahmossa. Sitä ympäröi Valottomuuden pilvi, sillä se juo kaiken elävän valon turvonneeseen ruumiiseensa ja kutoo siitä tukahduttavaa pimeyttä. Sen nälällä ei ole pohjaa eikä loppua. Sanotaan, että viimein, kun nälkä käy sietämättömäksi, se ahmii itsensäkin.",
       "minimum": "Kammottava henki ulommasta pimeydestä, nyt hirviömäisen suuren hämähäkin hahmossa.",
       "emberfall": {
         "name": "Uzzara, Hämäryydenkutoja",
-        "description": "Tulvan jälkeen Uzzara löysi ravintoa hylättyjen suodatuskammioiden pimeydestä ja kasvoi jätteiden keskellä valtavaksi. Turvonnut ruumis rasittaa hämähäkin raskaita jalkoja. Myrkky kostuttaa suunnattomat hampaat ja tukahduttava musta henkäys vyöryy jokaista tulijaa kohti."
-      }
+        "description": "Tulvan jälkeen Uzzara löysi ravintoa hylättyjen suodatuskammioiden pimeydestä ja kasvoi jätteiden keskellä valtavaksi. Turvonnut ruumis rasittaa hämähäkin raskaita jalkoja. Myrkky kostuttaa suunnattomat hampaat ja tukahduttava musta henkäys vyöryy jokaista tulijaa kohti.",
+        "partitive": "Uzzara Hämäryydenkutojaa",
+        "illative": "Uzzara Hämäryydenkutojaan",
+        "genitive": "Uzzara Hämäryydenkutojan"
+      },
+      "partitive": "Ungoliant Hämäryydenkutojaa",
+      "illative": "Ungoliant Hämäryydenkutojaan",
+      "genitive": "Ungoliant Hämäryydenkutojan"
     },
     "243": {
       "name": "Glaurung Harhauttaja",
@@ -1114,125 +1630,221 @@
       "minimum": "Suuri lohikäärme, joka tunnetaan Harhauttajana.",
       "emberfall": {
         "name": "Drazhul Harhauttaja",
-        "description": "Drazhul valtasi koneen sulan aineen poistokanavat ja teki niiden kuumuudesta reviirinsä sydämen. Kultasuomut peittävät raskaan siivettömän ruumiin. Liikkumattomissa silmissä välähtää terävä äly. Liekit ja polttavat hampaat ovat pelottavia, mutta kyky hämmentää, kauhistuttaa ja sitoa saalis tekee harkinnasta rohkeuden veroista."
-      }
+        "description": "Drazhul valtasi kanavat, joita pitkin sula aines poistui koneesta. Niiden kuumuudessa on hänen reviirinsä sydän. Kultasuomut peittävät raskaan, siivettömän ruumiin. Liikkumattomissa silmissä välähtää terävä äly. Liekkejä ja polttavia hampaita on syytä pelätä. Drazhul osaa myös sekoittaa saaliinsa pään, kauhistuttaa sen tai jähmettää sen paikoilleen. Häntä vastaan tarvitaan harkintaa yhtä paljon kuin rohkeutta.",
+        "partitive": "Drazhul Harhauttajaa",
+        "illative": "Drazhul Harhauttajaan",
+        "genitive": "Drazhul Harhauttajan"
+      },
+      "partitive": "Glaurung Harhauttajaa",
+      "illative": "Glaurung Harhauttajaan",
+      "genitive": "Glaurung Harhauttajan"
     },
     "244": {
       "name": "Gorthaur, Morgothin palvelija",
-      "description": "Gorthaur Julma, Morgothin palvelijoista mahtavin, oli kerran Aulën maia ennen kuin Melkorin valta vietteli hänet. Ihmissusien valtias ja Tol-in-Gaurhothin herra on mahtava velho. Hän voi ottaa monta hahmoa. Nyt hän on valtava susi, jota vain Draugluin on mahtavampi. Silmissä palaa Aurinkoa vanhempi pahuus.",
+      "description": "Gorthaur Julma, Morgothin palvelijoista mahtavin, kuului Aulën maiariin ennen kuin Melkorin valta vietteli hänet. Ihmissusien valtias ja Tol-in-Gaurhothin herra on pelottavan väkevä velho. Hän voi ottaa monta hahmoa. Nyt hän on valtava susi, ja susista vain Draugluin on häntä mahtavampi. Hänen silmissään palaa Aurinkoa vanhempi pahuus.",
       "minimum": "Morgothin ylin palvelija, entinen Aulën maia.",
       "emberfall": {
         "name": "Sareth, Varkeshin palvelija",
-        "description": "Sareth johti muistinsidontakokeita ennen kuin siirsi mielensä suureen metsästyssuteen. Myrkkyhampaat ja vahvat kynnet palvelevat menetelmän kehittänyttä älyä. Hän voi sitoa vihollisen avuttomaksi. Pakottavan laulun voima kumpuaa kurista, jonka hän määräsi koehenkilöilleen.",
-        "minimum": "Varkeshin ylin palvelija, entinen Korrenin konevartija."
-      }
+        "description": "Sareth johti kokeita, joissa muistoja sidottiin vieraisiin ruumiisiin, kunnes hän siirsi oman mielensä suureen metsästyssuteen. Nyt myrkkyhampaat ja vahvat kynnet palvelevat menetelmän kehittänyttä älyä. Hän voi jähmettää vihollisen avuttomaksi. Hänen laulussaan on sama pakottava voima kuin kurissa, johon hän aikoinaan alisti koehenkilönsä.",
+        "minimum": "Varkeshin ylin palvelija, entinen Korrenin konevartija.",
+        "partitive": "Varkeshin palvelijaa Sarethia",
+        "illative": "Varkeshin palvelijaan Sarethiin",
+        "genitive": "Varkeshin palvelijan Sarethin"
+      },
+      "partitive": "Morgothin palvelijaa Gorthauria",
+      "illative": "Morgothin palvelijaan Gorthauriin",
+      "genitive": "Morgothin palvelijan Gorthaurin"
     },
     "245": {
       "name": "Lentävä kylmälohikäärme",
-      "description": "Ancalagonin siivekkään suvun kalpea jälkeläinen, kylmälohikäärme, kiitää pimeydessä valtavin valkoisin siivin. Leukojen reunoille kertyy huurretta. Kurkusta syöksyvä hyinen myrsky jäädyttää varjoon jäävän kiven ja lihan.",
-      "minimum": "Ancalagonin siivekkään suvun kalpea jälkeläinen, kylmälohikäärme, kiitää pimeydessä valtavin valkoisin siivin.",
+      "description": "Tämä kalpea kylmälohikäärme polveutuu Ancalagonin siivekkäästä poikueesta ja kiitää pimeydessä valtavin valkoisin siivin. Leukojen reunoille kertyy huurretta. Kurkusta syöksyvä hyinen myrsky jäädyttää kaiken pedon varjoon jäävän, niin kiven kuin lihankin.",
+      "minimum": "Tämä kalpea kylmälohikäärme polveutuu Ancalagonin siivekkäästä poikueesta ja kiitää pimeydessä valtavin valkoisin siivin.",
       "emberfall": {
         "description": "Valtavat valkoiset siivet kantavat kylmälohikäärmettä korkealla pimeydessä. Leukojen reunoille kertyy huurretta ennen jäisen myrskyn purkautumista. Kynnet ja repivä purema suojaavat lentoreitin alaista maata. Kalpea nahka kestää kylmää paljon paremmin kuin kuumuutta.",
-        "minimum": "Vorrakashin siivekkään suvun kalpea jälkeläinen, kylmälohikäärme, kiitää pimeydessä valtavin valkoisin siivin."
-      }
+        "minimum": "Tämä kalpea kylmälohikäärme polveutuu Vorrakashin siivekkäästä poikueesta ja kiitää pimeydessä valtavin valkoisin siivin."
+      },
+      "partitive": "lentävää kylmälohikäärmettä",
+      "illative": "lentävään kylmälohikäärmeeseen",
+      "genitive": "lentävän kylmälohikäärmeen"
     },
     "246": {
       "name": "Lentävä tulilohikäärme",
-      "description": "Ancalagonin mukana Angbandista ensin syöksyneiden lohikäärmeiden punasiipinen jälkeläinen, suurempi ja nopeampi kuin alla ryömivät urulókit. Kuumuus väreilee hehkuvien suomujen yllä. Holveista syöksyessään se syöksee yhtenäisen, pätsinkuuman tulivirran.",
+      "description": "Punasiipinen lohikäärme polveutuu niistä, jotka ensimmäisinä vyöryivät Ancalagonin mukana Angbandista. Se on suurempi ja nopeampi kuin alhaalla ryömivät urulókit. Kuumuus väreilee kekäleinä hehkuvien suomujen yllä. Kun peto syöksyy alas holveista, sen kidasta ryöppyää yhtenäinen, pätsinkuuma tulivirta.",
       "minimum": "Punasiipinen lentävä lohikäärme.",
       "emberfall": {
-        "description": "Punaiset siivet levittäytyvät hiilloksenväristen suomujen ylle lohikäärmeen noustessa lattialta. Korkealla uunikuilussa nouseva kuumuus pitää pesän rauhallisena. Lennossa tuli virtaa kidasta, ja sama kuumuus elää lähestyvää hyökkääjää odottavassa puremassa."
-      }
+        "description": "Punaiset siivet levittäytyvät hiilloksenväristen suomujen ylle, kun lohikäärme kohoaa ilmaan. Se pesii korkealla uunikuilussa, jossa nouseva kuumuus takaa sille rauhan. Lennossa sen kidasta virtaa tulta. Lähelle uskaltautuva tuntee saman poltteen puremassa."
+      },
+      "partitive": "lentävää tulilohikäärmettä",
+      "illative": "lentävään tulilohikäärmeeseen",
+      "genitive": "lentävän tulilohikäärmeen"
     },
     "251": {
       "name": "Morgoth, pimeyden ruhtinas",
-      "description": "Hän on Morgoth Bauglir, Maailman Musta Vihollinen, kaikista Ardan olennoista mahtavin ja kauhein. Kerran hän oli Melkor, ainurin suurin. Ylpeys ja pahuus ovat vähentäneet hänen voimaansa, ja nyt hän raivoaa ikuisen vihan vallassa pimeällä valtaistuimellaan. Oikeassa kädessään hän kantaa Grondia, Manalan vasaraa. Rautakruunussa loistavat kolme Silmarilia polttavat otsaa tuskalla, jota hän ei kestä ja josta hän ei pääse eroon. Hän on maailman kaikkien varjojen lähde, lohikäärmeiden, örkkien ja kaiken Ilúvatarin lapsia piinaavan turmeluksen isä.",
+      "description": "Hän on Morgoth Bauglir, Maailman Musta Vihollinen, kaikista Ardan olennoista mahtavin ja kauhein. Kerran hän oli Melkor, ainurin suurin. Ylpeys ja pahuus ovat riuduttaneet hänen mahtiaan, ja nyt hän raivoaa sammumattoman vihan vallassa pimeällä valtaistuimellaan. Oikeassa kädessään hän kantaa Grondia, Manalan vasaraa. Rautakruunussa loistavat kolme Silmarilia polttavat hänen otsaansa. Tuska on sietämätön, eikä hän voi siitä luopua. Hänestä saavat alkunsa kaikki maailman varjot. Hän on lohikäärmeiden, örkkien ja kaiken Ilúvatarin lapsia piinaavan turmeluksen isä.",
       "minimum": "Hän on Morgoth Bauglir, Maailman Musta Vihollinen, kaikista Ardan olennoista mahtavin ja kauhein.",
       "emberfall": {
         "name": "Varkesh, pimeyden ruhtinas",
-        "description": "Varkesh hallitsi ennen vuorovesikaupunkeja Kartholvin alaisella sääkoneella. Koneen petettyä hän anasti viimeiset aamunsiemenet ja istutti ne Rautakruunuunsa. Hän takertuu voimakennoihin kuin takeeseen siitä, että hänen valtansa voi jatkua. Hän puristaa Turmanvasaraa, joka tehtiin rikkomaan koneen perustukset. Iskut halkaisevat kiven, käskyt lamauttavat vastarinnan. Holvi vapisee hallitsijan ympärillä, eikä hän suostu päästämään siitä irti.",
-        "minimum": "Hän on Varkesh Rautavaltias, Maailman Musta Vihollinen, kaikista Emberfallin olennoista mahtavin ja kauhein."
-      }
+        "description": "Varkesh hallitsi ennen vuorovesikaupunkeja Kartholvin alla toimivan sääkoneen avulla. Koneen petettyä hän anasti viimeiset aamunsiemenet ja istutti ne rautakruunuunsa. Hän takertuu voimakennoihin kuin takeeseen siitä, että hänen valtansa voi jatkua. Kädessään hän puristaa Turmanvasaraa, joka taottiin murskaamaan koneen perustukset. Hänen iskunsa halkaisevat kiven, hänen käskynsä lamauttavat vastarinnan. Holvi vapisee hallitsijan ympärillä, eikä hän suostu hellittämään otettaan.",
+        "minimum": "Hän on Varkesh Rautavaltias, Maailman Musta Vihollinen, kaikista Emberfallin olennoista mahtavin ja kauhein.",
+        "partitive": "pimeyden ruhtinasta Varkeshia",
+        "illative": "pimeyden ruhtinaaseen Varkeshiin",
+        "genitive": "pimeyden ruhtinaan Varkeshin"
+      },
+      "partitive": "pimeyden ruhtinasta Morgothia",
+      "illative": "pimeyden ruhtinaaseen Morgothiin",
+      "genitive": "pimeyden ruhtinaan Morgothin"
     },
     "253": {
       "name": "Carcharoth, janon kita",
-      "description": "Viimein he näkivät kaukana edessään päivän aavemaisen kajon, portin mahtavan kaaren – ja siellä odotti uusi kauhu. Kynnyksellä valppaana ja uhkaavana, silmissä uudelleen syttynyt himmeä tuli, kohosi Carcharoth, odottava tuho. Kita ammotti kuin hauta, hampaat paljaina, kieli tulessa. Heränneenä se vartioi, ettei kukaan tulisi, ei häivähtävä varjo eikä jahdattu hahmo, joka pyrki pakoon Angbandista.",
+      "description": "Viimein he näkivät etäällä päivän kalpean haamun, portin mahtavan kaaren – ja siellä odotti uusi kauhu. Kynnyksellä kohosi Carcharoth, valpas ja julma, silmissä taas himmeä tuli. Siinä odotti tuho. Kita ammotti kuin hauta, hampaat paljaina, kieli liekeissä. Herännyt peto piti vahtia, ettei kukaan pääsisi pakoon Angbandista, ei häivähtävä varjo, ei takaa-ajettu hahmo.",
       "minimum": "Angbandin portteja vartioiva jättiläissusi.",
       "emberfall": {
         "name": "Ruzzak, janon kita",
-        "description": "Ruzzak kasvatettiin vartioimaan holvin viimeistä uloskäyntiä ja oppi jahtaamaan jokaista ohi päässyttä. Valtava kita ammottaa myrkyn kostuttamien hampaiden ympärillä. Valppaassa koirassa kytee vuosien aikana patoutunut raivo. Hoitajat eivät koskaan antaneet sen itsensä kulkea vartioimastaan portista.",
-        "minimum": "Kartholvin portteja vartioiva jättiläissusi."
-      }
+        "description": "Ruzzak kasvatettiin vartioimaan holvin viimeistä uloskäyntiä, ja se oppi jahtaamaan jokaista ohi päässyttä. Ammottavassa kidassa kiiltävät myrkyn kostuttamat hampaat. Valppaassa koirassa kytee vuosien aikana patoutunut raivo. Hoitajat eivät koskaan antaneet sen itsensä kulkea vartioimastaan portista.",
+        "minimum": "Kartholvin portteja vartioiva jättiläissusi.",
+        "partitive": "Ruzzakia",
+        "illative": "Ruzzakiin",
+        "genitive": "Ruzzakin"
+      },
+      "partitive": "Carcharothia",
+      "illative": "Carcharothiin",
+      "genitive": "Carcharothin"
     },
     "260": {
       "name": "Nienna, säälin valtiatar",
-      "description": "Edessäsi seisoo Nienna, säälin valtiatar, joka suree jokaista Ardan kärsimää haavaa. Hänen kyynelensä kastelivat kuolevia Puita. Häntä kuuntelevat oppivat tuntemaan sääliä ja pysymään toivossa. Hänen vakava, lempeä katseensa lepää sinussa täynnä surua vailla epätoivoa.",
-      "minimum": "Edessäsi seisoo Nienna, säälin valtiatar, joka suree jokaista Ardan kärsimää haavaa.",
+      "description": "Edessäsi seisoo Nienna, säälin valtiatar, joka suree jokaista Ardan saamaa haavaa. Hänen kyynelensä kastelivat kuolevia Puita. Häntä kuuntelevat oppivat säälimään ja pitämään kiinni toivosta. Hänen vakava, lempeä katseensa lepää sinussa. Siinä on syvää surua, vailla epätoivoa.",
+      "minimum": "Edessäsi seisoo Nienna, säälin valtiatar, joka suree jokaista Ardan saamaa haavaa.",
       "emberfall": {
         "name": "Ilyra, säälin valtiatar",
-        "description": "Ilyra kirjaa hukkuneiden nimet purjekankaaseen sidottuun kirjaan. Vuorovesikaupunkien eloonjääneet kertovat hänelle menetyksistä, jotka ovat liian raskaita lausua ääneen. Hän odottaa tyynen veden äärellä ja kuuntelee kärsivällisesti. Hän on kantanut monta tällaista tarinaa hyvyyttään menettämättä.",
-        "minimum": "Edessäsi seisoo Ilyra, säälin valtiatar, joka suree jokaista Emberfallin kärsimää haavaa."
-      }
+        "description": "Ilyra merkitsee hukkuneiden nimet purjekankaisiin kansiin sidottuun kirjaan. Vuorovesikaupungeista eloon jääneet tulevat hänen luokseen, kun menetys on liian raskas sanoiksi pukea. Hän odottaa tyynen veden äärellä ja kuuntelee kärsivällisesti. Monta sellaista tarinaa hän on kantanut menettämättä lempeyttään.",
+        "minimum": "Edessäsi seisoo Ilyra, säälin valtiatar, joka suree jokaista Emberfallin saamaa haavaa.",
+        "partitive": "säälin valtiatarta Ilyraa",
+        "illative": "säälin valtiattareen Ilyraan",
+        "genitive": "säälin valtiattaren Ilyran"
+      },
+      "partitive": "säälin valtiatarta Niennaa",
+      "illative": "säälin valtiattareen Niennaan",
+      "genitive": "säälin valtiattaren Niennan"
     },
     "301": {
       "name": "Fëanor, noldorin suurkuningas",
       "emberfall": {
-        "name": "Caedren, lasimestarien suurkuningas"
-      }
+        "name": "Caedren, lasimestarien suurkuningas",
+        "partitive": "lasimestarien suurkuningasta Caedrenia",
+        "illative": "lasimestarien suurkuninkaaseen Caedreniin",
+        "genitive": "lasimestarien suurkuninkaan Caedrenin"
+      },
+      "partitive": "noldorin suurkuningasta Fëanoria",
+      "illative": "noldorin suurkuninkaaseen Fëanoriin",
+      "genitive": "noldorin suurkuninkaan Fëanorin"
     },
     "302": {
       "name": "Lúthien Tinúviel",
       "emberfall": {
-        "name": "Nysara"
-      }
+        "name": "Nysara",
+        "partitive": "Nysaraa",
+        "illative": "Nysaraan",
+        "genitive": "Nysaran"
+      },
+      "partitive": "Lúthien Tinúvielia",
+      "illative": "Lúthien Tinúvieliin",
+      "genitive": "Lúthien Tinúvielin"
     },
     "303": {
       "name": "Thingol, kätketty kuningas",
       "emberfall": {
-        "name": "Arveth, kätketty kuningas"
-      }
+        "name": "Arveth, kätketty kuningas",
+        "partitive": "Arvethia",
+        "illative": "Arvethiin",
+        "genitive": "Arvethin"
+      },
+      "partitive": "Thingolia",
+      "illative": "Thingoliin",
+      "genitive": "Thingolin"
     },
     "304": {
       "name": "Beren, Barahirin poika",
       "emberfall": {
-        "name": "Senvar, Havrenin poika"
-      }
+        "name": "Senvar, Havrenin poika",
+        "partitive": "Senvaria",
+        "illative": "Senvariin",
+        "genitive": "Senvarin"
+      },
+      "partitive": "Bereniä",
+      "illative": "Bereniin",
+      "genitive": "Berenin"
     },
     "305": {
       "name": "Huan, Valinorin koira",
       "emberfall": {
-        "name": "Brakken, Yläaltaan koira"
-      }
+        "name": "Brakken, Yläaltaan koira",
+        "partitive": "Brakkenia",
+        "illative": "Brakkeniin",
+        "genitive": "Brakkenin"
+      },
+      "partitive": "Huania",
+      "illative": "Huaniin",
+      "genitive": "Huanin"
     },
     "306": {
       "name": "Manwën kotka",
       "emberfall": {
-        "name": "Avelin kotka"
-      }
+        "name": "Avelin kotka",
+        "partitive": "Avelin kotkaa",
+        "illative": "Avelin kotkaan",
+        "genitive": "Avelin kotkan"
+      },
+      "partitive": "Manwën kotkaa",
+      "illative": "Manwën kotkaan",
+      "genitive": "Manwën kotkan"
     },
     "307": {
       "name": "Thorondor, kotkien kuningas",
       "emberfall": {
-        "name": "Taivaanvartija Orrik, kotkien kuningas"
-      }
+        "name": "Taivaanvartija Orrik, kotkien kuningas",
+        "partitive": "taivaanvartija Orrikia",
+        "illative": "taivaanvartija Orrikiin",
+        "genitive": "taivaanvartija Orrikin"
+      },
+      "partitive": "kotkien kuningasta Thorondoria",
+      "illative": "kotkien kuninkaaseen Thorondoriin",
+      "genitive": "kotkien kuninkaan Thorondorin"
     },
     "308": {
       "name": "Entti",
       "emberfall": {
-        "name": "Juurivartija"
-      }
+        "name": "Juurivartija",
+        "partitive": "juurivartijaa",
+        "illative": "juurivartijaan",
+        "genitive": "juurivartijan"
+      },
+      "partitive": "enttiä",
+      "illative": "enttiin",
+      "genitive": "entin"
     },
     "309": {
       "name": "Entvaimo",
       "emberfall": {
-        "name": "Juuriemo"
-      }
+        "name": "Juuriemo",
+        "partitive": "juuriemoa",
+        "illative": "juuriemoon",
+        "genitive": "juuriemon"
+      },
+      "partitive": "entvaimoa",
+      "illative": "entvaimoon",
+      "genitive": "entvaimon"
     },
     "320": {
       "name": "Manwë, Ardan hengen herra",
       "emberfall": {
-        "name": "Avel, Emberfallin hengen herra"
-      }
+        "name": "Avel, Emberfallin hengen herra",
+        "partitive": "Avelia",
+        "illative": "Aveliin",
+        "genitive": "Avelin"
+      },
+      "partitive": "Manwëa",
+      "illative": "Manwëen",
+      "genitive": "Manwën"
     },
     "321": {
       "name": "Varda, tähtien valtiatar",
@@ -1240,111 +1852,204 @@
       "minimum": "Tähtien valo kerääntyy tähtien valtiattaren ympärille.",
       "emberfall": {
         "name": "Solen, tähtien valtiatar",
-        "description": "Solen säilyttää sääinsinöörien jäljelle jääneitä tähtikarttoja ja vertaa niiden merkintöjä taivaaseen kapeasta kattoaukosta. Kalpea valo kerääntyy hänen työnsä ympärille. Hän tarkkailee sinua kärsivällisesti ja puntaroi, mitä kysyisi ensin."
-      }
+        "description": "Solen vaalii sääinsinööreiltä säilyneitä tähtikarttoja. Hän tähyää taivaalle kapeasta kattoaukosta ja tarkistaa karttojen merkintöjä. Kalpea valo lankeaa hänen työlleen. Hän tarkastelee sinua kärsivällisesti ja puntaroi, mitä kysyisi ensin.",
+        "partitive": "tähtien valtiatarta Solenia",
+        "illative": "tähtien valtiattareen Soleniin",
+        "genitive": "tähtien valtiattaren Solenin"
+      },
+      "partitive": "tähtien valtiatarta Vardaa",
+      "illative": "tähtien valtiattareen Vardaan",
+      "genitive": "tähtien valtiattaren Vardan"
     },
     "322": {
       "name": "Ulmo, vesien herra",
       "emberfall": {
-        "name": "Ossan, vesien herra"
-      }
+        "name": "Ossan, vesien herra",
+        "partitive": "vesien herraa Ossania",
+        "illative": "vesien herraan Ossaniin",
+        "genitive": "vesien herran Ossanin"
+      },
+      "partitive": "vesien herraa Ulmoa",
+      "illative": "vesien herraan Ulmoon",
+      "genitive": "vesien herran Ulmon"
     },
     "323": {
       "name": "Aulë Seppä",
       "emberfall": {
-        "name": "Korren Seppä"
-      }
+        "name": "Korren Seppä",
+        "partitive": "Korren Seppää",
+        "illative": "Korren Seppään",
+        "genitive": "Korren Sepän"
+      },
+      "partitive": "Aulë Seppää",
+      "illative": "Aulë Seppään",
+      "genitive": "Aulë Sepän"
     },
     "324": {
       "name": "Yavanna, hedelmien antaja",
       "emberfall": {
-        "name": "Thessa, hedelmien antaja"
-      }
+        "name": "Thessa, hedelmien antaja",
+        "partitive": "hedelmien antajaa Thessaa",
+        "illative": "hedelmien antajaan Thessaan",
+        "genitive": "hedelmien antajan Thessan"
+      },
+      "partitive": "hedelmien antajaa Yavannaa",
+      "illative": "hedelmien antajaan Yavannaan",
+      "genitive": "hedelmien antajan Yavannan"
     },
     "325": {
       "name": "Mandos, valarin tuomari",
       "emberfall": {
-        "name": "Nareth, yhdeksän vartijan tuomari"
-      }
+        "name": "Nareth, yhdeksän vartijan tuomari",
+        "partitive": "yhdeksän vartijan tuomaria Narethia",
+        "illative": "yhdeksän vartijan tuomariin Narethiin",
+        "genitive": "yhdeksän vartijan tuomarin Narethin"
+      },
+      "partitive": "valarin tuomaria Mandosia",
+      "illative": "valarin tuomariin Mandosiin",
+      "genitive": "valarin tuomarin Mandosin"
     },
     "326": {
       "name": "Vairë Kutoja",
       "emberfall": {
-        "name": "Ilyra Kutoja"
-      }
+        "name": "Ilyra Kutoja",
+        "partitive": "Ilyra Kutojaa",
+        "illative": "Ilyra Kutojaan",
+        "genitive": "Ilyra Kutojan"
+      },
+      "partitive": "Vairë Kutojaa",
+      "illative": "Vairë Kutojaan",
+      "genitive": "Vairë Kutojan"
     },
     "327": {
       "name": "Lórien, unien valtias",
       "emberfall": {
-        "name": "Nareth, unien valtias"
-      }
+        "name": "Nareth, unien valtias",
+        "partitive": "unien valtiasta Narethia",
+        "illative": "unien valtiaaseen Narethiin",
+        "genitive": "unien valtiaan Narethin"
+      },
+      "partitive": "unien valtiasta Lórienia",
+      "illative": "unien valtiaaseen Lórieniin",
+      "genitive": "unien valtiaan Lórienin"
     },
     "328": {
       "name": "Este Parantaja",
       "emberfall": {
-        "name": "Ilyra Parantaja"
-      }
+        "name": "Ilyra Parantaja",
+        "partitive": "Ilyra Parantajaa",
+        "illative": "Ilyra Parantajaan",
+        "genitive": "Ilyra Parantajan"
+      },
+      "partitive": "Este Parantajaa",
+      "illative": "Este Parantajaan",
+      "genitive": "Este Parantajan"
     },
     "329": {
       "name": "Nienna, surun valtiatar",
       "emberfall": {
-        "name": "Ilyra, surun valtiatar"
-      }
+        "name": "Ilyra, surun valtiatar",
+        "partitive": "surun valtiatarta Ilyraa",
+        "illative": "surun valtiattareen Ilyraan",
+        "genitive": "surun valtiattaren Ilyran"
+      },
+      "partitive": "surun valtiatarta Niennaa",
+      "illative": "surun valtiattareen Niennaan",
+      "genitive": "surun valtiattaren Niennan"
     },
     "330": {
       "name": "Tulkas Urhea",
       "emberfall": {
-        "name": "Drevan Urhea"
-      }
+        "name": "Drevan Urhea",
+        "partitive": "Drevan Urheaa",
+        "illative": "Drevan Urheaan",
+        "genitive": "Drevan Urhean"
+      },
+      "partitive": "Tulkas Urheaa",
+      "illative": "Tulkas Urheaan",
+      "genitive": "Tulkas Urhean"
     },
     "331": {
       "name": "Nessa Tanssija",
       "emberfall": {
-        "name": "Veylan Tanssija"
-      }
+        "name": "Veylan Tanssija",
+        "partitive": "Veylan Tanssijaa",
+        "illative": "Veylan Tanssijaan",
+        "genitive": "Veylan Tanssijan"
+      },
+      "partitive": "Nessa Tanssijaa",
+      "illative": "Nessa Tanssijaan",
+      "genitive": "Nessa Tanssijan"
     },
     "332": {
       "name": "Oromë, metsien herra",
-      "description": "Edessäsi seisoo Oromë Suuri, metsien herra, valarin metsästäjä, joka maailman nuoruudessa jahtasi Morgothin hirviöitä tähtien valossa. Kaikki julmat olennot pelkäävät häntä. Hänen Valaróma-torvensa kaiku on kauhu jokaiselle pimeyden palvelijalle.",
+      "description": "Edessäsi seisoo Oromë Suuri, metsien herra ja valarin metsästäjä, joka maailman nuoruudessa jahtasi Morgothin hirviöitä tähtien valossa. Kaikki julmat olennot pelkäävät häntä. Hänen torvensa Valaróman kaiku kauhistuttaa jokaista pimeyden palvelijaa.",
       "minimum": "Oromë, metsien herra.",
       "emberfall": {
         "name": "Veylan, metsien herra",
-        "description": "Veylan kartoitti metsiä, jotka valtasivat takaisin hylätyt kastelutiet, ja oppi erottamaan petojen jäljet pakolaisten jäljistä. Vanha metsästystorvi lepää vieressä. Hän odottaa rauhallisena pelokkaita kulkijoita kotiin saattaneen oppaan hiljaisella arvovallalla.",
-        "minimum": "Veylan, metsien herra."
-      }
+        "description": "Veylan kartoitti hylätyille kasteluteille levinneitä metsiä ja oppi erottamaan petojen jäljet pakolaisten jäljistä. Vanha metsästystorvi lepää hänen vierellään. Hän odottaa rauhallisena. Hänessä on sen oppaan hiljaista arvovaltaa, joka on saattanut pelästyneitä matkalaisia kotiin.",
+        "minimum": "Veylan, metsien herra.",
+        "partitive": "metsien herraa Veylania",
+        "illative": "metsien herraan Veylaniin",
+        "genitive": "metsien herran Veylanin"
+      },
+      "partitive": "metsien herraa Oromëa",
+      "illative": "metsien herraan Oromëen",
+      "genitive": "metsien herran Oromën"
     },
     "333": {
       "name": "Vana, ikinuori",
       "emberfall": {
-        "name": "Thessa, ikinuori"
-      }
+        "name": "Thessa, ikinuori",
+        "partitive": "Thessa Ikinuorta",
+        "illative": "Thessa Ikinuoreen",
+        "genitive": "Thessa Ikinuoren"
+      },
+      "partitive": "Vana Ikinuorta",
+      "illative": "Vana Ikinuoreen",
+      "genitive": "Vana Ikinuoren"
     },
     "401": {
       "name": "Melkor, Ardan laillinen herra",
-      "description": "Hohtavan valkoiseen pukeutuneena hän näyttää toivon ja voiman majakalta tässä langenneessa maailmassa.",
-      "minimum": "Hohtavan valkoiseen pukeutuneena hän näyttää toivon ja voiman majakalta tässä langenneessa maailmassa.",
+      "description": "Hohtavan valkeassa asussaan hän näyttää säteilevän toivoa ja voimaa tähän langenneeseen maailmaan.",
+      "minimum": "Hohtavan valkeassa asussaan hän näyttää säteilevän toivoa ja voimaa tähän langenneeseen maailmaan..",
       "emberfall": {
         "name": "Varkesh, Emberfallin laillinen herra",
-        "description": "Valkoisessa juhla-asussa Varkesh muistuttaa vanhojen avustusjulisteiden kuvernööriä. Tyyni ilme kuuluu vuosiin, jolloin lupaus hallitusta sateesta saattoi vielä voittaa kaupungin luottamuksen. Virheettömässä kankaassa ei näy jälkeäkään tulvineista alakortteleista.",
-        "minimum": "Valkoisessa juhla-asussa Varkesh muistuttaa vanhojen avustusjulisteiden kuvernööriä."
-      }
+        "description": "Valkoisessa juhla-asussaan Varkesh muistuttaa vanhojen avustusjulisteiden kuvernööriä. Tyyni ilme on perua ajoilta, jolloin kaupungin luottamuksen saattoi vielä voittaa lupaamalla säännellä sateita. Tahrattomassa kankaassa ei näy jälkeäkään tulvan alle jääneistä alakortteleista.",
+        "minimum": "Valkoisessa juhla-asussaan Varkesh muistuttaa vanhojen avustusjulisteiden kuvernööriä.",
+        "partitive": "Emberfallin laillista herraa Varkeshia",
+        "illative": "Emberfallin lailliseen herraan Varkeshiin",
+        "genitive": "Emberfallin laillisen herran Varkeshin"
+      },
+      "partitive": "Melkoria",
+      "illative": "Melkoriin",
+      "genitive": "Melkorin"
     },
     "402": {
       "name": "Vihreä suuri lohikäärme",
       "description": "Valtava vihreäsuomuinen ruumis lepää kerällä keskeneräisen tarinan jäänteiden keskellä. Vanhimmalle lehdelle on merkitty kaksi sanaa korjattaviksi. Lohikäärmettä vastalause ei näytä liikuttavan. Kynnet ovat jättäneet kiveen syvät uurteet, mutta hauraat kääröt niiden alla ovat koskemattomia.",
       "minimum": "Valtava vihreäsuomuinen ruumis lepää kerällä keskeneräisen tarinan jäänteiden keskellä.",
       "emberfall": {
-        "description": "Suuri vihreä lohikäärme lepää keskeneräisten huoltoraporttinippujen välissä. Kynnet ovat kyntäneet kiveä jättäen hauraat arkit ehjiksi. Se katselee vieraita kuin arkistonhoitaja, joka on alkanut pitää koko kokoelmaa omana aarteenaan."
-      }
+        "description": "Suuri vihreä lohikäärme lepää keskeneräisten huoltoraporttien keskellä. Sen kynnet ovat kyntäneet kiveen uurteita, mutta nippuihin sidotut hauraat arkit ovat säilyneet ehjinä. Se tarkkailee vieraita yhtä omistushaluisesti kuin arkistonhoitaja, jolle kokoelmasta on tullut henkilökohtainen aarre."
+      },
+      "partitive": "vihreää suurta lohikäärmettä",
+      "illative": "vihreään suureen lohikäärmeeseen",
+      "genitive": "vihreän suuren lohikäärmeen"
     },
     "403": {
       "name": "Ringwion, kalpea terä",
-      "description": "Huurre seuraa hänen kapean teränsä särmää. Ikivanhalla kärsivällisyydellä hän tarkkailee käsiäsi eikä väisty ennen kuin isket. Sitten kalpea teräs liikahtaa.",
+      "description": "Huurre juoksee pitkin hänen kapean teränsä särmää. Ikivanhalla kärsivällisyydellä hän tarkkailee käsiäsi eikä väisty ennen kuin isket. Sitten kalpea teräs liikahtaa.",
       "minimum": "Kapeaa terää kantava hahmo.",
       "emberfall": {
         "name": "Nerzek, kalpea terä",
-        "description": "Nerzek opetti kaksintaistelua jäähdytysvartijoille ennen näiden palautussiteiden pettämistä. Huurre seuraa kapeaa terää. Hän tutkii vastustajan käsiä yhä keskittyneemmin valmiina vastaamaan hätäiseen iskuun kylmällä teräksellä."
-      }
+        "description": "Nerzek opetti jäähdytysvartijoille kaksintaistelua ennen kuin näiden paluusiteet pettivät. Huurre juoksee pitkin kapeaa terää. Hän keskittyy yhä tiiviimmin vastustajan käsiin ja odottaa tilaisuutta vastata hätäiseen iskuun kylmällä teräksellä.",
+        "partitive": "Nerzekiä",
+        "illative": "Nerzekiin",
+        "genitive": "Nerzekin"
+      },
+      "partitive": "Ringwionia",
+      "illative": "Ringwioniin",
+      "genitive": "Ringwionin"
     },
     "404": {
       "name": "Helcamo, kuura",
@@ -1352,17 +2057,29 @@
       "minimum": "Paksu kuura peittää hänen hartioitaan.",
       "emberfall": {
         "name": "Pakkasvartija Vekk, kuura",
-        "description": "Pakkasvartija Vekk sulki alemmat jäähdytyskammiot koneen petettyä. Kuura peittää nyt hänen hartiansa ja särkyneet ovet, joita hän yhä puolustaa. Ase kantaa syvää kylmyyttä, ja jokaisella tasaisella hengityksellä ilmaan jää hidastava käsky."
-      }
+        "description": "Pakkasvartija Vekk sulki alemmat jäähdytyskammiot koneen petettyä. Kuura peittää nyt hänen hartiansa ja särkyneet ovet, joita hän yhä puolustaa. Hänen aseestaan huokuu hyytävä kylmyys. Hengitys on tasaista, ja jokaisella henkäyksellä ilmaan jää leijumaan askelia hidastava käsky.",
+        "partitive": "pakkasvartija Vekkiä",
+        "illative": "pakkasvartija Vekkiin",
+        "genitive": "pakkasvartija Vekkin"
+      },
+      "partitive": "Helcamoa",
+      "illative": "Helcamoon",
+      "genitive": "Helcamon"
     },
     "405": {
       "name": "Lhamthanc, haarakieli",
-      "description": "Ruskeat siivet avautuvat varastetun tavaran yllä. Kidasta ei karkaa savua, vain haarautunut kieli ja pahuuden kuiskaus. Vartijat hylkäsivät kammion kauan sitten. Se, minkä he täällä kasvattivat, vartioi yhä ovea.",
+      "description": "Ruskeat siivet avautuvat varastetun tavaran yllä. Kidasta ei nouse savua. Sieltä vilahtaa vain haarakieli ja kuuluu ilkeä kuiskaus. Vartijat hylkäsivät kammion kauan sitten. Se, minkä he täällä kasvattivat, vartioi yhä ovea.",
       "minimum": "Ruskeat siivet avautuvat varastetun tavaran yllä.",
       "emberfall": {
         "name": "Veshrek, haarakieli",
-        "description": "Veshrek pakeni kasvatuskammioista hoitajien hylättyä holvin. Ruskeat siivet avautuvat varastettujen varusteiden yllä ja haarakieli maistelee ilmaa aarteen takana. Hän ei syökse tulta. Kynnet, hampaat ja levottomuutta herättävä olemus saavat tunkeilijat katumaan löytöään."
-      }
+        "description": "Veshrek pakeni kasvatuskammioista hoitajien hylättyä holvin. Ruskeat siivet avautuvat varastettujen varusteiden yllä ja haarakieli maistelee ilmaa aarteen takana. Hän ei syökse tulta. Kynnet, hampaat ja levottomuutta herättävä olemus saavat tunkeilijat katumaan löytöään.",
+        "partitive": "Veshrekiä",
+        "illative": "Veshrekiin",
+        "genitive": "Veshrekin"
+      },
+      "partitive": "Lhamthancia",
+      "illative": "Lhamthanciin",
+      "genitive": "Lhamthancin"
     },
     "406": {
       "name": "Angacirca, orjien niittäjä",
@@ -1370,8 +2087,14 @@
       "minimum": "Tumman kypärän alta katsovat örkin kasvot, mutta niiden takainen pahuus on örkkejä vanhempaa.",
       "emberfall": {
         "name": "Razhven, orjien niittäjä",
-        "description": "Razhvenilla on yllään vanginvartijan haarniska. Hänen ruumistaan asuttaa jokin, joka ei ole niin kuolevainen kuin kasvoista voisi päätellä. Hän piti työkiintiöt voimassa kaivosmiesten alkaessa kadota. Sisäänpäin kaartuva terä avaa syviä haavoja, sieppaa aseita ja tekee ympärillä kulkemisesta vaarallista."
-      }
+        "description": "Razhvenilla on yllään vanginvartijan haarniska. Hänen ruumistaan asuttaa jokin, joka ei ole niin kuolevainen kuin kasvoista voisi päätellä. Hän piti työkiintiöt ennallaan silloinkin, kun kaivosmiehiä alkoi kadota. Sisäänpäin kaartuva terä repii syviä haavoja ja sieppaa aseita. Sen ulottuvilla on vaarallista liikkua.",
+        "partitive": "Razhvenia",
+        "illative": "Razhveniin",
+        "genitive": "Razhvenin"
+      },
+      "partitive": "Angacircaa",
+      "illative": "Angacircaan",
+      "genitive": "Angacircan"
     },
     "407": {
       "name": "Langon, kiitävä airut",
@@ -1379,8 +2102,14 @@
       "minimum": "Viitta liehuu hänen takanaan, vaikka ilma on tyyni.",
       "emberfall": {
         "name": "Jasken, kiitävä airut",
-        "description": "Jasken vei kiireellisiä viestejä koneen suljettuja käytäviä pitkin. Airut kiitää yhä syvempiin laitoksiin viitta paljaan miekan ympärillä liehuen. Ovet hidastavat tuskin lainkaan ja läpitunkeva huuto voi täyttää hiljaisen käytävän hälytyksellä hetkessä."
-      }
+        "description": "Jasken vei kiireellisiä viestejä koneen suljettuja käytäviä pitkin. Airut kiitää yhä syvemmälle laitokseen, viitta paljaan miekan ympärillä liehuen. Ovet hidastavat häntä tuskin lainkaan. Yksi läpitunkeva huuto, ja hälytys kiirii pitkin äsken vielä hiljaista käytävää.",
+        "partitive": "Jaskenia",
+        "illative": "Jaskeniin",
+        "genitive": "Jaskenin"
+      },
+      "partitive": "Langonia",
+      "illative": "Langoniin",
+      "genitive": "Langonin"
     },
     "408": {
       "name": "Dúron, valottomien teiden vartija",
@@ -1388,8 +2117,14 @@
       "minimum": "Hahmo seisoo erillään seinästä, mutta sen varjo yhtyy jokaiseen ympäröivään varjoon.",
       "emberfall": {
         "name": "Nurvek, valottomien teiden vartija",
-        "description": "Nurvek huolsi pimeitä tarkastusreittejä, joilla koneen hehku pilasi herkät mittaukset. Vartijan hahmo sulautuu nyt varjoihin, livahtaa ovien läpi ja vastustajan suojauksen ohi. Väistön jälkeen pimeys iskee odottamattomasta suunnasta."
-      }
+        "description": "Nurvek huolsi pimeitä tarkastusreittejä, joilla koneen hehku pilasi herkät mittaukset. Vartijan hahmo sulautuu nyt varjoihin, livahtaa ovien läpi ja vastustajan suojauksen ohi. Väistön jälkeen pimeys iskee odottamattomasta suunnasta.",
+        "partitive": "Nurvekia",
+        "illative": "Nurvekiin",
+        "genitive": "Nurvekin"
+      },
+      "partitive": "Dúronia",
+      "illative": "Dúroniin",
+      "genitive": "Dúronin"
     },
     "409": {
       "name": "Fankil, riidan kylväjä",
@@ -1397,8 +2132,14 @@
       "minimum": "Puna ja kulta koristavat yhä lähettilään tummaa asua.",
       "emberfall": {
         "name": "Kezhvar, riidan kylväjä",
-        "description": "Kezhvar neuvotteli työsopimuksia punakultaisessa virkapuvussa. Hän puhuu yhä kuin vakuuttava lupaus voisi palauttaa kaupungit ja sovittaa jokaisen kiistan. Sanat herättävät lähivartijoissa rohkeutta tai vastustajassa kauhua. Hänen tarjoustaan tehostaa iskuun valmis ase."
-      }
+        "description": "Kezhvar neuvotteli työsopimuksista punakultaisessa virkapuvussaan. Hän puhuu yhä kuin yksi vakuuttava lupaus voisi nostaa kaupungit jaloilleen ja sovittaa jokaisen kiistan. Hänen sanansa valavat lähistön vartijoihin rohkeutta tai herättävät vastustajassa kauhua. Tarjousta tehostaa iskuun valmis ase.",
+        "partitive": "Kezhvaria",
+        "illative": "Kezhvariin",
+        "genitive": "Kezhvarin"
+      },
+      "partitive": "Fankilia",
+      "illative": "Fankiliin",
+      "genitive": "Fankilin"
     },
     "410": {
       "name": "Ondotur, haudattu herra",
@@ -1406,8 +2147,14 @@
       "minimum": "Kaatuneelta pylväältä näyttänyt hahmo nousee lattialta.",
       "emberfall": {
         "name": "Dorvakk, haudattu herra",
-        "description": "Dorvakk sidottiin perustuksiin pitämään koneen alatuet linjassa. Kaatunut pylväs kohoaa haudatun herran kulkiessa ja ehjiltä kivikasvoilta varisee pölyä. Seinät väistyvät ja suuret iskut järisyttävät maata ympärillä."
-      }
+        "description": "Dorvakk sidottiin perustuksiin pitämään koneen alatuet suorassa. Siellä, missä haudattu herra nyt kulkee, kohoaa kaatunut pylväs. Särkymättömiltä kivikasvoilta varisee pölyä. Seinät väistyvät hänen tieltään, ja hänen mahtavat iskunsa järisyttävät maata.",
+        "partitive": "Dorvakkia",
+        "illative": "Dorvakkiin",
+        "genitive": "Dorvakkin"
+      },
+      "partitive": "Ondoturia",
+      "illative": "Ondoturiin",
+      "genitive": "Ondoturin"
     },
     "411": {
       "name": "Nambatur, Grondin pajan vartija",
@@ -1415,8 +2162,14 @@
       "minimum": "Kalpeat kädet sulkeutuvat valtavan vasaran varren ympärille.",
       "emberfall": {
         "name": "Brannok, Turmanvasaran pajan vartija",
-        "description": "Brannok takoi varatyökaluja koneen raskaimpiin töihin, myös valtionhoitajan suuren vasaran. Kalpeat kädet sulkeutuvat toisen raskaan aseen ympärille vuosien arpeuttaman alasimen vieressä. Pajan vartija suojelee yhä tulta ja jakelee murskaavia iskuja jokaiselle, joka keskeyttää hänet kesken työn."
-      }
+        "description": "Brannok takoi koneen raskaimpiin töihin uusia työkaluja särkyneiden tilalle. Niihin kuului valtionhoitajan suuri vasara. Vuosien uurteille takoman alasimen vieressä kalpeat kädet sulkeutuvat toisen raskaan aseen ympärille. Pajan vartija varjelee yhä tulta ja lyö murskaavalla voimalla jokaista, joka häiritsee hänen keskeneräistä työtään.",
+        "partitive": "Turmanvasaran pajan vartijaa Brannokia",
+        "illative": "Turmanvasaran pajan vartijaan Brannokiin",
+        "genitive": "Turmanvasaran pajan vartijan Brannokin"
+      },
+      "partitive": "Grondin pajan vartijaa Nambaturia",
+      "illative": "Grondin pajan vartijaan Nambaturiin",
+      "genitive": "Grondin pajan vartijan Nambaturin"
     }
   }
 }

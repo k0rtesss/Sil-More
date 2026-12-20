@@ -83,6 +83,18 @@ int ui_question_ask_tutorial(cptr title, cptr desc,
 int ui_question_ask_language(cptr title, cptr desc,
     const ui_question_option* options, int count, int default_index);
 
+/* Keep the reading position while a choice on the same page changes. */
+typedef struct ui_question_page {
+    int footer_count;
+    int scroll;
+} ui_question_page;
+
+/* Already localized. Draw the final footer_count options as buttons but
+ * keep them in the same keyboard/controller focus order as the rows. */
+int ui_question_ask_page(cptr title, cptr desc,
+    const ui_question_option* options, int count, ui_question_page* page,
+    int default_index, bool language_picker);
+
 int ui_question_ask_overlay_buttons(cptr title, cptr desc,
     const ui_question_option* options, int count,
     const ui_question_button* buttons, int button_count, int anchor_y,

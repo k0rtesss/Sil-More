@@ -321,10 +321,12 @@ static void attack(monster_type* m, int victim, int b)
     if (visible)
     {
         monster_desc(attacker, sizeof(attacker), m, 0);
-        /* Bulgarian names the defender as a direct object. The Russian
-         * and Ukrainian translations give it a separate subject clause. */
+        /* Other translations give the defender its own subject clause. */
         monster_desc(defender, sizeof(defender), n,
-            streq(log_language(), "bg") ? MDESC_OBJE : 0);
+            streq(log_language(), "fi") ? MDESC_OBJE | (hit ? MDESC_PARTITIVE : MDESC_ILLATIVE)
+            : (streq(log_language(), "bg") || streq(log_language(), "de")
+                || streq(log_language(), "hu") || language_is_west_slavic(log_language()) || streq(log_language(), "tr"))
+                ? MDESC_OBJE : 0);
         msg_format(hit ? "%^s strikes %s." : "%^s misses %s.", attacker, defender);
     }
     /* Even a miss wakes a sleeper. ALERTNESS_ALERT means noticing the player
@@ -401,7 +403,11 @@ static void social_message(monster_type* m, const monster_type* n, const char* f
     {
         char a[MONSTER_DESC_SIZE], b[MONSTER_DESC_SIZE];
         monster_desc(a, sizeof(a), m, 0);
-        monster_desc(b, sizeof(b), n, streq(log_language(), "bg") ? MDESC_OBJE : 0);
+        monster_desc(b, sizeof(b), n,
+            (streq(log_language(), "bg") || (streq(log_language(), "hu")
+                && streq(format, "%^s challenges %s."))) ? MDESC_OBJE
+            : (streq(log_language(), "tr") || streq(log_language(), "fi"))
+                ? MDESC_GENITIVE : MDESC_DATIVE);
         msg_format(format, a, b);
     }
     p_ptr->window |= PW_MONLIST | PW_MONSTER;

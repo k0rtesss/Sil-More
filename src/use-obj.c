@@ -1523,7 +1523,7 @@ static bool activate_object(object_type* o_ptr)
         char o_name[OBJECT_DESC_LOG_SIZE];
 
         /* Get the basic name of the object */
-        object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+        object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, false, 0);
 
         switch (a_ptr->activation)
         {

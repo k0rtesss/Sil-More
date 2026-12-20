@@ -179,7 +179,7 @@ static void format_tenths(char* buf, size_t buflen, long tenths)
 
     whole = tenths / 10L;
     frac = tenths % 10L;
-    strnfmt(buf, buflen, "%ld.%ld", whole, frac);
+    strnfmt(buf, buflen, ui_text("%d.%d"), (int)whole, (int)frac);
 }
 
 static byte burden_attr(void)
@@ -353,15 +353,15 @@ static byte format_deep_call_value(char* buf, size_t buflen, int max_width)
             / base_increment;
         if (pct > 999L)
             pct = 999L;
-        strnfmt(pct_buf, sizeof(pct_buf), "%ld%%", pct);
+        strnfmt(pct_buf, sizeof(pct_buf), ui_text("%d%%"), (int)pct);
     }
     else if (effective_total > 0)
     {
-        SDL_strlcpy(pct_buf, "∞%", sizeof(pct_buf));
+        SDL_strlcpy(pct_buf, ui_text("∞%"), sizeof(pct_buf));
     }
     else
     {
-        SDL_strlcpy(pct_buf, "0%", sizeof(pct_buf));
+        strnfmt(pct_buf, sizeof(pct_buf), ui_text("%d%%"), 0);
     }
 
     if (base_increment <= 0)
@@ -599,8 +599,8 @@ void display_player_xtra_info(int mode)
 
     display_player_deep_call_line(col_stats, row_stats++, LINEW20);
 
-    /* Turn (commas ok), right-anchored 12 */
-    comma_number(buf, playerturn);
+    /* Turn, right-anchored 12 */
+    ui_grouped_number(buf, sizeof(buf), playerturn);
     put_single20_right(col_stats, row_stats++,
                        "Turn", buf, 12, TERM_L_GREEN);
 
@@ -1119,7 +1119,7 @@ static int display_player_compact_summary_block(int row_start)
             MAX(1, wid - COMPACT_RIGHT_PAD - col));
 
         /* Turn */
-        comma_number(buf, playerturn);
+        ui_grouped_number(buf, sizeof(buf), playerturn);
         put_single20_right(col, row++,
                    "Turn", buf, 12, TERM_L_GREEN);
 
@@ -1242,7 +1242,7 @@ static int display_player_compact_summary_block(int row_start)
     display_player_deep_call_line(col_r, row_r++, LINEW20);
 
     /* Turn (right) */
-    comma_number(buf, playerturn);
+    ui_grouped_number(buf, sizeof(buf), playerturn);
     put_single20_right(col_r, row_r++,
                        "Turn", buf, 12, TERM_L_GREEN);
 

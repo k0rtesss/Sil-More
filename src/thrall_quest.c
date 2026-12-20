@@ -1658,7 +1658,7 @@ static bool repair_damaged_item_internal(int slot,
 
     /* Remember old name before changing anything */
     if (old_name && old_name_size > 0)
-        object_desc(old_name, old_name_size, o_ptr, true, 0);
+        object_desc_log_phrase(old_name, old_name_size, o_ptr, true, 0);
 
     if (object_is_fire_broken(o_ptr))
     {
@@ -1721,7 +1721,7 @@ static bool repair_damaged_item_internal(int slot,
     object_known(o_ptr);
 
     if (new_name && new_name_size > 0)
-        object_desc(new_name, new_name_size, o_ptr, true, 0);
+        object_desc_log_phrase(new_name, new_name_size, o_ptr, true, 0);
 
     /* Update display */
     p_ptr->update |= (PU_BONUS);
@@ -1817,7 +1817,7 @@ static bool sanctify_item(int slot)
     if (!can_remove_curse && !object_has_thrall_removable_jinx(o_ptr))
         return false;
 
-    object_desc(o_name, sizeof(o_name), o_ptr, true, 0);
+    object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, true, 0);
 
     removed_jinx = remove_thrall_jinxes(o_ptr);
 
@@ -2001,7 +2001,7 @@ static bool thrall_provide_cure_herb(void)
     }
 
     object_aware(&known_herb);
-    object_desc(name, sizeof(name), &known_herb, true, 0);
+    object_desc_log_phrase(name, sizeof(name), &known_herb, true, 0);
     (void)thrall_diagnose_disease();
     msg_format("The thrall gives you %s to cure your illness.", name);
     p_ptr->window |= PW_INVEN | PW_SUPPLY;

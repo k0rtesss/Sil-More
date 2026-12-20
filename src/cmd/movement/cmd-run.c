@@ -401,7 +401,7 @@ void move_player(int dir)
                 return;
             }
 
-            monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0);
+            monster_ui_desc(m_name, sizeof(m_name), m_ptr, MDESC_INSTRUMENTAL);
             strnfmt(prompt, sizeof(prompt), ui_text("Change places with %s? "), m_name);
             flush();
             if (!get_check_near(y, x, prompt))
@@ -606,7 +606,9 @@ void move_player(int dir)
                             char m_name[MONSTER_DESC_SIZE];
 
                             /* Get the monster name */
-                            monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0);
+                            monster_ui_desc(m_name, sizeof(m_name), m_ptr,
+                                (language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl"))
+                                    ? MDESC_IND2 | MDESC_OBJE : 0);
 
                             strnfmt(prompt, sizeof(prompt),
                                 ui_text("Are you sure you wish to leap into %s? "),

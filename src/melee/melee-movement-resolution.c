@@ -237,6 +237,8 @@ void monster_exchange_places(monster_type* m_ptr)
             && !oath_invalid(OATH_VALOROUS) && m_ptr->ml
             && (m_ptr->stance == STANCE_FLEEING))
         {
+            if (streq(log_language(), "de") || language_is_west_slavic(log_language()))
+                monster_desc(m_name1, sizeof(m_name1), m_ptr, MDESC_OBJE);
             msg_format("You refuse to strike %s as it flees past.", m_name1);
         }
         else
@@ -922,7 +924,7 @@ void process_move(monster_type* m_ptr, int ty, int tx, bool bash)
                     if (m_ptr->ml && player_has_los_bold(ny, nx))
                     {
                         /* Get the object name */
-                        object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+                        object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, true, 3);
 
                         /* Get the monster name */
                         monster_desc(m_name, sizeof(m_name), m_ptr, 0x04);
@@ -973,7 +975,7 @@ void process_move(monster_type* m_ptr, int ty, int tx, bool bash)
                     if (player_has_los_bold(ny, nx) && m_ptr->ml)
                     {
                         /* Get the object name */
-                        object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+                        object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, true, 3);
 
                         /* Get the monster name */
                         monster_desc(m_name, sizeof(m_name), m_ptr, 0x04);
@@ -1006,7 +1008,7 @@ void process_move(monster_type* m_ptr, int ty, int tx, bool bash)
                     if (player_has_los_bold(ny, nx))
                     {
                         /* Get the object name */
-                        object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+                        object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, true, 3);
 
                         /* Get the monster name */
                         monster_desc(m_name, sizeof(m_name), m_ptr, 0x04);

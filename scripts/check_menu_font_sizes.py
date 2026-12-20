@@ -73,6 +73,38 @@ static void check_first_start_choices(void) {
     puts("First-start fonts: touch phone only, tablet/controller/desktop skipped, normal/B hidden, big/B shown, explanatory copy, failure fallback: PASS");
 }
 
+static void check_smithing_story_font(void) {
+    const sdl_view *view = &g_views[PANE_MAIN];
+    int parent_height = view->cell_h;
+
+    for (int big = 0; big < 2; big++) {
+        set_sdl_menu_bigger_font(SDL_MENU_FONT_SMITHING, big != 0);
+        set_sdl_smithing_story_font(false);
+        sdl_push_terminal_menu_scale_for(SDL_MENU_FONT_SMITHING);
+        int original_height = view->cell_h;
+        int original_rows = sdl_main_view_visual_rows(view);
+        int original_cols = sdl_main_view_visual_cols(view);
+        sdl_pop_terminal_menu_scale();
+
+        set_sdl_smithing_story_font(true);
+        sdl_push_terminal_menu_scale_for(SDL_MENU_FONT_SMITHING);
+        int preferred_height = original_height + (original_height + 2) / 4;
+        if (view->rect.w / (preferred_height / 2) >= 30
+            && view->rect.h / preferred_height >= 12)
+            assert(view->cell_h == preferred_height);
+        assert(view->cell_h >= original_height);
+        assert(sdl_main_view_visual_rows(view) >= MIN(original_rows, 12));
+        assert(sdl_main_view_visual_cols(view) >= MIN(original_cols, 30));
+        printf("Smithing Story Font 2 (%s) at %dx%d: %d -> %d px cells: PASS\n",
+            big ? "Big Font" : "normal", width, height, original_height, view->cell_h);
+        sdl_pop_terminal_menu_scale();
+        assert(view->cell_h == parent_height);
+    }
+
+    set_sdl_smithing_story_font(false);
+    set_sdl_menu_bigger_font(SDL_MENU_FONT_SMITHING, false);
+}
+
 static void check_menu_sizes(char **argv) {
     defaults();
     character_icky=1; /* Match an open menu; no live dungeon is updated. */
@@ -97,6 +129,7 @@ static void check_menu_sizes(char **argv) {
      * closing the entire UI may legitimately recover a different gameplay grid. */
     screen_push_supporting_panes_hidden();
     sdl_push_terminal_menu_scale_for(SDL_MENU_FONT_HELP);
+    check_smithing_story_font();
     for(int mode=0;mode<SDL_MIN_TERMINAL_MODE_COUNT;mode++) {
         set_sdl_min_terminal_mode(mode);
         config.terminal_menu_scale_offset=0;

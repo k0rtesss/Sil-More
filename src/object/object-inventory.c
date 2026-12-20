@@ -289,7 +289,7 @@ void inven_item_charges(int item)
         : "You have %d charges remaining.", visible_charges);
 }
 
-/* Bulgarian describes an empty stack by naming the last item.
+/* Some languages describe an empty stack by naming the last item.
  * Rebuild the singular without changing the stack or its visibility. */
 static void describe_last_item(char* name, size_t size,
     const object_type* obj, bool floor)
@@ -313,12 +313,18 @@ void inven_item_describe(int item)
 
     char o_name[OBJECT_DESC_LOG_SIZE];
 
-    bool last = !o_ptr->number && streq(log_language(), "bg");
+    bool last = !o_ptr->number && (streq(log_language(), "bg") || streq(log_language(), "fi")
+        || streq(log_language(), "hu")
+        || streq(log_language(), "it") || language_is_west_slavic(log_language())
+        || language_uses_nordic_articles(log_language()) || streq(log_language(), "nl") || streq(log_language(), "pt"));
     if (last || (artefact_p(o_ptr) && object_known_p(o_ptr)))
     {
         if (last) describe_last_item(o_name, sizeof(o_name), o_ptr, false);
         else object_desc(o_name, sizeof(o_name), o_ptr, false, 3);
-        item_sentence_case(o_name, sizeof(o_name), log_language());
+        /* These templates already supply the definite article. */
+        if (!streq(log_language(), "de") && !streq(log_language(), "it")
+            && !streq(log_language(), "pt"))
+            item_sentence_case(o_name, sizeof(o_name), log_language());
         msg_format(
             "You no longer have the %s (%c).", o_name,
             player_inventory_label(item));
@@ -518,10 +524,14 @@ void floor_item_describe(int item)
     if (p_ptr->blind)
         return;
 
-    bool last = !o_ptr->number && streq(log_language(), "bg");
+    bool last = !o_ptr->number && (streq(log_language(), "bg") || streq(log_language(), "fi")
+        || streq(log_language(), "hu")
+        || streq(log_language(), "it") || language_is_west_slavic(log_language())
+        || language_uses_nordic_articles(log_language()) || streq(log_language(), "nl") || streq(log_language(), "pt"));
     if (last) describe_last_item(o_name, sizeof(o_name), o_ptr, true);
     else object_desc_floor(o_name, sizeof(o_name), o_ptr, true, 3);
-    item_sentence_case(o_name, sizeof(o_name), log_language());
+    if (!last || (!streq(log_language(), "it") && !streq(log_language(), "pt")))
+        item_sentence_case(o_name, sizeof(o_name), log_language());
     msg_format(last ? "There is no more %s here." : "You see %s.", o_name);
 }
 

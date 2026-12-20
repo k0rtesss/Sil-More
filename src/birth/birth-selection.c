@@ -130,6 +130,9 @@ static cptr birth_weak_power_label(void)
 {
     /* "Weak" in the HUD is the stage of hunger before starvation.
      * The rating needs the adjective used by the confidence scale. */
+    cptr key = "Weak (hero)";
+    cptr label = ui_text(key);
+    if (label != key) return label;
     return language_is_cjk(ui_language()) ? ui_text("weak") : ui_text("Weak");
 }
 

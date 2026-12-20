@@ -95,14 +95,16 @@ static void build_achievement_book(int page, bool character_only)
         }
         cptr state = ui_text(unlocked ? "Unlocked" : "Locked");
         cptr title = ui_text(entry->title);
-        strnfmt(text, sizeof(text), "%s: %s", state, title);
+        cptr separator = ui_label_separator();
+        strnfmt(text, sizeof(text), "%s%s%s", state, separator, title);
         if (unlocked)
         {
             time_t when = (time_t)unlocked;
             struct tm *date = localtime(&when);
             char formatted[32];
             if (date && strftime(formatted, sizeof(formatted), "%Y-%m-%d", date))
-                strnfmt(text, sizeof(text), "%s: %s (%s)", state, title, formatted);
+                strnfmt(text, sizeof(text), "%s%s%s (%s)",
+                    state, separator, title, formatted);
         }
         /* One paragraph per entry fits the shared book paragraph budget;
          * normal pagination and scrolling preserve the chosen readable font. */

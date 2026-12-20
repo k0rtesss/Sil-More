@@ -43,6 +43,52 @@ int main(void)
     }
 
     char output[80];
+    strnfmt_lang(output, sizeof(output), "fr", "De %s à %s, de %s à %s",
+        "le pont", "le loup", "les portes", "les forges");
+    assert(!strcmp(output, "Du pont au loup, des portes aux forges"));
+    strnfmt_lang(output, sizeof(output), "fr", "À %s et à %s, de %s et de %s",
+        "les armes", "l’archer", "la reine", "l’ombre");
+    assert(!strcmp(output, "Aux armes et à l’archer, de la reine et de l’ombre"));
+    strnfmt_lang(output, sizeof(output), "fr", "De %s, de %s, de %s",
+        "Angband", "Éol", "une épée");
+    assert(!strcmp(output, "D’Angband, d’Éol, d’une épée"));
+    strnfmt_lang(output, sizeof(output), "fr", "Garde %s : %s", "le pont", "de le loup");
+    assert(!strcmp(output, "Garde le pont : de le loup"));
+    strnfmt_lang(output, sizeof(output), "fr", "%^s vous mord%s", "l’araignée", "!!");
+    assert(!strcmp(output, "L’araignée vous mord !!"));
+    strnfmt_lang(output, sizeof(output), "fr", "Vous touchez %s%s", "le loup", ".");
+    assert(!strcmp(output, "Vous touchez le loup."));
+    assert(strnfmt_lang(output, 6, "fr", "de %s", "Éol") == 4);
+    assert(!strcmp(output, "d’"));
+    strnfmt(output, sizeof(output), "de %s", "le loup");
+    assert(!strcmp(output, "de le loup"));
+    strnfmt_lang(output, sizeof(output), "es", "%^s huye de %s y golpea a %s.",
+        "la araña", "el lobo", "el arquero orco");
+    assert(!strcmp(output, "La araña huye del lobo y golpea al arquero orco."));
+    strnfmt_lang(output, sizeof(output), "es", "%s %s.", "Tu hacha alcanza a", "el trol");
+    assert(!strcmp(output, "Tu hacha alcanza al trol."));
+    strnfmt_lang(output, sizeof(output), "es", "A %s, de %s, a %s, de %s.",
+        "el norte", "la araña", "un lobo", "El Dorado");
+    assert(!strcmp(output, "Al norte, de la araña, a un lobo, de El Dorado."));
+    strnfmt_lang(output, sizeof(output), "es", "Busca %s donde %s: %s",
+        "el arco", "el orco", "a el lobo");
+    assert(!strcmp(output, "Busca el arco donde el orco: a el lobo"));
+    strnfmt_lang(output, sizeof(output), "en", "a %s", "el lobo");
+    assert(!strcmp(output, "a el lobo"));
+    strnfmt(output, sizeof(output), "de %s", "el lobo");
+    assert(!strcmp(output, "de el lobo"));
+    assert(strnfmt_lang(output, 6, "es", "de %s", "el árbol") == 4);
+    assert(!strcmp(output, "del "));
+    strnfmt_lang(output, sizeof(output), "es", "¿A %s?", "el oeste");
+    assert(!strcmp(output, "¿Al oeste?"));
+    strnfmt_lang(output, sizeof(output), "es", "Golpeas a %s%s", "el lobo", "!!");
+    assert(!strcmp(output, "¡Golpeas al lobo!!"));
+    strnfmt_lang(output, sizeof(output), "es", "¡%s%s", "Golpeas", "!");
+    assert(!strcmp(output, "¡Golpeas!"));
+    strnfmt_lang(output, sizeof(output), "es", "%^s te muerde%s", "la araña", "...");
+    assert(!strcmp(output, "La araña te muerde..."));
+    strnfmt_lang(output, 5, "es", "Sol%s", "!");
+    assert(!strcmp(output, "Sol!"));
     /* A short screen can move a long lesson beneath its heading into one
      * scrolling document. Do not lose any bytes beyond the first 1 KiB. */
     char lesson[4096] = "한", document[4352];

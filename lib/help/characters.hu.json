@@ -15,601 +15,601 @@
     "1": {
       "name": "Fëanor",
       "title": "Fëanor, a Tűz Lelke",
-      "welcome": "Lángba borulva kelsz fel, Tűz Lelke, a szilmarilok alkotója. Fëád olthatatlan haragot gyújtott.",
-      "description": "Fëanor hatalmas fëája lángban égett. Az eldák mesterei közül ő volt a legragyogóbb és a legbüszkébb, mégis árnyékba hullott. A keze formálta szilmarilok gyászt és háborút szítottak. Szörnyű esküje örökre a pusztuláshoz köti fiait. Visszhangja a halálon túl is töretlenül zeng tűzön és haragon át, míg a világ el nem enyészik vagy újjá nem születik. Mandosban nyugtalan lelke lobogva várja a végzet beteljesülését, amikor az Ékkövek visszatérnek vagy kihunynak, és Arda sebzett szépsége helyreáll. Tűzben és határtalan bánatban kovácsolt örökségén örök a sebhely. A noldák legfényesebbike bukott a legmélyebbre. Fëanornak, a Tűz Lelkének dicsősége és veszte egyazon láng.",
+      "welcome": "Lángba borulva kelsz új életre, Tűz Lelke, a szilmarilok alkotója. Olthatatlan harag ég benned.",
+      "description": "Tűz lobogott Fëanor hatalmas lelkében. Az eldák mesterei közül ő volt a legragyogóbb és a legbüszkébb, s mégis árnyékba hullott. A szilmarilok, tulajdon kezének művei, háborút szítottak és gyászt hoztak a világra. Fiait rettenetes esküje mindörökre a romlás útjára kényszerítette. Az eskü szava túlzeng a halálon, tűzön és haragon át, míg a világ el nem enyészik vagy újjá nem születik. Mandos csarnokaiban nyughatatlanul lobog Fëanor lelke. Várja, hogy beteljék a végzet, hogy az Ékkövek visszatérjenek vagy kihunyjanak, s Arda sebzett szépsége helyreálljon. De amit tűzben és határtalan bánatban kovácsolt, azon örökre megmarad a sebhely. A noldák legfényesebbike bukott a legmélyebbre. Fëanor, a Tűz Lelke. Egyazon láng a dicsősége és a veszte.",
       "emberfall": {
         "name": "Caedren",
         "title": "Caedren, a Tűz Lelke",
-        "welcome": "Caedren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Caedren kemencéket tervezett, és eltitkolta az időjárásgép szerkezetének veszélyes egyszerűsítését. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Caedren alakjában térsz vissza. A kamra nem őrizte meg minden emlékedet. A kezed mégis úgy mozdul, mintha ott állnál a kemence mellett.",
+        "description": "Caedren kemencéket tervezett. Tudta, hol egyszerűsítettek az időjárásgép szerkezetén a biztonság rovására, de hallgatott róla. Karth erődjében épp a gép ismerete segíthet hozzá a hajnalmagokhoz. Caedren tudása a tiéd. Hogy mire használod, te döntöd el."
       }
     },
     "2": {
       "name": "Fingolfin",
       "title": "Fingolfin, a noldák nagykirálya",
-      "welcome": "Kilovagolsz, mint egykor Angband kapui elé, egyedül, dacosan, félelem nélkül.",
-      "description": "Fingolfin, a bátor nagykirály egyedül lovagolt Angband kapui elé, félelem nélkül, haragja és vitézsége fényében. Dacától Morgoth megreszketett sötét trónján. Bár a király elesett, kürtje még ma is visszhangzik Észak sivár pusztáin. Törött kardja és meghasadt pajzsa a halhatatlan büszkeség és a kétségbeesés jele. Vitézsége erőt ad övéinek, de még súlyosabb veszteségeket is jósol, míg egy ma még nem sejtett napon fényesebb csillagok át nem törik a sötétséget. Fingolfin Mandosban nyugszik, lelkét áldozata és dicsősége ragyogja be.",
+      "welcome": "Egyedül lovagolsz ki, mint hajdan Angband kapui elé. Dacosan, félelem nélkül.",
+      "description": "Fingolfin, a bátor nagykirály egyedül lovagolt Angband kapui elé. Félelmet nem ismert, haragja és vitézsége fénylett rajta. Dacától Morgoth megreszketett sötét trónján. A király elesett, de kürtszava még ma is visszhangzik Észak sivár pusztáin. Törött kardja és meghasadt pajzsa a halhatatlan büszkeség és a kétségbeesés jele. Vitézsége erőt ad övéinek, ám még súlyosabb veszteségek előjele is, míg egy sosem sejtett napon fényesebb csillagok át nem törik a sötétséget. Fingolfin Mandos csarnokaiban nyugszik, lelkét áldozata és dicsősége ragyogja be.",
       "emberfall": {
         "name": "Brennek",
         "title": "Brennek, az üvegművesek nagykirálya",
-        "welcome": "Brennek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Brennek a hullámtörő kapitányaként szembeszállt a régenssel a vízbeeresztő zsilipeknél. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Brennek kapitányként térsz vissza. A kamrában sok minden feledésbe merült. A kezed még most is biztos.",
+        "description": "Brennek a hullámtörő kapitánya volt. A beömlőzsilipeknél szembeszállt a régenssel. Most Karth erődjében kell helytállnod. Amit kapitányként megtanultál, az a hajnalmagok visszaszerzésében is segíthet. Hogy mikor szállsz szembe valakivel, azt már te döntöd el."
       }
     },
     "3": {
       "name": "Finarfin",
       "title": "Finarfin Tirionból",
-      "welcome": "Királyok legszelídebbje, végre útra kelsz. A bölcsesség a kardod, a gyógyulás a reményed.",
-      "description": "A bölcs szívű, szelíd Finarfin, a hercegek legszebbike visszafordult a végzet útjáról. Most Valinor csendes békéjében uralkodik. Szomorúan, de türelemmel várja, hogy begyógyuljanak a noldákat és a valákat elválasztó mély sebek. Gyermekeinek tettei tengereken és korokon át dicsőséget és gyászt hoznak rá. A romláson, gyászon és veszteségen túl mégis távoli reményt lát. A rokonkéz ontotta vérből egykor gyógyulás, megújulás és viszontlátás fakad. Szíve a megváltás és a bocsánat messzi órája után vágyik.",
+      "welcome": "Királyok legszelídebbje, végre útra kelsz. Kardod a bölcsesség, reményed a gyógyulás.",
+      "description": "A bölcs szívű, szelíd Finarfin, a hercegek legszebbike, visszafordult a végzet útjáról. Most Valinor csendes békéjében uralkodik. Szomorúan, de türelemmel várja, hogy begyógyuljanak a noldákat és a valákat elválasztó mély sebek. Gyermekeinek tettei tengereken és korokon át dicsőséget és gyászt hoznak rá. Ám a romláson, gyászon és veszteségen túl is lát még egy távoli reményt. A rokonkéz ontotta vérből egykor gyógyulás, megújulás és viszontlátás fakad. Szíve a megváltás és a bocsánat messzi órája után vágyik.",
       "emberfall": {
         "name": "Osriel",
         "title": "Osriel Tessarából",
-        "welcome": "Osriel alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Osriel a víztározó körüli vitákban közvetített, és egy asztalnál tartotta a versengő munkacsapatokat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Osriel alakjában ébredsz a kamrában. Sok minden kiesett az emlékezetedből, de a kezed nem felejtett.",
+        "description": "Ha a víztározó munkásai összekülönböztek, Osriel közvetített közöttük. Értett hozzá, hogyan tartsa egy asztalnál a vetélkedő csapatokat. Karth erődjében a hajnalmagokért indulsz. Magaddal viszed Osriel tapasztalatát, de minden döntés a tiéd."
       }
     },
     "4": {
       "name": "Maedhros",
       "title": "Maedhros, a Vörös",
-      "welcome": "Az Eskü hajt tovább, örökségüktől megfosztottak legidősebbje. Elvesztett kezed emlékszik Thangorodrimra.",
-      "description": "A tüzes szívű Fëanor legidősebb fiának lángvörös haja ma bánatos arcra vet árnyékot. Thangorodrim szikláihoz láncolva kínokat állt ki, de lelke nem tört meg. Fivéreit végzetes küldetésre vezeti. Büszkeségében elhamarkodottan tett esküje megingatja nemességét, és gyászos tettekre kényszeríti. Útján rokonvér ontása várja, a végén pedig tragikus őrület. Tűzben és kétségbeesésben újra megszerez egy szilmarilt, s reménye keserű véget ér. Magas Maedhros a jobb kezével fizetett az életéért.",
+      "welcome": "Az Eskü hajt, örökségüktől megfosztott testvérek legidősebbike. Elveszített kezed még emlékszik Thangorodrimra.",
+      "description": "Maedhros volt a tüzes szívű Fëanor legidősebb fia. Lángvörös haja ma bánatos arcra vet árnyékot. Thangorodrim szikláihoz láncolva szörnyű kínokat állt ki, de a lelkét nem törték meg. Most ő vezeti öccseit a végzet útján. Nemes szíve meginog a gőgjében elhamarkodottan tett eskü súlya alatt. Gyászos tettekre kényszerül. Útján testvérvér ontása vár rá, az út végén őrület. Tűzben és kétségbeesésben ragad majd újra magához egy szilmarilt, s reménye keserű véget ér. Így jár Maedhros, a Magas, aki jobb kezével fizetett az életéért.",
       "emberfall": {
         "name": "Rethan",
         "title": "Rethan, a Vörös",
-        "welcome": "Rethan alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Rethan darukezelő volt, aki túlélte a daruállvány összeomlását és visszatért a szolgálatba. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Rethan vagy újra. A visszahívó kamra nem adott vissza minden emléket. A kezed még tudja, hogyan kell bánni a daruval.",
+        "description": "Rethan darukezelő volt. Amikor összedőlt alatta az állványzat, életben maradt, aztán újra munkába állt. Karth erődjében is jól jöhet a régi tudása, ha vissza akarod szerezni a hajnalmagokat. Azt viszont, hogy mikor és hogyan látsz hozzá, rád bízták."
       }
     },
     "5": {
       "name": "Curufin",
       "title": "Curufin, a Ravasz",
-      "welcome": "Ügyes a kezed, ravasz a nyelved, nesztelenül jársz. Ahol mosolyogtál, ott kelepcék várnak.",
-      "description": "Fëanor éles szemű, ügyes kezű fiai közül Curufin örökölt a legtöbbet apja tüzéből. Kiváló kovács, ám behízelgő szavai viszályt, gőgöt és árulást szítanak. Fia, Celebrimbor egykor majd megkovácsolja a Hatalom veszedelmes Gyűrűit. Tetteire becsvágy vet árnyékot, nevét most száműzetés szennyezi. Ravasz suttogása megrontja az eldák barátságait. Titokban szövi ármányát, míg végül árulásával elveti a pusztulás magvait. Curufin, a Ravasz, apja lángjának sötét visszhangja.",
+      "welcome": "Ügyes a kezed, ravasz a nyelved, nesztelenül jársz. Ahol mosolyod járt, ott most kelepce vár.",
+      "description": "Az éles szemű, ügyes kezű Curufin örökölt a legtöbbet Fëanor fiai közül apja tüzéből. Kiváló kovács, ám behízelgő szavai viszályt, gőgöt és árulást szítanak. Fia, Celebrimbor egykor majd megkovácsolja a Hatalom veszedelmes Gyűrűit. Tetteire becsvágy vet árnyékot, nevén a száműzetés szégyenfoltja. Ahol suttogni kezd, ott meghasonlanak az eldák, barát fordul barát ellen. Észrevétlenül szövi ármányát, míg árulásával el nem veti a romlás magvait. Curufin, a Ravasz, apja lángjának sötét visszfénye.",
       "emberfall": {
         "name": "Veskir",
         "title": "Veskir, a Ravasz",
-        "welcome": "Veskir alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Veskir finommechanikus volt, akinek zseniális javításai olykor önös terveket szolgáltak. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Veskir vagy újra. A kamra nem őrizte meg minden emlékedet. Az ujjaid éppoly ügyesek, mint egykor.",
+        "description": "Veskir, a finommechanikus, a legleleményesebb javításaival néha a maga titkos terveit szolgálta. Karth erődjében a hajnalmagok visszaszerzéséhez is jól jöhet ez a lelemény. Hogy kinek az érdekében élsz vele, az most rajtad áll."
       }
     },
     "6": {
       "name": "Fingon",
       "title": "Fingon, a Vitéz",
-      "welcome": "Bátran előlépsz, vitéz herceg, barát és megmentő a legsötétebb órán.",
-      "description": "Fingolfin vitéz fia, Fingon a hatalmas Maedhros barátja volt. A rettegett csúcsokon félelmet nem ismerve vágta le barátját a kínzó bilincsről. Nagykirályként csak rövid ideig ragyogott vitézsége. A kegyetlen sors Anfauglith megfeketedett síkján sújtotta le, ahol Morgoth árnyéka legyőzte a bátorságot. Tettei mégis csillagként fénylenek a hanyatló birodalmak fölött, és reményt adnak. Barátságát a halál sem törte meg. Lelke messziről őrködik övéi felett, és várja, hogy a kard és a bánat ejtette sebek végre begyógyuljanak.",
+      "welcome": "Bátran lépsz elő, vitéz herceg. A legsötétebb órában is barát és szabadító vagy.",
+      "description": "Fingolfin vitéz fia, Fingon a hatalmas Maedhros barátja volt. A rettegett csúcsokon félelmet nem ismerve szabadította ki egyetlen kardcsapással barátját a kínzó fogságból. Nagykirályként csak rövid ideig ragyogott vitézsége. A kegyetlen sors Anfauglith megfeketedett síkján sújtott le rá, ahol Morgoth árnyéka legyőzte a bátorságot. Tettei mégis csillagként fénylenek a hanyatló birodalmak fölött, és reményt adnak. Barátságát a halál sem törte meg. Lelke messziről őrködik övéi felett, és várja, hogy a kard és a bánat ejtette sebek végre begyógyuljanak.",
       "emberfall": {
         "name": "Lereth",
         "title": "Lereth, a Vitéz",
-        "welcome": "Lereth alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Lereth mentőmászóként visszament a bajba jutott munkásokért. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Lereth tér vissza. A kamrában sok emléknek nyoma veszett, de az ujjaid még elsőre megtalálják a fogást.",
+        "description": "Ha a magasban munkások rekedtek, Lereth visszamászott értük. A mentésben szerzett gyakorlatának most te veheted hasznát, amikor Karth erődjében a hajnalmagokat keresed. Ezúttal te döntöd el, miért vállalod a kockázatot."
       }
     },
     "7": {
       "name": "Turgon",
       "title": "Turgon, Gondolin ura",
-      "welcome": "Rejtett város királya, titkon indulsz útnak. Kő és csillag egyaránt őrzi titkodat.",
-      "description": "Turgon, a rejtett Gondolin ura a környező csúcsok ölében építette fel a fehér falakat. Büszke volt és titkolózó. Szép városa sokáig ellenállt Morgoth gonoszságának, de végül a büszkeség pecsételte meg a sorsát. Turgon nem hallgatott Ulmo hullámainak suttogó intelmére. Az árulás kegyetlen keze tüzet gyújtott, s a lángok tornyokat és reményt egyaránt elemésztettek. Turgon elesett, de vére tovább él Eärendilben. Annak távoli csillaga a város összetört álmain túl megváltást ígér, egy fényesebb órát, amikor megtörnek az árnyak, és újra ragyognak a csillagok.",
+      "welcome": "Rejtett város királya, titkon indulsz útnak. Kő és csillag hallgat rólad.",
+      "description": "Turgon, a rejtett Gondolin ura a várost övező hegycsúcsok alatt emelte a fehér falakat. Büszke volt, titkait féltve őrizte. Szép városa sokáig ellenállt Morgoth gonoszságának, s végül épp a büszkeség pecsételte meg a sorsát. Turgon nem hallgatott Ulmo hullámainak suttogó intelmére. Árulás lobbantotta lángra Gondolint, s a tűz tornyokat és reményt egyaránt elemésztett. Turgon elesett, de vére tovább él Eärendilben. Távoli csillaga a város összetört álmain túl megváltást ígér, egy fényesebb órát, amikor megtörnek az árnyak, és újra ragyognak a csillagok.",
       "emberfall": {
         "name": "Darsen",
         "title": "Darsen, az Aster rakpart ura",
-        "welcome": "Darsen alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Darsen várostervezőként menedékhelyeket épített az elhagyott hűtőtornyokban. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Darsen tér vissza. A kamra nem tudott mindent felidézni, de a tervező biztos vonásait még őrzi a kezed.",
+        "description": "Darsen várostervező volt. Ahol más csak elhagyott hűtőtornyokat látott, ő menedékhelyeket épített. Karth erődjében talán ez a szemlélet segít visszaszerezned a hajnalmagokat. A tervet ezúttal magad készíted."
       }
     },
     "8": {
       "name": "Galadriel",
       "title": "Galadriel, a Fény Úrnője",
-      "welcome": "Alkonyatban jársz, Fény Úrnője. Tekinteted látja a még meg sem született veszedelmet és hatalmat.",
-      "description": "Finarfin világos hajú lánya büszke száműzött, korát meghazudtoló bölcsességgel. Szemében az előrelátás fénye ég, szívében elvesztett rokonok és elbukott országok gyászát hordozza. Most az alkonyatban él, és némán figyel a mélyülő árnyak között. Távolról érzi egy még fel sem támadt hatalom és egy nem sejtett veszély visszhangját. Álmai megmutatják a birodalmakat, amelyeket majd ő formál, és a rájuk leselkedő alattomos veszedelmet. Látomásaiban a Hatalom még el sem készült Gyűrűi kísértenek. Dicsőséget és gyászt ígérnek, s bánaton és reményen át ismeretlen, hatalmas sors felé vezetik.",
+      "welcome": "Alkonyatban jársz, Fény Úrnője. Már látod a veszedelmet és a hatalmat, pedig mindkettő csak ezután születik.",
+      "description": "Finarfin aranyhajú lánya büszke száműzött, bölcsebb, mint évei száma engedné. Szemében az előrelátás fénye ég, szívében elvesztett rokonok és elbukott országok gyászát hordozza. Most az alkonyatban él, s némán figyel a mélyülő árnyak között. Távolról elér hozzá egy még fel sem támadt hatalom visszhangja, s megérzi a nem sejtett veszedelmet. Álmaiban látja a birodalmakat, amelyeket majd ő formál, és a rájuk leselkedő alattomos veszélyt. Látomásaiban a Hatalom még el sem készült Gyűrűi kísértenek. Dicsőséget és gyászt ígérnek, s bánaton és reményen át ismeretlen, hatalmas sors felé vezetik.",
       "emberfall": {
         "name": "Yselle",
         "title": "Yselle, a Fény Úrnője",
-        "welcome": "Yselle alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Yselle földmérőként feltérképezte az árapályt, amikor a régi hajózási térképek használhatatlanná váltak. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Yselle tér vissza. A régi térképek már csak töredékesen élnek benned, de a kamra visszaadta a földmérő biztos kezét.",
+        "description": "Mikor a régi térképek már semmit sem értek, Yselle újra felmérte, merre jár a víz apálykor és dagálykor. A földmérő tudása segíthet utat találnod a hajnalmagokhoz Karth erődjében. Hogy melyik utat járod végig, az rajtad áll."
       }
     },
     "9": {
       "name": "Finrod Felagund",
       "title": "Finrod Felagund, az emberek barátja",
       "welcome": "Hűséged visz a veszélybe, halandók barátja. Dalod a sötétségen túl is visszhangzik.",
-      "description": "A nemes szívű Finrod építette a csarnokokat Nargothrond szép kőtornyai alatt. Az emberek szerették ezt a szelíd, állhatatos, mindhalálig hű barátot. Hogy megtartsa szeretetből, becsületből és bátorságból tett esküit, halandó barátjáért megküzdött a sötétséggel, és életét áldozta érte. Tettét sosem feledik. Dala még ott visszhangzik a földeken, ahol rokonai vándorolnak. Fényes lelke Mandos csarnokaiban nézi a végzet kibontakozását. Tettei előre jelezték a barátság kötelékeit, amelyek majd összekapcsolják a halandókat a halhatatlanokkal.",
+      "description": "A nemes szívű Finrod építtette a csarnokokat Nargothrond szép kőtornyai alatt. Az emberek szerették ezt a szelíd, állhatatos, mindhalálig hű barátot. Esküit szeretetből, becsületből és bátorságból tette. Hogy állja a szavát, halandó barátjáért megküzdött a sötétséggel, s életét adta érte. Sosem feledik el. Dala még ott visszhangzik a földeken, ahol rokonai vándorolnak. Fényes lelke Mandos csarnokaiból figyeli, hogyan teljesedik be a végzet. Tettei már előre hirdették, hogy barátság fűzhet egymáshoz halandót és halhatatlant.",
       "emberfall": {
         "name": "Tavren",
         "title": "Tavren, az emberek barátja",
-        "welcome": "Tavren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Tavren a kórus műszaki szakembereként hallás után is be tudott hangolni egy sérült vezérlővezetéket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Tavren vagy ismét. A kamra nem őrzött meg minden emléket. De a kezed még tudja, hogyan hangold be a vezetéket.",
+        "description": "Tavren a kórus technikusa volt. Pusztán hallás után be tudott hangolni egy sérült vezérlővezetéket. Karth erődjében, a hajnalmagok nyomában talán még szükséged lesz erre a tudásra. Te döntöd el, mikor hagyatkozol rá."
       }
     },
     "10": {
       "name": "Glorfindel",
       "title": "Glorfindel az Aranyvirág házából",
-      "welcome": "Vitézül felkelsz, Gondolin aranyhajú védelmezője. Bátorságod leterített egy balrogot.",
-      "description": "Glorfindel, az aranyhajú úr vitézül védte a pusztulásra ítélt Gondolin fehér tornyait. Utolsó harcában tüzes mélységbe taszított egy balrogot. A hegyek ormán hozott áldozata újjászületését ígérte. Az elesett hős most Mandos hívását várja, hogy a valák kegyelméből újra életre keljen. Vissza kell még térnie, hogy reményt hozzon a jövendő sötétségbe. Ragyogó lelke utat mutat majd a veszélyek rejtett ösvényein. Végül újra felemelkedik, örök éberségben, a halhatatlan vitézség jelzőtüzeként.",
+      "welcome": "Újra talpra állsz, Gondolin aranyhajú védelmezője. Bátorságod még egy balrogot is leterített.",
+      "description": "Glorfindel, az aranyhajú úr, vitézül védte a pusztulásra ítélt Gondolin fehér tornyait. Utolsó harcában a tüzes mélységbe taszított egy balrogot. A hegyek ormán hozott áldozatában már ott rejlett újjászületésének ígérete. Az elesett hős most Mandos hívását várja, hogy a valák kegyelméből újra életre keljen. Vissza kell még térnie, hogy reményt hozzon a jövendő sötétségbe. Ragyogó lelke utat mutat majd a veszélyek rejtett ösvényein, míg végül újra felemelkedik, s örökké éberen hirdeti a halhatatlan vitézséget.",
       "emberfall": {
         "name": "Eralen",
         "title": "Eralen az Aranyvirág házából",
-        "welcome": "Eralen alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Eralen korábban az Aster rakpart árvízvédelmét vezette, és visszahívásakor csak hiányosan emlékezett a kiürítésre. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Eralen tér vissza. A kamra nem adhatja vissza a kiürítés minden emlékét. A kezed még tudja a dolgát.",
+        "description": "Eralen egykor az Aster rakpart árvízvédelmét vezette. Amikor visszahívták, a kiürítésből már csak töredékekre emlékezett. Ami megmaradt a parancsnok tudásából, elég lehet, hogy visszaszerezd a hajnalmagokat Karth erődjéből. A következő parancsot te adod ki."
       }
     },
     "11": {
       "name": "Ecthelion",
       "title": "Ecthelion a Szökőkút házából",
-      "welcome": "Büszkén vonulsz, Gondolin kapitánya. Pengéd bátran dalolt a tűzzel szemben.",
-      "description": "Ecthelionnak, Gondolin vitéz urának ezüstkardja a város tornyai alatt dalolt. Szeretett kapitány volt, a titkos pompa kapuinak nemes őre. Szigorú, mégis szelíd hangja tisztán csengett a szökőkutakkal teli tereken. Éles szeme már látta a büszkeség fehér falai mögött rejtőző végzetet. A pusztulás órájában páratlan hősiességgel küzd majd az árny ellen. Sorsa a balrogok rettegett urával vívott párviadalhoz köti. Mindketten dicső lángokban hullanak el, s tettükről örökké énekelnek a csillagok alatt, a széttört kövek között.",
+      "welcome": "Büszkén vonulsz, Gondolin kapitánya. Pengéd a tűzzel szemben is bátran dalolt.",
+      "description": "Ecthelionnak, Gondolin vitéz urának ezüstkardja a város tornyai alatt dalolt. Szeretett kapitány volt, a rejtett város tündöklő kapuinak nemes őre. Szigorú, mégis szelíd hangja tisztán csengett a szökőkutakkal teli tereken. Éles szeme már látta a büszkeség fehér falai mögött rejtőző végzetet. A pusztulás órájában páratlan hősiességgel küzd majd az árny ellen. Úgy rendeltetett, hogy megvívjon a balrogok rettegett urával. Mindketten dicső lángokban hullanak el, s tettükről örökké énekelnek a csillagok alatt, a széttört kövek között.",
       "emberfall": {
         "name": "Cevran",
         "title": "Cevran a Szökőkút házából",
-        "welcome": "Cevran alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Cevran a szökőkutak mérnökeként azért küzdött, hogy a vészszivattyúk működésben maradjanak. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Cevran alakjában ébredsz. Sok mindent hiába keresel az emlékeid közt. A kamra legalább a mérnök biztos kezét visszaadta.",
+        "description": "Cevran a város szökőkútjait tervezte. Amikor baj történt, azért küzdött, hogy le ne álljanak a vészszivattyúk. Karth erődjében a mérnök tudása segíthet hozzá a hajnalmagokhoz. A feladat a tiéd, s a döntések is."
       }
     },
     "12": {
       "name": "Elu Thingol",
       "title": "Elu Thingol, Beleriand ura",
       "welcome": "Bölcsen uralkodsz, Doriath ura, a szépség hálójában, a végzet árnyékában.",
-      "description": "Thingol, a szürke alkony királya, minden tündék legmagasabbika uralkodott a rejtett, szépséges Doriathban. Bölcsessége őrizte az időtől érintetlen, elvarázsolt erdők birodalmait. A szilmaril fénye felébresztette büszkeségét, a kincs csábítása elsötétítette sorsát. Végzete szorosan összefonódott halandó szívekkel és bánattal, összekötve az eldákat az edánokkal. Az ötvösművészet és a törpök kapzsisága országának vesztét okozza. Gyorsan gyűlnek az árnyak, de nagyságának emléke még ott kísért az egykor daltól fényes erdőkben, vágyból fakadó pusztulást és az alkonynál is mélyebb gyászt jósolva.",
+      "description": "Thingol, a szürke alkony királya, minden tündék legmagasabbika uralkodott a rejtett, szépséges Doriathban. Bölcsessége őrizte az időtől érintetlen, elvarázsolt erdők birodalmát. A szilmaril fénye felébresztette büszkeségét, a kincs csábítása elsötétítette sorsát. Végzete halandó szívek gyászával fonódott össze, s ezáltal egymáshoz kötötte az eldákat és az edánokat. Országa vesztét végül egy ötvösremek és a törpök kapzsisága okozza. Gyorsan gyűlnek az árnyak, de nagyságának emléke máig ott kísért az egykor daltól zengő erdőkben. Vágyból fakadó pusztulást jósol és az alkonynál is mélyebb gyászt.",
       "emberfall": {
         "name": "Arveth",
         "title": "Arveth, a Megtört Árapály ura",
-        "welcome": "Arveth alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Arveth a nádas vidék bírájaként a lápokon átvezető egyetlen utat őrizte. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Arveth alakjában térsz vissza. A kamrából hézagos emlékeket hozol magaddal. A régi mozdulatokat nem felejtetted el.",
+        "description": "Arveth a nádasok vidékének bírája volt. Ő őrizte az egyetlen utat, amely átvezetett a lápokon. Amit azon az úton megtanult, most neked segíthet visszaszerezni a hajnalmagokat Karth erődjében. Hogy közben mit ítélsz helyesnek, az rád van bízva."
       }
     },
     "13": {
       "name": "Círdan",
       "title": "Círdan, a Hajóács",
-      "welcome": "Türelmesen virrasztasz, hajóács, a remény őrzője. Csillagokat vezetsz végtelen tengereken át.",
-      "description": "Az ezüstszakállú Círdan bölcs hajóács és mesteri tengerész a nyugati partokon. Előrelátása a végtelen gyász árapályában is remény felé vezeti a fáradt szíveket. Éles szeme látja a mélyülő bánatot és az alkonyba távozó hajókat. A sors rá bízta a rejtett csillagokat és titkos tüzet hordozó hajók építését. Türelmesen figyeli a birodalmak bukását, hiszen várnia kell, míg a gyász elmúlik. Már látja az utolsó utakat a még árnyék és bánat borította tengereken. A láthatatlan remény őreként jövendő királyokat vezet ismeretlen partokra.",
+      "welcome": "Türelmesen virrasztasz, Hajóács, a remény őre. Végtelen tengereken át mutatsz utat a csillagoknak.",
+      "description": "A nyugati partokon él az ezüstszakállú Círdan, a bölcs hajóács, a tengerjárás mestere. Messzire lát. Ahol a fáradt szívnek már csak a gyász végtelen hullámai jutnának, ott ő még utat mutat a remény felé. Éles szemével látja, hogyan mélyül a bánat, hogyan tűnnek el a hajók az alkonyatban. Rá bízta a sors, hogy hajókat ácsoljon rejtett csillagok és titkos tűz hordozóinak. Birodalmak buknak el a szeme láttára. Ő türelemmel virraszt, míg el nem múlik a gyász. Árny borítja még a tengereket, de Círdan már látja az utolsó hajóutakat. A remény őre egykor majd királyokat kalauzol ismeretlen partokra.",
       "emberfall": {
         "name": "Marvek",
         "title": "Marvek, a Hajóács",
-        "welcome": "Marvek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Marvek hajóácsként megjavította a kitelepítéshez használt utolsó kompokat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Marvek vagy újra. A kamra nem tudta hiánytalanul felidézni a múltat, de a hajóács keze nem felejtette el a mesterségét.",
+        "description": "Marvek javította meg az utolsó kompokat, amelyeken még el lehetett szállítani a menekülőket. Most a hajóács tudásával indulsz Karth erődjébe. Jól jöhet még, ha vissza akarod szerezni a hajnalmagokat. Te döntöd el, mihez kezdesz vele."
       }
     },
     "14": {
       "name": "Mablung",
       "title": "Mablung, a Nehézkezű",
-      "welcome": "Híven őrködsz, Nehézkezű, Doriath kapitánya, a bánatban is rendíthetetlenül.",
-      "description": "Mablung, a bátor vadász híven vezette Thingol őrségét a csillagfényes erdőkben. Lándzsája a növekvő sötétségben is őrizte Doriath határait. Tanúja volt a gyásznak és a pusztulásnak. Nemes szíve némán sírt azokért a tragédiákért, amelyeket előre látott, mégis tehetetlenül kellett elszenvednie. A közös bánat halandó hősökhöz kötötte, s végzetével szemben is kitartott mellettük. A veszteség elhomályosította előrelátását, szeméből mégis bátorság sugárzott a kétségbeesésben. Hűségesen esik majd el, és a sötétedő fák alatt sirató őrzi emlékét.",
+      "welcome": "Híven őrködsz, Doriath Nehézkezű kapitánya. A bánat sem ingat meg.",
+      "description": "Mablung, a bátor vadász híven vezette Thingol őrségét a csillagfényes erdőkben. Lándzsája a növekvő sötétségben is őrizte Doriath határait. Tanúja volt a gyásznak és a pusztulásnak. Egy könnyet sem hullatott, de nemes szíve sírt mindazért a bajért, amelyet előre látott, s mégsem háríthatott el. A közös bánat halandó hősökhöz kötötte, s végzetével szemben is kitartott mellettük. A veszteség elhomályosította előrelátását, szeméből mégis bátorság sugárzott a kétségbeesésben. Mindhalálig hű marad. Ha majd elesik, siratóének őrzi emlékét a sötétedő fák alatt.",
       "emberfall": {
         "name": "Torren",
         "title": "Torren, a Nehézkezű",
-        "welcome": "Torren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Torren türelmes őrként a külső gátakat figyelte. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Torren alakjában térsz vissza. A kamra nem őrzött meg mindent a hosszú őrségekből. A kezed még biztos.",
+        "description": "Torren a külső gátakat járta. Türelmes őr volt, sosem lankadt a figyelme. Karth erődjében a hajnalmagok nyomában jó szolgálatot tehet, amit tőle örököltél. Azt már te döntöd el, mikor vársz még egy kicsit, és mikor lépsz."
       }
     },
     "15": {
       "name": "Lúthien",
       "title": "Lúthien Tinúviel",
-      "welcome": "Félelem nélkül énekelsz, alkony legszebb leánya. Szerelmed szembeszállt még Morgoth hatalmával is.",
-      "description": "Lúthienben, az alkony legszebb leányában dal és csillagfény egyesült az erdő lombjai alatt. Hangja magát Morgothot, szépsége az örök sötétséget hívta ki. Szerelme halandó szívet kötött halhatatlan lélekhez. Ebből olyan sors szövődött, amelyet senki sem látott előre, s amelyben remény és gyász együtt formálta át a világ jövőjét. Szerelmétől felbátorodva tiltott utakat járt. Lemondott időtlen bájáról, és önként hagyta el az eldák fényét a halandók sorsáért. Örökké Tinúvielként emlékeznek rá, Arda örömből és bánatból szőtt dalának legfényesebb ékköveként.",
+      "welcome": "Félelem nélkül énekelsz, alkony legszebb leánya. Szerelmeddel magát Morgothot is kihívtad.",
+      "description": "Lúthienben, az alkony legszebb leányában dal és csillagfény egyesült az erdő lombjai alatt. Hangja magával Morgothtal dacolt, szépsége az örök sötétséggel. Szerelme halandó szívet kötött halhatatlan lélekhez. Ebből olyan sors szövődött, amelyet senki sem látott előre, s amelyben remény és gyász együtt formálta át a világ jövőjét. Szerelmétől felbátorodva tiltott utakat járt. Lemondott időtlen bájáról, és önként hagyta el az eldák fényét a halandók sorsáért. Tinúviel marad mindörökre, a legfényesebb ékkő Arda örömből és bánatból szőtt dalában.",
       "emberfall": {
         "name": "Nysara",
         "title": "Nysara",
-        "welcome": "Nysara alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Nysara jeladó énekesként megtanulta, hogyan nyissa ki rezonáló hangokkal a szervizajtókat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Nysara tér vissza. A kamrából nem hozol magaddal minden emléket. A begyakorolt mozdulatokat mégis tudod.",
+        "description": "Nysara énekszóval adott jeleket. Megtalálta azokat a hangokat, amelyek rezgésétől megnyíltak a szervizjáratok ajtói. Karth erődjében talán épp ez a tudás nyit utat a hajnalmagokhoz. Azt te döntöd el, mikor és hol szólaljon meg az ének."
       }
     },
     "16": {
       "name": "Voronwë",
       "title": "Voronwë, a Rendíthetetlen",
-      "welcome": "Tovább jársz utadon, állhatatos hírnök. Az Ulmo súgta reményt viszed.",
-      "description": "Voronwë, a viharokat túlélt hű tengerész az Ulmo súgta reményt hozza. A rejtett Gondolin fényének utolsó hírnökét láthatatlan végzet vezérli. Fáradt szeme már megpillantotta a jövő bánatát, miközben egy halandó hőst vezet a sorsa felé. Sejti a város bukását, mégis tovább kalauzolja társát a sűrűsödő árnyak között. Szíve nehéz, lépteit köti a sors, de rendíthetetlen elszántsága bátorságot gyújt benne. Betölti az égi Hatalmak szőtte rendeltetését, reményt hoz a kétségbeesésbe, és tanúja lesz a lánghullámokban elenyésző dicsőségnek.",
+      "welcome": "Mész tovább, rendíthetetlen hírnök, s viszed a reményt, melyet Ulmo súgott a füledbe.",
+      "description": "Voronwë, a viharokat túlélt hű tengerész a reményt hozza, amelyet Ulmo suttogott a fülébe. A rejtett Gondolin egykori fényének utolsó hírnöke ő, láthatatlan végzet vezérli. Fáradt szeme már megpillantotta a jövő bánatát, miközben egy halandó hőst vezet a sorsa felé. Sejti a város bukását, mégis tovább kalauzolja társát a sűrűsödő árnyak között. Szíve nehéz, lépteit köti a sors, de rendíthetetlen elszántsága bátorságot gyújt benne. Bevégzi, amit az égi Hatalmak rábíztak. Reményt hoz a kétségbeesés óráján, s látnia kell, hogyan enyészik el a dicsőség a lángok hullámaiban.",
       "emberfall": {
         "name": "Delvek",
         "title": "Delvek, a Rendíthetetlen",
-        "welcome": "Delvek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Delvek navigátorként híreket hozott a víz alá került kikötőkből. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Delvek vagy ismét. A visszahívó kamra nem őrizte meg minden utad emlékét, de a kezed biztosan tartaná most is a kormányt.",
+        "description": "Delvek hajókat kalauzolt. Az elöntött kikötőkből ő tért vissza a hírekkel. Most Karth erődjében kell tájékozódnod, ha vissza akarod szerezni a hajnalmagokat. Delvek tapasztalata segíthet, de az irányt te szabod meg."
       }
     },
     "17": {
       "name": "Beleg",
       "title": "Beleg, az Erősíjú",
-      "welcome": "Bátran lopakodsz, Doriath Erősíjúja, hű szív, akinek a barátság lett a veszte.",
-      "description": "Beleg, Doriath Erősíjúja bátor erdőjáró volt, akinek nyilai az alkonyatban daloltak. Páratlanul hű barát, veszélybe jutott országok védelmezője. Halandó társához szeretet és tragikus sors kötötte. Akaratlan árulás és a halálnál is mélyebb gyász várt rájuk. A sötétben barátja pengéje fogja átjárni nemes szívét, megpecsételve szomorú sorsát. Tettei még a gyász közepette is bátorságot öntenek másokba. Örökké hű őrként tisztelik, akinek hűsége túlragyogja végzetét.",
+      "welcome": "Bátran jársz a vad nyomában, Doriath erős íjú őre. Hűséges szívednek a barátság lesz a veszte.",
+      "description": "Erősíjú Beleg, Doriath bátor erdőjárója. Nyilai az alkonyatban daloltak. Páratlanul hű barát, veszélybe jutott országok védelmezője. Halandó társához szeretet és tragikus sors kötötte. Szándéktalan árulás várt rájuk, s a halálnál is mélyebb gyász. A sötétben barátja pengéje fogja átjárni nemes szívét, megpecsételve szomorú sorsát. Tettei még a gyász közepette is bátorságot öntenek másokba. Örökké hű őrként tisztelik, akinek hűsége túlragyogja végzetét.",
       "emberfall": {
         "name": "Jassel",
         "title": "Jassel, az Erősíjú",
-        "welcome": "Jassel alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Jassel az őrség kapitányaként eltűnt munkacsapatok nyomát követte a nádasokon át. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Jassel alakjában ébredsz. A kamra nem adta vissza minden emlékedet. A kezed éppolyan biztos, mint az őrség élén volt.",
+        "description": "Jassel, az őrség kapitánya a nádasban követte az eltűnt munkacsapatok nyomát. Karth erődjében a hajnalmagokat kell felkutatnod. A kapitány tudása segíthet ebben. Hogy melyik nyomon indulsz el, már rajtad áll."
       }
     },
     "18": {
       "name": "Telchar",
       "title": "Telchar, Nogrod kovácsa",
-      "welcome": "Merészen forgatod kalapácsod, legendás kovács. Vasból és lángból kovácsolsz sorsot.",
-      "description": "Telchar, Nogrod híres kovácsa hatalmas kalapácsával legendákat formált vasból. Két kezének csodái messze a törpök csarnokaitól váltak sorsdöntő tettek részeseivé. Kardjainak éle a sötétséget is átszelte, magát a végzetet is kihívta. Műhelyében hősiesség és tragédia, vitézség és árulás jóslata visszhangzott. Egyik titokban kovácsolt pengéje halandó hős kezében magát Morgothot sebzi majd meg. Dicsőségére váratlan végzet vetett árnyat, de törpök és tündék egyaránt emlékeznek rá. Neve mélyen bevésődött a mondákba és a kőbe.",
+      "welcome": "Bátran sújt le pörölyöd, mondák kovácsa. Vasból és lángból sorsot formálsz.",
+      "description": "Telchar, Nogrod híres kovácsa vasba verte a mondákat. Pörölye alatt csodák születtek, s messze a törpök csarnokaitól országok sorsa fordult meg két keze munkáján. Kardjainak éle a sötétséget is átszelte, magát a végzetet is kihívta. Műhelyében minden kalapácsütés hőstettet és gyászt, vitézséget és árulást jövendölt. Egyik titokban kovácsolt pengéje halandó hős kezében magát Morgothot sebzi majd meg. Dicsőségére olyan végzet vetett árnyat, amelyet senki sem sejthetett. Törpök és tündék egyaránt emlékeznek rá. Nevét mélyen őrzi monda és kő.",
       "emberfall": {
         "name": "Kavren",
         "title": "Kavren, Dorr várának kovácsa",
-        "welcome": "Kavren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Kavren szerszámkészítő mester volt, aki minden tanulni vágyó inassal megosztotta műhelyének titkait. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Kavren tér vissza. A kamra sok mindent nem tudott felidézni, de az ujjaidban még ott a mester tudása.",
+        "description": "Kavren minden tanulni vágyó inassal megosztotta a szerszámkészítés titkait. Karth erődjében talán egy ilyen műhelytitok segít majd visszaszerezned a hajnalmagokat. Most a tiéd a mester tudása. Rajtad áll, mire használod."
       }
     },
     "19": {
       "name": "Gamil Zirak",
       "title": "Gamil Zirak, a kovácsok mestere",
-      "welcome": "Finom kézzel dolgozol, kovácsmester. Kezed formát ad a kőbe rejtett csodáknak.",
-      "description": "A hegyek mélyén rejtőző kovácsmester, Gamil Zirak már életében legendává vált a naugrimok urai között. Ügyes kezével isteni mesterségekre tanított, fémből sorsot formált. A föld alatt titkokat kovácsolt, bölcsessége a legsűrűbb árnyékban is világított. Tudását kovácsok nemzedékeire hagyta, akiknek tettei korokon át visszhangoznak. Az általuk készített csodák és kincsek pompát és pusztulást egyaránt jósoltak. Tanításaiból máig kihallatszik az idő rejtette hatalom és veszély suttogása. A kőcsarnokok emlékeznek rá, művészete túléli a bukást és a tüzet.",
+      "welcome": "Finom a kezed munkája, mesterkovács. Ujjaid közt alakot öltenek a kőbe zárt csodák.",
+      "description": "A hegyek mélyén rejtőző kovácsmester, Gamil Zirak már életében legendává vált a naugrimok urai között. Aki ügyes kezét figyelte, isteni mesterséget tanult tőle. Fémből formált sorsot. A föld alatt titkokat kovácsolt, bölcsessége a legsűrűbb árnyékban is világított. Tudását kovácsok nemzedékeire hagyta, akiknek tettei korokon át visszhangoznak. A kezük alól kikerülő csodák és kincsek jövendő pompáról és pusztulásról egyaránt regéltek. Tanításaiból máig kihallatszik az idő rejtette hatalom és veszély suttogása. A kőcsarnokok emlékeznek rá, művészete túléli a bukást és a tüzet.",
       "emberfall": {
         "name": "Orvek",
         "title": "Orvek, a kovácsok mestere",
-        "welcome": "Orvek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Orvek az öntöde idős oktatójaként minden találmányt kipróbált, mielőtt megdicsérte volna. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Orvek vagy újra. Az öntöde képe csak homályosan dereng fel a kamrában. A kezed annál jobban emlékszik.",
+        "description": "Orvek, az öntöde öreg oktatója csak akkor dicsért meg egy találmányt, ha maga is kipróbálta. Karth erődjében a hajnalmagokért indulsz. Jól jöhet még ez az óvatosság. Azt már te döntöd el, mi éri meg a próbát."
       }
     },
     "20": {
       "name": "Naugladur",
       "title": "Naugladur, Nogrod ura",
-      "welcome": "Sötét utakon jársz, törpkirály. Kapzsiságod árulást és pusztulást fon egybe.",
-      "description": "Naugladur, a gazdag és büszke törpkirály szemét elsötétítette a kapzsiság tüze. A szilmaril szépsége után sóvárgott, s közben árulást és romlást szőtt. Szívében keserű viszály csírázott. Mohósága beszennyezte a törpök becsületét, és amikor kezét egy nem neki szánt sors után nyújtotta, váratlan pusztuláshoz kötötte a maga végzetét. El kell buknia, büszkesége szétmállik az ármány és a harag árnyékában. Tragikus becsvágya elhomályosítja örökségét. Az aranycsarnokok elfeledik, nevét komoran suttogják, emlékét gőgös tettei csúfítják el.",
+      "welcome": "Sötét utakon jársz, törpkirály. Kapzsiságod nyomában árulás és romlás támad.",
+      "description": "Naugladur, a gazdag és büszke törpkirály szemét elsötétítette a kapzsiság tüze. A szilmaril szépsége után sóvárgott, s közben árulást és romlást szőtt. Szívében keserű viszály csírázott. Mohósága foltot ejtett a törpök becsületén. Amikor olyasmi után nyúlt, amit a sors másnak szánt, a maga vesztét ragadta meg. Maga sem sejtette, miféle pusztulás vár rá. El kell buknia, büszkesége szétmállik az ármány és a harag árnyékában. Végzetes becsvágya árnyat vet örökségére. Az aranycsarnokok elfeledik, nevét komoran suttogják, emlékét gőgös tettei csúfítják el.",
       "emberfall": {
         "name": "Dromek",
         "title": "Dromek, Dorr várának ura",
-        "welcome": "Dromek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Dromek az alagútépítők céhét vezette, és védelmezte a mélyben fekvő településeket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Dromek alakjában térsz vissza. A kamra nem minden emlékedet mentette meg, de a kezed még tudja, mit tanultál a céhben.",
+        "description": "Dromek állt az alagútépítők céhének élén. Ő védelmezte a mélyben fekvő településeket. Ami ott bevált, Karth erődjében is segíthet, amikor a hajnalmagokat keresed. Hogy most mit kell tenni, azt már te döntöd el."
       }
     },
     "21": {
-      "name": "Azaghal király",
-      "title": "Azaghal király, Belegost ura",
-      "welcome": "Szilárdan állsz, Belegost ura. Bátorságod megsebezte a sárkány büszkeségét.",
-      "description": "Azaghal, Belegost hatalmas törpura bátran védte a kőcsarnokokat. Vörös tűzben és árnyékban is szembeszállt a sárkányokkal. Vitézségét öltötte vértül, úgy küzdött az elszabadult pusztító lángok között. Végzete a sárkány leheletéhez kötötte. Glaurung karmai alatt esett el, de pengéje a sárkány pikkelyeit és büszkeségét is átütötte. Páratlan hőstettét örökké őrzik a törpök siratói. Becsülete mélyen kőbe vésve hirdeti a végzetnél is erősebb bátorságot, amely a csata végén is dacolt a sötétséggel.",
+      "name": "Azaghâl király",
+      "title": "Azaghâl király, Belegost ura",
+      "welcome": "Rendületlenül állsz, Belegost ura. Bátorságod a sárkány büszkeségén is sebet ejtett.",
+      "description": "Azaghâl, Belegost hatalmas törpkirálya, bátran védte a kőcsarnokokat. Vörös tűzben és árnyékban is szembeszállt a sárkányokkal. Vitézségét öltötte vértül, úgy küzdött az elszabadult pusztító lángok között. A sárkány leheletében ott várt rá a végzete. Glaurung karmai alatt esett el, de pengéje a sárkány pikkelyeit és büszkeségét is átütötte. Páratlan hőstettét örökké őrzik a törpök siratói. Becsülete mélyen kőbe vésve hirdeti a végzetnél is erősebb bátorságot, amely a csata végén is dacolt a sötétséggel.",
       "emberfall": {
         "name": "Vrannik király",
         "title": "Vrannik király, Krev várának ura",
-        "welcome": "Vrannik király alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Vrannik király bányamesterként távol tartotta a kemencék fenevadjait a hálótermektől. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Vrannik király tér vissza. A kamra nem őrizte meg a bánya minden emlékét. A kezed azonban nem felejtett.",
+        "description": "Vrannik király egykor a bánya kapitánya volt. Ő tartotta távol a kemencék fenevadjait a hálótermektől. Amit a védelmükben megtanult, az a hajnalmagok visszaszerzésében is segíthet. Karth erődjében azonban a te szavad dönt."
       }
     },
     "22": {
       "name": "Mîm",
       "title": "Mîm, a Kistörp",
       "welcome": "Óvatosan lapulsz, kistörp, keserű titkok őrzője, az árnyék foglya.",
-      "description": "Mîm, a kistörp, egy elfeledett nép utolsó sarja az árnyak közt rejtőzik. A szürke dombok alatt átélt ősi sérelmek keserűséggel és bánattal töltötték meg szívét. Gyászhoz kötődő titkokat őriz. Nehezteléstől sötét szeme árulást és fájdalmat jósol, végzete barátra és ellenségre egyaránt tragédiát sző. Keserűsége eltorzítja tetteit, bosszúja nem sejtett árnyat ébreszt. Sorsa tragikusan összefonódik a halandókéval, haragtartó szívéből romlás fakad. Szánalommal és rettegéssel emlékeznek rá, mintha a málló kövek bánata öltött volna testet benne.",
+      "description": "Mîm, a kistörp, egy elfeledett nép utolsó sarja az árnyak közt rejtőzik. A szürke dombok alatt átélt ősi sérelmek keserűséggel és bánattal töltötték meg szívét. Fájdalmas titkokat őriz. Szemét elborítja a neheztelés, s már kiolvasható belőle a közelgő árulás és gyász. Sorsa barátra, ellenségre egyaránt bajt hoz. Keserűsége rosszra viszi, bosszúja nem sejtett árnyat ébreszt. Végzete a halandókéhoz fonódik, haragtartó szívéből romlás fakad. Szánalommal és rettegéssel emlékeznek rá, mintha a málló kövek bánata öltött volna benne testet.",
       "emberfall": {
         "name": "Kesket",
         "title": "Kesket, a száműzött kőműves",
-        "welcome": "Kesket alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Kesket száműzött kőművesként elfeledett aknákba rejtette a készleteket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Kesket vagy ismét. Emlékeid egy része nem jutott vissza a kamrába. A kezed még pontosan érzi, hogyan illeszkedik kő a kőhöz.",
+        "description": "Kesket száműzött kőműves volt. Rég elfeledett aknákba rejtette a készleteit. Karth erődjében is jól jöhet, hogy értesz a rejtekhelyekhez, amikor a hajnalmagok után kutatsz. A döntéseket ezúttal magad hozod meg."
       }
     },
     "23": {
       "name": "Beren",
       "title": "Beren Erchamion",
-      "welcome": "Dacolsz a sötétséggel, halandó hős. Bátorságod révén elloptál egy szilmarilt Morgothtól.",
-      "description": "Beren, a halandó hős bátran vándorolt a csillagok alatt, dacolva a sötétséggel. Szerelme magát a végzetet hívta ki, páratlan bátorsága egy szilmarilt szerzett neki. Veszedelmes utakat kellett bejárnia, árnyékba vesző kezét ezüstös tűz kötötte meg. Tetteiben tragédia és diadal fonódott össze, halandó és halhatatlan vér egyesült. Tőle ered a rejtett királyok sora, akiknek sorsa Arda végső óráját formálja. Szívét Lúthien bája kötötte magához, időtlen szerelmük legyőzte a halált. Öröksége örökké ragyog, története dalokban és csillagokban visszhangzik.",
+      "welcome": "Dacolsz a sötétséggel, halandó hős. Volt merszed szilmarilt lopni magától Morgothtól.",
+      "description": "Beren halandó volt, vitéz vándor a csillagok alatt. Dacolt a sötétséggel, s szerelméért magával a végzettel is szembeszállt. Páratlan bátorságával elnyert egy szilmarilt. Veszedelmes utakat járt be. Kezét, mely árnyékba veszett, ezüstös tűz övezte. Sorsában gyász fonódott össze diadallal, halandók vére a halhatatlanokéval. Tőle ered a rejtett királyok sora, akiknek tettein Arda végső órájában oly sok múlik majd. Beren szívét Lúthien bája ejtette rabul. Szerelmükön idő és halál sem vehetett erőt. Történetük örökké ott ragyog a csillagokban, s újra meg újra felcsendül az énekekben.",
       "emberfall": {
         "name": "Senvar",
         "title": "Senvar Ravmekek",
-        "welcome": "Senvar alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Senvar futár volt, aki lopott útvonaltérképpel kelt át a megszállt árapálykapukon. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Senvar tér vissza. A kamra nem tudta felidézni minden utadat. A futár gyakorlott mozdulatai megmaradtak.",
+        "description": "Senvar futárként lopott útvonaltérképet vitt át a megszállt dagálykapukon. Karth erődjéből hajnalmagokat kell kihoznod. Talán épp az a tudás segít át az akadályokon, amellyel Senvar a kapukon is átjutott. Hogy merre próbálkozol, az rajtad áll."
       }
     },
     "24": {
       "name": "Barahir",
       "title": "Barahir, Ladros ura",
-      "welcome": "A becsületet véded, halandók bátor ura. Barátságodat a sötétségen túlra is elviszed.",
-      "description": "Barahir, a halandó emberek vitéz vezére bátran védte népét a pusztulás árnyai között. Észak sötétjében hű szíve Morgoth haragjával is szembeszállt. Gyűrűje a halandók és a tündék örök barátságának záloga volt. Rendíthetetlen bátorsággal őrizte a reményt a kétségbeesésben. Tettei hősök örökségét és nemzetségének rejtett dicsőségét ígérték. Nemesen nézett szembe a halállal. Emléke túléli a lángokat és a gyászt, a becsület jelzőtüzeként világít az éjszaka szűnni nem akaró viharában.",
+      "welcome": "Bátran véded a becsületet, halandók vezére. Barátságod fénye túlér a sötétségen.",
+      "description": "Barahir, a halandó emberek vitéz vezére bátran védte népét a pusztulás árnyai között. Észak sötétjében hű szíve Morgoth haragjával is szembeszállt. Gyűrűje a halandók és a tündék örök barátságának záloga volt. Rendíthetetlen bátorsággal őrizte a reményt a kétségbeesésben. Tetteiből már sejteni lehetett, milyen hősök származnak majd tőle, s milyen rejtett dicsőség vár nemzetségére. Nemesen nézett szembe a halállal. Emléke túléli a lángokat és a gyászt, a becsület jelzőtüzeként világít az éjszaka szűnni nem akaró viharában.",
       "emberfall": {
         "name": "Havren",
         "title": "Havren, Yssleshesh ura",
-        "welcome": "Havren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Havren a polgárőrség kapitányaként hatékony közös védelembe szervezte a szétszórt településeket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Havren alakjában ébredsz. A kamra nem őrizte meg az egész múltadat, de a kapitány biztos kezét visszakaptad.",
+        "description": "Havren a polgárőrség kapitánya volt. Elérte, hogy az egymástól távol fekvő települések közös erővel védjék magukat. Karth erődjében a hajnalmagokért küzdve hasznát veheted a kapitány tapasztalatának. A döntés és a felelősség most a tiéd."
       }
     },
     "25": {
       "name": "Eärendil",
       "title": "Eärendil, a Féltünde",
-      "welcome": "Merészen hajózol, tengerész. Utad a világ éjszakáján túlra viszi a reményt.",
-      "description": "Eärendilben, a jóslatok tengerészében az eldák és a halandók vére egyesült. Sorsa ismeretlen óceánokra szólítja, hogy reményt vigyen a végtelen éjszakába. Csillagok vezette hajója a nyugati tengereken túl is szembeszáll a sötétséggel. Végzete a szilmaril ragyogó lángjához köti, amely átdöfi az örök árnyakat. Útja szabadulást ígér és Morgoth uralmának végét hirdeti. Örökké az eget járja majd, halhatatlan csillagként fénylik a világ bánata fölött. Eärendil a legragyogóbb remény, útja meghatározza Arda végső sorsát.",
+      "welcome": "Bátran bontasz vitorlát, tengerjáró. A világ éjszakáján túlra viszed a reményt.",
+      "description": "Eärendil a hajós, akinek jöttét megjövendölték. Eldák és halandók vére egyesült benne. Sorsa ismeretlen óceánokra szólítja, hogy reményt vigyen a végtelen éjszakába. Csillagok vezette hajója a nyugati tengereken túl is szembeszáll a sötétséggel. Végzete a szilmaril ragyogó lángjához köti, amely átdöfi az örök árnyakat. Útja szabadulást ígér és Morgoth uralmának végét hirdeti. Örökké az eget járja majd, halhatatlan csillagként fénylik a világ bánata fölött. Ő a legragyogóbb remény, s útján Arda végső sorsa múlik.",
       "emberfall": {
         "name": "Teralis",
         "title": "Teralis, a Féltünde",
-        "welcome": "Teralis alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Teralis révkalauzként az elárasztott karbantartó csatornaszakaszokon kereste az őrzőket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Teralis tér vissza. A kamra nem adhatta vissza az összes emlékedet. A révkalauz biztos kezére még számíthatsz.",
+        "description": "Teralis az elöntött szervizcsatornákon átkelve az őrzőket kereste. Révkalauzként szerzett tudása most a hajnalmagokhoz vezető út megtalálásában segíthet. Karth erődjében te választod meg az irányt."
       }
     },
     "26": {
       "name": "Haleth",
-      "title": "Haleth, a Haladin népének úrnője",
-      "welcome": "Szilaj erővel vezeted népedet, a haladinok pajzsos szüze. Lelkedet nem hajtotta meg az árnyék.",
-      "description": "Haleth, a büszke pajzsos szűz az erdőlakó nép bátor vezére volt. A lombok árnyas csarnokaiban rendíthetetlenül dacolt a sötétséggel. Veszélyeken és veszteségeken át vezette népét, lelkét nem törte meg a gyász. Már benne megmutatkozott az erő, amelyre a kétségbeesés napjaiban szükség lesz. Elszántsága olyan halandók sorsát formálta, akiket a függetlenség szenvedélyes szeretete fűzött össze. Emléke töretlen láng, amely a romok között is kitartásra buzdít. Neve büszkén visszhangzik a halandók dacáról szóló történetekben.",
+      "title": "Haleth, a haladinok úrnője",
+      "welcome": "Néped élén törsz előre, haladinok pajzsos szüze. Lelked az árnyék előtt sem hajol meg.",
+      "description": "Haleth, a büszke pajzsos szűz, bátran vezette erdőlakó népét. A lombok árnyas csarnokaiban rendíthetetlenül dacolt a sötétséggel. Sok veszélyen vezette át övéit, sokakat elveszített közülük, de lelkét nem törte meg a gyász. Már benne megmutatkozott az erő, amelyre a kétségbeesés napjaiban szükség lesz. Elszántsága olyan halandók sorsát formálta, akiket a függetlenség szenvedélyes szeretete fűzött össze. Emléke ki nem hunyó láng, amely a romok között is kitartásra buzdít. Neve büszkén visszhangzik a halandók dacáról szóló történetekben.",
       "emberfall": {
         "name": "Jorva",
         "title": "Jorva, a Gátnép úrnője",
-        "welcome": "Jorva alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Jorva gátépítőként nem volt hajlandó magára hagyni egy külvilágtól elvágott közösséget. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Jorva vagy újra. A visszahívó kamrában hézagosan térnek vissza az emlékeid, de a gátépítő mozdulatai megmaradtak.",
+        "description": "Jorva gátakat épített. Amikor a víz elvágott egy települést a külvilágtól, nem volt hajlandó magára hagyni az ott rekedteket. Karth erődjében ez a kitartás segíthet visszaszerezni a hajnalmagokat. Most neked kell döntened, ha nehézre fordul az út."
       }
     },
     "27": {
       "name": "Hador",
       "title": "Hador, az Aranyhajú",
-      "welcome": "Nemes hévvel rohansz csatába, aranyhajú úr. Vitézséged formálta a halandók örökségét.",
-      "description": "Az aranyhajú Hador nemes úr volt, az edánok legbátrabb házainak szeretett vezére. Zászlaja büszkén ragyogott a csatamezőn, bátorsága fényt gyújtott a sötétben. Bőkezű és tüzes szívét barátság és becsület kötötte az eldák uraihoz. Sorsa vitézi halál, örökségét hősök vére viszi tovább. Nemzetsége töretlen bátorságot, gyásszal vegyes jövendő dicsőséget ígér. Emberek és tündék csarnokaiban egyaránt szeretettel őrzik emlékét az árny hatalmával dacolva. A halandók vitézségének jelképe lett, vére Arda rejtett sorsát formálja.",
+      "welcome": "Nemes hévvel vágtatsz csatába, aranyhajú úr. Vitézségedet halandó hősök öröklik.",
+      "description": "Az aranyhajú Hador nemes úr volt, az edánok legbátrabb házainak szeretett vezére. Zászlaja büszkén ragyogott a csatamezőn, bátorsága fényt gyújtott a sötétben. Bőkezű és tüzes szívét barátság és becsület kötötte az eldák uraihoz. Vitézi halált szánt neki a sors. Örökségét hősök viszik tovább a vérükben. Az ő nemzetségében töretlen marad a bátorság, s a jövendő dicsőségébe gyász vegyül. Emberek és tündék csarnokaiban egyaránt szeretettel őrzik emlékét az árny hatalmával dacolva. A halandók vitézségének jelképe lett, vére Arda rejtett sorsát formálja.",
       "emberfall": {
         "name": "Garven",
         "title": "Garven, az Aranyhajú",
-        "welcome": "Garven alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Garven kikötőparancsnokként a kiürítés végéig tartotta a keskeny töltésutat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Garven tér vissza. A kamra nem őrizte meg a kikötő minden emlékét. A parancsnok gyakorlott kezét azonban visszakaptad.",
+        "description": "Garven a kikötő parancsnoka volt. A kiürítés végéig védte a keskeny töltésen átvezető utat. Amit ott megtanult, talán a hajnalmagok visszaszerzéséhez is elég lesz. Karth erődjében te döntöd el, hol állsz meg, s meddig tartasz ki."
       }
     },
     "28": {
       "name": "Túrin Turambar",
       "title": "Túrin Turambar, a sors ura",
-      "welcome": "Ádázul küzdesz, tragikus sorsú hős. Fekete pengéd sorsot és bánatot hasít ketté.",
-      "description": "A sötét hajú harcos, Túrin a végzet tragikus fia, árnyaktól üldözött halandó hős. Fényes fekete pengéje a szüntelen bánat közepette is kettéhasítja a sorsot. Büszkeség és gyász hajtja. Dacol Morgoth átkával, mégsem szabadulhat tőle. Barát és ellenség tragikus tettekben fonódik össze, az árnyak egyre mélyülnek, s az út végén kétségbeesés vár. Az elkerülhetetlen végzet beszennyezi hősiességét, de bátorsága töretlen. Sorsa, hogy sárkányt és sötétséget egyaránt megöljön. Túrin Turambar, a sors ura emlékében örökre együtt él dicsőség és gyász.",
+      "welcome": "Komoran küzdesz, végzet fia. Fekete pengéd sorsot és bánatot hasít ketté.",
+      "description": "Túrin, a sötét hajú harcos, a végzet fia. Árnyak üldözik a halandó hőst, fényes fekete pengéje a szüntelen bánat közepette is kettéhasítja a sorsot. Büszkeség és gyász hajtja. Dacol Morgoth átkával, mégsem szabadulhat tőle. Gyászos tettei barát és ellenség sorsát fonják egybe. Az árnyak mélyülnek, s az út végén kétségbeesés vár. Hőstetteire foltot ejt az elkerülhetetlen végzet, de bátorsága töretlen. Úgy rendeltetett, hogy sárkányt öljön, s magát a sötétséget is levágja. Emlékében örökre együtt él dicsőség és gyász. Túrin Turambar, a sors ura.",
       "emberfall": {
         "name": "Drennar",
         "title": "Drennar, a sors ura",
-        "welcome": "Drennar alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Drennar veterán volt, akinek a kemenceháborúban hozott döntései rendezetlen adósságok sorát hagyták maguk után. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Drennar vagy. A kamra csak a múltad egy részét tudta visszaadni. A veterán keze ma is úgy mozdul, mint a háborúban.",
+        "description": "Drennar megjárta a kemenceháborút. Sok döntésének az árát máig sem fizette meg. A háborúban szerzett tapasztalata segíthet visszaszerezni a hajnalmagokat Karth erődjéből. A következő döntést te hozod meg."
       }
     },
     "29": {
       "name": "Tuor",
       "title": "Tuor, Ulmo hírnöke",
-      "welcome": "Hírt hozol, Ulmo követe. Gondolinba viszed a végzetet.",
-      "description": "Ulmo a halandó Tuort választotta hírnökéül. Hullámok és álombeli suttogások vezették Gondolinba, hogy titkos reményt vigyen, és újra fellobbantsa a hunyó bátorságot. Szerelme az eldák hercegnőjéhez kötötte, nemzetségében két világ egyesült. Sorsa összefonódott az eldák alkonyával, és megújulást ígért a pusztuláson túl. Gondolin utolsó lángjai között bátran védte övéit, és kiszabadult az árny markából. Ő lett az apja a tengerésznek, akinek csillaga végzetet és szabadulást hirdet. A halandó Tuor öröksége a gyász napjain túl is sorsokat formál.",
+      "welcome": "Végzetes hírt viszel Gondolinba, Ulmo hírnöke.",
+      "description": "Ulmo a halandó Tuort választotta hírnökéül. Hullámok és álombeli suttogások vezették Gondolinba, hogy titkos reményt vigyen oda, és újra fellobbantsa a bátorság hunyó lángját. Szerelme az eldák hercegnőjéhez kötötte, nemzetségében két világ egyesült. Sorsa összefonódott az eldák alkonyával, és megújulást ígért a pusztuláson túl. Gondolin utolsó lángjai között bátran védte övéit, és kiszabadult az árny markából. Ő a hajós atyja, kinek csillaga végzetet és szabadulást hirdet. A halandó Tuor öröksége a gyász napjain túl is sorsokat formál.",
       "emberfall": {
         "name": "Orren",
         "title": "Orren, Ossan hírnöke",
-        "welcome": "Orren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Orren a kapuk hírvivőjeként figyelmeztetést hozott egy lezárt városnegyedből. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Orren tér vissza. A kamra nem tudott minden emléket helyreállítani. A hírvivő mozdulatai mégis ismerősek.",
+        "description": "Orren a kapuk közt futott hírekkel. Egy lezárt városnegyedből is sikerült kihoznia a figyelmeztetést. Most azt kell megtalálnod, hogyan hozhatnád ki a hajnalmagokat Karth erődjéből. Orren tudása segíthet, de az utat te választod."
       }
     },
     "30": {
       "name": "Húrin",
       "title": "Húrin, a Rendíthetetlen",
-      "welcome": "Bátran kitartasz, halandók leghatalmasabb harcosa. Lelkedet nem törte meg a sötétség.",
-      "description": "Húrin, a leghatalmasabb halandó harcos dacos szívvel szállt szembe Morgoth sötétségével. Anfauglith síkján tanúsított vitézségében a halandók kétségbeesésénél is erősebb bátorság visszhangzott. Kegyetlen végzetéhez láncolva végig kellett néznie családja és országa pusztulását. Bánatának nem volt párja, de lelkét a szüntelen kínzás sem törte meg. Keserűségéből és haragos gyászából még tragikus tettek születnek. Büszkeségében és tragédiájában egyaránt örök lázadóként emlékeznek rá. Húrin rendíthetetlen láng volt, a legkeserűbb végig dacolt a sötétséggel.",
+      "welcome": "Bátran állod a próbát, halandók leghatalmasabb harcosa. Lelkedet nem törte meg a sötétség.",
+      "description": "Húrin, a leghatalmasabb halandó harcos dacos szívvel szállt szembe Morgoth sötétségével. Anfauglith síkján megmutatta, mire képes a bátorság ott is, ahol halandó szív már csak kétségbeesést ismer. Kegyetlen végzetéhez láncolva végig kellett néznie családja és országa pusztulását. Bánatának nem volt párja, de lelkét a szüntelen kínzás sem törte meg. Keserűségéből és haragos gyászából még tragikus tettek születnek. Büszke és gyászos emlékében örökké ott él a dac. Húrin lángját nem ingatta meg a sötétség. A végső keserűség óráján is szembeszállt vele.",
       "emberfall": {
         "name": "Vardek",
         "title": "Vardek, a Rendíthetetlen",
-        "welcome": "Vardek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Vardek makacs védő volt, akit éveken át az árapálymérők mellett tartottak fogva. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Vardek alakjában térsz vissza. A kamra nem adta vissza minden emlékedet. A kezedben még ott a régi erő.",
+        "description": "Vardek a végsőkig kitartott a védők között. Éveken át raboskodott az árapálymérők mellett. Karth erődjében a hajnalmagok keresése közben még hasznát veheted annak, amit ő megtanult. Hogy mikor kell engedni és mikor kitartani, azt már neked kell eldöntened."
       }
     },
     "31": {
       "name": "Idril",
       "title": "Idril Celebrindal Gondolinból",
       "welcome": "Éberen figyelsz, hercegnő. Előrelátásod a pusztulás közepette is megőrzi a reményt.",
-      "description": "Idril, Gondolin ezüstlábú hercegnője a pusztulás közepette is ragyogóan szép volt. Bölcs szíve és előrelátása titkos ösvényeket talált az árnyak és a végzet között. Szerelme halandó és halhatatlan szívet kapcsolt össze, nem sejtett sorsot formált. Szabadulást ígért a lángokból, új reményt hozott a kétségbeesésbe. Ő a tengerész anyja, akinek rejtett tüzet kell vinnie égi útján. Bátorsága a sötétben is kitart, csendben készíti elő a jövő világosságát. Idril fényes csillag, amely a gyászon túli megújulás felé vezeti a sorsot.",
+      "description": "Idril, Gondolin ezüstlábú hercegnője a pusztulás közepette is ragyogóan szép volt. Bölcs volt és előrelátó, meglelte a végzet árnyai közt a titkos ösvényt. Szerelme halandó és halhatatlan szívet kapcsolt össze, nem sejtett sorsot formált. Szabadulást ígért a lángokból, új reményt hozott a kétségbeesésbe. Ő szülte a hajóst, akinek rejtett tüzet kell vinnie égi útján. Bátorsága a sötétben is kitart, csendben készíti elő a jövő világosságát. Idril fényes csillaga túlmutat a gyászon, a megújulás felé.",
       "emberfall": {
         "name": "Sereth",
         "title": "Sereth az Aster rakpartról",
-        "welcome": "Sereth alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Sereth segélyakciókat tervezett, és már azelőtt előkészítette a menekülési útvonalakat, hogy a tanács felismerte volna a veszélyt. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Sereth tér vissza. A kamra nem adta vissza a múlt minden részletét, de a kezed most is tudná, merre húzza a vonalat a térképen.",
+        "description": "Sereth már akkor kijelölte a menekülési útvonalakat, amikor a tanács még el sem hitte, hogy baj lehet. Karth erődjében is érdemes lehet előre gondolkodnod, ha vissza akarod szerezni a hajnalmagokat. Sereth tapasztalata a tiéd. A terv rajtad áll."
       }
     },
     "32": {
-      "name": "Gil Galad",
-      "title": "Gil Galad, a Ragyogó Csillag",
+      "name": "Gil-galad",
+      "title": "Gil-galad, a Ragyogó Csillag",
       "welcome": "Biztos kézzel uralkodsz, csillagfényű király. Bátorságod a legsötétebb órán is ragyog.",
-      "description": "Gil Galad, a királyok csillagfényű örököse az eldák nemes, pusztulásra ítélt vérvonalából született. A romlást hozó Első Kor végének árnyai között kell majd koronát viselnie. Bölcsességtől és vitézségtől erős szívvel vezeti a megmaradtakat távoli partokra. Még nem érte tűz, de már látszik benne a halványuló csillagok alatt uralkodó jövendő király. A zűrzavar és a gyász közepette született vezér bátorsága kitart a sötétségben. Emléke a romlás árnyán túl is korokon át ragyog. Nevét reménnyel suttogják a tündék alkonyán.",
+      "description": "Gil-galad, királyok csillagfényű örököse az eldák egyik nemes, pusztulásra ítélt házából származik. Arra rendeltetett, hogy az Első Kor alkonyán, a romok között koronát viseljen. Bölcs és vitéz szívvel vezeti népe maradékát távoli partokra. Még nem érte tűz, de már most látni benne a jövendő királyt, aki a halványuló csillagok alatt uralkodik majd. Zűrzavar és gyász közepette született, de a sötétség sem töri meg bátorságát. Emléke még akkor is ragyog majd, ha rég elenyészett a romlás árnya. Nevét reménnyel suttogják a tündék alkonyán.",
       "emberfall": {
         "name": "Zereth",
         "title": "Zereth, a Ragyogó Csillag",
-        "welcome": "Zereth alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Zereth fiatal parancsnokként sérült kompokból álló flottát örökölt. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Zereth vagy ismét. A visszahívó kamra csak töredékeket őrzött meg az emlékeidből. A begyakorolt mozdulatok mégis visszatérnek.",
+        "description": "Zereth még fiatal parancsnok volt, amikor egy egész flottányi sérült kompot örökölt. Karth erődjében talán épp az a tudás segít a hajnalmagok nyomára, amelyre a kompok között tett szert. Ezúttal te parancsolsz."
       }
     },
     "33": {
       "name": "Celeborn",
       "title": "Celeborn, Doriath hercege",
-      "welcome": "Csendben őrködsz, bölcs herceg. Erőd a bánatnál is tovább tart.",
-      "description": "Celeborn, az alkonyi erdők nemes hercege bölcs úr, aki rejtett gyászt hordoz szívében. Hanyatló országok őrzője lesz ma még láthatatlan árnyak alatt. Szerelem köti az Úrnőhöz, akinek bölcsessége ismeretlen birodalmak sorsát alakítja. Száműzetés és bánat vár rá, de ereje megmarad. Halkan vezeti övéit a sötétben, és gondját viseli a múló pompának. Finom szálakból szőtt sorsa szerint túléli a pusztulást, és látja elhalványulni a csillagokat. Celeborn, a néma őr szíve a legfájóbb veszteségeket is elviseli.",
+      "welcome": "Csendben őrködsz, bölcs herceg. Erőd túléli a gyászt.",
+      "description": "Celeborn, az alkonyi erdők nemes hercege, bölcs úr. Szívében titkos gyászt hordoz. Hanyatló országok őrzője lesz ma még láthatatlan árnyak alatt. Szerelem köti az Úrnőhöz, akinek bölcsessége ismeretlen birodalmak sorsát alakítja. Száműzetés és bánat vár rá, de ereje megmarad. Nesztelenül vezeti övéit a sötétben, s őrzi a hanyatló pompa maradékát. Finom szálakból szövődik a sorsa. Túléli a pusztulást, és látja elhalványulni a csillagokat. Celeborn, a néma őr szíve a legfájóbb veszteségeket is elviseli.",
       "emberfall": {
         "name": "Talvek",
         "title": "Talvek, a Nádas udvar hercege",
-        "welcome": "Talvek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Talvek a gyümölcsösök raktárait kezelte, és fejadagokban osztotta ki az utolsó csíraképes magokat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Talvek tér vissza. A kamra nem őrizte meg minden emlékedet. De az ujjaid között most is biztosan peregnének a magok.",
+        "description": "Talvek őrizte a gyümölcsösök raktárait. Az utolsó csíraképes magokat már fejadagokra osztotta. Most másféle magokért indulsz Karth erődjébe. A hajnalmagok visszaszerzésénél is jól jöhet Talvek tudása. Te döntöd el, hogyan gazdálkodsz vele."
       }
     },
     "34": {
       "name": "Daeron",
       "title": "Daeron, a Lantos",
-      "welcome": "Búsan énekelsz, dalnok. Siratód visszhangzik az alkonyatban.",
-      "description": "Daeron volt az alkonyi birodalom legnagyobb lantosa. Dallamai ott kísértettek az erdőkben, szívét titkos, szomorú vágy kötötte gúzsba, dalait rejtett szerelem formálta. Siratója korokon át visszhangzik, hangja mélabús sorsot sző. Gyásza vándorlásra űzi, de a megtört szívű eldák emlékeznek rá. Végtelen bánatból született művészete száműzetést és magányt jósol. Dallamai örökre összefonódnak az árnyékkal, szépségük mégis túléli a veszteséget. Daeron szomorú zenéje országoknál, sőt magánál az időnél is tovább él.",
+      "welcome": "Búsan énekelsz, Lantos. Siratóéneked visszhangzik az alkonyatban.",
+      "description": "Daeron volt az alkonyi birodalom legnagyobb lantosa. Dallamai ott kísértettek az erdőkben. Szívét titkos vágy kötötte gúzsba, dalait be nem vallott szerelem formálta. Mélabús sorsát maga szövi énekével. Siratója korokon át visszhangzik. Gyásza vándorlásra űzi, de a megtört szívű eldák emlékeznek rá. Végtelen bánatból született művészete száműzetést és magányt jósol. Dallamai örökre összefonódnak az árnyékkal, szépségük mégis túléli a veszteséget. Daeron szomorú zenéje országoknál, sőt magánál az időnél is tovább él.",
       "emberfall": {
         "name": "Lysven",
         "title": "Lysven, a Lantos",
-        "welcome": "Lysven alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Lysven levéltárosként megőrizte a kalibráló énekeket. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Lysven alakjában ébredsz. A kamra nem tudta az egész múltadat visszaadni, de a kezed még emlékszik a régi fogásokra.",
+        "description": "Lysven levéltáros volt. Neki köszönhető, hogy fennmaradtak a műszerek beállításához használt énekek. Talán e régi tudás is segítségedre lesz, amikor a hajnalmagokat keresed Karth erődjében. Hogy mire használod, te döntöd el."
       }
     },
     "35": {
       "name": "Melian Maia",
       "title": "Melian Maia, Doriath királynéja",
-      "welcome": "Varázst szősz, oltalmazó királyné. Hatalmad megvéd az árnyéktól.",
-      "description": "Melian, a halandó alakba burkolózó, isteni szépségű maia az alkonyi erdők őre volt. Varázslata országokat óvott Morgoth árnyától és a kétségbeeséstől. Szívét szerelem kötötte Thingol tündeúrhoz, sorsuk tragikusan összefonódott. Bölcsességében előre látta a gyászt, de tehetetlen volt a végzet áradatával szemben. Hatalmában már ott rejlett az oltalom bukásának előjele. Ahogy közeledett a vég, szőtt varázslatai felfeslettek, és bánata elmélyült, ám szépsége mit sem halványult. Melian hatalmas és szomorú szíve észrevétlenül formálta a sorsot.",
+      "welcome": "Védő varázst szősz, királyné. Hatalmad távol tartja az árnyakat.",
+      "description": "Melian, az isteni szépségű maia, halandó alakot öltve őrizte az alkonyi erdőket. Varázslata országokat óvott Morgoth árnyától és a kétségbeeséstől. Szívét szerelem kötötte Thingol tündeúrhoz, sorsuk tragikusan összefonódott. Bölcsességében előre látta a gyászt, de tehetetlen volt a végzet áradatával szemben. Bármily nagy volt a hatalma, már mutatkoztak a jelek, hogy oltalma nem tart örökké. Ahogy közeledett a vég, felfeslett a varázs, amelyet szőtt. Bánata elmélyült, szépsége mit sem halványult. Melian hatalmas és szomorú szíve észrevétlenül formálta a sorsot.",
       "emberfall": {
         "name": "Meyra",
         "title": "Meyra, a Nádas udvar királynéja",
-        "welcome": "Meyra alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Meyra az álcázás szakértőjeként a gép keltette zavarok mögé rejtett egy települést. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Meyra vagy újra. A visszahívó kamrában sok minden homályban maradt, de az álcázás fogásai még az ujjaidban vannak.",
+        "description": "Meyra úgy értett az álcázáshoz, hogy a gép keltette zavarok mögé egy egész települést el tudott rejteni. Most az ő tudásával indulsz a hajnalmagokért Karth erődjébe. Magad döntöd el, mikor érdemes rejtve maradnod."
       }
     },
     "36": {
       "name": "Celegorm",
       "title": "Celegorm, a Vadász",
-      "welcome": "Fáradhatatlanul vadászol, tüzes herceg. Kevélységed áruláshoz vezet.",
-      "description": "Fëanor harmadik fia, a szilaj Celegorm a vad erdők tüzes vadásza volt. A büszke herceg nemes szépsége becsvágyat és ravasz tetteket rejtett. Kutyájának hűsége túlragyogta gazdája beárnyékolt becsületét, előre jelezve az ékkövek és a dicsőség utáni vágyból fakadó árulást. Kíméletlen hajszája rokont rokon ellen fordított. Elárulta a szerelem és a barátság szentségét, s ezzel örökre beszennyezte sorsát. A bukott, büszke vadász emlékét végzetes vágy sötétíti el.",
+      "welcome": "Fáradhatatlanul űzöd a vadat, tüzes herceg. Kevélységed árulásba visz.",
+      "description": "Fëanor harmadik fia, a szilaj Celegorm a vad erdők tüzes vadásza volt. A büszke herceg nemes szépsége mögött becsvágy és ármány rejtőzött. Kopójának hűsége mellett bizony megfakult a vadász becsülete. Már sejteni lehetett, hogy az ékkövek és a dicsőség utáni vágy árulásba viszi. Kíméletlen hajszája rokont rokon ellen fordított. Elárulta a szerelem és a barátság szentségét, s ezzel örökre beszennyezte sorsát. A bukott, büszke vadász emlékét végzetes vágy sötétíti el.",
       "emberfall": {
         "name": "Casken",
         "title": "Casken, a Vadász",
-        "welcome": "Casken alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Casken kőbányai vadász volt, aki még a hulló hamuban is követni tudta a lábnyomokat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Casken tér vissza. Az emlékek hiányosak, de a kamra visszaadta a vadász biztos kezét.",
+        "description": "Casken a kőfejtők vidékén vadászott. Még a hulló hamuban is követni tudta a lábnyomokat. Talán így bukkansz majd a hajnalmagok nyomára is Karth erődjében. Magad döntöd el, merre indulsz tovább."
       }
     },
     "37": {
       "name": "Eöl",
       "title": "Eöl, a Sötét Tünde",
-      "welcome": "Árnyékban kovácsolsz, Nan Elmoth sötét kovácsa. Kevélységed a pusztuláshoz láncolja a szerelmet.",
-      "description": "Eöl, a sötét szívű kovács komor erdők rejtett mélyén élt. Égből hullott vasból veszedelmes pengéket kovácsolt, és finom varázslatokat szőtt beléjük. Titkolózó és büszke volt, a féltékenység rabja. Szíve vágyát árnyék rejtette. Sorsa tragikusan összefonódott Aredhelével, pusztulást és veszteséget ígérve. Fiára is sötét végzet várt, rejtett csarnokokban szőtte a romlás hálóját. Az erdei alkonyatban suttogott komor történetek keserűen emlékeznek Eölre, a tündére, akinek büszkesége tragédiát kovácsolt Nan Elmoth árnyas lombjai alatt.",
+      "welcome": "Árnyak közt vered a vasat, Nan Elmoth sötét kovácsa. Kevélységed a romláshoz láncolja a szerelmet.",
+      "description": "Eöl, a sötét szívű kovács komor erdők rejtett mélyén élt. Égből hullott vasból veszedelmes pengéket kovácsolt, és finom varázslatokat szőtt beléjük. Titkolózó és büszke volt, a féltékenység rabja. Szíve vágyát árnyék rejtette. Amikor sorsa egybefonódott Aredhelével, már ott volt benne a pusztulás és a veszteség ígérete. Fiára is ugyanaz a sötét végzet várt. Rejtett csarnokokban szövődött a romlás hálója. Az erdei alkonyatban suttogott komor történetek keserűen emlékeznek Eölre, a tündére, akinek büszkesége tragédiát kovácsolt Nan Elmoth árnyas lombjai alatt.",
       "emberfall": {
         "name": "Zavrek",
         "title": "Zavrek, a Sötét Tünde",
-        "welcome": "Zavrek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Zavrek visszavonultan élő fémműves volt, aki feltalálta az alkonyacélt, és őrizte készítésének titkát. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Zavrek vagy ismét. Nem minden emlék tért vissza veled a kamrába. A kezed mégis őrzi az alkonyacél titkát.",
+        "description": "Zavrek magának való fémműves volt. Ő találta fel az alkonyacélt, és féltve őrizte készítésének titkát. Karth erődjében a tudása hozzásegíthet a hajnalmagokhoz. Hogy most mit kezdesz ezzel a tudással, az már a te dolgod."
       }
     },
     "38": {
       "name": "Amrod",
-      "title": "Amrod, a vadászikrek déli tagja",
-      "welcome": "Könnyedén lépsz, vörös hajú vadász. Eskü köt, s fürgén jársz az erdő ágai alatt.",
-      "description": "Amrod és ikertestvére a tüzes szívű Fëanor legifjabb fiai voltak. Az erdők árnyékában vadásztak, egy szíven és egy sorson osztoztak, s követték bátyjaikat a végzet útjain. Apjuk könyörtelen Esküje kötötte őket, tetteiket gyász kísérte. Lángvörös hajuk a házukat elemésztő tűz jelképe volt. Átkozott vágy gyújtotta lángok között várt rájuk a tragikus vég. Hiábavaló hajszában kellett elpusztulniuk, miközben az árulás szétszakította a rokoni kötelékeket. Emlékük parázsként halványul, nevüket szomorúan suttogják a csillagos ég alatt.",
+      "title": "Amrod, a délen vadászó iker",
+      "welcome": "Könnyű a lépted, vörös fürtű vadász. Eskü köt, s fürgén suhansz a lombok alatt.",
+      "description": "Amrod és ikertestvére voltak a tüzes szívű Fëanor legifjabb fiai. Együtt vadásztak az erdők árnyékában. Egy volt a szívük, egy a sorsuk, s együtt követték bátyjaikat a végzet útján. Apjuk könyörtelen Esküje kötötte őket, s amerre jártak, gyász kísérte tetteiket. Lángvörös hajukban mintha már ott lobogott volna a tűz, mely házukat elemészti. Átkozott vágy lobbantja lángra, s hiábavaló hajszájuk végén ők is odavesznek benne. Az árulás szétszakítja a vér kötelékeit. Emlékük lassan hamvadó parázs. Nevüket szomorúan suttogják a csillagok alatt.",
       "emberfall": {
         "name": "Kethren",
-        "title": "Kethren, a vadászikrek déli tagja",
-        "welcome": "Kethren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Kethren mocsári vadász volt, aki hozzászokott, hogy hű társa oldalán harcol. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "title": "Kethren, a délen vadászó iker",
+        "welcome": "Kethren alakjában térsz vissza. A kamra nem őrzött meg minden emléket, de a kezed még tudja, mikor kell lecsapni.",
+        "description": "Kethren a mocsárvidéken vadászott. Megszokta, hogy olyan társ oldalán harcol, akiben feltétlenül megbízhat. Mindaz, amit ketten tanultak, segíthet visszaszerezned a hajnalmagokat Karth erődjéből. Most rajtad áll, kiben bízol."
       }
     },
     "39": {
       "name": "Amras",
-      "title": "Amras, a vadászikrek keleti tagja",
-      "welcome": "Zöld árnyékú ösvényeken suhansz, a vadászikrek egyike. Eskü és veszteség köt gúzsba.",
-      "description": "Amras, Amrod ikertestvére éles szemű nyomolvasó és vadász volt. Fivérével egy szíven és egy sorson osztozott. Hűsége az ikertestvérén túl a büszkeségben és árnyékban fogadott, elkerülhetetlen Eskühöz is kötötte. Útja a vadonon át a bánat nyomát követte, testvére elvesztésében saját végzete tükröződött. Vadászata a remélt dicsőség helyett az átok tragikus beteljesülésével ért véget. Életét a noldák végzete oltotta ki.",
+      "title": "Amras, a keleten vadászó iker",
+      "welcome": "Zöld árnyékú erdei ösvényen suhansz, Amrod ikre, vadásztársa. Eskü és gyász köt gúzsba.",
+      "description": "Amras éles szemű nyomolvasó volt, ikertestvérének, Amrodnak hű társa a vadászatban. Egy volt a szívük, egy a sorsuk. Csakhogy Amrast a hűség az Eskühöz is kötötte. Gőgben és árnyékban fogadta, s többé nem szabadulhatott tőle. A vadonon át a bánat nyomát követte. Mikor elveszítette fivérét, a maga végzetét látta meg benne. Vadászata végén hiába várta a dicsőséget. Betelt az átok, s a noldák végzete kioltotta az életét.",
       "emberfall": {
         "name": "Kethra",
-        "title": "Kethra, a vadászikrek keleti tagja",
-        "welcome": "Kethra alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Kethra volt a másik mocsári vadász, aki tökéletesen össze tudta hangolni mozdulatait a társáéival. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "title": "Kethra, a keleten vadászó iker",
+        "welcome": "Kethra tér vissza. A kamra nem tudta minden emlékedet helyreállítani. A kezed mégis épp a kellő pillanatban mozdul.",
+        "description": "Kethra, a másik mocsári vadász mindig pontosan tudta, mikor kell mozdulnia, hogy társával összhangban küzdjön. Karth erődjében, a hajnalmagok nyomában jó szolgálatot tehet ez az időérzék. A következő lépésről már te döntesz."
       }
     },
     "40": {
       "name": "Maglor",
       "title": "Maglor, a Lantos",
       "welcome": "Hárfádat hangolod, királyfi. Dalaid kiontott vért és lángoló partokat siratnak.",
-      "description": "Fëanor második fia, Maglor zengő hangú lantos herceg volt, aki dalba szőtte a bánatot. Eskü kötötte, de szíve szelídebb volt büszke fivéreiénél. Hárfája a romok között a rokonvér ontásának gyászát suttogta. Már hallatszott benne a magányos vándorlás a nyugtalan partokon, csillagfényes hullámok mellett. Kezébe kerül majd egy szilmaril, s a bűntudat beleég fáradt szívébe. Egyre szomorúbb dalai a világ végéig kísértik a hullámokat. A tragikus sorsú Maglort örökre rabul ejtik az emlékek és a keserű megbánás.",
+      "description": "Maglor, Fëanor második fia, zengő hangú lantos herceg volt. Dalba szőtte a bánatot. Eskü kötötte, de szíve szelídebb volt, mint büszke fivéreié. Hárfája a romok között a rokonvér ontásának gyászát suttogta. Húrjain már ott zúgtak a csillagfényes hullámok, amelyek mellett egykor majd magányosan bolyong. Kezébe kerül majd egy szilmaril, s a bűntudat beleég fáradt szívébe. Egyre szomorúbb dalai a világ végéig kísértik a hullámokat. A tragikus sorsú Maglort örökre rabul ejtik az emlékek és a keserű megbánás.",
       "emberfall": {
         "name": "Sivren",
         "title": "Sivren, a Lantos",
-        "welcome": "Sivren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Sivren siratókat énekelt, és megőrizte az odaveszett csapatok tagjainak nevét. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Sivren vagy újra. A kamra nem adhat vissza minden emléket. A régi mozdulatok mégis ott élnek az ujjaidban.",
+        "description": "Sivren siratóénekeiben tovább éltek az odaveszett munkások nevei. Most az énekes tudását viszed le Karth erődjébe. Talán ez segít visszaszerezned a hajnalmagokat. Hogy útközben milyen döntéseket hozol, az csak rajtad áll."
       }
     },
     "41": {
       "name": "Caranthir",
       "title": "Caranthir, a Sötét",
-      "welcome": "Keményen parancsolsz, szigorú herceg. Heves vérmérsékleted viszályt és félelmet szít.",
-      "description": "Caranthir, Fëanor komor természetű negyedik fia a tágas keleti földek félelmetes ura volt. A szigorú herceg büszke szeme sötét szemöldöke alatt izzott. Kincsek és kereskedelem fölött uralkodott, de gőgje szembefordította szövetségeseivel és rokonaival. Ez már a pusztító háború keserű összecsapásait és haragból fakadó tetteit jelezte. Ádáz küzdelemben vitéz, de tragikus halál vár rá. Nyugtalan lelkét apja mindörökre beteljesületlen esküje köti. A büszke úr haragja lángoktól árnyas ég alatt visszhangzik.",
+      "welcome": "Keményen parancsolsz, szigorú herceg. Hirtelen haragod viszályt és félelmet szít.",
+      "description": "Caranthir, Fëanor komor természetű negyedik fia a tágas keleti földek félelmetes ura volt. A szigorú herceg büszke szeme sötét szemöldöke alatt izzott. Kezén roppant vagyon gyűlt össze, s ő irányította a kereskedelmet. Gőgje mégis szembefordította szövetségeseivel és rokonaival. E viszály előrevetítette a pusztító háború keserű összecsapásait, a haragból elkövetett tetteket. Ádáz küzdelemben vitéz, de tragikus halál vár rá. Nyugtalan lelkét apja mindörökre beteljesületlen esküje köti. A büszke úr haragja a lángok árnyékába borult ég alatt visszhangzik.",
       "emberfall": {
         "name": "Vordek",
         "title": "Vordek, a Sötét",
-        "welcome": "Vordek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Vordek hadbiztosként látványos bőkezűség mögé rejtette magánkészleteit. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Vordek tér vissza. A raktárak tartalmára már nem emlékszel hiánytalanul, de a kamra a régi ügyességedet visszaadta.",
+        "description": "Vordek hadbiztos volt. Két kézzel osztogatott mindenki szeme láttára, így senki se sejtette, mennyit tett félre magának. A hajnalmagok visszaszerzésénél még jól jöhet, amit a készletekről tudott. Karth erődjében rajtad áll, mit tartasz meg magadnak."
       }
     },
     "42": {
       "name": "Gwindor",
       "title": "Gwindor Nargothrondból",
-      "welcome": "Sebhelyekkel térsz vissza, vitéz herceg. Angband árnyéka elhomályosította fényedet, de nem tört meg.",
-      "description": "Gwindor, Nargothrond nemes hercege bátor harcos volt, akire fogság és gyász vetett árnyat. Vitézségének ragyogása megfakult Angband sötét csarnokaiban. Sebekkel és veszteségekkel tért vissza a rejtett barlangok városába, a tragikus pusztulás előhírnökeként. Szerelmét csendes kétségbeesés árnyékolta be. Saját végzete ellenére hű társ maradt, ám tudtán kívül a pusztulás felé terelte Túrint. Siratók őrzik a vereség árnyában fénylő bátorságát. A sötétséget elviselő nemes lélekre a bukás után is emlékeznek.",
+      "welcome": "Sebhelyesen térsz vissza, vitéz herceg. Angband árnyékában megfakult a fényed, de te nem törtél meg.",
+      "description": "Gwindor, Nargothrond nemes hercege bátor harcos volt, akire fogság és gyász vetett árnyat. Vitézségének ragyogása megfakult Angband sötét csarnokaiban. Meggyötörten tért vissza a rejtett barlangok városába. Már a pusztulás hírét hozta magával. Szerelmét csendes kétségbeesés árnyékolta be. Saját végzete ellenére hű társ maradt, ám tudtán kívül a pusztulás felé terelte Túrint. Siratók őrzik a vereség árnyában fénylő bátorságát. A bukás után sem feledik Gwindort, a nemes lelket, aki kiállta a sötétség próbáját.",
       "emberfall": {
         "name": "Elvren",
         "title": "Elvren a Vell-medencéből",
-        "welcome": "Elvren alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Elvren hazatérő fogoly volt, aki túlságosan is jól emlékezett a megszállt alagutakra. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Elvren tér vissza. Sok emlék nem jutott át a kamrán, de a kezed még ismeri a régi fogásokat.",
+        "description": "Elvren hazatért a fogságból. Túlságosan is jól emlékezett a megszállt alagutakra. Most talán ezek az emlékek segítenek majd kihozni a hajnalmagokat Karth erődjéből. Ezúttal te választod meg az utadat."
       }
     },
     "43": {
       "name": "Aredhel",
       "title": "Aredhel, Gondolin Fehér Úrnője",
-      "welcome": "Nyugtalanul kilovagolsz, fehérbe öltözött vándornő, hogy ösvényeket keress a falakon túl.",
-      "description": "Aredhel, Turgon húga, a büszke Fehér Úrnő nem lelt nyugalmat Gondolin tornyai alatt. Nyughatatlan szíve szabadságra áhítozott, veszélyeken és árnyakon át lovagolt. A maga választotta utak nem sejtett sötétségbe vezettek. Az alkonyi erdőben végzete tragikusan összefonódott egy sötét tündeúréval. Mégis ő lett az anyja annak a hősnek, akinek a gonosszal kellett dacolnia. A rejtett városban gyásszal idézik fel bánatból szőtt sorsát, intő jelként a büszkeség veszélyeire. Nyughatatlan bátorsága gyászhoz és rejtett hősiességhez vezette.",
+      "welcome": "Nem lelsz nyugtot, fehér ruhás vándor. Kilovagolsz, hogy új ösvényt keress a falakon túl.",
+      "description": "Aredhel, Turgon húga, a büszke Fehér Úrnő nem lelt nyugalmat Gondolin tornyai alatt. Kalandvágyó szíve szabadságra áhítozott. Veszélyeken és árnyakon át lovagolt. A maga választotta utak nem sejtett sötétségbe vezettek. Az alkonyi erdőben végzete tragikusan összefonódott egy sötét tündeúréval. Mégis ő lett az anyja annak a hősnek, akinek a gonosszal kellett dacolnia. A rejtett városban gyásszal idézik fel sorsát, s intő példáján tanulják, milyen veszedelmes a büszkeség. Nyughatatlan bátorságából bánat fakadt, de titkon hőstett is.",
       "emberfall": {
         "name": "Perya",
         "title": "Perya, az Aster rakpart Fehér Úrnője",
-        "welcome": "Perya alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Perya az ösvényeket járó lovasként többre tartotta a nyílt partokat a kerítés nyújtotta biztonságnál. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Perya alakjában ébredsz. A kamra nem őrizte meg minden lovaglásod emlékét, de a kezed még pontosan érezné a szárat.",
+        "description": "Perya lóháton járta az ösvényeket. Többre tartotta a szabad partvidéket a kerítés nyújtotta biztonságnál. Amit odakint megtanult, az Karth erődjében is segíthet, amikor a hajnalmagokért indulsz. Hogy mennyit ér a biztonság, azt most te döntöd el."
       }
     },
     "44": {
       "name": "Andreth",
       "title": "Andreth, a Bölcs",
-      "welcome": "Mélyen elmélkedsz, ősi tudás halandó őrzője. Kérdéseid áthatolnak a sötétségen.",
-      "description": "Andreth, az edánok bölcs asszonya régi történeteket és mély, csendes tudást őrzött. Szíve titkos szerelme hidat vert tünde és halandó bánata közé. Reményét elhomályosította a halandók sorsa, mégis azt fürkészte, mi vár ránk a gyászon túl. Kérdései az emberek mélyebb titkait sejtették, a halandóság és a remény összefonódását. Bölcsessége halk tanácsokban szólalt meg, szelíden mondott igazat halhatatlan füleknek. Az eldák szeretettel emlékeznek rá. Kérdései válasz nélkül visszhangzanak a véget nem érő mesékben, a gyász és a remény halandó hangján.",
+      "welcome": "Gondolataid mélyre hatolnak, régi tudás halandó őrzője. Kérdéseid átütnek a sötéten.",
+      "description": "Andreth, az edánok bölcs asszonya régi történeteket és mély, csendes tudást őrzött. Szívében titkos szerelem élt, s a bánatban egymásra talált tünde és halandó. Reményét elhomályosította a halandók sorsa, mégis azt fürkészte, mi vár ránk a gyászon túl. Kérdései az emberek mélyebb titkait sejtették, a halandóság és a remény összefonódását. Halkan adott bölcs tanácsot, szelíden mondta meg az igazat a halhatatlanoknak. Az eldák szeretettel emlékeznek rá. Kérdései válasz nélkül visszhangzanak a véget nem érő mesékben, a gyász és a remény halandó hangján.",
       "emberfall": {
         "name": "Sevra",
         "title": "Sevra, a Bölcs",
-        "welcome": "Sevra alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Sevra az árapály kutatójaként azt vizsgálta, milyen árat kell fizetni a visszahívó gép által meghosszabbított életért. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Sevra vagy újra. A kamra nem adta vissza az összes emlékedet, de a tudós biztos kezét igen.",
+        "description": "Sevra az árapályt tanulmányozta. Azt kutatta, milyen árat kell fizetni az életért, ha a visszahívó gép hosszabbítja meg. Karth erődjében a tudása segíthet visszaszerezni a hajnalmagokat. A döntéseket, amelyeknek ára van, már te hozod meg."
       }
     },
     "45": {
       "name": "Morwen",
       "title": "Morwen Eledhwen",
-      "welcome": "Gránitként állod a próbát, büszke úrnő. Az éj előtt sem sütöd le szemed.",
-      "description": "Dor-lómin büszke úrnője, Morwen nem hajtott fejet a kétségbeesés árnyai alatt. Szenvedélyes, mégis hallgatag anyaként nézte, ahogy a végzet utoléri övéit és hazáját. A bánat elrejtette erejét, de szíve a kegyetlen sötétségben is szilárd maradt, tragikus bátorságot ígérve. Nemzetségére árnyék és láng várt. Büszkesége és gyásza csendben formálta egy átok sújtotta hős sorsát. A halandó élet határain túl is összefonódó vitézség és bánat történetei őrzik Morwen veszteségeket elviselő szívét és kimondatlan fájdalom mögé rejtett bátorságát.",
+      "welcome": "Szilárdan állsz, akár a gránit, büszke úrnő. Az éj előtt sem sütöd le a szemed.",
+      "description": "Dor-lómin büszke úrnője, Morwen nem hajtott fejet a kétségbeesés árnyai alatt. Szenvedélyes, mégis hallgatag anyaként nézte, ahogy a végzet utoléri övéit és hazáját. A bánat elfedte az erejét, de szíve a kegyetlen sötétségben is szilárd maradt. Már sejteni lehetett, milyen keserű próbára teszi még az élet a bátorságát. Nemzetségére árnyék és láng várt. Büszkesége és gyásza csendben formálta egy átok sújtotta hős sorsát. A halandó élet határain túl is mesélnek a vitézségről, amelybe bánat vegyült. E mesékben él tovább Morwen büszke szíve, amely annyi veszteséget elviselt, s a kimondatlan fájdalom mögött rejlő bátorsága.",
       "emberfall": {
         "name": "Mardis",
         "title": "Mardis Drasukun",
-        "welcome": "Mardis alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Mardis óvóhelyet vezetett, és az ostrom alatt gondoskodott élelemről és vízről. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Mardis tér vissza. A kamra csak részben tudta felidézni a múltad, de a kezed még tudja, mi a dolga.",
+        "description": "Mardis óvóhelyet vezetett. Az ostrom alatt ő gondoskodott róla, hogy jusson ennivaló és víz. Karth erődjében neked kell beosztanod, amid van. A hajnalmagok visszaszerzéséhez jól jöhet Mardis tapasztalata, de te döntöd el, mire fordítod."
       }
     },
     "46": {
       "name": "Celebrimbor",
       "title": "Celebrimbor, a kalapács örököse",
-      "welcome": "Szerszámot ragadsz, ragyogó kovács. Ügyes a kezed, és óvakodsz a kevélység árnyékától.",
-      "description": "Fëanor unokája, Celebrimbor tehetséges kovács, akinek szívén kisebb sebet ejtett a büszkeség. Keze ezüstből és aranyból rejtett sorsokat formál majd. Most még az ifjúság ártatlanságában él, de a végzet minden kalapácsütésére árnyékot vet. A Hatalom jövendő Gyűrűiben dicsőség és veszély fonódik össze. Bár szíve nemesebb, tetteiben nemzetségének keserű öröksége visszhangzik. Halandó életeken messze túlmutató sorsokat alakít, s az általa teremtett szépséget árulás rontja meg. Fëanor után a legnagyobb kovácsként emlékeznek rá, a mesterség tragikus örököseként.",
+      "welcome": "Szerszámaidért nyúlsz, jeles kovács. Biztos a kezed. Vigyázz, rád ne vetüljön a gőg árnyéka!",
+      "description": "Celebrimborban ott él nagyapja, Fëanor tehetsége, de szívén kisebb sebet ejtett a büszkeség. Ezüstből és aranyból kovácsol majd titkon sorsokat. Most még az ifjúság ártatlanságában él, bár a végzet már minden kalapácsütésére árnyékot vet. A Hatalom Gyűrűiben, amelyeket egykor megalkot, dicsőség fonódik össze veszedelemmel. Nemesebb a szíve, mégis nemzetségének keserű öröksége visszhangzik tetteiben. Munkája messze túlér egy halandó életén, s a keze teremtette szépséget árulás rontja meg. Fëanor után őt tartják majd a legnagyobb kovácsnak, a mesterség tragikus sorsú örökösének.",
       "emberfall": {
         "name": "Ferrik",
         "title": "Ferrik, a kalapács örököse",
-        "welcome": "Ferrik alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Ferrik a kézművesek fiatal vezetőjeként roncsokból állított helyre szerszámokat. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Ferrik alakjában térsz vissza. Sok emléket nem tudott megmenteni a kamra. A kezednek elég egy marék roncs, és már tudja a dolgát.",
+        "description": "Ferrik fiatalon állt a kézművesek élére. Roncsokból épített újjá szerszámokat. Karth erődjében ez a lelemény a hajnalmagokhoz is hozzásegíthet. Hogy mit érdemes megmenteni, azt most te döntöd el."
       }
     },
     "47": {
       "name": "Aegnor",
       "title": "Aegnor, a Lángszemű",
-      "welcome": "Lángszemű herceg, Dorthonion magaslatain szerelemért és háborúért égtél. Lobbanj lángra újra.",
-      "description": "Finarfin lángszemű negyedik fiának, Aegnornak lelke úgy lobogott, mint az északi tüzek, amelyekkel fivére, Angrod oldalán dacolt Dorthonion fenyves magaslatain. Titkos sebet hordozott. Szerette a bölcs, halandó Andrethet, de látta a közelgő végzetet, és sosem kérte meg a kezét. Amikor a Bragollach lángfolyamokat szabadított el, rendületlenül állt az égő lejtőkön, s addig lobogott, míg a tűz testét és vitézségét egyaránt el nem emésztette. Aegnor vad tüze túl hamar kihunyt, de egy parazsa még izzik az alkony szomorú dalaiban.",
+      "welcome": "Lángszemű herceg, Dorthonion magaslatain szerelem és harci hév tüzében égtél. Lobbanj lángra újra!",
+      "description": "Aegnor, Finarfin lángszemű negyedik fia, fivérével, Angroddal őrködött Dorthonion fenyves magaslatain. Lelke éppúgy lobogott, mint az északi tüzek, amelyeket szemmel tartott. Titkos sebet hordozott. Szerette a bölcs, halandó Andrethet, de látta a közelgő végzetet, és sosem kérte meg a kezét. Amikor a Bragollach lángfolyamokat szabadított el, rendületlenül állt az égő lejtőkön, s addig lobogott, míg a tűz testét és vitézségét egyaránt el nem emésztette. Aegnor vad tüze túl hamar kihunyt, de parazsa még izzik az alkony szomorú dalaiban.",
       "emberfall": {
         "name": "Tavrek",
         "title": "Tavrek, a Lángszemű",
-        "welcome": "Tavrek alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Tavrek felföldi őrszemként a kemencékhez vezető utakat figyelte. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Tavrek vagy ismét. A kamra nem őrizte meg minden őrséged emlékét. A kezed ma is biztos.",
+        "description": "Tavrek a felföldön állt őrt. A kemencékhez vezető utakat figyelte. Karth erődjében is jól jöhet az ébersége, amikor a hajnalmagokat keresed. Ha észreveszel valamit, rajtad áll, hogyan cselekszel."
       }
     },
     "48": {
       "name": "Angrod",
       "title": "Angrod, Észak hírnöke",
-      "welcome": "Északi végek őre, súlyos híreket vittél, s még nehezebb őrszolgálatot teljesítettél. Mindkettő hasznodra válik a mélyben.",
-      "description": "Angrod, Finarfin állhatatos harmadik fia éles szemmel őrizte az északi végeket. Tanácsai hidat vertek a noldák és a sindák egymástól elszakadt házai közé. Ő vitte meg Thingol őrzött csarnokaiba a száműzöttek érkezésének hírét, és nyíltan megnevezte a rokongyilkosságot, amikor mások inkább fátylat borítottak volna rá. Az ostrom hosszú éveiben Aegnor mellett védte Dorthoniont. Amikor a Bragollach tüze rázúdult a fenyőkre, fivére oldalán esett el. Angrod szava és pengéje egyaránt igaz volt, őrsége tűzben és gyászban ért véget.",
+      "welcome": "Északi végek őre, nehéz híreket vittél, még nehezebb őrséget álltál. Mindkettő hasznodra válik idelenn.",
+      "description": "Angrod, Finarfin állhatatos harmadik fia éles szemmel őrizte az északi végeket. Tanácsaival közelebb hozta egymáshoz a noldák és a sindák elszakadt házait. Ő vitte meg Thingol őrzött csarnokaiba a száműzöttek érkezésének hírét, és nevén nevezte a testvérgyilkosságot, amikor mások inkább fátylat borítottak volna rá. Az ostrom hosszú éveiben Aegnor mellett védte Dorthoniont. Amikor a Bragollach tüze rázúdult a fenyőkre, fivére oldalán esett el. Angrod szava és pengéje egyaránt igaz volt, őrsége tűzben és gyászban ért véget.",
       "emberfall": {
         "name": "Tavrik",
         "title": "Tavrik, Észak hírnöke",
-        "welcome": "Tavrik alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Tavrik volt a második őrszem, aki a jelzőtüzeket táplálta. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Tavrik tér vissza. A kamrában sok emléknek nyoma veszett, de a kezed még tudja, hogyan éleszd fel a jelzőtüzet.",
+        "description": "Tavrik volt a másik őrszem. Rá bízták, hogy életben tartsa a jelzőtüzeket. Karth erődjében talán épp az ő tudása segít visszaszerezni a hajnalmagokat. Az út során te döntesz a sorsodról."
       }
     },
     "49": {
       "name": "Orodreth",
       "title": "Orodreth, Nargothrond királya",
-      "welcome": "Nargothrond óvatos királya, megfontoltságod sokáig őrizte falaidat. Most ki kell lépnie veled a világba.",
-      "description": "A Finarfin házából származó óvatos Orodreth akkor vette át Nargothrond koronáját, amikor Finrod halandó barátjához hűen életét vesztette Sauron vermében. Titokban gyűjtötte erejét, kerülte a nyílt háborút, és őrizte a Narog csobogó vize alatt kivájt csarnokokat. Túrin büszkesége és Glaurung ravaszsága azonban felfejtette a titok fátylait. Tumhalad véres mezején esett el. Csarnokai leomlottak, Finduilast a sötétbe hurcolták, a sárkány alatt vörösen hömpölygött a folyó. A gondos őr falai nem állíthatták meg a végzetet.",
+      "welcome": "Nargothrond királya, óvatosságod sokáig őrizte falaidat. Most a falakon túlra is el kell kísérnie.",
+      "description": "Óvatos úr volt Orodreth, Finarfin házának sarja. Akkor szállt rá Nargothrond koronája, amikor Finrod halandó barátjához mindvégig hűen életét vesztette Sauron vermében. Titokban gyűjtötte erejét, kerülte a nyílt háborút, és őrizte a Narog csobogó vize alatt kivájt csarnokokat. Túrin büszkesége és Glaurung ravaszsága azonban felfejtette a titkolózás fátylát. Tumhalad véres mezején esett el. Csarnokai leomlottak, Finduilast a sötétbe hurcolták, a sárkány alatt vörösen hömpölygött a folyó. A gondos őr falai nem állíthatták meg a végzetet.",
       "emberfall": {
         "name": "Orsel",
         "title": "Orsel, a Vell-medence királya",
-        "welcome": "Orsel alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Orsel óvatos tisztviselő volt, akire az alsó medence lakóinak életét bízták. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Orsel alakjában ébredsz. A kamra nem őrzött meg mindent a múltadból. A kezed még tudja a dolgát.",
+        "description": "Orsel körültekintő tisztviselő volt. Nem kisebb feladat hárult rá, mint hogy életben tartsa az alsó medence lakóit. Karth erődjében a hajnalmagok visszaszerzéséhez is elkélhet ez a megfontoltság. A felelősség most a döntésekkel együtt rád száll."
       }
     },
     "50": {
       "name": "Durin",
       "title": "Durin, a Halhatatlan",
       "welcome": "Halhatatlan, ki elsőként ébredtél, a hét csillag a Tükörtóban vár. A kő emlékszik királyára.",
-      "description": "Durint, a Hét Atya legidősebbikét Aulë titokban alkotta, mielőtt tünde vagy ember először lélegzett volna. Kő alatt aludt, amíg Ilúvatar meg nem engedte ébredését. Gundabad csillagai alatt elsőként ébredt a törpök közül, és olyan földeken vándorolt, ahol előtte még senki sem járt. Kheled-zâram mélyén hét csillagból álló koronát látott, az élő sziklába vájandó csarnokok ígéretét. Ott emelte Khazad-dûmot, melynek oszlopai a hegyek gyökeréig értek, kovácsműhelyei a mesterek keze alatt ragyogtak. Halhatatlannak nevezték, mert nemzetségében korról korra visszatért. A kő népének atyja, Durin a Tükörtónál látott jelenésből merített ihletet egy olyan királyság alapításához, amely Beleriand víz alá merülését is túlélte.",
+      "description": "Durint, a Hét Atya legidősebbikét Aulë titokban alkotta, mielőtt tünde vagy ember először lélegzett volna. A kő mélyén altatta el, míg Ilúvatar meg nem engedte, hogy felébredjen. Gundabad csillagai alatt elsőként ébredt a törpök közül, és olyan földeken vándorolt, ahol előtte még senki sem járt. Kheled-zâram mélyén hét csillagból font koronát látott. Ez ígérte meg neki a csarnokokat, amelyeket majd az élő sziklába váj. Ott emelte Khazad-dûmot, melynek oszlopai a hegyek gyökeréig értek, kovácsműhelyei a mesterek keze alatt ragyogtak. Halhatatlannak nevezték, mert nemzetségében korról korra visszatért. Amit Durin, a kő népének atyja a Tükörtóban látott, abból a látomásból királyság született. Állt még akkor is, amikor Beleriandot már elnyelte a tenger.",
       "emberfall": {
         "name": "Dravik",
         "title": "Dravik, a Halhatatlan",
-        "welcome": "Dravik alakjában térsz vissza. A visszahívó kamra nem tudja minden emlékedet felidézni, de gyakorlott kezed már készen áll.",
-        "description": "Dravik a mélyben dolgozó kőműves volt, akinek műhelyjegyeiből egy időtálló város alapítólevele született. Karth erődjében az előző életedből hozott tudás segíthet visszaszerezni a hajnalmagokat. Az út során te döntesz."
+        "welcome": "Dravik vagy újra. A kamra nem adott vissza minden emléket, de a kezed még most is meg tudná rajzolni a régi mesterjegyet.",
+        "description": "Dravik a mélységi kőművesek közé tartozott. A műhelyében használt mesterjegyekből egy város alapítólevele született. A város kiállta az idők próbáját. Dravik tudása segíthet visszaszerezni a hajnalmagokat Karth erődjéből. Most te döntöd el, mi épül rá."
       }
     }
   }

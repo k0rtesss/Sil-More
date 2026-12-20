@@ -150,6 +150,16 @@ void set_sdl_show_menu_font_button(bool value)
     g_state.need_present = true;
 }
 
+bool get_sdl_smithing_story_font(void)
+{
+    return config.smithing_story_font;
+}
+
+void set_sdl_smithing_story_font(bool value)
+{
+    config.smithing_story_font = value;
+}
+
 static bool sdl_menu_native_surface_active(void)
 {
     return sdl_character_sheet_screen_active()

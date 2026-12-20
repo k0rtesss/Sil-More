@@ -749,7 +749,8 @@ static void score_ui_append_percent_factor(char* out, size_t out_len,
     if (!out || out_len == 0 || !have_factor || !label || delta_bp == 0)
         return;
     magnitude = ABS(delta_bp);
-    strnfmt(factor, sizeof(factor), "%s%s %c%d.%d%%",
+    strnfmt(factor, sizeof(factor), streq(ui_language(), "tr")
+        ? "%s%s %c%%%d,%d" : "%s%s %c%d.%d%%",
         *have_factor ? "  |  " : "", label, delta_bp > 0 ? '+' : '-',
         magnitude / 10, magnitude % 10);
     SDL_strlcat(out, factor, out_len);
@@ -880,11 +881,11 @@ static void score_ui_build_halls_card(const high_score* entry, int place,
     else
         SDL_strlcpy(name, hero, name_len);
 
-    comma_number(score_commas, breakdown.total_score);
+    ui_grouped_number(score_commas, sizeof(score_commas), breakdown.total_score);
     strnfmt(score, score_len, ui_text("%s pts"), score_commas);
-    comma_number(turn_commas, turns);
-    comma_number(depth_commas, depth);
-    comma_number(deepest_commas, deepest);
+    ui_grouped_number(turn_commas, sizeof(turn_commas), turns);
+    ui_grouped_number(depth_commas, sizeof(depth_commas), depth);
+    ui_grouped_number(deepest_commas, sizeof(deepest_commas), deepest);
     score_ui_halls_date(entry, date, sizeof(date));
 
     if (escaped)
@@ -2594,6 +2595,20 @@ enum {
     RUN_DETAIL_CLICK_TAB_BASE = -100
 };
 
+/* The Stats panel contains both attributes and skills. Let a catalogue
+ * distinguish its title from the first subsection without changing the
+ * established tab names in other languages. */
+static cptr run_history_panel_title(int panel)
+{
+    if (panel == RUN_PANEL_STATS)
+    {
+        cptr key = "Stats and Skills";
+        cptr combined = ui_text(key);
+        if (combined != key) return combined;
+    }
+    return ui_text(run_detail_panel_names[panel]);
+}
+
 static int run_history_detail_tab_choice(run_detail_panel panel)
 {
     return RUN_DETAIL_CLICK_TAB_BASE - (int)panel;
@@ -2633,13 +2648,13 @@ static void run_history_draw_panel_tabs(run_detail_panel active,
 #endif
     int full = 0;
     for (int i = 0; i < RUN_PANEL_COUNT; i++)
-        full += (int)strlen(ui_text(run_detail_panel_names[i])) + 3;
+        full += (int)strlen(run_history_panel_title(i)) + 3;
     bool compact = full - 1 > term_wid;
     cptr names[RUN_PANEL_COUNT];
     int total = 0;
     for (int i = 0; i < RUN_PANEL_COUNT; i++) {
-        names[i] = ui_text(compact ? run_detail_panel_names_compact[i]
-                                   : run_detail_panel_names[i]);
+        names[i] = compact ? ui_text(run_detail_panel_names_compact[i])
+                           : run_history_panel_title(i);
         total += (int)strlen(names[i]) + 3;
     }
     /* Leave brackets only around the selected tab when the row is tight.
@@ -3498,7 +3513,7 @@ static int run_history_native_view_picker(run_detail_panel active,
     sdl_question_menu_begin(ui_text("Run record sections"));
     ui_menu_click_set_outside_cancel_enabled(true);
     for (int i = 0; i < RUN_PANEL_COUNT; i++)
-        sdl_question_menu_add_entry(1000 + i, "", ui_text(run_detail_panel_names[i]),
+        sdl_question_menu_add_entry(1000 + i, "", run_history_panel_title(i),
             i == (int)active ? TERM_L_BLUE : TERM_WHITE);
     if (active == RUN_PANEL_MONSTERS) {
         sdl_question_menu_add_entry(1010, "", ui_text("Change monster group"), TERM_WHITE);
@@ -3620,7 +3635,7 @@ static void run_history_show_native_detail(const run_history_entry* entry,
             ? format("%s | %s | %s", ui_text(run_detail_panel_names[panel]),
                 ui_text(run_history_monster_group_labels[view.monster_group]),
                 run_history_monster_sort_label(view.monster_group, view.monster_sort_mode))
-            : ui_text(run_detail_panel_names[panel]));
+            : run_history_panel_title(panel));
         sdl_question_menu_set_scroll_offset_target(&scroll, follow_highlight);
         if (panel == RUN_PANEL_GENERAL) {
             score_ui_native_detail_text = true;

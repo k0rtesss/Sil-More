@@ -578,7 +578,7 @@ void prt_exp(void)
 
     /* Clear the whole field so shorter values don't leave stale characters */
     Term_erase(COL_EXP, ROW_EXP, LEFT_PANEL_CONTENT_WID);
-    comma_number(out_val, p_ptr->new_exp);
+    ui_grouped_number(out_val, sizeof(out_val), p_ptr->new_exp);
     int width = MAX(0, LEFT_PANEL_CONTENT_WID - (int)strlen(out_val));
     cptr label = ui_text("Exp");
     if ((int)strlen(label) > width) label = ui_text("XP");

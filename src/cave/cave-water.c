@@ -78,7 +78,7 @@ void monster_melting_ice_exposure(int m_idx)
     if (m_ptr->ml)
     {
         char name[MONSTER_DESC_SIZE];
-        monster_desc(name, sizeof(name), m_ptr, 0);
+        monster_desc(name, sizeof(name), m_ptr, MDESC_DATIVE | MDESC_INSTRUMENTAL);
         msg_format("The ice breaks beneath %s!", name);
     }
 }

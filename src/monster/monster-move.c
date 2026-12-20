@@ -107,7 +107,7 @@ bool monster_pickup_orcish_liquor(monster_type* m_ptr)
         {
             char name[MONSTER_DESC_SIZE], item[OBJECT_DESC_LOG_SIZE];
             monster_desc(name, sizeof(name), m_ptr, 0);
-            object_desc(item, sizeof(item), o_ptr, true, 3);
+            object_desc_log_phrase(item, sizeof(item), o_ptr, true, 3);
             msg_format("%^s picks up %s.", name, item);
         }
         /* Keep the existing stack and its metadata, even at the object cap. */
@@ -220,7 +220,12 @@ static void mon_trigger_rewired_trap(int m_idx, int fy, int fx)
     bool died;
     bool to_rubble = false;
 
-    monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+    bool direct_object = feat == FEAT_TRAP_DART || feat == FEAT_TRAP_DEADFALL
+        || feat == FEAT_TRAP_GAS_CONF;
+    monster_desc(m_name, sizeof(m_name), m_ptr,
+        direct_object && (streq(log_language(), "de") || streq(log_language(), "tr")
+            || streq(log_language(), "hu") || language_is_west_slavic(log_language()))
+            ? MDESC_OBJE : 0);
 
     /* Store the trap glyph for the combat-rolls window */
     combat_roll_special_char = (&f_info[feat])->d_char;
@@ -676,6 +681,8 @@ void monster_swap_observing_falls(int y1, int x1, int y2, int x2,
                             && !monster_moved_last_action(m_ptr)
                             && (distance(m_ptr->fy, m_ptr->fx, y2, x2) == 1))
                         {
+                            monster_desc(m_name, sizeof(m_name), m_ptr,
+                                MDESC_DATIVE | MDESC_GENITIVE | MDESC_TR_INITIAL);
                             msg_format("You move through %s's zone of control.",
                                 m_name);
                             reaction = RF2_ZONE_OF_CONTROL;
@@ -831,7 +838,7 @@ void monster_swap_observing_falls(int y1, int x1, int y2, int x2,
             char o_name[OBJECT_DESC_LOG_SIZE];
 
             /* Get the basic name of the object */
-            object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+            object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, false, 0);
 
             if (forgo_attacking_unwary
                 && (m_ptr->alertness < ALERTNESS_ALERT))

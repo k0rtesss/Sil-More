@@ -60,7 +60,7 @@
 #define VERSION_MAJOR 1
 #define VERSION_MINOR 0
 #define VERSION_PATCH 1
-#define VERSION_EXTRA 15
+#define VERSION_EXTRA 17
 /* Earlier saves omit optional version-gated fields. */
 #define MIN_VERSION_EXTRA 0  /* New reads are version-gated; accept earlier saves. */
 
@@ -1696,6 +1696,7 @@
 #define SV_AMULET_NIMPHELOS 13
 #define SV_AMULET_PROTECTION 15
 #define SV_AMULET_ELESSAR 16
+#define SV_AMULET_ORC_CAPTAIN 17
 #define SV_AMULET_SELF_MADE 40
 
 /* The sval codes for TV_RING */
@@ -1970,6 +1971,12 @@
 #define MDESC_PRO2 0x20 /* Pronominalize visible monsters */
 #define MDESC_HIDE 0x40 /* Assume the monster is hidden */
 #define MDESC_SHOW 0x80 /* Assume the monster is visible */
+#define MDESC_DATIVE 0x100 /* Indirect object in a translated sentence */
+#define MDESC_GENITIVE 0x200 /* Owner or complement of a preposition */
+#define MDESC_INSTRUMENTAL 0x400 /* Companion or other instrumental complement */
+#define MDESC_TR_INITIAL 0x800 /* Turkish puts this object first in the sentence */
+#define MDESC_PARTITIVE 0x1000 /* Partial object, e.g. the target of a blow */
+#define MDESC_ILLATIVE 0x2000 /* Target with a verb such as Finnish osua */
 
 /*
  * Bit flags for the "get_item" function
@@ -3521,21 +3528,12 @@
 /*
  * Determine if a given inventory item is "known"
  * Test One -- Check for special "known" tag
- * Test Two -- Check for "Easy Know" + "Aware"
+ * Test Two -- Check for "Easy Know" + "Aware", unless a difficult ego
+ *             affix is still unfamiliar.
  */
 #define object_known_p(T)                                                      \
     (((T)->ident & (IDENT_KNOWN))                                              \
-        || (((T)->tval == TV_ARROW) && !(T)->name1                             \
-            && !object_has_ego(T)                                              \
-            && k_info[(T)->k_idx].aware)                                       \
-        || ((k_info[(T)->k_idx].flags3 & (TR3_EASY_KNOW))                      \
-            && k_info[(T)->k_idx].aware)                                       \
-        || (object_ego_suffix(T)                                               \
-               && (e_info[object_ego_suffix(T)].flags3 & (TR3_EASY_KNOW))      \
-               && k_info[(T)->k_idx].aware)                                    \
-        || (object_ego_prefix(T)                                               \
-               && (e_info[object_ego_prefix(T)].flags3 & (TR3_EASY_KNOW))      \
-               && k_info[(T)->k_idx].aware))
+        || object_known_by_awareness((T), &k_info[(T)->k_idx], e_info))
 
 /*
  * Return the "attr" for a given item.

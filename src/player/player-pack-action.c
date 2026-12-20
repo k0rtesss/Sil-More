@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "object/object-desc.h"
+#include "ui/ui-language.h"
 #include "tutorial/tutorial-game.h"
 #include "externs.h"
 
@@ -42,7 +43,8 @@ static bool pack_action_object_matches(const object_type* o_ptr)
         && o_ptr->tval == pack_action.object.tval
         && o_ptr->sval == pack_action.object.sval
         && o_ptr->name1 == pack_action.object.name1
-        && o_ptr->name2 == pack_action.object.name2;
+        && object_ego_prefix(o_ptr) == object_ego_prefix(&pack_action.object)
+        && object_ego_suffix(o_ptr) == object_ego_suffix(&pack_action.object);
 }
 
 static bool pack_action_objects_match(const object_type* expected,
@@ -55,7 +57,8 @@ static bool pack_action_objects_match(const object_type* expected,
         && actual->tval == expected->tval
         && actual->sval == expected->sval
         && actual->name1 == expected->name1
-        && actual->name2 == expected->name2
+        && object_ego_prefix(actual) == object_ego_prefix(expected)
+        && object_ego_suffix(actual) == object_ego_suffix(expected)
         && actual->storage == expected->storage;
 }
 
@@ -172,8 +175,16 @@ static bool player_pack_action_start_internal(player_pack_action_kind kind,
     tutorial_game_explain("storage.pack_access", "Reaching into the Pack",
         "This action takes three player turns. Attacks or your cancellation can interrupt it; tutorial reading does not spend those turns.");
 
-    object_desc(o_name, sizeof(o_name), pack_object ? pack_object : o_ptr,
-        false, 0);
+    if ((streq(log_language(), "fr") || streq(log_language(), "de")
+            || streq(log_language(), "fi") || streq(log_language(), "hu")
+            || streq(log_language(), "it") || language_is_west_slavic(log_language())
+            || language_uses_nordic_articles(log_language()) || streq(log_language(), "nl") || streq(log_language(), "pt"))
+        && streq(item_language(), log_language()))
+        object_desc_log_phrase(o_name, sizeof(o_name),
+            pack_object ? pack_object : o_ptr, true, 0);
+    else
+        object_desc(o_name, sizeof(o_name), pack_object ? pack_object : o_ptr,
+            false, 0);
     if (pack_object || kind == PLAYER_PACK_ACTION_TAKEOFF
         || (kind == PLAYER_PACK_ACTION_PICKUP
             && arg == OBJECT_STORAGE_PACK)

@@ -316,7 +316,7 @@ static s16b drop_near_aux(object_type* j_ptr, int chance, int y, int x,
         plural = true;
 
     /* Describe object */
-    object_desc(o_name, sizeof(o_name), j_ptr, false, 0);
+    object_desc_log_subject(o_name, sizeof(o_name), j_ptr, false, 0);
 
     /* Handle normal "breakage" */
     if (!artefact_p(j_ptr) && percent_chance(chance))

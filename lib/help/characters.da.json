@@ -18,42 +18,42 @@
       "name": "Fëanor",
       "genitive": "Fëanors",
       "title": "Fëanor, Ildens ånd",
-      "welcome": "Du rejser dig i flammer, Ildens ånd, silmarillernes skaber. Din fëa tændte en vrede, der aldrig dør.",
-      "description": "Hans mægtige fëa stod i flammer. Blandt eldars håndværkere var ingen stoltere eller mere strålende, men også han faldt i skygge. De silmariller, han skabte med sin hånd, antændte krigens bål og bragte sorg. Hans frygtelige ed binder sønnerne til undergang for evigt. Ubrudt giver den genlyd hinsides døden, gennem ild og vrede, indtil verden går til grunde eller bliver til på ny. I Mandos brænder hans rastløse ånd og venter på den time, da juvelerne vender tilbage eller blegner, og Ardas sårede skønhed heles. Men arven efter ham, smedet i ild og grænseløs sorg, vil altid bære ar. Fëanor, Ildens ånd, strålede klarest af noldor og faldt dybest. Hans herlighed og hans fald er samme flamme.",
+      "welcome": "Du rejser dig i flammer, Ildens ånd, Silmarillernes skaber. Din fëa tændte en vrede, der aldrig dør.",
+      "description": "Hans mægtige fëa stod i flammer. Blandt Eldars håndværkere var ingen stoltere eller mere strålende, men også over ham faldt skyggen. De Silmariller, hans hænder formede, tændte krigens bål og bragte sorg. Med en frygtelig ed bandt han for evigt sine sønner til undergangen. Ubrudt giver den genlyd hinsides døden, gennem ild og vrede, indtil verden går til grunde eller bliver til på ny. I Mandos brænder hans rastløse ånd og venter på den time, da juvelerne vender tilbage eller blegner, og Ardas sårede skønhed heles. Men arven efter ham, smedet i ild og grænseløs sorg, vil altid bære ar. Fëanor, Ildens ånd, strålede klarest af Noldor og faldt dybest. Én og samme flamme var hans hæder og hans fald.",
       "emberfall": {
         "name": "Caedren",
         "genitive": "Caedrens",
         "title": "Caedren, Ildens ånd",
-        "welcome": "Du vender tilbage som Caedren. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Caedren var ovnarkitekt og skjulte en farlig genvej i vejrmaskinens konstruktion. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Caedren. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Caedren tegnede ovne og skjulte en farlig genvej i vejrmaskinens konstruktion. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "2": {
       "name": "Fingolfin",
       "genitive": "Fingolfins",
-      "title": "Fingolfin, noldors højkonge",
-      "welcome": "Du rider ud som dengang foran Angbands porte, alene, trodsig og frygtløs.",
-      "description": "Alene red højkongen frem til Angbands porte, frygtløs og strålende af vrede. Hans trods fik Morgoth til at skælve på sin mørke trone. Han faldt, men hans horn gjalder endnu over ødemarkerne i nord. Det brudte sværd og det flængede skjold vidner om ukuelig stolthed og fortvivlelse. Hans mod styrker hans frænder, men varsler også endnu tungere tab, før klarere stjerner en ukendt dag gennembryder mørket. Fingolfin hviler i Mandos, hvor hans ånd lyser desto klarere efter hans hæderfulde offer.",
+      "title": "Fingolfin, Noldors højkonge",
+      "welcome": "Du rider ud, som du engang red mod Angbands porte – alene, trodsig og frygtløs.",
+      "description": "Alene red højkongen frem til Angbands porte, frygtløs og strålende af vrede. Hans trods fik Morgoth til at skælve på sin mørke trone. Han faldt, men hans horn gjalder endnu over ødemarkerne i nord. Det brudte sværd og det flængede skjold vidner om ukuelig stolthed og fortvivlelse. Hans mod styrker hans frænder, men varsler også endnu tungere tab, før klarere stjerner engang skal bryde gennem mørket. Fingolfin hviler i Mandos, hvor hans ånd lyser desto klarere i kraft af hans ædle offer.",
       "emberfall": {
         "name": "Brennek",
         "genitive": "Brenneks",
-        "title": "Brennek, glarmestrenes højkonge",
-        "welcome": "Du vender tilbage som Brennek. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Brennek var bølgebryderens kaptajn og trodsede regenten ved indtagssluserne. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "title": "Brennek, glasmagernes højkonge",
+        "welcome": "Du vender tilbage som Brennek. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Som kaptajn på bølgebryderen trodsede Brennek regenten ved indtagssluserne. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "3": {
       "name": "Finarfin",
       "genitive": "Finarfins",
       "title": "Finarfin af Tirion",
-      "welcome": "Mildeste af konger, omsider drager du af sted. Visdom er dit sværd og helbredelse dit håb.",
-      "description": "Den fagreste af fyrsterne var mild og vis. Han vendte om på vejen mod undergangen og hersker nu i Valinors stille fred. Med sorg i hjertet venter han tålmodigt på, at det dybe sår mellem noldor og valar skal læges. På tværs af hav og tid skal hans børns bedrifter bringe både hæder og sorg. Men hinsides tab og ødelæggelse øjner han et fjernt håb. Blodet, som frænder har udgydt, skal en dag føre til lægedom, fornyelse og gensyn. Han længes efter den fjerne stund, da skyld kan sones og tilgives.",
+      "welcome": "Omsider drager du af sted, du mildeste blandt konger. Visdom er dit sværd og lægedom dit håb.",
+      "description": "Den fagreste af fyrsterne var mild og vis. Han vendte om på vejen mod undergangen og hersker nu i Valinors stille fred. Med sorg i hjertet venter han tålmodigt på, at det dybe sår mellem Noldor og Valar skal læges. Hinsides havet skal hans børn i de kommende tider vinde hæder og volde sorg. Men hinsides tab og ødelæggelse øjner han et fjernt håb. Det blod, som frænder har udgydt, skal en dag føre til lægedom, fornyelse og gensyn. Han længes efter den fjerne stund, da skyld kan sones og tilgives.",
       "emberfall": {
         "name": "Osriel",
         "genitive": "Osriels",
         "title": "Osriel af Tessara",
-        "welcome": "Du vender tilbage som Osriel. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Osriel mæglede ved reservoiret og holdt stridende arbejdshold ved samme bord. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Osriel. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Som mægler ved reservoiret fik Osriel stridende arbejdshold til at blive ved forhandlingsbordet. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "4": {
@@ -61,13 +61,13 @@
       "genitive": "Maedhros’",
       "title": "Maedhros den Røde",
       "welcome": "Eden driver dig frem, du ældste af de arveløse. Den hånd, du mistede, husker Thangorodrim.",
-      "description": "Under det flammerøde hår hviler der nu sorg over ansigtet på den ildfulde Fëanors ældste søn. Lænket til Thangorodrims klipper udstod han frygtelige pinsler uden at lade sig kue. Han fører sine brødre ud på en dødsdømt færd. Eden, han overilet svor i sit hovmod, tærer på hans ædelmod og tvinger ham til gerninger, der volder dyb sorg. På vejen venter frændedrab og for enden en sørgelig galskab. I ild og fortvivlelse griber han atter en silmaril, og håbet får en bitter ende. Maedhros den Høje gav sin højre hånd for livet.",
+      "description": "Sorgen har sat sit præg på ansigtet under det flammerøde hår. Han er den ildfulde Fëanors ældste søn. Lænket til Thangorodrims klipper udstod han frygtelige pinsler uden at lade sig kue. Han fører sine brødre ud på en dødsdømt færd. Eden, han overilet svor i sit hovmod, tærer på hans ædelmod og tvinger ham til gerninger, der volder dyb sorg. På vejen venter frændedrab og ved vejs ende vanvid. I ild og fortvivlelse griber han atter en Silmaril, og håbet får en bitter ende. Maedhros den Høje gav sin højre hånd i bytte for livet.",
       "emberfall": {
         "name": "Rethan",
         "genitive": "Rethans",
         "title": "Rethan den Røde",
-        "welcome": "Du vender tilbage som Rethan. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Rethan var kranfører, overlevede en kranportals sammenstyrtning og vendte tilbage til tjenesten. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Rethan. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Kranføreren Rethan overlevede styrtet, da kranens stillads brød sammen, og vendte tilbage til arbejdet. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "5": {
@@ -75,27 +75,27 @@
       "genitive": "Curufins",
       "title": "Curufin den Listige",
       "welcome": "Snild med både hånd og tunge går du stille frem. Hvor du har smilet, står fælder klar.",
-      "description": "Af Fëanors sønner har denne skarpøjede smed med de kyndige hænder arvet mest af faderens ild. Med sin snilde tunge puster han til splid, hovmod og svig. Hans søn Celebrimbor skal en dag smede de farlige magtringe. Ærgerrighed kaster skygge over hans værk, og landflygtighed pletter nu hans navn. Med listige ord undergraver han venskabet mellem eldar og spinder i det skjulte de rænker, hvis svig skal så undergangens frø. Curufin den Listige er en mørk genklang af faderens flamme.",
+      "description": "Af Fëanors sønner har denne skarpøjede smed med de kyndige hænder arvet mest af faderens ild. Med sin snilde tunge puster han til splid, hovmod og svig. Hans søn Celebrimbor skal en dag smede de farlige magtringe. Ærgerrighed kaster skygge over hans værk, og landflygtighed pletter nu hans navn. Med listige ord undergraver han venskabet mellem Eldar og spinder rænker i det skjulte. Med sit svig sår han undergangens frø. Curufin den Listige er en mørk genklang af faderens flamme.",
       "emberfall": {
         "name": "Veskir",
         "genitive": "Veskirs",
         "title": "Veskir den Listige",
-        "welcome": "Du vender tilbage som Veskir. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Veskir var finmekaniker, og hans geniale reparationer tjente til tider private rænkespil. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Veskir. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Veskir var en fremragende finmekaniker, men havde til tider sine egne planer med det, han satte i stand. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "6": {
       "name": "Fingon",
       "genitive": "Fingons",
       "title": "Fingon den Tapre",
-      "welcome": "Du træder modigt frem, tapre prins, ven og redningsmand i den mørkeste stund.",
-      "description": "Den tapre prins, Fingolfins søn, var den mægtige Maedhros’ ven. Frygtløs besteg han de rædselsvækkende tinder og skar vennen fri af lænkerne og gjorde en ende på hans pinsler. Hans heltemod som højkonge stråler kun kort, før skæbnen grusomt fælder ham på Anfaugliths sortsvedne slette, hvor Morgoths skygge får bugt med modet. Men hans dåd vækker stadig håb og lyser som stjerner over svindende riger. Selv døden formår ikke at bryde venskabet. Hans ånd våger over frænderne i det fjerne og venter på, at sårene efter sværd og sorg endelig skal heles.",
+      "welcome": "Du træder frem, tapre fyrstesøn. I den mørkeste stund kom du din ven til undsætning.",
+      "description": "Den tapre prins, Fingolfins søn, var den mægtige Maedhros’ ven. Uden frygt besteg han de rædselsvækkende tinder. Dér skar han vennen fri og gjorde en ende på hans pinsler. Hans heltemod som højkonge stråler kun kort, før skæbnen grusomt fælder ham på Anfaugliths sortsvedne slette, hvor selv det største mod må vige for Morgoths skygge. Men hans dåd vækker stadig håb og lyser som stjerner over svindende riger. Selv døden formår ikke at bryde venskabet. Hans ånd våger over frænderne i det fjerne og venter på, at sårene efter sværd og sorg endelig skal heles.",
       "emberfall": {
         "name": "Lereth",
         "genitive": "Lereths",
         "title": "Lereth den Tapre",
-        "welcome": "Du vender tilbage som Lereth. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Lereth var redningsklatrer og vendte tilbage efter nødstedte arbejdere. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Lereth. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Lereth klatrede tilbage for at redde de arbejdere, der ikke selv kunne komme væk. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "7": {
@@ -103,41 +103,41 @@
       "genitive": "Turgons",
       "title": "Turgon, Gondolins herre",
       "welcome": "Konge af den skjulte by, du drager ud i løndom. Sten og stjerne tier om dine planer.",
-      "description": "Omgivet af bjergtinder rejste Gondolins herre hvide mure om den skjulte by. Stolt og hemmelighedsfuld værnede han dens skønhed mod Morgoths ondskab. Men af stolthed overhørte han de advarsler, Ulmos bølger hviskede, og byens skæbne var beseglet. Grusomt forræderi lod ilden fortære både tårne og håb. Han faldt, men hans slægt lever videre i Eärendil. Langt hinsides byens bristede drømme varsler den fjerne stjerne forløsning og en lysere stund, hvor skyggerne viger og stjernerne skinner på ny.",
+      "description": "I en kreds af tinder rejste Gondolins herre hvide mure om den skjulte by. Stolt og hemmelighedsfuld værnede han dens skønhed mod Morgoths ondskab. Men af stolthed overhørte han de advarsler, Ulmos bølger hviskede, og byens skæbne var beseglet. Ved forræderens hånd blev både tårne og håb et rov for flammerne. Han faldt, men hans slægt lever videre i Eärendil. Langt hinsides byens bristede drømme varsler hans fjerne stjerne forløsning og en lysere stund, hvor skyggerne viger og stjernerne skinner på ny.",
       "emberfall": {
         "name": "Darsen",
         "genitive": "Darsens",
         "title": "Darsen, Asterkajens herre",
-        "welcome": "Du vender tilbage som Darsen. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Darsen var byplanlægger og byggede tilflugtsrum i forladte køletårne. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Darsen. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Darsen var byplanlægger og byggede tilflugtsrum i forladte køletårne. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "8": {
       "name": "Galadriel",
       "genitive": "Galadriels",
-      "title": "Galadriel, Lysets Frue",
-      "welcome": "Du vandrer i tusmørket, Lysets Frue. Dit blik ser farer og kræfter, der endnu ikke er født.",
-      "description": "Finarfins lyshårede datter er stolt i sin landflygtighed og langt visere, end hendes år lader ane. Fremsyn lyser i hendes øjne, og i hjertet bærer hun sorgen over døde frænder og faldne riger. Nu bor hun i tusmørket og holder tavst vagt, mens skyggerne tætner. I det fjerne aner hun en magt, der endnu ikke er vågnet, og farer, ingen ventede. I drømme ser hun de riger, hun skal forme, og faren, der lurer i dem. Endnu usmedede magtringe hjemsøger hendes syner og lover både hæder og kvaler på hendes vej gennem sorg og håb mod en stor, ukendt skæbne.",
+      "title": "Galadriel, lysets frue",
+      "welcome": "Du vandrer i tusmørket, lysets frue. Du øjner farer og magter, som endnu slumrer.",
+      "description": "Finarfins lyshårede datter er stolt i sin landflygtighed og langt visere, end hendes år lader ane. Fremsyn lyser i hendes øjne, og i hjertet bærer hun sorgen over døde frænder og faldne riger. Nu bor hun i tusmørket og holder tavst vagt, mens skyggerne tætner. I det fjerne aner hun en magt, der endnu ikke er vågnet, og farer, ingen ventede. I drømme ser hun de riger, hun skal forme, og faren, der lurer i dem. Ringe, som ingen endnu har smedet, hjemsøger hendes syner med deres magt og lover både hæder og kvaler på hendes vej gennem sorg og håb mod en stor, ukendt skæbne.",
       "emberfall": {
         "name": "Yselle",
         "genitive": "Yselles",
-        "title": "Yselle, Lysets Frue",
-        "welcome": "Du vender tilbage som Yselle. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Yselle var landmåler og kortlagde tidevandet, da de gamle søkort blev ubrugelige. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "title": "Yselle, lysets frue",
+        "welcome": "Du vender tilbage som Yselle. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Da de gamle søkort ikke længere duede, kortlagde landmåleren Yselle tidevandets gang. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "9": {
       "name": "Finrod Felagund",
       "genitive": "Finrod Felagunds",
       "title": "Finrod Felagund, menneskenes ven",
-      "welcome": "Trofast vover du dig frem, de dødeliges ven. Din sang klinger hinsides mørket.",
-      "description": "Under Nargothronds smukke stentårne byggede denne ædle fyrste sine haller. Han var en mild og urokkelig ven, elsket af menneskene og tro til døden. For at holde de løfter, han gav i kærlighed, ære og mod, tog han kampen op med mørket og ofrede livet for en dødelig ven. Det vil aldrig blive glemt. Hans sang klinger endnu i de egne, hvor hans frænder færdes. I Mandos’ haller ser hans lyse ånd skæbnen udfolde sig. Hans dåd varslede de venskabsbånd, der skulle knyttes mellem dødelige og udødelige.",
+      "welcome": "Du vover dig frem, trofaste ven af de dødelige. Din sang klinger hinsides mørket.",
+      "description": "Under Nargothronds smukke stentårne byggede denne ædle fyrste sine haller. Han var en mild og urokkelig ven, elsket af menneskene og tro til døden. For at holde de løfter, han gav i kærlighed, ære og mod, tog han kampen op med mørket og ofrede livet for en dødelig ven. Hans dåd skal aldrig glemmes. Endnu klinger hans sang i de egne, hvor hans frænder færdes. I Mandos’ haller ser hans lyse ånd skæbnen udfolde sig. Hans dåd varslede de venskabsbånd, der skulle knyttes mellem dødelige og udødelige.",
       "emberfall": {
         "name": "Tavren",
         "genitive": "Tavrens",
         "title": "Tavren, menneskenes ven",
-        "welcome": "Du vender tilbage som Tavren. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Tavren var tekniker for koret og kunne stemme en beskadiget styreledning efter gehør. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Tavren. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Som korets tekniker kunne Tavren afstemme selv en beskadiget styreledning efter gehør. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "10": {
@@ -145,13 +145,13 @@
       "genitive": "Glorfindels",
       "title": "Glorfindel af Guldblomstens hus",
       "welcome": "Du rejser dig tappert, Gondolins gyldne forsvarer. Dit mod fældede en balrog.",
-      "description": "Den gyldenhårede fyrste forsvarede tappert Gondolins dødsdømte hvide tårne. I sin sidste kamp styrtede han en balrog i flammerne. Heltens offer på bjergtinden varsler genfødsel. Han venter på kaldet fra Mandos og får nyt liv ved valars nåde. Det er hans lod at vende tilbage med håb i det mørke, som endnu venter verden. Hans lyse ånd skal vise vej ad skjulte, farlige stier. Til sidst rejser han sig igen, evigt årvågen, et lysende vidnesbyrd om udødeligt mod.",
+      "description": "Tappert forsvarede den gyldenhårede fyrste Gondolins hvide tårne, skønt de var dømt til at falde. I sin sidste kamp styrtede han en balrog i flammerne. Heltens offer på bjergtinden varsler genfødsel. Han venter på kaldet fra Mandos og får nyt liv ved Valars nåde. Det er hans lod at vende tilbage med håb i det mørke, som endnu venter verden. Hans lyse ånd skal vise vej ad skjulte, farlige stier. Til sidst rejser han sig igen, evigt årvågen, et fyrtårn af udødeligt mod.",
       "emberfall": {
         "name": "Eralen",
         "genitive": "Eralens",
         "title": "Eralen af Guldblomstens hus",
-        "welcome": "Du vender tilbage som Eralen. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Eralen var tidligere leder af Asterkajens oversvømmelsesberedskab og blev kaldt tilbage med huller i hukommelsen om evakueringen. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Eralen. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Eralen ledede engang Asterkajens oversvømmelsesberedskab. Ved genkaldelsen manglede der brudstykker af mindet om evakueringen. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "11": {
@@ -159,55 +159,55 @@
       "genitive": "Ecthelions",
       "title": "Ecthelion af Fontænens hus",
       "welcome": "Du marcherer stolt, Gondolins kaptajn. Din klinge sang tappert i kampen mod ilden.",
-      "description": "Under Gondolins tårne sang denne tapre fyrstes sølvsværd. Den elskede hærfører stod vagt ved portene til den skjulte pragt. Hans klare stemme lød streng og mild over torvene, hvor fontænerne sprang. Hans skarpe blik så undergangen bag de stolte hvide mure og varslede en heltedåd uden lige i kampen mod skyggen i ødelæggelsens time. Da skal han møde balroggernes frygtelige herre i tvekamp, og begge skal falde i strålende flammer. Under stjernerne, mellem knuste sten, skal hans bedrift altid mindes i sang.",
+      "description": "Under Gondolins tårne sang denne tapre fyrstes sølvsværd. Den elskede hærfører stod vagt ved portene til den prægtige, skjulte by. Hans klare stemme lød streng og mild over torvene, hvor fontænerne sprang. Bag de stolte hvide mure anede han allerede undergangen. Når ødelæggelsens time slår, skal han øve en heltedåd uden lige i kampen mod skyggen. Da skal han møde balroggernes frygtelige herre i tvekamp, og begge skal falde i strålende flammer. Under stjernerne, mellem knuste sten, skal hans bedrift altid mindes i sang.",
       "emberfall": {
         "name": "Cevran",
         "genitive": "Cevrans",
         "title": "Cevran af Fontænens hus",
-        "welcome": "Du vender tilbage som Cevran. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Cevran var springvandsingeniør og kæmpede for at holde nødpumperne i gang. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Cevran. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Cevran byggede springvand og kæmpede for at holde nødpumperne i gang. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "12": {
       "name": "Elu Thingol",
       "genitive": "Elu Thingols",
       "title": "Elu Thingol, Beleriands herre",
-      "welcome": "Du hersker med visdom, Doriaths herre, fanget af skønhed og overskygget af undergang.",
-      "description": "Det grå tusmørkes konge, højest af alle elvere, råder over det skønne, skjulte Doriath. Hans visdom værnede landet under de fortryllede træer, hvor tiden stod stille. Lyset fra en silmaril vakte hans stolthed, og skattens tillokkelse formørkede hans lod. Hans skæbne blev tæt vævet sammen med menneskers kærlighed og sorg og knyttede eldar til edain. Juvelkunst og dværges grådighed skal blive rigets bane. Skyggerne samler sig hastigt, men i skovene, der engang genlød af sang, lever mindet om hans storhed og varsler den ødelæggelse, begæret bringer, og en sorg dybere end tusmørket.",
+      "welcome": "Du råder med visdom, Doriaths herre. Skønheden har fanget dig, og undergangen kaster allerede sin skygge.",
+      "description": "Det grå tusmørkes konge, højest af alle elvere, råder over det skønne, skjulte Doriath. Hans visdom værnede landet under de fortryllede træer, hvor tiden stod stille. Lyset fra en Silmaril vakte hans stolthed, og begæret efter skatten formørkede hans skæbne. Tæt blev hans lod vævet sammen med menneskers kærlighed og sorg. Således knyttedes Eldar til Edain. Juvelkunst og dværges grådighed skal blive rigets bane. Skyggerne samler sig hastigt, men i skovene, der engang genlød af sang, lever mindet om hans storhed og varsler den ødelæggelse, begæret bringer, og en sorg dybere end tusmørket.",
       "emberfall": {
         "name": "Arveth",
         "genitive": "Arveths",
         "title": "Arveth, de brudte tidevandsstrømmes herre",
-        "welcome": "Du vender tilbage som Arveth. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Arveth var dommer i rørlandet og bevogtede den eneste vej gennem vådområderne. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Arveth. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Arveth var dommer i rørlandet og bevogtede den eneste vej gennem vådområderne. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "13": {
       "name": "Círdan",
       "genitive": "Círdans",
       "title": "Círdan Skibsbyggeren",
-      "welcome": "Du våger tålmodigt, skibsbygger og håbets vogter, og leder stjerner over endeløse have.",
-      "description": "Ved kysten i vest bor en vis skibsbygger, en mester til søs med sølvgråt skæg. Hans fremsyn viser trætte hjerter vej til håbet gennem sorgens endeløse tidevand. Med skarpe øjne ser han sorgen vokse og skibene sejle ud i tusmørket. Skæbnen har betroet ham at bygge fartøjer til skjulte stjerner og hemmelig ild. Tålmodigt ser han riger falde og venter, til sorgen hører op. Allerede ser han de sidste rejser over have, som endnu ligger i skygge og sorg. Han vogter et uset håb og leder kommende konger mod ukendte kyster.",
+      "welcome": "Tålmodigt våger du, skibsbygger, håbets vogter. Du fører stjerner over endeløse have.",
+      "description": "Ved kysten i vest bor en vis skibsbygger, en sømand uden lige med sølvgråt skæg. Hans fremsyn viser trætte hjerter vej til håbet gennem sorgens endeløse tidevand. Med skarpe øjne ser han sorgen vokse og skibene sejle ud i tusmørket. Skæbnen har betroet ham at bygge fartøjer til skjulte stjerner og hemmelig ild. Tålmodigt ser han riger falde og venter, til sorgen hører op. Allerede ser han de sidste rejser over have, som endnu ligger i skygge og sorg. Han vogter et håb, som endnu ingen ser, og leder kommende konger mod ukendte kyster.",
       "emberfall": {
         "name": "Marvek",
         "genitive": "Marveks",
         "title": "Marvek Skibsbyggeren",
-        "welcome": "Du vender tilbage som Marvek. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Marvek var skibsbygger og reparerede de sidste evakueringsfærger. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Marvek. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Skibsbyggeren Marvek satte de sidste færger i stand til evakueringen. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "14": {
       "name": "Mablung",
       "genitive": "Mablungs",
       "title": "Mablung Tunghånd",
-      "welcome": "Du holder trofast vagt, Tunghånd, Doriaths kaptajn, urokkelig midt i sorgen.",
-      "description": "Under skovens stjerner førte denne tapre jæger Thingols vagt. Hans spyd værnede Doriaths grænser, mens mørket voksede. Han så sorg og ødelæggelse, og i sit ædle hjerte græd han de tårer, han aldrig fældede. Tungt bar han de ulykker, han havde forudset, men ikke kunne afværge. Sorgen knyttede ham til dødelige helte, og selv dømt til at falde veg han aldrig fra deres side. Tab slørede hans fremsyn, men selv i fortvivlelsen lyste øjnene af mod. Tro til det sidste skal han mindes i klagesang under mørknende træer.",
+      "welcome": "Du holder trofast vagt, kaptajn Tunghånd af Doriath, urokkelig selv i sorgen.",
+      "description": "I de stjerneklare skove stod denne tapre jæger i spidsen for Thingols vagt. Hans spyd værnede Doriaths grænser, mens mørket voksede. Han så sorg og ødelæggelse, og i sit ædle hjerte græd han de tårer, han aldrig fældede. Tungt bar han de ulykker, han havde forudset, men ikke kunne afværge. Sorgen knyttede ham til dødelige helte, og skønt han selv var dømt til at falde, veg han aldrig fra deres side. Tab slørede hans fremsyn, men selv i fortvivlelsen lyste øjnene af mod. Han skal falde, tro til det sidste, og mindes i klagesang, når mørket sænker sig over skoven.",
       "emberfall": {
         "name": "Torren",
         "genitive": "Torrens",
         "title": "Torren Tunghånd",
-        "welcome": "Du vender tilbage som Torren. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Torren var en tålmodig opsynsmand, der holdt øje med de ydre diger. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Torren. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Tålmodigt holdt skovløberen Torren vagt ved de ydre diger. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "15": {
@@ -215,13 +215,13 @@
       "genitive": "Lúthiens",
       "title": "Lúthien Tinúviel",
       "welcome": "Du synger uden frygt, tusmørkets skønneste datter. Din kærlighed trodsede Morgoth.",
-      "description": "Tusmørkets fagreste datter var som sang og stjernelys forenet under løvet. Med stemmen trodsede hun selveste Morgoth, med skønheden udfordrede hun det evige mørke. Kærligheden bandt et dødeligt hjerte til en udødelig sjæl og vævede en skæbne, ingen havde forudset. Håb og sorg skulle flettes sammen og forandre verdens gang. For kærlighedens skyld vovede hun sig ad forbudte veje, gav afkald på sin tidløse ynde og valgte modigt et dødeligt liv. Hun forlader frivilligt eldars lys, men mindes evigt som Tinúviel, den klareste juvel i Ardas sang af sorg og glæde.",
+      "description": "Tusmørkets fagreste datter var som sang og stjernelys forenet under løvet. Med sin stemme trodsede hun Morgoth selv, med sin skønhed det evige mørke. Kærligheden bandt et dødeligt hjerte til en udødelig sjæl og vævede en skæbne, ingen havde forudset. Håb og sorg skulle flettes sammen og forandre verdens gang. For kærlighedens skyld vovede hun sig ad forbudte veje, gav afkald på sin tidløse ynde og valgte modigt et dødeligt liv. Af egen fri vilje forlod hun Eldars lys, men hun skal altid mindes som Tinúviel, den klareste juvel i Ardas sang af sorg og glæde.",
       "emberfall": {
         "name": "Nysara",
         "genitive": "Nysaras",
         "title": "Nysara",
-        "welcome": "Du vender tilbage som Nysara. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Nysara var signalsanger og lærte at åbne servicedøre med toner, der skabte resonans. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Nysara. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Nysara var signalsanger og lærte at åbne servicedøre med toner, der skabte resonans. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "16": {
@@ -229,55 +229,55 @@
       "genitive": "Voronwës",
       "title": "Voronwë den Standhaftige",
       "welcome": "Du rejser videre, standhaftige sendebud, med håbet, som Ulmo hviskede til dig.",
-      "description": "Den trofaste søfarer overlevede stormen. En usynlig skæbne leder det sidste sendebud fra Gondolins skjulte pragt. Han bærer det håb, Ulmo hviskede til ham. I de trætte øjne står et glimt af kommende sorg, mens han viser en dødelig helt vej mod hans lod. Skæbnen binder hans skridt, men en ubøjelig vilje tænder modet. Han ser byen falde i sit indre og fører alligevel helten videre gennem de voksende skygger. Med tungt, men fast hjerte opfylder han magternes hensigt, bringer håb i fortvivlelsen og ser storheden drukne i bølger af ild.",
+      "description": "Den trofaste søfarer overlevede stormen. Skjulte magter leder nu Gondolins sidste sendebud på vej. Han bærer det håb, Ulmo hviskede til ham. I de trætte øjne står et glimt af kommende sorg, mens han fører en dødelig helt sin skæbne i møde. Skæbnen binder hans skridt, men en ubøjelig vilje tænder modet. For sit indre blik ser han byen falde og fører alligevel helten videre gennem de voksende skygger. Med tungt, men fast hjerte opfylder han Magternes vilje, bringer håb i fortvivlelsen og ser storheden drukne i bølger af ild.",
       "emberfall": {
         "name": "Delvek",
         "genitive": "Delveks",
         "title": "Delvek den Standhaftige",
-        "welcome": "Du vender tilbage som Delvek. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Delvek var navigatør og vendte tilbage med nyt fra de oversvømmede havne. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Delvek. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Navigatøren Delvek fandt vej hjem med nyt fra de druknede havne. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "17": {
       "name": "Beleg",
       "genitive": "Belegs",
       "title": "Beleg Stærkbue",
-      "welcome": "Du følger modigt sporet, Stærkbue fra Doriath, med trofast hjerte. Venskabet bliver din bane.",
-      "description": "Beleg Stærkbue fra Doriath var en djærv skovmand. Hans pile sang i tusmørket, og hans mod værnede truede riger. Ingen var mere trofast i venskab. Kærlighed og en sørgelig skæbne knyttede ham til en dødelig ven og varslede et utilsigtet svig, en sorg dybere end døden. I mørket skal vennens sværd ved en tragisk fejltagelse gennembore hans ædle hjerte. Hans skæbne er beseglet, men hans dåd vækker mod selv i sorgen. Han skal altid hædres som en vogter, hvis troskab lyste stærkere end undergangens skygge.",
+      "welcome": "Du følger sporet uden frygt, Stærkbue fra Doriath. Så trofast er dit hjerte, at venskabet skal blive din bane.",
+      "description": "Beleg Stærkbue fra Doriath var en djærv skovløber. Hans pile sang i tusmørket, og hans mod værnede truede riger. Ingen var mere trofast i venskab. Kærlighed og en sørgelig skæbne knyttede ham til en dødelig ven – et bånd, der uforvarende skulle brydes og volde en sorg dybere end døden. I mørket skal vennens sværd ved en frygtelig fejltagelse gennembore hans ædle hjerte. Hans skæbne er beseglet, men hans dåd vækker mod selv i sorgen. Han skal altid hædres som en vogter, hvis troskab lyste stærkere end undergangens skygge.",
       "emberfall": {
         "name": "Jassel",
         "genitive": "Jassels",
         "title": "Jassel Stærkbue",
-        "welcome": "Du vender tilbage som Jassel. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Jassel var vagtkaptajn og fulgte sporene efter forsvundne mandskaber gennem rørskovene. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Jassel. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Vagtkaptajnen Jassel sporede forsvundne arbejdshold gennem rørskovene. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "18": {
       "name": "Telchar",
       "genitive": "Telchars",
       "title": "Telchar, smeden fra Nogrod",
-      "welcome": "Du svinger hammeren dristigt, sagnomspundne smed, og smeder skæbnen i jern og ild.",
-      "description": "Med sin tunge hammer formede den navnkundige smed fra Nogrod sagn i jern. Hans hænders underværker skulle få afgørende betydning langt fra dværgenes haller. Han smedede sværd, som skulle kløve mørket og udfordre skæbnen selv. I smedjen lød varsler om heltedåd og tragedie, tapperhed og svig. En af hans klinger skal i en dødelig helts hånd såre Morgoth selv. En uventet skæbne kaster skygge over glansen af de våben, han smedede i løndom. Både dværge og elvere mindes ham, og navnet står dybt indhugget i sagn og sten.",
+      "welcome": "Lad hammeren falde, du navnkundige smed! I jern og ild former du skæbnen.",
+      "description": "Med sin tunge hammer formede den navnkundige smed fra Nogrod sagn i jern. Langt fra dværgenes haller skulle hans værker få del i store bedrifter. Han smedede sværd, som skulle kløve mørket og udfordre skæbnen selv. I smedjen lød varsler om heltedåd og tragedie, tapperhed og svig. Med en af hans klinger skal en dødelig helt såre Morgoth selv. En uventet skæbne kaster skygge over glansen af de våben, han smedede i løndom. Både dværge og elvere mindes ham, og navnet står dybt indhugget i sagn og sten.",
       "emberfall": {
         "name": "Kavren",
         "genitive": "Kavrens",
         "title": "Kavren, smeden fra Dorrs fæstning",
-        "welcome": "Du vender tilbage som Kavren. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Kavren var mester i værktøjsmagerfaget og delte værkstedets hemmeligheder med enhver lærevillig lærling. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Kavren. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Værktøjsmageren Kavren var en mester i sit fag og indviede sine lærlinge i værkstedets hemmeligheder, blot de ville lære. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "19": {
       "name": "Gamil Zirak",
       "genitive": "Gamil Ziraks",
       "title": "Gamil Zirak, smedenes mester",
-      "welcome": "Du arbejder med fineste snilde, mestersmed. Dine hænder former de undere, der ligger gemt i sten.",
-      "description": "Dybt under bjergene levede en mestersmed i skjul, en legende blandt naugrims fyrster. Med kyndige hænder lærte han guddommelig kunst fra sig og formede metal til skæbne. I jordens mørke blev hemmeligheder smedet, og visdommen lyste i dybe skygger. Hans viden gik i arv til smede, hvis værk giver genlyd gennem tiderne. De undere og skatte, han frembragte, varslede både pragt og undergang. I hans lære anes magt og farer, som tiden endnu skjuler. Stenhallerne mindes ham, og kunsten overlever fald og flammer.",
+      "welcome": "Med sikker hånd og stor snilde, mestersmed, former du de undere, stenen gemmer.",
+      "description": "Dybt under bjergene levede en mestersmed i skjul, en legende blandt Naugrims fyrster. Med kyndige hænder lærte han guddommelig kunst fra sig og gav skæbnen form i metal. Dybt i jordens mørke smedede han i løndom, og hans visdom lyste gennem skyggerne. Hans viden gik i arv til smede, hvis værk giver genlyd gennem tiderne. De undere og skatte, han frembragte, varslede både pragt og undergang. I hans lære anes magt og farer, som tiden endnu skjuler. Stenhallerne mindes ham, og kunsten overlever fald og flammer.",
       "emberfall": {
         "name": "Orvek",
         "genitive": "Orveks",
         "title": "Orvek, smedenes mester",
-        "welcome": "Du vender tilbage som Orvek. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Orvek var en gammel lærer på støberiet og afprøvede hver opfindelse, før han roste den. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Orvek. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Orvek var en gammel lærer på støberiet og afprøvede hver opfindelse, før han roste den. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "20": {
@@ -285,13 +285,13 @@
       "genitive": "Naugladurs",
       "title": "Naugladur, Nogrods herre",
       "welcome": "Du går ad mørke veje, dværgekonge. Din grådighed knytter svig og undergang sammen.",
-      "description": "Den stolte dværgekonge rådede over vældige rigdomme, men grådighedens ild formørkede hans blik. Begæret efter en skøn silmaril fik ham til at spinde et net af svig og undergang. I hjertet ulmede bitter strid. Grådigheden plettede dværgenes ære, og da hænderne greb efter en skæbne, som ikke var hans, bandt de ham til en uanet undergang. Stoltheden skal smuldre i skyggen af forræderi og vrede. Skæbnesvanger ærgerrighed overskygger arven efter ham. Guldhallerne glemmer ham. Navnet hviskes dystert, og mindet skæmmes af det, han gjorde i sit ulykkelige hovmod.",
+      "description": "Den stolte dværgekonge rådede over vældige rigdomme, men grådighedens ild formørkede hans blik. Blændet af Silmarillens skønhed spandt han det net af svig, der skulle blive hans undergang. I hjertet ulmede bitter strid. Hans begær plettede dværgenes ære. Selv greb han efter en lod, som ikke var tiltænkt ham, og beseglede sin skæbne uden at vide det. Han skal falde, og hans stolthed skal smuldre i skyggen af forræderi og vrede. Skæbnesvanger ærgerrighed overskygger arven efter ham. Guldhallerne glemmer ham. Navnet hviskes dystert, og mindet skæmmes af det, han gjorde i sit ulykkelige hovmod.",
       "emberfall": {
         "name": "Dromek",
         "genitive": "Dromeks",
         "title": "Dromek, herre over Dorrs fæstning",
-        "welcome": "Du vender tilbage som Dromek. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Dromek stod i spidsen for tunnellauget og beskyttede bosættelserne i dybet. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Dromek. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Dromek stod i spidsen for tunnellauget og beskyttede bosættelserne i dybet. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "21": {
@@ -299,41 +299,41 @@
       "genitive": "Kong Azaghals",
       "title": "Kong Azaghal, Belegosts herre",
       "welcome": "Du står fast, Belegosts herre. Dit mod sårede dragens stolthed.",
-      "description": "Belegosts mægtige dværgefyrste værnede stenhallerne og trodsede drager under rød ild og skygge. Han bar modet som rustning og kæmpede uforfærdet, mens flammerne rasede omkring ham. Det varslede en dåd uden lige, for hans skæbne var uløseligt knyttet til dragens ånde. Han faldt tappert under Glaurungs kløer, men hans klinge gennemborede både skæl og stolthed. Dværgenes klagesang mindes ham til evig tid, og hans ære er hugget dybt i sten. Til kampens sidste stund trodsede han mørket og viste et mod, der rakte ud over undergangen.",
+      "description": "Belegosts mægtige dværgefyrste værnede stenhallerne og trodsede drager i flammernes røde skær og de flakkende skygger. Han bar modet som rustning og kæmpede uforfærdet, mens flammerne rasede omkring ham. Hans skæbne var knyttet til dragens ånde, og en heltedåd uden lige ventede ham. Han faldt tappert under Glaurungs kløer, men hans klinge gennemborede både skæl og stolthed. Dværgenes klagesang mindes ham til evig tid, og hans ære er hugget dybt i sten. Til kampens sidste stund trodsede han mørket og viste et mod, der rakte ud over undergangen.",
       "emberfall": {
         "name": "Kong Vrannik",
         "genitive": "Kong Vranniks",
         "title": "Kong Vrannik, herre over Krevs fæstning",
-        "welcome": "Du vender tilbage som kong Vrannik. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Kong Vrannik var mineformand og holdt ovnenes bæster væk fra sovesalene. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som kong Vrannik. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Kong Vrannik var mineformand og holdt ovnenes bæster væk fra sovesalene. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "22": {
       "name": "Mîm",
       "genitive": "Mîms",
       "title": "Mîm Smådværgen",
-      "welcome": "Du ligger vagtsomt på lur, smådværg, bundet til skyggen og sat til at vogte bitre hemmeligheder.",
-      "description": "En smådværg lever i skjul, den sidste af et glemt folk. Gammel uret under grå høje har efterladt ham bitter og sorgfuld. Han vogter smertelige hemmeligheder, der varsler svig og sorg. Naget formørker hans øjne, og skæbnen væver ulykke for ven og fjende. Bitterheden forvrider hans gerninger, og hævnen vækker en skygge, ingen anede. Hans lod flettes ulykkeligt sammen med menneskenes, og af et uforsonligt hjerte vokser ødelæggelsen. Med ynk og gru mindes han som sorgen selv i sten, der langsomt smuldrer.",
+      "welcome": "Du lurer i skyggen, du varsomme smådværg, bundet til mørket med dine bitre hemmeligheder.",
+      "description": "En smådværg lever i skjul, den sidste af et glemt folk. Bitter og sorgfuld bærer han endnu på den uret, han led for længe siden under de grå høje. Han vogter smertelige hemmeligheder, der varsler svig og sorg. Naget formørker hans øjne, og skæbnen væver ulykke for ven og fjende. Han handler i bitterhed, og hævnen vækker en skygge, ingen anede. Hans lod flettes ulykkeligt sammen med menneskenes, og af et uforsonligt hjerte vokser ødelæggelsen. Med ynk og gru mindes han som sorgen selv i sten, der langsomt smuldrer.",
       "emberfall": {
         "name": "Kesket",
         "genitive": "Keskets",
-        "title": "Kesket den landsforviste stenhugger",
-        "welcome": "Du vender tilbage som Kesket. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Kesket var en landsforvist stenhugger og gemte forsyninger i glemte skakter. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "title": "Kesket, den landsforviste murer",
+        "welcome": "Du vender tilbage som Kesket. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Den landsforviste murer Kesket gemte forsyninger i glemte skakter. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "23": {
       "name": "Beren",
       "genitive": "Berens",
       "title": "Beren Erchamion",
-      "welcome": "Du trodser mørket, dødelige helt. Med dit mod stjal du en silmaril fra Morgoth.",
-      "description": "En dødelig helt vandrede under stjernerne og trodsede mørket. Med sin kærlighed udfordrede han selve skæbnen. Med enestående mod vandt han en silmaril. Hans vej går gennem farer, og om hånden i skyggen slynger sig sølvild. Sejr og tragedie flettes sammen i hans dåd, og dødeligt og udødeligt blod forenes. Fra ham skal komme skjulte konger, der former Ardas sidste dage. Hans hjerte er bundet til Lúthiens ynde. Tidløs kærlighed besejrede døden, og arven lyser evigt i stjernerne og i sangen om ham.",
+      "welcome": "Du trodser mørket, dødelige helt. Du vovede at stjæle en Silmaril fra Morgoth.",
+      "description": "En dødelig helt vandrede under stjernerne og trodsede mørket. Så stor var hans kærlighed, at han udfordrede selve skæbnen, så stort hans mod, at han vandt en Silmaril. Hans vej går gennem farer, og om hånden i skyggen slynger sig sølvild. Sejr og tragedie flettes sammen i hans dåd, og dødeligt og udødeligt blod forenes. Fra ham nedstammer en slægt af skjulte konger, som skal forme Ardas sidste dage. Hans hjerte er bundet til Lúthiens ynde. Tidløs kærlighed besejrede døden, og arven lyser evigt i stjernerne og i sangen om ham.",
       "emberfall": {
         "name": "Senvar",
         "genitive": "Senvars",
         "title": "Senvar Ravmekek",
-        "welcome": "Du vender tilbage som Senvar. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Senvar var kurer og passerede de besatte tidevandssluser med et stjålet rutekort. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Senvar. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Senvar var kurer og passerede de besatte tidevandssluser med et stjålet rutekort. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "24": {
@@ -341,13 +341,13 @@
       "genitive": "Barahirs",
       "title": "Barahir, herre over Ladros",
       "welcome": "Du værner om æren, tapre herre blandt dødelige, og bærer venskabet hinsides mørket.",
-      "description": "Denne tapre høvding blandt menneskene forsvarede sit folk, mens alt styrtede sammen. I Nordens mørke trodsede hans trofaste hjerte Morgoths vrede. Han bar en ring som pant på evigt venskab mellem mennesker og elvere. Urokkeligt mod styrede hans færd, og midt i fortvivlelsen vogtede han håbet. Hans bedrifter varsler en helteslægt, hvis storhed endnu ligger skjult. Han mødte døden med værdighed, men mindet overlevede ild og sorg. I nattens uophørlige storm står han som et lysende eksempel på ære.",
+      "description": "Denne tapre høvding blandt menneskene forsvarede sit folk, mens alt styrtede sammen. I mørket mod nord trodsede hans trofaste hjerte Morgoths vrede. Han bar en ring som pant på evigt venskab mellem mennesker og elvere. Urokkeligt mod styrede hans færd, og midt i fortvivlelsen vogtede han håbet. Hans bedrifter varsler en helteslægt, hvis storhed endnu ligger skjult. Han mødte døden med værdighed, men mindet overlevede ild og sorg. Som en fakkel i nattens evige storm lyser hans ære endnu.",
       "emberfall": {
         "name": "Havren",
         "genitive": "Havrens",
         "title": "Havren, herre over Yssleshesh",
-        "welcome": "Du vender tilbage som Havren. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Havren var kaptajn i militsen og samlede spredte bosættelser til et effektivt forsvar. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Havren. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Som kaptajn i militsen samlede Havren de spredte bosættelser om et fælles forsvar. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "25": {
@@ -355,69 +355,69 @@
       "genitive": "Eärendils",
       "title": "Eärendil Halvelveren",
       "welcome": "Du sejler dristigt, søfarer. Din færd bærer håbet ud over verdens nat.",
-      "description": "Spådommene fortalte om denne søfarer, der havde både eldars og menneskenes blod i årerne. Han skal besejle ukendte have med håb om bord i en endeløs nat. Ledet af stjernerne skal hans skib udfordre mørket hinsides havene i vest. Hans lod er knyttet til en silmarils strålende flamme, der gennemborer evige skygger. Færden varsler befrielse og enden på Morgoths herredømme. For altid skal han sejle over himlen, en udødelig stjerne over verdens sorg. Eärendil, det klareste håb, bestemmer med sin rejse Ardas endelige skæbne.",
+      "description": "Spådommene fortalte om denne søfarer, der havde både Eldars og menneskenes blod i årerne. Gennem en endeløs nat skal han bære håbet over ukendte have. Ledet af stjernerne skal hans skib udfordre mørket hinsides havene i vest. Hans lod er knyttet til en Silmarils strålende flamme, der gennemborer evige skygger. Færden varsler befrielse og enden på Morgoths herredømme. For altid skal han sejle over himlen, en udødelig stjerne over verdens sorg. Af Eärendils færd afhænger Ardas endelige skæbne. Han er verdens klareste håb.",
       "emberfall": {
         "name": "Teralis",
         "genitive": "Teralis’",
         "title": "Teralis Halvelveren",
-        "welcome": "Du vender tilbage som Teralis. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Teralis var lods og søgte efter vogterne i de oversvømmede strækninger af servicekanalerne. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Teralis. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Lodsen Teralis søgte efter vogterne langs de oversvømmede servicekanaler. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "26": {
       "name": "Haleth",
       "genitive": "Haleths",
-      "title": "Haleth, haladins frue",
-      "welcome": "Du fører dit folk med vild styrke, haladins skjoldmø. Skyggen har ikke bøjet din ånd.",
-      "description": "Den stolte skjoldmø var skovfolkets tapre leder. Under løvsalens skygger stod hun fast mod mørket. Uden at vige førte hun folket gennem farer og tab, og sorgen knækkede aldrig hendes vilje. Sådan viste hun allerede dengang den styrke, der skulle bære dem i fortvivlelsens dage. Hendes beslutsomhed formede skæbnen for mennesker, der stod sammen om at værne deres frihed. Som en flamme, der aldrig blegner, giver hun andre styrke til at rejse sig af ruinerne. Navnet Haleth klinger stolt i sagnene om menneskenes trods.",
+      "title": "Haleth, Haladins frue",
+      "welcome": "Du går kamplysten i spidsen for dit folk, Haladins skjoldmø. Selv skyggen kunne ikke kue dig.",
+      "description": "Den stolte skjoldmø var skovfolkets tapre leder. I løvsalens skygge stod hun fast mod mørket. Uden at vige førte hun folket gennem farer og tab, og sorgen knækkede aldrig hendes vilje. Allerede da viste hun den styrke, der skulle bære dem i fortvivlelsens dage. Hendes beslutsomhed formede skæbnen for mennesker, der stod sammen om at værne deres frihed. Som en flamme, der aldrig blegner, giver hun andre styrke til at rejse sig af ruinerne. Navnet Haleth klinger stolt i sagnene om menneskenes trods.",
       "emberfall": {
         "name": "Jorva",
         "genitive": "Jorvas",
         "title": "Jorva, digefolkets frue",
-        "welcome": "Du vender tilbage som Jorva. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Jorva byggede diger og nægtede at svigte et afskåret lokalsamfund. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Jorva. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Digebyggeren Jorva nægtede at svigte folk, som vandet havde afskåret fra omverdenen. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "27": {
       "name": "Hador",
       "genitive": "Hadors",
       "title": "Hador Guldhår",
-      "welcome": "Du stormer ædelt frem, guldhårede herre. Din tapperhed formede de dødeliges arv.",
-      "description": "Den gyldenhårede fyrste var elsket blandt edains tapreste slægter. Hans fane lyste stolt på slagmarken som hans mod i mørket. Gavmild og heftig af sind var han knyttet til eldars fyrster ved venskab og ære. Han skal falde tappert, men arven føres videre i heltes blod. I slægten skimtes en tapperhed, der aldrig falmer, og sorg blandet med kommende hæder. Mindet værnes i menneskers og elveres haller trods skyggens magt. Han står som sindbillede på menneskenes mod, og hans blod former Ardas skjulte skæbne.",
+      "welcome": "Du stormer frem, ædle fyrste med det gyldne hår. Dit mod lever videre blandt menneskene.",
+      "description": "Den gyldenhårede fyrste var elsket blandt Edains tapreste slægter. Som hans fane lyste over slagmarken, lyste hans mod i mørket. Gavmild og heftig af sind var han knyttet til Eldars fyrster ved venskab og ære. Han skal falde tappert, men arven føres videre i heltes blod. I slægten skimtes en tapperhed, der aldrig falmer, og sorg blandet med kommende hæder. I menneskers og elveres haller værner man om hans minde og trodser dermed skyggens magt. Han står som sindbillede på menneskenes mod, og hans blod former Ardas skjulte skæbne.",
       "emberfall": {
         "name": "Garven",
         "genitive": "Garvens",
         "title": "Garven Guldhår",
-        "welcome": "Du vender tilbage som Garven. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Garven var havnekommandant og holdt en smal dæmningsvej under hele evakueringen. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Garven. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Havnekommandanten Garven forsvarede den smalle vej over dæmningen under hele evakueringen. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "28": {
       "name": "Túrin Turambar",
       "genitive": "Túrin Turambars",
       "title": "Túrin Turambar, skæbnens herre",
-      "welcome": "Du kæmper indædt, tragiske helt. Din sorte klinge kløver skæbne og sorg.",
-      "description": "En sorthåret kriger, undergangens søn, en dødelig helt hjemsøgt af skygger. Hans blanke, sorte klinge kløver skæbnen midt i en sorg, der aldrig hører op. Drevet af stolthed og smerte trodser han Morgoths forbandelse, men er stadig fanget i den. Ven og fjende vikles ind i ulykken, mens skyggerne tætner og varsler den sidste fortvivlelse. Den uafvendelige undergang skæmmer hans heltedåd, men modet svigter aldrig. Han skal fælde både dragen og mørket. Hæder og sorg følger altid mindet om Túrin Turambar, skæbnens herre.",
+      "welcome": "Du kæmper indædt, ulykkelige helt. Din sorte klinge kløver skæbne og sorg.",
+      "description": "En sorthåret kriger, undergangens søn, en dødelig helt hjemsøgt af skygger. Hans blanke, sorte klinge kløver skæbnen midt i en sorg, der aldrig hører op. Drevet af stolthed og smerte trodser han Morgoths forbandelse, men er stadig fanget i den. Hans handlinger drager ven som fjende med i ulykken. Skyggerne tætner og varsler den fortvivlelse, der venter ved vejs ende. Den uafvendelige undergang skæmmer hans heltedåd, men modet svigter aldrig. Han skal fælde både dragen og mørket. Hæder og sorg følger altid mindet om Túrin Turambar, skæbnens herre.",
       "emberfall": {
         "name": "Drennar",
         "genitive": "Drennars",
         "title": "Drennar, skæbnens herre",
-        "welcome": "Du vender tilbage som Drennar. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Drennar var veteran, og hans valg under ovnkrigen efterlod et spor af ubetalt gæld. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Drennar. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Drennar var veteran fra ovnkrigen. De valg, han traf dengang, efterlod ham i gæld til mange. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "29": {
       "name": "Tuor",
       "genitive": "Tuors",
       "title": "Tuor, Ulmos sendebud",
-      "welcome": "Du bringer nyt, Ulmos sendebud. Du bærer skæbnen til Gondolin.",
-      "description": "Ulmo valgte en dødelig som sendebud. Bølger og hviskende drømme leder ham til Gondolin med et skjult håb, der skal genantænde det svindende mod. Kærligheden binder ham til en elverprinsesse. Deres slægt forener to verdener, varsler fornyelse efter ødelæggelsen og fletter hans skæbne sammen med eldars sidste tid. I Gondolins sidste flammer værner han modigt de andre og undslipper skyggens greb. Sønnen bliver søfareren, hvis stjerne varsler både undergang og frelse. Arven efter mennesket Tuor former skæbner længe efter sorgens dage.",
+      "welcome": "Du bringer bud fra Ulmo. Med dig kommer skæbnen til Gondolin.",
+      "description": "Ulmo valgte en dødelig som sendebud. Bølger og hviskende drømme leder ham til Gondolin med et skjult håb, der skal puste nyt liv i det svindende mod. Kærligheden binder ham til en elverprinsesse. Deres slægt forener to verdener, varsler fornyelse efter ødelæggelsen og fletter hans skæbne sammen med Eldars sidste tid. Da Gondolin går op i flammer, værner han modigt om de andre og undslipper skyggens greb. Hans søn er den søfarer, hvis stjerne varsler både undergang og frelse. Arven efter mennesket Tuor former skæbner længe efter sorgens dage.",
       "emberfall": {
         "name": "Orren",
         "genitive": "Orrens",
         "title": "Orren, Ossans sendebud",
-        "welcome": "Du vender tilbage som Orren. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Orren var budløber ved portene og bragte en advarsel fra en afspærret bydel. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Orren. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Orren var budløber ved portene og bragte en advarsel fra en afspærret bydel. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "30": {
@@ -425,41 +425,41 @@
       "genitive": "Húrins",
       "title": "Húrin den Standhaftige",
       "welcome": "Du holder tappert ud, mægtigste kriger blandt dødelige. Mørket har ikke knækket din ånd.",
-      "description": "Ingen kriger blandt menneskene var mægtigere. Med trods i hjertet stod han imod Morgoths mørke, og over Anfauglith gjaldede hans mod stærkere end menneskelig fortvivlelse. Grusomt lænket til sin skæbne måtte han se både frænder og rige gå til grunde. Ingen kendte større sorg, men selv uafladelig pine kunne ikke knække hans ånd. Af bitterhed og vred sorg skal der endnu udspringe ulykkelige gerninger. Stolt og tragisk lever han i mindet, en helt, der aldrig bøjede sig. Húrin var en standhaftig flamme, der trodsede mørket til den bitre ende.",
+      "description": "Ingen kriger blandt menneskene var mægtigere. Med trods i hjertet stod han imod Morgoths mørke, og på Anfauglith rakte hans mod ud over den dybeste fortvivlelse, noget menneske har kendt. Grusomt lænket til sin skæbne måtte han se både frænder og rige gå til grunde. Ingen kendte større sorg, men selv uafladelig pine kunne ikke knække hans ånd. Bitterhed, vrede og sorg skal endnu drive ham til ulyksalige gerninger. I mindet lever den stolte, ulykkelige helt, der aldrig bøjede sig. Húrin var en standhaftig flamme, der trodsede mørket til den bitre ende.",
       "emberfall": {
         "name": "Vardek",
         "genitive": "Vardeks",
         "title": "Vardek den Standhaftige",
-        "welcome": "Du vender tilbage som Vardek. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Vardek var en stædig forsvarer, der sad fængslet i årevis ved tidevandsmålerne. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Vardek. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Vardek var en hårdnakket forsvarer. I årevis sad han fanget ved tidevandsmålerne. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "31": {
       "name": "Idril",
       "genitive": "Idrils",
       "title": "Idril Celebrindal af Gondolin",
-      "welcome": "Du holder årvågent udkig, prinsesse. Dit fremsyn bevarer håbet midt i ødelæggelsen.",
-      "description": "Gondolins sølvfodede prinsesse strålede smukt blandt ruinerne. Hun var klog af hjerte, og hendes fremsyn viste skjulte veje gennem skygge og undergang. Kærligheden forenede et dødeligt og et udødeligt hjerte og formede en uventet skæbne. Nogle skulle overleve flammerne og bringe nyt håb i fortvivlelsen. Hun er mor til søfareren, der skal føre den skjulte ild over himlen. Hendes mod består gennem mørket og bereder i stilhed lysere tider. Idril er den klare stjerne, der leder skæbnen mod fornyelse hinsides sorgen.",
+      "welcome": "Du holder vågent øje, prinsesse. Dit fremsyn redder håbet, når alt andet går til grunde.",
+      "description": "Selv blandt ruinerne strålede Gondolins sølvfodede prinsesse i al sin skønhed. Hun var klog af hjerte, og hendes fremsyn viste skjulte veje gennem skygge og undergang. Kærligheden forenede et dødeligt og et udødeligt hjerte og gav skæbnen en uventet drejning. Nogle skulle overleve flammerne og bringe nyt håb i fortvivlelsen. Hun er mor til søfareren, der skal føre den skjulte ild over himlen. Hendes mod består gennem mørket og bereder i stilhed lysere tider. Idril er den klare stjerne, der leder skæbnen mod fornyelse hinsides sorgen.",
       "emberfall": {
         "name": "Sereth",
         "genitive": "Sereths",
         "title": "Sereth fra Asterkajen",
-        "welcome": "Du vender tilbage som Sereth. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Sereth planlagde nødhjælp og klargjorde flugtveje, før rådet troede på faren. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Sereth. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Sereth planlagde nødhjælpen og gjorde flugtvejene klar, længe før rådet tog faren alvorligt. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "32": {
       "name": "Gil-galad",
       "genitive": "Gil-galads",
       "title": "Gil-galad, den strålende stjerne",
-      "welcome": "Du regerer med fast hånd, stjerneklare konge. Dit mod stråler i den mørkeste stund.",
-      "description": "Kongernes arving stråler som en stjerne. Han er født af en ædel elverslægt viet til undergang. Han skal bære kronen, når den første tidsalder går mod sin ødelæggende afslutning. Med visdom og mod fører han de overlevende mod fjerne kyster. Under blegnende stjerner skimtes allerede den kommende konge, endnu uberørt af ild. Født til at lede midt i ufredens sorg bevarer han modet gennem mørket. Mindet skal lyse langt ind i tidsaldre, hvor undergangens skygge er fjern. Gil-galad er et navn, der hviskes med håb i elvernes tusmørke.",
+      "welcome": "Du råder med fast hånd, du konge med stjernens glans. Dit mod lyser i den mørkeste stund.",
+      "description": "Kongernes arving stråler som en stjerne. Han er født i en ædel elverslægt, dømt til undergang. Kronen skal han bære når den første tidsalder går til grunde i ild og mørke. Med visdom og mod fører han de overlevende mod fjerne kyster. Under blegnende stjerner skimtes allerede den kommende konge, endnu uberørt af ild. Han kom til verden i en tid med ufred og sorg, en født leder, der bevarer modet gennem mørket. Mindet skal lyse langt ind i tidsaldre, hvor undergangens skygge er fjern. Gil-galad er et navn, der hviskes med håb i elvernes tusmørke.",
       "emberfall": {
         "name": "Zereth",
         "genitive": "Zereths",
         "title": "Zereth, den strålende stjerne",
-        "welcome": "Du vender tilbage som Zereth. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Zereth var en ung befalingsmand, der arvede en flåde af beskadigede færger. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Zereth. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Som ung befalingsmand overtog Zereth en hel flåde af beskadigede færger. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "33": {
@@ -467,13 +467,13 @@
       "genitive": "Celeborns",
       "title": "Celeborn, fyrste af Doriath",
       "welcome": "Du våger i stilhed, vise fyrste. Din styrke varer længere end sorgen.",
-      "description": "Den ædle fyrste fra tusmørkets skove bærer en skjult sorg. Denne vise herre skal vogte svindende riger under skygger, ingen endnu har set. Kærligheden knytter ham til en frue, hvis visdom skal forme ukendte rigers skæbne. Foran dem ligger landflygtighed og sorg, men også styrke, der varer ved. Stille leder han sine frænder gennem mørket og tager vare på den falmende pragt. Hans lod væves med fine tråde. Han overlever ødelæggelsen og ser stjernerne miste deres glans. Celeborn våger tavs med et hjerte, der udholder selv de tungeste tab.",
+      "description": "Den ædle fyrste fra tusmørkets skove bærer en skjult sorg. Denne vise herre skal vogte svindende riger under skygger, ingen endnu har set. Kærligheden knytter ham til en frue, hvis visdom skal forme ukendte rigers skæbne. Landflygtighed og sorg venter dem, men styrken til at bære begge dele skal aldrig svigte dem. Stille leder han sine frænder gennem mørket og tager vare på den falmende pragt. Hans lod væves med fine tråde. Han overlever ødelæggelsen og ser stjernerne miste deres glans. Celeborn våger tavs med et hjerte, der udholder selv de tungeste tab.",
       "emberfall": {
         "name": "Talvek",
         "genitive": "Talveks",
         "title": "Talvek, fyrste af Sivhegnet",
-        "welcome": "Du vender tilbage som Talvek. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Talvek bestyrede frugthavernes lagre og rationerede de sidste spiredygtige frø. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Talvek. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Talvek bestyrede frugthavernes lagre og rationerede de sidste spiredygtige frø. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "34": {
@@ -481,27 +481,27 @@
       "genitive": "Daerons",
       "title": "Daeron Skjalden",
       "welcome": "Du synger sorgfuldt, skjald. Din klagesang giver genlyd i tusmørket.",
-      "description": "Ingen skjald i tusmørkets rige var større. Hans toner blev hængende i skoven, og sangene tog form af en kærlighed, ingen kendte til. Hjertet var fanget i hemmelig længsel. Hans klagesang lyder gennem tiderne, og stemmen væver en vemodig skæbne. Sorgen driver ham på vandring, men hos sønderknuste elvere lever mindet videre. Landflygtighed og ensomhed venter. Af endeløs sorg fødes kunsten, og selv om skyggerne aldrig slipper melodierne, overlever skønheden tabet. Daerons sørgmodige røst skal lyde længere end rigerne og tiden selv.",
+      "description": "Ingen skjald i tusmørkets rige var større. Hans toner blev hængende mellem træerne. I hjertet bar han på en stille længsel, og sangene udsprang af en kærlighed, ingen kendte til. Hans klagesang lyder gennem tiderne, og stemmen væver en vemodig skæbne. Sorgen driver ham på vandring, men hos sønderknuste elvere lever mindet videre. Landflygtighed og ensomhed venter. Af endeløs sorg fødes kunsten, og selv om skyggerne aldrig slipper melodierne, overlever skønheden tabet. Daerons vemodige sang skal overleve både rigerne og tiden selv.",
       "emberfall": {
         "name": "Lysven",
         "genitive": "Lysvens",
         "title": "Lysven Skjalden",
-        "welcome": "Du vender tilbage som Lysven. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Lysven var arkivar og bevarede kalibreringssangene. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Lysven. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Arkivaren Lysven bevarede de sange, man brugte til at finindstille maskineriet. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "35": {
       "name": "Melian Maia",
       "genitive": "Melian Maias",
       "title": "Melian Maia, dronning af Doriath",
-      "welcome": "Du væver trolddom, vogterdronning. Din magt værner mod skyggen.",
-      "description": "En maia med guddommelig ynde, klædt i dødelig skikkelse, vogtede tusmørkets skove. Hendes trolddom værnede landene mod Morgoths skygge og fortvivlelse. Kærligheden bandt hendes hjerte til elverkongen Thingol og flettede deres lod sørgeligt sammen. I sin visdom så hun sorgen komme, men hun kunne ikke standse skæbnens tidevand. I hendes kraft lå allerede varslet om, at værnet skulle briste. Trolddommens væv gik op, og sorgen voksede, da undergangen nærmede sig, men hendes skønhed falmede ikke. Melian formede skæbnen i det stille med et mægtigt, sorgfuldt hjerte.",
+      "welcome": "Du væver trolddom, du dronning, der vogter dit land. Din magt holder skyggen ude.",
+      "description": "En Maia med guddommelig ynde, klædt i dødelig skikkelse, vogtede tusmørkets skove. Hendes trolddom værnede landene mod Morgoths skygge og fortvivlelse. Kærligheden til elverkongen Thingol knyttede deres skæbner sammen i sorg. I sin visdom så hun sorgen komme, men hun kunne ikke standse skæbnens tidevand. I selve hendes magt lå varslet om, at værnet engang skulle briste. Trolddommens væv gik op, og sorgen voksede, da undergangen nærmede sig, men hendes skønhed falmede ikke. Melian formede skæbnen i det stille med et mægtigt, sorgfuldt hjerte.",
       "emberfall": {
         "name": "Meyra",
         "genitive": "Meyras",
         "title": "Meyra, dronning af Sivhegnet",
-        "welcome": "Du vender tilbage som Meyra. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Meyra var specialist i sløring og skjulte en bosættelse bag forstyrrelser fra maskinen. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Meyra. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Meyra mestrede sløringens kunst og brugte støjen fra maskinen til at skjule en hel bosættelse. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "36": {
@@ -509,55 +509,55 @@
       "genitive": "Celegorms",
       "title": "Celegorm Jægeren",
       "welcome": "Du jager utrætteligt, ildfulde fyrste. Dit hovmod fører til forræderi.",
-      "description": "Fëanors tredje søn var en ildfuld jæger i vilde skove. Bag den stolte fyrstes ædle træk skjulte sig ærgerrighed og list. Jagthundens troskab lyste klarere end den plettede ære i jægerens eget hjerte. Det varslede det svig, der skulle fødes af begæret efter juveler og hæder. Hans hensynsløse jagt satte frænde op mod frænde og tilsmudsede hans skæbne. Sviget mod kærlighedens og venskabets hellige bånd kunne aldrig vaskes bort. Celegorm, den faldne, stolte jæger, mindes i skyggen af sit ulykkelige begær.",
+      "description": "Fëanors tredje søn var en ildfuld jæger i vilde skove. Bag den stolte fyrstes ædle træk skjulte sig ærgerrighed og list. Hans egen jagthund overgik ham i troskab. Allerede her anedes det svig, hans begær efter juveler og hæder skulle føre til. Hans hensynsløse jagt satte frænde op mod frænde og satte for altid en plet på hans navn. Sviget mod kærlighedens og venskabets hellige bånd kunne aldrig vaskes bort. Celegorm, den faldne, stolte jæger, mindes i skyggen af sit ulykkelige begær.",
       "emberfall": {
         "name": "Casken",
         "genitive": "Caskens",
         "title": "Casken Jægeren",
-        "welcome": "Du vender tilbage som Casken. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Casken var jæger fra stenbruddet og kunne følge fodspor gennem faldende aske. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Casken. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Casken jagede i stenbruddet og kunne følge et spor, selv mens asken dalede. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "37": {
       "name": "Eöl",
       "genitive": "Eöls",
       "title": "Eöl Mørkelveren",
-      "welcome": "Du smeder i skyggen, mørke smed fra Nan Elmoth. Dit hovmod binder kærligheden til undergang.",
-      "description": "Dybt under skovens dunkle løvtag levede en mørksindet smed i skjul. Af jern fra himlen smedede han farlige klinger med sindrige fortryllelser. Han var stolt og indelukket, fanget af skinsyge, og holdt hjertets ønsker i skyggen. Da hans vej blev flettet sammen med Aredhels, lå tab og undergang forude. Sønnen deler hans mørke lod og spinder ulykkens tråde i skjulte haller. I dystre fortællinger, der hviskes i skumringen, mindes han med bitterhed. Eöl var elveren, der i sit hovmod smedede en tragedie under løvet i Nan Elmoth.",
+      "welcome": "Du smeder i skyggen, du mørke smed fra Nan Elmoth. Dit hovmod bliver kærlighedens bane.",
+      "description": "Dybt under skovens dunkle løvtag levede en mørksindet smed i skjul. Af jern fra himlen smedede han farlige klinger med sindrige fortryllelser. Han var stolt og indelukket, fanget af skinsyge, og gemte sit hjertes begær i mørket. Da hans vej krydsede Aredhels, lå tab og undergang forude. Sønnen deler hans mørke lod og spinder ulykkens tråde i skjulte haller. I dystre fortællinger, der hviskes i skumringen, mindes han med bitterhed. Eöl var elveren, der i sit hovmod smedede en tragedie under løvet i Nan Elmoth.",
       "emberfall": {
         "name": "Zavrek",
         "genitive": "Zavreks",
         "title": "Zavrek Mørkelveren",
-        "welcome": "Du vender tilbage som Zavrek. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Zavrek var en eneboer og metalsmed, der opfandt skumringsstål og vogtede fremstillingsmetoden. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Zavrek. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Smeden Zavrek levede alene. Han opfandt skumringsstål og holdt fremgangsmåden hemmelig. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "38": {
       "name": "Amrod",
       "genitive": "Amrods",
-      "title": "Amrod, jægeren fra syd og Amras’ tvilling",
-      "welcome": "Du træder let, rødhårede jæger, bundet af eden og rap under skovens grene.",
-      "description": "Den ildfulde Fëanors yngste sønner var tvillinger og gik på jagt i skovens skygge. De delte hjerte og skæbne og fulgte brødrene på vejen mod undergangen. Faderens ubønhørlige ed bandt dem til gerninger mærket af sorg. Det flammerøde hår bar bud om ilden, der skulle fortære slægten. Et forbandet begær antænder flammerne, hvori de skal møde deres sørgelige endeligt. Svig river slægtsbåndene over, og de omkommer i en forgæves jagt. Mindet svinder som gløder, og navnene hviskes i sorg under stjernerne.",
+      "title": "Amrod, jægeren fra syd, Amras’ tvilling",
+      "welcome": "Eden binder dig, rødhårede jæger, men let og rap er din fod under skovens grene.",
+      "description": "Den ildfulde Fëanors yngste sønner var tvillinger og gik på jagt i skovens skygge. De delte hjerte og skæbne og fulgte brødrene på vejen mod undergangen. Bundet af faderens ubønhørlige ed øvede de gerninger, der voldte dyb sorg. Det flammerøde hår bar bud om ilden, der skulle fortære slægten. I de flammer, et forbandet begær har tændt, skal de møde deres sørgelige endeligt. Svig river slægtsbåndene over, og de omkommer i en forgæves jagt. Mindet svinder som gløder, og navnene hviskes i sorg under stjernerne.",
       "emberfall": {
         "name": "Kethren",
         "genitive": "Kethrens",
-        "title": "Kethren, jægeren fra syd og Kethras tvilling",
-        "welcome": "Du vender tilbage som Kethren. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Kethren var sumpjæger og vant til at kæmpe side om side med en betroet makker. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "title": "Kethren, jægeren fra syd, Kethras tvilling",
+        "welcome": "Du vender tilbage som Kethren. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Kethren jagede i sumpene og var vant til at kæmpe side om side med en makker, han stolede på. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "39": {
       "name": "Amras",
       "genitive": "Amras’",
-      "title": "Amras, jægeren fra øst og Amrods tvilling",
-      "welcome": "Som den ene af de to brødre på jagt glider du ad stier i løvets skygge, bundet af ed og tab.",
-      "description": "Amrods tvilling var en skarpøjet sporfinder og jæger. Han delte hjerte og skæbne med sin bror. Troskaben bandt ham også til eden, de havde svoret i stolthed og skygge, og som ingen kunne flygte fra. Gennem vildmarken følger han sorgens spor, et varsel om, at brødrenes tab skal spejle hinanden. Jagten ender uden hæder. Forbandelsen går tragisk i opfyldelse, da noldors skæbne slukker hans liv.",
+      "title": "Amras, jægeren fra øst, Amrods tvilling",
+      "welcome": "Du smyger dig ad stier i løvets grønne skygge. Du er den ene af tvillingejægerne, bundet af ed og tab.",
+      "description": "Amrods tvilling var en skarpøjet sporfinder og jæger. Han delte hjerte og skæbne med sin bror. Også mod eden var han tro. De havde svoret den i stolthed, i ly af skyggen, og ingen kunne undslippe den. Gennem vildmarken følger han sorgens spor, et varsel om, at brødrenes tab skal spejle hinanden. Jagten ender uden hæder. Forbandelsen går i opfyldelse, og den dom, der hviler over Noldor, koster ham livet.",
       "emberfall": {
         "name": "Kethra",
         "genitive": "Kethras",
-        "title": "Kethra, jægeren fra øst og Kethrens tvilling",
-        "welcome": "Du vender tilbage som Kethra. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Kethra var den anden sumpjæger og kunne afpasse hver bevægelse, så den passede perfekt til makkerens. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "title": "Kethra, jægeren fra øst, Kethrens tvilling",
+        "welcome": "Du vender tilbage som Kethra. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Den anden sumpjæger, Kethra, afstemte hver bevægelse så nøje efter sin makkers, at de to handlede som én. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "40": {
@@ -565,27 +565,27 @@
       "genitive": "Maglors",
       "title": "Maglor Skjalden",
       "welcome": "Du stemmer harpen, kongesøn. Dine sange begræder udgydt blod og brændende kyster.",
-      "description": "Fëanors anden søn havde en smuk røst, der vævede sorg til sang. Skjaldefyrsten var bundet af eden, men hans hjerte var mildere end de stolte brødres. Mellem ruinerne hviskede harpen sin klage over frændedrabets skygge og varslede en ensom vandring langs urolige kyster, hvor bølgerne bar stjernelys. Hans hænder skal gribe en silmaril, som brænder skyld ind i hans trætte hjerte. Sangene bliver stadig vemodigere og skal hjemsøge bølgerne til verdens ende. Skjaldens navn er Maglor, for altid bundet til minder og bitter anger.",
+      "description": "Fëanors anden søn havde en smuk røst, der vævede sorg til sang. Skjaldefyrsten var bundet af eden, men hans hjerte var mildere end de stolte brødres. Mellem ruinerne hviskede harpen sin klage over frændedrabets skygge og varslede en ensom vandring langs urolige kyster, hvor bølgerne bar stjernelys. Hans hænder skal gribe en Silmaril, som brænder skylden ind i hans trætte hjerte. Sangene bliver stadig vemodigere og skal hjemsøge bølgerne til verdens ende. Sådan er Maglors lod. Minderne og den bitre anger slipper aldrig den ulykkelige skjald.",
       "emberfall": {
         "name": "Sivren",
         "genitive": "Sivrens",
         "title": "Sivren Skjalden",
-        "welcome": "Du vender tilbage som Sivren. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Sivren sang klagesange og holdt navnene på de fortabte mandskaber i live. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Sivren. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "I sine klagesange holdt Sivren navnene på de omkomne arbejdere i live. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "41": {
       "name": "Caranthir",
       "genitive": "Caranthirs",
       "title": "Caranthir den Mørke",
-      "welcome": "Du befaler hårdt, strenge prins. Dit hidsige sind vækker strid og frygt.",
-      "description": "Fëanors fjerde søn var mørk af sind og rådede med hård hånd over vidtstrakte lande i øst. Under dunkle bryn brændte den strenge fyrstes stolte øjne. Han rådede over rigdom og handel, men hovmod såede splid med både frænder og forbundsfæller. Det varslede bitre fejder og vredesgerninger i en ødelæggende krig. Han skal falde tappert og tragisk i hård strid. Hans rastløse ånd forbliver bundet til faderens ed, som aldrig opfyldes. Caranthirs vrede giver endnu genlyd under en himmel formørket af flammer.",
+      "welcome": "Du fører et hårdt regimente, strenge fyrste. Dit hidsige sind antænder fejder og spreder frygt.",
+      "description": "Fëanors fjerde søn var mørk af sind og rådede med hård hånd over vidtstrakte lande i øst. Under dunkle bryn brændte den strenge fyrstes stolte øjne. Han styrede handelen og samlede rigdomme, men hans hovmod skabte splid mellem ham og både frænder og forbundsfæller. Det varslede bitre fejder og blodige hævnakter i en ødelæggende krig. Selv skal han møde sit ulykkelige endeligt i tapper kamp. Hans rastløse ånd forbliver bundet til faderens ed, som aldrig opfyldes. Caranthirs vrede giver endnu genlyd under en himmel formørket af flammer.",
       "emberfall": {
         "name": "Vordek",
         "genitive": "Vordeks",
         "title": "Vordek den Mørke",
-        "welcome": "Du vender tilbage som Vordek. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Vordek var kvartermester og skjulte private forråd bag en facade af gavmildhed. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Vordek. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Kvartermesteren Vordek gav sig ud for at være gavmild, men gemte forråd til sig selv. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "42": {
@@ -593,69 +593,69 @@
       "genitive": "Gwindors",
       "title": "Gwindor fra Nargothrond",
       "welcome": "Du vender arret hjem, tapre prins. Angbands skygge har dæmpet din glans, men ikke knækket dig.",
-      "description": "Den ædle fyrste fra Nargothrond var en tapper kriger mærket af fangenskab og sorg. Hans mod strålede klart, men blegnede i Angbands mørke haller. Tynget af tab vender han vansiret hjem til byen i de skjulte huler. Hans hjemkomst varsler en ulykkelig undergang, og stille fortvivlelse skygger for kærligheden. Som trofast ledsager, selv dømt til at falde, leder han uafvidende Túrin mod ulykken. Klagesangen mindes det mod, der lyste i nederlagets skygge. Gwindors ædle ånd udholdt mørket og huskes længe efter faldet.",
+      "description": "Den ædle fyrste fra Nargothrond var en tapper kriger mærket af fangenskab og sorg. Hans mod strålede klart, men blegnede i Angbands mørke haller. Tynget af tab vender han vansiret hjem til byen i de skjulte huler. Med sig bringer han varslet om byens fald, og stille fortvivlelse skygger for kærligheden. Selv er han dømt til at falde. Trofast følger han Túrin og leder ham uden at vide det mod ulykken. Klagesangen mindes det mod, der lyste i nederlagets skygge. Gwindors ædle ånd udholdt mørket og huskes længe efter faldet.",
       "emberfall": {
         "name": "Elvren",
         "genitive": "Elvrens",
         "title": "Elvren fra Vellbassinet",
-        "welcome": "Du vender tilbage som Elvren. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Elvren var en hjemvendt fange, som huskede de besatte tunneler alt for godt. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Elvren. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Elvren var en hjemvendt fange, som huskede de besatte tunneler alt for godt. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "43": {
       "name": "Aredhel",
       "genitive": "Aredhels",
       "title": "Aredhel, Gondolins hvide frue",
-      "welcome": "Du rider rastløst ud, hvidklædte vandrerske, og søger stier hinsides murene.",
-      "description": "Turgons søster, den stolte hvide frue, fandt ingen ro under Gondolins tårne. Eventyrlyst og frihedstrang drev hende ud ad ridestier gennem fare og skygge. De veje, hun valgte, førte ind i et mørke, hun ikke anede. I tusmørkets skov blev hendes skæbne flettet ulykkeligt sammen med en mørk elverfyrstes. Alligevel blev hun mor til en helt, som skulle trodse ondskaben. I den skjulte by sørger man over hende og mindes, hvor farlig stolthed kan være. Aredhels rastløse mod førte til sorg og en heltedåd i det skjulte.",
+      "welcome": "Rastløs rider du ud, klædt i hvidt, på jagt efter stier hinsides murene.",
+      "description": "Turgons søster, den stolte hvide frue, fandt ingen ro under Gondolins tårne. Drevet af eventyrlyst og længsel efter frihed red hun ad farlige stier i skyggen. De veje, hun valgte, førte ind i et mørke, hun ikke anede. I tusmørkets skov blev hendes skæbne knyttet til en mørk elverfyrstes, til ulykke for dem begge. Alligevel blev hun mor til en helt, som skulle trodse ondskaben. I den skjulte by sørger man over hende og mindes, hvor farlig stolthed kan være. Aredhels rastløse mod førte til sorg og en heltedåd i det skjulte.",
       "emberfall": {
         "name": "Perya",
         "genitive": "Peryas",
         "title": "Perya, Asterkajens hvide frue",
-        "welcome": "Du vender tilbage som Perya. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Perya red ad de små stier og satte åbne bredder højere end trygheden bag indhegningen. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Perya. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Perya red ad de små stier og satte åbne bredder højere end trygheden bag indhegningen. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "44": {
       "name": "Andreth",
       "genitive": "Andreths",
       "title": "Andreth den Vise",
-      "welcome": "Du grunder dybt, dødelige vogterske af gammel viden. Dine spørgsmål gennemtrænger mørket.",
-      "description": "Denne vise kvinde af edain vogtede gammel kundskab og en dyb, stilfærdig visdom. En hemmelig kærlighed i hendes hjerte byggede bro mellem elveres og menneskers sorg. Dødeligheden formørkede håbet, men hun spurgte, hvad der ventede hinsides sorgen, og anede menneskenes dybere gåde, at døden er vævet sammen med håbet. Hendes råd var stilfærdige, og hun talte sandt og nænsomt til udødelige ører. I eldars erindring klinger spørgsmålene endnu ubesvarede. Andreths dødelige røst binder sorg og håb sammen i fortællinger uden ende.",
+      "welcome": "Du falder i dybe tanker, dødelige kvinde, vogter af gammel visdom. Dine spørgsmål når tværs gennem mørket.",
+      "description": "Denne vise kvinde af Edain vogtede gammel kundskab og en dyb, stilfærdig visdom. En hemmelig kærlighed i hendes hjerte byggede bro mellem elveres og menneskers sorg. Dødeligheden formørkede håbet, men hun spurgte, hvad der ventede hinsides sorgen, og anede heri menneskenes store gåde. Selv døden er vævet sammen med håbet. Hun gav sine råd i det stille. Med milde ord fortalte hun de udødelige sandheden. I Eldars erindring klinger spørgsmålene endnu ubesvarede. Andreths dødelige røst binder sorg og håb sammen i fortællinger uden ende.",
       "emberfall": {
         "name": "Sevra",
         "genitive": "Sevras",
         "title": "Sevra den Vise",
-        "welcome": "Du vender tilbage som Sevra. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Sevra forskede i tidevand og undersøgte prisen for et liv forlænget af genkaldelsesmaskinen. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Sevra. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Sevra forskede i tidevandet og undersøgte, hvad det kostede at forlænge livet ved hjælp af genkaldelsesmaskinen. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "45": {
       "name": "Morwen",
       "genitive": "Morwens",
       "title": "Morwen Eledhwen",
-      "welcome": "Du holder stand som granit, stolte frue. Du slår ikke blikket ned for natten.",
-      "description": "Den stolte frue af Dor-lómin bøjede sig ikke for fortvivlelsens skygge. Viljestærk og tavs så hun som mor ulykken ramme familien og hjemlandet. Under sorgen skjulte sig styrke, og i det grusomme mørke stod hjertet fast. Det varslede en tragisk tapperhed, for hendes slægt var viet til skygge og ild. Hendes stolthed og sorg formede i det stille en forbandet helts skæbne. I sagn om mod og sorg, der varer længere end et menneskeliv, mindes Morwen som et stolt hjerte, der udholdt tab, med modet skjult bag usagt sorg.",
+      "welcome": "Du står fast som klippen, stolte frue, og slår ikke blikket ned for natten.",
+      "description": "Den stolte frue af Dor-lómin bøjede sig ikke for fortvivlelsens skygge. Tavs, men ukuelig så denne mor ulykken ramme både slægt og hjemland. Under sorgen skjulte sig styrke, og i det grusomme mørke stod hjertet fast. Hun skulle få brug for alt sit mod, for hendes slægt var viet til skygge og ild. Hendes stolthed og sorg formede i det stille en forbandet helts skæbne. I sagnene om Morwen rækker mod og sorg ud over menneskelivets grænser. Stolt bar hun sine tab. Sit mod skjulte hun bag en sorg, hun aldrig satte ord på.",
       "emberfall": {
         "name": "Mardis",
         "genitive": "Mardis’",
         "title": "Mardis Drasukun",
-        "welcome": "Du vender tilbage som Mardis. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Mardis bestyrede et tilflugtsrum og sørgede for mad og vand under belejringen. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Mardis. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Mardis bestyrede et tilflugtsrum og sørgede for mad og vand under belejringen. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "46": {
       "name": "Celebrimbor",
       "genitive": "Celebrimbors",
       "title": "Celebrimbor, hammerens arving",
-      "welcome": "Du griber værktøjet, strålende smed, med øvede hænder og på vagt over for hovmodets skygge.",
-      "description": "Fëanors sønnesøn er en begavet smed, mindre mærket af hovmod end sin farfar. Hans hænder skal smede skjulte skæbner i sølv og guld. Han lever endnu i ungdommens uskyld, men over hvert hammerslag falder en skygge, der varsler hæderen og faren i de kommende magtringe. I hans værk klinger den bitre arv efter frænderne, men han har et ædlere hjerte. Han former skæbner langt ud over menneskers levetid, og svig skal skæmme skønheden. Han mindes som den største smed efter Fëanor, en ulykkelig arving til kunsten.",
+      "welcome": "Med øvede hænder griber du værktøjet, du strålende smed. Vogt dig for hovmodets skygge.",
+      "description": "Fëanors sønnesøn er en begavet smed, mindre mærket af hovmod end sin farfar. Hans hænder skal smede skjulte skæbner i sølv og guld. Han lever endnu i ungdommens uskyld, men over hvert hammerslag falder en skygge, der varsler både hæder og fare i de magtringe, han skal smede. I hans værk klinger den bitre arv efter frænderne, men han har et ædlere hjerte. Hans værk skal forme skæbner langt ud over et menneskeliv, men svig skal skæmme dets skønhed. Han mindes som den største smed efter Fëanor, en ulykkelig arving til kunsten.",
       "emberfall": {
         "name": "Ferrik",
         "genitive": "Ferriks",
         "title": "Ferrik, hammerens arving",
-        "welcome": "Du vender tilbage som Ferrik. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Ferrik var en ung leder af håndværkerne og genopbyggede værktøj af vragdele. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Ferrik. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Som ung stod Ferrik i spidsen for håndværkerne og byggede ødelagt værktøj op igen af vragdele. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "47": {
@@ -663,55 +663,55 @@
       "genitive": "Aegnors",
       "title": "Aegnor med de flammende øjne",
       "welcome": "Prins med ild i blikket, på Dorthonions højder brændte du for kærlighed og krig. Brænd endnu en gang.",
-      "description": "I øjnene på Finarfins fjerde søn brændte en ild. Hans ånd var lige så glødende som flammerne fra nord, som han holdt stand imod sammen med sin bror Angrod på Dorthonions fyrreklædte højder. Han bar på et skjult sår. Han elskede den vise, dødelige Andreth, men så ulykken forude og tog hende aldrig til ægte. Da Bragollach slap floder af ild løs, veg han ikke på de brændende skråninger. Han flammede, til ilden tog både krop og mod. Aegnor, den vilde ild, slukkedes alt for snart, men en glød ulmer endnu i tusmørkets sørgesange.",
+      "description": "I øjnene på Finarfins fjerde søn brændte en ild. På Dorthonions fyrreklædte højder holdt han og hans bror Angrod stand mod flammerne fra nord. Lige så hedt brændte hans egen ånd. Han bar på et skjult sår. Han elskede den vise, dødelige Andreth, men så ulykken forude og tog hende aldrig til ægte. Da Bragollach slap floder af ild løs, veg han ikke på de brændende skråninger. Han flammede, til ilden tog både krop og mod. Aegnor, den vilde ild, slukkedes alt for snart, men en glød ulmer endnu i tusmørkets sørgesange.",
       "emberfall": {
         "name": "Tavrek",
         "genitive": "Tavreks",
         "title": "Tavrek med de flammende øjne",
-        "welcome": "Du vender tilbage som Tavrek. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Tavrek var vagtpost i højlandet og holdt øje med adgangsvejene til ovnene. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Tavrek. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Fra sin vagtpost i højlandet overvågede Tavrek vejene til ovnene. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "48": {
       "name": "Angrod",
       "genitive": "Angrods",
       "title": "Angrod, Nordens sendebud",
-      "welcome": "Vogter af de nordlige grænser, du bar tunge bud og tog endnu tungere vagter. Begge dele gavner dig i dybet.",
-      "description": "Finarfins standhaftige tredje søn vogtede grænserne i nord med skarpt blik. Hans råd byggede bro mellem splittede slægter af noldor og sindar. Til Thingols velbevogtede haller bragte han bud om de landflygtiges ankomst og kaldte frændedrabet ved navn, hvor andre ville have pyntet på sandheden. Ved Aegnors side holdt han Dorthonion gennem de lange belejringsår. Da Bragollach brød løs i ild over fyrreskoven, faldt han ved sin brors side. Angrod svigtede aldrig, hverken i ord eller med sværd. Hans vagt endte i ild og sorg.",
+      "welcome": "Du vogtede grænserne i nord, bragte tunge bud og tog endnu tungere vagter. Begge dele kommer dig til gode i dybet.",
+      "description": "Finarfins standhaftige tredje søn vogtede grænserne i nord med skarpt blik. Med sine råd bragte han Noldors og Sindars stridende slægter nærmere hinanden. Til Thingols velbevogtede haller bragte han bud om de landflygtiges ankomst og kaldte frændedrabet ved navn, hvor andre ville have pyntet på sandheden. Ved Aegnors side holdt han Dorthonion gennem de lange belejringsår. Da Bragollach brød løs i ild over fyrreskoven, faldt han ved sin brors side. Angrod svigtede aldrig, hverken i ord eller med sværd. Hans vagt endte i ild og sorg.",
       "emberfall": {
         "name": "Tavrik",
         "genitive": "Tavriks",
         "title": "Tavrik, Nordens sendebud",
-        "welcome": "Du vender tilbage som Tavrik. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Tavrik var den anden vagtpost og holdt varslingsbålene i gang. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Tavrik. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Tavrik, den anden vagt, holdt bavnerne tændt. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "49": {
       "name": "Orodreth",
       "genitive": "Orodreths",
       "title": "Orodreth, konge af Nargothrond",
-      "welcome": "Varsomme konge af Nargothrond, din omtanke vogtede længe dine mure. Nu må den følge dig ud.",
-      "description": "En varsom fyrste af Finarfins slægt overtog kronen i Nargothrond, da Finrod døde i Saurons fangekælder, tro mod en dødelig ven. Han samlede kræfter i skjul og veg uden om åben krig, mens han vogtede hallerne hugget ud under Narogs rislende vand. Men Túrins stolthed og Glaurungs list rev det slør bort, som skjulte ham. Han faldt på Tumhalads blodige mark. Hallerne blev lagt i grus, Finduilas slæbt ind i mørket, og floden løb rød under dragen. Orodreth vogtede sit rige varsomt, men murene kunne ikke standse undergangen.",
+      "welcome": "Varsomme konge af Nargothrond, længe værnede din omtanke om byens mure. Nu må den følge dig ud i verden.",
+      "description": "En varsom fyrste af Finarfins slægt overtog kronen i Nargothrond, da Finrod døde i Saurons fangekælder, tro mod en dødelig ven. I det skjulte samlede han sine styrker. Han holdt sig fra åben krig og vogtede de haller, der var hugget ud under Narogs rislende vand. Men Túrins stolthed og Glaurungs list rev det slør bort, som skjulte ham. Han faldt på Tumhalads blodige mark. Hallerne blev lagt i grus, Finduilas slæbt ind i mørket, og floden løb rød under dragen. Orodreth vogtede sit rige varsomt, men murene kunne ikke standse undergangen.",
       "emberfall": {
         "name": "Orsel",
         "genitive": "Orsels",
         "title": "Orsel, konge af Vellbassinet",
-        "welcome": "Du vender tilbage som Orsel. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Orsel var en forsigtig administrator med ansvar for det nedre bassins overlevelse. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Orsel. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Som forvalter gik Orsel varsomt til værks. Det var hans ansvar at sikre, at folk ved det nedre bassin overlevede. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     },
     "50": {
       "name": "Durin",
       "genitive": "Durins",
       "title": "Durin den Udødelige",
-      "welcome": "Udødelige, du som vågnede først, de syv stjerner venter i Spejlsøen. Stenen husker sin konge.",
-      "description": "Ældst af de syv stamfædre var han, skabt i løndom af Aulë, før elvere eller mennesker trak vejret. Han blev lagt til at sove under sten, indtil Ilúvatar lod ham vågne. Først af dværgene slog han øjnene op under stjernerne over Gundabad og vandrede i lande, hvor ingen fod havde sat spor. I Kheled-zârams dyb så han en krone af syv stjerner, et løfte om haller, han skulle hugge i selve bjerget. Der rejste han Khazad-dûm med søjler ned til bjergets rødder og smedjer, der lyste af skaberkraft. De kaldte ham den Udødelige, for i sin slægt vendte han tilbage fra tidsalder til tidsalder. Durin, stenfolkets fader, så i Spejlsøen det syn, der tændte gnisten til et rige, som bestod, selv da Beleriand sank i havet.",
+      "welcome": "Du udødelige, du som vågnede først! De syv stjerner venter i Spejlsøen. Stenen husker sin konge.",
+      "description": "Han var den ældste af de syv stamfædre. I løndom skabte Aulë ham, før elvere eller mennesker drog ånde, og lagde ham til hvile under sten, indtil Ilúvatar lod ham vågne. Først af dværgene slog han øjnene op under stjernerne over Gundabad og vandrede i lande, hvor ingen fod havde sat spor. I Kheled-zârams dyb så han en krone af syv stjerner, et løfte om haller, han skulle hugge i selve bjerget. Der rejste han Khazad-dûm med søjler ned til bjergets rødder og smedjer, der lyste af skaberkraft. De kaldte ham den Udødelige, for i sin slægt vendte han tilbage fra tidsalder til tidsalder. For Durin, stenfolkets fader, blev synet i Spejlsøen begyndelsen til et rige, der bestod, selv da Beleriand sank i havet.",
       "emberfall": {
         "name": "Dravik",
         "genitive": "Draviks",
         "title": "Dravik den Udødelige",
-        "welcome": "Du vender tilbage som Dravik. Erindringskammeret kan ikke genskabe alle minder, men dine øvede hænder er klar.",
-        "description": "Dravik var en af Dybets murere, og hans værkstedsmærker blev grundbrevet for en by, der bestod gennem tiderne. I Karthvælvet kan dine evner fra det tidligere liv hjælpe dig med at få daggryfrøene tilbage. Valgene undervejs er dine."
+        "welcome": "Du vender tilbage som Dravik. Genkaldelseskammeret kan ikke give dig alle dine minder igen, men dine hænder husker endnu, hvad de har lært.",
+        "description": "Dravik var en af Dybets murere. Mærkerne fra hans værksted blev til frihedsbrevet for en by, der bestod gennem tiderne. Det, du lærte i dit forrige liv, kan hjælpe dig med at hente daggryfrøene hjem fra Karthhvælvet. Du vælger selv din vej."
       }
     }
   }

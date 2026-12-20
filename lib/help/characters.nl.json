@@ -18,28 +18,28 @@
       "name": "Fëanor",
       "genitive": "van Fëanor",
       "title": "Fëanor, Geest van Vuur",
-      "welcome": "Je rijst op in vlammen, Geest van Vuur, maker van de Silmarillen. Je fëa ontstak een toorn die nooit zal doven.",
-      "description": "Zijn machtige fëa stond in vuur en vlam. Geen van de ambachtslieden der Eldar schitterde zo fel of droeg het hoofd zo hoog, en toch viel ook hij ten prooi aan de schaduw. De Silmarillen die hij eigenhandig schiep, ontstaken het vuur van de oorlog en brachten diep verdriet. Zijn geduchte eed bindt zijn zonen voorgoed aan hun ondergang. Zelfs voorbij de dood klinkt hij ongebroken door vuur en toorn, totdat de wereld vergaat of wordt vernieuwd. Rusteloos brandt zijn geest in Mandos, in afwachting van het voorbestemde uur waarop de juwelen terugkeren of verbleken en Arda haar geschonden schoonheid hervindt. Toch zal zijn erfenis, gesmeed in vuur en grenzeloos verdriet, altijd getekend blijven. Fëanor, Geest van Vuur, straalde het helderst van de Noldor en viel het diepst. Zijn glorie en zijn ondergang zijn één vlam.",
+      "welcome": "In vlammen gehuld verrijs je, Geest van Vuur, maker van de Silmarillen. Je fëa ontvlamde in een toorn die nooit zal doven.",
+      "description": "Zijn machtige fëa laaide hoog op. Geen van de ambachtslieden der Eldar schitterde zo fel of droeg het hoofd zo hoog, en toch viel ook hij ten prooi aan de schaduw. De Silmarillen, het werk van zijn handen, brachten oorlog en diepe smart. Met zijn geduchte eed bezegelde hij het lot van zijn zonen. Nog voorbij de dood klinkt die eed ongebroken door vuur en toorn, tot de wereld vergaat of herboren wordt. Rusteloos brandt zijn geest in Mandos, in afwachting van het voorbestemde uur waarop de juwelen terugkeren of verbleken en Arda haar geschonden schoonheid hervindt. Maar de smet op zijn nalatenschap, gesmeed in vuur en grenzeloos verdriet, zal nooit verdwijnen. Fëanor, Geest van Vuur, straalde het helderst van de Noldor en viel het diepst. Zijn glorie en zijn ondergang zijn één vlam.",
       "emberfall": {
         "name": "Caedren",
         "genitive": "van Caedren",
         "title": "Caedren, Geest van Vuur",
-        "welcome": "Je keert terug als Caedren. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Caedren ontwierp ovens en verborg een gevaarlijke sluiproute in de weermachine. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Caedren. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Caedren ontwierp ovens. In de weermachine verborg hij een gevaarlijke sluipweg. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "2": {
       "name": "Fingolfin",
       "genitive": "van Fingolfin",
       "title": "Fingolfin, Hoge Koning van de Noldor",
-      "welcome": "Je rijdt uit zoals eens voor de poorten van Angband, alleen, onverzettelijk en onbevreesd.",
-      "description": "Alleen reed de hoge koning naar de poorten van Angband, onbevreesd en stralend van krijgshaftige toorn. Zijn verzet deed Morgoth beven op zijn duistere troon. De koning viel, maar zijn hoorn schalt nog over de woestenijen van het Noorden. Zijn gebroken zwaard en gespleten schild getuigen van onsterfelijke trots en wanhoop. Zijn moed sterkt zijn verwanten, maar kondigt ook zwaardere verliezen aan voordat op een dag die niemand voorziet helderder sterren de duisternis doorboren. Fingolfin rust in Mandos, waar zijn geest des te sterker straalt door zijn offer en zijn roem.",
+      "welcome": "Je rijdt uit als destijds voor de poorten van Angband. Alleen, onverzettelijk en onbevreesd.",
+      "description": "Alleen reed de hoge koning naar de poorten van Angband, onbevreesd en stralend van moed en toorn. Zijn verzet deed Morgoth beven op zijn duistere troon. De koning viel, maar zijn hoorn schalt nog over de woestenijen van het Noorden. Zijn gebroken zwaard en gespleten schild getuigen van onsterfelijke trots en wanhoop. Zijn moed sterkt zijn verwanten, al is hij ook een voorbode van zwaarder verlies. Eens, op een dag die niemand voorziet, zullen helderder sterren de duisternis doorboren. Fingolfin rust in Mandos, waar zijn geest des te sterker straalt door zijn offer en zijn roem.",
       "emberfall": {
         "name": "Brennek",
         "genitive": "van Brennek",
         "title": "Brennek, Hoge Koning van de Glasmakers",
-        "welcome": "Je keert terug als Brennek. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Brennek was kapitein van de golfbreker en trotseerde de Regent bij de inlaatsluizen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Brennek. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Brennek voerde het bevel op de golfbreker en trotseerde de Regent bij de inlaatsluizen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "3": {
@@ -47,13 +47,13 @@
       "genitive": "van Finarfin",
       "title": "Finarfin van Tirion",
       "welcome": "Zachtmoedigste van alle koningen, eindelijk ga je op weg. Wijsheid is je zwaard en genezing je hoop.",
-      "description": "De schoonste der prinsen was zachtmoedig en wijs. Hij keerde om op de weg naar het verderf en regeert nu in de stille vrede van Valinor. Met verdriet in het hart wacht hij geduldig tot de diepe wond tussen de Noldor en de Valar heelt. Over zeeën en eeuwen heen zullen de daden van zijn kinderen hem eer en smart brengen. Toch ziet hij voorbij verwoesting, rouw en verlies een verre hoop. Het bloed dat verwanten hebben vergoten, zal ooit leiden tot genezing, vernieuwing en hereniging. Hij verlangt naar dat verre uur van verlossing en vergeving.",
+      "description": "De schoonste der prinsen was zachtmoedig en wijs. Hij keerde terug van de weg die naar het verderf voerde en regeert nu in de stille vrede van Valinor. Met verdriet in het hart wacht hij geduldig tot de diepe wonden helen die de Noldor en de Valar verdeeld houden. Over zeeën en eeuwen heen zullen de daden van zijn kinderen hem eer en smart brengen. Toch gloort er in de verte hoop voor wie, als hij, voorbij verwoesting, rouw en verlies kan zien. Het bloed dat verwanten hebben vergoten, zal ooit leiden tot genezing, vernieuwing en hereniging. Hij verlangt naar dat verre uur van verlossing en vergeving.",
       "emberfall": {
         "name": "Osriel",
         "genitive": "van Osriel",
         "title": "Osriel van Tessara",
-        "welcome": "Je keert terug als Osriel. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Osriel bemiddelde bij het waterbekken en hield rivaliserende ploegen aan dezelfde tafel. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Osriel. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Osriel bemiddelde bij geschillen rond het waterbekken en hield rivaliserende ploegen met elkaar in gesprek. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "4": {
@@ -61,41 +61,41 @@
       "genitive": "van Maedhros",
       "title": "Maedhros de Rode",
       "welcome": "De Eed drijft je voort, oudste van de onterfden. De hand die je verloor, herinnert zich Thangorodrim.",
-      "description": "De oudste zoon van de vurige Fëanor draagt nu een droef gelaat onder zijn vlamrode haar. Geketend aan de rotswanden van Thangorodrim doorstond hij gruwelijke kwellingen zonder te breken. Hij voert zijn broers aan op een gedoemde zoektocht. De eed die hij in zijn hoogmoed overhaast zwoer, ondermijnt zijn edelmoedigheid en dwingt hem tot daden die diepe smart brengen. Op zijn weg wacht de moord op verwanten, aan het einde een tragische waanzin. In vuur en wanhoop grijpt hij opnieuw een Silmaril en komt de hoop bitter aan haar einde. Maedhros de Lange gaf zijn rechterhand voor zijn leven.",
+      "description": "Onder het vlamrode haar van Fëanors oudste zoon tekent zich nu het verdriet af. Geketend aan de rotswanden van Thangorodrim doorstond hij gruwelijke kwellingen zonder te breken. Hij voert zijn broers aan op een gedoemde zoektocht. De eed die hij in zijn hoogmoed overhaast zwoer, doet zijn edelmoedigheid wankelen en dwingt hem tot daden die diepe smart brengen. Op zijn weg wacht de moord op zijn eigen bloed, aan het eind de waanzin. In vuur en wanhoop grijpt hij opnieuw een Silmaril. Zo komt er een bitter einde aan de hoop van Maedhros de Lange, die zijn rechterhand gaf voor zijn leven.",
       "emberfall": {
         "name": "Rethan",
         "genitive": "van Rethan",
         "title": "Rethan de Rode",
-        "welcome": "Je keert terug als Rethan. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Rethan was kraanmachinist, overleefde de instorting van een kraanportaal en ging weer aan het werk. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Rethan. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Kraanmachinist Rethan overleefde de instorting van een kraanportaal en ging daarna weer aan het werk. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "5": {
       "name": "Curufin",
       "genitive": "van Curufin",
       "title": "Curufin de Listige",
-      "welcome": "Bedreven met hand en tong ga je stil je weg. Waar je hebt geglimlacht, staan strikken gespannen.",
-      "description": "Van Fëanors zonen heeft deze scherpogige smid met zijn vaardige handen het meest van zijn vaders vuur geërfd. Met zijn gladde tong wakkert hij verdeeldheid, hoogmoed en verraad aan. Zijn zoon Celebrimbor zal eens de gevaarlijke Ringen van Macht smeden. Eerzucht werpt een schaduw over zijn daden en ballingschap bezoedelt nu zijn naam. Met listig gefluister ondergraaft hij de vriendschappen tussen de Eldar en in het geheim smeedt hij de plannen die door verraad de kiem van het verderf zullen leggen. Curufin de Listige is een duistere echo van zijn vaders vlam.",
+      "welcome": "Vingervlug en glad van tong ga je stil je weg. Waar je een glimlach achterliet, staan strikken gespannen.",
+      "description": "Van Fëanors zonen heeft deze scherpogige smid met zijn vaardige handen het meest van zijn vaders vuur geërfd. Met zijn gladde tong wakkert hij verdeeldheid, hoogmoed en verraad aan. Zijn zoon Celebrimbor zal eens de gevaarlijke Ringen van Macht smeden. Eerzucht werpt een schaduw over zijn daden en ballingschap bezoedelt nu zijn naam. Zijn listige gefluister zaait tweedracht onder de Eldar. In het verborgene smeedt hij zijn plannen, tot zijn verraad de kiem legt voor hun ondergang. Curufin de Listige is een duistere echo van zijn vaders vlam.",
       "emberfall": {
         "name": "Veskir",
         "genitive": "van Veskir",
         "title": "Veskir de Listige",
-        "welcome": "Je keert terug als Veskir. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Veskir was fijnmechanicus en gebruikte zijn briljante reparaties soms voor zijn eigen geheime plannen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Veskir. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Veskir was een begenadigd fijnmechanicus. Soms dienden zijn vernuftige reparaties een verborgen doel. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "6": {
       "name": "Fingon",
       "genitive": "van Fingon",
       "title": "Fingon de Dappere",
-      "welcome": "Je treedt moedig naar voren, dappere prins, vriend en redder in het donkerste uur.",
-      "description": "De dappere prins, zoon van Fingolfin, was een vriend van de machtige Maedhros. Zonder vrees beklom hij de huiveringwekkende toppen en sneed zijn vriend los om hem uit zijn lijden te verlossen. Als hoge koning schittert hij maar even voordat het lot hem wreed neervelt op de zwartgeblakerde vlakte van Anfauglith, waar Morgoths schaduw zelfs de moed overwint. Toch wekken zijn daden nog hoop en stralen ze als sterren boven wegkwijnende rijken. Zelfs de dood kan die vriendschap niet breken. Zijn geest waakt over verre verwanten en wacht tot alle wonden van zwaard en verdriet zijn geheeld.",
+      "welcome": "Onbevreesd treed je naar voren, dappere prins, vriend en redder in het donkerste uur.",
+      "description": "De dappere prins, zoon van Fingolfin, was een vriend van de machtige Maedhros. Zonder vrees beklom hij de huiveringwekkende toppen en sneed zijn vriend los om hem uit zijn lijden te verlossen. Slechts even schittert hij als hoge koning. Op de zwartgeblakerde vlakte van Anfauglith velt het wrede lot hem en overwint Morgoths schaduw zelfs de moed. Toch wekken zijn daden nog hoop en stralen ze als sterren boven wegkwijnende rijken. Zelfs de dood kan die vriendschap niet breken. Zijn geest waakt van verre over zijn verwanten en wacht tot alle wonden van zwaard en verdriet zijn geheeld.",
       "emberfall": {
         "name": "Lereth",
         "genitive": "van Lereth",
         "title": "Lereth de Dappere",
-        "welcome": "Je keert terug als Lereth. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Lereth was reddingsklimmer en ging terug om gestrande arbeiders op te halen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Lereth. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Als klimmer van de reddingsploeg ging Lereth terug om gestrande arbeiders te halen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "7": {
@@ -103,27 +103,27 @@
       "genitive": "van Turgon",
       "title": "Turgon, heer van Gondolin",
       "welcome": "Koning van de verborgen stad, je trekt in stilte uit. Steen en ster bewaren je geheim.",
-      "description": "Omringd door bergtoppen bouwde de heer van Gondolin witte muren rond zijn verborgen stad. Trots en zwijgzaam beschermde hij haar schoonheid tegen Morgoths boosaardigheid. Maar uit hoogmoed sloeg hij de waarschuwingen die Ulmo’s golven fluisterden in de wind en bezegelde zo zijn lot. Door wreed verraad verslond het vuur de torens en de hoop. Hij viel, maar zijn bloed leeft voort in Eärendil. Lang nadat de dromen van zijn stad in rook zijn opgegaan, kondigt die verre ster verlossing aan en een lichter uur waarin de schaduwen wijken en de sterren opnieuw stralen.",
+      "description": "Binnen een kring van bergtoppen bouwde de heer van Gondolin de witte muren van zijn verborgen stad. Trots en zwijgzaam beschermde hij haar schoonheid tegen Morgoths boosaardigheid. Ulmo’s golven fluisterden hem waarschuwingen toe. Uit hoogmoed sloeg hij ze in de wind en bezegelde zo zijn lot. Door wreed verraad verslond het vuur de torens en de hoop. Hij viel, maar zijn bloed leeft voort in Eärendil. Lang nadat de dromen van zijn stad in rook zijn opgegaan, kondigt Eärendils verre ster het uur van verlossing aan, een lichter uur waarin de schaduwen wijken en de sterren opnieuw stralen.",
       "emberfall": {
         "name": "Darsen",
         "genitive": "van Darsen",
         "title": "Darsen, heer van de Asterkade",
-        "welcome": "Je keert terug als Darsen. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Darsen was stedenbouwkundige en bouwde schuilplaatsen in verlaten koeltorens. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Darsen. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Als stedenbouwkundige liet Darsen schuilplaatsen aanleggen in verlaten koeltorens. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "8": {
       "name": "Galadriel",
       "genitive": "van Galadriel",
       "title": "Galadriel, Vrouwe van het Licht",
-      "welcome": "Je wandelt in de schemering, Vrouwe van het Licht. Je blik ziet gevaar en macht die nog geboren moeten worden.",
-      "description": "De blondharige dochter van Finarfin is trots in haar ballingschap en wijzer dan haar jaren doen vermoeden. In haar ogen glanst de gave om de toekomst te zien, in haar hart draagt ze de smart om verloren verwanten en gevallen koninkrijken. Nu leeft ze in de schemering en waakt zwijgend terwijl de schaduwen zich verdichten. In de verte bespeurt ze de echo van een macht die nog moet opkomen en van onvermoed gevaar. In haar dromen ziet ze de rijken die ze zal vormgeven en het gevaar dat er sluimert. Nog ongesmede Ringen van Macht keren terug in haar visioenen en beloven roem en rouw op haar weg door verdriet en hoop naar een groots, onbekend lot.",
+      "welcome": "Je gaat door de schemering, Vrouwe van het Licht. Je ziet nu al het gevaar en de macht die nog moeten ontwaken.",
+      "description": "De blondharige dochter van Finarfin is trots in haar ballingschap en wijzer dan haar jaren doen vermoeden. Haar ogen lichten op bij wat ze in de toekomst schouwt. Haar hart gaat gebukt onder de smart om verloren verwanten en gevallen koninkrijken. Nu leeft ze in de schemering en waakt zwijgend terwijl de schaduwen zich verdichten. In de verte bespeurt ze de echo van een macht die nog moet ontwaken en van onvermoed gevaar. In haar dromen ziet ze de rijken die ze zal vormgeven en het gevaar dat er sluimert. Telkens weer ziet ze de Ringen van Macht, al zijn ze nog niet gesmeed. Ze beloven roem en rouw op haar weg door verdriet en hoop naar een groots, onbekend lot.",
       "emberfall": {
         "name": "Yselle",
         "genitive": "van Yselle",
         "title": "Yselle, Vrouwe van het Licht",
-        "welcome": "Je keert terug als Yselle. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Yselle was landmeter en bracht de getijden in kaart toen de oude zeekaarten onbruikbaar werden. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Yselle. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Yselle was landmeter en bracht de getijden in kaart toen de oude zeekaarten onbruikbaar werden. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "9": {
@@ -131,55 +131,55 @@
       "genitive": "van Finrod Felagund",
       "title": "Finrod Felagund, vriend der Mensen",
       "welcome": "Je trekt eropuit, trouwe vriend van de stervelingen. Je lied weerklinkt voorbij de duisternis.",
-      "description": "Onder de fraaie stenen torens van Nargothrond bouwde deze edele vorst zijn zalen. Hij was een zachtmoedige, standvastige vriend, geliefd bij de Mensen en trouw tot de dood. Om de eden te vervullen die hij uit liefde, eergevoel en moed had gezworen, worstelde hij met de duisternis en gaf zijn leven voor een sterfelijke vriend. Dat zal nooit worden vergeten. Zijn lied klinkt nog in de landen waar zijn verwanten zwerven. In de zalen van Mandos ziet zijn stralende geest hoe het lot zich ontvouwt. Zijn daden kondigden de vriendschap aan die stervelingen en onsterfelijken zou verbinden.",
+      "description": "Onder de fraaie stenen torens van Nargothrond bouwde deze edele vorst zijn zalen. Hij was een zachtmoedige, standvastige vriend, geliefd bij de Mensen en trouw tot de dood. Uit liefde, eergevoel en moed had hij zijn eden gezworen. Om ze gestand te doen bond hij de strijd aan met de duisternis en gaf hij zijn leven voor een sterfelijke vriend. Die daad zal niemand ooit vergeten. Zijn lied klinkt nog in de landen waar zijn verwanten zwerven. In de zalen van Mandos ziet zijn stralende geest hoe het lot zich ontvouwt. Zijn daden kondigden de vriendschap aan die stervelingen en onsterfelijken zou verbinden.",
       "emberfall": {
         "name": "Tavren",
         "genitive": "van Tavren",
         "title": "Tavren, vriend der Mensen",
-        "welcome": "Je keert terug als Tavren. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Tavren was koortechnicus en kon een beschadigde stuurleiding op het gehoor afstemmen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Tavren. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Tavren was koortechnicus en kon een beschadigde stuurleiding op het gehoor afstemmen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "10": {
       "name": "Glorfindel",
       "genitive": "van Glorfindel",
       "title": "Glorfindel van de Gouden Bloem",
-      "welcome": "Je staat dapper op, gouden verdediger van Gondolin. Je moed velde een Balrog.",
-      "description": "De goudharige vorst verdedigde de ten dode opgeschreven witte torens van Gondolin. In zijn laatste gevecht stortte hij een Balrog in de vurige diepte. Het offer van de gevallen held hoog in de bergen kondigt zijn wedergeboorte aan. Hij wacht op de roep van Mandos en krijgt door de genade van de Valar een nieuw leven. Het is zijn bestemming om terug te keren en hoop te brengen in de komende duisternis. Zijn stralende geest zal de weg wijzen over verborgen, gevaarlijke paden. Eens zal hij weer opstaan, altijd waakzaam, een baken van onsterfelijke moed.",
+      "welcome": "Vol goede moed verrijs je, gouden verdediger van Gondolin. Met diezelfde moed velde je een Balrog.",
+      "description": "Dapper verdedigde de goudharige vorst de witte torens van Gondolin, al was hun val bezegeld. In zijn laatste gevecht stortte hij een Balrog in de vurige diepte. Het offer dat hij hoog in de bergen bracht, is de voorbode van zijn wedergeboorte. Hij wacht op de roep van Mandos en krijgt door de genade van de Valar een nieuw leven. Het is zijn bestemming om terug te keren en hoop te brengen in de komende duisternis. Zijn stralende geest zal de weg wijzen over verborgen, gevaarlijke paden. Eens zal hij weer opstaan, altijd waakzaam, een baken van onsterfelijke moed.",
       "emberfall": {
         "name": "Eralen",
         "genitive": "van Eralen",
         "title": "Eralen van de Gouden Bloem",
-        "welcome": "Je keert terug als Eralen. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Eralen had de overstromingsbestrijding aan de Asterkade geleid en werd teruggeroepen met hiaten in zijn herinneringen aan de evacuatie. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Eralen. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Ooit leidde Eralen de strijd tegen het water aan de Asterkade. Bij zijn terugkeer bleken er gaten te zitten in zijn herinneringen aan de evacuatie. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "11": {
       "name": "Ecthelion",
       "genitive": "van Ecthelion",
       "title": "Ecthelion van de Fontein",
-      "welcome": "Je marcheert fier voort, kapitein van Gondolin. Je kling zong dapper tegen het vuur in.",
-      "description": "Onder de torens van Gondolin zong het zilveren zwaard van deze dappere vorst. De geliefde kapitein bewaakte de poorten die toegang gaven tot de verborgen pracht. Zijn heldere stem klonk streng en zacht tegelijk over de pleinen vol fonteinen. Zijn scherpe blik zag het onheil achter de trotse witte muren en voorspelde een ongeëvenaarde heldendaad in de strijd tegen de schaduw in het uur van de ondergang. Dan zal hij de gevreesde heer van de Balrogs in een tweegevecht treffen en zullen beiden in schitterende vlammen vallen. Onder de sterren, tussen verbrijzelde stenen, zal zijn daad voor altijd worden bezongen.",
+      "welcome": "Fier trek je op, kapitein van Gondolin. Je kling zong het vuur onbevreesd tegemoet.",
+      "description": "Onder de torens van Gondolin zong het zilveren zwaard van deze dappere vorst. Bij de poorten waakte de geliefde kapitein over de verborgen luister van de stad. Zijn heldere stem klonk streng en zacht tegelijk over de pleinen vol fonteinen. Zijn scherpe ogen ontwaarden al het onheil achter de trotse witte muren. In het uur van de ondergang zal hij de schaduw met ongeëvenaarde moed het hoofd bieden. In een tweegevecht met de gevreesde heer van de Balrogs zullen beiden vallen in een gloed van vlammen. Onder de sterren, tussen verbrijzelde stenen, zal zijn daad voor altijd worden bezongen.",
       "emberfall": {
         "name": "Cevran",
         "genitive": "van Cevran",
         "title": "Cevran van de Fontein",
-        "welcome": "Je keert terug als Cevran. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Cevran was ingenieur voor fonteinen en vocht om de noodpompen draaiende te houden. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Cevran. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Cevran ontwierp fonteinen en vocht ervoor om de noodpompen draaiende te houden. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "12": {
       "name": "Elu Thingol",
       "genitive": "van Elu Thingol",
       "title": "Elu Thingol, heer van Beleriand",
-      "welcome": "Je heerst met wijsheid, heer van Doriath, verstrikt door schoonheid en overschaduwd door het noodlot.",
-      "description": "De koning van de grijze schemering, de langste van alle Elfen, heerst over het prachtige, verborgen Doriath. Door zijn wijsheid bleef zijn rijk onder de betoverde bomen onaangetast door de tijd. Het licht van een Silmaril wekte zijn trots en de verlokking van de schat verduisterde zijn toekomst. Zijn lot raakte nauw verweven met de liefde en de smart van stervelingen en verbond de Eldar met de Edain. Juweelkunst en de hebzucht van de Dwergen zullen zijn rijk te gronde richten. De schaduwen pakken zich snel samen, maar in de bossen waar eens heldere liederen klonken, leeft de herinnering aan zijn grootheid voort als voorbode van het verderf dat begeerte brengt en een verdriet dieper dan de schemering.",
+      "welcome": "Je regeert met wijsheid, heer van Doriath, in de ban van schoonheid en in de schaduw van het noodlot.",
+      "description": "De koning van de grijze schemering, de langste van alle Elfen, heerst over het prachtige, verborgen Doriath. Door zijn wijsheid bleef zijn rijk onder de betoverde bomen onaangetast door de tijd. Het licht van een Silmaril wekte zijn trots en de verlokking van de schat verduisterde zijn toekomst. Zijn lot raakte nauw verweven met de liefde en de smart van stervelingen en verbond de Eldar met de Edain. Het werk van de edelsmeden en de hebzucht van de Dwergen zullen zijn rijk te gronde richten. De schaduwen vallen snel. Toch waart de herinnering aan zijn grootheid nog rond in de bossen waar eens heldere liederen klonken. Ze spreekt van het verderf dat uit begeerte voortkomt en van een verdriet dieper dan de schemering zelf.",
       "emberfall": {
         "name": "Arveth",
         "genitive": "van Arveth",
         "title": "Arveth, heer van de Gebroken Getijden",
-        "welcome": "Je keert terug als Arveth. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Arveth was magistraat van het rietland en bewaakte de enige weg door het moerasgebied. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Arveth. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Arveth was magistraat van het rietland en bewaakte de enige weg door het moerasgebied. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "13": {
@@ -187,13 +187,13 @@
       "genitive": "van Círdan",
       "title": "Círdan de Scheepsbouwer",
       "welcome": "Je waakt geduldig, scheepsbouwer en hoeder van de hoop, en leidt de sterren over eindeloze zeeën.",
-      "description": "Aan de westkust woont een wijze scheepsbouwer, een meester op zee met een zilvergrijze baard. Zijn vooruitziende blik wijst vermoeide harten de weg naar hoop in het eindeloze getij van verdriet. Met scherpe ogen ziet hij de droefheid toenemen en de schepen de schemering in varen. Het lot heeft hem opgedragen vaartuigen te bouwen voor verborgen sterren en geheim vuur. Geduldig ziet hij rijken vallen en wacht hij tot het verdriet wijkt. Nu al voorziet hij de laatste reizen over zeeën die nog in schaduw en smart gehuld zijn. Hij waakt over ongeziene hoop en leidt toekomstige koningen naar onbekende kusten.",
+      "description": "Aan de westkust woont de wijze scheepsbouwer met de zilvergrijze baard, een meester in de zeevaart. Zijn vooruitziende blik wijst vermoeide harten in het eindeloze getij van verdriet de weg naar de hoop. Met scherpe ogen ziet hij de droefheid toenemen en de schepen de schemering in varen. Het lot heeft hem opgedragen vaartuigen te bouwen voor verborgen sterren en geheim vuur. Geduldig ziet hij rijken vallen en wacht hij tot het verdriet wijkt. Nu al voorziet hij de laatste reizen over zeeën die nog in schaduw en smart gehuld zijn. Hij waakt over ongeziene hoop en leidt toekomstige koningen naar onbekende kusten.",
       "emberfall": {
         "name": "Marvek",
         "genitive": "van Marvek",
         "title": "Marvek de Scheepsbouwer",
-        "welcome": "Je keert terug als Marvek. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Marvek was scheepsbouwer en herstelde de laatste veerboten voor de evacuatie. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Marvek. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Marvek was scheepsbouwer en herstelde de laatste veerboten voor de evacuatie. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "14": {
@@ -201,13 +201,13 @@
       "genitive": "van Mablung",
       "title": "Mablung met de Zware Hand",
       "welcome": "Je houdt trouw de wacht, kapitein van Doriath met de Zware Hand, standvastig te midden van verdriet.",
-      "description": "Onder de sterren in het woud voerde deze dappere jager Thingols wacht aan. Zijn speer beschermde de grenzen van Doriath terwijl de duisternis groeide. Hij zag verdriet en verwoesting en in zijn edele hart weende hij de tranen die hij nooit vergoot. Zwaar droeg hij de rampen die hij voorzag maar niet kon afwenden. Verdriet verbond hem met sterfelijke helden en al wachtte hem de dood, hij bleef hun trouw terzijde staan. Verlies vertroebelde zijn vooruitziende blik, maar zelfs in wanhoop spraken zijn ogen van moed. Trouw tot het einde zal hij worden herdacht in klaagliederen onder donker wordende bomen.",
+      "description": "Onder de sterren in het woud voerde deze dappere jager Thingols wacht aan. Zijn speer beschermde de grenzen van Doriath terwijl de duisternis groeide. Bij het zien van zoveel leed en verwoesting schreide zijn edele hart, al liet hij geen traan. Hij voorzag de rampen die hij niet kon afwenden. Die last drukte zwaar op hem. Verdriet verbond hem met sterfelijke helden. Al wachtte hem de dood, hij week niet van hun zijde. Verlies vertroebelde zijn vooruitziende blik, maar zelfs in wanhoop spraken zijn ogen van moed. Trouw tot het einde zal hij worden herdacht in klaagliederen onder de bomen waar het duister valt.",
       "emberfall": {
         "name": "Torren",
         "genitive": "van Torren",
         "title": "Torren met de Zware Hand",
-        "welcome": "Je keert terug als Torren. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Torren was een geduldige woudloper die de buitendijken bewaakte. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Torren. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Torren was een geduldige woudloper die de buitendijken bewaakte. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "15": {
@@ -215,13 +215,13 @@
       "genitive": "van Lúthien",
       "title": "Lúthien Tinúviel",
       "welcome": "Je zingt zonder vrees, schoonste dochter van de schemering. Je liefde trotseerde Morgoth.",
-      "description": "De schoonste dochter van de schemering was als zang en sterrenlicht die onder de bladeren samenvloeien. Met haar stem trotseerde ze Morgoth zelf, met haar schoonheid daagde ze de eeuwige duisternis uit. Liefde verbond een sterfelijk hart met een onsterfelijke ziel en weefde een lot dat niemand had voorzien. Hoop en verdriet zouden zich verstrengelen en de loop van de wereld veranderen. Uit liefde waagde ze zich op verboden paden, deed afstand van haar tijdloze gratie en koos moedig voor een sterfelijk bestaan. Vrijwillig verlaat ze het licht van de Eldar, maar als Tinúviel zal ze altijd voortleven, het stralendste juweel in Arda’s lied van vreugde en verdriet.",
+      "description": "In de schoonste dochter van de schemering vloeiden zang en sterrenlicht samen onder het loof. Met haar stem trotseerde ze Morgoth zelf, met haar schoonheid daagde ze de eeuwige duisternis uit. Liefde verbond een sterfelijk hart met een onsterfelijke ziel en weefde een lot dat niemand had voorzien. Hoop en verdriet zouden zich verstrengelen en de loop van de wereld veranderen. Uit liefde waagde ze zich op verboden paden, deed afstand van haar tijdloze gratie en koos moedig voor een sterfelijk bestaan. Uit eigen wil verlaat ze het licht van de Eldar. Als Tinúviel zal ze altijd voortleven, het stralendste juweel in Arda’s lied van vreugde en verdriet.",
       "emberfall": {
         "name": "Nysara",
         "genitive": "van Nysara",
         "title": "Nysara",
-        "welcome": "Je keert terug als Nysara. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Nysara was signaalzangeres en leerde met resonerende tonen onderhoudsdeuren te openen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Nysara. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Nysara leerde als signaalzangeres de juiste tonen te treffen om onderhoudsdeuren open te laten trillen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "16": {
@@ -229,69 +229,69 @@
       "genitive": "van Voronwë",
       "title": "Voronwë de Standvastige",
       "welcome": "Je reist verder, standvastige bode, en draagt de hoop die Ulmo je toefluisterde.",
-      "description": "Deze trouwe zeevaarder overleefde de storm. Als laatste bode van Gondolins verborgen pracht draagt hij de hoop die Ulmo hem toefluisterde, geleid door een onzichtbaar lot. Zijn vermoeide ogen vingen een glimp op van het verdriet dat wacht nu hij een sterfelijke held zijn bestemming tegemoet voert. Zijn stappen liggen vast, maar zijn moed sterkt hem in zijn onwrikbare besluit. Hij voorziet de val van de stad en leidt de held toch verder door de groeiende schaduwen. Met een bezwaard maar standvastig hart vervult hij het plan van de hogere machten, brengt hoop in de wanhoop en ziet de glorie ten onder gaan in golven van vuur.",
+      "description": "Deze trouwe zeevaarder overleefde de storm. Als laatste bode van Gondolins verborgen pracht draagt hij de hoop die Ulmo hem toefluisterde, geleid door een onzichtbaar lot. Nu hij een sterfelijke held zijn noodlot tegemoet voert, zien zijn vermoeide ogen al een glimp van het verdriet dat hun te wachten staat. Zijn schreden liggen vast, maar uit zijn onwrikbare besluit put hij moed. Hij voorziet de val van de stad en leidt de held toch verder door de groeiende schaduwen. Met een bezwaard maar standvastig hart volbrengt hij de taak die de Machten hem hebben toebedacht. Hij brengt hoop waar wanhoop heerst en ziet de glorie ten onder gaan in golven van vuur.",
       "emberfall": {
         "name": "Delvek",
         "genitive": "van Delvek",
         "title": "Delvek de Standvastige",
-        "welcome": "Je keert terug als Delvek. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Delvek was navigator en keerde terug met nieuws uit de verdronken havens. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Delvek. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Delvek was navigator en keerde terug met nieuws uit de verdronken havens. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "17": {
       "name": "Beleg",
       "genitive": "van Beleg",
       "title": "Beleg Sterkboog",
-      "welcome": "Je volgt moedig het spoor, Sterkboog van Doriath, trouw hart dat door vriendschap ten onder gaat.",
-      "description": "Beleg Sterkboog uit Doriath was een dappere woudloper. Zijn pijlen zongen in de schemering en zijn moed beschermde bedreigde rijken. Geen vriend was trouwer dan hij. Liefde en een tragisch lot verbonden hem met een sterfelijke metgezel en kondigden onbedoeld verraad aan, een verdriet dieper dan de dood. In het donker zal het zwaard van zijn vriend door een noodlottige vergissing zijn edele hart doorboren. Zijn einde staat vast, maar zelfs in de rouw geven zijn daden anderen moed. Hij zal altijd geëerd worden als een wachter wiens trouw de schaduw van het noodlot overstraalde.",
+      "welcome": "Onbevreesd volg je het spoor, Sterkboog van Doriath. Je trouw aan een vriend wordt je noodlot.",
+      "description": "Beleg Sterkboog uit Doriath was een dappere woudloper. Zijn pijlen zongen in de schemering en zijn moed beschermde bedreigde rijken. Geen vriend was trouwer dan hij. Liefde en een droevig lot verbonden hem met een sterveling. Ongewild verraad zal hun een verdriet brengen dieper dan de dood. In het donker zal zijn vriend hem bij vergissing het zwaard door zijn edele hart steken. Zijn einde staat vast, maar zelfs in de rouw geven zijn daden anderen moed. Hij zal altijd geëerd worden als een wachter wiens trouw de schaduw van het noodlot overstraalde.",
       "emberfall": {
         "name": "Jassel",
         "genitive": "van Jassel",
         "title": "Jassel Sterkboog",
-        "welcome": "Je keert terug als Jassel. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Jassel was kapitein van de wacht en volgde het spoor van vermiste ploegen door het riet. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Jassel. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Jassel was kapitein van de wacht en volgde het spoor van vermiste ploegen door het riet. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "18": {
       "name": "Telchar",
       "genitive": "van Telchar",
       "title": "Telchar, de smid van Nogrod",
-      "welcome": "Je zwaait stoutmoedig de hamer, legendarische smid, en smeedt het lot in ijzer en vuur.",
-      "description": "Met zijn zware hamer gaf de vermaarde smid van Nogrod in ijzer vorm aan legenden. De wonderen die zijn handen schiepen, zouden ver van de zalen van de Dwergen een beslissende rol spelen. Hij smeedde zwaarden die de duisternis zouden klieven en het lot zelf uitdagen. In zijn smidse weerklonken voorspellingen van heldendaden en tragedie, moed en verraad. Een van zijn klingen zal in de hand van een sterfelijke held Morgoth zelf verwonden. Een onverwacht lot werpt een schaduw over de glans van de wapens die hij in het geheim smeedde. Dwergen en Elfen gedenken hem, zijn naam diep gegrift in overlevering en steen.",
+      "welcome": "Met vaste hand zwaai je de hamer, vermaarde smid. In ijzer en vuur smeed je het lot.",
+      "description": "De vermaarde smid van Nogrod hamerde legenden uit het ijzer. De wonderen die zijn handen schiepen, zouden ver van de zalen van de Dwergen een beslissende rol spelen. Hij smeedde zwaarden die de duisternis zouden klieven en het lot zelf uitdagen. In het klinken van zijn hamer hoorde men al de belofte van heldendaden en rampspoed, van moed en verraad. Een van zijn klingen zal in de hand van een sterfelijke held Morgoth zelf verwonden. Een onverwacht lot werpt een schaduw over de glans van de wapens die hij in het geheim smeedde. Dwergen en Elfen houden zijn naam in ere, diep gegrift in overlevering en steen.",
       "emberfall": {
         "name": "Kavren",
         "genitive": "van Kavren",
         "title": "Kavren, de smid van de Dorrburcht",
-        "welcome": "Je keert terug als Kavren. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Kavren was een meester in het maken van gereedschap en deelde de geheimen van de werkplaats met elke leergierige leerling. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Kavren. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Kavren was een meester in het maken van gereedschap. Elke leerling die het vak wilde leren, mocht delen in de geheimen van zijn werkplaats. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "19": {
       "name": "Gamil Zirak",
       "genitive": "van Gamil Zirak",
       "title": "Gamil Zirak, meester der smeden",
-      "welcome": "Je werkt met verfijnde hand, meestersmid. Je handen geven vorm aan de wonderen die in steen verborgen liggen.",
-      "description": "Diep onder de bergen leefde een meestersmid in het verborgene, een legende onder de vorsten van de Naugrim. Met vaardige handen onderwees hij goddelijke kunsten en smeedde hij uit metaal het lot. In het duister onder de aarde ontstonden geheimen en in diepe schaduwen straalde wijsheid. Zijn kennis ging over op een geslacht van smeden wier daden door de eeuwen galmen. De wonderen en schatten die hij schiep, kondigden zowel pracht als ondergang aan. Zijn lessen fluisteren van macht en gevaar die de tijd nog verborgen houdt. De stenen zalen bewaren zijn herinnering en zijn kunst overleeft verval en vuur.",
+      "welcome": "Met vaste, fijne hand geef je vorm aan wat de steen aan wonderen verbergt, meestersmid.",
+      "description": "Diep onder de bergen leefde een meestersmid in het verborgene, een legende onder de vorsten van de Naugrim. Met vaardige handen onderwees hij goddelijke kunsten en smeedde hij uit metaal het lot. Wat hij onder de aarde schiep, bleef geheim, maar zelfs in de diepste schaduw straalde zijn wijsheid. Zijn kennis ging over op een geslacht van smeden wier daden door de eeuwen galmen. De wonderen en schatten die hij schiep, kondigden zowel pracht als ondergang aan. Zijn lessen fluisteren van macht en gevaar die de tijd nog verborgen houdt. In de stenen zalen gedenkt men hem en zijn kunst overleeft verval en vuur.",
       "emberfall": {
         "name": "Orvek",
         "genitive": "van Orvek",
         "title": "Orvek, meester der smeden",
-        "welcome": "Je keert terug als Orvek. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Orvek was een oude leermeester in de gieterij en beproefde elke uitvinding alvorens die te prijzen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Orvek. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Orvek was een oude leermeester in de gieterij. Een uitvinding prees hij pas als hij die zelf had beproefd. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "20": {
       "name": "Naugladur",
       "genitive": "van Naugladur",
       "title": "Naugladur, heer van Nogrod",
-      "welcome": "Je bewandelt duistere wegen, dwergenkoning. Je hebzucht verbindt verraad met ondergang.",
-      "description": "De trotse dwergenkoning heerste over grote rijkdommen, maar het vuur van de hebzucht verduisterde zijn blik. Het verlangen naar een prachtige Silmaril dreef hem ertoe een web van verraad en verderf te spinnen. In zijn hart smeulde al een bitter conflict. Hebzucht bezoedelde de eer van de Dwergen en toen zijn handen grepen naar een lot dat hem niet toekwam, bonden ze hem aan zijn onvermoede ondergang. Zijn trots zal bezwijken in de schaduw van verraad en toorn. Noodlottige eerzucht werpt een schaduw over zijn nalatenschap. De gouden zalen vergeten hem. Zijn naam wordt grimmig gefluisterd en zijn herinnering blijft besmeurd door wat hij in zijn noodlottige hoogmoed deed.",
+      "welcome": "Je bewandelt duistere wegen, dwergenkoning. Je hebzucht voert je langs verraad naar de ondergang.",
+      "description": "De trotse dwergenkoning heerste over grote rijkdommen, maar het vuur van de hebzucht verduisterde zijn blik. Het verlangen naar een prachtige Silmaril dreef hem ertoe een web van verraad en verderf te spinnen. In zijn hart smeulde al het vuur van een bittere strijd. Zijn hebzucht bezoedelde de eer van de Dwergen. Hij greep naar een lot dat hem niet toekwam en bezegelde zo, zonder het te weten, zijn eigen ondergang. In de schaduw van verraad en toorn zal zijn trots bezwijken. Van de luister die hij zocht, blijft weinig over. In de gouden zalen vergeet men hem. Wie zijn naam nog kent, fluistert die grimmig, indachtig de daden waartoe hoogmoed hem dreef.",
       "emberfall": {
         "name": "Dromek",
         "genitive": "van Dromek",
         "title": "Dromek, heer van de Dorrburcht",
-        "welcome": "Je keert terug als Dromek. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Dromek stond aan het hoofd van het tunnelgilde en beschermde de nederzettingen in de diepte. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Dromek. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Dromek stond aan het hoofd van het tunnelgilde en beschermde de nederzettingen in de diepte. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "21": {
@@ -299,55 +299,55 @@
       "genitive": "van koning Azaghâl",
       "title": "Koning Azaghâl, heer van Belegost",
       "welcome": "Je houdt stand, heer van Belegost. Je moed krenkte de trots van de draak.",
-      "description": "De machtige dwergenvorst van Belegost beschermde de stenen zalen en trotseerde draken te midden van rood vuur en schaduw. Met moed als wapenrusting streed hij onbevreesd terwijl de vlammen om hem heen woedden. Het was de voorbode van een heldendaad zonder weerga, want zijn lot was onlosmakelijk verbonden met de adem van de draak. Dapper viel hij onder Glaurungs klauwen, maar zijn kling doorboorde zowel de schubben als de trots van het monster. De klaagzang van de Dwergen eert hem eeuwig en zijn roem staat diep in steen gebeiteld. Tot het einde van de strijd trotseerde hij het duister met een moed die zelfs de ondergang oversteeg.",
+      "description": "De machtige dwergenvorst van Belegost beschermde de stenen zalen en trotseerde draken te midden van rood vuur en schaduw. Met moed als wapenrusting streed hij onbevreesd terwijl de vlammen om hem heen woedden. Het was de voorbode van een heldendaad zonder weerga, want zijn lot was onlosmakelijk verbonden met de adem van de draak. Hij viel onder Glaurungs klauwen, maar zijn kling doorboorde de schubben van het monster en wondde het in zijn trots. De klaagzang van de Dwergen eert hem eeuwig en zijn roem staat diep in steen gebeiteld. Tot het einde van de strijd trotseerde hij het duister met een moed die zelfs de ondergang oversteeg.",
       "emberfall": {
         "name": "Koning Vrannik",
         "genitive": "van koning Vrannik",
         "title": "Koning Vrannik, heer van de Krevburcht",
-        "welcome": "Je keert terug als koning Vrannik. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Koning Vrannik was mijnopzichter en hield de ovenbeesten weg van de slaapzalen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als koning Vrannik. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Koning Vrannik was mijnopzichter en hield de ovenbeesten weg van de slaapzalen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "22": {
       "name": "Mîm",
       "genitive": "van Mîm",
       "title": "Mîm de Dwergling",
-      "welcome": "Je ligt behoedzaam op de loer, dwergling, hoeder van bittere geheimen, gebonden aan de schaduw.",
-      "description": "Een dwergling leeft verscholen in de schaduw, de laatste van een vergeten volk. Oud onrecht onder grijze heuvels heeft hem bitter en bedroefd achtergelaten. Hij bewaakt pijnlijke geheimen die verraad en rouw voorspellen. Wrok verduistert zijn ogen en het lot weeft onheil voor vriend en vijand. Bitterheid verwringt zijn daden en wraak wekt een onvermoede schaduw. Zijn lot raakt tragisch verstrengeld met dat van stervelingen en uit zijn rancune groeit het verderf. Met medelijden en ontzetting gedenkt men hem, het verdriet zelf in langzaam verwerende steen.",
+      "welcome": "Argwanend houd je je schuil, dwergling, aan de schaduw gekluisterd en met bittere geheimen belast.",
+      "description": "Een dwergling leeft verscholen in de schaduw, de laatste van een vergeten volk. Het onrecht dat hem lang geleden onder de grijze heuvels werd aangedaan, vervult hem nog met bitterheid en smart. Hij bewaakt pijnlijke geheimen die verraad en rouw voorspellen. Wrok verduistert zijn ogen en het lot weeft onheil voor vriend en vijand. Bitter is wat hij doet en zijn wraak wekt een onvermoede schaduw. Zijn lot raakt verstrengeld met dat van stervelingen die zijn wrok in het verderf zal storten. Met medelijden en ontzetting gedenkt men hem, het verdriet zelf in verwerende steen.",
       "emberfall": {
         "name": "Kesket",
         "genitive": "van Kesket",
         "title": "Kesket de verbannen steenhouwer",
-        "welcome": "Je keert terug als Kesket. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Kesket was een verbannen steenhouwer en verborg voorraden in vergeten schachten. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Kesket. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Kesket was een verbannen steenhouwer en verborg voorraden in vergeten schachten. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "23": {
       "name": "Beren",
       "genitive": "van Beren",
       "title": "Beren Erchamion",
-      "welcome": "Je trotseert de duisternis, sterfelijke held. Dankzij je moed ontstal je Morgoth een Silmaril.",
-      "description": "Een sterfelijke held zwierf onder de sterren en trotseerde de duisternis. Met zijn liefde daagde hij het lot zelf uit, met ongeëvenaarde moed won hij een Silmaril. Zijn weg voert langs gevaren en om zijn hand in de schaduw slingert zich zilvervuur. Triomf en tragedie verweven zich in zijn daden en sterfelijk en onsterfelijk bloed vloeien samen. Uit hem zal een geslacht van verborgen koningen voortkomen dat Arda’s einde mede bepaalt. Zijn hart is innig verbonden met de lieflijkheid van Lúthien. Tijdloze liefde overwon de dood en zijn nalatenschap straalt voor eeuwig in de sterren en in het lied dat van hem verhaalt.",
+      "welcome": "Je trotseert de duisternis, sterfelijke held die Morgoth een Silmaril durfde te ontstelen.",
+      "description": "Een sterfelijke held zwierf onder de sterren en trotseerde de duisternis. Met zijn liefde daagde hij het lot zelf uit, met ongeëvenaarde moed won hij een Silmaril. Hij moet gevaarlijke paden betreden. Zilveren vuur omsluit zijn hand van schaduw. Zijn daden verbinden zege met rampspoed, sterfelijk bloed met onsterfelijk bloed. Uit hem zal een geslacht van verborgen koningen voortkomen dat Arda’s einde mede bepaalt. Met heel zijn hart is hij de lieflijke Lúthien toegedaan. Tijdloze liefde overwon de dood en zijn nalatenschap straalt voor eeuwig in de sterren en in het lied dat van hem verhaalt.",
       "emberfall": {
         "name": "Senvar",
         "genitive": "van Senvar",
         "title": "Senvar Ravmekek",
-        "welcome": "Je keert terug als Senvar. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Senvar was koerier en passeerde de bezette getijdensluizen met een gestolen routekaart. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Senvar. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Senvar was koerier en passeerde de bezette getijdensluizen met een gestolen routekaart. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "24": {
       "name": "Barahir",
       "genitive": "van Barahir",
       "title": "Barahir, heer van Ladros",
-      "welcome": "Je verdedigt de eer, dappere heer onder de stervelingen, en draagt vriendschap tot voorbij de duisternis.",
-      "description": "Deze dappere aanvoerder van de Mensen verdedigde zijn volk toen alles om hem heen instortte. In het duister van het Noorden trotseerde zijn trouwe hart de toorn van Morgoth. Hij droeg een ring als onderpand van eeuwige vriendschap tussen Mensen en Elfen. Onwrikbare moed bepaalde zijn weg en te midden van de wanhoop waakte hij over de hoop. Zijn daden kondigen een heldengeslacht aan waarvan de glorie nog verborgen ligt. Waardig trad hij de dood tegemoet, maar de herinnering overleefde vuur en verdriet. In de niet aflatende storm van de nacht blijft hij een lichtend voorbeeld van eer.",
+      "welcome": "Je komt op voor de eer, dappere vorst onder de Mensen. Je vriendschap reikt tot voorbij de duisternis.",
+      "description": "Deze dappere aanvoerder van de Mensen verdedigde zijn volk toen alles om hem heen instortte. In het duister van het Noorden trotseerde zijn trouwe hart de toorn van Morgoth. Hij droeg een ring als onderpand van eeuwige vriendschap tussen Mensen en Elfen. Onwrikbare moed bepaalde zijn weg en te midden van de wanhoop waakte hij over de hoop. Zijn daden kondigen een heldengeslacht aan waarvan de glorie nog verborgen ligt. Waardig trad hij de dood tegemoet, maar de herinnering overleefde vuur en verdriet. Hoe de nachtelijke storm ook woedt, hij blijft een lichtend voorbeeld van eer.",
       "emberfall": {
         "name": "Havren",
         "genitive": "van Havren",
         "title": "Havren, heer van Yssleshesh",
-        "welcome": "Je keert terug als Havren. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Havren was kapitein van de militie en verenigde verspreide nederzettingen in een doeltreffende verdediging. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Havren. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Als kapitein van de militie bracht Havren de verspreide nederzettingen ertoe zich samen te verdedigen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "25": {
@@ -355,41 +355,41 @@
       "genitive": "van Eärendil",
       "title": "Eärendil de Halfelf",
       "welcome": "Je zeilt onbevreesd, zeevaarder. Je reis voert de hoop voorbij de nacht van de wereld.",
-      "description": "De voorspellingen spraken van deze zeevaarder met het bloed van zowel de Eldar als de Mensen in zijn aderen. Hij zal onbekende oceanen bevaren met hoop aan boord in een eindeloze nacht. Geleid door de sterren zal zijn schip het duister voorbij de westelijke zeeën uitdagen. Zijn lot is verbonden met de stralende vlam van een Silmaril die de eeuwige schaduwen doorboort. Zijn tocht kondigt verlossing aan en het einde van Morgoths heerschappij. Voor altijd zal hij de hemel bezeilen, een onsterfelijke ster boven het verdriet van de wereld. Eärendil, de stralendste hoop, bepaalt met zijn reis het uiteindelijke lot van Arda.",
+      "description": "De voorspellingen spraken van deze zeevaarder met het bloed van zowel de Eldar als de Mensen in zijn aderen. Door de eindeloze nacht zal hij de hoop over onbekende oceanen dragen. Geleid door de sterren zal zijn schip het duister voorbij de westelijke zeeën uitdagen. Zijn lot is verbonden met de stralende vlam van een Silmaril die de eeuwige schaduwen doorboort. Zijn tocht luidt het einde van Morgoths heerschappij in en kondigt de verlossing aan. Voor altijd zal hij de hemel bezeilen, een onsterfelijke ster boven het verdriet van de wereld. Eärendil, de stralendste hoop, bepaalt met zijn reis het uiteindelijke lot van Arda.",
       "emberfall": {
         "name": "Teralis",
         "genitive": "van Teralis",
         "title": "Teralis de Halfelf",
-        "welcome": "Je keert terug als Teralis. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Teralis was loods en zocht naar de Hoeders in de overstroomde delen van de onderhoudskanalen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Teralis. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Teralis was loods en zocht naar de Hoeders in de overstroomde onderhoudskanalen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "26": {
       "name": "Haleth",
       "genitive": "van Haleth",
       "title": "Haleth, vrouwe van de Haladin",
-      "welcome": "Je gaat je volk onstuimig voor, schildmaagd van de Haladin. De schaduw heeft je geest niet gebogen.",
-      "description": "De trotse schildmaagd was de dappere leidster van het woudvolk. In de schaduwrijke zalen van het bos hield ze stand tegen het duister. Onverschrokken leidde ze haar volk door gevaar en verlies. Verdriet kon haar geest niet breken. Toen al toonde ze de kracht die hen door dagen van wanhoop zou dragen. Haar vastberadenheid vormde het lot van stervelingen die één waren in hun vurige vrijheidsliefde. Als een vlam die nooit verflauwt geeft ze anderen de veerkracht om uit de puinhopen op te staan. Haleths naam klinkt trots in de verhalen over het verzet van de Mensen.",
+      "welcome": "Onverschrokken ga je je volk voor, schildmaagd van de Haladin. Zelfs voor de schaduw buigt je geest niet.",
+      "description": "De trotse schildmaagd was de dappere leidster van het woudvolk. In de schaduwrijke zalen van het bos hield ze stand tegen het duister. Onverschrokken leidde ze haar volk door gevaar en verlies. Verdriet kon haar geest niet breken. Toen al toonde ze de kracht die hen door dagen van wanhoop zou dragen. Haar vastberadenheid vormde het lot van stervelingen die één waren in hun vurige vrijheidsliefde. Haar voorbeeld is een vlam die nooit verflauwt en anderen de kracht geeft om uit de puinhopen op te staan. Haleths naam klinkt trots in de verhalen over het verzet van de Mensen.",
       "emberfall": {
         "name": "Jorva",
         "genitive": "van Jorva",
         "title": "Jorva, vrouwe van het Dijkvolk",
-        "welcome": "Je keert terug als Jorva. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Jorva bouwde dijken en weigerde een geïsoleerde gemeenschap aan haar lot over te laten. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Jorva. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Jorva bouwde dijken en weigerde een geïsoleerde gemeenschap aan haar lot over te laten. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "27": {
       "name": "Hador",
       "genitive": "van Hador",
       "title": "Hador Goudhaar",
-      "welcome": "Je stormt edelmoedig voorwaarts, goudharige heer. Je moed gaf vorm aan de erfenis van de stervelingen.",
-      "description": "De goudharige vorst was geliefd bij de dapperste geslachten van de Edain. Zijn banier schitterde fier op het slagveld zoals zijn moed in het duister. Grootmoedig en vurig van aard was hij door vriendschap en eer verbonden met de vorsten van de Eldar. Hij zal dapper vallen, maar zijn erfenis leeft voort in het bloed van helden. In zijn geslacht schemert de belofte van onverminderde moed en van smart vermengd met toekomstige roem. Mensen en Elfen koesteren zijn nagedachtenis in hun zalen, de macht van de schaduw ten spijt. Hij belichaamt de moed van stervelingen en zijn bloed vormt het verborgen lot van Arda.",
+      "welcome": "Met opgeheven hoofd storm je voorwaarts, goudharige vorst. Je moed leeft voort in wat je de Mensen naliet.",
+      "description": "De goudharige vorst was geliefd bij de dapperste geslachten van de Edain. Zijn banier schitterde fier op het slagveld zoals zijn moed in het duister. Grootmoedig en vurig van aard was hij door vriendschap en eer verbonden met de vorsten van de Eldar. Hij zal dapper vallen, maar zijn erfenis leeft voort in het bloed van helden. Zijn nakomelingen wacht naast smart ook roem en hun moed zal niet voor de zijne onderdoen. Mensen en Elfen koesteren zijn nagedachtenis in hun zalen, de macht van de schaduw ten spijt. Hij belichaamt de moed van stervelingen en zijn bloed bepaalt mede het verborgen lot van Arda.",
       "emberfall": {
         "name": "Garven",
         "genitive": "van Garven",
         "title": "Garven Goudhaar",
-        "welcome": "Je keert terug als Garven. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Garven was havencommandant en hield tijdens de hele evacuatie een smalle damweg in handen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Garven. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Garven was havencommandant en hield tijdens de hele evacuatie een smalle damweg in handen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "28": {
@@ -397,27 +397,27 @@
       "genitive": "van Túrin Turambar",
       "title": "Túrin Turambar, meester van het lot",
       "welcome": "Je strijdt verbeten, tragische held. Je zwarte kling klieft het lot en het verdriet.",
-      "description": "Een zwartharige krijger, een kind van het noodlot, een sterfelijke held door schaduwen achtervolgd. Zijn glanzend zwarte kling klieft het lot te midden van onophoudelijk verdriet. Gedreven door trots en smart trotseert hij Morgoths vloek, maar blijft erin gevangen. Vriend en vijand raken verstrikt in zijn tragische daden en de schaduwen worden dieper, als voorbode van de laatste wanhoop. De onvermijdelijke ondergang bezoedelt zijn heldendaden, maar zijn moed begeeft het nooit. Hij zal zowel de draak als de duisternis verslaan. Roem en rouw blijven verweven in de herinnering aan Túrin Turambar, meester van het lot.",
+      "description": "Een zwartharige krijger, een kind van het noodlot, een sterfelijke held door schaduwen achtervolgd. Zijn zwarte kling glanst in eindeloze smart en klieft het lot zelf. Gedreven door trots en verdriet trotseert hij Morgoths vloek, maar blijft erin gevangen. Vriend en vijand raken verstrikt in zijn tragische daden en de schaduwen worden dieper, als voorbode van de laatste wanhoop. Het noodlot werpt een smet op zijn heldendaden, maar zijn moed laat hem nooit in de steek. Hij zal zowel de draak als de duisternis verslaan. Roem en rouw blijven verweven in de herinnering aan Túrin Turambar, meester van het lot.",
       "emberfall": {
         "name": "Drennar",
         "genitive": "van Drennar",
         "title": "Drennar, meester van het lot",
-        "welcome": "Je keert terug als Drennar. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Drennar was een veteraan wiens keuzes tijdens de ovenoorlog een spoor van onbetaalde schulden achterlieten. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Drennar. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Drennar was een veteraan. De keuzes die hij in de ovenoorlog maakte, lieten een spoor van openstaande schulden na. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "29": {
       "name": "Tuor",
       "genitive": "van Tuor",
       "title": "Tuor, boodschapper van Ulmo",
-      "welcome": "Je brengt nieuws, bode van Ulmo. Je draagt het lot naar Gondolin.",
-      "description": "Ulmo koos een sterveling als bode. Golven en gefluister in dromen leiden hem naar Gondolin met een verborgen hoop die de kwijnende moed moet doen herleven. Liefde bindt hem aan een prinses van de Eldar. Hun geslacht verenigt twee werelden, voorspelt vernieuwing na de verwoesting en verweeft zijn lot met het einde van de Eldar. In de laatste vlammen van Gondolin beschermt hij dapper de anderen en ontsnapt aan de greep van de schaduw. Zijn zoon wordt de zeevaarder wiens ster zowel ondergang als verlossing aankondigt. De erfenis van de sterveling Tuor vormt het lot tot ver voorbij de dagen van verdriet.",
+      "welcome": "Je komt met een tijding, bode van Ulmo, en met die tijding breng je Gondolin zijn lot.",
+      "description": "Ulmo koos een sterveling als bode. Geleid door de golven en door gefluister in zijn dromen brengt hij in het geheim hoop naar Gondolin, om er de kwijnende moed nieuw leven in te blazen. Liefde bindt hem aan een prinses van de Eldar. In hun nageslacht komen twee werelden samen, een belofte van nieuw leven na de verwoesting. Zijn lot raakt verweven met de laatste dagen van de Eldar. In de laatste vlammen van Gondolin beschermt hij dapper de anderen en ontsnapt aan de greep van de schaduw. Zijn zoon wordt de zeevaarder wiens ster zowel ondergang als verlossing aankondigt. Tuor is sterfelijk, maar wat hij nalaat, bepaalt de loop van het lot tot ver voorbij de dagen van verdriet.",
       "emberfall": {
         "name": "Orren",
         "genitive": "van Orren",
         "title": "Orren, boodschapper van Ossan",
-        "welcome": "Je keert terug als Orren. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Orren was koerier bij de poorten en bracht een waarschuwing uit een afgesloten wijk. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Orren. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Orren was koerier bij de poorten en bracht een waarschuwing uit een afgesloten wijk. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "30": {
@@ -425,27 +425,27 @@
       "genitive": "van Húrin",
       "title": "Húrin de Standvastige",
       "welcome": "Je houdt dapper vol, machtigste krijger onder de stervelingen. De duisternis heeft je geest niet gebroken.",
-      "description": "Geen krijger onder de stervelingen was machtiger. Met verzet in zijn hart weerstond hij Morgoths duisternis en over Anfauglith galmde zijn moed luider dan menselijke wanhoop. Wreed aan zijn lot gekluisterd moest hij toezien hoe verwanten en rijk ten onder gingen. Niemand kende groter verdriet, maar zelfs onafgebroken kwelling kon zijn geest niet breken. Uit bitterheid en woedende smart zullen nog noodlottige daden voortkomen. Trots en tragisch leeft hij voort in de herinnering, een held die nooit boog. Húrin, een standvastige vlam die de duisternis trotseerde tot het bitterste einde.",
+      "description": "Geen krijger onder de stervelingen was machtiger. Hij bood Morgoths duisternis het hoofd. Op Anfauglith klonk zijn strijdkreet boven alle menselijke wanhoop uit. Wreed aan zijn lot gekluisterd moest hij toezien hoe verwanten en rijk ten onder gingen. Niemand kende groter verdriet, maar zelfs onafgebroken kwelling kon zijn geest niet breken. Uit bitterheid, toorn en smart zullen nog noodlottige daden voortkomen. Trots en tragisch leeft hij voort in de herinnering, een held die nooit boog. Húrin, een standvastige vlam die de duisternis trotseerde tot het bitterste einde.",
       "emberfall": {
         "name": "Vardek",
         "genitive": "van Vardek",
         "title": "Vardek de Standvastige",
-        "welcome": "Je keert terug als Vardek. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Vardek was een koppige verdediger die jarenlang gevangenzat naast de getijdenmeters. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Vardek. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Vardek bood hardnekkig weerstand en zat jarenlang gevangen bij de getijdenmeters. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "31": {
       "name": "Idril",
       "genitive": "van Idril",
       "title": "Idril Celebrindal van Gondolin",
-      "welcome": "Je waakt aandachtig, prinses. Je vooruitziende blik houdt de hoop levend te midden van de verwoesting.",
-      "description": "De zilvervoetige prinses van Gondolin straalde van schoonheid tussen de puinhopen. Ze was wijs van hart en met haar vooruitziende blik wees ze verborgen wegen door schaduw en verderf. Liefde verenigde een sterfelijk en een onsterfelijk hart en vormde een onverwacht lot. Er zouden overlevenden uit de vlammen komen met nieuwe hoop te midden van de wanhoop. Ze is de moeder van de zeevaarder die het verborgen vuur langs de hemel zal voeren. Haar moed doorstaat de duisternis en bereidt in stilte het licht van morgen voor. Idril is de heldere ster die het lot naar vernieuwing voorbij het verdriet leidt.",
+      "welcome": "Waakzaam ben je, prinses. Je voorziet het onheil en houdt zelfs tussen de puinhopen de hoop levend.",
+      "description": "De zilvervoetige prinses van Gondolin straalde van schoonheid tussen de puinhopen. Ze was wijs van hart en met haar vooruitziende blik wees ze verborgen wegen door schaduw en verderf. Liefde verenigde een sterfelijk en een onsterfelijk hart en gaf het lot een wending die niemand had voorzien. Uit de vlammen zouden overlevenden tevoorschijn komen, met nieuwe hoop waar eens wanhoop heerste. Ze is de moeder van de zeevaarder die het verborgen vuur langs de hemel zal voeren. Ook in het duister houdt ze moed en baant ze in stilte de weg voor het licht van morgen. Als een heldere ster wijst Idril de weg voorbij de smart, naar nieuw leven.",
       "emberfall": {
         "name": "Sereth",
         "genitive": "van Sereth",
         "title": "Sereth van de Asterkade",
-        "welcome": "Je keert terug als Sereth. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Sereth plande hulpacties en legde vluchtroutes aan voordat de raad het gevaar onderkende. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Sereth. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Sereth coördineerde de hulpverlening en stippelde al vluchtroutes uit voordat de raad het gevaar onderkende. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "32": {
@@ -453,13 +453,13 @@
       "genitive": "van Gil Galad",
       "title": "Gil Galad, Stralende Ster",
       "welcome": "Je regeert met vaste hand, koning zo helder als een ster. Je moed straalt in het donkerste uur.",
-      "description": "Een koninklijke erfgenaam, stralend als een ster, geboren uit een edel geslacht van de Eldar dat ten onder zal gaan. Hij zal de kroon dragen wanneer het Eerste Tijdperk zijn verwoestende einde nadert. Met wijsheid en moed voert hij de overlevenden naar verre kusten. Onder verblekende sterren tekent de komende koning zich al af, nog onaangeraakt door vuur. Geboren om in woelige tijden leiding te geven, bewaart hij zijn moed in het duister. Zijn herinnering zal nog stralen in tijdperken waarin de schaduw van de ondergang ver weg is. Gil Galad is een naam die vol hoop wordt gefluisterd in de schemering van de Elfen.",
+      "description": "Een koninklijke erfgenaam, stralend als een ster, geboren uit een edel geslacht van de Eldar dat ten onder zal gaan. Hij zal de kroon dragen wanneer het Eerste Tijdperk zijn verwoestende einde nadert. Met wijsheid en moed voert hij de overlevenden naar verre kusten. Onder verblekende sterren tekent de komende koning zich al af, nog onaangeraakt door vuur. Geboren in een tijd van onrust en verdriet, gaat hij zijn volk moedig voor in het duister. Zijn nagedachtenis zal nog stralen tot in tijden waarin de schaduw van de ondergang allang geweken is. Gil Galad is een naam die vol hoop wordt gefluisterd in de schemering van de Elfen.",
       "emberfall": {
         "name": "Zereth",
         "genitive": "van Zereth",
         "title": "Zereth, Stralende Ster",
-        "welcome": "Je keert terug als Zereth. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Zereth was een jonge bevelhebber die een vloot beschadigde veerboten erfde. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Zereth. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Zereth was een jonge bevelhebber die een vloot beschadigde veerboten erfde. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "33": {
@@ -467,13 +467,13 @@
       "genitive": "van Celeborn",
       "title": "Celeborn, prins van Doriath",
       "welcome": "Je waakt in stilte, wijze prins. Je kracht houdt langer stand dan het verdriet.",
-      "description": "De edele prins van de schemerwouden draagt een verborgen verdriet. Deze wijze heer zal waken over kwijnende rijken onder schaduwen die nog niemand heeft gezien. Liefde bindt hem aan een vrouwe wier wijsheid het lot van onbekende rijken zal vormen. Ballingschap en smart wachten hen, maar ook een kracht die standhoudt. Stil leidt hij zijn verwanten door de duisternis en hoedt de glorie die verbleekt. Zijn lot is met fijne draden geweven. Hij overleeft de verwoesting en ziet de sterren hun glans verliezen. Celeborn waakt zwijgend, met een hart dat ook het smartelijkste verlies doorstaat.",
+      "description": "De edele prins van de schemerwouden draagt een verborgen verdriet. Deze wijze heer zal waken over kwijnende rijken onder schaduwen die nog niemand heeft gezien. Liefde bindt hem aan een Vrouwe wier wijsheid het lot van nog onbekende rijken zal bepalen. Ballingschap en smart wachten hen, maar ook een kracht die standhoudt. Stil leidt hij zijn verwanten door de duisternis en waakt hij over de laatste glans van weleer. Zijn lot is met fijne draden geweven. Hij overleeft de verwoesting en ziet de sterren hun glans verliezen. Celeborn waakt zwijgend, met een hart dat ook het smartelijkste verlies doorstaat.",
       "emberfall": {
         "name": "Talvek",
         "genitive": "van Talvek",
         "title": "Talvek, prins van de Rietomheining",
-        "welcome": "Je keert terug als Talvek. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Talvek beheerde de voorraden van de boomgaarden en rantsoeneerde de laatste kiemkrachtige zaden. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Talvek. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Talvek beheerde de voorraden van de boomgaarden en rantsoeneerde de laatste kiemkrachtige zaden. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "34": {
@@ -481,27 +481,27 @@
       "genitive": "van Daeron",
       "title": "Daeron de Minstreel",
       "welcome": "Je zingt vol smart, minstreel. Je klaagzang galmt door de schemering.",
-      "description": "Geen minstreel in het schemerrijk was groter. Zijn melodieën bleven in de bossen hangen en zijn liederen kregen vorm door een liefde die niemand kende. Zijn hart was gevangen in heimelijk verlangen. Zijn klaagzang klinkt door de eeuwen en zijn stem weeft een weemoedig lot. Verdriet drijft hem tot zwerven, maar in de gebroken harten van de Eldar leeft zijn herinnering voort. Ballingschap en eenzaamheid wachten hem. Uit eindeloos verdriet wordt kunst geboren en al laten de schaduwen zijn melodieën nooit los, de schoonheid overleeft het verlies. De droeve stem van Daeron zal langer klinken dan de rijken en de tijd zelf.",
+      "description": "Hij was de grootste minstreel van het schemerrijk. Zijn melodieën dwaalden door de bossen. In zijn hart school een droef verlangen en door zijn liederen klonk een liefde waarvan niemand wist. Zijn klaagzang klinkt door de eeuwen en zijn stem weeft een weemoedig lot. Verdriet drijft hem tot zwerven, maar in de gebroken harten van de Eldar leeft zijn herinnering voort. Ballingschap en eenzaamheid wachten hem. Zijn kunst komt voort uit een verdriet zonder einde. De schaduwen laten zijn melodieën nooit los, maar hun schoonheid trotseert het verlies. De droeve stem van Daeron zal langer klinken dan de rijken en de tijd zelf.",
       "emberfall": {
         "name": "Lysven",
         "genitive": "van Lysven",
         "title": "Lysven de Minstreel",
-        "welcome": "Je keert terug als Lysven. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Lysven was archivaris en bewaarde de kalibratieliederen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Lysven. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Lysven was archivaris en bewaarde de kalibratieliederen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "35": {
       "name": "Melian Maia",
       "genitive": "van Melian Maia",
       "title": "Melian Maia, koningin van Doriath",
-      "welcome": "Je weeft betoveringen, beschermende koningin. Je macht beschut tegen de schaduw.",
-      "description": "Een Maia van goddelijke gratie in sterfelijke gedaante bewaakte de schemerwouden. Haar betovering beschermde de landen tegen de schaduw en de wanhoop van Morgoth. Liefde bond haar hart aan de Elfenkoning Thingol en verstrengelde hun lot op tragische wijze. In haar wijsheid zag ze het verdriet aankomen, maar het getij van het lot kon ze niet keren. In haar kracht lag al het voorteken van het falende verweer. Het weefsel van spreuken ontrafelde en het verdriet groeide toen de ondergang naderde, maar haar schoonheid bleef onverminderd. Melian gaf in stilte vorm aan het lot met een machtig en bedroefd hart.",
+      "welcome": "Je weeft je toverspreuken, koningin en hoedster. Waar je macht reikt, blijft de schaduw buiten.",
+      "description": "Een Maia van goddelijke gratie in sterfelijke gedaante bewaakte de schemerwouden. Haar betovering beschermde de landen tegen Morgoths schaduw en de wanhoop die deze bracht. Liefde bond haar hart aan de Elfenkoning Thingol en verstrengelde hun lot op tragische wijze. In haar wijsheid zag ze het verdriet aankomen, maar het getij van het lot kon ze niet keren. Zelfs toen haar macht het grootst was, tekende zich al af hoe haar bescherming zou wegvallen. Naarmate de ondergang naderde, rafelde het weefsel van haar spreuken uiteen en groeide haar smart. Haar schoonheid verbleekte nooit. Vanuit een machtig en bedroefd hart gaf Melian in stilte vorm aan het lot.",
       "emberfall": {
         "name": "Meyra",
         "genitive": "van Meyra",
         "title": "Meyra, koningin van de Rietomheining",
-        "welcome": "Je keert terug als Meyra. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Meyra was gespecialiseerd in camouflage en verborg een nederzetting achter storingen van de machine. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Meyra. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Meyra was gespecialiseerd in camouflage. Met de ruis van de machine schermde ze een hele nederzetting af. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "36": {
@@ -509,69 +509,69 @@
       "genitive": "van Celegorm",
       "title": "Celegorm de Jager",
       "welcome": "Je jaagt onvermoeibaar, vurige prins. Je hoogmoed leidt tot verraad.",
-      "description": "Fëanors derde zoon was een vurige jager in de wilde wouden. Achter de edele trekken van de trotse prins gingen eerzucht en list schuil. De trouw van zijn jachthond straalde helderder dan de bezoedelde eer in het hart van de jager zelf. Het was een voorbode van het verraad dat zijn begeerte naar juwelen en roem zou voortbrengen. Zijn meedogenloze jacht zette verwanten tegen elkaar op en besmeurde zijn lot. Het verraad aan de heilige banden van liefde en vriendschap liet een onuitwisbare vlek achter. De herinnering aan Celegorm, de gevallen trotse jager, ligt in de schaduw van zijn noodlottige verlangen.",
+      "description": "Fëanors derde zoon was een vurige jager in de wilde wouden. Achter de edele trekken van de trotse prins gingen eerzucht en list schuil. Zijn jachthond bleek trouwer dan zijn meester. In het hart van de jager lag al de kiem van het verraad waartoe zijn honger naar juwelen en roem hem zou drijven. In zijn meedogenloze jacht zette hij verwanten tegen elkaar op en schond hij de heilige banden van liefde en vriendschap. Die smet blijft voor altijd rusten op de nagedachtenis van Celegorm, de trotse jager die aan zijn begeerte ten onder ging.",
       "emberfall": {
         "name": "Casken",
         "genitive": "van Casken",
         "title": "Casken de Jager",
-        "welcome": "Je keert terug als Casken. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Casken was een jager uit de steengroeve en kon zelfs in neerdwarrelende as een voetspoor volgen. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Casken. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Casken was een jager uit de steengroeve en kon zelfs in neerdwarrelende as een voetspoor volgen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "37": {
       "name": "Eöl",
       "genitive": "van Eöl",
       "title": "Eöl de Duistere Elf",
-      "welcome": "Je smeedt in de schaduw, duistere smid van Nan Elmoth. Je hoogmoed verbindt liefde met ondergang.",
-      "description": "Diep onder het donkere bladerdak woonde een sombere smid in het verborgene. Uit ijzer dat uit de hemel viel, smeedde hij gevaarlijke klingen met vernuftige betoveringen. Trots en gesloten, in de greep van jaloezie, verborg hij zijn hartsverlangen in de schaduw. Toen zijn weg zich met die van Aredhel verstrengelde, dreigden verlies en ondergang. Zijn zoon deelt zijn duistere lot en spint de draden van het onheil in verborgen zalen. In de sombere verhalen die in de schemering van het bos worden gefluisterd, denkt men met bitterheid aan hem terug. Eöl was de Elf die in zijn hoogmoed een tragedie smeedde onder het loof van Nan Elmoth.",
+      "welcome": "Je smeedt in de schaduw, duistere smid van Nan Elmoth. Uit hoogmoed smeed je ook je liefde vast aan het verderf.",
+      "description": "Diep onder het donkere bladerdak woonde een sombere smid in het verborgene. Van sterrenijzer smeedde hij gevaarlijke klingen die hij met verfijnde toverkunst bezielde. Trots en gesloten, in de greep van jaloezie, verborg hij zijn hartsverlangen in de schaduw. Toen zijn weg zich met die van Aredhel verstrengelde, dreigden verlies en ondergang. Zijn zoon deelt zijn duistere lot en spint de draden van het onheil in verborgen zalen. Bitter zijn de verhalen die men elkaar bij het vallen van de avond in het woud over hem toefluistert. Eöl was de Elf die in zijn hoogmoed een tragedie smeedde onder het loof van Nan Elmoth.",
       "emberfall": {
         "name": "Zavrek",
         "genitive": "van Zavrek",
         "title": "Zavrek de Duistere Elf",
-        "welcome": "Je keert terug als Zavrek. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Zavrek was een teruggetrokken metaalbewerker die schemerstaal uitvond en de werkwijze geheimhield. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Zavrek. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Zavrek werkte in afzondering met metaal. Hij vond het schemerstaal uit en hield de bereidingswijze geheim. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "38": {
       "name": "Amrod",
       "genitive": "van Amrod",
-      "title": "Amrod, tweelingjager uit het zuiden",
+      "title": "Amrod, tweelingbroer en jager van het Zuiden",
       "welcome": "Je tred is licht, roodharige jager, gebonden aan je eed en snel onder de takken van het woud.",
-      "description": "De jongste zonen van de vurige Fëanor waren een tweeling en jaagden in de schaduw van het woud. Ze deelden één hart en één lot en volgden hun broers op de weg naar de ondergang. De onverbiddelijke Eed van hun vader bond hen aan daden getekend door verdriet. Hun vlamrode haar kondigde het vuur aan dat hun huis zou verteren. Een vervloekt verlangen ontsteekt de vlammen waarin hun een droevig einde te wachten staat. Verraad verscheurt de familiebanden en ze komen om in een vergeefse jacht. Hun herinnering dooft als gloeiende sintels en onder de sterren worden hun namen bedroefd gefluisterd.",
+      "description": "De twee jongste zonen van de vurige Fëanor, een tweeling, jaagden in de schaduw van het woud. Ze deelden één hart en één lot en volgden hun broers op de weg naar de ondergang. De onverbiddelijke Eed van hun vader dwong hen tot daden die diepe smart brachten. Hun vlamrode haar kondigde het vuur aan dat hun huis zou verteren. Een vervloekt verlangen doet de vlammen oplaaien waarin ze zullen omkomen. Verraad scheurt de familie uiteen en hun jacht blijkt vergeefs. Als sintels dooft de herinnering aan hen. Onder de sterren fluistert men nog bedroefd hun namen.",
       "emberfall": {
         "name": "Kethren",
         "genitive": "van Kethren",
-        "title": "Kethren, tweelingjager uit het zuiden",
-        "welcome": "Je keert terug als Kethren. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Kethren was een moerasjager die gewend was aan de zijde van een vertrouwde metgezel te strijden. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "title": "Kethren, tweelingbroer en jager van het Zuiden",
+        "welcome": "Je keert terug als Kethren. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Kethren was een moerasjager die gewend was aan de zijde van een vertrouwde metgezel te strijden. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "39": {
       "name": "Amras",
       "genitive": "van Amras",
-      "title": "Amras, tweelingjager uit het oosten",
-      "welcome": "Je glipt over paden in groene schaduw, een van de tweelingjagers, gebonden door eed en verlies.",
-      "description": "Amrods tweelingbroer was een scherpogige spoorzoeker en jager. Hij deelde één hart en één lot met zijn broer. Zijn trouw bond hem ook aan de onontkoombare Eed die zij in hoogmoed en schaduw hadden gezworen. Door de wildernis volgt hij het spoor van verdriet, een voorbode van het verlies waarin hun beider lot zich zal spiegelen. De jacht eindigt zonder glorie. De vloek gaat tragisch in vervulling als het noodlot van de Noldor zijn leven uitdooft.",
+      "title": "Amras, tweelingbroer en jager van het Oosten",
+      "welcome": "Geruisloos volg je de paden in het groene lommer, tweelingbroer en jager, gebonden door eed en verlies.",
+      "description": "Amrods tweelingbroer was een scherpogige spoorzoeker en jager. Hij deelde één hart en één lot met zijn broer. Zijn trouw bond hem ook aan de onontkoombare Eed die zij in hoogmoed en schaduw hadden gezworen. Door de wildernis volgt hij het spoor van verdriet. Beide broers zullen hetzelfde verlies lijden. Aan het einde van de jacht wacht hem geen roem. De vloek gaat in vervulling en het noodlot van de Noldor dooft zijn leven uit.",
       "emberfall": {
         "name": "Kethra",
         "genitive": "van Kethra",
-        "title": "Kethra, tweelingjager uit het oosten",
-        "welcome": "Je keert terug als Kethra. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Kethra was de tweede moerasjager en stemde elke beweging perfect af op die van een jachtgenoot. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "title": "Kethra, tweelingbroer en jager van het Oosten",
+        "welcome": "Je keert terug als Kethra. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Kethra was de tweede moerasjager en stemde elke beweging perfect af op die van een jachtgenoot. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "40": {
       "name": "Maglor",
       "genitive": "van Maglor",
       "title": "Maglor de Minstreel",
-      "welcome": "Je stemt de harp, koningszoon. Je liederen betreuren vergoten bloed en brandende kusten.",
-      "description": "Fëanors tweede zoon had een melodieuze stem die verdriet tot liederen weefde. De prins en dichter was aan zijn eed gebonden, maar zijn hart was zachter dan dat van zijn trotse broers. Tussen de ruïnes fluisterde zijn harp een klacht over de schaduw van de moord op verwanten. Het was een voorbode van zijn eenzame zwerftocht langs rusteloze kusten waar sterren in de golven blonken. Zijn handen zullen een Silmaril grijpen die hem de schuld in zijn vermoeide hart brandt. Zijn liederen worden steeds droeviger en blijven tot het einde van de wereld over de golven zweven. Maglor, de tragische minstreel, is voorgoed gebonden aan herinnering en bitter berouw.",
+      "welcome": "Je stemt de harp, koningszoon. In je liederen rouw je om vergoten bloed en brandende kusten.",
+      "description": "Met zijn welluidende stem weefde Fëanors tweede zoon het verdriet tot een lied. De prins was een dichter, aan zijn eed gebonden, maar zijn hart was zachter dan dat van zijn trotse broers. Tussen de ruïnes fluisterde zijn harp een klacht om de donkere schaduw die de moord op eigen bloed had geworpen. Het was een voorbode van zijn eenzame zwerftocht langs rusteloze kusten waar sterren in de golven blonken. Eens zal hij een Silmaril grijpen. Dan zal de schuld zich in zijn vermoeide hart branden. Zijn liederen worden steeds droeviger en blijven tot het einde van de wereld over de golven zweven. Maglor, de tragische minstreel, is voorgoed gebonden aan herinnering en bitter berouw.",
       "emberfall": {
         "name": "Sivren",
         "genitive": "van Sivren",
         "title": "Sivren de Minstreel",
-        "welcome": "Je keert terug als Sivren. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Sivren zong klaagliederen en hield de namen van de verloren ploegen levend. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Sivren. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Sivren zong klaagliederen en hield de namen van de verloren ploegen levend. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "41": {
@@ -579,41 +579,41 @@
       "genitive": "van Caranthir",
       "title": "Caranthir de Duistere",
       "welcome": "Je beveelt met harde hand, strenge prins. Je drift zaait tweedracht en angst.",
-      "description": "Fëanors vierde zoon was opvliegend en heerste met harde hand over uitgestrekte landen in het oosten. Onder donkere wenkbrauwen brandden de trotse ogen van de strenge prins. Hij beheerde rijkdom en handel, maar zijn hoogmoed zaaide verdeeldheid onder bondgenoten en verwanten. Het was een voorbode van bittere twisten en daden van toorn in een verwoestende oorlog. Hij zal dapper en tragisch vallen in het heetst van de strijd. Zijn rusteloze geest blijft gebonden aan de eed van zijn vader die nooit wordt vervuld. De woede van Caranthir galmt nog onder een hemel verduisterd door vlammen.",
+      "description": "Fëanors vierde zoon was opvliegend en heerste met harde hand over uitgestrekte landen in het oosten. Onder donkere wenkbrauwen brandden de trotse ogen van de strenge prins. Hij had de schatkist en de handel in handen, maar zijn hoogmoed zaaide verdeeldheid onder bondgenoten en verwanten. Het was een voorbode van bittere twisten en daden uit blinde woede in een verwoestende oorlog. In het heetst van de strijd zal hij zijn droeve einde moedig tegemoetgaan. Zijn rusteloze geest blijft gebonden aan de eed van zijn vader, die nooit in vervulling gaat. De woede van Caranthir galmt nog onder een hemel verduisterd door vlammen.",
       "emberfall": {
         "name": "Vordek",
         "genitive": "van Vordek",
         "title": "Vordek de Duistere",
-        "welcome": "Je keert terug als Vordek. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Vordek was kwartiermeester en verborg eigen voorraden achter een vertoon van vrijgevigheid. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Vordek. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Kwartiermeester Vordek deed zich gul voor, maar hield heimelijk voorraden voor zichzelf achter. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "42": {
       "name": "Gwindor",
       "genitive": "van Gwindor",
       "title": "Gwindor van Nargothrond",
-      "welcome": "Je keert getekend door littekens terug, dappere prins. De schaduw van Angband heeft je glans getemperd, maar je niet gebroken.",
-      "description": "De edele prins van Nargothrond was een dappere krijger getekend door gevangenschap en verdriet. Zijn moed straalde helder, maar verbleekte in de donkere zalen van Angband. Gebukt onder verlies keert hij geschonden terug naar de stad in de verborgen grotten. Zijn thuiskomst voorspelt een tragische ondergang en stille wanhoop overschaduwt de liefde. Als trouwe metgezel, zelf ten dode opgeschreven, leidt hij Túrin onwetend het verderf tegemoet. De klaagzang gedenkt zijn moed die straalde in de schaduw van de nederlaag. De edele geest van Gwindor doorstond het duister en wordt nog lang na de val herdacht.",
+      "welcome": "Je keert terug vol littekens, dappere prins. De schaduw van Angband heeft je glans getemperd, maar je niet gebroken.",
+      "description": "De edele prins van Nargothrond was een dappere krijger getekend door gevangenschap en verdriet. Zijn moed straalde helder, maar verbleekte in de donkere zalen van Angband. Gebukt onder verlies keert hij geschonden terug naar de stad in de verborgen grotten. Zijn thuiskomst voorspelt een tragische ondergang en stille wanhoop overschaduwt de liefde. Als trouwe metgezel, zelf ten dode opgeschreven, leidt hij Túrin onwetend het verderf tegemoet. In klaagliederen bezingt men de moed waarmee hij nog in de schaduw van de nederlaag straalde. De edele geest van Gwindor doorstond het duister en wordt nog lang na de val herdacht.",
       "emberfall": {
         "name": "Elvren",
         "genitive": "van Elvren",
         "title": "Elvren uit het Vellbekken",
-        "welcome": "Je keert terug als Elvren. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Elvren was een teruggekeerde gevangene die zich de bezette tunnels maar al te goed herinnerde. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Elvren. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Toen Elvren uit gevangenschap terugkeerde, stonden de bezette tunnels hem nog maar al te scherp voor ogen. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "43": {
       "name": "Aredhel",
       "genitive": "van Aredhel",
       "title": "Aredhel, de Witte Vrouwe van Gondolin",
-      "welcome": "Je rijdt rusteloos uit, in het wit geklede zwerfster, op zoek naar paden voorbij de muren.",
-      "description": "Turgons zuster, de trotse Witte Vrouwe, vond geen rust onder de torens van Gondolin. Avontuurlijk en belust op vrijheid reed ze langs paden vol gevaar en schaduw. De wegen die ze koos, voerden haar een duisternis in die zij niet vermoedde. In het schemerwoud raakte haar lot tragisch verweven met dat van een duistere Elfenvorst. Toch werd ze de moeder van een held die het kwaad zou trotseren. In de verborgen stad betreurt men haar en herinnert men zich hoe gevaarlijk trots kan zijn. Aredhels rusteloze moed leidde tot verdriet en tot een verborgen heldendaad.",
+      "welcome": "Rusteloos rijd je uit, zwerfster in het wit, op zoek naar paden voorbij de muren.",
+      "description": "Turgons zuster, de trotse Witte Vrouwe, vond geen rust onder de torens van Gondolin. Uit zucht naar avontuur en vrijheid reed ze langs paden vol gevaar en schaduw. De wegen die ze koos, voerden haar een duisternis in die zij niet vermoedde. In het schemerwoud raakte haar lot tragisch verweven met dat van een duistere Elfenvorst. Toch werd ze de moeder van een held die het kwaad zou trotseren. In de verborgen stad rouwt men om haar. Haar lot waarschuwt voor het gevaar van hoogmoed. Aredhels rusteloze moed leidde tot verdriet en tot een verborgen heldendaad.",
       "emberfall": {
         "name": "Perya",
         "genitive": "van Perya",
         "title": "Perya, de Witte Vrouwe van de Asterkade",
-        "welcome": "Je keert terug als Perya. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Perya reed te paard over de paden en verkoos de open oevers boven de veiligheid van de omheining. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Perya. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Als ruiter kende Perya de paden langs de open oevers. Die waren haar liever dan de veiligheid binnen de omheining. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "44": {
@@ -621,13 +621,13 @@
       "genitive": "van Andreth",
       "title": "Andreth de Wijze",
       "welcome": "Je peinst diep, sterfelijke hoedster van oude kennis. Je vragen doorboren het duister.",
-      "description": "Deze wijze vrouw van de Edain bewaarde oude kennis en een diepe, stille wijsheid. Een geheime liefde in haar hart sloeg een brug tussen het verdriet van Elfen en stervelingen. De zekerheid van de dood temperde haar hoop, maar ze vroeg wat er voorbij het verdriet lag en vermoedde een dieper raadsel van de Mens, de verwevenheid van sterfelijkheid en hoop. Ze gaf in stilte raad en sprak behoedzaam de waarheid in onsterfelijke oren. In de herinnering van de Eldar klinken haar vragen nog onbeantwoord na. De sterfelijke stem van Andreth verbindt verdriet en hoop in verhalen zonder einde.",
+      "description": "Deze wijze vrouw van de Edain bewaarde oude kennis en een diepe, stille wijsheid. Een geheime liefde in haar hart sloeg een brug tussen het verdriet van Elfen en stervelingen. Het besef van haar sterfelijkheid temperde haar hoop. Toch vroeg ze zich af wat er voorbij het verdriet lag. Zo raakte ze aan een diep geheim van de Mens. Hoe kan de hoop zo nauw verweven zijn met onze sterfelijkheid? Ze gaf in stilte raad en sprak zacht de waarheid tot de onsterfelijken. In de herinnering van de Eldar klinken haar vragen nog onbeantwoord na. De sterfelijke stem van Andreth verbindt verdriet en hoop in verhalen zonder einde.",
       "emberfall": {
         "name": "Sevra",
         "genitive": "van Sevra",
         "title": "Sevra de Wijze",
-        "welcome": "Je keert terug als Sevra. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Sevra bestudeerde de getijden en onderzocht de prijs van een leven dat door de terugroepmachine werd verlengd. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Sevra. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Als geleerde op het gebied van de getijden onderzocht Sevra welke prijs mensen betaalden als de terugroepmachine hun leven verlengde. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "45": {
@@ -635,13 +635,13 @@
       "genitive": "van Morwen",
       "title": "Morwen Eledhwen",
       "welcome": "Je houdt stand als graniet, trotse vrouwe. Voor de nacht sla je je ogen niet neer.",
-      "description": "De trotse vrouwe van Dor-lómin boog niet voor de schaduw van de wanhoop. Fel en zwijgzaam zag deze moeder hoe het onheil haar familie en vaderland trof. Onder haar verdriet school kracht en in het wrede duister bleef haar hart standvastig. Het voorspelde tragische moed, want haar geslacht wachtten schaduw en vuur. Haar trots en smart vormden in stilte het lot van een vervloekte held. In verhalen over moed en verdriet die langer duren dan een mensenleven, gedenkt men Morwen als een trots hart dat verlies doorstond, met haar moed verscholen achter onuitgesproken verdriet.",
+      "description": "De trotse vrouwe van Dor-lómin boog niet voor de schaduw van de wanhoop. Fel en zwijgzaam zag deze moeder hoe het onheil haar familie en vaderland trof. Onder haar verdriet school kracht en in het wrede duister bleef haar hart standvastig. Die moed zou haar duur komen te staan, want haar geslacht wachtten schaduw en vuur. Haar trots en smart vormden in stilte het lot van een vervloekte held. Nog lang nadat een mensenleven verstreken is, vertellen de verhalen van moed en smart over Morwen. Haar trotse hart doorstond het verlies. Over het verdriet dat haar moed aan het oog onttrok, sprak ze nooit.",
       "emberfall": {
         "name": "Mardis",
         "genitive": "van Mardis",
         "title": "Mardis Drasukun",
-        "welcome": "Je keert terug als Mardis. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Mardis beheerde een schuilplaats en regelde voedsel en water tijdens het beleg. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Mardis. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Mardis beheerde een schuilplaats en regelde voedsel en water tijdens het beleg. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "46": {
@@ -649,13 +649,13 @@
       "genitive": "van Celebrimbor",
       "title": "Celebrimbor, erfgenaam van de Hamer",
       "welcome": "Je pakt je gereedschap op, stralende smid, vaardig van hand en op je hoede voor de schaduw van hoogmoed.",
-      "description": "Fëanors kleinzoon is een begaafde smid, minder getekend door hoogmoed dan zijn grootvader. Zijn handen zullen verborgen lotsbestemmingen smeden in zilver en goud. Hij leeft nog in de onschuld van zijn jeugd, maar over elke hamerslag valt een schaduw die de roem en het gevaar van de toekomstige Ringen van Macht aankondigt. In zijn werk klinkt de bittere erfenis van zijn verwanten door, al is hij edeler van hart. Wat hij maakt, bepaalt het lot tot ver voorbij een mensenleven en verraad zal de schoonheid schenden. Men gedenkt hem als de grootste smid na Fëanor, de tragische erfgenaam van diens kunst.",
+      "description": "Fëanors kleinzoon is een begaafde smid, minder getekend door hoogmoed dan zijn grootvader. Met zijn handen zal hij in zilver en goud het lot smeden van velen die hem nog onbekend zijn. Hij leeft nog in de onschuld van zijn jeugd, maar over elke hamerslag valt een schaduw die de roem en het gevaar van de toekomstige Ringen van Macht aankondigt. In zijn werk klinkt de bittere erfenis van zijn verwanten door, al is hij edeler van hart. De schoonheid van zijn werk zal door verraad worden geschonden. De gevolgen van zijn daden reiken tot ver voorbij een mensenleven. Men gedenkt hem als de grootste smid na Fëanor, de tragische erfgenaam van diens kunst.",
       "emberfall": {
         "name": "Ferrik",
         "genitive": "van Ferrik",
         "title": "Ferrik, erfgenaam van de Hamer",
-        "welcome": "Je keert terug als Ferrik. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Ferrik was een jonge leider van ambachtslieden die van wrakstukken weer gereedschap maakte. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Ferrik. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Ferrik gaf al jong leiding aan een ploeg ambachtslieden en maakte van wrakstukken weer gereedschap. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "47": {
@@ -663,55 +663,55 @@
       "genitive": "van Aegnor",
       "title": "Aegnor met de Vlammende Ogen",
       "welcome": "Prins met vuur in je ogen, op de hoogten van Dorthonion brandde je voor liefde en oorlog. Ontvlam opnieuw.",
-      "description": "In de ogen van Finarfins vierde zoon brandde een vuur. Zijn geest gloeide even fel als de noordelijke vuren die hij naast zijn broer Angrod weerstond op de met dennen begroeide hoogten van Dorthonion. Hij droeg een verborgen wond. Hij beminde de wijze, sterfelijke Andreth, maar voorzag het onheil en nam haar nooit tot vrouw. Toen de Bragollach rivieren van vuur ontketende, week hij niet op de brandende hellingen. Hij vlamde tot het vuur zowel zijn lichaam als zijn moed verteerde. Aegnor, onstuimig vuur, doofde veel te vroeg, maar in de droeve liederen van de schemering gloeit nog een vonk.",
+      "description": "In de ogen van Finarfins vierde zoon brandde vuur. Op de met dennen begroeide hoogten van Dorthonion trotseerde hij met zijn broer Angrod de vuren van het Noorden. Zijn geest gloeide even fel. Hij droeg een verborgen wond. Hij beminde de wijze, sterfelijke Andreth, maar voorzag het onheil en nam haar nooit tot vrouw. Toen de Bragollach rivieren van vuur ontketende, week hij niet op de brandende hellingen. Zelf een vlam, hield hij stand tot het vuur zowel zijn lichaam als zijn moed verteerde. Aegnor, onstuimig vuur, doofde veel te vroeg, maar in de droeve liederen van de schemering gloeit nog een vonk.",
       "emberfall": {
         "name": "Tavrek",
         "genitive": "van Tavrek",
         "title": "Tavrek met de Vlammende Ogen",
-        "welcome": "Je keert terug als Tavrek. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Tavrek was schildwacht in het hoogland en bewaakte de toegangswegen naar de ovens. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Tavrek. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Tavrek was schildwacht in het hoogland en bewaakte de toegangswegen naar de ovens. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "48": {
       "name": "Angrod",
       "genitive": "van Angrod",
       "title": "Angrod, boodschapper van het Noorden",
-      "welcome": "Wachter van de noordelijke grenslanden, je bracht zware tijdingen en hield nog zwaardere wachten. Beide komen je in de diepte van pas.",
-      "description": "Finarfins standvastige derde zoon bewaakte met scherpe ogen de noordelijke grenslanden. Zijn raad sloeg een brug tussen de verdeelde huizen van de Noldor en de Sindar. Naar de streng bewaakte zalen van Thingol bracht hij het bericht van de komst van de ballingen. Waar anderen de waarheid zouden verbloemen, noemde hij de moord op verwanten bij de naam. Samen met Aegnor verdedigde hij Dorthonion gedurende de lange jaren van het beleg. Toen de Bragollach in vlammen over de dennen losbarstte, viel hij aan de zijde van zijn broer. Angrod was trouw in woord en zwaard. Zijn wacht eindigde in vuur en verdriet.",
+      "welcome": "Wachter van de noordelijke grenslanden, zwaar waren je tijdingen en nog zwaarder je nachten op wacht. Die ervaring komt je hier in de diepte van pas.",
+      "description": "Finarfins standvastige derde zoon bewaakte met scherpe ogen de noordelijke grenslanden. Zijn raad sloeg een brug tussen de verdeelde huizen van de Noldor en de Sindar. In de streng bewaakte zalen van Thingol meldde hij de komst van de ballingen. Waar anderen de waarheid zouden verbloemen, noemde hij de Broedermoord bij de naam. Samen met Aegnor verdedigde hij Dorthonion al de lange jaren van het beleg. Toen de Bragollach in vlammen over de dennen losbarstte, viel hij aan de zijde van zijn broer. Op Angrods woord en zwaard kon men bouwen. Zijn wacht eindigde in vuur en verdriet.",
       "emberfall": {
         "name": "Tavrik",
         "genitive": "van Tavrik",
         "title": "Tavrik, boodschapper van het Noorden",
-        "welcome": "Je keert terug als Tavrik. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Tavrik was de tweede schildwacht en hield de waarschuwingsvuren brandend. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Tavrik. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Tavrik was de tweede schildwacht en hield de waarschuwingsvuren brandend. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "49": {
       "name": "Orodreth",
       "genitive": "van Orodreth",
       "title": "Orodreth, koning van Nargothrond",
-      "welcome": "Omzichtige koning van Nargothrond, je voorzichtigheid bewaakte lang je muren. Nu moet ze met je mee naar buiten.",
-      "description": "Deze omzichtige vorst uit het geslacht van Finarfin nam de kroon van Nargothrond over toen Finrod in Saurons kerker stierf, trouw aan een sterfelijke vriend. Hij verzamelde in het geheim zijn krachten en schuwde open strijd terwijl hij de zalen bewaakte die onder het murmelende water van de Narog waren uitgehouwen. Maar de trots van Túrin en de sluwheid van Glaurung ontrafelden de sluier die hem verborgen hield. Hij viel op het bebloede veld van Tumhalad. Zijn zalen werden verwoest, Finduilas werd het duister in gesleept en de rivier stroomde rood onder de draak. Orodreth was een behoedzame hoeder, maar zijn muren konden het noodlot niet keren.",
+      "welcome": "Behoedzame koning van Nargothrond, je vooruitziende blik heeft je muren lang beschermd. Nu moet hij je ook daarbuiten behoeden.",
+      "description": "Deze omzichtige vorst uit het geslacht van Finarfin nam de kroon van Nargothrond over toen Finrod in Saurons kerker stierf, trouw aan een sterfelijke vriend. Hij bouwde in het geheim een legermacht op en schuwde de open strijd. Zo bewaakte hij de zalen die onder het murmelende water van de Narog waren uitgehouwen. Maar de trots van Túrin en de sluwheid van Glaurung ontrafelden de sluier die hem verborgen hield. Hij viel op het bebloede veld van Tumhalad. Zijn zalen werden verwoest, Finduilas werd het duister in gesleept en de rivier stroomde rood onder de draak. Orodreth hield zorgvuldig de wacht, maar zijn muren konden het noodlot niet keren.",
       "emberfall": {
         "name": "Orsel",
         "genitive": "van Orsel",
         "title": "Orsel, koning van het Vellbekken",
-        "welcome": "Je keert terug als Orsel. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Orsel was een behoedzame bestuurder die verantwoordelijk was voor het voortbestaan van het benedenbekken. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Orsel. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Orsel bestuurde het benedenbekken met beleid. Het voortbestaan ervan was aan hem toevertrouwd. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     },
     "50": {
       "name": "Durin",
       "genitive": "van Durin",
       "title": "Durin de Onsterfelijke",
-      "welcome": "Onsterfelijke, jij die als eerste ontwaakte, de zeven sterren wachten in het Spiegelmeer. De steen herinnert zich zijn koning.",
-      "description": "Hij was de oudste van de Zeven Vaderen, in het geheim door Aulë gemaakt voordat Elfen of Mensen ademhaalden. Onder steen werd hij te slapen gelegd tot Ilúvatar hem toestond te ontwaken. Als eerste van de Dwergen opende hij zijn ogen onder de sterren van Gundabad en hij zwierf door landen waar nog geen voet een spoor had achtergelaten. In de diepte van Kheled-zâram zag hij een kroon van zeven sterren, een belofte van de zalen die hij uit de levende rots zou houwen. Daar bouwde hij Khazad-dûm, met zuilen tot aan de wortels van de bergen en smidsen die gloeiden van vakmanschap. Ze noemden hem de Onsterfelijke omdat hij tijdperk na tijdperk in zijn geslacht terugkeerde. Wat Durin, vader van het stenen volk, in het Spiegelmeer zag, ontstak de vonk voor een rijk dat nog bestond toen Beleriand al in zee was verzonken.",
+      "welcome": "Onsterfelijke, jij die het eerst ontwaakte, in het Spiegelmeer wachten de zeven sterren op je. De steen kent zijn koning nog.",
+      "description": "Nog voor de eerste Elf of Mens ademhaalde, schiep Aulë in het geheim de oudste van de Zeven Vaderen. Onder steen werd hij te slapen gelegd tot Ilúvatar hem toestond te ontwaken. Als eerste van de Dwergen opende hij zijn ogen onder de sterren van Gundabad en hij zwierf door landen waar nog geen voet een spoor had achtergelaten. In de diepte van Kheled-zâram zag hij een kroon van zeven sterren, een belofte van de zalen die hij uit de levende rots zou houwen. Daar stichtte hij Khazad-dûm. De zuilen reikten tot aan de wortels van de bergen en in de smidsen gloeide het vuur van het ambacht. Ze noemden hem de Onsterfelijke omdat hij tijdperk na tijdperk in zijn geslacht terugkeerde. Uit het visioen dat Durin, vader van het volk van steen, in het Spiegelmeer aanschouwde, werd een rijk geboren dat nog standhield toen Beleriand allang in zee verzonken was.",
       "emberfall": {
         "name": "Dravik",
         "genitive": "van Dravik",
         "title": "Dravik de Onsterfelijke",
-        "welcome": "Je keert terug als Dravik. De terugroepkamer kan niet alle herinneringen herstellen, maar je geoefende handen zijn er klaar voor.",
-        "description": "Dravik was metselaar in de diepte en de merktekens van zijn werkplaats werden de stichtingsakte van een stad die de eeuwen trotseerde. In het Karthgewelf kunnen je vaardigheden uit dat vorige leven je helpen de dageraadzaden terug te vinden. De keuzes onderweg zijn aan jou."
+        "welcome": "Je keert terug als Dravik. De terugroepkamer kan je niet elke herinnering teruggeven, maar je handen kennen het werk nog.",
+        "description": "Dravik was metselaar diep onder de grond. De merktekens uit zijn werkplaats vormden de stichtingsakte van een stad die de eeuwen trotseerde. Wat je in dat vorige leven leerde, kan je in het Karthgewelf helpen de dageraadzaden terug te vinden. Welke keuzes je onderweg maakt, is aan jou."
       }
     }
   }

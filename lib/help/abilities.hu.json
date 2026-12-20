@@ -4,146 +4,146 @@
   "abilities": {
     "0": {
       "name": "Nyers erő",
-      "effect": "+1 oldal a közelharci sebzéskockákhoz. A kritikus találat alapküszöbe 1 ponttal nő.",
-      "lore": "A noldák hatalmas harcosait követed, akik Beleriand nagy csatáiban orkot és trollt egyaránt leterítettek. Fingolfin serege úgy sújtott le, hogy pajzsok törtek szilánkokra, sisakok hasadtak ketté. Az ilyen nyers erő mellett kevés tér maradt a vívás finomabb fogásainak.",
+      "effect": "Közelharcban minden sebzéskockád +1 oldalt kap. A kritikus találat alapküszöbe 1 ponttal nő.",
+      "lore": "A noldák vitézeitől veszel példát, akik Beleriand nagy csatáiban orkot és trollt egyaránt leterítettek. Fingolfin harcosainak csapásai alatt pajzsok törtek szilánkokra, sisakok hasadtak ketté. Ilyen erővel sújtva már kevés módjuk nyílt a vívás finomabb fogásaira.",
       "emberfall": {
-        "lore": "Az öntöde őrei hulladékhalmokat hasogatva tanulták meg egész súlyukat a csapásba adni. Így az ellenfél védelmét is áttörik, de alig tudnak igazítani a penge állásán."
+        "lore": "Az öntöde őrei egymásra halmozott ócskavasat hasogattak. Így tanulták meg, hogyan adják bele egész súlyukat a csapásba. Élesben az ellenfél védelmét is áttöri az ilyen ütés, de ha már elindítottad, alig igazíthatsz a penge állásán."
       }
     },
     "1": {
-      "name": "Finesz",
+      "name": "Pontos csapás",
       "effect": "A közelharci kritikus találat alapküszöbe 7-ről 5-re csökken.",
-      "lore": "Fingolfinhoz hasonló hősök kecses vívását utánzod. Anfauglith síkján vívott párviadalukban Fingolfin Morgoth buzogánya előtt táncolt. Ringil az Áldott Birodalomban korszakokon át csiszolt pontossággal talált rá a Sötét Úr vaskoronájának minden résére.",
+      "lore": "Fingolfin könnyed kardforgatását tanulod. Anfauglith síkján, midőn Morgoth ellen kiállt párviadalra, szinte táncolva tért ki buzogánya elől. Hosszú korokon át csiszolta tudását az Áldott Birodalomban, s kardja, Ringil, a Sötét Úr vaskoronáján is meglelt minden rést.",
       "emberfall": {
-        "lore": "A gyakorlópenge krétanyomot hagy a védőlemezeken mindenütt, ahol a csapás átcsúszott volna köztük. Megtanulsz úgy célozni, hogy te is ilyen keskeny nyomot hagyj a lemezek püfölése helyett."
+        "lore": "A gyakorlópenge vékony krétavonalat húz a vért lemezeire ott, ahol az él közéjük siklott volna. Addig gyakorlod a vágást, míg te is csak egy-egy vonalat hagysz a lemezeken, és már nem csattan rajtuk a kardod."
       }
     },
     "2": {
       "name": "Hátralökés",
-      "effect": "Közelharcban egy mezővel hátralökheted az ellenfelet, jégen álló célpontot kettővel. Az Erőd az ő Állóképességével mérkőzik meg.",
-      "lore": "A Nirnaeth Arnoediadban az edán urak mennydörgő rohamai félresöpörték az ellenséget a csata forgatagában. Huor és Húrin olyan erővel tört át az orkok sorain, hogy az edánok haragja előtt mindenki hátratántorodott.",
+      "effect": "Közelharcban egy mezővel hátralökheted az ellenfelet. Ha jégen áll, kettővel is. A próbán a te Erőd számít az ő Állóképességével szemben.",
+      "lore": "A Nirnaeth Arnoediad forgatagában az edán urak mennydörgő rohama elsöpörte az ellenséget. Huor és Húrin olyan erővel tört át az orkok sorain, hogy azok megtántorodtak, s hátrálni kényszerültek az edánok haragja elől.",
       "emberfall": {
-        "lore": "A vízkivételi állásoknál már az is eldöntheti a harcot, ha egy erős csapással kibillented az ellenfelet az egyensúlyából, és hátralököd."
+        "lore": "A vízbeömlők fölötti pallókon már az első ütés eldöntheti a harcot. Úgy sújtasz le, hogy ellenfeled elveszítse az egyensúlyát, majd teljes erődből hátralököd."
       }
     },
     "3": {
       "name": "Dobás",
-      "effect": "+1 támadás dobófegyverekkel. A távolság miatti levonás feleződik, dobással könnyebb kritikus találatot elérni. A dobófegyverek 20%-kal kevesebb helyet foglalnak a fegyverövön. A fegyverövről gyorsan elhajíthatsz egy tőrt, ha nincs felszerelve közelharci fegyvered, vagy ha az aktív fegyver egykezes vagy másfélkezes közelharci fegyver, dobófegyver vagy rövidíj. A következő cselekvésedig az aktív dobófegyver első cseréje másik dobófegyverre ingyenes. Az Őrszemmel közelharci fegyver és dobófegyver, illetve két közelharci fegyver között is válthatsz. A Sokoldalúsággal íj és dobófegyver, illetve két íj között is. Ha mindkét képességed megvan, az első váltás bármely két fegyver között ingyenes.",
-      "lore": "Thingol sinda határőrei nagy távolságból is halálos pontossággal hajítottak dárdát Doriath védelmében, még Neldoreth bűvös fái előtt leterítve a betolakodókat.",
+      "effect": "Dobófegyverrel +1 jár a támadáshoz. A távolságért feleakkora levonást kapsz, és könnyebben érsz el kritikus találatot. A dobófegyverek 20%-kal kevesebb helyet foglalnak a fegyverövön. A fegyveröveden lévő tőrt gyorsdobással is elhajíthatod, ha nincs a kezedben közelharci fegyver, vagy ha egykezes vagy másfélkezes közelharci fegyver, dobófegyver vagy rövidíj van a kezedben. A következő cselekvésedig az első fegyverváltás nem kerül időbe, ha dobófegyverről dobófegyverre váltasz. Az Őrszemmel közelharci fegyver és dobófegyver, illetve két közelharci fegyver között is válthatsz így. A Sokoldalúsággal íj és dobófegyver, illetve két íj között is. Ha mindkét képességed megvan, első alkalommal bármely két fegyver között válthatsz időveszteség nélkül.",
+      "lore": "Doriath határán Thingol sinda őrei messziről is halálos pontossággal hajítottak dárdát. A betolakodó már el is terült, mire Neldoreth bűvös fái alá léphetett volna.",
       "emberfall": {
-        "lore": "A rakparti felderítők mindkét kézzel elérték rövid pengéiket és hajítódárdáikat. A hajítást, a fegyverrántást és a váltást egyetlen mozdulatba fűzték."
+        "lore": "A rakparti felderítők úgy viselték rövid pengéiket és hajítódárdáikat, hogy bármelyik kezükkel elérjék őket. Addig gyakorlatoztak, míg a hajítás, a fegyverrántás és a váltás egyetlen mozdulattá olvadt össze."
       }
     },
     "4": {
       "name": "A szálfegyverek mestere",
-      "effect": "+2 támadás szálfegyverekkel, ha a közelharc aktív. Várakozáskor (z/5) és távolsági harcról közelharcra váltva előreszegezed a fegyvert, és ingyen támadhatod a közeledő ellenséget.",
-      "lore": "Úgy bánsz a hosszú nyelű fegyverekkel, mint a Rejtett Város őrei Gondolin elestekor. Turgon testőrei hosszú lándzsáik hatótávját kihasználva védték a hidakat és szűk utakat, hegyüket a rohamozó balrogok és ork szolgáik elé szegezték.",
+      "effect": "Ha a közelharci fegyvered aktív, szálfegyverrel +2 jár a támadásodhoz. Várakozáskor (z/5) és távolsági harcról közelharcra váltáskor előreszegezed a fegyvert. Ilyenkor soron kívül lecsaphatsz a közeledő ellenfelekre.",
+      "lore": "Úgy bánsz a hosszú nyelű fegyverrel, mint Gondolin őrei a Rejtett Város elestekor. Turgon testőrei a hidakon és a szűk utcákban vetették meg lábukat. Hosszú lándzsáik hegyén fogadták a rohamozó balrogokat és ork szolgáikat.",
       "emberfall": {
-        "lore": "Hosszú nyéllel kapu nélkül is lezárhatod a szervizjáratot. Ha szilárdan tartod a fegyver hegyét, a közeledő ellenfél maga fut bele."
+        "lore": "Hosszú lándzsával kapu nélkül is elzárhatod a szerelőjáratot. Tartsd szilárdan a hegyét, s a közeledő ellenfél maga fut bele."
       }
     },
     "5": {
       "name": "Roham",
       "effect": "+3 Erő és Ügyesség, ha közvetlenül a célpont felé tett lépés után támadsz.",
-      "lore": "A Dagor Aglarebben Fingolfin nolda lovasai Hithlumból Ard-galenre zúdultak, s gyorsaságuk és dühük egyetlen feltartóztathatatlan csapásban egyesült.",
+      "lore": "Ard-galen mezején így rohamoztak a noldák lovasai. A Dagor Aglarebben Fingolfin serege Hithlumból zúdult alá, s lendületének nem állhatott ellen senki. Minden kardcsapásban ott volt a vágta ereje és a lovas haragja.",
       "emberfall": {
-        "lore": "Az első lépés irányt ad, a második az egész testedet a csapásba viszi. Megtanulsz fegyvereddel egyszerre célba érni, megállás nélkül sújtva le az ellenfélre."
+        "lore": "Az első lépés megadja a támadás irányát, a második már a csapásba visz. Mire odaérsz az ellenfélhez, le is sújtasz. Egy pillanatra sem kell megállnod."
       }
     },
     "6": {
       "name": "Továbbvágás",
-      "effect": "Ha megölsz egy ellenfelet, a következő szomszédos ellenséget is megtámadod.",
-      "lore": "Brethil erdejében Beleg Cúthalion úgy vágott utat az orkok között, hogy pengéjének minden csapása a következőbe fordult. Az Első Kor nagy harcosai nem álltak meg ízlelgetni a győzelmet. Minden csapás lendületét továbbvitték a következőbe, elesett ellenfelek sora maradt mögöttük.",
+      "effect": "Ha megölsz egy ellenfelet, ugyanazzal a lendülettel egy másik melletted álló ellenségre is lesújtasz.",
+      "lore": "Brethil erdejében Beleg Cúthalion úgy vágott utat az orkok közt, hogy pengéje egy pillanatra sem pihent. Az Első Kor vitézei nem álltak meg ízlelgetni a győzelmet. Egyik vágásuk lendületéből született a másik, s nyomukban sorra hullott az ellenség.",
       "emberfall": {
-        "lore": "A zsúfolt átjáróban továbbviszed a vágást az eleső ellenfél helyén nyíló résbe, mielőtt a következő ellenség bezárná."
+        "lore": "A zsúfolt átjáróban egy pillanatra rés nyílik az összerogyó ellenfél helyén. Mire a következő betöltené, a pengéd már ott jár."
       }
     },
     "7": {
       "name": "Felnyársalás",
-      "effect": "Ellenfeleden átszúrva a mögötte álló ellenséget is eltalálod. Csak szálfegyverrel vagy pallossal.",
+      "effect": "Átdöföd az ellenfelet, és a mögötte állót is eltalálod. Csak szálfegyverrel vagy pallossal.",
       "lore": "A Dagor Bragollach lángoló síkjain sokan estek el a noldák lándzsáitól. Olyan sűrűn állt az ellenség a csata forgatagában, hogy a lándzsások megtanulták egyetlen döféssel átszúrni ellenfelüket és megsebezni a mögötte állót.",
       "emberfall": {
-        "lore": "A zsúfolt ajtóban a második sor sincs feltétlenül nagyobb biztonságban. Hosszú szúrásodat úgy irányítod, hogy az első ellenfél testén át a mögötte állót is elérje."
+        "lore": "A zsúfolt ajtónyílásban a második sor sincs nagyobb biztonságban az elsőnél. Olyan mélyre döfsz, hogy a fegyver hegye az első ellenfél testén át a mögötte állót is elérje."
       }
     },
     "8": {
       "name": "Finom pengevezetés",
       "effect": "A közelharci kritikus találat alapküszöbe 2 ponttal csökken, ha egykezes fegyvert forgatsz, és a másik kezed szabad.",
-      "lore": "Nargothrond visszhangos barlangjaiban a Narog mellett egyetlen pengével, másik kezüket szabadon hagyva gyakoroltak a vívók. Finom kitéréseikkel és cseleikkel az ellenfél védelmének legkisebb rését is megtalálták.",
+      "lore": "A Narog partján, Nargothrond visszhangos barlangjaiban egyetlen pengével gyakoroltak a vívók. Másik kezüket szabadon hagyták, s oly finoman tértek ki és cseleztek, hogy kardjuk az ellenfél védelmén a legkisebb rést is meglelte.",
       "emberfall": {
-        "lore": "Szabad kezed megtartja egyensúlyodat és elfedi a szúrást eláruló apró rezdülést. Az egyetlen penge így önmagában is a pontosság eszközévé válik."
+        "lore": "Szabad kezeddel egyensúlyozol, így rejtve marad az az apró súlypontváltás, amely elárulná, hogy szúrni készülsz. Egyetlen pengével olyan pontosan döfsz, ahogy kettővel sosem tudnál."
       }
     },
     "9": {
       "name": "Forgószél",
-      "effect": "Egy ellenfél megtámadásakor az összes szomszédos ellenséget ingyen támadod. A körülötted lévő mezők közül legalább 5 egymást követő mezőnek járhatónak kell lennie. A foglalt mezők is számítanak. Oldalba támadáskor és visszavonulás közbeni támadáskor is működik.",
-      "lore": "Vinyamar védelmében Turgon acélforgatagként tartotta távol a köréje záruló ellenséget. A noldák legnagyobb harcosai minden irányba halálos ívben sújtottak le pengéjükkel.",
+      "effect": "Amikor megtámadsz egy ellenfelet, ugyanabban a körben az összes többi melletted álló ellenségre is lecsapsz. Ehhez legalább 5 egymást követő járható mező kell körülötted. A foglalt mezők is számítanak. Oldalba támadás és Rendezett visszavonulás közben is működik.",
+      "lore": "Vinyamar védelmében, midőn mindenfelől rátört az ellenség, Turgon maga volt a száguldó acélforgatag. A noldák legjobbjai egymagukban is távol tartották a köréjük záruló sereget, olyan halálos íveket írt le körülöttük a kardjuk.",
       "emberfall": {
-        "lore": "A szűk alagúttal szemben a tágas szerelőpihenőn elférsz. Megperdülsz, és egyetlen folyamatos lendülettel siklik át pengéd a körülötted állók védelmén."
+        "lore": "A szűk alagútból a széles lépcsőpihenőre érve végre van helyed a kardodhoz. Sarkon perdülsz, és egyetlen lendülettel sorra áttöröd a köréd gyűlt ellenfelek védelmét."
       }
     },
     "10": {
       "name": "Ellenőrzött terület",
-      "effect": "Ha az előző körödben nem mozogtál, ingyen megtámadod a veled szomszédos két mező között mozgó ellenfelet.",
-      "lore": "Maedhros szövetségének kapitányai olyan tekintéllyel állták a sarat, hogy közelükben egy ellenség sem mert szabadon mozogni. Az éber nolda kapitány pengéje gyors, súlyos csapással büntette Morgoth minden szolgáját, aki megpróbált elsurranni mellette.",
+      "effect": "Ha az előző körödben nem mozogtál, soron kívül lecsapsz arra az ellenfélre, aki az egyik melletted lévő mezőről egy másik, szintén veled szomszédos mezőre lép.",
+      "lore": "Maedhros szövetségének kapitányai úgy megvetették a lábukat a csatatéren, hogy közelükben egy ellenség sem mert szabadon mozogni. Ha Morgoth valamelyik szolgája mégis el akart surranni egy éber nolda kapitány mellett, nyomban lesújtott rá a penge.",
       "emberfall": {
         "lore": "Az elágazásnál megveted a lábad, és figyeled, merre tart az ellenfél. Aki megpróbál elhaladni melletted, arra lecsapsz."
       }
     },
     "11": {
       "name": "Lesújtás",
-      "effect": "Az első közelharci támadás kétkezes fegyverrel maximális sebzést okoz. Utána egy körig erőt gyűjtesz.",
-      "lore": "Gondolin szökőkútjainál Ecthelion minden erejét egyetlen halálos csapásba gyűjtve sújtott le Gothmogra, a balrogok urára. Te is két kézzel ragadsz hatalmas fegyvert, hogy egyetlen csapással szétzúzhasd a pajzsokat és megtörhesd a legnagyobb ellenségek akaratát is.",
+      "effect": "Kétkezes fegyverrel az első közelharci támadásod a lehető legnagyobb sebzést okozza. Utána egy körig erőt kell gyűjtened.",
+      "lore": "Gondolin szökőkútjainál így mérte Ecthelion a halálos csapást Gothmogra, a balrogok urára. Két kézre fogod súlyos fegyveredet, s minden erődet egyetlen ütésbe adod. Pajzs is törik alatta, a leghatalmasabb ellenfél akarata is megtörhet.",
       "emberfall": {
-        "lore": "A cölöpverők ütemében két kézzel fogott fegyveredet teljes erővel csapod le, majd erőt gyűjtesz, mielőtt újra felemelnéd."
+        "lore": "A cölöpverők teljes erejükből sújtanak le, aztán szusszannak egyet, mielőtt újra emelnének. Ebben a kimért ütemben forgatod két kézre fogott fegyveredet."
       }
     },
     "12": {
       "name": "Kétfegyveres harc",
-      "effect": "A másik kezedben tartott egykezes fegyverrel még egyet támadhatsz -3 Erő és Ügyesség mellett.",
-      "lore": "Fëanor ikerfiai, Amrod és Amras Ossiriand vadászatain két pengét forgattak, ritka mesterség volt ez az eldák közt. A másik kézzel való támadáshoz ügyesség kellett, a két penge egyidejű irányításához erő a harc forgatagában is.",
+      "effect": "Ha a másik kezedbe is egykezes fegyvert fogsz, azzal is támadhatsz egyet. Ennél a támadásnál Erőd és Ügyességed egyaránt -3 módosítót kap.",
+      "lore": "Fëanor ikerfiai, Amrod és Amras két pengét forgattak Ossiriand vadászatain. Ritka tudomány volt ez az eldák közt. Ügyesség kellett hozzá, hogy a gyengébb kéz is biztosan sújtson le, s erő, hogy a harc forgatagában mindkét penge engedelmeskedjék.",
       "emberfall": {
-        "lore": "A két rövid fegyver távolságát külön méred fel, de az ütemük közös. Gyengébb kezedet arra tanítod, hogy rést találjon, míg az erősebb leköti ellenfeledet."
+        "lore": "Más-más távolságból ér célba a két rövid fegyver, mégis egy ütemre kell járniuk. Gyengébb kezedet arra szoktatod, hogy keresse a rést, amíg az erősebb leköti ellenfeledet."
       }
     },
     "13": {
       "name": "Gyors támadás",
-      "effect": "Egy további közelharci támadás -3 Erő és Ügyesség mellett. A következő cselekvésedig az aktív közelharci fegyver első cseréje másik közelharci fegyverre ingyenes.",
-      "lore": "Gondolin elestekor Glorfindel könnyebb csapások olyan záporával támadt a balrogra, hogy halandó szem nem követhette. A gyors vágásokért minden egyes csapás erejéből engedni kell.",
+      "effect": "Még egyet támadhatsz közelharcban, de Erőd és Ügyességed egyaránt -3 módosítót kap. A következő cselekvésedig az első fegyverváltás nem kerül időbe, ha közelharci fegyverről másik közelharci fegyverre váltasz.",
+      "lore": "Gondolin elestekor Glorfindel úgy rontott a balrogra, hogy kardja járását halandó szem nem követhette. Az efféle gyorsaságnak ára van. Aki vágások záporát zúdítja ellenfelére, annak minden egyes csapás erejéből engednie kell.",
       "emberfall": {
-        "lore": "Nem próbálsz minden összecsapást egyetlen nagy ütéssel eldönteni. Rövid vágásokkal a ritmust tartva újra sújthatsz vagy fegyvert válthatsz."
+        "lore": "Már nem akarsz minden összecsapást egyetlen nagy ütéssel eldönteni. A rövid vágás után mindjárt újra sújthatsz, s még a fegyverváltás sem zökkent ki az ütemből."
       }
     },
     "14": {
       "name": "Erő",
       "effect": "+1 Erő.",
-      "lore": "Tested úgy erősödik, mint Fëanor fiaié, akik Tirion csarnokaiban, a Két Fa fényénél fogadtak törhetetlen esküt. Inaikat a Beleriandban vívott háborúk hosszú korszakai edzették meg.",
+      "lore": "Úgy erősödsz meg, mint Fëanor fiai, akik Tirion csarnokaiban, a Két Fa fényénél szeghetetlen esküt tettek. Inaikat a Beleriandban vívott háborúk hosszú korszakai edzették meg.",
       "emberfall": {
-        "lore": "A nedves kötelek húzása és a beszorult zsiliprudak emelése egész testedet megedzette. A sok munka ma már minden nehéz mozdulatodhoz biztosabb alapot ad."
+        "lore": "Sokáig húztad a víztől nehéz kötelet, emelgetted a beszorult zsiliprudakat. Már nemcsak a szorításod erősebb. Egész testedben érzed a munka hasznát, valahányszor nagyot kell erőlködnöd."
       }
     },
     "15": {
       "name": "Őrszem",
-      "effect": "Ha a Közelharc alapértéke magasabb az Íjászaténál, a különbség fele hozzáadódik az Íjászathoz. Sokoldalúsággal ehelyett a Közelharc alapértékének harmada jár, felfelé kerekítve. Az alapérték csak a befektetett pontokat jelenti, tulajdonságok és bónuszok nélkül. A következő cselekvésedig az első váltás aktív közelharci fegyverről íjra ingyenes. Dobással közelharci fegyver és dobófegyver, illetve két közelharci fegyver között is válthatsz. Sokoldalúsággal két közelharci fegyver vagy két íj között is.",
-      "lore": "Doriath határőrei íjjal és karddal járták Melian Övének árnyas erdőszéleit. Kapitányuk, Erősíjú Beleg karddal is éppoly halálos volt, mint nagy íjával. A közelharc acélcsattogásában edződött kéz az íjhúron sem remeg. Az ellenfél minden mozdulatát olvasó szem éppoly biztosan vezeti a nyílvesszőt, mint a kardot.",
+      "effect": "Ha a Közelharc alapértéke magasabb az Íjászaténál, az Íjászatodhoz hozzáadódik a különbség lefelé kerekített fele. Ha a Sokoldalúság is aktív, ehelyett a Közelharc alapértékének harmada jár, felfelé kerekítve. Csak a készségekre költött pontok számítanak, a tulajdonságok és más bónuszok nem. A következő cselekvésedig az első fegyverváltás nem kerül időbe, ha közelharci fegyverről íjra váltasz. Dobással közelharci fegyver és dobófegyver, illetve két közelharci fegyver között is válthatsz így. Sokoldalúsággal két közelharci fegyver vagy két íj között is.",
+      "lore": "Doriath határőrei íjjal és karddal járták az árnyas erdőszélt Melian Öve mentén. Kapitányuk, Erősíjú Beleg karddal is éppoly halálos volt, mint hatalmas íjával. A közelharc acélcsattogásában edződött kéz az íjhúron sem remeg. A szem, mely az ellenfél minden mozdulatából olvas, éppoly biztosan vezeti a nyílvesszőt, mint a kardot.",
       "emberfall": {
-        "lore": "A fal őre nem döntheti el, hogy a veszély eléri-e a falat vagy távol marad. A karddal és íjjal végzett gyakorlás révén a közelharcban tanultak a távoli lövést is segítik."
+        "lore": "Az őrszem nem tudhatja előre, hogy a fal tövében vagy messze odakint kell-e feltartóztatnia az ellenséget. Aki íjjal is, karddal is gyakorol, annak messzire célozva is hasznára válik, amit közelharcban tanult."
       }
     },
     "16": {
       "name": "Erődobás",
-      "effect": "Ha egy kört közelharci fegyvered előkészítésével vagy várakozással töltöttél, az ütéssel együtt lándzsát vagy kézifejszét is dobhatsz a fegyverövről a szomszédos ellenfélre. A két támadás külön dobást kap a Kitérés ellen. A találatok sebzése összeadódik, majd a védelemre csak egyszer kell dobni. A közelharci fegyvered aktív marad.",
-      "lore": "Készen tartod pengédet, másik kezedben pedig hajításra emelt lándzsát vagy baltát tartasz. Abban a pillanatban sújtasz le, amikor elhajítod a fegyvert. A két csapás egyszerre éri az ellenfelet, mielőtt az egyik kivédése után a másik ellen fordulhatna.",
+      "effect": "Ha egy kört közelharci fegyvered előkészítésével vagy várakozással töltöttél, a csapással egy időben lándzsát vagy kézifejszét is hajíthatsz a fegyverövedről a szomszédos ellenfélre. A két támadásra külön-külön dobsz a Kitérés ellen. A találatok sebzése összeadódik, majd a védelemre csak egyszer kell dobni. A közelharci fegyvered aktív marad.",
+      "lore": "Pengéd készen áll, másik kezedben hajításra emelt lándzsa vagy balta. Abban a pillanatban sújtasz le, amikor elhajítod a fegyvert. A két csapás egyszerre éri az ellenfelet. Mire az egyiket hárítaná, a másik már célba is ért.",
       "emberfall": {
-        "lore": "Egyik kezedben készen tartod a közelharci fegyvert, a másikban kiegyensúlyozod a hajításra szántat. A dobás és a csapás egyszerre ér célba, így az ellenfélnek egyszerre kell védekeznie mindkettő ellen."
+        "lore": "Egyik kezedben készen tartod a közelharci fegyvert, a másikkal kitapintod, hol a legjobb megfogni a dobófegyvert. A hajítás és az ütés egy időben ér célba. Próbálja csak kivédeni mindkettőt!"
       }
     },
     "20": {
-      "name": "Megfutamítás",
-      "effect": "+5 Ügyesség menekülő szörnyekre leadott lövéseknél.",
+      "name": "Üldöző lövés",
+      "effect": "+5 Ügyesség, ha menekülő szörnyre lősz.",
       "lore": "A Dagor Aglareb, a Dicsőséges Csata után Morgoth ork szolgái megfutamodtak. Angrod és Aegnor dorthonioni íjászai halálos nyílzáporral üldözték őket. A menekülő ellenfél könnyű célpont a gyakorlott szemnek.",
       "emberfall": {
-        "lore": "A menekülő minden sietős lépése elárulja, merre vezesd az íjat. A mozgását követed, nem oda célzol, ahonnan már elfutott."
+        "lore": "A menekülő minden sietős lépésével elárulja, merre fut tovább. Íjaddal követed a mozgását, s oda célzol, ahová a következő lépéssel ér."
       }
     },
     "21": {
@@ -151,47 +151,47 @@
       "effect": "A '-' billentyűvel +3-ig javíthatod a nyilakat az elő- és utótagok módosítása nélkül (nyilanként egy kör). Fáklyából 3, varázsbotból 6 nyilat faraghatsz. A tegezen kívüli nyilak 20%-kal kevesebb helyet foglalnak a hátizsákban.",
       "lore": "Ossiriand zöldtündéi, a laiquendik kiváló nyilaikról voltak híresek. Erdeik egyenes rostú nyír- és kőrisfájából türelmes gonddal faragtak vesszőket, majd a Gelion partján gyűjtött tollakkal látták el őket.",
       "emberfall": {
-        "lore": "Ha kiürült a tegezük, a felmentőcsapatok nem várhattak mindig az utánpótlást hozó szekérre. Te is tudsz közönséges faeszközökből nyílvesszőt faragni és úgy javítani a nyilakon, hogy megmaradjon a korábbi kezelés hatása."
+        "lore": "Ha kiürült a tegezük, a felmentőcsapatok nem várhatták meg, míg befut a következő szekér. Te is tudsz közönséges faeszközökből vesszőt faragni, s úgy javítani a nyílon, hogy kár ne essék a rajta végzett korábbi munkában."
       }
     },
     "22": {
       "name": "Közvetlen lövés",
-      "effect": "Ha szomszédos szörnyre lősz, a célpont nem kap alkalmi támadást. Más szomszédos, éber ellenfelek továbbra is támadhatnak. Rövidíjjal együtt kerek pajzsot is használhatsz.",
-      "lore": "Amikor Nogrod törpjei Menegrothra törtek, az Ezer Barlang szűk járataiban a tünde íjászok megtanulták, hogyan lőjenek közvetlen közelről is gyorsabban, mint ahogy a rájuk rontó ellenfél lesújt.",
+      "effect": "Ha melletted álló szörnyre lősz, az nem élhet alkalmi támadással. A többi melletted álló éber ellenfél továbbra is lecsaphat rád. Rövidíj mellett kerek pajzsot is használhatsz.",
+      "lore": "Amikor Nogrod törpjei Menegrothra törtek, az Ezer Barlang szűk járataiban a tünde íjászoknak karnyújtásnyiról kellett lőniük. Mire a rájuk rontó ellenség lesújthatott volna, már röpült is a nyíl.",
       "emberfall": {
-        "lore": "A komp zsúfolt fedélzetén gyakran veszélyesebb leengedni az íjat, mint lőni. Megtanulsz közelről lőni, íjad mellett készen tartva egy kis pajzsot."
+        "lore": "A komp zsúfolt fedélzetén gyakran veszélyesebb leengedni az íjat, mint lőni. Megtanulsz egészen közelről is célba találni, s közben kis pajzsodat is készen tartod."
       }
     },
     "23": {
       "name": "Átütés",
       "effect": "Ha az ellenség páncélja a nyíl teljes sebzését felfogná, pontosan 5 pontot sebzel.",
-      "lore": "Hithlum íjászai még Angband uruk-hai harcosainak vaspáncélján is megtalálták a legvékonyabb illesztést. Aki tudja, hová célozzon, minden sodronyingen talál rést és minden vértlemezen varratot. Az ilyen nyilak ellen a vas sem védett.",
+      "lore": "Hithlum éles szemű íjászai minden vérten meglelték a gyenge pontot. Még Angband vasba öltözött uruk-hai harcosait sem óvta meg páncéljuk az ilyen nyilaktól. Mert minden sodronyingen van rés, minden lemezen illesztés, csak tudni kell, hová célozzon az ember.",
       "emberfall": {
-        "lore": "A szilárd páncél merev illesztéseit célzod, mert azok akkor is továbbítják a nyílvessző ütését, ha a hegye nem jut át."
+        "lore": "A vért merev illesztéseit veszed célba. Aki a páncélt viseli, akkor is megérzi a nyíl ütését, ha a hegye nem hatol át a vason."
       }
     },
     "24": {
       "name": "Rajtaütés",
-      "effect": "Egy további kritikus sebzéskocka, ha nyíllal gyanútlan vagy alvó szörnyet találsz el.",
-      "lore": "Melian Övén belül Thingol határőreinek íjászai ősi bükkök gyökerei közt vagy mohás kövek mögött rejtőztek. Mozdulatlanul várták, míg a gyanútlan ellenség közel ért, majd mintha maga az erdő lőtt volna, nyilak röpültek elő.",
+      "effect": "Ha nyíllal gyanútlan vagy alvó szörnyet találsz el, a kritikus sebzésre eggyel több kockával dobsz.",
+      "lore": "Melian Övén belül Thingol határőreinek íjászai ősi bükkök gyökerei közt vagy mohás kövek mögött rejtőztek. Moccanatlanul vártak, míg a gyanútlan ellenség közel nem ért. Akkor aztán röpültek a nyilak, mintha maga az erdő lőtt volna.",
       "emberfall": {
         "lore": "Amíg célpontod alszik vagy gyanútlanul mozog, van időd olyan sebezhető pontot keresni, amelyet sietve elvétenél."
       }
     },
     "25": {
       "name": "Sokoldalúság",
-      "effect": "Ha az Íjászat alapértéke magasabb a Közelharcénál, a különbség fele hozzáadódik a Közelharchoz. Őrszemmel ehelyett az Íjászat alapértékének harmada jár, felfelé kerekítve. Az alapérték csak a befektetett pontokat jelenti, tulajdonságok és bónuszok nélkül. A következő cselekvésedig az első váltás aktív íjról közelharci fegyverre ingyenes. Dobással íj és dobófegyver, illetve két íj között is válthatsz. Őrszemmel két közelharci fegyver vagy két íj között is.",
+      "effect": "Ha az Íjászat alapértéke magasabb a Közelharcénál, a Közelharcodhoz hozzáadódik a különbség lefelé kerekített fele. Ha az Őrszem is aktív, ehelyett az Íjászat alapértékének harmada jár, felfelé kerekítve. Csak a készségekre költött pontok számítanak, a tulajdonságok és más bónuszok nem. A következő cselekvésedig az első fegyverváltás nem kerül időbe, ha íjról közelharci fegyverre váltasz. Dobással íj és dobófegyver, illetve két íj között is válthatsz így. Őrszemmel két közelharci fegyver vagy két íj között is.",
       "lore": "Nargothrond erdeiben Túrin Turambar Beleg íját és Gurthangot, a fekete kardot hordta. Éles szeme mindkettőt szolgálta. Az Első Kor legnagyobb harcosai egyetlen fegyvert sem becsültek le. Az íjászatban szerzett jártasságuk kardforgató karjukat is biztosabbá tette.",
       "emberfall": {
-        "lore": "Miközben az íj irányzékán át figyeled a mozgást, a kardhoz is szükséges távolságérzéked fejlődik. Ezt fegyverváltáskor is kamatoztatod, már közeledés közben kardot rántasz."
+        "lore": "Aki az íj irányzékán át figyeli a mozgó célpontot, karddal a kezében is jól méri fel a távolságot. Már közeledés közben tudod, mikor ránts pengét."
       }
     },
     "26": {
-      "name": "Bénító lövés",
-      "effect": "A kritikus találatok átmenetileg lassíthatják a szörnyeket (a kritikus találat szintje a szörny Akarata ellen).",
-      "lore": "A Dagor-nuin-Giliathban, a Csillagok alatti Csatában Fëanor serege először rontott Morgoth hadaira. Az íjászok lábat és inat céloztak. A sántikálva lelassuló ellenfelek könnyű prédái lettek a nyomukban érkező kardforgatóknak.",
+      "name": "Lassító lövés",
+      "effect": "Kritikus találattal átmenetileg lelassíthatod a szörnyet. A próbán a találat szintje számít a szörny Akaratával szemben.",
+      "lore": "A Dagor-nuin-Giliathban, a Csillagok alatti Csatában rontott először Fëanor serege Morgoth hadaira. Az íjászok lábat és inat céloztak. A sántikáló ellenség már könnyű prédája volt a nyomukban érkező kardforgatóknak.",
       "emberfall": {
-        "lore": "A kőfejtő vadászai megfigyelték, mely ízületek tartják a lények testsúlyát. Úgy célzol, hogy nyilad megakassza a következő lépést. Így a seb le is lassíthatja üldöződet."
+        "lore": "A kőfejtő vadászai jól ismerték a vad súlyát hordó ízületeket. Úgy ereszted el a nyilat, hogy üldöződnek már a következő lépés is nehezére essék."
       }
     },
     "27": {
@@ -199,23 +199,23 @@
       "effect": "Ha nyíllal ölsz meg egy ellenséget, a következő körödben a nyilaid kétszeres sebzést okoznak.",
       "lore": "A Dagor Aglarebben a noldák íjászai szakadatlan nyílzáporral törték meg az orkok hadát. Minden elesett ellenfél után még vadabbul, félelmetes gyorsasággal feszítették meg és engedték el az íjhúrt.",
       "emberfall": {
-        "lore": "Amikor a célpont elesik, szabaddá válik a kilátás, és már biztosan tudod a távolságot. Ezt a pillanatot kihasználva szokatlan erővel lövöd ki a következő nyilat."
+        "lore": "Ahogy célpontod elesik, szabaddá válik előtted a tér. Most már pontosan ismered a lőtávot. Még ebben a pillanatban teljes erőből megfeszíted az íjat, és útjára engeded a következő nyilat."
       }
     },
     "28": {
       "name": "Ügyesség",
       "effect": "+1 Ügyesség.",
-      "lore": "Olyan fürge és biztos a kezed, mint a noldák nagy íjászaié. Amanban, a Két Fa fényénél gyakoroltak, ott tanulták meg ujjaik az íjhúr dalát.",
+      "lore": "Olyan fürge és biztos a kezed, mint a noldák nagy íjászaié. Amanban, a Két Fa fényénél gyakoroltak. Ott tanulták meg ujjaik az íjhúr dalát.",
       "emberfall": {
         "lore": "Órákig lőttél mozgó célra, s most már ösztönösen igazítasz a célzáson. A kezed akkor is biztos marad, ha leteszed az íjat."
       }
     },
     "29": {
       "name": "Portyázás",
-      "effect": "Ha az előző körödben mozogtál, és csak könnyű páncélt viselsz, az íjlövés fél körbe kerül. A következő cselekvésedig az aktív íj első cseréje másik íjra ingyenes.",
+      "effect": "Ha az előző körödben mozogtál, és csak könnyű páncélt viselsz, az íjlövés fél körbe kerül. A következő cselekvésedig az első fegyverváltás nem kerül időbe, ha íjról íjra váltasz.",
       "lore": "Dorthonion könnyű vértű íjászai fürgén mozogtak a csatamezőn. A túlerő elől hátrálva minden lépéssel éppen elég időt nyertek, hogy visszafordulva újabb nyilat lőjenek ki.",
       "emberfall": {
-        "lore": "A nyílt túlfolyókon a felderítő nem állhat le hosszan harcolni. Lépés közben beállítod az íjat, talajt érve már lősz is, és felkészülsz a következő lépésre."
+        "lore": "A nyílt túlfolyókon átkelő felderítőnek nincs ideje megállni és hosszan csatázni. Lépés közben célzol, s mire a lábad földet ér, már lősz is, és lendülsz tovább."
       }
     },
     "40": {
@@ -223,7 +223,7 @@
       "effect": "+3 Kitérés, ha az előző körödben mozogtál. Csak könnyű páncélban működik.",
       "lore": "Úgy térsz ki a csapások elől, mint a laiquendik Ossiriand árnyas erdeiben. A zöldtündék úgy suhantak lassúbb ellenfeleik csapásai között, mint szél a lombban. Sosem álltak meg annyi időre, hogy penge vagy karom érje őket. Nehéz páncél alatt elvész az efféle kecsesség.",
       "emberfall": {
-        "lore": "A gyakorlóállvány lazán függő lapjai szabálytalan időközönként lendülnek ki. Megtanulod folyamatosan áthelyezni testsúlyodat, így az ütés már csak a hűlt helyedet éri."
+        "lore": "A gyakorlóállványról lazán lelógó lemezek hol előbb, hol később lendülnek ki. Megtanulod szüntelenül egyik lábadról a másikra helyezni a súlyodat. Az ütés már csak a hűlt helyedet éri."
       }
     },
     "41": {
@@ -231,23 +231,23 @@
       "effect": "A pajzsod kétszer annyi védelmet ad, ha az előző körödben nem mozogtál.",
       "lore": "Úgy hárítod a csapásokat, ahogy a falathrim pajzsosai tartották magukat Falas kikötőiben az ellenség hullámaival szemben. Círdan népe megtanulta megvetni a lábát és vasfallá zárni pajzsait. Rendíthetetlen elszántsággal fogták fel Morgoth szolgáinak csapásait.",
       "emberfall": {
-        "lore": "A pajzs addig bírja a tömeg nyomását, amíg mögötte szilárdan állsz. Nem lendíted minden ütés után ide-oda, hanem kitámasztod, hogy ránehezedhessen a teher."
+        "lore": "A pajzs addig bírja a rohamozó tömeg nyomását, amíg mögötte szilárdan állsz. Megveted a lábad, és kitámasztod a pajzsot. Jöhetnek a csapások, nem kell mindegyik elé külön odakapnod."
       }
     },
     "42": {
       "name": "Hárítás",
-      "effect": "Megduplázza az elsődleges közelharci fegyvered Kitérés-bónuszát.",
-      "lore": "Úgy hárítasz, mint a noldák kardmesterei, akik a Sötétedés előtt Tirion gyakorlócsarnokaiban csiszolták tudásukat. Támadni is tudtak a pengével, de pajzsként is forgatták, gyakorlott könnyedséggel fogták fel és térítették el az ellenség acélját.",
+      "effect": "Az elsődleges közelharci fegyvered kétszer akkora bónuszt ad a Kitéréshez.",
+      "lore": "Úgy hárítasz, mint a noldák kardmesterei, akik a Sötétedés előtt Tirion gyakorlócsarnokaiban csiszolták tudásukat. Kardjuk pajzsul is szolgált. Gyakorlott könnyedséggel fogták fel és térítették el vele az ellenség acélját.",
       "emberfall": {
         "lore": "Megtanulod azokat az apró mozdulatokat, amelyekkel eltérítheted a tested felé tartó pengét. A jól tartott fegyver egyszerre véd és ad alkalmat a támadásra."
       }
     },
     "43": {
       "name": "Harc túlerő ellen",
-      "effect": "Megfelezi az ellenfelek körbekerítésért járó bónuszát.",
-      "lore": "A Nirnaeth Arnoediad, a Megszámlálhatatlan Könnyek Csatája során mindenfelől szorongatta őket az ellenség. A szörnyű nap veteránjai megtanultak a tömegben mozogni és küzdeni, s a szűk helyet is az őket körülzárók ellen fordították.",
+      "effect": "Az ellenfelek feleakkora bónuszt kapnak azért, hogy körülvesznek.",
+      "lore": "A Nirnaeth Arnoediad, a Megszámlálhatatlan Könnyek Csatája idején mindenfelől ellenség szorongatta a harcosokat. Akik megérték e szörnyű nap végét, megtanulták, hogyan mozogjanak és vívjanak a tolongásban, s hogyan fordítsák a szűk helyet is az őket körülzárók ellen.",
       "emberfall": {
-        "lore": "A tolongó tömeg nem tud egy emberként mozogni. Az egyik támadót a másik útjába terelve csökkented az ellenfeleid létszámfölényéből adódó előnyt."
+        "lore": "A tolongó tömeg nem tud egy emberként mozogni. Úgy helyezkedsz, hogy az egyik támadó a másik útjában legyen. Hiába vesznek körül, így kevesebben férnek hozzád."
       }
     },
     "44": {
@@ -255,21 +255,21 @@
       "effect": "Átugorhatsz szakadékokat és csapdákat, ha az előző körödben feléjük mozogtál. Fészkelőhelyeket és hálókat nem ugorhatsz át.",
       "lore": "Beren a Dagor Bragollach után Dorthonionból menekülve nekifutásból szökellt át a tátongó szakadékokon. A fürge harcos így olyan akadályokat és veszedelmeket is átugorhat, amelyek az óvatosabbat csapdába ejtenék. Pusztán bátorsággal azonban nem minden akadály győzhető le.",
       "emberfall": {
-        "lore": "A tört járópallókon a szerelők már a perem előtt felmérték az ugrás hosszát. Jól előkészített lépéssel átugorhatod a veszélyt, ahelyett hogy belelépnél."
+        "lore": "A leszakadt járópallókon a szerelők már messziről felmérték, mekkorát kell ugrani. Ha jól méred ki a lépést, lendületből átjutsz ott, ahol más a mélybe lépne."
       }
     },
     "45": {
       "name": "Vágta",
-      "effect": "Felgyorsulsz, ha nagyjából egy irányba futsz. Csak könnyű páncélban legalább 3, egyébként legalább 4 mezőt kell így megtenned.",
-      "lore": "Beleriand hírvivői pihenés nélkül futottak Hithlumból Nargothrondba, lépésről lépésre gyorsabban. Amint nyílt terepen ritmust találtak a lépteik, az Elsőszülöttek fáradhatatlan gyorsaságával haladtak.",
+      "effect": "Ha nagyjából egy irányba futsz, felgyorsulsz. Ehhez könnyű páncélban legalább 3, egyébként legalább 4 mezőt kell megtenned.",
+      "lore": "Beleriand hírvivői pihenés nélkül futottak Hithlumból Nargothrondba. Amint a nyílt terepen ráleltek a futás ütemére, minden lépéssel gyorsabban szálltak, fáradhatatlanul, mint csak az Elsőszülöttek tudnak.",
       "emberfall": {
         "lore": "A nyílt úton egyik lépés a másik vonalát követi, s az egyenletes ritmus futássá gyorsul. Így messze lehagyod azt, aki újra meg újra kapkodva indul neki."
       }
     },
     "46": {
       "name": "Oldalba támadás",
-      "effect": "Az ellenféllel szomszédos két mező között lépve ingyen megtámadod. Csak könnyű páncélban működik.",
-      "lore": "Úgy kerülsz az ellenfél oldalába, mint Túrin bujdosói, amikor Doriathtól nyugatra, a vadonban lest vetettek. Körbejárták az ellenséget, kijátszották az őrség éberségét, és onnan csaptak le, ahonnan a legkevésbé várták.",
+      "effect": "Ha az ellenfél mellett úgy lépsz egyet, hogy továbbra is közvetlenül mellette maradsz, soron kívül megtámadod. Csak könnyű páncélban működik.",
+      "lore": "Úgy kerülsz az ellenfél oldalába, mint Túrin bujdosói, amikor Doriathtól nyugatra, a vadonban lest vetettek. Körbejárták az ellenséget, megkerülték a védelmét, és onnan csaptak le, ahonnan a legkevésbé várták.",
       "emberfall": {
         "lore": "Hátrálás helyett oldalra lépsz az ellenfél előtt. Könnyű felszerelésben a penge a lépéseddel egyszerre válthat irányt."
       }
@@ -277,23 +277,23 @@
     "47": {
       "name": "Nehézpáncél-viselés",
       "effect": "[Xd1] további védelem csak fizikai sebzés ellen, elemi támadások ellen nem. X = a páncél teljes súlya / 15 font. +1 Kitérés sodronyvértben vagy láncingben.",
-      "lore": "A noldákkal szövetséges kék-hegységi törpök nem görnyedtek meg Belegost nagy műhelyeinek sodrony- és lemezvértjeiben, súlyukból védőfalat emeltek.",
+      "lore": "A noldák szövetségesei, a Kék-hegység törpjei Belegost nagy műhelyeiben kovácsolt sodrony- és lemezvértben vonultak hadba. Híre járt, hogy a legsúlyosabb vértben is egyenes derékkal küzdenek, s maga a páncél roppant súlya szolgál nekik oltalmul.",
       "emberfall": {
         "lore": "A páncélkovácsok megtanították az őröket a legerősebb lemezekkel fogadni a csapást úgy, hogy fordulni is tudjanak. Így a páncél súlya nem puszta teher, hanem oltalom is."
       }
     },
     "48": {
       "name": "Visszavágás",
-      "effect": "Fordulónként egyszer ingyen visszatámadhatsz, ha ellenfelednek legalább 10 + a fegyvered fontban mért, felfelé kerekített súlya hiányzott a találathoz.",
+      "effect": "Körönként egyszer soron kívül visszavághatsz, ha az ellenfél támadása elég nagy különbséggel célt téveszt. A szükséges különbséghez adj 10-et a fegyvered fontban mért, felfelé kerekített súlyához.",
       "lore": "Angband ostroma idején a síkságon vívott párviadalaiban Fingon nagykirály minden elhibázott csapásra villámgyors döféssel felelt. Ehhez türelem és éles szem kell. Meg kell várni, míg az ellenfél fegyvere túl messzire lendül.",
       "emberfall": {
-        "lore": "Kivárod, míg a célt tévesztő fegyver túl messzire lendül, s a nyílt résen át válaszolsz."
+        "lore": "Ha a csapás célt téveszt, a messzire lendülő fegyver egy pillanatig védtelenül hagyja gazdáját. Ezt a pillanatot várod, s már döfsz is a résbe."
       }
     },
     "49": {
       "name": "Rendezett visszavonulás",
-      "effect": "Ha az előző fordulóban nem mozogtál, ingyen megtámadod az ellenfelet, amikor ellépsz tőle.",
-      "lore": "Gondolin elestekor Turgon kapitányai rendezett sorokban vezették vissza az utóvédet. Hátralépés előtt minden harcos megfordult, és egy búcsúcsapással időt nyert.",
+      "effect": "Ha az előző körödben nem mozogtál, most soron kívül megtámadod az ellenfelet, amikor ellépsz mellőle.",
+      "lore": "Gondolin elestekor Turgon kapitányai rendezett sorokban vonták vissza az utóvédet. Minden harcos szembefordult üldözőivel, s még egyszer odasújtott, mielőtt hátrált egy lépést. Így nyertek időt fegyelmezett dacukkal.",
       "emberfall": {
         "lore": "A járat védelméhez olykor át kell engedned néhány lábnyi teret. Megveted a lábad, amíg támadásra nem bírod az ellenfelet, majd hátralépve még egyszer lesújtasz."
       }
@@ -301,57 +301,57 @@
     "50": {
       "name": "Ügyesség",
       "effect": "+1 Ügyesség.",
-      "lore": "Neldoreth csillagai alatt Lúthien olyan könnyedén táncolt, ahogy az Esgalduin vize siklik. Sem halandó, sem tünde nem vetekedhetett a csillagfényes tisztáson táncoló leány kecsességével.",
+      "lore": "Olyan könnyű a lépted, mint Lúthiené, mikor Neldoreth csillagfényes tisztásain táncolt. Minden mozdulata úgy siklott, mint az Esgalduin vize. Kecsességében sem halandó, sem tünde nem vetekedhetett vele.",
       "emberfall": {
-        "lore": "A keskeny síneken végzett gyakorlatoktól lépteid gyorsak és biztosak lettek. Amint döntesz, tested kevesebb fölösleges mozdulattal követi elhatározásodat."
+        "lore": "A keskeny síneken egyensúlyozva gyors és biztos lett a lépted. Alig határozod el, merre indulsz, a lábad már visz is, egyetlen fölösleges mozdulat nélkül."
       }
     },
     "60": {
       "name": "Álcázás",
-      "effect": "Az ébren lévő, gyanútlan ellenségek feleakkora bónuszt kapnak a felfedezésedre, ha a látóterükben vagy.",
-      "lore": "Beren és Lúthien Draugluin, a farkasember és Thuringwethil, a vérszívó denevér alakjában lopózott Angbandba. A rejtőzés mestere még éber ellenség között is képes úgy beleolvadni a környezetébe, hogy a figyelmetlen szem észre sem veszi.",
+      "effect": "Ha egy ébren lévő, de gyanútlan ellenség látóterébe kerülsz, az csak feleakkora bónuszt kap az észlelésedhez.",
+      "lore": "Beren Draugluin, a vérfarkas bőrét öltötte magára, Lúthien pedig Thuringwethil, a vérszívó denevér képében lopózott vele Angbandba. A rejtőzés mestere az éber ellenség közt is úgy elvegyül, hogy a figyelmetlen szem átsiklik rajta.",
       "emberfall": {
-        "lore": "Az alsó üzemekben a szorgos munkás sehol sem kelt feltűnést. Ha leplezed a sietségedet és beleolvadsz a környezetedbe, a figyelmetlen őr is annak néz."
+        "lore": "Az alsó üzemekben szinte mindenütt helye van egy buzgó munkásnak. Leplezd a sietségedet, olvadj bele a környezetedbe, s a figyelmetlen őr magától is munkásnak néz."
       }
     },
     "61": {
       "name": "Orgyilkosság",
-      "effect": "A Lopakodásoddal egyenlő bónuszt kapsz a Közelharchoz a még nem riadóztatott lények és az Álcázás dalával megtévesztett szörnyek ellen.",
-      "lore": "Dorthonion felföldjén Barahir bujdosói az árnyak közül sújtottak le Morgoth szolgáira. Aki észrevétlenül közelít, kihasználhatja a meglepetés pillanatát. A lopakodva vezetett penge sokkal biztosabban talál célba, mint a nyílt harcban forgatott.",
+      "effect": "A még nem riadóztatott lények és az álcázás dalával megtévesztett szörnyek ellen annyi bónuszt kapsz a Közelharchoz, amennyi a Lopakodásod.",
+      "lore": "Dorthonion felföldjén Barahir bujdosói az árnyak közül sújtottak le Morgoth szolgáira. Aki észrevétlenül közelít, tudja, mikor érheti váratlanul az ellenfelet. Pengéje ilyenkor sokkal biztosabban talál célba, mint a nyílt harcban.",
       "emberfall": {
         "lore": "Úgy közelítesz, hogy semmi sem árulja el, melyik pillanatban kezdődik a harc. Ha ellenfeled még nem ismerte fel a veszélyt, nesztelen lépteid segítenek pontosan lesújtani."
       }
     },
     "62": {
       "name": "Kegyetlen csapás",
-      "effect": "A kritikus találatok összezavarhatják a szörnyeket (a kritikus találat szintje a szörny Akarata ellen). Ha felszerelt tárgy adja a képességet, kikapcsolva is annyira gyorsítja a minimális mélység időzítőjét, mint A mélység hívása.",
-      "lore": "Thangorodrim vermeiben Morgoth szolgái megtanulták, hogyan homályosíthatja el az elmét egyetlen seb fájdalma. Egy ideget vagy ízületet ért csapás annyira fájhat, hogy az ellenfél megtántorodik és tájékozódását veszti.",
+      "effect": "Kritikus találattal összezavarhatod a szörnyet. A próbán a találat szintje számít a szörny Akaratával szemben. Ha egy felszerelt tárgy adja a képességet, az éppúgy felgyorsítja a minimális mélység számlálóját, mint „A mélység hívása”, még akkor is, ha kikapcsolod a képességet.",
+      "lore": "Thangorodrim vermeiben Morgoth szolgái kitanulták a kínzás legsötétebb fogásait. Egyetlen jól irányzott ütés egy idegre vagy ízületre, s az ellenfél megtántorodik. A fájdalomtól azt sem tudja, hol van.",
       "emberfall": {
-        "lore": "A börtönőrök hátborzongató gonddal jegyezték fel, hol zilálja szét a fájdalom a gondolatokat. Az e tudást hordozó eszközök baljós sietségre is ösztökélhetnek."
+        "lore": "A börtönőrök iszonyú gonddal jegyezték fel, hol a legérzékenyebb a test. Tudod, hová kell sújtani, hogy a fájdalom szétzilálja az ellenfél gondolatait. De az eszközök, amelyekben ez a tudás rejlik, baljós sietségre is sarkallhatnak."
       }
     },
     "63": {
       "name": "Helycsere",
-      "effect": "Az 'X' billentyűvel helyet cserélsz egy szomszédos ellenséggel. Amíg elhaladsz mellette, ingyen támadhat.",
+      "effect": "Az 'X' billentyűvel helyet cserélhetsz egy melletted álló ellenféllel. Miközben elsurransz mellette, soron kívül rád támadhat.",
       "lore": "Maedhros határvidékének felderítői úgy siklottak el ellenfelük mellett, hogy mire az észbe kapott, már helyet cseréltek, s háttal állt nekik.",
       "emberfall": {
-        "lore": "Hátrálás helyett az ellenfél melletti rést figyeled. Merész oldalmozdulattal helyet cseréltek, de egy pillanatra karnyújtásnyira kerülsz tőle."
+        "lore": "Ahelyett, hogy meghátrálnál, az ellenfél mellett nyíló rést figyeled. Egy merész oldalra lépéssel helyet cserélhetsz vele, de közben egy pillanatra karnyújtásnyira kerülsz tőle."
       }
     },
     "64": {
       "name": "Alkalomlesés",
-      "effect": "Ingyen támadod a szomszédos ellenfelet, amikor eltávolodik tőled.",
+      "effect": "Ha egy melletted álló ellenfél eltávolodik tőled, soron kívül lecsapsz rá.",
       "lore": "Az Első Kor vadászainak pengéje utolérte Morgoth minden szolgáját, aki hátat mert fordítani nekik. Így a menekülés éppoly veszedelmes volt, mint maga a harc.",
       "emberfall": {
-        "lore": "Hátráláskor láthatóvá válik az a mozdulat, amelyet a szilárd védekezés elrejtett. Ekkor sújtasz le, mielőtt a melletted álló ellenfél kikerülne fegyvered hatósugarából."
+        "lore": "Aki hátrálni kezd, egy pillanatra rést nyit a védelmén. Még ekkor sújtasz le, amíg elér a pengéd."
       }
     },
     "65": {
       "name": "Eltűnés",
       "effect": "+10 Lopakodás az ellenség gyanújának elaltatásához, ha a látóterén kívül vagy.",
-      "lore": "A Nirnaeth Arnoediad pusztítása után Haleth népének maradéka Brethil sűrű erdeibe veszett. Mihelyt üldözőik szeme elől eltűntek, úgy megdermedtek, hogy a legélesebb szemű vadász is elvesztette a nyomukat, s felhagyott az üldözéssel.",
+      "lore": "A Nirnaeth Arnoediad pusztítása után Haleth népének maradéka Brethil erdőmélyén tűnt el. Mihelyt üldözőik szem elől tévesztették őket, úgy meglapultak, hogy a legélesebb szemű vadász is elvesztette a nyomukat, s felhagyott az üldözéssel.",
       "emberfall": {
-        "lore": "Ha már nem lát az üldöződ, megtöröd lépteid megszokott ritmusát. Ezután visszafojtott lélegzeted és mozdulatlan árnyad kétséget ébreszt benne."
+        "lore": "Amint üldöződ szem elől téveszt, megtöröd lépteid megszokott ütemét. Lélegzetedet visszafojtva állsz, árnyad sem rezdül. Ő meg már abban sem biztos, hogy erre jöttél."
       }
     },
     "66": {
@@ -359,7 +359,7 @@
       "effect": "+1 Ügyesség.",
       "lore": "A Nap első felkelte előtt, amikor az egész világot csillagfény borította, az Elsőszülöttek olyan fürgén és nesztelenül jártak az ifjú földön, mint az árnyak Beleriand ősi erdeiben.",
       "emberfall": {
-        "lore": "Begyakorlod, hová kell lépned, hogy a padló se meg ne mozduljon, se meg ne nyikorduljon. Ettől egész tested mozgása csendesebb és gyorsabb lesz."
+        "lore": "Úgy tanulsz meg lépni, hogy a padló se meg ne mozduljon, se meg ne nyikorduljon alattad. Mire megtanulod, már fürgébben is mozogsz."
       }
     },
     "80": {
@@ -367,28 +367,28 @@
       "effect": "Előfeltételek nélkül tanulhatsz haladó képességeket. Kis bónusz a tárgyak azonosításához.",
       "lore": "A Rejtett Városban, Gondolinban a bölcsek összegyűjtötték és megőrizték a noldák felhalmozott tudását. Mohón tanultak minden művészetet és tudományt, így meglátták a mások elől rejtett összefüggéseket, és gyorsan elsajátítottak új ismereteket.",
       "emberfall": {
-        "lore": "A fennmaradt műszaki leírások válság közben tanuló munkásoknak készültek. Segítségükkel gyorsan összekapcsolod az ismeretlen eljárásokat, és felismered, mire jó egy újonnan talált eszköz."
+        "lore": "A fennmaradt műszaki leírásokat olyan munkásoknak szánták, akiknek vészhelyzetben kellett kitanulniuk a mesterséget. Gyorsan meglátod az összefüggést két ismeretlen eljárás között, s egy frissen talált szerszámon is észreveszed, mi benne a hasznos."
       }
     },
     "81": {
       "name": "Összpontosított támadás",
-      "effect": "+Észlelés/2 a támadáshoz, ha az előző körödet kihagytad.",
+      "effect": "+Észlelés/2 a támadáshoz, ha az előző körödben várakoztál.",
       "lore": "Mint Ard-galen fölött a héja, az Első Kor legbölcsebb harcosai is türelmesen figyeltek támadás előtt. Egy pillanatnyi mozdulatlanságban meglátták a türelmetlen szem elől rejtett rést, s éleslátásuk halálos pontosságot adott a csapásnak.",
       "emberfall": {
-        "lore": "Mielőtt lesújtasz, megfigyeled a vállat, a lábat és a fegyver szögét. Ez a rövid szünet segít biztosabban megválasztani a következő támadást."
+        "lore": "Ha egy pillanatig kivársz, megfigyelheted, hogyan áll ellenfeled válla, hová lép, milyen szögben tartja a fegyverét. Máris biztosabban tudod, hová sújts."
       }
     },
     "82": {
       "name": "Éles érzékek",
-      "effect": "Látod azokat az ellenfeleket is, akik épp a fénykörödön kívül vannak. +5 a láthatatlan lények észrevételéhez.",
-      "lore": "A Crissaegrim csúcsairól Manwë sasai a leghalványabb árnyat is észrevették Morgoth birodalmában. Ilyen érzékekkel a fáklyafény szélén mozduló árnyat és a bűbájjal rejtőző lények halvány csillanását is észreveszed.",
+      "effect": "A fényköröd peremén épp túl lévő ellenfeleket is látod. +5 a láthatatlan lények észrevételéhez.",
+      "lore": "Manwë hatalmas sasai a Crissaegrim csúcsairól kémlelték Morgoth birodalmát. Ha ilyen élesek az érzékeid, azt is meglátod, amit más nem vesz észre. A leghalványabb árnyat a fáklyafény szélén, a bűbájjal leplezett lények derengését.",
       "emberfall": {
         "lore": "A fény határa ritkán olyan éles, mint egy tapasztalatlan őr hinné. Figyeled a peremén a mozgást és a rejtőző testet eláruló apró rezdüléseket."
       }
     },
     "83": {
       "name": "Összpontosítás",
-      "effect": "+1 támadás minden egymást követő fordulóért, amelyben ugyanazt az ellenséget támadod (legfeljebb Észlelés/2).",
+      "effect": "Minden egymást követő fordulóban, amelyben ugyanazt az ellenfelet támadod, újabb +1 jár a támadáshoz (legfeljebb Észlelés/2).",
       "lore": "Ahogy Fëanor sem vette le szemét a szilmarilokról, míg tökéletesek nem lettek, úgy figyeli a harcos egyetlen ellenfelét. Újabb és újabb gyengéit fedezi fel, s minden csapása biztosabb az előzőnél.",
       "emberfall": {
         "lore": "Minden pengeváltás többet árul el ellenfeled ritmusáról. Ha végig rá összpontosítasz, a csapásaid egyre pontosabbá válnak."
@@ -396,135 +396,135 @@
     },
     "84": {
       "name": "Alkímia",
-      "effect": "Automatikusan azonosítod a gyógynövényeket, bájitalokat, varázsbotokat és kürtöket. Betegség esetén az önismeretet adó drágakő megmutatja a baj nevét és a gyógyító növényt. A dobáskor ható bájitalokat gyorsan elhajíthatod, beterítve a becsapódás mezőjét és az összes szomszédját. +50% hatótáv a felfedő, az ellenségkereső és a kincskereső drágakőnek.",
+      "effect": "Automatikusan azonosítod a gyógynövényeket, a bájitalokat, a varázsbotokat és a kürtöket. Ha beteg vagy, az önismeretet adó drágakő megmutatja, mi a betegséged neve, és melyik gyógynövény gyógyítja. A dobáskor ható bájitalokat gyorsan elhajíthatod. A szétfröccsenő ital a becsapódás helyén és minden szomszédos mezőn hat. A felfedő, az ellenségkereső és a kincskereső drágakő hatótávja +50%.",
       "lore": "Laurelin fényénél Tirion nolda tudósai minden gyógyfű és ásvány természetét tanulmányozták. Ilyen tudással egy pillantásra felismered az elixírek és porok rendeltetését, és elméd ráhangolódik a bűvös kristályok rezgésére.",
       "emberfall": {
-        "lore": "A tábori vegyész a címke helyett az elkészítés módjáról ismeri fel a szert. Ismereteid a fertőzött szövetekre, az illékony elegyekre és a géptermek felmérésére használt kristályokra is kiterjednek."
+        "lore": "A tábori vegyész címke nélkül is felismeri a szert, ha tudja, hogyan készült. Értesz a fertőzött szövetekhez, az illékony elegyekhez és azokhoz a kristályokhoz is, amelyekkel a géptermeket mérik fel."
       }
     },
     "85": {
       "name": "Végzet",
       "effect": "Bónusz minden készségpróbához egy választott ellenségtípus ellen. Minél többet ölsz meg közülük, annál nagyobb a bónusz.",
-      "lore": "Fingon Dor-lómin orkjainak, Túrin Morgoth szolgáinak lett veszedelme, mert minden gyengéjüket ismerték. Minél többször harcolsz ugyanazzal az ellenségfajtával, annál jobban kiismered szokásait, s annál veszedelmesebbé válsz rá nézve.",
+      "lore": "Fingon Dor-lómin orkjainak lett a végzete, Túrin a vadonban Morgoth szolgáinak. Minél többször küzdesz egyazon fajta ellenséggel, annál jobban kiismered minden szokását és gyengéjét. Minden találkozással veszedelmesebb ellenféllé válsz.",
       "emberfall": {
         "lore": "Egyetlen ellenségtípus szokásait jegyzed fel. Figyeled, merre néz, hogyan fordul és mitől tétovázik. Minden találkozáskor ellenőrzöd és bővíted a feljegyzéseidet."
       }
     },
     "86": {
-      "name": "Túljársz az eszén",
-      "effect": "Ha kritikus találat ér, Észlelés-próbával a támadó Észlelése ellen kivédheted a teljes kritikus sebzést.",
-      "lore": "Ahogy Finrod Felagund átlátott Sauron álcáin Tol-in-Gaurhothon, a harcos úgy olvassa ki a szándékot, és az utolsó pillanatban félrefordul. Így a legveszélyesebb támadás is csak súrolja, pedig súlyosan megsebezhette volna.",
+      "name": "Furfang",
+      "effect": "Ha kritikus találat ér, Észlelésedet a támadóéval méred össze. Ha sikerül a próba, a kritikus találat teljes többletsebzését kivéded.",
+      "lore": "Finrod Felagund Tol-in-Gaurhoth szigetén átlátott Sauron minden álruháján. Ilyen éles szemmel a harcos a legveszélyesebb csapás mögött is felismeri a szándékot. Az utolsó pillanatban félrefordul, s a penge, mely súlyos sebet ejtett volna rajta, éppen csak súrolja.",
       "emberfall": {
-        "lore": "A támadó egy szempillantással a találat előtt elárulja, mitől lenne különösen veszélyes a csapás. Felismered szándékát, és meghiúsítod a mozdulatot, amelytől a seb súlyossá válna."
+        "lore": "Olykor csak egy szempillantással a találat előtt ismered fel, milyen veszélyes csapás készül. Ennyi is elég, hogy keresztülhúzd a támadó számítását, és elhárítsd a csapás legveszélyesebb részét."
       }
     },
     "87": {
       "name": "Rezonancia",
-      "effect": "Minden körben észleled a nem látott ellenségeket. Az azonosításnál az Észlelés kétszer számít, a Kecsesség továbbra is csak egyszer.",
-      "lore": "Ráhangolod érzékeidet a világ rejtett rezdüléseire, ahogy Melian, a maia hallgatta a Doriathot övező Övén belül felhangzó mély suttogást. Így a legapróbb neszt is észreveszed, egy láthatatlan ellenség léptét vagy egy bűbáj halk felhangját.",
+      "effect": "Minden körben észleled azokat az ellenfeleket is, akiket nem látsz. Azonosításkor az Észlelés kétszer számít, a Kecsesség továbbra is csak egyszer.",
+      "lore": "A világ rejtett rezdüléseire fülelsz, ahogy Melian, a maia hallgatta a Doriath köré vont Övén belül felhangzó mély suttogást. Aki így figyel, meghallja a láthatatlan ellenség léptét, a bűbáj leheletnyi felhangját is.",
       "emberfall": {
-        "lore": "Az ellenőrző folyosókat úgy tervezték, hogy a léptek hangját az emberi szónál messzebbre vigyék. Megtanulod megkülönböztetni a halk visszhangokat, s hasonló apró jelekből olvasol a megmunkált tárgyakon."
+        "lore": "Az ellenőrző folyosókat úgy tervezték, hogy a léptek hangját az emberi szónál messzebbre vigyék. Lassan kiigazodsz a halk visszhangokon, s hasonlóan apró jelekből ismered fel egy mesterember munkáját is."
       }
     },
     "88": {
       "name": "Vadászmester",
-      "effect": "+1 támadás minden korábban megölt azonos típusú szörny után (legfeljebb Észlelés/2).",
-      "lore": "Celegorm Oromëval, a vadásszal lovagolt Valinor erdeiben, később Huannal vadászott Himlad völgyeiben. Az ilyen mester jól ismeri zsákmánya szokásait. Minden elejtett vadból tanul, így legközelebb gyorsabban és biztosabban csap le.",
+      "effect": "Minden korábban megölt, a célponttal azonos típusú szörny után +1 jár a támadáshoz (legfeljebb Észlelés/2).",
+      "lore": "Celegorm Oroméval, a vadásszal lovagolt Valinor erdeiben, később Huan oldalán vadászott Himlad völgyeiben. Az ilyen mester jól ismeri zsákmánya szokásait. Minden elejtett vadból tanul, így legközelebb gyorsabban és biztosabban csap le.",
       "emberfall": {
-        "lore": "Az első vadászatból megtudod, mire képes a vad, a többiből azt is, mikor teszi meg. Minden elejtett vad emléke segít pontosan elhelyezni a következő csapást."
+        "lore": "Az első vadászaton megtudod, mire képes a vad, a későbbieken azt is, mikor teszi meg. Minden elejtett zsákmány emléke segít, hogy legközelebb pontosabban sújts le."
       }
     },
     "89": {
       "name": "Kecsesség",
       "effect": "+1 Kecsesség. +6,0 qt a fegyveröv kapacitásához.",
-      "lore": "Olyan áldásban részesülsz, mint a valák kegyeltjei a Halhatatlan Földeken. Ott Manwë sasai vitték a híreket, s a Fák fénye Középföldén ismeretlen kecsességgel ruházott fel mindent. Több fegyvert is ugyanilyen könnyedén tartasz készenlétben, anélkül, hogy szíj, hüvely vagy nyél akadályozna a mozgásban.",
+      "lore": "A Halhatatlan Földeken Manwë sasai hordták a híreket, s a Fák fényében mindent olyan kecsesség járt át, amilyet Középföldén nem ismertek. Most neked is jut a valák kegyeltjeinek áldásából. Több fegyvert tarthatsz kezed ügyében, mégsem akadályoz a mozgásban sem szíj, sem hüvely, sem nyél.",
       "emberfall": {
-        "lore": "A zsúfolt fegyverövet látatlanul rendezgetve összeszokott kezed és elméd. Ugyanolyan könnyedén tarthatsz kéznél még több felszerelést."
+        "lore": "Annyiszor igazgattad már a zsúfolt fegyverövet, hogy oda sem kell nézned. A kezed magától is oda talál, ahová kell. Több felszerelést tarthatsz kéznél ugyanolyan könnyedén."
       }
     },
     "90": {
       "name": "Csapdák átalakítása",
       "effect": "Az alkalmas csapdákat hatástalanítás helyett átállítod. Neked már nem ártanak, de az áthaladó szörnyek működésbe hozhatják őket. Minél jobban sikerül a próba, annál nehezebben veszik észre vagy fordítják vissza a módosítást.",
-      "lore": "A noldák az Ellenség csapdáit annak szolgái ellen fordították. Aki ismerte a szerkezet titkát, újra beállíthatta úgy, hogy neki ne ártson. A leállított szerkezet új parancs szerint működött, rászedve azokat, akik a megszokásban bíztak.",
+      "lore": "A noldák az Ellenség csapdáit annak saját szolgái ellen fordították. Aki úgy ismeri a szerkezetet, hogy el tudja némítani, szóra is bírhatja újra, immár más parancsára. A csapda megkíméli a titkát ismerő kezet, s azt ejti tőrbe, aki azt hiszi, ismeri még a régi járását.",
       "emberfall": {
-        "lore": "A csapda kevés jelből ismeri fel célját, ezeket a magad javára módosíthatod. A gépet nem kell leállítanod, veszélyes részei így neked dolgoznak tovább."
+        "lore": "A csapda egyszerű gép, néhány jelből ismeri fel az áldozatát. Elég átállítanod, mely jelekre figyeljen, és máris neked dolgozik. Ami veszélyessé teszi, ahhoz hozzá sem kell nyúlnod."
       }
     },
     "100": {
       "name": "Átoktörés",
       "effect": "A tárgy levételekor megtöröd az átkot. Jelentős bónusz a tárgyak azonosításához, különösen az átkozottakéhoz. A megszentelő drágakövek eltávolíthatják a rontást hordozó tulajdonságokat.",
-      "lore": "Az akarat, amellyel némely nolda Mandos ítéletének is ellenállt, megtöri Morgoth szolgáinak tárgyakra bocsátott sötét bűvöletét is. A küzdelem sokat elárul mindannak a természetéről, amit rosszindulat érintett.",
+      "lore": "Az az akaraterő, amellyel némely nolda még Mandos ítéletének is ellenállt, megtöri a tárgyakra bocsátott sötét bűvöletet is. Miközben Morgoth szolgáinak átkát bontod, sokat megtudsz mindarról, amit gonoszságuk megérintett.",
       "emberfall": {
-        "lore": "A tárgy eredeti működése alatt felismered az átok mintáját, levételkor megtöröd hatalmát, mélyebb rontás ellen pedig tisztító ékkövet használhatsz."
+        "lore": "Az átok idegen mintát kényszerít a szerszám működésére. Felismered ezt a mintát, és amikor leveszed a tárgyat, megtöröd az átok hatalmát. Mélyebben gyökerező rontás ellen tisztító ékkövet is bevethetsz."
       }
     },
     "101": {
       "name": "Töltetátvitel",
       "effect": "Automatikusan azonosítod a varázsbotokat és a kürtöket. A kürtök megfújása feleannyi hangpontba kerül. Kockázat nélkül vihetsz át tölteteket.",
-      "lore": "Valinorban a maiák segítettek az eldáknak varázserőt vezetni az általuk készített tárgyakon át. E művészet mesterei ösztönösen értik a botok és kürtök működését. Erejüket a gyakorlatlanokra leselkedő féktelen kisülések veszélye nélkül hívhatják elő.",
+      "lore": "Valinorban a maiák segítettek az eldáknak varázserőt vezetni az általuk készített tárgyakon át. E művészet mesterei ösztönösen értik a botok és kürtök működését. Bátran előhívhatják erejüket, nem kell tartaniuk a gyakorlatlan kezek közt elszabaduló varázslattól.",
       "emberfall": {
         "lore": "A túlterhelt csatorna a tárolt töltéssel együtt használóját is kimerítheti. Megtanulsz úgy erőt meríteni botokból és kürtökből, hogy elkerüld e rejtett veszélyt."
       }
     },
     "102": {
       "name": "Erő a bajban",
-      "effect": "Ha az életerőd legfeljebb 50%, az Erőd, Ügyességed és Kecsességed bónusza +1. Legfeljebb 25% életerőnél a bónusz +3.",
-      "lore": "Ungoliant ivadékai között Nan Dungorthebben a vérző Beren ott talált új erőre, ahol más már kétségbeesett volna. A végsőkig szorongatott harcosban békeidőben rejtett erő, fürgeség és elszántság ébred.",
+      "effect": "Ha az életerőd legfeljebb 50%, Erőd, Ügyességed és Kecsességed egyaránt +1 bónuszt kap. Ha az életerőd 25% vagy kevesebb, a bónusz +3.",
+      "lore": "Nan Dungortheb borzalmai közt, mikor Ungoliant ivadékai rátörtek, Beren ott lelt új erőre, ahol más már kétségbeesett volna. A vérző, végsőkig szorongatott harcosban olyan erő, fürgeség és elszántság ébred, amelyről béke idején maga sem tudott.",
       "emberfall": {
-        "lore": "Amikor tartalékaid elfogynak, csak arra fordítasz energiát, ami életben tart. A fájdalom minden megmaradt erődet, gyorsaságodat és tiszta gondolatodat a túlélésre összpontosítja."
+        "lore": "Mikor fogytán az erőd, már csak arra fordítod, ami életben tart. A fájdalom kirostál mindent, ami várhat. Ami marad, ahhoz egyszerre van erőd, gyorsaságod és tiszta fejed."
       }
     },
     "103": {
       "name": "Félelmetes fellépés",
-      "effect": "A közelharci ölések minden látható ellenséget megijesztenek. A sebeid nem befolyásolják a harci kedvüket.",
+      "effect": "Ha közelharcban megölsz valakit, minden látható ellenség megretten. A sebeid nem befolyásolják a harci kedvüket.",
       "lore": "Fingolfin egyedül vágtatott át Anfauglithon Angband kapuihoz, s Morgoth seregei megfutottak haragja elől. Ha egy ilyen harcos megöli ellenfelét, már a látvány is rettegéssel tölti el a szemtanúkat. Még a sebei sem öntenek bátorságot az ellenségbe.",
       "emberfall": {
-        "lore": "Egy határozott halálos csapással több küzdelemnek is véget vethetsz. Látszik rajta a szándék, így a figyelő ellenség még a sebeidből sem meríthet bátorságot."
+        "lore": "Egyetlen határozott, halálos csapással több küzdelemnek is véget vethetsz. Mindenki látja, milyen biztos kézzel sújtasz le. A téged figyelő ellenség még a sebeidből sem meríthet bátorságot."
       }
     },
     "104": {
       "name": "Belső fény",
-      "effect": "+2 fényerő a megvilágított körön belül. A sugár nem nő.",
-      "lore": "Ahogy a szilmarilok a Két Fa ragyogását, úgy őrizték lelkükben az Áldott Birodalomban sokáig élő noldák Valinor tüzét. Fénye egész valójukon átragyogva megvilágította körülöttük a sötétséget.",
+      "effect": "A fénykörödön belül +2 fényerőt kapsz. A kör sugara nem nő.",
+      "lore": "A szilmarilok a Két Fa ragyogását őrizték magukban. Így őrizték a lelkükben Valinor tüzét azok a noldák is, akik sokáig éltek az Áldott Birodalomban. Fénye egész valójukon átragyogott, s eloszlatta körülöttük a sötétséget.",
       "emberfall": {
-        "lore": "A visszahívás feljegyzése két visszatérés között is megőriz egy kis töltést. Megtanulod előcsalni, hogy fényesebbé tedd azt a területet, ahová lámpád már elér."
+        "lore": "A visszahíváskor készült felvétel két visszatérés között is őriz egy kevés töltést. Megtanulod előcsalni, s ahol a lámpád már világít, ott erősebb lesz a fény."
       }
     },
     "105": {
       "name": "Rendíthetetlenség",
-      "effect": "Ellenállás félelemmel, zavartsággal, kábulattal és hallucinációkkal szemben. Az éhezés üteme a szokásos 1/3-ára csökken.",
-      "lore": "Az emberek urai közül egyedül Húrin Thalion mert nyíltan dacolni Morgoth hatalmával. Thangorodrim csúcsain huszonnyolc év kínja sem törte meg. Az ilyen akarat óvja az elmét a rettegéstől és a zavartól, s a testet rendes határain messze túl is fenntartja.",
+      "effect": "Jobban ellenállsz a félelemnek, a zavartságnak, a kábulatnak és a hallucinációknak. Az éhezés üteme a szokásos 1/3-ára csökken.",
+      "lore": "Az emberek urai közül egyedül Húrin Thalion mert Morgoth szemébe nézve dacolni vele. Thangorodrim csúcsain huszonnyolc év kínja sem törte meg. Az ilyen akarat óvja az elmét a rettegéstől és a zavartól, s a testnek akkor is erőt ad, mikor más rég összeroskadt volna.",
       "emberfall": {
-        "lore": "A vészhelyzeti feljegyzésekből megtanulod, hogyan összpontosíts a feladatodra a félelem, a tájékozódási zavar és a testi szükségletek ellenére is. Ha addig gyakorolsz, míg ösztönössé válik ez az önfegyelem, akkor is helytállsz, amikor máskülönben összeroppannál."
+        "lore": "A vészhelyzeti útmutatók lépésről lépésre tanítanak meg rá, hogyan figyelj a feladatodra, ha félsz, ha nem tudod, hol vagy, vagy ha a tested követeli a magáét. Mire ösztönöddé válik ez a fegyelem, ott is helytállsz, ahol azelőtt összeroppantál volna."
       }
     },
     "106": {
       "name": "Eskü",
-      "effect": "Tégy nagy esküt jutalomért. Az eskü megszegése következményekkel jár.",
+      "effect": "Ha nagy esküt teszel, jutalmat kapsz. Az eskü megszegése következményekkel jár.",
       "lore": "Taniquetilen Fëanor és fiai Manwét és Vardát hívták tanúul, s örök sötétséget kértek magukra, ha esküjüket megszegnék. Az ilyen eskü rettenetes hatalma erőt ad annak, aki megtartja szavát, és romlást hoz arra, aki megszegi.",
       "emberfall": {
-        "lore": "Az Őrzők nem ellenőrizhetik minden döntésedet a mélyben. Az írásba foglalt egyezség a segítségüket az általad vállalt szabályhoz köti. Ha eltérsz a leírtaktól, megfizeted az árát."
+        "lore": "Az Őrzők a mélyben nem kísérhetik figyelemmel minden döntésedet. Ezért írásba foglalják, mit vállalsz a segítségükért cserébe. Ha megszeged az egyezséget, megfizeted az árát."
       }
     },
     "107": {
       "name": "Edzettség",
-      "effect": "Egy fokozatnyi méregellenállás. A fertőzés esélye feleződik, a betegség miatti hátrányok közti idő megduplázódik, így 300 saját körre nő.",
-      "lore": "Ered Gorgoroth hágóin Haleth népe ellenállt Ungoliant ivadékai mérgének. Az erős alkat vagy a hosszú hozzászokás révén a test a méreggel és a mélység sorvasztó lázaival is megbirkózik.",
+      "effect": "Egy fokozatnyi méregellenállást kapsz. Feleakkora eséllyel fertőződsz meg. A betegség okozta hátrányok között kétszer annyi idő telik el, vagyis 300 saját kör.",
+      "lore": "Ered Gorgoroth hágóin Haleth népe ellenállt Ungoliant ivadékai mérgének. Van, akit erős alkata óv, más idővel edződik meg. Így tanul meg a test úrrá lenni a mérgen és a mélység sorvasztó lázain.",
       "emberfall": {
         "lore": "A szennyezett gyűjtőaknák körül végzett munka ellenállóbbá tett a méreggel, valamint a pangó vízzel és romlott élelemmel terjedő lázas betegségekkel szemben."
       }
     },
     "108": {
       "name": "Bosszú",
-      "effect": "+1 sebzéskocka a következő közelharci találatodhoz, miután közelharcban sebzést szenvedtél. Nem halmozódik.",
+      "effect": "Ha közelharcban megsebeznek, a következő közelharci találatodhoz +1 sebzéskocka jár. A bónusz nem halmozódik.",
       "lore": "Az alqualondëi testvérgyilkosság és a losgari hajóégetés után a bosszú vitte át a noldákat a Csikorgó Jégen. Az ellenség ejtette seb égető fájdalma is bosszúvággyá válik, s rettenetes erőt kölcsönöz a válaszcsapásnak.",
       "emberfall": {
-        "lore": "A kapott ütés elárulja, milyen közel merészkedett ellenfeled, s még mielőtt bezárul a rés, sebed fájdalmát erőteljes válaszcsapásba viszed át."
+        "lore": "A kapott ütés elárulja, milyen közel merészkedett ellenfeled. Még el sem múlik a seb első nyilallása, már teljes erővel vágsz vissza."
       }
     },
     "109": {
       "name": "Fenség",
-      "effect": "A saját és az ellenfelek Akarata közti különbség felével csökkenti a harci kedvüket.",
+      "effect": "Az ellenfél harci kedve a te Akaratod és az övé közti különbség felével csökken.",
       "lore": "Olyan fenség árad belőled, mint Menegroth csarnokaiban Szürkeköpenyes Thingolból, aki Ilúvatar gyermekei közül a legmagasabb és legméltóságteljesebb volt. A kisebb lények bátorságát már a puszta jelenléted megtörheti. Királyi fellépésed láttán elenyészik a harci kedvük.",
       "emberfall": {
         "lore": "Válság idején hangod úgy cseng, mintha már a következő döntést is meghoztad volna. Fellépésed láttán a kevésbé elszánt ellenfelek kételkedni kezdenek abban, hogy egyáltalán szembeszállhatnak veled."
@@ -533,65 +533,65 @@
     "110": {
       "name": "Állóképesség",
       "effect": "+1 Állóképesség. +6,0 qt a hátizsák kapacitásához.",
-      "lore": "A belegosti törpök faragta menegrothi oszlopok háború és gyász közepette is rendületlenül álltak Doriath bukásáig. A sok viszontagság téged is megtanított nagyobb, nehézkesebb teherrel utazni és harcolni.",
+      "lore": "A belegosti törpök faragta hatalmas oszlopok Menegrothban háború és gyász közepette is rendületlenül álltak, egészen Doriath bukásáig. A sok viszontagság téged is megedzett. Nagyobb, nehezebben hordozható teherrel is bírod az utat és a harcot.",
       "emberfall": {
-        "lore": "A teli hátizsákkal végzett hosszú javítások után nagyobb teherrel is bírod az utat és a harcot."
+        "lore": "Sokszor órák hosszat dolgoztál a javításokon, teli hátizsákkal a válladon. Úgy megedződtél, hogy most már nagyobb teherrel is győzöd a menetelést és a harcot."
       }
     },
     "120": {
       "name": "Fegyverkovács",
-      "effect": "Fegyvereket készíthetsz a kovácsműhelyben. Kis bónusz a fegyverek azonosításához. Ha megtanultad és bekapcsoltad, minden kovácsmunkánál hozzáadja az Ügyesség állandó értékének felét a Kovácsoláshoz.",
+      "effect": "Fegyvereket készíthetsz a kovácsműhelyben. Kis bónuszt kapsz a fegyverek azonosításához. Ha megtanultad és bekapcsoltad a képességet, Ügyességed állandó értékének fele minden munkánál hozzáadódik a Kovácsolásodhoz.",
       "lore": "Nogrod kovácsai készítették Curufin kését, Angristot, amely úgy vágta a vasat, mint a nyers fát. Aki tudja, hogyan készül egy fegyver, első pillantásra felismeri a tulajdonságait is.",
       "emberfall": {
-        "lore": "Megtanulod, hogyan lesz a nyers fémből kiegyensúlyozott penge, s minden lépésnél próbára teszed, megfelel-e a használat követelményeinek. Így más fegyverek kidolgozását is könnyebben megítéled."
+        "lore": "Mire a nyers fémből jól kiegyensúlyozott penge lesz a kezedben, minden munkafázisban próbára teszed, hogyan állná meg a helyét használat közben. Más fegyverén is könnyebben megítéled így a mester munkáját."
       }
     },
     "121": {
       "name": "Páncélkovács",
-      "effect": "Páncélt készíthetsz a kovácsműhelyben. Kis bónusz a páncélok azonosításához. Ha megtanultad és bekapcsoltad, minden kovácsmunkánál hozzáadja az Erő állandó értékének felét a Kovácsoláshoz.",
-      "lore": "Belegost törpjei uruknak, Azaghâlnak kovácsolták Dor-lómin Sárkánysisakját, s az ő láncingje még Glaurung tüzének is ellenállt. A páncélkovács megtanulja, hogyan viseli el a csapást egy-egy karika vagy lemez, így puszta érintéssel megítéli bármely vért minőségét.",
+      "effect": "Páncélt készíthetsz a kovácsműhelyben. Kis bónuszt kapsz a páncélok azonosításához. Ha megtanultad és bekapcsoltad a képességet, Erőd állandó értékének fele minden munkánál hozzáadódik a Kovácsolásodhoz.",
+      "lore": "Belegost törpjei uruknak, Azaghâlnak kovácsolták Dor-lómin Sárkánysisakját. Az ő láncingje még Glaurung tüzének is ellenállt. A páncélkovács megtanulja, hogyan viseli el a csapást egy-egy karika vagy lemez, így puszta érintéssel megítéli bármely vért minőségét.",
       "emberfall": {
         "lore": "A páncél az illesztéseknél sérül meg először. Megtanulod elosztani közöttük az ütés erejét, és azt is felismered, hogy más mester hasonlóan járt-e el."
       }
     },
     "122": {
       "name": "Ékszerész",
-      "effect": "Gyűrűket, amuletteket, kürtöket és fényforrásokat készíthetsz, és automatikusan azonosítod őket. Kis bónusz az ékszerek azonosításához. Ha megtanultad és bekapcsoltad, minden kovácsmunkánál hozzáadja a Kecsesség állandó értékének felét a Kovácsoláshoz.",
+      "effect": "Gyűrűket, amuletteket, kürtöket és fényforrásokat készíthetsz. Az egyszerű fényforrásokat azonnal felismered. Az ékszerek és a különleges fényforrások azonosításához kis bónuszt kapsz. Ha megtanultad és bekapcsoltad a képességet, Kecsességed állandó értékének fele minden munkánál hozzáadódik a Kovácsolásodhoz.",
       "lore": "Nargothrond titkos műhelyeiben a nolda mesterek drágakövek és nemesfémek ragyogását foglalták a Nauglamírba. Az ötvös gyűrűk és nyakékek mellett kristályokat és fényt hordozó edényeket is formál. Aki érti mesterségét, azonnal felismeri az ilyen munkákat.",
       "emberfall": {
-        "lore": "A gép hordozható műszereiben finom szerelvények szabályozzák az energia áramlását. Megtanulsz köveket foglalni, gyűrűket formálni és fényt vagy hangot hordozó edényeket készíteni."
+        "lore": "A gép hordozható műszereiben apró alkatrészek szabályozzák az energia áramlását. Megtanulsz követ foglalni, gyűrűt alakítani, fényt vagy hangot magába záró eszközöket készíteni."
       }
     },
     "123": {
       "name": "Bűvölés",
-      "effect": "{Különleges} tárgyakat készíthetsz, és felismered a tárgyak bűbájait. Kis bónusz az azonosításhoz. Ha megtanultad és bekapcsoltad, minden kovácsmunkánál hozzáadja a Kecsesség állandó értékének felét a Kovácsoláshoz.",
-      "lore": "A nogrodi Telchar, a törpök legnagyobb kovácsa az anyagnál hatalmasabb erőt szőtt alkotásaiba. Aki bűbájt sző saját alkotásai anyagába, felismeri a mások műveibe rejtett varázslatokat is.",
+      "effect": "{Különleges} tárgyakat készíthetsz, és felismered a tárgyakon lévő bűbájokat. Kis bónuszt kapsz az azonosításhoz. Ha megtanultad és bekapcsoltad a képességet, Kecsességed állandó értékének fele minden munkánál hozzáadódik a Kovácsolásodhoz.",
+      "lore": "A nogrodi Telchar, a törpök legnagyobb kovácsa többet adott műveinek annál, mint amit a puszta anyag adhatott. Aki hozzá hasonlóan a maga alkotásaiba bűbájt tud szőni, az mások munkájában is felismeri a rejtett varázslatot.",
       "emberfall": {
         "lore": "A jelek és anyagok pontos sorrendje a közönséges tárgynak is rendkívüli tulajdonságokat ad. Megtanulod kialakítani ezt a mintát és felismerni mások munkájában."
       }
     },
     "124": {
       "name": "Szakértelem",
-      "effect": "A kovácsolás ideje feleződik, és sem XP-t, sem tulajdonságpontot nem kell áldoznod rá. Ha megtanultad és bekapcsoltad, minden kovácsmunkánál hozzáadja az Ügyesség állandó értékének felét a Kovácsoláshoz.",
-      "lore": "Curufin, Fëanor legügyesebb fia látszólag könnyedén, percek alatt formálta meg a fémet, amivel más órákig bíbelődött. Ilyen tudással semmi sem vész kárba.",
+      "effect": "Feleannyi ideig tart a kovácsolás, és sem XP-t, sem tulajdonságpontot nem kell áldoznod rá. Ha megtanultad és bekapcsoltad a képességet, Ügyességed állandó értékének fele minden munkánál hozzáadódik a Kovácsolásodhoz.",
+      "lore": "Fëanor fiai közül Curufin keze volt a legügyesebb. Olyan gyorsan és könnyedén formálta a fémet, hogy szinte hanyagságnak tetszett. Az ilyen mesternek egy mozdulata sem vész kárba. Pillanatok alatt elkészül azzal, amin más órákig fárad.",
       "emberfall": {
         "lore": "Még a hevítés előtt előkészítesz minden műveletet, így elkerülöd a fölösleges javítgatást és ismétlést. A kovácsolás kevesebb idődbe és erődbe kerül."
       }
     },
     "125": {
-      "name": "Mesterművesség",
-      "effect": "Részletesen testre szabott ereklyéket készíthetsz. Jelentős bónusz a tárgyak azonosításához. Ha megtanultad és bekapcsoltad, minden kovácsmunkánál hozzáadja a Kecsesség állandó értékének felét a Kovácsoláshoz.",
+      "name": "Ereklyekészítés",
+      "effect": "Aprólékosan megtervezheted és elkészítheted saját ereklyéidet. Jelentős bónuszt kapsz a tárgyak azonosításához. Ha megtanultad és bekapcsoltad a képességet, Kecsességed állandó értékének fele minden munkánál hozzáadódik a Kovácsolásodhoz.",
       "lore": "Az Áldott Birodalomban Fëanor megalkotta a szilmarilokat és a palantírokat, melyeket senki sem tudott lemásolni. Ilyen tudással páratlan hatalmú egyedi tárgyakat alkothatsz, s mélyen megérted minden mestermű természetét.",
       "emberfall": {
-        "lore": "A legjobb műszaki feljegyzések kész minta helyett alapelveket adnak. Ezekre építve a műhely megszokott darabjainak másolása helyett egyedi ereklyét alkothatsz."
+        "lore": "A legjobb műszaki feljegyzésekből azt is megérted, milyen elvek szerint dolgozott a mester. Ha ezeket ismered, félreteheted a műhelyben használt mintát, és a magad terve szerint alkothatsz egyedi ereklyét."
       }
     },
     "126": {
       "name": "Mestermű",
-      "effect": "A szokásos nehézségi határt meghaladó tárgyakat is készíthetsz. Minden többletpont végleg egy ponttal csökkenti a Kovácsolás alapértékét. Ha megtanultad és bekapcsoltad, minden kovácsmunkánál hozzáadja a Kecsesség állandó értékének felét a Kovácsoláshoz.",
+      "effect": "A szokásos nehézségi határt meghaladó tárgyakat is készíthetsz. Ahány ponttal túlléped a határt, annyi pontot veszítesz végleg a Kovácsolás alapértékéből. Ha megtanultad és bekapcsoltad a képességet, Kecsességed állandó értékének fele minden munkánál hozzáadódik a Kovácsolásodhoz.",
       "lore": "Az Első Kor kovácsai úgy érték el a lehetetlent, hogy minden mesterműben önmaguk egy részét hagyták. Aki tudásának határait így feszegeti, maga is meggyengül az áldozattól.",
       "emberfall": {
-        "lore": "A mesterműhöz több kell a jól bevált fogásoknál. A legnehezebb tervet is megvalósíthatod, ha feláldozod annak a tudásnak egy részét, amelynek köszönhetően egyáltalán megpróbálhattad."
+        "lore": "A mesterműhöz több kell a jól bevált fogásoknál. Erőnek erejével valóra válthatod a legnehezebb tervet is, de közben odavész valami épp abból a tudásból, amely erre képessé tett."
       }
     },
     "127": {
@@ -599,24 +599,24 @@
       "effect": "+1 Kecsesség.",
       "lore": "Úgy alkotsz, mintha Varda Elentári érintése ihletne, aki egykor kezét az eldák műveire tette. A Sötétedés előtti években az ő áldása szentelte meg a noldák legnagyobb alkotásait.",
       "emberfall": {
-        "lore": "A műhelyben végzett aprólékos munka óta könnyebben találsz egyszerre türelmet és ihletet. Amikor szükség van rá, figyelmed a megfelelő részletre irányul."
+        "lore": "Az aprólékos műhelymunka megtanított türelemmel várni az ihletet. Amikor a legtöbbet számít, épp azon az apróságon akad meg a szemed, amelyen a mű sikere múlik."
       }
     },
     "128": {
       "name": "Ötvözetek mestere",
-      "effect": "Többletköltség nélkül ötvözheted a fegyvereket és páncélokat mithrillel vagy csillagvassal. E fémekből felszerelést is kovácsolhatsz.",
+      "effect": "Külön költség nélkül ötvözheted a fegyverek és páncélok anyagát mithrillel vagy csillagvassal. Mindkét fémből kovácsolhatsz felszerelést.",
       "emberfall": {
-        "effect": "Többletköltség nélkül ötvözheted a fegyvereket és páncélokat fényezüsttel vagy csillagvassal. E fémekből felszerelést is kovácsolhatsz.",
-        "lore": "A fémet még olvadt állapotában kell kiismerni. Megtanulod úgy egyesíteni a fényezüstöt és a csillagvasat közös szerkezetben, hogy különleges tulajdonságaik megmaradjanak."
+        "effect": "Külön költség nélkül ötvözheted a fegyverek és páncélok anyagát fényezüsttel vagy csillagvassal. Mindkét fémből kovácsolhatsz felszerelést.",
+        "lore": "A fémet addig kell kiismerned, amíg folyik. Megtanulod, hogyan dolgozhatod bele a fényezüstöt vagy a csillagvasat egy ötvözetbe úgy, hogy különleges tulajdonságai megmaradjanak."
       },
-      "lore": "A Kék-hegység törpjei féltve őrizték az acél mithrillel vagy csillagvassal való ötvözésének titkát. Az Első Kor ügyes kovácsai így olyan tulajdonságokat adtak a fegyvereknek, amelyekkel közönséges társaik nem rendelkeztek."
+      "lore": "Az Első Kor leleményes kovácsai mithrilt vagy csillagvasat olvasztottak a közönséges acélba. A Kék-hegység törpjei féltve őrizték e mesterség titkát, mert az így készült fegyvert olyan erények ékesítették, amelyekkel a közönséges acél sosem bírt."
     },
     "129": {
       "name": "Újrakovácsolás",
-      "effect": "A kovácsműhelyben sérült tárgyakat javíthatsz. Helyreállíthatsz sérült hidakat, vagy pótolhatod egy talált tárgy hiányzó előtagját. Az újrakovácsolás nehézsége a nehézség növekedésének 1,5-szerese.",
-      "lore": "Csaták után Nogrod mesterei kiegyenesítették a horpadt vérteket és visszaadták a régi kardok élét. A méltó darabokat új erővel is felruházták. Ilyen tudással kijavíthatod a mélyben megsérült holmit, vagy továbbfejlesztheted a talált felszerelést anélkül, hogy elölről kellene kezdened a munkát.",
+      "effect": "A kovácsműhelyben megjavíthatod a sérült tárgyakat. Helyreállíthatod a megrongálódott hidakat, és előtagot adhatsz egy talált tárgynak, ha még nincs rajta. Az újrakovácsolás nehézségét úgy kapod meg, hogy a tárgy nehézségi értékének növekedését 1,5-del szorzod.",
+      "lore": "Nehéz csaták után Nogrod türelmes mesterei kikalapálták a vértek horpadásait, újraélezték a kicsorbult kardokat, s ami arra érdemes volt, azt új erővel is felruházták. Most te is helyrehozhatod, ami a mélyben tönkrement, s a talált holmit is jobbá teheted anélkül, hogy az egészet újra kellene kovácsolnod.",
       "emberfall": {
-        "lore": "Először azt keresed, ami épen maradt. Így megjavíthatsz egy szerszámot vagy hidat, és a talált tárgyakat is továbbfejlesztheted, megőrizve a korábbi munkát."
+        "lore": "A javítás azzal kezdődik, hogy megnézed, mi maradt épen. Így helyrehozhatsz egy ütött-kopott szerszámot vagy egy leszakadt hidat. A talált holmin is javíthatsz úgy, hogy ne vesszen kárba a korábbi mester munkája."
       }
     },
     "140": {
@@ -624,30 +624,30 @@
       "effect": "Megfutamítja az ellenséget. Az ellenfelek Akarata Ének/5 ponttal csökken.",
       "emberfall": {
         "name": "Solen dala",
-        "lore": "Megszólaltatod a régi jelzések feljegyzéseiben kódolt kiürítési riadót. Emelkedő hangközei elhitetik az ellenséggel, hogy a járat elveszett, s már csak a menekülésnek van értelme."
+        "lore": "Rázendítesz a régi jelzések közt feljegyzett kiürítési riadóra. Ahogy egyre magasabbra hág a hangod, az ellenség úgy érzi, a járat elveszett, s már csak a menekülésben reménykedhet."
       },
-      "lore": "A Leithian-ének éteri dallamára, amellyel Lúthien a csillagokat szólította, himnuszt zengsz Vardához, a Csillagok Királynőjéhez. Angband vermeiben az ő neve volt a legrettegettebb szó. Morgoth szolgái nem bírták elviselni a megtagadott szent fény emlékét, és már a név hallatára megfutamodtak."
+      "lore": "A Leithian-énekben Lúthien a csillagokat szólította. Most az ő éteri dallamára zengsz himnuszt Vardához, a Csillagok Királynőjéhez. Angband vermeiben az ő nevénél nem volt rettegettebb szó. Morgoth szolgái még az emlékét sem bírták elviselni a szent fénynek, amelyet megtagadtak. Elég volt meghallaniuk Varda nevét, s máris menekültek."
     },
     "141": {
       "name": "A kihívás dala",
-      "effect": "Az ellenfelek Akaratát és Lopakodását is Ének/5 ponttal csökkenti. Dühükben vakmerő támadásokra ragadtatják magukat.",
-      "lore": "Ősi regékből idézed fel, hogyan hívta ki Fingolfin Morgothot Angband kapui előtt. Dacos dallamod úgy feldühíti a gyengébb ellenséget, hogy óvatosságát félredobva úgy ront a csatába, mint a vadászkürt hangjától megvadult farkas.",
+      "effect": "Az ellenfelek Akarata és Lopakodása egyaránt Ének/5 ponttal csökken. Dühükben meggondolatlanul támadnak.",
+      "lore": "Ősi énekek őrzik a merész szavakat, amelyekkel Fingolfin párviadalra hívta Morgothot Angband kapui előtt. Dacos dallamod hallatán a gyengébb ellenséget elönti a düh. Óvatosságát feledve ront a csatába, akár a vadászkürt szavától megvadult farkas.",
       "emberfall": {
-        "lore": "A zajos akna túloldalán dolgozó vetélytársakat kihívó nyers ritmust utánzod. Ellenfeleid megfeledkeznek az óvatosságról és a rejtőzésről, és meggondolatlanul válaszolnak."
+        "lore": "Azt a nyers ütemet utánzod, amellyel a munkások a zajos akna túlsó oldalán dolgozó vetélytársaikat ingerelték. Ellenfeleid megfeledkeznek az óvatosságról és a rejtőzésről, s gondolkodás nélkül felelnek a kihívásra."
       }
     },
     "142": {
       "name": "A mélység dala",
-      "effect": "A feltárt területektől kiindulva fokozatosan felfedi a környező járatokat és termeket.",
+      "effect": "Az ismert területek felől haladva fokozatosan felfedi a környező járatokat és termeket.",
       "lore": "A Kék-hegységben, Nogrod és Belegost csarnokaiban zengő törpdalokat Nargothrond barlangjainak tünde tudósai alakították át. E dalok mély, zengő hangján szólítod meg magát a követ, hogy elárulja, merre kanyarognak a rejtett utak odalent a sötétben.",
       "emberfall": {
-        "lore": "A felmérők ütemes dalát énekled, amellyel egykor az üres vezetékeket vizsgálták. A visszaverődő hangok a már ismert járatokból kiindulva egyre nagyobb terület térképét rajzolják ki."
+        "lore": "A felmérők ütemes dalát énekled, amellyel egykor az üres vezetékeket vizsgálták. A visszhangokból kirajzolódik előtted, hogyan folytatódnak a már ismert járatok."
       }
     },
     "143": {
       "name": "A szabadság dala",
       "effect": "Felfedi a titkos ajtókat, hatástalanítja a csapdákat és eltakarítja a törmeléket. Megvéd a lassító hatásoktól.",
-      "lore": "A Finrod és Sauron között Tol-in-Gaurhothon vívott nagy dalpárbaj szökésről és dacról szóló verseit idézed fel. Felagund elkerült kelepcékről, pattanó láncokról, a Nyugati-tenger szabad szeléről és börtöntornyok fölött szabadon szálló madarakról énekelt.",
+      "lore": "A Tol-in-Gaurhoth szigetén vívott nagy dalpárbaj verseivel felelsz, ahogy Finrod Felagund felelt Sauronnak. Dacolva vele a szabadulásról énekelt, kijátszott kelepcékről, elpattanó láncokról, a Nyugati-tenger zabolátlan szeléről s a börtöntornyok fölött szabadon szálló madarakról.",
       "emberfall": {
         "lore": "A régi karbantartási parancs a hangodon szólal meg. Kioldja a szorítókat és a rejtett reteszeket, eltakarítja az akadályokat, és ellenáll a téged visszatartó erőknek."
       }
@@ -655,41 +655,41 @@
     "144": {
       "name": "A csend dala",
       "effect": "Tompítja a hangokat, így az ellenség nehezebben fedez fel vagy hív segítséget.",
-      "lore": "Körülölel Lúthien csendje a Doriathból Angbandba vezető úton, s a sötét még az ellenfél kiáltását is elnyeli. A magad köré szőtt csend minden hangot elfojt, ameddig elér, és megtéveszti az ellenfelek fülét.",
+      "lore": "Lúthien halk varázséneke egykor elfedte útját a Doriath és Angband közt húzódó árnyas földeken. Te is csendet szősz magad köré. Ameddig csak elér, minden hang eltompul. Az ellenséget megcsalja a füle, s mintha maga a sötétség nyelné el kiáltásait.",
       "emberfall": {
-        "lore": "Ellentétes hangokkal oltod ki a szerelőaknában tovaterjedő zajt. Ahogy haladsz, fenntartod magad körül a csendet, elfojtva az árulkodó léptek hangját és a segélykiáltásokat."
+        "lore": "Ellenkező fázisú hangokkal oltod ki a szerelőaknában tovaterjedő zajt. Vándorol veled a csend. Elnyeli az árulkodó lábdobbanást éppúgy, mint a segélykiáltást."
       }
     },
     "145": {
-      "name": "A vérzéscsillapítás dala",
-      "effect": "Azonnal elállítja a vérzést. Jelentősen felgyorsítja a természetes gyógyulást.",
+      "name": "A sebgyógyítás dala",
+      "effect": "Azonnal elállítja a vérzést, és jelentősen felgyorsítja a természetes gyógyulást.",
       "lore": "Beren és Lúthien a halálból visszatérve Tol Galenen, az Adurant folyó Zöld Szigetén éltek békében. A tündék ott énekelt gyógyító siratóinak lágy dallama a megújulás emlékét őrzi, bezárja a sebeket és életet lehel a fáradt testbe.",
       "emberfall": {
-        "lore": "A betegszoba feljegyzései szerint éneked egyenletes lüktetése vezeti a test gyógyulását. A seb záródásától a lassabb felépülésig fenntartod ezt az ütemet."
+        "lore": "A betegszoba feljegyzései szerint a test az ének egyenletes lüktetéséhez igazodik. Tartod az ütemet, míg a friss seb bezárul, s azután is, míg lassanként visszatér az erőd."
       }
     },
     "146": {
       "name": "A küszöbök dala",
-      "effect": "A csukott ajtók lepecsételt akadályokká válnak, amelyeken az ellenség nehezen jut át.",
-      "lore": "Thingol tanácsára Finrod hatalmas, oltalmazó bűbájjal átszőtt ajtókat emelt Nargothrond rejtett folyami kapujának védelmére. Te is az ellenség előtt lezárt küszöbökről énekelsz. A dallam közben becsukott ajtókat hangod úgy elreteszeli, akár a törpök vasrúdjai. Áthatolhatatlan akadállyá válnak.",
+      "effect": "Lepecsételi a csukott ajtókat, így az ellenség nehezen jut át rajtuk.",
+      "lore": "Thingol tanácsára Finrod hatalmas ajtókat emelt Nargothrond rejtett folyami kapujának védelmére, s oltalmazó bűbájt szőtt beléjük. Az ellenség elől elzárt küszöbökről énekelsz, és hangod olyan szilárdan zárja le a dal közben becsukott ajtókat, akár a törpök kovácsolta vasretesz.",
       "emberfall": {
-        "lore": "A zárt ajtónak azt a rögzítőjelet adod, amelyet nyomászavar esetére terveztek. Amíg kitartod a hangot, a szerelvények engedelmeskednek a parancsnak és megakadályozzák a belépést."
+        "lore": "Azt a jelet adod a csukott ajtónak, amely hirtelen nyomásváltozáskor rögzíti a helyén. Amíg kitartod a hangot, a zárszerkezet engedelmeskedik, és az ajtó ellenáll a behatolóknak."
       }
     },
     "147": {
       "name": "A Fák dala",
-      "effect": "A fényköröd sugara 0-5 Éneknél +1, 6-11 között +2, 12-18 között +3, és így tovább. Elkábíthatja vagy megsebezheti a sötétség lényeit (Akarat ellen).",
+      "effect": "A fényköröd sugarához 0–5 közötti Ének esetén +1 jár, 6–11 között +2, 12–18 között +3, és így tovább. A dal elkábíthatja vagy megsebezheti a sötétség lényeit (próba az Akaratuk ellen).",
       "lore": "Mielőtt Morgoth és Ungoliant elpusztította volna Valinor Két Fáját, az ezüst Telperion és az arany Laurelin egyesült fénye világította be az Áldott Birodalmat. A dalban tovább él a szent ragyogás emléke, s égeti a sötétség lényeit.",
       "emberfall": {
-        "lore": "A lámpa beállítására szolgáló dallam szélesebb térbe sugározza a tárolt fényt. Ahogy biztosabban irányítod, a növekvő fényesség már fájdalmat okoz a sötétségre utalt lényeknek."
+        "lore": "A lámpák beállításához használt dallam messzebbre csalja a bennük tárolt fényt. Ahogy egyre biztosabban vezeted a hangod, a növekvő ragyogás már fájdalmat okoz a sötétséghez szokott lényeknek."
       }
     },
     "148": {
       "name": "Összefont dallamok",
-      "effect": "A fődallam mellett egy mellékdallamot is énekelhetsz az Ének készséged felével.",
-      "lore": "Daeron, Doriath legnagyobb lantosa két dallamot szőtt egyetlen tökéletes egésszé. Ahogy az ainuk a világ előtt sok témát egyesítettek a Nagy Muzsikában, az ügyes énekes is fenn tud tartani egy második dalt az első alatt, s a kettő egymást erősíti.",
+      "effect": "A fődallam mellett egy mellékdallamot is énekelhetsz. Ennél az Ének értékének fele számít.",
+      "lore": "Daeron, Doriath legnagyobb lantosa úgy szőtt egybe két dallamot, hogy fül nem lelte köztük a varratot. Ahogy az ainuk a világ születése előtt sok szólamot fontak össze a Nagy Muzsikában, az értő énekes is meg tud szólaltatni egy második dalt az első alatt, s a kettő egymást erősíti.",
       "emberfall": {
-        "lore": "Két karbantartási jel is megfér egy vezetéken, ha külön tartod az ütemüket. A fő dallam alatt halkabb mintát tartasz fenn, így egyik sem oldódik fel a zajban."
+        "lore": "Két karbantartási jel is megfér egy vezetéken, ha jól elkülönül az ütemük. A fődallam alatt egy halkabb szólamot is viszel, s mindkettő tisztán kivehető marad."
       }
     },
     "149": {
@@ -697,37 +697,37 @@
       "effect": "A közelharci kritikus találat megöli az ellenfelet, ha életereje legfeljebb 2 × Ének.",
       "lore": "Komor harci himnuszod az edán harcosok énekét idézi a Nirnaeth Arnoediadban. Hador fiai ott énekelve küzdöttek és haltak meg, hogy fedezzék Turgon visszavonulását. A dalban a halál véglegessége szól, s akit ütemére súlyos seb ér, annak megpecsételődik a sorsa.",
       "emberfall": {
-        "lore": "E harci ütem minden csapást arra a pillanatra időzít, amikor az ellenfél védelme meginog. Az énekkel egy ütemben ejtett, kellően mély seb halálossá válik."
+        "lore": "E harci ütemre épp akkor sújtasz le, amikor az ellenfél védelme meginog. Ha elég mély az énekszóra ejtett seb, egyben az utolsó is."
       }
     },
     "150": {
       "name": "A feltárás dala",
-      "effect": "Minden körben Ének-próbával feded fel a közeli szörnyeket és tárgyakat. +1d5 a felfedett, hordozott és felszerelt tárgyak azonosításához.",
-      "lore": "Maga a sötétség ellen fordítod az átható dalt, amellyel Sauron Tol-in-Gaurhothon az árulást leplezte le. Varázséneked árnyon és csalárdságon át hatol, s minden titkot napvilágra hoz.",
+      "effect": "Minden körben próbát teszel az Énekeddel, hogy felfedd a közeli szörnyeket és tárgyakat. A felfedett, a nálad lévő és a felszerelt tárgyak azonosításához +1d5 jár.",
+      "lore": "Tol-in-Gaurhoth szigetén Sauron leleplezésről, titkok feltárásáról, napvilágra kerülő árulásról énekelt. Átható varázsához most te nyúlsz, s magát a sötétséget veszed célba. Éneked áthat árnyon és csalárdságon, s előtte semmi sem maradhat rejtve.",
       "emberfall": {
-        "lore": "Keresőjelet küldesz a környező termekbe. A mozgó testek és a megmunkált tárgyak más-más visszhangot adnak, ami elárulja helyüket és felépítésük részleteit."
+        "lore": "Keresőjelet küldesz a környező termekbe, és fülelsz a válaszra. Másként felel a mozgó test, másként a megmunkált tárgy. A visszhangból kihallod, hol van, s még azt is, milyen a szerkezete."
       }
     },
     "151": {
       "name": "Tündedal",
-      "effect": "+1 Kecsesség. +1 Kitérés 0-7 Éneknél, +2 a 8-15, +3 a 16-24 tartományban és így tovább.",
+      "effect": "+1 Kecsesség. A Kitéréshez 0–7 közötti Ének esetén +1 jár, 8–15 között +2, 16–24 között +3, és így tovább.",
       "lore": "Az Áldott Birodalom ősi varázsát idézed meg, akár az Alqualondë partjain elkövetett testvérgyilkosságot sirató énekek, amelyekben bánat és szépség elválaszthatatlanul összefonódott. Valinor kortalan partjairól és Eldamar csillagfényes vizeiről énekelsz, s a hajdankor kecsessége fénylő palástként ölel körül.",
       "emberfall": {
-        "lore": "Az egyensúlygyakorlatok feljegyzéseiből ismert áradó dallam megállás nélkül is biztossá teszi mozgásodat. A kecsesség olyan magától értetődővé válik, mint egy begyakorolt mozdulat ritmusa."
+        "lore": "Az egyensúlygyakorlatokhoz feljegyzett dallam lágyan árad, biztosabbá teszi a mozdulataidat, de nem köt meg. Olyan természetessé válik a kecsesség, mint mikor jól ismert ütemre lépsz."
       }
     },
     "152": {
       "name": "A kitartás dala",
       "effect": "+Ének/2 az Akarathoz. [2d2] védelem minden sebzés ellen.",
-      "lore": "Finrod Felagund Sauronnal vívott dalversenyében töretlen bizalomról és álló toronyhoz mérhető erőről énekelt. Hiába támadta Sauron hatalma, hangja olyan szilárdan állt ellen a sötétség áradatának, mint Gondolin falai.",
+      "lore": "Finrod Felagund Sauronnal vívott dalpárbajában töretlen bizalomról és toronyként magasló erőről énekelt. Hiába ostromolta Sauron minden hatalma, Finrod hangja nem ingott meg. Akarata úgy állt a sötétség áradatában, mint Gondolin falai.",
       "emberfall": {
-        "lore": "Egykor ez az egyenletes ritmus tartotta össze a munkásokat, hogy a meghibásodó szivattyú rázkódása közben is együtt dolgozhassanak. Kitartó ütemével most elmédet erősíted és testedet óvod a sérüléstől."
+        "lore": "Egykor erre az ütemre dolgoztak együtt a szerelők akkor is, amikor már rázkódott alattuk a meghibásodott szivattyú. Most te erősíted vele az elmédet, és óvod a testedet a sérüléstől."
       }
     },
     "153": {
       "name": "Az álcázás dala",
-      "effect": "Az éber ellenfelek maguk közül valónak hisznek. Minden fordulóban az Éneked mérkőzik meg az Észlelésükkel és Akaratukkal, -1 levonással minden ellenségért, aki tud rólad.",
-      "lore": "Lúthien Thuringwethil alakjában ment át Angband kapuin, s még Sauron farkasai is maguk közül valónak hitték. Az éber szem azonban átláthat a dal szőtte káprázaton.",
+      "effect": "Az éber ellenfelek maguk közül valónak nézhetnek. Minden fordulóban próbát teszel az Énekeddel az Észlelésük és az Akaratuk ellen. Minden ellenség után, aki tud rólad, -1 módosítót kapsz.",
+      "lore": "Mikor Lúthien Thuringwethil alakját öltötte magára, senki sem állította meg Angband kapuinál. Olyan tökéletes volt a bűvölet, hogy még Sauron farkasai is maguk közül valónak hitték. A dal téged is káprázatba burkol, de az éber szem átláthat rajta.",
       "emberfall": {
         "lore": "A munkások ismerős ütemét ismételve magad is közéjük tartozónak tűnsz, de minden újabb figyelővel nehezebb fenntartani a látszatot."
       }
@@ -737,22 +737,22 @@
       "effect": "Fokozatosan álomba ringatja a közeli ellenfeleket.",
       "emberfall": {
         "name": "Nareth dala",
-        "lore": "A pihenőidő dallama fokozatosan lankasztja az éberséget. Addig énekled komótos ütemét, míg a közeli ellenfeleknek nehezebb ébren maradni, mint elaludni."
+        "lore": "A pihenőidőt jelző dallam lassanként elaltatja az éberséget. Addig énekelsz ráérősen, míg a közeledben minden ellenségnek nagyobb erőfeszítésébe kerül ébren maradni, mint álomba merülni."
       },
-      "lore": "Lúthien bűvös éneke még Morgothot is elaltatta vastrónján, koronája szilmariljainak súlya alatt. Ahogy Valinorban Lórien kertjei nyugalmat hoznak az ott járóknak és feledtetik gondjaikat, úgy burkolja ez a dal nehéz, ellenállhatatlan álmosságba hallgatóit."
+      "lore": "Lúthien bűvös éneke még Morgothot is álomba ringatta vastrónján, a koronáját ékesítő szilmarilok súlya alatt. Ahogy Valinorban Lórien kertjei nyugalmat hoznak az ott járóknak és feledtetik gondjaikat, úgy borít nehéz, ellenállhatatlan álmosságot ez a dal mindenkire, aki hallja."
     },
     "155": {
       "name": "A széttörés dala",
-      "effect": "Összetöri az ellenség fegyvereit és páncélját, még a kőlények testét is, gyengítve támadásukat és védelmüket. Akarattal állhatnak ellen.",
-      "lore": "Lúthien hatalmas éneke Tol-in-Gaurhoth tornyai előtt felzendülve ledöntötte a falakat. Hozzá hasonlóan éles, összeütköző hangokon énekelsz hasadásról és törésről, szétszakadó vasról, szétmálló acélról. A hangok ostromától meggyengül ellenfeleid fegyvere és páncélja.",
+      "effect": "Összetöri az ellenség fegyvereit és páncélját, sőt még a kőlények testét is. Ezzel gyengíti támadásukat és védelmüket. Az Akaratukkal állhatnak ellen.",
+      "lore": "Lúthien hatalmas éneke Tol-in-Gaurhoth tornyai előtt felzendülve ledöntötte a falakat. Te is éles, egymásnak feszülő hangokon énekelsz törésről és hasadásról, szétszakadó vasról, szétmálló acélról. A hangok ostromától meggyengül ellenfeleid fegyvere és páncélja.",
       "emberfall": {
-        "lore": "Megtalálod azt a hangmagasságot, amelyen a szilárd szerkezetet saját rezgése rázza meg. Az ismételt hangzavar meglazítja a fegyvereket, a vérteket és még a kőből való testeket is."
+        "lore": "Megtalálod azt a hangot, amelytől a szilárd szerkezet is úgy kezd rezegni, hogy szinte önmagát tépi szét. Az újra meg újra felcsendülő disszonancia fegyvert, vértet, még a kőből való testet is megrepeszti."
       }
     },
     "156": {
       "name": "Az uralom dala",
       "effect": "Az ellenfelek elméjét uralva megakadályozhatja, hogy mozogjanak vagy cselekedjenek.",
-      "lore": "Morgoth dalával hajlította meg szolgái akaratát, ám Lúthien hangja még a Farkasok Urát is megfékezte. Az ilyen ének úrrá lesz a gyengébb lények elméjén, megköti akaratukat, és cselekvésképtelenné teszi őket.",
+      "lore": "Morgoth rettenetes énekével hajlította meg szolgái akaratát. De nemesebb célra is fordítható e hatalom, hisz Lúthien hangja még a Farkasok Urát is megfékezte. A dal úrrá lesz a gyengébb lények elméjén, s úgy megköti akaratukat, hogy mozdulni sem tudnak.",
       "emberfall": {
         "lore": "Egyetlen ismétlődő parancs minden más gondolatot elnyom. Aki nem tud ellenállni neki, sem mozogni, sem cselekedni nem képes."
       }
@@ -760,15 +760,15 @@
     "157": {
       "name": "Kecsesség",
       "effect": "+1 Kecsesség.",
-      "lore": "Úgy felemelkedik a lelked, mintha az ainuk Nagy Muzsikáját hallanád. Még a világ alapjainak lerakása előtt Ilúvatar feltárta előttük a teremtés témáit, s minden szellem a mindenséget formáló dalhoz adta a hangját.",
+      "lore": "Felemelkedik a lelked, mintha az ainuk Nagy Muzsikáját hallanád. Még a világ alapjainak lerakása előtt Ilúvatar feltárta előttük a teremtés dallamait, s minden szellem a maga hangján szólt bele a mindenséget formáló énekbe.",
       "emberfall": {
-        "lore": "A teljes jelgyűjteményből megtanulod, mikor kíván a dallam mértéket és mikor határozottságot. E tudás minden nehéz feladatot egy kicsit megkönnyít."
+        "lore": "Végighallgatod a feljegyzett jelzéseket, és megtanulod, hol kíván a dallam visszafogottságot, hol határozottságot. Ezzel a tudással minden nehéz feladat egy kicsit könnyebben megy."
       }
     },
     "158": {
       "name": "A párbaj dala",
-      "effect": "Hangpárbajra hívsz egy ellenfelet. Ha veszít, tartós levonást kap Akaratára, Lopakodására, Kitérésére és Páncéljára.",
-      "lore": "Mint Finrod Felagund és Sauron Tol-in-Gaurhothon, a csata hullámzását idéző dallamokban méritek össze hangotokat. Ha a kihívott ellenfél lelke meginog, megrendül és veszít erejéből.",
+      "effect": "Dalpárbajra hívsz egy ellenfelet. Ha alulmarad, tartósan csökken az Akarata, a Lopakodása, a Kitérése és a Páncélja.",
+      "lore": "Tol-in-Gaurhoth szigetén Finrod Felagund és Sauron dalpárbajában úgy hullámzott a hatalmas dallamok küzdelme, akár a csata. Most te hívod ki ellenfeledet, hogy hangotokat összemérjétek. Ha meginog a lelke, megrendülten, erejét vesztve marad ott.",
       "emberfall": {
         "lore": "Válaszdallamod felfedi az ellenfél hangjának gyengéit. Ha alulmarad, önbizalma és védelme tartósan meggyengül."
       }
@@ -776,105 +776,105 @@
     "159": {
       "name": "Siratóének",
       "effect": "Végleg csökkenti a célpont életerejét, sebzését és elszántságát.",
-      "lore": "Oly mély siratót szősz, mint Nienna könnyei Arda megrontása miatt, vagy a Noldolantë, amelyet Maglor az elesetteknek szerzett. Korok felgyűlt gyászát zúdítod egy kiválasztott ellenfélre. A súly megtöri lelkét, és kiszívja végtagjaiból az életerőt.",
+      "lore": "Siratód olyan mély bánatból fakad, mint Nienna könnyei, mikor Arda megrontását siratta, vagy a Noldolantë, melyet Maglor az elesettek emlékére szerzett. Korok felgyűlt gyászát rakod egyetlen ellenfeled vállára. A bánat súlya megtöri lelkét, s kiszívja tagjaiból az erőt.",
       "emberfall": {
         "lore": "Az ereszkedő dallam minden hiábavaló erőfeszítést felidéz. Ha egyetlen ellenfélre irányítod, terhe az utolsó hang elhalása után is a testére és akaratára nehezedik."
       }
     },
     "160": {
       "name": "Mandos ítélete",
-      "effect": "Védettség a félelem, a hallucináció, a megigézés, a düh, a kábultság és a zavartság ellen. Küldetés jutalma.",
+      "effect": "Védett vagy a félelem, a hallucináció, a megigézés, a düh, a kábulat és a zavartság ellen. Küldetés jutalma.",
       "emberfall": {
         "name": "A visszahívás ára",
         "lore": "Az Őrzők egyik helyreállított feljegyzése szilárd belső ritmust ad. Sem pánik, sem zavar, sem rád kényszerített érzelem nem zökkenthet ki belőle."
       },
-      "lore": "Mandos ítéletét hordozod, a rettegett jóslatot, amely Araman partjain hangzott el, amikor a noldák száműzetésbe indultak. Mérhetetlen sok könnyet jövendölt, mégis törhetetlen elszántságot kovácsol. Akit már ilyen ítélet sújt, kisebb rémség nem ingathatja meg."
+      "lore": "Mandos ítéletét hordozod, a rettegett jóslatot, mely Araman partjain hangzott el, amikor a noldák száműzetésbe indultak. Számlálhatatlan könnyet jövendölt, mégis törhetetlenné edzi az akaratot. Akit már ilyen ítélet sújt, azt kisebb rémség nem ingathatja meg."
     },
     "161": {
       "name": "Aulë kovácsműhelye",
-      "effect": "A tényleges Kovácsolásodat legfeljebb az alapérték kétszeresével lépheted túl. Minden 2 többletnehézség 1 pontba kerül a Kovácsolás alapértékéből, a költséget felfelé kerekítve. A Mestermű helyébe lép. Küldetés jutalma.",
+      "effect": "A Kovácsolás tényleges értékét legfeljebb az alapérték kétszeresével lépheted túl. A határon felül minden 2 nehézségi pontért 1 pontot veszítesz a Kovácsolás alapértékéből. A költséget felfelé kell kerekíteni. A Mestermű helyébe lép. Küldetés jutalma.",
       "emberfall": {
         "name": "Korren kovácsműhelye",
-        "lore": "A kovácsmester feljegyzése alapján olyan tervet is megvalósíthatsz, amely túllépi a megszokott munka biztonságos határait. Az utasítások pontosak, de követésükhöz fel kell áldoznod megszerzett tudásod egy részét."
+        "lore": "A mesterműhelyben fennmaradt leírás alapján olyan tervet is megvalósíthatsz, amelybe a megszokott fogásokkal veszélyes volna belevágni. Pontos az útmutatás, de csak akkor követheted, ha feláldozod megszerzett tudásod egy részét."
       },
       "lore": "Aulë, a kovács teremtő tüzét hívod segítségül. A valák legkiválóbb mestere maga formálta Arda anyagát, s titokban a hegyek alatt megalkotta a törpöket. Áldásával a halandó kovács is túlléphet mestersége minden szokásos határán."
     },
     "162": {
       "name": "Irgalom esküje",
       "effect": "+1 Kecsesség. Megszeged az esküt, ha egy látható embernek vagy tündének ártasz.",
-      "broken": "Irgalmad visszhangja most már gúny. Örökre megszegted az Irgalom esküjét, tanúságául az együttérzésnek, amelyet ebben a korban elvetettél.",
-      "death": "Távoztál a világból, de utolsó tetteid emléke megmarad. Úgy emlékeznek majd rád, mint aki könyörületet fogadott, mégis a kegyetlenséget választotta.",
-      "lore": "Finrod Felagund és Beren nargothrondi barátságára emlékezve megfogadod, hogy sem embernek, sem tündének nem ártasz. A szabad népek kötelékét tisztelő fogadalom szelíd kecsességet ad. Ha azonban e két nép bármelyikének tagját megsebesíted, az eskü megtörik.",
+      "broken": "Irgalmad visszhangja most már csak gúnyol. Örökre megszegted az Irgalom esküjét. Tanúsítja e kor, hogyan vetetted el a könyörületet.",
+      "death": "Eltávoztál a világból, de utolsó tetteid emléke megmarad. Úgy emlékeznek majd rád, mint aki könyörületet fogadott, mégis a kegyetlenséget választotta.",
+      "lore": "Finrod Felagund Nargothrondban barátságába fogadta Berent, s ezzel megtisztelte a szabad népeket összefűző köteléket. Az ő könyörületét követve megfogadod, hogy sem embernek, sem tündének nem ártasz. Szelíd kecsesség száll rád, de ha e két nép közül bárkin sebet ejtesz, az eskü semmivé lesz.",
       "emberfall": {
-        "lore": "Az egyezségben a gyors győzelem elé helyezed az emberek biztonságát. Addig kapsz segítséget, amíg nem ártasz azoknak, akiket az egyezség véd."
+        "lore": "Írásba adod, hogy többre tartod az életek megóvását a gyors győzelemnél. Addig kapsz segítséget, amíg nem ártasz azoknak, akiket az egyezség véd."
       }
     },
     "163": {
       "name": "Hallgatás esküje",
       "effect": "+1 Ügyesség. Megszeged az esküt, ha bármilyen dalt énekelsz.",
-      "broken": "Egyetlen hang elnyomta a mély csendet, amelynek megőrzését fogadtad. E kor egyetlen gyenge pillanatában örökre megszegted a Hallgatás esküjét.",
-      "death": "Távoztál a világból. Történetedet tett helyett üres hang zárta le. Úgy emlékeznek majd rád, mint akinek elszántsága olyan rövid életű volt, mint a kimondott szó.",
+      "broken": "Egyetlen hang törte meg a mély csendet, amelynek őrzését fogadtad. Egy pillanatra gyengültél el, s a Hallgatás esküjét örökre megszegted.",
+      "death": "Eltávoztál a világból. Történeted végén immár csak egy üres hang áll. Úgy emlékeznek majd rád, mint akinek elszántsága éppoly hamar elenyészett, mint a kimondott szó.",
       "lore": "Mint a Beleriandon panasz és ének nélkül átvonuló harcosok, hallgatással őrzöd az erődet. Ez a szigorú fegyelem megedzi testedet, de megköveteli, hogy teljesen elnémulj.",
       "emberfall": {
-        "lore": "Megfogadod, hogy az üzem jelzéseihez nem adod a hangod. Ez a fegyelem ügyesebbé tesz, ám bármely dal megszegné az ígéretedet."
+        "lore": "Megfogadod, hogy míg az üzemeken áthaladsz, hangod nem vegyül az egymással versengő jelzések közé. Ettől a fegyelemtől fürgébb leszel, de egyetlen dallal is megszegnéd a szavad."
       }
     },
     "164": {
       "name": "Vas esküje",
-      "effect": "+1 Állóképesség. Megszeged az esküt, ha szilmaril nélkül felmész közönséges lépcsőn. Az Utumnóból visszavezető lépcső kivétel.",
+      "effect": "+1 Állóképesség. Megszeged az esküt, ha szilmaril nélkül mész fel egy közönséges lépcsőn. Az Utumnóból visszavezető lépcső kivétel.",
       "emberfall": {
-        "effect": "+1 Állóképesség. Megszeged az esküt, ha hajnalmag nélkül felmész közönséges lépcsőn. Az Elsüllyedt Művekből visszavezető lépcső kivétel.",
-        "lore": "Az alászállás egyezsége növeli kitartásodat, de visszatérésed feltétele egy energiacella visszaszerzése. A szokásos feljárókon nem vonulhatsz vissza üres kézzel."
+        "effect": "+1 Állóképesség. Megszeged az esküt, ha hajnalmag nélkül mész fel egy közönséges lépcsőn. Az Elsüllyedt Művekből visszavezető lépcső kivétel.",
+        "lore": "Az alászállás előtt egyezséget kötsz. Nagyobb kitartást kapsz, de vissza kell hoznod egy energiacellát. A szokásos feljárókon nem vonulhatsz vissza üres kézzel."
       },
-      "broken": "Feladtad nagy célodat. A Vas esküje örökre összetört, bizonyítva, hogy ebben a korban a sorsod helyett a menekülést választottad.",
-      "death": "Nagy végzeted elől menekülve távoztál a világból. Erőd helyett arról emlékeznek majd rád, hogy akaratod kevésnek bizonyult az utolsó próbán.",
+      "broken": "Feladtad, amire feltetted az életed. Örökre megszegted a Vas esküjét. E kor tanúja lett, hogyan futamodtál meg a sorsod elől.",
+      "death": "Nagy végzeted elől futva távoztál a világból. Erőd feledésbe merül. Arra emlékeznek majd, hogy akaratod kevésnek bizonyult az utolsó próbán.",
       "lore": "Mint Fëanor Taniquetilen, megfogadod, hogy a szilmarilok nyomában nem hátrálsz meg, s tiéd lesz a hegyek állhatatossága. Minden veszéllyel rendületlenül szembe kell nézned, mert a menekülés esküszegés."
     },
     "165": {
       "name": "Nienna irgalmának ajándéka",
-      "effect": "Legfeljebb +10 Lopakodás a megkímélt szörnyek aránya szerint, a 10*(látott-megölt)/látott képlet alapján. Küldetés jutalma.",
+      "effect": "A megkímélt szörnyek arányától függően legfeljebb +10 jár a Lopakodáshoz. A bónusz képlete 10 × (látott − megölt) / látott. Küldetés jutalma.",
       "emberfall": {
         "name": "Ilyra irgalmának ajándéka",
-        "lore": "A mentési feljegyzés a leküzdött veszélyek mellett a megkímélt életeket is számon tartja. Az önmérsékletet gyakorolva kevésbé riasztod meg az odalent élő lényeket, és csendesebben haladhatsz el köztük."
+        "lore": "A mentési napló a leküzdött veszélyek mellett a megkímélt életeket is számon tartja. Ahogy megtanulsz uralkodni magadon, közeledteddel egyre kevésbé riasztod meg az odalent élő lényeket. Szinte nesztelenül jársz köztük."
       },
-      "lore": "Nienna, az irgalmas vala megsiratta a világ minden sebét. Könnyei bölcsességet és a könyörület csendes erejét hozzák. Aki öldöklés helyett önmérsékletet választ, e kegyelemtől könnyebb léptekkel jár."
+      "lore": "Nienna, az irgalmas vala megsiratta a világ minden sebét. Könnyei bölcsességet hoznak, s velük jár a könyörület csendes ereje. Aki megálljt parancsol a kezének, mikor ölhetne, az ő kegyelméből könnyebb léptekkel jár."
     },
     "166": {
       "name": "Kovács esküje",
-      "effect": "+5 Kovácsolás. Megszeged az esküt, ha más által készített fegyvert vagy páncélt veszel fel.",
-      "broken": "Más munkájának múló kényelméért elvetetted az önállóságot. A Kovács esküje örökre megtört, emléket állítva az e korban megtagadott mesterségednek.",
-      "death": "Saját tudásod helyett más művével felfegyverkezve távoztál a világból. Úgy emlékeznek rád, mint a kovácsra, aki elvesztette hitét a saját kezében.",
-      "lore": "A noldák nagy mestereihez hasonlóan megfogadod, hogy csak saját kezed művére leszel büszke. Curufin és követői méltatlannak tartották, hogy más kovácsolta fegyvert viseljenek. Ilyen odaadással olyan tudást érhetsz el, amely mások munkájára hagyatkozva elérhetetlen.",
+      "effect": "+5 Kovácsolás. Megszeged az esküt, ha olyan fegyvert vagy páncélt veszel fel, amelyet más készített.",
+      "broken": "Egy múló könnyebbség kedvéért más keze munkájára bíztad magad. Örökre megszegted a Kovács esküjét. Ennyi maradt e korban megtagadott mesterséged emlékéül.",
+      "death": "Más mester fegyverével a kezedben távoztál a világból. Úgy emlékeznek majd rád, mint a kovácsra, aki elvesztette hitét a saját kezében.",
+      "lore": "A noldák nagy mesterei csak tulajdon kezük munkájára voltak büszkék. Curufin és követői méltatlannak tartották, hogy más kovácsolta fegyvert viseljenek. Aki így szenteli magát a mesterségének, olyan tudásra tesz szert, ameddig mások művére hagyatkozva sohasem jutna el.",
       "emberfall": {
-        "lore": "Alászálláskor a saját munkádra bízod magad. Az egyezség támogatja mesterségedet, ha a mások készítette fegyvereket és vérteket ott hagyod, ahol találtad."
+        "lore": "Mikor alászállsz, a magad munkájára bízod az életedet. Az egyezség értelmében segítséget kapsz a kovácsoláshoz, de a mások készítette fegyvereket és vérteket ott kell hagynod, ahol találtad."
       }
     },
     "167": {
       "name": "Bátor szív esküje",
-      "effect": "+1 Erő. Megszeged az esküt, ha egy látható menekülő ellenségnek ártasz.",
-      "broken": "A harcos becsülete helyett a durvaságot választottad. Örökre megszegted a Bátor szív esküjét, tanúságául az ebben a korban eldobott vitézségnek.",
-      "death": "Távoztál a világból, történeteden folt esett. Becsületét vesztett harcosként emlékeznek majd rád, aki lesújtott az ereje elől rettegve menekülőkre.",
+      "effect": "+1 Erő. Megszeged az esküt, ha olyan menekülő ellenségnek ártasz, akit látsz.",
+      "broken": "Eldobtad a harcos becsületét, és úgy sújtottál le, mint egy vadállat. Örökre megszegted a Bátor szív esküjét. E kor tanúja lett, hogyan tagadtad meg a vitézséget.",
+      "death": "Eltávoztál a világból, s történeteden folt maradt. Becsületét vesztett harcosként emlékeznek majd rád, aki lesújtott az ereje elől rettegve menekülőkre.",
       "lore": "Megtartod a Bátor szív esküjét, s őrzöd az olyan hősök becsületét, mint Húrin Thalion, aki kegyelmet nem kérve harcolt a Nirnaeth mezején. Az ilyen harcos méltatlannak tartja, hogy menekülőre sújtson. Fogadalma erőt ad a karjának azok ellen, akik kiállnak vele harcolni.",
       "emberfall": {
-        "lore": "Megfogadod, hogy szembenézel az ellenállással, és nem használod ki az ellenfél menekülését. Amíg ezt akkor is betartod, amikor a legkönnyebb volna győznöd, világos cél vezeti erődet a harcban."
+        "lore": "Megfogadod, hogy azzal küzdesz meg, aki ellenáll, és nem fordítod javadra az ellenfél menekülését. Így tudod, mire használd az erődet. Akkor is állnod kell a szavad, amikor a legkönnyebb volna győznöd."
       }
     },
     "168": {
-      "name": "Egyediek végzete",
-      "effect": "+3 támadás és Kitérés egyedi szörnyek ellen. Küldetés jutalma.",
-      "lore": "Angband kapujánál Beren a leghatalmasabb farkas, Carcharoth szokásait kiismerve szállt szembe vele. Az ilyen egyedi ellenfelek gyengéit feltáró, nehezen megszerzett tudás éppoly éles fegyver, mint bármely penge.",
+      "name": "Az egyediek végzete",
+      "effect": "Egyedi szörnyek ellen +3 jár a támadáshoz és a Kitéréshez. Küldetés jutalma.",
+      "lore": "Mielőtt Angband kapujánál kiállt Carcharoth, a valaha élt leghatalmasabb farkas ellen, Beren kiismerte a szokásait. Az efféle páratlan ellenféllel szemben a vadász fáradsággal szerzett tudása éppoly éles fegyver, mint bármely penge.",
       "emberfall": {
-        "lore": "Az egyik Őrző átadja a korábbi csapatokat legyőző egyedi ellenfelekről szóló feljegyzéseket. Sajátos szokásaik ismerete a támadásban és a védekezésben egyaránt segít."
+        "lore": "Az egyik Őrző átadja a feljegyzéseket azokról a különös ellenfelekről, akik legyőzték a korábbi csapatokat. Mire a végére érsz, úgy ismered a szokásaikat, hogy támadásban és védekezésben egyaránt hasznát veszed."
       }
     },
     "169": {
       "name": "Fény esküje",
-      "effect": "A fénykör sugara +1. Megszeged az esküt, ha olyan tárgyat szerelsz fel, amely gyengíti a fényedet.",
-      "broken": "Saját kezeddel fojtottad el az őrzésedre bízott lángot. Örökre megszegted a Fény esküjét, tanúságául az e korban elhagyott ragyogásnak.",
-      "death": "Az árny kioltotta fényedet, amikor távoztál a világból. Úgy emlékeznek majd rád, mint aki hordozta, aztán elvetette a csillagfény ajándékát.",
-      "lore": "A Két Fa emlékére úgy őrzöd tüzed, ahogy a noldák őrizték Varda csillagait Angband sötétjében. Elutasítasz minden felszerelést, amely tompítaná fényedet. Amíg állod a szavad, belső tüzed fényesebben ég.",
+      "effect": "A fényköröd sugarához +1 jár. Megszeged az esküt, ha olyan tárgyat szerelsz fel, amely gyengíti a fényedet.",
+      "broken": "Tulajdon kezeddel fojtottad el a lángot, amelynek őrzését fogadtad. Örökre megszegted a Fény esküjét. E kor tanúja lett, hogyan fordultál el a ragyogástól.",
+      "death": "Mire eltávoztál a világból, az árny kioltotta fényedet. Úgy emlékeznek majd rád, mint aki egykor a csillagfény ajándékát hordozta, aztán elvetette.",
+      "lore": "A Két Fa emlékének szenteled magad, mint a hű noldák, akik Angband legsűrűbb sötétjében is őrizték Varda csillagainak fényét. Elutasítasz minden felszerelést, amely tompítaná ragyogásodat. Amíg állod a szavad, belső tüzed fényesebben ég a terjeszkedő árny ellenében.",
       "emberfall": {
-        "lore": "Megfogadod, hogy tiszta jelet viszel át a mélységen. Az egyezség felerősíti a saját fényedet, de elutasítja azt a felszerelést, amely szándékosan elfedné."
+        "lore": "Megfogadod, hogy tiszta jelet viszel a mélybe. Az egyezség erejénél fogva fényesebben ragyogsz, de le kell mondanod minden felszerelésről, amelyet e fény elrejtésére szántak."
       }
     }
   }

@@ -1224,7 +1224,7 @@ extern const char *sdl_touch_round_dir_label(int dir);
 
 static void check_action_languages(void)
 {
-    const char* languages[] = {"bg", "ja", "ko", "ru", "uk", "zh"};
+    const char* languages[] = {"bg", "ja", "ko", "ru", "tr", "uk", "zh"};
     const int commands[] = {'i', 'e', 'w', 'r', 'b', 'J', 'g', 'p', KTRL('A'),
         KTRL('Q'), TOUCH_BIND_TOP_PANEL_OPEN, TOUCH_BIND_TOP_PANEL_CLOSE,
         TOUCH_BIND_TOGGLE_TILES};
@@ -1259,6 +1259,124 @@ static void check_action_languages(void)
             assert(streq(help, "N"));
         }
     }
+    /* Italian west is Ovest (O), including both diagonals. The literal
+     * W button on a keyboard is still W. */
+    ui_set_language("it");
+    tutorial_set_language("it");
+    assert(streq(sdl_touch_round_dir_label(4), "O"));
+    assert(streq(sdl_touch_round_dir_label(7), "NO"));
+    assert(streq(sdl_touch_round_dir_label(1), "SO"));
+    char compass[16];
+    help_binding_label('4', compass, sizeof(compass), true);
+    assert(streq(compass, "O"));
+    help_binding_label('W', compass, sizeof(compass), true);
+    assert(streq(compass, "W"));
+    ui_set_language("pt");
+    tutorial_set_language("pt");
+    assert(streq(sdl_touch_round_dir_label(4), "O"));
+    assert(streq(sdl_touch_round_dir_label(6), "L"));
+    assert(streq(sdl_touch_round_dir_label(1), "SO"));
+    assert(streq(sdl_touch_round_dir_label(7), "NO"));
+    help_binding_label('6', compass, sizeof(compass), true);
+    assert(streq(compass, "L"));
+    help_binding_label('W', compass, sizeof(compass), true);
+    assert(streq(compass, "W"));
+    ui_set_language("tr");
+    tutorial_set_language("tr");
+    assert(streq(sdl_touch_round_dir_label(4), "B"));
+    assert(streq(sdl_touch_round_dir_label(6), "D"));
+    assert(streq(sdl_touch_round_dir_label(8), "K"));
+    assert(streq(sdl_touch_round_dir_label(2), "G"));
+    help_binding_label('3', compass, sizeof(compass), true);
+    assert(streq(compass, "GD"));
+    help_binding_label('W', compass, sizeof(compass), true);
+    assert(streq(compass, "W"));
+    ui_set_language("da");
+    tutorial_set_language("da");
+    assert(streq(sdl_touch_round_dir_label(6), "Ø"));
+    assert(streq(sdl_touch_round_dir_label(4), "V"));
+    assert(streq(sdl_touch_round_dir_label(9), "NØ"));
+    assert(streq(sdl_touch_round_dir_label(1), "SV"));
+    help_binding_label('3', compass, sizeof(compass), true);
+    assert(streq(compass, "SØ"));
+    ui_set_language("nb");
+    tutorial_set_language("nb");
+    assert(streq(sdl_touch_round_dir_label(6), "Øst"));
+    assert(streq(sdl_touch_round_dir_label(4), "Vest"));
+    assert(streq(sdl_touch_round_dir_label(9), "Nordøst"));
+    assert(streq(sdl_touch_round_dir_label(1), "Sørvest"));
+    help_binding_label('3', compass, sizeof(compass), true);
+    assert(streq(compass, "Sørøst"));
+    for (cptr key = "EW"; *key; key++) {
+        help_row_cell_t cells[HELP_TRANSLATED_ROW_BYTES] = {0};
+        cells[0].use_role = true;
+        cells[0].role = ROLE_KEY;
+        cells[0].ch = *key;
+        assert(help_localize_row(cells, 1, N_ELEMENTS(cells)) == 1);
+        assert(cells[0].ch == *key);
+    }
+    ui_set_language("sv");
+    tutorial_set_language("sv");
+    assert(streq(sdl_touch_round_dir_label(6), "Öster"));
+    assert(streq(sdl_touch_round_dir_label(4), "Väster"));
+    assert(streq(sdl_touch_round_dir_label(9), "Nordost"));
+    assert(streq(sdl_touch_round_dir_label(1), "Sydväst"));
+    help_binding_label('3', compass, sizeof(compass), true);
+    assert(streq(compass, "Sydost"));
+    for (cptr key = "EW"; *key; key++) {
+        help_row_cell_t cells[HELP_TRANSLATED_ROW_BYTES] = {0};
+        cells[0].use_role = true;
+        cells[0].role = ROLE_KEY;
+        cells[0].ch = *key;
+        assert(help_localize_row(cells, 1, N_ELEMENTS(cells)) == 1);
+        assert(cells[0].ch == *key);
+    }
+    ui_set_language("da");
+    tutorial_set_language("da");
+    for (cptr key = "EW"; *key; key++) {
+        help_row_cell_t cells[HELP_TRANSLATED_ROW_BYTES] = {0};
+        cells[0].use_role = true;
+        cells[0].role = ROLE_KEY;
+        cells[0].ch = *key;
+        assert(help_localize_row(cells, 1, N_ELEMENTS(cells)) == 1);
+        assert(cells[0].ch == *key);
+    }
+    ui_set_language("nl");
+    tutorial_set_language("nl");
+    assert(streq(sdl_touch_round_dir_label(6), "O"));
+    assert(streq(sdl_touch_round_dir_label(8), "N"));
+    assert(streq(sdl_touch_round_dir_label(2), "Z"));
+    assert(streq(sdl_touch_round_dir_label(9), "NO"));
+    help_binding_label('3', compass, sizeof(compass), true);
+    assert(streq(compass, "ZO"));
+    for (cptr key = "SE"; *key; key++) {
+        help_row_cell_t cells[HELP_TRANSLATED_ROW_BYTES] = {0};
+        cells[0].use_role = true;
+        cells[0].role = ROLE_KEY;
+        cells[0].ch = *key;
+        assert(help_localize_row(cells, 1, N_ELEMENTS(cells)) == 1);
+        assert(cells[0].ch == *key);
+    }
+    ui_set_language("cs");
+    tutorial_set_language("cs");
+    assert(streq(sdl_touch_round_dir_label(4), "Z"));
+    assert(streq(sdl_touch_round_dir_label(6), "V"));
+    assert(streq(sdl_touch_round_dir_label(8), "S"));
+    assert(streq(sdl_touch_round_dir_label(2), "J"));
+    assert(streq(sdl_touch_round_dir_label(7), "SZ"));
+    help_binding_label('3', compass, sizeof(compass), true);
+    assert(streq(compass, "JV"));
+    help_binding_label('W', compass, sizeof(compass), true);
+    assert(streq(compass, "W"));
+    ui_set_language("pl");
+    tutorial_set_language("pl");
+    assert(streq(sdl_touch_round_dir_label(4), "W"));
+    assert(streq(sdl_touch_round_dir_label(6), "E"));
+    assert(streq(sdl_touch_round_dir_label(7), "NW"));
+    help_binding_label('3', compass, sizeof(compass), true);
+    assert(streq(compass, "SE"));
+    help_binding_label('W', compass, sizeof(compass), true);
+    assert(streq(compass, "W"));
     tutorial_set_language("en");
     ui_set_language("en");
     ui_language_cleanup();
@@ -1301,6 +1419,20 @@ void check_localized_help(void)
                         }
                     }
                     if (!help_row_translation_key(cells + first, last - first + 1, key)) continue;
+                    if (streq(locales[i].code, "nl") && strstr(key, "d20")
+                        && strstr(strstr(key, "d20") + 3, "d20")) {
+                        help_row_cell_t row[HELP_TRANSLATED_ROW_BYTES];
+                        memcpy(row, cells + first, (last - first + 1) * sizeof(*row));
+                        int length = help_localize_row(row, last - first + 1, N_ELEMENTS(row));
+                        int hits = 0;
+                        for (int j = 0; j + 2 < length; j++) {
+                            if (row[j].ch != 'd' || row[j+1].ch != '2' || row[j+2].ch != '0') continue;
+                            assert(row[j].role == ROLE_WARN && row[j+1].role == ROLE_WARN
+                                && row[j+2].role == ROLE_WARN);
+                            ++hits;
+                        }
+                        assert(hits == 2);
+                    }
                     if (strchr(key, ' ') && strpbrk(key, "abcdefghijklmnopqrstuvwxyz")
                         && tutorial_help_text(key) == key) {
                         fprintf(stderr, "%s missing help page %d row %d: %s\n", locales[i].code, page, y, key);

@@ -34,7 +34,7 @@ final class GameDialogText {
     DateFormat dateFormat() {
         if (!strings.containsKey("Saved ")) return DateFormat.getDateTimeInstance();
         return DateFormat.getDateTimeInstance(DateFormat.DEFAULT, DateFormat.DEFAULT,
-                Locale.forLanguageTag(language));
+                Locale.forLanguageTag("pt".equals(language) ? "pt-BR" : language));
     }
 
     static GameDialogText load(AssetManager assets, File config, GameDialogText current) {
@@ -50,9 +50,12 @@ final class GameDialogText {
     }
 
     private static boolean supported(String code) {
-        return "bg".equals(code) || "ja".equals(code) || "ko".equals(code)
-                || "ru".equals(code)
-                || "uk".equals(code) || "zh".equals(code);
+        return "bg".equals(code) || "cs".equals(code) || "da".equals(code)
+                || "fi".equals(code) || "hu".equals(code) || "it".equals(code)
+                || "ja".equals(code) || "ko".equals(code) || "nb".equals(code)
+                || "nl".equals(code) || "pl".equals(code)
+                || "pt".equals(code) || "ro".equals(code) || "ru".equals(code) || "sv".equals(code)
+                || "tr".equals(code) || "uk".equals(code) || "zh".equals(code);
     }
 
     private static String language(File config) throws IOException {

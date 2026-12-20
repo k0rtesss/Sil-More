@@ -214,18 +214,21 @@ errr parse_e_info(char* buf, header* head)
         if (fields < 7)
             return (PARSE_ERROR_GENERIC);
 
+        /* An omitted minimum defaults to one. An explicit zero permits a
+         * zero roll. Check before narrowing the bounds to bytes. */
+        if (fields == 7)
+            min_pv = pv > 0 ? 1 : 0;
+        if (min_pv < 0 || min_pv > pv || pv > 255)
+            return PARSE_ERROR_OUT_OF_BOUNDS;
+
         e_ptr->max_att = max_att;
         e_ptr->to_dd = to_dd;
         e_ptr->to_ds = to_ds;
         e_ptr->max_evn = max_evn;
         e_ptr->to_pd = to_pd;
         e_ptr->to_ps = to_ps;
-        e_ptr->max_pval = pv;
+        e_ptr->max_pval = (byte)pv;
         e_ptr->min_pval = (byte)min_pv;
-
-        /* If ego grants pval (max_pval > 0) but min_pval is 0, default to 1 */
-        if (e_ptr->max_pval > 0 && e_ptr->min_pval == 0)
-            e_ptr->min_pval = 1;
     }
 
     /* Process 'M' for per-stat/skill bonus ranges (one per line) */

@@ -19,6 +19,19 @@
  */
 extern size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp);
 
+/* Translated sentences can require agreement at a field boundary. */
+extern size_t vstrnfmt_lang(char* buf, size_t max, cptr language, cptr fmt, va_list vp);
+extern size_t strnfmt_lang(char* buf, size_t max, cptr language, cptr fmt, ...);
+
+/* A localized determiner and the noun in a plain string field can form
+ * one phrase. Return the length of the literal prefix replaced, or
+ * FORMAT_REPLACE_FIELD to change just the argument, or zero to keep it. */
+#define FORMAT_REPLACE_FIELD ((size_t)-1)
+typedef size_t (*format_phrase_fn)(char* out, size_t size, cptr fmt,
+    cptr field, cptr noun);
+extern size_t vstrnfmt_phrases(char* buf, size_t max, cptr language,
+    cptr fmt, va_list vp, format_phrase_fn phrase);
+
 /*
  * Simple vararg interface to vstrnfmt()
  * Returns: number of characters written (excluding null terminator)

@@ -18,98 +18,98 @@
       "name": "Fëanor",
       "genitive": "Fëanors",
       "title": "Fëanor, Geist des Feuers",
-      "welcome": "In Flammen erhebst du dich, Geist des Feuers, Schöpfer der Silmaril. Dein Fëa entfachte unsterblichen Zorn.",
-      "description": "Sein mächtiges Fëa stand in Flammen. Der strahlendste und stolzeste unter den Handwerkern der Eldar geriet in den Schatten, und die Silmaril, die seine Hände schufen, brachten Leid und Krieg. Sein grimmiger Eid weiht seine Söhne für immer dem Untergang. Selbst der Tod hat ihn nicht gebrochen. Durch Feuer und Zorn hallt er fort, bis die Welt vergeht oder sich erneuert. In Mandos brennt sein ruheloser Geist und harrt der Erfüllung seines Schicksals, wenn die Kleinode zurückkehren oder erlöschen und Ardas verwundete Schönheit heilt. Doch sein Erbe, in Glut und grenzenloser Trauer geschmiedet, bleibt auf ewig entstellt. Der Hellste der Noldor fiel am tiefsten. Fëanor, Geist des Feuers, dessen Ruhm und Untergang dieselbe Flamme sind.",
+      "welcome": "In Flammen erhebst du dich, Geist des Feuers, Schöpfer der Silmaril. In deinem Fëa entbrannte ein Zorn, der nie erlischt.",
+      "description": "Hell brannte sein mächtiges Fëa. Keiner unter den Meistern der Eldar überstrahlte ihn, keiner kam ihm an Stolz gleich. Doch der Schatten fiel auf ihn, und die Silmaril, von seiner Hand geschaffen, brachten Leid und Krieg. Sein grimmiger Eid bindet die Söhne für immer ans Verderben. Ungebrochen hallt er über den Tod hinaus durch Feuer und Zorn, bis die Welt vergeht oder sich erneuert. In Mandos findet sein feuriger Geist keine Ruhe. Er harrt des Tages, da sich sein Schicksal erfüllt, da die Kleinode heimkehren oder erlöschen und Ardas verwundete Schönheit heilt. Sein Erbe aber, in Glut und grenzenloser Trauer geschmiedet, trägt einen Makel, der nie vergeht. Der Hellste der Noldor fiel am tiefsten. Fëanor, Geist des Feuers, dem ein und dieselbe Flamme Ruhm und Untergang brachte.",
       "emberfall": {
         "name": "Caedren",
         "genitive": "Caedrens",
         "title": "Caedren, Geist des Feuers",
-        "welcome": "Du kehrst als Caedren zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Caedren entwarf Schmelzöfen und verbarg in der Wettermaschine eine gefährliche Abkürzung. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du erwachst in der Rückrufkammer, Caedren. Die Pläne sind in deinem Gedächtnis verblasst. Deine Hände kennen noch jeden Griff.",
+        "description": "Caedren entwarf Schmelzöfen. Beim Bau der Wettermaschine nahm er eine gefährliche Abkürzung und verschwieg sie. Sein Wissen könnte dir helfen, die Morgensaaten aus der Karthfeste zu bergen. Ob du es diesmal anders machst, liegt bei dir."
       }
     },
     "2": {
       "name": "Fingolfin",
       "genitive": "Fingolfins",
       "title": "Fingolfin, Hochkönig der Noldor",
-      "welcome": "Du reitest aus wie einst vor die Tore Angbands, allein, trotzig und ohne Furcht.",
-      "description": "Der kühne Hochkönig ritt allein vor die Tore Angbands, furchtlos, strahlend vor zornigem Mut. Seine Herausforderung ließ Morgoth auf dem finsteren Thron erzittern. Er ist gefallen, doch sein Horn hallt noch immer durch die Ödnis des Nordens. Sein zerbrochenes Schwert und der zerspaltene Schild zeugen von unsterblichem Stolz und tiefer Verzweiflung. Seine Tapferkeit ermutigt die Seinen, kündet aber auch von schwereren Verlusten, ehe in ungeahnten Tagen hellere Sterne die Finsternis durchdringen. Fingolfin ruht in Mandos, sein Geist verklärt durch Opfer und Ruhm.",
+      "welcome": "Allein reitest du aus, trotzig und furchtlos wie einst vor die Tore Angbands.",
+      "description": "Allein ritt der Hochkönig vor die Tore Angbands, furchtlos, in zornigem Mut erstrahlend. Sein Trotz ließ Morgoth auf dem finsteren Thron erzittern. Fingolfin fiel, doch durch die Ödnis des Nordens hallt noch sein Horn. Sein Schwert, zerbrochen, sein Schild, zerspalten, zeugen von unbeugsamem Stolz und tiefer Verzweiflung. Sein Mut gibt den Seinen Kraft und kündet doch von schwereren Verlusten, die sie noch erleiden werden, ehe in ungeahnten Tagen hellere Sterne die Finsternis durchdringen. In Mandos ruht Fingolfin, sein Geist verklärt durch Opfer und Ruhm.",
       "emberfall": {
         "name": "Brennek",
         "genitive": "Brenneks",
         "title": "Brennek, Hochkönig der Glasmacher",
-        "welcome": "Du kehrst als Brennek zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Brennek, Hauptmann am Wellenbrecher, hatte den Regenten an den Einlasstoren herausgefordert. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Die Rückrufkammer gibt dir deinen Namen wieder, Brennek. Vieles von damals fehlt, doch du greifst so sicher zu wie einst am Wellenbrecher.",
+        "description": "Brennek, Hauptmann am Wellenbrecher, forderte an den Einlasstoren den Regenten heraus. Auf der Suche nach den Morgensaaten in der Karthfeste mag dir sein Mut noch zugutekommen. Wem du die Stirn bietest, entscheidest du."
       }
     },
     "3": {
       "name": "Finarfin",
       "genitive": "Finarfins",
       "title": "Finarfin von Tirion",
-      "welcome": "Sanftester der Könige, endlich brichst du auf. Weisheit ist dein Schwert und Heilung deine Hoffnung.",
-      "description": "Weise und sanftmütig kehrte der schönste der Prinzen auf dem Weg ins Verderben um. Nun regiert er im stillen Frieden Valinors und wartet traurig, doch geduldig auf den Tag, an dem die tiefen Wunden heilen, die Noldor und Valar entzweien. Über Meer und Zeit hinweg werden ihm die Taten seiner Kinder Ehre und Kummer bringen. Doch jenseits von Zerstörung, Trauer und Verlust sieht er eine ferne Hoffnung. Aus dem von Verwandten vergossenen Blut mögen eines Tages Heilung, Erneuerung und Wiedervereinigung erwachsen. Nach jener fernen Stunde der Erlösung und Vergebung sehnt sich sein Herz.",
+      "welcome": "Nun endlich brichst du auf, sanftmütigster der Könige. Weisheit ist dein Schwert und Heilung deine Hoffnung.",
+      "description": "Der schönste unter den Prinzen war von weisem, sanftem Herzen. Er kehrte um, ehe ihn das Verderben ereilte. Nun herrscht er im stillen Frieden Valinors, traurig und doch geduldig. Er wartet auf den Tag, an dem die tiefen Wunden heilen, die Noldor und Valar entzweien. Über Meer und Zeit hinweg werden ihm die Taten seiner Kinder Ehre und Kummer bringen. Doch weit jenseits von Untergang, Trauer und Verlust sieht er Hoffnung aufkeimen. Wo einst Sippe das Blut der eigenen Sippe vergoss, mag es noch Heilung geben, einen neuen Anfang und ein Wiedersehen. Nach jener fernen Stunde der Erlösung und Vergebung sehnt sich sein Herz.",
       "emberfall": {
         "name": "Osriel",
         "genitive": "Osriels",
         "title": "Osriel von Tessara",
-        "welcome": "Du kehrst als Osriel zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Osriel vermittelte am Stausee zwischen verfeindeten Mannschaften und hielt sie am Verhandlungstisch. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du bist zurück, Osriel. Die Rückrufkammer hat dir nur Bruchstücke der alten Gespräche gelassen. Deine Hände finden noch die vertrauten Gesten.",
+        "description": "Am Stausee hielt Osriel selbst verfeindete Mannschaften am Verhandlungstisch. In der Karthfeste kann es auf dem Weg zu den Morgensaaten von Nutzen sein, auch dem Gegner zuzuhören. Wem du dein Wort gibst, ist deine Sache."
       }
     },
     "4": {
       "name": "Maedhros",
       "genitive": "Maedhros’",
       "title": "Maedhros der Rote",
-      "welcome": "Der Eid treibt dich voran, Ältester der Enterbten. Die Hand, die du verlorst, erinnert sich an den Thangorodrim.",
-      "description": "Das flammend rote Haar des ältesten Sohnes des feurigen Fëanor umrahmt heute ein Gesicht voll tiefer Trauer. Einst litt er in Ketten an den Klippen des Thangorodrim, doch sein Geist blieb ungebrochen. Er führt die Brüder auf eine unselige Suche. Sein Edelmut wankt unter der Last des Eides, den er einst in seinem Stolz übereilt schwor und der ihn zu schrecklichen, leidvollen Taten zwingt. Auf seinem Weg wartet der Sippenmord, am Ende tragischer Wahn. In Flammen und Verzweiflung reißt er noch einmal einen Silmaril an sich und bringt die Hoffnung an ihr bitteres Ende. Maedhros der Hochgewachsene, der für sein Leben die rechte Hand gab.",
+      "welcome": "Der Eid treibt dich, Ältester der Enterbten. Die Hand, die du verlorst, erinnert sich noch an Thangorodrim.",
+      "description": "Feuerrot fällt das Haar um das kummervolle Gesicht des ältesten Sohnes Fëanors. An den Klippen des Thangorodrim hing er einst in Ketten. Keine Marter brach seinen Geist. Nun führt er seine Brüder auf eine unselige Suche. Sein Edelmut wankt unter der Last des Eides, den er einst in seinem Stolz übereilt schwor und der ihn zu Taten zwingt, die ihm das Herz zerreißen. Auf seinem Weg lauert der Sippenmord, an seinem Ende der Wahn. In Flammen und Verzweiflung reißt er noch einmal einen Silmaril an sich. Hier findet alle Hoffnung ihr bitteres Ende. Maedhros der Hochgewachsene, der für sein Leben die rechte Hand gab.",
       "emberfall": {
         "name": "Rethan",
         "genitive": "Rethans",
         "title": "Rethan der Rote",
-        "welcome": "Du kehrst als Rethan zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Rethan war ein Kranführer, der den Einsturz eines Krangerüsts überlebte und an seinen Arbeitsplatz zurückkehrte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Aus der Rückrufkammer trittst du als Rethan. Die Erinnerung an den Kran ist lückenhaft, aber deine Finger finden die Hebel noch im Schlaf.",
+        "description": "Kranführer Rethan überlebte den Einsturz des Gerüsts und kehrte an seinen Arbeitsplatz zurück. Sein Gespür dafür, was noch trägt, könnte dich in der Karthfeste zu den Morgensaaten führen. Wie viel du wagst, liegt an dir."
       }
     },
     "5": {
       "name": "Curufin",
       "genitive": "Curufins",
       "title": "Curufin der Listige",
-      "welcome": "Geschickt mit Hand und Zunge gehst du leise deiner Wege. Wo du gelächelt hast, liegen Schlingen.",
-      "description": "Der scharfsichtige, geschickte Sohn Fëanors hat am meisten vom Feuer des Vaters geerbt. Ein meisterlicher Schmied, dessen gewandte Zunge Zwietracht, Hochmut und Verrat entfacht. Sein Sohn Celebrimbor wird eines Tages die gefährlichen Ringe der Macht schmieden. Ehrgeiz überschattet seine Taten, Verbannung befleckt nun seinen Namen. Mit List raunt er dem Schicksal Verderben ein, zerstört Freundschaften unter den Eldar und spinnt im Verborgenen Intrigen, bis sein Verrat die Saat des Untergangs legt. Curufin der Listige, dunkler Widerhall der Flamme seines Vaters.",
+      "welcome": "Mit flinker Hand und glatter Zunge gehst du leise deiner Wege. Wo du gelächelt hast, sind Schlingen ausgelegt.",
+      "description": "Ein scharfes Auge, eine kunstfertige Hand. Von allen Söhnen Fëanors hat er am meisten vom Feuer des Vaters geerbt. Er ist ein meisterlicher Schmied, und mit gewandter Zunge stiftet er Zwietracht, nährt den Hochmut und verleitet zum Verrat. Sein Sohn Celebrimbor wird einst die gefährlichen Ringe der Macht schmieden. Ehrgeiz überschattet Curufins Taten, die Verbannung befleckt seinen Namen. Wo er raunt und im Verborgenen seine Fäden spinnt, zerbrechen Freundschaften unter den Eldar. Mit jedem Verrat sät er neues Unheil. Curufin der Listige, dunkler Widerschein der Flamme seines Vaters.",
       "emberfall": {
         "name": "Veskir",
         "genitive": "Veskirs",
         "title": "Veskir der Listige",
-        "welcome": "Du kehrst als Veskir zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Veskir war ein Feinmechaniker, dessen geniale Reparaturen bisweilen eigennützigen Plänen dienten. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du kehrst als Veskir zurück. Was die Rückrufkammer von deinen Plänen bewahrt hat, ist wenig. Deine Hände arbeiten so genau wie eh und je.",
+        "description": "Veskir war ein begnadeter Feinmechaniker. Bisweilen verfolgte er bei seinen Reparaturen ganz eigene Pläne. Sein Geschick kann dir in der Karthfeste helfen, die Morgensaaten zurückzuholen. Wem du dabei dienst, bestimmst du selbst."
       }
     },
     "6": {
       "name": "Fingon",
       "genitive": "Fingons",
       "title": "Fingon der Tapfere",
-      "welcome": "Mutig trittst du vor, tapferer Prinz, Freund und Retter in finsterster Stunde.",
-      "description": "Tapferer Prinz, mutiger Sohn Fingolfins und Freund des mächtigen Maedhros. Auf den Schreckensgipfeln schnitt er seinen Freund furchtlos los und erlöste ihn so von seinen Qualen. Als Hochkönig erstrahlt er nur kurz in seiner Tapferkeit. Ein grausames Schicksal ereilt ihn auf der geschwärzten Ebene von Anfauglith, wo Morgoths Schatten den Mut bezwingt. Doch seine Taten wecken noch Hoffnung und leuchten wie Sterne über schwindenden Reichen. Selbst der Tod konnte die Freundschaft nicht brechen. Sein Geist wacht aus der Ferne über die Seinen und wartet, bis alle Wunden heilen, die Schwert und Kummer schlugen.",
+      "welcome": "Du trittst hervor, tapferer Prinz, Freund und Retter in finsterster Stunde.",
+      "description": "Fingolfins tapferer Sohn war dem mächtigen Maedhros in Freundschaft zugetan. Hoch oben auf den Gipfeln des Schreckens schnitt er den Freund furchtlos los und erlöste ihn von seinen Qualen. Nur kurz erstrahlt sein Mut im Glanz der Hochkönigswürde. Auf der geschwärzten Ebene von Anfauglith streckt ihn ein grausames Schicksal nieder. Dort siegt Morgoths Schatten über die Tapferkeit. Doch wie Sterne über schwindenden Reichen leuchten seine Taten und schenken Hoffnung. Selbst der Tod konnte die Freundschaft nicht brechen. Sein Geist wacht aus der Ferne über die Seinen und wartet, bis auch die letzte Wunde heilt, die Schwert und Kummer schlugen.",
       "emberfall": {
         "name": "Lereth",
         "genitive": "Lereths",
         "title": "Lereth der Tapfere",
-        "welcome": "Du kehrst als Lereth zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Lereth war ein Höhenretter, der noch einmal hinaufstieg, um festsitzende Arbeiter zu bergen. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du regst dich in der Rückrufkammer, Lereth. An den Aufstieg erinnerst du dich kaum, doch deine Hände würden den Knoten noch blind knüpfen.",
+        "description": "Als Höhenretter stieg Lereth noch einmal hinauf zu den Arbeitern, die dort festsaßen. Vielleicht brauchst du auf der Suche nach den Morgensaaten in der Karthfeste dieselbe Entschlossenheit. Für wen du umkehrst, entscheidest du."
       }
     },
     "7": {
       "name": "Turgon",
       "genitive": "Turgons",
       "title": "Turgon, Herr von Gondolin",
-      "welcome": "König der verborgenen Stadt, heimlich ziehst du aus. Stein und Stern bewahren dein Geheimnis.",
-      "description": "Herr des verborgenen Gondolin, Erbauer der weißen Mauern im Ring der Gipfel. Stolz und verschlossen trotzte er einst mit der Schönheit seiner Stadt Morgoths Bosheit. Doch der Hochmut besiegelte ihr Schicksal. Er überhörte die Warnungen, die Ulmos Wellen flüsterten, und grausamer Verrat lieferte Türme und Hoffnung dem Feuer aus. Er fiel, doch in Eärendil lebt sein Geschlecht fort. Der ferne Stern seines Nachfahren verheißt Erlösung jenseits der traurigen Trümmer seines Traums von der Stadt. Er wartet auf eine hellere Stunde, wenn die Schatten weichen und die Sterne von Neuem leuchten.",
+      "welcome": "Heimlich ziehst du aus, König der verborgenen Stadt. Stein und Stern bewahren dein Geheimnis.",
+      "description": "Im Ring der Gipfel erbaute der Herr des verborgenen Gondolin seine weißen Mauern. Stolz und verschlossen war er, und lange trotzte seine schöne Stadt der Bosheit Morgoths. Doch über seinem Stolz überhörte er die Warnung, die Ulmos Wellen flüsterten. Da war der Untergang besiegelt. Grausamer Verrat lieferte Türme und Hoffnung dem Feuer aus. Turgon fiel. In Eärendil aber lebt sein Geschlecht fort. Fern über den Trümmern all dessen, was er sich für seine Stadt erträumt hatte, verheißt Eärendils Stern Erlösung und eine hellere Stunde, da die Schatten weichen und die Sterne von Neuem leuchten.",
       "emberfall": {
         "name": "Darsen",
         "genitive": "Darsens",
         "title": "Darsen, Herr des Asterkais",
-        "welcome": "Du kehrst als Darsen zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Darsen war ein Stadtplaner, der in stillgelegten Kühltürmen Schutzräume einrichtete. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Darsen, die Rückrufkammer hat dir nur Teile der alten Stadtpläne wiedergegeben. Deine Hände wissen noch, wie man einen Entwurf zu Papier bringt.",
+        "description": "Der Stadtplaner Darsen ließ in stillgelegten Kühltürmen Schutzräume einrichten. Wer wie er den Aufbau eines Gebäudes erkennt, findet vielleicht auch die Morgensaaten in der Karthfeste. Den Weg wählst du selbst."
       }
     },
     "8": {
@@ -117,97 +117,97 @@
       "genitive": "Galadriels",
       "title": "Galadriel, Herrin des Lichts",
       "welcome": "Du schreitest durch die Dämmerung, Herrin des Lichts. Dein Blick erkennt Gefahr und Macht, noch ehe sie erwachen.",
-      "description": "Finarfins hellhaarige Tochter, eine stolze Verbannte, weit über ihre Jahre hinaus weise. In ihren Augen leuchtet die Gabe der Voraussicht, im Herzen trägt sie den Schmerz um verlorene Verwandte und gefallene Reiche. Jetzt lebt sie im Zwielicht und wacht schweigend in den dichter werdenden Schatten. Sie spürt den fernen Widerhall einer Macht, die sich erst erheben wird, und einer ungeahnten Gefahr. Ihre Träume zeigen ihr die Reiche, die sie gestalten wird, und eine kaum merkliche Bedrohung. Noch ungeschmiedet verfolgen die Ringe der Macht sie in ihren Visionen. Sie verheißen Ruhm und Leid und weisen ihr durch Trauer und Hoffnung den Weg in ein großes, unbekanntes Schicksal.",
+      "description": "Hell ist das Haar der Tochter Finarfins, stolz die Verbannte und weise weit über ihre Jahre hinaus. In ihren Augen leuchtet die Gabe der Voraussicht, im Herzen trägt sie den Schmerz um verlorene Verwandte und gefallene Reiche. Im Zwielicht hält sie schweigend Wacht. Die Schatten werden länger. Von fern schon spürt sie eine Macht, die sich erst erheben wird, und eine Gefahr, die noch keiner ahnt. Im Traum schaut sie die Reiche, die sie einst gestalten wird. Doch selbst dort lauert Gefahr. Noch hat niemand die Ringe der Macht geschmiedet, da gehen sie ihr schon im Traum nach. Ruhm und Leid verheißen sie ihr, und durch Kummer und Hoffnung führt ihr Weg einem großen, unbekannten Schicksal entgegen.",
       "emberfall": {
         "name": "Yselle",
         "genitive": "Yselles",
         "title": "Yselle, Herrin des Lichts",
-        "welcome": "Du kehrst als Yselle zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Yselle war die Vermesserin, die den Verlauf der Gezeiten neu kartierte, als die alten Karten unbrauchbar wurden. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du erwachst in der Rückrufkammer, Yselle. Auf der Karte in deinem Kopf gibt es weiße Flecken. Deine Hand führt den Stift noch immer sicher.",
+        "description": "Als die alten Karten unbrauchbar wurden, zeichnete die Vermesserin Yselle den Lauf der Gezeiten neu auf. Ihr Blick für Veränderungen könnte dir in der Karthfeste die Suche nach den Morgensaaten erleichtern. Welcher Spur du folgst, liegt bei dir."
       }
     },
     "9": {
       "name": "Finrod Felagund",
       "genitive": "Finrod Felagunds",
       "title": "Finrod Felagund, Freund der Menschen",
-      "welcome": "Treu ziehst du aus, verlässlicher Freund der Sterblichen, dessen Lied über die Finsternis hinaus erklingt.",
-      "description": "Edelmütiger Erbauer der Hallen unter Nargothronds schönen Steintürmen. Ein sanfter, standhafter Freund, von den Menschen geliebt und treu bis in den Tod. Er gab sein Leben, um die Eide zu erfüllen, die er aus Liebe, Ehre und Mut geschworen hatte. Für einen sterblichen Freund rang er mit der Finsternis, und das wird nie vergessen. Er fiel, doch sein Lied erklingt noch in den Landen, durch die seine Verwandten ziehen. In Mandos’ Hallen schaut sein lichter Geist, wie sich das Verhängnis erfüllt und das Schicksal seinen Lauf nimmt. Seine Taten künden von der Freundschaft, die Sterbliche und Unsterbliche verbinden wird.",
+      "welcome": "Du ziehst aus, treuer Freund der Menschen. Noch jenseits der Finsternis hallt dein Lied.",
+      "description": "Edelmütig war der Erbauer der Hallen unter den schönen Steintürmen Nargothronds, ein sanfter, standhafter Freund, von den Menschen geliebt und treu bis in den Tod. Was er einst aus Liebe, Ehre und Mut gelobt hatte, löste er mit seinem Leben ein. Unvergessen bleibt, wie er um eines sterblichen Freundes willen mit der Finsternis rang. Er fiel, doch in den Landen, durch die die Seinen ziehen, hallt noch sein Lied. In Mandos’ Hallen schaut sein lichter Geist, wie sich das Verhängnis erfüllt und das Schicksal seinen Lauf nimmt. Seine Taten künden von der Freundschaft, die Sterbliche und Unsterbliche verbinden wird.",
       "emberfall": {
         "name": "Tavren",
         "genitive": "Tavrens",
         "title": "Tavren, Freund der Menschen",
-        "welcome": "Du kehrst als Tavren zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Tavren war ein Chortechniker, der eine beschädigte Steuerleitung nach Gehör abstimmen konnte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "In der Rückrufkammer kommst du zu dir, Tavren. Mancher Ton fehlt in deiner Erinnerung. Deine Finger wissen noch, wie man ihn findet.",
+        "description": "Tavren betreute die Technik des Chors. Selbst eine beschädigte Steuerleitung stimmte er nach Gehör. Vielleicht hilft dir sein feines Ohr, die Morgensaaten in der Karthfeste aufzuspüren. Auf welche Töne du hörst, entscheidest du."
       }
     },
     "10": {
       "name": "Glorfindel",
       "genitive": "Glorfindels",
       "title": "Glorfindel vom Haus der Goldenen Blume",
-      "welcome": "Du erhebst dich in Tapferkeit, goldener Verteidiger Gondolins, dessen Mut einen Balrog zu Fall brachte.",
-      "description": "Goldhaariger Fürst, tapferer Verteidiger der weißen Türme Gondolins, die dem Untergang geweiht waren. In seinem letzten Kampf riss der grimmige Wächter einen Balrog mit in die feurige Tiefe. Sein Opfer auf den Bergeshöhen kündet von Wiedergeburt. Der gefallene Held wartet auf den Ruf aus Mandos, der ihm durch die Gnade der Valar neues Leben schenkt. Er wird zurückkehren und Hoffnung in die Schatten kommender Finsternis bringen. Sein heller Geist wird auf verborgenen, gefährlichen Pfaden den Weg weisen, bis er schließlich wieder ersteht, stets wachsam, ein Leuchtfeuer unsterblicher Tapferkeit.",
+      "welcome": "Kühn erhebst du dich, goldener Verteidiger Gondolins. Dein Mut brachte einen Balrog zu Fall.",
+      "description": "Tapfer verteidigte der goldhaarige Fürst die weißen Türme Gondolins, als ihr Untergang schon besiegelt war. In seinem letzten Kampf riss er einen Balrog mit in die feurige Tiefe. Sein Opfer hoch in den Bergen kündet schon von seiner Wiedergeburt. Noch harrt der gefallene Held des Rufes aus Mandos. Durch die Gnade der Valar soll ihm neues Leben zuteilwerden. Wenn abermals die Finsternis heraufzieht, wird er zurückkehren und Hoffnung bringen. Auf verborgenen Pfaden voller Gefahr wird sein lichter Geist den Weg weisen. Wieder wird er sich erheben, stets wachsam, ein Leuchtfeuer unsterblicher Tapferkeit.",
       "emberfall": {
         "name": "Eralen",
         "genitive": "Eralens",
         "title": "Eralen vom Haus der Goldenen Blume",
-        "welcome": "Du kehrst als Eralen zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Eralen hatte einst den Hochwasserschutz am Asterkai geleitet und konnte sich nach seiner Rückkehr nur noch lückenhaft an die Evakuierung erinnern. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Eralen, die Rückrufkammer hat die Lücken in deiner Erinnerung nicht schließen können. Doch deine Hände sind bereit, als stünde die Flut wieder vor der Tür.",
+        "description": "Einst leitete Eralen den Hochwasserschutz am Asterkai. Nach dem Rückruf erinnerte er sich nur bruchstückhaft an die Evakuierung. Was ihm von damals blieb, kann dir bei der Bergung der Morgensaaten in der Karthfeste helfen. Diesmal hast du das Kommando."
       }
     },
     "11": {
       "name": "Ecthelion",
       "genitive": "Ecthelions",
       "title": "Ecthelion vom Haus der Quelle",
-      "welcome": "Stolz marschierst du voran, Hauptmann von Gondolin, dessen Klinge dem Feuer kühn entgegensang.",
-      "description": "Tapferer Herr von Gondolin, dessen silbernes Schwert unter den Türmen der Stadt sang. Geliebter Hauptmann und edler Hüter an den Toren der verborgenen Pracht. Seine Stimme, streng und doch sanft, klang hell über die Plätze mit ihren vielen Brunnen. Sein scharfer Blick ahnte das Unheil hinter den weißen Mauern des Stolzes. In der Stunde der Zerstörung wird er im Kampf gegen den Schatten beispiellosen Heldenmut zeigen. Ihm ist bestimmt, sich mit dem gefürchteten Herrn der Balrogs zu messen, und beide werden in den Flammen des Ruhms fallen. Unter Sternen und zwischen zerbrochenen Steinen werden Lieder sein Andenken für immer bewahren.",
+      "welcome": "Stolz schreitest du voran, Hauptmann von Gondolin. Kühn sang deine Klinge wider das Feuer.",
+      "description": "Unter den Türmen Gondolins sang sein silbernes Schwert. Von allen geliebt, hielt der tapfere Hauptmann Wacht an den Toren der Stadt, deren Pracht der Welt verborgen blieb. Hell klang seine Stimme, streng und doch sanft, über die Plätze, auf denen die Brunnen sprangen. Hinter den stolzen weißen Mauern sah sein scharfes Auge schon das Unheil nahen. Wenn in der Stunde des Untergangs der Schatten kommt, wird er ihm mit beispiellosem Heldenmut entgegentreten. Ihm ist bestimmt, sich im Zweikampf mit dem gefürchteten Herrn der Balrogs zu messen. In hellen Flammen werden beide fallen. Unter Sternen und zwischen geborstenen Steinen wird man davon singen, solange die Welt steht.",
       "emberfall": {
         "name": "Cevran",
         "genitive": "Cevrans",
         "title": "Cevran vom Haus der Quelle",
-        "welcome": "Du kehrst als Cevran zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Cevran war ein Brunneningenieur, der darum kämpfte, die Notpumpen am Laufen zu halten. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du kehrst als Cevran zurück. Im Halbdunkel der Rückrufkammer bleibt vieles ungewiss. Nur die Handgriffe an den Pumpen sind dir noch vertraut.",
+        "description": "Der Brunneningenieur Cevran kämpfte darum, die Notpumpen am Laufen zu halten. Sein Können mag dir in der Karthfeste noch gute Dienste leisten, wenn du die Morgensaaten zurückholst. Wo du ansetzt, bleibt dir überlassen."
       }
     },
     "12": {
       "name": "Elu Thingol",
       "genitive": "Elu Thingols",
       "title": "Elu Thingol, Herr von Beleriand",
-      "welcome": "Du gebietest mit Weisheit, Herr von Doriath, gefangen im Bann der Schönheit und eines finsteren Schicksals.",
-      "description": "König des grauen Zwielichts, der hochgewachsenste aller Elben, Herrscher über das schöne, verborgene Doriath. Seine Weisheit behütete das Land unter dem Dach verzauberter Wälder, unberührt von der Zeit. Das Licht des Silmaril weckte seinen Hochmut, die Verlockung des Schatzes verdüsterte sein Los. Die Herzen der Sterblichen und ihr Leid verwoben sich eng mit seinem Schicksal und banden Eldar und Edain aneinander. Juwelierkunst und Zwergengier besiegelten den Untergang seines Reiches. Rasch sammeln sich die Schatten. Doch die Erinnerung an seine Größe streift noch durch die einst von Liedern erfüllten Wälder und kündet von Verderben aus Begierde und einer Trauer tiefer als die Dämmerung.",
+      "welcome": "Weise herrschst du, Fürst von Doriath, im Bann der Schönheit, im Schatten des Verhängnisses.",
+      "description": "Der König des grauen Zwielichts überragte alle Elben an Wuchs. Weise herrschte er über das schöne, verborgene Doriath. Unter dem Dach verzauberter Wälder blieb sein Reich vom Lauf der Zeit unberührt. Da weckte das Licht des Silmaril seinen Hochmut, und die Verlockung des Schatzes verdüsterte sein Los. Mit den Herzen der Sterblichen und ihrem Leid verflocht sich sein Geschick und band Eldar und Edain aneinander. Die Kunst der Juwelenschmiede und die Gier der Zwerge besiegelten den Untergang seines Reiches. Rasch fallen die Schatten. Doch wo einst die Wälder von Liedern widerhallten, geht die Erinnerung an seine Größe um. Sie kündet von der Verderbnis, die aus Begierde wächst, und von Trauer, tiefer als die Dämmerung selbst.",
       "emberfall": {
         "name": "Arveth",
         "genitive": "Arveths",
         "title": "Arveth, Herr der Geborstenen Gezeiten",
-        "welcome": "Du kehrst als Arveth zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Arveth war der Richter im Schilfland und bewachte die einzige Straße durch die Sümpfe. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du öffnest die Augen, Arveth. Die Rückrufkammer hat dir längst nicht alles zurückgegeben. Doch deine Hände sind so ruhig wie damals auf der Wacht.",
+        "description": "Arveth war Richter im Schilfland und bewachte die einzige Straße durch die Sümpfe. Auf der Suche nach den Morgensaaten in der Karthfeste kannst du dich auf seine Erfahrung stützen. Das Urteil fällst du selbst."
       }
     },
     "13": {
       "name": "Círdan",
       "genitive": "Círdans",
       "title": "Círdan der Schiffbauer",
-      "welcome": "Geduldig hältst du Wacht, Schiffbauer und Hüter der Hoffnung. Du führst die Sterne über endlose Meere.",
-      "description": "Weiser Schiffbauer und silberbärtiger Meister der Seefahrt an den westlichen Küsten. Seine Voraussicht führt müde Herzen in den Fluten endlosen Kummers der Hoffnung entgegen. Seine wachen Augen sehen, wie die Trauer wächst und Schiffe ins Zwielicht aufbrechen. Das Schicksal hat ihm den Bau von Schiffen anvertraut, die verborgene Sterne und geheimes Feuer tragen werden. Geduldig sieht er Reiche fallen, verpflichtet zu warten, bis der Kummer weicht. Er schaut die letzten Fahrten über Meere voraus, die noch in Schatten und Leid gehüllt sind. Als Hüter einer unsichtbaren Hoffnung führt er künftige Könige an noch unbekannte Ufer.",
+      "welcome": "Geduldig hältst du Wacht, Schiffbauer, Hüter der Hoffnung. Den Sternen weist du den Weg über endlose Meere.",
+      "description": "An den Küsten des Westens lebt der weise Schiffbauer, silberbärtiger Meister der Seefahrt. Wo endlose Trauer die Herzen zu überspülen droht, weist seine Voraussicht den Müden einen Weg zur Hoffnung. Sein waches Auge sieht das Leid wachsen und die Schiffe ins Zwielicht ziehen. Ihm ist aufgetragen, Schiffe zu bauen, die einst verborgene Sterne und geheimes Feuer tragen werden. Geduldig sieht er Reiche fallen. Er muss ausharren, bis die Trauer weicht. Schon schaut er die letzten Fahrten über Meere, die noch in Schatten und Leid gehüllt sind. Hüter einer Hoffnung, die noch niemand sieht, wird er künftige Könige an unbekannte Ufer führen.",
       "emberfall": {
         "name": "Marvek",
         "genitive": "Marveks",
         "title": "Marvek der Schiffbauer",
-        "welcome": "Du kehrst als Marvek zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Marvek war ein Schiffbauer, der die letzten Fähren für die Evakuierung instand setzte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Die Rückrufkammer entlässt dich als Marvek. Die Umrisse der Fähren verschwimmen, doch deine Hände kennen noch die Arbeit am Holz.",
+        "description": "Der Schiffbauer Marvek machte die letzten Fähren für die Evakuierung wieder flott. Vielleicht ist sein Geschick im Ausbessern beschädigter Dinge genau das, was du brauchst, um die Morgensaaten aus der Karthfeste zu holen. Wie du es einsetzt, ist dir überlassen."
       }
     },
     "14": {
       "name": "Mablung",
       "genitive": "Mablungs",
       "title": "Mablung Schwerhand",
-      "welcome": "Treu hältst du Wache, Hauptmann Schwerhand von Doriath, standhaft in aller Trauer.",
-      "description": "Tapferer Jäger und treuer Hauptmann von Thingols Wache in den sternbeschienenen Wäldern. Sein Speer schützte die Grenzen Doriaths, auch als die Dunkelheit zunahm. Er sah Leid und Zerstörung, und sein edles Herz weinte stille, unvergossene Tränen. Er sah die Tragödien voraus, die er in finsteren Stunden nur hilflos erdulden konnte. Dem Untergang geweiht und doch standhaft begleitete er die sterblichen Helden, mit denen ihn der Kummer verband. Verluste trübten seine Voraussicht, doch selbst in der Verzweiflung spiegelten seine Augen Mut. Treu bis zuletzt wird er fallen. Unter den dunkler werdenden Bäumen wird man ihm ein Klagelied singen.",
+      "welcome": "Treu hältst du Wacht, Schwerhand, Hauptmann von Doriath. Kein Leid lässt dich wanken.",
+      "description": "Unter dem Sternenzelt der Wälder führte der tapfere Jäger Thingols Wache. Treu schützte sein Speer die Grenzen Doriaths, während ringsum das Dunkel wuchs. Er sah Leid und Untergang, doch nur im Herzen weinte er. Was er lange vorausgesehen hatte, musste er in finsteren Stunden hilflos erdulden. Standhaft blieb er an der Seite sterblicher Helden, mit denen ihn der Kummer verband, auch als sein eigenes Los schon besiegelt war. Verlust um Verlust trübte seine Voraussicht. Doch selbst in der Verzweiflung leuchtete Mut in seinen Augen. Treu bis zuletzt wird er fallen. Unter den dunkler werdenden Bäumen wird man ihm ein Klagelied singen.",
       "emberfall": {
         "name": "Torren",
         "genitive": "Torrens",
         "title": "Torren Schwerhand",
-        "welcome": "Du kehrst als Torren zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Torren war ein geduldiger Waldläufer, der über die äußeren Deiche wachte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Deine Zeit in der Rückrufkammer ist vorüber, Torren. An manche Nacht auf Wache erinnerst du dich nicht mehr. Deine Hand aber kennt ihren alten Dienst.",
+        "description": "Torren, ein geduldiger Waldläufer, hielt an den äußeren Deichen Wacht. Auf der Suche nach den Morgensaaten in der Karthfeste kann sich seine Geduld auszahlen. Wann du abwartest und wann du handelst, entscheidest du."
       }
     },
     "15": {
@@ -215,13 +215,13 @@
       "genitive": "Lúthiens",
       "title": "Lúthien Tinúviel",
       "welcome": "Furchtlos singst du, schönste Tochter der Dämmerung, deren Liebe Morgoth trotzte.",
-      "description": "Schönste Tochter der Dämmerung, in der sich unter dem Laub des Waldes Lied und Stern vereinten. Ihre Stimme trotzte Morgoth selbst, ihre Schönheit der ewigen Finsternis. Liebe band ein sterbliches Herz an eine unsterbliche Seele und wob ein ungeahntes Schicksal. Sie verhieß Hoffnung, verwoben mit Trauer, und änderte den Lauf der Welt. Kühn in ihrer Liebe wagte sie sich auf verbotene Wege und gab die Gnade zeitloser Jugend auf. Ihr war bestimmt, freiwillig aus dem Licht der Eldar zu scheiden und mutig das Los der Sterblichen zu wählen. Immer wird man ihrer als Tinúviel gedenken, des hellsten Juwels im Lied Ardas, in dem sich Kummer und Freude vereinen.",
+      "description": "In der schönsten Tochter der Dämmerung wurden unter dem Laub des Waldes Lied und Stern eins. Ihre Stimme trotzte Morgoth selbst, ihre Schönheit der ewigen Finsternis. Liebe band ein sterbliches Herz an eine unsterbliche Seele. Daraus wob sich ein Schicksal, das niemand vorausgesehen hatte, voll Hoffnung und Trauer, und der Lauf der Welt änderte sich. Liebe gab ihr den Mut, verbotene Wege zu gehen und der Gnade zeitloser Jugend zu entsagen. Aus freiem Willen schied sie aus dem Licht der Eldar und wählte das Los der Sterblichen. Unvergessen bleibt Tinúviel, hellstes Kleinod im Lied Ardas, in dem Freude und Leid zusammenklingen.",
       "emberfall": {
         "name": "Nysara",
         "genitive": "Nysaras",
         "title": "Nysara",
-        "welcome": "Du kehrst als Nysara zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Nysara war eine Signalsängerin, die gelernt hatte, durch den Widerhall ihrer Stimme Wartungstüren zu öffnen. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "In der Rückrufkammer erwachst du als Nysara. Nicht jede Melodie ist dir geblieben, aber deine Finger geben noch den Takt an.",
+        "description": "Die Signalsängerin Nysara lernte, mit dem richtigen Ton die Wartungstüren zum Schwingen zu bringen und zu öffnen. Vielleicht hilft dir ihre Kunst, in der Karthfeste zu den Morgensaaten zu gelangen. Welche Tür du öffnest, liegt bei dir."
       }
     },
     "16": {
@@ -229,97 +229,97 @@
       "genitive": "Voronwës",
       "title": "Voronwë der Standhafte",
       "welcome": "Du ziehst weiter, standhafter Bote, und trägst die Hoffnung mit dir, die Ulmo dir zuflüsterte.",
-      "description": "Ein treuer Seefahrer, der den Sturm überlebte und die Hoffnung trägt, die Ulmo ihm zuflüsterte. Ein unsichtbares Schicksal lenkt den letzten Boten der verborgenen Herrlichkeit Gondolins. Seine müden Augen erblickten schon das kommende Leid, als er einen sterblichen Helden dem Verhängnis entgegenführte. Das Schicksal band seine Schritte, unbeugsame Entschlossenheit entfachte seinen Mut. Er sah den Fall der Stadt voraus und führte den Helden dennoch weiter durch die dichter werdenden Schatten. Schweren, doch festen Herzens erfüllte er die Bestimmung, die die höheren Mächte ihm gewoben hatten. Träger der Hoffnung in der Verzweiflung, Zeuge einer Pracht, die in Feuerwogen versank.",
+      "description": "Sturm und Wogen überlebte der treue Seefahrer. Ein unsichtbares Geschick lenkte den letzten Boten des verborgenen Gondolin, und im Herzen trug er die Hoffnung, die Ulmo ihm zugeflüstert hatte. Seine müden Augen sahen schon das kommende Leid, als er einen sterblichen Helden dem Verhängnis entgegenführte. Sein Weg war ihm vorgezeichnet. Doch sein Mut wuchs mit jedem Schritt. Er sah den Fall der Stadt voraus und führte den Helden dennoch weiter durch die dichter werdenden Schatten. Schweren, doch festen Herzens erfüllte er, was die hohen Mächte ihm zugedacht hatten. In aller Verzweiflung trug er die Hoffnung und sah die Herrlichkeit der Stadt in Feuerwogen versinken.",
       "emberfall": {
         "name": "Delvek",
         "genitive": "Delveks",
         "title": "Delvek der Standhafte",
-        "welcome": "Du kehrst als Delvek zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Delvek war ein Navigator, der mit Nachrichten aus den versunkenen Häfen zurückkehrte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du bist zurück, Delvek. Die Rückrufkammer konnte dir nicht jedes Hafenbild wiedergeben. Doch das Ruder läge dir noch so sicher in der Hand wie früher.",
+        "description": "Der Navigator Delvek brachte Kunde aus den versunkenen Häfen. Wenn es in der Karthfeste kaum noch einen Anhaltspunkt gibt, mag sein Orientierungssinn dich zu den Morgensaaten führen. Den Kurs bestimmst du."
       }
     },
     "17": {
       "name": "Beleg",
       "genitive": "Belegs",
       "title": "Beleg Starkbogen",
-      "welcome": "Kühn pirschst du voran, Starkbogen von Doriath, treues Herz, dem die Freundschaft zum Verhängnis wird.",
-      "description": "Starkbogen von Doriath, mutiger Waldläufer, dessen Pfeile in der Dämmerung sangen. Ein Freund von unerschütterlicher Treue, der gefährdete Reiche tapfer verteidigte. Liebe und ein tragisches Schicksal banden ihn an seinen sterblichen Gefährten und kündeten von ungewolltem Verrat und einem Leid tiefer als der Tod. Sein trauriges Los ist besiegelt. In der Dunkelheit wird die unselige Klinge des Freundes sein edles Herz durchbohren. Doch selbst in der Trauer werden seine Taten Mut machen. Er bleibt als treuer Wächter in Ehren, dessen Verbundenheit das Verhängnis überstrahlt.",
+      "welcome": "Kühn folgst du der Fährte, Starkbogen von Doriath, treues Herz, dem die Freundschaft zum Verhängnis wird.",
+      "description": "Starkbogen von Doriath, tapferer Waldläufer, dessen Pfeile in der Dämmerung sangen. Wo Reiche in Gefahr gerieten, stand er ihnen bei, ein Freund von unverbrüchlicher Treue. Liebe und ein bitteres Los banden ihn an seinen sterblichen Gefährten. Schon zeichnete sich ab, wie der Freund ihm wider Willen zum Verräter werden sollte, wie daraus ein Leid erwüchse, tiefer als der Tod. Sein Los ist besiegelt. Im Dunkeln wird die Klinge des Freundes sein edles Herz durchbohren. Doch noch in der Trauer werden seine Taten Mut machen. In Ehren bleibt das Andenken des Wächters, dessen Treue das Verhängnis überstrahlt.",
       "emberfall": {
         "name": "Jassel",
         "genitive": "Jassels",
         "title": "Jassel Starkbogen",
-        "welcome": "Du kehrst als Jassel zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Jassel war ein Wachhauptmann, der den Spuren vermisster Mannschaften durchs Schilf folgte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du kehrst als Jassel zurück. Die Rückrufkammer hat manche Spur in deinem Gedächtnis verwischt. Deine Hand weiß noch, wie man das Schilf lautlos teilt.",
+        "description": "Wachhauptmann Jassel folgte den Spuren vermisster Mannschaften durchs Schilf. In der Karthfeste könnten dich ebenso unscheinbare Zeichen zu den Morgensaaten führen. Welche davon dir etwas sagen, musst du selbst herausfinden."
       }
     },
     "18": {
       "name": "Telchar",
       "genitive": "Telchars",
       "title": "Telchar, Schmied von Nogrod",
-      "welcome": "Beherzt schwingst du den Hammer, sagenhafter Schmied. In Eisen und Flammen schmiedest du das Schicksal.",
-      "description": "Berühmter Schmied von Nogrod, dessen mächtiger Hammer Legenden in Eisen formte. Seine Hände schufen Wunder, denen fern der Zwergenhallen schicksalhafte Taten bestimmt waren. Er schmiedete Schwerter, deren Schneiden die Finsternis spalten und dem Schicksal selbst trotzen sollten. In seiner Schmiede hallte die Weissagung von Heldentum und Tragödie, Tapferkeit und Verrat. Einer seiner Klingen war bestimmt, Morgoth selbst zu verwunden und das Los eines sterblichen Helden zu teilen. Seine Waffen schmiedete er im Verborgenen, und ein ungeahntes Verhängnis überschattete seinen Ruhm. Zwerge und Elben erinnern sich an seinen Namen, tief eingegraben in Überlieferung und Stein.",
+      "welcome": "Beherzt führst du den Hammer, Schmied aus alten Liedern. In Eisen und Glut formst du das Schicksal.",
+      "description": "Unter dem mächtigen Hammer des berühmten Schmieds von Nogrod nahmen Sagen in Eisen Gestalt an. Wunderwerke schufen seine Hände, denen fern der Zwergenhallen große Taten bestimmt waren. Er schmiedete Schwerter, deren Schneiden die Finsternis spalten und dem Schicksal selbst trotzen sollten. Mit jedem Hammerklang hallte die Weissagung von Heldentum und Leid, von Tapferkeit und Verrat durch seine Schmiede. Eine seiner Klingen sollte das Los eines sterblichen Helden teilen und Morgoth selbst verwunden. Im Verborgenen schmiedete er seine Waffen, und ein ungeahntes Verhängnis überschattete seinen Ruhm. Zwerge und Elben bewahren seinen Namen, tief eingegraben in Sage und Stein.",
       "emberfall": {
         "name": "Kavren",
         "genitive": "Kavrens",
         "title": "Kavren, Schmied der Feste Dorr",
-        "welcome": "Du kehrst als Kavren zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Kavren war ein Werkzeugmachermeister, der die Geheimnisse seiner Werkstatt mit allen wissbegierigen Lehrlingen teilte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Als du in der Rückrufkammer erwachst, Kavren, fehlen dir die Namen mancher Lehrlinge. Kein einziger Handgriff ist dir fremd geworden.",
+        "description": "Meister Kavren verriet jedem Lehrling, der lernen wollte, die Geheimnisse des Werkzeugbaus. Auf dem Weg zu den Morgensaaten mag dir dieses Wissen in der Karthfeste nützen. Mit wem du es teilst, bleibt dir überlassen."
       }
     },
     "19": {
       "name": "Gamil Zirak",
       "genitive": "Gamil Ziraks",
       "title": "Gamil Zirak, Meister der Schmiede",
-      "welcome": "Mit Feingefühl gehst du ans Werk, Meister der Schmiede. Deine Hände formen die Wunder, die im Stein verborgen liegen.",
-      "description": "Ein tief unter den Bergen verborgener Meisterschmied, von dem sich die Herren der Naugrim Legenden erzählten. Mit geschickten Händen lehrte er göttliche Künste und gab dem Metall die Gestalt des Schicksals. In der Dunkelheit unter der Erde entstanden Geheimnisse, in tiefen Schatten leuchtete Weisheit. Sein Wissen erbte ein Geschlecht von Schmieden, deren Taten durch die Zeitalter hallen. Ihre Wunderwerke und Schätze verheißen künftige Pracht und Zerstörung. Seine Lehren lassen etwas von der Macht und der Gefahr erahnen, die die Zeit noch verbirgt. Die steinernen Hallen bewahren sein Andenken und seine Kunst überdauert Fall und Feuer.",
+      "welcome": "Behutsam gehst du ans Werk, Meister der Schmiede. Deine Hände wecken die Wunder, die im Stein verborgen liegen.",
+      "description": "Tief unter den Bergen lebte ein Meisterschmied, von dem sich die Herren der Naugrim Wunderdinge erzählten. Seine kundigen Hände lehrten göttliche Künste. Wo sie Metall formten, gaben sie dem Schicksal Gestalt. Im Dunkel der Erde hütete er die Geheimnisse seines Handwerks, und seine Weisheit leuchtete bis in die tiefsten Schatten. Sein Wissen vererbte sich in einem Geschlecht von Schmieden, deren Taten durch die Zeitalter hallen. Ihre Wunderwerke und Schätze künden von kommender Pracht und drohendem Untergang. Wer seine Lehren hört, ahnt etwas von der Macht und der Gefahr, die die Zeit noch verbirgt. Die steinernen Hallen bewahren sein Andenken und seine Kunst überdauert Fall und Feuer.",
       "emberfall": {
         "name": "Orvek",
         "genitive": "Orveks",
         "title": "Orvek, Meister der Schmiede",
-        "welcome": "Du kehrst als Orvek zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Orvek war ein alter Lehrmeister der Gießerei, der jede Erfindung erprobte, bevor er sie lobte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Die Rückrufkammer gibt dir nicht alles wieder, Orvek. Doch du brauchst ein Werkstück nur in die Hand zu nehmen, schon meldet sich der alte Lehrmeister in dir.",
+        "description": "Bevor Orvek, der alte Lehrmeister der Gießerei, eine Erfindung lobte, prüfte er sie eigenhändig. Dieser prüfende Blick könnte dir helfen, die Morgensaaten aus der Karthfeste zu bergen. Worauf du dich verlässt, entscheidest du."
       }
     },
     "20": {
       "name": "Naugladur",
       "genitive": "Naugladurs",
       "title": "Naugladur, Herr von Nogrod",
-      "welcome": "Du wandelst auf dunklen Pfaden, Zwergenkönig, dessen Gier Unheil und Verrat verknüpft.",
-      "description": "Stolzer Zwergenkönig, Herr großer Reichtümer, dessen Blick sich im Feuer der Gier verdunkelt. Das Verlangen nach der Schönheit des Silmaril treibt ihn zu Verrat und Verderben. In seinem Herzen keimt bereits ein bitterer Streit. Habsucht befleckt die Ehre der Zwerge. Seine Hände greifen nach einem Los, das ihm nicht bestimmt war, und binden ihn an ungeahnte Zerstörung. Er wird fallen, sein Stolz im Schatten von Arglist und Zorn zerbrechen. Verhängnisvoller Ehrgeiz verdüstert sein Erbe. Die goldenen Hallen vergessen ihn. Düster flüstert man seinen Namen, denn Taten aus tragischem Hochmut trüben die Erinnerung.",
+      "welcome": "Auf dunklen Pfaden wandelst du, Zwergenkönig. Deine Gier knüpft Verrat und Verderben aneinander.",
+      "description": "Über große Schätze gebietet der stolze Zwergenkönig. Düster glimmt die Gier in seinen Augen. Ihn verlangt nach der Schönheit des Silmaril, und schon spinnt er die Fäden zu Verrat und Verderben. In seinem Herzen keimt ein bitterer Streit. Habsucht befleckt die Ehre der Zwerge. Er greift nach einem Los, das ihm nie bestimmt war, und zieht sich unabsehbares Unheil zu. Er wird fallen, und im Schatten von Verrat und Zorn wird sein Stolz zerbrechen. Verhängnisvoller Ehrgeiz verdüstert sein Erbe. In den goldenen Hallen gerät er in Vergessenheit. Wo man seinen Namen noch kennt, flüstert man ihn nur, so schwer lasten die Taten seines Hochmuts auf seinem Andenken.",
       "emberfall": {
         "name": "Dromek",
         "genitive": "Dromeks",
         "title": "Dromek, Herr der Feste Dorr",
-        "welcome": "Du kehrst als Dromek zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Dromek stand der Tunnelgilde vor und schützte die Siedlungen in der Tiefe. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Dromek, du bist zurück. Die Rückrufkammer hat dir wenig von deiner Zeit in den Stollen gelassen. Deine Hände finden sich im Dunkeln noch zurecht.",
+        "description": "Dromek stand der Tunnelgilde vor und schützte die Siedlungen in der Tiefe. Wer so lange unter Tage gelebt hat, weiß, worauf es dort ankommt. Diese Erfahrung nimmst du mit in die Karthfeste. Wie du die Morgensaaten zurückholst, liegt bei dir."
       }
     },
     "21": {
       "name": "König Azaghâl",
       "genitive": "König Azaghâls",
       "title": "König Azaghâl, Herr von Belegost",
-      "welcome": "Entschlossen hältst du stand, Herr von Belegost, dessen Mut den Stolz des Drachen verwundete.",
-      "description": "Mächtiger Zwergenfürst von Belegost, beherzter Verteidiger der steinernen Hallen. In rotem Feuer und Schatten forderte er mit wildem Mut die Drachen heraus. Seine Tapferkeit war ihm ein Panzer im Toben der zerstörerischen Flammen. Eine unvergleichliche Heldentat erwartete ihn, sein Schicksal war eng mit dem Drachenatem verknüpft. Er fiel tapfer unter Glaurungs Klauen, doch seine Klinge durchdrang Schuppen und Stolz des Drachen. Die Klagelieder der Zwerge bewahren ihn für immer, seine Ehre ist tief in Stein gemeißelt. Sinnbild eines Mutes, der über den Tod hinausreicht und bis zum Ende der Schlacht der Finsternis trotzt.",
+      "welcome": "Fest stehst du, Herr von Belegost. Dein Mut traf den Drachen mitten in seinem Stolz.",
+      "description": "Der mächtige Zwergenfürst von Belegost verteidigte die steinernen Hallen. Mitten in roter Glut und Schatten bot er den Drachen die Stirn. Sein Mut war ihm ein Panzer, als ringsum die Flammen tobten. Im Atem des Drachen sollte sich sein Schicksal erfüllen, in einer Heldentat ohnegleichen. Er fiel unter Glaurungs Klauen, doch seine Klinge durchdrang die Schuppen und traf den Stolz des Drachen. Für immer lebt er in den Klageliedern der Zwerge, sein Ruhm ist tief in Stein gemeißelt. Bis zum letzten Schlag der Schlacht trotzte er der Finsternis mit einem Mut, der über den Tod hinausreicht.",
       "emberfall": {
         "name": "König Vrannik",
         "genitive": "König Vranniks",
         "title": "König Vrannik, Herr der Feste Krev",
-        "welcome": "Du kehrst als König Vrannik zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "König Vrannik war ein Grubenhauptmann, der die Bestien der Schmelzöfen von den Schlafquartieren fernhielt. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du erwachst in der Rückrufkammer, König Vrannik. Nicht alle Nächte der Wache sind dir gegenwärtig. Deine Hände aber sind auf den nächsten Angriff gefasst.",
+        "description": "Als Grubenhauptmann hielt König Vrannik die Bestien der Schmelzöfen von den Schlafquartieren fern. Seine Wachsamkeit könnte dich in der Karthfeste zu den Morgensaaten und wieder hinausbringen. Wofür du einstehst, bestimmst du."
       }
     },
     "22": {
       "name": "Mîm",
       "genitive": "Mîms",
       "title": "Mîm der Kleinzwerg",
-      "welcome": "Vorsichtig lauerst du im Verborgenen, Kleinzwerg, Hüter bitterer Geheimnisse, an den Schatten gebunden.",
-      "description": "Ein Kleinzwerg, der Letzte eines vergessenen Volkes, lebt verborgen im Schatten. Unter grauen Hügeln überstand er altes Unrecht, das ihm Bitterkeit und Trauer ins Herz senkte. Er hütet schmerzliche Geheimnisse, die Verrat und Kummer ankündigen. Groll verdunkelt seine Augen und das Schicksal webt eine Tragödie für Freund und Feind. Verbitterung entstellt seine Taten, Rache weckt einen ungeahnten Schatten. Sein Los verknüpft sich auf tragische Weise mit dem der Sterblichen, und aus dem nachtragenden Herzen wächst Verderben. Mit Mitleid und Grauen gedenkt man seiner. Sein Leid hat in den zerfallenden Steinen Gestalt angenommen.",
+      "welcome": "Auf der Hut lauerst du im Dunkeln, Kleinzwerg, Hüter bitterer Geheimnisse, an die Schatten gebunden.",
+      "description": "Im Schatten haust der letzte Kleinzwerg eines vergessenen Volkes. Altes Unrecht hat er unter den grauen Hügeln überlebt, und bitter ist ihm das Herz vor Kummer. Die Geheimnisse, die er hütet, bergen schon den Keim von Verrat und Leid. Groll verdunkelt seine Augen. Für Freund und Feind webt das Schicksal am selben Unheil. Verbitterung lenkt seine Hand, Rache weckt einen Schatten, den niemand ahnte. Auf unselige Weise verknüpft sich sein Los mit dem der Sterblichen. Aus dem Groll, den er hegt, erwächst Verderben. Mit Mitleid und Grauen gedenkt man seiner. Sein Leid hat in den zerfallenden Steinen Gestalt angenommen.",
       "emberfall": {
         "name": "Kesket",
         "genitive": "Keskets",
         "title": "Kesket der verbannte Steinmetz",
-        "welcome": "Du kehrst als Kesket zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Kesket war ein verbannter Steinmetz, der Vorräte in vergessenen Schächten versteckte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Aus der Rückrufkammer kehrst du als Kesket zurück. Manche Verstecke hast du vergessen. Den Sitz eines lockeren Steins ertasten deine Finger noch immer.",
+        "description": "Im Exil verbarg der Steinmetz Kesket Vorräte in vergessenen Schächten. Vielleicht verrät dir sein Gespür für Mauerwerk, wo in der Karthfeste die Morgensaaten liegen. Was du preisgibst und was du verbirgst, bleibt deine Sache."
       }
     },
     "23": {
@@ -327,97 +327,97 @@
       "genitive": "Berens",
       "title": "Beren Erchamion",
       "welcome": "Du trotzt der Finsternis, sterblicher Held. Dein Mut entriss Morgoth einen Silmaril.",
-      "description": "Sterblicher Held, kühner Wanderer unter Sternen, der der Finsternis trotzte. Seine Liebe forderte das Schicksal selbst heraus, sein beispielloser Mut errang einen Silmaril. Ihm ist bestimmt, gefährliche Wege zu gehen, die Schattenhand von silbernem Feuer umschlossen. Tragödie und Triumph verweben sich in Taten, die das Blut der Sterblichen und Unsterblichen vereinen. Von ihm wird ein Geschlecht verborgener Könige abstammen, deren Geschick Ardas Ende gestaltet. Sein Herz gehört ganz der anmutigen Lúthien. Zeitlose Liebe hat den Tod besiegt. Sein Erbe leuchtet ewig, seine Geschichte hallt in Sternen und Liedern wider.",
+      "description": "Ein Sterblicher wanderte kühn unter den Sternen und trotzte der Finsternis. Seine Liebe forderte das Schicksal selbst heraus, und mit beispiellosem Mut gewann er einen Silmaril. Sein Weg führt ihn durch Gefahren, die Hand aus Schatten in silbernes Feuer gebannt. In seinen Taten liegen Sieg und Leid dicht beieinander. In seinem Geschlecht vereint sich das Blut von Sterblichen und Unsterblichen. Von ihm werden die verborgenen Könige abstammen, deren Geschick Ardas Ende mitbestimmt. Sein Herz gehört ganz der anmutigen Lúthien. Ihre Liebe kennt keine Zeit und hat den Tod bezwungen. Auf ewig leuchtet sein Erbe in den Sternen, auf ewig klingt seine Geschichte im Lied.",
       "emberfall": {
         "name": "Senvar",
         "genitive": "Senvars",
         "title": "Senvar Ravmekek",
-        "welcome": "Du kehrst als Senvar zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Senvar war ein Kurier, der mit einer gestohlenen Wegekarte die besetzten Gezeitenschleusen durchquerte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Dir fehlen ganze Wegstrecken, Senvar, als du in der Rückrufkammer zu dir kommst. Deine Hände falten eine Karte noch immer mit einem einzigen Griff.",
+        "description": "Mit einer gestohlenen Karte im Gepäck schlüpfte der Kurier Senvar durch die besetzten Gezeitenschleusen. Seine Erfahrung mag dir helfen, die Morgensaaten aus der Karthfeste zu schaffen. Du entscheidest, wo du dich zeigst und wo du unbemerkt bleibst."
       }
     },
     "24": {
       "name": "Barahir",
       "genitive": "Barahirs",
       "title": "Barahir, Herr von Ladros",
-      "welcome": "Du verteidigst die Ehre, kühner Fürst der Sterblichen, und trägst die Freundschaft über die Finsternis hinaus.",
-      "description": "Tapferer Häuptling der Menschen, kühner Verteidiger inmitten verderblicher Schatten. Im Dunkel des Nordens trotzte sein treues Herz Morgoths Zorn. Er trug den Ring, der die ewige Freundschaft zwischen Sterblichen und Elben besiegelte. Unbeugsamer Mut bestimmte sein Schicksal und hütete die Hoffnung trotz aller Verzweiflung. Seine Taten kündeten von einem heldenhaften Erbe, seinem Geschlecht war verborgener Ruhm bestimmt. Edel trat er dem Tod entgegen, doch sein Andenken überlebte Flammen und Kummer. Es leuchtet fort wie ein Licht der Ehre im unablässigen Sturm der Nacht.",
+      "welcome": "Du streitest für die Ehre, kühner Fürst der Menschen. Deine Freundschaft reicht über die Finsternis hinaus.",
+      "description": "Im Dunkel des Nordens bot der tapfere Anführer der Menschen dem Zorn Morgoths die Stirn. Treu hielt er stand, als ringsum alles in Schatten versank. Er trug den Ring, der die ewige Freundschaft zwischen Menschen und Elben besiegelte. Sein unbeugsamer Mut bestimmte seinen Weg und bewahrte in aller Verzweiflung die Hoffnung. Schon seine Taten kündeten von den Helden, die aus seinem Geschlecht hervorgehen sollten, und vom Ruhm, der ihrer im Verborgenen harrte. Edel trat er dem Tod entgegen. Sein Andenken überdauerte Flammen und Kummer. Wie ein Leuchtfeuer steht seine Ehre im rastlosen Sturm der Nacht.",
       "emberfall": {
         "name": "Havren",
         "genitive": "Havrens",
         "title": "Havren, Herr von Yssleshesh",
-        "welcome": "Du kehrst als Havren zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Havren war ein Hauptmann der Miliz, der die verstreuten Siedlungen zu einer schlagkräftigen Verteidigung vereinte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Havren, du kehrst aus der Rückrufkammer zurück. Längst nicht alle Gesichter sind dir geblieben. Doch die vertrauten Handzeichen beherrschst du noch.",
+        "description": "Als Hauptmann der Miliz brachte Havren die verstreuten Siedlungen dazu, sich gemeinsam zu verteidigen. Auf der Suche nach den Morgensaaten in der Karthfeste könnte sein Geschick im Umgang mit anderen viel bedeuten. Ob du Verbündete suchst, liegt bei dir."
       }
     },
     "25": {
       "name": "Eärendil",
       "genitive": "Eärendils",
       "title": "Eärendil der Halbelb",
-      "welcome": "Kühn stichst du in See, Seefahrer, dessen Reise die Hoffnung über die Nacht der Welt hinausträgt.",
-      "description": "Der Seefahrer der Weissagung, in dessen Adern sich das Blut der Eldar und der Menschen vereint. Er soll unbekannte Meere befahren und die Hoffnung durch endlose Nacht tragen. Von Sternen geleitet wird sein Schiff der Finsternis jenseits der westlichen Meere trotzen. Das Schicksal verbindet ihn mit der strahlenden Flamme des Silmaril, die ewige Schatten durchdringt. Seine Fahrt verheißt Rettung und verkündet den Untergang von Morgoths Herrschaft. Ewig wird er über den Himmel segeln, ein unsterblicher Stern über dem Leid der Welt. Eärendil, hellste Hoffnung, dessen Reise Ardas letztes Schicksal bestimmt.",
+      "welcome": "Kühn stichst du in See, Seefahrer. Über die Nacht der Welt hinaus trägst du die Hoffnung.",
+      "description": "In seinen Adern fließt das Blut der Eldar und der Menschen. Er ist der Seefahrer, von dem die Weissagung kündet. Meere, die noch kein Auge sah, soll er befahren und die Hoffnung durch endlose Nacht tragen. Die Sterne weisen seinem Schiff den Weg, der Finsternis jenseits der westlichen Meere entgegen. Sein Geschick ist an die strahlende Flamme des Silmaril gebunden, die selbst ewigen Schatten durchdringt. Seine Fahrt verheißt Rettung und kündet vom Ende der Herrschaft Morgoths. Auf ewig wird er über den Himmel segeln, ein unsterblicher Stern über dem Leid der Welt. Eärendil, hellste Hoffnung, dessen Fahrt Ardas letztes Schicksal bestimmt.",
       "emberfall": {
         "name": "Teralis",
         "genitive": "Teralis’",
         "title": "Teralis der Halbelb",
-        "welcome": "Du kehrst als Teralis zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Teralis war ein Lotse, der jenseits der überfluteten Wartungskanäle nach den Hütern suchte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Die Rückrufkammer hat dich zurückgeholt, Teralis. Welchen Lauf die Strömung nahm, weißt du kaum noch. Deine Hände halten den Kurs.",
+        "description": "Auf der Suche nach den Hütern durchquerte der Lotse Teralis die überfluteten Wartungskanäle. Sich durch ein Gewirr enger Durchlässe zu finden, könnte auch in der Karthfeste entscheidend sein. Welchen Weg du zu den Morgensaaten nimmst, wählst du selbst."
       }
     },
     "26": {
       "name": "Haleth",
       "genitive": "Haleths",
       "title": "Haleth, Herrin der Haladin",
-      "welcome": "Du führst die Deinen mit Feuer, Schildmaid der Haladin. Dein Geist beugt sich keinem Schatten.",
-      "description": "Stolze Schildmaid und tapfere Anführerin eines Waldvolkes. Unerschrocken trotzte sie unter dem schattigen Gewölbe der Wälder der Dunkelheit. Mit unbeugsamem Mut führte sie ihr Volk durch Gefahr und Verlust. Ihr Geist, den keine Trauer brach, verhieß Stärke für die Tage der Verzweiflung. Ihre Entschlossenheit gestaltet das Schicksal sterblicher Herzen, die leidenschaftliche Freiheitsliebe verbindet. In der Erinnerung bleibt sie eine unvermindert helle Flamme, die inmitten der Trümmer zum Durchhalten ermutigt. Haleths Name klingt stolz in den Geschichten vom Widerstand der Menschen.",
+      "welcome": "Mit Feuereifer führst du die Deinen, Schildmaid der Haladin. Keinem Schatten beugt sich dein Geist.",
+      "description": "Unter dem schattigen Gewölbe der Wälder trotzte die stolze Schildmaid der Finsternis. Unbeugsam führte sie ihr Waldvolk durch Gefahr und Verlust. Keine Trauer brach ihren Geist. Darin zeigte sich schon die Kraft, die sie in Tagen der Verzweiflung tragen sollte. Ihr fester Wille prägte das Geschick von Menschen, denen die Liebe zur Freiheit über alles ging. Wo alles in Trümmer fällt, macht ihr Andenken noch Mut, eine Flamme, die nichts verdunkeln kann. Stolz klingt Haleths Name in den Liedern vom Widerstand der Menschen.",
       "emberfall": {
         "name": "Jorva",
         "genitive": "Jorvas",
         "title": "Jorva, Herrin des Deichvolks",
-        "welcome": "Du kehrst als Jorva zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Jorva war eine Deichbauerin, die sich weigerte, eine abgeschnittene Gemeinde im Stich zu lassen. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du öffnest die Hände, Jorva. In der Rückrufkammer ist dir viel von damals entglitten, doch du weißt noch, wie man einen Deich befestigt.",
+        "description": "Die Deichbauerin Jorva weigerte sich, eine abgeschnittene Gemeinde im Stich zu lassen. Was sie damals über die Gewalt des Wassers lernte, mag dir in der Karthfeste helfen, die Morgensaaten zurückzuholen. Für wen du ein Risiko eingehst, entscheidest du."
       }
     },
     "27": {
       "name": "Hador",
       "genitive": "Hadors",
       "title": "Hador Goldhaar",
-      "welcome": "Edel stürmst du voran, goldhaariger Fürst, dessen Tapferkeit das Erbe der Sterblichen prägte.",
-      "description": "Edler Herr und goldhaariger Anführer, geliebt von den tapfersten Häusern der Edain. Stolz leuchtete sein Banner auf dem Schlachtfeld, hell sein Mut in der Dunkelheit. Großherzig und ungestüm war er den Herren der Eldar in Freundschaft und Ehre verbunden. Ihm war bestimmt, tapfer zu fallen und ein Erbe zu hinterlassen, das im Blut von Helden fortlebt. Sein Geschlecht verheißt unverminderte Tapferkeit und Trauer, gemischt mit künftigem Ruhm. In den Hallen der Menschen und Elben wird sein Andenken der Macht des Schattens zum Trotz in Ehren gehalten. Er verkörpert den Mut der Sterblichen, und sein Blut prägt Ardas verborgenes Schicksal.",
+      "welcome": "Edel und kühn stürmst du voran, goldhaariger Fürst. Dein Mut prägte das Erbe der Menschen.",
+      "description": "Die tapfersten Häuser der Edain liebten den edlen Fürsten mit dem goldenen Haar. Wie sein Banner auf dem Schlachtfeld leuchtete sein Mut in der Dunkelheit. Großherzig und ungestüm, war er den Herren der Eldar in Freundschaft und Ehre verbunden. Ihm war bestimmt, tapfer zu fallen. Sein Erbe lebt im Blut von Helden fort. Ungemindert bleibt der Mut seines Geschlechts, doch mit dem Ruhm kommender Tage mischt sich Trauer. Der Macht des Schattens zum Trotz hält man sein Andenken in den Hallen der Menschen und Elben in Ehren. In ihm zeigt sich der Mut der Sterblichen, und sein Blut prägt Ardas verborgenes Geschick.",
       "emberfall": {
         "name": "Garven",
         "genitive": "Garvens",
         "title": "Garven Goldhaar",
-        "welcome": "Du kehrst als Garven zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Garven war ein Hafenkommandant, der während der gesamten Evakuierung einen schmalen Dammweg hielt. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "In der Rückrufkammer kommt die Erinnerung nur in Bruchstücken zurück, Garven. Deine Hände sind bereit, den Damm ein zweites Mal zu halten.",
+        "description": "Hafenkommandant Garven hielt einen schmalen Dammweg, bis die Evakuierung abgeschlossen war. Auch in der Karthfeste kann es darauf ankommen, einen Engpass zu sichern. Wann du standhältst und wann du mit den Morgensaaten den Rückweg antrittst, liegt an dir."
       }
     },
     "28": {
       "name": "Túrin Turambar",
       "genitive": "Túrin Turambars",
       "title": "Túrin Turambar, Meister des Schicksals",
-      "welcome": "Grimmig ringst du weiter, tragischer Held, dessen schwarze Klinge Schicksal und Kummer durchtrennt.",
-      "description": "Dunkelhaariger Krieger, tragischer Sohn des Verhängnisses, ein sterblicher Held, den Schatten verfolgen. Seine schwarz glänzende Klinge durchtrennt das Schicksal inmitten unablässigen Leids. Von Stolz und Kummer getrieben trotzt er Morgoths Fluch und bleibt doch in ihm gefangen. Freund und Feind verstricken sich in tragische Taten, während die Schatten immer dichter werden. Alles weist auf letzte Verzweiflung hin. Unausweichliches Verderben trübt seinen Heldenruhm, doch sein Mut bleibt ungebrochen. Ihm ist bestimmt, den Drachen und die Finsternis selbst zu erschlagen. In seinem Andenken bleiben Ruhm und Trauer untrennbar. Túrin Turambar, Meister des Schicksals.",
+      "welcome": "Grimmig kämpfst du weiter, Held im Bann des Fluches. Deine schwarze Klinge durchschlägt Schicksal und Leid.",
+      "description": "Ein dunkelhaariger Krieger, ein Sohn des Verhängnisses. Schatten folgen diesem sterblichen Helden, und durch endloses Leid schlägt seine schwarz glänzende Klinge eine Bresche ins Schicksal. Stolz und Kummer treiben ihn an. Er trotzt Morgoths Fluch und bleibt doch darin gefangen. Seine Taten reißen Freund und Feind mit ins Unglück. Die Schatten werden länger, und schon zeichnet sich ab, wie tief er einst verzweifeln wird. Das Verhängnis trübt seinen Heldenruhm, doch sein Mut bleibt ungebrochen. Ihm ist bestimmt, den Drachen und die Finsternis selbst zu erschlagen. Wer seiner gedenkt, denkt an Ruhm und Leid zugleich. Túrin Turambar, Meister des Schicksals.",
       "emberfall": {
         "name": "Drennar",
         "genitive": "Drennars",
         "title": "Drennar, Meister des Schicksals",
-        "welcome": "Du kehrst als Drennar zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Drennar war ein Veteran, dessen Entscheidungen im Krieg um die Schmelzöfen eine lange Spur unbezahlter Schulden hinterließen. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Die Rückrufkammer gibt dich dem Leben zurück, Drennar. Du erinnerst dich nicht an jede Schlacht, doch deine Hände haben das Kämpfen nicht verlernt.",
+        "description": "Drennar kämpfte im Krieg um die Schmelzöfen. Für manche seiner Entscheidungen stand die Rechnung noch aus. Seine Erfahrung als Krieger könnte dir die Morgensaaten der Karthfeste einbringen. Welchen Preis du dafür zahlst, entscheidest du."
       }
     },
     "29": {
       "name": "Tuor",
       "genitive": "Tuors",
       "title": "Tuor, Bote Ulmos",
-      "welcome": "Du bringst Kunde, Bote Ulmos. Du trägst das Schicksal nach Gondolin.",
-      "description": "Ein sterblicher Bote, von Ulmo erwählt. Die Welle und das Flüstern eines Traums führen ihn mit einer verborgenen Hoffnung nach Gondolin. Er soll die schwindende Tapferkeit neu entfachen. Liebe bindet sein Herz an eine Prinzessin der Eldar. Ihr Geschlecht vereint zwei Welten und verheißt Erneuerung nach der Zerstörung. Sein Schicksal ist mit dem Ende der Eldar verflochten. Als kühner Verteidiger im letzten Brand Gondolins entkommt er dem Griff des Schattens. Vater des Seefahrers, dessen Stern Untergang und Erlösung verkündet. Tuor, ein Sterblicher, dessen Erbe das Geschick weit über die Tage der Trauer hinaus prägt.",
+      "welcome": "Du bringst Nachricht, Bote Ulmos, und mit dir kommt das Schicksal nach Gondolin.",
+      "description": "Einen Sterblichen erwählte Ulmo zum Boten. Wellen und das Flüstern im Traum weisen ihm den Weg nach Gondolin. Dorthin trägt er eine verborgene Hoffnung, dort soll er den schwindenden Mut neu entfachen. Liebe bindet sein Herz an eine Königstochter der Eldar. In ihrem Geschlecht vereinen sich zwei Welten, ein Versprechen neuen Lebens nach dem Untergang. Sein eigenes Geschick bleibt mit dem Ende der Eldar verflochten. Noch im letzten Brand Gondolins steht er den Seinen bei und entrinnt dem Griff des Schattens. Er ist der Vater des Seefahrers, dessen Stern Untergang und Erlösung zugleich verkündet. Tuor, ein Sterblicher, dessen Erbe weit über die Tage der Trauer hinauswirkt.",
       "emberfall": {
         "name": "Orren",
         "genitive": "Orrens",
         "title": "Orren, Bote Ossans",
-        "welcome": "Du kehrst als Orren zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Orren war ein Torläufer, der aus einem abgeriegelten Viertel eine Warnung überbrachte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Als Orren erwachst du in der Rückrufkammer. Nicht jedes Wort der Warnung ist dir geblieben. Deine Hände sind für den nächsten Botengang bereit.",
+        "description": "Der Torläufer Orren brachte eine Warnung aus einem abgeriegelten Viertel. Sein Blick für den einen noch offenen Weg mag dir helfen, mit den Morgensaaten aus der Karthfeste zu entkommen. Wann du aufbrichst, liegt bei dir."
       }
     },
     "30": {
@@ -425,41 +425,41 @@
       "genitive": "Húrins",
       "title": "Húrin der Standhafte",
       "welcome": "Tapfer harrst du aus, mächtigster Krieger der Sterblichen. Die Finsternis hat deinen Geist nicht gebrochen.",
-      "description": "Mächtigster Krieger der Menschen, ein trotziges Herz, das sich Morgoths Finsternis widersetzte. In seiner Tapferkeit auf Anfauglith klang ein Mut an, der stärker war als die Verzweiflung der Sterblichen. Grausam an sein Schicksal gefesselt musste er die Vernichtung seiner Verwandten und des Reiches mit ansehen. Unermesslicher Kummer und unablässige Qual brachen seinen Geist nicht. Es folgen tragische Taten aus Bitterkeit und zorniger Trauer. Stolz und Tragik des unerschütterlich trotzigen Helden leben in der Erinnerung fort. Húrin, standhafte Flamme, die der Finsternis bis zum bittersten Ende trotzt.",
+      "description": "Kein Krieger unter den Menschen kam ihm an Macht gleich. Trotzig stellte er sich Morgoths Finsternis entgegen. Auf Anfauglith zeigte sich sein Mut stärker als alle Verzweiflung der Sterblichen. In grausame Fesseln geschlagen, musste er zusehen, wie die Seinen und ihr Reich zugrunde gingen. Unermesslicher Kummer und unablässige Qual brachen seinen Geist nicht. Doch aus Bitterkeit und zorniger Trauer sollten noch unselige Taten erwachsen. In der Erinnerung lebt er fort, stolz in allem Leid, ein Held, der sich nie beugte. Húrin, standhafte Flamme, die der Finsternis bis zum bittersten Ende trotzt.",
       "emberfall": {
         "name": "Vardek",
         "genitive": "Vardeks",
         "title": "Vardek der Standhafte",
-        "welcome": "Du kehrst als Vardek zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Vardek war ein unbeugsamer Verteidiger, den man jahrelang neben den Gezeitenpegeln gefangen hielt. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Die Rückrufkammer öffnet sich, Vardek. Die Jahre der Gefangenschaft verschwimmen. Deine Hände wissen noch, wie man sich zur Wehr setzt.",
+        "description": "Vardek war ein hartnäckiger Verteidiger. Jahrelang hielt man ihn bei den Pegelmessern gefangen. Sein Durchhaltevermögen könnte dir die Kraft geben, die Morgensaaten aus der Karthfeste zu bergen. Wofür du diese Kraft einsetzt, bestimmst du."
       }
     },
     "31": {
       "name": "Idril",
       "genitive": "Idrils",
       "title": "Idril Celebrindal von Gondolin",
-      "welcome": "Aufmerksam hältst du Wacht, Prinzessin, deren Weitsicht die Hoffnung inmitten der Trümmer bewahrt.",
-      "description": "Silberfüßige Prinzessin von Gondolin, deren Schönheit unter Trümmern hell erstrahlte. Mit weisem Herzen und vorausschauendem Blick fand sie verborgene Pfade durch Verderben und Schatten. Liebe verband ein sterbliches mit einem unsterblichen Herzen und schuf ein ungeahntes Schicksal. Sie verhieß Rettung aus den Flammen und schenkte neue Hoffnung in der Verzweiflung. Mutter des Seefahrers, der mit verborgenem Feuer den Himmel befahren soll. Ihr Mut überdauert die Dunkelheit und bereitet in der Stille das künftige Licht vor. Idril, heller Stern, der das Schicksal über den Kummer hinaus zur Erneuerung führt.",
+      "welcome": "Wachsam hältst du Ausschau, Königstochter. Dank deiner Weitsicht bleibt selbst im Untergang noch Hoffnung.",
+      "description": "Noch in den Trümmern Gondolins leuchtete die Schönheit der Königstochter Silberfuß. Ihre Weisheit und ihre Voraussicht wiesen ihr verborgene Pfade durch Verderben und Schatten. Liebe verband ein sterbliches mit einem unsterblichen Herzen. Daraus erwuchs ein Geschick, das niemand vorausgesehen hatte, die Verheißung, dass es einen Weg aus den Flammen gab, neue Hoffnung mitten in der Verzweiflung. Ihr Sohn ist der Seefahrer, dem bestimmt ist, mit verborgenem Feuer den Himmel zu befahren. Ihr Mut überdauert die Dunkelheit. In aller Stille bereitet sie dem künftigen Licht den Weg. Idril, heller Stern, der über das Leid hinaus den Weg zu neuem Leben weist.",
       "emberfall": {
         "name": "Sereth",
         "genitive": "Sereths",
         "title": "Sereth vom Asterkai",
-        "welcome": "Du kehrst als Sereth zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Sereth plante die Hilfseinsätze und hatte schon Fluchtwege vorbereitet, als der Rat die Gefahr noch nicht wahrhaben wollte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du bist zurück, Sereth. Die Rückrufkammer hat dir nur Teile der alten Pläne gelassen. Die Hand, die einst den ersten Fluchtweg einzeichnete, ist noch immer sicher.",
+        "description": "Sereth plante die Hilfseinsätze. Als der Rat die Gefahr noch nicht wahrhaben wollte, waren die Fluchtwege schon vorbereitet. Diese Voraussicht mag sich in der Karthfeste bewähren. Du allein entscheidest, wie du die Morgensaaten in Sicherheit bringst."
       }
     },
     "32": {
       "name": "Gil-galad",
       "genitive": "Gil-galads",
       "title": "Gil-galad, Strahlender Stern",
-      "welcome": "Du herrschst mit ruhiger Hand, sternheller König, dessen Mut in finsterster Stunde leuchtet.",
-      "description": "Sternheller Erbe der Könige, Kind eines edlen, dem Untergang geweihten Geschlechts der Eldar. Er soll die Krone im Schatten der Zerstörung am Ende des Ersten Zeitalters tragen. Mit Weisheit und Tapferkeit im Herzen führt er die Überlebenden zu fernen Küsten. Ein Königtum unter verblassenden Sternen erwartet ihn, noch hat die Flamme ihn nicht berührt. Der Herrscher, in einer Zeit voll Leid und Aufruhr geboren, bewahrt seinen Mut in der Dunkelheit. Sein Andenken wird noch viele Zeitalter leuchten, wenn der Schatten des Untergangs längst gewichen ist. Gil-galad, ein Name, den man im Zwielicht der Elben hoffnungsvoll flüstert.",
+      "welcome": "Mit fester Hand regierst du, sternheller König. In dunkelster Stunde leuchtet dein Mut.",
+      "description": "Sternheller Erbe der Könige, Kind eines edlen, dem Untergang geweihten Geschlechts der Eldar. Wenn das Erste Zeitalter in Trümmer sinkt, soll er die Krone tragen. Mit Weisheit und Mut im Herzen führt er die Überlebenden an ferne Küsten. Schon kündet sein Weg vom Königtum unter verblassenden Sternen. Noch hat die Flamme ihn nicht berührt. In Leid und Aufruhr geboren, bewahrt er seinen Mut auch im Dunkeln. Sein Andenken wird noch viele Zeitalter leuchten, wenn der Schatten des Untergangs längst gewichen ist. Gil-galad, ein Name, den man im Zwielicht der Elben hoffnungsvoll flüstert.",
       "emberfall": {
         "name": "Zereth",
         "genitive": "Zereths",
         "title": "Zereth, Strahlender Stern",
-        "welcome": "Du kehrst als Zereth zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Zereth war ein junger Befehlshaber, der eine Flotte beschädigter Fähren erbte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "In der Rückrufkammer erwachst du als Zereth. Die Erinnerung an die Flotte ist lückenhaft. Deine Hände sind noch so sicher wie damals am Steuer.",
+        "description": "Schon in jungen Jahren übernahm Zereth das Kommando über eine ganze Flotte beschädigter Fähren. Mit dem auszukommen, was noch brauchbar ist, kann dir in der Karthfeste helfen, die Morgensaaten zu bergen. Die Entscheidungen triffst du."
       }
     },
     "33": {
@@ -467,41 +467,41 @@
       "genitive": "Celeborns",
       "title": "Celeborn, Fürst von Doriath",
       "welcome": "Still hältst du Wache, weiser Fürst, dessen Kraft die Trauer überdauert.",
-      "description": "Edler Fürst der Dämmerwälder, weiser Herr mit verborgenem Kummer im Herzen. Ihm ist bestimmt, schwindende Reiche unter noch ungesehenen Schatten zu hüten. Liebe verbindet ihn mit der Herrin, deren Weisheit das Geschick noch unbekannter Reiche prägt. Es erwarten ihn Verbannung und Trauer, gepaart mit bleibender Stärke. Still führt er die Seinen durch die Finsternis und bewahrt verblassenden Glanz. Fein sind die Fäden seines Schicksals gesponnen. Er wird den Untergang überleben und zusehen, wie die Sterne verblassen. Celeborn, stiller Wächter, dessen Herz auch nach schmerzlichem Verlust standhält.",
+      "description": "Der edle Fürst der Dämmerwälder ist weise und birgt tiefen Kummer im Herzen. Einst soll er Reiche hüten, deren Glanz unter Schatten schwindet, die heute noch keiner sieht. Liebe verbindet ihn mit der Herrin, deren Weisheit das Geschick noch unbekannter Reiche prägt. Verbannung und Trauer erwarten ihn. Doch seine Kraft wird ihn nicht verlassen. Still führt er die Seinen durch die Finsternis und bewahrt, was vom alten Glanz geblieben ist. Fein sind die Fäden seines Schicksals gesponnen. Er wird den Untergang überleben und zusehen, wie ein Stern nach dem anderen verblasst. Celeborn, stiller Wächter, dessen Herz dem schwersten Verlust standhält.",
       "emberfall": {
         "name": "Talvek",
         "genitive": "Talveks",
         "title": "Talvek, Fürst des Schilfgeheges",
-        "welcome": "Du kehrst als Talvek zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Talvek verwaltete die Vorräte der Obstgärten und teilte die letzten keimfähigen Samen ein. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Talvek, aus der Rückrufkammer kehrst du mit wenigen klaren Erinnerungen zurück. Deine Finger zählen noch Korn für Korn ab.",
+        "description": "Talvek verwaltete die Vorräte der Obstgärten und teilte die letzten keimfähigen Samen zu. Du weißt also, wie viel von einem einzigen Korn abhängen kann. Ob dir das hilft, die Morgensaaten aus der Karthfeste zu retten, liegt in deiner Hand."
       }
     },
     "34": {
       "name": "Daeron",
       "genitive": "Daerons",
       "title": "Daeron der Sänger",
-      "welcome": "Wehmütig erhebst du die Stimme, Sänger, dessen Klage durch die Dämmerung hallt.",
-      "description": "Größter Sänger des Dämmerreiches, dessen Weisen durch die Wälder geisterten. Heimlich hielt traurige Sehnsucht sein Herz gefangen, unerkannte Liebe formte seine Lieder. Sein Klagegesang hallt durch die Zeitalter, seine Stimme webt ein schwermütiges Schicksal. Kummer trieb ihn in die Fremde, doch die Eldar, deren Herzen brachen, erinnern sich an ihn. Seine Kunst, aus endloser Trauer geboren, kündet von Verbannung und Einsamkeit. Die Melodien sind für immer mit dem Schatten verflochten, ihre Schönheit überdauert den Verlust. Daeron, klagende Stimme, deren Musik die Reiche und die Zeit selbst überlebt.",
+      "welcome": "Wehmütig stimmst du dein Lied an, Sänger. Durch die Dämmerung hallt deine Klage.",
+      "description": "Durch die Wälder des Dämmerreiches klangen die Weisen seines größten Sängers. Heimliche Sehnsucht hielt sein Herz gefangen. Von der Liebe, um die niemand wusste, sangen seine Lieder. Seine Klage hallt durch die Zeitalter. Mit eigener Stimme wob er sich ein Los voll Schwermut. Kummer trieb ihn in die Fremde, doch die Eldar, denen selbst das Herz brach, vergaßen ihn nicht. Schon klangen Verbannung und Einsamkeit in seiner Kunst an, die aus endloser Trauer erwuchs. Für immer liegt ein Schatten über seinen Weisen, doch ihre Schönheit überdauert allen Verlust. Daeron, klagende Stimme, deren Musik die Reiche und die Zeit selbst überlebt.",
       "emberfall": {
         "name": "Lysven",
         "genitive": "Lysvens",
         "title": "Lysven der Sänger",
-        "welcome": "Du kehrst als Lysven zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Lysven war der Archivar, der die Lieder zur Kalibrierung bewahrte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du kehrst aus der Rückrufkammer zurück, Lysven. Von manchen Liedern ist nur die erste Zeile geblieben. Deine Hand schlägt noch den richtigen Takt.",
+        "description": "Lysven bewahrte im Archiv die Lieder, nach denen man einst die Instrumente eichte. In der Karthfeste könnte schon der rechte Ton bei der Suche nach den Morgensaaten helfen. Welches Lied du anstimmst, entscheidest du."
       }
     },
     "35": {
       "name": "Melian Maia",
       "genitive": "Melian Maias",
       "title": "Melian Maia, Königin von Doriath",
-      "welcome": "Du webst einen Zauber, wachende Königin, deren Macht vor dem Schatten schützt.",
-      "description": "Eine Maia von göttlicher Anmut in sterblicher Gestalt, Hüterin der Dämmerwälder. Ihr Zauber schirmte die Lande gegen Morgoths Schatten und die Verzweiflung ab. Liebe band ihr Herz an den Elbenherrn Thingol und verwob ihre Schicksale auf tragische Weise. Ihre Weisheit sah das Leid voraus und war doch machtlos gegen die Fluten des Verhängnisses. Schon in ihrer Macht kündigte sich das Ende des Schutzes an. Die gewebten Zauber lösten sich auf und die Trauer wuchs mit der nahenden Katastrophe, doch ihre Schönheit blieb unvermindert. Melian, ein mächtiges und trauriges Herz, das unmerklich das Schicksal lenkte.",
+      "welcome": "Du webst deinen Zauber, wachsame Königin. Deine Macht hält den Schatten fern.",
+      "description": "In sterblicher Gestalt hütete eine Maia von göttlicher Anmut die Dämmerwälder. Ihr Zauber hielt Morgoths Schatten und die Verzweiflung von diesen Landen fern. Liebe band ihr Herz an den Elbenherrn Thingol und verflocht ihr beider Schicksal auf unselige Weise. In ihrer Weisheit sah sie das Leid kommen. Gegen die Flut des Verhängnisses vermochte sie nichts. Selbst in der Fülle ihrer Macht zeichnete sich schon das Ende ihres Schutzes ab. Faden um Faden löste sich ihr Zauber, und je näher das Unheil rückte, desto tiefer wurde ihre Trauer. Ihre Schönheit aber blieb ungetrübt. Melian, mächtigen und traurigen Herzens, die im Stillen das Geschick der Welt lenkte.",
       "emberfall": {
         "name": "Meyra",
         "genitive": "Meyras",
         "title": "Meyra, Königin des Schilfgeheges",
-        "welcome": "Du kehrst als Meyra zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Meyra war eine Tarnungsexpertin, die eine ganze Siedlung hinter den Störsignalen der Maschine verbarg. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Als du in der Rückrufkammer erwachst, Meyra, ist die Erinnerung voller Störungen. Mit denen wussten deine Hände schon immer umzugehen.",
+        "description": "Meyra verstand sich auf Tarnung. Hinter den Störsignalen der Maschine verbarg sie eine ganze Siedlung. Vielleicht gelingt es dir mit ihrer Kunst, die Morgensaaten unbemerkt aus der Karthfeste zu bergen. Ob du dich lieber offen zeigst, steht dir frei."
       }
     },
     "36": {
@@ -509,55 +509,55 @@
       "genitive": "Celegorms",
       "title": "Celegorm der Jäger",
       "welcome": "Rastlos jagst du, feuriger Prinz, den der Stolz zum Verrat treibt.",
-      "description": "Der ungestüme dritte Sohn Fëanors, ein feuriger Jäger in wilden Wäldern. Ein stolzer Prinz, dessen edle Schönheit Ehrgeiz und listige Taten verbarg. Die Treue seines Hundes überstrahlte seine eigene, längst getrübte Ehre. Schon kündigte sich der Verrat an, den die Gier nach Juwelen und Ruhm gebar. Die erbarmungslose Jagd befleckte sein Schicksal und hetzte Verwandte gegeneinander. Der Verrat an Liebe und heiliger Freundschaft zeichnete ihn für immer. Celegorm, der gefallene stolze Jäger, dessen Andenken verhängnisvolles Begehren verdüstert.",
+      "description": "Ungestüm war Fëanors dritter Sohn, ein leidenschaftlicher Jäger in wilden Wäldern. Hinter der edlen Schönheit des stolzen Prinzen verbargen sich Ehrgeiz und List. Die Treue seines Hundes stellte seine eigene, längst getrübte Ehre in den Schatten. Schon kündigte sich der Verrat an, zu dem ihn die Gier nach Kleinoden und Ruhm treiben sollte. Erbarmungslos verfolgte er sein Ziel und hetzte die eigene Sippe gegeneinander auf. Der Verrat an Liebe und heiliger Freundschaft zeichnete ihn für immer. Celegorm, der stolze Jäger, der so tief fiel, dass sein unseliges Begehren noch sein Andenken verdunkelt.",
       "emberfall": {
         "name": "Casken",
         "genitive": "Caskens",
         "title": "Casken der Jäger",
-        "welcome": "Du kehrst als Casken zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Casken war ein Jäger aus den Steinbrüchen, der selbst im Ascheregen einer Fußspur folgen konnte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Casken, die Rückrufkammer hat dir nur einzelne Bilder der Jagd zurückgegeben. Doch deine Hände streichen wie von selbst eine dünne Schicht Asche von der Fährte.",
+        "description": "Casken jagte in den Steinbrüchen und konnte selbst im Ascheregen einer Fußspur folgen. Ein solches Auge für Spuren mag dir in der Karthfeste den Weg zu den Morgensaaten weisen. Was du verfolgst und was du ziehen lässt, liegt bei dir."
       }
     },
     "37": {
       "name": "Eöl",
       "genitive": "Eöls",
       "title": "Eöl der Dunkelelb",
-      "welcome": "Du schmiedest im Schatten, dunkler Schmied von Nan Elmoth, dessen Stolz die Liebe an den Untergang kettet.",
-      "description": "Ein Schmied mit finsterem Herzen lebte tief verborgen unter dem düsteren Gewölbe des Waldes. Aus Sterneisen fertigte er gefährliche Klingen, denen ein feiner Zauber innewohnte. Verschlossen und stolz, von Eifersucht gefesselt, verbarg er sein Verlangen im Schatten. Sein Schicksal verwob sich tragisch mit Aredhels Los und kündete von Untergang und Verlust. Sein Sohn teilt das dunkle Verhängnis und spinnt in verborgenen Hallen die Fäden der Zerstörung. Bitter gedenkt man des Vaters in düsteren Geschichten, die man sich im Zwielicht des Waldes zuflüstert. Eöl, der Elb, dessen Stolz unter den schattigen Blättern von Nan Elmoth eine Tragödie schmiedete.",
+      "welcome": "Du schmiedest im Schatten, dunkler Meister von Nan Elmoth. Dein Stolz kettet Liebe und Verderben aneinander.",
+      "description": "Tief verborgen unter dem düsteren Gewölbe des Waldes lebte ein Schmied mit finsterem Herzen. Aus Sterneisen fertigte er gefährliche Klingen, denen ein feiner Zauber innewohnte. Verschlossen und stolz, ein Gefangener seiner Eifersucht, verbarg er sein Verlangen im Schatten. Als sein Weg sich mit Aredhels kreuzte, warf der Untergang schon seinen Schatten voraus. Sein Sohn teilt das dunkle Verhängnis und spinnt in verborgenen Hallen die Fäden des Verderbens. Bitter gedenkt man des Vaters in den Geschichten, die man sich im Zwielicht des Waldes zuflüstert. Eöl, der Elb, dessen Stolz unter dem dunklen Laub von Nan Elmoth das Unheil schmiedete.",
       "emberfall": {
         "name": "Zavrek",
         "genitive": "Zavreks",
         "title": "Zavrek der Dunkelelb",
-        "welcome": "Du kehrst als Zavrek zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Zavrek war ein zurückgezogen lebender Metallhandwerker, der den Dämmerstahl erfand und das Geheimnis seiner Herstellung hütete. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du bist wieder da, Zavrek. Nicht jedes Geheimnis hat den Weg durch die Rückrufkammer gefunden. In deinen Händen aber lebt die alte Schmiedekunst fort.",
+        "description": "In der Abgeschiedenheit seiner Schmiede erfand Zavrek den Dämmerstahl. Wie er ihn herstellte, verriet er niemandem. Dieses Können steht dir auf deiner Suche nach den Morgensaaten in der Karthfeste zur Verfügung. Ob du das Geheimnis hütest, entscheidest du."
       }
     },
     "38": {
       "name": "Amrod",
       "genitive": "Amrods",
-      "title": "Amrod, Zwillingsjäger des Südens",
-      "welcome": "Leichtfüßig eilst du unter den Zweigen des Waldes dahin, rothaariger Jäger, gebunden durch den Eid.",
-      "description": "Die Zwillinge, jüngste Söhne des feurigen Fëanor, jagen im Schatten der Wälder. Sie teilen ein Herz und ein Schicksal und folgen den Brüdern auf den Pfaden des Verderbens. Der unerbittliche Eid des Vaters bindet sie, Trauer zeichnet ihre leidvollen Taten. Ihr flammend rotes Haar erinnert an das Feuer, das ihr Haus verzehrt. Es kündet von einem tragischen Ende in den Flammen, die verfluchtes Begehren entfacht. Sie werden bei der vergeblichen Jagd umkommen, und Verrat wird die Bande der Verwandtschaft zerreißen. Die Erinnerung verglimmt und unter dem Sternenhimmel flüstert man traurig ihre Namen.",
+      "title": "Amrod, Jäger des Südens und Amras’ Zwilling",
+      "welcome": "Leicht und flink läufst du unter den Zweigen dahin, rothaariger Jäger, gebunden durch den Eid.",
+      "description": "Im Schatten der Wälder jagen die Zwillinge, die jüngsten Söhne des feurigen Fëanor. Ein Herz und ein Schicksal teilen sie und folgen ihren Brüdern auf den Pfaden des Verderbens. Unerbittlich bindet sie der Eid des Vaters. Leid liegt auf allem, was sie tun. Feuerrot ist ihr Haar wie die Flamme, die ihr Haus verzehrt. Es kündet schon von ihrem Ende in einem Brand, den verfluchtes Begehren entfacht. Vergeblich wird ihre letzte Jagd sein. Sie werden umkommen, und Verrat wird die Bande der Sippe zerreißen. Wie die letzte Glut verblasst die Erinnerung. Unter dem Sternenhimmel flüstert man traurig ihre Namen.",
       "emberfall": {
         "name": "Kethren",
         "genitive": "Kethrens",
-        "title": "Kethren, Zwillingsjäger des Südens",
-        "welcome": "Du kehrst als Kethren zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Kethren war ein Sumpfjäger, der es gewohnt war, an der Seite eines vertrauten Gefährten zu kämpfen. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "title": "Kethren, Jäger des Südens und Kethras Zwilling",
+        "welcome": "Die Rückrufkammer entlässt dich als Kethren. Du erinnerst dich nur an Bruchstücke der Jagd, doch deine Hand deckt noch immer die Flanke des Gefährten.",
+        "description": "Der Sumpfjäger Kethren kämpfte Seite an Seite mit einem Gefährten, auf den er sich blind verlassen konnte. Auf der Suche nach den Morgensaaten in der Karthfeste mag dir sein Gespür für das Zusammenspiel im Kampf helfen. Wem du vertraust, bestimmst du selbst."
       }
     },
     "39": {
       "name": "Amras",
       "genitive": "Amras’",
-      "title": "Amras, Zwillingsjäger des Ostens",
-      "welcome": "Du schleichst über grün beschattete Pfade, Zwillingsjäger, an Eid und Verlust gebunden.",
-      "description": "Amrods Zwilling, ein scharfsichtiger Fährtenleser und Jäger, teilt mit seinem Bruder ein Herz und ein Schicksal. Treue bindet ihn an den Zwilling und an den unausweichlichen Eid, den er in Stolz und Schatten schwor. Sein Weg durch die Wildnis folgt den Spuren des Leids und kündet von einem Schicksal, in dem ein Verlust den anderen spiegelt. Statt Ruhm erwartet ihn am Ende der Jagd die tragische Erfüllung des Fluches. Der Schicksalsspruch über die Noldor löscht sein Leben aus.",
+      "title": "Amras, Jäger des Ostens und Amrods Zwilling",
+      "welcome": "Durchs Schattengrün schleichst du auf schmalen Pfaden, Jäger und Zwilling. Eid und Verlust halten dich gebunden.",
+      "description": "Amrods Zwilling ist ein Jäger und Fährtenleser mit scharfem Blick. Mit seinem Bruder teilt er ein Herz und ein Schicksal. Seine Treue gilt dem Bruder und jenem Eid, den er einst in Stolz und Schatten schwor und dem er nie mehr entrinnt. Durch die Wildnis folgt er der Fährte des Leids. Schon spiegelt sich im Los des einen der Verlust des anderen. Am Ende der Jagd bleibt ihm der Ruhm versagt. Der Fluch erfüllt sich, und der Schicksalsspruch über die Noldor löscht sein Leben aus.",
       "emberfall": {
         "name": "Kethra",
         "genitive": "Kethras",
-        "title": "Kethra, Zwillingsjäger des Ostens",
-        "welcome": "Du kehrst als Kethra zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Auch Kethra jagte im Sumpf und stimmte jede Bewegung genau auf die des Jagdgefährten ab. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "title": "Kethra, Jäger des Ostens und Kethrens Zwilling",
+        "welcome": "Du erwachst in der Rückrufkammer, Kethra. Die Bilder der Jagd sind verblasst. Deine Hände kennen noch den Augenblick, in dem zwei Jäger wie einer zuschlagen.",
+        "description": "Kethra war der zweite Sumpfjäger. Seine Hiebe waren so gut auf die seines Gefährten abgestimmt, als führten beide nur eine Klinge. Auf der Spur der Morgensaaten in der Karthfeste könnte es wieder auf einen Augenblick ankommen. Wann du zuschlägst, liegt bei dir."
       }
     },
     "40": {
@@ -565,41 +565,41 @@
       "genitive": "Maglors",
       "title": "Maglor der Sänger",
       "welcome": "Du stimmst die Harfe, Königssohn, dessen Lieder vergossenes Blut und brennende Küsten beklagen.",
-      "description": "Mit wohlklingender Stimme wob Fëanors zweiter Sohn den Kummer in seine Lieder. Ein Sängerfürst, durch den Eid gebunden, doch sanfteren Herzens als seine stolzen Brüder. Zwischen Trümmern flüsterte seine Harfe von Trauer, beklagte den Schatten des Sippenmordes und kündete von einsamen Wanderungen an ruhelosen Küsten, wo sich Sterne in den Wellen spiegeln. Seinen Händen ist bestimmt, einen Silmaril zu ergreifen, der die Schuld in sein müdes Herz brennt. Seine Lieder werden immer trauriger und geistern bis zum Ende der Welt über die Wellen. Maglor, tragischer Sänger, für immer an Erinnerung und bittere Reue gebunden.",
+      "description": "Mit süßer Stimme wob Fëanors zweiter Sohn den Kummer in seine Lieder. Auch den Sängerfürsten band der Eid, doch sein Herz war sanfter als das seiner stolzen Brüder. Zwischen Trümmern flüsterte die Harfe von Trauer. Sie beklagte den Schatten des Sippenmordes und kündete schon von einsamen Wanderungen an ruhelosen Küsten, wo sich die Sterne in den Wellen spiegeln. Eines Tages werden seine Hände einen Silmaril ergreifen, und der Stein wird ihm die Schuld ins müde Herz brennen. Immer trauriger werden seine Lieder. Bis ans Ende der Welt klingen sie über den Wellen. Maglor, der unglückliche Sänger, für immer an Erinnerung und bittere Reue gebunden.",
       "emberfall": {
         "name": "Sivren",
         "genitive": "Sivrens",
         "title": "Sivren der Sänger",
-        "welcome": "Du kehrst als Sivren zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Sivren sang Klagelieder und hielt so die Namen der verlorenen Mannschaften lebendig. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Die Rückrufkammer gibt dir nicht jeden Namen wieder, Sivren. Doch wenn du die Hände hebst, um den Takt zu schlagen, ist auch die Melodie wieder da.",
+        "description": "In seinen Klageliedern hielt Sivren die Namen der verschollenen Mannschaften lebendig. Was seine Stimme vermag, könnte dir in der Karthfeste bei der Suche nach den Morgensaaten helfen. Von wem das nächste Lied erzählt, liegt an dir."
       }
     },
     "41": {
       "name": "Caranthir",
       "genitive": "Caranthirs",
       "title": "Caranthir der Dunkle",
-      "welcome": "Streng führst du das Kommando, harter Fürst, dessen Jähzorn Fehden entfacht und Furcht verbreitet.",
-      "description": "Der finstere vierte Sohn Fëanors, grimmiger Herr der weiten Länder im Osten. Ein strenger Fürst, dessen stolze Augen unter düsteren Brauen brannten. Er gebot über Reichtum und Handel, doch der Hochmut entzweite ihn mit Verbündeten und Verwandten und kündete von erbittertem Streit und Zornestaten in einem verheerenden Krieg. Ihm ist bestimmt, in wildem Kampf tapfer und tragisch zu fallen. Sein ruheloser Geist bleibt an den nie erfüllten Eid des Vaters gebunden. Caranthir, stolzer Herr, dessen Zorn unter dem von Flammen verdüsterten Himmel widerhallt.",
+      "welcome": "Hart sind deine Befehle, strenger Fürst. Dein Jähzorn schürt Fehden und sät Furcht.",
+      "description": "Fëanors vierter Sohn war von düsterem Gemüt. Unter finsteren Brauen brannten die stolzen Augen des strengen Fürsten, der über weite Länder im Osten herrschte. Er gebot über Reichtum und Handel. Doch sein Hochmut entzweite ihn mit Verbündeten und Verwandten. Schon kündigten sich die erbitterten Kämpfe an, die Taten, zu denen sein Zorn ihn in einem verheerenden Krieg treiben sollte. Ihm ist bestimmt, tapfer und unter bitteren Umständen im Kampf zu fallen. Sein ruheloser Geist bleibt an den nie erfüllten Eid des Vaters gebunden. Caranthir, stolzer Herr, dessen Zorn unter dem von Flammen verdüsterten Himmel widerhallt.",
       "emberfall": {
         "name": "Vordek",
         "genitive": "Vordeks",
         "title": "Vordek der Dunkle",
-        "welcome": "Du kehrst als Vordek zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Vordek war ein Quartiermeister, der sich großzügig gab und insgeheim eigene Vorräte hortete. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Die Rückrufkammer gibt dir nicht jede Erinnerung wieder, Vordek. Deine Hände verstehen sich noch aufs Austeilen. Und aufs Beiseitelegen.",
+        "description": "Quartiermeister Vordek gab sich freigebig und hortete insgeheim Vorräte für sich selbst. Mit Vorräten hauszuhalten kann dir helfen, die Morgensaaten aus der Karthfeste zurückzubringen. Wem du etwas abgibst, ist deine Sache."
       }
     },
     "42": {
       "name": "Gwindor",
       "genitive": "Gwindors",
       "title": "Gwindor aus Nargothrond",
-      "welcome": "Narbengezeichnet kehrst du zurück, tapferer Prinz, von Angbands Schatten verdüstert und doch ungebrochen.",
-      "description": "Edler Prinz von Nargothrond, tapferer Krieger, gezeichnet von Gefangenschaft und Trauer. Sein Mut strahlte hell, bis er in der Finsternis von Angbands Hallen verblasste. In den Fesseln von Kummer und Verlust kehrt er versehrt in die Stadt der verborgenen Höhlen zurück und kündet von ihrem tragischen Untergang. Stille Verzweiflung überschattet seine Liebe. Ein dem Tod geweihter, doch standhafter Gefährte, der Túrin unwissentlich dem Verderben entgegenführt. Im Klagelied lebt seine Tapferkeit fort, hell im Schatten der Niederlage. Gwindor, edler Geist, der die Dunkelheit ertrug und dessen man noch lange nach dem vernichtenden Fall gedenkt.",
+      "welcome": "Narben zeichnen dich bei deiner Heimkehr, tapferer Prinz. Angbands Schatten hat deinen Glanz getrübt, deinen Mut aber nicht gebrochen.",
+      "description": "Gefangenschaft und Trauer zeichnen den edlen Prinzen von Nargothrond. Hell hatte der Mut des Kriegers geleuchtet, bis die Finsternis in Angbands Hallen seinen Glanz trübte. Schwer trägt er an Kummer und Verlust. Schon seine Heimkehr, gezeichnet an Leib und Seele, kündet vom Untergang der Stadt in den verborgenen Höhlen. Stille Verzweiflung überschattet seine Liebe. Treu steht er Túrin zur Seite, selbst schon dem Tod geweiht, und führt ihn unwissentlich dem Verderben entgegen. Im Klagelied lebt seine Tapferkeit fort, hell im Schatten der Niederlage. Gwindor, edler Geist, der die Finsternis ertrug und dessen man noch lange nach dem Untergang gedenkt.",
       "emberfall": {
         "name": "Elvren",
         "genitive": "Elvrens",
         "title": "Elvren aus dem Vellbecken",
-        "welcome": "Du kehrst als Elvren zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Elvren kehrte aus der Gefangenschaft zurück und erinnerte sich nur zu gut an die besetzten Tunnel. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du erwachst in der Rückrufkammer, Elvren. Vieles fehlt. Die Tunnel sind dir geblieben, und deine Finger wissen noch, wie sich ihre Wände anfühlen.",
+        "description": "Elvren kehrte aus der Gefangenschaft zurück und erinnerte sich nur zu gut an die besetzten Tunnel. Vielleicht hilft dir diese Erinnerung, in der Karthfeste die Morgensaaten zu finden. Welchen Gang du noch einmal betrittst, entscheidest du."
       }
     },
     "43": {
@@ -607,55 +607,55 @@
       "genitive": "Aredhels",
       "title": "Aredhel, die Weiße Herrin von Gondolin",
       "welcome": "Ruhelos reitest du aus, weiß gekleidete Wanderin auf der Suche nach Wegen jenseits der Mauern.",
-      "description": "Die stolze Weiße Herrin, Turgons Schwester, findet unter Gondolins Türmen keine Ruhe. Ihr abenteuerlustiges Herz sucht Freiheit, und sie reitet auf Pfaden voller Gefahr und Schatten. Die Wege, die sie wählt, führen sie in ungeahnte Finsternis. Im Zwielicht des Waldes erwartet sie ein Verhängnis, das mit einem dunklen Elbenherrn verknüpft ist. Doch sie wird auch die Mutter eines Helden, der dem Bösen trotzen soll. Ihr Schicksal ist aus Trauer gewoben. In der verborgenen Stadt beklagt man sie, und ihr Andenken warnt vor gefährlichem Stolz. Aredhel, deren rastloser Mut zu Leid und verborgenem Heldentum führte.",
+      "description": "Die stolze Weiße Herrin, Turgons Schwester, findet unter Gondolins Türmen keine Ruhe. Ihr abenteuerlustiges Herz verlangt nach Freiheit. Auf gefährlichen Pfaden reitet sie hinaus und gerät tiefer ins Dunkel, als sie ahnt. Im Zwielicht des Waldes wird sich ihr Geschick mit dem eines dunklen Elbenherrn verknüpfen, ihr zum Verderben. Doch sie wird auch die Mutter eines Helden, der dem Bösen trotzen soll. Trauer durchzieht ihr Leben. In der verborgenen Stadt beklagt man sie, und ihr Andenken mahnt, wie gefährlich der Stolz sein kann. Aredhel, deren rastloser Mut zu Leid und zu Heldentaten führte, die der Welt verborgen blieben.",
       "emberfall": {
         "name": "Perya",
         "genitive": "Peryas",
         "title": "Perya, die Weiße Herrin des Asterkais",
-        "welcome": "Du kehrst als Perya zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Perya ritt auf schmalen Pfaden und zog die Freiheit der offenen Ufer der Sicherheit der Einfriedung vor. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Nicht jeder Ritt ist dir geblieben, Perya. Doch kaum erwachst du in der Rückrufkammer, schließen sich deine Hände schon um unsichtbare Zügel.",
+        "description": "Auf ihren Ritten war Perya die Freiheit draußen am Ufer lieber als die Sicherheit hinter den Zäunen. Ihr Gespür für gangbare Pfade könnte dich durch die Karthfeste zu den Morgensaaten führen. Ob du den sicheren Weg nimmst, bestimmst du."
       }
     },
     "44": {
       "name": "Andreth",
       "genitive": "Andreths",
       "title": "Andreth die Weise",
-      "welcome": "Du sinnst über die tiefsten Geheimnisse nach, sterbliche Hüterin des Wissens, deren Fragen das Dunkel durchdringen.",
-      "description": "Weise Frau der Edain, Hüterin der Überlieferung und einer stillen, tief verborgenen Weisheit. Ihr Herz barg eine heimliche Liebe, die einen Elben und eine Sterbliche in Trauer verband. Das Los der Sterblichen trübte ihre Hoffnung, doch sie fragte weiter nach dem Schicksal jenseits des Leids. Ihre Fragen verwiesen auf tiefere Geheimnisse der Menschen, in denen Sterblichkeit und Hoffnung verwoben sind. Weisheit prägte ihren leisen Rat, behutsam sprach sie Wahrheiten vor unsterblichen Ohren aus. Die Eldar gedenken ihrer mit Zuneigung, ihre Fragen hallen unbeantwortet nach. Andreth, sterbliche Stimme von Trauer und Hoffnung in endlosen Geschichten.",
+      "welcome": "Tief in Gedanken bist du, sterbliche Hüterin des Wissens. Deine Fragen durchdringen das Dunkel.",
+      "description": "Unter den Edain hütete diese weise Frau die alte Überlieferung. Tief in ihrem Herzen barg sie eine heimliche Liebe, die einen Elben und eine Sterbliche im Leid verband. Das Los der Sterblichen trübte ihre Hoffnung. Doch über die Trauer hinaus fragte sie nach dem Sinn dieses Loses. Ihre Fragen rührten schon an die tiefsten Geheimnisse der Menschen, an die Bande zwischen Sterblichkeit und Hoffnung. In aller Stille gab sie weisen Rat. Behutsam sprach sie Wahrheiten aus, die Unsterbliche zu hören bekamen. Liebevoll gedenken ihrer die Eldar. Ihre Fragen hallen unbeantwortet nach. Andreth, sterbliche Stimme der Trauer und der Hoffnung in den Geschichten, die kein Ende nehmen.",
       "emberfall": {
         "name": "Sevra",
         "genitive": "Sevras",
         "title": "Sevra die Weise",
-        "welcome": "Du kehrst als Sevra zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Sevra war eine Gezeitenforscherin, die untersuchte, welchen Preis man für ein durch die Erinnerungsmaschine verlängertes Leben zahlte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Sevra, nun bist du selbst aus der Rückrufkammer zurückgekehrt. Manche Erinnerung fehlt. Deine Hände sind bereit, auch diesen Verlust zu verzeichnen.",
+        "description": "Die Gezeitenforscherin Sevra wollte wissen, was es kostet, wenn die Rückrufmaschine das Leben verlängert. Ihr Wissen, mag dir auf der Suche nach den Morgensaaten in der Karthfeste helfen. Wie weit du gehst, um sie zu bergen, liegt bei dir."
       }
     },
     "45": {
       "name": "Morwen",
       "genitive": "Morwens",
       "title": "Morwen Eledhwen",
-      "welcome": "Du hältst stand wie Granit, stolze Herrin, die vor der Nacht den Blick nicht senkt.",
-      "description": "Stolze Herrin von Dor-lómin, deren Herz sich im Schatten der Verzweiflung nicht beugte. Eine leidenschaftliche, doch schweigsame Mutter sah zu, wie das Unheil über Familie und Heimat hereinbrach. Hinter der Trauer verbarg sich Stärke und in grausamer Dunkelheit blieb ihr Herz standhaft. Es kündete von tragischem Mut, ihrem Geschlecht waren Schatten und Flamme bestimmt. Ihr Stolz und ihre Trauer prägten im Stillen das Geschick eines Helden, den ein Fluch dem Untergang weihte. Immer wird man ihrer in den Sagen gedenken, in denen sich Tapferkeit und Leid über die Grenzen des Lebens hinaus verbinden. Morwen, stolzes Herz, das Verluste erträgt, Mut im Schleier unausgesprochener Trauer.",
+      "welcome": "Fest wie Granit stehst du, stolze Herrin. Vor der Nacht senkst du den Blick nicht.",
+      "description": "Auch im Schatten der Verzweiflung beugte sich das stolze Herz der Herrin von Dor-lómin nicht. Schweigend sah die Mutter, die so leidenschaftlich liebte, wie das Unheil über die Ihren und ihre Heimat hereinbrach. Hinter der Trauer verbarg sich Kraft. Noch in der grausamsten Finsternis blieb ihr Herz standhaft. Bald sollte sich zeigen, wie teuer sie ihren Mut bezahlen musste. Ihrem Geschlecht waren Schatten und Flamme bestimmt. Im Stillen prägten ihr Stolz und ihre Trauer das Geschick eines Helden, den ein Fluch dem Untergang weihte. Die Sagen, in denen sich Tapferkeit und Leid über die Grenzen des Lebens hinaus verbinden, bewahren ihr Andenken. Morwen, stolzes Herz, das allen Verlust ertrug und hinter unausgesprochenem Kummer seinen Mut verbarg.",
       "emberfall": {
         "name": "Mardis",
         "genitive": "Mardis’",
         "title": "Mardis Drasukun",
-        "welcome": "Du kehrst als Mardis zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Mardis leitete eine Zuflucht und organisierte während der Belagerung die Versorgung mit Nahrung und Wasser. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Die Rückrufkammer hat dich zurückgeholt, Mardis. Nicht jeder Tag der Belagerung ist dir noch gegenwärtig. Deine Hände teilen das Brot so sicher wie eh und je.",
+        "description": "Während der Belagerung sorgte Mardis dafür, dass es in der Zuflucht zu essen und zu trinken gab. Die Kunst, mit wenig auszukommen, kann dir in der Karthfeste die Zeit verschaffen, die du für die Suche nach den Morgensaaten brauchst. Wie du sie nutzt, ist dir überlassen."
       }
     },
     "46": {
       "name": "Celebrimbor",
       "genitive": "Celebrimbors",
       "title": "Celebrimbor, Erbe des Hammers",
-      "welcome": "Du greifst zum Werkzeug, begnadeter Schmied mit geschickter Hand, auf der Hut vor dem Schatten des Hochmuts.",
-      "description": "Fëanors Enkel, ein begnadeter Schmied, dessen Herz vom Hochmut weniger entstellt ist. Seine Hände werden verborgenen Schicksalen Gestalt verleihen, geschmiedet in Silber und Gold. Noch lebt er in jugendlicher Unschuld, doch das Verhängnis überschattet jeden Hammerschlag und kündet von Ruhm und Gefahr, die in den künftigen Ringen der Macht vereint sind. In seinen Taten wird das bittere Erbe seiner Familie nachhallen, obwohl er edler gesinnt ist. Er wird Schicksale weit über die Spanne eines Menschenlebens hinaus prägen, und Verrat wird die Schönheit seines Werks entstellen. Man wird seiner als des größten Schmiedes nach Fëanor gedenken, eines tragischen Erben der Kunst.",
+      "welcome": "Du greifst zum Werkzeug, begnadeter Schmied. Geschickt ist deine Hand, wachsam dein Auge, wo der Hochmut seinen Schatten wirft.",
+      "description": "Fëanors Enkel hat die Gabe des Schmieds geerbt, doch sein Herz trägt weniger schwer am Makel des Hochmuts. In Silber und Gold werden seine Hände verborgenen Schicksalen Gestalt geben. Noch lebt er in jugendlicher Unschuld. Doch über jedem Hammerschlag liegt ein Schatten, und schon klingt darin an, wie eng sich einst Ruhm und Gefahr in den Ringen der Macht verbinden werden. Obwohl er edler gesinnt ist, wird in seinen Taten das bittere Erbe seiner Sippe nachhallen. Weit über die Spanne eines Menschenlebens hinaus wird sein Werk die Geschicke der Welt prägen. Verrat wird seine Schönheit entstellen. Als größten Schmied nach Fëanor wird man ihn in Erinnerung behalten, als unglücklichen Erben einer großen Kunst.",
       "emberfall": {
         "name": "Ferrik",
         "genitive": "Ferriks",
         "title": "Ferrik, Erbe des Hammers",
-        "welcome": "Du kehrst als Ferrik zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Ferrik war ein junger Werkstattleiter, der aus Trümmerteilen wieder Werkzeuge zusammenbaute. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Als Ferrik kommst du in der Rückrufkammer zu dir. Die Erinnerung liegt in Trümmern. Mit Trümmern wissen deine Hände etwas anzufangen.",
+        "description": "Unter der Leitung des jungen Ferrik entstanden in der Werkstatt aus Trümmern wieder Werkzeuge. Vielleicht erkennst du mit seinem Blick in der Karthfeste etwas Brauchbares, das dir hilft, die Morgensaaten zu bergen. Was du daraus machst, liegt bei dir."
       }
     },
     "47": {
@@ -663,55 +663,55 @@
       "genitive": "Aegnors",
       "title": "Aegnor mit den Flammenaugen",
       "welcome": "Prinz mit den Flammenaugen, auf Dorthonions Höhen branntest du für Liebe und Krieg. Brenne noch einmal.",
-      "description": "Finarfins vierter Sohn mit den Flammenaugen. Sein Geist brannte wie die nördlichen Feuer, denen er an der Seite seines Bruders Angrod auf Dorthonions kiefernbestandenen Höhen trotzte. Er trug eine geheime Wunde. Er liebte die weise Sterbliche Andreth und nahm sie doch angesichts des Unheils, das er kommen sah, nie zur Frau. Als die Bragollach ihre Feuerströme entfesselte, stand er unbeugsam auf den brennenden Hängen und loderte, bis das Feuer Leib und Tapferkeit verzehrte. Aegnor, wildes Feuer, allzu schnell erloschener Glanz, ein Funke, der noch immer in den traurigen Liedern der Dämmerung glüht.",
+      "description": "In den Augen von Finarfins viertem Sohn loderten Flammen. Sein Geist brannte so hell wie die Feuer des Nordens, denen er an der Seite seines Bruders Angrod auf Dorthonions Kiefernhöhen trotzte. Eine Wunde trug er im Verborgenen. Er liebte Andreth, die weise Sterbliche, und nahm sie doch nie zur Frau, denn er sah das Unheil kommen. Als die Bragollach ihre Feuerströme entfesselte, stand er unbeugsam an den brennenden Hängen, selbst eine Flamme, bis das Feuer Leib und Mut verzehrte. Aegnor, wildes Feuer, allzu schnell erloschener Glanz. Noch glüht ein Funke davon in den traurigen Liedern der Dämmerung.",
       "emberfall": {
         "name": "Tavrek",
         "genitive": "Tavreks",
         "title": "Tavrek mit den Flammenaugen",
-        "welcome": "Du kehrst als Tavrek zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Tavrek stand im Hochland Wache und überwachte die Zugänge zu den Schmelzöfen. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Die Rückrufkammer gibt dir nur Teile der alten Wacht zurück, Tavrek. Deine Hand findet den Griff der Waffe, ohne dass du danach suchen musst.",
+        "description": "Hoch oben im Bergland bewachte Tavrek die Zugänge zu den Schmelzöfen. Die Wachsamkeit eines solchen Postens kann sich in der Karthfeste auszahlen, wenn du nach den Morgensaaten suchst. Du entscheidest, wo du Wache hältst und wann du weiterziehst."
       }
     },
     "48": {
       "name": "Angrod",
       "genitive": "Angrods",
       "title": "Angrod, Bote des Nordens",
-      "welcome": "Hüter der Nordmarken, du hast schwere Botschaften überbracht und noch härtere Wachen durchgestanden. Beides dient dir dort unten.",
-      "description": "Finarfins standhafter dritter Sohn, der scharfsichtige Wächter der Nordmarken. Sein Rat brachte die entzweiten Häuser der Noldor und Sindar einander näher. In Thingols bewachte Hallen trug er die Kunde von der Ankunft der Verbannten. Wo sanftere Zungen den Sippenmord verschleiert hätten, nannte er ihn offen beim Namen. An Aegnors Seite hielt er Dorthonion durch die langen Jahre der Belagerung. Als die Bragollach mit Feuer über die Kiefern hereinbrach, fiel er neben seinem Bruder. Angrod, treu in Wort und Klinge, dessen Wacht in Flammen und Trauer endete.",
+      "welcome": "Hüter der Nordmarken, schwere Kunde hast du getragen und noch schwerere Wacht gehalten. Beides kommt dir dort unten zugute.",
+      "description": "Finarfins standhafter dritter Sohn wachte scharfen Auges über die Nordmarken. Sein Rat brachte die entzweiten Häuser der Noldor und Sindar einander näher. In Thingols wohlbewachte Hallen trug er die Kunde von der Ankunft der Verbannten. Wo sanftere Zungen den Sippenmord verschleiert hätten, nannte er ihn offen beim Namen. An Aegnors Seite hielt er Dorthonion die langen Jahre der Belagerung hindurch. Als das Feuer der Bragollach über die Kiefern hereinbrach, fiel er neben seinem Bruder. Angrod, treu mit Wort und Klinge, dessen Wacht in Flammen und Trauer endete.",
       "emberfall": {
         "name": "Tavrik",
         "genitive": "Tavriks",
         "title": "Tavrik, Bote des Nordens",
-        "welcome": "Du kehrst als Tavrik zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Tavrik war der zweite Wachposten und sorgte dafür, dass die Warnfeuer nicht erloschen. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Als Tavrik erwachst du in der Rückrufkammer. Die Erinnerung flackert. Deine Hände wissen noch, wie man aus einem Funken ein Warnfeuer macht.",
+        "description": "Tavrik, der zweite Wachposten, hielt die Warnfeuer am Brennen. Vielleicht hilft dir der vertraute Umgang mit Feuer und Licht, die Morgensaaten in der Karthfeste aufzuspüren. Wann du ein Licht entzündest, bleibt dir überlassen."
       }
     },
     "49": {
       "name": "Orodreth",
       "genitive": "Orodreths",
       "title": "Orodreth, König von Nargothrond",
-      "welcome": "Bedachtsamer König von Nargothrond, lange hat deine Umsicht deine Mauern geschützt. Nun muss sie mit dir hinausziehen.",
-      "description": "Ein bedachtsamer Herr aus Finarfins Geschlecht. Er übernahm die Krone Nargothronds, als Finrod einem sterblichen Freund die Treue hielt und in Saurons Grube umkam. Heimlich sammelte er Kräfte und scheute den offenen Krieg. Er hütete die in den Fels gehauenen Hallen unter den murmelnden Wassern des Narog. Doch Túrins Stolz und Glaurungs List zerrissen den Schleier seiner Heimlichkeit. Auf Tumhalads blutgetränktem Feld fiel er. Seine Hallen wurden niedergerissen, Finduilas in die Finsternis geschleppt, und unter dem Drachen strömte der Fluss blutrot dahin. Orodreth, umsichtiger Hüter, dessen Mauern das Verhängnis nicht aufhalten konnten.",
+      "welcome": "Bedachtsamer König von Nargothrond, lange hat deine Umsicht deine Mauern behütet. Nun muss sie dich in die Ferne begleiten.",
+      "description": "Ein bedachtsamer Herr aus Finarfins Geschlecht. Ihm fiel die Krone von Nargothrond zu, als Finrod einem sterblichen Freund die Treue hielt und in Saurons Grube umkam. Im Verborgenen sammelte er seine Kräfte und scheute den offenen Krieg. Unter den murmelnden Wassern des Narog hütete er die in den Fels gehauenen Hallen. Doch Túrins Stolz und Glaurungs List zerrissen den Schleier, der sein Reich verbarg. Auf Tumhalads blutgetränktem Feld fiel er. Seine Hallen wurden niedergerissen, Finduilas in die Finsternis geschleppt, und unter dem Drachen strömte der Fluss blutrot dahin. Orodreth, umsichtiger Hüter, dessen Mauern das Verhängnis nicht aufhalten konnten.",
       "emberfall": {
         "name": "Orsel",
         "genitive": "Orsels",
         "title": "Orsel, König des Vellbeckens",
-        "welcome": "Du kehrst als Orsel zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Orsel war ein umsichtiger Verwalter, der für das Überleben der Menschen am unteren Becken sorgen sollte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du kehrst als Orsel zurück. Nicht jede Zahl ist dir in der Rückrufkammer geblieben. Die Feder liegt dir noch immer sicher in der Hand.",
+        "description": "Der umsichtige Verwalter Orsel trug die Verantwortung für das Überleben der Menschen am unteren Becken. Sein Bedacht könnte dir zugutekommen, wenn du die Morgensaaten aus der Karthfeste holst. Die Verantwortung für deine Entscheidungen trägst du selbst."
       }
     },
     "50": {
       "name": "Durin",
       "genitive": "Durins",
       "title": "Durin der Unsterbliche",
-      "welcome": "Unsterblicher, zuerst Erwachter, die sieben Sterne warten im Spiegelsee auf dich. Der Stein erinnert sich an seinen König.",
-      "description": "Ältester der Sieben Väter, von Aulë im Verborgenen geschaffen, noch ehe Elben oder Menschen ihren ersten Atemzug taten. Unter Stein schlief er, bis Ilúvatar ihm das Erwachen schenkte. Als Erster der Zwerge erwachte er unter Gundabads Sternen und durchwanderte Länder, die noch kein Fuß betreten hatte. Im Kheled-zâram erblickte er über der Tiefe eine Krone aus sieben Sternen, Verheißung der Hallen, die er in den lebenden Fels hauen sollte. Dort errichtete er Khazad-dûm, mit Säulen bis zu den Wurzeln der Berge und Schmieden, die von Handwerkskunst erstrahlten. Den Unsterblichen nannten sie ihn, denn Zeitalter um Zeitalter kehrte er in seinen Nachfahren wieder. Durin, Vater des Steinvolks, dessen Vision am Spiegelsee ein Reich begründete, das den Untergang Beleriands im Meer überdauerte.",
+      "welcome": "Unsterblicher, der du als Erster erwachtest, im Spiegelsee warten die sieben Sterne. Der Stein gedenkt seines Königs.",
+      "description": "Der Älteste der Sieben Väter. Im Verborgenen schuf ihn Aulë, noch ehe Elben oder Menschen ihren ersten Atemzug taten. Unter Stein schlief er, bis Ilúvatar ihm das Erwachen schenkte. Als Erster der Zwerge schlug er unter Gundabads Sternen die Augen auf und durchwanderte Länder, die noch kein Fuß betreten hatte. Im Kheled-zâram erblickte er über der Tiefe eine Krone aus sieben Sternen, Verheißung der Hallen, die er in den lebenden Fels hauen sollte. Dort errichtete er Khazad-dûm. Bis zu den Wurzeln der Berge reichten seine Säulen, hell loderten die Feuer seiner Meisterschmiede. Den Unsterblichen nannten sie ihn, denn Zeitalter um Zeitalter kehrte er in seinen Nachfahren wieder. Durin, Vater des Steinvolks. Was er im Spiegelsee geschaut hatte, wurde zum Anfang eines Reiches, das noch bestand, als Beleriand längst im Meer versunken war.",
       "emberfall": {
         "name": "Dravik",
         "genitive": "Draviks",
         "title": "Dravik der Unsterbliche",
-        "welcome": "Du kehrst als Dravik zurück. Die Erinnerungskammer kann dir nicht alle Erinnerungen zurückgeben, doch deine geübten Hände sind bereit.",
-        "description": "Dravik war ein Steinmetz aus der Tiefe, dessen Werkstattzeichen zur Gründungsurkunde einer Stadt wurden, die lange Bestand hatte. In der Karthfeste können dir die Fähigkeiten aus deinem früheren Leben helfen, die Morgensaaten zurückzugewinnen. Die Entscheidungen auf diesem Weg triffst du selbst."
+        "welcome": "Du regst dich in der Rückrufkammer, Dravik. Vieles aus der Tiefe ist vergessen, doch deine Hand könnte das alte Zeichen noch immer in Stein hauen.",
+        "description": "Tief unter der Erde arbeitete Dravik als Steinmetz. Die Zeichen seiner Werkstatt wurden zur Gründungsurkunde einer Stadt, die die Zeiten überdauerte. Seine Kunst könnte dir helfen, die Morgensaaten aus der Karthfeste zu retten. Welches Zeichen du hinterlässt, liegt an dir."
       }
     }
   }

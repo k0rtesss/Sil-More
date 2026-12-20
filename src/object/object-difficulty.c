@@ -98,12 +98,14 @@ bool object_uses_smithing_difficulty(const object_type* o_ptr)
         return true;
 
     case TV_LIGHT:
-        /* Non-Fëanorian lights are treated as supply, except Grace lesser jewels. */
+    {
+        /* Aligned lights use the same difficulty pool as jewelry. */
         if (o_ptr->sval == SV_LIGHT_FEANORIAN || o_ptr->sval == SV_LIGHT_SILMARIL)
             return true;
-        if (o_ptr->sval == SV_LIGHT_LESSER_JEWEL && object_has_ego_idx(o_ptr, EGO_GRACE))
-            return true;
-        return false;
+        u32b f1, f2, f3, f4;
+        object_flags4(o_ptr, &f1, &f2, &f3, &f4);
+        return (f4 & (TR4_NOBLE_ITEM | TR4_EVIL_ITEM)) != 0;
+    }
 
     default:
         return false;

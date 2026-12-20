@@ -1533,7 +1533,7 @@ void identify_revealed_items(bool identify[])
             {
                 char o_short_name[OBJECT_DESC_LOG_SIZE], o_full_name[OBJECT_DESC_LOG_SIZE];
 
-                object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
+                object_desc_log_phrase(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
                 ident(o_ptr);
                 object_desc(o_full_name, sizeof(o_full_name), o_ptr, true, 3);
 

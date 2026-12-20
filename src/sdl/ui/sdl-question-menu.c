@@ -522,6 +522,10 @@ static int sdl_question_menu_display_columns(cptr text, bool compact,
 {
     int count = sdl_question_menu_split_columns(text, columns);
 
+    /* Setup uses a dedicated first column for its checkboxes at both sizes. */
+    if (g_question_menu.page_buttons)
+        return count;
+
     if (get_sdl_menu_bigger_font() && compact && count > 1) {
         for (int column = 1; column < count; column++) {
             SDL_strlcat(columns[0], "  ", SDL_QUESTION_MENU_TEXT_LEN);
@@ -925,6 +929,14 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
     {
         float table_w = 0.0f;
 
+        /* Either state can be wider in the chosen font. Reserve both even
+         * when all of the independent world options are currently off. */
+        if (g_question_menu.page_buttons) {
+            float checked = sdl_question_menu_text_width(story_font, "[x]", font_px);
+            float empty = sdl_question_menu_text_width(story_font, "[ ]", font_px);
+            table_column_w[0] = MAX(table_column_w[0], MAX(checked, empty));
+        }
+
         for (int column = 0; column < table_column_count; column++)
         {
             table_w += table_column_w[column];
@@ -1114,7 +1126,8 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
          * option list force narrow wrapping. */
         float desc_w = sdl_question_menu_text_width(story_font,
             sdl_question_menu_description(), font_px);
-        float desc_max = (float)font_px * 19.0f;
+        /* Leave room for forward, back and defaults on the same line. */
+        float desc_max = (float)font_px * (g_question_menu.page_buttons ? 27.0f : 19.0f);
 
         if (desc_w > desc_max)
             desc_w = desc_max;
@@ -1164,9 +1177,22 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
                     * (g_question_menu.text_input ? 3.5f : 5.0f))
                     continue;
                 for (int i = 0; i < button_count; i++) {
+                    /* A lone action on the last row can use its full width. */
+                    float cell_w = (g_question_menu.page_buttons
+                        && i == button_count - 1 && i % columns == 0)
+                        ? available_w : width;
+                    /* Stack actions before breaking a short navigation label
+                     * in the middle of a word on a narrow phone. */
+                    cptr label = g_question_menu.buttons[i].text;
+                    if (g_question_menu.page_buttons && columns > 1
+                        && !strchr(label, ' ') && cell_w < available_w
+                        && sdl_question_menu_text_width(story_font, label, font_px)
+                            > cell_w * 0.84f) {
+                        total = FLT_MAX;
+                        break;
+                    }
                     float h = MAX(button_row_h,
-                        sdl_question_menu_wrapped_text_height(story_font,
-                            g_question_menu.buttons[i].text, width * 0.84f)
+                        sdl_question_menu_wrapped_text_height(story_font, label, cell_w * 0.84f)
                             + button_text_padding);
                     heights[i / columns] = MAX(heights[i / columns], h);
                 }
@@ -1180,6 +1206,8 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
                 memcpy(button_row_heights, heights, sizeof(heights));
                 for (int i = 0; i < button_count; i++)
                     button_widths[i] = width;
+                if (g_question_menu.page_buttons && button_count % columns == 1)
+                    button_widths[button_count - 1] = available_w;
             }
             button_total_w = available_w;
             button_section_h = best_h;
@@ -1253,7 +1281,7 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
     if (!g_question_menu.nonblocking && !g_question_menu.context_hint
         && !sdl_controller_keyboard_active())
     {
-        bool selectable = false;
+        bool selectable = g_question_menu.page_buttons;
         for (int i = 0; i < g_question_menu.count; i++)
             if (g_question_menu.entries[i].choice >= 0)
                 selectable = true;
@@ -1275,7 +1303,7 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
         max_panel_h = (float)anchor.h;
 
     if (get_sdl_menu_bigger_font() && !g_question_menu.help_mode
-        && button_count > 0 && g_question_menu.count > 0
+        && button_count > 0 && (g_question_menu.count > 0 || g_question_menu.page_buttons)
         && pad_y * 2.0f + header_h + divider_gap + button_section_h + controller_hint_h
             + row_h * (g_question_menu.text_input ? 1.0f : 2.0f)
                 > max_panel_h) {
@@ -1615,6 +1643,25 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
             highlight_bottom = highlight_top
                 + entry_heights[highlight_index];
 
+            /* A page footer can receive keyboard focus too. On short screens
+             * its buttons scroll with the list, below the last ordinary row. */
+            bool footer_focus = g_question_menu.page_buttons
+                && g_question_menu.highlight >= g_question_menu.count;
+            if (out->actions_in_list && footer_focus)
+            {
+                float top = first_entry_top + entries_h + divider_gap;
+                for (int i = 0; i < button_count; ++i)
+                {
+                    if (g_question_menu.buttons[i].choice == g_question_menu.highlight)
+                    {
+                        highlight_top = top;
+                        highlight_bottom = top + button_row_heights[i];
+                        break;
+                    }
+                    top += button_row_heights[i] + button_gap;
+                }
+            }
+
             max_scroll_offset = (int)ceilf(MAX(0.0f,
                 scroll_content_h - rows_h));
             if (g_question_menu.scroll_offset_ptr)
@@ -1622,7 +1669,7 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
             else
             {
                 scroll_offset = (int)floorf(highlight_top
-                    + entry_heights[highlight_index] * 0.5f
+                    + (highlight_bottom - highlight_top) * 0.5f
                     - rows_h * 0.5f);
             }
             if (scroll_offset < 0)
@@ -1631,9 +1678,10 @@ static bool sdl_question_menu_layout_aux(sdl_question_menu_layout_info* out,
                 scroll_offset = max_scroll_offset;
 
             if (g_question_menu.scroll_follow_highlight
+                && (!footer_focus || out->actions_in_list)
                 && (!out->description_in_list || g_question_description_measured))
             {
-                if (entry_heights[highlight_index] >= rows_h
+                if (highlight_bottom - highlight_top >= rows_h
                     || highlight_top < (float)scroll_offset)
                 {
                     scroll_offset = (int)floorf(highlight_top);
@@ -2150,6 +2198,11 @@ void sdl_question_menu_use_tutorial_fonts(void)
 void sdl_question_menu_use_language_picker_fonts(void)
 {
     g_question_menu.language_picker = true;
+}
+
+void sdl_question_menu_use_page_buttons(void)
+{
+    g_question_menu.page_buttons = true;
 }
 
 void sdl_question_menu_set_anchor_grid(int y, int x)
@@ -2724,7 +2777,7 @@ void sdl_question_menu_render(void)
         const sdl_question_menu_button_state* button =
             &g_question_menu.buttons[i];
         SDL_FRect rect = layout.buttons[i];
-        bool hovered = (g_question_menu.context_hint
+        bool hovered = ((g_question_menu.context_hint || g_question_menu.page_buttons)
                 && g_question_menu.highlight == button->choice)
             || (has_hover_choice && hover_choice == button->choice);
         SDL_Color fill = hovered ? (SDL_Color){ 245, 245, 245, 255 }
@@ -2740,6 +2793,14 @@ void sdl_question_menu_render(void)
         SDL_SetRenderDrawColor(g_state.renderer, border.r, border.g,
             border.b, border.a);
         SDL_RenderRect(g_state.renderer, &rect);
+        if (g_question_menu.page_buttons) {
+            float h = sdl_question_menu_wrapped_text_height(story_font,
+                button->text, rect.w * 0.84f);
+            if (h > 0 && h < rect.h) {
+                rect.y += (rect.h - h) * 0.5f;
+                rect.h = h;
+            }
+        }
         sdl_question_menu_draw_text(story_font, button->text, text,
             rect.x + rect.w * 0.08f, rect.y, rect.w * 0.84f, rect.h, true);
     }

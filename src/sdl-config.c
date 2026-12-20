@@ -1763,6 +1763,9 @@ static char* read_file_contents(const char* filename)
 
 static bool g_app_intro_seen = false;
 static bool g_app_welcome_complete = false;
+/* Starting values only. Live world options still belong to the hero/Tale. */
+static bool g_new_game_small_levels;
+static bool g_new_game_extra_stairs;
 static tutorial_mode g_app_gameplay_tutorial_mode = TUTORIAL_MODE_EXTENDED;
 static bool g_app_touch_tutorial_seen = false;
 static bool g_app_mouse_tutorial_seen = false;
@@ -1942,6 +1945,18 @@ void sdl_config_set_minimum_text_mode(bool enabled)
     if (enabled && !minimum_text_mode)
         disable_guided_interactions();
     minimum_text_mode = enabled;
+}
+
+void sdl_config_set_new_game_world_options(bool small, bool extra)
+{
+    g_new_game_small_levels = small;
+    g_new_game_extra_stairs = extra;
+}
+
+void sdl_config_apply_new_game_world_options(void)
+{
+    smaller_level_size = g_new_game_small_levels;
+    more_stairs = g_new_game_extra_stairs;
 }
 
 static void sdl_config_load_app_option_group(cJSON* app_options,
@@ -2158,6 +2173,8 @@ void sdl_config_load_app_options(const char* filename)
     /* Existing installations keep their preferences without another setup.
      * An explicit false survives an interrupted first launch. */
     g_app_welcome_complete = config_exists;
+    sdl_config_set_new_game_world_options(option_norm[OPT_smaller_level_size],
+        option_norm[OPT_more_stairs]);
     g_app_gameplay_tutorial_mode = TUTORIAL_MODE_EXTENDED;
     tutorial_set_language(sdl_default_tutorial_language());
     ui_set_language("en");
@@ -2293,6 +2310,10 @@ void sdl_config_load_app_options(const char* filename)
         9, 3);
 
     item = cJSON_GetObjectItemCaseSensitive(app_options, "gameplay");
+    const cJSON* small = cJSON_GetObjectItemCaseSensitive(item, "newGameSmallerLevels");
+    const cJSON* extra = cJSON_GetObjectItemCaseSensitive(item, "newGameExtraStairs");
+    if (cJSON_IsBool(small)) g_new_game_small_levels = cJSON_IsTrue(small);
+    if (cJSON_IsBool(extra)) g_new_game_extra_stairs = cJSON_IsTrue(extra);
     cJSON* speed = cJSON_GetObjectItemCaseSensitive(item, "environmentSpeed");
     if (cJSON_IsNumber(speed) && speed->valuedouble == speed->valueint
         && speed->valueint >= ENVIRONMENT_SPEED_SLOW
@@ -3900,6 +3921,10 @@ enum sdl_config_load_status sdl_config_load(const char* filename,
         item = cJSON_GetObjectItemCaseSensitive(sdl, "showMenuFontButton");
         if (cJSON_IsBool(item))
             config->show_menu_font_button = cJSON_IsTrue(item);
+
+        item = cJSON_GetObjectItemCaseSensitive(sdl, "smithingStoryFont");
+        if (cJSON_IsBool(item))
+            config->smithing_story_font = cJSON_IsTrue(item);
 
         item = cJSON_GetObjectItemCaseSensitive(sdl,
             "mobileStartingZoomOffset");
@@ -5603,6 +5628,7 @@ bool sdl_config_save(const char* filename, const struct sdl_config* config,
         config->debug_character_sheet);
     cJSON_AddBoolToObject(sdl, "biggerFont", config->bigger_font);
     cJSON_AddBoolToObject(sdl, "showMenuFontButton", config->show_menu_font_button);
+    cJSON_AddBoolToObject(sdl, "smithingStoryFont", config->smithing_story_font);
     cJSON* menu_fonts = cJSON_AddObjectToObject(sdl, "menuBiggerFont");
     for (int menu = 0; menu < SDL_MENU_FONT_COUNT; menu++)
         cJSON_AddBoolToObject(menu_fonts, sdl_menu_font_key(menu),
@@ -6115,10 +6141,13 @@ bool sdl_config_save(const char* filename, const struct sdl_config* config,
             sdl_config_save_app_option_group(app_options, "visual", app_visual_options);
 
             gameplay = cJSON_GetObjectItemCaseSensitive(app_options, "gameplay");
-            if (cJSON_IsObject(gameplay))
+            if (cJSON_IsObject(gameplay)) {
+                cJSON_AddBoolToObject(gameplay, "newGameSmallerLevels", g_new_game_small_levels);
+                cJSON_AddBoolToObject(gameplay, "newGameExtraStairs", g_new_game_extra_stairs);
                 cJSON_AddNumberToObject(gameplay, "environmentSpeed",
                     op_ptr->environment_speed <= ENVIRONMENT_SPEED_MAX
                         ? op_ptr->environment_speed : ENVIRONMENT_SPEED_NORMAL);
+            }
 
             interface = cJSON_GetObjectItemCaseSensitive(app_options, "interface");
             if (cJSON_IsObject(interface)) {
@@ -6367,6 +6396,7 @@ void sdl_config_set_defaults(struct sdl_config* config)
     config->bigger_font = false;
     memset(config->menu_bigger_font, 0, sizeof(config->menu_bigger_font));
     config->show_menu_font_button = false;
+    config->smithing_story_font = false;
     config->mobile_starting_zoom_offset =
         SDL_MOBILE_STARTING_ZOOM_OFFSET_DEFAULT;
     config->mobile_portrait_mode = false;

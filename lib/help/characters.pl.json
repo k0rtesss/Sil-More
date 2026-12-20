@@ -18,42 +18,42 @@
       "name": "Fëanor",
       "genitive": "Fëanora",
       "title": "Fëanor, Duch Ognia",
-      "welcome": "Powstajesz w płomieniach, Duchu Ognia, twórco Silmarili. Twoje fëa roznieciło niegasnący gniew.",
-      "description": "Jego potężne fëa płonęło ogniem. Najświetniejszy i najdumniejszy z rzemieślników Eldarów znalazł się we władzy cienia, a stworzone jego ręką Silmarile przyniosły żal i wojnę. Straszliwa przysięga na zawsze skazuje jego synów na zgubę. Nawet śmierć jej nie złamała. Jej echo będzie brzmiało pośród ognia i gniewu aż do zagłady lub odrodzenia świata. W Mandosie niespokojny duch płonie, czekając na dopełnienie losu, gdy Klejnoty powrócą lub zgasną, a okaleczona Arda odzyska piękno. Lecz jego dziedzictwo, wykute w płomieniu i bezmiernej rozpaczy, na zawsze nosi skazę. Najjaśniejszy z Noldorów upadł najniżej. Fëanor, Duch Ognia, którego chwała i zguba są jednym płomieniem.",
+      "welcome": "Wstajesz w płomieniach, Duchu Ognia, twórco Silmarili. Z twego fëa buchnął gniew, który nigdy nie zgaśnie.",
+      "description": "Jakże potężny ogień trawił jego fëa! Najświetniejszy i najdumniejszy z rzemieślników Eldarów uległ cieniowi, a Silmarile, dzieło jego rąk, przyniosły żal i wojnę. Straszliwa przysięga związała synów na zgubę. Nawet śmierć jej nie złamała. Pośród ognia i gniewu echo jej brzmieć będzie aż do zagłady świata lub jego odrodzenia. W salach Mandosa płonie niespokojny duch, czekając, aż dopełni się los, Klejnoty powrócą lub zgasną, a okaleczona Arda odzyska piękno. Na jego dziedzictwie, wykutym w ogniu i bezmiernym żalu, skaza pozostanie na wieki. Najjaśniejszy z Noldorów upadł najniżej. Fëanor, Duch Ognia — jeden płomień był mu chwałą i zgubą.",
       "emberfall": {
         "name": "Caedren",
         "genitive": "Caedrena",
         "title": "Caedren, Duch Ognia",
-        "welcome": "Powracasz jako Caedren. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Caedren projektował piece i ukrył niebezpieczne uproszczenie w konstrukcji maszyny pogodowej. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz jako Caedren. Z komory przywołań wynosisz strzępy wspomnień. Dłonie pamiętają swój fach.",
+        "description": "Caedren projektował piece. Przy budowie maszyny pogodowej poszedł na niebezpieczny skrót i zataił to przed innymi. Wiedza o piecach może ci się przydać, gdy ruszysz do Twierdzy Karth odzyskać ziarna świtu. Czy pójdziesz w jego ślady? Wybór należy do ciebie."
       }
     },
     "2": {
       "name": "Fingolfin",
       "genitive": "Fingolfina",
       "title": "Fingolfin, Najwyższy Król Noldorów",
-      "welcome": "Wyruszasz konno jak niegdyś pod bramy Angbandu, samotny, niepokorny i nieustraszony.",
-      "description": "Mężny Najwyższy Król samotnie podjechał pod bramy Angbandu, nieustraszony, jaśniejący gniewną odwagą. Jego wyzwanie wstrząsnęło Morgothem na czarnym tronie. Król poległ, lecz głos jego rogu wciąż rozbrzmiewa na pustkowiach Północy, a złamany miecz i rozłupana tarcza świadczą o niegasnącej dumie i rozpaczy. Jego męstwo dodaje otuchy pobratymcom, choć zapowiada jeszcze dotkliwsze straty, zanim w nieprzewidzianych dniach jaśniejsze gwiazdy przebiją mrok. Fingolfin spoczywa w Mandosie, a duch jego jaśnieje blaskiem ofiary i chwały.",
+      "welcome": "Jak niegdyś pod bramy Angbandu, tak i dziś jedziesz samotnie, z wyzwaniem w sercu, bez cienia lęku.",
+      "description": "Sam jeden stanął Najwyższy Król pod bramami Angbandu, w blasku gniewu i męstwa, wolny od trwogi. Jego wyzwanie wstrząsnęło Morgothem na czarnym tronie. Król poległ, lecz głos jego rogu wciąż rozbrzmiewa na pustkowiach Północy, a złamany miecz i rozłupana tarcza świadczą o niegasnącej dumie i rozpaczy. Jego męstwo dodaje otuchy pobratymcom, choć zapowiada jeszcze dotkliwsze straty, nim nadejdzie dzień, którego nikt nie zdoła przewidzieć, i jaśniejsze gwiazdy przeszyją mrok. Fingolfin spoczywa w Mandosie, a duch jego jaśnieje blaskiem ofiary i chwały.",
       "emberfall": {
         "name": "Brennek",
         "genitive": "Brenneka",
         "title": "Brennek, Najwyższy Król Szklarzy",
-        "welcome": "Powracasz jako Brennek. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Brennek, kapitan falochronu, rzucił wyzwanie regentowi przy wrotach ujęcia wody. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Imię, z którym wychodzisz z komory przywołań, brzmi Brennek. Pamięć ma luki, lecz ręka kapitana wciąż jest pewna.",
+        "description": "Brennek, kapitan straży falochronu, rzucił regentowi wyzwanie u wrót ujęcia wody. W drodze po ziarna świtu przez Twierdzę Karth może ci się przydać jego doświadczenie. Tym razem to ty wydajesz rozkazy."
       }
     },
     "3": {
       "name": "Finarfin",
       "genitive": "Finarfina",
       "title": "Finarfin z Tirionu",
-      "welcome": "Najłagodniejszy z królów, wreszcie ruszasz w drogę. Mądrość jest twym mieczem, a uzdrowienie nadzieją.",
-      "description": "Mądry i łagodny, najpiękniejszy z książąt zawrócił z drogi ku zgubie. Teraz włada w ciszy i pokoju Valinoru. Ze smutkiem, lecz cierpliwie czeka dnia, gdy zagoją się bolesne rany, które poróżniły Noldorów i Valarów. Czyny dzieci za morzem przyniosą mu z biegiem wieków zaszczyt i żal. Za ruiną, bólem i stratą dostrzega jednak odległą nadzieję. Krew przelana ręką krewnych pewnego dnia przyniesie uzdrowienie, odnowę i ponowne spotkanie. Jego serce tęskni za tą daleką godziną odkupienia i przebaczenia.",
+      "welcome": "Najłagodniejszy z królów, ruszasz wreszcie w drogę. Mądrość ci mieczem, uzdrowienie nadzieją.",
+      "description": "Mądry i łagodny, najpiękniejszy z książąt zawrócił z drogi ku zgubie. Teraz włada w ciszy i pokoju Valinoru. Ze smutkiem, lecz cierpliwie czeka dnia, gdy zagoją się bolesne rany, które poróżniły Noldorów i Valarów. Czyny jego dzieci za morzem z czasem przysporzą mu i chwały, i zgryzot. Lecz wzrok jego przenika dal, poza zniszczenie i ból rozłąki, i tam dostrzega nadzieję. Z krwi przelanej bratnią ręką zrodzi się kiedyś uzdrowienie, odnowa i pojednanie. Jego serce tęskni za tą daleką godziną odkupienia i przebaczenia.",
       "emberfall": {
         "name": "Osriel",
         "genitive": "Osriela",
         "title": "Osriel z Tessary",
-        "welcome": "Powracasz jako Osriel. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Osriel był rozjemcą nad zbiornikiem wodnym i potrafił utrzymać zwaśnione brygady przy jednym stole. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań otwierasz oczy jako Osriel. Pamięć nie całkiem wróciła. Ręce już wiedzą, co robić.",
+        "description": "Osriel rozsądzał spory nad zbiornikiem. Przy jego stole nawet zwaśnione brygady nie zrywały rozmów. Ten dar może ci pomóc w Twierdzy Karth, gdzie czekają ziarna świtu. Od ciebie zależy, jak go użyjesz."
       }
     },
     "4": {
@@ -61,41 +61,41 @@
       "genitive": "Maedhrosa",
       "title": "Maedhros Rudy",
       "welcome": "Przysięga gna cię naprzód, najstarszy z wydziedziczonych. Utracona dłoń pamięta Thangorodrim.",
-      "description": "Najstarszy syn płomiennego Fëanora skrywa dziś smutek pod włosami rudymi jak ogień. Niegdyś cierpiał przykuty do skał Thangorodrimu, lecz nie złamało to jego ducha. Prowadzi braci na skazaną na klęskę wyprawę, a jego szlachetność ustępuje przysiędze, którą złożył pochopnie w uniesieniu pychy. Zmusza go ona do czynów bolesnych i strasznych. Na drodze czeka go bratobójstwo, a u jej kresu tragiczne szaleństwo. W ogniu i rozpaczy ponownie zdobędzie Silmaril i taki będzie gorzki kres nadziei. Maedhros Wysoki, który za życie oddał prawą dłoń.",
+      "description": "Najstarszy syn płomiennego Fëanora skrywa dziś smutek pod włosami rudymi jak ogień. Niegdyś cierpiał przykuty do skał Thangorodrimu, lecz nie złamało to jego ducha. Prowadzi braci na skazaną na klęskę wyprawę, a jego szlachetność ustępuje przysiędze, którą złożył pochopnie uniesiony pychą. Przysięga zmusza go do czynów bolesnych i strasznych. Na drodze czeka go bratobójstwo, a u jej kresu tragiczne szaleństwo. W ogniu i rozpaczy ponownie zdobędzie Silmaril — i na tym gorzko skończy się nadzieja Maedhrosa Wysokiego, który za życie oddał prawą dłoń.",
       "emberfall": {
         "name": "Rethan",
         "genitive": "Rethana",
         "title": "Rethan Rudy",
-        "welcome": "Powracasz jako Rethan. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Rethan był operatorem dźwigu, który przeżył zawalenie się bramownicy i wrócił na stanowisko. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz jako Rethan. Komora przywołań nie oddała ci całej przeszłości, lecz dłonie wciąż szukają dźwigni.",
+        "description": "Gdy runęła bramownica, Rethan uszedł z życiem. A potem wrócił za stery dźwigu. To, czego nauczył się w tamtym życiu, może ci pomóc odzyskać ziarna świtu. W Twierdzy Karth to ty obierasz drogę."
       }
     },
     "5": {
       "name": "Curufin",
       "genitive": "Curufina",
       "title": "Curufin Przebiegły",
-      "welcome": "Zręczny w czynie i mowie, stąpasz bezgłośnie. Tam, gdzie zagościł twój uśmiech, czekają sidła.",
-      "description": "Bystrooki, zręczny syn Fëanora odziedziczył najwięcej ojcowskiego ognia. Znakomity kowal, którego przebiegła mowa podsyca niezgodę, pychę i zdradę. Jego syn Celebrimbor wykuje kiedyś niebezpieczne Pierścienie Władzy. Ambicja kładzie się cieniem na jego czynach, a wygnanie plami dziś jego imię. Podstępem sprowadza zgubę, niszczy przyjaźnie Eldarów i potajemnie knuje intrygi, aż zdrada zasieje ziarno zagłady. Curufin Przebiegły, mroczne echo płomienia ojca.",
+      "welcome": "Równie zręcznie władasz dłonią, co językiem. Przemykasz cicho. Gdzie błysnął twój uśmiech, tam czekają sidła.",
+      "description": "Bystrooki, zręczny syn Fëanora odziedziczył najwięcej ojcowskiego ognia. W kuźni mistrz, słowem przemyślnym podsyca niezgodę, podżega do pychy i zdrady. Jego syn Celebrimbor wykuje kiedyś niebezpieczne Pierścienie Władzy. Ambicja kładzie się cieniem na jego czynach, a wygnanie plami dziś jego imię. Szeptem zatruwa przyjaźnie Eldarów, skrycie przędzie sieć intryg, aż zdradą posieje ziarno zguby. Curufin Przebiegły, mroczne echo płomienia ojca.",
       "emberfall": {
         "name": "Veskir",
         "genitive": "Veskira",
         "title": "Veskir Przebiegły",
-        "welcome": "Powracasz jako Veskir. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Veskir był mechanikiem precyzyjnym, a jego pomysłowe naprawy służyły niekiedy prywatnym intrygom. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Komora przywołań zwraca ci imię Veskir i tylko część wspomnień. Palce zachowały dawną precyzję.",
+        "description": "Veskir, mistrz mechaniki precyzyjnej, w genialnych naprawach przemycał czasem własne fortele. W Twierdzy Karth jego zręczność może ci ułatwić odzyskanie ziaren świtu. Jakim jeszcze celom posłuży, zależy od ciebie."
       }
     },
     "6": {
       "name": "Fingon",
       "genitive": "Fingona",
       "title": "Fingon Waleczny",
-      "welcome": "Śmiało występujesz naprzód, waleczny książę, przyjacielu i wybawco w najmroczniejszej godzinie.",
-      "description": "Dzielny książę, waleczny syn Fingolfina i przyjaciel potężnego Maedhrosa. Na groźnych szczytach nieulękły wybawca odciął przyjacielowi dłoń, by uwolnić go od męki. Jako Najwyższy Król na krótko zajaśnieje męstwem, nim okrutny los powali go na sczerniałej równinie Anfauglith, gdzie cień Morgotha pokona odwagę. Jego czyny wciąż jednak budzą nadzieję i świecą niczym gwiazdy nad gasnącymi królestwami. Nawet śmierć nie zerwała przyjaźni. Jego duch z daleka czuwa nad krewnymi, czekając, aż zabliźnią się rany zadane mieczem i żalem.",
+      "welcome": "Śmiało kroczysz naprzód, waleczny książę, przyjacielu, co spieszysz z ratunkiem w najczarniejszej godzinie.",
+      "description": "Dzielny książę, waleczny syn Fingolfina i przyjaciel potężnego Maedhrosa. Wśród straszliwych turni odważył się odciąć przyjacielowi dłoń, by położyć kres jego męce. Jako Najwyższy Król na krótko zajaśnieje męstwem, nim okrutny los powali go na sczerniałej równinie Anfauglith, gdzie cień Morgotha pokona odwagę. Jego czyny wciąż jednak budzą nadzieję i świecą niczym gwiazdy nad gasnącymi królestwami. Nawet śmierć nie zerwała przyjaźni. Jego duch z daleka czuwa nad krewnymi, czekając, aż zabliźnią się rany zadane mieczem i żalem.",
       "emberfall": {
         "name": "Lereth",
         "genitive": "Leretha",
         "title": "Lereth Waleczny",
-        "welcome": "Powracasz jako Lereth. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Lereth był ratownikiem wysokościowym, który wrócił po uwięzionych robotników. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Budzisz się jako Lereth. W komorze przywołań nie wróciły wszystkie wspomnienia. Dłonie wciąż mocno chwytają linę.",
+        "description": "Lereth niósł ratunek na wysokościach. Zawrócił po robotników, którzy utknęli w górze. W Twierdzy Karth jego wprawa może ci pomóc odzyskać ziarna świtu. Ty wybierzesz, po co i po kogo zawrócić."
       }
     },
     "7": {
@@ -103,83 +103,83 @@
       "genitive": "Turgona",
       "title": "Turgon, władca Gondolinu",
       "welcome": "Królu ukrytego miasta, wyruszasz w tajemnicy. Kamień i gwiazda dochowają twego sekretu.",
-      "description": "Władca ukrytego Gondolinu, budowniczy białych murów w pierścieniu górskich szczytów. Dumny i skryty, niegdyś przeciwstawił piękno swego miasta złości Morgotha. Lecz pycha przypieczętowała zgubę. Zlekceważył przestrogi szeptane przez fale Ulma, a okrutna zdrada wydała na pastwę ognia i wieże, i nadzieję. Poległ, lecz jego ród trwa w Eärendilu. Daleka gwiazda potomka zapowiada odkupienie gdzieś za smutnymi ruinami snu o mieście. Czeka na jaśniejszą godzinę, gdy cienie ustąpią i gwiazdy rozbłysną na nowo.",
+      "description": "Władca ukrytego Gondolinu, budowniczy białych murów w pierścieniu górskich szczytów. Dumny i skryty, niegdyś przeciwstawił piękno swego miasta zawziętości Morgotha. Lecz pycha przypieczętowała zgubę. Zlekceważył przestrogi szeptane przez fale Ulma, a okrutna zdrada wydała na pastwę ognia i wieże, i nadzieję. Poległ, lecz jego ród trwa w Eärendilu. Daleka gwiazda jego potomka obiecuje odkupienie. Choć sen o mieście legł w gruzach, nadejdzie jeszcze jaśniejsza godzina, gdy cienie ustąpią i gwiazdy rozbłysną na nowo.",
       "emberfall": {
         "name": "Darsen",
         "genitive": "Darsena",
         "title": "Darsen, władca Nabrzeża Aster",
-        "welcome": "Powracasz jako Darsen. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Darsen był urbanistą, który urządzał schrony w opuszczonych chłodniach kominowych. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wychodzisz z komory przywołań jako Darsen. W pamięci brakuje całych ulic. Dłonie wciąż umieją je wytyczyć.",
+        "description": "Darsen planował miasta. We wnętrzach opuszczonych chłodni kominowych budował schrony. Jego wiedza może ci wskazać drogę przez Twierdzę Karth po ziarna świtu. Którędy pójdziesz, to już twoja sprawa."
       }
     },
     "8": {
       "name": "Galadriel",
       "genitive": "Galadriel",
       "title": "Galadriel, Pani Światła",
-      "welcome": "Kroczysz o zmierzchu, Pani Światła. Twój wzrok dostrzega zagrożenia i moce, które dopiero mają się narodzić.",
-      "description": "Jasnowłosa córka Finarfina, dumna wygnanka, mądra ponad swój wiek. W oczach lśni dar przewidywania, w sercu ciąży żal po utracie bliskich i upadku królestw. Teraz żyje w półmroku, czuwając w milczeniu wśród gęstniejących cieni. Wyczuwa dalekie echa potęgi, która dopiero się obudzi, i niespodziewanego niebezpieczeństwa. Sny zapowiadają krainy, które ukształtuje, i ledwie uchwytną groźbę nad nimi. Jeszcze niewykute Pierścienie Władzy nawiedzają jej wizje. Obiecują chwałę i żal, wyznaczając drogę przez smutek i nadzieję ku wielkiemu, nieznanemu przeznaczeniu.",
+      "welcome": "Idziesz wśród zmierzchu, Pani Światła. Widzisz już moc i grozę, które dopiero mają się narodzić.",
+      "description": "Jasnowłosa córka Finarfina, dumna wygnanka, mądra ponad swój wiek. W jej oczach lśni dar jasnowidzenia, a na sercu ciąży żal po bliskich, którzy odeszli, i po królestwach, które upadły. Teraz żyje w półmroku, czuwając w milczeniu wśród gęstniejących cieni. Wyczuwa dalekie echa potęgi, która dopiero się obudzi, i niespodziewanego niebezpieczeństwa. Śnią jej się krainy, którym nada kształt, i ledwie dostrzegalny cień wiszącej nad nimi groźby. Jeszcze niewykute Pierścienie Władzy nawiedzają jej wizje. Obiecują chwałę i żal, wyznaczając drogę przez smutek i nadzieję ku wielkiemu, nieznanemu przeznaczeniu.",
       "emberfall": {
         "name": "Yselle",
         "genitive": "Yselle",
         "title": "Yselle, Pani Światła",
-        "welcome": "Powracasz jako Yselle. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Yselle była mierniczą, która sporządziła mapę pływów, gdy dawne mapy stały się bezużyteczne. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań znów jesteś Yselle. Pamięć wraca urywkami, lecz dłoń wciąż kreśli pewną linię.",
+        "description": "Gdy na starych mapach nie można już było polegać, miernicza Yselle naniosła na nowe zasięg pływów. Jej wprawa w ocenie odległości może ci pomóc odzyskać ziarna świtu. Drogę przez Twierdzę Karth wytyczysz wedle własnej woli."
       }
     },
     "9": {
       "name": "Finrod Felagund",
       "genitive": "Finroda Felagunda",
       "title": "Finrod Felagund, przyjaciel ludzi",
-      "welcome": "Wyruszasz wierny przyjaźni ze śmiertelnikami, a twa pieśń rozbrzmiewa poza granicami mroku.",
-      "description": "Szlachetny budowniczy komnat pod pięknymi kamiennymi wieżami Nargothrondu. Łagodny i niezłomny przyjaciel, ukochany przez ludzi, wierny aż po śmierć. Oddał życie, by dotrzymać przysiąg złożonych z miłości, honoru i odwagi. Dla śmiertelnego przyjaciela zmagał się z ciemnością i pamięć o tym przetrwa na zawsze. Poległ, lecz jego pieśń wciąż rozbrzmiewa w krainach, po których wędrują jego krewni. W salach Mandosa jego świetlisty duch patrzy, jak wypełniają się wyroki losu. Jego czyny zapowiadają przyjaźń, która połączy śmiertelnych z nieśmiertelnymi.",
+      "welcome": "Wyruszasz w drogę, wierny przyjacielu śmiertelnych. Echo twej pieśni sięga poza granice mroku.",
+      "description": "Szlachetny budowniczy komnat pod pięknymi kamiennymi wieżami Nargothrondu. Łagodny i niezłomny przyjaciel, ukochany przez ludzi, wierny aż po śmierć. Oddał życie, by dotrzymać przysiąg złożonych z miłości, honoru i odwagi. Nigdy nie zaginie pamięć o tym, jak w obronie śmiertelnego przyjaciela zmagał się z ciemnością. Poległ, lecz jego pieśń wciąż rozbrzmiewa w krainach, po których wędrują jego krewni. Z sal Mandosa świetlisty duch Finroda patrzy, jak wypełniają się wyroki losu. Czyny króla zapowiadają przyjaźń, która połączy śmiertelnych z nieśmiertelnymi.",
       "emberfall": {
         "name": "Tavren",
         "genitive": "Tavrena",
         "title": "Tavren, przyjaciel ludzi",
-        "welcome": "Powracasz jako Tavren. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Tavren był technikiem chóru i potrafił na słuch nastroić uszkodzoną linię sterującą. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań rozpoznajesz własne imię — Tavren. Z wielu wspomnień zostało ledwie echo, ale ręce wciąż umieją stroić.",
+        "description": "Tavren czuwał nad brzmieniem chóru. Nawet uszkodzoną linię sterującą potrafił nastroić na słuch. W Twierdzy Karth ten talent może ci pomóc odzyskać ziarna świtu. Ty zdecydujesz, kiedy zeń skorzystać."
       }
     },
     "10": {
       "name": "Glorfindel",
       "genitive": "Glorfindela",
       "title": "Glorfindel z rodu Złotego Kwiatu",
-      "welcome": "Powstajesz mężnie, złoty obrońco Gondolinu, którego odwaga powaliła Balroga.",
-      "description": "Złotowłosy władca, waleczny obrońca skazanych na zagładę białych wież Gondolinu. W ostatniej walce nieustępliwy strażnik strącił Balroga w ognistą otchłań. Ofiara poległego bohatera na górskich wyżynach zapowiada odrodzenie. Czeka on na wezwanie z Mandosu, by z łaski Valarów otrzymać nowe życie. Ma jeszcze powrócić i przynieść nadzieję wśród cieni nadchodzącego mroku. Jasny duch obrońcy wskaże drogę na ukrytych, niebezpiecznych ścieżkach, aż w końcu powstanie raz jeszcze, wiecznie czujny, niczym światło nieśmiertelnego męstwa.",
+      "welcome": "Powstajesz, złoty obrońco Gondolinu. To twoje męstwo powaliło Balroga.",
+      "description": "Złotowłosy władca, waleczny obrońca skazanych na zagładę białych wież Gondolinu. W ostatniej walce nieustępliwy strażnik strącił Balroga w ognistą otchłań. W ofierze, jaką złożył na górskiej grani, kryje się obietnica odrodzenia. Poległy bohater czeka na wezwanie z sal Mandosa, by z łaski Valarów otrzymać nowe życie. Ma jeszcze powrócić i przynieść nadzieję wśród cieni nadchodzącego mroku. Jasny duch obrońcy wskaże drogę na ukrytych, niebezpiecznych ścieżkach, aż w końcu powstanie raz jeszcze, wiecznie czujny, żywa pochodnia nieśmiertelnego męstwa.",
       "emberfall": {
         "name": "Eralen",
         "genitive": "Eralena",
         "title": "Eralen z rodu Złotego Kwiatu",
-        "welcome": "Powracasz jako Eralen. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Eralen dowodził niegdyś ochroną przeciwpowodziową Nabrzeża Aster, a po przywołaniu pamiętał z ewakuacji tylko urywki. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Eralen — tak brzmi twoje imię. Komora przywołań nie zwróciła ci wszystkich wspomnień. Ręka wciąż pewnie wskazuje drogę.",
+        "description": "Eralen dowodził obroną Nabrzeża Aster przed powodzią. Po przywołaniu pamiętał z ewakuacji tylko urywki. Jego doświadczenie może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Tym razem decyzje należą do ciebie."
       }
     },
     "11": {
       "name": "Ecthelion",
       "genitive": "Ectheliona",
       "title": "Ecthelion z rodu Fontanny",
-      "welcome": "Maszerujesz dumnie, wodzu Gondolinu, którego ostrze śpiewało odważnie w obliczu ognia.",
-      "description": "Waleczny pan Gondolinu, którego srebrny miecz śpiewał pod wieżami miasta. Ukochany wódz, szlachetny strażnik u bram ukrytej wspaniałości. Jego surowy, a zarazem łagodny głos dźwięcznie rozbrzmiewał na placach pełnych fontann. Bystre oczy dostrzegały nadchodzącą zgubę za białymi murami pychy. W godzinie zagłady dokona rzeczy niezrównanej, stając do walki z cieniem. Los zwiąże go w pojedynku ze straszliwym władcą Balrogów i obaj padną w płomieniu chwały. Pod gwiazdami, wśród rozbitych kamieni, pieśni na zawsze zachowają pamięć o tym czynie.",
+      "welcome": "Maszerujesz dumnie, wodzu Gondolinu. W obliczu ognia twe ostrze śpiewało pieśń męstwa.",
+      "description": "Waleczny pan Gondolinu, którego srebrny miecz śpiewał pod wieżami miasta. Ukochany wódz, szlachetny strażnik u bram miasta, którego przepych skrywały góry. Jego surowy, a zarazem łagodny głos dźwięcznie rozbrzmiewał na placach pełnych fontann. Bystre oczy dostrzegały nadchodzącą zgubę za białymi murami pychy. W godzinie zagłady okaże męstwo, któremu nic nie dorówna. Stawi czoło cieniowi, a los każe mu się zmierzyć ze straszliwym władcą Balrogów. Obaj padną w płomieniu chwały. Pod gwiazdami, wśród rozbitych kamieni, pieśni na zawsze zachowają pamięć o tym czynie.",
       "emberfall": {
         "name": "Cevran",
         "genitive": "Cevrana",
         "title": "Cevran z rodu Fontanny",
-        "welcome": "Powracasz jako Cevran. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Cevran projektował fontanny i walczył o to, by pompy awaryjne nie przestały działać. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań wracasz do życia jako Cevran. Wspomnień ocalało niewiele, ale ręce nie zapomniały pracy przy pompach.",
+        "description": "Cevran, budowniczy fontann, walczył o to, by pompy awaryjne nie stanęły. W Twierdzy Karth jego znajomość maszyn może ci się przydać w drodze po ziarna świtu. Od ciebie zależy, o co zawalczysz."
       }
     },
     "12": {
       "name": "Elu Thingol",
       "genitive": "Elu Thingola",
       "title": "Elu Thingol, władca Beleriandu",
-      "welcome": "Władasz mądrze, panie Doriathu, usidlony przez piękno i ponure przeznaczenie.",
+      "welcome": "Mądrze władasz, panie Doriathu, w sidłach piękna i w cieniu zguby.",
       "description": "Król szarego zmierzchu, najwyższy spośród elfów, władca pięknego, ukrytego Doriathu. Jego mądrość strzegła ziem pod sklepieniem zaczarowanych lasów, których czas się nie imał. Światło Silmarila obudziło pychę, a pokusa skarbu przyćmiła jego los. Wplotły się weń serca śmiertelników i ich żal, łącząc Eldarów z Edainami. Kunszt jubilerów i chciwość krasnoludów skazały królestwo na zagładę. Cienie szybko gęstnieją, lecz pamięć o wielkości wciąż błąka się po lasach niegdyś rozbrzmiewających pieśnią. Zapowiada zniszczenie zrodzone z pożądania i smutek głębszy niż sam zmierzch.",
       "emberfall": {
         "name": "Arveth",
         "genitive": "Arvetha",
         "title": "Arveth, władca Rozbitych Pływów",
-        "welcome": "Powracasz jako Arveth. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Arveth był sędzią w krainie trzcin i strzegł jedynej drogi przez mokradła. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Powracasz jako Arveth. Choć komora przywołań oddała ci tylko część wspomnień, dłonie zachowały dawną wprawę.",
+        "description": "Arveth sądził w krainie trzcin i strzegł jedynej drogi przez mokradła. Rozeznanie wyniesione z tamtego życia może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Wyborów dokonasz we własnym imieniu."
       }
     },
     "13": {
@@ -187,27 +187,27 @@
       "genitive": "Círdana",
       "title": "Círdan Szkutnik",
       "welcome": "Czuwasz cierpliwie, szkutniku i strażniku nadziei. Prowadzisz gwiazdy nad bezkresnymi morzami.",
-      "description": "Mądry szkutnik, srebrnobrody mistrz żeglugi z zachodnich wybrzeży. Jego dalekowzroczność wiedzie znużone serca ku nadziei pośród przypływów niekończącego się smutku. Bystre oczy widzą, jak pogłębia się żal i jak statki odpływają w zmierzch. Los powierzył mu budowę okrętów, które poniosą ukryte gwiazdy i tajemny ogień. Cierpliwie patrzy na upadek królestw, zobowiązany czekać, aż smutek przeminie. Przewiduje ostatnie wyprawy przez morza wciąż okryte cieniem i żałobą. Strażnik niewidzialnej nadziei prowadzi przyszłych królów ku nieznanym brzegom.",
+      "description": "Mądry szkutnik, srebrnobrody mistrz żeglugi z zachodnich wybrzeży. Gdy wzbierają fale bezmiernego żalu, dzięki swemu darowi widzenia przyszłości wiedzie znużone serca ku nadziei. Bystre oczy widzą, jak pogłębia się żal i jak statki odpływają w zmierzch. Los powierzył mu budowę okrętów, które poniosą ukryte gwiazdy i tajemny ogień. Cierpliwie patrzy, jak upadają królestwa. Musi trwać na straży, aż przeminie smutek. Przewiduje ostatnie wyprawy przez morza wciąż okryte cieniem i żałobą. Strażnik niewidzialnej nadziei prowadzi przyszłych królów ku nieznanym brzegom.",
       "emberfall": {
         "name": "Marvek",
         "genitive": "Marveka",
         "title": "Marvek Szkutnik",
-        "welcome": "Powracasz jako Marvek. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Marvek był szkutnikiem, który naprawił ostatnie promy ewakuacyjne. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Z komory przywołań wychodzisz jako Marvek. Pamięć ma luki, lecz w dłoniach wciąż czujesz ciężar szkutniczych narzędzi.",
+        "description": "Spod ręki szkutnika Marveka wyszły po naprawie ostatnie promy ewakuacyjne. Jego rzemiosło może ci pomóc odzyskać ziarna świtu. W Twierdzy Karth samodzielnie obierzesz kurs."
       }
     },
     "14": {
       "name": "Mablung",
       "genitive": "Mablunga",
       "title": "Mablung Ciężka Ręka",
-      "welcome": "Wiernie trzymasz straż, wodzu z Doriathu zwany Ciężką Ręką, niezłomny pośród smutku.",
-      "description": "Dzielny myśliwy, wierny dowódca straży Thingola w lasach pod gwiazdami. Jego włócznia strzegła granic Doriathu wśród narastającego mroku. Widział żałobę i zniszczenie, a szlachetne serce płakało cichymi, niewylanymi łzami. Przewidywał tragedie, które w mrocznych godzinach mógł jedynie bezsilnie znosić. Skazany na zagładę, lecz niezłomny towarzysz śmiertelnych bohaterów, z którymi połączył go wspólny żal. Straty przyćmiły jego dar przewidywania, ale nawet w rozpaczy oczy odbijały odwagę. Padnie wierny do końca i pod ciemniejącymi drzewami zabrzmi poświęcona mu pieśń żałobna.",
+      "welcome": "Trwasz wiernie na straży, wodzu Doriathu zwany Ciężką Ręką. Żal cię nie złamie.",
+      "description": "Dzielny myśliwy, wierny dowódca straży Thingola w lasach pod gwiazdami. Jego włócznia strzegła granic Doriathu wśród narastającego mroku. Na widok żałoby i zniszczenia szlachetne serce płakało w nim bez łez. Widział nadchodzące nieszczęścia, a gdy nadeszła czarna godzina, żadnemu z nich nie zdołał zapobiec. Skazany na zagładę, lecz niezłomny towarzysz śmiertelnych bohaterów, z którymi połączył go wspólny żal. Straty przyćmiły jego dar przewidywania, ale nawet w rozpaczy z oczu biła mu odwaga. Padnie wierny do końca i pod ciemniejącymi drzewami zabrzmi poświęcona mu pieśń żałobna.",
       "emberfall": {
         "name": "Torren",
         "genitive": "Torrena",
         "title": "Torren Ciężka Ręka",
-        "welcome": "Powracasz jako Torren. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Torren był cierpliwym strażnikiem patrolującym zewnętrzne wały. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz jako Torren. Komora przywołań nie ocaliła każdego wspomnienia, ale twoje ręce znów są gotowe do służby.",
+        "description": "Torren, cierpliwy strażnik, obchodził zewnętrzne wały. W poszukiwaniu ziaren świtu w Twierdzy Karth może ci się przydać jego czujność. Nikt nie wyznaczy ci trasy obchodu."
       }
     },
     "15": {
@@ -215,13 +215,13 @@
       "genitive": "Lúthien",
       "title": "Lúthien Tinúviel",
       "welcome": "Śpiewasz bez lęku, najpiękniejsza córo zmierzchu, której miłość rzuciła wyzwanie Morgothowi.",
-      "description": "Najpiękniejsza córka zmierzchu, w której pod listowiem lasu złączyły się pieśń i gwiazda. Jej głos rzucił wyzwanie samemu Morgothowi, a uroda — wiecznej ciemności. Miłość związała śmiertelne serce z nieśmiertelną duszą i utkała nieprzewidziany los. Zapowiedziała nadzieję splecioną z żalem i odmieniła przeznaczenie świata. Odważna w miłości, wkroczyła na zakazane ścieżki i wyrzekła się daru wiecznej młodości. Pisane jej było dobrowolnie odejść ze światła Eldarów i mężnie wybrać los śmiertelnych. Na zawsze pozostanie w pamięci jako Tinúviel, najjaśniejszy klejnot pieśni Ardy, w której splatają się smutek i radość.",
+      "description": "Pod sklepieniem leśnych liści pieśń i blask gwiazdy złączyły się w najpiękniejszej z córek zmierzchu. Jej głos rzucił wyzwanie samemu Morgothowi, a uroda — wiecznej ciemności. Miłość związała śmiertelne serce z nieśmiertelną duszą. Z tego splotu nadziei i żalu wysnuł się los, którego nikt nie przewidział, i odmienił przeznaczenie świata. Odważna w miłości, wkroczyła na zakazane ścieżki i wyrzekła się daru wiecznej młodości. Pisane jej było dobrowolnie odejść ze światła Eldarów i mężnie wybrać los śmiertelnych. Na zawsze pozostanie w pamięci jako Tinúviel, najjaśniejszy klejnot pieśni Ardy, w której splatają się smutek i radość.",
       "emberfall": {
         "name": "Nysara",
         "genitive": "Nysary",
         "title": "Nysara",
-        "welcome": "Powracasz jako Nysara. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Nysara przekazywała sygnały śpiewem i nauczyła się otwierać drzwi techniczne dźwiękami wzbudzającymi rezonans. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań budzisz się jako Nysara. Pamięć gubi niektóre nuty. Palce wybijają rytm bez wahania.",
+        "description": "Nysara śpiewem dawała sygnały. Nauczyła się tak dobierać tony, by pod wpływem drgań otwierały się drzwi techniczne. Ten kunszt może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Ty zdecydujesz, które drzwi otworzyć."
       }
     },
     "16": {
@@ -229,27 +229,27 @@
       "genitive": "Voronwëgo",
       "title": "Voronwë Niezłomny",
       "welcome": "Podążasz dalej, niezłomny posłańcze, niosąc nadzieję, o której szepnął ci Ulmo.",
-      "description": "Wierny żeglarz, ocalały z burzy, niesie nadzieję, o której szepnął mu Ulmo. Niewidzialny los prowadzi ostatniego posłańca ukrytej chwały Gondolinu. Jego zmęczone oczy dostrzegły przyszły żal, gdy wiódł śmiertelnego bohatera ku zgubie. Przeznaczenie kierowało krokami, niezłomne postanowienie rozpalało odwagę. Przewidział upadek miasta, a jednak prowadził bohatera dalej przez gęstniejące cienie. Z ciężkim, lecz niezłomnym sercem wypełniał zadanie utkane przez wyższe Potęgi. Niósł nadzieję w rozpaczy i widział chwałę tonącą w falach ognia.",
+      "description": "Wierny żeglarz, ocalały z burzy, niesie nadzieję, o której szepnął mu Ulmo. Niewidzialna ręka losu wiedzie go z Gondolinu, ostatniego posłańca z miasta o ukrytej świetności. Jego zmęczone oczy dostrzegły przyszły żal, gdy wiódł śmiertelnego bohatera ku zgubie. Choć przeznaczenie kierowało jego krokami, odwagi dodawała mu własna niezłomna wola. Przewidział upadek miasta, a jednak prowadził bohatera dalej przez gęstniejące cienie. Z ciężkim, lecz niezłomnym sercem wypełniał zamysł Potęg, które władają światem. Niósł nadzieję w rozpaczy i widział chwałę tonącą w falach ognia.",
       "emberfall": {
         "name": "Delvek",
         "genitive": "Delveka",
         "title": "Delvek Niezłomny",
-        "welcome": "Powracasz jako Delvek. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Delvek był nawigatorem, który wrócił z wieściami z zatopionych portów. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań wracasz do życia jako Delvek. Nie wszystkie szlaki pamiętasz, ale ręka znów gotowa jest ująć ster.",
+        "description": "Delvek, nawigator, przywiózł wieści z zatopionych portów. Jego znajomość szlaków może ci ułatwić powrót z ziarnami świtu z Twierdzy Karth. Ster jest w twoich rękach."
       }
     },
     "17": {
       "name": "Beleg",
       "genitive": "Belega",
       "title": "Beleg Mocny Łuk",
-      "welcome": "Śmiało podkradasz się do celu, Mocny Łuku Doriathu, wierne serce, któremu przyjaźń zgotowała zgubę.",
-      "description": "Mocny Łuk z Doriathu, dzielny strażnik leśnych ostępów, którego strzały śpiewały o zmierzchu. Niezrównany w przyjaźni, odważnie bronił zagrożonych krain. Ze śmiertelnym druhem łączyły go oddanie, miłość i tragiczny los zapowiadający nieumyślną zdradę i żal głębszy niż śmierć. Smutny koniec jest już przesądzony. W ciemności szlachetne serce przebije mu nieszczęsna klinga przyjaciela. Lecz jego czyny nawet w żałobie będą dodawały odwagi. Zawsze będą go czcić jako wiernego opiekuna, którego lojalność przyćmiła wyrok losu.",
+      "welcome": "Śmiało ruszasz tropem zdobyczy, Mocny Łuku z Doriathu. Przyjaźń przyniesie zgubę twemu wiernemu sercu.",
+      "description": "Mocny Łuk z Doriathu, dzielny strażnik leśnych ostępów, którego strzały śpiewały o zmierzchu. Niezrównany w przyjaźni, odważnie bronił zagrożonych krain. Przywiązanie do śmiertelnego druha związało ich wspólnym losem. Czeka ich zdrada bez złej woli i żal głębszy niż sama śmierć. Smutny koniec jest już przesądzony. W ciemności szlachetne serce przebije mu nieszczęsna klinga przyjaciela. Lecz jego czyny nawet w żałobie będą dodawały odwagi. Zawsze będą go czcić jako niezłomnego strażnika, którego wierność przyćmiła wyrok losu.",
       "emberfall": {
         "name": "Jassel",
         "genitive": "Jassela",
         "title": "Jassel Mocny Łuk",
-        "welcome": "Powracasz jako Jassel. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Jassel, kapitan straży, podążał przez trzcinowiska tropem zaginionych załóg. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Z komory przywołań wraca Jassel. Wspomnienia zacierają się jak ślady w trzcinach, lecz dłonie wciąż masz wprawne.",
+        "description": "Kapitan straży Jassel tropił w trzcinowiskach zaginione załogi. Gdy w Twierdzy Karth przyjdzie ci odnaleźć ziarna świtu, może ci się przydać jego wprawa. Ty wybierzesz trop."
       }
     },
     "18": {
@@ -257,13 +257,13 @@
       "genitive": "Telchara",
       "title": "Telchar, kowal z Nogrodu",
       "welcome": "Śmiało uderzasz młotem, legendarny kowalu. W żelazie i płomieniu wykuwasz przeznaczenie.",
-      "description": "Słynny kowal z Nogrodu, którego potężny młot wykuwał w żelazie legendy. Jego ręce tworzyły cuda mające odegrać doniosłą rolę daleko od krasnoludzkich sal. Wyrabiał miecze, których ostrza przetną ciemność i rzucą wyzwanie samemu losowi. W kuźni brzmiało proroctwo o bohaterstwie i tragedii, męstwie i zdradzie. Jednej z jego kling pisane było zranić samego Morgotha i dzielić los śmiertelnego bohatera. Broń kuta w tajemnicy, chwała przyćmiona nieprzewidzianym zrządzeniem losu. Krasnoludy i elfy pamiętają imię głęboko wyryte w podaniach i kamieniu.",
+      "description": "Słynny kowal z Nogrodu, którego potężny młot wykuwał w żelazie legendy. Jego ręce tworzyły cuda mające odegrać doniosłą rolę daleko od krasnoludzkich sal. Wyrabiał miecze, których ostrza przetną ciemność i rzucą wyzwanie samemu losowi. W kuźni brzmiało proroctwo o bohaterstwie i tragedii, męstwie i zdradzie. Jednej z jego kling pisane było zranić samego Morgotha i dzielić los śmiertelnego bohatera. W ukryciu kuł swój oręż, a jego chwałę miał przyćmić obrót spraw, którego nikt nie zdołał przewidzieć. Krasnoludy i elfy pamiętają imię głęboko wyryte w podaniach i kamieniu.",
       "emberfall": {
         "name": "Kavren",
         "genitive": "Kavrena",
         "title": "Kavren, kowal z Twierdzy Dorr",
-        "welcome": "Powracasz jako Kavren. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Kavren był mistrzem narzędziarskim i dzielił się tajnikami warsztatu z każdym uczniem spragnionym wiedzy. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Otwierasz oczy w komorze przywołań jako Kavren. Wiele wspomnień przepadło, lecz w ręce wciąż pewnie leży młotek.",
+        "description": "Kavren, mistrz wyrobu narzędzi, chętnie zdradzał tajniki warsztatu każdemu, kto chciał się uczyć. Na wyprawie do Twierdzy Karth po ziarna świtu przyda ci się być może wiedza mistrza. Jak się nią posłużysz, zależy tylko od ciebie."
       }
     },
     "19": {
@@ -271,13 +271,13 @@
       "genitive": "Gamila Ziraka",
       "title": "Gamil Zirak, mistrz kowali",
       "welcome": "Pracujesz z kunsztem, mistrzu kowali. Twe dłonie nadają kształt cudom ukrytym w kamieniu.",
-      "description": "Mistrz kowalski ukryty głęboko pod górami, o którym władcy Naugrimów opowiadali legendy. Uczył boskiego rzemiosła, wprawnymi dłońmi nadając metalowi kształt przeznaczenia. Pod ziemią w ciemnościach powstawały tajemnice, w głębokim cieniu lśniła mądrość. Wiedzę przejął po nim ród kowali, których czyny rozbrzmiewają przez wieki. Ich cuda i skarby zapowiadają przyszłą świetność i zagładę. W jego naukach słychać szept o potędze i niebezpieczeństwie, które czas jeszcze skrywa. Kamienne sale zachowują pamięć o nim, a jego kunszt przetrwa upadek i ogień.",
+      "description": "Mistrz kowalski ukryty głęboko pod górami, o którym władcy Naugrimów opowiadali legendy. Uczył boskiego rzemiosła, wprawnymi dłońmi nadając metalowi kształt przeznaczenia. W mroku pod ziemią zgłębiał tajniki swej sztuki. Im głębszy cień, tym jaśniej lśniła jego mądrość. Wiedzę przejął po nim ród kowali, których czyny rozbrzmiewają przez wieki. Ich cuda i skarby zapowiadają przyszłą świetność i zagładę. W jego naukach słychać szept o potędze i niebezpieczeństwie, które czas jeszcze skrywa. Kamienne sale zachowują pamięć o nim, a jego kunszt przetrwa upadek i ogień.",
       "emberfall": {
         "name": "Orvek",
         "genitive": "Orveka",
         "title": "Orvek, mistrz kowali",
-        "welcome": "Powracasz jako Orvek. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Orvek był starym nauczycielem odlewnictwa i sprawdzał każdy wynalazek, zanim go pochwalił. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz jako Orvek. Komora przywołań nie oddała ci wszystkich wspomnień, ale dłonie odlewnika wciąż znają się na rzeczy.",
+        "description": "Stary Orvek uczył w odlewni. Nim pochwalił wynalazek, sam go wypróbowywał. W Twierdzy Karth dawna wprawa mistrza może ci pomóc odzyskać ziarna świtu. Do ciebie należy wybór, co poddać próbie."
       }
     },
     "20": {
@@ -285,13 +285,13 @@
       "genitive": "Naugladura",
       "title": "Naugladur, władca Nogrodu",
       "welcome": "Kroczysz mrocznymi ścieżkami, królu krasnoludów, którego chciwość splata zgubę i zdradę.",
-      "description": "Dumny król krasnoludów, pan bogactw, któremu ogień chciwości przyćmił wzrok. Pragnienie posiadania pięknego Silmarila popycha go ku zdradzie i zgubie. W sercu już dojrzewa zacięty spór. Chciwość plami honor krasnoludów, a ręce sięgają po nieprzeznaczony im los i sprowadzają nieoczekiwaną zagładę. Pisany jest mu upadek. Jego duma skruszy się w cieniu podstępu i gniewu, a zgubna ambicja przyćmi dziedzictwo. Złote sale o nim zapomną, imię będzie wymawiane ponurym szeptem, a pamięć splamią czyny zrodzone z tragicznej pychy.",
+      "description": "Dumny król krasnoludów, pan bogactw, któremu ogień chciwości przyćmił wzrok. Urzeczony pięknem Silmarila, pożąda go tak bardzo, że gotów jest zdradzić i siebie zgubić. W sercu już dojrzewa zacięty spór. Chciwość plami honor krasnoludów, a ręce sięgają po nieprzeznaczony im los i sprowadzają nieoczekiwaną zagładę. Pisany jest mu upadek. Jego duma skruszy się w cieniu podstępu i gniewu, a zgubna ambicja przyćmi dziedzictwo. Zapomną o nim złote sale. Kto jeszcze wymówi jego imię, uczyni to ponurym szeptem, pomny czynów, do których przywiodła go pycha.",
       "emberfall": {
         "name": "Dromek",
         "genitive": "Dromeka",
         "title": "Dromek, władca Twierdzy Dorr",
-        "welcome": "Powracasz jako Dromek. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Dromek stał na czele cechu budowniczych tuneli i chronił osady w głębinach. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań odnajdujesz imię Dromek. Dawne życie pamiętasz ledwie we fragmentach, a dłonie już rwą się do pracy.",
+        "description": "Dromek przewodził cechowi budowniczych tuneli i strzegł osad głęboko pod ziemią. Wiedza, którą tam zdobył, może ci pomóc odzyskać ziarna świtu. W Twierdzy Karth o każdym kroku decydujesz ty."
       }
     },
     "21": {
@@ -299,41 +299,41 @@
       "genitive": "Króla Azaghâla",
       "title": "Król Azaghâl, władca Belegostu",
       "welcome": "Stoisz niewzruszenie, władco Belegostu, którego odwaga zraniła dumę smoka.",
-      "description": "Potężny krasnoludzki władca Belegostu, dzielny obrońca kamiennych sal. Wśród czerwonego ognia i cieni z nieposkromioną odwagą rzucił wyzwanie smokom. Męstwo było mu zbroją wśród szalejących płomieni. Czekał go niezrównany czyn bohaterski, a los jego związał się ze smoczym oddechem. Poległ mężnie pod szponami Glaurunga, lecz ostrze przebiło i łuskę, i dumę smoka. Żałobne pieśni krasnoludów na zawsze zachowają pamięć o nim, a cześć jego wyryto głęboko w kamieniu. Symbol odwagi, która przezwycięża zgubę i do końca bitwy stawia czoło ciemności.",
+      "description": "Potężny krasnoludzki władca Belegostu, dzielny obrońca kamiennych sal. Wśród czerwonego ognia i cieni z nieposkromioną odwagą rzucił wyzwanie smokom. Męstwo było mu zbroją wśród szalejących płomieni. Smoczy oddech miał rozstrzygnąć o jego losie i dać mu sposobność do czynu, któremu nie było równych. Poległ mężnie pod szponami Glaurunga, lecz ostrze przebiło i łuskę, i dumę smoka. Żałobne pieśni krasnoludów na zawsze zachowają pamięć o nim, a kamień na wieki zachowa świadectwo jego chwały. Do ostatniej chwili bitwy stawiał czoło ciemności. Tak wygląda odwaga silniejsza od przeznaczenia.",
       "emberfall": {
         "name": "Król Vrannik",
         "genitive": "Króla Vrannika",
         "title": "Król Vrannik, władca Twierdzy Krev",
-        "welcome": "Powracasz jako Król Vrannik. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Król Vrannik dowodził strażą kopalnianą i nie dopuszczał bestii z pieców do sypialni. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Powracasz jako król Vrannik. Komora przywołań nie przywróciła ci całej pamięci. Ręka nadal pewnie dzierży broń.",
+        "description": "Król Vrannik dowodził strażą kopalni. Żadnej z bestii, które wypełzały z pieców, nie przepuścił do sypialni. To, co umiał, może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Rozstrzygać przyjdzie tobie."
       }
     },
     "22": {
       "name": "Mîm",
       "genitive": "Mîma",
       "title": "Mîm, krasnolud pośledni",
-      "welcome": "Czaisz się ostrożnie, krasnoludzie pośledni, strażniku gorzkich tajemnic spętany cieniem.",
-      "description": "Krasnolud pośledni, ostatni z dawno zapomnianego ludu, żyje w ukryciu pośród cieni. Pod szarymi wzgórzami przetrwał dawne krzywdy, które zostawiły mu w sercu gorycz i żal. Strzeże bolesnych tajemnic zwiastujących zdradę i rozpacz. Oczy mu pociemniały od urazy, a los tka tragedię dla przyjaciół i wrogów. Rozgoryczenie wypacza jego czyny, zemsta budzi niespodziewany cień. Jego przeznaczenie splata się tragicznie z losem śmiertelników, a z zawziętego serca rodzi się zniszczenie. Wspominają go z litością i trwogą. Jego żal trwa w kruszejących kamieniach.",
+      "welcome": "Czaisz się w cieniu, krasnoludzie pośledni, czujny strażniku gorzkich tajemnic.",
+      "description": "Krasnolud pośledni, ostatni z dawno zapomnianego ludu, żyje w ukryciu pośród cieni. Pod szarymi wzgórzami przetrwał dawne krzywdy, które zostawiły mu w sercu gorycz i żal. Strzeże bolesnych tajemnic zwiastujących zdradę i rozpacz. Oczy mu pociemniały od urazy, a los gotuje nieszczęście zarówno przyjaciołom, jak i wrogom. Rozgoryczenie wypacza jego czyny, zemsta budzi niespodziewany cień. Jego przeznaczenie splata się tragicznie z losem śmiertelników, a z zawziętego serca rodzi się zniszczenie. Wspominają go z litością i trwogą. Jego żal trwa w kruszejących kamieniach.",
       "emberfall": {
         "name": "Kesket",
         "genitive": "Kesketa",
         "title": "Kesket, murarz na wygnaniu",
-        "welcome": "Powracasz jako Kesket. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Kesket był wygnanym murarzem, który ukrywał zapasy w zapomnianych szybach. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań znów nosisz imię Kesket. Nie wszystko z dawnego życia pamiętasz. Dłonie pamiętają, jak kłaść kamień na kamieniu.",
+        "description": "Wygnany murarz Kesket chował zapasy w zapomnianych szybach. W Twierdzy Karth znajomość takich kryjówek może ci się przydać w poszukiwaniu ziaren świtu. Dokąd zajrzysz, zależy od ciebie."
       }
     },
     "23": {
       "name": "Beren",
       "genitive": "Berena",
       "title": "Beren Erchamion",
-      "welcome": "Stawiasz czoło ciemności, śmiertelny bohaterze. Dzięki odwadze wykradłeś Morgothowi Silmaril.",
-      "description": "Śmiertelny bohater, mężny wędrowiec pod gwiazdami, który oparł się ciemności. Jego miłość rzuciła wyzwanie samemu przeznaczeniu, a niezrównana odwaga zdobyła Silmaril. Pisane mu są niebezpieczne ścieżki i cień dłoni spowity srebrnym ogniem. Tragedia i triumf splatają się w czynach, które połączyły krew śmiertelnych i nieśmiertelnych. Od niego wywiedzie się ród ukrytych królów, których los wpłynie na koniec Ardy. Wdzięk Lúthien na zawsze zniewolił jego serce, a ponadczasowa miłość pokonała śmierć. Jego dziedzictwo będzie lśniło wiecznie, a opowieść o nim rozbrzmiewała w gwiazdach i pieśniach.",
+      "welcome": "Rzucasz wyzwanie mrokowi, śmiertelny bohaterze, dość śmiały, by wykraść Morgothowi Silmaril.",
+      "description": "Śmiertelny bohater, mężny wędrowiec pod gwiazdami, który oparł się ciemności. Jego miłość rzuciła wyzwanie samemu przeznaczeniu, a dzięki odwadze bez równej sobie zdobył Silmaril. Pisane mu są niebezpieczne ścieżki i cień dłoni spowity srebrnym ogniem. Tragedia i triumf splatają się w czynach, które połączyły krew śmiertelnych i nieśmiertelnych. Od niego wywiedzie się ród ukrytych królów, od których zależeć będzie, jaki kres spotka Ardę. Wdzięk Lúthien na zawsze zniewolił jego serce, a miłość potężniejsza od czasu pokonała śmierć. Jego dziedzictwo będzie lśniło wiecznie, a opowieść o nim rozbrzmiewała w gwiazdach i pieśniach.",
       "emberfall": {
         "name": "Senvar",
         "genitive": "Senvara",
         "title": "Senvar Ravmekek",
-        "welcome": "Powracasz jako Senvar. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Senvar był kurierem, który ze skradzioną mapą szlaków przeprawił się przez śluzy pływowe zajęte przez wroga. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Budzisz się jako Senvar. W komorze przywołań wracają strzępy wspomnień, a do dłoni wraca dawna zręczność.",
+        "description": "Kurier Senvar przeniósł skradzioną mapę szlaków przez śluzy pływowe zajęte przez wroga. To, czego nauczył się w drodze, może ci pomóc wynieść ziarna świtu z Twierdzy Karth. Żadna mapa nie wybierze za ciebie szlaku."
       }
     },
     "24": {
@@ -341,27 +341,27 @@
       "genitive": "Barahira",
       "title": "Barahir, władca Ladrosu",
       "welcome": "Bronisz honoru, dzielny śmiertelny władco, niosąc przyjaźń poza granice mroku.",
-      "description": "Waleczny wódz śmiertelnych ludzi, odważny obrońca pośród złowrogich cieni. W mrokach Północy jego wierne serce oparło się gniewowi Morgotha. Nosił pierścień będący rękojmią wiecznej przyjaźni ludzi i elfów. Niezłomna odwaga wyznaczała jego los i strzegła nadziei wbrew rozpaczy. Czyny zapowiadały bohaterską spuściznę, a rodowi pisana była ukryta chwała. Szlachetnie stawił czoło śmierci, lecz pamięć o nim przetrwała płomienie i żal. Pozostanie światłem honoru pośród nieustającej nocnej burzy.",
+      "description": "Waleczny wódz śmiertelnych ludzi, odważny obrońca pośród złowrogich cieni. W mrokach Północy jego wierne serce oparło się gniewowi Morgotha. Nosił pierścień będący rękojmią wiecznej przyjaźni ludzi i elfów. Niezłomna odwaga wyznaczała jego los i strzegła nadziei wbrew rozpaczy. W jego czynach widać już zapowiedź męstwa potomków i utajonej jeszcze chwały rodu. Szlachetnie stawił czoło śmierci, lecz pamięć o nim przetrwała płomienie i żal. Pozostanie światłem honoru pośród nieustającej nocnej burzy.",
       "emberfall": {
         "name": "Havren",
         "genitive": "Havrena",
         "title": "Havren, władca Yssleshesh",
-        "welcome": "Powracasz jako Havren. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Havren, kapitan pospolitego ruszenia, zjednoczył rozproszone osady i zorganizował skuteczną obronę. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz pod znajomym imieniem — Havren. Komora przywołań nie zwróciła ci każdego wspomnienia. Dłonie są gotowe do walki.",
+        "description": "Havren dowodził pospolitym ruszeniem. Za jego sprawą rozproszone osady zdołały się wspólnie obronić. W Twierdzy Karth zdolności przywódcze Havrena mogą ci pomóc odzyskać ziarna świtu. To ty zdecydujesz, jak je wykorzystać."
       }
     },
     "25": {
       "name": "Eärendil",
       "genitive": "Eärendila",
       "title": "Eärendil Półelf",
-      "welcome": "Odważnie wypływasz w morze, żeglarzu, którego podróż niesie nadzieję poza noc świata.",
-      "description": "Żeglarz zapowiedziany w proroctwie, w którego żyłach połączyła się krew Eldarów i śmiertelników. Ma przemierzyć nieznane oceany, niosąc nadzieję przez bezkresną noc. Jego okręt, prowadzony przez gwiazdy, stawi czoło mrokowi za zachodnimi morzami. Los zwiąże go z promiennym płomieniem Silmarila, który przeszyje wieczne cienie. Wyprawa zapowiada ocalenie i kres rządów Morgotha. Będzie wiecznie żeglował po niebie jako nieśmiertelna gwiazda nad smutkiem świata. Eärendil, najjaśniejsza nadzieja, którego podróż rozstrzygnie ostateczny los Ardy.",
+      "welcome": "Śmiało wypływasz w morze, żeglarzu. Twój okręt niesie nadzieję poza noc spowijającą świat.",
+      "description": "Żeglarz zapowiedziany w proroctwie, w którego żyłach połączyła się krew Eldarów i śmiertelników. Ma przemierzyć nieznane oceany, niosąc nadzieję przez bezkresną noc. Jego okręt, prowadzony przez gwiazdy, stawi czoło mrokowi za zachodnimi morzami. Los zwiąże go z promiennym płomieniem Silmarila, który przeszyje wieczne cienie. Wyprawa zapowiada ocalenie i kres rządów Morgotha. Eärendil na wieki pożegluje po niebie, nieśmiertelna gwiazda nad smutkiem świata. On jest naszą najjaśniejszą nadzieją. Jego podróż rozstrzygnie o losie Ardy.",
       "emberfall": {
         "name": "Teralis",
         "genitive": "Teralisa",
         "title": "Teralis Półelf",
-        "welcome": "Powracasz jako Teralis. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Teralis był pilotem rzecznym, który szukał Strażników za zalanymi kanałami technicznymi. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wychodzisz z komory przywołań jako Teralis. Pamięć bywa zawodna, ale ręce pilota wciąż pewnie trzymają kurs.",
+        "description": "Pilot rzeczny Teralis wyruszył za zalane kanały techniczne na poszukiwanie Strażników. Jego umiejętności mogą ci pomóc odszukać ziarna świtu w Twierdzy Karth. Dalszy kurs wyznaczysz wedle własnej woli."
       }
     },
     "26": {
@@ -369,27 +369,27 @@
       "genitive": "Haleth",
       "title": "Haleth, pani Haladinów",
       "welcome": "Z zapałem wiedziesz swój lud, tarczowniczko Haladinów. Cień nie ugiął twego ducha.",
-      "description": "Dumna tarczowniczka, dzielna przywódczyni leśnego ludu. Niezłomna w męstwie, przeciwstawiała się ciemności pod cienistym sklepieniem lasu. Ze stałą odwagą wiodła swój lud przez niebezpieczeństwa i straty. Duch, którego nie złamał żal, zapowiadał siłę potrzebną w dniach rozpaczy. Jej stanowczość kształtuje los śmiertelnych serc połączonych gorącym umiłowaniem niezależności. Trwa w pamięci jako niegasnący płomień, który dodaje wytrwałości pośród ruin. Imię Haleth dumnie brzmi w opowieściach o oporze śmiertelników.",
+      "description": "Dumna tarczowniczka, dzielna przywódczyni leśnego ludu. Pod sklepieniem leśnych konarów oparła się ciemności. Nie bacząc na niebezpieczeństwa i straty, wiodła swoich dalej. Żal nie złamał jej ducha. Już wtedy dała poznać siłę, której przyjdzie jej dowieść w dniach rozpaczy. Jej hart ducha rozstrzyga o losach śmiertelników, których łączy żarliwe umiłowanie wolności. Trwa w pamięci jako niegasnący płomień, który dodaje wytrwałości pośród ruin. Imię Haleth dumnie brzmi w opowieściach o oporze śmiertelników.",
       "emberfall": {
         "name": "Jorva",
         "genitive": "Jorvy",
         "title": "Jorva, pani Ludu Grobli",
-        "welcome": "Powracasz jako Jorva. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Jorva budowała wały i odmówiła porzucenia społeczności odciętej od świata. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Komora przywołań zwraca ci życie i imię Jorva. Brakuje wielu wspomnień, ale dłonie nie straciły wprawy.",
+        "description": "Jorva sypała wały. Gdy woda odcięła osadę od świata, odmówiła pozostawienia ludzi własnemu losowi. Jej doświadczenie może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Przed tobą własne wybory."
       }
     },
     "27": {
       "name": "Hador",
       "genitive": "Hadora",
       "title": "Hador Złotowłosy",
-      "welcome": "Szlachetnie ruszasz do szarży, złotowłosy panie, którego męstwo ukształtowało dziedzictwo śmiertelników.",
-      "description": "Szlachetny pan, złotowłosy wódz ukochany przez najdzielniejsze rody Edainów. Jego sztandar dumnie jaśniał na polu bitwy, a męstwo świeciło w ciemnościach. Hojny i porywczy, związany z władcami Eldarów przyjaźnią i honorem, miał mężnie polec i zostawić dziedzictwo, które przetrwa we krwi bohaterów. Jego ród zapowiada niesłabnącą odwagę i smutek złączony z przyszłą chwałą. W salach ludzi i elfów wbrew potędze cienia pielęgnują pamięć o nim. Uosabiał męstwo śmiertelników, a jego krew kształtuje ukryty los Ardy.",
+      "welcome": "Ruszasz do szarży, szlachetny, złotowłosy wodzu. Twoje męstwo przetrwa we krwi śmiertelników.",
+      "description": "Szlachetny pan, złotowłosy wódz ukochany przez najdzielniejsze rody Edainów. Jego sztandar dumnie jaśniał na polu bitwy, a męstwo świeciło w ciemnościach. Hojny i porywczy, związany z władcami Eldarów przyjaźnią i honorem, miał mężnie polec i zostawić dziedzictwo, które przetrwa we krwi bohaterów. Jego potomkom nie zabraknie odwagi, a chwała, która ich czeka, splecie się ze smutkiem. Wbrew potędze cienia i ludzie, i elfy pieczołowicie strzegą w swych salach pamięci o Hadorze. Uosabiał męstwo śmiertelników, a jego krew kształtuje ukryty los Ardy.",
       "emberfall": {
         "name": "Garven",
         "genitive": "Garvena",
         "title": "Garven Złotowłosy",
-        "welcome": "Powracasz jako Garven. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Garven, komendant portu, utrzymał wąską groblę przez cały czas ewakuacji. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz jako Garven. W komorze przywołań nie wszystko wróciło na swoje miejsce, lecz dłoń komendanta ani drgnie.",
+        "description": "Komendant portu Garven utrzymał wąską groblę do końca ewakuacji. To, czego nauczył się w obronie przeprawy, może ci pomóc odzyskać ziarna świtu. W Twierdzy Karth to ty zdecydujesz, gdzie stawić opór."
       }
     },
     "28": {
@@ -397,13 +397,13 @@
       "genitive": "Túrina Turambara",
       "title": "Túrin Turambar, pan losu",
       "welcome": "Toczysz zawzięty bój, tragiczny bohaterze, którego czarne ostrze rozcina los i żal.",
-      "description": "Ciemnowłosy wojownik, tragiczny syn zagłady, śmiertelny bohater ścigany przez cienie. Jego czarna, lśniąca klinga przecina los pośród nieustannego żalu. Gnany dumą i bólem sprzeciwia się klątwie Morgotha, choć pozostaje w jej mocy. Przyjaciele i wrogowie wikłają się w tragiczne czyny, a mrok gęstnieje. Wszystko zapowiada ostateczną rozpacz. Nieuchronna zguba kładzie się cieniem na jego bohaterstwie, lecz odwaga nie słabnie. Pisane mu jest zgładzić smoka i samą ciemność. W pamięci o nim chwała i smutek na zawsze pozostaną razem. Túrin Turambar, pan losu.",
+      "description": "Ciemnowłosy wojownik, syn nieszczęsnego losu, śmiertelny bohater ścigany przez cienie. Pośród nieustającej żałoby jego lśniąca czarna klinga przecina nić przeznaczenia. Gnany dumą i bólem sprzeciwia się klątwie Morgotha, choć pozostaje w jej mocy. W jego nieszczęście wplątani są i przyjaciele, i wrogowie, a mrok wokół gęstnieje. Wszystko zapowiada ostateczną rozpacz. Nieuchronna zguba kładzie się cieniem na jego bohaterstwie, lecz odwaga nie słabnie. Pisane mu jest zgładzić smoka i samą ciemność. W pamięci o nim chwała i smutek na zawsze pozostaną razem. Túrin Turambar, pan losu.",
       "emberfall": {
         "name": "Drennar",
         "genitive": "Drennara",
         "title": "Drennar, pan losu",
-        "welcome": "Powracasz jako Drennar. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Drennar był weteranem, a jego decyzje z czasów wojny o piece pozostawiły po sobie długi szereg niespłaconych zobowiązań. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań budzi się w tobie Drennar. Pamięć o wojnie jest niepełna. Dłonie weterana nie wyszły z wprawy.",
+        "description": "Po decyzjach Drennara z czasów wojny o piece pozostało wiele niespłaconych długów. Doświadczenie weterana może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Tylko ty wiesz, jakie zobowiązania zechcesz zaciągnąć."
       }
     },
     "29": {
@@ -411,13 +411,13 @@
       "genitive": "Tuora",
       "title": "Tuor, posłaniec Ulma",
       "welcome": "Przynosisz wieści, posłańcze Ulma. Niesiesz Gondolinowi jego przeznaczenie.",
-      "description": "Śmiertelny posłaniec wybrany przez Ulma. Fala i szept snu prowadzą go z ukrytą nadzieją do Gondolinu. Ma na nowo rozniecić gasnące męstwo. Miłość wiąże jego serce z księżniczką Eldarów, a ich ród połączy dwa światy, zapowiadając odrodzenie po zagładzie. Jego los splata się z kresem Eldarów. Dzielny obrońca w ostatnim pożarze Gondolinu wymyka się z uścisku cienia. Ojciec żeglarza, którego gwiazda zwiastuje zagładę i ocalenie. Tuor, śmiertelnik, którego dziedzictwo wpływa na losy świata jeszcze długo po dniach żałoby.",
+      "description": "Śmiertelny posłaniec wybrany przez Ulma. Za głosem fal i szeptem zasłyszanym we śnie niesie do Gondolinu utajoną nadzieję. Ma na nowo rozniecić gasnące męstwo. Miłość wiąże jego serce z księżniczką Eldarów, a ich ród połączy dwa światy, zapowiadając odrodzenie po zagładzie. Jego los splata się z kresem Eldarów. Gdy Gondolin po raz ostatni staje w płomieniach, jego dzielny obrońca wymyka się z uścisku cienia. Ojciec żeglarza, którego gwiazda zwiastuje zagładę i ocalenie. Tuor, śmiertelnik, którego dziedzictwo wpływa na losy świata jeszcze długo po dniach żałoby.",
       "emberfall": {
         "name": "Orren",
         "genitive": "Orrena",
         "title": "Orren, posłaniec Ossana",
-        "welcome": "Powracasz jako Orren. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Orren był gońcem przy bramach i przyniósł ostrzeżenie z odciętej dzielnicy. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "To ty, Orren. Komora przywołań oddała ci tylko część wspomnień, lecz do rąk wróciła dawna sprawność.",
+        "description": "Orren, goniec pełniący służbę przy bramach, przyniósł ostrzeżenie z odciętej dzielnicy. Jego zaradność może ci pomóc odzyskać ziarna świtu. Przez które bramy Twierdzy Karth ruszysz, to już twój wybór."
       }
     },
     "30": {
@@ -425,13 +425,13 @@
       "genitive": "Húrina",
       "title": "Húrin Niezłomny",
       "welcome": "Mężnie znosisz trudy, najpotężniejszy z wojowników śmiertelnego rodu. Mrok nie złamał twego ducha.",
-      "description": "Najpotężniejszy wojownik śmiertelnego rodu, niepokorne serce, które wystąpiło przeciw ciemności Morgotha. W jego męstwie na równinie Anfauglith odezwała się odwaga większa niż rozpacz śmiertelników. Okrutnie przykuty do swego przeznaczenia, musiał patrzeć na zagładę bliskich i królestwa. Niezrównany żal i nieustanne męczarnie nie złamały jednak jego ducha. Czekają go tragiczne czyny zrodzone z goryczy i gniewnego bólu. W pamięci przetrwa duma i tragedia wiecznie niepokornego bohatera. Húrin, niezłomny płomień, który rzuca wyzwanie ciemności aż po gorzki koniec.",
+      "description": "Najpotężniejszy wojownik śmiertelnego rodu, niepokorne serce, które wystąpiło przeciw ciemności Morgotha. Na równinie Anfauglith dowiódł, że męstwo człowieka może być większe niż jego rozpacz. Okrutnie przykuty do swego przeznaczenia, musiał patrzeć na zagładę bliskich i królestwa. Żal bez miary i nieustanne męczarnie nie złamały jednak jego ducha. Czekają go tragiczne czyny zrodzone z goryczy i gniewnego bólu. W pamięci przetrwają duma i tragedia wiecznie niepokornego bohatera. Húrin, niezłomny płomień, który rzuca wyzwanie ciemności aż po gorzki koniec.",
       "emberfall": {
         "name": "Vardek",
         "genitive": "Vardeka",
         "title": "Vardek Niezłomny",
-        "welcome": "Powracasz jako Vardek. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Vardek był nieustępliwym obrońcą, którego latami więziono obok przyrządów do pomiaru pływów. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Z komory przywołań wychodzisz jako Vardek. Zatarło się wiele wspomnień. Dłonie wciąż są gotowe do obrony.",
+        "description": "Vardek bronił się do upadłego. Latami trzymano go w więzieniu tuż przy wodowskazach mierzących pływy. Dawna wprawa obrońcy może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Dziś nic nie krępuje twoich wyborów."
       }
     },
     "31": {
@@ -439,27 +439,27 @@
       "genitive": "Idril",
       "title": "Idril Celebrindal z Gondolinu",
       "welcome": "Czuwasz bacznie, księżniczko, której przenikliwość ocala nadzieję pośród ruin.",
-      "description": "Srebrnostopa księżniczka Gondolinu, której piękno jaśniało wśród ruin. Mądra sercem, dzięki przezorności znalazła ukryte drogi przez zagładę i mrok. Miłość złączyła serce śmiertelne z nieśmiertelnym i ukształtowała nieprzewidziany los. Zapowiadała ratunek z płomieni i przywracała nadzieję w rozpaczy. Matka żeglarza, któremu pisane było przemierzać niebiosa z ukrytym ogniem. Jej odwaga trwa w mroku i w ciszy przygotowuje przyszłe światło. Idril, jasna gwiazda prowadząca przeznaczenie przez smutek ku odrodzeniu.",
+      "description": "Srebrnostopa księżniczka Gondolinu, której piękno jaśniało wśród ruin. Mądrość i dar przewidywania pozwoliły jej znaleźć tajne drogi ocalenia w godzinie zagłady. Miłość złączyła serce śmiertelne z nieśmiertelnym i ukształtowała nieprzewidziany los. Zapowiadała ratunek z płomieni i przywracała nadzieję w rozpaczy. Matka żeglarza, któremu pisane było przemierzać niebiosa z ukrytym ogniem. Odważnie trwa w ciemności i w milczeniu toruje drogę światłu, które ma nadejść. Idril, jasna gwiazda, która wiedzie nas przez smutek ku odrodzeniu.",
       "emberfall": {
         "name": "Sereth",
         "genitive": "Sereth",
         "title": "Sereth z Nabrzeża Aster",
-        "welcome": "Powracasz jako Sereth. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Sereth planowała akcje ratunkowe i przygotowała drogi ucieczki, zanim rada uwierzyła w zagrożenie. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań wraca do ciebie imię Sereth. W pamięci brakuje wielu dróg, lecz dłoń wciąż potrafi nakreślić plan.",
+        "description": "Sereth planowała akcje ratunkowe. Zanim rada uwierzyła w niebezpieczeństwo, drogi ucieczki były już gotowe. Jej przezorność może ci pomóc wynieść ziarna świtu z Twierdzy Karth. Plan wyprawy należy do ciebie."
       }
     },
     "32": {
-      "name": "Gil Galad",
-      "genitive": "Gila Galada",
-      "title": "Gil Galad, Promienna Gwiazda",
+      "name": "Gil-galad",
+      "genitive": "Gil-galada",
+      "title": "Gil-galad, Promienna Gwiazda",
       "welcome": "Władasz pewną ręką, królu jaśniejący niczym gwiazda. Twa odwaga lśni w najmroczniejszej godzinie.",
-      "description": "Jaśniejący jak gwiazda dziedzic królów, potomek szlachetnego i skazanego na zagładę rodu Eldarów. Ma nosić koronę w cieniu zniszczeń u schyłku Pierwszej Ery. Z sercem silnym mądrością i męstwem wiedzie ocalałych ku dalekim wybrzeżom. Czekają go rządy pod gasnącymi gwiazdami, ale ogień jeszcze go nie tknął. Wódz zrodzony w smutku niespokojnych czasów zachowuje odwagę w ciemności. Pamięć o nim będzie jaśniała przez wieki, gdy dawno już minie cień zagłady. Gil-galad, imię szeptane z nadzieją o zmierzchu elfów.",
+      "description": "Jaśniejący jak gwiazda dziedzic królów, potomek szlachetnego i skazanego na zagładę rodu Eldarów. Ma nosić koronę w cieniu zniszczeń u schyłku Pierwszej Ery. Mądrość i męstwo krzepią mu serce, gdy wiedzie ocalałych ku dalekim wybrzeżom. Czekają go rządy pod gasnącymi gwiazdami, ale ogień jeszcze go nie tknął. Wodzem uczynił go czas zamętu i żałoby. Nawet w mroku nie traci odwagi. Pamięć o nim będzie jaśniała przez wieki, gdy dawno już minie cień zagłady. Gil-galad, imię szeptane z nadzieją o zmierzchu elfów.",
       "emberfall": {
         "name": "Zereth",
         "genitive": "Zeretha",
         "title": "Zereth, Promienna Gwiazda",
-        "welcome": "Powracasz jako Zereth. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Zereth był młodym dowódcą, który odziedziczył flotę uszkodzonych promów. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz jako Zereth. Komora przywołań przywraca tylko część wspomnień, lecz dłonie znów są gotowe ująć ster.",
+        "description": "Zereth był jeszcze młodym dowódcą, gdy przypadła mu w spadku flota uszkodzonych promów. W Twierdzy Karth to doświadczenie może ci pomóc odzyskać ziarna świtu. Decyzje podejmiesz na własny rachunek."
       }
     },
     "33": {
@@ -467,13 +467,13 @@
       "genitive": "Celeborna",
       "title": "Celeborn, książę Doriathu",
       "welcome": "W milczeniu trzymasz straż, mądry książę, którego siła przetrwa żałobę.",
-      "description": "Szlachetny książę lasów zmierzchu, mądry pan skrywający w sercu żal. Ma strzec gasnących krain pośród cieni, których jeszcze nikt nie widział. Miłość wiąże go z Panią, której mądrość kształtuje losy nieznanych królestw. Przed nim wygnanie i smutek, którym towarzyszy niespożyta siła. Po cichu prowadzi pobratymców przez mrok i opiekuje się przemijającym pięknem. Misternie utkano jego los. Przetrwa zagładę i zobaczy, jak bledną gwiazdy. Celeborn, milczący strażnik, którego serce wytrwa mimo bolesnej straty.",
+      "description": "Szlachetny książę lasów zmierzchu, mądry pan skrywający w sercu żal. Ma strzec gasnących krain pośród cieni, których jeszcze nikt nie widział. Miłość wiąże go z Panią, której mądrość kształtuje losy nieznanych królestw. Ani wygnanie, ani smutek nie zdołają go osłabić. W milczeniu prowadzi swoich przez mrok, strzegąc resztek dawnej świetności. Misternie utkano jego los. Przetrwa zagładę i zobaczy, jak bledną gwiazdy. Celeborn, milczący strażnik, którego serce wytrwa mimo bolesnej straty.",
       "emberfall": {
         "name": "Talvek",
         "genitive": "Talveka",
         "title": "Talvek, książę Trzcinowej Zagrody",
-        "welcome": "Powracasz jako Talvek. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Talvek strzegł zapasów z sadów i wydzielał ostatnie nasiona zdolne jeszcze do kiełkowania. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Budzisz się w komorze przywołań jako Talvek. Nie wszystkie wspomnienia w tobie odżyły. Palce wciąż umieją obchodzić się z nasionami.",
+        "description": "Talvek pilnował zapasów z sadów. To on wydzielał ostatnie nasiona, które mogły jeszcze wykiełkować. Jego wiedza może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. O ich losie zdecydujesz ty."
       }
     },
     "34": {
@@ -481,27 +481,27 @@
       "genitive": "Daerona",
       "title": "Daeron Minstrel",
       "welcome": "Śpiewasz ze smutkiem, minstrelu, którego lament rozbrzmiewa o zmierzchu.",
-      "description": "Największy minstrel królestwa zmierzchu, śpiewak, którego melodie błądziły po lasach. Serce skuwała mu skryta tęsknota, a pieśniom nadawała kształt niedostrzeżona miłość. Jego lament rozbrzmiewa przez wieki, głos tka melancholijny los. Żal wygnał go na tułaczkę, lecz Eldarowie o złamanych sercach wciąż o nim pamiętają. Kunszt zrodzony z niekończącego się smutku zwiastuje wygnanie i samotność. Melodie na zawsze splotły się z cieniem, piękno przetrwało stratę. Daeron, żałobny głos, którego muzyka przeżyje królestwa i sam czas.",
+      "description": "Największy minstrel królestwa zmierzchu, śpiewak, którego melodie błądziły po lasach. Serce skuwała mu skryta tęsknota, a pieśniom nadawała kształt niedostrzeżona miłość. Z głosu śpiewaka wysnuł się smutny los, a echo jego skargi rozbrzmiewa przez wieki. Żal wygnał go na tułaczkę, lecz Eldarowie o złamanych sercach wciąż o nim pamiętają. Kunszt zrodzony z niekończącego się smutku zwiastuje wygnanie i samotność. Melodie na zawsze splotły się z cieniem, piękno przetrwało stratę. Żałobny śpiew Daerona przetrwa królestwa i sam czas.",
       "emberfall": {
         "name": "Lysven",
         "genitive": "Lysvena",
         "title": "Lysven Minstrel",
-        "welcome": "Powracasz jako Lysven. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Lysven był archiwistą, który ocalił pieśni służące do kalibracji. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Otwierasz oczy jako Lysven. Komora przywołań nie ocaliła całej pamięci. Twoje palce wciąż bezbłędnie odnajdują rytm.",
+        "description": "Archiwista Lysven ocalił pieśni, do których strojono maszyny. Znajomość tych melodii może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Od ciebie zależy, kiedy zabrzmią."
       }
     },
     "35": {
-      "name": "Melian Maia",
-      "genitive": "Melian Mai",
-      "title": "Melian Maia, królowa Doriathu",
-      "welcome": "Splatasz zaklęcie, królowo opiekunko, której moc osłania przed cieniem.",
-      "description": "Ta obdarzona boskim wdziękiem strażniczka lasów zmierzchu należała do Majarów, choć przybrała śmiertelną postać. Jej czary chroniły krainy przed cieniem Morgotha i rozpaczą. Miłość związała jej serce z elfim władcą Thingolem i tragicznie splotła ich losy. Mądrość pozwalała przewidzieć żal, ale wobec fal przeznaczenia była bezsilna. Już w jej potędze kryła się zapowiedź kresu jej opieki. Utkane czary zaczynały się pruć, smutek narastał wraz ze zbliżającą się zagładą, lecz piękno nie przygasło. Melian, serce zarazem potężne i smutne, które niepostrzeżenie kształtowało los.",
+      "name": "Meliana z Majarów",
+      "genitive": "Meliany z Majarów",
+      "title": "Meliana z Majarów, królowa Doriathu",
+      "welcome": "Snujesz czar, królowo i strażniczko. Twoja moc osłania nas przed cieniem.",
+      "description": "Pod postacią śmiertelniczki skryła boski wdzięk Majarów. Stała na straży lasów zmierzchu. Jej czary chroniły krainy przed cieniem Morgotha i rozpaczą. Miłość związała jej serce z elfim władcą Thingolem i tragicznie splotła ich losy. Mądrość pozwalała przewidzieć żal, ale wobec fal przeznaczenia była bezsilna. Już w jej potędze kryła się zapowiedź kresu jej opieki. Utkane czary zaczynały się pruć, smutek narastał wraz ze zbliżającą się zagładą, lecz piękno nie przygasło. Meliana, której potężne i smutne serce niepostrzeżenie kształtowało losy świata.",
       "emberfall": {
         "name": "Meyra",
         "genitive": "Meyry",
         "title": "Meyra, królowa Trzcinowej Zagrody",
-        "welcome": "Powracasz jako Meyra. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Meyra była specjalistką od maskowania i ukryła osadę za zasłoną zakłóceń wytwarzanych przez maszynę. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Budzisz się jako Meyra. Nawet komora przywołań nie zdołała odsłonić całej przeszłości, lecz ręce zachowały dawny kunszt.",
+        "description": "Meyra była mistrzynią kamuflażu. W zakłóceniach wywołanych pracą maszyny ukryła całą osadę. Jej sztuka może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Ty wybierzesz, co skryć przed cudzym wzrokiem."
       }
     },
     "36": {
@@ -509,13 +509,13 @@
       "genitive": "Celegorma",
       "title": "Celegorm Łowca",
       "welcome": "Polujesz bez wytchnienia, płomienny książę, którego pycha wiedzie do zdrady.",
-      "description": "Porywczy trzeci syn Fëanora, zapalony łowca w dzikich lasach. Dumny książę, którego szlachetna uroda skrywała ambicję i podstępne czyny. Wierność jego psa jaśniała mocniej niż przyćmiony honor pana i zapowiadała zdradę zrodzoną z żądzy klejnotów i chwały. Bezlitosna pogoń splamiła jego los i zwróciła krewnych przeciw sobie. Sprzeniewierzenie się miłości i świętej przyjaźni na zawsze go naznaczyło. Celegorm, upadły dumny łowca, o którym pamięć przyćmiło zgubne pragnienie.",
+      "description": "Porywczy trzeci syn Fëanora, zapalony łowca w dzikich lasach. Dumny książę, którego szlachetna uroda skrywała ambicję i podstępne czyny. Ogar okazał się wierniejszy od swego pana. Już wtedy na honorze łowcy legł cień zdrady, do której miała go pchnąć żądza klejnotów i chwały. Bezlitosna pogoń splamiła jego los i zwróciła krewnych przeciw sobie. Sprzeniewierzenie się miłości i świętej przyjaźni na zawsze go naznaczyło. Celegorm, upadły dumny łowca, o którym pamięć przyćmiło zgubne pragnienie.",
       "emberfall": {
         "name": "Casken",
         "genitive": "Caskena",
         "title": "Casken Łowca",
-        "welcome": "Powracasz jako Casken. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Casken był łowcą z kamieniołomów i potrafił podążać czyimś śladem nawet w deszczu popiołu. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz jako Casken. Komora przywołań nie odtworzyła wszystkich wspomnień, ale dłoń łowcy jest równie pewna jak dawniej.",
+        "description": "Casken polował w kamieniołomach. Nie gubił tropu nawet wtedy, gdy ślady stóp zasypywał popiół. W Twierdzy Karth ten talent może ci ułatwić odnalezienie ziaren świtu. Ty wybierasz, za czym podążysz."
       }
     },
     "37": {
@@ -523,13 +523,13 @@
       "genitive": "Eöla",
       "title": "Eöl Mroczny Elf",
       "welcome": "Kujesz w cieniu, mroczny kowalu z Nan Elmoth, którego pycha wiąże miłość ze zgubą.",
-      "description": "Kowal o mrocznym sercu żył w ukryciu pod ponurym sklepieniem leśnych ostępów. Z żelaza meteorytowego wykuwał niebezpieczne klingi nasycone subtelnymi zaklęciami. Skryty i dumny, spętany zazdrością, chował pragnienia serca w cieniu. Jego los tragicznie splótł się z losem Aredhel, zapowiadając zniszczenie i stratę. Syn podzieli mroczne przeznaczenie ojca i w ukrytych komnatach utka zgubę. Z goryczą wspominają ojca w ponurych opowieściach szeptanych o zmierzchu pod drzewami. Eöl, elf, którego duma wykuła tragedię pod cienistymi liśćmi Nan Elmoth.",
+      "description": "Kowal o mrocznym sercu żył w ukryciu pod ponurym sklepieniem leśnych ostępów. Z żelaza meteorytowego wykuwał niebezpieczne klingi nasycone subtelnymi zaklęciami. Skryty i dumny, spętany zazdrością, chował pragnienia serca w cieniu. Jego los tragicznie splótł się z losem Aredhel, zapowiadając zniszczenie i stratę. Syn podzieli mroczne przeznaczenie ojca i w ukrytych komnatach sprowadzi na innych zagładę. Samego kowala wspomina się z goryczą w ponurych opowieściach szeptanych o zmierzchu pod drzewami. Eöl, elf, którego duma wykuła tragedię pod cienistymi liśćmi Nan Elmoth.",
       "emberfall": {
         "name": "Zavrek",
         "genitive": "Zavreka",
         "title": "Zavrek Mroczny Elf",
-        "welcome": "Powracasz jako Zavrek. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Zavrek był samotnikiem biegłym w obróbce metalu, który wynalazł stal zmierzchu i strzegł tajemnicy jej wyrobu. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań budzisz się jako Zavrek. Nie wszystkie wspomnienia wróciły, lecz pod palcami wciąż wyczuwasz każdą skazę w metalu.",
+        "description": "Zavrek pracował w metalu, z dala od ludzi. Wynalazł stal zmierzchu i pilnie strzegł tajemnicy jej wyrobu. Tajniki metalurgii mogą ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Ty zdecydujesz, co zachować dla siebie."
       }
     },
     "38": {
@@ -537,27 +537,27 @@
       "genitive": "Amroda",
       "title": "Amrod, jeden z bliźniaczych łowców Południa",
       "welcome": "Stąpasz lekko, rudowłosy łowco związany Przysięgą, chyży pod konarami drzew.",
-      "description": "Bliźnięta, najmłodsi synowie płomiennego Fëanora, łowcy w cieniu lasu. Dzielą jedno serce i jeden los, podążając za braćmi drogami ku zagładzie. Niezłomna Przysięga ojca wiąże ich obu, a żal znaczy ich bolesne czyny. Płomiennie rude włosy przypominają ogień trawiący ich dom. Zapowiadają tragiczny koniec w płomieniach roznieconych przez przeklęte pragnienie. Pisane im jest zginąć w daremnej pogoni, gdy zdrada zerwie więzy krwi. Pamięć gaśnie jak żar, a pod gwiazdami ze smutkiem szepczą ich imiona.",
+      "description": "Dwaj najmłodsi synowie ognistego Fëanora to bliźniacy, łowcy spod leśnych konarów. Jedno mają serce i jeden los. W ślad za braćmi idą ku zagładzie. Nieubłagana Przysięga ojca wiąże ich obu, każdy czyn naznacza żalem. Płomiennie rude włosy przypominają ogień trawiący ich dom. Zapowiadają tragiczny koniec w płomieniach roznieconych przez przeklęte pragnienie. Pisane im jest zginąć w daremnej pogoni, gdy zdrada zerwie więzy krwi. Pamięć gaśnie jak żar, a pod gwiazdami ze smutkiem szepczą ich imiona.",
       "emberfall": {
         "name": "Kethren",
         "genitive": "Kethrena",
         "title": "Kethren, jeden z bliźniaczych łowców Południa",
-        "welcome": "Powracasz jako Kethren. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Kethren był łowcą z bagien, przywykłym do walki u boku zaufanego towarzysza. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań odzyskujesz imię Kethren. Wiele chwil zatarło się w pamięci, ale ręce wciąż znają rytm walki we dwoje.",
+        "description": "Kethren, łowca z bagien, nawykł walczyć u boku zaufanego towarzysza. Ta wprawa może ci pomóc w drodze po ziarna świtu przez Twierdzę Karth. Od ciebie zależy, komu zaufasz."
       }
     },
     "39": {
       "name": "Amras",
       "genitive": "Amrasa",
       "title": "Amras, jeden z bliźniaczych łowców Wschodu",
-      "welcome": "Przemykasz ścieżkami w zielonym cieniu, łowco z pary bliźniąt, związany Przysięgą i bólem straty.",
-      "description": "Bliźniaczy brat Amroda, bystrooki tropiciel i łowca, dzieli z bratem jedno serce i jeden los. Wierność wiąże go z bliźniakiem i z nieuchronną Przysięgą złożoną w pysze i cieniu. Jego szlak przez dzikie ostępy biegnie tropem żalu, zapowiadając los, w którym jedna strata będzie odbiciem drugiej. U kresu łowów zamiast chwały spotka go tragiczne spełnienie klątwy. Wyrok wydany na Noldorów zgasi jego życie.",
+      "welcome": "Przemykasz ścieżkami w zielonym cieniu, łowco, bracie bliźniaku. Wiążą cię Przysięga i żal po stracie.",
+      "description": "Bystrooki tropiciel i łowca dzieli jedno serce i jeden los z Amrodem, swoim bliźniakiem. Wierny bratu, dochowuje też złożonej w pysze i cieniu Przysięgi, od której nie ma ucieczki. Jego szlak przez dzikie ostępy biegnie tropem żalu, zapowiadając los, w którym jedna strata będzie odbiciem drugiej. U kresu łowów zamiast chwały spotka go tragiczne spełnienie klątwy. Wyrok wydany na Noldorów zgasi jego życie.",
       "emberfall": {
         "name": "Kethra",
         "genitive": "Kethry",
         "title": "Kethra, jeden z bliźniaczych łowców Wschodu",
-        "welcome": "Powracasz jako Kethra. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Kethra był drugim łowcą z bagien i bezbłędnie zgrywał swoje ruchy z ruchami towarzysza. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz jako Kethra. Choć komora przywołań ocaliła tylko część wspomnień, dłonie bez wahania dostosowują się do ruchów towarzysza.",
+        "description": "Kethra był drugim z bagiennych łowców. W walce zawsze wiedział, w której chwili wesprzeć towarzysza. To wyczucie może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Teraz ty wybierasz chwilę do działania."
       }
     },
     "40": {
@@ -565,13 +565,13 @@
       "genitive": "Maglora",
       "title": "Maglor Minstrel",
       "welcome": "Stroisz harfę, królewski synu, którego pieśni opłakują przelaną krew i płonące brzegi.",
-      "description": "Obdarzony melodyjnym głosem drugi syn Fëanora wplatał żal w pieśń. Książę i bard związany przysięgą, o sercu łagodniejszym od serc dumnych braci. Wśród ruin harfa szeptała o smutku, opłakując cień bratobójstwa i zapowiadając samotne wędrówki po niespokojnych brzegach, gdzie gwiazdy odbijają się w falach. Jego dłonie mają pochwycić Silmaril, który wypali piętno winy w znużonym sercu. Coraz smutniejsze pieśni będą nawiedzać fale aż do końca świata. Maglor, tragiczny minstrel, na zawsze związany z pamięcią i gorzką skruchą.",
+      "description": "Obdarzony melodyjnym głosem drugi syn Fëanora wplatał żal w pieśń. Książę i bard związany Przysięgą, o sercu łagodniejszym od serc dumnych braci. Wśród ruin harfa szeptała o smutku, opłakując cień bratobójstwa i zapowiadając samotne wędrówki po niespokojnych brzegach, gdzie gwiazdy odbijają się w falach. Kiedy jego ręce pochwycą Silmaril, klejnot wypali w znużonym sercu piętno winy. Coraz smutniejsze pieśni będą nawiedzać fale aż do końca świata. Maglor, tragiczny minstrel, na zawsze w okowach pamięci i gorzkiej skruchy.",
       "emberfall": {
         "name": "Sivren",
         "genitive": "Sivrena",
         "title": "Sivren Minstrel",
-        "welcome": "Powracasz jako Sivren. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Sivren śpiewał pieśni żałobne, by zachować w pamięci imiona członków zaginionych załóg. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Z komory przywołań powracasz jako Sivren. Nie wszystkie wspomnienia ocalały, lecz pod palcami wciąż masz dawne melodie.",
+        "description": "W żałobnych pieśniach Sivrena żyły imiona tych, którzy zaginęli wraz z całymi załogami. Kunszt śpiewaka może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. O tym, jak potoczy się twoja opowieść, decydujesz ty."
       }
     },
     "41": {
@@ -579,13 +579,13 @@
       "genitive": "Caranthira",
       "title": "Caranthir Mroczny",
       "welcome": "Rozkazujesz surowo, srogi książę, którego gniew wznieca waśnie i sieje strach.",
-      "description": "Ponury czwarty syn Fëanora, srogi władca rozległych wschodnich ziem, książę twardego serca, którego dumne oczy płonęły spod ściągniętych brwi. Zarządzał bogactwami i handlem, lecz pycha poróżniła go ze sprzymierzeńcami i krewnymi, zapowiadając zacięte spory i czyny zrodzone z gniewu wśród wyniszczającej wojny. Pisane mu było mężnie i tragicznie polec w zażartym boju. Jego niespokojny duch na zawsze pozostał związany z niespełnioną przysięgą ojca. Caranthir, dumny pan, którego gniew odbija się echem pod niebem przyćmionym przez płomienie.",
+      "description": "Ponury czwarty syn Fëanora, srogi władca rozległych wschodnich ziem, książę twardego serca, którego dumne oczy płonęły pod ściągniętymi brwiami. Władał skarbami i szlakami handlowymi, lecz pycha poróżniła go ze sprzymierzeńcami i krewnymi, zapowiadając zacięte spory i czyny zrodzone z gniewu wśród wyniszczającej wojny. W zażartym boju czekała go śmierć mężna i tragiczna. Niespełniona Przysięga ojca na wieki spętała jego niespokojnego ducha. Caranthir, dumny pan, którego gniew odbija się echem pod niebem przyćmionym przez płomienie.",
       "emberfall": {
         "name": "Vordek",
         "genitive": "Vordeka",
         "title": "Vordek Mroczny",
-        "welcome": "Powracasz jako Vordek. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Vordek był kwatermistrzem, który pod pozorem hojności ukrywał prywatne zapasy. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Komora przywołań przywraca ci imię Vordek i część wspomnień. Dłonie pamiętają sztuczki kwatermistrza.",
+        "description": "Kwatermistrz Vordek na pokaz rozdawał zapasy hojną ręką, po kryjomu odkładał część dla siebie. Jego zaradność może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Ty zdecydujesz, czym się podzielić."
       }
     },
     "42": {
@@ -593,27 +593,27 @@
       "genitive": "Gwindora",
       "title": "Gwindor z Nargothrondu",
       "welcome": "Wracasz pokryty bliznami, dzielny książę. Cień Angbandu przyćmił twój blask, lecz cię nie złamał.",
-      "description": "Szlachetny książę Nargothrondu, dzielny wojownik naznaczony niewolą i żalem. Jego odwaga lśniła jasno, lecz przygasła w mroku sal Angbandu. Spętany smutkiem i stratą, wraca okaleczony do miasta ukrytych jaskiń, zwiastując tragiczną zagładę. Miłość przyćmiewa mu cicha rozpacz. Skazany na zgubę, lecz niezłomny towarzysz bezwiednie prowadzi Túrina ku zatraceniu. W żałobnej pieśni przetrwa pamięć o jego męstwie jaśniejącym w cieniu klęski. Gwindor, szlachetny duch, który przetrwał ciemność i którego będą wspominać jeszcze długo po upadku.",
+      "description": "Szlachetny książę Nargothrondu, dzielny wojownik naznaczony niewolą i żalem. Jego odwaga lśniła jasno, lecz przygasła w mroku sal Angbandu. Okaleczony, przygnieciony żalem po tym, co utracił, powraca do miasta skrytego w jaskiniach. Z powrotem tym nadchodzi zapowiedź zagłady. Na jego miłość pada cień cichej rozpaczy. Skazany na zgubę, lecz niezłomny towarzysz bezwiednie prowadzi Túrina ku zatraceniu. W żałobnej pieśni przetrwa pamięć o jego męstwie jaśniejącym w cieniu klęski. Gwindor, szlachetny duch, który przetrwał ciemność i którego będą wspominać jeszcze długo po upadku.",
       "emberfall": {
         "name": "Elvren",
         "genitive": "Elvrena",
         "title": "Elvren z Kotliny Vell",
-        "welcome": "Powracasz jako Elvren. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Elvren wracał z niewoli i aż nazbyt dobrze pamiętał okupowane tunele. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Z komory przywołań wracasz jako Elvren. Pamięć ma luki, lecz ręce po niewoli nie straciły dawnej zręczności.",
+        "description": "Elvren wrócił z niewoli. Tunele zajęte przez wroga pamiętał aż nazbyt dobrze. Znajomość tych przejść może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Nikt już nie narzuci ci drogi."
       }
     },
     "43": {
       "name": "Aredhel",
       "genitive": "Aredhel",
       "title": "Aredhel, Biała Dama Gondolinu",
-      "welcome": "Niespokojnie wyruszasz konno, wędrowczyni w bieli, szukając ścieżek za murami.",
-      "description": "Dumna Biała Dama, siostra Turgona, nie zaznaje spokoju pod wieżami Gondolinu. Serce żądne przygód szuka wolności, więc przemierza konno ścieżki pełne niebezpieczeństw i cieni. Tragicznie splatają się nici jej losu, gdy wybiera drogi wiodące ku niewidocznej ciemności. W leśnym zmierzchu czeka ją zguba związana z mrocznym elfim władcą. Zostanie jednak matką bohatera, któremu pisane jest sprzeciwić się złu. Jej los utkany jest ze smutku. W ukrytym mieście opłakują ją, a pamięć o niej przestrzega przed niebezpieczną pychą. Aredhel, którą niespokojna odwaga powiodła ku żałobie i ukrytemu bohaterstwu.",
+      "welcome": "Niepokój gna cię za mury, wędrowczyni w bieli. Dosiadasz konia i ruszasz szukać nowych ścieżek.",
+      "description": "Dumna Biała Dama, siostra Turgona, nie zaznaje spokoju pod wieżami Gondolinu. Serce żądne przygód szuka wolności, więc przemierza konno ścieżki pełne niebezpieczeństw i cieni. Nie widzi mroku, w który wiodą obrane przez nią drogi. W leśnym zmierzchu jej los splecie się na zgubę z losem mrocznego władcy elfów. Zostanie jednak matką bohatera, któremu pisane jest sprzeciwić się złu. Jej los utkany jest ze smutku. W ukrytym mieście opłakują ją, a pamięć o niej przestrzega przed niebezpieczną pychą. Aredhel, którą niespokojna odwaga powiodła ku żałobie i ukrytemu bohaterstwu.",
       "emberfall": {
         "name": "Perya",
         "genitive": "Peryi",
         "title": "Perya, Biała Dama Nabrzeża Aster",
-        "welcome": "Powracasz jako Perya. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Perya przemierzała konno szlaki i wyżej ceniła swobodę otwartych brzegów niż bezpieczeństwo za ogrodzeniem. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Budzisz się jako Perya. Komora przywołań odtworzyła tylko część wspomnień, ale dłonie wciąż umieją prowadzić konia.",
+        "description": "Perya przemierzała konno szlaki nad wodą. Wolała swobodę otwartych brzegów od bezpieczeństwa za ogrodzeniem. To, czego nauczyła się w siodle, może ci pomóc odzyskać ziarna świtu. W Twierdzy Karth wybierasz własny szlak."
       }
     },
     "44": {
@@ -621,13 +621,13 @@
       "genitive": "Andreth",
       "title": "Andreth Mądra",
       "welcome": "Pogrążasz się w zadumie, śmiertelna strażniczko wiedzy, której pytania przeszywają mrok.",
-      "description": "Mądra kobieta z ludu Edainów, strażniczka podań i cichej, głęboko ukrytej wiedzy. W sercu nosiła tajemną miłość, która połączyła elfa i śmiertelniczkę we wspólnym żalu. Los śmiertelnych przyćmił jej nadzieję, lecz wciąż pytała o to, co czeka człowieka poza granicą smutku. Pytania zapowiadały głębsze tajemnice ludzi, w których śmiertelność splata się z nadzieją. Z mądrości płynęły jej ciche rady, a do nieśmiertelnych łagodnie przemawiała słowami prawdy. Eldarowie wspominają ją z czułością, a jej pytania wciąż brzmią bez odpowiedzi. Andreth, śmiertelny głos żalu i nadziei w niekończących się opowieściach.",
+      "description": "Mądra kobieta z ludu Edainów, strażniczka podań i cichej, głęboko ukrytej wiedzy. W sercu nosiła tajemną miłość, która połączyła elfa i śmiertelniczkę we wspólnym żalu. Los śmiertelnych przyćmił jej nadzieję, lecz wciąż pytała o to, co czeka człowieka poza granicą smutku. Jej pytania sięgały najgłębszych tajemnic ludzkiego rodu, tam, gdzie śmiertelność splata się z nadzieją. Rady dawała ciche i mądre. Samym nieśmiertelnym mówiła prawdę łagodnym głosem. Eldarowie wspominają ją z czułością, a jej pytania wciąż brzmią bez odpowiedzi. Andreth, śmiertelny głos żalu i nadziei w niekończących się opowieściach.",
       "emberfall": {
         "name": "Sevra",
         "genitive": "Sevry",
         "title": "Sevra Mądra",
-        "welcome": "Powracasz jako Sevra. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Sevra, badaczka pływów, dociekała, jaką cenę płaci się za życie przedłużone przez maszynę przywołań. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Otwierasz oczy w komorze przywołań. Wracasz jako Sevra. Nie wszystko pamiętasz, ale dłonie badaczki zachowały wprawę.",
+        "description": "Sevra badała pływy. Dociekała też, jaką cenę płaci się za życie przedłużone przez maszynę przywołań. Jej wiedza może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Ty ocenisz, jaką cenę warto zapłacić."
       }
     },
     "45": {
@@ -635,13 +635,13 @@
       "genitive": "Morwen",
       "title": "Morwen Eledhwen",
       "welcome": "Trwasz niczym granit, dumna pani, która nie spuszcza wzroku przed nocą.",
-      "description": "Dumna pani Dor-lóminu, której serce nie ugięło się w cieniu rozpaczy. Nieustępliwa, milcząca matka patrzyła, jak zagłada dosięga bliskich i ojczyzny. Pod żalem kryła się siła, serce trwało niezłomnie pośród okrutnej ciemności. Wszystko zapowiadało tragiczną odwagę, a jej rodowi pisane były cień i ogień. Duma i smutek po cichu kształtowały przeznaczenie bohatera skazanego na zgubę przez klątwę. Na zawsze pozostanie w opowieściach, w których męstwo i żal splatają się poza granicami śmiertelnego życia. Morwen, dumne serce znoszące stratę, odwaga przesłonięta niewypowiedzianym smutkiem.",
+      "description": "Dumna pani Dor-lóminu, której serce nie ugięło się w cieniu rozpaczy. Nieustępliwa, milcząca matka patrzyła, jak zagłada dosięga bliskich i ojczyzny. Żałoba przesłaniała siłę, z jaką oparła się ciemności. Odwaga ta miała ją jeszcze drogo kosztować. Jej rodowi pisane były cień i ogień. Duma i smutek po cichu kształtowały przeznaczenie bohatera skazanego na zgubę przez klątwę. Na zawsze pozostanie w opowieściach, w których męstwo i żal splatają się poza granicami śmiertelnego życia. Morwen, dumne serce znoszące stratę, odwaga przesłonięta niewypowiedzianym smutkiem.",
       "emberfall": {
         "name": "Mardis",
         "genitive": "Mardis",
         "title": "Mardis Drasukun",
-        "welcome": "Powracasz jako Mardis. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Mardis opiekowała się schronem i podczas oblężenia zorganizowała zaopatrzenie w żywność i wodę. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz jako Mardis. Nie każde wspomnienie przetrwało pobyt w komorze przywołań, lecz twoje ręce wciąż umieją nieść pomoc.",
+        "description": "Mardis opiekowała się schronem. Podczas oblężenia zapewniła ludziom żywność i wodę. Umiejętności z tamtych dni mogą ci pomóc odzyskać ziarna świtu w Twierdzy Karth. To ty wybierzesz, o co zadbać w pierwszej kolejności."
       }
     },
     "46": {
@@ -649,69 +649,69 @@
       "genitive": "Celebrimbora",
       "title": "Celebrimbor, dziedzic Młota",
       "welcome": "Sięgasz po narzędzia, znakomity kowalu o zręcznych dłoniach, wystrzegając się cienia pychy.",
-      "description": "Wnuk Fëanora, utalentowany kowal, którego serce mniej ucierpiało od pychy. Jego dłonie nadadzą kształt ukrytym losom wykutym w srebrze i złocie. Teraz żyje jeszcze w niewinności młodych lat, ale na każde uderzenie młota pada cień przeznaczenia, zapowiadając chwałę i niebezpieczeństwo splecione w przyszłych Pierścieniach Władzy. W jego czynach odezwie się gorzkie dziedzictwo krewnych, choć serce ma szlachetniejsze. Będzie kształtował losy świata jeszcze długo po upływie jednego ludzkiego życia, a piękno jego dzieła skazi zdrada. Zapamiętają go jako największego kowala po Fëanorze, tragicznego spadkobiercę kunsztu.",
+      "description": "Wnuk Fëanora, utalentowany kowal, którego serce pycha skaziła w mniejszej mierze. Jego dłonie nadadzą kształt ukrytym losom wykutym w srebrze i złocie. Teraz żyje jeszcze w niewinności młodych lat, ale na każde uderzenie młota pada cień przeznaczenia, zapowiadając chwałę i niebezpieczeństwo splecione w przyszłych Pierścieniach Władzy. W jego czynach odezwie się gorzkie dziedzictwo krewnych, choć serce ma szlachetniejsze. Jego dzieło zaważy na losach świata na wiele ludzkich pokoleń, a piękno jego dzieła skazi zdrada. Zapamiętają go jako największego kowala po Fëanorze, tragicznego spadkobiercę kunsztu.",
       "emberfall": {
         "name": "Ferrik",
         "genitive": "Ferrika",
         "title": "Ferrik, dziedzic Młota",
-        "welcome": "Powracasz jako Ferrik. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Ferrik był młodym kierownikiem warsztatu, który odtwarzał narzędzia z części znalezionych w ruinach. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Komora przywołań oddaje ci życie Ferrika. Części wspomnień brakuje, ale twoje ręce wciąż umieją złożyć całość z odłamków.",
+        "description": "Ferrik za młodu stanął na czele warsztatu. Ze szczątków wydobytych z gruzów składał na nowo narzędzia. Ta sztuka może ci pomóc odzyskać ziarna świtu w Twierdzy Karth. Od ciebie zależy, co odbudujesz."
       }
     },
     "47": {
       "name": "Aegnor",
       "genitive": "Aegnora",
       "title": "Aegnor Płomiennooki",
-      "welcome": "Płomiennooki książę, na wyżynach Dorthonionu płonąłeś miłością i żądzą walki. Zapłoń raz jeszcze.",
-      "description": "Płomiennooki czwarty syn Finarfina. Duch jego płonął jak północne ognie, których strzegł z bratem Angrodem na porosłych sosnami wyżynach Dorthonionu. Nosił w sercu ukrytą ranę. Kochał mądrą Andreth, śmiertelną kobietę, lecz w obliczu zagłady, którą przewidział, nigdy jej nie poślubił. Gdy Bragollach uwolniła rzeki płomieni, stał niewzruszony na płonących zboczach i jaśniał, aż ogień pochłonął ciało i męstwo. Aegnor, straszliwy ogień, zbyt szybko zgaszony blask, węgielek wciąż tlący się w żałobnych pieśniach zmierzchu.",
+      "welcome": "Płomiennooki książę, na wyżynach Dorthonionu trawił cię żar miłości i bitewny zapał. Zapłoń raz jeszcze.",
+      "description": "Płomiennooki czwarty syn Finarfina. Na porosłych sosnami wyżynach Dorthonionu wraz z bratem Angrodem strzegł rubieży przed ogniami Północy, a duch jego płonął równie jasno. Nosił w sercu ukrytą ranę. Kochał mądrą Andreth, śmiertelną kobietę, lecz w obliczu zagłady, którą przewidział, nigdy jej nie poślubił. Gdy w bitwie Bragollach runęły w dół rzeki płomieni, stał niewzruszony na płonących zboczach i jaśniał, aż ogień pochłonął ciało i męstwo. Aegnor, straszliwy ogień, zbyt szybko zgaszony blask, węgielek wciąż tlący się w żałobnych pieśniach zmierzchu.",
       "emberfall": {
         "name": "Tavrek",
         "genitive": "Tavreka",
         "title": "Tavrek Płomiennooki",
-        "welcome": "Powracasz jako Tavrek. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Tavrek był wartownikiem z wyżyn i obserwował drogi prowadzące do pieców. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Powracasz jako Tavrek. Nie wszystkie wspomnienia odżyły w komorze przywołań, lecz ręce strażnika są gotowe do służby.",
+        "description": "Tavrek pełnił wartę na wyżynach. Z góry miał na oku drogi wiodące do pieców. W Twierdzy Karth nawyki wartownika mogą ci pomóc odzyskać ziarna świtu. Ty wybierzesz, czego strzec."
       }
     },
     "48": {
       "name": "Angrod",
       "genitive": "Angroda",
       "title": "Angrod, posłaniec Północy",
-      "welcome": "Strażniku północnych rubieży, przynosiłeś ciężkie wieści i pełniłeś jeszcze cięższe warty. Jedno i drugie przyda ci się w głębi.",
-      "description": "Niezłomny trzeci syn Finarfina, bystrooki strażnik północnych rubieży. Jego rady zbliżały poróżnione rody Noldorów i Sindarów. Do strzeżonych sal Thingola przyniósł wieść o przybyciu wygnańców i nazwał bratobójstwo po imieniu tam, gdzie łagodniejsze słowa skryłyby prawdę. U boku Aegnora bronił Dorthonionu przez długie lata oblężenia. Gdy Bragollach spadła ogniem na sosny, poległ obok brata. Angrod, wierny w słowie i walce, którego straż dobiegła końca w płomieniach i żalu.",
+      "welcome": "Strażniku północnych rubieży, twoim udziałem były ciężkie wieści i jeszcze cięższe warty. W głębinach przyda ci się jedno i drugie.",
+      "description": "Niezłomny trzeci syn Finarfina, bystrooki strażnik północnych rubieży. Jego rady zbliżały poróżnione rody Noldorów i Sindarów. Do strzeżonych sal Thingola przyniósł wieść o przybyciu wygnańców i nazwał bratobójstwo po imieniu tam, gdzie łagodniejsze słowa skryłyby prawdę. U boku Aegnora bronił Dorthonionu przez długie lata oblężenia. Gdy w bitwie Bragollach ogień runął na sosny, poległ obok brata. Angrod, niezawodny w słowie i w walce, którego straż dobiegła końca w płomieniach i żalu.",
       "emberfall": {
         "name": "Tavrik",
         "genitive": "Tavrika",
         "title": "Tavrik, posłaniec Północy",
-        "welcome": "Powracasz jako Tavrik. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Tavrik był drugim wartownikiem i podtrzymywał ognie ostrzegawcze. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "W komorze przywołań znów jesteś Tavrikiem. Nie każdą noc pamiętasz. Dłonie wciąż wiedzą, jak podsycać ogień.",
+        "description": "Tavrik, drugi ze strażników, dbał, by nie gasły ognie ostrzegawcze. Wyprawa po ziarna świtu do Twierdzy Karth może wymagać jego wprawy. Teraz do ciebie należy decyzja, kiedy dać znak."
       }
     },
     "49": {
       "name": "Orodreth",
       "genitive": "Orodretha",
       "title": "Orodreth, król Nargothrondu",
-      "welcome": "Rozważny królu Nargothrondu, przezorność długo strzegła twych murów. Teraz musi wyjść wraz z tobą poza ich obręb.",
-      "description": "Ostrożny władca z rodu Finarfina przejął koronę Nargothrondu, gdy Finrod zginął w lochu Saurona, dochowując wierności śmiertelnemu przyjacielowi. Potajemnie gromadził siły i wzbraniał się przed otwartą wojną, strzegąc wykutych w skale sal pod szemrzącymi wodami Narogu. Lecz pycha Túrina i przebiegłość Glaurunga rozdarły zasłonę tajemnicy. Poległ na zakrwawionym polu Tumhaladu, jego sale zburzono, Finduilas powleczono w ciemność, a pod smokiem płynęła rzeka czerwona od krwi. Orodreth, troskliwy strażnik, którego mury nie zdołały powstrzymać zagłady.",
+      "welcome": "Rozważny królu Nargothrondu, przezorność długo strzegła twych murów. Dziś musi ci towarzyszyć w drodze.",
+      "description": "Ostrożny władca z rodu Finarfina przejął koronę Nargothrondu, gdy Finrod zginął w lochu Saurona, dochowując wierności śmiertelnemu przyjacielowi. Potajemnie gromadził siły i wzbraniał się przed otwartą wojną, strzegąc wykutych w skale sal pod szemrzącymi wodami Narogu. Lecz pycha Túrina i przebiegłość Glaurunga rozdarły zasłonę tajemnicy. Poległ na skrwawionej równinie Tumhalad. Jego sale obrócono w gruzy, Finduilas powleczono w ciemność, a pod smokiem płynęła rzeka czerwona od krwi. Orodreth, troskliwy strażnik, którego mury nie zdołały powstrzymać zagłady.",
       "emberfall": {
         "name": "Orsel",
         "genitive": "Orsela",
         "title": "Orsel, król Kotliny Vell",
-        "welcome": "Powracasz jako Orsel. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Orsel był rozważnym zarządcą, któremu powierzono troskę o przetrwanie dolnej kotliny. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Budzisz się jako Orsel. Komora przywołań przywróciła ci część wspomnień i całą dawną sprawność rąk.",
+        "description": "Rozważnemu zarządcy Orselowi powierzono los mieszkańców dolnej kotliny. Jego doświadczenie może ci pomóc w drodze przez Twierdzę Karth po ziarna świtu. Każdy wybór pozostaje w twoich rękach."
       }
     },
     "50": {
       "name": "Durin",
       "genitive": "Durina",
       "title": "Durin Nieśmiertelny",
-      "welcome": "Nieśmiertelny, pierwszy przebudzony, siedem gwiazd czeka na ciebie w Jeziorze Zwierciadlanym. Kamień pamięta swego króla.",
-      "description": "Najstarszy z Siedmiu Ojców, stworzony w tajemnicy przez Aulego, zanim elfy i ludzie zaczerpnęli pierwszego tchu. Spał pod kamieniem, aż Ilúvatar obdarzył go przebudzeniem. Jako pierwszy z krasnoludów zbudził się pod gwiazdami Gundabadu i przemierzał ziemie, na których nie stanęła dotąd niczyja stopa. W głębi Kheled-zâram ujrzał koronę z siedmiu gwiazd, obietnicę sal, które wykuje w litej skale. Tam wzniósł Khazad-dûm, z kolumnami sięgającymi korzeni gór i kuźniami jaśniejącymi blaskiem kunsztownych dzieł. Nazwano go Nieśmiertelnym, bo z wieku na wiek powracał wśród potomków. Durin, ojciec ludu kamienia, którego widzenie nad Jeziorem Zwierciadlanym dało początek królestwu, które przetrwało zatopienie Beleriandu.",
+      "welcome": "Nieśmiertelny, pierwszy z przebudzonych! Siedem gwiazd czeka w Jeziorze Zwierciadlanym. Kamień pamięta swego króla.",
+      "description": "Najstarszy z Siedmiu Ojców, stworzony w tajemnicy przez Aulëgo, zanim elfy i ludzie zaczerpnęli pierwszego tchu. Spał pod kamieniem, aż Ilúvatar pozwolił mu się obudzić. Jako pierwszy z krasnoludów zbudził się pod gwiazdami Gundabadu i przemierzał ziemie, na których nie stanęła dotąd niczyja stopa. W głębi Kheled-zâram ujrzał koronę z siedmiu gwiazd, obietnicę sal, które wykuje w litej skale. Tam wzniósł Khazad-dûm, z kolumnami sięgającymi korzeni gór i kuźniami jaśniejącymi blaskiem kunsztownych dzieł. Nazwano go Nieśmiertelnym, bo z wieku na wiek powracał wśród potomków. Tak oto z widzenia Durina, ojca ludu kamienia, nad Jeziorem Zwierciadlanym zrodziło się królestwo, które przetrwało nawet zatopienie Beleriandu.",
       "emberfall": {
         "name": "Dravik",
         "genitive": "Dravika",
         "title": "Dravik Nieśmiertelny",
-        "welcome": "Powracasz jako Dravik. Komora przywołań nie przywróci wszystkich wspomnień, ale twoje wprawne dłonie są gotowe.",
-        "description": "Dravik był murarzem z głębin, a znaki z jego warsztatu stały się aktem założycielskim miasta, które miało przetrwać wieki. W Twierdzy Karth umiejętności z poprzedniego życia mogą ci pomóc odzyskać ziarna świtu. O tym, co zrobisz po drodze, zdecydujesz samodzielnie."
+        "welcome": "Wracasz jako Dravik. Komora przywołań ocaliła ledwie część wspomnień, a już twoje dłonie szukają w kamieniu dawnego znaku.",
+        "description": "Dravik wznosił mury głęboko pod ziemią. Znaki jego warsztatu dały początek prawom miasta, które przetrwało wieki. W Twierdzy Karth jego kunszt może ci pomóc odzyskać ziarna świtu. O tym, co pozostawisz po sobie, zdecydujesz ty."
       }
     }
   }

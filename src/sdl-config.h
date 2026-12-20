@@ -280,6 +280,8 @@ void set_sdl_menu_bigger_font(enum sdl_menu_font menu, bool value);
 void set_sdl_all_bigger_fonts(bool value);
 bool get_sdl_show_menu_font_button(void);
 void set_sdl_show_menu_font_button(bool value);
+bool get_sdl_smithing_story_font(void);
+void set_sdl_smithing_story_font(bool value);
 void sdl_refresh_terminal_menu_scale(void);
 void sdl_push_terminal_menu_scale_for(enum sdl_menu_font menu);
 void sdl_set_terminal_menu_font(enum sdl_menu_font menu);
@@ -301,6 +303,7 @@ struct sdl_config {
     bool bigger_font;
     bool menu_bigger_font[SDL_MENU_FONT_COUNT];
     bool show_menu_font_button;
+    bool smithing_story_font;
     // Use the paginated Big font character sheet (legacy JSON key retained).
     bool debug_character_sheet;
     // Extra scale steps when gameplay first appears on mobile or handheld PCs.
@@ -511,6 +514,8 @@ void sdl_config_apply_cmdline(struct sdl_config* config, int argc, char** argv);
 void sdl_config_load_app_options(const char* filename);
 void sdl_config_reset_app_options_to_defaults(void);
 void sdl_config_set_minimum_text_mode(bool enabled);
+void sdl_config_set_new_game_world_options(bool small, bool extra);
+void sdl_config_apply_new_game_world_options(void);
 bool sdl_config_should_force_intro_flame(void);
 void sdl_config_mark_intro_seen(void);
 bool sdl_config_welcome_complete(void);

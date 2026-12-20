@@ -1885,7 +1885,7 @@ int supplies_damage(int (*typ)(const object_type*), int perc, int resistance)
             if (amt)
             {
                 /* Get a description */
-                object_desc(o_name, sizeof(o_name), o_ptr, false, 3);
+                object_desc_log_loss(o_name, sizeof(o_name), o_ptr, amt, 3);
 
                 /* Message */
                 supplies_report_destroyed(o_name, total_count, amt);
@@ -1959,7 +1959,7 @@ int supplies_damage_cold(int perc, int resistance)
         if (!amt)
             continue;
 
-        object_desc(o_name, sizeof(o_name), o_ptr, false, 3);
+        object_desc_log_loss(o_name, sizeof(o_name), o_ptr, amt, 3);
 
         supplies_report_destroyed(o_name, o_ptr->number, amt);
 

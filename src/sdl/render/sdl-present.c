@@ -15,12 +15,12 @@ typedef struct {
 
 static left_panel_render_cache g_left_panel_render_cache;
 
-/* The terminal stores one byte per cell. Keep a copy of menu labels that
- * need more bytes than cells and render them on the same mono grid. The
- * underlying terminal still owns selection fills, dividers and hit areas. */
+/* Keep menu text that needs UTF-8 or a proportional font separate from the
+ * terminal grid, which owns selection fills, dividers and hit areas. */
 typedef struct {
     int col, row;
     byte attr;
+    bool align_right;
     char text[UTF8_GRID_ROW_SIZE];
 } menu_grid_run;
 
@@ -59,7 +59,8 @@ bool sdl_menu_grid_text_reset(bool enabled)
     return true;
 }
 
-bool sdl_menu_grid_text_add(int col, int row, byte attr, cptr text)
+bool sdl_menu_grid_text_add_aligned(int col, int row, byte attr, cptr text,
+    bool align_right)
 {
     if (!menu_grid_text.runs || !text || strlen(text) >= sizeof(menu_grid_text.runs[0].text))
         return false;
@@ -77,23 +78,48 @@ bool sdl_menu_grid_text_add(int col, int row, byte attr, cptr text)
     run->col = col;
     run->row = row;
     run->attr = attr;
+    run->align_right = align_right;
     SDL_strlcpy(run->text, text, sizeof(run->text));
     g_state.need_present = true;
     return true;
 }
 
-static bool sdl_smithing_backdrop(int depth);
+bool sdl_menu_grid_text_add(int col, int row, byte attr, cptr text)
+{
+    return sdl_menu_grid_text_add_aligned(col, row, attr, text, false);
+}
 
-static void sdl_render_menu_grid_text(const sdl_view* view)
+static bool sdl_smithing_backdrop(int depth);
+static TTF_Font* sdl_smithing_face(int px, int height);
+
+static bool sdl_render_menu_story_text(TTF_Font* font, const menu_grid_run* run,
+    SDL_Color ink, const SDL_FRect* rect)
+{
+    int w, h;
+    SDL_Texture* texture = sdl_ui_text_texture(font, run->text, ink, &w, &h);
+    if (!texture || w <= 0 || h <= 0)
+        return false;
+
+    /* Fit the full shaped run inside its cells, keeping neighboring text
+     * and click targets at the positions the menu calculated. */
+    float scale = MIN(1.0f, MIN(rect->w / w, rect->h / h));
+    SDL_FRect dst = { rect->x, rect->y + SDL_floorf((rect->h - h * scale) / 2),
+        w * scale, h * scale };
+    if (run->align_right)
+        dst.x += SDL_floorf(rect->w - dst.w);
+    sdl_ui_render_text_texture(texture, NULL, &dst);
+    return true;
+}
+
+static void sdl_render_menu_grid_text(const sdl_view* view, bool story_font)
 {
     if (!menu_grid_text.count || (menu_grid_text.modal_depth != character_icky
             && !sdl_smithing_backdrop(menu_grid_text.modal_depth)))
         return;
+    TTF_Font* story = story_font ? sdl_smithing_face(view->cell_h, view->cell_h) : NULL;
     cptr path = config.monospace_font[0] ? config.monospace_font
         : "lib/xtra/font/VictorMono-Medium.ttf";
     TTF_Font* font = sdl_acquire_mono_font_cells(path, view->cell_w, view->cell_h);
-    if (!font)
-        return;
     for (int i = 0; i < menu_grid_text.count; ++i)
     {
         const menu_grid_run* run = &menu_grid_text.runs[i];
@@ -103,11 +129,15 @@ static void sdl_render_menu_grid_text(const sdl_view* view)
         if (!sdl_main_cell_rect(run->col, run->row, cells, 1, &rect)
             || rect.w < cells * view->cell_w)
             continue;
-        sdl_render_mono_utf8_text_cells_at(view->font_atlas,
-            view->font_atlas_cell_w > 0 ? view->font_atlas_cell_w : view->cell_w,
-            view->font_atlas_cell_h > 0 ? view->font_atlas_cell_h : view->cell_h,
-            font, (float)view->cell_w, (float)view->cell_h, rect.x, rect.y,
-            0, 0, bytes, run->text, sdl_color_from_attr(sdl_ui_text_fg_attr(run->attr)));
+        SDL_Color ink = sdl_color_from_attr(sdl_ui_text_fg_attr(run->attr));
+        if (story && sdl_render_menu_story_text(story, run, ink, &rect))
+            continue;
+        if (font)
+            sdl_render_mono_utf8_text_cells_at(view->font_atlas,
+                view->font_atlas_cell_w > 0 ? view->font_atlas_cell_w : view->cell_w,
+                view->font_atlas_cell_h > 0 ? view->font_atlas_cell_h : view->cell_h,
+                font, (float)view->cell_w, (float)view->cell_h, rect.x, rect.y,
+                0, 0, bytes, run->text, ink);
     }
 }
 
@@ -119,6 +149,7 @@ static struct {
     int divider_col;
     int summary_row;
     int footer_row;
+    int title_end;
 } smithing_sheet;
 
 /* A native popup can push a screen without repainting the terminal.
@@ -147,7 +178,7 @@ void sdl_smithing_artwork_clear(void)
 }
 
 void sdl_smithing_sheet_set(int tabs_row, int body_row, int divider_col,
-    int summary_row, int footer_row)
+    int summary_row, int footer_row, int title_end)
 {
     const sdl_view* view = &g_views[PANE_MAIN];
 
@@ -161,6 +192,7 @@ void sdl_smithing_sheet_set(int tabs_row, int body_row, int divider_col,
     smithing_sheet.divider_col = divider_col;
     smithing_sheet.summary_row = summary_row;
     smithing_sheet.footer_row = footer_row;
+    smithing_sheet.title_end = title_end;
     g_state.need_present = true;
 }
 
@@ -182,10 +214,12 @@ static void sdl_smithing_rule(float x, float y, float w, float h, Uint8 alpha)
 
 static TTF_Font* sdl_smithing_face(int px, int height)
 {
-    TTF_Font* font = sdl_story_font_for_height_slot(px, SDL_STORY_FONT_SLOT_DEFAULT);
+    int slot = config.smithing_story_font ? SDL_STORY_FONT_SLOT_MENU
+        : SDL_STORY_FONT_SLOT_DEFAULT;
+    TTF_Font* font = sdl_story_font_for_height_slot(px, slot);
     if (font && TTF_GetFontHeight(font) > height) {
         px = MAX(1, px * height / TTF_GetFontHeight(font));
-        font = sdl_story_font_for_height_slot(px, SDL_STORY_FONT_SLOT_DEFAULT);
+        font = sdl_story_font_for_height_slot(px, slot);
     }
     return font;
 }
@@ -237,10 +271,21 @@ static void sdl_render_smithing_title(const sdl_view* view, int cols, int rows,
     TTF_Font* font = sdl_smithing_face(px, height);
     SDL_Color ink = sdl_color_from_attr(TERM_WHITE);
     SDL_Texture* texture = font ? sdl_ui_text_texture(font, title, ink, &w, &h) : NULL;
-    if (!texture || h > height || w > (cols - col) * cw)
+    if (!texture || w <= 0 || h <= 0)
         return;
 
-    int last = col + (w + cw - 1) / cw;
+    float scale = 1.0f;
+    if (config.smithing_story_font) {
+        /* The forge status may be drawn later, over otherwise blank cells. */
+        int width = (MIN(cols, smithing_sheet.title_end) - col) * cw;
+        if (width <= 0)
+            return;
+        scale = MIN(1.0f, MIN((float)width / w, (float)height / h));
+    } else if (h > height || w > (cols - col) * cw) {
+        return;
+    }
+
+    int last = MIN(cols, col + (int)SDL_ceilf(w * scale / cw));
     for (int r = 0; r <= row; ++r) {
         for (int c = (r == row ? col + length : col); c < last; ++c) {
             if (!sdl_smithing_blank(scr, c, r))
@@ -250,7 +295,7 @@ static void sdl_render_smithing_title(const sdl_view* view, int cols, int rows,
 
     if (!sdl_smithing_blank(scr, 0, row))
         return;
-    SDL_FRect dst = { x + col * cw, y + (row + 1) * ch - h, (float)w, (float)h };
+    SDL_FRect dst = { x + col * cw, y + (row + 1) * ch - h * scale, w * scale, h * scale };
     sdl_smithing_replace_ink(view, row, length, texture, dst);
 }
 
@@ -2274,7 +2319,7 @@ static bool sdl_render_current_window_contents(void)
             if (!sheet_visible)
                 (void)sdl_render_saved_screen_left_panel_backdrop(view);
             if (!hide_main_menu_overlays)
-                sdl_render_menu_grid_text(view);
+                sdl_render_menu_grid_text(view, sheet_visible && config.smithing_story_font);
         }
     }
 

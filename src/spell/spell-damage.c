@@ -12,6 +12,7 @@
 #include "supplies.h"
 #include "tutorial/tutorial-game.h"
 #include "ui/ui-language.h"
+#include "support/utf8.h"
 #include <math.h>
 
 void attempt_to_cheat_death(void)
@@ -44,7 +45,7 @@ void attempt_to_cheat_death(void)
             set_slow(0);
 
             /* Get a description */
-            object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+            object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, false, 0);
 
             msg_format("Your %s breaks into two pieces!", o_name);
             ident_f3(TR3_CHEAT_DEATH, o_ptr);
@@ -1159,21 +1160,47 @@ static void elemental_describe_quantity(char* buf, size_t buf_size,
 
     object_copy(&desc_obj, candidate->o_ptr);
     desc_obj.number = (byte)amount;
-    object_desc(buf, buf_size, &desc_obj, false, 3);
+    /* Name the original stack when describing a loss as part of it. */
+    if ((language_uses_nordic_articles(log_language()) || streq(log_language(), "nl"))
+        && streq(item_language(), log_language()))
+        desc_obj.number = candidate->o_ptr->number;
+    /* Czech and Finnish need the counted form even though the message supplies
+     * the numeral separately. Keep the rest of the description intact. */
+    bool counted = amount > 1 && streq(item_language(), log_language())
+        && (streq(log_language(), "cs") || streq(log_language(), "fi"));
+    object_desc_log_phrase(buf, buf_size, &desc_obj, counted, 3);
+    if (counted)
+    {
+        size_t digits = strspn(buf, "0123456789");
+        if (digits && buf[digits] == ' ')
+            memmove(buf, buf + digits + 1, strlen(buf + digits + 1) + 1);
+    }
+    if (language_is_west_slavic(log_language()) && streq(item_language(), log_language()))
+    {
+        if (amount == 1 && streq(log_language(), "pl"))
+            item_inflect(buf, buf_size, log_language(), "accusative");
+        else item_lowercase_initial(buf, buf_size);
+        return;
+    }
     /* The log supplies the numeral separately. Use the same lower case
      * as the counted item name, preserving named artefacts. */
-    if ((candidate->o_ptr->number > 1 || streq(log_language(), "bg"))
-        && !desc_obj.name1 && language_is_cyrillic(item_language())
-        && streq(item_language(), log_language()))
+    if (!desc_obj.name1 && streq(item_language(), log_language())
+        && (streq(log_language(), "pt") || streq(log_language(), "fi")
+            || (language_is_cyrillic(item_language())
+            && (candidate->o_ptr->number > 1 || streq(log_language(), "bg")))))
         item_lowercase_initial(buf, buf_size);
 }
 
 static void elemental_describe_single_loss(char* buf, size_t size,
     const elemental_item_candidate* candidate)
 {
-    /* English "one of your potions" names the original stack. The three
-     * Cyrillic catalogues count the single affected item directly. */
-    int count = language_is_cyrillic(log_language()) ? 1 : candidate->o_ptr->number;
+    /* English "one of your potions" names the original stack. Some
+     * translations count the affected item directly, e.g. "1 poção". */
+    int count = (language_is_cyrillic(log_language()) || streq(log_language(), "fr")
+            || streq(log_language(), "fi") || streq(log_language(), "hu")
+            || streq(log_language(), "ro")
+            || language_is_west_slavic(log_language()) || streq(log_language(), "pt"))
+        ? 1 : candidate->o_ptr->number;
     elemental_describe_quantity(buf, size, candidate, count);
 }
 
@@ -1204,17 +1231,93 @@ static void elemental_format_item_message(char* text, size_t size,
         if (localized_fmt != fmt)
         {
             fmt = localized_fmt;
+            if (streq(log_language(), "cs"))
+            {
+                /* A lone item takes a possessive matching its visible noun.
+                 * Use a number for mixed languages and unknown names. */
+                if (original_number == 1)
+                {
+                    cptr gender = streq(item_language(), log_language())
+                        ? item_noun_gender(o_name) : NULL;
+                    if (!gender) owner_fmt = "%d of your";
+                    else if (streq(gender, "f")) owner_fmt = "Your (feminine)";
+                    else if (streq(gender, "n")) owner_fmt = "Your (neuter)";
+                }
+                /* Two to four items take a plural verb, five or more
+                 * take the singular, including counts such as 22. */
+                bool few = language_count_form(log_language(), amount) == 1;
+                if (few && streq(action, "resisted the attack."))
+                    action = "resisted (plural)";
+                else if (!few && streq(action, "were destroyed!"))
+                    action = "was destroyed!";
+            }
+            bool romanian = streq(log_language(), "ro");
+            if ((romanian || streq(log_language(), "nl")) && amount > 1
+                && streq(action, "resisted the attack."))
+                action = "resisted (plural)";
             owner_fmt = log_text(owner_fmt);
             action = log_text(action);
+            if (romanian || language_uses_nordic_articles(log_language()))
+            {
+                char item[OBJECT_DESC_LOG_SIZE + 16];
+                SDL_strlcpy(item, o_name, sizeof(item));
+                owner[0] = '\0';
+                if (romanian)
+                {
+                    /* Name just the affected part of a stack: "Săgeata",
+                     * "O săgeată", "2 săgeți" or "20 de săgeți". */
+                    cptr form = amount > 1 ? "bare"
+                        : original_number > 1 ? "indefinite" : "subject";
+                    bool known = item_inflect(item, sizeof(item), log_language(), form);
+                    if (amount > 1)
+                        strnfmt(owner, sizeof(owner), "%d%s", amount, !known ? " × "
+                            : language_count_needs_de(log_language(), amount) ? " de " : " ");
+                    else if (known)
+                        utf8_initial_case(item, true);
+                }
+                else
+                {
+                    /* A single loss from a stack still takes the plural:
+                     * "dit kortsværd", but "1 af dine kortsværd". */
+                    if (item_inflect(item, sizeof(item), log_language(),
+                            original_number > 1 ? "plural_possessive" : "possessive")
+                        && original_number == 1)
+                        utf8_initial_case(item, true);
+                    if (original_number > 1)
+                        strnfmt(owner, sizeof(owner), owner_fmt, amount);
+                }
+                if (has_label)
+                    strnfmt(text, size, fmt, owner, item,
+                        player_inventory_label(candidate->index), action);
+                else
+                    strnfmt(text, size, fmt, owner, item, action);
+                return;
+            }
+            /* Polish uses an impersonal verb followed by the affected
+             * quantity. Keep the slot letter next to the item it labels. */
+            if (streq(log_language(), "pl"))
+            {
+                strnfmt(owner, sizeof(owner), owner_fmt, amount);
+                if (has_label)
+                {
+                    char counted[OBJECT_DESC_LOG_SIZE + 40];
+                    strnfmt(counted, sizeof(counted), "%s %s", owner, o_name);
+                    strnfmt(text, size, fmt, action, counted,
+                        player_inventory_label(candidate->index), "!");
+                }
+                else
+                    strnfmt(text, size, fmt, action, owner, o_name);
+                return;
+            }
         }
     }
 
     strnfmt(owner, sizeof(owner), owner_fmt, amount);
     if (has_label)
-        strnfmt(text, size, fmt, owner, o_name,
+        log_format(text, size, fmt, owner, o_name,
             player_inventory_label(candidate->index), action);
     else
-        strnfmt(text, size, fmt, owner, o_name, action);
+        log_format(text, size, fmt, owner, o_name, action);
 }
 
 static void elemental_message_amount(const elemental_item_candidate* candidate,
@@ -2990,7 +3093,11 @@ bool apply_disenchant(int mode)
     /* Check to see if it is disenchantable */
 
     /* Describe the object */
-    object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+    if (streq(log_language(), "cs") || streq(log_language(), "fi")
+        || streq(log_language(), "hu"))
+        object_desc_log_subject(o_name, sizeof(o_name), o_ptr, false, 0);
+    else
+        object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, false, 0);
 
     /* Artefacts have 60% chance to resist */
     if (artefact_p(o_ptr) && percent_chance(60))

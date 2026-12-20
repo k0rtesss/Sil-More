@@ -2584,7 +2584,7 @@ static void player_polearm_switch_attack(void)
     if (!(f3 & TR3_POLEARM))
         return;
 
-    object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+    object_desc_log_phrase(o_name, sizeof(o_name), o_ptr, false, 0);
 
     for (int d = 0; d < 8; d++)
     {

@@ -794,6 +794,16 @@ void process_player(void)
 
                 /* Describe the object */
                 object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
+                if (streq(ui_language(), "cs"))
+                    item_inflect(o_name, sizeof(o_name), ui_language(), "accusative");
+                else if (streq(ui_language(), "nl"))
+                    item_inflect(o_name, sizeof(o_name), "nl", "subject");
+                else if (language_uses_nordic_articles(ui_language()))
+                    item_inflect(o_name, sizeof(o_name), ui_language(), "definite");
+                else if (streq(ui_language(), "fi"))
+                    item_inflect(o_name, sizeof(o_name), "fi", "nominative");
+                else if (streq(ui_language(), "hu"))
+                    hungarian_item_question_name(o_name, sizeof(o_name), "accusative");
                 strnfmt(out_val, sizeof(out_val), ui_text("Pick up %s? "), o_name);
             }
 
@@ -1390,7 +1400,7 @@ void process_player(void)
                     char o_short_name[OBJECT_DESC_LOG_SIZE];
                     char o_full_name[OBJECT_DESC_LOG_SIZE];
 
-                    object_desc(
+                    object_desc_log_phrase(
                         o_short_name, sizeof(o_short_name), o_ptr, false, 0);
                     object_aware(o_ptr);
                     object_known(o_ptr);

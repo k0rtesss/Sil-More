@@ -7,7 +7,7 @@ This mirrors the allocation-combining logic in `src/drop_system.c`:
   If an ego has no `A:` schedule, its `W:` rarity_percent is used at `W:` depth.
 - Combined schedule weights are computed as:
 
-    combined_rarity = (base_rarity * ego_rarity) // 100
+    combined_rarity = (base_rarity * ego_rarity + 99) // 100
 
 The output is a CSV with one row per valid pairing, including combined
 allocation schedule and combined stat ranges.
@@ -25,6 +25,17 @@ import sys
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Iterable, List, Optional, Sequence, Tuple
+
+from calc_artefact_difficulty import (
+    effective_dual_ego_schedule,
+    effective_special_schedule,
+    ego_combat_stat_variants,
+    ego_pval_range,
+    get_base_pd_max,
+    scalar_pval_flags,
+    schedule_max_depth_cap_py,
+    schedule_min_depth_py,
+)
 
 # Enable UTF-8/ANSI output on Windows consoles that support it.
 _USE_COLOR = True
@@ -64,7 +75,6 @@ ALIGNMENT_COLORS = {
     "evil": _red,
 }
 
-DROP_ALLOC_MAX = 8  # matches src/drop_system.c
 BASE_ALLOC_MAX = 4  # matches collect_kind_allocations()
 EGO_ALLOC_MAX = 4   # matches collect_ego_allocations()
 
@@ -220,123 +230,19 @@ def _sort_alloc_pairs(pairs: Sequence[AllocPair]) -> List[AllocPair]:
     return sorted(pairs, key=lambda p: p.depth)
 
 
-def _schedule_min_depth(depths: Sequence[int], fallback: int) -> int:
-    if not depths:
-        return fallback
-    min_depth = min(depths)
-    return min_depth if min_depth > 0 else fallback
+def _allocation_tuples(pairs: Sequence[AllocPair]) -> list[tuple[int, int]]:
+    return [(pair.depth, pair.rarity) for pair in pairs]
 
 
-def _schedule_max_depth_cap(depths: Sequence[int], rarities: Sequence[int]) -> int:
-    """Return -1 if all zero rarities; 0 if no cap; else the inclusive cap depth."""
-    last_positive = -1
-    for i, rarity in enumerate(rarities):
-        if rarity > 0:
-            last_positive = i
-
-    if last_positive < 0:
-        return -1
-
-    for i in range(last_positive + 1, len(rarities)):
-        if rarities[i] == 0:
-            return depths[i]
-
-    return 0
-
-
-def _rarity_from_schedule(
-    depths: Sequence[int],
-    rarities: Sequence[int],
-    depth: int,
-    default_rarity: int,
-) -> int:
-    if not depths:
-        return default_rarity
-
-    # Trailing zero-rarity entries are treated as max-depth markers.
-    end = len(rarities)
-    while end > 1 and rarities[end - 1] == 0:
-        end -= 1
-
-    rarity = rarities[0]
-    for i in range(1, end):
-        if depth >= depths[i]:
-            rarity = rarities[i]
-        else:
-            break
-    return rarity
-
-
-def _combine_allocations(
-    base_pairs: Sequence[AllocPair],
-    ego_pairs: Sequence[AllocPair],
-) -> List[AllocPair]:
-    """Combine base + ego allocation schedules (mirror combine_allocations() in C)."""
-    base_pairs = _sort_alloc_pairs(base_pairs)
-    ego_pairs = _sort_alloc_pairs(ego_pairs)
-
-    base_depths = [p.depth for p in base_pairs]
-    base_rarities = [p.rarity for p in base_pairs]
-    ego_depths = [p.depth for p in ego_pairs]
-    ego_rarities = [p.rarity for p in ego_pairs]
-
-    base_cap = _schedule_max_depth_cap(base_depths, base_rarities)
-    ego_cap = _schedule_max_depth_cap(ego_depths, ego_rarities)
-
-    combined_cap = 0
-    if base_cap > 0 and ego_cap > 0:
-        combined_cap = min(base_cap, ego_cap)
-    elif base_cap > 0:
-        combined_cap = base_cap
-    elif ego_cap > 0:
-        combined_cap = ego_cap
-
-    merged_depths: List[int] = []
-    for d in base_depths:
-        if combined_cap > 0 and d > combined_cap:
-            continue
-        if d not in merged_depths:
-            merged_depths.append(d)
-    for d in ego_depths:
-        if combined_cap > 0 and d > combined_cap:
-            continue
-        if d not in merged_depths:
-            merged_depths.append(d)
-
-    merged_depths.sort()
-
-    out: List[AllocPair] = []
-    last_rarity: Optional[int] = None
-    for d in merged_depths:
-        if combined_cap > 0 and d > combined_cap:
-            continue
-        base_r = _rarity_from_schedule(base_depths, base_rarities, d, default_rarity=1)
-        ego_r = _rarity_from_schedule(ego_depths, ego_rarities, d, default_rarity=1)
-        combined = (base_r * ego_r) // 100
-        combined = min(combined, 255)
-        if last_rarity is None or combined != last_rarity:
-            out.append(AllocPair(depth=d, rarity=combined))
-            last_rarity = combined
-
-    # Preserve inclusive max-depth cap marker.
-    if combined_cap > 0 and len(out) < DROP_ALLOC_MAX:
-        out.append(AllocPair(depth=combined_cap, rarity=0))
-
-    return out[:DROP_ALLOC_MAX]
-
-
-def _more_special_rarity_bonus(rarity: int) -> int:
-    if rarity <= 0:
-        return 0
-    rarity += 20
-    return min(rarity, 255)
-
-
-def _less_special_rarity_penalty(rarity: int) -> int:
-    if rarity <= 0:
-        return 0
-    rarity -= 20
-    return max(rarity, 0)
+def _affix_schedule(kind: ObjectKind, *egos: Ego) -> tuple[int, list[AllocPair], int]:
+    base = dict(vars(kind), alloc_pairs=_allocation_tuples(_base_schedule_for_kind(kind)))
+    affixes = [dict(vars(ego), depth=ego.level,
+                    alloc_pairs=_allocation_tuples(_ego_schedule_for_ego(ego))) for ego in egos]
+    if len(affixes) == 1:
+        depth, schedule, cap = effective_special_schedule(base, affixes[0])
+    else:
+        depth, schedule, cap = effective_dual_ego_schedule(base, *affixes)
+    return depth, [AllocPair(d, r) for d, r in schedule], cap
 
 
 def _pairs_to_str(pairs: Sequence[AllocPair]) -> str:
@@ -447,14 +353,6 @@ def _normalize_flag_token(token: str) -> str:
     return FLAG_ALIASES.get(normalized, normalized)
 
 
-def _smithing_step_from_ego_bonus(value: int) -> int:
-    if value > 0:
-        return 1
-    if value < 0:
-        return -1
-    return 0
-
-
 def _kind_allows_pval(kind: "ObjectKind") -> bool:
     if kind.pval != 0:
         return True
@@ -540,63 +438,34 @@ def _base_stat_range(kind: "ObjectKind") -> StatRange:
         dd_min=kind.dd,
         dd_max=kind.dd,
         pd_min=kind.pd,
-        pd_max=kind.pd,
+        pd_max=get_base_pd_max(vars(kind)),
         pval_allowed=_kind_allows_pval(kind),
     )
     return _normalize_stat_range(stats)
 
 
-def _single_ego_stat_range(kind: "ObjectKind", ego: "Ego") -> StatRange:
-    ego_pval_min_inc = ego.min_pval if ego.min_pval > 0 else (1 if ego.max_pval > 0 else 0)
-    stats = StatRange(
-        att_min=kind.att + _smithing_step_from_ego_bonus(ego.max_att),
-        att_max=kind.max_att + ego.max_att,
-        ds_min=kind.ds + _smithing_step_from_ego_bonus(ego.to_ds),
-        ds_max=kind.max_ds + ego.to_ds,
-        evn_min=kind.evn + _smithing_step_from_ego_bonus(ego.max_evn),
-        evn_max=kind.max_evn + ego.max_evn,
-        ps_min=kind.ps + _smithing_step_from_ego_bonus(ego.to_ps),
-        ps_max=kind.max_ps + ego.to_ps,
-        pval_min=kind.pval + ego_pval_min_inc,
-        pval_max=kind.max_pval + ego.max_pval,
-        dd_min=kind.dd + _smithing_step_from_ego_bonus(ego.to_dd),
-        dd_max=kind.dd + ego.to_dd,
-        pd_min=kind.pd + _smithing_step_from_ego_bonus(ego.to_pd),
-        pd_max=kind.pd + ego.to_pd,
-        pval_allowed=_kind_allows_pval(kind) or ego.max_pval > 0,
+def _ego_stat_range(kind: ObjectKind, *egos: Ego) -> StatRange:
+    att, ds, evn, ps, dd, pd = zip(*ego_combat_stat_variants(
+        vars(kind), *(vars(ego) for ego in egos)))
+    components = (kind, *egos)
+    scalar_flags = scalar_pval_flags(set().union(*(component.flags for component in components)))
+    pval_ranges = [
+        (component.min_pval, component.max_pval) if isinstance(component, Ego)
+        else (kind.pval, max(kind.pval, kind.max_pval))
+        for component in components
+        if not scalar_flags or scalar_flags & component.flags
+    ]
+    return StatRange(
+        att_min=min(att), att_max=max(att),
+        ds_min=min(ds), ds_max=max(ds),
+        evn_min=min(evn), evn_max=max(evn),
+        ps_min=min(ps), ps_max=max(ps),
+        pval_min=sum(lo for lo, _ in pval_ranges),
+        pval_max=sum(hi for _, hi in pval_ranges),
+        dd_min=min(dd), dd_max=max(dd),
+        pd_min=min(pd), pd_max=max(pd),
+        pval_allowed=_kind_allows_pval(kind) or any(lo != 0 or hi != 0 for lo, hi in pval_ranges),
     )
-    return _normalize_stat_range(stats)
-
-
-def _dual_ego_stat_range(kind: "ObjectKind", prefix: "Ego", suffix: "Ego") -> StatRange:
-    max_att_bonus = prefix.max_att + suffix.max_att
-    max_evn_bonus = prefix.max_evn + suffix.max_evn
-    to_dd_bonus = prefix.to_dd + suffix.to_dd
-    to_ds_bonus = prefix.to_ds + suffix.to_ds
-    to_pd_bonus = prefix.to_pd + suffix.to_pd
-    to_ps_bonus = prefix.to_ps + suffix.to_ps
-    max_pval_bonus = prefix.max_pval + suffix.max_pval
-    prefix_pval_min_inc = prefix.min_pval if prefix.min_pval > 0 else (1 if prefix.max_pval > 0 else 0)
-    suffix_pval_min_inc = suffix.min_pval if suffix.min_pval > 0 else (1 if suffix.max_pval > 0 else 0)
-
-    stats = StatRange(
-        att_min=kind.att + _smithing_step_from_ego_bonus(prefix.max_att) + _smithing_step_from_ego_bonus(suffix.max_att),
-        att_max=kind.max_att + max_att_bonus,
-        ds_min=kind.ds + _smithing_step_from_ego_bonus(prefix.to_ds) + _smithing_step_from_ego_bonus(suffix.to_ds),
-        ds_max=kind.max_ds + to_ds_bonus,
-        evn_min=kind.evn + _smithing_step_from_ego_bonus(prefix.max_evn) + _smithing_step_from_ego_bonus(suffix.max_evn),
-        evn_max=kind.max_evn + max_evn_bonus,
-        ps_min=kind.ps + _smithing_step_from_ego_bonus(prefix.to_ps) + _smithing_step_from_ego_bonus(suffix.to_ps),
-        ps_max=kind.max_ps + to_ps_bonus,
-        pval_min=kind.pval + prefix_pval_min_inc + suffix_pval_min_inc,
-        pval_max=kind.max_pval + max_pval_bonus,
-        dd_min=kind.dd + _smithing_step_from_ego_bonus(prefix.to_dd) + _smithing_step_from_ego_bonus(suffix.to_dd),
-        dd_max=kind.dd + to_dd_bonus,
-        pd_min=kind.pd + _smithing_step_from_ego_bonus(prefix.to_pd) + _smithing_step_from_ego_bonus(suffix.to_pd),
-        pd_max=kind.pd + to_pd_bonus,
-        pval_allowed=_kind_allows_pval(kind) or max_pval_bonus > 0,
-    )
-    return _normalize_stat_range(stats)
 
 
 def _stats_row_fields(stats: StatRange) -> dict[str, object]:
@@ -631,56 +500,20 @@ def _token_delta_sign(flags: Iterable[str], token: str) -> int:
     return 1 if token in normalized_flags else 0
 
 
-def _component_default_bonus(component: object, token: str, pval: int) -> int:
-    overrides = getattr(component, "bonus_overrides", {})
-    if token in overrides:
-        return int(overrides[token])
-    return _token_delta_sign(getattr(component, "flags", set()), token) * pval
-
-
-def _item_bonus_at_base_pval(
-    kind: ObjectKind,
-    extra_components: Sequence[object],
-    token: str,
-) -> int:
-    bonus = _component_default_bonus(kind, token, kind.pval)
-
-    for component in extra_components:
-        sign = _token_delta_sign(getattr(component, "flags", set()), token)
-        overrides = getattr(component, "bonus_overrides", {})
-        explicit = int(overrides.get(token, 0))
-
-        if sign != 0:
-            if bonus == 0:
-                bonus = sign * kind.pval
-            bonus += explicit
-        elif explicit != 0:
-            bonus += explicit
-
-    return bonus
-
-
-def _combined_delta_sign(kind: ObjectKind, extra_components: Sequence[object], token: str) -> int:
-    combined_flags = set(kind.flags)
-    for component in extra_components:
-        combined_flags.update(getattr(component, "flags", set()))
-    return _token_delta_sign(combined_flags, token)
-
-
-def _bonus_range_for_item(
-    kind: ObjectKind,
-    stats: StatRange,
-    components: Sequence[object],
-    token: str,
-) -> tuple[int, int]:
-    base_bonus = _item_bonus_at_base_pval(kind, components[1:], token)
-    if not stats.pval_allowed:
-        return base_bonus, base_bonus
-
-    sign = _combined_delta_sign(kind, components[1:], token)
-    low = base_bonus + sign * (stats.pval_min - kind.pval)
-    high = base_bonus + sign * (stats.pval_max - kind.pval)
-    return min(low, high), max(low, high)
+def _bonus_range_for_item(components: Sequence[ObjectKind | Ego], token: str) -> tuple[int, int]:
+    low = high = 0
+    for component in components:
+        if token in component.bonus_overrides:
+            value = component.bonus_overrides[token]
+            lo, hi = value if isinstance(value, tuple) else (value, value)
+        else:
+            sign = _token_delta_sign(component.flags, token)
+            minimum = component.min_pval if isinstance(component, Ego) else component.pval
+            maximum = max(minimum, component.max_pval)
+            lo, hi = sorted((sign * minimum, sign * maximum))
+        low += lo
+        high += hi
+    return low, high
 
 
 def _range_diff(base_range: tuple[int, int], current_range: tuple[int, int]) -> tuple[int, int]:
@@ -725,14 +558,6 @@ def _format_prefixed_delta(minimum: int, maximum: int, prefix: str = "", suffix:
 
 def _format_dice_range(dd_min: int, dd_max: int, ds_min: int, ds_max: int) -> str:
     return f"{_format_unsigned_range(dd_min, dd_max)}d{_format_unsigned_range(ds_min, ds_max)}"
-
-
-def _damage_sides_range(
-    kind: ObjectKind,
-    stats: StatRange,
-    components: Sequence[object],
-) -> tuple[int, int]:
-    return _bonus_range_for_item(kind, stats, components, "DAMAGE_SIDES")
 
 
 def _visible_binary_flags(flags: Iterable[str]) -> list[str]:
@@ -786,9 +611,9 @@ def _abilities_to_str(components: Sequence[object], ability_names: dict[AbilityR
     return "|".join(_format_ability_parts(counts, order, ability_names))
 
 
-def _absolute_combat_summary(kind: ObjectKind, stats: StatRange, components: Sequence[object]) -> list[str]:
+def _absolute_combat_summary(stats: StatRange, components: Sequence[ObjectKind | Ego]) -> list[str]:
     summary_parts: list[str] = []
-    damage_bonus = _damage_sides_range(kind, stats, components)
+    damage_bonus = _bonus_range_for_item(components, "DAMAGE_SIDES")
     effective_ds_min = stats.ds_min + damage_bonus[0]
     effective_ds_max = stats.ds_max + damage_bonus[1]
 
@@ -824,11 +649,10 @@ def _absolute_combat_summary(kind: ObjectKind, stats: StatRange, components: Seq
 
 
 def _delta_combat_summary(
-    kind: ObjectKind,
     base_stats: StatRange,
     current_stats: StatRange,
-    base_components: Sequence[object],
-    current_components: Sequence[object],
+    base_components: Sequence[ObjectKind | Ego],
+    current_components: Sequence[ObjectKind | Ego],
 ) -> list[str]:
     summary_parts: list[str] = []
 
@@ -840,14 +664,10 @@ def _delta_combat_summary(
         (base_stats.dd_min, base_stats.dd_max),
         (current_stats.dd_min, current_stats.dd_max),
     )
-    base_ds_range = (
-        base_stats.ds_min + _damage_sides_range(kind, base_stats, base_components)[0],
-        base_stats.ds_max + _damage_sides_range(kind, base_stats, base_components)[1],
-    )
-    current_ds_range = (
-        current_stats.ds_min + _damage_sides_range(kind, current_stats, current_components)[0],
-        current_stats.ds_max + _damage_sides_range(kind, current_stats, current_components)[1],
-    )
+    base_ds_lo, base_ds_hi = _bonus_range_for_item(base_components, "DAMAGE_SIDES")
+    current_ds_lo, current_ds_hi = _bonus_range_for_item(current_components, "DAMAGE_SIDES")
+    base_ds_range = (base_stats.ds_min + base_ds_lo, base_stats.ds_max + base_ds_hi)
+    current_ds_range = (current_stats.ds_min + current_ds_lo, current_stats.ds_max + current_ds_hi)
     ds_delta = _range_diff(base_ds_range, current_ds_range)
 
     weapon_parts: list[str] = []
@@ -894,11 +714,11 @@ def _format_named_bonus(token: str, bonus_range: tuple[int, int]) -> str:
 
 
 def _base_summary(kind: ObjectKind, stats: StatRange, ability_names: dict[AbilityRef, str]) -> str:
-    components: Sequence[object] = (kind,)
-    parts = _absolute_combat_summary(kind, stats, components)
+    components: Sequence[ObjectKind | Ego] = (kind,)
+    parts = _absolute_combat_summary(stats, components)
 
     for token in (*STAT_BONUS_TOKENS, *SKILL_BONUS_TOKENS, "TUNNEL"):
-        bonus_range = _bonus_range_for_item(kind, stats, components, token)
+        bonus_range = _bonus_range_for_item(components, token)
         if _is_zero_range(bonus_range):
             continue
         parts.append(_format_named_bonus(token, bonus_range))
@@ -912,18 +732,16 @@ def _base_summary(kind: ObjectKind, stats: StatRange, ability_names: dict[Abilit
 def _delta_summary(
     kind: ObjectKind,
     stats: StatRange,
-    extra_components: Sequence[object],
+    extra_components: Sequence[Ego],
     ability_names: dict[AbilityRef, str],
 ) -> str:
     base_stats = _base_stat_range(kind)
-    base_components: Sequence[object] = (kind,)
-    current_components: Sequence[object] = (kind, *extra_components)
-    parts = _delta_combat_summary(kind, base_stats, stats, base_components, current_components)
+    base_components: Sequence[ObjectKind | Ego] = (kind,)
+    current_components: Sequence[ObjectKind | Ego] = (kind, *extra_components)
+    parts = _delta_combat_summary(base_stats, stats, base_components, current_components)
 
     for token in (*STAT_BONUS_TOKENS, *SKILL_BONUS_TOKENS, "TUNNEL"):
-        base_bonus = _bonus_range_for_item(kind, base_stats, base_components, token)
-        current_bonus = _bonus_range_for_item(kind, stats, current_components, token)
-        delta = _range_diff(base_bonus, current_bonus)
+        delta = _bonus_range_for_item(extra_components, token)
         if _is_zero_range(delta):
             continue
         parts.append(_format_named_bonus(token, delta))
@@ -989,7 +807,7 @@ class ObjectKind:
     max_pval: int = 0
     alloc_pairs: List[AllocPair] = field(default_factory=list)
     flags: set[str] = field(default_factory=set)
-    bonus_overrides: dict[str, int] = field(default_factory=dict)
+    bonus_overrides: dict[str, int | tuple[int, int]] = field(default_factory=dict)
     abilities: List[AbilityRef] = field(default_factory=list)
 
     @property
@@ -1023,7 +841,7 @@ class Ego:
     tval_ranges: List[Tuple[int, int, int]] = field(default_factory=list)  # (tval, min_sval, max_sval)
     alloc_pairs: List[AllocPair] = field(default_factory=list)
     flags: set[str] = field(default_factory=set)
-    bonus_overrides: dict[str, int] = field(default_factory=dict)
+    bonus_overrides: dict[str, int | tuple[int, int]] = field(default_factory=dict)
     abilities: List[AbilityRef] = field(default_factory=list)
 
     @property
@@ -1230,10 +1048,8 @@ def parse_special_txt(path: str) -> List[Ego]:
                     current.to_ps = _parse_int(parts[5], current.to_ps)
                 if len(parts) >= 7:
                     current.max_pval = _parse_int(parts[6], current.max_pval)
-                if len(parts) >= 8:
-                    current.min_pval = _parse_int(parts[7], current.min_pval)
-                if current.max_pval > 0 and current.min_pval == 0:
-                    current.min_pval = 1
+                minimum = int(parts[7]) if len(parts) >= 8 and parts[7] else None
+                current.min_pval, current.max_pval = ego_pval_range(current.max_pval, minimum)
                 continue
 
             if line.startswith("T:"):
@@ -1261,10 +1077,14 @@ def parse_special_txt(path: str) -> List[Ego]:
                 continue
 
             if line.startswith("M:"):
-                parts = [p.strip() for p in line[2:].split(":", 1)]
-                if len(parts) == 2:
+                parts = [p.strip() for p in line[2:].split(":")]
+                if len(parts) >= 2:
                     token = _normalize_bonus_token(parts[0])
-                    current.bonus_overrides[token] = _parse_int(parts[1], 0)
+                    values = [int(value) for value in parts[1:3]]
+                    if token.startswith("NEG_"):
+                        token = token.removeprefix("NEG_")
+                        values = [-abs(value) for value in values]
+                    current.bonus_overrides[token] = tuple(sorted(values)) if len(values) == 2 else values[0]
                 continue
 
     if current is not None:
@@ -1290,12 +1110,6 @@ def _ego_schedule_for_ego(ego: Ego) -> List[AllocPair]:
 
 def _schedule_has_positive_spawn(pairs: Sequence[AllocPair]) -> bool:
     return any(p.rarity > 0 for p in pairs)
-
-
-def _ensure_visible_schedule(pairs: Sequence[AllocPair], fallback_depth: int) -> List[AllocPair]:
-    if pairs:
-        return list(pairs)
-    return [AllocPair(depth=max(1, fallback_depth), rarity=0)]
 
 
 def _has_alignment_conflict(*flag_sets: Iterable[str]) -> bool:
@@ -1464,13 +1278,9 @@ def main() -> None:
         stat_range = _base_stat_range(kind)
         base_summary = _base_summary(kind, stat_range, ability_names)
 
-        base_min = _schedule_min_depth([p.depth for p in base_pairs_orig], fallback=max(kind.level, 1))
-        min_depth = max(1, base_min)
-
-        base_depths = [p.depth for p in base_pairs_orig]
-        base_rarities = [p.rarity for p in base_pairs_orig]
-        rarity_cap = _schedule_max_depth_cap(base_depths, base_rarities)
-        max_depth = rarity_cap if rarity_cap > 0 else 0
+        base_allocations = _allocation_tuples(base_pairs_orig)
+        min_depth = schedule_min_depth_py(base_allocations, max(kind.level, 1))
+        max_depth = max(0, schedule_max_depth_cap_py(base_allocations))
 
         rows.append(
             {
@@ -1517,30 +1327,11 @@ def main() -> None:
                 continue
 
             ego_pairs = _ego_schedule_for_ego(ego)
-            stat_range = _single_ego_stat_range(kind, ego)
+            stat_range = _ego_stat_range(kind, ego)
             delta_summary = _delta_summary(kind, stat_range, (ego,), ability_names)
 
-            # Apply MORE_SPECIAL / LESS_SPECIAL modifiers to the *base* schedule when combining single egos.
-            base_pairs = list(base_pairs_orig)
-            if kind.more_special:
-                base_pairs = [AllocPair(p.depth, _more_special_rarity_bonus(p.rarity)) for p in base_pairs]
-            if kind.less_special:
-                base_pairs = [AllocPair(p.depth, _less_special_rarity_penalty(p.rarity)) for p in base_pairs]
-
-            base_min = _schedule_min_depth([p.depth for p in base_pairs_orig], fallback=max(kind.level, 1))
-            ego_min = _schedule_min_depth([p.depth for p in ego_pairs], fallback=max(ego.level, 1))
-            min_depth = max(1, base_min, ego_min)
-            combined_pairs = _combine_allocations(base_pairs, ego_pairs)
-            combined_pairs = _ensure_visible_schedule(combined_pairs, min_depth)
+            min_depth, combined_pairs, max_depth = _affix_schedule(kind, ego)
             spawnable = _schedule_has_positive_spawn(combined_pairs)
-
-            combined_depths = [p.depth for p in combined_pairs]
-            combined_rarities = [p.rarity for p in combined_pairs]
-            rarity_cap = _schedule_max_depth_cap(combined_depths, combined_rarities)
-
-            max_depth = ego.max_level if ego.max_level and ego.max_level > 0 else 0
-            if rarity_cap > 0 and (max_depth == 0 or rarity_cap < max_depth):
-                max_depth = rarity_cap
 
             rows.append(
                 {
@@ -1589,10 +1380,6 @@ def main() -> None:
                     continue
 
                 prefix_pairs = _ego_schedule_for_ego(prefix_ego)
-                tmp_pairs = _combine_allocations(base_pairs_orig, prefix_pairs)
-                if not tmp_pairs:
-                    continue
-
                 for suffix_ego in suffixes:
                     if args.exclude_no_prefix_combos and suffix_ego.forbids_prefix_combo:
                         continue
@@ -1606,28 +1393,11 @@ def main() -> None:
                         continue
 
                     suffix_pairs = _ego_schedule_for_ego(suffix_ego)
-                    stat_range = _dual_ego_stat_range(kind, prefix_ego, suffix_ego)
+                    stat_range = _ego_stat_range(kind, prefix_ego, suffix_ego)
                     delta_summary = _delta_summary(kind, stat_range, (prefix_ego, suffix_ego), ability_names)
 
-                    base_min = _schedule_min_depth([p.depth for p in base_pairs_orig], fallback=max(kind.level, 1))
-                    p_min = _schedule_min_depth([p.depth for p in prefix_pairs], fallback=max(prefix_ego.level, 1))
-                    s_min = _schedule_min_depth([p.depth for p in suffix_pairs], fallback=max(suffix_ego.level, 1))
-                    min_depth = max(1, base_min, p_min, s_min)
-                    combined_pairs = _combine_allocations(tmp_pairs, suffix_pairs)
-                    combined_pairs = _ensure_visible_schedule(combined_pairs, min_depth)
+                    min_depth, combined_pairs, max_depth = _affix_schedule(kind, prefix_ego, suffix_ego)
                     spawnable = _schedule_has_positive_spawn(combined_pairs)
-
-                    combined_depths = [p.depth for p in combined_pairs]
-                    combined_rarities = [p.rarity for p in combined_pairs]
-                    rarity_cap = _schedule_max_depth_cap(combined_depths, combined_rarities)
-
-                    max_depth = 0
-                    if prefix_ego.max_level and prefix_ego.max_level > 0:
-                        max_depth = prefix_ego.max_level
-                    if suffix_ego.max_level and suffix_ego.max_level > 0:
-                        max_depth = suffix_ego.max_level if max_depth == 0 else min(max_depth, suffix_ego.max_level)
-                    if rarity_cap > 0 and (max_depth == 0 or rarity_cap < max_depth):
-                        max_depth = rarity_cap
 
                     rows.append(
                         {

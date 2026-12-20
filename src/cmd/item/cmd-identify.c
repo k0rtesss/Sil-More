@@ -602,111 +602,111 @@ extern void ident_resist(u32b flag)
         if (!object_known_p(o_ptr))
         {
             /* Short, pre-identification object description */
-            object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
+            object_desc_log_phrase(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
 
             if ((flag == TR2_RES_COLD) && (f2 & (TR2_RES_COLD)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s partly protects you from the chill."),
                     o_short_name);
             }
             else if ((flag == TR2_RES_FIRE) && (f2 & (TR2_RES_FIRE)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s partly protects you from the flame."),
                     o_short_name);
             }
             else if ((flag == TR2_RES_POIS) && (f2 & (TR2_RES_POIS)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s partly protects you from the poison."),
                     o_short_name);
             }
             else if ((flag == TR2_RES_BLEED) && (f2 & (TR2_RES_BLEED)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your bleeding is slowed by your %s."), o_short_name);
             }
             else if ((flag == TR2_RES_COLD) && (f2 & (TR2_VUL_COLD)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s intensifies the chill."), o_short_name);
             }
             else if ((flag == TR2_RES_FIRE) && (f2 & (TR2_VUL_FIRE)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s intensifies the flame."), o_short_name);
             }
             else if ((flag == TR2_RES_POIS) && (f2 & (TR2_VUL_POIS)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s intensifies the poison."), o_short_name);
             }
             else if ((flag == TR2_RES_FEAR) && (f2 & (TR2_RES_FEAR)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s fills you with courage."), o_short_name);
             }
             else if ((flag == TR2_RES_BLIND) && (f2 & (TR2_RES_BLIND)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s protects your sight."), o_short_name);
             }
             else if ((flag == TR2_RES_HALLU) && (f2 & (TR2_RES_HALLU)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s protects your sight."), o_short_name);
             }
             else if ((flag == TR2_RES_CONFU) && (f2 & (TR2_RES_CONFU)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s fills you with calm."), o_short_name);
             }
             else if ((flag == TR2_RES_STUN) && (f2 & (TR2_RES_STUN)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s fills you with calm."), o_short_name);
             }
             else if ((flag == TR2_FREE_ACT) && (f2 & (TR2_FREE_ACT)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s glows softly."), o_short_name);
             }
             else if ((flag == TR2_SUST_STR) && (f2 & (TR2_SUST_STR)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s sustains your strength."), o_short_name);
             }
             else if ((flag == TR2_SUST_DEX) && (f2 & (TR2_SUST_DEX)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s sustains your dexterity."), o_short_name);
             }
             else if ((flag == TR2_SUST_CON) && (f2 & (TR2_SUST_CON)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s sustains your constitution."), o_short_name);
             }
             else if ((flag == TR2_SUST_GRA) && (f2 & (TR2_SUST_GRA)))
             {
                 notice = true;
-                strnfmt(effect_string, sizeof(effect_string),
+                log_format(effect_string, sizeof(effect_string),
                     log_text("Your %s sustains your grace."), o_short_name);
             }
         }
@@ -796,7 +796,7 @@ extern void ident_passive(void)
         if (notice)
         {
             /* Short, pre-identification object description */
-            object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
+            object_desc_log_phrase(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
 
             /* Print the messages */
             msg_print(effect_string);
@@ -863,10 +863,13 @@ extern void ident_see_invisible(const monster_type* m_ptr)
         if (notice)
         {
             /* Get the monster name */
-            monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+            monster_desc(m_name, sizeof(m_name), m_ptr,
+                (streq(log_language(), "de") || streq(log_language(), "tr")
+                    || streq(log_language(), "hu") || language_is_west_slavic(log_language()))
+                    ? MDESC_OBJE : 0);
 
             /* Short, pre-identification object description */
-            object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
+            object_desc_log_phrase(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
 
             /* Print the messages */
             msg_format("You notice that you can see %s very clearly.", m_name);
@@ -932,7 +935,7 @@ extern void ident_haunted(void)
         if (notice)
         {
             /* Short, pre-identification object description */
-            object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
+            object_desc_log_phrase(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
 
             /* Print the messages */
             msg_print("You notice that wraiths are being drawn to you.");
@@ -1002,7 +1005,7 @@ void ident_hunger(void)
         if (notice)
         {
             /* Short, pre-identification object description */
-            object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
+            object_desc_log_phrase(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
 
             /* Print the messages */
             if (f2 & (TR2_HUNGER))
@@ -1083,7 +1086,7 @@ extern void ident_f2(u32b flag, object_type* supplied_object)
     if (notice && o_ptr)
     {
         /* Short, pre-identification object description */
-        object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
+        object_desc_log_phrase(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
 
         if (object_uses_smithing_difficulty(o_ptr))
         {
@@ -1152,7 +1155,7 @@ extern void ident_f3(u32b flag, object_type* supplied_object)
     if (notice && o_ptr)
     {
         /* Short, pre-identification object description */
-        object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
+        object_desc_log_phrase(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
 
         if (object_uses_smithing_difficulty(o_ptr))
         {

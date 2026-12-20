@@ -2260,8 +2260,8 @@ bool do_cmd_move_item_to_storage_exchange(int item, byte target_storage,
         incoming_move.pickup_slot = -1;
     }
 
-    object_desc(incoming_name, sizeof(incoming_name), &incoming_move, true, 3);
-    object_desc(outgoing_name, sizeof(outgoing_name), outgoing, true, 3);
+    object_desc_log_phrase(incoming_name, sizeof(incoming_name), &incoming_move, true, 3);
+    object_desc_log_phrase(outgoing_name, sizeof(outgoing_name), outgoing, true, 3);
 
     /* A storage exchange can move part of an incoming stack.  The old
      * whole-entry swap was unable to use a 0.3 qt Harness dagger to make room
@@ -3271,7 +3271,7 @@ static void report_cursed_equipped_item(int slot, bool moving)
     char english[1536];
     char localized[1536];
     strnfmt(english, sizeof(english), fmt, name, use);
-    strnfmt(localized, sizeof(localized), localized_fmt, name, log_text(use));
+    log_format(localized, sizeof(localized), localized_fmt, name, log_text(use));
     msg_print_localized(english, localized);
 }
 
@@ -4383,7 +4383,7 @@ void do_cmd_wield(object_type* default_o_ptr, int default_item)
     if (weapon_less_effective)
     {
         /* Describe it */
-        object_desc(o_name, sizeof(o_name), &inventory[INVEN_WIELD], false, 0);
+        object_desc_log_phrase(o_name, sizeof(o_name), &inventory[INVEN_WIELD], false, 0);
 
         /* Message */
         msg_format(
@@ -5023,7 +5023,7 @@ void do_cmd_takeoff(object_type* default_o_ptr, int default_item)
         char o_name[OBJECT_DESC_LOG_SIZE];
 
         /* Describe it */
-        object_desc(o_name, sizeof(o_name), &inventory[INVEN_WIELD], false, 0);
+        object_desc_log_phrase(o_name, sizeof(o_name), &inventory[INVEN_WIELD], false, 0);
 
         /* Message */
         msg_format("You can now wield your %s more effectively.", o_name);
@@ -5053,13 +5053,30 @@ bool confirm_drop_item_amount(const object_type* o_ptr, int amt)
 
     object_copy(&prompt_obj, o_ptr);
     prompt_obj.number = amt;
-    /* A Bulgarian count form needs its numeral, including in the
-     * equipment browser and when the item and UI languages differ. */
-    bool count = amt > 1
-        && (streq(item_language(), "bg") || streq(ui_language(), "bg"));
+    /* Show the selected quantity, including when the item and UI
+     * languages differ. Only decline a noun in its own language. */
+    bool czech = streq(ui_language(), "cs");
+    bool count = amt > 1 && (czech || language_uses_nordic_articles(ui_language()) || streq(ui_language(), "fi")
+        || streq(ui_language(), "hu") || streq(ui_language(), "nl") || streq(item_language(), "bg")
+        || streq(ui_language(), "bg") || streq(ui_language(), "ro"));
     object_desc(prompt_name, sizeof(prompt_name), &prompt_obj, count, 0);
-    item_sentence_case(prompt_name, sizeof(prompt_name), ui_language());
-    strnfmt(prompt, sizeof(prompt), ui_text("Drop %s? "), prompt_name);
+    if (czech && streq(item_language(), ui_language())
+        && (count || item_inflect(prompt_name, sizeof(prompt_name), ui_language(), "accusative")))
+        strnfmt(prompt, sizeof(prompt), "%s %s? ", ui_text("Drop"), prompt_name);
+    else
+    {
+        if (streq(ui_language(), "nl"))
+            item_inflect(prompt_name, sizeof(prompt_name), "nl", "subject");
+        else if (language_uses_nordic_articles(ui_language()) || streq(ui_language(), "ro"))
+            item_inflect(prompt_name, sizeof(prompt_name), ui_language(), "definite");
+        else if (streq(ui_language(), "fi"))
+            item_inflect(prompt_name, sizeof(prompt_name), "fi", "nominative");
+        else if (streq(ui_language(), "hu"))
+            hungarian_item_question_name(prompt_name, sizeof(prompt_name), "accusative");
+        else
+            item_sentence_case(prompt_name, sizeof(prompt_name), ui_language());
+        strnfmt(prompt, sizeof(prompt), ui_text("Drop %s? "), prompt_name);
+    }
     return get_check(prompt);
 }
 
@@ -5090,7 +5107,9 @@ bool do_cmd_drop_item_by_index_confirm(int item, bool confirm)
         o_ptr = player_quiver_arrow_object(item);
         if (!o_ptr || !o_ptr->k_idx)
             return false;
-        object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+        object_desc(o_name, sizeof(o_name), o_ptr, streq(ui_language(), "fi"), 0);
+        if (streq(ui_language(), "hu"))
+            hungarian_item_question_name(o_name, sizeof(o_name), "bare_accusative");
         strnfmt(quantity_prompt, sizeof(quantity_prompt),
             ui_text("Drop how many %s? "), o_name);
         amt = get_quantity_action(quantity_prompt, "Drop", o_ptr->number);
@@ -5131,7 +5150,9 @@ bool do_cmd_drop_item_by_index_confirm(int item, bool confirm)
     }
     else
     {
-        object_desc(o_name, sizeof(o_name), o_ptr, false, 0);
+        object_desc(o_name, sizeof(o_name), o_ptr, streq(ui_language(), "fi"), 0);
+        if (streq(ui_language(), "hu"))
+            hungarian_item_question_name(o_name, sizeof(o_name), "bare_accusative");
         strnfmt(quantity_prompt, sizeof(quantity_prompt), ui_text("Drop how many %s? "),
             o_name);
         amt = get_quantity_action(quantity_prompt, "Drop", o_ptr->number);
@@ -5245,7 +5266,7 @@ void shatter_weapon(int silnum)
     }
 
     /* Get the basic name of the object */
-    object_desc(w_name, sizeof(w_name), w_ptr, false, 0);
+    object_desc_log_phrase(w_name, sizeof(w_name), w_ptr, false, 0);
 
     if (silnum == 2)
         msg_print(
@@ -5703,6 +5724,10 @@ bool do_cmd_delete_item_by_index(int item)
     char quantity_name[OBJECT_DESC_LOG_SIZE];
     char quantity_prompt[1024];
     char prompt[1024];
+    bool finnish = streq(ui_language(), "fi");
+    bool hungarian = streq(ui_language(), "hu");
+    bool show_count = finnish || hungarian || streq(ui_language(), "cs") || streq(ui_language(), "ro")
+        || language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl");
 
     if ((item >= QUIVER_INDEX && item < QUIVER_INDEX_END)
         || (item >= 0 && item < INVEN_TOTAL
@@ -5712,7 +5737,8 @@ bool do_cmd_delete_item_by_index(int item)
         if (!o_ptr || !o_ptr->k_idx)
             return false;
 
-        object_desc(quantity_name, sizeof(quantity_name), o_ptr, false, 0);
+        object_desc(quantity_name, sizeof(quantity_name), o_ptr, finnish, 0);
+        if (hungarian) hungarian_item_question_name(quantity_name, sizeof(quantity_name), "bare_accusative");
         strnfmt(quantity_prompt, sizeof(quantity_prompt),
             ui_text("Delete how many %s? "), quantity_name);
         amt = get_quantity_action(quantity_prompt, ui_text("Delete"), o_ptr->number);
@@ -5722,9 +5748,12 @@ bool do_cmd_delete_item_by_index(int item)
         old_number = o_ptr->number;
         o_ptr->number = amt;
         object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
-        object_desc(prompt_name, sizeof(prompt_name), o_ptr, false, 0);
+        object_desc(prompt_name, sizeof(prompt_name), o_ptr, show_count && amt > 1, 0);
         o_ptr->number = old_number;
 
+        if (finnish) item_inflect(prompt_name, sizeof(prompt_name), "fi", "nominative");
+        if (streq(ui_language(), "ro")) item_inflect(prompt_name, sizeof(prompt_name), "ro", "definite");
+        if (hungarian) hungarian_item_question_name(prompt_name, sizeof(prompt_name), "accusative");
         strnfmt(prompt, sizeof(prompt), ui_text("Do you really want to DELETE %s? "),
             prompt_name);
         if (!get_check(prompt))
@@ -5771,9 +5800,10 @@ bool do_cmd_delete_item_by_index(int item)
     {
         if (item < 0)
             object_desc_floor(quantity_name, sizeof(quantity_name), o_ptr,
-                false, 0);
+                finnish, 0);
         else
-            object_desc(quantity_name, sizeof(quantity_name), o_ptr, false, 0);
+            object_desc(quantity_name, sizeof(quantity_name), o_ptr, finnish, 0);
+        if (hungarian) hungarian_item_question_name(quantity_name, sizeof(quantity_name), "bare_accusative");
         strnfmt(quantity_prompt, sizeof(quantity_prompt),
             ui_text("Delete how many %s? "), quantity_name);
         amt = get_quantity_action(quantity_prompt, ui_text("Delete"), o_ptr->number);
@@ -5805,17 +5835,20 @@ bool do_cmd_delete_item_by_index(int item)
     if (item < 0)
     {
         object_desc_floor(o_name, sizeof(o_name), o_ptr, true, 3);
-        object_desc_floor(prompt_name, sizeof(prompt_name), o_ptr, false, 0);
+        object_desc_floor(prompt_name, sizeof(prompt_name), o_ptr, show_count && amt > 1, 0);
     }
     else
     {
         object_desc(o_name, sizeof(o_name), o_ptr, true, 3);
-        object_desc(prompt_name, sizeof(prompt_name), o_ptr, false, 0);
+        object_desc(prompt_name, sizeof(prompt_name), o_ptr, show_count && amt > 1, 0);
     }
 
     /*reverse the hack*/
     o_ptr->number = old_number;
 
+    if (finnish) item_inflect(prompt_name, sizeof(prompt_name), "fi", "nominative");
+    if (streq(ui_language(), "ro")) item_inflect(prompt_name, sizeof(prompt_name), "ro", "definite");
+    if (hungarian) hungarian_item_question_name(prompt_name, sizeof(prompt_name), "accusative");
     strnfmt(prompt, sizeof(prompt), ui_text("Do you really want to DELETE %s? "),
         prompt_name);
     if (!player_pack_action_completing(PLAYER_PACK_ACTION_DELETE)

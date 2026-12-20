@@ -13,7 +13,11 @@ static cptr recall_comma(void)
 static bool recall_omits_subject(void)
 {
     return language_is_cjk(ui_language()) || streq(ui_language(), "uk")
-        || streq(ui_language(), "bg");
+        || streq(ui_language(), "bg") || language_uses_nordic_articles(ui_language()) || streq(ui_language(), "it")
+        || streq(ui_language(), "fi") || streq(ui_language(), "hu")
+        || language_is_west_slavic(ui_language())
+        || streq(ui_language(), "nl") || streq(ui_language(), "ro")
+        || streq(ui_language(), "pt") || streq(ui_language(), "tr");
 }
 
 static cptr recall_subject(int msex)
@@ -520,7 +524,10 @@ void describe_monster_attack(
         {
             /* An effect takes a verb, unlike the noun after "resistance to".
              * Some languages also put the connector after the effect. */
-            text_out_c(TERM_L_RED, format(ui_text(" to %s"), ui_text(q)));
+            /* A plain hit already expresses the damage in the Romanian
+             * verb. Keep the attack rating and dice even in that case. */
+            if (effect != RBE_HURT || !streq(ui_language(), "ro"))
+                text_out_c(TERM_L_RED, format(ui_text(" to %s"), ui_text(q)));
 
             /* Describe damage (if known) */
             if ((know_damage(l_ptr, m)) || lore_knows_lament_stats(l_ptr)
@@ -940,18 +947,21 @@ void describe_monster_abilities(int r_idx, const monster_lore* l_ptr,
         text_out(ui_sentence_end());
     }
 
-    /* Collect non-effects */
+    /* List effect names after the immunity label, keeping the adjectives
+     * used for a monster's current status separate. */
+    bool effect_names = language_uses_nordic_articles(ui_language()) || streq(ui_language(), "fi")
+        || streq(ui_language(), "hu") || streq(ui_language(), "nl");
     vn = 0;
     if (l_ptr->flags3 & RF3_NO_SLOW)
-        vp[vn++] = "slowed";
+        vp[vn++] = effect_names ? "slowing" : "slowed";
     if (l_ptr->flags3 & RF3_NO_STUN)
-        vp[vn++] = "stunned";
+        vp[vn++] = effect_names ? "stunning" : "stunned";
     if (l_ptr->flags3 & RF3_NO_FEAR)
-        vp[vn++] = "frightened";
+        vp[vn++] = effect_names ? "fear" : "frightened";
     if (l_ptr->flags3 & RF3_NO_CONF)
-        vp[vn++] = "confused";
+        vp[vn++] = effect_names ? "confusion" : "confused";
     if (l_ptr->flags3 & RF3_NO_SLEEP)
-        vp[vn++] = "put to sleep";
+        vp[vn++] = effect_names ? "sleep" : "put to sleep";
 
     /* Describe non-effects */
     if (vn && !compact)
@@ -1085,6 +1095,20 @@ static cptr compact_blow_effect(int effect)
     }
 }
 
+/* A table lists nouns, whereas the full account can require infinitives
+ * after "can". Fall back to the common label if the two forms coincide. */
+static cptr compact_blow_text(cptr english)
+{
+    if (streq(ui_language(), "ro"))
+    {
+        char key[96];
+        strnfmt(key, sizeof(key), "%s (compact attack)", english);
+        cptr noun = ui_text(key);
+        if (noun != key) return noun;
+    }
+    return ui_text(english);
+}
+
 void describe_monster_compact(int r_idx, const monster_lore* lore,
     const monster_type* live)
 {
@@ -1160,7 +1184,7 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
         int chance = ((lore->flags1 & RF1_RAND_25) ? 25 : 0)
             + ((lore->flags1 & RF1_RAND_50) ? 50 : 0);
         text_out(ui_text(", erratic"));
-        text_out(format(" (%d%%)", chance));
+        text_out(format(ui_text(" (%d%%)"), chance));
     }
     if (live && live->hasted) text_out(ui_text(", hasted"));
     if (live && live->slowed) text_out(ui_text(", slowed"));
@@ -1186,13 +1210,13 @@ void describe_monster_compact(int r_idx, const monster_lore* lore,
         if (!blow->method || (!lore->blows[i] && !lore_knows_lament_stats(lore)))
             continue;
         if (found) text_out(ui_uses_ideographic_punctuation() ? "、" : "; ");
-        text_out_c(TERM_L_RED, ui_text(compact_blow_method(blow->method)));
+        text_out_c(TERM_L_RED, compact_blow_text(compact_blow_method(blow->method)));
         effect = compact_blow_effect(blow->effect);
         if (effect)
             text_out(format(ui_uses_ideographic_punctuation() ? "（%s）"
                 : streq(ui_language(), "ko") ? "(%s)"
                 : recall_omits_subject() ? " — %s" : ": %s",
-                ui_text(effect)));
+                compact_blow_text(effect)));
         attack = blow->att; dice = blow->dd; sides = blow->ds;
         if (live)
         {

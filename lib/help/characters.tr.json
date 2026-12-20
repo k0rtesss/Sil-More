@@ -18,140 +18,140 @@
       "name": "Fëanor",
       "genitive": "Fëanor’un",
       "title": "Ateşin Ruhu Fëanor",
-      "welcome": "Alevler içinde yükseliyorsun, Ateşin Ruhu, Silmarillerin yaratıcısı. Ruhun hiç sönmeyecek bir öfkeyi tutuşturdu.",
-      "description": "Fëanor’un kudretli fëası alev alev yanardı. Eldar’ın en parlak, en mağrur ustasıydı, ama gölgeye düştü. Ellerinden çıkan Silmariller kederi ve savaşı tutuşturdu. Oğullarını sonsuza dek yıkıma bağlayan amansız yemini ölümün ötesinde bile bozulmadan yankılanır. Ateş ve öfke içindeki yankısı dünya yok olana ya da yenilenene dek sürecek. Mandos’ta huzur bulamayan ruhu, Mücevherlerin geri döneceği ya da söneceği, Arda’nın yaralarının iyileşip eski güzelliğine kavuşacağı o kaçınılmaz sonu beklerken yanıp tutuşur. Ateş ve sonsuz acıyla biçimlenen mirası hep yaralı kalacak. Noldor’un en parlağı, en derine düşeni odur. Ateşin Ruhu Fëanor’un görkemi de yıkımı da aynı alevdir.",
+      "welcome": "Alevler içinde doğruluyorsun, ey Ateşin Ruhu, Silmarilleri yaratan usta. Sönmek bilmez bir öfkeyi tutuşturan sendin.",
+      "description": "Fëanor’un ruhu alev alev yanardı. Eldar’ın en parlak, en mağrur ustasıydı. Üzerine gölge düştü, ellerinden çıkan Silmariller keder ve savaş getirdi. Oğullarını yıkıma mahkûm eden amansız andını ölüm bile bozamadı. Yankısı dünya yıkılana ya da yenilenene dek ateş ve öfkeyle çınlayacak. Mandos’ta huzur bulamayan ruhu, yazgısının gerçekleşeceği günü beklerken yanıp tutuşur. O gün Mücevherler ya geri dönecek ya da sönüp gidecek. Arda eski güzelliğine kavuşsa da yaralarının izi kalacak. Fëanor’un mirası ateş ve sonsuz kederle yoğruldu. Noldor’un en parlak yıldızıydı o, en derine düşen de. Ateşin Ruhu Fëanor’un şanı da yıkımı da aynı alevdi.",
       "emberfall": {
         "name": "Caedren",
         "genitive": "Caedren’in",
         "title": "Ateşin Ruhu Caedren",
-        "welcome": "Caedren olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Caedren hava durumu makinesinin yapımında başvurulan tehlikeli bir kestirme yolu gizleyen bir fırın mimarıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Bu kez Caedren olarak dönüyorsun. Geri çağırma odası bütün anılarını kurtaramadı. Fırınları tasarlayan ellerinse işini unutmamış.",
+        "description": "Fırın mimarı Caedren, iklim makinesi yapılırken işi kestirmeden bitirmek uğruna göze alınan tehlikeyi gizlemişti. Bu ustalık Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Bu kez hangi riskleri göze alacağına sen karar vereceksin."
       }
     },
     "2": {
       "name": "Fingolfin",
       "genitive": "Fingolfin’in",
       "title": "Noldor’un Yüce Kralı Fingolfin",
-      "welcome": "Bir zamanlar Angband’ın kapılarına sürdüğün gibi sürüyorsun atını, tek başına, baş eğmeden, korkusuzca.",
-      "description": "Cesur Yüce Kral Fingolfin, öfkesinin ve yiğitliğinin ışığıyla parlayarak tek başına, korkusuzca at sürdü Angband’ın kapılarına. Meydan okuyuşu Morgoth’u karanlık tahtında titretti. Kendisi düştü ama borusunun sesi hâlâ Kuzey’in ıssız düzlüklerinde yankılanır. Kırık kılıcı ve parçalanmış kalkanı, ölmeyen gururun ve umutsuzluğun simgeleridir. Cesareti soydaşlarına güç verirken daha ağır kayıpların da habercisidir. Kimsenin öngörmediği bir gün daha parlak yıldızlar karanlığı delecek. Fingolfin şimdi Mandos’ta dinleniyor, ruhu fedakârlığının ve şanının ışığıyla parlıyor.",
+      "welcome": "Bir vakitler Angband’ın kapılarına sürdüğün gibi sürüyorsun atını. Tek başına, baş eğmeden, korku nedir bilmeden.",
+      "description": "Yüce Kral Fingolfin tek başına at sürdü Angband’ın kapılarına. Korku nedir bilmezdi. Öfkesiyle yiğitliği bir olup yüzünde parlıyor, meydan okuyuşu Morgoth’u karanlık tahtında titretiyordu. Fingolfin düştü ama borusunun sesi hâlâ Kuzey’in ıssız düzlüklerinde yankılanır. Kırık kılıcıyla parçalanmış kalkanı, sönmeyen gururunun ve umutsuzluğunun nişanıdır. Yiğitliği soydaşlarına güç verdi, bir yandan da daha ağır kayıpların habercisi oldu. Derken, kimsenin öngörmediği bir gün, daha parlak yıldızlar delecek karanlığı. Fingolfin şimdi Mandos’ta dinleniyor. Canını ortaya koyarak kazandığı şan ruhunu aydınlatıyor.",
       "emberfall": {
         "name": "Brennek",
         "genitive": "Brennek’in",
         "title": "Cam Ustalarının Yüce Kralı Brennek",
-        "welcome": "Brennek olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Brennek su alma kapılarında naibe meydan okuyan dalgakıran komutanıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Brennek olarak geri döndün. Geri çağırma odası sana bütün anılarını geri veremedi ama dalgakıranı savunan ellerin hâlâ hazır.",
+        "description": "Dalgakıran komutanı Brennek su alma kapılarında naibe meydan okumuştu. Karth Mahzeni’nde şafak tohumlarını ararken komutanın tecrübesi işine yarayabilir. Kimin karşısına dikileceğiniyse sen seçeceksin."
       }
     },
     "3": {
       "name": "Finarfin",
       "genitive": "Finarfin’in",
       "title": "Tirionlu Finarfin",
-      "welcome": "Kralların en yumuşak huylusu, sonunda yola çıkıyorsun. Bilgelik kılıcın, şifa umudun.",
-      "description": "Bilge ve yumuşak huylu Finarfin, felaket yolundan geri dönen o en güzel prens, şimdi Valinor’un sessiz huzurunda hüküm sürüyor. Kederli ama sabırlı, Noldor ile Valar’ı birbirinden ayıran derin yaraların iyileşeceği günü bekliyor. Çocuklarının denizler ve çağlar ötesindeki işleri ona hem onur hem acı getirecek. Yine de yıkımın, kederin ve kaybın ötesinde uzak bir umut görüyor. Gün gelecek, kardeş elinden dökülen kan iyileşmeye, yenilenmeye ve yeniden kavuşmaya yol açacak. Yüreği o uzak kurtuluş ve bağışlanma saatini özlüyor.",
+      "welcome": "Ey kralların en yumuşak huylusu, sonunda yola koyuluyorsun. Kılıcın bilgelik, umudun şifa.",
+      "description": "Prenslerin en güzeli Finarfin bilge ve yumuşak yürekliydi. Felakete giden yoldan geri döndü. Şimdi Valinor’un sessiz huzurunda hüküm sürüyor. Yüreği kederli ama sabırla bekliyor Noldor ile Valar’ı birbirinden ayıran derin yaraların kapanacağı günü. Çocuklarının denizler ötesinde, çağlar boyunca yapacakları ona hem onur hem acı getirecek. Yine de yıkımın, kederin, bunca kaybın ötesinde uzak bir umut görüyor. Gün gelecek, kardeş elinden dökülen kanın açtığı yaralar bile sarılacak. Her şey yeniden can bulacak, ayrı düşenler kavuşacak. Finarfin’in yüreği o uzak kurtuluş ve bağışlanma gününün özlemiyle dolu.",
       "emberfall": {
         "name": "Osriel",
         "genitive": "Osriel’in",
         "title": "Tessaralı Osriel",
-        "welcome": "Osriel olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Osriel su haznesindeki anlaşmazlıklarda arabuluculuk yapar, rakip ekipleri aynı masada tutardı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında gözlerini açıyorsun, Osriel. Geçmişini bölük pörçük hatırlıyorsun. Ellerinse yıllar içinde öğrendiklerini unutmamış.",
+        "description": "Osriel su haznesindeki anlaşmazlıklarda arabuluculuk yapar, birbirine rakip ekipleri aynı masada tutmayı başarırdı. O günlerde edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Hangi yolu tutacağına sen karar vereceksin."
       }
     },
     "4": {
       "name": "Maedhros",
       "genitive": "Maedhros’un",
       "title": "Kızıl Maedhros",
-      "welcome": "Yemin seni ileri sürüklüyor, mirasından mahrum kalanların en büyüğü. Yitirdiğin el Thangorodrim’i hatırlıyor.",
-      "description": "Ateş yürekli Fëanor’un en büyük oğlu Maedhros’un alev kızılı saçları şimdi kederli yüzüne gölge düşürüyor. Thangorodrim’in sarp kayalıklarında zincire vurulup işkence gördü, ama ruhu kırılmadı. Kardeşlerini yıkıma varacak bir arayışa götürürken gururla, düşüncesizce ettiği yemin soyluluğunu gölgeliyor, onu acımasız işlere zorluyor. Yolunda soydaş kanı dökmek, sonunda ise korkunç bir delilik var. Ateş ve umutsuzluk içinde bir Silmaril’i yeniden ele geçirecek, umudu acı bir son bulacak. Uzun Boylu Maedhros, hayatı uğruna sağ elini verdi.",
+      "welcome": "Mirastan yoksun kalanların en büyüğü, içtiğin ant seni durmadan ileriye sürüklüyor. Yitirdiğin el Thangorodrim’i unutmuyor.",
+      "description": "Ateş yürekli Fëanor’un en büyük oğlu Maedhros’un alev kızılı saçları şimdi kederli yüzüne gölge düşürüyor. Thangorodrim’in sarp kayalarında zincire vuruldu, işkence gördü. Yine de yılmadı. Şimdi sonu yıkıma varacak bir arayışta kardeşlerine öncülük ediyor. Gururuna yenilip düşünmeden içtiği ant soyluluğuna gölge düşürüyor, ona yüreğini dağlayacak işler yaptırıyor. Bu yolda kendi soydaşlarının kanını dökecek, yolun sonunda da acı içinde aklını yitirecek. Ateş ve umutsuzluk içinde bir Silmaril’i yeniden ele geçirdiğinde son umudu da sönecek. Hayatı uğruna sağ elini veren Uzun Boylu Maedhros’un yazgısı bu.",
       "emberfall": {
         "name": "Rethan",
         "genitive": "Rethan’ın",
         "title": "Kızıl Rethan",
-        "welcome": "Rethan olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Rethan vinç köprüsünün çökmesinden sağ çıkıp görevine dönen bir vinç operatörüydü. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasından Rethan olarak çıkıyorsun. Her şeyi hatırlamıyorsun ama ellerin bir vincin başına geçse ne yapacağını bilir.",
+        "description": "Vinç operatörü Rethan, üzerinde çalıştığı vinç köprüsü çöktüğünde sağ kurtulmuş, sonra da işinin başına dönmüştü. Karth Mahzeni’nde şafak tohumlarını geri almak için o günlerde öğrendiklerinden yararlanabilirsin. Bundan sonraki seçimler sana kalmış."
       }
     },
     "5": {
       "name": "Curufin",
       "genitive": "Curufin’in",
       "title": "Kurnaz Curufin",
-      "welcome": "Elin de dilin de kıvrak, sessizce ilerliyorsun. Gülümsediğin yerlerde tuzaklar kurulu.",
-      "description": "Fëanor’un keskin gözlü, hünerli oğlu Curufin, babasının ateşinden en büyük payı alandır. Usta bir demirci, ince sözleriyle ayrılık, kibir ve ihanet ateşini körükleyen bir düzenbazdır. Oğlu Celebrimbor bir gün tehlikeli Güç Yüzüklerini dövecek. Hırsı yaptıklarına gölge düşürürken sürgün de adına leke sürdü. Kurnaz fısıltılarıyla kaderine yıkımı çağırıyor, Eldar arasındaki dostlukları bozuyor, gizlice ördüğü ihanet ağı felaketin tohumlarını ekiyor. Kurnaz Curufin, babasının alevinin karanlık yankısıdır.",
+      "welcome": "Elin de dilin de kıvrak. Sessizce geçip gidiyorsun, ardında bir gülümseme, bir de tuzak bırakıyorsun.",
+      "description": "Fëanor’un oğulları arasında babasının ateşinden en büyük payı keskin gözlü, hünerli Curufin almıştı. Demire biçim vermekte usta olduğu kadar ince sözlerle ayrılığı, kibri ve ihaneti körüklemekte de ustaydı. Bir gün oğlu Celebrimbor tehlikeli Güç Yüzüklerini dövecek. Curufin’in yaptıklarına hırsı gölge düşürdü, adına sürgün leke sürdü. Kurnazca fısıldadığı sözlerle Eldar arasındaki dostlukları bozuyor. Kimseye sezdirmeden ördüğü ihanet ağıyla kendi felaketini de hazırlıyor. Kurnaz Curufin, babasının alevinden geriye kalan karanlık bir yankı.",
       "emberfall": {
         "name": "Veskir",
         "genitive": "Veskir’in",
         "title": "Kurnaz Veskir",
-        "welcome": "Veskir olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Veskir hassas mekanik ustasıydı. Ustalıkla yaptığı onarımlar bazen kişisel hesaplara hizmet ederdi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Veskir olarak dönüyorsun. Geri çağırma odası geçmişindeki her boşluğu dolduramadı. Parmaklarınsa hâlâ en ince işleri görebilecek kadar hünerli.",
+        "description": "Veskir hassas mekanizmaların ustasıydı. Bazen en parlak onarımlarının ardında kendi gizli hesapları yatardı. Veskir’in ince işlerdeki ustalığı Karth Mahzeni’nde şafak tohumlarına ulaşmanı sağlayabilir. O ustalığı nasıl kullanacağına sen karar vereceksin."
       }
     },
     "6": {
       "name": "Fingon",
       "genitive": "Fingon’un",
       "title": "Yiğit Fingon",
-      "welcome": "Cesaretle öne çıkıyorsun, yiğit prens, en karanlık saatin dostu ve kurtarıcısı.",
-      "description": "Fingolfin’in yiğit oğlu Prens Fingon, kudretli Maedhros’un sadık dostuydu. O korkunç doruklarda kendi canını hiçe sayarak dostunu bağlarından ve işkenceden kurtardı. Yüce Kral olarak yiğitliği kısa bir süre parladı. Sonra kader onu Anfauglith’in kararmış ovasında yere serdi, Morgoth’un gölgesi cesarete üstün geldi. Yine de yaptıkları, solup giden ülkelerin üzerinde yıldızlar gibi parlayarak umut verir. Ölüm bile dostluğunu koparamadı. Ruhu uzaktan soydaşlarını gözetir, kılıcın ve kederin açtığı yaraların nihayet kapanacağı günü bekler.",
+      "welcome": "Yiğit prens, cesaretle öne çıkıyorsun. En karanlık saatte dostunun imdadına yetişen sendin.",
+      "description": "Fingolfin’in yiğit oğlu Prens Fingon, kudretli Maedhros’un sadık dostuydu. O korkunç doruklarda kendi canını hiçe sayarak dostunu esaretten ve işkenceden kurtardı. Yüce Kral’ın yıldızı kısa bir süre parladı. Sonra acımasız yazgısı onu Anfauglith’in kararmış ovasında yere serdi. O gün Morgoth’un gölgesi yiğitliğe üstün geldi. Yine de Fingon’un yaptıkları, ışığı sönen ülkelerin üstünde yıldızlar gibi parlayıp umut veriyor. Ölüm bile dostluk bağını koparamadı. Ruhu uzaklardan soydaşlarını gözetiyor, kılıcın ve kederin açtığı yaraların nihayet kapanacağı günü bekliyor.",
       "emberfall": {
         "name": "Lereth",
         "genitive": "Lereth’in",
         "title": "Yiğit Lereth",
-        "welcome": "Lereth olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Lereth mahsur kalan işçiler için geri dönen kurtarma ekibinden bir dağcıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında yeniden gözlerini açıyorsun, Lereth. Her şeyi hatırlamıyorsun ama ellerin hâlâ nereden tutunacağını biliyor.",
+        "description": "Kurtarma ekibinin dağcılarından Lereth, mahsur kalan işçileri almak için geri dönmüştü. Şafak tohumlarını Karth Mahzeni’nden geri getirmene o tırmanışlarda öğrendiklerin yardım edebilir. Ne zaman geri döneceğine sen karar vereceksin."
       }
     },
     "7": {
       "name": "Turgon",
       "genitive": "Turgon’un",
       "title": "Gondolin Beyi Turgon",
-      "welcome": "Gizli şehrin kralı, kimseye sezdirmeden yola çıkıyorsun. Taş da yıldız da sırrını saklıyor.",
-      "description": "Gizli Gondolin’in beyi Turgon, şehrin beyaz surlarını çepeçevre yükselen dağların arasına dikti. Mağrur ve ketumdu. Güzel şehri Morgoth’un kötülüğüne uzun süre direndi, ama Turgon’un gururu sonunu hazırladı. Ulmo’nun dalgalarla fısıldadığı uyarılara kulak asmadı. İhanetin acımasız eliyle yükselen alevler kuleleri de umudu da yuttu. Turgon düştü, soyuysa Eärendil’de sürüyor. Onun uzak yıldızı, Gondolin’in yıkılan düşlerinin çok ötesinde bir kurtuluşu, gölgelerin dağılıp yıldızların yeniden parlayacağı aydınlık bir saati müjdeliyor.",
+      "welcome": "Gizli Şehir’in kralı, kimseye sezdirmeden yola çıkıyorsun. Taş da yıldız da sırrını saklıyor.",
+      "description": "Gizli Gondolin’in beyi Turgon, şehrinin ak surlarını çepeçevre yükselen dağların arasına dikti. Mağrur ve ketumdu. Güzel şehri Morgoth’un kötülüğüne uzun süre direndi. Sonunu hazırlayansa Turgon’un kendi gururu oldu. Ulmo’nun dalgalarla fısıldadığı uyarılara kulak asmadı. İhanetin tutuşturduğu alevler kuleleri de umudu da yuttu. Turgon düştü ama soyu Eärendil’de yaşıyor. Onun uzaktaki yıldızı, Gondolin’le birlikte yıkılıp giden düşlerin çok ötesinde bir kurtuluşu, gölgelerin dağılıp yıldızların yeniden parlayacağı aydınlık bir günü müjdeliyor.",
       "emberfall": {
         "name": "Darsen",
         "genitive": "Darsen’in",
         "title": "Aster Rıhtımı Beyi Darsen",
-        "welcome": "Darsen olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Darsen terk edilmiş soğutma kulelerinin içine sığınaklar inşa eden bir şehir plancısıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Darsen olarak geri döndün. Geri çağırma odası sana bütün anılarını geri veremedi. Şehrin planlarını çizen ellerinse işini unutmamış.",
+        "description": "Şehir plancısı Darsen, terk edilmiş soğutma kulelerinin içine sığınaklar yaptırmıştı. Eski mesleğin, Karth Mahzeni’nde şafak tohumlarını ararken işine yarayabilir. Gideceğin yolu kendin seçeceksin."
       }
     },
     "8": {
       "name": "Galadriel",
       "genitive": "Galadriel’in",
       "title": "Işığın Hanımı Galadriel",
-      "welcome": "Alacakaranlıkta yürüyorsun, Işığın Hanımı. Bakışların henüz doğmamış tehlikeyi ve kudreti görüyor.",
-      "description": "Finarfin’in sarı saçlı kızı Galadriel, yaşından beklenmeyecek kadar bilge, gururlu bir sürgün. Gözleri geleceği görmenin verdiği ışıkla parlarken yüreğinde yitirdiği yakınlarının ve yıkılan krallıkların acısını taşıyor. Şimdi alacakaranlıkta yaşıyor, koyulaşan gölgeler arasında sessizce nöbet tutuyor. Henüz yükselmemiş bir gücün ve kimsenin öngörmediği tehlikenin uzak yankılarını seziyor. Düşlerinde bir gün biçim vereceği ülkeleri ve onları saran sinsi tehdidi görüyor. Gördüğü düşlerden bir türlü silinmeyen, henüz dövülmemiş Güç Yüzükleri, hem görkem hem keder vaat ederek onu acı ve umut içinden bilinmeyen büyük yazgılara götürüyor.",
+      "welcome": "Alacakaranlıkta yürüyorsun, Işığın Hanımı. Daha doğmamış kudreti de tehlikeyi de şimdiden görüyorsun.",
+      "description": "Finarfin’in altın saçlı kızı Galadriel, yaşından beklenmeyecek kadar bilge, mağrur bir sürgün. Geleceği gören gözleri ışıl ışıl, yüreğindeyse yitirdiği yakınlarının ve yıkılan krallıkların acısı var. Alacakaranlıkta, giderek koyulaşan gölgelerin arasında sessizce nöbet tutuyor. Henüz yükselmemiş bir gücün, kimsenin öngörmediği bir tehlikenin uzak yankılarını duyuyor. Düşlerinde bir gün biçim vereceği ülkeleri, onları saran sinsi tehdidi görüyor. Daha dövülmemiş Güç Yüzükleri düşlerinden bir türlü çıkmıyor. Ona hem görkem hem keder vaat ediyorlar. Galadriel’in yolu acıdan ve umuttan geçip henüz bilinmeyen büyük bir yazgıya uzanıyor.",
       "emberfall": {
         "name": "Yselle",
         "genitive": "Yselle’nin",
         "title": "Işığın Hanımı Yselle",
-        "welcome": "Yselle olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Yselle bir haritacıydı. Eski deniz haritaları işe yaramaz hâle gelince gelgitleri yeniden haritalandırdı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Bu kez Yselle olarak döndün. Geri çağırma odasından eksik anılarla çıktın ama ellerin yine harita çizmeye hazır.",
+        "description": "Eski deniz haritaları işe yaramaz olunca haritacı Yselle gelgitleri yeniden ölçüp haritaya geçirdi. Gelgitleri okumayı bilen bir haritacının hüneri, Karth Mahzeni’nde şafak tohumlarını bulmana yardım edebilir. Yönünü sen belirleyeceksin."
       }
     },
     "9": {
       "name": "Finrod Felagund",
       "genitive": "Finrod Felagund’un",
       "title": "İnsanların Dostu Finrod Felagund",
-      "welcome": "Sadakatle atılıyorsun tehlikeye, ölümlülerin dostu. Şarkın karanlığın ötesinde yankılanıyor.",
-      "description": "Finrod, Nargothrond’un güzel taş kuleleri altındaki salonları kuran soylu yürekli ustaydı. İnsanların sevgisini kazanmış nazik, sarsılmaz, ölüme dek sadık bir dosttu. Sevgi, onur ve cesaretle ettiği yeminleri tutmak için ölümlü dostu uğruna karanlıkla boğuştu ve canını verdi. Bu fedakârlık unutulmayacak. Şarkısı soydaşlarının dolaştığı topraklarda hâlâ yankılanıyor. Ruhu Mandos’un salonlarında ışıldayarak kaderin adım adım gerçekleşmesini izliyor. Yaptıkları, ölümlülerle ölümsüzler arasında kurulacak dostlukların habercisiydi.",
+      "welcome": "Ölümlülerin vefalı dostu, sözünü tutmak için tehlikeye atılıyorsun. Şarkın karanlığın ötesinde yankılanıyor.",
+      "description": "Nargothrond’un güzel taş kuleleri altındaki salonları kuran Finrod soylu yürekliydi. İnsanlar onu severdi. Nazik, güvenilir, ölümüne sadık bir dosttu. Sevgiyle, onurla, cesaretle verdiği sözleri tutmak için ölümlü dostu uğruna karanlıkla boğuştu, canını verdi. Bu fedakârlık unutulmayacak. Finrod düştü ama soydaşlarının dolaştığı topraklarda şarkısı hâlâ yankılanıyor. Ruhu Mandos’un salonlarında ışıldıyor, yazgının adım adım gerçekleşmesini izliyor. Onun yaptıkları, ölümlülerle ölümsüzler arasında kurulacak dostlukların habercisiydi.",
       "emberfall": {
         "name": "Tavren",
         "genitive": "Tavren’in",
         "title": "İnsanların Dostu Tavren",
-        "welcome": "Tavren olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Tavren hasarlı bir kontrol hattını kulağıyla akort edebilen bir koro teknisyeniydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında Tavren olarak uyandın. Bazı anıların geri gelmedi ama ellerin en ince ayarı bile unutmamış.",
+        "description": "Koro teknisyeni Tavren, arızalı bir kumanda hattını yalnızca sesini dinleyerek ayarlayabilirdi. Bir zamanlar en ufak aksaklığı bile duymanı sağlayan bu hüner, Karth Mahzeni’nde şafak tohumlarını ararken de işine yarayabilir. Karar senin."
       }
     },
     "10": {
       "name": "Glorfindel",
       "genitive": "Glorfindel’in",
       "title": "Altın Çiçek Hanesi’nden Glorfindel",
-      "welcome": "Yiğitçe ayağa kalkıyorsun, Gondolin’in altın savunucusu. Cesaretin bir Balrog’u devirdi.",
-      "description": "Altın saçlı bey Glorfindel, Gondolin’in yıkıma yazgılı beyaz kulelerini yiğitçe savundu. Son çarpışmasında bir Balrog’u ateşli uçuruma sürükleyip kendisi de düştü. Dağların doruğundaki fedakârlığı yeniden doğuşunun habercisiydi. Mandos’tan gelecek çağrıyı bekliyor. Valar’ın lütfuyla yeniden hayat bulacak, geleceğin karanlık günlerinde gölgeler arasına umut taşıyacak. Bu koruyucunun ışıl ışıl ruhu tehlikelerle dolu gizli yollarda rehber olacak. Yeniden ayağa kalktığında ölümsüz cesaretin hiç sönmeyen ışığı gibi nöbet tutacak.",
+      "welcome": "Doğruluyorsun, Gondolin’in altın saçlı yiğidi. Bir Balrog’u bile yere seren cesaretinle yine ayaktasın.",
+      "description": "Altın saçlı bey Glorfindel, Gondolin’in yıkıma yazgılı ak kulelerini yiğitçe savundu. Son çarpışmasında bir Balrog’u ateşler içindeki uçuruma sürükledi, kendisi de onunla birlikte düştü. Dağların doruğunda canını feda edişi yeniden doğuşunun habercisiydi. Şimdi Mandos’un çağrısını bekliyor. Valar’ın lütfuyla yeniden hayat bulacak, geleceğin karanlık günlerinde gölgelerin arasına umut taşıyacak. Işıl ışıl ruhu tehlikelerle dolu gizli yollarda yol gösterecek. Bir kez daha ayağa kalktığında ölümsüz yiğitliğin sönmeyen ışığı gibi nöbet tutacak.",
       "emberfall": {
         "name": "Eralen",
         "genitive": "Eralen’in",
         "title": "Altın Çiçek Hanesi’nden Eralen",
-        "welcome": "Eralen olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Eralen Aster Rıhtımı’nın eski taşkın savunma amiriydi ve geri çağrıldığında tahliyeyi ancak kısmen hatırlıyordu. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Eralen olarak geri döndün. Geri çağırma odasında bile tahliye gününü ancak bölük pörçük hatırlayabildin. Ellerinse ne yapacağını biliyor.",
+        "description": "Eralen, Aster Rıhtımı’nın taşkınlara karşı savunmasını yönetmişti. Geri çağrıldığında tahliye gününden yalnızca bölük pörçük sahneler hatırlıyordu. Şafak tohumlarını geri almak için Karth Mahzeni’ne indiğinde o hayattan kalan becerilerine başvurabilirsin. Bu kez karar senin."
       }
     },
     "11": {
@@ -159,41 +159,41 @@
       "genitive": "Ecthelion’un",
       "title": "Çeşme Hanesi’nden Ecthelion",
       "welcome": "Gururla yürüyorsun, Gondolin’in komutanı. Kılıcın ateşe karşı yiğitçe şakıdı.",
-      "description": "Gondolin’in yiğit beyi Ecthelion’un gümüş kılıcı şehrin kuleleri altında şakırdı. Sevilen bir komutan, gizli bir görkemin kapılarında soylu bir muhafızdı. Çeşmelerle dolu meydanlarda sert ama şefkatli sesi çınlar, keskin gözleri gururun beyaz surları ardında saklı felaketi görürdü. Yıkım saatinde gölgeye karşı eşsiz bir kahramanlık gösterecek. Kaderinde Balrogların korkunç efendisiyle teke tek dövüşmek var. İkisi de görkemli alevler içinde düşecek, onun anısıysa yıldızların altında, parçalanmış taşların arasında söylenen şarkılarda yaşayacak.",
+      "description": "Gondolin’in yiğit beylerinden Ecthelion’un gümüş kılıcı şehrin kuleleri altında şakırdı. Sevilen bir komutandı, o gizli güzelliğin kapılarında nöbet tutan soylu bir muhafız. Çeşmelerle dolu meydanlarda sert ama şefkatli sesi çınlar, keskin gözleri mağrur şehrin ak surları ardında saklı felaketi görürdü. Yıkım saati geldiğinde gölgeye karşı eşsiz bir kahramanlık gösterecek. Yazgısında Balrogların korkunç efendisiyle teke tek dövüşmek var. İkisi de görkemli alevler içinde düşecek. Ecthelion’un anısıysa yıldızların altında, kırık taşların arasında söylenen şarkılarda yaşayacak.",
       "emberfall": {
         "name": "Cevran",
         "genitive": "Cevran’ın",
         "title": "Çeşme Hanesi’nden Cevran",
-        "welcome": "Cevran olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Cevran acil durum pompalarının çalışmasını sağlamak için mücadele eden bir fıskiye mühendisiydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında gözlerini açtın, Cevran. Geçmişinin bir kısmı karanlıkta kaldı ama pompaları işler hâlde tutan ellerin yine hazır.",
+        "description": "Şehrin çeşmelerinden sorumlu mühendis Cevran, acil durum pompaları durmasın diye var gücüyle çalışmıştı. Karth Mahzeni’nde şafak tohumlarını geri alırken bir mühendisin becerileri işine yarayabilir. Hangi işe önce el atacağını sen seçeceksin."
       }
     },
     "12": {
       "name": "Elu Thingol",
       "genitive": "Elu Thingol’un",
       "title": "Beleriand Hükümdarı Elu Thingol",
-      "welcome": "Doriath’ın efendisi, bilgelikle hükmediyorsun. Güzelliğin ağına düşmüşsün, felaketin gölgesi üzerinde.",
-      "description": "Gri alacakaranlığın kralı, Elflerin en uzun boylusu Thingol, gizli ve güzel Doriath’a hükmediyordu. Bilgeliği, zamanın dokunmadığı büyülü ormanların altındaki ülkeleri korurdu. Silmaril’in ışığı gururunu uyandırdı, hazinenin çekiciliği yazgısını kararttı. Kaderi ölümlülerin sevgisi ve acılarıyla iç içe geçti, Eldar ile Edain’i birbirine bağladı. Mücevher işçiliği ve cücelerin açgözlülüğü ülkesinin sonunu getirecek. Gölgeler hızla toplanırken eski büyüklüğünün anısı bir zamanlar ezgilerle çınlayan ormanlarda dolaşıyor. Tutkunun getireceği yıkımı, alacakaranlıktan da derin bir kederi haber veriyor.",
+      "welcome": "Doriath’ın efendisi, bilgelikle hüküm sürüyorsun. Güzelliğin ağına düşmüşsün, felaketin gölgesi üzerinde.",
+      "description": "Boz alacakaranlığın kralı Thingol, elflerin en uzun boylusuydu. Gizli ve güzel Doriath’a hükmeder, zamanın dokunamadığı büyülü ormanların altındaki diyarları bilgeliğiyle korurdu. Silmaril’in ışığı gururunu uyandırdı, hazineye duyduğu arzu yazgısını kararttı. Ölümlülerin sevgisi ve acılarıyla iç içe geçen kaderi Eldar’la Edain’i birbirine bağladı. Ülkesinin sonunu bir mücevher uğruna dökülen emek ve cücelerin açgözlülüğü getirecek. Gölgeler hızla toplanıyor. Bir zamanlar şarkılarla çınlayan ormanlarda hâlâ Thingol’un görkemli günlerinin anısı dolaşıyor. Tutkunun getireceği yıkımı, alacakaranlıktan da derin bir kederi haber veriyor.",
       "emberfall": {
         "name": "Arveth",
         "genitive": "Arveth’in",
         "title": "Kırık Gelgitlerin Hükümdarı Arveth",
-        "welcome": "Arveth olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Arveth sulak alanlardan geçen tek yolu koruyan sazlık bölgesi yargıcıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Arveth olarak geri dönüyorsun. Geri çağırma odası anılarındaki her boşluğu dolduramadı. Yine de ellerin yılların talimini unutmamış.",
+        "description": "Sazlıkların yargıcı Arveth, sulak topraklardan geçen tek yolu korurdu. Sazlıklarda edindiği tecrübe, Karth Mahzeni’nde şafak tohumlarını ararken yolunu açabilir. Önüne çıkan her yol ayrımında seçim senin."
       }
     },
     "13": {
       "name": "Círdan",
       "genitive": "Círdan’ın",
       "title": "Gemi Ustası Círdan",
-      "welcome": "Sabırla nöbet tutuyorsun, gemi ustası, umudun koruyucusu. Uçsuz bucaksız denizlerde yıldızlara yol gösteriyorsun.",
-      "description": "Batı kıyılarında yaşayan gümüş sakallı Círdan, bilge bir gemi ustası ve deneyimli bir denizcidir. Öngörüsü, sonsuz kederin gelgitleri arasında yorgun yüreklere umudun yolunu gösterir. Keskin gözleri derinleşen acıları ve alacakaranlığa açılan gemileri görür. Kader ona gizli yıldızları ve saklı ateşi taşıyacak gemiler yapma görevini vermiştir. Ülkeler yıkılırken sabırla gözetir, keder çekilene dek beklemek zorundadır. Henüz gölge ve yasla örtülü denizlerdeki son yolculukları görür. Görünmeyen umudun bekçisi olarak geleceğin krallarını bilinmeyen kıyılara götürecektir.",
+      "welcome": "Sabırla nöbet tutuyorsun, ey gemi ustası, umudun bekçisi. Uçsuz bucaksız denizlerde yıldızlara yol gösteriyorsun.",
+      "description": "Batı kıyılarında yaşayan gümüş sakallı Círdan, bilge bir gemi ustası ve engin denizler görmüş bir kaptandır. Keder dalga dalga kabardığında öngörüsüyle yorgun yüreklere umudun yolunu gösterir. Keskin gözleri acıların derinleştiğine, gemilerin alacakaranlığa yelken açtığına tanık olur. Yazgısı ona gizli yıldızları, saklı ateşi taşıyacak gemiler yapmayı buyurmuştur. Ülkeler birer birer yıkılırken sabırla nöbet tutar. Keder son bulana dek beklemelidir. Henüz gölge ve yasla örtülü denizlerde yapılacak son yolculukları şimdiden görür. Kimselerin göremediği umudun bekçisi, gün gelecek, krallara bilinmeyen kıyıların yolunu gösterecektir.",
       "emberfall": {
         "name": "Marvek",
         "genitive": "Marvek’in",
         "title": "Gemi Ustası Marvek",
-        "welcome": "Marvek olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Marvek son tahliye feribotlarını onaran bir gemi ustasıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Bu kez Marvek olarak dönüyorsun. Geri çağırma odası anılarının hepsini kurtaramadı. Gemilere yeniden can veren ellerinse işini unutmamış.",
+        "description": "Gemi ustası Marvek, halkı tahliye eden son feribotları onarmıştı. O ellerin ustalığı Karth Mahzeni’nde de işe yarayabilir. Şafak tohumlarını geri almak için neler yapacağını kendin belirleyeceksin."
       }
     },
     "14": {
@@ -201,13 +201,13 @@
       "genitive": "Mablung’un",
       "title": "Ağır Elli Mablung",
       "welcome": "Sadakatle nöbet tutuyorsun, Doriath’ın Ağır Elli komutanı. Kederin ortasında bile sarsılmıyorsun.",
-      "description": "Yiğit avcı Mablung, yıldızlı ormanlarda Thingol’un muhafızlarına sadakatle komuta etti. Karanlık büyürken mızrağı Doriath’ın sınırlarını yılmadan korudu. Keder ve yıkıma tanık oldu. Geleceğini sezdiği hâlde önleyemediği felaketlerin yükü altında soylu yüreği tek damla yaş dökmeden ağladı. Yazgısı karanlık olsa da ölümlü kahramanların yanından ayrılmadı. Onları keder birbirine bağlamıştı. Kayıplar öngörüsünü bulandırsa da umutsuzluk içinde gözlerinden cesaret okunur. Son nefesine dek sadık kalacak, kararan ağaçların altında ağıtlarla anılacak.",
+      "description": "Yiğit avcı Mablung, yıldız ışığı altındaki ormanlarda Thingol’un muhafızlarına komuta etti. Karanlık koyulaşırken mızrağıyla Doriath’ın sınırlarını yılmadan korudu. Nice acılara, nice yıkımlara tanık oldu. Gözünden bir damla yaş düşmedi ama geleceğini sezip de önleyemediği felaketlere için için ağladı. Yazgısı karanlıktı. Yine de ölümlü kahramanların yanından ayrılmadı. Onları birbirine keder bağlamıştı. Kayıplar öngörüsünü bulandırsa da en umutsuz anda bile gözlerinden cesaret okunur. Son nefesine dek sadık kalacak, kararan ağaçların altında ağıtlarla anılacak.",
       "emberfall": {
         "name": "Torren",
         "genitive": "Torren’in",
         "title": "Ağır Elli Torren",
-        "welcome": "Torren olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Torren dış setleri gözetleyen sabırlı bir korucuydu. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Torren olarak döndün. Geri çağırma odası anılarının ancak bir kısmını kurtarabildi. Uzun nöbetlerin kazandırdığı hüner hâlâ ellerinde.",
+        "description": "Sabırlı bir kolcu olan Torren, dış setlerde nöbet tutardı. Kolculukta öğrendiklerin, şafak tohumlarını Karth Mahzeni’nden geri getirmeni kolaylaştırabilir. Nasıl ilerleyeceğine sen karar vereceksin."
       }
     },
     "15": {
@@ -215,13 +215,13 @@
       "genitive": "Lúthien’in",
       "title": "Lúthien Tinúviel",
       "welcome": "Korkusuzca şarkı söylüyorsun, alacakaranlığın en güzel kızı. Aşkın Morgoth’a meydan okudu.",
-      "description": "Alacakaranlığın en güzel kızı Lúthien’de, ormanın yaprakları altında şarkıyla yıldız ışığı birleşmişti. Sesi Morgoth’un kendisine, güzelliği sonsuz karanlığa meydan okudu. Aşkı ölümlü bir yüreği ölümsüz bir ruha bağladı. Kimsenin öngörmediği bu bağ umudu kederle ördü, dünyanın yazgısını değiştirdi. Aşkından aldığı cesaretle yasak yollara girdi. Zamanın solduramadığı zarafetinden vazgeçip kendi isteğiyle Eldar’ın ışığından uzaklaşacak ve ölümlülerin kaderini seçecek. Sevinçle kederin iç içe geçtiği Arda’nın şarkısında en parlak mücevher olarak, Tinúviel adıyla sonsuza dek anılacak.",
+      "description": "Alacakaranlığın en güzel kızı Lúthien’de, ormanın yaprakları altında şarkıyla yıldız ışığı birleşmişti. Sesi Morgoth’un kendisine, güzelliği sonsuz karanlığa meydan okudu. Aşkı ölümlü bir yürekle ölümsüz bir ruhu birbirine bağladı. Kimsenin öngörmediği bu bağ umudu kederle ördü, dünyanın yazgısını değiştirdi. Lúthien aşkından aldığı cesaretle yasak yollara girdi. Zamanın solduramadığı zarafetinden vazgeçecek, Eldar’ın ışığından kendi isteğiyle uzaklaşıp ölümlülerin kaderini seçecek. Sevinçle kederin iç içe geçtiği Arda’nın şarkısında hep Tinúviel diye anılacak, mücevherlerin en parlağı.",
       "emberfall": {
         "name": "Nysara",
         "genitive": "Nysara’nın",
         "title": "Nysara",
-        "welcome": "Nysara olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Nysara rezonans yaratan seslerle bakım kapılarını açmayı öğrenen sesiyle sinyal veren bir şarkıcıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında Nysara olarak uyandın. Bütün anıların geri gelmedi ama ellerin yılların talimini unutmamış.",
+        "description": "Nysara şarkılarıyla sinyal gönderirdi. Zamanla sesini tam gereken perdeye getirip bakım kapılarını titreşimle açmayı öğrendi. Nysara’nın öğrendikleri Karth Mahzeni’nde şafak tohumlarına giden yolu açabilir. Ne zaman sesini duyuracağını sen seçeceksin."
       }
     },
     "16": {
@@ -229,69 +229,69 @@
       "genitive": "Voronwë’nin",
       "title": "Sarsılmaz Voronwë",
       "welcome": "Yoluna devam ediyorsun, sarsılmaz haberci. Ulmo’nun fısıldadığı umudu taşıyorsun.",
-      "description": "Fırtınalardan sağ çıkan sadık denizci Voronwë, Ulmo’nun fısıldadığı umudu taşıyor. Gizli Gondolin’in görkeminden geriye kalan son haberciye görünmez bir kader yol gösteriyor. Yorgun gözleri gelecek acıları sezse de ölümlü kahramanı yazgısına götürüyor. Şehrin düşeceğini görüyor, yine de koyulaşan gölgelerin arasından ona rehberlik ediyor. Yüreği ağır, adımları kadere bağlı, ama sarsılmaz kararlılığı cesaretini besliyor. Yüce Kudretlerin ona biçtiği görevi yerine getirecek, umutsuzluk içinde umut taşıyacak ve görkemin alev dalgaları altında kayboluşuna tanık olacak.",
+      "description": "Fırtınalardan sağ çıkan sadık denizci Voronwë, Ulmo’nun fısıldadığı umudu taşıyor. Görkemini dünyadan saklayan Gondolin’in son habercisi o. Kendisini yönlendiren görünmez bir yazgının peşinde ölümlü bir kahramana yol gösteriyor. Yorgun gözleri gelecek acıları, şehrin düşeceği günü şimdiden görüyor. Yine de kılavuzluk ettiği kahramanı koyulaşan gölgelerin arasında yalnız bırakmıyor. Yüreği kederle yüklü ama kararlılığı ona cesaret veriyor. Yüce Kudretlerin kendisine biçtiği görevi yerine getirecek, en umutsuz anda umut taşıyacak ve bir şehrin bütün görkemiyle alev dalgaları altında kayboluşuna tanık olacak.",
       "emberfall": {
         "name": "Delvek",
         "genitive": "Delvek’in",
         "title": "Sarsılmaz Delvek",
-        "welcome": "Delvek olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Delvek sular altında kalan limanlardan haberlerle dönen bir seyrüsefer uzmanıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Delvek olarak geri dönüyorsun. Geri çağırma odası sana bütün anılarını geri veremedi. Ellerinse bir kılavuz kaptanın maharetini yitirmemiş.",
+        "description": "Kılavuz kaptan Delvek, sular altında kalan limanlardan haber getirmişti. Bir zamanlar sularda yol bulmanı sağlayan beceriler, şimdi Karth Mahzeni’nde şafak tohumlarını geri almana yarayabilir. Rotanı kendin çizeceksin."
       }
     },
     "17": {
       "name": "Beleg",
       "genitive": "Beleg’in",
       "title": "Güçlü Yay Beleg",
-      "welcome": "Cesaretle iz sürüyorsun, Doriath’ın Güçlü Yayı, dostluğun felakete sürüklediği sadık yürek.",
-      "description": "Doriath’ın Güçlü Yayı Beleg, okları alacakaranlıkta şakıyan cesur bir kolcu, eşsiz bir dosttu. Tehlikedeki ülkeleri yiğitliğiyle korudu. Ölümlü dostuna sevgiyle ve acı bir yazgıyla bağlıydı. Önlerinde kasıtsız bir ihanet, ölümden de derin bir keder vardı. Karanlıkta dostunun kılıcı soylu yüreğini delecek ve acı kaderi mühürlenecekti. Yine de yaptıkları yasın ortasında bile cesaret verir. Sadakati kaderinden daha parlak olan o vefalı koruyucu hep saygıyla anılacak.",
+      "welcome": "Cesaretle iz sürüyorsun, Doriath’ın Güçlü Yayı. Dostuna böylesine sadık olman felaketin olacak.",
+      "description": "Doriath’ın Güçlü Yayı Beleg, okları alacakaranlıkta şakıyan yiğit bir kolcu, eşi bulunmaz bir dosttu. Nice diyarı tehlikeden korudu. Ölümlü dostuna duyduğu sevgi ikisini acı bir yazgıda birleştirdi. Önlerinde istemeden işlenecek bir ihanet, ölümden de derin bir keder vardı. Karanlıkta, dostunun kılıcı Beleg’in soylu yüreğine saplanacaktı. Yine de yaptıklarını anmak yasın ortasında bile insana cesaret verir. Vefası yazgısının karanlığını aşan o sadık koruyucu hep saygıyla anılacak.",
       "emberfall": {
         "name": "Jassel",
         "genitive": "Jassel’in",
         "title": "Güçlü Yay Jassel",
-        "welcome": "Jassel olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Jassel sazlıklar boyunca kayıp ekiplerin izini süren bir muhafız komutanıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Bu kez Jassel olarak döndün. Geri çağırma odasından çıkarken hatırlayamadığın çok şey var ama ellerin yine iz sürmeye hazır.",
+        "description": "Muhafızların komutanı Jassel, sazlıklar arasında kayıp ekiplerin izini sürerdi. Eski hayatından kalan bu tecrübe, Karth Mahzeni’nde şafak tohumlarının izini sürmene de yardım edebilir. Hangi izi takip edeceğin sana kalmış."
       }
     },
     "18": {
       "name": "Telchar",
       "genitive": "Telchar’ın",
       "title": "Nogrodlu Demirci Telchar",
-      "welcome": "Çekicini cesurca indiriyorsun, efsanevi demirci. Demir ve alevle kaderi dövüyorsun.",
-      "description": "Nogrod’un ünlü demircisi Telchar, güçlü çekiciyle demire efsanelerin biçimini verdi. Ellerinden çıkan harikalar, cücelerin salonlarından çok uzakta kaderi belirleyecekti. Karanlığı yaracak, yazgıya bile meydan okuyacak kılıçlar yaptı. Ocağında kahramanlıkla trajedinin, yiğitlikle ihanetin habercisi olan sesler çınladı. Gizlice dövdüğü bıçaklardan biri ölümlü bir kahramanın elinde Morgoth’u bile yaralayacaktı. Öngöremediği kader şanına gölge düşürse de hem cüceler hem Elfler onu anar. Adı taşa da kadim anlatılara da derinden kazınmıştır.",
+      "welcome": "Çekicini korkusuzca indiriyorsun, efsanelere konu olan demirci. Örsünde demirle ateşten yazgılar dövüyorsun.",
+      "description": "Nogrod’un ünlü demircisi Telchar, ağır çekiciyle demire efsanelerin biçimini verdi. Ellerinden çıkan harikalar cücelerin salonlarından çok uzakta nice yazgıyı belirleyecekti. Karanlığı yaracak, kadere bile meydan okuyacak kılıçlar yaptı. Ocağında kahramanlığın ve acının, yiğitliğin ve ihanetin habercisi olan sesler çınladı. Gizlice dövdüğü bıçaklardan biri ölümlü bir kahramanın elinde Morgoth’u bile yaralayacaktı. Öngöremediği bir yazgı şanına gölge düşürse de onu cüceler de elfler de unutmadı. Adı taşa da kadim anlatılara da derinden kazındı.",
       "emberfall": {
         "name": "Kavren",
         "genitive": "Kavren’in",
         "title": "Dorr Kalesi’nin Demircisi Kavren",
-        "welcome": "Kavren olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Kavren atölyesinin sırlarını öğrenmeye hevesli her çırakla paylaşan bir alet ustasıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında Kavren olarak gözlerini açıyorsun. Belleğinde boşluklar var ama usta ellerin yine alet tutmaya hazır.",
+        "description": "Alet yapımında ustalaşmış olan Kavren, atölyesinin sırlarını öğrenmeye hevesli her çırakla paylaşırdı. O çıraklara öğrettiklerin şimdi Karth Mahzeni’nde işine yarayabilir. Şafak tohumlarını nasıl geri alacağına sen karar vereceksin."
       }
     },
     "19": {
       "name": "Gamil Zirak",
       "genitive": "Gamil Zirak’ın",
       "title": "Demircilerin Ustası Gamil Zirak",
-      "welcome": "Ustalıkla işliyorsun metali, demircilerin ustası. Ellerin taşta saklı harikalara biçim veriyor.",
-      "description": "Dağların derinliklerinde gizlenen usta demirci Gamil Zirak, Naugrim beyleri arasında bir efsaneydi. Hünerli elleriyle tanrılara yaraşır sanatlar öğretir, metale kaderin biçimini verirdi. Yerin karanlığında sırlar işlerken bilgeliği en koyu gölgelerde bile parlardı. Bilgisini, eserleri çağlar boyunca yankılanan bir demirciler silsilesine aktardı. Dövdükleri hazineler ve harikalar hem görkemi hem yıkımı haber verir. Öğrettiklerinde zamanın henüz gizlediği güç ve tehlikenin fısıltısı duyulur. Taş salonlarda anılan sanatı yıkımdan ve yangından sonra da yaşayacak.",
+      "welcome": "İnce ince işliyorsun, ey demircilerin ustası. Ellerin taşın bağrında saklı harikalara biçim veriyor.",
+      "description": "Dağların derinliklerinde yaşayan Gamil Zirak, Naugrim beyleri arasında efsane olmuş bir demirciydi. Hünerli elleriyle tanrılara yaraşır sanatlar öğretir, metali döverken yazgıya da biçim verirdi. Yer altında karanlığa emanet ettiği nice sırrı vardı. Bilgeliğiyse en koyu gölgelerde bile ışıldardı. Bilgisi kuşaktan kuşağa, bir demirciden ötekine geçti. Onların dövdüğü paha biçilmez hazineler hem görkemin hem yıkımın habercisiydi. Ustanın öğrettiklerinde, zamanın henüz gizlediği kudretle tehlikenin fısıltısı duyulur. Taş salonlarda adı hep anılacak, sanatı yıkımdan ve yangından sonra da yaşayacak.",
       "emberfall": {
         "name": "Orvek",
         "genitive": "Orvek’in",
         "title": "Demircilerin Ustası Orvek",
-        "welcome": "Orvek olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Orvek her buluşu övmeden önce sınayan yaşlı bir dökümhane eğitmeniydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Orvek olarak geri döndün. Geri çağırma odasının bile canlandıramadığı anıların var. Ellerinse yılların ustalığından hiçbir şey yitirmemiş.",
+        "description": "Dökümhanenin yaşlı ustası Orvek çırak yetiştirirdi. Bir buluşu kendi eliyle sınamadan övdüğü görülmemişti. Karth Mahzeni’nde şafak tohumlarını ararken ustanın tecrübesinden yararlanabilirsin. Neyin sınanmaya değer olduğunu sen seçeceksin."
       }
     },
     "20": {
       "name": "Naugladur",
       "genitive": "Naugladur’un",
       "title": "Nogrod Beyi Naugladur",
-      "welcome": "Karanlık yollarda yürüyorsun, cüce kral. Açgözlülüğün ihanetle felaketi birbirine bağlıyor.",
-      "description": "Zenginliklere hükmeden mağrur cüce kral Naugladur’un gözlerini açgözlülük ateşi kararttı. Silmaril’in güzelliğine duyduğu tutku onu ihanete ve yıkıma sürükledi. Yüreğinde amansız bir çatışmanın tohumları vardı. Açgözlülüğü cücelerin onurunu lekeledi, elleri kendisine ait olmayan bir kadere uzanırken onu öngöremediği bir felakete bağladı. İhanet ve öfkenin gölgesinde gururu parçalanacak, kendisi de düşecek. Hırsının kararttığı mirası altın salonlarda unutulacak. Adı acıyla fısıldanacak, anısında gururla işlediği kötülüklerin lekesi kalacak.",
+      "welcome": "Karanlık yollarda yürüyorsun, cücelerin kralı. Açgözlülüğün seni ihanete, ihanetin felakete sürüklüyor.",
+      "description": "Nice hazineye hükmeden mağrur cüce kral Naugladur’un gözünü hırs bürüdü. Silmaril’in güzelliğine duyduğu tutku onu ihanete, oradan da yıkıma sürükledi. Yüreğinde amansız bir çatışmanın tohumları vardı. Açgözlülüğü cücelerin onuruna leke sürdü. Kendisine düşmeyene el uzattığında yazgısını hiç ummadığı bir felakete bağladı. İhanetle öfkenin gölgesinde gururu parçalanacak, kendisi de düşecek. Altın salonlar onu unutacak. Adı acıyla fısıldanacak, anısında mağrur bir yürekle işlediği kötülüklerin lekesi kalacak.",
       "emberfall": {
         "name": "Dromek",
         "genitive": "Dromek’in",
         "title": "Dorr Kalesi Beyi Dromek",
-        "welcome": "Dromek olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Dromek derinlerdeki yerleşimleri koruyan tünel loncası başkanıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Dromek olarak dönüyorsun. Geri çağırma odasında bazı anılarına kavuşamadın ama ellerin tünellerde öğrendiklerini hâlâ hatırlıyor.",
+        "description": "Tünel loncasının başındaki Dromek, derinlerdeki yerleşimleri korurdu. O günlerden kalan beceriler, Karth Mahzeni’nin derinliklerinde şafak tohumlarına ulaşmana yardım edebilir. Burada da yolunu kendin çizeceksin."
       }
     },
     "21": {
@@ -299,41 +299,41 @@
       "genitive": "Kral Azaghal’ın",
       "title": "Belegost Beyi Kral Azaghal",
       "welcome": "Dimdik duruyorsun, Belegost’un efendisi. Cesaretin ejderhanın gururunu yaraladı.",
-      "description": "Belegost’un kudretli cüce beyi Azaghal, taş salonların yiğit savunucusuydu. Kızıl ateş ve gölge altında ejderhalara meydan okudu. Cesareti zırhıydı. Her şeyi yutan alevler içinde korkusuzca savaşırken kaderi ejderhanın soluğuna bağlandı. Glaurung’un pençeleri altında yiğitçe can verdi, ama kılıcı ejderhanın pullarını da gururunu da deldi. Savaşın son anında bile karanlığa direnen Azaghal, yazgıya boyun eğmeyen cesaretin simgesi olarak cücelerin ağıtlarında sonsuza dek anılacak. Onuru taşa derinden kazınmıştır.",
+      "description": "Belegost’un kudretli cüce beyi Azaghal, taş salonların yiğit savunucusuydu. Kızıl ateşle gölgenin altında ejderhalara meydan okudu. Cesareti zırhıydı. Her şeyi yutan alevler içinde korkusuzca dövüşürken yazgısı ejderhanın soluğuna bağlandı. Glaurung’un pençeleri altında can verdi ama hançeri ejderhanın pullarını deldi, gururunu yaraladı. Savaşın son anında bile karanlığa direnen Azaghal, yazgıya boyun eğmeyen cesaretiyle cücelerin ağıtlarında sonsuza dek anılacak. Onuru taşın bağrına kazındı.",
       "emberfall": {
         "name": "Kral Vrannik",
         "genitive": "Kral Vrannik’in",
         "title": "Krev Kalesi Beyi Kral Vrannik",
-        "welcome": "Kral Vrannik olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Kral Vrannik fırın canavarlarını yatakhanelerden uzak tutan bir maden amiriydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında gözlerini açıyorsun, Kral Vrannik. Geçmişinin bir kısmı karanlıkta kalmış. Fırın canavarlarını püskürten ellerin yine hazır.",
+        "description": "Maden amiri Kral Vrannik, fırın canavarlarını yatakhanelere yaklaştırmazdı. Madenlerde öğrendiklerin, şafak tohumlarını Karth Mahzeni’nden geri almanı kolaylaştırabilir. Her adımda karar senin."
       }
     },
     "22": {
       "name": "Mîm",
       "genitive": "Mîm’in",
       "title": "Küçük Cüce Mîm",
-      "welcome": "Temkinle pusuda bekliyorsun, küçük cüce, gölgeye bağlı, acı sırların bekçisi.",
-      "description": "Unutulmuş bir halkın son kalıntısı küçük cüce Mîm, gri tepelerin altındaki eski haksızlıklardan sağ çıktı. Şimdi yüreği acı ve kinle dolu, gölgelerde saklanıyor. Kederle düğümlenmiş sırların bekçisidir. Gözlerini karartan hınç ihaneti ve yası haber verirken kader hem dostları hem düşmanları için ağlarını örüyor. Kırgınlığı yaptıklarını çarpıtıyor, intikamı beklenmedik bir gölgeyi uyandırıyor. Yazgısı ölümlülerinkiyle acı biçimde kesişecek. İçindeki kinden yıkım doğacak. Aşınan taşlara sinmiş bir keder gibi hem acımayla hem korkuyla anılacak.",
+      "welcome": "Gölgelerden ayrılmadan tetikte bekliyorsun, küçük cüce, acı sırların bekçisi.",
+      "description": "Unutulmuş bir halktan geriye bir tek küçük cüce Mîm kaldı. Boz tepelerin altında vaktiyle nice haksızlığa uğradı, yine de hayatta kaldı. Şimdi yüreği acı ve kinle dolu, gölgelerde saklanıyor. Yasla düğümlenmiş sırların bekçisi o. Gözlerini karartan hınç ihanetin, yeni acıların habercisi. Yazgı dostu için de düşmanı için de ağlarını örüyor. Yılların kırgınlığı yaptıklarına sinmiş. İntikamı kimsenin beklemediği bir gölgeyi uyandıracak, yolu ölümlülerin yoluyla acı bir biçimde kesişecek. Yüreğindeki kinden yıkım doğacak. Aşınan taşlara sinmiş bir keder gibi hem acımayla hem korkuyla anılacak.",
       "emberfall": {
         "name": "Kesket",
         "genitive": "Kesket’in",
         "title": "Sürgün Taş Ustası Kesket",
-        "welcome": "Kesket olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Kesket unutulmuş maden kuyularında erzak saklayan sürgün bir taş ustasıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Kesket olarak geri döndün. Geri çağırma odası sana bütün anılarını geri veremedi ama ellerin taşı tanıyor, ona nasıl biçim vereceğini biliyor.",
+        "description": "Sürgündeki taş ustası Kesket, unutulmuş maden kuyularına erzak saklardı. Taş ustasının hüneri Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Kendine nasıl bir yol açacağın sana kalmış."
       }
     },
     "23": {
       "name": "Beren",
       "genitive": "Beren’in",
       "title": "Beren Erchamion",
-      "welcome": "Karanlığa meydan okuyorsun, ölümlü kahraman. Cesaretin sayesinde Morgoth’tan bir Silmaril çaldın.",
-      "description": "Ölümlü kahraman Beren, yıldızlar altında dolaşan cesur bir gezgindi. Karanlığa direndi, aşkıyla kaderin kendisine meydan okudu, eşsiz cesaretiyle bir Silmaril kazandı. Tehlikeli yollar onu bekliyordu. Gölgede kalan eli gümüş alevle mühürlendi. Acıyla zaferin iç içe geçtiği serüveninde ölümlü ve ölümsüz kanı birleşti. Soyundan, bir gün Arda’nın sonuna biçim verecek gizli krallar gelecekti. Yüreği Lúthien’in zarafetine sımsıkı bağlıydı. Zamana sığmayan aşkları ölümü yendi. Mirası hep parlayacak, öyküsü yıldızlarda ve şarkılarda sonsuza dek yankılanacak.",
+      "welcome": "Karanlığın üstüne yürüyorsun, ölümlü kahraman. Morgoth’tan bir Silmaril çalmaya cesaret eden sendin.",
+      "description": "Yıldızlar altında yol alan ölümlü kahraman Beren karanlığa direndi, aşkıyla yazgının kendisine meydan okudu. Eşsiz cesaretiyle bir Silmaril kazandı. Önünde tehlikeli yollar uzanıyordu. Gölgede kalan eli gümüş alevle mühürlendi. Acıyla zaferin iç içe geçtiği serüveninde ölümlülerle ölümsüzlerin kanı birbirine karıştı. Soyundan bir gün Arda’nın sonuna biçim verecek gizli krallar gelecekti. Yüreği Lúthien’e, onun eşsiz zarafetine sımsıkı bağlıydı. Zamana sığmayan aşkları ölümü yendi. Mirası hep parlayacak, öyküsü yıldızlarda ve şarkılarda sonsuza dek yankılanacak.",
       "emberfall": {
         "name": "Senvar",
         "genitive": "Senvar’ın",
         "title": "Senvar Ravmekek",
-        "welcome": "Senvar olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Senvar işgal altındaki gelgit kapılarından çalıntı bir güzergâh haritasıyla geçen bir kuryeydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında Senvar olarak uyandın. Hatırlamadığın çok şey var. Ellerinse bir habercinin çevikliğini yitirmemiş.",
+        "description": "Haberci Senvar, yanında çalıntı bir yol haritasıyla işgal altındaki gelgit kapılarından geçmişti. Karth Mahzeni’nde şafak tohumlarını ararken haberci olarak öğrendiklerinden yararlanabilirsin. Bu kez izleyeceğin yolu sen seçeceksin."
       }
     },
     "24": {
@@ -341,55 +341,55 @@
       "genitive": "Barahir’in",
       "title": "Ladros Beyi Barahir",
       "welcome": "Onuru savunuyorsun, ölümlülerin yiğit beyi. Dostluğu karanlığın ötesine taşıyorsun.",
-      "description": "İnsanların yiğit önderi Barahir, yıkımın gölgesinde halkını cesurca savundu. Kuzey’in karanlığında sadık yüreği Morgoth’un öfkesine meydan okudu. Ölümlülerle Elfler arasında sonsuz dostluk sözü veren bir yüzük taşıyordu. Boyun eğmeyen cesaretiyle umutsuzluğun ortasında umudu korudu. Yaptıkları, soyuna yazılmış gizli görkemin ve kahramanlıkların habercisiydi. Ölümü başı dik karşıladı. Ateş ve keder geçtikten sonra da anısı yaşayacak, gecenin dinmeyen fırtınasında bir onur ışığı gibi parlayacak.",
+      "description": "İnsanların yiğit önderi Barahir, yıkımın gölgesinde halkını cesurca savundu. Kuzey’in karanlığında Morgoth’un gazabına meydan okudu. Parmağında ölümlülerle elfler arasındaki sonsuz dostluğun nişanı olan bir yüzük taşıyordu. Boyun eğmeyen cesaretiyle en çaresiz anlarda bile umudu korudu. Yaptıkları, soyunun ileride kazanacağı gizli şanın ve göstereceği kahramanlıkların habercisiydi. Ölümü başı dik karşıladı. Ateş dindikten, keder geçtikten sonra da anısı yaşayacak, gecenin dinmeyen fırtınasında bir onur ışığı gibi parlayacak.",
       "emberfall": {
         "name": "Havren",
         "genitive": "Havren’in",
         "title": "Yssleshesh Beyi Havren",
-        "welcome": "Havren olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Havren dağınık yerleşimleri etkili bir savunma için bir araya getiren bir milis komutanıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Havren olarak geri dönüyorsun. Geri çağırma odası geçmişini eksiksiz canlandıramadı ama ellerin yılların talimini unutmamış.",
+        "description": "Milis komutanı Havren, birbirinden kopuk yerleşimlerin birlikte savunma yapmasını sağlamıştı. Komutanlık yıllarından kalan beceriler, şafak tohumlarını Karth Mahzeni’nden geri getirmeni kolaylaştırabilir. Vereceğin kararlar sana ait."
       }
     },
     "25": {
       "name": "Eärendil",
       "genitive": "Eärendil’in",
       "title": "Yarı Elf Eärendil",
-      "welcome": "Cesaretle yelken açıyorsun, denizci. Yolculuğun umudu dünyanın gecesinin ötesine taşıyor.",
-      "description": "Kehanetlerin haber verdiği denizci Eärendil’in damarlarında Eldar’ın ve ölümlülerin kanı birleşti. Yazgısında hiç görülmemiş okyanuslara açılmak, bitmeyen gecede umut taşımak var. Yıldızların kılavuzluğundaki gemisi batı denizlerinin ötesinde karanlığa meydan okuyacak. Kaderi Silmaril’in parlak alevine bağlı, sonsuz gölgeleri delecek. Yolculuğu kurtuluşun ve Morgoth’un saltanatının sonunun habercisi. Dünyanın kederi üzerinde ölümsüz bir yıldız gibi parlayarak göklerde sonsuza dek yelken açacak. Umutların en parlağı Eärendil’in yolculuğu Arda’nın son yazgısını belirleyecek.",
+      "welcome": "Korkusuzca yelken açıyorsun, denizci. Dünyayı saran gecenin ötesine umut taşıyorsun.",
+      "description": "Kehanetlerde sözü edilen denizci Eärendil’in damarlarında Eldar’ın kanıyla ölümlülerin kanı birleşti. Yazgısında kimsenin görmediği denizlere açılmak, bitmeyen gecede umut taşımak var. Yıldızların kılavuzluğunda yol alan gemisi batı denizlerinin ötesinde karanlığa meydan okuyacak. Kaderi bir Silmaril’e bağlı. O mücevherin ışıl ışıl aleviyle sonsuz gölgeleri delecek. Çıktığı sefer kurtuluşu, Morgoth’un saltanatının sonunu müjdeliyor. Dünyanın kederi üstünde ölümsüz bir yıldız gibi parlayarak sonsuza dek göklerde yelken açacak. Umutların en parlağı Eärendil’in yolculuğu Arda’nın nihai yazgısını belirleyecek.",
       "emberfall": {
         "name": "Teralis",
         "genitive": "Teralis’in",
         "title": "Yarı Elf Teralis",
-        "welcome": "Teralis olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Teralis sular altında kalan bakım kanallarında Muhafızları arayan bir kılavuz kaptandı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Bu kez Teralis olarak döndün. Geri çağırma odası sana bütün anılarını geri veremedi. Dümeni tutmaya alışmış ellerinse yine hazır.",
+        "description": "Kılavuz kaptan Teralis, su basmış bakım kanallarını aşarak Muhafızları aramaya çıkmıştı. Bir kılavuz kaptanın tecrübesi Karth Mahzeni’nde de işine yarayabilir. Şafak tohumlarını geri almak için hangi rotayı izleyeceğine sen karar vereceksin."
       }
     },
     "26": {
       "name": "Haleth",
       "genitive": "Haleth’in",
       "title": "Haladin’in Hanımı Haleth",
-      "welcome": "Halkına ateşli bir kararlılıkla önderlik ediyorsun, Haladin’in kalkanlı savaşçı kızı. Ruhun gölgeye boyun eğmedi.",
-      "description": "Mağrur kalkanlı savaşçı Haleth, ormanda yaşayan halkının cesur önderiydi. Gölgeli ağaç kubbelerinin altında karanlığa başkaldırdı. Halkını tehlike ve kayıplar arasından geçirirken ne cesareti sarsıldı ne de keder ruhunu kırdı. Kararlılığı, bağımsızlığa tutkuyla bağlı ölümlülerin kaderini biçimlendirdi. Umutsuz günlerde gösterecekleri gücün habercisiydi. Yıkım içinde direnmeyi öğreten, ışığı hiç azalmayan bir alev olarak anılır. Haleth’in adı, ölümlülerin başkaldırısını anlatan öykülerde gururla yankılanır.",
+      "welcome": "Kalkanın elinde, Haladin’in önünde yılmadan yürüyorsun. Gölge sana baş eğdiremedi.",
+      "description": "Kalkanını kuşanmış mağrur Haleth, ormanda yaşayan halkının yiğit önderiydi. Ağaçların gölgeli kubbeleri altında karanlığa başkaldırdı. Halkını nice tehlikeden geçirdi, nice kayıplar verdi. Ne cesareti sarsıldı ne de keder belini büktü. Onun kararlılığı özgürlüklerine düşkün bu ölümlülerin yazgısına yön verdi, en umutsuz günlerde gösterecekleri gücün habercisi oldu. Yıkımın ortasında bile direnmeyi öğreten, hiç sönmeyen bir alev gibi anılır. Ölümlülerin başkaldırısını anlatan öykülerde Haleth’in adı gururla yankılanır.",
       "emberfall": {
         "name": "Jorva",
         "genitive": "Jorva’nın",
         "title": "Bent Halkının Hanımı Jorva",
-        "welcome": "Jorva olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Jorva dış dünyayla bağlantısı kesilen bir topluluğu terk etmeyi reddeden bir set ustasıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında gözlerini açtın, Jorva. Kimi anıların geri gelmedi ama o setleri ören ellerin işini hâlâ biliyor.",
+        "description": "Set ustası Jorva, dış dünyayla bağlantısı kesilen bir topluluğu geride bırakıp gitmeye razı olmamıştı. Set ustalığın, şafak tohumlarını Karth Mahzeni’nden geri getirmene yardım edebilir. Bundan sonra ne yapacağına sen karar vereceksin."
       }
     },
     "27": {
       "name": "Hador",
       "genitive": "Hador’un",
       "title": "Altın Saçlı Hador",
-      "welcome": "Asaletle hücuma kalkıyorsun, altın saçlı bey. Yiğitliğin ölümlülerin mirasına biçim verdi.",
-      "description": "Altın saçlı soylu bey Hador, Edain’in en yiğit hanelerinin sevgisini kazanmıştı. Sancağı savaş meydanında gururla dalgalanır, cesareti karanlıkta parlardı. Yüreği hem cömert hem ateşliydi. Eldar beyleriyle arasında dostluk ve onur bağları vardı. Yiğitçe düşecek, mirası kahramanların kanında taşınacaktı. Soyunda sönmeyen cesaret, keder ve gelecek günlerin görkemi birleşecekti. İnsanların ve Elflerin salonlarında sevgiyle yaşatılan anısı gölgeye direnir. Hador ölümlülerin cesaretinin simgesidir, kanı Arda’nın gizli kaderine biçim verir.",
+      "welcome": "Hücuma kalkıyorsun, altın saçlı soylu bey. Ölümlülere bıraktığın mirası yiğitliğinle kazandın.",
+      "description": "Altın saçlı soylu bey Hador, Edain’in en yiğit hanelerinin sevgisini kazanmıştı. Sancağı savaş meydanında gururla dalgalanır, cesareti karanlıkta parlardı. Cömert, ateşli bir yüreği vardı. Eldar beylerine dostluk ve onur bağlarıyla bağlıydı. Savaşta yiğitçe düşecek ama mirası kahramanların kanında yaşayacaktı. Soyundan gelenlerde sönmeyen bir cesaret, keder ve gelecek günlerin şanı bir araya gelecekti. İnsanların ve elflerin salonlarında sevgiyle yaşatılan anısı gölgeye direnir. Ölümlülerin yiğitliği denince Hador akla gelir. Onun soyundan gelenler Arda’nın henüz bilinmeyen yazgısına yön verir.",
       "emberfall": {
         "name": "Garven",
         "genitive": "Garven’in",
         "title": "Altın Saçlı Garven",
-        "welcome": "Garven olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Garven tahliye boyunca dolgu üzerine kurulu dar yolu savunan liman komutanıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Garven olarak geri döndün. Geri çağırma odası geçmişinin ancak bir kısmını sana geri verebildi. Ellerinse yine savunmaya hazır.",
+        "description": "Liman komutanı Garven, tahliye bitene dek denizi doldurarak açtıkları dar yolu savunmuştu. Karth Mahzeni’nde şafak tohumlarını ararken eski komutanın tecrübesi işine yarayabilir. Bu kez nerede durup nerede ilerleyeceğini sen seçeceksin."
       }
     },
     "28": {
@@ -397,83 +397,83 @@
       "genitive": "Túrin Turambar’ın",
       "title": "Kaderin Efendisi Túrin Turambar",
       "welcome": "Yılmadan savaşıyorsun, bahtı kara kahraman. Kara kılıcın kaderi ve kederi yarıyor.",
-      "description": "Kara saçlı savaşçı Túrin, gölgelerin peşini bırakmadığı ölümlü kahraman, felaketin talihsiz oğludur. Parlak kara kılıcı dinmeyen kederin ortasında kaderi yarar. Gurur ve acıyla sürüklenirken Morgoth’un lanetine meydan okur, yine de ondan kurtulamaz. Dostla düşmanın yolları acı olaylarda kesişir, gölgeler koyulaşır. Sonunda onu umutsuzluk bekler. Kaçınılmaz son kahramanlığına gölge düşürse de cesareti kırılmaz. Yazgısında ejderhayı da karanlığı da öldürmek vardır. Kaderin Efendisi Túrin Turambar’ın anısında şanla keder hiç ayrılmayacak.",
+      "description": "Gölgelerin bir türlü peşini bırakmadığı kara saçlı savaşçı Túrin, felakete yazgılı bir ölümlüydü. Dinmek bilmeyen kederin ortasında parlayan kara kılıcı kaderi yarıyordu. Gururla acının peşinden sürüklendi. Morgoth’un lanetine meydan okuduysa da onun pençesinden kurtulamadı. Dostun da düşmanın da yazgısı onunkiyle acı bir düğümde birleşti. Gölgeler koyulaştı, yolun sonunda umutsuzluk belirdi. Kaçınılmaz son kahramanlığına gölge düşürse de cesareti kırılmadı. Yazgısında ejderhayı da karanlığı da yere sermek vardı. Kaderin Efendisi Túrin Turambar anıldıkça şanla keder de hep bir arada anılacak.",
       "emberfall": {
         "name": "Drennar",
         "genitive": "Drennar’ın",
         "title": "Kaderin Efendisi Drennar",
-        "welcome": "Drennar olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Drennar bir gaziydi. Fırın savaşında yaptığı seçimler ardında bir dizi ödenmemiş borç bırakmıştı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Yine aramızdasın, Drennar. Geri çağırma odasından eksik anılarla çıktın. Savaş görmüş ellerinse yılların talimini unutmamış.",
+        "description": "Drennar bir savaş gazisiydi. Fırın Savaşı’nda verdiği kararlar ardında ödenmemiş pek çok borç bırakmıştı. O savaşta öğrendiklerin Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Geçmişin yükü ne olursa olsun, bundan sonraki kararlar senin."
       }
     },
     "29": {
       "name": "Tuor",
       "genitive": "Tuor’un",
       "title": "Ulmo’nun Habercisi Tuor",
-      "welcome": "Haber getiriyorsun, Ulmo’nun elçisi. Kaderi Gondolin’e taşıyorsun.",
-      "description": "Ulmo’nun seçtiği ölümlü haberci Tuor’a dalgalar ve düşlerinde duyduğu fısıltılar yol gösterdi. Gondolin’e gizli bir umut götürecek, sönmekte olan cesareti yeniden tutuşturacaktı. Bir Eldar prensesine duyduğu aşk iki dünyayı soyunda birleştirdi. Kaderi Eldar’ın sonuna bağlanırken yıkımın ardından gelecek yenilenmeyi müjdeledi. Gondolin’in son yangınında cesurca koruduğu halkıyla gölgenin pençesinden kurtuldu. Yıldızı hem felaketi hem kurtuluşu haber veren denizcinin babası oldu. Ölümlü Tuor’un mirası o kederli günlerden çok sonrasının kaderini de biçimlendirecek.",
+      "welcome": "Yola koyuluyorsun, Ulmo’nun habercisi. Gondolin’e kendi yazgısının haberini götürüyorsun.",
+      "description": "Ulmo’nun seçtiği ölümlü haberci Tuor’a dalgalar ve düşlerinde duyduğu fısıltılar yol gösterdi. Gondolin’e gizli bir umut götürecek, sönmekte olan cesareti yeniden tutuşturacaktı. Bir Eldar prensesine duyduğu aşk iki dünyayı soyunda birleştirdi. Yazgısı Eldar’ın sonuna bağlandı, soyu yıkımın ardından gelecek yenilenmeyi müjdeledi. Gondolin’i saran son alevlerin içinde halkını yiğitçe korudu, onlarla birlikte gölgenin pençesinden kurtuldu. Yıldızı hem felaketi hem kurtuluşu haber veren denizcinin babası oldu. Ölümlü Tuor’un mirası o kederli günlerden çok sonrasının kaderini de biçimlendirecek.",
       "emberfall": {
         "name": "Orren",
         "genitive": "Orren’in",
         "title": "Ossan’ın Habercisi Orren",
-        "welcome": "Orren olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Orren mühürlenmiş bir mahalleden uyarı getiren bir kapı habercisiydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Bu kez Orren olarak dönüyorsun. Geri çağırma odasında anılarının bir kısmına kavuşabildin. Becerikli ellerinse yine iş başında.",
+        "description": "Kapılar arasında haber taşıyan Orren, girişi mühürlenmiş bir mahalleden tehlike haberi getirmişti. Kapılar arasında mekik dokurken edindiğin beceriler, şafak tohumlarını Karth Mahzeni’nden geri getirmeni kolaylaştırabilir. Hangi yolu tutacağın sana kalmış."
       }
     },
     "30": {
       "name": "Húrin",
       "genitive": "Húrin’in",
       "title": "Sarsılmaz Húrin",
-      "welcome": "Yiğitçe dayanıyorsun, ölümlülerin en kudretli savaşçısı. Karanlık ruhunu kıramadı.",
-      "description": "Ölümlü savaşçıların en kudretlisi Húrin, Morgoth’un karanlığına boyun eğmedi. Anfauglith’teki yiğitliğinde ölümlülerin umutsuzluğunu aşan bir cesaret yankılandı. Acımasız bir yazgıya zincirlendi, soydaşlarının ve ülkesinin yıkımını seyretmeye zorlandı. Eşi görülmemiş kederine ve dinmeyen işkencelere rağmen ruhu kırılmadı. Yüreğinde biriken acı ve öfke, daha nice trajedinin habercisiydi. Gururu ve acısıyla anılan Húrin hep başkaldıran bir kahraman, en acı sona dek karanlığa meydan okuyan sarsılmaz bir alev olarak kalacak.",
+      "welcome": "Yılmadan direniyorsun, ölümlülerin en kudretli savaşçısı. Karanlık sana boyun eğdiremedi.",
+      "description": "Ölümlü savaşçıların en kudretlisi Húrin, Morgoth’un karanlığına boyun eğmedi. Anfauglith’te, ölümlü bir yüreğin umudunu tümden yitireceği yerde, o hâlâ yiğitçe dövüşüyordu. Acımasız bir yazgıya zincirlendi. Soydaşlarının da ülkesinin de yıkımını seyretmeye zorlandı. Eşi görülmemiş bir kederin, dinmek bilmeyen işkencelerin ortasında bile yılmadı. Gelgelelim yüreğinde biriken acı ve öfke onun eliyle yaşanacak nice felaketin habercisiydi. Húrin gururuyla, acısıyla, başkaldırısıyla anılacak. En acı sona dek karanlığa meydan okuyan sarsılmaz bir alev.",
       "emberfall": {
         "name": "Vardek",
         "genitive": "Vardek’in",
         "title": "Sarsılmaz Vardek",
-        "welcome": "Vardek olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Vardek yıllarca gelgit ölçerlerin yanında hapsedilen inatçı bir savunmacıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında Vardek olarak uyandın. Ne çok şeyi unutmuşsun. Ellerinse yine eskisi gibi savunmaya hazır.",
+        "description": "Savunmada inatla direnen Vardek’i yıllarca gelgit ölçerlerin yanı başında hapis tuttular. Vardek’in savunmadaki ustalığı Karth Mahzeni’nde de işine yarayabilir. Şafak tohumlarını geri almak için neler yapacağını sen seçeceksin."
       }
     },
     "31": {
       "name": "Idril",
       "genitive": "Idril’in",
       "title": "Gondolinli Idril Celebrindal",
-      "welcome": "Dikkatle gözetliyorsun, prenses. Öngörün yıkımın ortasında umudu yaşatıyor.",
-      "description": "Gondolin’in gümüş ayaklı prensesi Idril’in güzelliği yıkımın ortasında bile ışıldıyordu. Bilge yüreği ve öngörüsü, felaketin gölgesinde halkına gizli kaçış yollarını gösterdi. Aşkı ölümlü ve ölümsüz yürekleri birleştirdi, kimsenin öngörmediği bir yazgıyı biçimlendirdi. Alevlerden kurtuluşu ve umutsuzluğun ortasında yeniden doğacak umudu müjdeledi. Saklı ateşi göklerde taşıyacak denizcinin annesiydi. Karanlığa direnen cesaretiyle geleceğin ışığını sessizce hazırladı. Idril, kaderi kederin ötesindeki yenilenmeye götüren parlak bir yıldızdır.",
+      "welcome": "Gözünü ufuktan ayırmıyorsun, prenses. Senin uzak görüşün sayesinde yıkımın ortasında bile umut yaşıyor.",
+      "description": "Gondolin’in gümüş ayaklı prensesi Idril’in güzelliği yıkımın ortasında bile ışıldıyordu. Bilgeliği ve uzak görüşüyle felaketin gölgesinde halkına gizli kaçış yollarını gösterdi. Aşkı ölümlü bir yürekle ölümsüz bir yüreği birleştirip kimsenin öngörmediği bir yazgı ördü. O bağ, alevlerden sağ çıkacakların ve en umutsuz anda yeniden doğacak umudun habercisiydi. Saklı ateşi taşıyarak göklere yelken açacak denizcinin annesiydi Idril. Cesareti karanlığa direnirken geleceğin ışığını sessizce hazırladı. Kederin ötesinde yeniden doğuşa giden yolu aydınlatan parlak bir yıldızdı.",
       "emberfall": {
         "name": "Sereth",
         "genitive": "Sereth’in",
         "title": "Aster Rıhtımı’ndan Sereth",
-        "welcome": "Sereth olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Sereth konsey tehlikenin gerçek olduğuna inanmadan önce kaçış yollarını hazırlayan bir yardım koordinatörüydü. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Sereth olarak döndün. Geri çağırma odası bütün anılarını kurtaramadı. Ellerinse işini unutmamış.",
+        "description": "Yardım çalışmalarını düzenleyen Sereth, konsey daha tehlikenin gerçek olduğuna inanmadan kaçış yollarını hazırlamıştı. Şafak tohumlarını geri almak için Karth Mahzeni’ne indiğinde o günlerden kalan beceriler sana yol gösterebilir. Nasıl ilerleyeceğine kendin karar vereceksin."
       }
     },
     "32": {
-      "name": "Gil Galad",
-      "genitive": "Gil Galad’ın",
-      "title": "Parlak Yıldız Gil Galad",
-      "welcome": "Kararlılıkla hükmediyorsun, yıldız gibi parlak kral. Cesaretin en karanlık saatte ışıldıyor.",
-      "description": "Kralların yıldız gibi parlak varisi Gil Galad, Eldar’ın soylu ama yıkıma yazgılı bir soyundan gelir. Yıkımla geçen Birinci Çağ’ın sonunda gölgeler arasında taç giyecek. Yüreğindeki bilgelik ve cesaretle geride kalanlara uzak kıyıların yolunu gösterecek. Henüz ateşin dokunmadığı bu genç, solan yıldızlar altında bir gün kral olacak. Kargaşa ve keder içinde doğan bu önderin cesareti karanlığa direnecek, anısı yıkımın gölgesinden çok sonraki çağlarda bile parlayacak. Elflerin alacakaranlığında Gil Galad adı umutla fısıldanır.",
+      "name": "Gil-galad",
+      "genitive": "Gil-galad’ın",
+      "title": "Parlak Yıldız Gil-galad",
+      "welcome": "Kararlılıkla hüküm sürüyorsun, yıldız gibi parlayan kral. Cesaretin en karanlık saatte bile ışıldıyor.",
+      "description": "Kralların yıldız gibi parlayan varisi Gil-galad, Eldar’ın soylu ama yıkıma yazgılı bir kolundan gelir. Birinci Çağ felaketler içinde sona ererken gölgelerin ortasında taç giyecek. Yüreğindeki bilgelik ve cesaretle sağ kalanlara uzak kıyıların yolunu gösterecek. Henüz ateşin dokunmadığı bu gencin krallığı solan yıldızların altında yükselecek. Kargaşa ve keder içinde doğan bu önderin cesareti karanlığa direnecek. Yıkımın gölgesi geçip gittikten çağlar sonra bile anısı ışıldayacak. Elflerin alacakaranlığında Gil-galad’ın adı umutla fısıldanır.",
       "emberfall": {
         "name": "Zereth",
         "genitive": "Zereth’in",
         "title": "Parlak Yıldız Zereth",
-        "welcome": "Zereth olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Zereth hasarlı feribotlardan oluşan bir filoyu miras alan genç bir komutandı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasından Zereth olarak çıkıyorsun. Belleğinde boşluklar var ama ellerin filonun başında öğrendiklerini unutmamış.",
+        "description": "Genç komutan Zereth’e selefinden hasarlı bir feribot filosu kalmıştı. Filonun başında öğrendiklerin Karth Mahzeni’nde şafak tohumlarına ulaşmanı sağlayabilir. Bu kez nasıl bir yol izleyeceğine sen karar vereceksin."
       }
     },
     "33": {
       "name": "Celeborn",
       "genitive": "Celeborn’un",
       "title": "Doriath Prensi Celeborn",
-      "welcome": "Sessizce nöbet tutuyorsun, bilge prens. Keder geçip gittikten sonra da gücün sürüyor.",
-      "description": "Alacakaranlık ormanlarının soylu prensi Celeborn, yüreğinde gizli bir keder taşıyan bilge bir bey. Henüz görünmeyen gölgeler altında solan ülkelerin koruyucusu olacak. Bilgeliği bilinmeyen ülkelerin kaderini biçimlendirecek olan Hanım’a aşkla bağlı. Onu sürgün ve acıyla iç içe geçmiş, tükenmeyen bir güç bekliyor. Karanlığın içinden soydaşlarına sessizce yol gösteriyor, solan görkemi gözetiyor. İnce ince örülen yazgısı onu yıkımdan sağ çıkaracak ve yıldızların sönüşüne tanık edecek. Sessiz gözcü Celeborn’un yüreği en acı kayıplara bile dayanacak.",
+      "welcome": "Sessizce nöbet tutuyorsun, bilge prens. Onca kedere rağmen gücün hâlâ yerinde.",
+      "description": "Alacakaranlık ormanlarının soylu prensi Celeborn, yüreğinde gizli bir keder taşıyan bilge bir bey. Henüz ufukta görünmeyen gölgeler çöktüğünde gücünü yitiren diyarların koruyucusu olacak. Gönlünü, bilgeliğiyle daha kimsenin bilmediği ülkelerin yazgısına yön verecek olan Hanım’a vermiş. Onu sürgün ve keder bekliyor. İkisine de direnecek gücü var. Soydaşlarına karanlıkta sessizce yol gösteriyor, solan bir görkeme bekçilik ediyor. Yazgısı ince ince örülmüş. Yıkımdan sağ çıkacak, yıldızların birer birer sönüşüne tanık olacak. Sessiz gözcü Celeborn’un yüreği en acı kayıplara bile dayanacak.",
       "emberfall": {
         "name": "Talvek",
         "genitive": "Talvek’in",
         "title": "Sazlık Avlu Prensi Talvek",
-        "welcome": "Talvek olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Talvek meyve bahçelerinin ambarlarından sorumluydu ve filizlenebilecek son tohumları karneyle dağıtırdı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Talvek olarak geri döndün. Geri çağırma odası sana bütün anılarını geri veremedi ama parmakların bir tohumu nasıl tutacağını hâlâ biliyor.",
+        "description": "Meyve bahçelerinin ambarları Talvek’e emanetti. Filizlenebilecek son tohumları azar azar paylaştırırdı. O ambarlarda edindiğin tecrübe, şimdi Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Her adımda seçim senin."
       }
     },
     "34": {
@@ -481,27 +481,27 @@
       "genitive": "Daeron’un",
       "title": "Ozan Daeron",
       "welcome": "Hüzünle şarkı söylüyorsun, ozan. Ağıdın alacakaranlıkta yankılanıyor.",
-      "description": "Alacakaranlık ülkesinin en büyük ozanı Daeron’un ezgileri ormanlarda dolaşırdı. Yüreğinde gizli ve acı bir özlem taşır, saklı aşkı şarkılarına biçim verirdi. Ağıdı çağlar boyunca yankılanır, sesi hüzünlü kaderini örer. Keder onu yollara sürükleyecek, yüreği kırık Eldar ise onu unutmayacak. Sürgün ve yalnızlık daha şimdiden sonsuz acıdan doğan sanatında duyulur. Ezgileri hep gölgeyle iç içe kalacak, güzellikleri kayba direnecek. Daeron’un hüzünlü müziği ülkelerden, hatta zamanın kendisinden bile uzun yaşayacak.",
+      "description": "Alacakaranlık ülkesinin en büyük ozanı Daeron’un ezgileri ormanlarda dolaşırdı. Yüreğinde kimselere açamadığı acı bir özlem taşır, saklı aşkıyla şarkılarına biçim verirdi. Ağıdı çağlar boyunca yankılanır, sesi kendi hüzünlü yazgısını örer. Keder onu yollara düşürecek, gönlü yaralı Eldar ise onu hiç unutmayacak. Sürgünün ve yalnızlığın sesini daha şimdiden duyarsın o dinmeyen acıdan doğan ezgilerde. Gölgeyle iç içe kalacak bu ezgiler, onca kayba rağmen güzelliklerinden bir şey yitirmeyecek. Daeron’un hüzünlü sesi ülkelerden, hatta zamanın kendisinden bile uzun yaşayacak.",
       "emberfall": {
         "name": "Lysven",
         "genitive": "Lysven’in",
         "title": "Ozan Lysven",
-        "welcome": "Lysven olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Lysven kalibrasyon şarkılarını koruyup saklayan bir arşivciydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında gözlerini açıyorsun, Lysven. Kimi anıların sessizliğe gömülü. Ellerinse yılların ustalığıyla yine işe koyulmaya hazır.",
+        "description": "Arşivci Lysven, makinelerin ayarında kullanılan şarkıları koruyup saklardı. Arşivde öğrendiklerin Karth Mahzeni’nde şafak tohumlarını ararken de işine yarayabilir. Vereceğin kararlar sana ait."
       }
     },
     "35": {
       "name": "Melian Maia",
       "genitive": "Melian Maia’nın",
       "title": "Doriath Kraliçesi Melian Maia",
-      "welcome": "Büyü örüyorsun, koruyucu kraliçe. Kudretin gölgeye karşı kalkan oluyor.",
-      "description": "Ölümlü bir surete bürünmüş, tanrısal zarafete sahip bir Maia olan Melian, alacakaranlık ormanlarının koruyucusuydu. Büyüsü ülkeleri Morgoth’un gölgesinden ve umutsuzluktan korurdu. Aşkı yüreğini Elf beyi Thingol’a bağladı, kaderleri acı bir düğümle birleşti. Bilgeliği yaklaşan kederi görse de yazgının gelgitlerini durduramadı. Gücünün sağladığı koruma bir gün çökecekti. Felaket yaklaşırken ördüğü büyüler çözüldü, acısı derinleşti ama güzelliği solmadı. Melian, kudretli ve kederli yüreğiyle kaderi ince ince biçimlendirdi.",
+      "welcome": "Büyüler dokuyorsun, koruyucu kraliçe. Kudretin gölgeye karşı siper oluyor.",
+      "description": "Alacakaranlık ormanlarının koruyucusu Melian, bir ölümlünün suretine bürünmüş, tanrısal zarafetiyle ışıldayan bir Maia’ydı. Büyüsü nice diyarı Morgoth’un gölgesinden ve umutsuzluktan korurdu. Elf beyi Thingol’a duyduğu aşk ikisinin yazgısını acı bir düğümle birleştirdi. Melian yaklaşan kederi görecek kadar bilgeydi ama yazgının gelgitlerini durdurmaya gücü yetmedi. Bir gün koruyucu büyüsü de dağılacaktı. Felaket yaklaşırken ördüğü büyüler çözüldü, acısı derinleşti. Güzelliğiyse hiç solmadı. Melian kudretli ve kederli yüreğiyle yazgıya ince ince biçim verdi.",
       "emberfall": {
         "name": "Meyra",
         "genitive": "Meyra’nın",
         "title": "Sazlık Avlu Kraliçesi Meyra",
-        "welcome": "Meyra olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Meyra bir yerleşimi makinenin yarattığı parazitin ardına gizleyen bir kamuflaj uzmanıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Bu kez Meyra olarak döndün. Geri çağırma odasında geçmişinin bir kısmı karanlıkta kaldı ama ellerin eski hünerini yitirmemiş.",
+        "description": "Gizlenme uzmanı Meyra, makinenin yarattığı parazitten yararlanarak koca bir yerleşimi gözlerden saklamıştı. Koca bir yerleşimi gizlemeye yeten ustalık, Karth Mahzeni’nde şafak tohumlarını geri almana da yardım edebilir. Ne zaman ortaya çıkacağına sen karar vereceksin."
       }
     },
     "36": {
@@ -509,153 +509,153 @@
       "genitive": "Celegorm’un",
       "title": "Avcı Celegorm",
       "welcome": "Durup dinlenmeden avlanıyorsun, ateşli prens. Kibrin seni ihanete sürüklüyor.",
-      "description": "Fëanor’un üçüncü oğlu Celegorm, yaban ormanlarında avlanan ateşli bir prensti. Soylu güzelliği hırsını ve kurnazca çevirdiği işleri gizlerdi. Tazısının sadakati, efendisinin gölgelenmiş onurundan daha parlaktı. Mücevherlere ve şana duyduğu tutku ihaneti haber veriyordu. Acımasız takibi soydaşları birbirine düşürdü. Aşkın ve dostluğun kutsallığına ettiği ihanet kaderine silinmez bir leke sürdü. Düşen mağrur avcı Celegorm’un anısını felaket getiren arzusu kararttı.",
+      "description": "Fëanor’un üçüncü oğlu Celegorm, yaban ormanlarında avlanan ateşli bir prensti. Soylu yüzünün güzelliği hırsını ve çevirdiği oyunları gizlerdi. Kendi onuruna gölge düşerken tazısının sadakati daha da parlak görünüyordu. Mücevherlere ve şana duyduğu tutku sonunda onu ihanete sürükleyecekti. İstediğini elde etmek uğruna gözünü kırpmadan soydaşlarını birbirine düşürdü. Aşkın ve dostluğun kutsallığına ihaneti yazgısına silinmez bir leke sürdü. Mağrur avcı Celegorm’u yıkıma sürükleyen arzu, anısını da kararttı.",
       "emberfall": {
         "name": "Casken",
         "genitive": "Casken’in",
         "title": "Avcı Casken",
-        "welcome": "Casken olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Casken taş ocaklarında avlanır, yağan küllerin arasında bile ayak izlerini takip edebilirdi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasından Casken olarak çıkıyorsun. Bazı anıların izini yitirdin. Ellerinse hâlâ usta bir avcının elleri.",
+        "description": "Taş ocaklarında avlanan Casken, gökten kül yağarken bile yerdeki ayak izlerini seçip takip edebilirdi. Kül altında bile iz süren avcının hüneri, Karth Mahzeni’nde şafak tohumlarını bulmana yardım edebilir. Peşine düşeceğin izi kendin seçeceksin."
       }
     },
     "37": {
       "name": "Eöl",
       "genitive": "Eöl’ün",
       "title": "Kara Elf Eöl",
-      "welcome": "Gölgede demir dövüyorsun, Nan Elmoth’un karanlık demircisi. Kibrin aşkı yıkıma bağlıyor.",
-      "description": "Kara yürekli demirci Eöl, kasvetli ormanın gözden uzak derinliklerinde yaşar, göktaşı demirinden ince büyülerle işlenmiş tehlikeli kılıçlar döverdi. Ketum ve gururluydu. Kıskançlığına tutsak olmuş, gönlünün arzusunu gölgelere saklamıştı. Aredhel’le kesişen yazgısı yıkım ve kaybın habercisiydi. Oğlu da aynı karanlık kaderi paylaşacak, gizli salonlarda felaketi örecekti. Ormanın alacakaranlığında acıyla fısıldanan öykülerde Eöl, Nan Elmoth’un gölgeli yaprakları altında gururuyla kendi felaketini döven Elf olarak anılır.",
+      "welcome": "Gölgede demir dövüyorsun, Nan Elmoth’un kara demircisi. Gururun aşkının sonunu hazırlıyor.",
+      "description": "Kara yürekli demirci Eöl, kasvetli ormanın gözden uzak derinliklerinde yaşar, göktaşı demirinden ince büyülerle işlenmiş tehlikeli kılıçlar döverdi. Ketum ve mağrurdu. Kıskançlığına tutsak olmuş, gönlünün arzusunu gölgelere saklamıştı. Aredhel’le kesişen yazgısı yıkımın ve kaybın habercisiydi. Oğlu da aynı karanlık kaderi paylaşacak, gizli salonlarda felaketin ağlarını örecekti. Ormanın alacakaranlığında acıyla fısıldanan öykülerde Eöl, Nan Elmoth’un gölgeli yaprakları altında gururuyla kendi felaketini döven elf olarak anılır.",
       "emberfall": {
         "name": "Zavrek",
         "genitive": "Zavrek’in",
         "title": "Kara Elf Zavrek",
-        "welcome": "Zavrek olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Zavrek alacakaranlık çeliğini icat eden ve üretim yöntemini gizli tutan, inzivaya çekilmiş bir metal ustasıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Zavrek olarak geri döndün. Geri çağırma odası geçmişinin bütün sırlarını açığa çıkaramadı. Çeliğe biçim veren ellerin işini unutmamış.",
+        "description": "İnsanlardan uzak yaşayan metal ustası Zavrek, alacakaranlık çeliğini bulmuş ve nasıl yapıldığını bir sır gibi saklamıştı. Eski ustalığın, şafak tohumlarını Karth Mahzeni’nden geri getirmene yardım edebilir. Bu bilgiyi nasıl kullanacağına yalnız sen karar vereceksin."
       }
     },
     "38": {
       "name": "Amrod",
       "genitive": "Amrod’un",
-      "title": "Güneyin İkiz Avcısı Amrod",
-      "welcome": "Hafif adımlarla yürüyorsun, kızıl saçlı avcı. Yeminle bağlısın, ormanın dalları altında çeviksin.",
-      "description": "Amrod ve ikizi, ateş yürekli Fëanor’un en küçük oğullarıydı. Orman gölgelerinde birlikte avlanır, tek bir yüreği ve kaderi paylaşır, ağabeylerinin ardından felaket yollarında yürürlerdi. Babalarının acımasız Yemini’ne bağlıydılar. Yaptıkları işlere keder damgasını vurdu. Alev kızılı saçları, hanelerini tüketen ateşin simgesiydi. Lanetli bir arzunun tutuşturduğu alevler içinde acı bir son onları bekliyordu. Boşa çıkan arayışta can verecekler, ihanet akrabalık bağlarını koparacaktı. Anıları közler gibi sönerken adları yıldızlı göklerin altında hüzünle fısıldanır.",
+      "title": "Güney’in İkiz Avcısı Amrod",
+      "welcome": "Kızıl saçlı avcı, dalların altında yel gibi hafif, yel gibi çevik geçiyorsun. Seni bağlayan tek şey Yemin.",
+      "description": "Amrod’la ikizi Amras, ateş yürekli Fëanor’un en küçük oğullarıydı. Ormanın gölgesinde birlikte avlanır, bir yüreği, bir yazgıyı paylaşır, ağabeylerinin ardından felakete giden yolda yürürlerdi. Babalarının amansız Yemini ikisini de bağlıyor, el attıkları her işe keder siniyordu. Alev kızılı saçlarında hanelerini tüketen ateşin izi vardı. Lanetli bir arzunun tutuşturduğu alevler içinde acı bir son bekliyordu onları. İhanet akrabalık bağlarını koparacak, ikizler sonuçsuz bir arayış uğruna can verecekti. Anıları köz gibi sönerken adları hâlâ yıldızların altında hüzünle fısıldanır.",
       "emberfall": {
         "name": "Kethren",
         "genitive": "Kethren’in",
-        "title": "Güneyin İkiz Avcısı Kethren",
-        "welcome": "Kethren olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Kethren güvendiği bir yoldaşla omuz omuza savaşmaya alışkın bir bataklık avcısıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "title": "Güney’in İkiz Avcısı Kethren",
+        "welcome": "Geri çağırma odasında Kethren olarak uyandın. Bütün anıların geri gelmedi ama ellerin dövüşmeye her zamanki kadar hazır.",
+        "description": "Bataklıklarda avlanan Kethren, güvendiği bir yoldaşla omuz omuza dövüşmeye alışkındı. Bataklıklarda öğrendiklerin Karth Mahzeni’nde şafak tohumlarına ulaşmanı kolaylaştırabilir. Nasıl dövüşeceğin, hangi yoldan gideceğin sana kalmış."
       }
     },
     "39": {
       "name": "Amras",
       "genitive": "Amras’ın",
-      "title": "Doğunun İkiz Avcısı Amras",
-      "welcome": "Yeşil gölgeli patikalardan süzülüyorsun, ikiz avcı. Seni hem yemin hem de kaybın acısı bağlıyor.",
-      "description": "Amrod’un ikizi Amras, keskin gözlü bir iz sürücü ve avcıydı. Kardeşiyle tek bir yüreği, tek bir kaderi paylaşıyordu. Sadakati onu ikizine olduğu kadar gurur ve gölge içinde edilen, kaçışı olmayan Yemin’e de bağlamıştı. Yaban diyarlarında kederin izini sürerken kardeşinin kaybında kendi sonu da görünüyordu. Avı, beklediği şan yerine lanetin acı biçimde gerçekleşmesiyle sona erdi. Noldor’un felaketi onun da hayatını söndürdü.",
+      "title": "Doğu’nun İkiz Avcısı Amras",
+      "welcome": "Yeşil gölgeler içindeki patikalardan süzülüp geçiyorsun. İkiz avcıların yüreğine aynı yemin, aynı kaybın acısı işledi.",
+      "description": "Amrod’un ikizi Amras keskin gözlü bir avcıydı, iz sürmekte ustaydı. Kardeşiyle tek bir yüreği, tek bir yazgıyı paylaşıyordu. İkizine ne kadar sadıksa gurura kapılıp karanlıkta içtikleri o kaçınılmaz Yemin’e de o kadar sadıktı. Yaban ellerde kederin izini sürerken uğrayacağı kayıplarda kendi sonunun da yansısını görüyordu. Avın sonunda onu şan beklemiyordu. Lanet hükmünü yerine getirdi, Noldor’un başına gelen felaket onun da hayatını söndürdü.",
       "emberfall": {
         "name": "Kethra",
         "genitive": "Kethra’nın",
-        "title": "Doğunun İkiz Avcısı Kethra",
-        "welcome": "Kethra olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Kethra diğer bataklık avcısıydı. Yoldaşıyla kusursuz bir uyum içinde hareket ederdi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "title": "Doğu’nun İkiz Avcısı Kethra",
+        "welcome": "Yine aramızdasın, Kethra. Geri çağırma odası anılarının hepsini kurtaramadı. Ellerinse ne zaman hamle yapacağını hâlâ biliyor.",
+        "description": "Bataklıkların öteki avcısı Kethra’ydı. Ne zaman hamle yapacağını öyle iyi bilirdi ki yoldaşıyla tek vücut gibi dövüşürlerdi. Tam vaktinde harekete geçmeyi bilmek, Karth Mahzeni’nde şafak tohumlarını geri almanın anahtarı olabilir. O anı sen seçeceksin."
       }
     },
     "40": {
       "name": "Maglor",
       "genitive": "Maglor’un",
       "title": "Ozan Maglor",
-      "welcome": "Arpını akort ediyorsun, kral oğlu. Şarkıların dökülen kana ve yanan kıyılara ağıt yakıyor.",
-      "description": "Fëanor’un güzel sesli ikinci oğlu Maglor, kederi şarkılarına dokuyan bir ozan prensti. Yeminle bağlı olsa da yüreği mağrur kardeşlerininkinden daha yumuşaktı. Yıkıntılar arasında arpı soydaş kanı dökmenin acısını fısıldıyor, yıldızları yansıtan dalgaların kıyısında tek başına dolaşacağı günleri haber veriyordu. Elleri bir Silmaril’i kavrayacak, suçluluk yorgun yüreğini dağlayacaktı. Gitgide daha kederli bir hâl alan şarkıları dünyanın sonuna dek dalgalarda yankılanacak. Ozan Maglor, anılarına ve acı pişmanlığına sonsuza dek bağlı kalacak.",
+      "welcome": "Arpının tellerine düzen veriyorsun, kral oğlu. Şarkıların dökülen kana ve yanan kıyılara ağıt yakıyor.",
+      "description": "Fëanor’un güzel sesli ikinci oğlu Maglor, kederi şarkılarına dokuyan bir ozan prensti. Aynı yeminle bağlı olsa da yüreği mağrur kardeşlerininkinden daha yumuşaktı. Yıkıntılar arasında arpı Soydaş Kıyımı’nın acısını fısıldıyor, yıldızları yansıtan dalgaların kıyısında tek başına dolaşacağı günleri haber veriyordu. Bir gün elleri bir Silmaril’i kavrayacak, suçluluk yorgun yüreğini dağlayacaktı. Günden güne daha da hüzünlenen şarkıları dünyanın sonuna dek dalgalarda yankılanacak. Ozan Maglor anılarından ve acı pişmanlığından hiç kurtulamayacak.",
       "emberfall": {
         "name": "Sivren",
         "genitive": "Sivren’in",
         "title": "Ozan Sivren",
-        "welcome": "Sivren olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Sivren kaybolan ekiplerin adlarını yaşatan bir ağıtçıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Sivren olarak dönüyorsun. Geri çağırma odasında kimi anıların geri gelmedi. Yılların ustalığıysa hâlâ ellerinde.",
+        "description": "Ağıtçı Sivren, yitip giden ekiplerin adlarını ağıtlarında yaşatırdı. O günlerden sana kalan hüner, Karth Mahzeni’nde şafak tohumlarını ararken işine yarayabilir. Yol boyunca ne yapacağına kendin karar vereceksin."
       }
     },
     "41": {
       "name": "Caranthir",
       "genitive": "Caranthir’in",
       "title": "Kara Caranthir",
-      "welcome": "Sert emirler veriyorsun, katı yürekli prens. Çabuk parlayan öfken kavga ve korku doğuruyor.",
-      "description": "Fëanor’un sert mizaçlı dördüncü oğlu Caranthir, doğunun geniş topraklarına hükmederdi. Bu katı yürekli prensin mağrur gözleri çatık kaşlarının altında yanardı. Servete ve ticarete yön verdi ama kibri, hem müttefiklerinden hem de soydaşlarından kopmasına yol açtı. Bu, yıkıcı savaşta patlak verecek acı çatışmaların ve öfkeyle işlenecek suçların habercisiydi. Çetin bir dövüşte yiğitçe ama acı biçimde düşecekti. Huzursuz ruhu babasının hiç yerine gelmeyen yeminine bağlı kalacak. Mağrur beyin öfkesi alevlerin gölgelediği gökler altında yankılanacak.",
+      "welcome": "Buyrukların sert, ey çetin prens. Bir anda parlayan öfken yüreklere korku salıyor, kan davaları başlatıyor.",
+      "description": "Fëanor’un sert mizaçlı dördüncü oğlu Caranthir, doğunun geniş topraklarına hükmederdi. Çatık kaşlarının altında mağrur gözleri ateş gibi yanardı. Büyük bir serveti vardı, ticareti elinde tutardı. Ama kibri yüzünden müttefikleriyle de soydaşlarıyla da arası açıldı. Bu ayrılık, yıkıcı savaşın ortasında patlak verecek kanlı çatışmaların, öfkeyle işlenecek suçların habercisiydi. Çetin bir dövüşte yiğitçe düşecekti. Huzur bulamayan ruhu, babasının hiçbir zaman yerine gelmeyen yeminine hep bağlı kalacak. Mağrur beyin öfkesi alevlerin gölgelediği gökler altında yankılanacak.",
       "emberfall": {
         "name": "Vordek",
         "genitive": "Vordek’in",
         "title": "Kara Vordek",
-        "welcome": "Vordek olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Vordek gösterişli cömertliğinin ardında kendine ayırdığı stokları gizleyen bir levazım subayıydı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Bu kez Vordek olarak geri döndün. Geri çağırma odası geçmişini bütünüyle canlandıramadı ama becerikli ellerin yine iş başında.",
+        "description": "Levazım subayı Vordek, cömertlik gösterileriyle kendine gizlice erzak ayırdığını örtbas ederdi. Erzak işlerinde kazandığın tecrübe, şafak tohumlarını Karth Mahzeni’nden geri getirmene yardım edebilir. Nasıl davranacağına sen karar vereceksin."
       }
     },
     "42": {
       "name": "Gwindor",
       "genitive": "Gwindor’un",
       "title": "Nargothrondlu Gwindor",
-      "welcome": "Yara izleriyle dönüyorsun, yiğit prens. Angband’ın gölgesi ışığını kıstı ama seni yıkamadı.",
-      "description": "Nargothrond’un soylu prensi Gwindor, esaretin ve acının gölgelediği yiğit bir savaşçıydı. Cesaretinin parlak ışığı Angband’ın karanlık salonlarında soldu. Keder ve kayıpların izlerini taşıyarak gizli mağaralar şehrine döndü. Dönüşü yaklaşan yıkımın habercisiydi, aşkına sessiz bir umutsuzluk gölge düşürüyordu. Kendi sonu yazılı olsa da dostuna sadık kaldı. Farkında olmadan Túrin’i felakete doğru götürdü. Yenilginin gölgesinde parlayan cesareti ağıtlarda anılacak. Karanlığa dayanan soylu ruhu yıkımdan sonra da unutulmayacak.",
+      "welcome": "Yara izleriyle dönüyorsun, yiğit prens. Angband’ın gölgesi ışığını soldurdu ama seni yıkamadı.",
+      "description": "Nargothrond’un soylu prensi Gwindor, esaretin ve acının gölgelediği yiğit bir savaşçıydı. Cesaretinin parlak ışığı Angband’ın karanlık salonlarında soldu. Kederin ve kayıpların izlerini taşıyarak gizli mağaralar şehrine döndü. Dönüşü yaklaşan yıkımın habercisiydi. Aşkının üzerine sessiz bir umutsuzluk çökmüştü. Kendi sonu çoktan yazılmıştı ama Gwindor dostuna sadık kaldı. Ne var ki Túrin’e gösterdiği yol onu hiç ummadığı bir felakete götürecekti. Yenilginin gölgesinde parlayan cesareti ağıtlarda anılacak. Karanlığa direnen soylu ruhu yıkımdan sonra da unutulmayacak.",
       "emberfall": {
         "name": "Elvren",
         "genitive": "Elvren’in",
         "title": "Vell Havzası’ndan Elvren",
-        "welcome": "Elvren olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Elvren esaretten dönmüştü ama işgal altındaki tüneller hâlâ gözünün önündeydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında Elvren olarak gözlerini açıyorsun. Her şeyi hatırlamıyorsun ama ellerin eski hünerini yitirmemiş.",
+        "description": "Elvren esaretten dönmüştü ama işgal altındaki tüneller hâlâ gözünün önündeydi. O tünellerde öğrendiklerin Karth Mahzeni’nde şafak tohumlarına ulaşmanı kolaylaştırabilir. Bu kez yolunu kendin çizeceksin."
       }
     },
     "43": {
       "name": "Aredhel",
       "genitive": "Aredhel’in",
       "title": "Gondolin’in Ak Hanımı Aredhel",
-      "welcome": "Huzursuzca at sürüyorsun, ak giysili gezgin. Surların ötesinde yollar arıyorsun.",
-      "description": "Turgon’un kız kardeşi, mağrur Ak Hanım Aredhel, Gondolin’in kuleleri altında huzur bulamıyordu. Maceracı yüreği özgürlük arıyor, onu tehlike ve gölge içindeki yollara sürüklüyordu. Seçtiği yollar hiç görmediği bir karanlığa açıldı. Alacakaranlık ormanında kaderi kara Elf beyinin kaderiyle birleşti ve felaket yaklaştı. Yine de kötülüğe meydan okuyacak bir kahramanın annesi oldu. Kederle örülmüş öyküsü gizli şehirde yasla anılır, gururun tehlikesini hatırlatır. Aredhel’in dizginlenemez cesareti hem acıya hem de gizli bir kahramanlığa yol açtı.",
+      "welcome": "İçin içine sığmıyor, ak giysili gezgin. Surların ötesinde yeni yollar aramaya sürüyorsun atını.",
+      "description": "Turgon’un kız kardeşi, mağrur Ak Hanım Aredhel, Gondolin’in kuleleri altında huzur bulamıyordu. Özgürlüğe susamış, serüvene düşkün yüreğinin peşinde tehlikeli yollara at sürdü. Seçtiği yollar hiç ummadığı bir karanlığa açıldı. Ormanın alacakaranlığında yazgısı kara elf beyininkiyle birleşti. Felaketin ayak sesleri duyuluyordu artık. Yine de kötülüğe meydan okuyacak bir kahramanın annesi oldu. Kederle örülmüş öyküsü Gizli Şehir’de yasla anılır, gururun insanı nasıl tehlikeye attığını hatırlatır. Aredhel’in dizginlenemez cesareti ona hem acıyı hem de gizli bir kahramanlığı getirdi.",
       "emberfall": {
         "name": "Perya",
         "genitive": "Perya’nın",
         "title": "Aster Rıhtımı’nın Ak Hanımı Perya",
-        "welcome": "Perya olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Perya patikalarda at sürer, açık kıyıları çitlerin ardındaki güvenli alana yeğlerdi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Perya olarak döndün. Geri çağırma odasından eksik anılarla çıksan da ellerin dizginleri tutmayı unutmamış.",
+        "description": "Perya patikalarda at sürer, açık kıyıları çitlerin ardındaki güvenliğe yeğlerdi. Şafak tohumlarını geri almak için Karth Mahzeni’ne indiğinde eski hayatının sana öğrettiklerinden yararlanabilirsin. Dizginler artık senin elinde."
       }
     },
     "44": {
       "name": "Andreth",
       "genitive": "Andreth’in",
       "title": "Bilge Andreth",
-      "welcome": "Derin düşüncelere dalıyorsun, kadim bilginin ölümlü bekçisi. Soruların karanlığı deliyor.",
-      "description": "Edain’in bilge kadını Andreth kadim bilgileri korur, sessizliğinde derin bir bilgelik saklardı. Yüreğindeki gizli aşk Elflerle ölümlülerin kederleri arasında köprü kurdu. Ölümlü oluşu umudunu soldursa da kederin ötesine bakıp yazgıyı sorguladı. Soruları insanların daha derin sırlarına, ölümlülüğün umutla örüldüğü yere uzanıyordu. Sakin öğütlerinde bilgeliği konuşur, ölümsüz kulaklara gerçeği usulca söylerdi. Eldar onu sevgiyle hatırlar. Yanıtsız soruları sonsuz öykülerde kederle umudun ölümlü sesi olarak yankılanır.",
+      "welcome": "Derin düşüncelere dalıyorsun, kadim bilginin ölümlü bekçisi. Soruların karanlığı delip geçiyor.",
+      "description": "Edain’in bilge kadını Andreth kadim bilgileri korur, sessizliğinde derin bir bilgelik saklardı. Yüreğinde kimseye açamadığı aşk, bir elfle bir ölümlüyü aynı kederde buluşturdu. Ömrünün kısalığı umudunu soldursa da kederin ötesine bakıp yazgıyı sorguladı. Soruları insanların daha derin sırlarına, ölümlülüğün umutla iç içe geçtiği yere uzanıyordu. Bilgeliği usulca verdiği öğütlerde dile gelirdi. Ölümsüzlere gerçeği onları incitmeden anlatırdı. Eldar onu sevgiyle hatırlar. Karşılıksız kalan soruları, sonu gelmeyen öykülerde kederle umudun ölümlü sesi olarak yankılanır.",
       "emberfall": {
         "name": "Sevra",
         "genitive": "Sevra’nın",
         "title": "Bilge Sevra",
-        "welcome": "Sevra olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Sevra geri çağırma makinesiyle uzatılan yaşamın bedelini inceleyen bir gelgit bilginiydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında uyandın, Sevra. Üzerinde çalıştığın makine bile sana bütün anılarını geri veremedi. Usta ellerinse yine hazır.",
+        "description": "Gelgit bilgini Sevra, geri çağırma makinesiyle ömrü uzatmanın bedelini araştırıyordu. Araştırmalarında edindiğin deneyim, Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Neyi göze alacağına sen karar vereceksin."
       }
     },
     "45": {
       "name": "Morwen",
       "genitive": "Morwen’in",
       "title": "Morwen Eledhwen",
-      "welcome": "Granit gibi dayanıyorsun, gururlu hanım. Gecenin karşısında gözlerini yere indirmiyorsun.",
-      "description": "Dor-lómin’in mağrur hanımı Morwen’in yüreği umutsuzluğun gölgesinde eğilmedi. Sessiz ama kararlı bir anne olarak felaketin ailesini ve yurdunu adım adım ele geçirişini izledi. Kederinin altında saklı güç, acımasız karanlığın ortasında bile sarsılmadı. Soyunu gölge ve ateş, kendisini acı bir yiğitlik sınavı bekliyordu. Gururu ve kederi, lanete uğramış kahramanın yazgısına sessizce biçim verdi. Ölümlü ömrünü aşan yiğitlik ve yas öykülerinde Morwen’in kayıplara dayanan mağrur yüreği, dile gelmemiş acıların örttüğü cesareti hep anılacak.",
+      "welcome": "Granit gibi dimdik ayaktasın, mağrur hanım. Gecenin karşısında gözlerini yere indirmiyorsun.",
+      "description": "Dor-lómin’in mağrur hanımı Morwen umutsuzluğun gölgesinde baş eğmedi. Sessiz, yüreği pek bir anneydi. Felaketin ailesini ve yurdunu adım adım ele geçirişine tanık oldu. Kederinin altında sakladığı gücü en acımasız karanlık bile sarsamadı. Soyunu gölge ve ateş, kendisini acı bir yiğitlik sınavı bekliyordu. Gururu ve kederi, lanete uğramış kahramanın yazgısına sessizce biçim verdi. Ölümlülerin ömrünü aşan yiğitlik ve yas öykülerinde Morwen’in bunca kayba dayanan mağrur yüreği, dile gelmemiş acıların örttüğü cesareti hep anılacak.",
       "emberfall": {
         "name": "Mardis",
         "genitive": "Mardis’in",
         "title": "Mardis Drasukun",
-        "welcome": "Mardis olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Mardis kuşatma altında yiyecek ve su dağıtımını düzenleyen bir sığınak sorumlusuydu. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Mardis olarak geri dönüyorsun. Geri çağırma odasında bazı anılarını geri kazanamadın. Ellerinse kuşatma günlerinde öğrendiklerini unutmamış.",
+        "description": "Sığınağın sorumlusu Mardis, kuşatma boyunca yiyecek ve su dağıtımını düzenledi. Kuşatma sırasında öğrendiklerin, Karth Mahzeni’nde şafak tohumlarını ararken işine yarayabilir. Hangi işe öncelik vereceğine sen karar vereceksin."
       }
     },
     "46": {
       "name": "Celebrimbor",
       "genitive": "Celebrimbor’un",
       "title": "Çekicin Varisi Celebrimbor",
-      "welcome": "Aletlerini eline alıyorsun, ışıldayan demirci. Ellerin hünerli, kibrin gölgesine karşı tetiktesin.",
-      "description": "Fëanor’un torunu Celebrimbor, yüreğinde gururun daha az yara açtığı yetenekli bir demirci. Elleri gümüş ve altın döverken gizli kaderlere biçim verecek. Şimdilik gençliğin masumiyeti içinde yaşasa da her çekiç darbesine yazgının gölgesi düşüyor. Geleceğin Güç Yüzüklerinde görkemle tehlike birbirine dolanacak. Yüreği daha soylu olsa da yaptıklarında soyunun acı mirası yankılanacak. Biçim verdiği yazgılar bir ölümlünün ömrünü çok aşacak, yarattığı güzelliğe ihanet leke sürecek. Sanatının talihsiz varisi Celebrimbor, Fëanor’dan sonraki en büyük demirci olarak anılacak.",
+      "welcome": "Aletlerini eline alıyorsun, hünerli genç demirci. Kibrin sanatına gölge düşürmemesi için gözün açık.",
+      "description": "Fëanor’un torunu Celebrimbor doğuştan yetenekli bir demirci. Gururun onun yüreğinde açtığı yaralar soydaşlarınınki kadar derin değil. Elleri gümüşle altını döverken kimsenin bilmediği yazgılara biçim verecek. Şimdilik gençliğin masumiyeti içinde yaşasa da çekicini her indirişinde üzerine kaderin gölgesi düşüyor. Bir gün döveceği Güç Yüzüklerinde görkemle tehlike birbirine dolanacak. Yüreği daha soylu olsa da yaptıklarında soyunun acı mirası yankılanacak. Verdiği biçimler bir ölümlünün ömründen çok daha uzun süre nice yazgıyı belirleyecek. İhanet, yarattığı güzelliğe leke sürecek. Fëanor’un sanatını miras alan bahtsız Celebrimbor, dedesinden sonraki en büyük demirci olarak anılacak.",
       "emberfall": {
         "name": "Ferrik",
         "genitive": "Ferrik’in",
         "title": "Çekicin Varisi Ferrik",
-        "welcome": "Ferrik olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Ferrik zanaatkârlara önderlik eden genç bir ustaydı. Enkazdan topladığı parçalarla aletleri yeniden yapardı. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasından Ferrik olarak çıkıyorsun. Geçmişini parça parça hatırlıyorsun. Ellerinse eskisi gibi, her an işe koyulmaya hazır.",
+        "description": "Ferrik zanaatkârlara önderlik eden genç bir ustaydı. Enkazdan topladığı parçalarla aletleri yeniden yapardı. Karth Mahzeni’nde şafak tohumlarını geri almak için genç ustanın hünerinden yararlanabilirsin. Neye el atacağın sana kalmış."
       }
     },
     "47": {
@@ -663,55 +663,55 @@
       "genitive": "Aegnor’un",
       "title": "Alev Gözlü Aegnor",
       "welcome": "Alev gözlü prens, Dorthonion’un doruklarında aşk ve savaş uğruna yandın. Bir kez daha alevlen.",
-      "description": "Finarfin’in alev gözlü dördüncü oğlu Aegnor’un ruhu, Dorthonion’un çamlı tepelerinde kardeşi Angrod’la birlikte karşı koyduğu kuzey ateşleri kadar harlıydı. Gizli bir yarası vardı. Bilge ve ölümlü Andreth’i sevmiş, ama öngördüğü felaket yüzünden onunla birleşmemişti. Bragollach alev ırmaklarını saldığında yanan yamaçlarda dimdik durdu. Ateş bedenini de yiğitliğini de alana dek parladı. Aegnor’un o korkunç ateşi çok çabuk söndü, ama bir közü hâlâ alacakaranlığın hüzünlü şarkılarında ışıldar.",
+      "description": "Finarfin’in alev gözlü dördüncü oğlu Aegnor, kardeşi Angrod’la birlikte Dorthonion’un çamlarla kaplı tepelerinde nöbet tutardı. Ruhu, karşı koyduğu kuzey ateşleri kadar harlıydı. Yüreğinde kimselere göstermediği bir yara taşıyordu. Ölümlü bir kadını, Bilge Andreth’i sevmiş ama yaklaşan felaketi gördüğü için onunla bir hayat kurmaktan vazgeçmişti. Bragollach’ın alev ırmakları boşaldığında yanan yamaçlarda dimdik durdu. Ateş bedenini de yiğitliğini de alana dek parladı. Aegnor’un o heybetli ateşi pek erken söndü. Yine de bir közü hâlâ alacakaranlığın hüzünlü şarkılarında ışıldar.",
       "emberfall": {
         "name": "Tavrek",
         "genitive": "Tavrek’in",
         "title": "Alev Gözlü Tavrek",
-        "welcome": "Tavrek olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Tavrek fırınlara giden yolları gözetleyen bir yayla nöbetçisiydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Bu kez Tavrek olarak döndün. Geri çağırma odası anılarının ancak bir kısmını kurtarabildi. Ellerin her zamanki gibi nöbete hazır.",
+        "description": "Yaylalarda nöbet tutan Tavrek, fırınlara giden yolları gözetlerdi. Yaylalarda edindiğin tecrübe, Karth Mahzeni’nde şafak tohumlarına giden yolu bulmana yardım edebilir. Bundan sonrasını sen belirleyeceksin."
       }
     },
     "48": {
       "name": "Angrod",
       "genitive": "Angrod’un",
-      "title": "Kuzeyin Habercisi Angrod",
-      "welcome": "Kuzey sınırlarının bekçisi, ağır haberler taşıdın, daha da ağır nöbetler tuttun. Derinlerde ikisi de işine yarayacak.",
-      "description": "Finarfin’in sarsılmaz üçüncü oğlu Angrod, kuzey sınırlarının keskin gözlü bekçisiydi. Öğütleri, yolları ayrılan Noldor ve Sindar hanelerini birbirine bağladı. Sürgünlerin gelişini Thingol’un sıkı korunan salonlarına o haber verdi. Daha yumuşak dillerin örtbas edeceği soydaş kıyımını açıkça anlattı. Uzun kuşatma yıllarında Aegnor’la birlikte Dorthonion’u tuttu. Bragollach’ın ateşi çamların üzerine çöktüğünde kardeşinin yanında düştü. Sözü de kılıcı da doğru olan Angrod’un nöbeti ateş ve kederle sona erdi.",
+      "title": "Kuzey’in Habercisi Angrod",
+      "welcome": "Kuzey sınırlarının bekçisi, ağır haberler taşıdın, daha da ağır nöbetler tuttun. Derinlerde ikisinin de faydasını göreceksin.",
+      "description": "Finarfin’in üçüncü oğlu Angrod, kuzey sınırlarının sarsılmaz, keskin gözlü bekçisiydi. Verdiği öğütler, yolları ayrılan Noldor ve Sindar hanelerini birbirine bağladı. Thingol’un sıkı korunan salonlarına sürgünlerin geliş haberini o götürdü. Başkalarının üstünü örteceği Soydaş Kıyımı’nı hiç çekinmeden anlattı. Uzun kuşatma yıllarında Aegnor’la birlikte Dorthonion’u savundu. Bragollach’ın ateşi çamların üzerine çöktüğünde kardeşinin yanı başında düştü. Sözünden dönmeyen, kılıcı hedefinden şaşmayan Angrod’un nöbeti ateş ve kederle sona erdi.",
       "emberfall": {
         "name": "Tavrik",
         "genitive": "Tavrik’in",
-        "title": "Kuzeyin Habercisi Tavrik",
-        "welcome": "Tavrik olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Tavrik uyarı ateşlerinin sönmemesini sağlayan ikinci nöbetçiydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "title": "Kuzey’in Habercisi Tavrik",
+        "welcome": "Tavrik olarak geri döndün. Geri çağırma odasında bile bazı anıların canlanmadı. Ateşleri diri tutan ellerinse işini unutmamış.",
+        "description": "İkinci nöbetçi Tavrik, uyarı ateşleri sönmesin diye başlarından ayrılmazdı. Nöbette öğrendiklerin, şafak tohumlarını Karth Mahzeni’nden geri getirmeni kolaylaştırabilir. Bundan sonrası sana kalmış."
       }
     },
     "49": {
       "name": "Orodreth",
       "genitive": "Orodreth’in",
       "title": "Nargothrond Kralı Orodreth",
-      "welcome": "Nargothrond’un temkinli kralı, sağduyun uzun süre surlarını korudu. Şimdi de yollarda sana eşlik etmeli.",
-      "description": "Finarfin’in soyundan gelen ihtiyatlı Orodreth, Finrod ölümlü dostuna verdiği söze sadık kalarak Sauron’un çukurunda can verince Nargothrond tacını devraldı. Gücünü gizlice biriktirdi, açık savaştan kaçındı. Narog’un mırıldanan suları altında oyulmuş salonları korudu. Ama Túrin’in gururu ve Glaurung’un kurnazlığı gizlilik perdelerini söktü. Tumhalad’ın kanlı meydanında düştü. Salonları yıkıldı, Finduilas karanlığa sürüklendi, ejderhanın altından geçen ırmak kızıl aktı. Tedbirli bekçi Orodreth’in surları felaketi durduramadı.",
+      "welcome": "Nargothrond’un temkinli kralı, bunca yıl surlarını sağduyun korudu. Şimdi yollarda da sana o eşlik etmeli.",
+      "description": "Finrod ölümlü dostuna verdiği sözü tutup Sauron’un zindanında can verince Nargothrond’un tacı Finarfin soyundan gelen Orodreth’e geçti. Tedbirli bir beydi. Gücünü gizlice topladı, açık savaştan kaçındı. Narog’un mırıldanan suları altında kayalara oyulmuş salonları korudu. Ne var ki Túrin’in gururuyla Glaurung’un kurnazlığı şehri örten gizlilik perdesini yırttı. Orodreth Tumhalad’ın kanlı meydanında düştü. Salonları yıkıldı, Finduilas karanlığa sürüklendi, ejderhanın ayakları altında ırmak kızıl aktı. Bunca tedbire rağmen Orodreth’in surları felaketi durduramadı.",
       "emberfall": {
         "name": "Orsel",
         "genitive": "Orsel’in",
         "title": "Vell Havzası Kralı Orsel",
-        "welcome": "Orsel olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Orsel aşağı havza halkının hayatta kalmasından sorumlu, temkinli bir yöneticiydi. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Geri çağırma odasında gözlerini açıyorsun, Orsel. Geçmişini bütünüyle hatırlayamıyorsun ama ellerin yine ne yapacağını biliyor.",
+        "description": "Aşağı havza halkını sağ tutma görevi temkinli yönetici Orsel’e verilmişti. Havzayı yönetirken öğrendiklerin Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Her karar senin elinde."
       }
     },
     "50": {
       "name": "Durin",
       "genitive": "Durin’in",
       "title": "Ölümsüz Durin",
-      "welcome": "Ölümsüz, ilk uyanan, yedi yıldız Ayna Gölü’nde seni bekliyor. Taş kralını hatırlıyor.",
-      "description": "Yedi Ata’nın en büyüğü Durin’i, daha Elfler ve İnsanlar nefes almadan Aulë gizlice yarattı. Ilúvatar uyanmasına izin verene dek taşın altında uyudu. Gundabad’ın yıldızları altında uyanan ilk cüce oldu, ayak basılmamış topraklarda dolaştı. Kheled-zâram’ın derin sularında yedi yıldızdan bir taç gördü. Bu, canlı kayaya oyacağı salonların vaadiydi. Orada sütunları dağların köklerine inen, ocakları ustalıkla ışıldayan Khazad-dûm’u kurdu. Çağlar boyunca kendi soyunda geri döndüğü için ona Ölümsüz dediler. Taş halkının atası Durin’in Ayna Gölü’nde gördüğü taç, Beleriand’ın sulara gömülüşünden sonra bile ayakta kalacak bir krallığın kıvılcımı oldu.",
+      "welcome": "Ey Ölümsüz, ilk uyanan sen oldun. Yedi yıldız Ayna Gölü’nde seni bekliyor. Taş, kralını unutmadı.",
+      "description": "Yedi Ata’nın en büyüğü Durin’i, daha elflerle insanlar ilk nefeslerini almadan Aulë gizlice yaratmıştı. Ilúvatar uyanmasına izin verene dek taşın altında uyudu. Cüceler arasında ilk uyanan o oldu. Gundabad’ın yıldızları altında gözlerini açtı, kimsenin ayak basmadığı topraklarda dolaştı. Kheled-zâram’ın derin sularında yedi yıldızdan bir taç gördü. O taç, bir gün dağın bağrına oyacağı salonları müjdeliyordu. Orada sütunları dağların köklerine dek inen, demirhaneleri ustaların ateşiyle ışıldayan Khazad-dûm’u kurdu. Çağlar boyu kendi soyundan gelenlerde yeniden hayat buldu. Bu yüzden ona Ölümsüz dediler. Taş halkının atası Durin’in Ayna Gölü’nde gördüğü taç, Beleriand’ın sulara gömülüşünden sonra bile ayakta kalacak bir krallığın kıvılcımı oldu.",
       "emberfall": {
         "name": "Dravik",
         "genitive": "Dravik’in",
         "title": "Ölümsüz Dravik",
-        "welcome": "Dravik olarak geri dönüyorsun. Geri çağırma odası bütün anılarını geri getiremese de hünerli ellerin işe hazır.",
-        "description": "Dravik yerin derinliklerinde çalışan bir taş ustasıydı. Atölyesinde kullandığı işaretler, çağlar boyu ayakta kalacak bir şehrin kuruluş belgesine dönüştü. O hayatta edindiğin beceriler Karth Mahzeni’nde şafak tohumlarını geri almana yardım edebilir. Yol boyunca kararları sen vereceksin."
+        "welcome": "Dravik olarak döndün. Geri çağırma odası anılarının hepsini sana geri veremedi. Taşa iz bırakan ellerinse ustalığını yitirmemiş.",
+        "description": "Dravik yerin derinliklerinde çalışan bir taş ustasıydı. Atölyesinde kullandığı işaretler, çağlar boyu ayakta kalacak bir şehrin kuruluş belgesine dönüştü. O ustalığın Karth Mahzeni’nde şafak tohumlarını geri almana da yardımı dokunabilir. Orada nasıl bir iz bırakacağına sen karar vereceksin."
       }
     }
   }

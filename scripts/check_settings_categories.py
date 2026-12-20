@@ -41,14 +41,6 @@ int __real_ui_question_ask_language(cptr, cptr, const ui_question_option*,
 int __wrap_ui_question_ask_language(cptr heading, cptr description,
     const ui_question_option* answers, int count, int initial)
 {
-    if (streq(heading, ui_text("A word from the developer"))) {
-        /* Preferences such as the menu font can save while setup is open. */
-        if (save_during_preview && !streq(ui_language(), ui_preferred_language())) {
-            assert(sdl_config_save(config_file, &config, NULL, 0));
-            save_during_preview = false;
-        }
-        return __real_ui_question_ask_language(heading, description, answers, count, initial);
-    }
     ++language_picker_calls;
     size_t locale_count;
     const tutorial_locale *locales = tutorial_available_locales(&locale_count);
@@ -141,6 +133,11 @@ bool __wrap_ui_menu_click_take_action(int* choice, int* action)
 }
 char __wrap_inkey(void)
 {
+    /* Preferences such as the menu font can save while setup is open. */
+    if (save_during_preview && !streq(ui_language(), ui_preferred_language())) {
+        assert(sdl_config_save(config_file, &config, NULL, 0));
+        save_during_preview = false;
+    }
     assert(inputs && inputs[input_index]);
     unsigned char key = inputs[input_index++];
     if (key == 127) pending_choice = next_click;
@@ -389,7 +386,7 @@ static void check_welcome_setup(void)
     int depth = character_icky;
     next_click = OPTIONS_GAME_SETUP;
     save_during_preview = true;
-    keys("\1772\rcnnbbb\033o"); do_cmd_options(); consumed();
+    keys("\177c2\rcncncsecsbbbbb\033o"); do_cmd_options(); consumed();
     assert(!save_during_preview && !app_saves && character_icky == depth);
     assert(streq(title, "Options") && find_row("Game Setup") >= 0);
     assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
@@ -401,20 +398,28 @@ static void check_welcome_setup(void)
     assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
 
     /* Accept the current selections without changing the separate Help locale. */
-    keys("sc\r\r\ro"); do_cmd_options(); consumed();
+    keys("scc\r\r\r\ro"); do_cmd_options(); consumed();
     assert(app_saves == 1 && character_icky == depth);
     assert(chest_trap_minigame && !lockpick_minigame && op_ptr->opt[OPT_show_interaction_rolls]);
     assert(streq(ui_language(), "en") && streq(tutorial_language(), "fr"));
     assert(get_sdl_gameplay_tutorial_mode() == TUTORIAL_MODE_NORMAL);
     assert(minimum_text_mode && load_blitz_by_default);
 
-    keys("s2\rcnnso"); do_cmd_options(); consumed();
+    keys("sc2\rcncncsecsfo"); do_cmd_options(); consumed();
     assert(app_saves == 2 && character_icky == depth);
     assert(streq(ui_language(), "bg") && streq(tutorial_language(), "bg"));
     assert(get_sdl_gameplay_tutorial_mode() == TUTORIAL_MODE_DISABLED);
     assert(!minimum_text_mode && !load_blitz_by_default);
+    assert(smaller_level_size && more_stairs);
     assert(!streq(ui_text("Game Setup"), "Game Setup"));
     assert(find_row(ui_text("Game Setup")) >= 0);
+    /* Keyboard/controller focus can reach the same default button as touch. */
+    keys("s2\ro"); do_cmd_options(); consumed();
+    assert(app_saves == 3 && character_icky == depth);
+    assert(streq(ui_language(), "en") && streq(tutorial_language(), "en"));
+    assert(get_sdl_gameplay_tutorial_mode() == TUTORIAL_MODE_EXTENDED);
+    assert(!minimum_text_mode && !load_blitz_by_default && !smaller_level_size && !more_stairs);
+    assert(lockpick_minigame && chest_trap_minigame && op_ptr->opt[OPT_show_interaction_rolls]);
     puts("Game Setup: Options shortcut and tap, defaults, cancellation, preview isolation and applying changes PASS");
 }
 

@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "object/object-desc.h"
+#include "ui/ui-language.h"
 #include "externs.h"
 #include "log/log.h"
 
@@ -66,6 +67,10 @@ void cave_quartz_release(int y, int x)
     {
         char name[OBJECT_DESC_LOG_SIZE];
         object_desc_spoil(name, sizeof(name), &gem, false, 0);
+        if ((streq(log_language(), "fr") || streq(log_language(), "it")
+                || streq(log_language(), "pt"))
+            && streq(item_language(), log_language()))
+            item_lowercase_initial(name, sizeof(name));
         msg_format("A %s glitters in the broken quartz!", name);
     }
 

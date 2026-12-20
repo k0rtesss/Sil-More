@@ -1,6 +1,7 @@
 /* File: object/object-make.c */
 
 #include "angband.h"
+#include "object/object-affix.h"
 #include "object/object-desc.h"
 #include "externs.h"
 #include "object/object-make.h"
@@ -1049,131 +1050,90 @@ bool object_break_brass_lantern(object_type* o_ptr)
     return true;
 }
 
-bool object_apply_ego_affix(object_type* o_ptr, int e_idx, bool smithing)
+static int roll_ego_modifier(byte encoded, bool smithing)
 {
-    const object_kind* k_ptr = NULL;
-    ego_item_type* e_ptr;
-    u32b ef3, ef4;
-    int i;
-    int max_att;
-    int to_dd;
-    int to_ds;
-    int max_evn;
-    int to_pd;
-    int to_ps;
-    bool enforce_positive_protection;
+    int bonus = (int)(int8_t)encoded;
 
-    if (!o_ptr || !o_ptr->k_idx || e_idx <= 0 || e_idx >= z_info->e_max)
-        return false;
+    if (!bonus)
+        return 0;
+    int amount = smithing ? 1 : dieroll(ABS(bonus));
+    return bonus < 0 ? -amount : amount;
+}
 
-    k_ptr = &k_info[o_ptr->k_idx];
-    e_ptr = &e_info[e_idx];
-    ef3 = e_ptr->flags3;
-    ef4 = e_ptr->flags4;
-    u32b pval_mask = object_kind_pval_flags1(k_ptr) | ego_item_pval_flags1(e_ptr);
-    max_att = (int)(int8_t)e_ptr->max_att;
-    to_dd = (int)(int8_t)e_ptr->to_dd;
-    to_ds = (int)(int8_t)e_ptr->to_ds;
-    max_evn = (int)(int8_t)e_ptr->max_evn;
-    to_pd = (int)(int8_t)e_ptr->to_pd;
-    to_ps = (int)(int8_t)e_ptr->to_ps;
-    enforce_positive_protection = ((k_ptr->pd > 0) && (k_ptr->ps > 0))
-        || (to_pd > 0) || (to_ps > 0);
-
-    for (i = 0; i < e_ptr->abilities && o_ptr->abilities < (int)N_ELEMENTS(o_ptr->skilltype); i++)
+/* Reforging adds just the new prefix. Creating a new item applies both
+ * slots, with the same roll rules and the same per-property ownership. */
+static void apply_ego_component(object_type* o_ptr, const ego_item_type* e_ptr,
+    u32b item_mask, bool smithing)
+{
+    for (int i = 0; i < e_ptr->abilities
+         && o_ptr->abilities < (int)N_ELEMENTS(o_ptr->skilltype); i++)
     {
-        int idx = o_ptr->abilities;
+        int idx = o_ptr->abilities++;
         o_ptr->skilltype[idx] = e_ptr->skilltype[i];
         o_ptr->abilitynum[idx] = e_ptr->abilitynum[i];
-        o_ptr->abilities++;
     }
 
     if (!e_ptr->cost)
-        o_ptr->ident |= (IDENT_BROKEN);
-    if (ef3 & (TR3_LIGHT_CURSE | TR3_HEAVY_CURSE | TR3_PERMA_CURSE))
-        o_ptr->ident |= (IDENT_CURSED);
+        o_ptr->ident |= IDENT_BROKEN;
+    if (e_ptr->flags3 & (TR3_LIGHT_CURSE | TR3_HEAVY_CURSE | TR3_PERMA_CURSE))
+        o_ptr->ident |= IDENT_CURSED;
 
-    if (smithing)
-    {
-        if (max_att)
-            o_ptr->att += (max_att > 0) ? 1 : -1;
-        if (max_evn)
-            o_ptr->evn += (max_evn > 0) ? 1 : -1;
-        if (to_dd)
-            apply_delta_byte_clamped(&o_ptr->dd, (to_dd > 0) ? 1 : -1);
-        if (to_ds)
-            apply_delta_byte_clamped(&o_ptr->ds, (to_ds > 0) ? 1 : -1);
-        if (to_pd)
-            apply_delta_byte_clamped(&o_ptr->pd, (to_pd > 0) ? 1 : -1);
-        if (to_ps)
-            apply_delta_byte_clamped(&o_ptr->ps, (to_ps > 0) ? 1 : -1);
+    o_ptr->att += roll_ego_modifier(e_ptr->max_att, smithing);
+    o_ptr->evn += roll_ego_modifier(e_ptr->max_evn, smithing);
+    apply_delta_byte_clamped(&o_ptr->dd, roll_ego_modifier(e_ptr->to_dd, smithing));
+    apply_delta_byte_clamped(&o_ptr->ds, roll_ego_modifier(e_ptr->to_ds, smithing));
+    apply_delta_byte_clamped(&o_ptr->pd, roll_ego_modifier(e_ptr->to_pd, smithing));
+    apply_delta_byte_clamped(&o_ptr->ps, roll_ego_modifier(e_ptr->to_ps, smithing));
 
-        if (e_ptr->max_pval > 0)
-        {
-            int delta = 1;
-            o_ptr->pval += (s16b)delta;
-            object_apply_pval_delta_with_mask(o_ptr, pval_mask, delta);
-        }
-    }
-    else
-    {
-        if (max_att)
-            o_ptr->att += (max_att > 0) ? dieroll(max_att) : -dieroll(-max_att);
-        if (max_evn)
-            o_ptr->evn += (max_evn > 0) ? dieroll(max_evn) : -dieroll(-max_evn);
-        if (to_dd)
-            apply_delta_byte_clamped(&o_ptr->dd, (to_dd > 0) ? dieroll(to_dd) : -dieroll(-to_dd));
-        if (to_ds)
-            apply_delta_byte_clamped(&o_ptr->ds, (to_ds > 0) ? dieroll(to_ds) : -dieroll(-to_ds));
-        if (to_pd)
-            apply_delta_byte_clamped(&o_ptr->pd, (to_pd > 0) ? dieroll(to_pd) : -dieroll(-to_pd));
-        if (to_ps)
-            apply_delta_byte_clamped(&o_ptr->ps, (to_ps > 0) ? dieroll(to_ps) : -dieroll(-to_ps));
-
-        if (e_ptr->max_pval > 0)
-        {
-            int delta = dieroll(e_ptr->max_pval);
-            o_ptr->pval += (s16b)delta;
-            object_apply_pval_delta_with_mask(o_ptr, pval_mask, delta);
-        }
-    }
-
+    int amount = roll_ego_bonus_range(e_ptr->min_pval, e_ptr->max_pval, smithing);
+    object_apply_affix_pval(o_ptr, item_mask, ego_item_pval_flags1(e_ptr), amount);
     apply_ego_explicit_bonus_ranges(o_ptr, e_ptr, smithing);
+}
 
-    if (k_ptr->dd > 0)
+static bool ego_adds_protection(const ego_item_type* e_ptr)
+{
+    return (int8_t)e_ptr->to_pd > 0 || (int8_t)e_ptr->to_ps > 0;
+}
+
+static void finish_ego_dice(object_type* o_ptr, const object_kind* k_ptr,
+    bool adds_protection)
+{
+    object_normalize_damage_dice(o_ptr, k_ptr);
+
+    if (((k_ptr->pd && k_ptr->ps) || adds_protection) && (k_ptr->pd || o_ptr->pd))
     {
-        if (o_ptr->dd < 1)
-            o_ptr->dd = 1;
-
-        if (o_ptr->ds < 1)
-        {
-            int deficit = 1 - (int)o_ptr->ds;
-            o_ptr->ds = 1;
-            if ((int)o_ptr->dd > deficit)
-                o_ptr->dd = (byte)((int)o_ptr->dd - deficit);
-            else
-                o_ptr->dd = 1;
-        }
-    }
-
-    if (enforce_positive_protection && ((k_ptr->pd > 0) || (o_ptr->pd > 0)))
-    {
-        if (o_ptr->pd < 1)
+        if (!o_ptr->pd)
             o_ptr->pd = 1;
-
-        if (o_ptr->ps < 1)
+        if (!o_ptr->ps)
         {
-            int deficit = 1 - (int)o_ptr->ps;
             o_ptr->ps = 1;
-            if ((int)o_ptr->pd > deficit)
-                o_ptr->pd = (byte)((int)o_ptr->pd - deficit);
-            else
-                o_ptr->pd = 1;
+            if (o_ptr->pd > 1)
+                o_ptr->pd--;
         }
     }
+}
 
-    apply_object_weight_flags(o_ptr, k_ptr->weight, ef4);
+bool object_apply_ego_affix(object_type* o_ptr, int e_idx, bool smithing)
+{
+    if (!o_ptr || !o_ptr->k_idx || e_idx <= 0 || e_idx >= z_info->e_max)
+        return false;
 
+    const object_kind* k_ptr = &k_info[o_ptr->k_idx];
+    const ego_item_type* e_ptr = &e_info[e_idx];
+    u32b previous_mask = object_kind_pval_flags1(k_ptr);
+    byte slots[] = { object_ego_prefix(o_ptr), object_ego_suffix(o_ptr) };
+    for (int i = 0; i < (int)N_ELEMENTS(slots); ++i)
+    {
+        if (slots[i] && slots[i] != e_idx)
+            previous_mask |= ego_item_pval_flags1(&e_info[slots[i]]);
+    }
+
+    u32b item_mask = previous_mask | ego_item_pval_flags1(e_ptr);
+    if (!object_pval_uses_component(item_mask, previous_mask))
+        o_ptr->pval = 0;
+    apply_ego_component(o_ptr, e_ptr, item_mask, smithing);
+    finish_ego_dice(o_ptr, k_ptr, ego_adds_protection(e_ptr));
+    apply_object_weight_flags(o_ptr, k_ptr->weight, e_ptr->flags4);
     pseudo_id(o_ptr);
     return true;
 }
@@ -1181,153 +1141,37 @@ bool object_apply_ego_affix(object_type* o_ptr, int e_idx, bool smithing)
 void object_into_special(object_type* o_ptr, int lev, bool smithing)
 {
     u32b f1, f2, f3, f4;
-    int i;
-    const object_kind* k_ptr = NULL;
-    bool enforce_positive_protection = false;
+    bool adds_protection = false;
+    (void)lev;
 
-    (void)
-        lev; // Cast to soothe compilation warnings (currently unused variable)
+    if (!o_ptr || !o_ptr->k_idx)
+        return;
 
-    if (o_ptr && o_ptr->k_idx)
-        k_ptr = &k_info[o_ptr->k_idx];
-    if (k_ptr && (k_ptr->pd > 0) && (k_ptr->ps > 0))
-        enforce_positive_protection = true;
-
-    /* Examine the item */
+    const object_kind* k_ptr = &k_info[o_ptr->k_idx];
     object_flags4(o_ptr, &f1, &f2, &f3, &f4);
-
-    /* Ensure overall curse state is set before applying pval deltas. */
     if (f3 & (TR3_LIGHT_CURSE | TR3_HEAVY_CURSE | TR3_PERMA_CURSE))
-        o_ptr->ident |= (IDENT_CURSED);
+        o_ptr->ident |= IDENT_CURSED;
 
-    /* Apply each ego present (prefix then suffix). */
-    byte ego_ids[2] = { object_ego_prefix(o_ptr), object_ego_suffix(o_ptr) };
-    for (int ego_slot = 0; ego_slot < 2; ego_slot++)
+    u32b item_mask = object_pval_flags1(o_ptr);
+    if (!object_pval_uses_component(item_mask, object_kind_pval_flags1(k_ptr)))
+        o_ptr->pval = 0;
+
+    byte slots[] = { object_ego_prefix(o_ptr), object_ego_suffix(o_ptr) };
+    for (int i = 0; i < (int)N_ELEMENTS(slots); ++i)
     {
-        byte e_idx = ego_ids[ego_slot];
-        if (!e_idx)
+        if (!slots[i])
             continue;
 
-        ego_item_type* e_ptr = &e_info[e_idx];
-        u32b pval_mask = object_kind_pval_flags1(k_ptr) | ego_item_pval_flags1(e_ptr);
-        int max_att = (int)(int8_t)e_ptr->max_att;
-        int to_dd = (int)(int8_t)e_ptr->to_dd;
-        int to_ds = (int)(int8_t)e_ptr->to_ds;
-        int max_evn = (int)(int8_t)e_ptr->max_evn;
-        int to_pd = (int)(int8_t)e_ptr->to_pd;
-        int to_ps = (int)(int8_t)e_ptr->to_ps;
-        if ((to_pd > 0) || (to_ps > 0))
-            enforce_positive_protection = true;
-
-        /* Add the abilities (bounded by object ability storage). */
-        for (i = 0; i < e_ptr->abilities && o_ptr->abilities < (int)N_ELEMENTS(o_ptr->skilltype); i++)
-        {
-            int idx = o_ptr->abilities;
-            o_ptr->skilltype[idx] = e_ptr->skilltype[i];
-            o_ptr->abilitynum[idx] = e_ptr->abilitynum[i];
-            o_ptr->abilities++;
-        }
-
-        /* Acquire "broken"/"cursed" flags. */
-        if (!e_ptr->cost)
-            o_ptr->ident |= (IDENT_BROKEN);
-        if (e_ptr->flags3 & (TR3_LIGHT_CURSE))
-            o_ptr->ident |= (IDENT_CURSED);
-
-        /* Apply numeric bonuses. */
-        if (smithing)
-        {
-            if (max_att)
-                o_ptr->att += (max_att > 0) ? 1 : -1;
-            if (max_evn)
-                o_ptr->evn += (max_evn > 0) ? 1 : -1;
-            if (to_dd)
-                apply_delta_byte_clamped(&o_ptr->dd, (to_dd > 0) ? 1 : -1);
-            if (to_ds)
-                apply_delta_byte_clamped(&o_ptr->ds, (to_ds > 0) ? 1 : -1);
-            if (to_pd)
-                apply_delta_byte_clamped(&o_ptr->pd, (to_pd > 0) ? 1 : -1);
-            if (to_ps)
-                apply_delta_byte_clamped(&o_ptr->ps, (to_ps > 0) ? 1 : -1);
-
-            if (e_ptr->max_pval > 0)
-            {
-                int delta = 1;
-                o_ptr->pval += (s16b)delta;
-                object_apply_pval_delta_with_mask(o_ptr, pval_mask, delta);
-            }
-        }
-        else
-        {
-            if (max_att)
-                o_ptr->att += (max_att > 0) ? dieroll(max_att) : -dieroll(-max_att);
-            if (max_evn)
-                o_ptr->evn += (max_evn > 0) ? dieroll(max_evn) : -dieroll(-max_evn);
-            if (to_dd)
-                apply_delta_byte_clamped(&o_ptr->dd, (to_dd > 0) ? dieroll(to_dd) : -dieroll(-to_dd));
-            if (to_ds)
-                apply_delta_byte_clamped(&o_ptr->ds, (to_ds > 0) ? dieroll(to_ds) : -dieroll(-to_ds));
-            if (to_pd)
-                apply_delta_byte_clamped(&o_ptr->pd, (to_pd > 0) ? dieroll(to_pd) : -dieroll(-to_pd));
-            if (to_ps)
-                apply_delta_byte_clamped(&o_ptr->ps, (to_ps > 0) ? dieroll(to_ps) : -dieroll(-to_ps));
-
-            if (e_ptr->max_pval > 0)
-            {
-                int delta = dieroll(e_ptr->max_pval);
-                o_ptr->pval += (s16b)delta;
-                object_apply_pval_delta_with_mask(o_ptr, pval_mask, delta);
-            }
-        }
-
-        /* Apply ego-specific M: rolls after pval-based bonuses. */
-        apply_ego_explicit_bonus_ranges(o_ptr, e_ptr, smithing);
-
+        const ego_item_type* e_ptr = &e_info[slots[i]];
+        adds_protection |= ego_adds_protection(e_ptr);
+        apply_ego_component(o_ptr, e_ptr, item_mask, smithing);
     }
 
-    /* Never allow invalid dice/sides on items that normally have them. */
-    if (k_ptr && k_ptr->dd > 0)
-    {
-        if (o_ptr->dd < 1)
-            o_ptr->dd = 1;
+    finish_ego_dice(o_ptr, k_ptr, adds_protection);
+    apply_object_weight_flags(o_ptr, k_ptr->weight, f4);
 
-        if (o_ptr->ds < 1)
-        {
-            int deficit = 1 - (int)o_ptr->ds;
-            o_ptr->ds = 1;
-            if ((int)o_ptr->dd > deficit)
-                o_ptr->dd = (byte)((int)o_ptr->dd - deficit);
-            else
-                o_ptr->dd = 1;
-        }
-    }
-
-    if (enforce_positive_protection && k_ptr
-        && ((k_ptr->pd > 0) || (o_ptr->pd > 0)))
-    {
-        if (o_ptr->pd < 1)
-            o_ptr->pd = 1;
-
-        if (o_ptr->ps < 1)
-        {
-            int deficit = 1 - (int)o_ptr->ps;
-            o_ptr->ps = 1;
-            if ((int)o_ptr->pd > deficit)
-                o_ptr->pd = (byte)((int)o_ptr->pd - deficit);
-            else
-                o_ptr->pd = 1;
-        }
-    }
-
-    /* Apply explicit weight flags relative to base kind weight. */
-    if (k_ptr)
-        apply_object_weight_flags(o_ptr, k_ptr->weight, f4);
-
-    /* Cheat -- describe the item */
     if (cheat_peek)
         object_mention(o_ptr);
-
-    // pseudo-id the item
     pseudo_id(o_ptr);
 }
 

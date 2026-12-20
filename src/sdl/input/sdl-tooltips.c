@@ -2241,6 +2241,11 @@ bool sdl_description_overlay_fit_around_avoid(
 static void sdl_description_overlay_format_view_label(char* label, size_t size,
     cptr prefix, bool comparison_view)
 {
+    if (sdl_mobile_portrait_layout_active())
+    {
+        SDL_strlcpy(label, "V", size);
+        return;
+    }
     strnfmt(label, size, "%s%s", prefix,
         comparison_view ? ui_text("Full description") : ui_text("Compare items"));
 }
@@ -2264,6 +2269,8 @@ static void sdl_description_overlay_view_button_size(cptr label,
         (void)TTF_GetStringSize(font, lore_text(label), 0, &text_w, &text_h);
     *width = text_w + 4;
     *height = MAX(cell_h, text_h + 4);
+    if (sdl_mobile_portrait_layout_active())
+        *width = MAX(*width, *height);
 }
 
 bool sdl_description_overlay_layout(description_overlay_layout* out)
@@ -2333,8 +2340,8 @@ bool sdl_description_overlay_layout(description_overlay_layout* out)
     if (max_panel_w <= pad_x * 2 || max_panel_h <= pad_y * 2 + cell_h)
         return false;
 
-    /* Text flows beside the comparison controls in the first rows, then
-     * fills the panel below them. No separate blank header is needed. */
+    /* Description text flows beside the comparison controls in the first
+     * rows and uses the full width below them. */
     header_rows = overlay->interactive && !overlay->has_view_toggle ? 1 : 0;
     if (sdl_handheld_ui_active() && get_sdl_bigger_font())
     {

@@ -1707,7 +1707,7 @@ D: service of the Enemy.
 
 N:142:the Orc-captain
 G:":d
-I:40:10:0
+I:40:17:0
 Y:JEWELRY:0
 W:7:0:1:0
 P:2:0d0:2:0d0

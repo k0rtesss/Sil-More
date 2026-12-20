@@ -869,7 +869,10 @@ static void report_stair_arrival(cptr name, bool group, bool ascending,
                 SDL_strlcpy(who, "you", sizeof(who));
         }
         else
-            monster_desc(who, sizeof(who), &mon_list[cave_m_idx[y][x]], 0x88);
+            monster_desc(who, sizeof(who), &mon_list[cave_m_idx[y][x]],
+                MDESC_SHOW | ((streq(log_language(), "de") || streq(log_language(), "tr")
+                    || language_is_west_slavic(log_language()))
+                    ? MDESC_OBJE : MDESC_IND2));
     }
 
     strnfmt(english, sizeof(english), fmt, original, who);

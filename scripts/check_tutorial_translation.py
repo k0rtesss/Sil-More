@@ -156,7 +156,7 @@ def main():
             assert label in reference["help"][help_line], (code, "inventory help", label)
         device = {**reference.get("device", {}), **locale.get("device", {})}
         expected_help = full_help
-        if code in CJK_SCRIPTS or code in ("bg", "ru", "uk"):
+        if code in CJK_SCRIPTS or code in ("bg", "cs", "da", "fi", "hu", "it", "nb", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "uk"):
             expected_help = full_help | direction_labels
             for short, key in zip(("N", "NE", "E", "SE", "S", "SW", "W", "NW"),
                                   ("North", "Northeast", "East", "Southeast",

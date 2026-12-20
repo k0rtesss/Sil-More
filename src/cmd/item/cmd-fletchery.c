@@ -689,7 +689,7 @@ void do_cmd_fletchery(void)
         source.number = amount;
 
         char source_name[OBJECT_DESC_LOG_SIZE];
-        object_desc(source_name, sizeof(source_name), &source, true, 3);
+        object_desc_log_phrase(source_name, sizeof(source_name), &source, true, 3);
 
         int arrows_per = is_staff ? 6 : 3;
         int produced_total = amount * arrows_per;

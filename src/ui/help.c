@@ -1397,7 +1397,7 @@ static int help_localize_row(help_row_cell_t *cells, int length, int capacity)
                 const char *term = tutorial_help_text(key);
                 if (term == key) term = tutorial_translate(key);
                 const char *at = *term ? strstr(line, term) : NULL;
-                if (inline_terms && term != key && *term) {
+                if (inline_terms && *term) {
                     /* A translated term may now start a sentence. Keep
                      * repeated terms from recoloring an earlier match. */
                     at = SDL_strcasestr(line, term);
@@ -1439,7 +1439,10 @@ static int help_localize_row(help_row_cell_t *cells, int length, int capacity)
         while (last > first && cells[last - 1].ch == ' ') last--;
         for (int j = first; j < last; j++) key[j - first] = cells[j].ch;
         key[last - first] = '\0';
-        const char *label = cells[i].use_role ? tutorial_help_text(key) : key;
+        /* The S key stays S even when the compass says Z for south.
+         * Direction captions are localized when the binding is built. */
+        bool literal_key = cells[i].role == ROLE_KEY && last - first == 1;
+        const char *label = cells[i].use_role && !literal_key ? tutorial_help_text(key) : key;
         int bytes = (int)strlen(label);
         if (used + first - i + bytes + end - last > capacity) return length;
         for (int j = i; j < first; j++) result[used++] = cells[j];

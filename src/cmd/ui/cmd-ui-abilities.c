@@ -4312,6 +4312,15 @@ static void ability_browser_add_current_blocks(
     }
 }
 
+/* The grammatical gender of an ability can differ from that of the
+ * same status on an achievement. Colour the exact label shown here. */
+static cptr ability_browser_purchase_label(bool available)
+{
+    cptr key = available ? "Available (ability)" : "Locked (ability)";
+    cptr label = ui_text(key);
+    return label == key ? ui_text(available ? "Available" : "Locked") : label;
+}
+
 static int ability_browser_build_description(int skilltype,
     const ability_browser_entry* entry, ability_browser_desc_line lines[],
     int width)
@@ -4359,7 +4368,7 @@ static int ability_browser_build_description(int skilltype,
     else
     {
         strnfmt(status, sizeof(status), ui_text("%s. Price %d XP."),
-            prereqs(skilltype, b_ptr->abilitynum) ? ui_text("Available") : ui_text("Locked"),
+            ability_browser_purchase_label(prereqs(skilltype, b_ptr->abilitynum)),
             ability_purchase_exp_cost(skilltype));
     }
     ability_desc_add_wrapped(lines, &line_count, TERM_SLATE, status, width);
@@ -4570,7 +4579,9 @@ static int ability_browser_highlight_match(cptr line, int offset, byte* attr,
 
     for (size_t i = 0; i < N_ELEMENTS(rules); i++)
     {
-        cptr phrase = ui_text(rules[i].phrase);
+        cptr key = rules[i].phrase;
+        cptr phrase = streq(key, "Available") ? ability_browser_purchase_label(true)
+            : streq(key, "Locked") ? ability_browser_purchase_label(false) : ui_text(key);
         if (ability_browser_phrase_matches(line, offset, phrase, PHRASE_LABEL))
         {
             *attr = rules[i].attr;

@@ -9,66 +9,116 @@
       "emberfall": {
         "name": "Ilyra, Paní soucitu",
         "description": "Ilyra uchovává jména utonulých v knize vázané do plachtoviny. Ti, kdo přežili zkázu přílivových měst, za ní přicházejí se žalem, který nedokážou vyslovit. Čeká u tiché vody a trpělivě jim naslouchá. Tolik příběhů už nese v srdci, a přece neztratila nic ze své laskavosti.",
-        "minimum": "Před tebou stojí Ilyra, Paní soucitu, jež oplakává každou ránu, kterou Emberfall utrpěl."
-      }
+        "minimum": "Ilyra, Paní soucitu, zapisuje jména utonulých do knihy vázané v plachtovině.",
+        "accusative": "Ilyru, Paní soucitu",
+        "genitive": "Ilyry, Paní soucitu",
+        "dative": "Ilyře, Paní soucitu",
+        "instrumental": "Ilyrou, Paní soucitu"
+      },
+      "accusative": "Niennu, Paní soucitu",
+      "genitive": "Nienny, Paní soucitu",
+      "dative": "Nienně, Paní soucitu",
+      "instrumental": "Niennou, Paní soucitu"
     },
     "11": {
       "name": "Vlk",
-      "description": "Hubený, hladový vlk, jaké v angbandských psincích chovají pro skřetí smečky. Ve žlutých očích se mu blýská zvířecí lest.",
-      "minimum": "Hubený, hladový vlk, jaké v angbandských psincích chovají pro skřetí smečky.",
+      "description": "Hubený, vyhladovělý vlk z těch, které v angbandských psincích chovají pro skřetí smečky. Ve žlutých očích se mu blýská zvířecí chytrost.",
+      "minimum": "Hubený, vyhladovělý vlk z těch, které v angbandských psincích chovají pro skřetí smečky.",
       "emberfall": {
         "description": "Propadlé boky a hrubá srst prozrazují, jak těžký má vlk v psinci život. Táhne se za vojáky pro zbytky jídla, pak se přidá ke smečce a ostrými zuby trhá raněnou kořist. Žlutýma očima sleduje každý pohyb.",
-        "minimum": "Hubený, hladový vlk, jaké v psincích pevnosti Karth chovají pro skřetí smečky."
-      }
+        "minimum": "Vyhublý vlk z psinců pevnosti Karth se táhne za vojáky pro zbytky."
+      },
+      "definite": "vlk",
+      "indefinite": "vlk",
+      "accusative": "vlka",
+      "genitive": "vlka",
+      "dative": "vlkovi",
+      "instrumental": "vlkem"
     },
     "12": {
       "name": "Trnitá spleť",
-      "description": "„…rozlézaly se tam obrovské svíjející se šlahouny ostružiní, propletené jeden s druhým. Některé měly dlouhé bodavé trny, jiné zahnuté háčky, jež trhaly jako nože.“",
+      "description": "„… všude se plazily obrovské, pokroucené a propletené šlahouny ostružiní. Některé měly dlouhé bodavé trny, jiné zahnuté háčky, jež trhaly jako nože.“",
       "minimum": "Rostlina pokrytá trny.",
       "emberfall": {
         "description": "Z puklin v podlaze vyrůstá spletité ostružiní a vyplňuje celou chodbu. Mezi rovnými bodavými trny ční háčky, jež se zachytí v šatech a trhají kůži, když se poutník snaží vyprostit. Suché stonky by asi snadno vzplály, ale živou spletí nevede jediná bezpečná cesta."
-      }
+      },
+      "definite": "trnitá spleť",
+      "indefinite": "trnitá spleť",
+      "accusative": "trnitou spleť",
+      "genitive": "trnité spleti",
+      "dative": "trnité spleti",
+      "instrumental": "trnitou spletí"
     },
     "13": {
-      "name": "Zlomený lidský otrok",
+      "name": "Zlomený lidský zajatec",
       "description": "Špinavý, zjizvený muž oděný jen v bederní roušce. Kolem krku má kovový obojek. Pomalu se šourá dolem, pod dohledem dozorců rozbíjí křemen na kusy a cestou odklízí suť.",
       "minimum": "Špinavý, zjizvený muž oděný jen v bederní roušce.",
       "emberfall": {
         "description": "Horník ve špinavé bederní roušce pomalými, unavenými pohyby odsekává křemen. Železný obojek mu rozedřel krk do krve. Při odklízení suti šetří zbytky sil, které mu dozorci ještě nechali."
-      }
+      },
+      "definite": "zlomený lidský zajatec",
+      "indefinite": "zlomený lidský zajatec",
+      "accusative": "zlomeného lidského zajatce",
+      "genitive": "zlomeného lidského zajatce",
+      "dative": "zlomenému lidskému zajatci",
+      "instrumental": "zlomeným lidským zajatcem"
     },
     "14": {
-      "name": "Zlomený elfí otrok",
-      "description": "Spoutaný elf s prázdným pohledem se zvolna dobývá do křemenné žíly a špinavé vlasy mu splývají na ramena. Na zádech i pažích má stopy po biči. Odsekává kusy křemene a odklízí suť.",
-      "minimum": "Spoutaný elf s prázdným pohledem se zvolna dobývá do křemenné žíly a špinavé vlasy mu splývají na ramena.",
+      "name": "Zlomený elfí zajatec",
+      "description": "Spoutaný elf s prázdným pohledem pomalu kutá v křemenné žíle a špinavé vlasy mu splývají na ramena. Na zádech i pažích má stopy po biči. Odsekává kusy křemene a odklízí suť.",
+      "minimum": "Spoutaný elf s prázdným pohledem pomalu kutá v křemenné žíle.",
       "emberfall": {
         "description": "Spoutaný elf se sklopenou hlavou kutá křemen a odklízí kamení. Tvář mu zakrývají vlasy slepené kamenným prachem. Pod čerstvými modřinami se mu na ramenou kříží staré jizvy po biči. Jako by s každým zdvihem krumpáče musel znovu sbírat všechnu vůli."
-      }
+      },
+      "definite": "zlomený elfí zajatec",
+      "indefinite": "zlomený elfí zajatec",
+      "accusative": "zlomeného elfího zajatce",
+      "genitive": "zlomeného elfího zajatce",
+      "dative": "zlomenému elfímu zajatci",
+      "instrumental": "zlomeným elfím zajatcem"
     },
     "15": {
       "name": "Skřetí dozorce",
-      "description": "Surový skřet dohlížející na ubohé otroky v Morgothových dolech. Se stejnou krutostí vládne kyjem i bičem a libuje si v jejich utrpení. Sbírá drahokamy, které odkryjí.",
-      "minimum": "Surový skřet dohlížející na ubohé otroky v Morgothových dolech.",
+      "description": "Surový skřet dohlíží na zajatce v Morgothových dolech. Krutě je tluče kyjem i bičem, kochá se jejich utrpením a sbírá drahokamy, které vykutají.",
+      "minimum": "Surový skřet dohlíží na zajatce v Morgothových dolech.",
       "emberfall": {
-        "description": "Důlní dozorce posuzuje otroky podle hromad suti u jejich nohou a sbírá drahokamy, které odkryjí. V jedné pěsti třímá kyj, ve druhé svinutý bič, jímž stejně snadno zachytí zbraň jako vězňovu paži. Klíče a pečlivě udržovaná zbroj svědčí o výsadách, které si vysloužil krutostí.",
-        "minimum": "Surový skřet, který dohlíží na ubohé otroky ve Varkeshových dolech."
-      }
+        "description": "Důlní dozorce posuzuje zajatce podle hromad suti u jejich nohou a sbírá drahokamy, které odkryjí. V jedné pěsti třímá kyj, ve druhé svinutý bič, jímž stejně snadno zachytí zbraň jako vězňovu paži. Klíče a pečlivě udržovaná zbroj svědčí o výsadách, které si vysloužil krutostí.",
+        "minimum": "Skřetí dozorce s kyjem a bičem sbírá drahokamy, které zajatci vykutají."
+      },
+      "definite": "skřetí dozorce",
+      "indefinite": "skřetí dozorce",
+      "accusative": "skřetího dozorce",
+      "genitive": "skřetího dozorce",
+      "dative": "skřetímu dozorci",
+      "instrumental": "skřetím dozorcem"
     },
     "16": {
-      "name": "Ostražitý lidský otrok",
+      "name": "Ostražitý lidský zajatec",
       "description": "Špinavý zjizvený muž připoutaný ke zdi dlouhým řetězem. Zvedá hlavu a pozorně se rozhlíží.",
       "minimum": "Špinavý zjizvený muž připoutaný ke zdi dlouhým řetězem.",
       "emberfall": {
         "description": "Dlouhý řetěz poutá horníka ke zdi. Tělo má pokryté špínou a jizvami, ale zvednutá hlava a pátravý pohled prozrazují, že únava jeho pozornost neotupila. Sleduje chodbu za tebou a naslouchá, zda se nevrací dozorce."
-      }
+      },
+      "definite": "ostražitý lidský zajatec",
+      "indefinite": "ostražitý lidský zajatec",
+      "accusative": "ostražitého lidského zajatce",
+      "genitive": "ostražitého lidského zajatce",
+      "dative": "ostražitému lidskému zajatci",
+      "instrumental": "ostražitým lidským zajatcem"
     },
     "17": {
-      "name": "Ostražitý elfí otrok",
+      "name": "Ostražitý elfí zajatec",
       "description": "Krčí se tu spoutaný elf se špinavými vlasy po ramena. Na ušlechtilé tváři zaschla krev. Nespouští z tebe oči.",
       "minimum": "Krčí se tu spoutaný elf se špinavými vlasy po ramena.",
       "emberfall": {
-        "description": "Pod prameny špinavých vlasů má elf na tváři zaschlou krev. Krčí se tam, kam ho krátké řetězy pustí, a upřeně tě pozoruje. Zdá se, že se nehýbá záměrně, jako by šetřil každým pohybem, než přijde jeho chvíle."
-      }
+        "description": "Pod prameny špinavých vlasů má elf na tváři zaschlou krev. Krčí se tam, kam ho krátké řetězy pustí, a upřeně tě pozoruje. Zůstává nehybný, jako by šetřil silami, dokud nepřijde jeho chvíle."
+      },
+      "definite": "ostražitý elfí zajatec",
+      "indefinite": "ostražitý elfí zajatec",
+      "accusative": "ostražitého elfího zajatce",
+      "genitive": "ostražitého elfího zajatce",
+      "dative": "ostražitému elfímu zajatci",
+      "instrumental": "ostražitým elfím zajatcem"
     },
     "18": {
       "name": "Tulkas Neoděný",
@@ -77,8 +127,16 @@
       "emberfall": {
         "name": "Drevan Neoděný",
         "description": "Drevan kdysi vlastníma rukama vytáhl poškozená stavidla zpět na místo, zatímco pod nimi proplouvaly čluny s uprchlíky. Teď tu odpočívá s prázdnýma rukama, uvolněný jako zkušený dělník. Jeho hromový smích se rozléhá síní, až se z trámů nad hlavou sype prach.",
-        "minimum": "Drevan Silný, Strážce síly."
-      }
+        "minimum": "Drevan Silný, který holýma rukama zvedl stavidla.",
+        "accusative": "Drevana Neoděného",
+        "genitive": "Drevana Neoděného",
+        "dative": "Drevanu Neoděnému",
+        "instrumental": "Drevanem Neoděným"
+      },
+      "accusative": "Tulkase Neoděného",
+      "genitive": "Tulkase Neoděného",
+      "dative": "Tulkasovi Neoděnému",
+      "instrumental": "Tulkasem Neoděným"
     },
     "19": {
       "name": "Aulë Kovář",
@@ -87,8 +145,16 @@
       "emberfall": {
         "name": "Korren Kovář",
         "description": "Korren pečuje o kovárnu sestavenou z toho, co zbylo z dílen přílivových měst. U každého nástroje si nejprve všímá vyvážení a teprve potom výzdoby. Stejně pozorně si prohlíží tvé ruce. Oheň čeká na dílo hodné kovu, který na ně padne.",
-        "minimum": "Zde stojí Korren, veliký Kovář mezi Devíti strážci, trpělivý a soustředěný."
-      }
+        "minimum": "Trpělivý kovář Korren, jeden z Devíti správců.",
+        "accusative": "Korrena Kováře",
+        "genitive": "Korrena Kováře",
+        "dative": "Korrenu Kováři",
+        "instrumental": "Korrenem Kovářem"
+      },
+      "accusative": "Aulëho Kováře",
+      "genitive": "Aulëho Kováře",
+      "dative": "Aulëmu Kováři",
+      "instrumental": "Aulëm Kovářem"
     },
     "20": {
       "name": "Mandos Sudí",
@@ -96,17 +162,31 @@
       "minimum": "Mandos, strážce Síní mrtvých.",
       "emberfall": {
         "name": "Nareth Sudí",
-        "description": "Nareth spravuje Síně paměti, kde křehký křišťál uchovává poslední svědectví mrtvých. Porovnává jména se záznamy zachráněnými ze zatopených čtvrtí. V jeho mlčení je vážnost svědomitého soudce, který nedopustí, aby pro něčí pohodlí či vysoké postavení zmizela ze záznamů byť jediná zmínka o životě zesnulého.",
-        "minimum": "Nareth, strážce Síní paměti."
-      }
+        "description": "Nareth spravuje Síně paměti, kde křehký křišťál uchovává poslední svědectví mrtvých. Porovnává jména se záznamy zachráněnými ze zatopených čtvrtí. Mlčí s vážností svědomitého soudce. Kvůli pohodlí ani na přání mocných nedá vyškrtnout jediné jméno.",
+        "minimum": "Nareth, strážce Síní paměti.",
+        "accusative": "Naretha Sudího",
+        "genitive": "Naretha Sudího",
+        "dative": "Narethu Sudímu",
+        "instrumental": "Narethem Sudím"
+      },
+      "accusative": "Mandose Sudího",
+      "genitive": "Mandose Sudího",
+      "dative": "Mandosovi Sudímu",
+      "instrumental": "Mandosem Sudím"
     },
     "21": {
       "name": "Skřetí harcovník",
-      "description": "Ubohý tvor v cárech kůže, sotva ozbrojený, ale ze zoufalství zuřivý. Vojáky jako on vysílají před hlavním vojem, aby prověřili nepřátelskou obranu a svými hrubými čepelemi dotírali na neopatrné.",
-      "minimum": "Ubohý tvor v cárech kůže, sotva ozbrojený, ale ze zoufalství zuřivý.",
+      "description": "Zubožený tvor v cárech kůže. Je sotva ozbrojený, ale zoufalství mu dodává zuřivosti. Vojáky jako on vysílají před hlavním vojem, aby prověřili nepřátelskou obranu a svými hrubými čepelemi dotírali na neopatrné.",
+      "minimum": "Zubožený tvor v cárech kůže. Zoufalství mu dodává zuřivosti.",
       "emberfall": {
-        "description": "Na vyhublém harcovníkovi visí cáry kůže. Zuby na jeho hrubé čepeli pocházejí stejně často z rvaček o příděly jako z bitev. Vyslali ho napřed před lépe vyzbrojenými oddíly. Hledá slabiny v obraně se zoufalou dravostí vojáka, s jehož návratem nikdo nepočítá."
-      }
+        "description": "Na vyhublém harcovníkovi visí cáry kůže. Zuby na jeho hrubé čepeli pocházejí stejně často z rvaček o příděly jako z bitev. Poslali ho napřed. Lépe vyzbrojení vojáci postupují za ním. Hledá slabiny v obraně se zoufalou dravostí vojáka, s jehož návratem nikdo nepočítá."
+      },
+      "definite": "skřetí harcovník",
+      "indefinite": "skřetí harcovník",
+      "accusative": "skřetího harcovníka",
+      "genitive": "skřetího harcovníka",
+      "dative": "skřetímu harcovníkovi",
+      "instrumental": "skřetím harcovníkem"
     },
     "22": {
       "name": "Chmurný jestřáb",
@@ -114,8 +194,14 @@
       "minimum": "Dravec vyšlechtěný v hnízdištích Angbandu, na němž skřetí zvědové rádi létají a po němž posílají zprávy.",
       "emberfall": {
         "description": "Na zahnutých pařátech podzemního dravce se třpytí železné kování. Odchovali ho ve větracích věžích pevnosti Karth a teď krouží místy, kam se jeho cvičitelé těžko dostanou. Natáčí úzkou hlavu za pohybem dole, než se střemhlav snese k úderu ostrým zobákem.",
-        "minimum": "Dravec vyšlechtěný v hnízdištích pevnosti Karth, na němž skřetí zvědové rádi létají a po němž posílají zprávy."
-      }
+        "minimum": "Dravec s okovanými pařáty, odchovaný ve větracích věžích pevnosti Karth."
+      },
+      "definite": "chmurný jestřáb",
+      "indefinite": "chmurný jestřáb",
+      "accusative": "chmurného jestřába",
+      "genitive": "chmurného jestřába",
+      "dative": "chmurnému jestřábovi",
+      "instrumental": "chmurným jestřábem"
     },
     "23": {
       "name": "Mlaskoun",
@@ -123,24 +209,48 @@
       "minimum": "Číhající tvor z bažin.",
       "emberfall": {
         "name": "Bahenní číhavec",
-        "description": "Nad stojatou vodou se rozevírají bledé prsty jako pavoučí nohy. Z opuštěných usazovacích nádrží vylezl číhavec s poklady sebranými z kostí utonulých poutníků. Kolem hladových očí slábne světlo."
-      }
+        "description": "Nad stojatou vodou se rozevírají bledé prsty jako pavoučí nohy. Z opuštěných usazovacích nádrží vylezl číhavec s poklady, o něž obral kostry utonulých poutníků. Kolem hladových očí slábne světlo.",
+        "definite": "bahenní číhavec",
+        "indefinite": "bahenní číhavec",
+        "accusative": "bahenního číhavce",
+        "genitive": "bahenního číhavce",
+        "dative": "bahennímu číhavci",
+        "instrumental": "bahenním číhavcem"
+      },
+      "definite": "mlaskoun",
+      "indefinite": "mlaskoun",
+      "accusative": "mlaskouna",
+      "genitive": "mlaskouna",
+      "dative": "mlaskounovi",
+      "instrumental": "mlaskounem"
     },
     "31": {
       "name": "Skřetí zvěd",
       "description": "Bystrooký skřet se zkušeně plíží temnými chodbami a vyhlíží vetřelce. Zahlédne-li tě, vřískotem varuje všechnu havěť v doslechu a vytratí se do stínů.",
-      "minimum": "Plíživý skřetí zvěd.",
+      "minimum": "Skřetí zvěd se tiše plíží chodbami.",
       "emberfall": {
         "description": "Na každém rozcestí se zvěd zastaví a naslouchá s krátkou čepelí přitisknutou k tělu. Zná obslužné chodby i jejich zámky. Objeví-li vetřelce, jeho pronikavý křik zalarmuje i ty, kdo jsou daleko za dalším ohybem chodby."
-      }
+      },
+      "definite": "skřetí zvěd",
+      "indefinite": "skřetí zvěd",
+      "accusative": "skřetího zvěda",
+      "genitive": "skřetího zvěda",
+      "dative": "skřetímu zvědovi",
+      "instrumental": "skřetím zvědem"
     },
     "32": {
       "name": "Pavoučí mládě",
       "description": "Obludní pavouci se sotva vylíhli a už jsou vysocí jako pes. Nejspíš by ani nebyli příliš nebezpeční, nebýt jedu v jejich kusadlech…",
       "minimum": "Obludní pavouci se sotva vylíhli a už jsou vysocí jako pes.",
       "emberfall": {
-        "description": "Čerstvě vylíhlý pavouk už je vysoký jako pes. Na tak malé tělo má snad až příliš dlouhé nohy, ale kusadla už má plně vyvinutá a lesklá jedem. Poblíž se shlukují další mláďata z téže snůšky a nejistými krůčky ohmatávají zem."
-      }
+        "description": "Čerstvě vylíhlý pavouk už je vysoký jako pes. Nohy má na svou velikost až příliš dlouhé. Plně vyvinutá kusadla se lesknou jedem. Poblíž se shlukují další mláďata z téže snůšky a nejistými krůčky ohmatávají zem."
+      },
+      "definite": "pavoučí mládě",
+      "indefinite": "pavoučí mládě",
+      "accusative": "pavoučí mládě",
+      "genitive": "pavoučího mláděte",
+      "dative": "pavoučímu mláděti",
+      "instrumental": "pavoučím mládětem"
     },
     "33": {
       "name": "Modrý had",
@@ -148,7 +258,13 @@
       "minimum": "Had dlouhý jako člověk, obrněný tvrdými modrými šupinami, jež se třpytí jako led.",
       "emberfall": {
         "description": "Tělo hada dlouhého jako člověk pokrývají těsně přiléhající modré šupiny. Tam, kde ležel stočený, se rýsuje stopa jinovatky a v tlamě se mu sbírá bledý obláček. Vlastní ledový dech snáší dobře, s ohněm je to jiné."
-      }
+      },
+      "definite": "modrý had",
+      "indefinite": "modrý had",
+      "accusative": "modrého hada",
+      "genitive": "modrého hada",
+      "dative": "modrému hadovi",
+      "instrumental": "modrým hadem"
     },
     "41": {
       "name": "Skřetí voják",
@@ -156,8 +272,14 @@
       "minimum": "Jeden ze skřetů, které Morgoth stvořil k výsměchu Prvorozeným.",
       "emberfall": {
         "description": "Černá kožená zbroj, otlučený štít a spolehlivý meč prozrazují řadového vojáka pevnostní posádky. Drží krok s druhy, ať procházejí dveřmi, přelézají suť nebo překonávají rozbité lávky. I v téhle zanedbané chodbě se ještě drží plukovní kázeň.",
-        "minimum": "Jeden ze skřetů, které Varkesh stvořil k výsměchu Prvorozeným."
-      }
+        "minimum": "Řadový skřet z posádky pevnosti, v černé kožené zbroji a s otlučeným štítem."
+      },
+      "definite": "skřetí voják",
+      "indefinite": "skřetí voják",
+      "accusative": "skřetího vojáka",
+      "genitive": "skřetího vojáka",
+      "dative": "skřetímu vojákovi",
+      "instrumental": "skřetím vojákem"
     },
     "42": {
       "name": "Trn šílenství",
@@ -165,25 +287,43 @@
       "minimum": "Trnitá rostlina z Taur-nu-Fuinu.",
       "emberfall": {
         "description": "Zbytky zatopené bylinkové zahrady prorostl trnitý keř. Na špičkách trnů se sbírají kapky jedu, který člověku zatemní mysl, jakmile se mu dostane pod kůži. Keř se za poutníkem nerozběhne, ale stačí o něj zavadit.",
-        "minimum": "Trnitá rostlina z Rezavého sadu."
-      }
+        "minimum": "Trnitý keř ze zatopené zahrady. Už pouhé škrábnutí dokáže zkalit mysl."
+      },
+      "definite": "trn šílenství",
+      "indefinite": "trn šílenství",
+      "accusative": "trn šílenství",
+      "genitive": "trnu šílenství",
+      "dative": "trnu šílenství",
+      "instrumental": "trnem šílenství"
     },
     "43": {
       "name": "Mrchožravý krkavec",
-      "description": "Ohavný pták, kterého Morgoth vyšlechtil spolu s krebainy, aby trápil nepřátele. Bez váhání útočí na obnažené tělo, krutým zobákem klove do tváře a očí.",
+      "description": "Ohavný pták, kterého Morgoth vyšlechtil spolu s vránami zvanými krebain, aby trápil nepřátele. Bez váhání útočí na obnažené tělo, krutým zobákem klove do tváře a očí.",
       "minimum": "Ohavný pták, kterého Morgoth vyšlechtil spolu s krebainy, aby trápil nepřátele.",
       "emberfall": {
-        "description": "Ptákův zahnutý zobák je poškrábaný a u špičky tmavý. Vyšlechtili ho, aby zblízka dotíral na kořist, a tak nalétává na odhalené tváře a obrněným pažím se vyhýbá. Jeho malý druh číhá poblíž na další příležitost klovnout do očí.",
-        "minimum": "Ohavný pták, kterého Varkesh vyšlechtil spolu se struskovými vránami, aby sužoval své nepřátele."
-      }
+        "description": "Ptákův zahnutý zobák je poškrábaný a u špičky tmavý. Vyšlechtili ho, aby zblízka dotíral na kořist, a tak nalétává na odhalené tváře a obrněným pažím se vyhýbá. Menší pták z páru číhá poblíž na příležitost klovnout někoho do oka.",
+        "minimum": "Ohavný pták se zahnutým zobákem, který nalétává na nechráněnou tvář."
+      },
+      "definite": "mrchožravý krkavec",
+      "indefinite": "mrchožravý krkavec",
+      "accusative": "mrchožravého krkavce",
+      "genitive": "mrchožravého krkavce",
+      "dative": "mrchožravému krkavci",
+      "instrumental": "mrchožravým krkavcem"
     },
     "44": {
       "name": "Pavoučí matka",
       "description": "Obrovská těžkopádná pavoučice s chomáči vajíček na hřbetě. Chlupatá kusadla se lesknou temnou tekutinou.",
       "minimum": "Obrovská těžkopádná pavoučice s chomáči vajíček na hřbetě.",
       "emberfall": {
-        "description": "Hřbet těžkopádné pavoučice pokrývají shluky vajíček jako hrozny bledých plodů. Štětinatá kusadla se lesknou temným jedem. Při každém pohybu se vajíčka zachvějí a pukají. Z nich se kolem obrovité matky rozbíhají mláďata."
-      }
+        "description": "Hřbet těžkopádné pavoučice pokrývají shluky vajíček jako hrozny bledých plodů. Štětinatá kusadla se lesknou temným jedem. Při každém pohybu se vajíčka zachvějí a pukají. Kolem obrovité matky se rozbíhají čerstvě vylíhlá mláďata."
+      },
+      "definite": "pavoučí matka",
+      "indefinite": "pavoučí matka",
+      "accusative": "pavoučí matku",
+      "genitive": "pavoučí matky",
+      "dative": "pavoučí matce",
+      "instrumental": "pavoučí matkou"
     },
     "51": {
       "name": "Skřetí lučištník",
@@ -192,7 +332,13 @@
       "emberfall": {
         "description": "Podle jistoty, s níž lučištník napíná svůj hrubý krátký luk, poznáš, že v úzkých chodbách cvičil dlouhá léta. Druhové mu nechávají místo, aby jim mohl střílet přes ramena. Na každého, kdo se dostane až k němu, čeká v pochvě čepel.",
         "minimum": "Skřet z Varkeshovy armády."
-      }
+      },
+      "definite": "skřetí lučištník",
+      "indefinite": "skřetí lučištník",
+      "accusative": "skřetího lučištníka",
+      "genitive": "skřetího lučištníka",
+      "dative": "skřetímu lučištníkovi",
+      "instrumental": "skřetím lučištníkem"
     },
     "52": {
       "name": "Bílý vlk",
@@ -200,8 +346,14 @@
       "minimum": "Veliký bílý vlk z ledových pustin severně od Angbandu, kam se bojí vkročit i skřeti.",
       "emberfall": {
         "description": "Hustá bílá srst chrání mohutného vlka i na větrných severních březích. Jinovatka na vousech mu ani v nejmenším nevadí. Drží se smečky a rozevírá čelisti, připravený zasadit kořisti hlubokou ránu, jakmile se odvrátí.",
-        "minimum": "Velký bílý vlk z ledových pustin severně od pevnosti Karth, kam se bojí vkročit i skřeti."
-      }
+        "minimum": "Mohutný bílý vlk z větrných severních břehů."
+      },
+      "definite": "bílý vlk",
+      "indefinite": "bílý vlk",
+      "accusative": "bílého vlka",
+      "genitive": "bílého vlka",
+      "dative": "bílému vlkovi",
+      "instrumental": "bílým vlkem"
     },
     "53": {
       "name": "Rudý had",
@@ -209,24 +361,44 @@
       "minimum": "Had dlouhý jako člověk, z jehož matně rudých šupin sálá prudký žár.",
       "emberfall": {
         "description": "Nad břichem zčernalým od sazí z výhně se lesknou matně rudé šupiny. Kolem stočeného hada se žárem vlní vzduch a v otevřené tlamě mu hraje plamínek. U rozpáleného potrubí je jako doma. V chladu by se mu vedlo hůř."
-      }
+      },
+      "definite": "rudý had",
+      "indefinite": "rudý had",
+      "accusative": "rudého hada",
+      "genitive": "rudého hada",
+      "dative": "rudému hadovi",
+      "instrumental": "rudým hadem"
     },
     "54": {
       "name": "Gorgol Řezník",
-      "description": "Gorgol si svou přezdívku vysloužil tím, jak před očima své družiny masakruje zajatce, aby se všichni třásli před jeho hněvem. Na skřetího kapitána je nezvykle mohutný a třímá těžký sekáč zčernalý zaschlou krví. Jeho smečku k němu poutá jen strach.",
+      "description": "Gorgol si svou přezdívku vysloužil tím, že před očima své družiny poráží zajatce jako dobytek. Tak si udržuje poslušnost. Na skřetího kapitána je nezvykle mohutný a třímá těžký sekáč zčernalý zaschlou krví. Jeho smečku k němu poutá jen strach.",
       "minimum": "Skřetí velitel, jehož se bojí vlastní družina.",
       "emberfall": {
         "name": "Urzhek Řezník",
-        "description": "Urzhek kdysi vedl jatka, která zásobovala kuchyně pevnosti. Odtud si také přinesl sekáč na plukovní klání. Krutá vítězství mu vynesla kapitánskou hodnost. Vojáci kolem něj přispěchají na první zavolání. Viděli, co krví ztmavlá čepel dokáže, když si někoho vybere."
-      }
+        "description": "Urzhek kdysi vedl jatka, která zásobovala kuchyně pevnosti. Odtud si také přinesl sekáč na plukovní klání. Krutá vítězství mu vynesla kapitánskou hodnost. Vojáci přiběhnou na první zavolání. Viděli už, co zbude z toho, na koho dopadne čepel ztmavlá krví.",
+        "accusative": "Urzheka Řezníka",
+        "genitive": "Urzheka Řezníka",
+        "dative": "Urzheku Řezníkovi",
+        "instrumental": "Urzhekem Řezníkem"
+      },
+      "accusative": "Gorgola Řezníka",
+      "genitive": "Gorgola Řezníka",
+      "dative": "Gorgolu Řezníkovi",
+      "instrumental": "Gorgolem Řezníkem"
     },
     "61": {
       "name": "Skřetí válečník",
       "description": "Tento válečník, větší a divočejší než obyčejný skřet, přežil krutý výcvik v jámách Angbandu. Střemhlav se vrhá do boje s těžkou sekerou a s vrčením cení zuby pobité železem.",
-      "minimum": "Boji zocelený skřetí válečník.",
+      "minimum": "Skřetí válečník zocelený v bojích.",
       "emberfall": {
         "description": "Pod otlučenou přilbou válečník s vrčením cení okované zuby. Svírá těžkou sekeru a naklání se kupředu, jako by si odměřoval rozběh. Na cvičišti se naučil udeřit celou vahou dřív, než se soupeř stihne krýt."
-      }
+      },
+      "definite": "skřetí válečník",
+      "indefinite": "skřetí válečník",
+      "accusative": "skřetího válečníka",
+      "genitive": "skřetího válečníka",
+      "dative": "skřetímu válečníkovi",
+      "instrumental": "skřetím válečníkem"
     },
     "62": {
       "name": "Mečový pavouk",
@@ -234,26 +406,50 @@
       "minimum": "Obří černý pavouk s kusadly ostrými jako čepele mečů, vyšlechtěný v temných jámách pod Angbandem.",
       "emberfall": {
         "description": "Lesklý černý pavouk roztáhl nohy přes průchod. Dlouhá kusadla se svírají jako dvě čepele, čisté navzdory cárům kůže pod ním. Na oblíbeném místě čeká na pořádné sousto.",
-        "minimum": "Obří černý pavouk s kusadly ostrými jako čepele mečů, vyšlechtěný v temných jámách pod pevností Karth."
-      }
+        "minimum": "Obrovský lesklý černý pavouk s kusadly ostrými jako meče."
+      },
+      "definite": "mečový pavouk",
+      "indefinite": "mečový pavouk",
+      "accusative": "mečového pavouka",
+      "genitive": "mečového pavouka",
+      "dative": "mečovému pavoukovi",
+      "instrumental": "mečovým pavoukem"
     },
     "63": {
-      "name": "Krebain",
-      "description": "Krebaini jsou černé vrány chované Morgothovými sluhy jako zvědové a špehové. Krákáním prozradí tvou přítomnost blízkým nepřátelům, bystrým očím neunikne žádný pohyb ve stínech dole.",
-      "minimum": "Krebaini jsou černé vrány chované Morgothovými sluhy jako zvědové a špehové.",
+      "name": "Hejno krebain",
+      "description": "Černé vrány zvané krebain chovají Morgothovi sluhové pro výzvědy. Chraplavým krákáním tě prozradí všem nepřátelům v doslechu. Jejich bystrým očím neunikne jediný pohyb ve stínech pod nimi.",
+      "minimum": "Černé vrány zvané krebain slouží Morgothovi jako zvědové.",
       "emberfall": {
-        "name": "Struskové vrány",
+        "name": "Hejno struskových vran",
         "description": "Struskové vrány kdysi přenášely mezi slévárnami stužky se zprávami. Tohle hejno se naučilo drsnější službě. Vyhlíží v chodbách cizince a ohlašuje je chraplavým krákáním. Zblízka dokážou jejich zobáky zasadit překvapivě hluboké rány.",
-        "minimum": "Struskové vrány jsou černí ptáci, které Varkeshovi sluhové chovají jako zvědy a špehy."
-      }
+        "minimum": "Hejno vran, které kdysi nosily zprávy. Dnes křikem ohlašují každého vetřelce.",
+        "definite": "hejno struskových vran",
+        "indefinite": "hejno struskových vran",
+        "accusative": "hejno struskových vran",
+        "genitive": "hejna struskových vran",
+        "dative": "hejnu struskových vran",
+        "instrumental": "hejnem struskových vran"
+      },
+      "definite": "hejno krebain",
+      "indefinite": "hejno krebain",
+      "accusative": "hejno krebain",
+      "genitive": "hejna krebain",
+      "dative": "hejnu krebain",
+      "instrumental": "hejnem krebain"
     },
     "64": {
       "name": "Přízrak",
       "description": "Nejasný obrys bytosti, kdysi snad člověka či elfa, dnes připoutané ke světu stínů temným uměním Morgothových služebníků. Nepozorovaně bloudí síněmi a koho se dotkne, toho se zmocní hrůza, kterou rozum nezažene.",
       "minimum": "Vybledlý duch připoutaný ke světu stínů.",
       "emberfall": {
-        "description": "Nikoho nevidíš, ale cítíš, jak se cosi lehce dotklo tvé mysli. Přízrak je troskou života, který uvízl v půli cesty při nezdařeném návratu. Bloudí chodbami, jež ho kdysi vedly domů. Při jeho doteku tě náhle přepadne děs a světlo kolem pohasne."
-      }
+        "description": "Nikoho nevidíš, ale cítíš, jak se cosi lehce dotklo tvé mysli. Přízrak je pozůstatkem někoho, kdo při nezdařeném návratu uvízl v půli cesty. Bloudí chodbami, jež ho kdysi vedly domů. Při jeho doteku tě náhle přepadne děs a světlo kolem pohasne."
+      },
+      "definite": "přízrak",
+      "indefinite": "přízrak",
+      "accusative": "přízrak",
+      "genitive": "přízraku",
+      "dative": "přízraku",
+      "instrumental": "přízrakem"
     },
     "71": {
       "name": "Jedopřed",
@@ -261,17 +457,35 @@
       "minimum": "Velký pavouk s tmavými štětinami.",
       "emberfall": {
         "name": "Hákopřed",
-        "description": "Ze štětin hákopředa velkého jako ohař vykukují jen bledé vypouklé oči. Nejdřív zkoumá vzduch, pak natáhne vlákna přes stezku, kudy nejspíš přijde kořist. Kousnutím ji dokáže ochromit na tak dlouho, aby se kolem ní sevřela hedvábná síť."
-      }
+        "description": "Ze štětin hákopředa velkého jako ohař vykukují jen bledé vypouklé oči. Nejdřív zkoumá vzduch, pak natáhne vlákna přes stezku, kudy nejspíš přijde kořist. Kousnutím ji dokáže ochromit na tak dlouho, aby se kolem ní sevřela hedvábná síť.",
+        "definite": "hákopřed",
+        "indefinite": "hákopřed",
+        "accusative": "hákopředa",
+        "genitive": "hákopředa",
+        "dative": "hákopředovi",
+        "instrumental": "hákopředem"
+      },
+      "definite": "jedopřed",
+      "indefinite": "jedopřed",
+      "accusative": "jedopředa",
+      "genitive": "jedopředa",
+      "dative": "jedopředovi",
+      "instrumental": "jedopředem"
     },
     "72": {
       "name": "Noční trn",
-      "description": "Pokřivený výhonek Morgothovy zloby vysává ze vzduchu světlo a zanechává chladnou tmu. Poprvé ho našli v temných síních Angbandu, dnes kořeny prorostly do mnoha jeskyní.",
+      "description": "Pokřivený výhonek Morgothovy zloby vysává ze vzduchu světlo a zanechává chladnou tmu. Poprvé ho našli v temných síních Angbandu, dnes už jeho kořeny prorostly do mnoha jeskyní.",
       "minimum": "Pokřivený výhonek Morgothovy zloby.",
       "emberfall": {
         "description": "Pod zahnutými trny se splétají černé stonky. Rostlina zarostla opuštěné potrubí tak hustě, že ke kořenům sotva proniká světlo. Z místa se nehne, ale její mohutné trny zraní každého, kdo se přiblíží na dosah.",
-        "minimum": "Pokřivený výhonek Varkeshovy zloby."
-      }
+        "minimum": "Černé stonky s mohutnými zahnutými trny obrůstají opuštěné potrubí."
+      },
+      "definite": "noční trn",
+      "indefinite": "noční trn",
+      "accusative": "noční trn",
+      "genitive": "nočního trnu",
+      "dative": "nočnímu trnu",
+      "instrumental": "nočním trnem"
     },
     "73": {
       "name": "Zelený had",
@@ -279,24 +493,42 @@
       "minimum": "Had dlouhý jako člověk, jehož skvrnité zelené šupiny pokrývá odporný kluzký sliz.",
       "emberfall": {
         "description": "Na skvrnitých zelených šupinách hada dlouhého jako člověk se leskne vlhkost. Zvedá hlavu z nakyslé páry, která se mu hromadí kolem tlamy. Jeho tesáky vypadají docela obyčejně, ale jedovatým dechem zasáhne kořist mnohem dál, než kam dosáhne tělem."
-      }
+      },
+      "definite": "zelený had",
+      "indefinite": "zelený had",
+      "accusative": "zeleného hada",
+      "genitive": "zeleného hada",
+      "dative": "zelenému hadovi",
+      "instrumental": "zeleným hadem"
     },
     "74": {
       "name": "Horský zlobr",
       "description": "Vysoký zlobr z hor severně od Angbandu, kde Morgothovi sluhové poprvé vyšlechtili jeho rod. Kůži má tvrdou jako kámen a bojí se jen denního světla, které by ho opět obrátilo ve skálu, z níž vzešel.",
       "minimum": "Vysoký zlobr z hor severně od Angbandu, kde Morgothovi sluhové poprvé vyšlechtili jeho rod.",
       "emberfall": {
-        "description": "Pod stropem se hrbí horský zlobr s kůží jako zvětralá skála. Staré rány na silných pažích srůstají. Rána srazí protivníka zpět, ale světlo z chodby ho donutí ucuknout.",
-        "minimum": "Vysoký zlobr z hor severně od pevnosti Karth, kde Varkeshovi sluhové vyšlechtili jeho rod."
-      }
+        "description": "Pod stropem se hrbí horský zlobr s kůží jako zvětralá skála. Staré rány na silných pažích srůstají. Jediným úderem odhodí protivníka, ale sám ucukne před světlem z chodby.",
+        "minimum": "Horský zlobr s kůží jako zvětralá skála. Před světlem ucukne."
+      },
+      "definite": "horský zlobr",
+      "indefinite": "horský zlobr",
+      "accusative": "horského zlobra",
+      "genitive": "horského zlobra",
+      "dative": "horskému zlobrovi",
+      "instrumental": "horským zlobrem"
     },
     "75": {
       "name": "Otrhaný nemrtvý",
-      "description": "Ubohá nemrtvá bytost zahalená do cárů dávno zetlelého rubáše. Všechny poklady, které s ní uložili do země, kdosi ukradl. Teď v marném vzteku bloudí síněmi a vztahuje po živých prsty, jež z masa i kostí vysávají obratnost.",
+      "description": "Ubohá nemrtvá bytost zahalená do cárů dávno zetlelého rubáše. Všechny poklady, které s ní uložili do země, kdosi ukradl. Teď v marném vzteku bloudí síněmi a vztahuje po živých prsty, po jejichž doteku tělo pozbývá obratnosti.",
       "minimum": "Ubohá nemrtvá bytost zahalená do cárů dávno zetlelého rubáše.",
       "emberfall": {
-        "description": "Z neklidné mrtvoly visí cáry rubáše. Poklady z hrobu dávno zmizely, zůstal jen hněv lakomce, který už nemá co střežit. Kolem houstne nepřirozená tma a pod dotykem seschlých prstů ruce živých zpomalují a ztrácejí obratnost."
-      }
+        "description": "Z neklidné mrtvoly visí cáry rubáše. Poklady z hrobu dávno zmizely, zůstal jen hněv lakomce, který už nemá co střežit. Kolem houstne nepřirozená tma a při doteku seschlých prstů těžknou živým ruce a ztrácejí obratnost."
+      },
+      "definite": "otrhaný nemrtvý",
+      "indefinite": "otrhaný nemrtvý",
+      "accusative": "otrhaného nemrtvého",
+      "genitive": "otrhaného nemrtvého",
+      "dative": "otrhanému nemrtvému",
+      "instrumental": "otrhaným nemrtvým"
     },
     "76": {
       "name": "Baugon Nemilosrdný",
@@ -304,36 +536,68 @@
       "minimum": "Skřetí velitel Baugon, zocelený léty nájezdů na Eldar, vládne své družině strachem.",
       "emberfall": {
         "name": "Krask Nemilosrdný",
-        "description": "Krask velí průvodům vězňů, které posílají na práci do spodních dolů. Luk má neustále po ruce. Stačí, aby se některý zajatec pohnul, a už v něm vidí další terč, na nějž je třeba zamířit a vystřelit. Stráže vědí, že při prvním zpoždění dojde Kraskovi trpělivost.",
-        "minimum": "Skřetí velitel Krask, zocelený léty nájezdů na První osadníky, vládne své družině strachem."
-      }
+        "description": "Krask velí strážím, které vodí vězně na práci do spodních dolů. Luk má neustále po ruce. Stačí, aby se některý zajatec pohnul, a už v něm vidí další terč, na nějž je třeba zamířit a vystřelit. Stráže vědí, že při prvním zpoždění dojde Kraskovi trpělivost.",
+        "minimum": "Skřetí velitel Krask střeží zástupy zajatců na cestě do dolů.",
+        "accusative": "Kraska Nemilosrdného",
+        "genitive": "Kraska Nemilosrdného",
+        "dative": "Krasku Nemilosrdnému",
+        "instrumental": "Kraskem Nemilosrdným"
+      },
+      "accusative": "Baugona Nemilosrdného",
+      "genitive": "Baugona Nemilosrdného",
+      "dative": "Baugonu Nemilosrdnému",
+      "instrumental": "Baugonem Nemilosrdným"
     },
     "81": {
       "name": "Skřetí přeborník",
-      "description": "Vítěz krvavých zápasů v jámách Angbandu, kde skřeti dokazují svou cenu před Morgothovými veliteli. Mistrně zhotovená zbroj mu kryje jizvy z bezpočtu soubojů. Válečná sekera má v ostří spoustu zubů a ztmavla krví jeho vlastního rodu stejně jako krví nepřátel.",
+      "description": "Vítěz krvavých zápasů v jámách Angbandu, kde skřeti dokazují svou cenu před Morgothovými veliteli. Mistrně zhotovená zbroj mu kryje jizvy z bezpočtu soubojů. Zubaté ostří jeho válečné sekery ztmavlo krví nepřátel i skřetů z jeho vlastního rodu.",
       "minimum": "Přeborník skřetích zápasišť.",
       "emberfall": {
         "description": "Na těle posetém jizvami z arény mu skvělá zbroj špatně sedí. Sekera s ostřím plným zubů přečkala mnoho soupeřů i několik majitelů. Přeborník si tě beze spěchu prohlíží. Je zvyklý, že sotva odnesou jednoho vyzyvatele, už se před ním objeví další."
-      }
+      },
+      "definite": "skřetí přeborník",
+      "indefinite": "skřetí přeborník",
+      "accusative": "skřetího přeborníka",
+      "genitive": "skřetího přeborníka",
+      "dative": "skřetímu přeborníkovi",
+      "instrumental": "skřetím přeborníkem"
     },
     "82": {
-      "name": "Východňanský válečník",
+      "name": "Válečník Východňanů",
       "description": "Válečník z řad Východňanů, kteří přišli do Beleriandu a přísahali věrnost pánům Eldar. Když se však Morgothovy sliby ukázaly sladší, přísahu porušili. S hrubou čepelí a štítem teď bojuje už jen za Temného pána.",
       "minimum": "Válečník z řad Východňanů.",
       "emberfall": {
         "name": "Válečník lidu od břehů",
         "description": "Pěšák lidu od břehů nese odznak oddílu, jehož službu si koupili za obilí a odpuštění dluhů. Štít má omšelý, ale pečlivě připevněný řemeny, a na krátké čepeli jsou patrné stopy častého užívání. Po boku druhů hájí své místo a neustále se před nepřítelem kryje štítem.",
-        "minimum": "Válečník lidu od břehů."
-      }
+        "minimum": "Válečník lidu od břehů.",
+        "definite": "válečník lidu od břehů",
+        "indefinite": "válečník lidu od břehů",
+        "accusative": "válečníka lidu od břehů",
+        "genitive": "válečníka lidu od břehů",
+        "dative": "válečníkovi lidu od břehů",
+        "instrumental": "válečníkem lidu od břehů"
+      },
+      "definite": "válečník Východňanů",
+      "indefinite": "válečník Východňanů",
+      "accusative": "válečníka Východňanů",
+      "genitive": "válečníka Východňanů",
+      "dative": "válečníkovi Východňanů",
+      "instrumental": "válečníkem Východňanů"
     },
     "83": {
       "name": "Bzučící sršeň",
       "description": "Obludná vosa, větší než jakýkoli hmyz v přírodě, vyšlechtěná v otrávených jámách pod Angbandem. Bzukot jejích křídel dohání k šílenství a jed ze žihadla dokáže i ty nejsilnější uvrhnout ve zmatek a zoufalství.",
       "minimum": "Obludná vosa, větší než jakýkoli hmyz v přírodě, vyšlechtěná v otrávených jámách pod Angbandem.",
       "emberfall": {
-        "description": "Křídla obrovské vosy skřípavě bzučí. Nepředvídatelně kličkuje mezi druhy a vyráží s ostrým žihadlem. Jed mate oběti a ztěžuje orientaci.",
-        "minimum": "Obludná vosa, větší než jakýkoli hmyz v přírodě, vyšlechtěná v otrávených jámách pod pevností Karth."
-      }
+        "description": "Křídla obrovské vosy pronikavě bzučí. Kličkuje mezi ostatními a nečekaně vyráží s napřaženým žihadlem. Po jejím jedu ztrácí oběť pojem o tom, kde je.",
+        "minimum": "Obrovská vosa s pronikavým bzukotem a jedem, který mate mysl."
+      },
+      "definite": "bzučící sršeň",
+      "indefinite": "bzučící sršeň",
+      "accusative": "bzučícího sršně",
+      "genitive": "bzučícího sršně",
+      "dative": "bzučícímu sršni",
+      "instrumental": "bzučícím sršněm"
     },
     "84": {
       "name": "Balcmeg Neúnavný",
@@ -341,35 +605,63 @@
       "minimum": "Obrovský skřetí přeborník v silné černé zbroji se štítem a sekerou s ostřím plným zubů.",
       "emberfall": {
         "name": "Drezhak Neúnavný",
-        "description": "Díry v Drezhakově těžké černé zbroji zakrývají pláty ze zbrojí poražených soupeřů. Štít i sekera s hlubokými záseky v ostří svou velikostí odpovídají jeho mohutné postavě. Dřív vymáhal dlužné desátky z kováren, dnes pro posádku urovnává větší spory."
-      }
+        "description": "Díry v Drezhakově těžké černé zbroji zakrývají pláty ze zbrojí poražených soupeřů. Štít i sekera s hlubokými záseky v ostří svou velikostí odpovídají jeho mohutné postavě. Dřív vymáhal dlužné desátky z kováren, dnes pro posádku urovnává větší spory.",
+        "accusative": "Drezhaka Neúnavného",
+        "genitive": "Drezhaka Neúnavného",
+        "dative": "Drezhaku Neúnavnému",
+        "instrumental": "Drezhakem Neúnavným"
+      },
+      "accusative": "Balcmega Neúnavného",
+      "genitive": "Balcmega Neúnavného",
+      "dative": "Balcmegu Neúnavnému",
+      "instrumental": "Balcmegem Neúnavným"
     },
     "85": {
       "name": "Lug Ohyzdný",
-      "description": "Malý, výjimečně ošklivý skřet, nejzrůdnější ze všech stvoření, jimiž se Morgoth vysmívá Prvorozeným. Při pohledu na Luga bys neřekl, s jakou obratností se pohybuje a přehazuje krátkou širokou čepel z ruky do ruky. Zasahuje tam, kde rána pronikne nejhlouběji, a koho si vyhlédne, ten málokdy přežije dlouho.",
+      "description": "Malý, výjimečně ošklivý skřet, nejzrůdnější ze všech stvoření, jimiž se Morgoth vysmívá Prvorozeným. Do Luga by to nikdo neřekl, ale pohybuje se neobyčejně hbitě a obratně přehazuje krátkou širokou čepel z ruky do ruky. Zasahuje tam, kde rána pronikne nejhlouběji, a koho si vyhlédne, ten málokdy přežije dlouho.",
       "minimum": "Malý, výjimečně ošklivý skřet, nejzrůdnější ze všech stvoření, jimiž se Morgoth vysmívá Prvorozeným.",
       "emberfall": {
         "name": "Ozzek Ohyzdný",
         "description": "Dokud se malý, pokroucený Ozzek nepohne, zdá se, že se k němu široký nůž vůbec nehodí. S děsivou přesností přehazuje čepel z ruky do ruky a hledá citlivá místa, která zbroj nekryje. Ranhojiči v pevnosti poznají jeho práci podle krutosti, s níž rány zasazuje.",
-        "minimum": "Malý, výjimečně ošklivý skřet, nejzrůdnější ze všech stvoření, jimiž se Varkesh vysmívá Prvorozeným."
-      }
+        "minimum": "Malý pokroucený skřet se širokým nožem a děsivě hbitýma rukama.",
+        "accusative": "Ozzeka Ohyzdného",
+        "genitive": "Ozzeka Ohyzdného",
+        "dative": "Ozzeku Ohyzdnému",
+        "instrumental": "Ozzekem Ohyzdným"
+      },
+      "accusative": "Luga Ohyzdného",
+      "genitive": "Luga Ohyzdného",
+      "dative": "Lugu Ohyzdnému",
+      "instrumental": "Lugem Ohyzdným"
     },
     "91": {
       "name": "Skřetí velitel",
-      "description": "Skřet, který se krví a lstí vyškrábal k hodnosti. Jistý krok prozrazuje zvyk drtit slabší skřety pod patou, zuby na čepeli svědčí o vítězstvích v temných síních Angbandu.",
-      "minimum": "Skřet, který se krví a lstí vyškrábal k hodnosti.",
+      "description": "Skřet, který si krví a lstí vydobyl velitelskou hodnost. Jistý krok prozrazuje zvyk drtit slabší skřety pod patou, zuby na čepeli svědčí o vítězstvích v temných síních Angbandu.",
+      "minimum": "Skřet, který si krví a lstí vydobyl velitelskou hodnost.",
       "emberfall": {
         "description": "Na otlučenou zbroj veterána kdosi přinýtoval kapitánský odznak. Za každé tažení podél odvodňovacích struh má na meči další zub. Vojáci poblíž čekají na jeho znamení, připraveni sebrat novou odvahu, až je zavolá zpět do boje."
-      }
+      },
+      "definite": "skřetí velitel",
+      "indefinite": "skřetí velitel",
+      "accusative": "skřetího velitele",
+      "genitive": "skřetího velitele",
+      "dative": "skřetímu veliteli",
+      "instrumental": "skřetím velitelem"
     },
     "92": {
       "name": "Vrk",
-      "description": "Vrk vyšlechtěný v jámách Angbandu, větší a lstivější než kterýkoli divoký vlk. Na vrcích jezdí skřetí náčelníci a díky své bystrosti jsou vrci nebezpečnými lovci.",
+      "description": "Vrk vyšlechtěný v jámách Angbandu, větší a lstivější než kterýkoli divoký vlk. Na vrcích jezdí skřetí náčelníci. Bystrost dělá z těchto šelem nebezpečné lovce.",
       "minimum": "Vrk vyšlechtěný v jámách Angbandu, větší a lstivější než kterýkoli divoký vlk.",
       "emberfall": {
         "description": "Lovecká šelma se širokým hřbetem, větší než vlci z psinců, vychovaná k nošení obrněných jezdců. S neklamným, až znepokojivým důvtipem zkoumá dveře i jiné překážky. Ve smečce si troufne přiblížit se natolik, aby dlouhými tesáky mohla trhat maso z nechráněných paží a nohou.",
-        "minimum": "Vrk vyšlechtěný v jámách pevnosti Karth, větší a lstivější než kterýkoli divoký vlk."
-      }
+        "minimum": "Mohutná lovecká šelma chovaná pro jezdce v těžké zbroji."
+      },
+      "definite": "vrk",
+      "indefinite": "vrk",
+      "accusative": "vrka",
+      "genitive": "vrka",
+      "dative": "vrkovi",
+      "instrumental": "vrkem"
     },
     "93": {
       "name": "Hrobový nemrtvý",
@@ -377,7 +669,13 @@
       "minimum": "Duch v hnijícím rubáši.",
       "emberfall": {
         "description": "Mrtvola v hnijícím rubáši stojí u pokladů, jež s ní uložili do hrobu. Ať už ji v pohybu udržuje jakýkoli porouchaný stroj, zachoval i její pouto k pokladu. Stiskem vysává sílu ze svalů a mumláním obřadních slov přivolává tmu a zpomaluje kroky oběti."
-      }
+      },
+      "definite": "hrobový nemrtvý",
+      "indefinite": "hrobový nemrtvý",
+      "accusative": "hrobového nemrtvého",
+      "genitive": "hrobového nemrtvého",
+      "dative": "hrobovému nemrtvému",
+      "instrumental": "hrobovým nemrtvým"
     },
     "94": {
       "name": "Temný had",
@@ -385,26 +683,46 @@
       "minimum": "Had zrozený v Morgothově temnotě, jehož šupiny pohlcují každý paprsek světla, který na ně dopadne.",
       "emberfall": {
         "description": "Hadovy šupiny pohlcují veškeré odlesky, takže vidíš jen obrys vztyčeného těla. Mezi tesáky se mu valí hustá černá pára. Už samotné kousnutí je nebezpečné, ale tma, kterou vydechuje, dosáhne i na toho, kdo se domnívá, že je od hada v bezpečné vzdálenosti.",
-        "minimum": "Had z Varkeshovy temnoty, jehož šupiny pijí všechno světlo."
-      }
+        "minimum": "Had se šupinami, které pohlcují světlo. Z tlamy se mu valí černá pára."
+      },
+      "definite": "temný had",
+      "indefinite": "temný had",
+      "accusative": "temného hada",
+      "genitive": "temného hada",
+      "dative": "temnému hadovi",
+      "instrumental": "temným hadem"
     },
     "95": {
       "name": "Orcobal, přeborník skřetů",
-      "description": "Silou paží a nelítostnou lstí si Orcobal vydobyl vysoké postavení v Morgothových skřetích vojích. Nese jizvy ze sta bitev s Eldar a váží si ho i velitelé, kteří ho nenávidí. Noldor v písních proklínají jeho jméno, neboť ve stínu Thangorodrimu pobil mnoho jejich příbuzných.",
+      "description": "Silou paží a nelítostnou lstí si Orcobal vydobyl vysoké postavení v Morgothových skřetích vojích. Nese jizvy ze sta bitev s Eldar a váží si ho i velitelé, kteří ho nenávidí. Noldor v písních proklínají jeho jméno, neboť ve stínu Thangorodrimu padlo jeho rukou mnoho z jejich rodu.",
       "minimum": "Silou paží a nelítostnou lstí si Orcobal vydobyl vysoké postavení v Morgothových skřetích vojích.",
       "emberfall": {
         "name": "Karzhek, přeborník skřetů",
         "description": "Karzhek se stal přeborníkem, když v dolních dílnách získal od vzbouřenců zpět ztracený žold. Dodnes nosí nejlepší části jejich zbrojí, upravené pro svou mohutnou postavu. Jeho doprovod poslouchá úsečné rozkazy a při pohledu na tu těžkou zbraň je hned jasné, proč vzpoura skončila.",
-        "minimum": "Silou paží a nelítostnou lstí si Karzhek vydobyl vysoké postavení ve Varkeshových skřetích vojích."
-      }
+        "minimum": "Karzhek si hodnost přeborníka vysloužil při potlačení vzpoury v dolních dílnách.",
+        "accusative": "Karzheka, přeborníka skřetů",
+        "genitive": "Karzheka, přeborníka skřetů",
+        "dative": "Karzhekovi, přeborníkovi skřetů",
+        "instrumental": "Karzhekem, přeborníkem skřetů"
+      },
+      "accusative": "Orcobala, přeborníka skřetů",
+      "genitive": "Orcobala, přeborníka skřetů",
+      "dative": "Orcobalovi, přeborníkovi skřetů",
+      "instrumental": "Orcobalem, přeborníkem skřetů"
     },
     "101": {
       "name": "Šeptající stín",
-      "description": "Mihotavá temnota se jako skvrna šíří síněmi, s každým soustem se množí. Zevnitř znějí tiché toužebné hlasy — šepot pohlcených, kteří vábí další k sobě do chladu.",
-      "minimum": "Mihotavá temnota se jako skvrna šíří síněmi, s každým soustem se množí.",
+      "description": "Síněmi se šíří mihotavé skvrny tmy. S každým soustem jich přibývá. Zevnitř znějí tiché toužebné hlasy — šepot pohlcených, kteří vábí další k sobě do chladu.",
+      "minimum": "Mihotavé skvrny tmy, jichž s každým soustem přibývá.",
       "emberfall": {
         "description": "Na podlaze se mihotá skvrna tmy, v níž jako by se otvíraly desítky úst. Šepot se vrství na šepot, až jednotlivé hlasy nedokážeš rozlišit. Skvrna se šíří a dělí. Při doteku tě zraní chlad tmy, která jako by se zhmotnila."
-      }
+      },
+      "definite": "šeptající stín",
+      "indefinite": "šeptající stín",
+      "accusative": "šeptající stín",
+      "genitive": "šeptajícího stínu",
+      "dative": "šeptajícímu stínu",
+      "instrumental": "šeptajícím stínem"
     },
     "102": {
       "name": "Nadmutý pavouk",
@@ -412,27 +730,51 @@
       "minimum": "Nadmutý pavouk z potomstva Ungoliant.",
       "emberfall": {
         "description": "Jed nadmul pavoukův zadeček tak, že ho ty tenké nohy snad ani nemohou unést. Pavouk číhá přitisknutý k zemi vedle kořisti zabalené do starého přediva. Když rozevře kusadla, na každém hrotu se objeví tmavá kapka.",
-        "minimum": "Nadmutý pavouk z potomstva Uzzary."
-      }
+        "minimum": "Nadmutý pavouk s kapkou jedu na každém kusadle."
+      },
+      "definite": "nadmutý pavouk",
+      "indefinite": "nadmutý pavouk",
+      "accusative": "nadmutého pavouka",
+      "genitive": "nadmutého pavouka",
+      "dative": "nadmutému pavoukovi",
+      "instrumental": "nadmutým pavoukem"
     },
     "103": {
-      "name": "Východňanský lučištník",
+      "name": "Lučištník Východňanů",
       "description": "Lučištník východního vojska zavázaný přísahou Morgothovi. Jeho lid přišel do Beleriandu s krásnými řečmi, ale věrnost prodal za temné sliby. Zručně napíná luk, ze stínů už skolil mnoho elfích pánů.",
       "minimum": "Lučištník východního vojska zavázaný přísahou Morgothovi.",
       "emberfall": {
         "name": "Lučištník lidu od břehů",
         "description": "Lučištník lidu od břehů ovinul luk látkou, aby ho chránil před vlhkem. V jeho úsporných pohybech poznáváš léta strávená na stráži u dlouhých hrází. U pasu mu visí nůž, ale on dbá jen na to, aby mezi lukem a cílem nic nestálo.",
-        "minimum": "Lučištník lidu od břehů zavázaný přísahou Varkeshovi."
-      }
+        "minimum": "Lučištník lidu od břehů zavázaný přísahou Varkeshovi.",
+        "definite": "lučištník lidu od břehů",
+        "indefinite": "lučištník lidu od břehů",
+        "accusative": "lučištníka lidu od břehů",
+        "genitive": "lučištníka lidu od břehů",
+        "dative": "lučištníkovi lidu od břehů",
+        "instrumental": "lučištníkem lidu od břehů"
+      },
+      "definite": "lučištník Východňanů",
+      "indefinite": "lučištník Východňanů",
+      "accusative": "lučištníka Východňanů",
+      "genitive": "lučištníka Východňanů",
+      "dative": "lučištníkovi Východňanů",
+      "instrumental": "lučištníkem Východňanů"
     },
     "104": {
       "name": "Znetvořený netopýr",
       "description": "Netopýr zkroucený Morgothovou nákazou do nepřirozené podoby. Z ohyzdné hlavy trčí dlouhé zahnuté tesáky, jež z probodnutého těla vysávají sílu. Přes zmrzačení se pohybuje nečekaně rychle.",
       "minimum": "Netopýr zkroucený Morgothovou nákazou do nepřirozené podoby.",
       "emberfall": {
-        "description": "Netopýr s nerovnou lebkou a pokroucenými křídly vypadá, jako by ho někdo špatně poskládal. Létá mnohem rychleji, než bys podle jeho vzhledu čekal. Dlouhé zahnuté tesáky připraví oběť o tolik sil, že se dalšímu útoku brání jen stěží.",
-        "minimum": "Netopýr znetvořený Varkeshovou nákazou."
-      }
+        "description": "Netopýr s nerovnou lebkou a pokroucenými křídly vypadá, jako by ho někdo špatně poskládal. Kdo by do něj řekl, že dokáže tak rychle létat? Dlouhé zahnuté tesáky připraví oběť o tolik sil, že se dalšímu útoku brání jen stěží.",
+        "minimum": "Netopýr s pokroucenými křídly a dlouhými zahnutými tesáky."
+      },
+      "definite": "znetvořený netopýr",
+      "indefinite": "znetvořený netopýr",
+      "accusative": "znetvořeného netopýra",
+      "genitive": "znetvořeného netopýra",
+      "dative": "znetvořenému netopýrovi",
+      "instrumental": "znetvořeným netopýrem"
     },
     "105": {
       "name": "Othrod, pán skřetů",
@@ -441,52 +783,92 @@
       "emberfall": {
         "name": "Orrhod, pán skřetů",
         "description": "Orrhod má pod palcem skladiště posádky a jeho doprovod jí lépe než většina vojáků v pevnosti. Mohutné tělo mu kryje těžká zbroj. Mečem a bičem trestá odpor a vyráží zbraně z rukou. Když nápor sílí, volá svou družinu vpřed.",
-        "minimum": "Lstivý skřetí pán si dlouhou službou získal Varkeshovu přízeň."
-      }
+        "minimum": "Orrhod, lstivý skřetí pán, který ovládá skladiště posádky.",
+        "accusative": "Orrhoda, pána skřetů",
+        "genitive": "Orrhoda, pána skřetů",
+        "dative": "Orrhodovi, pánu skřetů",
+        "instrumental": "Orrhodem, pánem skřetů"
+      },
+      "accusative": "Othroda, pána skřetů",
+      "genitive": "Othroda, pána skřetů",
+      "dative": "Othrodovi, pánu skřetů",
+      "instrumental": "Othrodem, pánem skřetů"
     },
     "111": {
       "name": "Sněžný zlobr",
       "description": "Sněžný zlobr z ledových pustin dalekého severu. Bílá kůže splývá s ledem a sněhem, drápy trhají ocel. Chlad smrtelný pro slabší tvory ho jen posiluje.",
       "minimum": "Sněžný zlobr z ledových pustin dalekého severu.",
       "emberfall": {
-        "description": "Zlobrova bílá kůže připomíná udusaný sníh. Úderem ruky dokáže srazit protivníka zpátky a kolem zubů se mu tvoří jinovatka. Chlad mu sotva vadí, zato plamen popálí jeho bledou kůži snáz, než bys čekal."
-      }
+        "description": "Zlobrova bílá kůže připomíná udusaný sníh. Úderem ruky dokáže srazit protivníka zpátky a kolem zubů se mu tvoří jinovatka. Chlad mu sotva vadí, zato jeho bledá kůže se až překvapivě snadno spálí."
+      },
+      "definite": "sněžný zlobr",
+      "indefinite": "sněžný zlobr",
+      "accusative": "sněžného zlobra",
+      "genitive": "sněžného zlobra",
+      "dative": "sněžnému zlobrovi",
+      "instrumental": "sněžným zlobrem"
     },
     "112": {
       "name": "Mohylový duch",
       "description": "Duch připoutaný temným kouzlem k zemi nemůže odejít do Mandosových síní. Zahalený v cárech rubáše straší ve své hrobce. Chlad, který z něj čiší, proniká až do duše.",
       "minimum": "Duch připoutaný temným kouzlem k zemi nemůže odejít do Mandosových síní.",
       "emberfall": {
-        "description": "V hrobce se duchův šat dosud docela nerozpadl. Poutá ho sem obřad návratu, který se nikdy nedovršil. Obklopuje ho temnota a zní od něj slova, po nichž těžknou nohy. Dotykem kalí jas mysli, na němž závisí hlas i odhodlání.",
-        "minimum": "Duch připoutaný temným kouzlem k zemi nemůže odejít do Síně návratu."
-      }
+        "description": "Ducha v trouchnivějícím rubáši poutá k hrobce nedokončený obřad návratu. Obklopuje ho temnota a zní od něj slova, po nichž těžknou nohy. Dotykem kalí jas mysli, na němž závisí hlas i odhodlání.",
+        "minimum": "Duch, kterého k hrobce poutá nedokončený obřad návratu."
+      },
+      "definite": "mohylový duch",
+      "indefinite": "mohylový duch",
+      "accusative": "mohylového ducha",
+      "genitive": "mohylového ducha",
+      "dative": "mohylovému duchovi",
+      "instrumental": "mohylovým duchem"
     },
     "113": {
       "name": "Číhající hrůza",
       "description": "V nejčernější tmě žaláře trpělivě a nehybně čeká tvor ze samých drápů a zubů. Jakmile se zakousne, nepustí. Děs, který z něj čiší, dokáže zlomit vůli i těch nejstatečnějších.",
       "minimum": "Číhající tvor s drápy a zuby.",
       "emberfall": {
-        "description": "Ve tmě jednou zaškrábou drápy a pak se rozhostí ticho. Číhající hrůza čeká, až se někdo přiblíží natolik, aby ho svým slabým zrakem rozeznala. Když se zakousne a sevře čelisti, může oběť zůstat zcela bezmocná. Už jen přiblížit se k ní stojí kvůli děsu, který šíří, značné úsilí."
-      }
+        "description": "Ve tmě jednou zaškrábou drápy a pak se rozhostí ticho. Číhající hrůza čeká, až se někdo přiblíží natolik, aby ho svým slabým zrakem rozeznala. Když se zakousne a sevře čelisti, může oběť zůstat zcela bezmocná. Nahání takovou hrůzu, že už jen přiblížit se k ní stojí mnoho sil."
+      },
+      "definite": "číhající hrůza",
+      "indefinite": "číhající hrůza",
+      "accusative": "číhající hrůzu",
+      "genitive": "číhající hrůzy",
+      "dative": "číhající hrůze",
+      "instrumental": "číhající hrůzou"
     },
     "114": {
       "name": "Obr",
       "description": "Obr z Morgothových vojů, vysoký jako tři muži, s mohutným kyjem. Tito surovci děsivé síly slouží Temnému pánu od časů před východem Slunce. Z dálky vrhají na nepřátele balvany.",
       "minimum": "Obr z Morgothových vojů, vysoký jako tři muži, s mohutným kyjem.",
       "emberfall": {
-        "description": "Obrův kyj je vytesaný z nosného trámu. Podél vláken jsou ještě patrné otvory po šroubech. Obr se tyčí vysoko nad lidskými vojáky a nosí balvany, jako by to byly kamínky do praku. Než se k němu vzdálený nepřítel dostane na dosah kyje, může ho už dávno zasáhnout balvan.",
-        "minimum": "Obr z Varkeshových vojů, vysoký jako tři muži, s mohutným kyjem."
-      }
+        "description": "Obrův kyj je vytesaný z nosného trámu. Podél vláken jsou ještě patrné otvory po šroubech. Obr se tyčí vysoko nad lidskými vojáky a nosí balvany, jako by to byly kamínky do praku. Balvanem zasáhne nepřítele dávno předtím, než se dostane na dosah kyje.",
+        "minimum": "Obr s kyjem vytesaným z nosného trámu. Balvany nosí jako oblázky do praku."
+      },
+      "definite": "obr",
+      "indefinite": "obr",
+      "accusative": "obra",
+      "genitive": "obra",
+      "dative": "obrovi",
+      "instrumental": "obrem"
     },
     "115": {
       "name": "Uldor Prokletý",
-      "description": "Uldor, syn Ulfanga Černého, stál v čele Východňanů při jejich zradě v bitvě Nirnaeth Arnoediad. Když bitva vrcholila a vítězství se zdálo na dosah, obrátil své vojsko proti Fëanorovým synům. Zradou přivodil zkázu Maedhrosova svazu a vysloužil si věčnou hanbu. Maglor ho zabil, ale kletba na jeho jméně trvá. Dodnes mu říkají Uldor Prokletý.",
-      "minimum": "Uldor, syn Ulfanga Černého, stál v čele Východňanů při jejich zradě v bitvě Nirnaeth Arnoediad.",
+      "description": "Uldor, syn Ulfanga Černého, vedl zrádné Východňany v bitvě Nirnaeth Arnoediad. Když bitva vrcholila a vítězství se zdálo na dosah, obrátil své vojsko proti Fëanorovým synům. Zradou přivodil zkázu Maedhrosova svazu a vysloužil si věčnou hanbu. Maglor ho zabil, ale kletba na jeho jméně trvá. Dodnes mu říkají Uldor Prokletý.",
+      "minimum": "Uldor, syn Ulfanga Černého, vedl zrádné Východňany v bitvě Nirnaeth Arnoediad.",
       "emberfall": {
         "name": "Varrek Prokletý",
-        "description": "Za hladomoru ovládal Varrek mosty, na nichž se vybíralo mýto, a naučil se na každý z nich pohlížet jako na střelnici. Doprovod má vždy nablízku a na luku už napjatou tětivu. Jeho šípy dokážou poutníka zmrzačit, takže mu zbude dost času vybrat, co mu podle něj svět dosud dluží.",
-        "minimum": "Varrek, syn Zarvoka Černého, stál v čele lidu od břehů při jeho zradě v Bitvě protržených hrází."
-      }
+        "description": "Za hladomoru ovládal Varrek mosty, na nichž se vybíralo mýto, a naučil se na každý z nich pohlížet jako na střelnici. Doprovod má vždy nablízku a na luku už napjatou tětivu. Jeho šípy dokážou poutníka zmrzačit, a Varrek má pak dost času vymáhat na něm všechno, co mu prý svět ještě dluží.",
+        "minimum": "Varrek, obávaný lučištník, který za hladomoru držel mýtné mosty.",
+        "accusative": "Varreka Prokletého",
+        "genitive": "Varreka Prokletého",
+        "dative": "Varreku Prokletému",
+        "instrumental": "Varrekem Prokletým"
+      },
+      "accusative": "Uldora Prokletého",
+      "genitive": "Uldora Prokletého",
+      "dative": "Uldoru Prokletému",
+      "instrumental": "Uldorem Prokletým"
     },
     "117": {
       "name": "Brodda, pán Východňanů",
@@ -495,27 +877,53 @@
       "emberfall": {
         "name": "Borruk, pán lidu od břehů",
         "description": "Borrukovi kdysi patřily dlužní knihy tří čtvrtí podél kanálů. Po nezdařeném návratu zůstal v trouchnivějícím těle střežit zapečetěné účty. Dotykem vysává sílu i odolnost a svými rozkazy živé zpomaluje nebo je připoutá k místu tak, že se před policemi ani nehnou.",
-        "minimum": "Krutý muž z lidu od břehů, který po Bitvě protržených hrází vládl železnou rukou na Mohylových březích."
-      }
+        "minimum": "Borruk nepřestal střežit dlužní knihy, ani když jeho tělo začalo trouchnivět.",
+        "accusative": "Borruka, pána lidu od břehů",
+        "genitive": "Borruka, pána lidu od břehů",
+        "dative": "Borrukovi, pánu lidu od břehů",
+        "instrumental": "Borrukem, pánem lidu od břehů"
+      },
+      "accusative": "Broddu, pána Východňanů",
+      "genitive": "Broddy, pána Východňanů",
+      "dative": "Broddovi, pánu Východňanů",
+      "instrumental": "Broddou, pánem Východňanů"
     },
     "121": {
-      "name": "Východňanský špeh",
+      "name": "Špeh Východňanů",
       "description": "Špeh východního vojska v temném šatě, vyzbrojený k tiché práci. Morgoth nasadil tyto zrádce mezi Eldar, aby našeptávali a donášeli. Své temné řemeslo dovedli k dokonalosti.",
       "minimum": "Špeh východního vojska v temném šatě, vyzbrojený k tiché práci.",
       "emberfall": {
         "name": "Špeh lidu od břehů",
         "description": "Špeh lidu od břehů obalil kovové části výstroje tmavou látkou. Našlapuje opatrně jako člověk, kterého platí za to, aby zaslechl každé slovo a sám do hovoru nezasáhl. K tiché práci mu slouží malý luk, jakmile ho však odhalí, rychle spustí poplach.",
-        "minimum": "Špeh lidu od břehů v tmavém šatu, vyzbrojený k tiché práci."
-      }
+        "minimum": "Špeh lidu od břehů v tmavém šatu, vyzbrojený k tiché práci.",
+        "definite": "špeh lidu od břehů",
+        "indefinite": "špeh lidu od břehů",
+        "accusative": "špeha lidu od břehů",
+        "genitive": "špeha lidu od břehů",
+        "dative": "špehovi lidu od břehů",
+        "instrumental": "špehem lidu od břehů"
+      },
+      "definite": "špeh Východňanů",
+      "indefinite": "špeh Východňanů",
+      "accusative": "špeha Východňanů",
+      "genitive": "špeha Východňanů",
+      "dative": "špehovi Východňanů",
+      "instrumental": "špehem Východňanů"
     },
     "122": {
       "name": "Stínový netopýr",
       "description": "Morgothova moc změnila netopýra v cosi divokého a nepřirozeného. S křídly černými jako prázdnota loví v hlubinách s jekotem mrazícím krev. I ve tmě najde kořist s podivuhodnou lehkostí.",
       "minimum": "Morgothova moc změnila netopýra v cosi divokého a nepřirozeného.",
       "emberfall": {
-        "description": "Černá křídla jako saze splývají s klenbou. Netopýr krouží temnými průchody a kouše všechno na lovišti. Jasné světlo odhaluje obrys a nutí ho ucuknout.",
-        "minimum": "Varkeshova moc změnila netopýra v cosi divokého a nepřirozeného."
-      }
+        "description": "Křídla černá jako saze splývají s klenbou. Netopýr krouží temnými chodbami a kouše všechno, co zabloudí do jeho loviště. V jasném světle se ukáže jeho obrys a netopýr ucukne.",
+        "minimum": "Netopýr s křídly černými jako saze. Štítí se jasného světla."
+      },
+      "definite": "stínový netopýr",
+      "indefinite": "stínový netopýr",
+      "accusative": "stínového netopýra",
+      "genitive": "stínového netopýra",
+      "dative": "stínovému netopýrovi",
+      "instrumental": "stínovým netopýrem"
     },
     "123": {
       "name": "Sulrauko",
@@ -523,17 +931,35 @@
       "minimum": "Duch větrů svedený do Morgothových služeb ještě před Sluncem.",
       "emberfall": {
         "name": "Přízrak větru",
-        "description": "Přízrak větru víří prach a drobné kamínky do pohyblivého sloupu. Zrodil se, když praskla tlaková komora. Ze starého příkazu stroji, aby udržoval vzduch v pohybu, v něm zbylo cosi plného hněvu. Neviditelné údery srážejí vše, co mu stojí v cestě, a dveře se chvějí už při jeho příchodu.",
-        "minimum": "Duch větrů svedený do Varkeshových služeb ještě před Sluncem."
-      }
+        "description": "Přízrak větru víří prach a drobné kamínky do pohyblivého sloupu. Zrodil se, když praskla tlaková komora. Stroj měl za úkol udržovat vzduch v pohybu. V přízraku ten dávný příkaz dosud žije, pokřivený hněvem. Neviditelné údery srážejí vše, co mu stojí v cestě, a dveře se chvějí už při jeho příchodu.",
+        "minimum": "Přízrak větru se zrodil, když praskla tlaková komora.",
+        "definite": "přízrak větru",
+        "indefinite": "přízrak větru",
+        "accusative": "přízrak větru",
+        "genitive": "přízraku větru",
+        "dative": "přízraku větru",
+        "instrumental": "přízrakem větru"
+      },
+      "definite": "sulrauko",
+      "indefinite": "sulrauko",
+      "accusative": "sulrauka",
+      "genitive": "sulrauka",
+      "dative": "sulraukovi",
+      "instrumental": "sulraukem"
     },
     "124": {
       "name": "Mládě ohnivého draka",
-      "description": "Mladý drak se sotva vylíhl v ohnivých jámách, kde Morgoth odchovává své draky, a už je velký jako člověk. Z nozder se mu vinou tenké pramínky dýmu a šupiny mají dosud jemný lesk mládí. Přesto už dokáže vychrlit tolik plamenů, že sežehnou maso až na kost.",
+      "description": "Sotva se vylíhl v Morgothových ohnivých líhních, a už je velký jako člověk. Z nozder se mu vinou tenké pramínky dýmu a šupiny mají dosud jemný lesk mládí. Přesto už dokáže vychrlit tolik plamenů, že sežehnou maso až na kost.",
       "minimum": "Čerstvě vylíhlý ohnivý drak.",
       "emberfall": {
         "description": "Mladý ohnivý drak už je velký jako člověk, ačkoli jeho šupiny mají dosud jemný lesk mládí. S každým výdechem mu z nozder uniká dým. Vyrostl u dolních pecí a vetřelce vítá žhavými zuby a krátkými zášlehy plamenů."
-      }
+      },
+      "definite": "mládě ohnivého draka",
+      "indefinite": "mládě ohnivého draka",
+      "accusative": "mládě ohnivého draka",
+      "genitive": "mláděte ohnivého draka",
+      "dative": "mláděti ohnivého draka",
+      "instrumental": "mládětem ohnivého draka"
     },
     "125": {
       "name": "Ulfang Černý",
@@ -541,9 +967,17 @@
       "minimum": "Náčelník Východňanů spolčený s Morgothem.",
       "emberfall": {
         "name": "Zarvok Černý",
-        "description": "Zarvok získal moc tím, že skupoval dluhy odlehlých osad lidu od břehů a pak jejich obyvatelům nabízel místa ve své družině. Při každém střetu hledá příležitost získat převahu. Jeho hlas dodává odvahu druhům a čepel trestá protivníka, který se neopatrně přiblíží na dosah.",
-        "minimum": "Náčelník lidu od břehů spolčený s Varkeshem."
-      }
+        "description": "Zarvok získal moc tím, že skupoval dluhy odlehlých osad lidu od břehů a pak jejich obyvatelům nabízel místa ve své družině. Při každém střetu hledá způsob, jak získat převahu. Jeho hlas dodává odvahu druhům a čepel trestá protivníka, který se neopatrně přiblíží na dosah.",
+        "minimum": "Náčelník lidu od břehů spolčený s Varkeshem.",
+        "accusative": "Zarvoka Černého",
+        "genitive": "Zarvoka Černého",
+        "dative": "Zarvoku Černému",
+        "instrumental": "Zarvokem Černým"
+      },
+      "accusative": "Ulfanga Černého",
+      "genitive": "Ulfanga Černého",
+      "dative": "Ulfangu Černému",
+      "instrumental": "Ulfangem Černým"
     },
     "126": {
       "name": "Duruin, nejmenší z balrogů",
@@ -551,9 +985,17 @@
       "minimum": "Valaraukar, démoni moci, patří mezi nejsilnější a nejobávanější Morgothovy sluhy.",
       "emberfall": {
         "name": "Ashvek, nejmenší z démonů popela",
-        "description": "Když obsluha pece uprchla, zůstal u ní na stráži Ashvek. Za ta léta mu v žáru srostla zbroj s ohnivým tělem. Třímá hořící meč a bič, jímž zachytává zbraně. Svou dávnou povinnost plní do posledního písmene a působí přitom zkázu.",
-        "minimum": "Démoni popela, duchové moci, patří mezi nejsilnější a nejobávanější Varkeshovy sluhy."
-      }
+        "description": "Když obsluha pece uprchla, zůstal u ní na stráži Ashvek. Za ta léta mu v žáru srostla zbroj s ohnivým tělem. Třímá hořící meč a bič, jímž zachytává zbraně. Dál do písmene plní dávný rozkaz a rozsévá přitom zkázu.",
+        "minimum": "Ashvek, démon popela, dodnes střeží opuštěnou pec s hořícím mečem a bičem v rukou.",
+        "accusative": "Ashveka, nejmenšího z démonů popela",
+        "genitive": "Ashveka, nejmenšího z démonů popela",
+        "dative": "Ashvekovi, nejmenšímu z démonů popela",
+        "instrumental": "Ashvekem, nejmenším z démonů popela"
+      },
+      "accusative": "Duruina, nejmenšího z balrogů",
+      "genitive": "Duruina, nejmenšího z balrogů",
+      "dative": "Duruinovi, nejmenšímu z balrogů",
+      "instrumental": "Duruinem, nejmenším z balrogů"
     },
     "131": {
       "name": "Vlkodlak",
@@ -561,33 +1003,57 @@
       "minimum": "Zlý duch zakletý do vlčí podoby Sauronovým temným uměním.",
       "emberfall": {
         "description": "Vlčí tvor si se dveřmi poradí skoro jako člověk. Ukradený otisk paměti vede zvíře na lov. Drápy otvírají dlouhé rány, na vyceněných zubech se leskne jed.",
-        "minimum": "Zlý duch zakletý do vlčí podoby Sarethovými čáry."
-      }
+        "minimum": "Vlčí tvor, jehož na lov vede ukradený otisk paměti."
+      },
+      "definite": "vlkodlak",
+      "indefinite": "vlkodlak",
+      "accusative": "vlkodlaka",
+      "genitive": "vlkodlaka",
+      "dative": "vlkodlakovi",
+      "instrumental": "vlkodlakem"
     },
     "132": {
       "name": "Stínový pavouk",
-      "description": "Velký černý pavouk opředený lepkavým stínem, příbuzný potomstva Ungoliant. Číhá ve tmě, kousnutí může uloupit světlo tvých očí.",
+      "description": "Velký černý pavouk opředený lepkavým stínem, příbuzný potomstva Ungoliant. Číhá ve tmě. Jediným kousnutím tě může připravit o zrak.",
       "minimum": "Velký černý pavouk opředený lepkavým stínem, příbuzný potomstva Ungoliant.",
       "emberfall": {
         "description": "Černý pavouk se krčí v závoji lepkavého stínu. Dokud nepohne nohama, sotva ho rozeznáš od okolního šera. Jeho kusadla dokážou vedle hlubokých ran způsobit i slepotu.",
-        "minimum": "Velký černý pavouk v lepkavém stínu, příbuzný potomstva Uzzary."
-      }
+        "minimum": "Velký černý pavouk v závoji lepkavého stínu. Jeho kousnutí může oslepit."
+      },
+      "definite": "stínový pavouk",
+      "indefinite": "stínový pavouk",
+      "accusative": "stínového pavouka",
+      "genitive": "stínového pavouka",
+      "dative": "stínovému pavoukovi",
+      "instrumental": "stínovým pavoukem"
     },
     "133": {
       "name": "Stín",
-      "description": "Pouhé zhoustnutí tmy, skvrna stínu pohybující se proti slabému světlu. Zevnitř hledí cosi, snad kdysi živý duch, jemuž čáry Morgothových sluhů nechaly jen zlobu a hlad. Dotyk přináší tmu, již žádný plamen nerozptýlí.",
+      "description": "Jen o něco hustší tma, skvrna stínu, jež se pohybuje proti chabému světlu. Zevnitř hledí cosi, snad kdysi živý duch, jemuž čáry Morgothových sluhů nechaly jen zlobu a hlad. Dotyk přináší tmu, již žádný plamen nerozptýlí.",
       "minimum": "Pohyblivá skvrna stínu.",
       "emberfall": {
-        "description": "Skvrna hlubšího stínu se pohybuje nezávisle na světle pochodně. Po nezdařeném návratu nezbylo žádné viditelné tělo, jen hladový stín, který proklouzne i zavřenými dveřmi. Dotykem zraňuje tmou, ale v jasném světle se ukáže, jak je křehký."
-      }
+        "description": "Skvrna hlubšího stínu se pohybuje nezávisle na světle pochodně. Po nezdařeném návratu nezbylo žádné viditelné tělo, jen hladový stín, který proklouzne i zavřenými dveřmi. Při jeho doteku se tma bolestivě zakousne do těla, ale v jasném světle se ukáže, jak je křehký."
+      },
+      "definite": "stín",
+      "indefinite": "stín",
+      "accusative": "stín",
+      "genitive": "stínu",
+      "dative": "stínu",
+      "instrumental": "stínem"
     },
     "134": {
       "name": "Safírový had",
-      "description": "Velký prastarý a strašlivý had s třpytivými safírovými šupinami. Obklopuje ho ledový chlad, v jeho stopách vzduch tuhne a stydne, jako by do temných síní přišla sama zima.",
-      "minimum": "Velký prastarý a strašlivý had s třpytivými safírovými šupinami.",
+      "description": "Prastarý had děsivé velikosti s třpytivými safírovými šupinami. Čiší z něj takový chlad, že v jeho stopách tuhne vzduch, jako by do temných síní přišla sama zima.",
+      "minimum": "Prastarý had děsivé velikosti s třpytivými safírovými šupinami.",
       "emberfall": {
-        "description": "Na ploškách tvrdých safírových šupin se studeně modře odráží světlo. Z kousnutí obrovitého hada čiší pronikavý mráz a při nádechu se mu u tlamy sbírá ledový oblak. Spokojeně se uvelebí i v mrazu, který by teplomilnější tvory zahnal."
-      }
+        "description": "Od tvrdých safírových šupin se odráží studené modré světlo. Z kousnutí obrovitého hada čiší pronikavý mráz a při nádechu se mu u tlamy sbírá ledový oblak. Spokojeně se uvelebí i v mrazu, který by teplomilnější tvory zahnal."
+      },
+      "definite": "safírový had",
+      "indefinite": "safírový had",
+      "accusative": "safírového hada",
+      "genitive": "safírového hada",
+      "dative": "safírovému hadovi",
+      "instrumental": "safírovým hadem"
     },
     "135": {
       "name": "Gilim, obr z Erumanu",
@@ -595,25 +1061,45 @@
       "minimum": "Obr ze zemí Erumanu.",
       "emberfall": {
         "name": "Orrusk, obr ze Suché koruny",
-        "description": "Orrusk kdysi holýma rukama přenášel bloky ledu do chladicích nádrží. Pracovní čety už dávno zmizely, ale obr dodnes obchází jejich stanoviště s kyjem a zásobou kamení na házení. Zbroj mu pokrývá krusta ledu a po jeho úderech v těle ještě dlouho bolestivě bodá mráz.",
-        "minimum": "Obr ze zemí Suché koruny."
-      }
+        "description": "Orrusk kdysi holýma rukama přenášel bloky ledu do chladicích nádrží. Pracovní čety už dávno zmizely, ale obr dodnes obchází jejich stanoviště s kyjem a zásobou kamení na házení. Zbroj mu pokrývá ledová krusta. V místě, kam dopadl jeho kyj, bodá mráz ještě dlouho po úderu.",
+        "minimum": "Obr ze zemí Suché koruny.",
+        "accusative": "Orruska, obra ze Suché koruny",
+        "genitive": "Orruska, obra ze Suché koruny",
+        "dative": "Orruskovi, obrovi ze Suché koruny",
+        "instrumental": "Orruskem, obrem ze Suché koruny"
+      },
+      "accusative": "Gilima, obra z Erumanu",
+      "genitive": "Gilima, obra z Erumanu",
+      "dative": "Gilimovi, obrovi z Erumanu",
+      "instrumental": "Gilimem, obrem z Erumanu"
     },
     "141": {
       "name": "Rubínový had",
       "description": "Velký had s třpytivými rubínovými šupinami, příbuzný dávných ohnivých draků, který stejně jako oni chrlí oheň. Ze stočeného těla sálá takový žár, že kámen pod ním praská a kroutí se.",
       "minimum": "Velký had s rubínovými šupinami.",
       "emberfall": {
-        "description": "Na mohutném stočeném těle hada z okolí pecí se třpytí plošky barvy rubínu. Když otevře tlamu, za zuby mu žhnou jiskry. V jeho kousnutí i v plamenech, které vydechuje, je žár komor, v nichž má své doupě."
-      }
+        "description": "Mohutný had se stočil poblíž pecí. Na hřbetě se mu třpytí rubínové šupiny. Když otevře tlamu, za zuby mu žhnou jiskry. V jeho kousnutí i v plamenech, které vydechuje, je žár komor, v nichž má své doupě."
+      },
+      "definite": "rubínový had",
+      "indefinite": "rubínový had",
+      "accusative": "rubínového hada",
+      "genitive": "rubínového hada",
+      "dative": "rubínovému hadovi",
+      "instrumental": "rubínovým hadem"
     },
     "142": {
       "name": "Plazivá hrůza",
       "description": "Těsně při zemi se k tobě rychle plazí a svíjí ztělesněná hrůza a sžíravá zloba. Její drápy rozpouštějí maso i kámen a děs, který kolem sebe šíří, ti drásá mysl dávno předtím, než se k tobě dostane.",
       "minimum": "Hrůza plazící se při zemi.",
       "emberfall": {
-        "description": "Na podivně rozesetých končetinách se k tobě těsně při zemi žene jakási stvůra. Na drápech se jí sbírají kapky kyseliny a při každém zastavení leptají podlahu. Děs tě zasáhne dlouho předtím, než tě může udeřit, jako by její tělo bylo jen tou nejbližší částí hrozby."
-      }
+        "description": "Při zemi se k tobě žene stvůra, které jako by údy vyrážely z těla, kde je napadne. Na drápech se jí sbírají kapky kyseliny a při každém zastavení leptají podlahu. Děs tě zasáhne dlouho předtím, než tě může udeřit, jako by její tělo bylo jen tou nejbližší částí hrozby."
+      },
+      "definite": "plazivá hrůza",
+      "indefinite": "plazivá hrůza",
+      "accusative": "plazivou hrůzu",
+      "genitive": "plazivé hrůzy",
+      "dative": "plazivé hrůze",
+      "instrumental": "plazivou hrůzou"
     },
     "143": {
       "name": "Ringrauko",
@@ -621,19 +1107,39 @@
       "minimum": "Padlý duch v Morgothových službách.",
       "emberfall": {
         "name": "Přízrak jinovatky",
-        "description": "Přízrak jinovatky nese bledou čepel mlhou ledových krystalků. Zbyl tu po dávném ochranném kouzlu, jehož příkaz chladit se zhmotnil v nepřátelskou bytost. Ocelí proudí chlad do všeho, co zasáhne, zatímco teplo přízrakovo zmrzlé tělo narušuje.",
-        "minimum": "Padlý duch ve Varkeshových službách."
-      }
+        "description": "V mlze ledových krystalků se zableskne bledá čepel. Z ochranného kouzla tu zbyl jediný příkaz, udržovat chlad. Ten na sebe vzal podobu nepřátelského přízraku. Do všeho, co jeho ocel zasáhne, proniká mráz. Teplo naopak ledové tělo přízraku rozkládá.",
+        "minimum": "Přízrak s bledou čepelí, pozůstatek dávného chladicího kouzla.",
+        "definite": "přízrak jinovatky",
+        "indefinite": "přízrak jinovatky",
+        "accusative": "přízrak jinovatky",
+        "genitive": "přízraku jinovatky",
+        "dative": "přízraku jinovatky",
+        "instrumental": "přízrakem jinovatky"
+      },
+      "definite": "ringrauko",
+      "indefinite": "ringrauko",
+      "accusative": "ringrauka",
+      "genitive": "ringrauka",
+      "dative": "ringraukovi",
+      "instrumental": "ringraukem"
     },
     "145": {
       "name": "Delthaur, balrog děsu",
-      "description": "Balrogům se někdy říká „démoni děsu“, ale žádný nebudí takovou hrůzu jako Delthaur. Už jeho přítomnost plní srdce bezejmenným strachem a i ti nejstatečnější bojovníci před ním s křikem prchali. Nejvíc však nenávidí ty, kdo kopou hluboko v útrobách země. V temných síních na něj jednou možná budou vzpomínat pod ještě temnějším jménem — Durinova zhouba.",
+      "description": "Balrogům se někdy říká „démoni děsu“, ale žádný nebudí takovou hrůzu jako Delthaur. Už jeho přítomnost plní srdce bezejmenným strachem a s křikem před ním prchali i ti nejstatečnější bojovníci. Nejvíc však nenávidí ty, kdo kopou hluboko v útrobách země. V temných síních na něj jednou možná budou vzpomínat pod ještě temnějším jménem — Durinova zhouba.",
       "minimum": "Balrogům se někdy říká „démoni děsu“, ale žádný nebudí takovou hrůzu jako Delthaur.",
       "emberfall": {
         "name": "Cindrek, démon popela a děsu",
         "description": "Cindrek kdysi dohlížel na čety kopáčů pod strojem. Tenhle démon popela dodnes považuje hornické náčiní za důkaz neposlušnosti. Po meči mu šlehají plameny, bičem zachytává zbraně a dělníci se před ním v děsu rozprchnou dřív, než k nim vůbec dojde.",
-        "minimum": "Démonům popela se někdy říká „démoni děsu“, ale žádný nebudí takovou hrůzu jako Cindrek."
-      }
+        "minimum": "Cindrek, démon popela, kdysi dohlížel na kopáče. Dělníci se před ním dosud v děsu rozprchnou.",
+        "accusative": "Cindreka, démona popela a děsu",
+        "genitive": "Cindreka, démona popela a děsu",
+        "dative": "Cindrekovi, démonovi popela a děsu",
+        "instrumental": "Cindrekem, démonem popela a děsu"
+      },
+      "accusative": "Delthaura, balroga děsu",
+      "genitive": "Delthaura, balroga děsu",
+      "dative": "Delthaurovi, balrogovi děsu",
+      "instrumental": "Delthaurem, balrogem děsu"
     },
     "146": {
       "name": "Nan Obr",
@@ -642,25 +1148,45 @@
       "emberfall": {
         "name": "Borrath Obr",
         "description": "Borrath tahal dříví, než regent najal obry do posádky. Mečem dlouhým málem jako stěžeň mává s rozvážnou silou dělníka odklízejícího překážku. Na vzdálené nepřátele vrhá kamení ze zdiva.",
-        "minimum": "Borrath, Orruskův bratr, obr léta a jižních zemí."
-      }
+        "minimum": "Borrath, obr z regentovy posádky, s mečem dlouhým málem jako stěžeň.",
+        "accusative": "Borratha Obra",
+        "genitive": "Borratha Obra",
+        "dative": "Borrathu Obrovi",
+        "instrumental": "Borrathem Obrem"
+      },
+      "accusative": "Nana Obra",
+      "genitive": "Nana Obra",
+      "dative": "Nanu Obrovi",
+      "instrumental": "Nanem Obrem"
     },
     "151": {
       "name": "Jeskynní zlobr",
       "description": "Zlobr vyšlechtěný v nejhlubších jámách Angbandu, kam nikdy neproniklo světlo. Kůži má šedou jako mokrý kámen a mohutné, silné údy mu utvářely celé věky strávené v tíživé tmě. Bojí se světla a ze strachu bojuje tím zuřivěji.",
       "minimum": "Zlobr vyšlechtěný v nejhlubších jámách Angbandu, kam nikdy neproniklo světlo.",
       "emberfall": {
-        "description": "Šedá kůže visí v těžkých záhybech na silných údech zlobra. Mhouří oči před světlem, při zvednutí paží se napínají čerstvé jizvy. Odhazuje vetřelce a kouše ty, kdo zbyli v dosahu.",
-        "minimum": "Zlobr vyšlechtěný v nejhlubších jámách pevnosti Karth, kam nikdy neproniklo světlo."
-      }
+        "description": "Šedá kůže visí v těžkých záhybech na silných údech zlobra. Mhouří oči před světlem. Když zvedne paže, napnou se mu čerstvé jizvy. Vetřelce odhazuje stranou, a kdo zůstane na dosah, toho pokouše.",
+        "minimum": "Šedý zlobr z hlubin pevnosti Karth. Před světlem mhouří oči."
+      },
+      "definite": "jeskynní zlobr",
+      "indefinite": "jeskynní zlobr",
+      "accusative": "jeskynního zlobra",
+      "genitive": "jeskynního zlobra",
+      "dative": "jeskynnímu zlobrovi",
+      "instrumental": "jeskynním zlobrem"
     },
     "152": {
       "name": "Smaragdový had",
-      "description": "Velký had s třpytivými smaragdovými šupinami z otrávených hlubin, kde Morgothova zkáza prosakuje zemí. Jedovaté výpary hubí tělo dřív, než udeří tesáky.",
+      "description": "Velký had s třpytivými smaragdovými šupinami. Pochází z otrávených hlubin, kde zemí prosakuje Morgothova nákaza. Jedovaté výpary hubí tělo dřív, než udeří tesáky.",
       "minimum": "Velký had se smaragdovými šupinami.",
       "emberfall": {
         "description": "Smaragdové šupiny kloužou závojem nakyslých výparů. Hadovi se dobře daří poblíž prosakujících čisticích kádí pod starými městy. Na tesácích se mu sbírá jed, a když ho něco ohrozí, vychrlí ho s výdechem z tlamy."
-      }
+      },
+      "definite": "smaragdový had",
+      "indefinite": "smaragdový had",
+      "accusative": "smaragdového hada",
+      "genitive": "smaragdového hada",
+      "dative": "smaragdovému hadovi",
+      "instrumental": "smaragdovým hadem"
     },
     "153": {
       "name": "Přízrak křivopřísežníka",
@@ -668,50 +1194,92 @@
       "minimum": "Duch toho, kdo porušil posvátnou přísahu a byl odsouzen věčně bloudit tmou.",
       "emberfall": {
         "description": "Přízrak křivopřísežníka zbyl po obřadu návratu a je odsouzen stále dokola opakovat slib, kterému už nerozumí. Vztahuje ruce po živých, jako by hledal svědka. Jeho dotek probouzí hlodavý hlad a naléhavá slova dokážou posluchače přikovat k místu na tak dlouho, aby si je vyslechl znovu."
-      }
+      },
+      "definite": "přízrak křivopřísežníka",
+      "indefinite": "přízrak křivopřísežníka",
+      "accusative": "přízrak křivopřísežníka",
+      "genitive": "přízraku křivopřísežníka",
+      "dative": "přízraku křivopřísežníka",
+      "instrumental": "přízrakem křivopřísežníka"
     },
     "154": {
       "name": "Kočičí válečník",
       "description": "Veliký kocour z Tevildova dvora chodí vzpřímeně jako člověk, žádný člověk se mu však rychlostí nevyrovná. Dlouhé srpovité drápy zasahují s děsivou přesností, plynulé pohyby lze sotva sledovat.",
       "minimum": "Velký kocour, válečník Tevildova dvora.",
       "emberfall": {
-        "description": "Kočičí válečník se lehce drží na zadních nohách a dlouhými drápy se ani nedotýká země. Tito vojáci střežili sýpky, než si Razzek z jejich oddílu vytvořil vlastní dvůr. Kocour ladně krouží kolem soupeřů a vyměňuje si s nimi místa, aby měl odkryté části těla stále na dosah drápů.",
+        "description": "Kočičí válečník lehce balancuje na zadních nohách a dlouhými drápy se ani nedotýká země. Tito vojáci střežili sýpky, než si Razzek z jejich oddílu vytvořil vlastní dvůr. Kocour ladně krouží kolem soupeřů a vyměňuje si s nimi místa, aby jim drápy vždy dosáhl na nekrytá místa.",
         "minimum": "Velký kocour, válečník Razzekova dvora."
-      }
+      },
+      "definite": "kočičí válečník",
+      "indefinite": "kočičí válečník",
+      "accusative": "kočičího válečníka",
+      "genitive": "kočičího válečníka",
+      "dative": "kočičímu válečníkovi",
+      "instrumental": "kočičím válečníkem"
     },
     "161": {
       "name": "Ametystový had",
-      "description": "Velký had s temně se lesknoucími ametystovými šupinami. Klouže síněmi v houstnoucím stínu, kdo ho v šeru zahlédne, často lituje, neboť těsně za ním kráčí tma.",
+      "description": "Velký had s temně se lesknoucími ametystovými šupinami. Klouže síněmi a stín kolem něj houstne. Kdo ho v šeru zahlédne, často toho zalituje, neboť hadovi v patách jde tma.",
       "minimum": "Velký had s temně se lesknoucími ametystovými šupinami.",
       "emberfall": {
-        "description": "Na mohutných závitech se ametyst zaleskne jen tam, kde na jeho plošku dopadne světlo. Ještě než had rozevře tlamu, víří v ní tma. Stejnou tmu šíří i jeho kousnutí, takže je stejně nebezpečné jako jeho dech."
-      }
+        "description": "Na mohutných závitech hadího těla se tu a tam zaleskne ploška ametystu. Ještě než had rozevře tlamu, víří v ní tma. Tmu šíří svým dechem i kousnutím. Obojí je stejně nebezpečné."
+      },
+      "definite": "ametystový had",
+      "indefinite": "ametystový had",
+      "accusative": "ametystového hada",
+      "genitive": "ametystového hada",
+      "dative": "ametystovému hadovi",
+      "instrumental": "ametystovým hadem"
     },
     "162": {
       "name": "Kemenrauko",
-      "description": "Duch země a kamene zkažený Morgothem, aby střežil hluboké síně. Prochází skálou jako vzduchem, rány tříští ocel. Poslouchají ho samy základy Angbandu.",
+      "description": "Duch země a kamene zkažený Morgothem, aby střežil hluboké síně. Skálou prochází jako vzduchem a jeho rány tříští ocel. Poslouchají ho samy základy Angbandu.",
       "minimum": "Duch země a kamene zkažený Morgothem, aby střežil hluboké síně.",
       "emberfall": {
         "name": "Kamenný přízrak",
-        "description": "Ze základů poškozených při zhroucení stroje povstává kamenný přízrak. Tělo se mu neustále přeskládává z kusů skály, které drží pohromadě jediný příkaz — postavit vše znovu. Místo aby se zdržoval cestou po chodbách, proráží si cestu zdmi. Jeho údery dokážou rozervat i zem.",
-        "minimum": "Duch země a kamene zkažený Varkeshem, aby střežil hluboké síně."
-      }
+        "description": "Ze základů poškozených při zhroucení stroje povstává kamenný přízrak. Kusy skály, z nichž se jeho tělo stále znovu skládá, drží pohromadě jediný příkaz. Vše znovu postavit. Chodbami se nezdržuje, proráží si cestu zdmi. Jeho údery dokážou rozervat i zem.",
+        "minimum": "Kamenný přízrak povstal ze základů poničených při zhroucení stroje.",
+        "definite": "kamenný přízrak",
+        "indefinite": "kamenný přízrak",
+        "accusative": "kamenný přízrak",
+        "genitive": "kamenného přízraku",
+        "dative": "kamennému přízraku",
+        "instrumental": "kamenným přízrakem"
+      },
+      "definite": "kemenrauko",
+      "indefinite": "kemenrauko",
+      "accusative": "kemenrauka",
+      "genitive": "kemenrauka",
+      "dative": "kemenraukovi",
+      "instrumental": "kemenraukem"
     },
     "163": {
       "name": "Škleboun",
       "description": "„Tyčily se tam obrovské tvary jako zlobři vytesaní z rozervané skály k výsměchu smrtelné podobě. Obludné a hrozivé, zazděné v kameni, mlčky čněly za každou zatáčkou v záblescích, jež šlehaly a hasnuly.“",
       "minimum": "Obludná hrůza podobná soše.",
       "emberfall": {
-        "description": "Mezi rozbitými sochami čeká vytesaná postava s drápy položenými na kamenných kolenou. Připomíná zlobra z dílny sochaře, který uměl lépe nahánět strach, než vystihnout stavbu těla. Sotva odvrátíš pohled, pohne se a zanechá čerstvé rýhy tam, kde měl stát nehybný kámen."
-      }
+        "description": "Mezi rozbitými sochami čeká vytesaná postava s drápy položenými na kamenných kolenou. Připomíná zlobra z dílny sochaře, který uměl lépe nahánět strach než vystihnout stavbu těla. Sotva odvrátíš pohled, pohne se a zanechá čerstvé rýhy tam, kde měl stát nehybný kámen."
+      },
+      "definite": "škleboun",
+      "indefinite": "škleboun",
+      "accusative": "šklebouna",
+      "genitive": "šklebouna",
+      "dative": "šklebounovi",
+      "instrumental": "šklebounem"
     },
     "164": {
       "name": "Mladý studený drak",
-      "description": "Ne všem drakům byl dán oheň, tenhle ho však nepotřebuje. Má švihající ocas, mohutné drápy, ostré zuby a především uhrančivé oči. Jakmile se mu do nich podíváš, tvá vůle se rozplyne jako mlha a ocitneš se v pevném zajetí prastaré a strašlivé dračí mysli.",
+      "description": "Ne všem drakům byl dán oheň, tenhle ho však nepotřebuje. Ocasem švihá jako bičem, má mohutné drápy, ostré zuby a především uhrančivé oči. Jakmile se mu do nich podíváš, tvá vůle se rozplyne jako mlha a ocitneš se v pevném zajetí prastaré a strašlivé dračí mysli.",
       "minimum": "Mladý studený drak.",
       "emberfall": {
-        "description": "Tenhle mladý drak nepotřebuje k obraně svého doupěte chrlit žár jako z výhně. Zblízka mu stačí mohutné drápy a dlouhé zuby. Jeho upřený pohled je nebezpečnější, než bys u tak mladého draka čekal. Mate mysl, budí hrůzu a poutá kořist k místu."
-      }
+        "description": "Tenhle mladý drak nepotřebuje k obraně svého doupěte chrlit žár jako z výhně. Zblízka mu stačí mohutné drápy a dlouhé zuby. U tak mladého draka by málokdo čekal tak nebezpečný pohled. Mate mysl, budí hrůzu a poutá kořist k místu."
+      },
+      "definite": "mladý studený drak",
+      "indefinite": "mladý studený drak",
+      "accusative": "mladého studeného draka",
+      "genitive": "mladého studeného draka",
+      "dative": "mladému studenému drakovi",
+      "instrumental": "mladým studeným drakem"
     },
     "165": {
       "name": "Umuiyan Vrátný",
@@ -720,8 +1288,16 @@
       "emberfall": {
         "name": "Murrik Vrátný",
         "description": "Murrik střeží dvůr u sýpek od dob, kdy se jeho brány otvíraly na rušné nábřeží. Za prošedivělou srstí a trpělivým výrazem se skrývá bystrý úsudek zkušeného strážce. Za prahem má připravený luk a poblíž čekají drápatí sluhové, aby se vypořádali s každým, kdo se k němu dostane.",
-        "minimum": "Prošedivělý lstivý Murrik odedávna střeží brány Razzekovy pevnosti."
-      }
+        "minimum": "Prošedivělý Murrik odedávna střeží brány Razzekova dvora u sýpek.",
+        "accusative": "Murrika Vrátného",
+        "genitive": "Murrika Vrátného",
+        "dative": "Murriku Vrátnému",
+        "instrumental": "Murrikem Vrátným"
+      },
+      "accusative": "Umuiyana Vrátného",
+      "genitive": "Umuiyana Vrátného",
+      "dative": "Umuiyanu Vrátnému",
+      "instrumental": "Umuiyanem Vrátným"
     },
     "166": {
       "name": "Belegwath, balrog stínu",
@@ -729,27 +1305,53 @@
       "minimum": "Balrog zahalený tmou.",
       "emberfall": {
         "name": "Vozhrek, démon popela a stínu",
-        "description": "Vozhrek udržoval clony chránící obsluhu pecí před oslněním. Dnes na zbroji kolem ohnivého jádra lpí saze a stín. Meč hoří v šeru, hákovitý bič chytá soupeřovu zbraň.",
-        "minimum": "Démon popela zahalený tmou."
-      }
+        "description": "Vozhrek se staral o clony, které chránily oči dělníků před oslnivou září pecí. Dnes na zbroji kolem ohnivého jádra lpí saze a stín. Meč hoří v šeru, hákovitý bič chytá soupeřovu zbraň.",
+        "minimum": "Démon popela zahalený tmou.",
+        "accusative": "Vozhreka, démona popela a stínu",
+        "genitive": "Vozhreka, démona popela a stínu",
+        "dative": "Vozhrekovi, démonovi popela a stínu",
+        "instrumental": "Vozhrekem, démonem popela a stínu"
+      },
+      "accusative": "Belegwatha, balroga stínu",
+      "genitive": "Belegwatha, balroga stínu",
+      "dative": "Belegwathovi, balrogovi stínu",
+      "instrumental": "Belegwathem, balrogem stínu"
     },
     "167": {
       "name": "Vidina",
       "description": "Nehmotné zjevení, sotva víc než cár stínu, který nabyl tvaru. Místo očí má ve znetvořené tváři dvě temné jámy a chlad, který z něj čiší, je zhoubou všeho živého. Proplouvá zdmi, jako by tam ani nebyly.",
       "minimum": "Nehmotné zjevení, sotva víc než cár stínu, který nabyl tvaru.",
       "emberfall": {
-        "description": "Zdí nejprve propluje znetvořená tvář vidiny a teprve za ní zbytek matného obrysu. Je jednou z několika bytostí, které po obřadu návratu ztratily schopnost rozeznat místnost od chodby. Z rukou jí čiší bolestivý chlad a dotykem oslabuje vnitřní sílu živých."
-      }
+        "description": "Zdí nejprve propluje znetvořená tvář vidiny a teprve za ní zbytek matného obrysu. Je jednou z několika bytostí, které po obřadu návratu ztratily schopnost rozeznat místnost od chodby. Z rukou jí čiší bolestivý chlad a dotykem podlamuje vůli živých."
+      },
+      "definite": "vidina",
+      "indefinite": "vidina",
+      "accusative": "vidinu",
+      "genitive": "vidiny",
+      "dative": "vidině",
+      "instrumental": "vidinou"
     },
     "171": {
       "name": "Pavouk z Gorgorothu",
-      "description": "Velký pavouk ze snůšky, kterou zanechala Nesvětlá Ungoliant v horách Ered Gorgoroth. Někteří dorazili na sever do Angbandu a zalezli do nejtemnějších koutů pevnosti.",
+      "description": "Velký pavouk ze snůšky, kterou zanechala Nesvětlá Ungoliant v horách Ered Gorgoroth. Někteří z těch pavouků dorazili na sever do Angbandu a zalezli do nejtemnějších koutů pevnosti.",
       "minimum": "Velký pavouk z potomstva Ungoliant.",
       "emberfall": {
         "name": "Pavouk ze Skadrounu",
         "description": "V popraskaném potrubí pod čedičovými hřebeny hnízdí veliký pavouk. Číhá tak nehybně, až se zdá, že přemýšlí. Drtivým kousnutím může kořist zcela ochromit. Zvlášť zuřivě brání svou tmu, když na síť dopadne světlo.",
-        "minimum": "Velký pavouk z potomstva Uzzary."
-      }
+        "minimum": "Velký pavouk z potrubí pod čedičovými hřebeny. Kousnutím dokáže ochromit kořist.",
+        "definite": "pavouk ze Skadrounu",
+        "indefinite": "pavouk ze Skadrounu",
+        "accusative": "pavouka ze Skadrounu",
+        "genitive": "pavouka ze Skadrounu",
+        "dative": "pavoukovi ze Skadrounu",
+        "instrumental": "pavoukem ze Skadrounu"
+      },
+      "definite": "pavouk z Gorgorothu",
+      "indefinite": "pavouk z Gorgorothu",
+      "accusative": "pavouka z Gorgorothu",
+      "genitive": "pavouka z Gorgorothu",
+      "dative": "pavoukovi z Gorgorothu",
+      "instrumental": "pavoukem z Gorgorothu"
     },
     "172": {
       "name": "Větší vlkodlak",
@@ -757,24 +1359,42 @@
       "minimum": "Velký vlkodlak.",
       "emberfall": {
         "description": "Mohutné vlčí tělo se pohybuje s rozvahou zkušeného bojovníka. Uvězněná paměť ovládla vypůjčené údy. Drápy otvírají hluboké rány, velké tesáky nesou nebezpečný jed."
-      }
+      },
+      "definite": "větší vlkodlak",
+      "indefinite": "větší vlkodlak",
+      "accusative": "většího vlkodlaka",
+      "genitive": "většího vlkodlaka",
+      "dative": "většímu vlkodlakovi",
+      "instrumental": "větším vlkodlakem"
     },
     "173": {
       "name": "Diamantový had",
-      "description": "Velký had v šupinách tvrdších než kterýkoli pozemský kámen, na jejich ploškách hrají barvy duhy. Chrlí oheň, chlad, jed i stín, málokterý živý tvor je tak děsivě všestranný.",
+      "description": "Na šupinách velikého hada hrají všechny barvy duhy. Tvrdostí jim žádný pozemský kámen nestačí. Had chrlí oheň, mráz, jed i stín. Málokterý živý tvor má tolik strašlivých zbraní.",
       "minimum": "Velký had s duhovými šupinami.",
       "emberfall": {
-        "description": "Šupiny s ploškami jako na broušeném drahokamu se překrývají jako destičky z nejtvrdšího kamene, jaký klenotníci znají. V hadově tlamě se nestále mísí to, co kdysi vycházelo ze stroje — oheň, mráz, jed a tma. Protože jeho vlastní kůže odolává ohni, chladu i jedu, je had nebezpečný i zblízka."
-      }
+        "description": "Šupiny se překrývají jako plátky broušeného drahokamu, nejtvrdšího, jaký klenotníci znají. V hadově tlamě se přelévají síly, které kdysi vycházely ze stroje. Oheň, mráz, jed a tma. Protože jeho vlastní kůže odolává ohni, chladu i jedu, je had nebezpečný i zblízka."
+      },
+      "definite": "diamantový had",
+      "indefinite": "diamantový had",
+      "accusative": "diamantového hada",
+      "genitive": "diamantového hada",
+      "dative": "diamantovému hadovi",
+      "instrumental": "diamantovým hadem"
     },
     "174": {
       "name": "Nižší upír",
-      "description": "Služebník Thuringwethil poletuje tmou na velkých netopýřích křídlech, ale žádný netopýr neskrývá v očích tolik zloby. Kousnutím vysává život, zanechává chladnou prázdnou schránku.",
+      "description": "Služebník Thuringwethil poletuje tmou na velkých netopýřích křídlech, ale žádný netopýr neskrývá v očích tolik zloby. Kousnutím vysává život, až z oběti zbude jen chladná prázdná schránka.",
       "minimum": "Služebník Thuringwethil.",
       "emberfall": {
         "description": "Hubená postava tiskne dlouhá netopýří křídla k bokům. Nižší upír už dávno zapomněl, kým býval, ale hlad, s nímž sleduje živé, mu zůstal. Drápy zasazuje hluboké rány a kousnutím kořist vysílí tak, že hůř snáší další zranění.",
-        "minimum": "Služebník Nerezzy."
-      }
+        "minimum": "Vyhublý upír s dlouhými netopýřími křídly a věčným hladem."
+      },
+      "definite": "nižší upír",
+      "indefinite": "nižší upír",
+      "accusative": "nižšího upíra",
+      "genitive": "nižšího upíra",
+      "dative": "nižšímu upírovi",
+      "instrumental": "nižším upírem"
     },
     "175": {
       "name": "Kočičí vrah",
@@ -783,16 +1403,30 @@
       "emberfall": {
         "description": "Ve zdánlivě prázdných stínech se pohybuje lučištník s černou srstí. Kočičí vrah patří k tichým výběrčím, které dvůr vysílá vymáhat dluhy, o nichž se veřejně nemluví. Střílí z úkrytu a pro každého, kdo se přiblíží, má připravené dlouhé drápy.",
         "minimum": "Černý kocour z Razzekova dvora."
-      }
+      },
+      "definite": "kočičí vrah",
+      "indefinite": "kočičí vrah",
+      "accusative": "kočičího vraha",
+      "genitive": "kočičího vraha",
+      "dative": "kočičímu vrahovi",
+      "instrumental": "kočičím vrahem"
     },
     "176": {
       "name": "Scatha Drak",
-      "description": "Mladý studený drak stočený v dlouhých pružných závitech na kamenné podlaze. Scatha je na svůj věk lstivý, už hromadí poklad krádežemi a vraždami. Nemá oheň Urulóki, ale drápy má ostré a pohled strašlivě mocný. Jednou možná vyleze z Angbandu sužovat svět nahoře.",
+      "description": "Mladý studený drak stočený v dlouhých pružných závitech na kamenné podlaze. Scatha je na svůj věk lstivý. Už teď loupí a vraždí, aby rozmnožil svůj poklad. Nemá oheň Urulóki, ale drápy má ostré a pohled strašlivě mocný. Jednou možná vyleze z Angbandu sužovat svět nahoře.",
       "minimum": "Mladý studený drak stočený v dlouhých pružných závitech na kamenné podlaze.",
       "emberfall": {
         "name": "Skareth Drak",
-        "description": "Skareth se stočil na pokladu z kořisti uloupené v čerpacích stanicích a z truhel ukradených konvojům. Mladý drak ještě povyroste, než vyplní komoru, kterou zabral. Z tlamy mu proudí mráz a upřeným pohledem dokáže vetřelce zmást, vyděsit či přikovat k místu, než na něj dopadnou drápy."
-      }
+        "description": "Skareth se stočil na pokladu z kořisti uloupené v čerpacích stanicích a z truhel ukradených konvojům. Mladý drak ještě povyroste, než vyplní komoru, kterou zabral. Z tlamy mu proudí mráz a upřeným pohledem dokáže vetřelce zmást, vyděsit či přikovat k místu, než na něj dopadnou drápy.",
+        "accusative": "Skaretha Draka",
+        "genitive": "Skaretha Draka",
+        "dative": "Skarethovi Drakovi",
+        "instrumental": "Skarethem Drakem"
+      },
+      "accusative": "Scathu Draka",
+      "genitive": "Scathy Draka",
+      "dative": "Scathovi Drakovi",
+      "instrumental": "Scathou Drakem"
     },
     "177": {
       "name": "Oikeroi, Tevildův strážce",
@@ -800,17 +1434,31 @@
       "minimum": "Jeden z Tevildových strážců.",
       "emberfall": {
         "name": "Keshak, Razzekův strážce",
-        "description": "Keshak povýšil ze stráže sýpek, když odhalil traviče mezi kuchaři. Od té doby osobně chrání Razzeka. Neplýtvá pohybem, s nabroušenými drápy čeká u vládce, jehož přežití se stalo jeho řemeslem.",
-        "minimum": "Jeden z Razzekových strážců."
-      }
+        "description": "Keshak povýšil ze stráže sýpek, když odhalil traviče mezi kuchaři. Od té doby osobně chrání Razzeka. Čeká s nabroušenými drápy u vladařova boku. Neudělá jediný zbytečný pohyb. Jeho řemeslem je udržet Razzeka naživu.",
+        "minimum": "Jeden z Razzekových strážců.",
+        "accusative": "Keshaka, Razzekova strážce",
+        "genitive": "Keshaka, Razzekova strážce",
+        "dative": "Keshakovi, Razzekovu strážci",
+        "instrumental": "Keshakem, Razzekovým strážcem"
+      },
+      "accusative": "Oikeroie, Tevildova strážce",
+      "genitive": "Oikeroie, Tevildova strážce",
+      "dative": "Oikeroiovi, Tevildovu strážci",
+      "instrumental": "Oikeroiem, Tevildovým strážcem"
     },
     "181": {
       "name": "Mladý ohnivý drak",
-      "description": "…krok neslyšel, ač země se chvěla, když mladý drak svou žízeň hasil a u temných dveří se z potoka kouřilo. Na vlhké zemi zasyčely plameny a on zemřel sám v rudém ohni. Z kostí mu zbyl jen popel v žhavém bahně.",
+      "description": "„… krok neslyšel, ač zem se chvěla, když mladý drak se sklonil k pití. Z potoka u temných vrat stoupal dým. Na vlhké zemi plameny syčely a on tam skonal sám v rudé výhni. Z kostí jen popel v žhavém bahně zbyl.“",
       "minimum": "Mladý ohnivý drak.",
       "emberfall": {
-        "description": "Pod tíhou mladého ohnivého draka syčí voda. Drápy mu ryjí brázdy do vlhké země, a když se obrátí k vetřelci, mezi zuby mu vyšlehnou plameny. Svůj malý poklad střeží se zuřivostí toho, kdo teprve nedávno poznal radost z vlastnictví."
-      }
+        "description": "Pod tíhou mladého ohnivého draka syčí voda. Drápy mu ryjí brázdy do vlhké země, a když se obrátí k vetřelci, mezi zuby mu vyšlehnou plameny. Teprve nedávno poznal tu rozkoš mít něco jen pro sebe. O to zuřivěji svůj skromný poklad střeží."
+      },
+      "definite": "mladý ohnivý drak",
+      "indefinite": "mladý ohnivý drak",
+      "accusative": "mladého ohnivého draka",
+      "genitive": "mladého ohnivého draka",
+      "dative": "mladému ohnivému drakovi",
+      "instrumental": "mladým ohnivým drakem"
     },
     "182": {
       "name": "Těkavá hrůza",
@@ -818,7 +1466,13 @@
       "minimum": "Malá mnohonohá hrůza.",
       "emberfall": {
         "description": "Těkavá hrůza je sotva větší než vlk, ale končetiny se jí míhají tak rychle, až se ti z toho točí hlava. Po kousnutí ti před očima vyvstanou neuvěřitelné výjevy. Než stačíš odlišit vidiny od tvora, který na tebe stále útočí, může tě zasáhnout další vlna děsu."
-      }
+      },
+      "definite": "těkavá hrůza",
+      "indefinite": "těkavá hrůza",
+      "accusative": "těkavou hrůzu",
+      "genitive": "těkavé hrůzy",
+      "dative": "těkavé hrůze",
+      "instrumental": "těkavou hrůzou"
     },
     "183": {
       "name": "Přízrak v plášti",
@@ -826,7 +1480,13 @@
       "minimum": "Prázdnota v plášti, kdysi snad člověk nebo elf.",
       "emberfall": {
         "description": "Prázdný plášť se otáčí, jako by zaslechl známý hlas. Přízrak přišel při obřadu návratu o jméno i tělo. Zbyl mu jen rozkaz zadržet každého, koho potká. Dotykem zraňuje tmou a šeptanými rozkazy živé zpomaluje nebo je přiková k místu."
-      }
+      },
+      "definite": "přízrak v plášti",
+      "indefinite": "přízrak v plášti",
+      "accusative": "přízrak v plášti",
+      "genitive": "přízraku v plášti",
+      "dative": "přízraku v plášti",
+      "instrumental": "přízrakem v plášti"
     },
     "184": {
       "name": "Ururauko",
@@ -834,28 +1494,56 @@
       "minimum": "Duch ohně v děsivé podobě sotva patrné v prudkém plameni.",
       "emberfall": {
         "name": "Přízrak žáru",
-        "description": "V přízraku žáru hoří všechen žár porouchané zapalovací komory. V proměnlivém plameni přetrvává nepřátelská mysl, která ho žene proti všemu, co narušuje dávný postup zažehávání ohně. Jeho údery spalují maso, ale silný chlad dokáže jeho plamenné tělo rozrušit."
-      }
+        "description": "V těle přízraku plane oheň z porouchané zapalovací komory. V mihotavém plameni přetrvává nepřátelská mysl. Žene ho proti všemu, co by mohlo narušit dávný sled úkonů při zážehu. Jeho údery spalují maso, ale silný chlad dokáže jeho plamenné tělo rozrušit.",
+        "definite": "přízrak žáru",
+        "indefinite": "přízrak žáru",
+        "accusative": "přízrak žáru",
+        "genitive": "přízraku žáru",
+        "dative": "přízraku žáru",
+        "instrumental": "přízrakem žáru"
+      },
+      "definite": "ururauko",
+      "indefinite": "ururauko",
+      "accusative": "ururauka",
+      "genitive": "ururauka",
+      "dative": "ururaukovi",
+      "instrumental": "ururaukem"
     },
     "185": {
       "name": "Tevildo, Kníže koček",
-      "description": "Tevildo je mocný duch v Melkových službách, pán a vládce všech koček. Ve své pevnosti mučí mnoho otroků a jeho nenávist ke psu z Valinoru je pověstná. Část jeho síly tkví v kouzle uzavřeném ve zlatém obojku kolem krku. Dokud ho nosí, nikdo ho nepřemůže.",
-      "minimum": "Tevildo je mocný duch v Melkových službách, pán a vládce všech koček.",
+      "description": "Tevildo je mocný duch v Melkorových službách, pán a vládce všech koček. Ve své pevnosti mučí mnoho zajatců a jeho nenávist ke psu z Valinoru je pověstná. Část jeho síly tkví v kouzle uzavřeném ve zlatém obojku kolem krku. Dokud ho nosí, nikdo ho nepřemůže.",
+      "minimum": "Tevildo je mocný duch v Melkorových službách, pán a vládce všech koček.",
       "emberfall": {
         "name": "Razzek, Kníže koček",
         "description": "Razzek nosí zlatý obojek, který si dal zhotovit u posledních klenotníků ve čtvrti sýpek. Za zásoby jídla si koupil vliv a ze stráží pak udělal dvořany. Když vyjednávání selže, udrží se u moci díky rychlým drápům a krutému citu pro místa, která zbroj nekryje. Kolem protivníků proklouzne s lehkostí šelmy.",
-        "minimum": "Razzek je mocný duch ve Varkeshových službách, pán a vládce všech koček."
-      }
+        "minimum": "Razzek, kočičí vládce se zlatým obojkem, proměnil stráže sýpek ve vlastní dvůr.",
+        "accusative": "Razzeka, Knížete koček",
+        "genitive": "Razzeka, Knížete koček",
+        "dative": "Razzekovi, Knížeti koček",
+        "instrumental": "Razzekem, Knížetem koček"
+      },
+      "accusative": "Tevilda, Knížete koček",
+      "genitive": "Tevilda, Knížete koček",
+      "dative": "Tevildovi, Knížeti koček",
+      "instrumental": "Tevildem, Knížetem koček"
     },
     "186": {
       "name": "Turkano, balrog vojů",
-      "description": "Balrog, který získal hodnost děsem i vítězstvím v bitvách. Turkano s chladnou autoritou velí vojsku nižších raukar, kteří pod jeho vedením rozbili armády Eldar na svazích Thangorodrimu. Plamen meče je starší než Slunce.",
-      "minimum": "Balrog, který získal hodnost děsem i vítězstvím v bitvách.",
+      "description": "Balrog Turkano si svou hodnost vysloužil vítězstvími v bitvách i hrůzou, kterou budí. Chladně a rázně velí vojsku nižších raukar, kteří pod jeho vedením rozbili armády Eldar na svazích Thangorodrimu. Plamen meče je starší než Slunce.",
+      "minimum": "Balrog Turkano si svou hodnost vysloužil vítězstvími i hrůzou, kterou budí.",
       "emberfall": {
         "name": "Zhavrek, démon popela a vojů",
         "description": "Zhavrek kdysi řídil chod pecí z ochozu se signálními lampami. Stejně úsečně a jistě teď démon popela velí svým přeživším sluhům, z nichž sestavil ukázněný bojový oddíl. Hořícím mečem a bičem, který zachytává zbraně, si vynucuje plnění rozkazů, jež už dávno pozbyly smyslu.",
-        "minimum": "Démon popela, který si svou hodnost vysloužil jak hrůzou, kterou budí, tak vítězstvími v bitvách."
-      }
+        "minimum": "Démon popela Zhavrek kdysi řídil chod pecí, dnes velí ukázněnému oddílu.",
+        "accusative": "Zhavreka, démona popela a vojů",
+        "genitive": "Zhavreka, démona popela a vojů",
+        "dative": "Zhavrekovi, démonovi popela a vojů",
+        "instrumental": "Zhavrekem, démonem popela a vojů"
+      },
+      "accusative": "Turkana, balroga vojů",
+      "genitive": "Turkana, balroga vojů",
+      "dative": "Turkanovi, balrogovi vojů",
+      "instrumental": "Turkanem, balrogem vojů"
     },
     "191": {
       "name": "Prastarý safírový had",
@@ -863,8 +1551,14 @@
       "minimum": "Tento obrovský had leží stočený v ledových hlubinách Angbandu už od časů před prvním východem Slunce.",
       "emberfall": {
         "description": "Po celé generace mráz obrušoval podlahu kolem obrovitého safírového hada, až docela zmatněla. Jeho šupiny však zůstaly průzračné a pod jejich modrým povrchem září uvězněné světlo. Doupě, v němž přebývá už dlouhá léta, chrání mrazivým kousnutím a mocným poryvem ledového dechu.",
-        "minimum": "Velký had spočívá v ledových hlubinách pevnosti Karth od časů před východem Slunce."
-      }
+        "minimum": "Obrovitý safírový had, který po celé generace střeží své ledové doupě."
+      },
+      "definite": "prastarý safírový had",
+      "indefinite": "prastarý safírový had",
+      "accusative": "prastarého safírového hada",
+      "genitive": "prastarého safírového hada",
+      "dative": "prastarému safírovému hadovi",
+      "instrumental": "prastarým safírovým hadem"
     },
     "192": {
       "name": "Zlobří strážce",
@@ -872,17 +1566,29 @@
       "minimum": "Zlobr z Gothmogovy osobní stráže.",
       "emberfall": {
         "description": "Plátová zbroj mění obrovitého zlobra v pohyblivou hradbu. Vybrali ho do regentovy vnitřní stráže a vycvičili ho k boji navzdory bolesti. Těžkou zbraní sráží nepřátele zpátky a pod kovovými pláty se mu v tlusté kůži zacelují rány.",
-        "minimum": "Zlobr z Korravovy osobní stráže."
-      }
+        "minimum": "Zlobr z regentovy osobní stráže v těžké plátové zbroji."
+      },
+      "definite": "zlobří strážce",
+      "indefinite": "zlobří strážce",
+      "accusative": "zlobřího strážce",
+      "genitive": "zlobřího strážce",
+      "dative": "zlobřímu strážci",
+      "instrumental": "zlobřím strážcem"
     },
     "193": {
       "name": "Upír",
-      "description": "Děsivá bytost z rodu upírů, Sauronových sluhů žijících ve tmě. Netopýří křídla ji tiše nesou síněmi, kousnutí vysává sílu i životní energii.",
+      "description": "Děsivá bytost z rodu upírů, Sauronových sluhů žijících ve tmě. Netopýří křídla ji tiše nesou síněmi, kousnutím vysává z obětí sílu i odolnost.",
       "minimum": "Děsivá bytost z rodu upírů, Sauronových sluhů žijících ve tmě.",
       "emberfall": {
         "description": "Chodbou klouže upír na temných kožnatých křídlech. Drápy otvírají dlouhé rány, hladový pohled lpí na hrdle. Kousnutí ubírá sílu i odolnost.",
-        "minimum": "Děsivá bytost z rodu upírů, Sarethových sluhů žijících ve tmě."
-      }
+        "minimum": "Upír s temnými kožnatými křídly. Kousnutím vysává sílu i odolnost."
+      },
+      "definite": "upír",
+      "indefinite": "upír",
+      "accusative": "upíra",
+      "genitive": "upíra",
+      "dative": "upírovi",
+      "instrumental": "upírem"
     },
     "194": {
       "name": "Bezejmenná věc",
@@ -890,26 +1596,48 @@
       "minimum": "Bezejmenná věc podobná obrovské larvě.",
       "emberfall": {
         "description": "Obrovská bledá larva se vlněním svalů protlačuje kamenem. Tělo jí pokrývá kluzká kyselina, která leptá vše, co larva svou vahou rozdrtí. Rány v měkké tkáni se jí zacelují, zatímco se bezcílně prokousává do dalších komor."
-      }
+      },
+      "definite": "bezejmenná věc",
+      "indefinite": "bezejmenná věc",
+      "accusative": "bezejmennou věc",
+      "genitive": "bezejmenné věci",
+      "dative": "bezejmenné věci",
+      "instrumental": "bezejmennou věcí"
     },
     "195": {
       "name": "Šmak Zlatý",
-      "description": "Ohnivý drak Šmak je chamtivý i na svůj hrabivý rod. Už teď hromadí poklady uloupené v pokladnicích samotného Morgotha. Je mladý a ctižádostivý. Ve tmě se mu třpytí zlaté šupiny, když přehlíží vše, co mu podle něj právem patří. V příštích věcích z něj může vyrůst cosi vskutku strašlivého, ale už dnes je smrtelně nebezpečným protivníkem.",
+      "description": "Ohnivý drak Šmak je chamtivý i na svůj hrabivý rod. Už teď vrší zlato uloupené v pokladnicích samotného Morgotha. Je mladý a ctižádostivý. Ve tmě se mu třpytí zlaté šupiny, když přehlíží vše, co mu podle něj právem patří. V příštích věcích z něj může vyrůst cosi vskutku strašlivého, ale už dnes je smrtelně nebezpečným protivníkem.",
       "minimum": "Ohnivý drak hromadící kradené poklady.",
       "emberfall": {
         "name": "Ravaz Zlatý",
-        "description": "Když se Ravaz protahoval úzkými průduchy pokladnice, poškrábal si zlaté šupiny. Z mincí a kování sesbíraných v opuštěných čtvrtích navršil třpytivé hnízdo. Okřídlený drak ho brání plamenem a pohledem, který kalí mysl či ochromí zloděje."
-      }
+        "description": "Když se Ravaz protahoval úzkými průduchy pokladnice, poškrábal si zlaté šupiny. Z mincí a kování sesbíraných v opuštěných čtvrtích navršil třpytivé hnízdo. Okřídlený drak ho brání plamenem a pohledem, který kalí mysl či ochromí zloděje.",
+        "accusative": "Ravaze Zlatého",
+        "genitive": "Ravaze Zlatého",
+        "dative": "Ravazovi Zlatému",
+        "instrumental": "Ravazem Zlatým"
+      },
+      "accusative": "Šmaka Zlatého",
+      "genitive": "Šmaka Zlatého",
+      "dative": "Šmaku Zlatému",
+      "instrumental": "Šmakem Zlatým"
     },
     "196": {
       "name": "Maeglin, zrádce Gondolinu",
-      "description": "Maeglin, syn temného elfa Eöla a Aredhel z Gondolinu, se stal jedním z předních rádců krále Turgona. Srdce mu však stravovala zapovězená touha po Idril Celebrindal. Když ho Morgoth zajal, Maeglin mu vyzradil, kde leží skrytý Gondolin, výměnou za příslib moci a Idriliny ruky. Jeho zrada přivodila zkázu nejkrásnějšího z elfích měst. Od té doby temnota v jeho srdci jen zhoustla.",
+      "description": "Maeglin, syn temného elfa Eöla a Aredhel z Gondolinu, se stal jedním z předních rádců krále Turgona. Srdce mu však stravovala zapovězená touha po Idril Celebrindal. Když ho Morgoth zajal a slíbil mu moc a Idrilinu ruku, Maeglin mu vyzradil, kde leží skrytý Gondolin. Jeho zrada přivodila zkázu nejkrásnějšího z elfích měst. Od té doby temnota v jeho srdci jen zhoustla.",
       "minimum": "Maeglin, syn temného elfa Eöla a Aredhel z Gondolinu, se stal jedním z předních rádců krále Turgona.",
       "emberfall": {
         "name": "Ossresar, zrádce Asterského nábřeží",
         "description": "Ossresar navrhl revizní dvířka na Asterském nábřeží a později prodal duplikáty klíčů regentovým lidem. Odměnou mu bylo místo v pevnosti, kde mu každá chodba připomíná, jakou cenu má zámek. Zasazuje kruté, přesné seky, a když ho soupeř mine, okamžitě odpoví protiúderem.",
-        "minimum": "Ossresar, syn temného elfa Zavreka a Peryi z Asterského nábřeží, se stal jedním z předních rádců krále Darsena."
-      }
+        "minimum": "Ossresar prodal regentovým lidem kopie klíčů od revizních dvířek na Asterském nábřeží.",
+        "accusative": "Ossresara, zrádce Asterského nábřeží",
+        "genitive": "Ossresara, zrádce Asterského nábřeží",
+        "dative": "Ossresarovi, zrádci Asterského nábřeží",
+        "instrumental": "Ossresarem, zrádcem Asterského nábřeží"
+      },
+      "accusative": "Maeglina, zrádce Gondolinu",
+      "genitive": "Maeglina, zrádce Gondolinu",
+      "dative": "Maeglinovi, zrádci Gondolinu",
+      "instrumental": "Maeglinem, zrádcem Gondolinu"
     },
     "201": {
       "name": "Prastarý rubínový had",
@@ -917,15 +1645,27 @@
       "minimum": "Prastarý had s rubínovými šupinami.",
       "emberfall": {
         "description": "Mezerami mezi žhnoucími rubínovými šupinami obrovského hada se vine kouř. Dlouhá léta rostl u kanálů podél pecí v žáru, kterému se ostatní tvorové vyhýbají. K jeho mohutnému stočenému tělu se stěží přiblížíš bez úhony, tak palčivé je jeho kousnutí a tak mocné plameny chrlí."
-      }
+      },
+      "definite": "prastarý rubínový had",
+      "indefinite": "prastarý rubínový had",
+      "accusative": "prastarého rubínového hada",
+      "genitive": "prastarého rubínového hada",
+      "dative": "prastarému rubínovému hadovi",
+      "instrumental": "prastarým rubínovým hadem"
     },
     "202": {
       "name": "Velký studený drak",
       "description": "Prastarý studený drak nesmírných rozměrů je i bez ohně Urulóki stejně smrtící jako oni. Uhrančivým pohledem dokáže kořist přikovat k místu a drápy a tesáky už zahubil bezpočet válečníků. Za dlouhá staletí ve tmě nabyl lstivosti, kterou smrtelník nedokáže pochopit.",
       "minimum": "Prastarý studený drak nesmírných rozměrů.",
       "emberfall": {
-        "description": "Ohromný drak střeží síň, jejíž podlahu svým tělem vyhladil. Čas mu zbystřil důvtip a zostřil drápy i tesáky. Stejně chladný jako jeho trpělivost je i pohled, jímž dokáže oběti rozptýlit myšlenky, naplnit ji děsem či ji zcela znehybnit."
-      }
+        "description": "Ohromný drak střeží síň, jejíž podlahu svým tělem vyhladil. Čas mu zbystřil důvtip a zostřil drápy i tesáky. Chladně a trpělivě upírá na oběť zrak. Pouhým pohledem ji dokáže zmást, vyděsit či docela znehybnit."
+      },
+      "definite": "velký studený drak",
+      "indefinite": "velký studený drak",
+      "accusative": "velkého studeného draka",
+      "genitive": "velkého studeného draka",
+      "dative": "velkému studenému drakovi",
+      "instrumental": "velkým studeným drakem"
     },
     "203": {
       "name": "Mlčenlivý strážce",
@@ -933,16 +1673,34 @@
       "minimum": "Mlčenlivá postava na trůnu.",
       "emberfall": {
         "description": "Na prahu sedí tři srostlá kamenná těla. Každá tvář se zahnutým zobákem hledí na jinou přístupovou cestu. Na společných kolenou spočívají drápaté ruce. Strážce nikdy neopouští své sedadlo, ale v soše sídlí děsivé vědomí, připravené spustit vřískot, jakmile se objeví cizinec."
-      }
+      },
+      "definite": "mlčenlivý strážce",
+      "indefinite": "mlčenlivý strážce",
+      "accusative": "mlčenlivého strážce",
+      "genitive": "mlčenlivého strážce",
+      "dative": "mlčenlivému strážci",
+      "instrumental": "mlčenlivým strážcem"
     },
     "204": {
       "name": "Gwathrauko",
-      "description": "Rauko stínu a tmy, jeden z prvních padlých duchů, když Melkor pozvedl prapor proti Ilúvatarovi. Síněmi se plíží jako prázdnota, dotyk přináší tmu, v níž nehoří ani pochodně.",
+      "description": "Když Melkor pozvedl prapor proti Ilúvatarovi, tento rauko stínu a tmy padl mezi prvními. Síněmi se plíží jako sama prázdnota. Jeho dotek přináší tmu, v níž nehoří ani pochodně.",
       "minimum": "Padlý duch stínu.",
       "emberfall": {
         "name": "Přízrak stínu",
-        "description": "Kolem obrysů opuštěného zatemňovacího kouzla se zhmotňuje přízrak stínu. Na jeho povrchu se nic neodráží, vidíš jen hlubinu pohyblivé tmy. Kamkoli přízrak udeří, zraňuje touto tmou. Silné světlo naopak rozežírá jeho nestálou podobu."
-      }
+        "description": "Dávno zapomenuté kouzlo, jež mělo zastřít světlo, na sebe bere podobu přízraku. Na jeho povrchu se nic neodráží, vidíš jen hlubokou tmu v pohybu. Kamkoli přízrak udeří, zraňuje touto tmou. Silné světlo naopak rozežírá jeho nestálou podobu.",
+        "definite": "přízrak stínu",
+        "indefinite": "přízrak stínu",
+        "accusative": "přízrak stínu",
+        "genitive": "přízraku stínu",
+        "dative": "přízraku stínu",
+        "instrumental": "přízrakem stínu"
+      },
+      "definite": "gwathrauko",
+      "indefinite": "gwathrauko",
+      "accusative": "gwathrauka",
+      "genitive": "gwathrauka",
+      "dative": "gwathraukovi",
+      "instrumental": "gwathraukem"
     },
     "205": {
       "name": "Draugluin, praotec vlkodlaků",
@@ -950,8 +1708,16 @@
       "minimum": "Praotec vlkodlaků.",
       "emberfall": {
         "name": "Grozhak, praotec vlkodlaků",
-        "description": "V pevnosti se kdysi pokoušeli spoutat duchy vycvičených strážců v tělech loveckých šelem. Největší ze všech byl Grozhak. Vyrazil dveře psince a ujal se velení nad zbytkem smečky. Svou moc si střeží dlouhými drápy a jedovatými tesáky. Před jeho lidskou lstivostí nenajdeš v chodbách úkryt."
-      }
+        "description": "V pevnosti se kdysi pokoušeli spoutat duchy vycvičených strážců v tělech loveckých šelem. Největší ze všech byl Grozhak. Vyrazil dveře psince a ujal se velení nad zbytkem smečky. Svou moc si střeží dlouhými drápy a jedovatými tesáky. Před jeho lidskou lstivostí nenajdeš v chodbách úkryt.",
+        "accusative": "Grozhaka, praotce vlkodlaků",
+        "genitive": "Grozhaka, praotce vlkodlaků",
+        "dative": "Grozhakovi, praotci vlkodlaků",
+        "instrumental": "Grozhakem, praotcem vlkodlaků"
+      },
+      "accusative": "Draugluina, praotce vlkodlaků",
+      "genitive": "Draugluina, praotce vlkodlaků",
+      "dative": "Draugluinovi, praotci vlkodlaků",
+      "instrumental": "Draugluinem, praotcem vlkodlaků"
     },
     "206": {
       "name": "Vallach, balrog náhlého plamene",
@@ -960,8 +1726,16 @@
       "emberfall": {
         "name": "Verrusk, démon popela a náhlého plamene",
         "description": "Verruska zasáhl prudký výšleh plamenů, který zničil ovládání jižních pecí. Démon popela se stále žene vpřed, jako by se na poslední chvíli snažil odvrátit poruchu. Hořící sekerou a bičem, jímž vyráží zbraně z rukou, si razí cestu za úkolem, který už nikdy nemůže splnit.",
-        "minimum": "Verrusk, démon popela a náhlého plamene."
-      }
+        "minimum": "Verrusk, démon popela a náhlého plamene.",
+        "accusative": "Verruska, démona popela a náhlého plamene",
+        "genitive": "Verruska, démona popela a náhlého plamene",
+        "dative": "Verruskovi, démonovi popela a náhlého plamene",
+        "instrumental": "Verruskem, démonem popela a náhlého plamene"
+      },
+      "accusative": "Vallacha, balroga náhlého plamene",
+      "genitive": "Vallacha, balroga náhlého plamene",
+      "dative": "Vallachovi, balrogovi náhlého plamene",
+      "instrumental": "Vallachem, balrogem náhlého plamene"
     },
     "211": {
       "name": "Prastarý pavouk",
@@ -969,70 +1743,128 @@
       "minimum": "Prastarý pavouk z potomstva Ungoliant.",
       "emberfall": {
         "description": "Když prastarý pavouk přenáší váhu svého obrovského těla, škrtá zadečkem o zem. Léta lovu ho naučila trpělivosti i tomu, jak výhodné je číhat v úzkém průchodu. Na kusadlech se mu sbírají těžké kapky jedu a mohutným tělem dokáže rozrazit dveře, které mu v lovišti stojí v cestě.",
-        "minimum": "Prastarý pavouk z potomstva Uzzary."
-      }
+        "minimum": "Prastarý pavouk, který už léta číhá v úzkých průchodech. Rozrazí i dveře."
+      },
+      "definite": "prastarý pavouk",
+      "indefinite": "prastarý pavouk",
+      "accusative": "prastarého pavouka",
+      "genitive": "prastarého pavouka",
+      "dative": "prastarému pavoukovi",
+      "instrumental": "prastarým pavoukem"
     },
     "212": {
       "name": "Prastarý smaragdový had",
-      "description": "Největší z jedovatých hadů vyšlechtěných v nejhlubších jámách Angbandu. Smaragdové šupiny se mu v šeru chorobně lesknou. Plazí se v tak hustém, vzdouvajícím se oblaku jedovatých výparů, že v jeho blízkosti stačí jediné nadechnutí k tomu, abys onemocněl a zemřel.",
+      "description": "Největší z jedovatých hadů vyšlechtěných v nejhlubších jámách Angbandu. Smaragdové šupiny se mu v šeru chorobně lesknou. Všude ho provází tak hustý oblak jedovatých výparů, že jediné nadechnutí může přivodit smrtelnou nemoc.",
       "minimum": "Obrovský had se smaragdovými šupinami.",
       "emberfall": {
-        "description": "Před obrovským smaragdovým hadem se valí jedovatý dech. V blízkosti prosakujících čisticích nádrží mu zářivé šupiny pořádně zesílily. Živé tvory ohrožují tesáky i výpary, zatímco had sám se v okolních jedech pohybuje bez potíží."
-      }
+        "description": "Před obrovským smaragdovým hadem se valí jedovatý dech. U netěsných čisticích nádrží mu zářivé šupiny zbytněly v pevný krunýř. Živé tvory ohrožují tesáky i výpary, zatímco had sám se v okolních jedech pohybuje bez potíží."
+      },
+      "definite": "prastarý smaragdový had",
+      "indefinite": "prastarý smaragdový had",
+      "accusative": "prastarého smaragdového hada",
+      "genitive": "prastarého smaragdového hada",
+      "dative": "prastarému smaragdovému hadovi",
+      "instrumental": "prastarým smaragdovým hadem"
     },
     "213": {
       "name": "Pán upírů",
       "description": "Prastarý upír nesmírné moci, půvabný a strašný. Snad sloužil samotné Thuringwethil před jejím pádem. Černé oči vidí kořist ve všem živém, dotyk vysává samu podstatu života.",
       "minimum": "Prastarý upír nesmírné moci, půvabný a strašný.",
       "emberfall": {
-        "description": "Pán upírů kráčí s odměřenou grácií někoho, kdo je zvyklý, že ho ostatní poslouchají. Křídla skládá jako slavnostní plášť a odhaluje dlouhé drápy, které jen zřídka minou cíl. Jeho kousnutí oslabuje všechny vlastnosti oběti, i kdyby byla silná a bystrá."
-      }
+        "description": "Pán upírů kráčí odměřeně a s půvabem. Je znát, že je zvyklý poroučet. Křídla skládá jako slavnostní plášť a odhaluje dlouhé drápy, které jen zřídka minou cíl. Kousnutím oslabí všechny vlastnosti oběti, ať je jakkoli silná či bystrá."
+      },
+      "definite": "pán upírů",
+      "indefinite": "pán upírů",
+      "accusative": "pána upírů",
+      "genitive": "pána upírů",
+      "dative": "pánu upírů",
+      "instrumental": "pánem upírů"
     },
     "214": {
-      "name": "Dagorhir, zhouba elfů",
+      "name": "Dagorhir, Zhouba elfů",
       "description": "Dagorhir, oděný v železných plátech z kováren Angbandu, se tyčí i nad nejmohutnějšími zlobry. Přezdívku Zhouba elfů si vysloužil v bitvě Nirnaeth Arnoediad, kde svým obrovským kladivem rozdrtil bezpočet synů Eldar. Teď vede hlídky obávané zlobří stráže hlubokými síněmi a každého, kdo zaslechne jeho kroky, se zmocní děs.",
-      "minimum": "Ohromný zlobr v železe.",
+      "minimum": "Obrovský zlobr v železné zbroji.",
       "emberfall": {
-        "name": "Drazken, zhouba elfů",
-        "description": "Drazken velel četám, které v zatopených čtvrtích vyprošťovaly těžké vybavení. Obrovské tělo zlobra kryjí železné pláty a jeho kladivo bylo zhotoveno k vyrážení kování z kamene. Teď vede obrněné stráže dolními síněmi a zatlačuje protivníky ranami, které málokdo ustojí."
-      }
+        "name": "Drazken, Zhouba elfů",
+        "description": "Drazken velel četám, které v zatopených čtvrtích vyprošťovaly těžké vybavení. Obrovské tělo zlobra kryjí železné pláty a jeho kladivo bylo zhotoveno k vyrážení kování z kamene. Teď vede obrněné stráže dolními síněmi a zatlačuje protivníky ranami, které málokdo ustojí.",
+        "accusative": "Drazkena, Zhoubu elfů",
+        "genitive": "Drazkena, Zhouby elfů",
+        "dative": "Drazkenovi, zhoubě elfů",
+        "instrumental": "Drazkenem, Zhoubou elfů"
+      },
+      "accusative": "Dagorhira, Zhoubu elfů",
+      "genitive": "Dagorhira, Zhouby elfů",
+      "dative": "Dagorhirovi, zhoubě elfů",
+      "instrumental": "Dagorhirem, Zhoubou elfů"
     },
     "215": {
-      "name": "Gostir, děsivý pohled",
+      "name": "Gostir, Děsivý pohled",
       "description": "Ze všech studených draků Severu je Gostir nejobávanější pro svůj strašlivý pohled. Kdo se mu podívá do očí, zůstane stát jako spoutaný neviditelnými řetězy a nedokáže před blížící se zkázou utéct. Ačkoli mu chybí oheň jeho příbuzných, uhrančivým pohledem zahubil víc obětí než mnohý drak chrlící plameny.",
       "minimum": "Gostir, studený drak Severu.",
       "emberfall": {
-        "name": "Ozhar, děsivý pohled",
-        "description": "Z komory u chladicí nádrže se Ozhar naučil hlídat dveře, kudy se nosí zásoby. Ten obrovský drak se sotva pohne, dokud mu vetřelec nepohlédne do očí. Pohledem kořist zmate, vyděsí a připoutá k místu. Pak už má dost času dokončit dílo dlouhými drápy a ostrými zuby.",
-        "minimum": "Ozhar, studený drak Severu."
-      }
+        "name": "Ozhar, Děsivý pohled",
+        "description": "Ozhar se naučil ze své komory u chladicí nádrže sledovat dveře, kudy se nosí zásoby. Ten obrovský drak se sotva pohne, dokud mu vetřelec nepohlédne do očí. Pohledem kořist zmate, vyděsí a připoutá k místu. Pak už má dost času dokončit dílo dlouhými drápy a ostrými zuby.",
+        "minimum": "Ozhar, obrovský studený drak, který střeží přísun zásob.",
+        "accusative": "Ozhara, Děsivý pohled",
+        "genitive": "Ozhara, Děsivého pohledu",
+        "dative": "Ozharovi, Děsivému pohledu",
+        "instrumental": "Ozharem, Děsivým pohledem"
+      },
+      "accusative": "Gostira, Děsivý pohled",
+      "genitive": "Gostira, Děsivého pohledu",
+      "dative": "Gostirovi, Děsivému pohledu",
+      "instrumental": "Gostirem, Děsivým pohledem"
     },
     "221": {
       "name": "Prastarý ametystový had",
-      "description": "Tma lne k prastarému hadovi jako živý rubáš. Ametystové šupiny jako by pily skrovné světlo hlubin, stíny za ním houstnou. I bystré oči sotva rozeznají jeho tvar, než tě zasáhnou tesáky.",
+      "description": "Tma lne k prastarému hadovi jako živý rubáš. Ametystové šupiny jako by pily skrovné světlo hlubin, stíny za ním houstnou. I ten nejbystřejší zrak sotva rozezná jeho obrysy, než se tesáky zakousnou.",
       "minimum": "Tma lne k prastarému hadovi jako živý rubáš.",
       "emberfall": {
-        "description": "Hadovy ametystové šupiny věkem téměř zčernaly. Zvedá hlavu z hnízda stínů a odhaluje tesáky, jež tmavnou silou, která se mu hromadí v hrdle. Kousnutím i dechem šíří tutéž tmu, která působí takovou bolest."
-      }
+        "description": "Hadovy ametystové šupiny věkem téměř zčernaly. Zvedá hlavu z hnízda stínů a odhaluje tesáky, jež tmavnou silou, která se mu hromadí v hrdle. Z jeho kousnutí i dechu se šíří táž trýznivá tma."
+      },
+      "definite": "prastarý ametystový had",
+      "indefinite": "prastarý ametystový had",
+      "accusative": "prastarého ametystového hada",
+      "genitive": "prastarého ametystového hada",
+      "dative": "prastarému ametystovému hadovi",
+      "instrumental": "prastarým ametystovým hadem"
     },
     "222": {
       "name": "Velký ohnivý drak",
       "description": "Jeden z velkých Urulóki, ohnivý drak Angbandu, který za staletí krveprolití dorostl děsivých rozměrů. Z tlamy chrlí příval plamenů, jenž dokáže roztavit kámen, a šupiny mu září jako žhavé uhlíky. Nashromáždil poklad hodný své strašlivé moci. Vždyť kdo by se odvážil vyzvat draka?",
       "minimum": "Jeden z velkých Urulóki, ohnivý drak Angbandu, který za staletí krveprolití dorostl děsivých rozměrů.",
       "emberfall": {
-        "description": "Obrovský ohnivý drak leží na pokladu, který za ta léta v žáru pecí zčernal. Když se zvedá, po mohutných údech se mu posouvají šupiny zářící jako žhavé uhlíky. Pohledem dokáže vetřelce přikovat k místu či zahnat na bezhlavý útěk. Pak přijde příval plamenů a žhavé zuby.",
-        "minimum": "Veliký ohnivý drak z pecí pevnosti Karth, který za staletí krveprolití dorostl děsivých rozměrů."
-      }
+        "description": "Obrovský ohnivý drak leží na pokladu, který za ta léta v žáru pecí zčernal. Když se zvedne, rozvlní se mu na mohutných údech řady šupin. Září jako žhavé uhlíky. Pohledem dokáže vetřelce přikovat k místu či zahnat na bezhlavý útěk. Pak přijde příval plamenů a žhavé zuby.",
+        "minimum": "Obrovský ohnivý drak na hromadě pokladů zčernalých žárem pecí."
+      },
+      "definite": "velký ohnivý drak",
+      "indefinite": "velký ohnivý drak",
+      "accusative": "velkého ohnivého draka",
+      "genitive": "velkého ohnivého draka",
+      "dative": "velkému ohnivému drakovi",
+      "instrumental": "velkým ohnivým drakem"
     },
     "223": {
       "name": "Hithrauko",
-      "description": "Rauko mlhy a otráveného vzduchu, jeden ze zákeřnějších sluhů Morgotha. Neviditelně se plíží síněmi Angbandu jako výpary zloby. Koho zahalí, tomu se z děsivých vidin roztříští rozum jako sklo.",
+      "description": "Rauko mlhy a otráveného vzduchu, jeden z nejzákeřnějších Morgothových sluhů. Neviditelně se plíží síněmi Angbandu jako výpary zloby. Koho zahalí, tomu se z děsivých vidin roztříští rozum jako sklo.",
       "minimum": "Rauko mlhy.",
       "emberfall": {
         "name": "Přízrak mlhy",
         "description": "Zavřenými dveřmi se protahuje přízrak mlhy, aniž v něm zahlédneš pevné tělo. Zrodil se, když selhalo kouzlo, které mělo držet výpary na uzdě, a dosud s sebou nese nebezpečné zbytky par z komory. Koho jeho neviditelný proud pohltí, toho zaplaví živé, matoucí vidiny.",
-        "minimum": "Přízrak mlhy."
-      }
+        "minimum": "Přízrak mlhy.",
+        "definite": "přízrak mlhy",
+        "indefinite": "přízrak mlhy",
+        "accusative": "přízrak mlhy",
+        "genitive": "přízraku mlhy",
+        "dative": "přízraku mlhy",
+        "instrumental": "přízrakem mlhy"
+      },
+      "definite": "hithrauko",
+      "indefinite": "hithrauko",
+      "accusative": "hithrauka",
+      "genitive": "hithrauka",
+      "dative": "hithraukovi",
+      "instrumental": "hithraukem"
     },
     "224": {
       "name": "Odula, pavoučice tmy",
@@ -1040,19 +1872,35 @@
       "minimum": "Obludná pavoučice, dcera Ungoliant.",
       "emberfall": {
         "name": "Trevethor, pavoučice tmy",
-        "description": "Když voda opadla, zabrala Trevethor temnou komoru údržby. Všechny přístupy do ní dnes zakrývá staré předivo. Obrovitá pavoučice dokáže v tichu čekat celé věky, než se objeví kořist, která za to stojí. Kousnutím oběti ochromí a při střežení svého hlubokého úkrytu se snadno rozzuří, dopadne-li na ni jasné světlo.",
-        "minimum": "Obludná pavoučice, dcera Uzzary."
-      }
+        "description": "Když voda opadla, zabrala Trevethor temnou komoru údržby. Všechny přístupy do ní dnes zakrývá staré předivo. Obrovitá pavoučice dokáže v tichu čekat celé věky, než se objeví kořist, která za to stojí. Kousnutím kořist ochromí. Pronikne-li až sem do hlubin jasné světlo, strážkyně skrýše se rozzuří.",
+        "minimum": "Obrovská pavoučice, jež po opadnutí vody zabrala temnou komoru údržby.",
+        "accusative": "Trevethor, pavoučici tmy",
+        "genitive": "Trevethor, pavoučice tmy",
+        "dative": "Trevethor, pavoučici tmy",
+        "instrumental": "Trevethor, pavoučicí tmy"
+      },
+      "accusative": "Odulu, pavoučici tmy",
+      "genitive": "Oduly, pavoučice tmy",
+      "dative": "Odule, pavoučici tmy",
+      "instrumental": "Odulou, pavoučicí tmy"
     },
     "225": {
       "name": "Lungorthin, pán balrogů",
-      "description": "Mezi Valaraukar je Lungorthin druhý hned po Gothmogovi a velí stráži samotného Angbandu. Jeho mohutnou postavu halí tak prudké plameny, že mu kámen pod nohama černá. Jeho žhnoucí oči viděly pád bezpočtu hrdinů a jeho ohnivý dech pohltil celé armády. Málokdo se mu postavil a přežil, aby o tom mohl vyprávět.",
+      "description": "Mezi Valaraukar je Lungorthin druhý hned po Gothmogovi a velí stráži samotného Angbandu. Jeho mohutnou postavu halí tak prudké plameny, že mu kámen pod nohama černá. Před jeho žhnoucíma očima padl bezpočet hrdinů, v jeho ohnivém dechu zanikly celé armády. Málokdo se mu postavil a přežil, aby o tom mohl vyprávět.",
       "minimum": "Mezi Valaraukar je Lungorthin druhý hned po Gothmogovi a velí stráži samotného Angbandu.",
       "emberfall": {
         "name": "Kharvek, pán démonů popela",
-        "description": "Kharvek velí zbytku stráže ohnivé komory. Z mohutné zbroje sálá žár, sbírá se v hrdle a vyráží jako plamen. Hořící zbraň a hákovitý bič nedávají prostor k útoku zblízka.",
-        "minimum": "Mezi démony popela je Kharvek druhý hned po Korravovi a velí stráži samotné pevnosti Karth."
-      }
+        "description": "Kharvek velí zbytku stráže ohnivé komory. Z mohutné zbroje mu sálá žár. V hrdle se mu hromadí a pak vyrazí v podobě plamene. Přes hořící zbraň a hákovitý bič se k němu sotvakdo dostane na dosah.",
+        "minimum": "Kharvek, pán démonů popela, velí zbytku stráže ohnivé komory.",
+        "accusative": "Kharveka, pána démonů popela",
+        "genitive": "Kharveka, pána démonů popela",
+        "dative": "Kharvekovi, pánu démonů popela",
+        "instrumental": "Kharvekem, pánem démonů popela"
+      },
+      "accusative": "Lungorthina, pána balrogů",
+      "genitive": "Lungorthina, pána balrogů",
+      "dative": "Lungorthinovi, pánu balrogů",
+      "instrumental": "Lungorthinem, pánem balrogů"
     },
     "231": {
       "name": "Prastarý diamantový had",
@@ -1060,24 +1908,44 @@
       "minimum": "Velký had s diamantovými šupinami.",
       "emberfall": {
         "description": "Šupiny obrovského hada tvoří mozaiku tvrdých barevných plošek. Přežil střídání žáru a mrazu i úniky chemikálií ze stroje a všechna tahle nebezpečí teď spojuje ve svém dechu. Z téže mocné tlamy chrlí střídavě oheň, chlad, jed a tmu."
-      }
+      },
+      "definite": "prastarý diamantový had",
+      "indefinite": "prastarý diamantový had",
+      "accusative": "prastarého diamantového hada",
+      "genitive": "prastarého diamantového hada",
+      "dative": "prastarému diamantovému hadovi",
+      "instrumental": "prastarým diamantovým hadem"
     },
     "232": {
       "name": "Neúprosná hrůza",
-      "description": "Netušíš, co stvořilo tvora, který se k tobě šourá, pokud je tvor správné slovo. Jako by neustále požíral sám sebe, a přece se nezmenšoval. Není jasné, jak by se něco takového dalo zabít.",
-      "minimum": "Nerozpoznatelná hrůza.",
+      "description": "Co mohlo zplodit toho tvora, který se k tobě šourá? Dá-li se tomu vůbec říkat tvor. Jako by neustále požíral sám sebe, a přece se nezmenšoval. Není jasné, jak by se něco takového dalo zabít.",
+      "minimum": "Hrůza, jejíž podobu nelze rozeznat.",
       "emberfall": {
-        "description": "Neúprosná hrůza se blíží a přitom hryže vlastní tělo. Sotva se zuby zakousnou, rozervané maso se za nimi zacelí a vše, co právě pozřela, doroste. Kvůli jedovatému kousnutí a děsu, který kolem sebe šíří, je nebezpečné se k téhle změti požírající samu sebe i jen přiblížit."
-      }
+        "description": "Neúprosná hrůza se blíží a přitom hryže vlastní tělo. Sotva se zuby zakousnou, rozervané maso se za nimi zacelí a vše, co právě pozřela, doroste. Její kousnutí je jedovaté a šíří kolem sebe takový děs, že už jen přiblížit se k ní je nebezpečné."
+      },
+      "definite": "neúprosná hrůza",
+      "indefinite": "neúprosná hrůza",
+      "accusative": "neúprosnou hrůzu",
+      "genitive": "neúprosné hrůzy",
+      "dative": "neúprosné hrůze",
+      "instrumental": "neúprosnou hrůzou"
     },
     "233": {
       "name": "Ancalagon Černý",
-      "description": "Z jam Angbandu vyšli okřídlení draci, jaké dosud nikdo nespatřil. Tak náhlý a ničivý byl nápor strašlivého loďstva, že vojsko Valar ustoupilo, neboť draci přišli s hromem, blesky a ohnivou bouří.",
+      "description": "Z jam Angbandu vyletěli okřídlení draci, jaké dosud nikdo nespatřil. Tak náhle a ničivě udeřilo to strašlivé hejno, že i vojsko Valar ustoupilo. Vždyť draci přilétali za hřmění a blesků, v bouři ohně.",
       "minimum": "Obrovský okřídlený drak.",
       "emberfall": {
         "name": "Vorrakash Černý",
-        "description": "Vorrakash hnízdí v šachtě, která kdysi odváděla nejprudší poryvy ze stroje na počasí. Když drak na obrovských temných křídlech prolétá otvorem, zní to, jako by se hroutila celá plachtařská dílna. Z tlamy se mu řine oheň a mezi jeho poklady najdeš i kování vyrvané ze strojů větších než městská brána."
-      }
+        "description": "Vorrakash hnízdí v šachtě, která kdysi odváděla nejprudší poryvy ze stroje na řízení počasí. Když drak na obrovských temných křídlech prolétá otvorem, zní to, jako by se hroutila celá dílna na šití plachet. Z tlamy se mu řine oheň a mezi jeho poklady najdeš i kování vyrvané ze strojů větších než městská brána.",
+        "accusative": "Vorrakashe Černého",
+        "genitive": "Vorrakashe Černého",
+        "dative": "Vorrakashovi Černému",
+        "instrumental": "Vorrakashem Černým"
+      },
+      "accusative": "Ancalagona Černého",
+      "genitive": "Ancalagona Černého",
+      "dative": "Ancalagonu Černému",
+      "instrumental": "Ancalagonem Černým"
     },
     "234": {
       "name": "Thuringwethil, upíří poselkyně",
@@ -1085,9 +1953,17 @@
       "minimum": "Upíří poselkyně Saurona a Morgotha.",
       "emberfall": {
         "name": "Nerezza, upíří poselkyně",
-        "description": "Nerezza kdysi nosila zapečetěné rozkazy mezi velíny stroje a přílivovými městy. Na upířím těle dodnes nosí služební postroj s křídly opatřenými železnými háky. Za zdvořilým výrazem skrývá hlad. Když se jednání obrátí proti ní, ukončí je ostrými drápy a kousnutím, které oběti oslabí všechny vlastnosti.",
-        "minimum": "Upíří poselkyně Saretha a Varkeshe."
-      }
+        "description": "Nerezza kdysi nosila zapečetěné rozkazy mezi velíny stroje a přílivovými městy. Na upířím těle dodnes nosí služební postroj s křídly opatřenými železnými háky. Za zdvořilým výrazem skrývá hlad. Když se jednání obrátí proti ní, ukončí je ostrými drápy a kousnutím, které oslabí všechny vlastnosti oběti.",
+        "minimum": "Upíří poselkyně, která nosila rozkazy mezi velíny a přílivovými městy.",
+        "accusative": "Nerezzu, upíří poselkyni",
+        "genitive": "Nerezzy, upíří poselkyně",
+        "dative": "Nerezze, upíří poselkyni",
+        "instrumental": "Nerezzou, upíří poselkyní"
+      },
+      "accusative": "Thuringwethil, upíří poselkyni",
+      "genitive": "Thuringwethil, upíří poselkyně",
+      "dative": "Thuringwethil, upíří poselkyni",
+      "instrumental": "Thuringwethil, upíří poselkyní"
     },
     "241": {
       "name": "Gothmog, vrchní velitel balrogů",
@@ -1095,74 +1971,134 @@
       "minimum": "Gothmog, pán balrogů, je vrchním velitelem Angbandu a maršálem Morgothových vojů.",
       "emberfall": {
         "name": "Korrav, vrchní velitel démonů popela",
-        "description": "Korrav velel regentovým záchranným četám, než se z nich stala armáda. Zbroj vrchního velitele démonů popela nese stopy desítek let strávených v žáru u stroje. Hořící zbraní a bičem, jímž zachytává zbraně protivníků, vynucuje poslední rozkaz, který ještě uznává — udržet vnitřní pevnost, ať už za jejími zdmi přežije cokoli.",
-        "minimum": "Korrav, pán démonů popela, je vrchním velitelem pevnosti Karth a maršálem Varkeshových vojů."
-      }
+        "description": "Korrav velel regentovým záchranným četám, než se z nich stala armáda. Zbroj vrchního velitele démonů popela nese stopy desítek let strávených v žáru u stroje. Bičem vytrhává protivníkům zbraně a vlastní hořící čepelí vymáhá poslušnost. Uznává už jediný rozkaz. Udržet vnitřní pevnost, ať už za jejími zdmi přežije cokoli.",
+        "minimum": "Korrav, pán démonů popela, je vrchním velitelem pevnosti Karth a maršálem Varkeshových vojů.",
+        "accusative": "Korrava, vrchního velitele démonů popela",
+        "genitive": "Korrava, vrchního velitele démonů popela",
+        "dative": "Korravovi, vrchnímu veliteli démonů popela",
+        "instrumental": "Korravem, vrchním velitelem démonů popela"
+      },
+      "accusative": "Gothmoga, vrchního velitele balrogů",
+      "genitive": "Gothmoga, vrchního velitele balrogů",
+      "dative": "Gothmogovi, vrchnímu veliteli balrogů",
+      "instrumental": "Gothmogem, vrchním velitelem balrogů"
     },
     "242": {
       "name": "Ungoliant, Tkadlena šera",
-      "description": "Ohavný duch z vnější temnoty, jenž nyní kráčí v podobě obludné pavoučice. Obklopuje ji oblak Nesvětla, neboť do nadmutého těla vpíjí všechno živé světlo a znovu je spřádá v dusivou tmu. Její hlad nemá dno ani konec a říká se, že až bude hladovět nejvíc, pozře nakonec i samu sebe.",
-      "minimum": "Ohavný duch z vnější temnoty, jenž nyní kráčí v podobě obludné pavoučice.",
+      "description": "Z vnější temnoty přišel ohavný duch a vzal na sebe podobu obludné pavoučice. Obklopuje ji oblak Nesvětla, neboť do nadmutého těla vpíjí všechno živé světlo a znovu je spřádá v dusivou tmu. Její hlad nemá dno ani konec a říká se, že až bude hladovět nejvíc, pozře nakonec i samu sebe.",
+      "minimum": "Ohavný duch z vnější temnoty v podobě obludné pavoučice.",
       "emberfall": {
         "name": "Uzzara, Tkadlena šera",
-        "description": "Po potopě se Uzzara živila v temnotě mezi odpadky v opuštěných filtračních komorách, až dorostla obrovských rozměrů. I mohutné nohy pavoučice sotva nesou nadmuté tělo. Na obrovských kusadlech se leskne jed a vstříc každému, kdo vejde do její komory, se valí dusivý černý dech."
-      }
+        "description": "Po potopě se Uzzara uchýlila do tmy opuštěných filtračních komor. Živila se tam odpadky, až dorostla obrovských rozměrů. I mohutné nohy pavoučice sotva nesou nadmuté tělo. Na obrovských kusadlech se leskne jed a vstříc každému, kdo vejde do její komory, se valí dusivý černý dech.",
+        "accusative": "Uzzaru, Tkadlenu šera",
+        "genitive": "Uzzary, Tkadleny šera",
+        "dative": "Uzzaře, Tkadleně šera",
+        "instrumental": "Uzzarou, Tkadlenou šera"
+      },
+      "accusative": "Ungoliant, Tkadlenu šera",
+      "genitive": "Ungoliant, Tkadleny šera",
+      "dative": "Ungoliant, Tkadleně šera",
+      "instrumental": "Ungoliant, Tkadlenou šera"
     },
     "243": {
       "name": "Glaurung Podvodník",
-      "description": "Hle, zlatý drak boha pekel, Otec draků, první z Urulóki, jenž vyšel z Angbandu. Glaurung vedl útok v Dagor Bragollachu a zpustošil Nargothrond. Pohledem poutá vůli a kalí paměť, tak zahubil Túrina Turambara a krásnou Niënor. Zlobě se vyrovná jen lest, poklad je nezměrný.",
+      "description": "Hle, zlatý drak boha pekel, Otec draků, první z Urulóki, jenž vyšel z Angbandu. Glaurung vedl útok v Dagor Bragollachu a zpustošil Nargothrond. Pohledem dovede spoutat vůli a zastřít paměť. Těmito temnými čáry přivodil zkázu Túrina Turambara a krásné Niënor. Jeho zlobě se vyrovná jen jeho lest. Poklad, na němž leží, se nedá změřit.",
       "minimum": "Veliký drak zvaný Podvodník.",
       "emberfall": {
         "name": "Drazhul Podvodník",
-        "description": "Drazhul zabral kanály, jimiž ze stroje odtéká tavenina, a v jejich žáru si zřídil srdce své říše. Těžké bezkřídlé tělo mu kryjí zlaté šupiny a z nehybných očí vyhlíží bystrá mysl. Plameny i žhavé zuby jsou hrozivé, ale protože svou kořist dokáže také zmást, vyděsit a znehybnit, budeš potřebovat právě tolik rozvahy jako odvahy."
-      }
+        "description": "Drazhul zabral kanály, jimiž ze stroje odtéká tavenina, a z jejich žhavého nitra učinil srdce své říše. Těžké bezkřídlé tělo mu kryjí zlaté šupiny a z nehybných očí vyhlíží bystrá mysl. Plameny i žhavé zuby jsou hrozivé, ale protože svou kořist dokáže také zmást, vyděsit a znehybnit, budeš potřebovat právě tolik rozvahy jako odvahy.",
+        "accusative": "Drazhula Podvodníka",
+        "genitive": "Drazhula Podvodníka",
+        "dative": "Drazhulu Podvodníkovi",
+        "instrumental": "Drazhulem Podvodníkem"
+      },
+      "accusative": "Glaurunga Podvodníka",
+      "genitive": "Glaurunga Podvodníka",
+      "dative": "Glaurungu Podvodníkovi",
+      "instrumental": "Glaurungem Podvodníkem"
     },
     "244": {
       "name": "Gorthaur, Morgothův služebník",
-      "description": "Největší Morgothův služebník Gorthaur Krutý byl kdysi Aulëho Maia, než ho svedla Melkorova moc. Pán vlkodlaků a Tol-in-Gaurhothu je strašlivý čaroděj. Z mnoha podob nyní zvolil velikého vlka, mocnější je jen Draugluin. V očích plane zloba starší než Slunce.",
+      "description": "Největší Morgothův služebník Gorthaur Krutý byl kdysi Aulëho Maia, než ho svedla Melkorova moc. Pán vlkodlaků a Tol-in-Gaurhothu je strašlivý čaroděj. Z mnoha podob si nyní zvolil podobu velikého vlka. Mocnější je jen Draugluin. V očích plane zloba starší než Slunce.",
       "minimum": "Hlavní Morgothův sluha, kdysi Aulëho Maia.",
       "emberfall": {
         "name": "Sareth, Varkeshův služebník",
-        "description": "Sareth řídil pokusy s poutáním paměti, než přenesl vlastní mysl do těla velkého loveckého vlka. Jedovaté tesáky a mocné drápy teď slouží téže mysli, která celý postup vymyslela. Své nepřátele dokáže zcela ochromit a v jeho podmanivém zpěvu se ozývá táž neúprosná kázeň, jakou kdysi vnucoval těm, na nichž pokusy prováděl.",
-        "minimum": "Hlavní Varkeshův sluha, kdysi strážce Korrenova stroje."
-      }
+        "description": "Sareth řídil pokusy s poutáním paměti, než přenesl vlastní mysl do těla velkého loveckého vlka. Jedovaté tesáky a mocné drápy teď slouží samotnému tvůrci této metody. Své nepřátele dokáže zcela ochromit a v jeho podmanivém zpěvu se ozývá táž neúprosná kázeň, jakou kdysi vnucoval těm, na nichž pokusy prováděl.",
+        "minimum": "Sareth, který řídil pokusy s poutáním paměti, teď obývá tělo obrovského vlka.",
+        "accusative": "Saretha, Varkeshova služebníka",
+        "genitive": "Saretha, Varkeshova služebníka",
+        "dative": "Sarethovi, Varkeshovu služebníkovi",
+        "instrumental": "Sarethem, Varkeshovým služebníkem"
+      },
+      "accusative": "Gorthaura, Morgothova služebníka",
+      "genitive": "Gorthaura, Morgothova služebníka",
+      "dative": "Gorthaurovi, Morgothovu služebníkovi",
+      "instrumental": "Gorthaurem, Morgothovým služebníkem"
     },
     "245": {
       "name": "Létající studený drak",
-      "description": "Bledý potomek Ancalagonova okřídleného rodu brázdí tmu na obrovských bílých křídlech. Čelisti obrůstá jinovatka, z hrdla tryská ledový vichr, mrazí kámen i maso v jeho stínu.",
+      "description": "Bledý potomek Ancalagonova okřídleného rodu brázdí tmu na obrovských bílých křídlech. Čelisti mu obrůstá jinovatka. Z hrdla mu tryská ledový vichr a v jeho stínu mrzne kámen i maso.",
       "minimum": "Bledý potomek Ancalagonova okřídleného rodu brázdí tmu na obrovských bílých křídlech.",
       "emberfall": {
         "description": "Obrovská bílá křídla nesou studeného draka tmou vysoko nad zemí. Na čelistech se mu sbírá jinovatka, než mu z tlamy vyrazí ledový vichr. Území, nad nímž létá, brání drápy a trhavým kousnutím. Jeho bledá kůže snáší chlad mnohem lépe než žár.",
         "minimum": "Bledý potomek Vorrakashova okřídleného rodu brázdí tmu na obrovských bílých křídlech."
-      }
+      },
+      "definite": "létající studený drak",
+      "indefinite": "létající studený drak",
+      "accusative": "létajícího studeného draka",
+      "genitive": "létajícího studeného draka",
+      "dative": "létajícímu studenému drakovi",
+      "instrumental": "létajícím studeným drakem"
     },
     "246": {
       "name": "Létající ohnivý drak",
-      "description": "Rudokřídlý potomek první Ancalagonovy bouře z Angbandu, větší a rychlejší než plazící se Urulóki dole. Z řeřavých šupin sálá žár, při střemhlavém letu od klenby vytryskne z hrdla proud ohně jako z pece.",
+      "description": "Rudokřídlý potomek draků, kteří se s Ancalagonem poprvé vyřítili z Angbandu jako bouře. Je větší a rychlejší než Urulóki plazící se při zemi. Ze šupin mu sálá žár, a když se střemhlav snese od klenby, vytryskne mu z hrdla proud ohně jako z pece.",
       "minimum": "Létající drak s rudými křídly.",
       "emberfall": {
         "description": "Když se drak odlepí od země, nad šupinami barvy řeřavých uhlíků se rozepnou rudá křídla. Hnízdí vysoko v šachtě pece, kde mu stoupající žár zaručuje klid. Za letu se mu z tlamy řine oheň a kdo na něj zaútočí zblízka, pocítí stejný žár v jeho kousnutí."
-      }
+      },
+      "definite": "létající ohnivý drak",
+      "indefinite": "létající ohnivý drak",
+      "accusative": "létajícího ohnivého draka",
+      "genitive": "létajícího ohnivého draka",
+      "dative": "létajícímu ohnivému drakovi",
+      "instrumental": "létajícím ohnivým drakem"
     },
     "251": {
-      "name": "Morgoth, Pán temnoty",
-      "description": "Je to Morgoth Bauglir, Černý nepřítel světa, nejmocnější a nejstrašlivější ze všech bytostí v Ardě. Kdysi býval Melkorem, největším z Ainur, ale pýcha a zloba ho připravily o část moci a nyní na temném trůnu běsní věčným hněvem. V pravici třímá Grond, Kladivo podsvětí, a na jeho železné koruně planou tři silmarily. Sežehují mu čelo bolestí, kterou nedokáže snést a které se nemůže zbavit. Je zdrojem veškerého stínu na světě a otcem draků, skřetů a vší zkázy, jež sužuje Děti Ilúvatarovy.",
+      "name": "Morgoth, Pán temnot",
+      "description": "Je to Morgoth Bauglir, Černý nepřítel světa, nejmocnější a nejstrašlivější ze všech bytostí v Ardě. Kdysi býval Melkorem, největším z Ainur, ale pýcha a zloba ho připravily o část moci a nyní na temném trůnu běsní věčným hněvem. V pravici třímá Grond, Kladivo podsvětí, a v jeho Železné koruně planou tři silmarily. Pálí ho do čela a působí mu bolest, kterou nedokáže snést ani jí uniknout. Je zdrojem veškerého stínu na světě a otcem draků, skřetů a vší zkázy, jež sužuje Děti Ilúvatarovy.",
       "minimum": "Je to Morgoth Bauglir, Černý nepřítel světa, nejmocnější a nejstrašlivější ze všech bytostí v Ardě.",
       "emberfall": {
-        "name": "Varkesh, Pán temnoty",
-        "description": "Varkesh kdysi vládl přílivovým městům pomocí stroje na počasí pod pevností Karth. Když stroj selhal, zmocnil se zbylých semen úsvitu a vsadil je do své železné koruny. Lpí na těchto zdrojích energie jako na důkazu, že jeho vláda může přetrvat. V ruce svírá Drtič, kladivo určené k rozbití základů stroje. Pod jeho údery praská kámen, jeho rozkazy lámou veškerý odpor a pevnost se otřásá kolem vládce, který se jí odmítá vzdát.",
-        "minimum": "Je to Varkesh, Železný regent, Černý nepřítel světa, nejmocnější a nejstrašlivější ze všech bytostí v Emberfallu."
-      }
+        "name": "Varkesh, Pán temnot",
+        "description": "Varkesh kdysi vládl přílivovým městům pomocí stroje na řízení počasí pod pevností Karth. Když stroj selhal, zmocnil se zbylých semen úsvitu a vsadil je do své Železné koruny. Dokud v nich proudí síla, vidí v nich důkaz, že i jeho vláda může trvat dál. V ruce svírá Drtič, kladivo určené k rozbití základů stroje. Pod jeho údery praská kámen, jeho rozkazy lámou veškerý odpor a pevnost se otřásá kolem vládce, který se jí odmítá vzdát.",
+        "minimum": "Varkesh, Železný regent, nosí v koruně ukořistěná semena úsvitu. V ruce svírá Drtič.",
+        "accusative": "Varkeshe, Pána temnot",
+        "genitive": "Varkeshe, Pána temnot",
+        "dative": "Varkeshovi, Pánu temnot",
+        "instrumental": "Varkeshem, Pánem temnot"
+      },
+      "accusative": "Morgotha, Pána temnot",
+      "genitive": "Morgotha, Pána temnot",
+      "dative": "Morgothovi, Pánu temnot",
+      "instrumental": "Morgothem, Pánem temnot"
     },
     "253": {
       "name": "Carcharoth, Čelisti žízně",
-      "description": "Konečně v dálce spatřili přízračný svit dne, mohutný oblouk brány, kde čekala nová hrůza. S očima znovu zažhnutýma matným ohněm se na prahu tyčil bdělý Carcharoth, vyčkávající zhouba. Tlama zela jako hrob, zuby obnažené, jazyk plál. Probuzen střežil, aby žádný prchavý stín ani štvaný uprchlík neunikl z Angbandu.",
+      "description": "Konečně v dálce spatřili přízračný svit dne, mohutný oblouk brány, kde čekala nová hrůza. Na prahu se tyčil bdělý Carcharoth a v očích mu znovu doutnal matný oheň. Stál tam jako sama zhouba a čekal. Tlama zela jako hrob, zuby obnažené, jazyk plál. Probuzen střežil, aby žádný prchavý stín ani štvaný uprchlík neunikl z Angbandu.",
       "minimum": "Obrovský vlk střežící brány Angbandu.",
       "emberfall": {
         "name": "Ruzzak, Čelisti žízně",
         "description": "Ruzzaka vychovali, aby střežil poslední východ z pevnosti, a naučil se pronásledovat každého, kdo kolem něj proklouzne. V obrovské rozevřené tlamě se zuby lesknou jedem. V ostražitém psovi vře vztek, který se v něm hromadil po léta strávená u brány, jíž mu jeho páni nikdy nedovolili projít.",
-        "minimum": "Obrovský vlk střežící brány pevnosti Karth."
-      }
+        "minimum": "Obrovský vlk střežící brány pevnosti Karth.",
+        "accusative": "Ruzzaka, Čelisti žízně",
+        "genitive": "Ruzzaka, Čelistí žízně",
+        "dative": "Ruzzakovi, Čelistem žízně",
+        "instrumental": "Ruzzakem, Čelistmi žízně"
+      },
+      "accusative": "Carcharotha, Čelisti žízně",
+      "genitive": "Carcharotha, Čelistí žízně",
+      "dative": "Carcharothovi, Čelistem žízně",
+      "instrumental": "Carcharothem, Čelistmi žízně"
     },
     "260": {
       "name": "Nienna, Paní soucitu",
@@ -1171,137 +2107,325 @@
       "emberfall": {
         "name": "Ilyra, Paní soucitu",
         "description": "Ilyra uchovává jména utonulých v knize vázané do plachtoviny. Ti, kdo přežili zkázu přílivových měst, za ní přicházejí se žalem, který nedokážou vyslovit. Čeká u tiché vody a trpělivě jim naslouchá. Tolik příběhů už nese v srdci, a přece neztratila nic ze své laskavosti.",
-        "minimum": "Před tebou stojí Ilyra, Paní soucitu, jež oplakává každou ránu, kterou Emberfall utrpěl."
-      }
+        "minimum": "Ilyra, Paní soucitu, zapisuje jména utonulých do knihy vázané v plachtovině.",
+        "accusative": "Ilyru, Paní soucitu",
+        "genitive": "Ilyry, Paní soucitu",
+        "dative": "Ilyře, Paní soucitu",
+        "instrumental": "Ilyrou, Paní soucitu"
+      },
+      "accusative": "Niennu, Paní soucitu",
+      "genitive": "Nienny, Paní soucitu",
+      "dative": "Nienně, Paní soucitu",
+      "instrumental": "Niennou, Paní soucitu"
     },
     "301": {
       "name": "Fëanor, velekrál Noldor",
       "emberfall": {
-        "name": "Caedren, velekrál sklářů"
-      }
+        "name": "Caedren, velekrál Sklářů",
+        "accusative": "Caedrena, velekrále Sklářů",
+        "genitive": "Caedrena, velekrále Sklářů",
+        "dative": "Caedrenovi, velekráli Sklářů",
+        "instrumental": "Caedrenem, velekrálem Sklářů"
+      },
+      "accusative": "Fëanora, velekrále Noldor",
+      "genitive": "Fëanora, velekrále Noldor",
+      "dative": "Fëanorovi, velekráli Noldor",
+      "instrumental": "Fëanorem, velekrálem Noldor"
     },
     "302": {
       "name": "Lúthien Tinúviel",
       "emberfall": {
-        "name": "Nysara"
-      }
+        "name": "Nysara",
+        "accusative": "Nysaru",
+        "genitive": "Nysary",
+        "dative": "Nysaře",
+        "instrumental": "Nysarou"
+      },
+      "accusative": "Lúthien Tinúviel",
+      "genitive": "Lúthien Tinúviel",
+      "dative": "Lúthien Tinúviel",
+      "instrumental": "Lúthien Tinúviel"
     },
     "303": {
       "name": "Thingol, Skrytý král",
       "emberfall": {
-        "name": "Arveth, Skrytý král"
-      }
+        "name": "Arveth, Skrytý král",
+        "accusative": "Arvetha, Skrytého krále",
+        "genitive": "Arvetha, Skrytého krále",
+        "dative": "Arvethovi, Skrytému králi",
+        "instrumental": "Arvethem, Skrytým králem"
+      },
+      "accusative": "Thingola, Skrytého krále",
+      "genitive": "Thingola, Skrytého krále",
+      "dative": "Thingolovi, Skrytému králi",
+      "instrumental": "Thingolem, Skrytým králem"
     },
     "304": {
       "name": "Beren, syn Barahirův",
       "emberfall": {
-        "name": "Senvar, syn Havrenův"
-      }
+        "name": "Senvar, syn Havrenův",
+        "accusative": "Senvara, syna Havrenova",
+        "genitive": "Senvara, syna Havrenova",
+        "dative": "Senvarovi, synu Havrenovu",
+        "instrumental": "Senvarem, synem Havrenovým"
+      },
+      "accusative": "Berena, syna Barahirova",
+      "genitive": "Berena, syna Barahirova",
+      "dative": "Berenovi, synu Barahirovu",
+      "instrumental": "Berenem, synem Barahirovým"
     },
     "305": {
       "name": "Huan, pes z Valinoru",
       "emberfall": {
-        "name": "Brakken, pes Horní nádrže"
-      }
+        "name": "Brakken, pes Horní nádrže",
+        "accusative": "Brakkena, psa Horní nádrže",
+        "genitive": "Brakkena, psa Horní nádrže",
+        "dative": "Brakkenovi, psu Horní nádrže",
+        "instrumental": "Brakkenem, psem Horní nádrže"
+      },
+      "accusative": "Huana, psa z Valinoru",
+      "genitive": "Huana, psa z Valinoru",
+      "dative": "Huanovi, psu z Valinoru",
+      "instrumental": "Huanem, psem z Valinoru"
     },
     "306": {
-      "name": "Manwëho orel",
+      "name": "Orel Manwëho",
       "emberfall": {
-        "name": "Avelův orel"
-      }
+        "name": "Orel Avela",
+        "definite": "orel Avela",
+        "indefinite": "orel Avela",
+        "accusative": "orla Avela",
+        "genitive": "orla Avela",
+        "dative": "orlu Avela",
+        "instrumental": "orlem Avela"
+      },
+      "definite": "orel Manwëho",
+      "indefinite": "orel Manwëho",
+      "accusative": "orla Manwëho",
+      "genitive": "orla Manwëho",
+      "dative": "orlu Manwëho",
+      "instrumental": "orlem Manwëho"
     },
     "307": {
       "name": "Thorondor, král orlů",
       "emberfall": {
-        "name": "Strážce nebes Orrik, král orlů"
-      }
+        "name": "Strážce nebes Orrik, král orlů",
+        "accusative": "Strážce nebes Orrika, krále orlů",
+        "genitive": "Strážce nebes Orrika, krále orlů",
+        "dative": "Strážci nebes Orrikovi, králi orlů",
+        "instrumental": "Strážcem nebes Orrikem, králem orlů"
+      },
+      "accusative": "Thorondora, krále orlů",
+      "genitive": "Thorondora, krále orlů",
+      "dative": "Thorondorovi, králi orlů",
+      "instrumental": "Thorondorem, králem orlů"
     },
     "308": {
       "name": "Ent",
       "emberfall": {
-        "name": "Strážce kořenů"
-      }
+        "name": "Strážce kořenů",
+        "definite": "strážce kořenů",
+        "indefinite": "strážce kořenů",
+        "accusative": "strážce kořenů",
+        "genitive": "strážce kořenů",
+        "dative": "strážci kořenů",
+        "instrumental": "strážcem kořenů"
+      },
+      "definite": "ent",
+      "indefinite": "ent",
+      "accusative": "enta",
+      "genitive": "enta",
+      "dative": "entovi",
+      "instrumental": "entem"
     },
     "309": {
       "name": "Entka",
       "emberfall": {
-        "name": "Matka kořenů"
-      }
+        "name": "Matka kořenů",
+        "definite": "matka kořenů",
+        "indefinite": "matka kořenů",
+        "accusative": "matku kořenů",
+        "genitive": "matky kořenů",
+        "dative": "matce kořenů",
+        "instrumental": "matkou kořenů"
+      },
+      "definite": "entka",
+      "indefinite": "entka",
+      "accusative": "entku",
+      "genitive": "entky",
+      "dative": "entce",
+      "instrumental": "entkou"
     },
     "320": {
       "name": "Manwë, Pán dechu Ardy",
       "emberfall": {
-        "name": "Avel, Pán dechu Emberfallu"
-      }
+        "name": "Avel, Pán dechu Emberfallu",
+        "accusative": "Avela, Pána dechu Emberfallu",
+        "genitive": "Avela, Pána dechu Emberfallu",
+        "dative": "Avelovi, Pánu dechu Emberfallu",
+        "instrumental": "Avelem, Pánem dechu Emberfallu"
+      },
+      "accusative": "Manwëho, Pána dechu Ardy",
+      "genitive": "Manwëho, Pána dechu Ardy",
+      "dative": "Manwëmu, Pánu dechu Ardy",
+      "instrumental": "Manwëm, Pánem dechu Ardy"
     },
     "321": {
       "name": "Varda, Paní hvězd",
-      "description": "Kolem Paní hvězd se soustřeďuje hvězdný svit. Než promluví, trpělivým, jasným pohledem posuzuje, čeho jsi hoden.",
-      "minimum": "Kolem Paní hvězd se soustřeďuje hvězdný svit.",
+      "description": "Paní hvězd obestírá hvězdný svit. Než promluví, dlouze si tě měří jasným pohledem, jako by zvažovala tvou cenu.",
+      "minimum": "Paní hvězd obestírá hvězdný svit.",
       "emberfall": {
         "name": "Solen, Paní hvězd",
-        "description": "Solen opatruje hvězdné mapy, které se dochovaly po stavitelích stroje na počasí. Úzkým otvorem ve střeše pozoruje oblohu a porovnává ji se značkami na mapách. Nad její prací se slévá bledé světlo. Trpělivě si tě prohlíží a zvažuje, na co se zeptat nejdřív."
-      }
+        "description": "Solen opatruje hvězdné mapy, které se dochovaly po stavitelích stroje na řízení počasí. Úzkým otvorem ve střeše pozoruje oblohu a porovnává ji se značkami na mapách. Nad její prací se slévá bledé světlo. Trpělivě si tě prohlíží a zvažuje, na co se zeptat nejdřív.",
+        "accusative": "Solen, Paní hvězd",
+        "genitive": "Solen, Paní hvězd",
+        "dative": "Solen, Paní hvězd",
+        "instrumental": "Solen, Paní hvězd"
+      },
+      "accusative": "Vardu, Paní hvězd",
+      "genitive": "Vardy, Paní hvězd",
+      "dative": "Vardě, Paní hvězd",
+      "instrumental": "Vardou, Paní hvězd"
     },
     "322": {
       "name": "Ulmo, Pán vod",
       "emberfall": {
-        "name": "Ossan, Pán vod"
-      }
+        "name": "Ossan, Pán vod",
+        "accusative": "Ossana, Pána vod",
+        "genitive": "Ossana, Pána vod",
+        "dative": "Ossanovi, Pánu vod",
+        "instrumental": "Ossanem, Pánem vod"
+      },
+      "accusative": "Ulma, Pána vod",
+      "genitive": "Ulma, Pána vod",
+      "dative": "Ulmovi, Pánu vod",
+      "instrumental": "Ulmem, Pánem vod"
     },
     "323": {
       "name": "Aulë Kovář",
       "emberfall": {
-        "name": "Korren Kovář"
-      }
+        "name": "Korren Kovář",
+        "accusative": "Korrena Kováře",
+        "genitive": "Korrena Kováře",
+        "dative": "Korrenu Kováři",
+        "instrumental": "Korrenem Kovářem"
+      },
+      "accusative": "Aulëho Kováře",
+      "genitive": "Aulëho Kováře",
+      "dative": "Aulëmu Kováři",
+      "instrumental": "Aulëm Kovářem"
     },
     "324": {
       "name": "Yavanna, Dárkyně plodů",
       "emberfall": {
-        "name": "Thessa, Dárkyně plodů"
-      }
+        "name": "Thessa, Dárkyně plodů",
+        "accusative": "Thessu, Dárkyni plodů",
+        "genitive": "Thessy, Dárkyně plodů",
+        "dative": "Thesse, Dárkyni plodů",
+        "instrumental": "Thessou, Dárkyní plodů"
+      },
+      "accusative": "Yavannu, Dárkyni plodů",
+      "genitive": "Yavanny, Dárkyně plodů",
+      "dative": "Yavanně, Dárkyni plodů",
+      "instrumental": "Yavannou, Dárkyní plodů"
     },
     "325": {
       "name": "Mandos, Sudí Valar",
       "emberfall": {
-        "name": "Nareth, Sudí Devíti strážců"
-      }
+        "name": "Nareth, Sudí Devíti správců",
+        "accusative": "Naretha, Sudího Devíti správců",
+        "genitive": "Naretha, Sudího Devíti správců",
+        "dative": "Narethovi, Sudímu Devíti správců",
+        "instrumental": "Narethem, Sudím Devíti správců"
+      },
+      "accusative": "Mandose, Sudího Valar",
+      "genitive": "Mandose, Sudího Valar",
+      "dative": "Mandosovi, Sudímu Valar",
+      "instrumental": "Mandosem, Sudím Valar"
     },
     "326": {
       "name": "Vairë Tkadlena",
       "emberfall": {
-        "name": "Ilyra Tkadlena"
-      }
+        "name": "Ilyra Tkadlena",
+        "accusative": "Ilyru Tkadlenu",
+        "genitive": "Ilyry Tkadleny",
+        "dative": "Ilyře Tkadleně",
+        "instrumental": "Ilyrou Tkadlenou"
+      },
+      "accusative": "Vairë Tkadlenu",
+      "genitive": "Vairë Tkadleny",
+      "dative": "Vairë Tkadleně",
+      "instrumental": "Vairë Tkadlenou"
     },
     "327": {
       "name": "Lórien, Pán snů",
       "emberfall": {
-        "name": "Nareth, Pán snů"
-      }
+        "name": "Nareth, Pán snů",
+        "accusative": "Naretha, Pána snů",
+        "genitive": "Naretha, Pána snů",
+        "dative": "Narethovi, Pánu snů",
+        "instrumental": "Narethem, Pánem snů"
+      },
+      "accusative": "Lóriena, Pána snů",
+      "genitive": "Lóriena, Pána snů",
+      "dative": "Lórienovi, Pánu snů",
+      "instrumental": "Lórienem, Pánem snů"
     },
     "328": {
       "name": "Estë Léčitelka",
       "emberfall": {
-        "name": "Ilyra Léčitelka"
-      }
+        "name": "Ilyra Léčitelka",
+        "accusative": "Ilyru Léčitelku",
+        "genitive": "Ilyry Léčitelky",
+        "dative": "Ilyře Léčitelce",
+        "instrumental": "Ilyrou Léčitelkou"
+      },
+      "accusative": "Estë Léčitelku",
+      "genitive": "Estë Léčitelky",
+      "dative": "Estë Léčitelce",
+      "instrumental": "Estë Léčitelkou"
     },
     "329": {
       "name": "Nienna, Paní žalu",
       "emberfall": {
-        "name": "Ilyra, Paní žalu"
-      }
+        "name": "Ilyra, Paní žalu",
+        "accusative": "Ilyru, Paní žalu",
+        "genitive": "Ilyry, Paní žalu",
+        "dative": "Ilyře, Paní žalu",
+        "instrumental": "Ilyrou, Paní žalu"
+      },
+      "accusative": "Niennu, Paní žalu",
+      "genitive": "Nienny, Paní žalu",
+      "dative": "Nienně, Paní žalu",
+      "instrumental": "Niennou, Paní žalu"
     },
     "330": {
       "name": "Tulkas Udatný",
       "emberfall": {
-        "name": "Drevan Udatný"
-      }
+        "name": "Drevan Udatný",
+        "accusative": "Drevana Udatného",
+        "genitive": "Drevana Udatného",
+        "dative": "Drevanu Udatnému",
+        "instrumental": "Drevanem Udatným"
+      },
+      "accusative": "Tulkase Udatného",
+      "genitive": "Tulkase Udatného",
+      "dative": "Tulkasovi Udatnému",
+      "instrumental": "Tulkasem Udatným"
     },
     "331": {
       "name": "Nessa Tanečnice",
       "emberfall": {
-        "name": "Veylan Tanečník"
-      }
+        "name": "Veylan Tanečník",
+        "accusative": "Veylana Tanečníka",
+        "genitive": "Veylana Tanečníka",
+        "dative": "Veylanu Tanečníkovi",
+        "instrumental": "Veylanem Tanečníkem"
+      },
+      "accusative": "Nessu Tanečnici",
+      "genitive": "Nessy Tanečnice",
+      "dative": "Nesse Tanečnici",
+      "instrumental": "Nessou Tanečnicí"
     },
     "332": {
       "name": "Oromë, Pán lesů",
@@ -1309,15 +2433,31 @@
       "minimum": "Oromë, Pán lesů.",
       "emberfall": {
         "name": "Veylan, Pán lesů",
-        "description": "Veylan mapoval lesy, které znovu pohlcovaly opuštěné cesty podél zavlažovacích kanálů, a učil se rozeznávat stopy zvěře od stop vyhnanců. Vedle něj leží starý lovecký roh. Pokojně vyčkává a vyzařuje z něj tichá autorita průvodce, který už nejednoho vyděšeného poutníka dovedl domů.",
-        "minimum": "Veylan, Pán lesů."
-      }
+        "description": "Veylan mapoval lesy, které znovu pohlcovaly opuštěné cesty podél zavlažovacích kanálů, a učil se rozeznávat stopy zvěře od stop vyhnanců. Vedle něj leží starý lovecký roh. Pokojně vyčkává. Má v sobě tichou jistotu průvodce, který už nejednoho vyděšeného poutníka dovedl domů.",
+        "minimum": "Veylan, Pán lesů.",
+        "accusative": "Veylana, Pána lesů",
+        "genitive": "Veylana, Pána lesů",
+        "dative": "Veylanovi, Pánu lesů",
+        "instrumental": "Veylanem, Pánem lesů"
+      },
+      "accusative": "Oromëho, Pána lesů",
+      "genitive": "Oromëho, Pána lesů",
+      "dative": "Oromëmu, Pánu lesů",
+      "instrumental": "Oromëm, Pánem lesů"
     },
     "333": {
       "name": "Vána Věčně mladá",
       "emberfall": {
-        "name": "Thessa Věčně mladá"
-      }
+        "name": "Thessa Věčně mladá",
+        "accusative": "Thessu Věčně mladou",
+        "genitive": "Thessy Věčně mladé",
+        "dative": "Thesse Věčně mladé",
+        "instrumental": "Thessou Věčně mladou"
+      },
+      "accusative": "Vánu Věčně mladou",
+      "genitive": "Vány Věčně mladé",
+      "dative": "Váně Věčně mladé",
+      "instrumental": "Vánou Věčně mladou"
     },
     "401": {
       "name": "Melkor, právoplatný pán Ardy",
@@ -1325,26 +2465,46 @@
       "minimum": "V zářivě bílém rouše se jeví jako světlo naděje a síly v tomto padlém světě.",
       "emberfall": {
         "name": "Varkesh, právoplatný pán Emberfallu",
-        "description": "V bílém slavnostním šatu připomíná Varkesh správce ze starých plakátů vyzývajících k pomoci. Má stejný klidný výraz jako v dobách, kdy stačilo slíbit déšť v pravý čas a město mu uvěřilo. Na neposkvrněné látce bys nenašel ani stopu po zatopených čtvrtích dole.",
-        "minimum": "V bílém slavnostním šatu připomíná Varkesh správce ze starých plakátů vyzývajících k pomoci."
-      }
+        "description": "V bílém slavnostním šatu připomíná Varkesh správce ze starých plakátů vyzývajících k pomoci. Má stejný klidný výraz jako v dobách, kdy stačilo slíbit déšť v pravý čas a město mu uvěřilo. Na neposkvrněné látce nic nepřipomíná zatopené čtvrti dole.",
+        "minimum": "V bílém slavnostním šatu připomíná Varkesh správce ze starých plakátů vyzývajících k pomoci.",
+        "accusative": "Varkeshe, právoplatného pána Emberfallu",
+        "genitive": "Varkeshe, právoplatného pána Emberfallu",
+        "dative": "Varkeshovi, právoplatnému pánu Emberfallu",
+        "instrumental": "Varkeshem, právoplatným pánem Emberfallu"
+      },
+      "accusative": "Melkora, právoplatného pána Ardy",
+      "genitive": "Melkora, právoplatného pána Ardy",
+      "dative": "Melkorovi, právoplatnému pánu Ardy",
+      "instrumental": "Melkorem, právoplatným pánem Ardy"
     },
     "402": {
       "name": "Zelený veliký drak",
       "description": "Mezi zbytky nedokončeného příběhu leží stočené mohutné tělo pokryté zelenými šupinami. Na nejstarším listu kdosi označil dvě slova k opravě. Námitka nechává draka zřejmě chladným. Drápy vyryl do kamene hluboké brázdy, ale křehké svitky pod nimi zůstaly nedotčené.",
       "minimum": "Mezi zbytky nedokončeného příběhu leží stočené mohutné tělo pokryté zelenými šupinami.",
       "emberfall": {
-        "description": "Veliký zelený drak odpočívá mezi svazky nedopsaných záznamů o údržbě. Drápy rozryl kámen, ale křehké listy zůstaly celé. Sleduje návštěvníky s majetnickou pozorností archiváře, který už celou sbírku považuje za svůj poklad."
-      }
+        "description": "Veliký zelený drak odpočívá mezi svazky nedopsaných záznamů o údržbě. Drápy rozryl kámen, ale křehké listy zůstaly celé. Každého návštěvníka sleduje stejně ostřížím zrakem jako archivář, jemuž se celá sbírka stala vlastním pokladem."
+      },
+      "accusative": "Zeleného velikého draka",
+      "genitive": "Zeleného velikého draka",
+      "dative": "Zelenému velikému drakovi",
+      "instrumental": "Zeleným velikým drakem"
     },
     "403": {
       "name": "Ringwion, Bledá čepel",
-      "description": "Za ostřím úzké čepele se táhne mráz. S pradávnou trpělivostí sleduje tvé ruce a neustoupí, dokud neudeříš. Pak se bledá ocel pohne.",
+      "description": "Za ostřím úzké čepele se táhne mráz. Ringwion s trpělivostí věků sleduje tvé ruce a neustoupí, dokud neudeříš. Pak se bledá ocel pohne.",
       "minimum": "Postava s úzkou čepelí.",
       "emberfall": {
         "name": "Nerzek, Bledá čepel",
-        "description": "Nerzek učil stráže chladicích komor šermu, než selhala pouta jejich návratu. Za úzkým ostřím jeho čepele se táhne mráz. S rostoucím soustředěním sleduje soupeřovy ruce a čeká, až bude moci na ukvapený úder odpovědět chladnou ocelí."
-      }
+        "description": "Nerzek učil stráže chladicích komor šermu, než selhala pouta jejich návratu. Za úzkým ostřím jeho čepele se táhne mráz. S rostoucím soustředěním sleduje soupeřovy ruce a čeká, až bude moci na ukvapený úder odpovědět chladnou ocelí.",
+        "accusative": "Nerzeka, Bledou čepel",
+        "genitive": "Nerzeka, Bledé čepele",
+        "dative": "Nerzekovi, Bledé čepeli",
+        "instrumental": "Nerzekem, Bledou čepelí"
+      },
+      "accusative": "Ringwiona, Bledou čepel",
+      "genitive": "Ringwiona, Bledé čepele",
+      "dative": "Ringwionovi, Bledé čepeli",
+      "instrumental": "Ringwionem, Bledou čepelí"
     },
     "404": {
       "name": "Helcamo Jinovatka",
@@ -1352,44 +2512,84 @@
       "minimum": "Na ramenou mu leží silná vrstva jinovatky.",
       "emberfall": {
         "name": "Strážce mrazu Vekk, Jinovatka",
-        "description": "Když stroj selhal, strážce mrazu Vekk uzavřel dolní chladicí komory. Teď mu na ramenou i na rozbitých dveřích, které dosud brání, leží jinovatka. Ze zbraně mu čiší hluboký chlad a s každým odměřeným výdechem zůstává ve vzduchu rozkaz, po němž těžknou nohy."
-      }
+        "description": "Když stroj selhal, strážce mrazu Vekk uzavřel dolní chladicí komory. Teď mu na ramenou i na rozbitých dveřích, které dosud brání, leží jinovatka. Ze zbraně mu čiší hluboký chlad a s každým odměřeným výdechem zůstává ve vzduchu rozkaz, po němž těžknou nohy.",
+        "accusative": "Strážce mrazu Vekka, Jinovatku",
+        "genitive": "Strážce mrazu Vekka, Jinovatky",
+        "dative": "Strážci mrazu Vekkovi, Jinovatce",
+        "instrumental": "Strážcem mrazu Vekkem, Jinovatkou"
+      },
+      "accusative": "Helcama Jinovatku",
+      "genitive": "Helcama Jinovatky",
+      "dative": "Helcamu Jinovatce",
+      "instrumental": "Helcamem Jinovatkou"
     },
     "405": {
-      "name": "Lhamthanc, rozeklaný jazyk",
+      "name": "Lhamthanc, Rozeklaný jazyk",
       "description": "Nad hromadou lupu se rozvírají hnědá křídla. Z tlamy neuniká ani obláček dýmu, jen se v ní kmitá rozeklaný jazyk a ozývá se zlobný šepot. Chovatelé dávno opustili komnatu, ale to, co tu vyšlechtili, stále střeží dveře.",
       "minimum": "Nad hromadou lupu se rozvírají hnědá křídla.",
       "emberfall": {
-        "name": "Veshrek, rozeklaný jazyk",
-        "description": "Veshrek unikl z chovných komor, když ošetřovatelé opustili pevnost. Nad kradenou výbavou rozpíná hnědá křídla a rozeklaným jazykem zkoumá vzduch za hromadou pokladů. Oheň nechrlí. Stačí jeho drápy, zuby a znepokojivá přítomnost, aby vetřelci litovali, že ho našli."
-      }
+        "name": "Veshrek, Rozeklaný jazyk",
+        "description": "Veshrek unikl z chovných komor, když ošetřovatelé opustili pevnost. Nad kradenou výbavou rozpíná hnědá křídla a rozeklaným jazykem zkoumá vzduch za hromadou pokladů. Oheň nechrlí. Stačí jeho drápy, zuby a znepokojivá přítomnost, aby vetřelci litovali, že ho našli.",
+        "accusative": "Veshreka, Rozeklaný jazyk",
+        "genitive": "Veshreka, Rozeklaného jazyka",
+        "dative": "Veshrekovi, Rozeklanému jazyku",
+        "instrumental": "Veshrekem, Rozeklaným jazykem"
+      },
+      "accusative": "Lhamthanca, Rozeklaný jazyk",
+      "genitive": "Lhamthanca, Rozeklaného jazyka",
+      "dative": "Lhamthancovi, Rozeklanému jazyku",
+      "instrumental": "Lhamthancem, Rozeklaným jazykem"
     },
     "406": {
-      "name": "Angacirca, žnec otroků",
-      "description": "Zpod tmavé přilby vyhlíží skřetí tvář, ale zloba, která se za ní skrývá, je starší než skřeti. Zahnutá čepel se podél vnitřního ostří leskne jako vyleštěná. Stráže mu ustupují z cesty.",
+      "name": "Angacirca, žnec zajatců",
+      "description": "Zpod tmavé přilby vyhlíží skřetí tvář, ale zloba, která se za ní skrývá, je starší než skřeti. Na vnitřní straně zahnuté čepele se ostří zrcadlově leskne. Stráže mu ustupují z cesty.",
       "minimum": "Zpod tmavé přilby vyhlíží skřetí tvář, ale zloba, která se za ní skrývá, je starší než skřeti.",
       "emberfall": {
-        "name": "Razhven, žnec otroků",
-        "description": "Razhven nosí zbroj žalářníka. V těle pod ní přebývá cosi, co má ke smrtelníkům dál, než bys podle tváře soudil. Když začali mizet horníci, dbal na to, aby se dál plnily předepsané normy. Dovnitř zahnutou čepelí zasazuje hluboké rány a zachytává zbraně. Projít kolem něj je nebezpečné."
-      }
+        "name": "Razhven, žnec zajatců",
+        "description": "Razhven nosí zbroj žalářníka. Pod ní přebývá cosi, co má se smrtelníky pramálo společného, ač tvář tomu nenasvědčuje. Když začali mizet horníci, dbal na to, aby se dál plnily předepsané normy. Dovnitř zahnutou čepelí zasazuje hluboké rány a zachytává zbraně. Projít kolem něj je nebezpečné.",
+        "accusative": "Razhvena, žence zajatců",
+        "genitive": "Razhvena, žence zajatců",
+        "dative": "Razhvenovi, ženci zajatců",
+        "instrumental": "Razhvenem, žencem zajatců"
+      },
+      "accusative": "Angacircu, žence zajatců",
+      "genitive": "Angacircy, žence zajatců",
+      "dative": "Angacircovi, ženci zajatců",
+      "instrumental": "Angacircou, žencem zajatců"
     },
     "407": {
       "name": "Langon, spěšný hlasatel",
-      "description": "Plášť za ním vlaje v nehybném vzduchu. Pod ním zahlédneš tasený meč a postavu, jež nepostojí. Obrací se k hlubším síním, už se nadechuje k výkřiku.",
+      "description": "Plášť za ním vlaje v nehybném vzduchu. Pod ním zahlédneš tasený meč a postavu, jež nepostojí. Obrací se k síním v hlubinách a už se nadechuje k výkřiku.",
       "minimum": "Plášť za ním vlaje v nehybném vzduchu.",
       "emberfall": {
         "name": "Jasken, spěšný hlasatel",
-        "description": "Jasken přenášel spěšné zprávy uzavřenými ochozy stroje. Hlasatel dodnes uhání k dílnám v hlubinách a plášť mu vlaje kolem taseného meče. Dveře ho sotva zdrží a jeho pronikavý výkřik dokáže v mžiku roznést poplach po celé ztichlé chodbě."
-      }
+        "description": "Jasken přenášel spěšné zprávy uzavřenými ochozy stroje. Hlasatel dodnes uhání k dílnám v hlubinách a plášť mu vlaje kolem taseného meče. Dveře ho sotva zdrží a jeho pronikavý výkřik dokáže v mžiku roznést poplach po celé ztichlé chodbě.",
+        "accusative": "Jaskena, spěšného hlasatele",
+        "genitive": "Jaskena, spěšného hlasatele",
+        "dative": "Jaskenovi, spěšnému hlasateli",
+        "instrumental": "Jaskenem, spěšným hlasatelem"
+      },
+      "accusative": "Langona, spěšného hlasatele",
+      "genitive": "Langona, spěšného hlasatele",
+      "dative": "Langonovi, spěšnému hlasateli",
+      "instrumental": "Langonem, spěšným hlasatelem"
     },
     "408": {
       "name": "Dúron, strážce temných cest",
-      "description": "Postava stojí stranou od zdi, její stín však splývá se všemi stíny kolem. Ve tváři se neodráží žádný plamen. Při pohybu jako by dveře za ní měnily místo.",
+      "description": "Postava stojí stranou od zdi, její stín však splývá se všemi stíny kolem. Ve tváři se neodráží žádný plamen. Když se pohne, jako by se dveře za ní posunuly jinam.",
       "minimum": "Postava stojí stranou od zdi, její stín však splývá se všemi stíny kolem.",
       "emberfall": {
         "name": "Nurvek, strážce temných cest",
-        "description": "Nurvek udržoval temné průchody, kde záře stroje rušila jemná měření. Splývá se stíny, prochází dveřmi a obchází soupeřův kryt. Vyhne se útoku a tma udeří z nečekaného úhlu."
-      }
+        "description": "Nurvek udržoval temné průchody, kde záře stroje rušila jemná měření. Splývá se stíny, prochází dveřmi a obchází soupeřův kryt. Vyhne se útoku a tma udeří z nečekaného úhlu.",
+        "accusative": "Nurveka, strážce temných cest",
+        "genitive": "Nurveka, strážce temných cest",
+        "dative": "Nurvekovi, strážci temných cest",
+        "instrumental": "Nurvekem, strážcem temných cest"
+      },
+      "accusative": "Dúrona, strážce temných cest",
+      "genitive": "Dúrona, strážce temných cest",
+      "dative": "Dúronovi, strážci temných cest",
+      "instrumental": "Dúronem, strážcem temných cest"
     },
     "409": {
       "name": "Fankil, rozsévač svárů",
@@ -1397,17 +2597,33 @@
       "minimum": "Rudá a zlatá dosud zdobí tmavý šat vyslance.",
       "emberfall": {
         "name": "Kezhvar, rozsévač svárů",
-        "description": "Kezhvar v rudozlatém úředním rouchu vyjednával pracovní smlouvy. Dodnes mluví, jako by přesvědčivým slibem mohl obnovit města a napravit každou křivdu. Svými slovy dodává okolním strážím odvahu nebo nahání protivníkovi strach. Pro jistotu má při vyjednávání vždy po ruce zbraň."
-      }
+        "description": "Kezhvar v rudozlatém úředním rouchu vyjednával pracovní smlouvy. Dodnes mluví, jako by přesvědčivým slibem mohl obnovit města a napravit každou křivdu. Svými slovy dodává okolním strážím odvahu nebo nahání protivníkovi strach. Pro jistotu má při vyjednávání vždy po ruce zbraň.",
+        "accusative": "Kezhvara, rozsévače svárů",
+        "genitive": "Kezhvara, rozsévače svárů",
+        "dative": "Kezhvarovi, rozsévači svárů",
+        "instrumental": "Kezhvarem, rozsévačem svárů"
+      },
+      "accusative": "Fankila, rozsévače svárů",
+      "genitive": "Fankila, rozsévače svárů",
+      "dative": "Fankilovi, rozsévači svárů",
+      "instrumental": "Fankilem, rozsévačem svárů"
     },
     "410": {
       "name": "Ondotur, pohřbený pán",
-      "description": "Z podlahy se zvedá cosi, co vypadalo jako padlý sloup. Z prohlubní v místě tváře se sype prach, pod ním neporušený kámen. Jak se otáčí, kořeny hory sténají.",
+      "description": "Z podlahy se zvedá cosi, co vypadalo jako padlý sloup. Z důlků v kamenné tváři se sype prach. Pod ním ani prasklinka. Když se obrátí, zasténají kořeny hory.",
       "minimum": "Z podlahy se zvedá cosi, co vypadalo jako padlý sloup.",
       "emberfall": {
         "name": "Dorvakk, pohřbený pán",
-        "description": "Dorvakka připoutali k základům, aby držel dolní podpěry stroje v rovině. Tam, kudy teď pohřbený pán kráčí, povstává padlý sloup a z neporušené kamenné tváře se mu sype prach. Zdi mu ustupují z cesty a jeho mocné údery otřásají zemí kolem něj."
-      }
+        "description": "Dorvakka připoutali k základům, aby držel dolní podpěry stroje v rovině. Tam, kudy teď pohřbený pán kráčí, povstává padlý sloup a z neporušené kamenné tváře se mu sype prach. Zdi mu ustupují z cesty a jeho mocné údery otřásají zemí kolem něj.",
+        "accusative": "Dorvakka, pohřbeného pána",
+        "genitive": "Dorvakka, pohřbeného pána",
+        "dative": "Dorvakkovi, pohřbenému pánu",
+        "instrumental": "Dorvakkem, pohřbeným pánem"
+      },
+      "accusative": "Ondotura, pohřbeného pána",
+      "genitive": "Ondotura, pohřbeného pána",
+      "dative": "Ondoturovi, pohřbenému pánu",
+      "instrumental": "Ondoturem, pohřbeným pánem"
     },
     "411": {
       "name": "Nambatur, strážce Grondovy kovárny",
@@ -1415,8 +2631,16 @@
       "minimum": "Bledé ruce svírají topor velikého kladiva.",
       "emberfall": {
         "name": "Brannok, strážce Drtičovy kovárny",
-        "description": "Brannok koval náhradní nástroje pro nejtěžší práce na stroji, mezi nimi i regentovo veliké kladivo. U kovadliny rozryté léty práce svírají jeho bledé ruce jinou mohutnou zbraň. Strážce kovárny dosud bdí nad ohněm a zasazuje drtivé rány každému, kdo ho vyruší při práci, již dosud nedokončil."
-      }
+        "description": "Brannok koval náhradní nástroje pro nejtěžší práce na stroji, mezi nimi i regentovo veliké kladivo. U kovadliny rozryté léty práce svírají jeho bledé ruce jinou mohutnou zbraň. Strážce kovárny pořád bdí nad ohněm. Jeho dílo zůstává nedokončené a běda tomu, kdo ho při práci vyruší.",
+        "accusative": "Brannoka, strážce Drtičovy kovárny",
+        "genitive": "Brannoka, strážce Drtičovy kovárny",
+        "dative": "Brannokovi, strážci Drtičovy kovárny",
+        "instrumental": "Brannokem, strážcem Drtičovy kovárny"
+      },
+      "accusative": "Nambatura, strážce Grondovy kovárny",
+      "genitive": "Nambatura, strážce Grondovy kovárny",
+      "dative": "Nambaturovi, strážci Grondovy kovárny",
+      "instrumental": "Nambaturem, strážcem Grondovy kovárny"
     }
   }
 }

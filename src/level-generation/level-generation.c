@@ -1600,7 +1600,7 @@ void generate_cave(void)
     if (playerturn == 0 && !minimum_text_mode) {
         char title[160];
         character_format_title(title, sizeof(title), p_ptr->pcharacter, NULL);
-        SDL_strlcat(title, "!", sizeof(title));
+        SDL_strlcat(title, streq(character_language(), "fr") ? "\xC2\xA0!" : "!", sizeof(title));
         const char *extra[] = {
             title, character_display_welcome(p_ptr->pcharacter), NULL
         };

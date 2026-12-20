@@ -7,8 +7,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 CHECKS = r'''
 #include "ui/question.h"
+#include "metarun.h"
 #include "ui/ui-language.h"
 #include "init/init-lifecycle.h"
+/* QUESTION_RENDERER */
 static int welcome_page;
 static int welcome_locale;
 static bool welcome_capture;
@@ -47,59 +49,97 @@ static void check_description(const sdl_question_menu_layout_info* layout)
     fixture_assert(!*source);
 }
 static int welcome_render(cptr title, cptr desc, const ui_question_option* options,
-    int count, bool languages)
+    int count, int footer, int focus, bool languages)
 {
     int scroll=0;
     char name[80];
     ui_menu_click_begin();
-    sdl_question_menu_begin(languages ? title : ui_text(title));
-    if(languages) sdl_question_menu_use_language_picker_fonts();
-    sdl_question_menu_set_desc(languages ? desc : ui_text(desc));
-    sdl_question_menu_set_scroll_offset_target(&scroll,true);
-    for(int i=0;i<count;i++) {
-        char key[4]; strnfmt(key,sizeof(key),"%c)",options[i].key);
-        sdl_question_menu_add_entry(i,options[i].key?key:"",
-            languages ? options[i].label : ui_text(options[i].label),options[i].attr);
-    }
-    sdl_question_menu_finish();
+    int rows=count-footer;
+    enum ui_question_locale locale = languages ? UI_QUESTION_LANGUAGE_PICKER : UI_QUESTION_PAGE;
+    ui_question_show(title,desc,options,NULL,count,-1,-1,focus,&scroll,true,
+        NULL,0,false,locale,footer);
     sdl_question_menu_layout_info layout;
     fixture_assert(sdl_question_menu_layout(&layout)); inside(layout.panel);
-    fixture_assert(scroll == 0); /* Read the description before scrolling to choices. */
+    fixture_assert(layout.button_count==footer);
+    fixture_assert(g_question_menu.count==rows);
+    fixture_assert(g_question_menu.highlight==focus);
+    fixture_assert(g_question_menu.page_buttons && footer>0);
+    if (rows && !languages) {
+        /* A wider checked marker used to move the entire panel, including
+         * the Continue button, when the translated label just fit one line. */
+        fixture_assert(layout.has_table && layout.table_column_count==2);
+        for (int i=0;i<rows;i++) {
+            char* mark=&g_question_menu.entries[i].text[1];
+            char original=*mark;
+            *mark=original=='x'?' ':'x';
+            sdl_question_menu_layout_info changed;
+            fixture_assert(sdl_question_menu_layout(&changed));
+            fixture_assert(SDL_RectsEqualFloat(&changed.panel,&layout.panel));
+            fixture_assert(changed.table_column_w[0]==layout.table_column_w[0]);
+            for(int j=0;j<footer;j++)
+                fixture_assert(SDL_RectsEqualFloat(&changed.buttons[j],&layout.buttons[j]));
+            *mark=original;
+        }
+    }
+    if(footer==3 && !layout.actions_in_list
+        && layout.buttons[0].y==layout.buttons[1].y
+        && layout.buttons[2].y!=layout.buttons[1].y)
+        fixture_assert(layout.buttons[2].w>layout.buttons[0].w*2);
+
+    fixture_assert(!layout.description_in_list || scroll==0);
+    fixture_assert(streq(sdl_question_menu_description(),desc));
     check_description(&layout);
     strnfmt(name,sizeof(name),"welcome-%s-%d-first",ui_language(),welcome_page);
-    inventory_background();sdl_question_menu_render();if(welcome_capture) capture(name);
+    SDL_SetRenderDrawColor(g_state.renderer,0,0,0,255); SDL_RenderClear(g_state.renderer);
+    sdl_question_menu_render();if(welcome_capture) capture(name);
     for(int i=0;i<count;i++) {
         /* Endonyms are unchanged across locales. Exercise every one once, then
-         * the translated English recommendation and Continue on each preview. */
-        if(languages && welcome_locale != 0 && i != 0 && i != welcome_locale && i != count-1)
+         * the selected language and every footer action on each preview. */
+        if(languages && welcome_locale != 0 && i != 0 && i != welcome_locale && i < rows)
             continue;
         sdl_question_menu_set_highlight(i);
         g_question_menu.scroll_follow_highlight=true;
         fixture_assert(sdl_question_menu_layout(&layout));
         SDL_FRect hit;
-        fixture_assert(SDL_GetRectIntersectionFloat(&layout.rows[i],&layout.entries_rect,&hit));
+        if(i<rows)
+            fixture_assert(SDL_GetRectIntersectionFloat(&layout.rows[i],&layout.entries_rect,&hit));
+        else {
+            SDL_FRect button=layout.buttons[i-rows];
+            fixture_assert(SDL_GetRectIntersectionFloat(&button,
+                layout.actions_in_list?&layout.entries_rect:&layout.panel,&hit));
+            fixture_assert(hit.h+1>=MIN(button.h,layout.entries_rect.h));
+        }
         fixture_assert(hit.h>0 && hit.w>0);
-        fixture_assert(sdl_question_menu_handle_pointer(hit.x+hit.w/2,hit.y+hit.h/2,UI_MENU_CLICK_PRIMARY));
+        float cx=hit.x+hit.w/2, cy=hit.y+hit.h/2;
+        fixture_assert(sdl_question_menu_handle_pointer(cx,cy,UI_MENU_CLICK_PRIMARY));
         int choice=-1,action=0;
         fixture_assert(ui_menu_click_take_action(&choice,&action));
-        fixture_assert(choice==i);
+        fixture_assert(choice==i && action==UI_MENU_CLICK_PRIMARY);
+        char key=0;
+        fixture_assert(Term_inkey(&key,false,true)==0 && key=='\r');
+        fixture_assert(sdl_question_menu_handle_touch_down(cx,cy,9));
+        fixture_assert(sdl_question_menu_handle_touch_up(cx,cy,9));
+        fixture_assert(ui_menu_click_take_action(&choice,&action));
+        fixture_assert(choice==i && action==UI_MENU_CLICK_PRIMARY);
+        fixture_assert(Term_inkey(&key,false,true)==0 && key=='\r');
     }
     strnfmt(name,sizeof(name),"welcome-%s-%d-last",ui_language(),welcome_page++);
-    inventory_background();sdl_question_menu_render();if(welcome_capture) capture(name);
+    SDL_SetRenderDrawColor(g_state.renderer,0,0,0,255); SDL_RenderClear(g_state.renderer);
+    sdl_question_menu_render();if(welcome_capture) capture(name);
     sdl_question_menu_clear();ui_menu_click_clear();
     return 0;
 }
-static int welcome_language(cptr t,cptr d,const ui_question_option* o,int n,int s)
+static int welcome_setup_page(cptr t,cptr d,const ui_question_option* o,int n,ui_question_page* page,int s,bool lang)
 {
-    welcome_render(t,d,o,n,true);
-    return welcome_page == 1 ? welcome_locale : n - 1;
+    int f=page->footer_count;
+    welcome_render(t,d,o,n,f,s,lang);
+    if(welcome_page==1) return 0; /* Customize */
+    if(welcome_page==2) return welcome_locale;
+    return n-f; /* Continue / Finish */
 }
-static int welcome_question(cptr t,cptr d,const ui_question_option* o,int n,int y,int x,int s)
-{return welcome_render(t,d,o,n,false);}
 #define first_start_welcome fixture_first_start_welcome
 #define show_welcome_setup fixture_show_welcome_setup
-#define ui_question_ask_language welcome_language
-#define ui_question_ask_overlay welcome_question
+#define ui_question_ask_page welcome_setup_page
 #define sdl_config_welcome_complete() false
 #define sdl_config_mark_welcome_complete() ((void)0)
 #define set_sdl_gameplay_tutorial_mode(mode) ((void)0)
@@ -112,8 +152,7 @@ static int welcome_question(cptr t,cptr d,const ui_question_option* o,int n,int 
 #include "init/init-welcome.c"
 #undef first_start_welcome
 #undef show_welcome_setup
-#undef ui_question_ask_language
-#undef ui_question_ask_overlay
+#undef ui_question_ask_page
 #undef sdl_config_welcome_complete
 #undef sdl_config_mark_welcome_complete
 #undef set_sdl_gameplay_tutorial_mode
@@ -134,13 +173,13 @@ static void check_welcome(void)
             config.bigger_font,locales[i].code);
         welcome_page=0;welcome_locale=(int)i;
         welcome_capture=config.bigger_font && (fixture_width==582 || fixture_height==582)
-            && (streq(locales[i].code,"de") || streq(locales[i].code,"ru")
+            && (streq(locales[i].code,"en") || streq(locales[i].code,"de") || streq(locales[i].code,"ru")
                 || streq(locales[i].code,"ja") || streq(locales[i].code,"ko")
                 || streq(locales[i].code,"zh"));
-        ui_set_language("en");tutorial_set_language("en");
+        ui_set_language(locales[i].code);tutorial_set_language("en");
         strnfmt(fixture_id,sizeof(fixture_id),"first-start-welcome-%s",locales[i].code);
         fixture_assert(fixture_first_start_welcome());
-        fixture_assert(welcome_page==5);
+        fixture_assert(welcome_page==7);
         fixture_assert(streq(ui_language(),locales[i].code));
         if (streq(ui_language(),"ja") || streq(ui_language(),"zh")) {
             cptr sample = "「標準」を選ぶ。\n\n攻撃は 2d10、成功率は 12.5%。";
@@ -165,6 +204,10 @@ static void check_welcome(void)
 
 if __name__ == "__main__":
     question.OUT = ROOT / "scripts/output/first-start-welcome-layout"
+    renderer = (ROOT / "src/ui/question.c").read_text(encoding="utf-8")
+    locale = renderer[renderer.index("enum ui_question_locale {"):renderer.index("cptr ui_question_interaction_help_once")]
+    show = renderer[renderer.index("static void ui_question_show("):renderer.index("static const ui_question_button* ui_question_find_button(")]
+    CHECKS = CHECKS.replace("/* QUESTION_RENDERER */", locale + show)
     production = (ROOT / "src/init/init-welcome.c").read_text(encoding="utf-8")
     production = "\n".join(line for line in production.splitlines()
                            if not line.startswith("#include"))
@@ -179,5 +222,6 @@ if __name__ == "__main__":
     question.HARNESS = question.HARNESS.replace(
         "Short question %dx%d @%.3f Off/On natural height, Help paging, IDs: PASS",
         "First-start welcome %dx%d @%.3f all locales, both font sizes, all pages and choices: PASS")
-    # The narrowest supported portrait and landscape fixture, both font sizes.
-    question.main(sizes=[(582, 1280, 2)], timeout=180)
+    # Narrowest supported phone and the 420 dpi phone where French text
+    # changed row height, each in both orientations at both font sizes.
+    question.main(sizes=[(582, 1280, 2), (1080, 1920, 2.625)], timeout=180)

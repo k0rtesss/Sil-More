@@ -126,17 +126,76 @@ cptr format_append_particle(char* dest, size_t size, size_t* used,
     return next;
 }
 
+/* A preposition may end a verb field ("alcanza a") or be a literal.
+ * Match whole words only, so "mira el" and "donde el" stay untouched. */
+static bool spanish_preposition(const char* buf, size_t n)
+{
+    if (n < 2 || buf[n - 1] != ' ') return false;
+    size_t start = n - 2;
+    if (buf[start] == 'e' && start && (buf[start - 1] == 'd' || buf[start - 1] == 'D'))
+        --start;
+    else if (buf[start] != 'a' && buf[start] != 'A')
+        return false;
+    return !start || isspace((unsigned char)buf[start - 1])
+        || (start >= 2 && (!memcmp(buf + start - 2, "¡", 2)
+            || !memcmp(buf + start - 2, "¿", 2)));
+}
+
+/* French articles belong to the substituted noun. Join only a complete
+ * preposition at the field boundary, never words inside a name or note. */
+static cptr french_join_noun(char* buf, size_t* used, size_t size, cptr noun)
+{
+    size_t n = *used;
+    if (n < 3 || (n > 3 && !isspace((unsigned char)buf[n - 4]))) return noun;
+    char* prep = buf + n - 3;
+    bool de = !memcmp(prep, "de ", 3) || !memcmp(prep, "De ", 3);
+    bool to = !memcmp(prep, "à ", 3) || !memcmp(prep, "À ", 3);
+    if (!de && !to) return noun;
+
+    bool plural = !strncmp(noun, "les ", 4);
+    if (plural || !strncmp(noun, "le ", 3))
+    {
+        if (to) {
+            bool upper = !memcmp(prep, "À", 2);
+            memcpy(prep, plural ? (upper ? "Aux" : "aux") : (upper ? "Au " : "au "), 3);
+        } else {
+            memcpy(prep + 1, plural ? "es" : "u ", 2);
+        }
+        /* In the plural the space comes from the field. */
+        return noun + 3;
+    }
+
+    if (de && *noun && size - n > 1)
+    {
+        /* All accented initials in this list occupy two UTF-8 bytes. */
+        static const char accented[] = "àâäéèêëîïôöùûüÀÂÄÉÈÊËÎÏÔÖÙÛÜœŒæÆ";
+        bool vowel = strchr("aeiouAEIOU", *noun) != NULL;
+        if ((unsigned char)*noun >= 0x80)
+            for (cptr p = accented; *p && !vowel; p += 2)
+                vowel = !strncmp(p, noun, 2);
+        if (vowel)
+        {
+            memcpy(prep + 1, "’", 3);
+            ++*used;
+        }
+    }
+    return noun;
+}
+
 /*
  * Lower-level formatter that supports Angband-specific extensions like "%^"
  * (capitalise first non-space) and "*" (variable precision).
  */
-size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp)
+size_t vstrnfmt_phrases(char* buf, size_t max, cptr language, cptr fmt,
+    va_list vp, format_phrase_fn phrase)
 {
     if (max == 0)
         return 0;
 
     size_t n = 0;
     cptr s = fmt;
+    bool spanish = language && !strcmp(language, "es");
+    bool french = language && !strcmp(language, "fr");
 
     char aux[128];
     char tmp[1024];
@@ -159,6 +218,7 @@ size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp)
         }
 
         /* Reset format builder */
+        cptr spec = s;
         size_t q = 0;
         bool do_long = false;
         bool do_xtra = false;
@@ -252,6 +312,38 @@ size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp)
              * limit. Copy first so capitalisation never edits the argument. */
             if (q == 2)
             {
+                if (phrase && aux[1] == 's')
+                {
+                    size_t back = phrase(tmp, sizeof(tmp), fmt, spec, arg);
+                    if (back == FORMAT_REPLACE_FIELD
+                        || (back && back <= n && back <= (size_t)(spec - fmt)))
+                    {
+                        if (back != FORMAT_REPLACE_FIELD) n -= back;
+                        arg = tmp;
+                        do_xtra = false; /* The phrase owns its initial. */
+                    }
+                }
+                /* Contract a/de + el only across a substitution boundary. */
+                if (spanish && !do_xtra && s - fmt >= 3 && s[-3] == ' '
+                    && !strncmp(arg, "el ", 3) && spanish_preposition(buf, n))
+                {
+                    buf[n - 1] = 'l';
+                    arg += 2;
+                }
+                if (french && !do_xtra && s - fmt >= 3 && s[-3] == ' ')
+                    arg = french_join_noun(buf, &n, max, arg);
+                if (french && !*s && n && *arg == '!' && !arg[strspn(arg, "!")]
+                    && buf[n - 1] != ' ' && strlen(arg) + 1 < max - n)
+                    buf[n++] = ' ';
+                /* Combat supplies the critical hit marks as a final field.
+                 * Preserve their number and leave normal hits unmarked. */
+                if (spanish && !*s && n && *arg == '!' && !arg[strspn(arg, "!")]
+                    && strncmp(fmt, "¡", 2) && strlen(arg) + 2 < max - n)
+                {
+                    memmove(buf + 2, buf, n);
+                    memcpy(buf, "¡", 2);
+                    n += 2;
+                }
                 char* field = buf + n;
                 size_t len = 0;
                 while (len < max - n - 1 && arg[len]) ++len;
@@ -325,6 +417,25 @@ size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp)
 
         s = format_append_particle(buf, max, &n, s, tmp);
     }
+}
+
+size_t vstrnfmt_lang(char* buf, size_t max, cptr language, cptr fmt, va_list vp)
+{
+    return vstrnfmt_phrases(buf, max, language, fmt, vp, NULL);
+}
+
+size_t vstrnfmt(char* buf, size_t max, cptr fmt, va_list vp)
+{
+    return vstrnfmt_lang(buf, max, NULL, fmt, vp);
+}
+
+size_t strnfmt_lang(char* buf, size_t max, cptr language, cptr fmt, ...)
+{
+    va_list vp;
+    va_start(vp, fmt);
+    size_t len = vstrnfmt_lang(buf, max, language, fmt, vp);
+    va_end(vp);
+    return len;
 }
 
 void strnfcat(char* str, size_t max, size_t* end, cptr fmt, ...)

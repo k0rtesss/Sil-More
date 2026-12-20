@@ -855,8 +855,8 @@ static char targeting_inkey(int mode)
     return query;
 }
 
-/* Translate the whole lead-in ("He is carrying ", "You are on ", etc.)
- * so a noun can stand in its display form. Only English needs an article. */
+/* Translate the whole lead-in ("He is carrying ", "You are on ", etc.).
+ * Translated noun phrases supply their own articles. */
 static void target_grid_description(char* buf, size_t size, cptr subject,
     cptr relation, cptr article, cptr name)
 {
@@ -865,6 +865,37 @@ static void target_grid_description(char* buf, size_t size, cptr subject,
     cptr intro = ui_text(lead);
     SDL_utf8strlcpy(buf, format("%s%s%s", intro, intro == lead ? article : "",
         name), size);
+}
+
+/* Looking at a feature and standing on it can require different articles
+ * and prepositions: "o scară", "pe o scară", "într-o groapă". Use the
+ * visible feature only, before adding any trap or bridge annotation. */
+static cptr target_feature_name(int feat, cptr* relation)
+{
+    cptr key = feat == FEAT_NONE ? "unknown square" : f_name + f_info[feat].name;
+    if (**relation && feat >= FEAT_DOOR_HEAD && !FEAT_IS_BRIDGE(feat))
+        *relation = "in ";
+    if (streq(ui_language(), "ro"))
+    {
+        /* Dynamic water, ice, acid and lava descriptions are mass nouns. */
+        if (feat == FEAT_ICE || feat == FEAT_MELTING_ICE)
+        {
+            if (**relation) *relation = "on ";
+        }
+        else
+        {
+            char phrase[128];
+            strnfmt(phrase, sizeof(phrase), "%s (%s)", key,
+                **relation ? "location" : "in view");
+            cptr translated = ui_text(phrase);
+            if (translated != phrase)
+            {
+                if (**relation) *relation = "here ";
+                return translated;
+            }
+        }
+    }
+    return ui_text(key);
 }
 
 static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool use_story_font)
@@ -954,7 +985,9 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
                 else
                 {
                     /* Get the monster name ("a kobold") */
-                    monster_ui_desc(m_name, sizeof(m_name), m_ptr, 0x08);
+                    monster_ui_desc(m_name, sizeof(m_name), m_ptr, MDESC_IND2 | MDESC_OBJE);
+                    if ((r_ptr->flags1 & RF1_UNIQUE) && streq(ui_language(), "ro"))
+                        s1 = "Before you stands ";
                 }
 
                 /* Hack -- track this monster race */
@@ -1106,6 +1139,9 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
 
                     /* Obtain an object description */
                     object_desc_display(o_name, sizeof(o_name), o_ptr, true, 3);
+                    if (language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl")
+                        || streq(ui_language(), "ro"))
+                        item_inflect(o_name, sizeof(o_name), ui_language(), "indefinite");
 
                     /* Describe the object */
                     target_grid_description(description, sizeof(description),
@@ -1189,6 +1225,9 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
 
                     /* Obtain an object description */
                     object_desc_display(o_name, sizeof(o_name), o_ptr, true, 3);
+                    if (language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl")
+                        || streq(ui_language(), "ro"))
+                        item_inflect(o_name, sizeof(o_name), ui_language(), "indefinite");
 
                     /* Describe the object */
                     target_grid_description(description, sizeof(description),
@@ -1250,23 +1289,15 @@ static int target_set_interactive_aux(int y, int x, int mode, cptr info, bool us
         /* Terrain feature if needed */
         if (boring || !cave_floorlike_bold(y, x))
         {
-            cptr name = ui_text(f_name + f_info[feat].name);
+            cptr name = target_feature_name(feat, &s2);
             char name_buf[512];
 
-            /* Hack -- handle unknown grids */
-            if (feat == FEAT_NONE)
-                name = ui_text("unknown square");
-
             /* Note a trap the player has rewired to catch monsters */
-            else if (cave_rewired[y][x] && FEAT_IS_TRAP(feat))
+            if (cave_rewired[y][x] && FEAT_IS_TRAP(feat))
             {
                 strnfmt(name_buf, sizeof(name_buf), ui_text("%s (rewired)"), name);
                 name = name_buf;
             }
-
-            /* Pick a prefix */
-            if (*s2 && (feat >= FEAT_DOOR_HEAD) && !FEAT_IS_BRIDGE(feat))
-                s2 = "in ";
 
             /* Use the definite article for the unique forge */
             if ((feat >= FEAT_FORGE_UNIQUE_HEAD)

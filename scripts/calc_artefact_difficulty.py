@@ -25,6 +25,8 @@ BONUS_TOKEN_ALIASES = {
 
 STAT_TOKENS = ('STR', 'DEX', 'CON', 'GRA')
 SKILL_TOKENS = ('ARCHERY', 'STEALTH', 'PERCEPTION', 'WILL', 'SMITHING', 'SONG')
+DROP_ALLOC_MAX = 8
+OBJECT_ABILITY_SLOTS = 8
 
 # Global dictionary mapping (skill_number, ability_value) -> level
 # Populated by parse_ability_file()
@@ -186,6 +188,20 @@ def component_flags(component):
     return flags
 
 
+def ego_pval_range(maximum, minimum=None):
+    """Resolve the optional C: minimum without conflating omission and zero."""
+    if minimum is None:
+        minimum = 1 if maximum > 0 else 0
+    if not 0 <= minimum <= maximum <= 255:
+        raise ValueError(f"Invalid ego pval range {minimum}..{maximum}")
+    return minimum, maximum
+
+
+def scalar_pval_flags(flags):
+    """Return the flags that consume the object's shared pval directly."""
+    return {'DAMAGE_SIDES', 'TUNNEL'}.intersection(flags)
+
+
 def component_bonus_variants(obj, *egos):
     """Mirror kind/ego pval masks and independent M: ranges in drop_system.c.
 
@@ -198,8 +214,11 @@ def component_bonus_variants(obj, *egos):
     kind_lo = obj.get('pval', 0)
     kind_hi = max(kind_lo, obj.get('max_pval', kind_lo))
     kind_values = range(kind_lo, kind_hi + 1)
-    ego_values = [range(min(1 if ego['max_pval'] > 0 else 0, ego['max_pval']),
-                        ego['max_pval'] + 1) for ego in egos]
+    ego_ranges = [ego_pval_range(ego['max_pval'], ego.get('min_pval')) for ego in egos]
+    ego_values = [range(lo, hi + 1) for lo, hi in ego_ranges]
+    components = (obj, *egos)
+    component_flag_sets = [component_flags(component) for component in components]
+    scalar_flags = scalar_pval_flags(set().union(*component_flag_sets))
     # C combines each token's ego ranges before enumerating the sum.
     explicit_ranges = {}
     for ego in egos:
@@ -230,7 +249,9 @@ def component_bonus_variants(obj, *egos):
                     variant_stats[token] += value
                 elif token in variant_skills:
                     variant_skills[token] += value
-            result.append(dict(pval=sum(values), stat_bonus_values=variant_stats,
+            pval = sum(value for value, flags in zip(values, component_flag_sets)
+                       if not scalar_flags or scalar_flags & flags)
+            result.append(dict(pval=pval, stat_bonus_values=variant_stats,
                                skill_bonus_values=variant_skills))
     return result
 
@@ -405,7 +426,9 @@ def parse_special_file(filepath):
                 parts = line[2:].split(':')
                 current['depth'] = int(parts[0])
                 current['rarity'] = int(parts[1])
-            
+                if len(parts) > 2:
+                    current['max_level'] = int(parts[2])
+
             # Creation bonuses: C:max_att:+dd:+ds:max_evn:+pd:+ps:max_pval[:min_pval]
             # These are MAXIMUM bonuses that get ADDED to the base item
             # When smithing, you get +1 to each stat if its max > 0
@@ -418,13 +441,9 @@ def parse_special_file(filepath):
                 current['max_evn'] = int(parts[3]) if parts[3] else 0
                 current['to_pd'] = int(parts[4]) if parts[4] else 0
                 current['to_ps'] = int(parts[5]) if parts[5] else 0
-                if len(parts) > 6:
-                    current['max_pval'] = int(parts[6]) if parts[6] else 0
-                if len(parts) > 7:
-                    current['min_pval'] = int(parts[7]) if parts[7] else 0
-                # If max_pval > 0 and min_pval is 0 (default), set min_pval to 1
-                if current['max_pval'] > 0 and current['min_pval'] == 0:
-                    current['min_pval'] = 1
+                maximum = int(parts[6]) if len(parts) > 6 and parts[6] else 0
+                minimum = int(parts[7]) if len(parts) > 7 and parts[7] else None
+                current['min_pval'], current['max_pval'] = ego_pval_range(maximum, minimum)
             
             # Tval/sval range - can have multiple T: lines
             elif line.startswith('T:') and current:
@@ -962,10 +981,7 @@ def parse_alloc_pairs(alloc_str):
 
 def schedule_min_depth_py(alloc_pairs, fallback):
     """Return the minimum depth in an allocation schedule (matches C schedule_min_depth)."""
-    if not alloc_pairs:
-        return fallback
-    min_d = min(d for d, _r in alloc_pairs)
-    return min_d if min_d > 0 else fallback
+    return next((d for d, r in alloc_pairs if d > 0 and r > 0), fallback)
 
 
 def schedule_max_depth_cap_py(alloc_pairs):
@@ -1004,6 +1020,12 @@ def rarity_from_schedule_py(alloc_pairs, depth, default_rarity=1):
     # Strip trailing cap markers (rarity == 0) but keep at least one entry
     while len(pairs) > 1 and pairs[-1][1] == 0:
         pairs = pairs[:-1]
+    if pairs[0][1] == 0:
+        first_positive = next(((d, r) for d, r in pairs if r > 0), None)
+        if first_positive is None or depth < pairs[0][0]:
+            return 0
+        if depth < first_positive[0]:
+            return first_positive[1]
     rarity = pairs[0][1]
     for i in range(1, len(pairs)):
         if depth >= pairs[i][0]:
@@ -1042,209 +1064,71 @@ def format_rarity_schedule(schedule):
     return " ".join(f"{d}:{r}" for d, r in schedule)
 
 
-def compute_rarity_schedule(component_schedules, sched_min=1):
-    """Compute rarity schedule for a NORMAL (non-ego) item from its own allocation schedule.
+def combine_affix_allocations(base, ego):
+    """Combine two schedules using drop_system.c's floors, caps and weights."""
+    cap = min((c for pairs in (base, ego) if (c := schedule_max_depth_cap_py(pairs)) > 0),
+              default=0)
+    floor = max((pairs[0][0] for pairs in (base, ego)
+                 if pairs and pairs[0][1] == 0 and any(r > 0 for _, r in pairs)),
+                default=0)
+    if cap and floor > cap:
+        return [(cap, 0)]
 
-    component_schedules: list of (alloc_pairs, fallback_rarity) tuples (normally just one).
-    sched_min: minimum depth to start from.
-
-    Returns [(depth, rarity), ...] with consecutive identical rarities merged.
-    """
-    all_depths = set([sched_min])
-    for alloc_pairs, _fb_r in component_schedules:
-        for d, _r in alloc_pairs:
-            if d >= sched_min:
-                all_depths.add(d)
-
-    result = []
-    prev_rarity = None
-    for d in sorted(all_depths):
-        combined = 1
-        all_positive = True
-        for alloc_pairs, fb_r in component_schedules:
-            r = rarity_from_schedule_py(alloc_pairs, d, fb_r)
-            if r <= 0:
-                all_positive = False
-                break
-            combined *= r
-        if not all_positive:
+    depths = dict.fromkeys(d for d, _ in (*base, *ego) if not cap or d <= cap)
+    result = [(floor, 0)] if floor else []
+    for depth in sorted(list(depths)[:DROP_ALLOC_MAX]):
+        if depth < floor or len(result) == DROP_ALLOC_MAX:
             continue
-        if combined != prev_rarity:
-            result.append((d, combined))
-            prev_rarity = combined
-
+        base_weight = rarity_from_schedule_py(base, depth)
+        ego_weight = rarity_from_schedule_py(ego, depth)
+        weight = (base_weight * ego_weight + 99) // 100
+        if not result or result[-1][1] != weight:
+            result.append((depth, min(weight, 255)))
+    if cap and len(result) < DROP_ALLOC_MAX:
+        result.append((cap, 0))
     return result
 
 
-def compute_combined_rarity_schedule(base_pairs, ego_pairs_list, sched_min):
-    """Compute rarity schedule for an ego item using the C formula: (base * ego) / 100.
-
-    Mirrors combine_allocations() from drop-system-catalog.c which applies:
-        combined = (base_r * ego_r) / 100
-    for each ego schedule in sequence (applied left-to-right for dual egos).
-
-    base_pairs: [(depth, rarity), ...] from the base item's A: schedule.
-    ego_pairs_list: list of ([(depth, rarity), ...], fallback_rarity) tuples, one per ego.
-    sched_min: minimum depth to include.
-
-    Returns [(depth, combined_rarity), ...] with consecutive identical rarities merged.
-    """
-    all_depths = set([sched_min])
-    for d, _ in base_pairs:
-        if d >= sched_min:
-            all_depths.add(d)
-    for ego_pairs, _ in ego_pairs_list:
-        for d, _ in ego_pairs:
-            if d >= sched_min:
-                all_depths.add(d)
-
-    result = []
-    prev_rarity = None
-    for d in sorted(all_depths):
-        combined = rarity_from_schedule_py(base_pairs, d, 1)
-        if combined <= 0:
-            continue
-        for ego_pairs, ego_fallback in ego_pairs_list:
-            ego_r = rarity_from_schedule_py(ego_pairs, d, ego_fallback)
-            if ego_r <= 0:
-                combined = 0
-                break
-            prev = combined
-            combined = (combined * ego_r + 99) // 100
-        if combined <= 0:
-            continue
-        if combined != prev_rarity:
-            result.append((d, combined))
-            prev_rarity = combined
-
-    return result
+def adjust_base_affix_allocations(alloc_pairs, more_special, less_special):
+    """Apply the base modifier once, preserving existing zero markers."""
+    adjusted = []
+    for depth, weight in alloc_pairs:
+        if weight > 0 and more_special:
+            weight = min(weight + 20, 255)
+        if weight > 0 and less_special:
+            weight = max(weight - 20, 0)
+        adjusted.append((depth, weight))
+    return adjusted
 
 
-def _more_special_bonus(rarity_percent):
-    """Apply MORE_SPECIAL rarity bonus: +20 flat tier, capped at 255 (mirrors C)."""
-    if rarity_percent <= 0:
-        return 0
-    return min(rarity_percent + 20, 255)
-
-
-def _apply_more_special_to_allocs(alloc_pairs):
-    """Return a new alloc list with each rarity boosted by MORE_SPECIAL factor."""
-    return [(d, _more_special_bonus(r)) for d, r in alloc_pairs]
-
-
-def _less_special_penalty(rarity_percent):
-    """Apply LESS_SPECIAL rarity penalty: -20 flat tier, floored at 0 (mirrors C)."""
-    if rarity_percent <= 0:
-        return 0
-    return max(rarity_percent - 20, 0)
-
-
-def _apply_less_special_to_allocs(alloc_pairs):
-    """Return a new alloc list with each rarity reduced by LESS_SPECIAL factor."""
-    return [(d, _less_special_penalty(r)) for d, r in alloc_pairs]
+def _effective_affix_schedule(base_obj, *egos):
+    base_depth = max(base_obj.get('level', 1), 1)
+    base = sorted(base_obj.get('alloc_pairs', []) or [(base_depth, 1)],
+                  key=lambda pair: pair[0])
+    flags = base_obj.get('flags', [])
+    base = adjust_base_affix_allocations(base, 'MORE_SPECIAL' in flags, 'LESS_SPECIAL' in flags)
+    min_depth = schedule_min_depth_py(base, base_depth)
+    caps = []
+    schedule = base
+    for ego in egos:
+        ego_depth = max(ego.get('depth', 0), 1)
+        ego_rarity = max(ego.get('rarity', 0), 1)
+        allocs = sorted(ego.get('alloc_pairs', []) or [(ego_depth, ego_rarity)],
+                        key=lambda pair: pair[0])
+        min_depth = max(min_depth, schedule_min_depth_py(allocs, ego_depth))
+        caps.append(ego.get('max_level', 0))
+        schedule = combine_affix_allocations(schedule, allocs)
+    caps.append(schedule_max_depth_cap_py(schedule))
+    max_depth = min((c for c in caps if c > 0), default=0)
+    return min_depth, schedule or [(min_depth, 0)], max_depth
 
 
 def effective_special_schedule(base_obj, special):
-    """Return (first_positive_depth, full_schedule, max_depth) for a base+ego combination.
-
-    Uses the C formula: combined = (base_rarity * ego_rarity) / 100.
-    Ego fallback rarity defaults to 100 (matching C: ego default = no modification).
-    max_depth: 0 = no cap, >0 = depth beyond which item does not appear.
-    """
-    base_allocs = base_obj.get('alloc_pairs', [])
-    ego_allocs = special.get('alloc_pairs', [])
-
-    base_fallback = max(base_obj.get('level', 1), 1)
-    ego_fb_depth = special.get('depth', 0)
-    # C: ego default rarity is e_ptr->rarity if > 0, else 100 (100 = no modification to base)
-    ego_fb_rarity = special.get('rarity', 0) or 100
-
-    base_eff = base_allocs if base_allocs else [(base_fallback, 1)]
-    ego_eff = ego_allocs if ego_allocs else [(max(ego_fb_depth, 1), ego_fb_rarity)]
-
-    # MORE_SPECIAL: boost BASE item rarity by +20 (one tier) when generating ego combinations.
-    # e.g. Dagger (85) -> 100, putting it in the same weight group as Spear/Shortsword.
-    if 'MORE_SPECIAL' in base_obj.get('flags', []):
-        base_eff = _apply_more_special_to_allocs(base_eff)
-
-    # LESS_SPECIAL: reduce BASE item rarity by -20 (one tier) when generating ego combinations.
-    if 'LESS_SPECIAL' in base_obj.get('flags', []):
-        base_eff = _apply_less_special_to_allocs(base_eff)
-
-    # max_depth: take the stricter (smaller) of the two caps; 0 means no cap
-    base_cap = max(schedule_max_depth_cap_py(base_eff), 0)
-    ego_cap  = max(schedule_max_depth_cap_py(ego_eff),  0)
-    # Also honour the ego's hard max_level field (e_ptr->max_level in C)
-    ego_max_level = special.get('max_level', 0) or 0
-    caps = [c for c in [base_cap, ego_cap, ego_max_level] if c > 0]
-    max_depth = min(caps) if caps else 0
-
-    sched_min = max(
-        schedule_min_depth_py(base_eff, base_fallback),
-        schedule_min_depth_py(ego_eff, max(ego_fb_depth, 1)),
-        1,
-    )
-    schedule = compute_combined_rarity_schedule(base_eff, [(ego_eff, ego_fb_rarity)], sched_min)
-    if not schedule:
-        schedule = [(sched_min, 0)]
-    return schedule[0][0], schedule, max_depth
+    return _effective_affix_schedule(base_obj, special)
 
 
 def effective_dual_ego_schedule(base_obj, prefix, suffix):
-    """Return (first_positive_depth, full_schedule, max_depth) for a base+prefix+suffix.
-
-    Applies C combine_allocations() twice:
-        tmp   = combine(base, prefix)   -> (base * prefix) / 100
-        final = combine(tmp, suffix)    -> (tmp * suffix) / 100
-    Ego fallback rarities default to 100 (matching C code).
-    max_depth: stricter of any depth caps across the three components.
-    """
-    base_allocs   = base_obj.get('alloc_pairs', [])
-    prefix_allocs = prefix.get('alloc_pairs', [])
-    suffix_allocs = suffix.get('alloc_pairs', [])
-
-    b_fb   = max(base_obj.get('level', 1), 1)
-    p_fb_d = max(prefix.get('depth', 0), 1)
-    # C: ego default rarity 100 when unset (no modification)
-    p_fb_r = prefix.get('rarity', 0) or 100
-    s_fb_d = max(suffix.get('depth', 0), 1)
-    s_fb_r = suffix.get('rarity', 0) or 100
-
-    base_eff   = base_allocs   if base_allocs   else [(b_fb,   1)]
-    prefix_eff = prefix_allocs if prefix_allocs else [(p_fb_d, p_fb_r)]
-    suffix_eff = suffix_allocs if suffix_allocs else [(s_fb_d, s_fb_r)]
-
-    # MORE_SPECIAL: boost BASE item rarity by +20 (one tier) when generating ego combinations.
-    if 'MORE_SPECIAL' in base_obj.get('flags', []):
-        base_eff = _apply_more_special_to_allocs(base_eff)
-
-    # LESS_SPECIAL: reduce BASE item rarity by -20 (one tier) when generating ego combinations.
-    if 'LESS_SPECIAL' in base_obj.get('flags', []):
-        base_eff = _apply_less_special_to_allocs(base_eff)
-
-    # max_depth: strictest cap across base and both egos
-    base_cap   = max(schedule_max_depth_cap_py(base_eff),   0)
-    prefix_cap = max(schedule_max_depth_cap_py(prefix_eff), 0)
-    suffix_cap = max(schedule_max_depth_cap_py(suffix_eff), 0)
-    prefix_max_level = prefix.get('max_level', 0) or 0
-    suffix_max_level = suffix.get('max_level', 0) or 0
-    caps = [c for c in [base_cap, prefix_cap, suffix_cap,
-                         prefix_max_level, suffix_max_level] if c > 0]
-    max_depth = min(caps) if caps else 0
-
-    sched_min = max(
-        schedule_min_depth_py(base_eff,   b_fb),
-        schedule_min_depth_py(prefix_eff, p_fb_d),
-        schedule_min_depth_py(suffix_eff, s_fb_d),
-        1,
-    )
-    # Apply prefix, then suffix (matching C build_ego_combo_variants double combine)
-    schedule = compute_combined_rarity_schedule(
-        base_eff, [(prefix_eff, p_fb_r), (suffix_eff, s_fb_r)], sched_min
-    )
-    if not schedule:
-        schedule = [(sched_min, 0)]
-    return schedule[0][0], schedule, max_depth
+    return _effective_affix_schedule(base_obj, prefix, suffix)
 
 
 def get_base_level(tval, sval):
@@ -1311,6 +1195,37 @@ def smithing_step_from_ego_bonus_py(bonus):
     return 1 if bonus > 0 else -1
 
 
+def ego_combat_bonus_range(bonus):
+    """Return the signed range contributed by a C: combat field."""
+    step = smithing_step_from_ego_bonus_py(bonus)
+    return min(bonus, step), max(bonus, step)
+
+
+def normalize_damage_dice(base_dd, dd, ds):
+    """Mirror the affix application clamp on damage dice."""
+    if base_dd > 0:
+        return max(1, dd - max(0, 1 - ds)), max(1, ds)
+    return dd, ds
+
+
+def ego_combat_stat_variants(obj, *egos):
+    ranges = []
+    for stat, bonus_key in (('att', 'max_att'), ('ds', 'to_ds'), ('evn', 'max_evn'),
+                            ('ps', 'to_ps'), ('dd', 'to_dd'), ('pd', 'to_pd')):
+        low = obj[stat]
+        high = get_base_pd_max(obj) if stat == 'pd' else obj.get(f'max_{stat}', low)
+        for ego in egos:
+            bonus_low, bonus_high = ego_combat_bonus_range(ego[bonus_key])
+            low += bonus_low
+            high += bonus_high
+        if stat in ('ds', 'ps', 'dd', 'pd'):
+            low, high = max(0, low), max(0, high)
+        ranges.append(range(min(low, high), high + 1))
+    for att, ds, evn, ps, dd, pd in product(*ranges):
+        dd, ds = normalize_damage_dice(obj['dd'], dd, ds)
+        yield att, ds, evn, ps, dd, pd
+
+
 def parse_object_file(filepath):
     """Parse object.txt to get all base item kinds with their stats."""
     objects = []
@@ -1351,6 +1266,7 @@ def parse_object_file(filepath):
                     'weight': 0,
                     'alloc_pairs': [],
                     'flags': [],
+                    'ability_list': [],
                     'bonus_overrides': {},
                 }
             
@@ -1425,6 +1341,12 @@ def parse_object_file(filepath):
             elif line.startswith('M:') and current:
                 token, value = line[2:].split(':', 1)
                 current['bonus_overrides'][token.strip()] = int(value)
+
+            elif line.startswith('B:') and current:
+                for pair in line[2:].split(':'):
+                    if '/' in pair:
+                        skill, ability = pair.split('/', 1)
+                        current['ability_list'].append((int(skill), int(ability)))
             
             # Flags
             elif line.startswith('F:') and current:
@@ -1504,56 +1426,15 @@ def generate_special_variants(special, objects):
                 continue
             if has_alignment_conflict(obj.get('flags', []), special.get('flags', [])):
                 continue
+            if ('EVIL_ITEM' in special['flags']
+                    and {'MITHRIL', 'STAR_IRON'}.intersection(obj['flags'])):
+                continue
             
-            # Calculate stat ranges for this special + base combination
-            # (mirrors build_ego_variants() in drop_system.c)
-            att_min = obj['att'] + smithing_step_from_ego_bonus_py(special['max_att'])
-            att_max = obj['max_att'] + special['max_att']
-            ds_min = obj['ds'] + smithing_step_from_ego_bonus_py(special['to_ds'])
-            ds_max = obj['max_ds'] + special['to_ds']
-            evn_min = obj['evn'] + smithing_step_from_ego_bonus_py(special['max_evn'])
-            evn_max = obj['max_evn'] + special['max_evn']
-            ps_min = obj['ps'] + smithing_step_from_ego_bonus_py(special['to_ps'])
-            ps_max = obj['max_ps'] + special['to_ps']
-            dd_min = obj['dd'] + smithing_step_from_ego_bonus_py(special['to_dd'])
-            dd_max = obj['dd'] + special['to_dd']
-            pd_min = obj['pd'] + smithing_step_from_ego_bonus_py(special['to_pd'])
-            pd_max = get_base_pd_max(obj) + special['to_pd']
-            
-            if ds_min < 0:
-                ds_min = 0
-            if ds_max < 0:
-                ds_max = 0
-            if dd_min < 0:
-                dd_min = 0
-            if dd_max < 0:
-                dd_max = 0
-            if pd_min < 0:
-                pd_min = 0
-            if pd_max < 0:
-                pd_max = 0
-            if ps_min < 0:
-                ps_min = 0
-            if ps_max < 0:
-                ps_max = 0
-            
-            # Clamp mins to maxs
-            if att_min > att_max:
-                att_min = att_max
-            if ds_min > ds_max:
-                ds_min = ds_max
-            if evn_min > evn_max:
-                evn_min = evn_max
-            if ps_min > ps_max:
-                ps_min = ps_max
-            if dd_min > dd_max:
-                dd_min = dd_max
-            if pd_min > pd_max:
-                pd_min = pd_max
-
             # Compute full rarity schedule, effective depth, and max_depth cap
             eff_depth, eff_schedule, eff_max_depth = effective_special_schedule(obj, special)
-            eff_rarity = eff_schedule[0][1] if eff_schedule else 0
+            if schedule_max_depth_cap_py(eff_schedule) < 0:
+                continue
+            eff_rarity = rarity_from_schedule_py(eff_schedule, eff_depth)
             _is_prefix = special.get('is_prefix', False)
             _obj_name  = clean_obj_name(obj['name'])
             _ego_name  = special['name']
@@ -1561,52 +1442,46 @@ def generate_special_variants(special, objects):
 
             bonus_variants = component_bonus_variants(obj, special)
             combined_flags = component_flags(obj) | component_flags(special)
+            abilities = (obj.get('ability_list', []) + special['ability_list'])[:OBJECT_ABILITY_SLOTS]
             # Generate all combat-stat and component-bonus combinations.
-            for att in range(att_min, att_max + 1):
-                for ds in range(ds_min, ds_max + 1):
-                    for evn in range(evn_min, evn_max + 1):
-                        for ps in range(ps_min, ps_max + 1):
-                            for bonuses in bonus_variants:
-                                pval = bonuses['pval']
-                                for dd in range(dd_min, dd_max + 1):
-                                    for pd in range(pd_min, pd_max + 1):
-                                        variant = {
-                                            'type': 'special',
-                                            'special_idx': special['idx'],
-                                            'k_idx': obj['k_idx'],
-                                            'name': _variant_name,
-                                            'base_name': _obj_name,
-                                            'special_name': _ego_name,
-                                            'is_prefix': _is_prefix,
-                                            'tval': obj['tval'],
-                                            'sval': obj['sval'],
-                                            'att': att,
-                                            'ds': ds,
-                                            'dd': dd,
-                                            'evn': evn,
-                                            'ps': ps,
-                                            'pd': pd,
-                                            'pval': pval,
-                                            'ability_list': special['ability_list'][:],  # Copy ability list
-                                            'flags': sorted(combined_flags),
-                                            'depth': eff_depth,
-                                            'rarity': eff_rarity,
-                                            'rarity_schedule': eff_schedule,
-                                            'max_depth': eff_max_depth,
-                                            # Store base stats for difficulty calculation
-                                            'base_att': obj['att'],
-                                            'base_evn': obj['evn'],
-                                            'base_ds': obj['ds'],
-                                            'base_ps': obj['ps'],
-                                            'base_pd': obj['pd'],
-                                            'base_dd': obj['dd'],
-                                            'base_pval': obj['pval'],
-                                            'base_level': obj['level'],
-                                            'base_weight': obj.get('weight', 0),
-                                            'weight': obj.get('weight', 0),  # Inherit base item weight
-                                        }
-                                        variant.update(bonuses)
-                                        variants.append(variant)
+            for att, ds, evn, ps, dd, pd in ego_combat_stat_variants(obj, special):
+                for bonuses in bonus_variants:
+                    variant = {
+                        'type': 'special',
+                        'special_idx': special['idx'],
+                        'k_idx': obj['k_idx'],
+                        'name': _variant_name,
+                        'base_name': _obj_name,
+                        'special_name': _ego_name,
+                        'is_prefix': _is_prefix,
+                        'tval': obj['tval'],
+                        'sval': obj['sval'],
+                        'att': att,
+                        'ds': ds,
+                        'dd': dd,
+                        'evn': evn,
+                        'ps': ps,
+                        'pd': pd,
+                        'ability_list': abilities,
+                        'flags': sorted(combined_flags),
+                        'depth': eff_depth,
+                        'rarity': eff_rarity,
+                        'rarity_schedule': eff_schedule,
+                        'max_depth': eff_max_depth,
+                        # Store base stats for difficulty calculation
+                        'base_att': obj['att'],
+                        'base_evn': obj['evn'],
+                        'base_ds': obj['ds'],
+                        'base_ps': obj['ps'],
+                        'base_pd': obj['pd'],
+                        'base_dd': obj['dd'],
+                        'base_pval': obj['pval'],
+                        'base_level': obj['level'],
+                        'base_weight': obj.get('weight', 0),
+                        'weight': obj.get('weight', 0),  # Inherit base item weight
+                    }
+                    variant.update(bonuses)
+                    variants.append(variant)
     
     return variants
 
@@ -1636,8 +1511,8 @@ def generate_dual_ego_variants(specials_raw, objects):
             for obj in objects:
                 if 'INSTA_ART' in obj['flags']:
                     continue
-                # Skip supplies and lights (TV_POTION=75, TV_STAFF=70, TV_GEM=56, TV_FOOD=80, TV_FLASK=77)
-                if obj['tval'] in [75, 70, 56, 80, 77, 39]:
+                # The catalog has no affix pairs on these supplies.
+                if obj['tval'] in [75, 55, 56, 80, 77]:
                     continue
 
                 # Check if prefix applies to this base item
@@ -1665,120 +1540,63 @@ def generate_dual_ego_variants(specials_raw, objects):
                     obj.get('flags', []), prefix.get('flags', []), suffix.get('flags', [])
                 ):
                     continue
+                if (('EVIL_ITEM' in prefix['flags'] or 'EVIL_ITEM' in suffix['flags'])
+                        and {'MITHRIL', 'STAR_IRON'}.intersection(obj['flags'])):
+                    continue
 
                 # Compute full rarity schedule for this three-way combination
                 combined_depth, combined_schedule, combined_max_depth = effective_dual_ego_schedule(obj, prefix, suffix)
-                combined_rarity = combined_schedule[0][1] if combined_schedule else 0
+                if schedule_max_depth_cap_py(combined_schedule) < 0:
+                    continue
+                combined_rarity = rarity_from_schedule_py(combined_schedule, combined_depth)
                 _obj_name_d = clean_obj_name(obj['name'])
-
-                # Range math mirrors src/drop_system.c: build_ego_combo_variants().
-                att_min = obj['att'] \
-                    + smithing_step_from_ego_bonus_py(prefix['max_att']) \
-                    + smithing_step_from_ego_bonus_py(suffix['max_att'])
-                att_max = obj['max_att'] + prefix['max_att'] + suffix['max_att']
-                ds_min = obj['ds'] \
-                    + smithing_step_from_ego_bonus_py(prefix['to_ds']) \
-                    + smithing_step_from_ego_bonus_py(suffix['to_ds'])
-                ds_max = obj['max_ds'] + prefix['to_ds'] + suffix['to_ds']
-                evn_min = obj['evn'] \
-                    + smithing_step_from_ego_bonus_py(prefix['max_evn']) \
-                    + smithing_step_from_ego_bonus_py(suffix['max_evn'])
-                evn_max = obj['max_evn'] + prefix['max_evn'] + suffix['max_evn']
-                ps_min = obj['ps'] \
-                    + smithing_step_from_ego_bonus_py(prefix['to_ps']) \
-                    + smithing_step_from_ego_bonus_py(suffix['to_ps'])
-                ps_max = obj['max_ps'] + prefix['to_ps'] + suffix['to_ps']
-                dd_min = obj['dd'] \
-                    + smithing_step_from_ego_bonus_py(prefix['to_dd']) \
-                    + smithing_step_from_ego_bonus_py(suffix['to_dd'])
-                dd_max = obj['dd'] + prefix['to_dd'] + suffix['to_dd']
-                pd_min = obj['pd'] \
-                    + smithing_step_from_ego_bonus_py(prefix['to_pd']) \
-                    + smithing_step_from_ego_bonus_py(suffix['to_pd'])
-                pd_max = get_base_pd_max(obj) + prefix['to_pd'] + suffix['to_pd']
-
-                if ds_min < 0:
-                    ds_min = 0
-                if ds_max < 0:
-                    ds_max = 0
-                if dd_min < 0:
-                    dd_min = 0
-                if dd_max < 0:
-                    dd_max = 0
-                if pd_min < 0:
-                    pd_min = 0
-                if pd_max < 0:
-                    pd_max = 0
-                if ps_min < 0:
-                    ps_min = 0
-                if ps_max < 0:
-                    ps_max = 0
-
-                if att_min > att_max:
-                    att_min = att_max
-                if ds_min > ds_max:
-                    ds_min = ds_max
-                if evn_min > evn_max:
-                    evn_min = evn_max
-                if ps_min > ps_max:
-                    ps_min = ps_max
-                if dd_min > dd_max:
-                    dd_min = dd_max
-                if pd_min > pd_max:
-                    pd_min = pd_max
 
                 # Combined flags and abilities.
                 combined_flags = sorted(component_flags(obj) | component_flags(prefix) | component_flags(suffix))
-                combined_ability_list = prefix['ability_list'][:] + suffix['ability_list'][:]
+                abilities = (obj.get('ability_list', []) + prefix['ability_list']
+                             + suffix['ability_list'])[:OBJECT_ABILITY_SLOTS]
                 bonus_variants = component_bonus_variants(obj, prefix, suffix)
 
-                for att in range(att_min, att_max + 1):
-                    for ds in range(ds_min, ds_max + 1):
-                        for evn in range(evn_min, evn_max + 1):
-                            for ps in range(ps_min, ps_max + 1):
-                                for dd in range(dd_min, dd_max + 1):
-                                    for pd in range(pd_min, pd_max + 1):
-                                        for bonuses in bonus_variants:
-                                            pval = bonuses['pval']
-                                            variant = {
-                                                'type': 'dual_ego',
-                                                'prefix_idx': prefix['idx'],
-                                                'suffix_idx': suffix['idx'],
-                                                'k_idx': obj['k_idx'],
-                                                'name': f"{prefix['name']} {_obj_name_d} {suffix['name']}",
-                                                'base_name': _obj_name_d,
-                                                'prefix_name': prefix['name'],
-                                                'suffix_name': suffix['name'],
-                                                'is_prefix': False,  # dual ego is neither pure prefix nor suffix
-                                                'tval': obj['tval'],
-                                                'sval': obj['sval'],
-                                                'att': att,
-                                                'ds': ds,
-                                                'dd': dd,
-                                                'evn': evn,
-                                                'ps': ps,
-                                                'pd': pd,
-                                                'pval': pval,
-                                                'ability_list': combined_ability_list,
-                                                'flags': combined_flags,
-                                                'depth': combined_depth,
-                                                'rarity': combined_rarity,
-                                                'rarity_schedule': combined_schedule,
-                                                'max_depth': combined_max_depth,
-                                                # Store base stats for difficulty calculation
-                                                'base_att': obj['att'],
-                                                'base_evn': obj['evn'],
-                                                'base_ds': obj['ds'],
-                                                'base_ps': obj['ps'],
-                                                'base_pd': obj['pd'],
-                                                'base_dd': obj['dd'],
-                                                'base_pval': obj['pval'],
-                                                'base_level': obj['level'],
-                                                'base_weight': obj.get('weight', 0),
-                                                'weight': obj.get('weight', 0),  # Inherit base item weight
-                                            }
-                                            variant.update(bonuses)
-                                            variants.append(variant)
+                for att, ds, evn, ps, dd, pd in ego_combat_stat_variants(obj, prefix, suffix):
+                    for bonuses in bonus_variants:
+                        variant = {
+                            'type': 'dual_ego',
+                            'prefix_idx': prefix['idx'],
+                            'suffix_idx': suffix['idx'],
+                            'k_idx': obj['k_idx'],
+                            'name': f"{prefix['name']} {_obj_name_d} {suffix['name']}",
+                            'base_name': _obj_name_d,
+                            'prefix_name': prefix['name'],
+                            'suffix_name': suffix['name'],
+                            'is_prefix': False,  # dual ego is neither pure prefix nor suffix
+                            'tval': obj['tval'],
+                            'sval': obj['sval'],
+                            'att': att,
+                            'ds': ds,
+                            'dd': dd,
+                            'evn': evn,
+                            'ps': ps,
+                            'pd': pd,
+                            'ability_list': abilities,
+                            'flags': combined_flags,
+                            'depth': combined_depth,
+                            'rarity': combined_rarity,
+                            'rarity_schedule': combined_schedule,
+                            'max_depth': combined_max_depth,
+                            # Store base stats for difficulty calculation
+                            'base_att': obj['att'],
+                            'base_evn': obj['evn'],
+                            'base_ds': obj['ds'],
+                            'base_ps': obj['ps'],
+                            'base_pd': obj['pd'],
+                            'base_dd': obj['dd'],
+                            'base_pval': obj['pval'],
+                            'base_level': obj['level'],
+                            'base_weight': obj.get('weight', 0),
+                            'weight': obj.get('weight', 0),  # Inherit base item weight
+                        }
+                        variant.update(bonuses)
+                        variants.append(variant)
 
     return variants
 
@@ -1840,12 +1658,12 @@ def generate_normal_variants(objects):
         if 'INSTA_ART' in obj['flags']:
             continue
         # Skip supplies (no smithing variants)
-        # TV_POTION=75, TV_STAFF=70, TV_GEM=56, TV_FOOD=80, TV_FLASK=77
-        if obj['tval'] in [75, 70, 56, 80, 77]:
+        # TV_POTION=75, TV_STAFF=55, TV_GEM=56, TV_FOOD=80, TV_FLASK=77
+        if obj['tval'] in [75, 55, 56, 80, 77]:
             continue
         
-        # Skip lights (handled as normal variants via light category logic)
-        if obj['tval'] == 39:  # Light
+        if (obj['tval'] == 39 and obj['sval'] not in (8, 9)
+                and not {'NOBLE_ITEM', 'EVIL_ITEM'}.intersection(obj['flags'])):
             continue
             
         # Set up smithing caps based on item type
@@ -1863,17 +1681,15 @@ def generate_normal_variants(objects):
         dd_max = obj['dd']
         
         # Compute effective depth, full rarity schedule, and max-depth cap
-        _base_allocs = obj.get('alloc_pairs', []) or [(max(obj['level'], 1), 1)]
-        _base_sched_min = max(schedule_min_depth_py(_base_allocs, max(obj['level'], 1)), 1)
-        _norm_schedule = compute_rarity_schedule([(_base_allocs, 1)], _base_sched_min)
-        if not _norm_schedule:
-            _norm_schedule = [(max(obj['level'], 1), 1)]
-        _eff_depth  = _norm_schedule[0][0]
-        _eff_rarity = _norm_schedule[0][1]
+        fallback_depth = max(obj['level'], 1)
+        _norm_schedule = sorted(obj.get('alloc_pairs', []) or [(fallback_depth, 1)],
+                                key=lambda pair: pair[0])
+        _max_depth = schedule_max_depth_cap_py(_norm_schedule)
+        if _max_depth < 0:
+            continue
+        _eff_depth = schedule_min_depth_py(_norm_schedule, fallback_depth)
+        _eff_rarity = rarity_from_schedule_py(_norm_schedule, _eff_depth)
         _obj_name   = clean_obj_name(obj['name'])
-        # max_depth: 0 = no cap, >0 = hard cap from A:.../0 trailing marker
-        _max_depth_cap = schedule_max_depth_cap_py(_base_allocs)
-        _max_depth = max(_max_depth_cap, 0)  # -1 (never) treated as 0; filter by weight instead
         bonus_variants = component_bonus_variants(obj)
 
         # Generate all combinations
@@ -1898,7 +1714,7 @@ def generate_normal_variants(objects):
                                         'ps': ps,
                                         'pd': pd,
                                         'pval': pval,
-                                        'ability_list': [],
+                                        'ability_list': obj.get('ability_list', []),
                                         'flags': sorted(component_flags(obj)),
                                         'depth': _eff_depth,
                                         'rarity': _eff_rarity,

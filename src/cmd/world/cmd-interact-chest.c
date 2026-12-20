@@ -1444,13 +1444,13 @@ cptr hint_message_value(cptr value)
     int low, high;
     if (!value || !*value) return "";
     if (sscanf(value, "a short way (less than %d squares)", &low) == 1)
-        return format(ui_text("a short way (less than %d squares)"), low);
+        return format(ui_distance_format("a short way (less than %d squares)", low), low);
     if (sscanf(value, "some distance (%d to %d squares)", &low, &high) == 2)
-        return format(ui_text("some distance (%d to %d squares)"), low, high);
+        return format(ui_distance_format("some distance (%d to %d squares)", high), low, high);
     if (sscanf(value, "a long way (%d to %d squares)", &low, &high) == 2)
-        return format(ui_text("a long way (%d to %d squares)"), low, high);
+        return format(ui_distance_format("a long way (%d to %d squares)", high), low, high);
     if (sscanf(value, "a very long way (more than %d squares)", &low) == 1)
-        return format(ui_text("a very long way (more than %d squares)"), low);
+        return format(ui_distance_format("a very long way (more than %d squares)", low), low);
 
     /* Initial articles can be capitalized by {SITE_CAP} and {ART_CAP}. */
     char normalized[256];
@@ -1460,7 +1460,10 @@ cptr hint_message_value(cptr value)
         return format(ui_text("a cache within %s"), ui_text(value + strlen("a cache within ")));
     /* A clue needs the nominative form. The same item can be the object
      * of an equip prompt or a prisoner's request in the general UI. */
-    if (prefix(normalized, "a ") || prefix(normalized, "an "))
+    /* A bearing after a distance may differ from where a noise is heard.
+     * Romanian also supplies articles for bare creature and stair labels. */
+    if (prefix(normalized, "a ") || prefix(normalized, "an ")
+        || prefix(normalized, "to the ") || streq(ui_language(), "ro"))
     {
         cptr noun = ui_story_text(normalized);
         /* An English Emberfall substitution alone is not a translated noun.
@@ -4832,7 +4835,7 @@ void do_cmd_search_skeleton(int y, int x, s16b o_idx)
                 msg_format("You gather up %d arrows.", i_ptr->number);
             }
 
-            object_desc(o_name, sizeof(o_name), i_ptr, true, 0);
+            object_desc_log_phrase(o_name, sizeof(o_name), i_ptr, true, 0);
 
             if (auto_carry_food)
             {

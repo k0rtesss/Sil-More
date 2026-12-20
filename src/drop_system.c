@@ -1,5 +1,6 @@
 #include "angband.h"
 #include "externs.h"
+#include "object/object-affix.h"
 #include "object/object-difficulty.h"
 #include "mem/alloc.h"
 #include "fs/path.h"
@@ -48,7 +49,7 @@ typedef struct
     byte num_allocations; /* number of depth/rarity allocation pairs */
     byte alloc_depth[DROP_ALLOC_MAX]; /* depth thresholds where rarity changes */
     byte alloc_rarity[DROP_ALLOC_MAX]; /* rarity value from this depth onward (0 allowed) */
-    bool noble; /* NOBLE_ITEM flag: only drops from vault *&!~ tokens and chest contents */
+    bool noble; /* NOBLE_ITEM flag: restricted by the requesting loot source */
     bool evil; /* EVIL_ITEM alignment flag used for ego/chest composition rules */
 } drop_entry;
 
@@ -61,13 +62,6 @@ static size_t g_drop_category_offsets[DROP_CAT_MAX + 1];
 static int ego_s8(byte v)
 {
     return (int)(int8_t)v;
-}
-
-static int smithing_step_from_ego_bonus(int bonus)
-{
-    if (bonus == 0)
-        return 0;
-    return (bonus > 0) ? 1 : -1;
 }
 
 static bool drop_kind_is_protection_amulet(const object_kind* k_ptr)
@@ -102,7 +96,7 @@ static bool drop_object_is_damaged(const object_type* o_ptr)
 
 static const char* DROP_RAW_FILE = "drops";
 static const u32b DROP_RAW_MAGIC = 0x44525053; /* 'DRPS' */
-static const u32b DROP_RAW_VERSION = 26;
+static const u32b DROP_RAW_VERSION = 27;
 static const int DROP_MIN_DIFFICULTY = -15;
 
 typedef struct
@@ -210,7 +204,7 @@ static drop_category drop_category_for_kind(const object_kind* k_ptr)
     case TV_AMULET:
         return DROP_CAT_JEWELRY;
     case TV_LIGHT:
-        /* All non-Fëanorian light sources are treated as supply. */
+        /* Aligned lights move to jewelry once the final flags are known. */
         if (k_ptr->sval == SV_LIGHT_FEANORIAN || k_ptr->sval == SV_LIGHT_SILMARIL)
             return DROP_CAT_JEWELRY;
         if (k_ptr->sval == SV_LIGHT_TORCH || k_ptr->sval == SV_LIGHT_MALLORN
@@ -754,13 +748,6 @@ static void add_drop_entry(const object_type* proto, drop_category cat,
     if (group_kind == DROP_GROUP_ARTIFACT && k_ptr->tval == TV_DIGGING)
         cat = DROP_CAT_WEAPON;
 
-    /* Special case: Lesser Jewel of Grace stays in jewelry */
-    if (k_ptr->tval == TV_LIGHT && k_ptr->sval == SV_LIGHT_LESSER_JEWEL
-        && object_has_ego_idx(proto, EGO_GRACE))
-    {
-        cat = DROP_CAT_JEWELRY;
-    }
-
     drop_alignment alignment = DROP_ALIGNMENT_STANDARD;
 
     if (!merge_drop_alignment_from_flags4(&alignment, k_ptr->flags4))
@@ -787,6 +774,11 @@ static void add_drop_entry(const object_type* proto, drop_category cat,
         if (!merge_drop_alignment_from_flags4(&alignment, a_info[group_id].flags4))
             return;
     }
+
+    /* Ordinary supply rolls reject aligned items. Use the same quality
+     * pool as other magical lights, without changing how they are carried. */
+    if (k_ptr->tval == TV_LIGHT && alignment != DROP_ALIGNMENT_STANDARD)
+        cat = DROP_CAT_JEWELRY;
 
     if (g_drop_count + 1 > g_drop_capacity)
     {
@@ -829,7 +821,7 @@ static void add_drop_entry(const object_type* proto, drop_category cat,
 }
 
 /* Apply ego flag data (abilities and curses) without randomness */
-static void apply_ego_static(object_type* o_ptr, ego_item_type* e_ptr)
+static void apply_ego_static(object_type* o_ptr, const ego_item_type* e_ptr)
 {
     // abilities
     for (int i = 0; i < e_ptr->abilities && o_ptr->abilities < (int)N_ELEMENTS(o_ptr->skilltype); i++)
@@ -1059,14 +1051,8 @@ static void build_normal_variants(int k_idx)
     if (rarity_cap_depth > 0 && (max_depth == 0 || rarity_cap_depth < max_depth))
         max_depth = rarity_cap_depth;
 
-    drop_group_kind group_kind = (cat == DROP_CAT_JEWELRY) ? DROP_GROUP_EGO : DROP_GROUP_NORMAL;
-
-    /* Normal arrows start in the weapon category so ego arrows remain
-     * weapons, but ordinary arrow variants are later overridden to supply
-     * by add_drop_entry().  Include them here so their rarity scaling is
-     * applied before that category override. */
-    if (cat == DROP_CAT_SUPPLY
-        || (k_ptr->tval == TV_ARROW && group_kind == DROP_GROUP_NORMAL))
+    /* Plain arrows become supplies after their rarity scaling. */
+    if (cat == DROP_CAT_SUPPLY || k_ptr->tval == TV_ARROW)
     {
         if (k_ptr->tval == TV_ARROW)
         {
@@ -1141,7 +1127,9 @@ static void build_normal_variants(int k_idx)
 
                             if (delta != 0)
                                 object_apply_pval_delta_with_mask(&v, kind_pval_mask, delta);
-                            add_drop_entry(&v, cat, group_kind, k_idx,
+                            /* Kind IDs and affix IDs occupy distinct namespaces,
+                             * including rings, amulets and lights. */
+                            add_drop_entry(&v, cat, DROP_GROUP_NORMAL, k_idx,
                                 min_depth, max_depth,
                                 alloc_depths, alloc_rarities, num_allocations);
                         }
@@ -1152,530 +1140,194 @@ static void build_normal_variants(int k_idx)
     }
 }
 
-/* Build variants for ego items over applicable base kinds. */
+typedef struct
+{
+    int low;
+    int high;
+} drop_range;
+
+static void extend_drop_range(drop_range* range, byte encoded)
+{
+    int bonus = ego_s8(encoded);
+    range->low += ego_bonus_min(bonus);
+    range->high += ego_bonus_max(bonus);
+}
+
+/* Both single and paired affixes start with the same adjusted base
+ * schedule. Each affix then scales it once, in prefix/suffix order. */
+static void build_affixed_kind(int k_idx, int prefix_idx, int suffix_idx)
+{
+    const object_kind* k_ptr = &k_info[k_idx];
+    if (k_ptr->flags3 & TR3_INSTA_ART)
+        return;
+
+    drop_category cat = drop_category_for_kind(k_ptr);
+    if (cat == DROP_CAT_MAX)
+        return;
+
+    const ego_item_type* egos[2] = { prefix_idx ? &e_info[prefix_idx] : NULL,
+        suffix_idx ? &e_info[suffix_idx] : NULL };
+    int group_id = prefix_idx && suffix_idx
+        ? ego_combo_group_id(prefix_idx, suffix_idx)
+        : prefix_idx + suffix_idx;
+
+    byte depths[DROP_ALLOC_MAX], rarities[DROP_ALLOC_MAX];
+    int count = collect_kind_allocations(k_ptr, depths, rarities);
+    int fallback = min_locale_depth(k_ptr);
+    if (!count)
+    {
+        depths[0] = (byte)fallback;
+        rarities[0] = 1;
+        count = 1;
+    }
+    for (int i = 0; i < count; ++i)
+    {
+        if (k_ptr->flags3 & TR3_MORE_SPECIAL)
+            rarities[i] = (byte)more_special_rarity_bonus(rarities[i]);
+        if (k_ptr->flags4 & TR4_LESS_SPECIAL)
+            rarities[i] = (byte)less_special_rarity_penalty(rarities[i]);
+    }
+
+    int min_depth = schedule_min_depth(depths, rarities, count, fallback);
+    int max_depth = max_locale_depth(k_ptr);
+    drop_range att = { k_ptr->att, k_ptr->max_att };
+    drop_range evn = { k_ptr->evn, k_ptr->max_evn };
+    drop_range dd = { k_ptr->dd, k_ptr->dd };
+    drop_range ds = { k_ptr->ds, k_ptr->max_ds };
+    drop_range pd = { drop_kind_base_pd_min(k_ptr), drop_kind_base_pd_max(k_ptr) };
+    drop_range ps = { k_ptr->ps, k_ptr->max_ps };
+    drop_range pv[2] = { { 0, 0 }, { 0, 0 } };
+    u32b kind_mask = object_kind_pval_flags1(k_ptr);
+    u32b item_mask = kind_mask;
+    u32b ego_masks[2] = { 0, 0 };
+
+    for (int i = 0; i < (int)N_ELEMENTS(egos); ++i)
+    {
+        const ego_item_type* e_ptr = egos[i];
+        if (!e_ptr)
+            continue;
+        if ((k_ptr->flags3 & (TR3_MITHRIL | TR3_STAR_IRON))
+            && (e_ptr->flags4 & TR4_EVIL_ITEM))
+            return;
+
+        int level = MAX(1, e_ptr->level);
+        byte ego_depths[DROP_ALLOC_MAX], ego_rarities[DROP_ALLOC_MAX];
+        int n = collect_ego_allocations(e_ptr, ego_depths, ego_rarities);
+        if (!n)
+        {
+            ego_depths[0] = (byte)level;
+            ego_rarities[0] = MAX(1, e_ptr->rarity);
+            n = 1;
+        }
+
+        int ego_min = schedule_min_depth(ego_depths, ego_rarities, n, level);
+        min_depth = MAX(min_depth, ego_min);
+        if (e_ptr->max_level && (!max_depth || e_ptr->max_level < max_depth))
+            max_depth = e_ptr->max_level;
+
+        byte next_depths[DROP_ALLOC_MAX], next_rarities[DROP_ALLOC_MAX];
+        count = combine_allocations(depths, rarities, count,
+            ego_depths, ego_rarities, n, next_depths, next_rarities);
+        if (!count)
+            return;
+        memcpy(depths, next_depths, count * sizeof(*depths));
+        memcpy(rarities, next_rarities, count * sizeof(*rarities));
+
+        extend_drop_range(&att, e_ptr->max_att);
+        extend_drop_range(&evn, e_ptr->max_evn);
+        extend_drop_range(&dd, e_ptr->to_dd);
+        extend_drop_range(&ds, e_ptr->to_ds);
+        extend_drop_range(&pd, e_ptr->to_pd);
+        extend_drop_range(&ps, e_ptr->to_ps);
+        pv[i] = (drop_range){ e_ptr->min_pval, e_ptr->max_pval };
+        ego_masks[i] = ego_item_pval_flags1(e_ptr);
+        item_mask |= ego_masks[i];
+    }
+
+    int cap = schedule_max_depth_cap(depths, rarities, count);
+    if (cap < 0)
+        return;
+    if (cap && (!max_depth || cap < max_depth))
+        max_depth = cap;
+
+    object_type base;
+    object_prep(&base, k_idx);
+    base.weight = k_ptr->weight;
+    object_set_ego_prefix(&base, prefix_idx);
+    object_set_ego_suffix(&base, suffix_idx);
+    for (int i = 0; i < (int)N_ELEMENTS(egos); ++i)
+        if (egos[i])
+            apply_ego_static(&base, egos[i]);
+
+    /* Keep the established stat order. Damage and protection fields are
+     * unsigned, including zero sides on unarmoured and damaged items. */
+    int pv_max = MAX(k_ptr->pval, k_ptr->max_pval);
+    bool keep_kind_pval = object_pval_uses_component(item_mask, kind_mask);
+    for (int a = att.low; a <= att.high; ++a)
+    for (int d = MAX(0, ds.low); d <= MAX(0, ds.high); ++d)
+    for (int e = evn.low; e <= evn.high; ++e)
+    for (int p = MAX(0, ps.low); p <= MAX(0, ps.high); ++p)
+    for (int k = k_ptr->pval; k <= pv_max; ++k)
+    for (int pre = pv[0].low; pre <= pv[0].high; ++pre)
+    for (int post = pv[1].low; post <= pv[1].high; ++post)
+    for (int damage = MAX(0, dd.low); damage <= MAX(0, dd.high); ++damage)
+    for (int protection = MAX(0, pd.low); protection <= MAX(0, pd.high); ++protection)
+    {
+        object_type v = base;
+        v.att = a;
+        v.ds = d;
+        v.evn = e;
+        v.ps = p;
+        v.dd = damage;
+        v.pd = protection;
+        object_normalize_damage_dice(&v, k_ptr);
+
+        v.pval = keep_kind_pval ? k : 0;
+        object_apply_pval_delta_with_mask(&v, kind_mask, k - base.pval);
+        object_apply_affix_pval(&v, item_mask, ego_masks[0], pre);
+        object_apply_affix_pval(&v, item_mask, ego_masks[1], post);
+        add_drop_entry_with_bonus_ranges(&v, cat, DROP_GROUP_EGO, group_id,
+            min_depth, max_depth, depths, rarities, count, egos[0], egos[1]);
+    }
+}
+
 static void build_ego_variants(int e_idx)
 {
-    ego_item_type* e_ptr = &e_info[e_idx];
+    const ego_item_type* e_ptr = &e_info[e_idx];
     if (!e_ptr->tval[0])
         return;
 
-    const char* ego_name = e_name + e_ptr->name;
-    bool is_prefix = ego_name_is_prefix(ego_name);
-
-    for (int t = 0; t < EGO_TVALS_MAX; t++)
+    bool is_prefix = ego_name_is_prefix(e_name + e_ptr->name);
+    /* Preserve template target order for the single-affix catalog. */
+    for (int t = 0; t < EGO_TVALS_MAX; ++t)
     {
         if (!e_ptr->tval[t])
             continue;
-        for (int k_idx = 1; k_idx < z_info->k_max; k_idx++)
+        for (int k = 1; k < z_info->k_max; ++k)
         {
-            object_kind* k_ptr = &k_info[k_idx];
-            if (k_ptr->tval != e_ptr->tval[t])
-                continue;
-            if (k_ptr->sval < e_ptr->min_sval[t] || k_ptr->sval > e_ptr->max_sval[t])
-                continue;
-            if (k_ptr->flags3 & TR3_INSTA_ART)
-                continue;
-            if ((k_ptr->flags3 & (TR3_MITHRIL | TR3_STAR_IRON))
-                && (e_ptr->flags4 & TR4_EVIL_ITEM))
-                continue;
-
-            drop_category cat = drop_category_for_kind(k_ptr);
-            if (cat == DROP_CAT_MAX)
-                continue;
-
-            object_type base;
-            object_prep(&base, k_idx);
-            base.weight = k_ptr->weight;
-            if (is_prefix)
-                object_set_ego_prefix(&base, e_idx);
-            else
-                object_set_ego_suffix(&base, e_idx);
-            apply_ego_static(&base, e_ptr);
-
-            /* Ego items: use ego W: depth for min_depth (for difficulty penalty) */
-            int ego_fallback_depth = (e_ptr->level > 0) ? e_ptr->level : 1;
-            int max_depth = (e_ptr->max_level > 0) ? e_ptr->max_level
-                                                   : max_locale_depth(k_ptr);
-
-            byte base_depths[DROP_ALLOC_MAX];
-            byte base_rarities[DROP_ALLOC_MAX];
-            int base_allocs = collect_kind_allocations(k_ptr, base_depths, base_rarities);
-            int base_fallback_depth = min_locale_depth(k_ptr);
-            if (base_fallback_depth <= 0)
-                base_fallback_depth = 1;
-            if (base_allocs == 0)
-            {
-                base_depths[0] = (byte)base_fallback_depth;
-                base_rarities[0] = 1;
-                base_allocs = 1;
-            }
-
-            byte ego_depths[DROP_ALLOC_MAX];
-            byte ego_rarities[DROP_ALLOC_MAX];
-            int ego_allocs = collect_ego_allocations(e_ptr, ego_depths, ego_rarities);
-            int ego_default_rarity = (e_ptr->rarity > 0) ? e_ptr->rarity : 1;
-            if (ego_allocs == 0)
-            {
-                ego_depths[0] = (byte)ego_fallback_depth;
-                ego_rarities[0] = (byte)ego_default_rarity;
-                ego_allocs = 1;
-            }
-
-            /* MORE_SPECIAL: boost base item rarities by one tier (+20) so that
-               e.g. Dagger (85) becomes 100, grouping with Spear/Shortsword. */
-            if (k_ptr->flags3 & TR3_MORE_SPECIAL)
-            {
-                for (int i = 0; i < base_allocs; i++)
-                    base_rarities[i] = (byte)more_special_rarity_bonus(base_rarities[i]);
-            }
-
-            /* LESS_SPECIAL: reduce base item rarities by one tier (-20), making
-               ego combinations rarer. Bottoms out at 0. */
-            if (k_ptr->flags4 & TR4_LESS_SPECIAL)
-            {
-                for (int i = 0; i < base_allocs; i++)
-                    base_rarities[i] = (byte)less_special_rarity_penalty(base_rarities[i]);
-            }
-
-            byte alloc_depths[DROP_ALLOC_MAX];
-            byte alloc_rarities[DROP_ALLOC_MAX];
-            int num_allocations = combine_allocations(
-                base_depths, base_rarities, base_allocs,
-                ego_depths, ego_rarities, ego_allocs,
-                alloc_depths, alloc_rarities);
-
-            if (num_allocations == 0)
-                continue;
-
-            bool has_positive_rarity = false;
-            for (int i = 0; i < num_allocations; i++)
-            {
-                if (alloc_rarities[i] > 0)
-                {
-                    has_positive_rarity = true;
-                    break;
-                }
-            }
-            if (!has_positive_rarity && num_allocations > 0
-                && schedule_max_depth_cap(alloc_depths, alloc_rarities, num_allocations) < 0)
-            {
-                continue;
-            }
-
-            int base_min_depth = schedule_min_depth(base_depths, base_rarities,
-                base_allocs, base_fallback_depth);
-            int min_depth = schedule_min_depth(ego_depths, ego_rarities,
-                ego_allocs, ego_fallback_depth);
-            if (base_min_depth <= 0)
-                base_min_depth = 1;
-            if (min_depth < base_min_depth)
-                min_depth = base_min_depth;
-            int rarity_cap_depth = schedule_max_depth_cap(alloc_depths, alloc_rarities, num_allocations);
-            if (min_depth <= 0)
-                min_depth = 1;
-            if (rarity_cap_depth > 0 && (max_depth == 0 || rarity_cap_depth < max_depth))
-                max_depth = rarity_cap_depth;
-
-            /* Ranges from data-driven R: lines + ego C: line contributions */
-            int ego_max_att = ego_s8(e_ptr->max_att);
-            int ego_to_ds = ego_s8(e_ptr->to_ds);
-            int ego_max_evn = ego_s8(e_ptr->max_evn);
-            int ego_to_ps = ego_s8(e_ptr->to_ps);
-            int ego_to_dd = ego_s8(e_ptr->to_dd);
-            int ego_to_pd = ego_s8(e_ptr->to_pd);
-
-            int att_min = k_ptr->att + smithing_step_from_ego_bonus(ego_max_att);
-            int att_max = k_ptr->max_att + ego_max_att;
-            int ds_min = k_ptr->ds + smithing_step_from_ego_bonus(ego_to_ds);
-            int ds_max = k_ptr->max_ds + ego_to_ds;
-            int evn_min = k_ptr->evn + smithing_step_from_ego_bonus(ego_max_evn);
-            int evn_max = k_ptr->max_evn + ego_max_evn;
-            int ps_min = k_ptr->ps + smithing_step_from_ego_bonus(ego_to_ps);
-            int ps_max = k_ptr->max_ps + ego_to_ps;
-            int dd_min = k_ptr->dd + smithing_step_from_ego_bonus(ego_to_dd);
-            int dd_max = k_ptr->dd + ego_to_dd;
-            int pd_min = drop_kind_base_pd_min(k_ptr)
-                + smithing_step_from_ego_bonus(ego_to_pd);
-            int pd_max = drop_kind_base_pd_max(k_ptr) + ego_to_pd;
-            u32b kind_pval_mask = object_kind_pval_flags1(k_ptr);
-            u32b ego_pval_mask = ego_item_pval_flags1(e_ptr);
-            int kind_pval_min = k_ptr->pval;
-            int kind_pval_max = k_ptr->max_pval;
-            int ego_pval_min = (e_ptr->max_pval > 0) ? 1 : 0;
-            int ego_pval_max = e_ptr->max_pval;
-            bool kind_pval_allowed = (kind_pval_mask != 0)
-                || (k_ptr->pval != 0) || (k_ptr->max_pval != k_ptr->pval);
-
-            if (ds_min < 0)
-                ds_min = 0;
-            if (ds_max < 0)
-                ds_max = 0;
-            if (dd_min < 0)
-                dd_min = 0;
-            if (dd_max < 0)
-                dd_max = 0;
-            if (pd_min < 0)
-                pd_min = 0;
-            if (pd_max < 0)
-                pd_max = 0;
-            if (ps_min < 0)
-                ps_min = 0;
-            if (ps_max < 0)
-                ps_max = 0;
-
-            if (att_min > att_max)
-                att_min = att_max;
-            if (ds_min > ds_max)
-                ds_min = ds_max;
-            if (evn_min > evn_max)
-                evn_min = evn_max;
-            if (ps_min > ps_max)
-                ps_min = ps_max;
-            if (dd_min > dd_max)
-                dd_min = dd_max;
-            if (pd_min > pd_max)
-                pd_min = pd_max;
-            if (kind_pval_min > kind_pval_max)
-                kind_pval_max = kind_pval_min;
-            if (ego_pval_min > ego_pval_max)
-                ego_pval_min = ego_pval_max;
-
-            /* Generate variants using combined rarity and effective min depth */
-            for (int att = att_min; att <= att_max; att++)
-            {
-                for (int ds = ds_min; ds <= ds_max; ds++)
-                {
-                    for (int evn = evn_min; evn <= evn_max; evn++)
-                    {
-                        for (int ps = ps_min; ps <= ps_max; ps++)
-                        {
-                            int kind_pval_hi = kind_pval_allowed ? kind_pval_max : kind_pval_min;
-                            for (int kind_pval = kind_pval_min;
-                                 kind_pval <= kind_pval_hi; kind_pval++)
-                            {
-                                for (int ego_pval = ego_pval_min; ego_pval <= ego_pval_max; ego_pval++)
-                                {
-                                    for (int dd = dd_min; dd <= dd_max; dd++)
-                                    {
-                                        for (int pd = pd_min; pd <= pd_max; pd++)
-                                        {
-                                            object_type v = base;
-                                            int kind_delta = kind_pval - base.pval;
-                                            /* Keep catalog prototypes aligned with object_into_special():
-                                             * cursed egos remain cursed, but their pval is not inverted. */
-                                            int ego_delta = ego_pval;
-                                            v.att = att;
-                                            v.ds = ds;
-                                            v.dd = dd;
-                                            v.evn = evn;
-                                            v.ps = ps;
-                                            v.pd = pd;
-                                            v.pval = kind_pval + ego_delta;
-
-                                            if (kind_delta != 0)
-                                                object_apply_pval_delta_with_mask(&v, kind_pval_mask, kind_delta);
-                                            if (ego_delta != 0)
-                                                object_apply_pval_delta_with_mask(&v, ego_pval_mask, ego_delta);
-
-                                            add_drop_entry_with_bonus_ranges(&v, cat,
-                                                DROP_GROUP_EGO, e_idx, min_depth,
-                                                max_depth, alloc_depths,
-                                                alloc_rarities, num_allocations,
-                                                e_ptr, NULL);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            const object_kind* kind = &k_info[k];
+            if (kind->tval == e_ptr->tval[t] && kind->sval >= e_ptr->min_sval[t]
+                && kind->sval <= e_ptr->max_sval[t])
+                build_affixed_kind(k, is_prefix ? e_idx : 0, is_prefix ? 0 : e_idx);
         }
     }
 }
 
 static void build_ego_combo_variants(int prefix_idx, int suffix_idx)
 {
-    if (prefix_idx <= 0 || suffix_idx <= 0)
+    const ego_item_type* prefix = &e_info[prefix_idx];
+    const ego_item_type* suffix = &e_info[suffix_idx];
+    if (suffix->flags4 & TR4_NO_PREFIX)
+        return;
+    if ((prefix->flags4 & TR4_NOBLE_ITEM) && (suffix->flags4 & TR4_EVIL_ITEM))
+        return;
+    if ((prefix->flags4 & TR4_EVIL_ITEM) && (suffix->flags4 & TR4_NOBLE_ITEM))
         return;
 
-    ego_item_type* prefix_ptr = &e_info[prefix_idx];
-    ego_item_type* suffix_ptr = &e_info[suffix_idx];
-    if (suffix_ptr->flags4 & TR4_NO_PREFIX)
-        return;
-    if (!prefix_ptr->tval[0] || !suffix_ptr->tval[0])
-        return;
-
-    const char* prefix_name = e_name + prefix_ptr->name;
-    const char* suffix_name = e_name + suffix_ptr->name;
-    if (!ego_name_is_prefix(prefix_name) || ego_name_is_prefix(suffix_name))
-        return;
-
-    if ((prefix_ptr->flags4 & TR4_NOBLE_ITEM) && (suffix_ptr->flags4 & TR4_EVIL_ITEM))
-        return;
-    if ((prefix_ptr->flags4 & TR4_EVIL_ITEM) && (suffix_ptr->flags4 & TR4_NOBLE_ITEM))
-        return;
-
-    int group_id = ego_combo_group_id(prefix_idx, suffix_idx);
-
-    for (int k_idx = 1; k_idx < z_info->k_max; k_idx++)
+    for (int k = 1; k < z_info->k_max; ++k)
     {
-        object_kind* k_ptr = &k_info[k_idx];
-        if (k_ptr->flags3 & TR3_INSTA_ART)
-            continue;
-        if (!ego_applies_to_kind(prefix_ptr, k_ptr) || !ego_applies_to_kind(suffix_ptr, k_ptr))
-            continue;
-        if ((k_ptr->flags3 & (TR3_MITHRIL | TR3_STAR_IRON))
-            && ((prefix_ptr->flags4 & TR4_EVIL_ITEM)
-                || (suffix_ptr->flags4 & TR4_EVIL_ITEM)))
-            continue;
-
-        drop_category cat = drop_category_for_kind(k_ptr);
-        if (cat == DROP_CAT_MAX)
-            continue;
-
-        object_type base;
-        object_prep(&base, k_idx);
-        base.weight = k_ptr->weight;
-        object_set_ego_prefix(&base, prefix_idx);
-        object_set_ego_suffix(&base, suffix_idx);
-        apply_ego_static(&base, prefix_ptr);
-        apply_ego_static(&base, suffix_ptr);
-
-        /* Max depth: apply the strictest max-level restriction among the two egos. */
-        int max_depth = max_locale_depth(k_ptr);
-        if (prefix_ptr->max_level > 0 && (max_depth == 0 || prefix_ptr->max_level < max_depth))
-            max_depth = prefix_ptr->max_level;
-        if (suffix_ptr->max_level > 0 && (max_depth == 0 || suffix_ptr->max_level < max_depth))
-            max_depth = suffix_ptr->max_level;
-
-        byte base_depths[DROP_ALLOC_MAX];
-        byte base_rarities[DROP_ALLOC_MAX];
-        int base_allocs = collect_kind_allocations(k_ptr, base_depths, base_rarities);
-        int base_fallback_depth = min_locale_depth(k_ptr);
-        if (base_fallback_depth <= 0)
-            base_fallback_depth = 1;
-        if (base_allocs == 0)
-        {
-            base_depths[0] = (byte)base_fallback_depth;
-            base_rarities[0] = 1;
-            base_allocs = 1;
-        }
-
-        int prefix_fallback_depth = (prefix_ptr->level > 0) ? prefix_ptr->level : 1;
-        int suffix_fallback_depth = (suffix_ptr->level > 0) ? suffix_ptr->level : 1;
-
-        byte prefix_depths[DROP_ALLOC_MAX];
-        byte prefix_rarities[DROP_ALLOC_MAX];
-        int prefix_allocs = collect_ego_allocations(prefix_ptr, prefix_depths, prefix_rarities);
-        int prefix_default_rarity = (prefix_ptr->rarity > 0) ? prefix_ptr->rarity : 1;
-        if (prefix_allocs == 0)
-        {
-            prefix_depths[0] = (byte)prefix_fallback_depth;
-            prefix_rarities[0] = (byte)prefix_default_rarity;
-            prefix_allocs = 1;
-        }
-
-        byte suffix_depths[DROP_ALLOC_MAX];
-        byte suffix_rarities[DROP_ALLOC_MAX];
-        int suffix_allocs = collect_ego_allocations(suffix_ptr, suffix_depths, suffix_rarities);
-        int suffix_default_rarity = (suffix_ptr->rarity > 0) ? suffix_ptr->rarity : 1;
-        if (suffix_allocs == 0)
-        {
-            suffix_depths[0] = (byte)suffix_fallback_depth;
-            suffix_rarities[0] = (byte)suffix_default_rarity;
-            suffix_allocs = 1;
-        }
-
-        byte tmp_depths[DROP_ALLOC_MAX];
-        byte tmp_rarities[DROP_ALLOC_MAX];
-        int tmp_allocs = combine_allocations(
-            base_depths, base_rarities, base_allocs,
-            prefix_depths, prefix_rarities, prefix_allocs,
-            tmp_depths, tmp_rarities);
-
-        byte alloc_depths[DROP_ALLOC_MAX];
-        byte alloc_rarities[DROP_ALLOC_MAX];
-        int num_allocations = combine_allocations(
-            tmp_depths, tmp_rarities, tmp_allocs,
-            suffix_depths, suffix_rarities, suffix_allocs,
-            alloc_depths, alloc_rarities);
-
-        if (num_allocations == 0)
-            continue;
-
-        bool has_positive_rarity = false;
-        for (int i = 0; i < num_allocations; i++)
-        {
-            if (alloc_rarities[i] > 0)
-            {
-                has_positive_rarity = true;
-                break;
-            }
-        }
-        if (!has_positive_rarity && num_allocations > 0
-            && schedule_max_depth_cap(alloc_depths, alloc_rarities, num_allocations) < 0)
-        {
-            continue;
-        }
-
-        int base_min_depth = schedule_min_depth(base_depths, base_rarities,
-            base_allocs, base_fallback_depth);
-        int prefix_min_depth = schedule_min_depth(prefix_depths, prefix_rarities,
-            prefix_allocs, prefix_fallback_depth);
-        int suffix_min_depth = schedule_min_depth(suffix_depths, suffix_rarities,
-            suffix_allocs, suffix_fallback_depth);
-
-        if (base_min_depth <= 0)
-            base_min_depth = 1;
-        if (prefix_min_depth <= 0)
-            prefix_min_depth = 1;
-        if (suffix_min_depth <= 0)
-            suffix_min_depth = 1;
-
-        int min_depth = base_min_depth;
-        if (prefix_min_depth > min_depth)
-            min_depth = prefix_min_depth;
-        if (suffix_min_depth > min_depth)
-            min_depth = suffix_min_depth;
-
-        int rarity_cap_depth = schedule_max_depth_cap(alloc_depths, alloc_rarities, num_allocations);
-        if (min_depth <= 0)
-            min_depth = 1;
-        if (rarity_cap_depth > 0 && (max_depth == 0 || rarity_cap_depth < max_depth))
-            max_depth = rarity_cap_depth;
-
-        /* Combined ego numeric contributions */
-        int max_att_bonus = ego_s8(prefix_ptr->max_att) + ego_s8(suffix_ptr->max_att);
-        int max_evn_bonus = ego_s8(prefix_ptr->max_evn) + ego_s8(suffix_ptr->max_evn);
-        int to_dd_bonus = ego_s8(prefix_ptr->to_dd) + ego_s8(suffix_ptr->to_dd);
-        int to_ds_bonus = ego_s8(prefix_ptr->to_ds) + ego_s8(suffix_ptr->to_ds);
-        int to_pd_bonus = ego_s8(prefix_ptr->to_pd) + ego_s8(suffix_ptr->to_pd);
-        int to_ps_bonus = ego_s8(prefix_ptr->to_ps) + ego_s8(suffix_ptr->to_ps);
-        int att_min = k_ptr->att
-            + smithing_step_from_ego_bonus(ego_s8(prefix_ptr->max_att))
-            + smithing_step_from_ego_bonus(ego_s8(suffix_ptr->max_att));
-        int att_max = k_ptr->max_att + max_att_bonus;
-        int ds_min = k_ptr->ds
-            + smithing_step_from_ego_bonus(ego_s8(prefix_ptr->to_ds))
-            + smithing_step_from_ego_bonus(ego_s8(suffix_ptr->to_ds));
-        int ds_max = k_ptr->max_ds + to_ds_bonus;
-        int evn_min = k_ptr->evn
-            + smithing_step_from_ego_bonus(ego_s8(prefix_ptr->max_evn))
-            + smithing_step_from_ego_bonus(ego_s8(suffix_ptr->max_evn));
-        int evn_max = k_ptr->max_evn + max_evn_bonus;
-        int ps_min = k_ptr->ps
-            + smithing_step_from_ego_bonus(ego_s8(prefix_ptr->to_ps))
-            + smithing_step_from_ego_bonus(ego_s8(suffix_ptr->to_ps));
-        int ps_max = k_ptr->max_ps + to_ps_bonus;
-        int dd_min = k_ptr->dd
-            + smithing_step_from_ego_bonus(ego_s8(prefix_ptr->to_dd))
-            + smithing_step_from_ego_bonus(ego_s8(suffix_ptr->to_dd));
-        int dd_max = k_ptr->dd + to_dd_bonus;
-        int pd_min = drop_kind_base_pd_min(k_ptr)
-            + smithing_step_from_ego_bonus(ego_s8(prefix_ptr->to_pd))
-            + smithing_step_from_ego_bonus(ego_s8(suffix_ptr->to_pd));
-        int pd_max = drop_kind_base_pd_max(k_ptr) + to_pd_bonus;
-        u32b kind_pval_mask = object_kind_pval_flags1(k_ptr);
-        u32b prefix_pval_mask = ego_item_pval_flags1(prefix_ptr);
-        u32b suffix_pval_mask = ego_item_pval_flags1(suffix_ptr);
-        int kind_pval_min = k_ptr->pval;
-        int kind_pval_max = k_ptr->max_pval;
-        int prefix_pval_min = (prefix_ptr->max_pval > 0) ? 1 : 0;
-        int prefix_pval_max = prefix_ptr->max_pval;
-        int suffix_pval_min = (suffix_ptr->max_pval > 0) ? 1 : 0;
-        int suffix_pval_max = suffix_ptr->max_pval;
-        bool kind_pval_allowed = (kind_pval_mask != 0)
-            || (k_ptr->pval != 0) || (k_ptr->max_pval != k_ptr->pval);
-
-        if (ds_min < 0)
-            ds_min = 0;
-        if (ds_max < 0)
-            ds_max = 0;
-        if (dd_min < 0)
-            dd_min = 0;
-        if (dd_max < 0)
-            dd_max = 0;
-        if (pd_min < 0)
-            pd_min = 0;
-        if (pd_max < 0)
-            pd_max = 0;
-        if (ps_min < 0)
-            ps_min = 0;
-        if (ps_max < 0)
-            ps_max = 0;
-
-        if (att_min > att_max)
-            att_min = att_max;
-        if (ds_min > ds_max)
-            ds_min = ds_max;
-        if (evn_min > evn_max)
-            evn_min = evn_max;
-        if (ps_min > ps_max)
-            ps_min = ps_max;
-        if (dd_min > dd_max)
-            dd_min = dd_max;
-        if (pd_min > pd_max)
-            pd_min = pd_max;
-        if (kind_pval_min > kind_pval_max)
-            kind_pval_max = kind_pval_min;
-        if (prefix_pval_min > prefix_pval_max)
-            prefix_pval_min = prefix_pval_max;
-        if (suffix_pval_min > suffix_pval_max)
-            suffix_pval_min = suffix_pval_max;
-
-        for (int att = att_min; att <= att_max; att++)
-        {
-            for (int ds = ds_min; ds <= ds_max; ds++)
-            {
-                for (int evn = evn_min; evn <= evn_max; evn++)
-                {
-                    for (int ps = ps_min; ps <= ps_max; ps++)
-                    {
-                        int kind_pval_hi = kind_pval_allowed ? kind_pval_max : kind_pval_min;
-                        for (int kind_pval = kind_pval_min; kind_pval <= kind_pval_hi; kind_pval++)
-                        {
-                            for (int prefix_pval = prefix_pval_min; prefix_pval <= prefix_pval_max; prefix_pval++)
-                            {
-                                for (int suffix_pval = suffix_pval_min; suffix_pval <= suffix_pval_max; suffix_pval++)
-                                {
-                                    for (int dd = dd_min; dd <= dd_max; dd++)
-                                    {
-                                        for (int pd = pd_min; pd <= pd_max; pd++)
-                                        {
-                                            object_type v = base;
-                                            int kind_delta = kind_pval - base.pval;
-                                            int prefix_delta = prefix_pval;
-                                            int suffix_delta = suffix_pval;
-                                            v.att = att;
-                                            v.ds = ds;
-                                            v.dd = dd;
-                                            v.evn = evn;
-                                            v.ps = ps;
-                                            v.pd = pd;
-                                            v.pval = kind_pval + prefix_delta + suffix_delta;
-
-                                            if (kind_delta != 0)
-                                                object_apply_pval_delta_with_mask(&v, kind_pval_mask, kind_delta);
-                                            if (prefix_delta != 0)
-                                                object_apply_pval_delta_with_mask(&v, prefix_pval_mask, prefix_delta);
-                                            if (suffix_delta != 0)
-                                                object_apply_pval_delta_with_mask(&v, suffix_pval_mask, suffix_delta);
-
-                                            add_drop_entry_with_bonus_ranges(&v, cat,
-                                                DROP_GROUP_EGO, group_id, min_depth,
-                                                max_depth, alloc_depths,
-                                                alloc_rarities, num_allocations,
-                                                prefix_ptr, suffix_ptr);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        if (ego_applies_to_kind(prefix, &k_info[k]) && ego_applies_to_kind(suffix, &k_info[k]))
+            build_affixed_kind(k, prefix_idx, suffix_idx);
     }
 }
 
@@ -1880,6 +1532,13 @@ void drop_system_init(void)
     
     path_build(txt_path, sizeof(txt_path), ANGBAND_DIR_EDIT, "special.txt");
     log_debug("drop_system_init: checking against '%s'", txt_path);
+    need_rebuild |= (check_modification_date_sdl(raw_path, txt_path) != 0);
+
+    /* A signature mismatch can refresh a template even when the shipped
+     * text file has an older timestamp than the cached drop catalog. */
+    path_build(txt_path, sizeof(txt_path), ANGBAND_DIR_DATA, "object.raw");
+    need_rebuild |= (check_modification_date_sdl(raw_path, txt_path) != 0);
+    path_build(txt_path, sizeof(txt_path), ANGBAND_DIR_DATA, "special.raw");
     need_rebuild |= (check_modification_date_sdl(raw_path, txt_path) != 0);
     
     path_build(txt_path, sizeof(txt_path), ANGBAND_DIR_EDIT, "artefact.txt");
@@ -2481,7 +2140,16 @@ static int group_rarity_at_depth(const drop_entry* e, int depth)
     return rarity;
 }
 
-static bool build_groups(const drop_entry* const* entries, size_t count,
+/* Variants share a roll only while their weights agree at this depth.
+ * The same affix can have very different weights on different bases. */
+static bool drop_group_matches(const drop_group* group, const drop_entry* entry,
+    int rarity)
+{
+    return group->kind == entry->group_kind && group->group_id == entry->group_id
+        && group->rarity == rarity;
+}
+
+static bool build_groups(const drop_entry* const* entries, size_t count, int depth,
     drop_group* groups, s16b* entry_indices, int* group_count)
 {
     int gcount = 0;
@@ -2491,11 +2159,12 @@ static bool build_groups(const drop_entry* const* entries, size_t count,
     for (size_t i = 0; i < count; i++)
     {
         const drop_entry* e = entries[i];
+        int rarity = group_rarity_at_depth(e, depth);
         bool found = false;
         for (int g = 0; g < gcount; g++)
         {
             drop_group* grp = &groups[g];
-            if (grp->kind == e->group_kind && grp->group_id == e->group_id)
+            if (drop_group_matches(grp, e, rarity))
             {
                 grp->entry_count++;
                 found = true;
@@ -2509,6 +2178,7 @@ static bool build_groups(const drop_entry* const* entries, size_t count,
             drop_group* grp = &groups[gcount++];
             grp->kind = e->group_kind;
             grp->group_id = e->group_id;
+            grp->rarity = rarity;
             grp->entry_indices = NULL;
             grp->entry_count = 1;
         }
@@ -2526,11 +2196,12 @@ static bool build_groups(const drop_entry* const* entries, size_t count,
     for (size_t i = 0; i < count; i++)
     {
         const drop_entry* e = entries[i];
+        int rarity = group_rarity_at_depth(e, depth);
 
         for (int g = 0; g < gcount; g++)
         {
             drop_group* grp = &groups[g];
-            if (grp->kind == e->group_kind && grp->group_id == e->group_id)
+            if (drop_group_matches(grp, e, rarity))
             {
                 grp->entry_indices[grp->entry_count++] = (s16b)i;
                 break;
@@ -2543,7 +2214,7 @@ static bool build_groups(const drop_entry* const* entries, size_t count,
 }
 
 static drop_group* choose_group(drop_group* groups, int group_count,
-    const drop_entry* const* entries, int depth, const drop_request* req)
+    const drop_entry* const* entries, const drop_request* req)
 {
     if (group_count <= 0)
         return NULL;
@@ -2553,8 +2224,7 @@ static drop_group* choose_group(drop_group* groups, int group_count,
     int total = 0;
     for (int i = 0; i < group_count; i++)
     {
-        int entry_idx = groups[i].entry_indices[0];
-        int w = group_rarity_at_depth(entries[entry_idx], depth);
+        int w = groups[i].rarity;
         int group_bonus = drop_group_pick_bonus(&groups[i], entries, req);
         if (w > 0)
             w += group_bonus;
@@ -2590,21 +2260,12 @@ static drop_group* choose_group(drop_group* groups, int group_count,
         int samples = (group_count < 10) ? group_count : 10;
         for (int i = 0; i < samples; i++)
         {
-            int entry_idx = groups[i].entry_indices[0];
-            int weight = group_rarity_at_depth(entries[entry_idx], depth);
             int group_bonus = drop_group_pick_bonus(&groups[i], entries, req);
-            if (weight > 0)
-                weight += group_bonus;
-            if (req && groups[i].kind == DROP_GROUP_ARTIFACT
-                && req->artefact_weight_multiplier > 1)
-            {
-                weight *= req->artefact_weight_multiplier;
-            }
             gen_log_write("DROP_GROUP",
                 "idx=%d kind=%d group_id=%d weight=%d total=%d "
                 "entries=%d noble_bonus=%d chosen=%s",
                 i, groups[i].kind, groups[i].group_id,
-                weight, total,
+                weights[i], total,
                 groups[i].entry_count, group_bonus,
                 (i == chosen) ? "YES" : "no");
         }
@@ -2617,13 +2278,10 @@ static drop_group* choose_group(drop_group* groups, int group_count,
 }
 
 static const drop_entry* choose_entry_from_group(const drop_entry* const* entries,
-    const drop_group* grp, int depth, const drop_request* req)
+    const drop_group* grp, const drop_request* req)
 {
-    int base_rarity;
     if (grp->entry_count <= 0)
         return NULL;
-
-    base_rarity = group_rarity_at_depth(entries[grp->entry_indices[0]], depth);
 
     int* weights = mem_alloc_array(grp->entry_count, int);
     int total = 0;
@@ -2632,7 +2290,7 @@ static const drop_entry* choose_entry_from_group(const drop_entry* const* entrie
     for (int i = 0; i < grp->entry_count; i++)
     {
         int entry_idx = grp->entry_indices[i];
-        int weight = drop_entry_pick_weight(entries[entry_idx], base_rarity,
+        int weight = drop_entry_pick_weight(entries[entry_idx], grp->rarity,
             grp->entry_count, req);
         weights[i] = weight;
         total += weight;
@@ -3196,12 +2854,12 @@ static const drop_entry* drop_try_pick(drop_request* req, int legal_depth,
             s16b* group_entries = mem_alloc_array(*cand_count, s16b);
             int group_cap = (int)(*cand_count);
             int group_count = group_cap;
-            if (build_groups(*candidates, *cand_count, groups, group_entries,
+            if (build_groups(*candidates, *cand_count, legal_depth, groups, group_entries,
                     &group_count))
             {
-                drop_group* grp = choose_group(groups, group_count, *candidates, legal_depth, req);
+                drop_group* grp = choose_group(groups, group_count, *candidates, req);
                 if (grp)
-                    chosen = choose_entry_from_group(*candidates, grp, legal_depth, req);
+                    chosen = choose_entry_from_group(*candidates, grp, req);
             }
             mem_free_null(group_entries);
             mem_free_null(groups);

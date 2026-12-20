@@ -173,14 +173,14 @@ int main(void){
  assert(strstr(screen[3],"Adversity")&&click_id[0]==1000&&click_id[1]==1000);
 
  smith_sheet_layout sheet={.width=30,.margin=1,.list_width=28,.action_rows=1};
- smith_sheet_action actions[]={{SMITH_CLICK_BACK,"Back",TERM_WHITE},{SMITH_CLICK_CALC,"Costs",TERM_WHITE},{2,"Apply",TERM_WHITE}};
+ smith_sheet_action actions[]={{SMITH_CLICK_CALC,"Costs",TERM_WHITE},{2,"Apply",TERM_WHITE}};
  for(int h=12;h<=30;h+=18){
-  height=h;clear();sheet.footer=smith_ui_content_bottom_row();smith_sheet_actions(&sheet,actions,3,0);
-  assert(strstr(screen[sheet.footer],"Costs")&&click_count==3&&click_id[1]==SMITH_CLICK_CALC&&touch_count==0);
-  touch=true;clear();smith_sheet_actions(&sheet,actions,3,0);
+  height=h;clear();sheet.footer=smith_ui_content_bottom_row();smith_sheet_actions(&sheet,actions,2,0);
+  assert(strstr(screen[sheet.footer],"Costs")&&click_count==2&&click_id[0]==SMITH_CLICK_CALC&&touch_count==0);
+  touch=true;clear();smith_sheet_actions(&sheet,actions,2,0);
   assert(!strstr(screen[sheet.footer],"Costs")&&click_count==0&&touch_count==3);
   assert(touch_id[0]==SMITH_CLICK_CALC&&touch_id[1]==2&&touch_id[2]==SMITH_CLICK_BACK);
-  touch_exit=true;clear();smith_sheet_actions(&sheet,actions,3,0);
+  touch_exit=true;clear();smith_sheet_actions(&sheet,actions,2,0);
   assert(click_count==0&&touch_count==2);
   touch=touch_exit=false;
  }

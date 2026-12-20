@@ -42,6 +42,8 @@ def examples(code):
             ART=story[english["ART"]], ART_CAP=story["a sword"],
             UNIQUE_TYPE=ui[english["UNIQUE_TYPE"]], SIZEWORD=ui[english["SIZEWORD"]],
             PART=ui[english["PART"]])
+        if code == "ro":
+            translated.update(DIST="la 14–28 de pătrate", UNIQUE_TYPE="un dragon")
     translated["SITE_CAP"] = translated["SITE"]
     metals = {"ru": (" или мифрил", " или светлое серебро"),
               "uk": (" або мітрил", " або світле срібло"),
@@ -91,6 +93,16 @@ static void check_clues(void)
     for (int generic = 0; generic <= 1; ++generic)
     {
         op_ptr->opt[OPT_generic] = generic;
+        if (streq(language, "ro")) {
+            assert(streq(hint_message_value("A sword"), "o sabie"));
+            assert(streq(hint_message_value("up staircase"), "o scară care urcă"));
+            assert(streq(hint_message_value("down shaft"), "un puț care coboară"));
+            assert(streq(hint_message_value("horror"), "o oroare"));
+            assert(streq(hint_message_value("some distance (8 to 16 squares)"),
+                "la 8–16 pătrate"));
+            assert(streq(hint_message_value("a very long way (more than 100 squares)"),
+                "la foarte mare distanță (peste 100 de pătrate)"));
+        }
         for (size_t i = 0; i < N_ELEMENTS(clues); ++i)
         {
             char text[2048];

@@ -417,7 +417,8 @@ bool hatch_spider(monster_type* m_ptr)
     if (m_ptr->ml)
     {
         char m_name[MONSTER_DESC_SIZE];
-        monster_desc(m_name, sizeof(m_name), m_ptr, 0x80);
+        monster_desc(m_name, sizeof(m_name), m_ptr,
+            MDESC_SHOW | MDESC_GENITIVE | MDESC_TR_INITIAL);
         msg_format("An egg on %s's back hatches.", m_name);
     }
 

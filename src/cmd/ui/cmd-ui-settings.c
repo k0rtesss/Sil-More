@@ -151,6 +151,7 @@ struct settings_value_choice
 enum {
     SETTINGS_EXTRA_PALETTE = 8192,
     SETTINGS_EXTRA_TEXT_SIZE,
+    SETTINGS_EXTRA_SMITHING_FONT,
     SETTINGS_EXTRA_COMPACT_INVENTORY,
     SETTINGS_EXTRA_CONFIG_FILE,
     SETTINGS_EXTRA_CHEATS,
@@ -169,6 +170,8 @@ static const struct settings_extra_row settings_extra_rows[] = {
         "Choose the color palette used throughout the game." },
     { SETTINGS_EXTRA_TEXT_SIZE, TEXT_PAGE, "Text Size and Fonts",
         "Configure Big Font, full-screen menu text size, and supporting pane fonts." },
+    { SETTINGS_EXTRA_SMITHING_FONT, TEXT_PAGE, "Smithing Menu Font",
+        "Use Story Font 2 for the Smithing menu." },
     { SETTINGS_EXTRA_COMPACT_INVENTORY, INTERFACE_PAGE, "Compact Inventory Menus",
         "Use shorter category names in Equipped, Inventory, and Supplies. "
         "Hide the category pane while browsing items. Big Font selects this layout automatically." },
@@ -267,17 +270,20 @@ static bool settings_extra_row_handle(int id, int key)
 {
     bool activate = key == ' ' || key == '\r' || key == '\n'
         || key == 't' || key == '5' || key == 'y' || key == '6';
+    bool smithing_font = id == SETTINGS_EXTRA_SMITHING_FONT;
 
-    if (id == SETTINGS_EXTRA_COMPACT_INVENTORY)
+    if (id == SETTINGS_EXTRA_COMPACT_INVENTORY || smithing_font)
     {
-        bool value = get_sdl_compact_inventory_menus();
+        bool value = smithing_font ? get_sdl_smithing_story_font()
+            : get_sdl_compact_inventory_menus();
         bool next = value;
 
         if (key == 'r' || key == 'R')
         {
             struct sdl_config defaults;
             sdl_config_set_defaults(&defaults);
-            next = defaults.compact_inventory_menus;
+            next = smithing_font ? defaults.smithing_story_font
+                : defaults.compact_inventory_menus;
         }
         else if (key == 'n' || key == '4')
             next = false;
@@ -287,7 +293,10 @@ static bool settings_extra_row_handle(int id, int key)
             next = !value;
         if (next == value)
             return false;
-        set_sdl_compact_inventory_menus(next);
+        if (smithing_font)
+            set_sdl_smithing_story_font(next);
+        else
+            set_sdl_compact_inventory_menus(next);
         return true;
     }
 
@@ -369,6 +378,7 @@ static const struct option_group_marker text_option_groups[] = {
     { OPT_story_lists_inven_pane, "Panes" },
     { OPT_story_lists_equip_pane, "Panes" },
     { SETTINGS_EXTRA_TEXT_SIZE, "Text Size" },
+    { SETTINGS_EXTRA_SMITHING_FONT, "Text Size" },
     { -1, NULL }
 };
 
@@ -2223,6 +2233,8 @@ extern void do_cmd_options_aux(int page, cptr info)
                 cptr value = opt[i] == SETTINGS_EXTRA_COMPACT_INVENTORY
                     ? (get_sdl_compact_inventory_menus() ? "yes" : "no")
                     : opt[i] == SETTINGS_EXTRA_CLEAR_PROGRESS ? "Erase..." : "Open";
+                if (opt[i] == SETTINGS_EXTRA_SMITHING_FONT)
+                    value = get_sdl_smithing_story_font() ? "Story Font 2" : "Default";
                 if (opt[i] == SETTINGS_EXTRA_CLEAR_PROGRESS && i != k)
                     a = TERM_L_RED;
 
@@ -2254,7 +2266,7 @@ extern void do_cmd_options_aux(int page, cptr info)
                         sound_cfg->enabled ? "yes" : "no ");
                     break;
                 case SOUND_OPT_MASTER_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_master * 100.0f);
                     break;
                 case SOUND_OPT_COMBAT_ENABLED:
@@ -2322,51 +2334,51 @@ extern void do_cmd_options_aux(int page, cptr info)
                         sound_cfg->enable_bridge ? "yes" : "no ");
                     break;
                 case SOUND_OPT_COMBAT_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_combat * 100.0f);
                     break;
                 case SOUND_OPT_MONSTER_HITS_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_monster_hits * 100.0f);
                     break;
                 case SOUND_OPT_INVENTORY_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_inventory * 100.0f);
                     break;
                 case SOUND_OPT_WALK_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_walk * 100.0f);
                     break;
                 case SOUND_OPT_DOORS_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_doors * 100.0f);
                     break;
                 case SOUND_OPT_TRAPS_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_traps * 100.0f);
                     break;
                 case SOUND_OPT_OTHER_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_other * 100.0f);
                     break;
                 case SOUND_OPT_RIVER_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_river * 100.0f);
                     break;
                 case SOUND_OPT_TORCHES_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_torches * 100.0f);
                     break;
                 case SOUND_OPT_LAVA_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_lava * 100.0f);
                     break;
                 case SOUND_OPT_FORGE_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_forge * 100.0f);
                     break;
                 case SOUND_OPT_BRIDGE_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->volume_bridge * 100.0f);
                     break;
                 case SOUND_OPT_MUSIC_MAIN_ENABLED:
@@ -2378,11 +2390,11 @@ extern void do_cmd_options_aux(int page, cptr info)
                         sound_cfg->music_ambient_enabled ? "yes" : "no ");
                     break;
                 case SOUND_OPT_MUSIC_MAIN_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->music_main_volume * 100.0f);
                     break;
                 case SOUND_OPT_MUSIC_AMBIENT_VOLUME:
-                    strnfmt(value_str, sizeof(value_str), "%.0f%%",
+                    strnfmt(value_str, sizeof(value_str), ui_text("%.0f%%"),
                         sound_cfg->music_ambient_volume * 100.0f);
                     break;
                 default:
@@ -2411,7 +2423,7 @@ extern void do_cmd_options_aux(int page, cptr info)
             else if (opt[i] == OPT_hitpoint_warning)
             {
                 char value_str[32];
-                strnfmt(value_str, sizeof(value_str), "%d%%",
+                strnfmt(value_str, sizeof(value_str), ui_text("%d%%"),
                     op_ptr->hitpoint_warn * 10);
                 option_menu_format_line(buf, sizeof(buf), option_menu_label(opt[i]),
                     value_str);
@@ -2563,7 +2575,8 @@ extern void do_cmd_options_aux(int page, cptr info)
                 settings_semantic_add_row(i, buf, a);
                 if (settings_extra_row_for_id(opt[i]))
                 {
-                    if (opt[i] == SETTINGS_EXTRA_COMPACT_INVENTORY)
+                    if (opt[i] == SETTINGS_EXTRA_COMPACT_INVENTORY
+                        || opt[i] == SETTINGS_EXTRA_SMITHING_FONT)
                         sdl_character_sheet_screen_set_last_select_row_reset(
                             SETTINGS_CLICK_RESET_ROW_BASE + i);
                 }
@@ -10168,7 +10181,7 @@ static const struct {
     { 'v', "Ability language", "Choose the language for ability names, effects, and lore." },
     { 'r', "Character language", "Choose the language for character names, titles and stories." },
     { 'j', "Message log language", "Choose the language for new messages in the game log." },
-    { 's', "Game Setup", "Choose your language, tutorial, reading preferences, and default game mode." },
+    { 's', "Game Setup", "Choose your language, tutorial, text, level size, stairs, and default game mode." },
     { 'o', "Return to Game", "Close the menu and return to play." },
 };
 

@@ -58,7 +58,7 @@ def available_languages():
 FULL_TRANSLATIONS = frozenset(available_languages()[1:])
 CJK = frozenset({"ja", "ko", "zh"})
 # Expanded packs also cover short controls, the roll log and journal.
-EXPANDED_PACKS = CJK | {"bg", "ru", "uk"}
+EXPANDED_PACKS = CJK | {"bg", "cs", "da", "fi", "hu", "it", "nb", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "uk"}
 
 
 @lru_cache(maxsize=1)
@@ -112,7 +112,9 @@ def check_effects(code, effects):
             assert source != text, (code, "untranslated effect description", source)
         if field in ("P", "H"):
             numbers = r"[+-]?\d+"
-            assert sorted(re.findall(numbers, source)) == sorted(re.findall(numbers, text)), (code, source, text)
+            # Turkish puts the percent sign between the sign and the number.
+            numeric_text = re.sub(r"([+-])%(?=\d)", r"\1", text) if code == "tr" else text
+            assert sorted(re.findall(numbers, source)) == sorted(re.findall(numbers, numeric_text)), (code, source, text)
             assert source.count("%") == text.count("%"), (code, source, text)
 
 
@@ -121,6 +123,33 @@ def check_game_sources(code, catalogue):
     messages = catalogue["messages"]
     labels = catalogue["strings"] | messages
     story = catalogue["narrative"]
+    # The mixed-name wrappers in monster-desc.c and the Turkish frequency
+    # adverb are chosen through variables. Check these even when the literal
+    # scanner cannot see them.
+    if code in ("fi", "tr"):
+        for key in ("the creature %s (accusative)", "the creature %s (genitive)"):
+            assert labels.get(key) not in (None, key), (code, "mixed monster name", key)
+    if code == "tr":
+        for key in (" most of the time", "something (accusative)", "%d%%", "%.0f%%", "%d.%d"):
+            assert labels.get(key) not in (None, key), (code, "Turkish form", key)
+    if code == "hu":
+        for key in ("something (accusative)", "something (instrumental)",
+                    "the creature %s (accusative)", "the creature %s (instrumental)",
+                    "the item %s (accusative)", "the item %s (bare_accusative)",
+                    "the item %s (instrumental)"):
+            assert labels.get(key) not in (None, key), (code, key)
+    if code in ("hu", "ro"):
+        for row in (ROOT / "lib/edit/terrain.txt").read_text(encoding="utf-8-sig").splitlines():
+            if row.startswith("N:"):
+                _, serial, name = row.split(":", 2)
+                if int(serial) in {3, 101} or 16 <= int(serial) <= 29:
+                    assert f"{name} (trap object)" in labels, (code, name)
+                if code == "ro" and name != "unused" and int(serial) not in (84, 85, 86, 87, 100, 102):
+                    # Dynamic water, ice, lava and acid descriptions are mass nouns.
+                    terrain = "unknown square" if int(serial) == 0 else name
+                    assert f"{terrain} (location)" in labels, (code, terrain)
+                    if not 76 <= int(serial) <= 79:  # The named forge is already definite.
+                        assert f"{terrain} (in view)" in labels, (code, terrain)
     # Remove comments without treating URLs or quotes inside strings as C.
     lexer = re.compile(r'''(?P<comment>//[^\n]*|/\*.*?\*/)|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)+' ''',
                        re.S | re.X)
@@ -136,6 +165,13 @@ def check_game_sources(code, catalogue):
             key = codecs.escape_decode(joined.encode())[0].decode()
             if not re.search(r"[a-zA-Z]{2}", key) or key in {"Enter", "Esc", "Alt+", "Meta+"}:
                 continue
+            # Recall can compose a depth from two labels or translate
+            # the whole location. Object case is a separate choice.
+            if path.name == "monster-lore.c" and function == "ui_text":
+                if key == "at %d feet" and code not in ("fi", "hu", "ro", "sv"):
+                    continue
+                if key == "the creature %s (accusative)" and code not in ("fi", "hu"):
+                    continue
             table = story if "story" in function else (
                 messages if function in {"msg_print", "msg_format", "ui_message_text"} else labels)
             assert key in table, (code, path.name, function, key)
@@ -239,12 +275,99 @@ def check(code, catalogue, reference):
     assert catalogue["strings"].keys().isdisjoint(catalogue["messages"]), code
     if code in FULL_TRANSLATIONS:
         assert catalogue.get("hint_terms"), (code, "missing inflected hint terms")
+    if code in ("cs", "da", "fi", "hu", "nb", "nl", "pl", "ro", "sv"):
+        cases = catalogue["item_cases"]
+        assert {"You see %s.", "You cannot lift %s.", "You no longer have the %s (%c)."} <= cases.keys()
+        if code == "sv":
+            for key in ("Kills", " dead", "alive"):
+                assert len(catalogue["strings"][key].encode("utf-8")) <= 5, key
+            assert catalogue["strings"][" (%d%%)"] == " (%d %%)"
+        if code in ("da", "nb", "sv"):
+            assert catalogue["strings"]["Wield %s? "].count("%s") == 1
+            assert catalogue["strings"]["%d of your"].endswith(" ")
+            pack, harness = {
+                "da": ("rygsækken", "bæreremmen"),
+                "nb": ("ryggsekken", "bærereima"),
+                "sv": ("ryggsäcken", "bärremmen"),
+            }[code]
+            assert catalogue["strings"]["Pack (definite)"] == pack
+            assert catalogue["strings"]["Harness (definite)"] == harness
+        if code in ("da", "hu", "nb", "nl", "ro", "sv"):
+            assert "Your %s glows softly." in catalogue["string_item_cases"]
+        if code in ("da", "fi", "hu", "nb", "nl", "ro", "sv"):
+            assert "There is no more %s here." in cases
+            assert cases.keys() & catalogue["emberfall"].keys() == catalogue["emberfall_item_cases"].keys()
+        for group, rules in (("messages", cases), ("emberfall", catalogue.get("emberfall_item_cases", {})),
+                             ("strings", catalogue.get("string_item_cases", {}))):
+            for key, fields in rules.items():
+                assert key in catalogue[group] and isinstance(fields, list), key
+                slots = list(re.finditer(r"%\^?s", catalogue[group][key]))
+                assert len(slots) == len(fields), (key, fields)
+                for match, form in zip(slots, fields):
+                    if form is None:
+                        continue
+                    if code == "hu":
+                        assert form in ("accusative", "instrumental", "subject",
+                                        "nominative", "bare", "bare_accusative"), (key, form)
+                        continue
+                    if code == "fi":
+                        assert form in ("genitive", "partitive", "nominative"), (key, form)
+                        continue
+                    if code == "ro":
+                        assert form in ("definite", "indefinite", "subject", "bare", "storage", "target"), (key, form)
+                        if form == "target":
+                            assert re.search(r"[a-zăâîșț]+ $", match.string[:match.start()], re.I), key
+                        continue
+                    if code in ("da", "nb", "sv") and form in (
+                            "plural_subject", "plural_definite", "plural_possessive"):
+                        continue
+                    if code in ("da", "nb", "nl", "sv"):
+                        assert form in ("definite", "indefinite", "subject", "possessive", "bare", "storage")
+                        continue
+                    assert form in ("accusative", "genitive", "instrumental", "nominative", "storage")
+                    assert match.start() and match.string[match.start() - 1] == " ", (key, form)
+    if code in ("cs", "pl"):
+        storage = "destination" if code == "cs" else "genitive"
+        for key in (f"Pack ({storage})", f"Harness ({storage})", "Weak (hero)",
+                    "something (instrumental)", "something (dative)"):
+            assert catalogue["strings"][key] != key, key
     counts = catalogue.get("count_forms", {})
     assert counts.keys() <= catalogue["strings"].keys(), (code, "unknown count label")
-    if code in ("bg", "ru", "uk"):
+    if code == "ro":
+        for key in ("Before you stands ", "You are here ", "It is here ", "They are here ",
+                    "She is here ", "He is here ", "resisted (plural)"):
+            assert key in catalogue["strings"], (code, key)
+        for key in catalogue["strings"]:
+            if key.startswith("forge 'Orodruth'") and key.endswith(" (location)"):
+                assert key in catalogue["emberfall"], key
+        required = {"arrows", "charges", "oil flasks", "wolves", "spiders",
+                    "serpents", "vampires", "starting curse stacks", "curses",
+                    "turns", "sanctity targets"}
+        assert required <= counts.keys(), (code, required - counts.keys())
+        assert all(many == "de " + few for one, few, many in counts.values()), code
+        for key in ("Kills", " dead", "alive"):
+            assert len(catalogue["strings"][key].encode()) <= 5, (code, key)
+        for word in ("creature", "horror", "dragon", "demon", "orc", "troll", "spider",
+                     "wolf", "hound", "human", "elf", "spirit", "up shaft", "down shaft",
+                     "up staircase", "down staircase"):
+            article = "o" if word in ("creature", "horror", "up staircase", "down staircase") else "un"
+            assert catalogue["narrative"][word] == article + " " + catalogue["strings"][word], word
+    if code in ("hu", "tr"):
+        # In both languages a noun following a cardinal number stays singular.
+        required = {"arrows", "charges", "oil flasks", "wolves", "spiders",
+                    "serpents", "vampires", "starting curse stacks", "curses",
+                    "turns", "sanctity targets"}
+        assert required <= counts.keys(), (code, required - counts.keys())
+        assert all(len(set(forms)) == 1 for forms in counts.values()), code
+        # The monster browser shares a five-byte column between the kill
+        # count and the life status of a unique creature.
+        for key in ("Kills", " dead", "alive"):
+            label = catalogue["strings"][key]
+            assert len(label.encode("utf-8")) <= 5, (code, key, label)
+    if code in ("bg", "cs", "pl", "ru", "uk"):
         required = {"arrows", "charges", "oil flasks", "wolves", "spiders",
                     "serpents", "vampires", "starting curse stacks", "curses"}
-        if code in ("bg", "uk"):
+        if code in ("bg", "cs", "pl", "uk"):
             required.update(("turns", "sanctity targets"))
         assert required <= counts.keys(), (code, "missing count forms", required - counts.keys())
     for key, forms in counts.items():
@@ -266,8 +389,9 @@ def check(code, catalogue, reference):
         for key, form in ((key, form) for key, value in variants.items() for form in value.split("|")):
             assert form.strip() == form and 0 < len(form.encode()) < 256, (code, form)
             # These are literal substrings, never printf templates.
+            percent = "%150" if code == "tr" else "150%"
             assert form.isprintable() and "%" not in (
-                form.replace("150%", "") if key == "above 150%" else form), (code, form)
+                form.replace(percent, "") if key == "above 150%" else form), (code, form)
     check_effects(code, catalogue["effects"])
     if code in FULL_TRANSLATIONS:
         check_game_sources(code, catalogue)
@@ -389,7 +513,14 @@ def check(code, catalogue, reference):
                     assert len(b.encode()) < 2048, (*where, "paragraph too long")
             if source not in LITERAL_PERCENT_DESCRIPTIONS:
                 tokens = FORMATS.findall(text)
-                assert tokens == FORMATS.findall(source), (*where, "format tokens", tokens)
+                # Turkish prefixes a percent sign to the same number.
+                # Keep the consuming fields in the exact source order.
+                expected = FORMATS.findall(source)
+                if code == "tr":
+                    for i, match in enumerate(FORMATS.finditer(source)):
+                        if match[0].endswith(("d", "f")) and source.startswith("%%", match.end()):
+                            expected[i], expected[i + 1] = "%%", expected[i]
+                assert tokens == expected, (*where, "format tokens", tokens)
                 assert all(not token.endswith("n") for token in tokens), (*where, "unsafe format")
             assert source.count("\n") == text.count("\n"), (*where, "newlines")
             # Proper names may retain source orthography. Other alphabetic

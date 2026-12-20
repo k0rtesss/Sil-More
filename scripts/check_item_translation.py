@@ -96,8 +96,105 @@ def check_catalogues():
         if "proper_initials" in catalogue:
             proper = catalogue["proper_initials"]
             assert len(set(proper)) == len(proper) and all(word and " " not in word for word in proper)
+        if code == "hu":
+            nouns = {v for k, v in names.items() if re.fullmatch(r"G?K\d+", k)
+                     or k in ("Ring", "Amulet", "Staff", "Gem", "Horn", "Potion", "Herb", "Easter Egg")}
+            assert set(catalogue["articleless"]) <= nouns
+            owned = catalogue["possessive"]
+            assert owned.keys() <= nouns
+            assert all(value and value.strip() == value and value.isprintable()
+                       and not re.search(r"[%|#�]", value) for value in owned.values())
+            nouns.update(owned.values())
+            for form in ("accusative", "instrumental"):
+                assert catalogue[form].keys() == nouns, (code, form)
+                for key, word in catalogue[form].items():
+                    assert word and word == word.strip() and word.isprintable(), (key, word)
+                    assert not re.search(r"[%|#\ufffd]", word), (key, word)
         if code == "fi":
-            assert {"Fëanorin", "Caedrenin"}.issubset(catalogue["proper_initials"])
+            assert {"Fëanorin", "Caedrenin", "Silmarilin"}.issubset(catalogue["proper_initials"])
+            nouns = dict(value.split("|") for value in names.values() if "|" in value)
+            assert catalogue["partitive"] == nouns
+            assert catalogue["genitive"].keys() == nouns.keys()
+            adjectives = catalogue["partitive_prefixes"]
+            assert adjectives.keys() == catalogue["genitive_prefixes"].keys()
+            assert all(key + " #" in names.values() for key in adjectives)
+            for form in ("genitive", "partitive", "genitive_prefixes", "partitive_prefixes"):
+                for key, word in catalogue[form].items():
+                    assert word and word == word.strip() and word.isprintable(), (key, word)
+                    assert not re.search(r"[%|#\ufffd]", word), (key, word)
+        if code in ("da", "nb", "sv"):
+            nouns = [v.split("|") for k, v in names.items() if "|" in v and (
+                re.fullmatch(r"G?K\d+", k) or k in ("Ring", "Amulet", "Staff", "Gem",
+                                                    "Horn", "Potion", "Herb", "Easter Egg"))]
+            articles = catalogue["sentence_articles"]
+            assert articles.keys() == catalogue["definite_forms"].keys() == {s for s, p in nouns}
+            assert catalogue["plural_definite_forms"].keys() == {p for s, p in nouns}
+            neuter = "ett" if code == "sv" else "et"
+            assert set(articles.values()) == {"en", neuter, "-"}
+            assert set(catalogue["genders"]) == {s for s, a in articles.items() if a == "-"}
+            assert set(catalogue["genders"].values()) == {"en", neuter}
+            assert catalogue["possessive_forms"].keys() <= articles.keys()
+            for s, p in nouns:
+                assert (catalogue["plural_definite_forms"][p].casefold() == p.casefold()) == (articles[s] == "-")
+            tables = ("definite_forms", "plural_definite_forms", "possessive_forms")
+            if code in ("nb", "sv"):
+                tables += ("weak_forms", "plural_possessive_forms")
+                assert catalogue["weak_forms"].keys() <= articles.keys()
+                assert catalogue["possessive_forms"].keys() == {s for s, p in nouns if articles[s] != "-"}
+                assert catalogue["plural_possessive_forms"].keys() == {p for s, p in nouns if articles[s] != "-"}
+            for table in tables:
+                for word, form in catalogue[table].items():
+                    assert form and form.strip() == form and form.isprintable()
+                    assert not re.search(r"[%|#\ufffd]", form), (word, form)
+        if code == "nl":
+            nouns = [v.split("|") for k, v in names.items() if "|" in v and (
+                re.fullmatch(r"G?K\d+", k) or k in ("Ring", "Amulet", "Staff", "Gem",
+                                                    "Horn", "Potion", "Herb", "Easter Egg"))]
+            assert catalogue["definite_articles"].keys() == {s for s, p in nouns}
+            assert catalogue["plural_articles"].keys() == {p for s, p in nouns}
+            assert set(catalogue["definite_articles"].values()) == {"de", "het"}
+            assert set(catalogue["plural_articles"].values()) == {"de"}
+            for word, form in catalogue["definite_forms"].items():
+                assert catalogue["definite_articles"][word] == "het"
+                assert form.strip() == form and form.isprintable() and not re.search(r"[%|#\ufffd]", form)
+        if code in ("cs", "pl"):
+            singular = {forms.split("|")[0] for key, forms in names.items()
+                        if (re.fullmatch(r"G?K\d+", key)
+                            or key in ("Ring", "Amulet", "Staff", "Gem", "Horn", "Potion",
+                                       "Herb", "Easter Egg")) and "|" in forms}
+            if code == "cs":
+                assert catalogue["genders"].keys() == singular
+                assert set(catalogue["genders"].values()) == {"m", "f", "n"}
+                assert {"Caedrenovu", "Fëanorovu"}.issubset(catalogue["proper_initials"])
+            for form in ("accusative", "genitive", "instrumental"):
+                table = catalogue[form]
+                assert table.keys() == singular, (form, table.keys() ^ singular)
+                for key, text in table.items():
+                    assert text and text == text.strip() and text.isprintable(), (key, text)
+                    assert not re.search(r"[%|#\ufffd]", text), (key, text)
+        if code in ("de", "es", "fr", "it", "pt"):
+            articles = catalogue["sentence_articles"]
+            expected = {"de": {"ein", "eine", "einen"}, "es": {"un", "una"},
+                        "fr": {"un", "une"}, "it": {"un", "uno", "una", "un’"},
+                        "pt": {"um", "uma"}}
+            assert set(articles.values()) == expected[code]
+            if code in ("it", "pt"):
+                plural_articles = catalogue["plural_articles"]
+                assert set(plural_articles.values()) == ({"i", "gli", "le"} if code == "it"
+                                                         else {"os", "as"})
+                assert "Silmaril" in catalogue["proper_initials"]
+            for key, forms in names.items():
+                if key == "K0" or not (re.fullmatch(r"G?K\d+", key)
+                        or key in ("Ring", "Amulet", "Staff", "Gem", "Horn", "Potion", "Herb", "Easter Egg")):
+                    continue
+                noun = forms.split("|")[0]
+                matches = [word for word in articles if noun == word or noun.startswith(word + " ")]
+                assert len(matches) == 1, (key, noun, matches)
+                if code in ("it", "pt"):
+                    plural = forms.split("|")[1]
+                    matches = [word for word in plural_articles
+                               if plural == word or plural.startswith(word + " ")]
+                    assert len(matches) == 1, (key, plural, matches)
         if code == "tr":
             for kind in ("Ring", "Amulet", "Staff", "Gem", "Horn", "Potion", "Herb", "Easter Egg"):
                 assert names["P:" + kind] and "|" not in names[kind]
@@ -106,6 +203,17 @@ def check_catalogues():
                     possessed = names[key.replace("K", "P")]
                     assert possessed.strip() and "|" not in value + possessed, key
         if code == "ro":
+            forms = [v.split("|") for k, v in names.items()
+                     if re.fullmatch(r"G?K\d+", k) or k in (
+                         "Ring", "Amulet", "Staff", "Gem", "Horn", "Potion", "Herb", "Easter Egg")]
+            articles = catalogue["sentence_articles"]
+            assert set(articles.values()) == {"un", "o"}
+            assert articles.keys() == catalogue["definite_forms"].keys() == {s for s, p in forms}
+            assert catalogue["plural_definite_forms"].keys() == {p for s, p in forms}
+            for table in ("definite_forms", "plural_definite_forms"):
+                for key, word in catalogue[table].items():
+                    assert word and word == word.strip() and word.isprintable(), (key, word)
+                    assert not re.search(r"[%|#\ufffd]", word), (key, word)
             for key in names:
                 if re.fullmatch(r"K\d+", key):
                     assert names["P" + key[1:]] in {"a", "al", "ai", "ale"}, key
@@ -191,15 +299,40 @@ static void check_named_items(void)
         assert(pattern);
         cptr slot = strchr(pattern, '#');
         assert(slot && !strncmp(name, pattern, slot - pattern));
-        if ((streq(item_language(), "da") || streq(item_language(), "nb")
-                || streq(item_language(), "fi") || streq(item_language(), "sv"))
+        if ((language_uses_nordic_articles(item_language()) || streq(item_language(), "fi"))
                 && slot != pattern && !slot[1]) {
+            if (language_uses_nordic_articles(item_language())) {
+                assert(item_inflect(base, sizeof(base), item_language(), "weak"));
+                if (id >= 175 && id <= 178)
+                    assert(streq(name, streq(item_language(), "sv") ? "Morgoths väldiga järnkrona"
+                        : streq(item_language(), "nb") ? "Morgoths massive jernkrone"
+                        : "Morgoths vældige jernkrone"));
+            }
             item_lowercase_initial(base, sizeof(base));
             if (id == 1) {
                 cptr ring = streq(item_language(), "fi") ? "Barahirin käärmesormus"
                     : streq(item_language(), "sv") ? "Barahirs ormring" : "Barahirs slangering";
                 assert(streq(name, ring));
             }
+        }
+        if (streq(item_language(), "hu") && suffix(pattern, " #")) {
+            if (!prefix(pattern, "„")) {
+                assert(item_inflect(base, sizeof(base), "hu", "possessive"));
+            }
+            item_lowercase_initial(base, sizeof(base));
+            if (id == 1) assert(streq(name, op_ptr->opt[OPT_generic]
+                ? "Havren kígyós gyűrűje" : "Barahir kígyós gyűrűje"));
+            char phrase[768];
+            SDL_strlcpy(phrase, name, sizeof(phrase));
+            assert(item_inflect(phrase, sizeof(phrase), "hu", "accusative"));
+            if (id == 50) assert(streq(phrase, op_ptr->opt[OPT_generic]
+                ? "Vrannik tőrét" : "Azaghâl tőrét"));
+            if (id == 64) assert(streq(phrase, op_ptr->opt[OPT_generic]
+                ? "a „Réstépő agyar” hosszúkardot" : "az „Orcrist” hosszúkardot"));
+            SDL_strlcpy(phrase, name, sizeof(phrase));
+            assert(item_inflect(phrase, sizeof(phrase), "hu", "instrumental"));
+            if (id == 50) assert(streq(phrase, op_ptr->opt[OPT_generic]
+                ? "Vrannik tőrével" : "Azaghâl tőrével"));
         }
         if (streq(item_language(), "tr") && suffix(pattern, " #")) {
             SDL_strlcpy(base, item_entry("P", k, false), sizeof(base));
@@ -245,7 +378,7 @@ static void check_elemental_rolls(void)
 {
     /* A low damage percentile cannot damage equipment or advance the RNG.
      * Exercise both roll formats independently from the interface language. */
-    const char* logs[] = { "ja", "ko", "ru", "uk", "zh", "en" };
+    const char* logs[] = { "cs", "da", "fi", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "uk", "zh", "en" };
     character_generated = true;
     show_elemental_item_rolls = true;
     for (size_t j = 0; j < N_ELEMENTS(logs); ++j) {
@@ -253,22 +386,26 @@ static void check_elemental_rolls(void)
         u64b saved = Rand_state_export();
         sound_dam(1, 1, 6, 1);
         cptr sound = message_str(0);
-        assert(strstr(sound, "16.7%") && strstr(sound, "0.0000%"));
+        bool prefix_pct = streq(logs[j], "tr");
+        bool spaced_pct = streq(logs[j], "fi") || streq(logs[j], "nb") || streq(logs[j], "sv");
+        cptr percentile = prefix_pct ? "%16.7" : spaced_pct ? "16.7 %" : "16.7%";
+        assert(strstr(sound, percentile));
+        assert(strstr(sound, prefix_pct ? "%0.0000" : spaced_pct ? "0.0000 %" : "0.0000%"));
         if (streq(logs[j], "en")) {
             assert(prefix(sound, "[Elem sound]") && suffix(sound, "no trigger chance"));
         } else {
             assert(strstr(sound, log_text("Elemental roll: sound")));
-            assert(!strstr(sound, "[Elem") && !strstr(sound, "gate="));
+            assert(!strstr(sound, "[Elem ") && !strstr(sound, "gate="));
             assert(suffix(sound, log_text("Elemental roll: no trigger chance")));
         }
         acid_damage_items(1, 1, 6, 1);
-        assert(strstr(message_str(1), "16.7%"));
+        assert(strstr(message_str(1), percentile));
         if (streq(logs[j], "en"))
             assert(streq(message_str(0), "[Elem acid] total=0 remaining=0 -> cdf<=50%"));
         else {
             assert(strstr(message_str(0), log_text("Elemental roll: acid")));
             assert(suffix(message_str(0), log_text("Elemental roll: cdf<=50%")));
-            assert(!strstr(message_str(1), "[Elem"));
+            assert(!strstr(message_str(1), "[Elem "));
         }
         assert(saved == Rand_state_export() && streq(ui_language(), "en"));
     }
@@ -322,6 +459,45 @@ static void check_counted_nouns(void)
     assert(streq(ui_count_text(11, "sanctity target", "sanctity targets"), "предметів"));
     assert(streq(ui_count_text(21, "turn", "turns"), "хід"));
     assert(streq(ui_count_text(12, "turn", "turns"), "ходів"));
+    ui_set_language("pl");
+    assert(streq(ui_count_text(1, "arrow", "arrows"), "strzałę"));
+    assert(streq(ui_count_text(2, "arrow", "arrows"), "strzały"));
+    assert(streq(ui_count_text(12, "arrow", "arrows"), "strzał"));
+    assert(streq(ui_count_text(21, "arrow", "arrows"), "strzał"));
+    assert(streq(ui_count_text(22, "arrow", "arrows"), "strzały"));
+    assert(streq(log_count_text(24, "charge", "charges"), "ładunki"));
+    assert(streq(log_count_text(114, "charge", "charges"), "ładunków"));
+    assert(streq(log_count_text(1, "turn", "turns"), "turę"));
+    assert(streq(log_count_text(100, "wolves", "wolves"), "wilków"));
+    ui_set_language("ro");
+    assert(streq(ui_count_text(1, "arrow", "arrows"), "săgeată"));
+    assert(streq(ui_count_text(19, "arrow", "arrows"), "săgeți"));
+    assert(streq(ui_count_text(20, "arrow", "arrows"), "de săgeți"));
+    assert(streq(log_count_text(100, "wolves", "wolves"), "de lupi"));
+    assert(streq(log_count_text(101, "charge", "charges"), "încărcături"));
+    assert(streq(log_count_text(119, "turn", "turns"), "ture"));
+    assert(streq(log_count_text(120, "turn", "turns"), "de ture"));
+    cptr thrown = "can be thrown effectively (%d squares)";
+    assert(suffix(ui_distance_format(thrown, 1), "%d pătrat"));
+    assert(suffix(ui_distance_format(thrown, 19), "%d pătrate"));
+    assert(suffix(ui_distance_format(thrown, 20), "%d de pătrate"));
+    cptr bow = "It can shoot arrows %d squares (with your current strength).";
+    assert(suffix(ui_distance_format(bow, 20), "%d de pătrate.  "));
+    void (*old_hook)(byte, cptr) = text_out_hook;
+    void (*old_flags)(const object_type *, u32b *, u32b *, u32b *) = object_info_out_flags;
+    text_out_hook = capture_text;
+    object_info_out_flags = object_flags;
+    object_type amulet;
+    object_prep(&amulet, 153);
+    amulet.ident = IDENT_KNOWN | IDENT_SPOIL;
+    captured[0] = 0;
+    object_info_out(&amulet);
+    assert(strstr(captured, "Protecție: foc, frig, otravă și întuneric."));
+    text_out_hook = old_hook;
+    object_info_out_flags = old_flags;
+    char grouped[32];
+    ui_grouped_number(grouped, sizeof(grouped), 1234567);
+    assert(streq(grouped, "1.234.567"));
     ui_set_language("en");
 }
 
@@ -329,7 +505,7 @@ static void check_items(void)
 {
     size_t count;
     const tutorial_locale *locales = tutorial_available_locales(&count);
-    char buf[1024], base[256], suffix[256], expected[1024];
+    char buf[1024], base[256], suffix_name[256], expected[1024];
     object_type o;
     flavor_init();
     ui_set_language("en");
@@ -448,9 +624,28 @@ static void check_items(void)
                 o.number = counts[j];
                 object_desc(buf, sizeof(buf), &o, true, 0);
                 assert(streq(buf, arrows[a].expected[j]));
+                if (counts[j] > 1 && streq(item_language(), "cs")) {
+                    object_desc(buf, sizeof(buf), &o, false, 0);
+                    assert(streq(buf, "šípy"));
+                }
             }
         }
 
+        if (streq(item_language(), "fi")) {
+            object_type poisoned;
+            object_prep(&poisoned, 116);
+            object_set_ego_prefix(&poisoned, 46);
+            poisoned.number = 3;
+            poisoned.ident = IDENT_KNOWN;
+            object_desc(buf, sizeof(buf), &poisoned, true, 0);
+            assert(streq(buf, "3 myrkytettyä nuolta"));
+            object_prep(&poisoned, 116);
+            poisoned.number = 24;
+            poisoned.name1 = 129;
+            poisoned.ident = IDENT_KNOWN;
+            object_desc(buf, sizeof(buf), &poisoned, true, 0);
+            assert(streq(buf, "24 nuolta ”Mornpilin”"));
+        }
         if (streq(item_language(), "ro")) {
             const int counts[] = {19, 20, 99, 100, 101, 119, 120};
             const char *names[] = {"19 săgeți", "20 de săgeți", "99 de săgeți",
@@ -465,7 +660,7 @@ static void check_items(void)
         static const struct { cptr code, lamps; } lamps[] = {
             { "bg", "2 лампи на Феанор" },
             { "cs", "2 Fëanorovy lampy" }, { "da", "2 Fëanors lamper" },
-            { "hu", "2 Fëanor lámpása" }, { "nb", "2 Fëanors lamper" },
+            { "hu", "2 Fëanor-lámpás" }, { "nb", "2 Fëanors lamper" },
             { "fi", "2 Fëanorin lamppua" },
             { "sv", "2 Fëanors lampor" },
             { "tr", "2 Fëanor lambası" },
@@ -499,8 +694,8 @@ static void check_items(void)
         object_set_ego_suffix(&o, 21);
         o.ident = 0;
         assert(object_kind_translated_name(base, sizeof(base), 60));
-        assert(object_special_translated_name(suffix, sizeof(suffix), 21, base));
-        assert(object_special_translated_name(expected, sizeof(expected), 47, suffix));
+        assert(object_special_translated_name(suffix_name, sizeof(suffix_name), 21, base));
+        assert(object_special_translated_name(expected, sizeof(expected), 47, suffix_name));
         object_desc_floor_display(buf, sizeof(buf), &o, false, 0);
         assert(streq(buf, base));
         assert(!strstr(details(&o), item_entry("ME", 47, true)));
@@ -566,6 +761,30 @@ static void check_items(void)
         assert(!strstr(captured, "It is bound by the Oath"));
         char original[4096];
         SDL_strlcpy(original, captured, sizeof(original));
+        if (streq(item_language(), "fi")) {
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, 0, 0, TR4_PROT_FIRE | TR4_PROT_COLD
+                | TR4_PROT_POIS | TR4_PROT_DARK));
+            assert(strstr(captured, "Suoja: tuli, kylmä, myrkky ja pimeys."));
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, TR2_FREE_ACT | TR2_FEAR, TR3_THROWING, 0));
+            assert(strstr(captured, "Edut: liikkumisvapaus.  Saa sinut paniikkiin taistelussa."));
+            object_type bow;
+            object_prep(&bow, 110);
+            captured[0] = 0;
+            assert(describe_archery(&bow));
+            assert(describe_weapon_damage(&bow));
+            assert(strstr(captured, "ruutua.  Nuolten vahinko "));
+        }
+        if (streq(item_language(), "tr")) {
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, 0, 0, TR4_PROT_FIRE | TR4_PROT_COLD
+                | TR4_PROT_POIS | TR4_PROT_DARK));
+            assert(strstr(captured, "Koruma: ateş, soğuk, zehir ve karanlık."));
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, TR2_FREE_ACT | TR2_FEAR, TR3_THROWING, 0));
+            assert(strstr(captured, "Kazandırdıkları: hareket özgürlüğü.  Dövüşte paniğe kapılmana yol açar."));
+        }
         if (streq(item_language(), "uk")) {
             captured[0] = 0;
             assert(describe_misc_magic(&o, 0, 0, TR4_PROT_FIRE | TR4_PROT_COLD
@@ -583,6 +802,30 @@ static void check_items(void)
             captured[0] = 0;
             assert(describe_misc_magic(&o, TR2_FREE_ACT | TR2_FEAR, TR3_THROWING, 0));
             assert(strstr(captured, "Дава ти свобода на движение.  В бой те обзема паника."));
+        }
+        if (streq(item_language(), "cs")) {
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, 0, 0, TR4_PROT_FIRE | TR4_PROT_COLD
+                | TR4_PROT_POIS | TR4_PROT_DARK));
+            assert(strstr(captured, "Ochrana: oheň, chlad, jed a temnota."));
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, TR2_FREE_ACT | TR2_FEAR, TR3_THROWING, 0));
+            assert(strstr(captured, "Propůjčuje ti volnost pohybu.  V boji propadáš panice."));
+        }
+        if (streq(item_language(), "pl")) {
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, 0, 0, TR4_PROT_FIRE | TR4_PROT_COLD
+                | TR4_PROT_POIS | TR4_PROT_DARK));
+            assert(strstr(captured, "Ochrona: ogień, zimno, trucizna oraz ciemność."));
+            captured[0] = 0;
+            assert(describe_misc_magic(&o, TR2_FREE_ACT | TR2_FEAR, TR3_THROWING, 0));
+            assert(strstr(captured, "Zapewnia ci swobodę poruszania się.  W walce wpadasz w panikę."));
+            object_type bow;
+            object_prep(&bow, 110);
+            captured[0] = 0;
+            assert(describe_archery(&bow));
+            assert(describe_weapon_damage(&bow));
+            assert(strstr(captured, ".  Strzały z tego łuku zadają "));
         }
         assert(lore_set_generic(true));
         captured[0] = 0;
@@ -617,7 +860,7 @@ static void check_items(void)
             { "ja", "アムロドの長剣" },
             { "ko", "암로드의 장검" },
             { "zh", "安罗德之长剑" },
-            { "hu", "Hosszúkard (Amrod)" },
+            { "hu", "Amrod hosszúkardja" },
             { "nl", "Lang zwaard van Amrod" },
             { "nb", "Amrods langsverd" },
             { "pl", "Długi miecz Amroda" },
@@ -636,6 +879,19 @@ static void check_items(void)
             object_desc(buf, sizeof(buf), &o, false, 0);
             assert(streq(buf, crafted[c].sword));
             assert(streq(a_info[o.name1].name, "of Amrod"));
+            if (streq(item_language(), "hu")) {
+                assert(item_inflect(buf, sizeof(buf), "hu", "accusative"));
+                assert(streq(buf, "Amrod hosszúkardját"));
+                SDL_strlcpy(buf, "Gyűrű (arany)", sizeof(buf));
+                object_append_forged_name(buf, sizeof(buf), 1, "of Amrod");
+                assert(streq(buf, "Amrod gyűrűje (arany)"));
+                assert(item_inflect(buf, sizeof(buf), "hu", "instrumental"));
+                assert(streq(buf, "Amrod gyűrűjével (arany)"));
+                SDL_strlcpy(buf, "Hosszúkard", sizeof(buf));
+                object_append_forged_name_for(buf, sizeof(buf), 64,
+                    "of 100% Én", 38, "100% Én");
+                assert(streq(buf, "Hosszúkard (100% Én)"));
+            }
             if (streq(item_language(), "tr")) {
                 SDL_strlcpy(buf, "Kısa kılıç", sizeof(buf));
                 object_append_forged_name(buf, sizeof(buf), 60, "of Amrod");
@@ -803,6 +1059,69 @@ static void check_items(void)
                 utf8_initial_case(phrase, false);
                 assert(prefix(phrase, "пръстен "));
             }
+            if (streq(item_language(), "es") && streq(log_language(), "es")) {
+                assert(prefix(description, "Anillo "));
+                strnfmt(phrase, sizeof(phrase), "un anillo%s", description + strlen("Anillo"));
+            }
+            if (streq(item_language(), "fr") && streq(log_language(), "fr")) {
+                assert(prefix(description, "Anneau "));
+                strnfmt(phrase, sizeof(phrase), "un anneau%s", description + strlen("Anneau"));
+            }
+            if (streq(item_language(), "de") && streq(log_language(), "de")) {
+                assert(prefix(description, "Ring "));
+                strnfmt(phrase, sizeof(phrase), "einen %s", description);
+            }
+            if (streq(item_language(), "it") && streq(log_language(), "it")) {
+                assert(prefix(description, "Anello "));
+                strnfmt(phrase, sizeof(phrase), "un anello%s", description + strlen("Anello"));
+            }
+            if (language_uses_nordic_articles(item_language()) && streq(log_language(), item_language())) {
+                assert(prefix(description, "Ring "));
+                strnfmt(phrase, sizeof(phrase), "en ring%s", description + strlen("Ring"));
+            }
+            if (streq(item_language(), "nl") && streq(log_language(), "nl")) {
+                assert(prefix(description, "Ring "));
+                strnfmt(phrase, sizeof(phrase), "een ring%s", description + strlen("Ring"));
+            }
+            if (streq(item_language(), "cs") && streq(log_language(), "cs")) {
+                assert(prefix(description, "Prsten "));
+                strnfmt(phrase, sizeof(phrase), "prsten%s", description + strlen("Prsten"));
+            }
+            if (streq(item_language(), "pl") && streq(log_language(), "pl")) {
+                assert(prefix(description, "Pierścień "));
+                strnfmt(phrase, sizeof(phrase), "pierścień%s", description + strlen("Pierścień"));
+            }
+            if (streq(item_language(), "pt") && streq(log_language(), "pt")) {
+                assert(prefix(description, "Anel "));
+                strnfmt(phrase, sizeof(phrase), "um anel%s", description + strlen("Anel"));
+            }
+            if (streq(item_language(), "ro") && streq(log_language(), "ro")) {
+                assert(prefix(description, "Inel "));
+                strnfmt(phrase, sizeof(phrase), "un inel%s", description + strlen("Inel"));
+            }
+            /* Seeing a Finnish ring takes a total object (sormuksen).
+             * Possession uses the nominative (sormus). */
+            char carried[sizeof(description)];
+            SDL_strlcpy(carried, phrase, sizeof(carried));
+            if (streq(log_language(), "fi")) {
+                if (streq(item_language(), "fi")) {
+                    assert(prefix(description, "Angbandin ahjon sormus "));
+                    strnfmt(phrase, sizeof(phrase), "Angbandin ahjon sormuksen%s",
+                        description + strlen("Angbandin ahjon sormus"));
+                } else {
+                    strnfmt(phrase, sizeof(phrase), "esineen ”%s”", description);
+                }
+            }
+            if (streq(log_language(), "hu")) {
+                if (streq(item_language(), "hu")) {
+                    cptr base = "Angband kovácsműhelyének gyűrűje";
+                    assert(prefix(description, base));
+                    strnfmt(phrase, sizeof(phrase), "Angband kovácsműhelyének gyűrűjét%s",
+                        description + strlen(base));
+                } else {
+                    strnfmt(phrase, sizeof(phrase), "ezt a tárgyat (%s)", description);
+                }
+            }
             strnfmt(expected, sizeof(expected), ui_message_text("You see %s%s."), phrase, "");
             if (streq(item_language(), "ru") && streq(log_language(), "ru")) {
                 assert(strlen(description) > 80 && prefix(expected, "Перед вами "));
@@ -812,13 +1131,570 @@ static void check_items(void)
             describe_floor_object();
             assert(streq(message_str(0), expected));
             inven_item_describe(0);
-            assert(strstr(message_str(0), phrase));
+            assert(strstr(message_str(0), carried));
             strnfmt(expected, sizeof(expected), ui_message_text("You see %s."), phrase);
             floor_item_describe(1);
             assert(streq(message_str(0), expected));
         }
     }
     printf("%zu item/log language pairs retain floor and inventory descriptions PASS.\n", count * count);
+    item_set_language("fi");
+    log_set_language("fi");
+    msg_format("You see %s.", "Kevyt pitkämiekka (+1) {50% %s}");
+    assert(streq(message_str(0), "Näet kevyen pitkämiekan (+1) {50% %s}."));
+    msg_format("You see %s.", "Fëanorin lamppu");
+    assert(streq(message_str(0), "Näet Fëanorin lampun."));
+    msg_format("You see %s.", "Amrodin pitkämiekka");
+    assert(streq(message_str(0), "Näet Amrodin pitkämiekan."));
+    character_set_language("fi");
+    p_ptr->pcharacter = 9;
+    SDL_strlcpy(op_ptr->full_name, "Finrod Felagund", sizeof(op_ptr->full_name));
+    SDL_strlcpy(description, "Pitkämiekka", sizeof(description));
+    object_append_forged_name(description, sizeof(description), 64, "of Finrod Felagund");
+    msg_format("You see %s.", description);
+    assert(streq(message_str(0), "Näet Finrod Felagundin pitkämiekan."));
+    character_set_language("en");
+    msg_format("You cannot lift %s.", "Ruosteinen kevyt tikari ”Tikari”");
+    assert(streq(message_str(0), "Et jaksa nostaa ruosteista kevyttä tikaria ”Tikari”."));
+    msg_format("You cannot lift %s.", "Juoma (sininen) {Tikari}");
+    assert(streq(message_str(0), "Et jaksa nostaa juomaa (sininen) {Tikari}."));
+    msg_format("You drop %s (%c).", "3 myrkytettyä nuolta", 'e');
+    assert(streq(message_str(0), "Pudotat 3 myrkytettyä nuolta (e)."));
+    msg_format("You begin searching your Pack for %s.", "3 myrkytettyä nuolta");
+    assert(streq(message_str(0), "Alat etsiä repustasi 3 myrkytettyä nuolta."));
+    msg_format("Power Throw! You hurl your %s, then strike with your %s.",
+        "Keihäs", "Tikari");
+    assert(streq(message_str(0), "Voimaheitto! Sinkoat keihään, ja heti perään iskee tikari."));
+    msg_format("%^s picks up %s.", "örkki", "Silmaril");
+    assert(streq(message_str(0), "Örkki poimii Silmarilin."));
+    char tiny_fi[] = "Tikari";
+    assert(!item_inflect(tiny_fi, sizeof(tiny_fi), "fi", "genitive"));
+    assert(streq(tiny_fi, "Tikari"));
+    object_prep(&inventory[0], 116);
+    inventory[0].number = 0;
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Sinulla ei ole enää nuolta") && !inventory[0].number);
+    o_list[1] = inventory[0];
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "Täällä ei enää ole nuolta") && !o_list[1].number);
+    item_set_language("en");
+    msg_format("You see %s.", "Short Sword");
+    assert(streq(message_str(0), "Näet esineen ”Short Sword”."));
+    msg_format("You cannot lift %s.", "Short Sword");
+    assert(streq(message_str(0), "Et jaksa nostaa esinettä ”Short Sword”."));
+    puts("Finnish item cases, modifiers, last items and mixed languages PASS.");
+    item_set_language("hu");
+    log_set_language("hu");
+    msg_format("You see %s.", "Rozsdás könnyű hosszúkard (+1) {50% %s}");
+    assert(streq(message_str(0), "Megpillantod a rozsdás könnyű hosszúkardot (+1) {50% %s}."));
+    msg_format("You cannot lift %s.", "Áldott tőr (Amrod)");
+    assert(streq(message_str(0), "Nem bírod felemelni az áldott tőrt (Amrod)."));
+    msg_format("You see %s.", "Fëanor-lámpás");
+    assert(streq(message_str(0), "Megpillantod a Fëanor-lámpást."));
+    msg_format("You see %s.", "Morgoth súlyos vaskoronája");
+    assert(streq(message_str(0), "Megpillantod Morgoth súlyos vaskoronáját."));
+    msg_format("You see %s.", "Gyűrű (arany) {Tőr}");
+    assert(streq(message_str(0), "Megpillantod a gyűrűt (arany) {Tőr}."));
+    msg_format("You see %s.", "Ékkő");
+    assert(streq(message_str(0), "Megpillantod az ékkövet."));
+    msg_format("You see %s.", "50 mérgezett nyílvessző");
+    assert(streq(message_str(0), "Megpillantod az 50 mérgezett nyílvesszőt."));
+    msg_format("Power Throw! You hurl your %s, then strike with your %s.", "Tőr", "Hosszúkard");
+    assert(streq(message_str(0), "Erődobás! Elhajítod a tőrt, majd lesújtasz a hosszúkarddal."));
+    msg_format("The %s hits %s%s", "Nyílvessző", "az ork íjászt", "!");
+    assert(streq(message_str(0), "A nyílvessző eltalálja az ork íjászt!"));
+    char tiny_hu[] = "Tőr";
+    assert(!item_inflect(tiny_hu, sizeof(tiny_hu), "hu", "instrumental"));
+    assert(streq(tiny_hu, "Tőr"));
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Már nincs nálad a nyílvessző") && !inventory[0].number);
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "Itt már nincs több nyílvessző") && !o_list[1].number);
+    item_set_language("en");
+    msg_format("You cannot lift %s.", "Short Sword");
+    assert(streq(message_str(0), "Nem bírod felemelni ezt a tárgyat (Short Sword)."));
+    puts("Hungarian item cases, articles, visible names, last items and mixed languages PASS.");
+    item_set_language("it");
+    log_set_language("it");
+    static const struct { int kind; cptr phrase; } italian[] = {
+        {64, "una spada lunga"}, {76, "un’accetta"}, {81, "una grande ascia"},
+        {43, "uno scudo rotondo"}, {101, "un grande elmo"}, {131, "un Silmaril"},
+        {26, "un’armatura di cuoio borchiato"}, {122, "un paio di stivali"}
+    };
+    for (size_t j = 0; j < N_ELEMENTS(italian); ++j) {
+        assert(object_kind_translated_name(description, sizeof(description), italian[j].kind));
+        item_sentence_case(description, sizeof(description), "it");
+        assert(streq(description, italian[j].phrase));
+    }
+    log_format(description, sizeof(description), "Il %s, il %s, il %s e il %s.",
+        "Pugnale", "Scudo", "Spada", "Anello");
+    assert(streq(description, "Il pugnale, lo scudo, la spada e l’anello."));
+    log_format(description, sizeof(description), "Del %s, del %s e del tuo %s.",
+        "Scudo", "Armatura", "Grande lancia");
+    assert(streq(description, "Dello scudo, dell’armatura e della tua grande lancia."));
+    log_format(description, sizeof(description), "Del %s, del %s e del %s.",
+        "Scudi", "Uova di Pasqua", "3 pozioni");
+    assert(streq(description, "Degli scudi, delle uova di Pasqua e di 3 pozioni."));
+    log_format(description, sizeof(description), "Il tuo %s e il tuo %s.",
+        "Accetta (+1) {Il tuo %s}", "Silmaril");
+    assert(streq(description, "La tua accetta (+1) {Il tuo %s} e il tuo Silmaril."));
+    log_format(description, sizeof(description), "%s %s.", "Il tuo", "Spada");
+    assert(streq(description, "Il tuo Spada."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Lanterna");
+    assert(streq(description, "La tua lanterna emana un tenue bagliore."));
+    msg_format("One of your %s (%c) was stolen!", "Pozioni della guarigione", 'b');
+    assert(streq(message_str(0), "Ti hanno rubato una delle tue pozioni della guarigione (b)!"));
+    msg_format("One of your %s (%c) was stolen!", "Pugnali", 'a');
+    assert(streq(message_str(0), "Ti hanno rubato uno dei tuoi pugnali (a)!"));
+    msg_format("Your last %s (%c) was eaten!", "Erba del sostentamento", 'd');
+    assert(streq(message_str(0), "Hanno divorato la tua ultima erba del sostentamento (d)!"));
+    msg_format("Your %s (%c) resist disenchantment!", "Paia di stivali", 'b');
+    assert(streq(message_str(0), "Le tue paia di stivali (b) resistono al disincanto!"));
+    char tiny_it[] = "Accetta";
+    item_sentence_case(tiny_it, sizeof(tiny_it), "it");
+    assert(streq(tiny_it, "Accetta"));
+    object_prep(&inventory[0], 116);
+    inventory[0].number = 0;
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Non hai più la freccia"));
+    assert(!inventory[0].number);
+    object_prep(&inventory[0], 64);
+    object_desc_log_subject(description, sizeof(description), &inventory[0], false, 0);
+    assert(prefix(description, "Una spada lunga"));
+    printf("Italian possessives, elision, articles and lost items PASS.\n");
+    item_set_language("pt");
+    log_set_language("pt");
+    static const struct { int kind; cptr phrase; } portuguese[] = {
+        {64, "uma espada longa"}, {76, "uma machadinha"}, {81, "um machado grande"},
+        {43, "um escudo redondo"}, {101, "um elmo grande"}, {131, "um Silmaril"},
+        {26, "uma armadura de couro tachonado"}, {122, "um par de botas"}
+    };
+    for (size_t j = 0; j < N_ELEMENTS(portuguese); ++j) {
+        assert(object_kind_translated_name(description, sizeof(description), portuguese[j].kind));
+        item_sentence_case(description, sizeof(description), "pt");
+        assert(streq(description, portuguese[j].phrase));
+    }
+    log_format(description, sizeof(description), "Do %s, do %s e do %s.",
+        "Anéis", "Flechas", "3 poções");
+    assert(streq(description, "Dos anéis, das flechas e de 3 poções."));
+    log_format(description, sizeof(description), "Seu %s e seu %s.",
+        "Espada (+1) {Seu %s}", "Silmaril");
+    assert(streq(description, "Sua espada (+1) {Seu %s} e seu Silmaril."));
+    log_format(description, sizeof(description), "%s %s.", "Seu", "Espada");
+    assert(streq(description, "Seu Espada."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Lanterna");
+    assert(streq(description, "Sua lanterna emite um brilho suave."));
+    msg_format("One of your %s (%c) was stolen!", "Poções de cura", 'b');
+    assert(streq(message_str(0), "Roubaram uma das suas poções de cura (b)!"));
+    msg_format("One of your %s (%c) was stolen!", "Anéis", 'a');
+    assert(streq(message_str(0), "Roubaram um dos seus anéis (a)!"));
+    msg_format("Your last %s (%c) was eaten!", "Erva de sustento", 'd');
+    assert(streq(message_str(0), "Devoraram sua última erva de sustento (d)!"));
+    msg_format("Your %s (%c) resist disenchantment!", "Flechas", 'b');
+    assert(streq(message_str(0), "Suas flechas (b) resistem ao desencantamento!"));
+    char tiny_pt[] = "Adaga";
+    item_sentence_case(tiny_pt, sizeof(tiny_pt), "pt");
+    assert(streq(tiny_pt, "Adaga"));
+    object_prep(&inventory[0], 116);
+    inventory[0].number = 0;
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Você não tem mais a flecha"));
+    assert(!inventory[0].number);
+    o_list[1] = inventory[0];
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "A flecha") && suffix(message_str(0), "não está mais aqui."));
+    assert(!o_list[1].number);
+    object_prep(&inventory[0], 64);
+    object_desc_log_subject(description, sizeof(description), &inventory[0], false, 0);
+    assert(prefix(description, "Uma espada longa"));
+    printf("Portuguese possessives, singular, plural and lost items PASS.\n");
+    item_set_language("cs");
+    log_set_language("cs");
+    msg_format("You see %s.", "Léčivá bylina (1d4) {Bylina %s}");
+    assert(streq(message_str(0), "Vidíš léčivou bylinu (1d4) {Bylina %s}."));
+    object_type cs_arrows;
+    object_prep(&cs_arrows, 116);
+    cs_arrows.number = 22;
+    object_desc_log_subject(description, sizeof(description), &cs_arrows, false, 0);
+    assert(streq(description, "Šípy"));
+    msg_format("The %s are destroyed!", description);
+    assert(streq(message_str(0), "Šípy berou za své!"));
+    msg_format("You see %s.", "Fëanorova lampa");
+    assert(streq(message_str(0), "Vidíš Fëanorovu lampu."));
+    msg_format("You cannot lift %s.", "Velká sekera (+1)");
+    assert(streq(message_str(0), "Nedokážeš zvednout velkou sekeru (+1)."));
+    msg_format("Power Throw! You hurl your %s, then strike with your %s.",
+        "Dýka", "Dlouhý meč Amroda");
+    assert(streq(message_str(0), "Silný hod! Vrháš dýku a vzápětí udeříš dlouhým mečem Amroda."));
+    msg_format("You move %s to your %s and %s to your %s.",
+        "Kulatý štít", log_text("Harness"), "Lopata", log_text("Pack"));
+    assert(streq(message_str(0), "Přesouváš kulatý štít na řemení a lopatu do batohu."));
+    msg_format("You channel %d %s into your %s (now %d).", 22,
+        log_count_text(22, "charge", "charges"), "Hůl majestátu", 25);
+    assert(streq(message_str(0), "Přenášíš 22 nábojů do hole majestátu (nyní 25)."));
+    msg_format("You cannot lift %s.", "2 sekyrky (+1) {50%}");
+    assert(streq(message_str(0), "Nedokážeš zvednout 2 sekyrky (+1) {50%}."));
+    cptr sanctify = "The elven thrall murmurs words of ancient grace over %s. Its curse is lifted.";
+    assert(lore_set_generic(true));
+    msg_format(sanctify, "Dřevěná pochodeň");
+    assert(prefix(message_str(0), "Zajatec se skloní nad dřevěnou pochodní"));
+    assert(lore_set_generic(false));
+    msg_format(sanctify, "Dřevěná pochodeň");
+    assert(prefix(message_str(0), "Elfí zajatec šeptá nad dřevěnou pochodní"));
+    assert(streq(item_noun_gender("léčivá bylina"), "f"));
+    assert(streq(item_noun_gender("Velké kopí (+2)"), "n"));
+    assert(streq(item_noun_gender("Krátký luk"), "m"));
+    assert(!item_noun_gender("Krátký lukostřelec"));
+    char tiny_cs[] = "Dýka";
+    assert(!item_inflect(tiny_cs, sizeof(tiny_cs), "cs", "instrumental"));
+    assert(streq(tiny_cs, "Dýka"));
+    object_prep(&inventory[0], 383);
+    inventory[0].number = 0;
+    inventory[0].ident |= IDENT_KNOWN;
+    object_aware(&inventory[0]);
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Už nemáš léčivou bylinu") && !inventory[0].number);
+    o_list[1] = inventory[0];
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "Už tu není léčivá bylina") && !o_list[1].number);
+    printf("Czech item cases, plural subjects, both settings and lost items PASS.\n");
+    item_set_language("en");
+    msg_format("You see %s.", "Léčivá bylina");
+    assert(streq(message_str(0), "Vidíš Léčivá bylina."));
+    item_set_language("nl");
+    log_set_language("nl");
+    msg_format("You see %s.", "Kort zwaard (+1) {50% %s}");
+    assert(streq(message_str(0), "Je ziet een kort zwaard (+1) {50% %s}."));
+    msg_format("You cannot lift %s.", "Kort zwaard (+1) {50% %s}");
+    assert(streq(message_str(0), "Je kunt het korte zwaard (+1) {50% %s} niet optillen."));
+    msg_format("The %s breaks.", "Lang zwaard ‘Orcrist’");
+    assert(streq(message_str(0), "Het lange zwaard ‘Orcrist’ breekt."));
+    msg_format("You see %s.", "Silmaril");
+    assert(streq(message_str(0), "Je ziet een Silmaril."));
+    msg_format("You see %s.", "2 paar laarzen");
+    assert(streq(message_str(0), "Je ziet 2 paar laarzen."));
+    msg_format("You see %s.", "Drank (rood)");
+    assert(streq(message_str(0), "Je ziet een drank (rood)."));
+    msg_format("You move %s to your %s and %s to your %s.", "Dolk", log_text("Pack"),
+        "Rond schild", log_text("Harness"));
+    assert(streq(message_str(0),
+        "Je verplaatst de dolk naar je rugzak en het ronde schild naar je draagriem."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Rond schild");
+    assert(streq(description, "Je ronde schild licht zacht op."));
+    msg_format(sanctify, "Dolk");
+    assert(strstr(message_str(0), "de dolk"));
+    assert(lore_set_generic(true));
+    msg_format(sanctify, "Kort zwaard");
+    assert(strstr(message_str(0), "het korte zwaard"));
+    assert(lore_set_generic(false));
+    char tiny_nl[] = "Dolk";
+    assert(!item_inflect(tiny_nl, sizeof(tiny_nl), "nl", "definite"));
+    assert(streq(tiny_nl, "Dolk"));
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Je hebt het geneeskruid") && !inventory[0].number);
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "Hier ligt geen geneeskruid") && !o_list[1].number);
+    item_set_language("en");
+    msg_format("You see %s.", "Short Sword");
+    assert(streq(message_str(0), "Je ziet Short Sword."));
+    puts("Dutch articles, adjective agreement, both settings and mixed item languages PASS.");
+    item_set_language("da");
+    log_set_language("da");
+    msg_format("You see %s.", "Kortsværd (+1) {50% %s}");
+    assert(streq(message_str(0), "Du ser et kortsværd (+1) {50% %s}."));
+    msg_format("You cannot lift %s.", "Kortsværd (+1) {50% %s}");
+    assert(streq(message_str(0), "Du kan ikke løfte kortsværdet (+1) {50% %s}."));
+    msg_format("The %s breaks.", "Langsværd ‘Orcrist’");
+    assert(streq(message_str(0), "Langsværdet ‘Orcrist’ går i stykker."));
+    msg_format("You see %s.", "Silmaril");
+    assert(streq(message_str(0), "Du ser en Silmaril."));
+    msg_format("One of your %s (%c) was stolen!", "kortsværd", 'c');
+    assert(streq(message_str(0), "1 af dine kortsværd (c) blev stjålet!"));
+    msg_format("You see %s.", "2 par støvler");
+    assert(streq(message_str(0), "Du ser 2 par støvler."));
+    msg_format("You see %s.", "Drik (rød)");
+    assert(streq(message_str(0), "Du ser en drik (rød)."));
+    msg_format("You move %s to your %s and %s to your %s.", "Dolk", log_text("Pack"),
+        "Rundskjold", log_text("Harness"));
+    assert(streq(message_str(0), "Du flytter dolken til rygsækken og rundskjoldet til bæreremmen."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Vældig jernkrone");
+    assert(streq(description, "Din vældige jernkrone lyser svagt."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Fëanors lampe");
+    assert(streq(description, "Fëanors lampe lyser svagt."));
+    msg_format(sanctify, "Dolk");
+    assert(strstr(message_str(0), "dolken"));
+    assert(lore_set_generic(true));
+    msg_format(sanctify, "Kortsværd");
+    assert(strstr(message_str(0), "kortsværdet"));
+    assert(lore_set_generic(false));
+    char tiny_da[] = "Dolk";
+    assert(!item_inflect(tiny_da, sizeof(tiny_da), "da", "definite"));
+    assert(streq(tiny_da, "Dolk"));
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Du har ikke længere helbredelsens urt") && !inventory[0].number);
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "Helbredelsens urt") && !o_list[1].number);
+    item_set_language("en");
+    msg_format("You see %s.", "Short Sword");
+    assert(streq(message_str(0), "Du ser Short Sword."));
+    puts("Danish noun endings, gender, possessives, named items and mixed languages PASS.");
+    item_set_language("nb");
+    log_set_language("nb");
+    msg_format("You see %s.", "Kortsverd (+1) {Ørn 50% %s}");
+    assert(streq(message_str(0), "Du ser et kortsverd (+1) {Ørn 50% %s}."));
+    msg_format("You cannot lift %s.", "Kortsverd");
+    assert(streq(message_str(0), "Du kan ikke løfte kortsverdet."));
+    msg_format("You see %s.", "Langsverd «Orcrist»");
+    assert(streq(message_str(0), "Du ser langsverdet «Orcrist»."));
+    msg_format("You see %s.", "Drikk (rød)");
+    assert(streq(message_str(0), "Du ser en drikk (rød)."));
+    msg_format("One of your %s (%c) was stolen!", "kortsverd", 'c');
+    assert(streq(message_str(0), "Én av kortsverdene dine (c) ble stjålet!"));
+    msg_format("You move %s to your %s and %s to your %s.", "Dolk", log_text("Pack"),
+        "Rundskjold", log_text("Harness"));
+    assert(streq(message_str(0), "Du flytter dolken til ryggsekken og rundskjoldet til bærereima."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Krumt sverd");
+    assert(streq(description, "Det krumme sverdet ditt lyser svakt."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Fëanors lampe");
+    assert(streq(description, "Fëanors lampe lyser svakt."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Par støvler");
+    assert(streq(description, "Støvlene dine lyser svakt."));
+    msg_format(sanctify, "Dolk");
+    assert(strstr(message_str(0), "dolken"));
+    assert(lore_set_generic(true));
+    msg_format(sanctify, "Kortsverd");
+    assert(strstr(message_str(0), "kortsverdet"));
+    assert(lore_set_generic(false));
+    char tiny_nb[] = "Dolk";
+    assert(!item_inflect(tiny_nb, sizeof(tiny_nb), "nb", "definite"));
+    assert(streq(tiny_nb, "Dolk"));
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Du har ikke lenger helbredelsens urt") && !inventory[0].number);
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "Helbredelsens urt") && !o_list[1].number);
+    item_set_language("en");
+    msg_format("You see %s.", "Short Sword");
+    assert(streq(message_str(0), "Du ser Short Sword."));
+    puts("Bokmål double definiteness, possessives, plurals, known and unknown items PASS.");
+    item_set_language("sv");
+    log_set_language("sv");
+    msg_format("You see %s.", "Kortsvärd (+1) {Örn 50% %s}");
+    assert(streq(message_str(0), "Du ser ett kortsvärd (+1) {Örn 50% %s}."));
+    msg_format("You see %s.", "Långsvärd ”Orcrist”");
+    assert(streq(message_str(0), "Du ser långsvärdet ”Orcrist”."));
+    msg_format("You see %s.", "Dryck (röd)");
+    assert(streq(message_str(0), "Du ser en dryck (röd)."));
+    msg_format("You cannot lift %s.", "Väldig järnkrona");
+    assert(streq(message_str(0), "Du kan inte lyfta den väldiga järnkronan."));
+    msg_format("One of your %s (%c) was stolen!", "kortsvärd", 'c');
+    assert(streq(message_str(0), "Någon har stulit 1 av dina kortsvärd (c)!"));
+    msg_format("You move %s to your %s and %s to your %s.", "Dolk", log_text("Pack"),
+        "Rundsköld", log_text("Harness"));
+    assert(streq(message_str(0), "Du flyttar dolken till ryggsäcken och rundskölden till bärremmen."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Väldig järnkrona");
+    assert(streq(description, "Din väldiga järnkrona ger ifrån sig ett milt sken."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Kortsvärd");
+    assert(streq(description, "Ditt kortsvärd ger ifrån sig ett milt sken."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Fëanors lampa");
+    assert(streq(description, "Fëanors lampa ger ifrån sig ett milt sken."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Par stövlar");
+    assert(streq(description, "Dina stövlar ger ifrån sig ett milt sken."));
+    msg_format(sanctify, "Dolk");
+    assert(strstr(message_str(0), "dolken"));
+    assert(lore_set_generic(true));
+    msg_format(sanctify, "Alvsvärd av ljussilver");
+    assert(strstr(message_str(0), "alvsvärdet av ljussilver"));
+    assert(lore_set_generic(false));
+    char tiny_sv[] = "Dolk";
+    assert(!item_inflect(tiny_sv, sizeof(tiny_sv), "sv", "definite"));
+    assert(streq(tiny_sv, "Dolk"));
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Du har inte längre läkeörten") && !inventory[0].number);
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "Läkeörten") && suffix(message_str(0), " finns inte kvar här."));
+    assert(!o_list[1].number);
+    item_set_language("en");
+    msg_format("You see %s.", "Short Sword");
+    assert(streq(message_str(0), "Du ser Short Sword."));
+    puts("Swedish articles, named equipment, possessives, inscriptions and stack counts PASS.");
+    item_set_language("ro");
+    log_set_language("ro");
+    msg_format("You see %s.", "Sabie lungă (+1) {Ține 50% %s}");
+    assert(streq(message_str(0), "Vezi o sabie lungă (+1) {Ține 50% %s}."));
+    msg_format("You see %s.", "Poțiune (albastru)");
+    assert(streq(message_str(0), "Vezi o poțiune (albastru)."));
+    msg_format("You see %s.", "Silmaril");
+    assert(streq(message_str(0), "Vezi un Silmaril."));
+    msg_format("You see %s.", "Sabie lungă „Orcrist”");
+    assert(streq(message_str(0), "Vezi sabia lungă „Orcrist”."));
+    msg_format("You cannot lift %s.", "Pumnal al lui Amrod");
+    assert(streq(message_str(0), "Nu poți ridica pumnalul lui Amrod."));
+    msg_format("You cannot lift %s.", "Sabie lungă a lui Amrod");
+    assert(streq(message_str(0), "Nu poți ridica sabia lungă a lui Amrod."));
+    msg_format("You move %s to your %s and %s to your %s.", "Sabie lungă", log_text("Pack"),
+        "Scut rotund", log_text("Harness"));
+    assert(streq(message_str(0), "Muți sabia lungă în rucsac, iar scutul rotund în harnașament."));
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Lampă a lui Fëanor");
+    assert(streq(description, "Lampa lui Fëanor lucește blând."));
+    msg_format("The %s shatter!", "Poțiuni de vindecare");
+    assert(streq(message_str(0), "Poțiunile de vindecare se fac țăndări!"));
+    msg_format("You see %s.", "20 de săgeți");
+    assert(streq(message_str(0), "Vezi 20 de săgeți."));
+    assert(lore_set_generic(true));
+    msg_format(sanctify, "Sabie elfică de argint luminos");
+    assert(strstr(message_str(0), "sabia elfică de argint luminos"));
+    assert(lore_set_generic(false));
+    char tiny_ro[] = "Pumnal";
+    assert(!item_inflect(tiny_ro, sizeof(tiny_ro), "ro", "definite"));
+    assert(streq(tiny_ro, "Pumnal"));
+    item_set_language("en");
+    msg_format("You see %s.", "Short Sword");
+    assert(streq(message_str(0), "Vezi Short Sword."));
+    puts("Romanian definite, indefinite and counted items, owners and inscriptions PASS.");
+    item_set_language("pl");
+    log_set_language("pl");
+    msg_format("You see %s.", "Mikstura lecznicza (1d4) {Mikstura %s}");
+    assert(streq(message_str(0), "Widzisz miksturę leczniczą (1d4) {Mikstura %s}."));
+    msg_format("You see %s.", "Mikstura (szkarłatna)");
+    assert(streq(message_str(0), "Widzisz miksturę (szkarłatna)."));
+    msg_format("You see %s.", "Silmaril");
+    assert(streq(message_str(0), "Widzisz Silmaril."));
+    msg_format("You cannot lift %s.", "Wielka włócznia (+1)");
+    assert(streq(message_str(0), "Nie możesz podnieść wielkiej włóczni (+1)."));
+    msg_format("Power Throw! You hurl your %s, then strike with your %s.",
+        "Wielka włócznia", "Długi miecz Amroda");
+    assert(streq(message_str(0), "Potężny rzut! Najpierw ciskasz wielką włócznię, potem uderzasz długim mieczem Amroda."));
+    msg_format("You move %s to your %s and %s to your %s.",
+        "Okrągła tarcza", log_text("Harness"), "Łopata", log_text("Pack"));
+    assert(streq(message_str(0), "Przekładasz okrągłą tarczę do uprzęży, a łopatę do plecaka."));
+    msg_format("You channel %d %s into your %s (now %d).", 22,
+        log_count_text(22, "charge", "charges"), "Kostur majestatu", 25);
+    assert(streq(message_str(0), "Przenosisz 22 ładunki do kostura majestatu (teraz 25)."));
+    msg_format("You see %s.", "2 strzały (+1) {50%}");
+    assert(streq(message_str(0), "Widzisz 2 strzały (+1) {50%}."));
+    msg_format("You cannot lift %s.", "2 strzały (+1) {50%}");
+    assert(streq(message_str(0), "Nie możesz podnieść 2 strzał (+1) {50%}."));
+    msg_format("You cannot lift %s.", "22 mikstury lecznicze");
+    assert(streq(message_str(0), "Nie możesz podnieść 22 mikstur leczniczych."));
+    msg_format("You cannot lift %s.", "12 strzał");
+    assert(streq(message_str(0), "Nie możesz podnieść 12 strzał."));
+    log_format(description, sizeof(description), "%s %s.", "Widzisz", "Mikstura lecznicza");
+    assert(streq(description, "Widzisz Mikstura lecznicza."));
+    char tiny_pl[] = "Miecz";
+    assert(!item_inflect(tiny_pl, sizeof(tiny_pl), "pl", "instrumental"));
+    assert(streq(tiny_pl, "Miecz"));
+    object_prep(&inventory[0], 116);
+    inventory[0].number = 0;
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Nie masz już strzały") && !inventory[0].number);
+    o_list[1] = inventory[0];
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "Nie ma tu już strzały") && !o_list[1].number);
+    item_set_language("en");
+    msg_format("You see %s.", "Mikstura lecznicza");
+    assert(streq(message_str(0), "Widzisz Mikstura lecznicza."));
+    puts("Polish item cases, visible appearances, inscriptions and mixed languages PASS.");
+    item_set_language("de");
+    log_set_language("de");
+    static const struct { int kind; cptr phrase; } german[] = {
+        {64, "ein Langschwert"}, {76, "eine Handaxt"}, {19, "einen mächtigen Hammer"},
+        {116, "einen Pfeil"}, {26, "eine beschlagene Lederrüstung"},
+        {69, "ein elbisches Mithrilschwert"}, {131, "einen Silmaril"}
+    };
+    for (size_t j = 0; j < N_ELEMENTS(german); ++j) {
+        assert(object_kind_translated_name(description, sizeof(description), german[j].kind));
+        item_sentence_case(description, sizeof(description), "de");
+        assert(streq(description, german[j].phrase));
+    }
+    log_format(description, sizeof(description),
+        "Dein %s trifft. Du greifst nach deinem %s und ziehst deinen %s.",
+        "Handaxt", "Großer Speer", "Langschwert");
+    assert(streq(description,
+        "Deine Handaxt trifft. Du greifst nach deinem großen Speer und ziehst dein Langschwert."));
+    log_format(description, sizeof(description), "Der %^s und der %s.",
+        "Elbisches Mithrilschwert", "Mächtiger Hammer");
+    assert(streq(description, "Das elbische Mithrilschwert und der mächtige Hammer."));
+    log_format(description, sizeof(description), "Mit deinem %s.",
+        "Beschlagene Lederrüstung [0,1d4] {Dein %s}");
+    assert(streq(description, "Mit deiner beschlagenen Lederrüstung [0,1d4] {Dein %s}."));
+    log_format(description, sizeof(description), "Dein %s. Du siehst einen %s.",
+        "Amrods Langschwert", "3 Pfeile");
+    assert(streq(description, "Amrods Langschwert. Du siehst 3 Pfeile."));
+    log_format(description, sizeof(description), "%s %s.", "Dein", "Handaxt");
+    assert(streq(description, "Dein Handaxt."));
+    char tiny_de[] = "Dolch";
+    item_sentence_case(tiny_de, sizeof(tiny_de), "de");
+    assert(streq(tiny_de, "Dolch"));
+    /* This effect is composed with log_text rather than automatic messages. */
+    log_format(description, sizeof(description), log_text("Your %s glows softly."), "Handaxt");
+    assert(streq(description, "Deine Handaxt leuchtet sanft auf."));
+    msg_format("Your %s (%c) was stolen!", "Langschwert", 'b');
+    assert(streq(message_str(0), "Dein Langschwert (b) wurde gestohlen!"));
+    object_prep(&inventory[0], 116);
+    inventory[0].number = 0;
+    inven_item_describe(0);
+    assert(prefix(message_str(0), "Du hast keine Pfeile"));
+    assert(strstr(message_str(0), " mehr ("));
+    assert(inventory[0].number == 0);
+    o_list[1] = inventory[0];
+    floor_item_describe(1);
+    assert(prefix(message_str(0), "Du siehst keine Pfeile"));
+    assert(strstr(message_str(0), " mehr."));
+    assert(o_list[1].number == 0);
+    item_set_language("fr");
+    static const struct { int kind; cptr phrase; } french[] = {
+        {64, "une épée longue"}, {76, "une hachette"}, {81, "une grande hache"},
+        {116, "une flèche"}, {130, "une lampe de Fëanor"}, {131, "un Silmaril"}
+    };
+    for (size_t j = 0; j < N_ELEMENTS(french); ++j) {
+        assert(object_kind_translated_name(description, sizeof(description), french[j].kind));
+        item_sentence_case(description, sizeof(description), "fr");
+        assert(streq(description, french[j].phrase));
+    }
+    log_set_language("fr");
+    object_type noun = { 0 };
+    object_prep(&noun, 64);
+    object_desc_log_phrase(description, sizeof(description), &noun, false, 0);
+    assert(streq(description, "épée longue"));
+    object_desc_log_phrase(description, sizeof(description), &noun, true, 0);
+    assert(streq(description, "une épée longue"));
+    object_desc_log_subject(description, sizeof(description), &noun, false, 0);
+    assert(streq(description, "Une épée longue"));
+    object_desc(description, sizeof(description), &noun, true, 0);
+    assert(streq(description, "Épée longue"));
+    object_prep(&noun, 116);
+    noun.number = 2;
+    object_desc_log_subject(description, sizeof(description), &noun, false, 0);
+    assert(streq(description, "2 flèches"));
+    object_desc_log_phrase(description, sizeof(description), &noun, true, 0);
+    assert(streq(description, "2 flèches"));
+    object_prep(&noun, 131);
+    object_desc_log_phrase(description, sizeof(description), &noun, false, 0);
+    assert(streq(description, "Silmaril"));
+    log_set_language("en");
+    object_prep(&noun, 64);
+    object_desc_log_phrase(description, sizeof(description), &noun, true, 0);
+    assert(streq(description, "Épée longue"));
+    log_set_language("fr");
+    item_set_language("en");
+    object_desc_log_subject(description, sizeof(description), &noun, false, 0);
+    assert(streq(description, "Longsword"));
+    item_set_language("es");
+    static const struct { int kind; cptr phrase; } spanish[] = {
+        {64, "una espada larga"}, {76, "un hacha de mano"}, {81, "una gran hacha"},
+        {101, "un gran yelmo"}, {130, "una lámpara de Fëanor"}, {131, "un Silmaril"}
+    };
+    for (size_t j = 0; j < N_ELEMENTS(spanish); ++j) {
+        assert(object_kind_translated_name(description, sizeof(description), spanish[j].kind));
+        item_sentence_case(description, sizeof(description), "es");
+        assert(streq(description, spanish[j].phrase));
+    }
+    char small[] = "Daga";
+    item_sentence_case(small, sizeof(small), "es");
+    assert(streq(small, "Daga"));
+    SDL_strlcpy(description, "2 flechas", sizeof(description));
+    item_sentence_case(description, sizeof(description), "es");
+    assert(streq(description, "2 flechas"));
     item_set_language("ru");
     log_set_language("ru");
     object_wipe(&inventory[0]);
@@ -835,6 +1711,111 @@ static void check_items(void)
     msg_format("%s", long_message);
     assert(prefix(message_str(0), long_message) && strstr(message_str(0), "<2x>"));
 
+    /* A single loss takes an indefinite article until the last item. */
+    supplies_reset_store();
+    item_set_language("ro");
+    log_set_language("ro");
+    object_type ro_potions = bottles;
+    object_desc_log_loss(description, sizeof(description), &ro_potions, 1, 0);
+    assert(prefix(description, "Poțiune de vindecare") && ro_potions.number == 5);
+    msg_format("One of your %s (%c) was stolen!", description, 'a');
+    assert(prefix(message_str(0), "Cineva ți-a furat o poțiune de vindecare"));
+    object_desc_log_loss(description, sizeof(description), &ro_potions, 3, 0);
+    assert(prefix(description, "3 poțiuni de vindecare") && ro_potions.number == 5);
+    msg_format("Some of your %s in supply were destroyed!", description);
+    assert(prefix(message_str(0), "Din provizii ai pierdut 3 poțiuni de vindecare"));
+    ro_potions.number = 2;
+    assert(supplies_absorb_object(&ro_potions));
+    for (int remaining = 1; remaining >= 0; --remaining) {
+        msg_print("----");
+        sound_dam(6, 1, 6, 1000000);
+        assert(supplies_entry_count() == remaining);
+        assert(prefix(message_str(0), remaining ? "O poțiune de vindecare" : "Poțiunea de vindecare"));
+        assert(suffix(message_str(0), " din provizii s-a distrus!"));
+    }
+
+    /* A single loss must not use the stack's partitive or change its size. */
+    supplies_reset_store();
+    item_set_language("fi");
+    log_set_language("fi");
+    object_type fi_potions = bottles;
+    object_desc_log_loss(description, sizeof(description), &fi_potions, 1, 0);
+    assert(prefix(description, "Parannusjuoma") && fi_potions.number == 5);
+    msg_format("One of your %s (%c) was stolen!", description, 'a');
+    assert(prefix(message_str(0), "Sinulta varastettiin yksi parannusjuoma"));
+    object_desc_log_loss(description, sizeof(description), &fi_potions, 3, 0);
+    assert(prefix(description, "3 parannusjuomaa") && fi_potions.number == 5);
+    fi_potions.number = 2;
+    assert(supplies_absorb_object(&fi_potions));
+    for (int remaining = 1; remaining >= 0; --remaining) {
+        msg_print("----");
+        sound_dam(6, 1, 6, 1000000);
+        assert(supplies_entry_count() == remaining);
+        assert(prefix(message_str(0), "Tarvikkeissasi 1 parannusjuoma"));
+        assert(suffix(message_str(0), " tuhoutui!"));
+    }
+    /* Hungarian retains the singular noun and verb even after a number. */
+    supplies_reset_store();
+    item_set_language("hu");
+    log_set_language("hu");
+    object_type hu_potions = bottles;
+    object_desc_log_loss(description, sizeof(description), &hu_potions, 1, 0);
+    assert(prefix(description, "Gyógyító bájital") && hu_potions.number == 5);
+    msg_format("One of your %s (%c) was stolen!", description, 'a');
+    assert(prefix(message_str(0), "Elloptak egy gyógyító bájitalt"));
+    hu_potions.number = 2;
+    assert(supplies_absorb_object(&hu_potions));
+    for (int remaining = 1; remaining >= 0; --remaining) {
+        msg_print("----");
+        sound_dam(6, 1, 6, 1000000);
+        assert(supplies_entry_count() == remaining);
+        assert(prefix(message_str(0), remaining ? "1 gyógyító bájital" : "Egy gyógyító bájital"));
+        assert(suffix(message_str(0), " a készleteid közt megsemmisült!"));
+    }
+    /* Czech distinguishes a counted loss from the final individual item. */
+    supplies_reset_store();
+    item_set_language("cs");
+    log_set_language("cs");
+    object_type cs_potions = bottles;
+    cs_potions.number = 2;
+    assert(supplies_absorb_object(&cs_potions));
+    for (int remaining = 1; remaining >= 0; --remaining) {
+        msg_print("----");
+        sound_dam(6, 1, 6, 1000000);
+        assert(supplies_entry_count() == remaining);
+        assert(prefix(message_str(0), remaining ? "1 léčivý lektvar" : "Tvůj léčivý lektvar"));
+        assert(suffix(message_str(0), " v zásobách se rozpadá!"));
+    }
+    /* The action precedes the count, the noun is the object of the verb. */
+    supplies_reset_store();
+    item_set_language("pl");
+    log_set_language("pl");
+    object_type pl_potions = bottles;
+    pl_potions.number = 2;
+    assert(supplies_absorb_object(&pl_potions));
+    for (int remaining = 1; remaining >= 0; --remaining) {
+        msg_print("----");
+        sound_dam(6, 1, 6, 1000000);
+        assert(supplies_entry_count() == remaining);
+        assert(prefix(message_str(0), "Zniszczono 1 miksturę leczniczą"));
+        assert(suffix(message_str(0), " w zapasach!"));
+    }
+    /* Portuguese names one lost potion regardless of the initial stack. */
+    supplies_reset_store();
+    item_set_language("pt");
+    log_set_language("pt");
+    object_type potions = bottles;
+    potions.number = 2;
+    assert(supplies_absorb_object(&potions));
+    for (int remaining = 1; remaining >= 0; --remaining) {
+        msg_print("----");
+        sound_dam(6, 1, 6, 1000000);
+        assert(supplies_entry_count() == remaining);
+        assert(prefix(message_str(0), "Provisões: 1 poção de cura"));
+        assert(suffix(message_str(0), " se desintegrou!"));
+    }
+    item_set_language("ru");
+    log_set_language("ru");
     supplies_reset_store();
     assert(supplies_absorb_object(&bottles));
     sound_dam(6, 1, 6, 1000000); /* Maximum roll and guaranteed trigger. */

@@ -1111,6 +1111,7 @@ typedef struct sdl_question_menu_state {
     bool active;
     bool tutorial_fonts;
     bool language_picker;
+    bool page_buttons;
     enum sdl_menu_font font_menu;
     SDL_FRect header_controls;
     bool blocking_input;
@@ -2239,7 +2240,7 @@ byte sdl_char_sheet_format_deep_call(char* buf, size_t buflen);
 float sdl_char_sheet_min_depth_progress(void);
 void sdl_char_sheet_title(char* out, size_t outsz);
 void sdl_char_sheet_draw_heading(TTF_Font* font, cptr heading, float x, float y, float w, float line_h);
-void sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text, byte attr, int choice, cptr desc, float x, float y, float w, float line_h, float label_fraction);
+float sdl_char_sheet_draw_labeled_line(TTF_Font* font, cptr text, byte attr, int choice, cptr desc, float x, float y, float w, float line_h, float label_fraction);
 SDL_FRect sdl_char_sheet_alloc_rect(float x, float y, float w, float line_h, int row, int col, int span);
 void sdl_char_sheet_alloc_text(TTF_Font* font, float x, float y, float w, float line_h, int row, int col, int span, byte attr, cptr text, bool focused);
 bool sdl_char_sheet_alloc_row_visible(float y, float h, float line_h, int row);

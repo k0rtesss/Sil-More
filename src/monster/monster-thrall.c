@@ -117,7 +117,7 @@ static bool thrallmaster_take_gems(monster_type* m_ptr)
         {
             char name[MONSTER_DESC_SIZE], item[OBJECT_DESC_LOG_SIZE];
             monster_desc(name, sizeof(name), m_ptr, 0);
-            object_desc(item, sizeof(item), o_ptr, true, 3);
+            object_desc_log_phrase(item, sizeof(item), o_ptr, true, 3);
             msg_format("%^s picks up %s.", name, item);
         }
         /* Transfer the existing stack, even when the object pool is full.
@@ -238,7 +238,10 @@ static bool thrallmaster_idle_turn(monster_type* m_ptr)
         char master_name[MONSTER_DESC_SIZE], thrall_name[MONSTER_DESC_SIZE];
         monster_desc(master_name, sizeof(master_name), m_ptr, 0);
         monster_desc(thrall_name, sizeof(thrall_name), thrall,
-            streq(log_language(), "bg") ? MDESC_OBJE : 0);
+            (streq(log_language(), "bg") || streq(log_language(), "de")
+                || streq(log_language(), "hu") || language_is_west_slavic(log_language())
+                || streq(log_language(), "tr"))
+                ? MDESC_OBJE : 0);
         msg_format("%^s strikes %s down.", master_name, thrall_name);
     }
     else if (thrall->ml)

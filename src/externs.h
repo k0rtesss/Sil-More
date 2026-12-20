@@ -2680,6 +2680,7 @@ extern void sdl_song_menu_clear(void);
 extern void sdl_question_menu_begin(cptr title);
 extern void sdl_question_menu_use_tutorial_fonts(void);
 extern void sdl_question_menu_use_language_picker_fonts(void);
+extern void sdl_question_menu_use_page_buttons(void);
 extern void sdl_question_menu_set_text_input(bool enabled);
 extern void sdl_question_menu_set_anchor_grid(int y, int x);
 extern void sdl_question_menu_set_desc(cptr text);
@@ -2726,8 +2727,10 @@ extern bool sdl_hint_quest_menu_active(void);
 extern bool sdl_hint_quest_menu_scroll(int direction, bool page);
 extern bool sdl_menu_grid_text_reset(bool enabled);
 extern bool sdl_menu_grid_text_add(int col, int row, byte attr, cptr text);
+extern bool sdl_menu_grid_text_add_aligned(int col, int row, byte attr,
+    cptr text, bool align_right);
 extern void sdl_smithing_sheet_set(int tabs_row, int body_row, int divider_col,
-    int summary_row, int footer_row);
+    int summary_row, int footer_row, int title_end);
 extern void sdl_smithing_sheet_clear(void);
 extern bool sdl_smithing_artwork_set(const object_type* object, int col,
     int row, int cols, int rows);

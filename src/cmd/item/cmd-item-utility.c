@@ -6,6 +6,7 @@
 #include "log/log.h"
 #include "player/killer.h"
 #include "metarun.h"
+#include "ui/ui-language.h"
 
 void do_cmd_exchange(void)
 {
@@ -115,7 +116,7 @@ void do_cmd_exchange(void)
         if ((r_ptr->flags1 & (RF1_NEVER_MOVE))
             || (r_ptr->flags1 & (RF1_HIDDEN_MOVE)))
         {
-            monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+            monster_desc(m_name, sizeof(m_name), m_ptr, MDESC_DATIVE | MDESC_INSTRUMENTAL);
 
             /* Message */
             msg_format("You cannot get past %s.", m_name);
@@ -180,11 +181,14 @@ void do_cmd_exchange(void)
     int m_idx = cave_m_idx[y][x];
     m_ptr = &mon_list[m_idx];
     r_ptr = &r_info[m_ptr->r_idx];
-    monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+    /* Confusion can select a different creature with different restrictions.
+     * Hungarian distinguishes passing beside a foe from swapping with one. */
+    bool fixed = (r_ptr->flags1 & (RF1_NEVER_MOVE | RF1_HIDDEN_MOVE)) != 0;
+    monster_desc(m_name, sizeof(m_name), m_ptr,
+        !fixed && streq(log_language(), "hu") ? MDESC_INSTRUMENTAL
+                                               : MDESC_DATIVE | MDESC_INSTRUMENTAL);
 
-    /* Confusion can select a different creature with different restrictions. */
-    if ((r_ptr->flags1 & (RF1_NEVER_MOVE))
-        || (r_ptr->flags1 & (RF1_HIDDEN_MOVE)))
+    if (fixed)
     {
         msg_format("You cannot get past %s.", m_name);
         return;
@@ -195,7 +199,9 @@ void do_cmd_exchange(void)
         && !(r_ptr->flags2 & (RF2_MINDLESS))
         && monster_abilities_can_react(m_ptr))
     {
-        msg_format("%^s attacks you as you slip past.", m_name);
+        char attacker[MONSTER_DESC_SIZE];
+        monster_desc(attacker, sizeof(attacker), m_ptr, 0);
+        msg_format("%^s attacks you as you slip past.", attacker);
         make_attack_reaction(m_ptr);
         if (p_ptr->is_dead || p_ptr->leaving || p_ptr->py != from_y
             || p_ptr->px != from_x || cave_m_idx[y][x] != m_idx)

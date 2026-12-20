@@ -142,7 +142,20 @@ failed:
     return -1;
 }
 
+#ifdef ALLOW_TEMPLATES
+/* A same-version update can ship object and affix templates older than a
+ * player's local cache. Use the existing asset signature for those inputs
+ * on desktop too, so regenerated drops always see the current records. */
+static bool template_uses_signature(cptr filename)
+{
 #ifdef __ANDROID__
+    (void)filename;
+    return true;
+#else
+    return streq(filename, "object") || streq(filename, "special");
+#endif
+}
+
 static bool build_template_signature_path(char* buf, size_t len, cptr raw_path)
 {
     if (!buf || len == 0 || !raw_path)
@@ -374,11 +387,9 @@ static errr init_info(cptr filename, header* head)
 #ifdef CHECK_MODIFICATION_TIME
         /* Check if text file is newer than raw file */
         log_debug("Checking modification times: raw='%s' vs txt='%s'", buf, txt_path);
-#ifdef __ANDROID__
-        err = check_template_signature(buf, txt_path);
-#else
-        err = check_modification_date_sdl(buf, txt_path);
-#endif
+        err = template_uses_signature(filename)
+            ? check_template_signature(buf, txt_path)
+            : check_modification_date_sdl(buf, txt_path);
         if (err)
         {
             /* Template changed - close raw and regenerate */
@@ -515,9 +526,8 @@ static errr init_info(cptr filename, header* head)
             /* Close */
             sdl_fclose(fd);
 
-#ifdef __ANDROID__
-            save_template_signature(buf, txt_path);
-#endif
+            if (template_uses_signature(filename))
+                save_template_signature(buf, txt_path);
         }
 
         /*** Kill the fake arrays ***/

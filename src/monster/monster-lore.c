@@ -21,7 +21,20 @@ cptr wd_him[3] = { "it", "him", "her" };
 static bool recall_label_first(void)
 {
     return language_is_cjk(ui_language()) || streq(ui_language(), "uk")
-        || streq(ui_language(), "bg");
+        || streq(ui_language(), "bg") || language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl")
+        || streq(ui_language(), "fi") || streq(ui_language(), "hu") || language_is_west_slavic(ui_language())
+        || streq(ui_language(), "ro") || streq(ui_language(), "tr");
+}
+
+/* These clauses can retain the preceding subject in some languages.
+ * Repeating an English-style pronoun can also disagree with the visible noun. */
+static cptr lore_pronoun(int msex)
+{
+    return streq(ui_language(), "it") || language_is_west_slavic(ui_language())
+        || language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl") || streq(ui_language(), "pt")
+        || streq(ui_language(), "fi") || streq(ui_language(), "hu") || streq(ui_language(), "tr")
+        || streq(ui_language(), "ro")
+        ? "" : ui_text(wd_he[msex]);
 }
 
 /*
@@ -221,7 +234,7 @@ static void describe_monster_kills(int r_idx, const monster_lore* l_ptr)
             /* The Bulgarian noun need not share the race's innate sex,
              * especially with a different story or name language. */
             cptr subject = streq(ui_language(), "bg")
-                ? ui_text("This creature") : ui_text(wd_he[msex]);
+                ? ui_text("This creature") : lore_pronoun(msex);
             text_out(format(ui_text("%^s has slain %d of your predecessors"),
                 subject, l_ptr->deaths));
 
@@ -410,7 +423,7 @@ static void describe_monster_toughness(
             if (recall_label_first())
                 text_out(ui_text(" hp"));
             else
-                text_out(format(ui_text("%^s has "), ui_text(wd_he[msex])));
+                text_out(format(ui_text("%^s has "), lore_pronoun(msex)));
             text_out_c(TERM_GREEN, hp_text);
             if (m_ptr)
             {
@@ -448,7 +461,7 @@ static void describe_monster_toughness(
         if (knows_hp && knows_defence)
             text_out(ui_text(" and a defence of "));
         else if (knows_defence)
-            text_out(format(ui_text("%^s has a defence of "), ui_text(wd_he[msex])));
+            text_out(format(ui_text("%^s has a defence of "), lore_pronoun(msex)));
 
         if (knows_defence && (prot_dice > 0) && (prot_sides > 0))
         {
@@ -515,7 +528,7 @@ static void describe_monster_skills(
         }
 
         if (!recall_label_first())
-            text_out(format(ui_text("%^s has "), ui_text(wd_he[msex])));
+            text_out(format(ui_text("%^s has "), lore_pronoun(msex)));
         if (knows_will)
         {
             describe_recall_skill(" Will", will);
@@ -726,9 +739,17 @@ static void describe_unique_monster_exp(cptr english, int r_idx, cptr pronoun)
     }
 
     /* A Bulgarian epithet can take a short article after a preposition.
-     * Ukrainian also supplies separate names for objects of a verb. */
-    cptr name = (streq(ui_language(), "uk") || streq(ui_language(), "bg"))
+     * Finnish and several Slavic languages have separate object forms. */
+    bool inflected = streq(ui_language(), "fi") || streq(ui_language(), "hu");
+    cptr name = (streq(ui_language(), "uk") || streq(ui_language(), "bg")
+            || inflected || language_is_west_slavic(ui_language()))
         ? monster_ui_object_name(r_idx) : monster_display_name(r_idx);
+    char mixed[MONSTER_DESC_SIZE];
+    if (inflected && name == monster_display_name(r_idx))
+    {
+        strnfmt(mixed, sizeof(mixed), ui_text("the creature %s (accusative)"), name);
+        name = mixed;
+    }
     text_out(format(phrase, name));
 }
 
@@ -799,7 +820,11 @@ static void describe_monster_exp(int r_idx, const monster_lore* l_ptr)
             i = adjusted_mon_exp(r_ptr, true);
 
             /* Mention the experience */
-            text_out(format((streq(ui_language(), "zh") || streq(ui_language(), "bg"))
+            text_out(format((streq(ui_language(), "zh") || streq(ui_language(), "bg")
+                    || streq(ui_language(), "it") || language_is_west_slavic(ui_language())
+                    || language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl") || streq(ui_language(), "pt")
+                    || streq(ui_language(), "fi") || streq(ui_language(), "hu") || streq(ui_language(), "tr")
+                    || streq(ui_language(), "ro"))
                 ? ui_text(" %ld experience.  ")
                 : streq(ui_language(), "ja") ? "%ld。  " : " %ld.  ", (long)i));
         }
@@ -827,7 +852,12 @@ static void describe_monster_movement(
     bool turkish = streq(ui_language(), "tr");
     bool korean = streq(ui_language(), "ko");
     bool verb_last = japanese || korean || turkish;
-    bool separate_kind = streq(ui_language(), "bg");
+    bool own_movement_sentence = streq(ui_language(), "fi") || streq(ui_language(), "hu")
+        || streq(ui_language(), "ro") || streq(ui_language(), "sv");
+    bool separate_kind = own_movement_sentence || streq(ui_language(), "bg") || language_uses_nordic_articles(ui_language())
+        || streq(ui_language(), "it")
+        || language_is_west_slavic(ui_language()) || streq(ui_language(), "nl")
+        || streq(ui_language(), "pt");
 
     bool old = false;
 
@@ -886,6 +916,10 @@ static void describe_monster_movement(
         text_out(ui_text("This"));
         if (l_ptr->flags3 & RF3_UNDEAD)
             text_out_c(TERM_L_BLUE, ui_text(" undead"));
+        if (kind && (l_ptr->flags3 & RF3_UNDEAD)
+            && (own_movement_sentence || streq(ui_language(), "it") || language_is_west_slavic(ui_language())
+                || language_uses_nordic_articles(ui_language()) || streq(ui_language(), "nl") || streq(ui_language(), "pt")))
+            text_out(",");
         if (kind)
             text_out_c(TERM_L_BLUE, kind);
         /* These translations already supply the noun before the parenthetical
@@ -912,6 +946,13 @@ static void describe_monster_movement(
         {
             text_out_c(TERM_YELLOW, ui_text("guarding the gates of Angband"));
         }
+        else if (own_movement_sentence)
+        {
+            /* A location needs a different unit or postposition from
+             * the standalone depth shown during level generation. */
+            text_out_c(TERM_YELLOW, format(ui_text("at %d feet"),
+                monster_lore_encounter_depth(r_ptr) * 50));
+        }
         else
         {
             /* Turkish, Japanese and Korean place location and movement verbs after
@@ -924,11 +965,14 @@ static void describe_monster_movement(
         old = true;
     }
 
+    /* A separate movement sentence can still connect adverbs with a conjunction. */
+    cptr movement_intro = own_movement_sentence ? ui_sentence_end() : ui_text(", and");
+
     /* Deal with non-moving creatures */
     if (!compact && (l_ptr->flags1 & RF1_NEVER_MOVE))
     {
         if (old)
-            text_out(ui_text(", and"));
+            text_out(movement_intro);
         text_out(ui_text(" cannot move"));
     }
 
@@ -936,7 +980,7 @@ static void describe_monster_movement(
     else if (!compact && (l_ptr->flags1 & RF1_HIDDEN_MOVE))
     {
         if (old)
-            text_out(ui_text(", and"));
+            text_out(movement_intro);
         text_out(ui_text(" never moves when you are looking"));
     }
 
@@ -945,7 +989,7 @@ static void describe_monster_movement(
         || (l_ptr->flags1 & RF1_RAND_25)))
     {
         if (old)
-            text_out(ui_text(", and"));
+            text_out(movement_intro);
         if (!verb_last) text_out(ui_text(" moves"));
 
         /* Random-ness */
@@ -954,7 +998,9 @@ static void describe_monster_movement(
             /* Adverb */
             if ((l_ptr->flags1 & RF1_RAND_50) && (l_ptr->flags1 & RF1_RAND_25))
             {
-                text_out(ui_text(" extremely"));
+                /* Turkish describes how often the creature changes direction.
+                 * The speed qualifier below still describes intensity. */
+                text_out(ui_text(turkish ? " most of the time" : " extremely"));
             }
             else if (l_ptr->flags1 & RF1_RAND_50)
             {
@@ -969,7 +1015,7 @@ static void describe_monster_movement(
             text_out(ui_text(" erratically"));
 
             /* Hack -- Occasional conjunction */
-            if (display_speed != 2)
+            if (display_speed != 2 && !turkish)
             {
                 if (streq(ui_language(), "zh"))
                 {
@@ -977,7 +1023,8 @@ static void describe_monster_movement(
                     text_out(ui_text("Actions"));
                 }
                 else
-                    text_out(japanese ? "、" : recall_label_first()
+                    text_out(japanese ? "、" : (recall_label_first() && !own_movement_sentence
+                            && !language_uses_nordic_articles(ui_language()) && !streq(ui_language(), "nl"))
                         ? "," : ui_text(", and"));
             }
         }

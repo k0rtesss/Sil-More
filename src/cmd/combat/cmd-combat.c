@@ -935,12 +935,21 @@ static void slay_desc(char* description, size_t size, u32b flag,
     }
 
     monster_desc(monster, sizeof(monster), m_ptr,
-        possessive ? 0x22 : (localized ? MDESC_OBJE : 0));
+        possessive ? 0x22 : !localized ? 0
+            : flag == TR1_VAMPIRIC && streq(log_language(), "de") ? MDESC_DATIVE
+            : flag == TR1_VAMPIRIC && (language_is_west_slavic(log_language())
+                || streq(log_language(), "tr") || streq(log_language(), "fi")
+                || streq(log_language(), "hu")) ? MDESC_GENITIVE
+            : (flag == TR1_BRAND_ELEC || flag == TR1_BRAND_FIRE) ? MDESC_OBJE | MDESC_PARTITIVE
+            : MDESC_OBJE);
     cptr display_format = localized ? log_text(format) : format;
     cptr target = monster;
     if (display_format != format)
         target = prefix(monster, "the ") ? monster + 4 : log_text(monster);
-    strnfmt(description, size, display_format, target);
+    if (localized)
+        log_format(description, size, display_format, target);
+    else
+        strnfmt(description, size, display_format, target);
 }
 
 static void report_slay(cptr object_name, const monster_type* m_ptr, u32b flag,
@@ -970,13 +979,13 @@ static void report_slay(cptr object_name, const monster_type* m_ptr, u32b flag,
 
     slay_desc(description, sizeof(description), flag, m_ptr, true);
     if (context)
-        strnfmt(localized, sizeof(localized), display_format, log_text(context),
+        log_format(localized, sizeof(localized), display_format, log_text(context),
             object_name, description);
     else if (object_name)
-        strnfmt(localized, sizeof(localized), display_format, object_name,
+        log_format(localized, sizeof(localized), display_format, object_name,
             description);
     else
-        strnfmt(localized, sizeof(localized), display_format, description);
+        log_format(localized, sizeof(localized), display_format, description);
 
     msg_print_localized(english, localized);
 }
@@ -988,7 +997,7 @@ void ident_weapon_by_use_context(object_type* o_ptr,
     char o_full_name[OBJECT_DESC_LOG_SIZE];
 
     /* Short, pre-identification object description */
-    object_desc(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
+    object_desc_log_phrase(o_short_name, sizeof(o_short_name), o_ptr, false, 0);
 
     report_slay(o_short_name, m_ptr, flag,
         (context && context[0]) ? context : NULL);
@@ -1026,8 +1035,8 @@ void ident_bow_arrow_by_use(object_type* j_ptr, object_type* i_ptr,
     char j_full_name[OBJECT_DESC_LOG_SIZE];
 
     /* Short, pre-identification bow and arrow description */
-    object_desc(j_short_name, sizeof(j_short_name), j_ptr, false, 0);
-    object_desc(i_short_name, sizeof(i_short_name), i_ptr, false, 0);
+    object_desc_log_phrase(j_short_name, sizeof(j_short_name), j_ptr, false, 0);
+    object_desc_log_phrase(i_short_name, sizeof(i_short_name), i_ptr, false, 0);
 
     if (arrow_flag)
     {
@@ -1145,7 +1154,7 @@ void apply_weapon_combat_effects(object_type* o_ptr, monster_type* m_ptr,
                             msg_print_localized(english, english);
                         else
                         {
-                            strnfmt(localized, sizeof(localized), display_format,
+                            log_format(localized, sizeof(localized), display_format,
                                 log_text(noun), log_text(m_poss));
                             msg_print_localized(english, localized);
                         }
@@ -1182,7 +1191,7 @@ void apply_weapon_combat_effects(object_type* o_ptr, monster_type* m_ptr,
                         msg_print_localized(english, english);
                     else
                     {
-                        strnfmt(localized, sizeof(localized), display_format,
+                        log_format(localized, sizeof(localized), display_format,
                             log_text(m_poss));
                         msg_print_localized(english, localized);
                     }
@@ -2865,7 +2874,8 @@ static bool handle_peaceful_attack_target(int y, int x, int attack_type)
         p_ptr->redraw |= (PR_HEALTHBAR);
 
     disturb(0, 0);
-    monster_desc(m_name, sizeof(m_name), m_ptr, 0);
+    monster_desc(m_name, sizeof(m_name), m_ptr,
+        (streq(log_language(), "de") || language_is_west_slavic(log_language())) ? MDESC_OBJE : 0);
 
     if (m_ptr->ml)
     {
@@ -2967,7 +2977,7 @@ void py_attack_aux(int y, int x, int attack_type)
 
     /* Extract monster name (or "it") */
     monster_desc(m_name, sizeof(m_name), m_ptr, 0);
-    monster_desc(m_target, sizeof(m_target), m_ptr, MDESC_OBJE);
+    const int target_mode = MDESC_OBJE | MDESC_TR_INITIAL;
 
     /* Auto-Recall if possible and visible */
     if (m_ptr->ml)
@@ -2988,6 +2998,7 @@ void py_attack_aux(int y, int x, int attack_type)
     if (p_ptr->afraid)
     {
         /* Message */
+        monster_desc(m_target, sizeof(m_target), m_ptr, target_mode | MDESC_PARTITIVE);
         msg_format("You are too afraid to attack %s!", m_target);
 
         abort_attack = true;
@@ -3291,6 +3302,12 @@ void py_attack_aux(int y, int x, int attack_type)
             // determine the punctuation for the attack ("...", ".", "!" etc)
             attack_punctuation(punctuation, net_dam, crit_bonus_dice);
 
+            /* A blow takes a partial object in Finnish, while impaling
+             * takes a total object. Select the form for this attack. */
+            bool impaling = !stealth_bonus && !charge && !smite && attack_type == ATT_IMPALE;
+            monster_desc(m_target, sizeof(m_target), m_ptr,
+                impaling ? target_mode : target_mode | MDESC_PARTITIVE);
+
             /* Special message for visible unalert creatures */
             if (stealth_bonus)
             {
@@ -3555,6 +3572,7 @@ void py_attack_aux(int y, int x, int attack_type)
             sound(weapon_swing_type);
 
             /* Message - no additional sound for miss */
+            monster_desc(m_target, sizeof(m_target), m_ptr, target_mode | MDESC_ILLATIVE);
             msg_format("You miss %s.", m_target);
             update_combat_rolls_no_damage();
 

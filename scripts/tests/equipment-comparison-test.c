@@ -768,12 +768,19 @@ static void click_view(bool touch)
     cptr prefix = !g_description_overlay.interactive ? ""
         : steamdeck_controls_active() ? "<Y> " : "V ";
     char label[96];
-    strnfmt(label, sizeof(label), "%s%s", prefix, action);
+    bool portrait = sdl_mobile_portrait_layout_active();
+    if (portrait)
+        SDL_strlcpy(label, "V", sizeof(label));
+    else
+        strnfmt(label, sizeof(label), "%s%s", prefix, action);
     TTF_Font* font = sdl_story_font_for_height_slot(layout.cell_h,
         STORY_FONT_SLOT_SECONDARY);
     int label_width;
     assert(font && TTF_GetStringSize(font, lore_text(label), 0, &label_width, NULL));
-    assert(button.w <= label_width + 4);
+    if (portrait)
+        assert(button.w == MAX(label_width + 4, button.h));
+    else
+        assert(button.w <= label_width + 4);
     assert(button.h < 2 * layout.cell_h);
     assert(button.y >= 0);
     if (layout.close_button)

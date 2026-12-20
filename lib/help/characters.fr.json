@@ -18,28 +18,28 @@
       "name": "Fëanor",
       "genitive": "de Fëanor",
       "title": "Fëanor, Esprit du Feu",
-      "welcome": "Vous vous levez dans les flammes, Esprit du Feu, créateur des Silmarils. Votre fëa a allumé une colère éternelle.",
-      "description": "Un fëa puissant brûlait en lui. Le plus brillant et le plus fier des artisans des Eldar tomba dans l’ombre, et les Silmarils sortis de ses mains allumèrent la guerre et le deuil. Son terrible serment voue ses fils à leur perte. Par-delà la mort, il résonnera dans le feu et la colère jusqu’à la fin du monde ou à sa renaissance. Sans repos chez Mandos, son esprit brûle en attendant que les Joyaux reviennent ou s’éteignent et que guérissent les blessures infligées à la beauté d’Arda. Mais le feu et une douleur sans bornes marqueront à jamais son œuvre. Fëanor, Esprit du Feu, le plus lumineux des Noldor, celui qui tomba le plus bas. Une même flamme fit sa gloire et sa ruine.",
+      "welcome": "Vous vous dressez tout en flammes, Esprit du Feu, créateur des Silmarils. De votre fëa est née une colère que rien ne saurait éteindre.",
+      "description": "En lui brûlait un puissant fëa. Le plus brillant, le plus fier des artisans des Eldar succomba à l’ombre, et les Silmarils nés de ses mains allumèrent la guerre et le deuil. Le terrible serment qui voue ses fils à leur perte garde par-delà la mort toute sa force. Il retentira dans le feu et la colère jusqu’à ce que le monde soit défait ou renouvelé. Dans les salles de Mandos, son esprit brûle sans repos. Il attend l’heure fatale où les Joyaux reviendront ou s’éteindront, où seront guéries les blessures qui défigurent Arda. À jamais son œuvre portera la marque du feu et d’une douleur sans bornes. Fëanor, Esprit du Feu, le plus lumineux des Noldor et celui qui tomba le plus bas. Une même flamme fit sa gloire et sa ruine.",
       "emberfall": {
         "name": "Caedren",
         "genitive": "de Caedren",
         "title": "Caedren, Esprit du Feu",
-        "welcome": "Vous revenez sous les traits de Caedren. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Caedren concevait des fourneaux et avait dissimulé un raccourci dangereux dans la machine météorologique. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Caedren. La chambre de rappel a laissé des blancs dans votre mémoire. Vos mains, elles, sauraient encore dessiner un fourneau.",
+        "description": "Architecte des fourneaux, Caedren avait dissimulé dans la machine météorologique un raccourci dangereux. Son savoir pourrait vous aider à retrouver les graines d’aube dans le Caveau de Karth. À vous de choisir quel usage en faire."
       }
     },
     "2": {
       "name": "Fingolfin",
       "genitive": "de Fingolfin",
       "title": "Fingolfin, haut roi des Noldor",
-      "welcome": "Vous chevauchez comme jadis devant les portes d’Angband, seul, rebelle et sans peur.",
-      "description": "Seul, le haut roi chevaucha jusqu’aux portes d’Angband. Son défi fit trembler Morgoth sur son trône noir. Il allait sans peur, resplendissant de colère et de vaillance. Il est tombé, mais son cor retentit encore dans les déserts du Nord. Son épée brisée et son bouclier fendu témoignent d’une fierté et d’un désespoir sans fin. Son courage inspire les siens, qui connaîtront des pertes plus cruelles encore avant qu’en des jours imprévus, des étoiles plus vives ne percent la nuit. Fingolfin repose chez Mandos, l’âme illuminée par le sacrifice et la gloire.",
+      "welcome": "Vous repartez à cheval comme jadis aux portes d’Angband, seul, le défi au cœur, sans peur.",
+      "description": "Seul, le haut roi chevaucha jusqu’aux portes d’Angband. Son défi fit trembler Morgoth sur son trône noir. Il allait sans peur, resplendissant de colère et de vaillance. Il est tombé, mais son cor retentit encore dans les déserts du Nord. Son épée brisée et son bouclier fendu témoignent d’une fierté et d’un désespoir sans fin. Son courage inspire les siens, mais il annonce aussi des pertes plus cruelles encore, jusqu’au jour que nul ne prévoit où des étoiles plus vives perceront la nuit. Fingolfin repose dans les salles de Mandos, l’âme illuminée par le sacrifice et la gloire.",
       "emberfall": {
         "name": "Brennek",
         "genitive": "de Brennek",
         "title": "Brennek, haut roi des Verriers",
-        "welcome": "Vous revenez sous les traits de Brennek. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Brennek, capitaine du brise-lames, avait défié le régent devant les vannes de prise d’eau. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Brennek, la chambre de rappel vous rend à la vie. Si vos souvenirs vous font parfois défaut, vos mains ont gardé l’assurance du capitaine.",
+        "description": "Aux vannes de la prise d’eau, un homme osa tenir tête au régent. C’était Brennek, capitaine du brise-lames. En quête des graines d’aube dans le Caveau de Karth, vous aurez peut-être besoin de son aplomb. Quand tenir bon, quand céder, ce sera à vous d’en juger."
       }
     },
     "3": {
@@ -47,13 +47,13 @@
       "genitive": "de Finarfin",
       "title": "Finarfin de Tirion",
       "welcome": "Doux entre tous les rois, vous prenez enfin la route. La sagesse est votre épée, la guérison votre espoir.",
-      "description": "Doux et sage, le plus beau des princes rebroussa chemin devant le destin qui l’attendait. Il règne à présent dans la paix de Valinor. Malgré son chagrin, il attend patiemment que guérissent les blessures qui séparent les Noldor des Valar. Par-delà les mers et les âges, les exploits de ses enfants lui vaudront honneur et douleur. Pourtant il entrevoit, au-delà des ruines, du deuil et des pertes, un lointain espoir. Du sang versé entre frères naîtront peut-être un jour la guérison, le renouveau et les retrouvailles. Son cœur aspire à cette heure de rédemption et de pardon.",
+      "description": "Doux et sage, le plus beau des princes rebroussa chemin devant le destin qui l’attendait. Il règne à présent dans la paix de Valinor. Malgré son chagrin, il attend patiemment que guérissent les profondes blessures qui divisent les Noldor et les Valar. Par-delà les mers et les âges, les exploits de ses enfants lui vaudront honneur et douleur. Pourtant il entrevoit, au-delà des ruines, du deuil et des pertes, un lointain espoir. Du sang versé entre frères naîtront peut-être un jour la guérison, le renouveau et les retrouvailles. Son cœur aspire à cette heure de rédemption et de pardon.",
       "emberfall": {
         "name": "Osriel",
         "genitive": "d’Osriel",
         "title": "Osriel de Tessara",
-        "welcome": "Vous revenez sous les traits d’Osriel. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Osriel servait de médiateur au réservoir et parvenait à garder les équipes rivales autour de la même table. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revenez sous les traits d’Osriel. La chambre de rappel n’a pu vous rendre tous vos souvenirs. Il vous reste les gestes sûrs du médiateur.",
+        "description": "Au réservoir, quand les équipes rivales menaçaient de quitter la table, Osriel savait les retenir. Ce talent de médiateur pourrait vous être précieux dans le Caveau de Karth, à la recherche des graines d’aube. Vous aurez le dernier mot."
       }
     },
     "4": {
@@ -61,27 +61,27 @@
       "genitive": "de Maedhros",
       "title": "Maedhros le Roux",
       "welcome": "Le Serment vous pousse en avant, aîné des dépossédés. La main que vous avez perdue se souvient du Thangorodrim.",
-      "description": "Sous la chevelure rousse du fils aîné de l’ardent Fëanor se lit le chagrin. Jadis enchaîné aux falaises du Thangorodrim, il endura le supplice sans céder. Il mène ses frères dans une quête vouée à l’échec. Un serment prêté dans un élan d’orgueil fait vaciller sa noblesse et le lie à de terribles forfaits. Il versera le sang des siens. Dans un dernier accès de folie, il saisira de nouveau un Silmaril au milieu des flammes et du désespoir. Ainsi s’éteindra l’espoir de Maedhros le Grand, qui donna sa main droite pour sa vie.",
+      "description": "Les cheveux de feu du fils aîné de l’ardent Fëanor ombragent à présent un visage endeuillé. Jadis enchaîné aux falaises du Thangorodrim, il endura le supplice sans céder. Il mène ses frères dans une quête vouée à l’échec. Un serment prêté dans un élan d’orgueil fait vaciller sa noblesse et le lie à de terribles forfaits. Il versera le sang des siens. Dans la folie du désespoir, il reprendra au milieu des flammes un Silmaril. Ainsi s’éteindra l’espoir de Maedhros le Grand, qui donna sa main droite pour sa vie.",
       "emberfall": {
         "name": "Rethan",
         "genitive": "de Rethan",
         "title": "Rethan le Roux",
-        "welcome": "Vous revenez sous les traits de Rethan. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Rethan, grutier, avait survécu à l’effondrement d’un portique avant de reprendre son poste. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revenez, Rethan. La chambre de rappel n’a pu tout vous rendre. Mais aux commandes d’une grue, vos mains retrouveraient d’instinct les bons gestes.",
+        "description": "Le portique s’était effondré. Rethan survécut et, le moment venu, reprit les commandes de sa grue. Son métier pourrait encore vous servir dans le Caveau de Karth pour retrouver les graines d’aube. Vous seul déciderez de la suite."
       }
     },
     "5": {
       "name": "Curufin",
       "genitive": "de Curufin",
       "title": "Curufin le Rusé",
-      "welcome": "Habile de vos mains comme de votre langue, vous avancez sans bruit. Là où vous avez souri, des pièges attendent.",
-      "description": "De tous les fils de Fëanor, ce forgeron à l’œil vif et aux mains habiles a le plus hérité du feu paternel. Sa langue subtile attise la discorde, l’orgueil et la trahison. Son fils Celebrimbor forgera un jour les redoutables Anneaux de Pouvoir. L’ambition assombrit ses actes et l’exil ternit son nom. Par ses ruses, il défait les amitiés des Eldar et sème en secret les germes de leur perte. Curufin le Rusé, sombre écho de la flamme de son père.",
+      "welcome": "La main aussi habile que la langue, vous avancez sans bruit. Là où vous avez souri, le piège est déjà tendu.",
+      "description": "De tous les fils de Fëanor, nul n’a mieux hérité du feu paternel que ce forgeron à l’œil vif et aux mains habiles. Sa langue subtile attise la discorde, l’orgueil et la trahison. Son fils Celebrimbor forgera un jour les redoutables Anneaux de Pouvoir. L’ambition assombrit ses actes et l’exil ternit son nom. Par ses ruses, il défait les amitiés des Eldar et sème en secret les germes de leur perte. Curufin le Rusé, sombre écho de la flamme de son père.",
       "emberfall": {
         "name": "Veskir",
         "genitive": "de Veskir",
         "title": "Veskir le Rusé",
-        "welcome": "Vous revenez sous les traits de Veskir. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Veskir était un mécanicien de précision dont les réparations ingénieuses servaient parfois des intérêts personnels. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Veskir. Des souvenirs se sont perdus dans la chambre de rappel, mais vos doigts n’ont rien perdu de leur précision.",
+        "description": "Veskir excellait dans la mécanique de précision. Il mettait parfois tout son génie de réparateur au service de ses intrigues personnelles. Cette habileté pourrait vous aider à retrouver les graines d’aube au fond du Caveau de Karth. À vous de décider à quelles fins l’employer."
       }
     },
     "6": {
@@ -89,27 +89,27 @@
       "genitive": "de Fingon",
       "title": "Fingon le Vaillant",
       "welcome": "Vous avancez d’un pas hardi, vaillant prince, ami et sauveur aux heures les plus sombres.",
-      "description": "Vaillant fils de Fingolfin, ce prince était l’ami du puissant Maedhros. Sans peur, il gravit les cimes redoutables et d’un coup de lame délivra son ami du supplice. Sa bravoure brille un court instant sur le trône des Noldor. Il tombe ensuite sur la plaine noircie d’Anfauglith, où l’ombre de Morgoth triomphe du courage. Pourtant ses exploits inspirent encore l’espoir et brillent comme des étoiles au-dessus des royaumes qui s’éteignent. La mort même n’a pu rompre leur amitié. De loin, son esprit veille sur les siens, attendant que se referment les plaies du fer et du deuil.",
+      "description": "Vaillant fils de Fingolfin, ce prince était l’ami du puissant Maedhros. Sans peur, il gravit les cimes redoutables et d’un coup de lame délivra son ami du supplice. Bref fut l’éclat de sa bravoure sur le trône des Noldor. Un sort cruel le jeta à terre sur la plaine noircie d’Anfauglith, où l’ombre de Morgoth triomphe du courage. Pourtant ses exploits inspirent encore l’espoir et brillent comme des étoiles au-dessus des royaumes qui s’éteignent. La mort même n’a pu rompre leur amitié. De loin, son esprit veille sur les siens, attendant que se referment les plaies du fer et du deuil.",
       "emberfall": {
         "name": "Lereth",
         "genitive": "de Lereth",
         "title": "Lereth le Vaillant",
-        "welcome": "Vous revenez sous les traits de Lereth. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Lereth, grimpeur secouriste, était retourné chercher les ouvriers restés bloqués. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "La chambre de rappel vous ramène, Lereth. Il y a des pans de vos ascensions dont vous ne vous souvenez plus, mais vos mains savent encore où trouver prise.",
+        "description": "Des ouvriers étaient restés bloqués en hauteur. Lereth, grimpeur secouriste, remonta les chercher. Dans le Caveau de Karth, à la recherche des graines d’aube, ses réflexes pourraient vous sauver. Mais sur quelle prise compter, quelle voie suivre ? Vous seul en déciderez."
       }
     },
     "7": {
       "name": "Turgon",
       "genitive": "de Turgon",
       "title": "Turgon, seigneur de Gondolin",
-      "welcome": "Roi de la cité cachée, vous partez en secret. La pierre et l’étoile garderont le silence.",
-      "description": "Fier et secret, le seigneur de Gondolin éleva ses murailles blanches dans un cercle de montagnes. Longtemps sa cité cachée résista à la malveillance de Morgoth. Mais l’orgueil scella son sort. Il n’écouta pas les avertissements murmurés par les vagues d’Ulmo. La trahison livra aux flammes ses tours et ses espoirs. Il est tombé, mais sa lignée se perpétue en Eärendil. Cette étoile lointaine promet, au-delà des rêves brisés de la cité, une heure de rédemption où les ombres se dissiperont et les astres brilleront de nouveau.",
+      "welcome": "Vous partez à la dérobée, roi de la cité cachée. La pierre et l’étoile garderont votre secret.",
+      "description": "Fier et secret, le seigneur de Gondolin éleva ses murailles blanches dans un cercle de montagnes. Longtemps sa cité cachée résista à la malveillance de Morgoth. Mais l’orgueil scella son sort. Il n’écouta pas les avertissements murmurés par les vagues d’Ulmo. La trahison livra aux flammes ses tours et ses espoirs. Il est tombé, mais sa lignée se perpétue en Eärendil. L’étoile lointaine d’Eärendil promet, au-delà des rêves brisés de la cité, une heure de rédemption où les ombres se dissiperont et les astres brilleront de nouveau.",
       "emberfall": {
         "name": "Darsen",
         "genitive": "de Darsen",
         "title": "Darsen, seigneur du quai d’Aster",
-        "welcome": "Vous revenez sous les traits de Darsen. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Darsen était un urbaniste qui aménageait des abris dans les tours de refroidissement désaffectées. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Darsen, vous voilà de retour. La chambre de rappel a laissé des lacunes dans votre mémoire, mais vos mains savent toujours tracer un plan.",
+        "description": "Là où d’autres ne voyaient que des tours de refroidissement à l’abandon, l’urbaniste Darsen sut aménager des abris. Cet art de tirer parti des lieux pourrait vous guider vers les graines d’aube, dans le Caveau de Karth. À vous de tracer votre route."
       }
     },
     "8": {
@@ -117,13 +117,13 @@
       "genitive": "de Galadriel",
       "title": "Galadriel, Dame de Lumière",
       "welcome": "Vous marchez au crépuscule, Dame de Lumière. Votre regard discerne les périls et les pouvoirs encore à naître.",
-      "description": "Fille aux cheveux d’or de Finarfin, fière dans son exil et sage au-delà de son âge, elle porte le deuil des siens et des royaumes déchus. Ses yeux brillent de prescience. Elle veille en silence dans le crépuscule et perçoit, à mesure que l’ombre s’épaissit, l’écho d’une puissance à venir et d’un péril insoupçonné. Ses rêves lui révèlent les royaumes qu’elle façonnera et le péril subtil qui les guette. Des anneaux de pouvoir encore à forger hantent ses visions, lui promettant gloire et douleur sur la voie qui, entre peine et espoir, la mène vers un grand destin inconnu.",
+      "description": "Bien jeune encore pour tant de sagesse, la fille de Finarfin aux cheveux d’or, fière dans son exil, porte le deuil des siens et des royaumes déchus. Ses yeux brillent de prescience. Elle veille en silence dans le crépuscule et perçoit, à mesure que l’ombre s’épaissit, l’écho d’une puissance à venir et d’un péril insoupçonné. Ses rêves lui révèlent les royaumes qu’elle façonnera et le péril subtil qui les guette. Des anneaux de pouvoir encore à forger hantent ses visions, lui promettant gloire et douleur sur la voie qui, entre peine et espoir, la mène vers un grand destin inconnu.",
       "emberfall": {
         "name": "Yselle",
         "genitive": "d’Yselle",
         "title": "Yselle, Dame de Lumière",
-        "welcome": "Vous revenez sous les traits d’Yselle. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Yselle était l’arpenteuse qui avait cartographié les marées quand les anciennes cartes étaient devenues inutilisables. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revenez sous les traits d’Yselle. La chambre de rappel n’a pu sauver tous vos souvenirs. Votre main, elle, saurait encore tracer le cours des marées.",
+        "description": "Quand les anciennes cartes ne furent plus d’aucun secours, l’arpenteuse Yselle entreprit de cartographier les marées. Ce qu’elle savait lire dans les eaux vous indiquera peut-être où chercher les graines d’aube dans le Caveau de Karth. Vous choisirez l’itinéraire."
       }
     },
     "9": {
@@ -131,27 +131,27 @@
       "genitive": "de Finrod Felagund",
       "title": "Finrod Felagund, ami des Hommes",
       "welcome": "Vous partez sans faillir, fidèle ami des mortels. Votre chant résonne par-delà les ténèbres.",
-      "description": "Sous les belles tours de pierre de Nargothrond, il bâtit de vastes salles. Doux et noble, aimé des Hommes, il resta fidèle à ses amis jusque dans la mort. Pour un ami mortel, il lutta contre les ténèbres et donna sa vie afin d’honorer les serments prêtés par amour, honneur et courage. Jamais on n’oubliera son sacrifice. Il est tombé, mais son chant résonne sur les terres où errent les siens. Son esprit rayonnant contemple depuis les salles de Mandos le destin que ses actes ont annoncé, l’amitié qui réunira mortels et immortels.",
+      "description": "Sous les belles tours de pierre de Nargothrond, il bâtit de vastes salles. Doux et noble, aimé des Hommes, il resta fidèle à ses amis jusque dans la mort. Pour un ami mortel, il lutta contre les ténèbres et donna sa vie pour tenir les serments que lui avaient dictés l’amour, l’honneur et le courage. Jamais on n’oubliera son sacrifice. Il est tombé, mais son chant résonne sur les terres où errent les siens. Son esprit rayonnant contemple depuis les salles de Mandos le destin que ses actes ont annoncé, l’amitié qui réunira mortels et immortels.",
       "emberfall": {
         "name": "Tavren",
         "genitive": "de Tavren",
         "title": "Tavren, ami des Hommes",
-        "welcome": "Vous revenez sous les traits de Tavren. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Tavren, technicien des chœurs, savait régler à l’oreille une ligne de commande endommagée. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Tavren. Vos souvenirs sortent par bribes de la chambre de rappel, mais il suffit d’une note pour que vos mains retrouvent le geste juste.",
+        "description": "Une ligne de commande faussée, et Tavren tendait l’oreille. Pour la régler, ce technicien des chœurs se fiait au seul son qu’elle rendait. Dans le Caveau de Karth, une oreille aussi sûre pourrait vous mener aux graines d’aube. À vous de choisir quels échos suivre."
       }
     },
     "10": {
       "name": "Glorfindel",
       "genitive": "de Glorfindel",
       "title": "Glorfindel de la Fleur d’Or",
-      "welcome": "Vous vous levez avec vaillance, défenseur de Gondolin aux cheveux d’or. Votre courage abattit un Balrog.",
+      "welcome": "Vous vous dressez, vaillant défenseur de Gondolin aux cheveux d’or. Jadis votre bravoure eut raison d’un Balrog.",
       "description": "Le seigneur aux cheveux d’or défendit vaillamment les tours blanches de Gondolin, promises à la ruine. Dans son dernier combat, il précipita un Balrog dans les flammes. Son sacrifice sur les hauteurs annonce sa renaissance. Il attend l’appel de Mandos, car les Valar lui accorderont la vie une seconde fois. Il reviendra porter l’espoir au milieu des ténèbres à venir. Son esprit lumineux guidera les voyageurs sur des sentiers secrets et périlleux. Il se relèvera, toujours vigilant, flambeau d’une vaillance immortelle.",
       "emberfall": {
         "name": "Eralen",
         "genitive": "d’Eralen",
         "title": "Eralen de la Fleur d’Or",
-        "welcome": "Vous revenez sous les traits d’Eralen. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Eralen, autrefois chargé de la lutte contre les crues au quai d’Aster, gardait des souvenirs lacunaires de l’évacuation lorsqu’on le rappela. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Eralen, la chambre de rappel vous ramène avec des souvenirs épars de l’évacuation. Vos mains ont gardé les réflexes d’autrefois.",
+        "description": "Jadis, Eralen dirigeait la lutte contre les crues au quai d’Aster. Depuis son rappel, des pans entiers de l’évacuation lui échappent. Il lui reste pourtant assez de métier pour vous être utile dans le Caveau de Karth, où vous chercherez les graines d’aube. Cette fois, les décisions vous appartiennent."
       }
     },
     "11": {
@@ -159,13 +159,13 @@
       "genitive": "d’Ecthelion",
       "title": "Ecthelion de la Fontaine",
       "welcome": "Vous marchez fièrement, capitaine de Gondolin. Face au feu, votre lame chanta sans peur.",
-      "description": "Sous les tours de Gondolin chantait l’épée d’argent de ce vaillant seigneur. Capitaine aimé des siens, il gardait les portes de la cité secrète. Sa voix claire résonnait sur les places aux mille fontaines. Sévère et doux à la fois, il discernait déjà le désastre caché derrière les fières murailles blanches. À l’heure de la ruine, il fera face à l’ombre avec une bravoure sans pareille. Le destin lui réserve un duel avec le terrible seigneur des Balrogs. Tous deux tomberont dans un éclat de flammes, et parmi les pierres brisées, sous les étoiles, on chantera à jamais sa mémoire.",
+      "description": "Sous les tours de Gondolin chantait l’épée d’argent de ce vaillant seigneur. Capitaine aimé des siens, il veillait aux portes de la cité aux splendeurs cachées. Sa voix claire résonnait sur les places aux mille fontaines. Sévère et doux à la fois, il discernait déjà le désastre caché derrière les fières murailles blanches. À l’heure de la ruine, il fera face à l’ombre avec une bravoure sans pareille. Le destin lui réserve un duel avec le terrible seigneur des Balrogs. Tous deux tomberont dans un éclat de flammes, et parmi les pierres brisées, sous les étoiles, on chantera à jamais sa mémoire.",
       "emberfall": {
         "name": "Cevran",
         "genitive": "de Cevran",
         "title": "Cevran de la Fontaine",
-        "welcome": "Vous revenez sous les traits de Cevran. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Cevran, ingénieur des fontaines, s’était battu pour maintenir les pompes de secours en marche. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revenez, Cevran. La chambre de rappel n’a pas tout retenu, mais, devant une pompe à l’arrêt, vos mains sauraient encore quoi faire.",
+        "description": "Tant que les pompes de secours tournaient, il restait de l’espoir. Cevran, ingénieur des fontaines, se battit pour les maintenir en marche. Ses talents pourraient vous servir dans le Caveau de Karth, en quête des graines d’aube. Vous jugerez sur place de la marche à suivre."
       }
     },
     "12": {
@@ -173,13 +173,13 @@
       "genitive": "d’Elu Thingol",
       "title": "Elu Thingol, seigneur du Beleriand",
       "welcome": "Vous commandez avec sagesse, seigneur de Doriath pris dans les rets de la beauté et d’un sombre destin.",
-      "description": "Le plus grand des Elfes par la taille, roi du crépuscule gris, régnait sur la beauté cachée de Doriath. Sa sagesse protégeait les royaumes sous les forêts enchantées où le temps n’avait pas prise. L’éclat d’un Silmaril éveilla son orgueil et l’attrait du trésor assombrit son avenir. Les chagrins des cœurs mortels allaient lier le destin des Eldar à celui des Edain. L’art des joailliers et la convoitise des Nains perdront son royaume. L’ombre gagne, mais sa grandeur hante encore les bois jadis pleins de chants, présage de la ruine née du désir et d’un deuil plus profond que le soir.",
+      "description": "Le roi du crépuscule gris dominait tous les Elfes de sa haute taille. Il régnait sur Doriath, le beau royaume caché. Sa sagesse protégeait les royaumes sous les forêts enchantées où le temps n’avait pas prise. L’éclat d’un Silmaril éveilla son orgueil et l’attrait du trésor assombrit son avenir. Les chagrins des cœurs mortels allaient lier le destin des Eldar à celui des Edain. L’art des joailliers et la convoitise des Nains perdront son royaume. L’ombre gagne, mais sa grandeur hante encore les bois jadis pleins de chants, présage de la ruine née du désir et d’un deuil plus profond que le soir.",
       "emberfall": {
         "name": "Arveth",
         "genitive": "d’Arveth",
         "title": "Arveth, seigneur des Marées brisées",
-        "welcome": "Vous revenez sous les traits d’Arveth. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Arveth était le magistrat des roselières et gardait la seule route qui traversait les marais. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "La chambre de rappel vous rend à la vie, Arveth. Vous ne vous souvenez plus de tout. Vos mains ont pourtant gardé l’assurance du gardien de la route.",
+        "description": "Une seule route traversait les marais. Arveth, magistrat des roselières, en avait la garde. Cette fois, la route mène au Caveau de Karth. Le savoir d’Arveth vous y guidera peut-être vers les graines d’aube. La conduite du voyage vous revient."
       }
     },
     "13": {
@@ -187,41 +187,41 @@
       "genitive": "de Círdan",
       "title": "Círdan le Charpentier de marine",
       "welcome": "Vous veillez patiemment, charpentier de marine et gardien de l’espoir. Vous guidez les étoiles sur des mers sans fin.",
-      "description": "Sur les rivages de l’Ouest vit un sage charpentier de navires, maître marin à la barbe d’argent. Son regard porte loin et guide les cœurs las vers l’espoir au gré des marées du deuil. Il voit grandir la peine et les navires partir dans le soir. Le destin lui a confié la tâche de bâtir des vaisseaux qui porteront des étoiles cachées et un feu secret. Patiemment il regarde tomber les royaumes, tenu d’attendre la fin du deuil. Il entrevoit les dernières traversées de mers encore voilées d’ombre et de chagrin. Gardien d’un espoir invisible, il conduira les rois à venir vers des rivages inconnus.",
+      "description": "Sur les rivages de l’Ouest vit un sage charpentier de marine, navigateur à la barbe d’argent. Son regard porte loin et guide les cœurs las vers l’espoir au gré des marées du deuil. Il voit grandir la peine et les navires partir dans le soir. Le destin lui a confié la tâche de bâtir des vaisseaux qui porteront des étoiles cachées et un feu secret. Patiemment il regarde tomber les royaumes, tenu d’attendre la fin du deuil. Il entrevoit les dernières traversées de mers encore voilées d’ombre et de chagrin. Gardien d’un espoir invisible, il conduira les rois à venir vers des rivages inconnus.",
       "emberfall": {
         "name": "Marvek",
         "genitive": "de Marvek",
         "title": "Marvek le Charpentier de marine",
-        "welcome": "Vous revenez sous les traits de Marvek. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Marvek était le charpentier de marine qui avait réparé les derniers bacs d’évacuation. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "La chambre de rappel vous ramène à bon port, Marvek. Bien des souvenirs manquent à l’appel. Vos mains sauraient pourtant réparer un bac.",
+        "description": "Quand il ne resta que quelques bacs pour l’évacuation, ce fut Marvek, le charpentier de marine, qui les remit en état. Son savoir-faire pourrait vous être utile dans le Caveau de Karth pour retrouver les graines d’aube. Vous êtes maître de la suite du voyage."
       }
     },
     "14": {
       "name": "Mablung",
       "genitive": "de Mablung",
       "title": "Mablung à la Main lourde",
-      "welcome": "Vous montez fidèlement la garde, capitaine de Doriath à la Main lourde, inébranlable dans la peine.",
-      "description": "Vaillant chasseur et fidèle capitaine de la garde de Thingol, il défendait de sa lance les frontières de Doriath sous les bois étoilés. Il a vu la ruine et pleuré en silence les drames qu’il pressentait sans pouvoir les empêcher. La douleur a forgé son amitié avec les héros mortels, dont il reste le compagnon malgré le sort qui l’attend. Les pertes ont obscurci sa prescience, mais jusque dans le désespoir le courage brille encore dans ses yeux. Il tombera fidèle jusqu’au bout, et sous les arbres assombris une complainte gardera sa mémoire.",
+      "welcome": "Vous veillez sans faillir, capitaine de Doriath à la Main lourde. Le chagrin même ne vous ébranle pas.",
+      "description": "Vaillant chasseur et fidèle capitaine de la garde de Thingol, il défendait de sa lance les frontières de Doriath sous les bois étoilés. Il vit venir la ruine sans pouvoir la détourner. Son cœur en pleura sans qu’une larme lui montât aux yeux. La douleur a forgé son amitié avec les héros mortels, dont il reste le compagnon malgré le sort qui l’attend. Les pertes ont obscurci sa prescience, mais jusque dans le désespoir le courage brille encore dans ses yeux. Il tombera fidèle jusqu’au bout, et sous les arbres assombris une complainte gardera sa mémoire.",
       "emberfall": {
         "name": "Torren",
         "genitive": "de Torren",
         "title": "Torren à la Main lourde",
-        "welcome": "Vous revenez sous les traits de Torren. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Torren était un garde patient qui veillait sur les digues extérieures. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous reprenez la garde, Torren. La chambre de rappel n’a pu vous rendre tous vos souvenirs, mais les gestes de la veille vous reviennent sans effort.",
+        "description": "Jour après jour, Torren montait patiemment la garde sur les digues extérieures. Dans le Caveau de Karth, sa vigilance pourrait vous aider à retrouver les graines d’aube. Quand attendre, quand agir, c’est à vous d’en juger."
       }
     },
     "15": {
       "name": "Lúthien",
       "genitive": "de Lúthien",
       "title": "Lúthien Tinúviel",
-      "welcome": "Vous chantez sans peur, la plus belle fille du crépuscule, vous dont l’amour défia Morgoth.",
-      "description": "Sous les feuilles, le chant et la lumière des étoiles se mêlèrent en la plus belle fille du crépuscule. Sa voix défia Morgoth lui-même et sa beauté les ténèbres éternelles. L’amour unit un cœur mortel à une âme immortelle et changea le destin du monde, entrelaçant l’espoir et le deuil. Par amour, elle osa les chemins interdits. Elle renonça à sa grâce impérissable et choisit librement le sort des mortels, quittant la lumière des Eldar. On se souviendra toujours de Tinúviel, le plus brillant joyau du chant d’Arda, où la joie se mêle à la peine.",
+      "welcome": "Vous chantez sans peur, ô la plus belle des filles du crépuscule, vous dont l’amour défia Morgoth.",
+      "description": "Sous la feuillée, en la plus belle des filles du crépuscule, le chant se mêlait à la clarté des étoiles. Sa voix défia Morgoth lui-même et sa beauté les ténèbres éternelles. L’amour unit un cœur mortel à une âme immortelle et changea le destin du monde, entrelaçant l’espoir et le deuil. Par amour, elle osa les chemins interdits. Elle renonça à sa grâce impérissable et choisit librement le sort des mortels, quittant la lumière des Eldar. On se souviendra toujours de Tinúviel, le plus brillant joyau du chant d’Arda, où la joie se mêle à la peine.",
       "emberfall": {
         "name": "Nysara",
         "genitive": "de Nysara",
         "title": "Nysara",
-        "welcome": "Vous revenez sous les traits de Nysara. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Nysara, chanteuse chargée des signaux, avait appris à ouvrir les portes de service en faisant résonner certaines notes. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Nysara. La chambre de rappel vous a rendu des bribes de mélodie. Vos mains se souviennent encore de la mesure.",
+        "description": "Nysara chantait les signaux. Elle avait appris à faire résonner certaines notes jusqu’à ce que les portes de service s’ouvrent. Dans le Caveau de Karth, cette science du son pourrait vous donner accès aux graines d’aube. À vous de choisir les portes à ouvrir."
       }
     },
     "16": {
@@ -229,41 +229,41 @@
       "genitive": "de Voronwë",
       "title": "Voronwë l’Inébranlable",
       "welcome": "Vous poursuivez votre route, messager inébranlable, porteur de l’espoir murmuré par Ulmo.",
-      "description": "Fidèle marin rescapé des tempêtes, il porte l’espoir murmuré par Ulmo. Un destin invisible guide le dernier messager de la splendeur cachée de Gondolin. Ses yeux las ont entrevu les peines à venir tandis qu’il menait un héros mortel au-devant de son sort. De sa résolution naît son courage. Il pressent la chute de la cité et continue pourtant de guider le héros parmi les ombres qui s’épaississent. Le cœur lourd mais ferme, il accomplit le dessein des Puissances, porteur d’espoir au sein du désespoir et témoin d’une gloire engloutie sous des vagues de feu.",
+      "description": "Fidèle marin rescapé des tempêtes, il porte l’espoir murmuré par Ulmo. De Gondolin aux splendeurs cachées, il est le dernier messager. Un destin secret guide ses pas. Ses yeux las ont entrevu les peines à venir tandis qu’il menait un héros mortel au-devant de son sort. De sa résolution naît son courage. Il pressent la chute de la cité et continue pourtant de guider le héros parmi les ombres qui s’épaississent. Le cœur lourd mais ferme, il accomplit le dessein des Puissances, porteur d’espoir au sein du désespoir et témoin d’une gloire engloutie sous des vagues de feu.",
       "emberfall": {
         "name": "Delvek",
         "genitive": "de Delvek",
         "title": "Delvek l’Inébranlable",
-        "welcome": "Vous revenez sous les traits de Delvek. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Delvek était un navigateur revenu avec des nouvelles des ports engloutis. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous êtes de retour, Delvek. Dans la chambre de rappel, certains souvenirs se sont perdus en chemin. Vos mains, elles, savent toujours tenir le cap.",
+        "description": "Que restait-il des ports engloutis ? Le navigateur Delvek en rapporta des nouvelles. Son sens de l’orientation pourrait vous servir dans le Caveau de Karth, à la recherche des graines d’aube. Vous tiendrez la barre."
       }
     },
     "17": {
       "name": "Beleg",
       "genitive": "de Beleg",
       "title": "Beleg à l’Arc puissant",
-      "welcome": "Vous suivez la piste sans peur, Beleg à l’Arc puissant, cœur fidèle que l’amitié condamne.",
-      "description": "Les flèches du grand archer de Doriath chantaient dans le soir. Rôdeur intrépide, ami d’une fidélité sans égale, il protégeait les royaumes en péril. L’affection et un destin tragique le liaient à un compagnon mortel. Une trahison involontaire devait leur valoir une douleur plus profonde que la mort. Dans la nuit, la lame de son ami lui percera le cœur. Pourtant ses exploits inspirent le courage jusque dans le deuil. On honorera à jamais ce gardien fidèle dont la loyauté brille plus fort que le destin qui le condamne.",
+      "welcome": "Vous remontez la piste sans peur, grand archer de Doriath, cœur fidèle que l’amitié condamne.",
+      "description": "Les flèches du grand archer de Doriath chantaient dans le soir. Rôdeur intrépide, ami d’une fidélité sans égale, il protégeait les royaumes en péril. L’affection et un destin tragique le liaient à un compagnon mortel. De cette amitié naîtra une douleur plus profonde que la mort. Dans la nuit, sans le vouloir, son ami le trahira et lui percera le cœur de sa lame. Pourtant ses exploits inspirent le courage jusque dans le deuil. On honorera à jamais ce gardien fidèle dont la loyauté brille plus fort que le destin qui le condamne.",
       "emberfall": {
         "name": "Jassel",
         "genitive": "de Jassel",
         "title": "Jassel à l’Arc puissant",
-        "welcome": "Vous revenez sous les traits de Jassel. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Jassel, capitaine du guet, avait suivi la piste des équipes disparues à travers les roseaux. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Jassel, vous reprenez le guet. La chambre de rappel n’a pas tout sauvé de votre mémoire. Vos doigts savent encore lire une trace dans la vase.",
+        "description": "À travers les roseaux, le capitaine du guet Jassel suivit la piste des équipes disparues. Ce talent de pisteur pourrait vous conduire aux graines d’aube dans le Caveau de Karth. Libre à vous de suivre une piste ou de la quitter."
       }
     },
     "18": {
       "name": "Telchar",
       "genitive": "de Telchar",
       "title": "Telchar, le forgeron de Nogrod",
-      "welcome": "Vous frappez hardiment de votre marteau, forgeron de légende qui façonnez le destin dans le fer et la flamme.",
-      "description": "Le puissant marteau du forgeron de Nogrod façonnait des légendes dans le fer. Ses mains créèrent des merveilles promises à de hauts faits loin des demeures des Nains. Il forgeait des épées capables de trancher la nuit et de défier le destin. Sa forge résonnait de présages d’héroïsme, de tragédie, de bravoure et de trahison. Une lame forgée en secret devait blesser Morgoth lui-même et partager le sort d’un héros mortel. Malgré l’ombre imprévue jetée sur sa gloire, Nains et Elfes gardent son nom gravé dans la pierre et dans les récits anciens.",
+      "welcome": "Votre marteau frappe sans faiblir, forgeron de légende. Dans le fer et la flamme, vous façonnez le destin.",
+      "description": "Le puissant marteau du forgeron de Nogrod façonnait des légendes dans le fer. Ses mains créèrent des merveilles promises à de hauts faits loin des demeures des Nains. Il forgeait des épées capables de trancher la nuit et de défier le destin. Dans le chant de sa forge on entendait déjà les hauts faits et les drames à venir, la vaillance et la trahison. Une lame forgée en secret devait blesser Morgoth lui-même et partager le sort d’un héros mortel. Malgré l’ombre imprévue jetée sur sa gloire, Nains et Elfes gardent son nom gravé dans la pierre et dans les récits anciens.",
       "emberfall": {
         "name": "Kavren",
         "genitive": "de Kavren",
         "title": "Kavren, le forgeron du Fort de Dorr",
-        "welcome": "Vous revenez sous les traits de Kavren. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Kavren, maître outilleur, partageait les secrets de son atelier avec tous les apprentis désireux de les connaître. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revenez, Kavren. La chambre de rappel n’a pu vous restituer tous les secrets de l’atelier. Vos mains, elles, en ont gardé quelques-uns.",
+        "description": "Pour qui voulait apprendre, l’atelier de Kavren n’avait pas de secrets. Le maître outilleur partageait volontiers son savoir avec ses apprentis. Au fond du Caveau de Karth, un tour de main appris de lui pourrait bien vous mettre sur la voie des graines d’aube. À vous de choisir vos outils."
       }
     },
     "19": {
@@ -271,69 +271,69 @@
       "genitive": "de Gamil Zirak",
       "title": "Gamil Zirak, maître des forgerons",
       "welcome": "Vous œuvrez avec finesse, maître des forgerons. Vos mains donnent forme aux merveilles enfouies dans la pierre.",
-      "description": "Au plus profond des montagnes vivait un maître forgeron, légende parmi les seigneurs des Naugrim. Ses mains savantes enseignaient un art divin et façonnaient le destin dans le métal. Il gardait ses secrets sous terre, mais sa sagesse brillait dans l’ombre. Des générations de forgerons héritèrent de son savoir, et leurs œuvres traversent les âges. Les merveilles et les trésors qu’ils façonnèrent annonçaient la splendeur et la ruine. Dans les salles de pierre, son art survit au feu et à la chute des royaumes, laissant deviner des pouvoirs et des périls que le temps cache encore.",
+      "description": "Au plus profond des montagnes vivait un maître forgeron, légende parmi les seigneurs des Naugrim. Il enseignait un art divin. Sous ses mains expertes, le destin prenait forme dans le métal. Il gardait ses secrets sous terre, mais sa sagesse brillait dans l’ombre. Des générations de forgerons héritèrent de son savoir, et leurs œuvres traversent les âges. Les merveilles et les trésors qu’ils façonnèrent annonçaient la splendeur et la ruine. Dans les salles de pierre, son art survit au feu et à la chute des royaumes, laissant deviner des pouvoirs et des périls que le temps cache encore.",
       "emberfall": {
         "name": "Orvek",
         "genitive": "d’Orvek",
         "title": "Orvek, maître des forgerons",
-        "welcome": "Vous revenez sous les traits d’Orvek. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Orvek, vieux maître de fonderie, enseignait son art et mettait chaque invention à l’épreuve avant d’en faire l’éloge. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Orvek, vous voilà de retour. La chambre de rappel n’a pu tout vous rendre, mais vos mains savent toujours mettre un ouvrage à l’épreuve.",
+        "description": "À la fonderie, les élèves du vieux maître Orvek savaient qu’il n’aurait pas un mot d’éloge pour une invention avant de l’avoir éprouvée. Cette prudence pourrait vous servir au fil de votre quête des graines d’aube dans le Caveau de Karth. Ce sera à vous de juger ce qui est digne de confiance."
       }
     },
     "20": {
       "name": "Naugladur",
       "genitive": "de Naugladur",
       "title": "Naugladur, seigneur de Nogrod",
-      "welcome": "Vous avancez dans l’ombre, roi des Nains dont la cupidité noue ensemble ruine et trahison.",
-      "description": "La convoitise assombrit les yeux de ce fier et riche roi des Nains. Épris de la beauté d’un Silmaril, il s’engagea sur la voie de la trahison et de la ruine. Son cœur portait déjà les germes d’une lutte amère. Sa cupidité entacha l’honneur des Nains et ses mains avides attirèrent un malheur qu’il n’avait pas voulu. Voué à périr, il vit son orgueil s’effondrer dans la colère et la perfidie. Son ambition ternit son héritage. Les salles d’or l’ont oublié, et l’on ne murmure plus son nom qu’avec amertume. Les actes que lui dicta son orgueil ont terni sa mémoire.",
+      "welcome": "Vous avancez dans l’ombre, roi des Nains que la convoitise voue à la trahison et à la ruine.",
+      "description": "La convoitise assombrit les yeux de ce fier et riche roi des Nains. Épris de la beauté d’un Silmaril, il s’engagea sur la voie de la trahison et de la ruine. Son cœur portait déjà les germes d’une lutte amère. Sa cupidité entacha l’honneur des Nains et ses mains avides attirèrent un malheur qu’il n’avait pas voulu. Voué à périr, il vit son orgueil s’effondrer dans la colère et la perfidie. Que reste-t-il de tant d’ambition ? Les salles d’or l’ont oublié. Les actes que lui dicta son orgueil ont si bien terni sa mémoire qu’on ne murmure plus son nom qu’avec amertume.",
       "emberfall": {
         "name": "Dromek",
         "genitive": "de Dromek",
         "title": "Dromek, seigneur du Fort de Dorr",
-        "welcome": "Vous revenez sous les traits de Dromek. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Dromek dirigeait la guilde des tunnels et protégeait les communautés des profondeurs. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "La chambre de rappel vous rend au monde des profondeurs, Dromek. Vos souvenirs sont incomplets. Vos mains ont gardé leur sûreté.",
+        "description": "À la tête de la guilde des tunnels, Dromek veillait sur les communautés des profondeurs. Sa connaissance des souterrains pourrait vous aider à retrouver les graines d’aube dans le Caveau de Karth. Les décisions à prendre en chemin vous reviennent."
       }
     },
     "21": {
       "name": "Roi Azaghâl",
       "genitive": "du roi Azaghâl",
       "title": "Roi Azaghâl, seigneur de Belegost",
-      "welcome": "Vous tenez ferme, seigneur de Belegost dont le courage blessa l’orgueil du dragon.",
+      "welcome": "Vous tenez bon, seigneur de Belegost. Votre bravoure blessa jusqu’à l’orgueil du dragon.",
       "description": "Puissant seigneur des Nains de Belegost, il défendit ses salles de pierre et osa défier les dragons dans l’ombre et le feu rouge. Revêtu de courage comme d’une armure, il lutta vaillamment parmi les flammes déchaînées. Son destin était lié au souffle d’un dragon. Il tomba sous les griffes de Glaurung, mais sa lame avait percé les écailles et l’orgueil du monstre. Les lamentations des Nains garderont à jamais le souvenir de son héroïsme sans pareil. Son honneur est gravé dans la pierre, car il tint tête aux ténèbres jusqu’à la fin du combat.",
       "emberfall": {
         "name": "Roi Vrannik",
         "genitive": "du roi Vrannik",
         "title": "Roi Vrannik, seigneur du Fort de Krev",
-        "welcome": "Vous revenez sous les traits du roi Vrannik. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Le roi Vrannik commandait la garde des mines et tenait les bêtes des fourneaux à distance des dortoirs. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Roi Vrannik, vous revoici parmi les vivants. La chambre de rappel ne vous a rendu qu’une part de vos souvenirs, mais vos mains sont prêtes à reprendre la garde.",
+        "description": "Dans les mines, les bêtes des fourneaux ne s’approchaient guère des dortoirs. Le roi Vrannik, capitaine de la garde, y veillait. Pour retrouver les graines d’aube au cœur du Caveau de Karth, il vous faudra peut-être toute l’expérience du capitaine. C’est vous qui donnerez les ordres."
       }
     },
     "22": {
       "name": "Mîm",
       "genitive": "de Mîm",
       "title": "Mîm le Petit-Nain",
-      "welcome": "Vous restez aux aguets dans votre cachette, Petit-Nain lié à l’ombre, gardien d’amers secrets.",
-      "description": "Petit-Nain, dernier survivant d’un peuple oublié, il vivait caché sous les collines grises, le cœur aigri par d’anciennes injustices. Il gardait de lourds secrets qui annonçaient la trahison et le deuil. Le ressentiment assombrissait ses yeux tandis que le destin tissait le malheur de ses amis comme de ses ennemis. L’amertume pervertit ses actes et la vengeance réveilla une ombre imprévue. Sa vie se mêla tragiquement à celle des mortels, et la ruine naquit de la rancœur qu’il portait au cœur. On se souvient avec autant de pitié que d’effroi de cette figure du chagrin parmi les pierres qui s’effritent.",
+      "welcome": "Vous guettez, tapi dans l’ombre qui vous enchaîne, Petit-Nain, gardien d’amers secrets.",
+      "description": "Petit-Nain, dernier survivant d’un peuple oublié, il vivait caché sous les collines grises, le cœur aigri par d’anciennes injustices. Il gardait de lourds secrets qui annonçaient la trahison et le deuil. Le ressentiment assombrissait ses yeux tandis que le destin tissait le malheur de ses amis comme de ses ennemis. L’amertume pervertit ses actes et la vengeance réveilla une ombre imprévue. Sa vie se mêla tragiquement à celle des mortels, et sa rancune enfanta la ruine. Parmi les pierres qui s’effritent, son souvenir, image même du chagrin, inspire autant de pitié que d’effroi.",
       "emberfall": {
         "name": "Kesket",
         "genitive": "de Kesket",
         "title": "Kesket le Maçon exilé",
-        "welcome": "Vous revenez sous les traits de Kesket. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Kesket était un maçon exilé qui cachait des provisions dans des puits oubliés. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Kesket. La chambre de rappel vous a laissé des souvenirs épars. Vos mains n’ont pas oublié le métier de maçon.",
+        "description": "Le maçon Kesket avait pris, en exil, l’habitude de cacher des provisions dans des puits oubliés. Son art de la cachette pourrait vous être utile pour retrouver les graines d’aube dans le Caveau de Karth. À vous de décider où chercher."
       }
     },
     "23": {
       "name": "Beren",
       "genitive": "de Beren",
       "title": "Beren Erchamion",
-      "welcome": "Vous bravez les ténèbres, héros mortel qui, par votre courage, dérobâtes un Silmaril à Morgoth.",
-      "description": "Mortel errant sous les étoiles, il brava les ténèbres. Son amour défia le destin lui-même et son courage sans pareil lui valut un Silmaril. Sa route traversait mille dangers, sa main d’ombre enserrée dans un feu d’argent. Ses exploits mêlèrent la tragédie au triomphe et unirent le sang des mortels à celui des immortels. De lui descendra une lignée de rois cachés qui façonneront la fin d’Arda. Son cœur s’attacha à la grâce de Lúthien et leur amour éternel vainquit la mort. Leur histoire brille encore dans les étoiles et résonne dans les chants.",
+      "welcome": "Vous bravez les ténèbres, héros mortel. Il vous fallut ce même courage pour dérober un Silmaril à Morgoth.",
+      "description": "Mortel errant sous les étoiles, il brava les ténèbres. Son amour défia le destin lui-même et son courage sans pareil lui valut un Silmaril. Un feu d’argent lui enserrait la main d’ombre tandis qu’il cheminait parmi mille périls. Ses exploits mêlèrent la tragédie au triomphe et unirent le sang des mortels à celui des immortels. De lui descendra une lignée de rois cachés qui façonneront la fin d’Arda. Son cœur s’attacha à la grâce de Lúthien et leur amour éternel vainquit la mort. Leur histoire brille encore dans les étoiles et résonne dans les chants.",
       "emberfall": {
         "name": "Senvar",
         "genitive": "de Senvar",
         "title": "Senvar Ravmekek",
-        "welcome": "Vous revenez sous les traits de Senvar. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Senvar, messager de son état, avait franchi les écluses à marée occupées par l’ennemi avec une carte des itinéraires dérobée. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous voilà de retour, Senvar. La chambre de rappel n’a pu reconstituer tout le trajet. Vos mains ont gardé les réflexes du messager.",
+        "description": "L’ennemi occupait les portes de marée. Senvar les franchit avec, sur lui, une carte des routes volée. L’adresse du messager vous servira peut-être au cours de votre quête des graines d’aube dans le Caveau de Karth. Quelle route prendre ? Ce sera votre choix."
       }
     },
     "24": {
@@ -341,13 +341,13 @@
       "genitive": "de Barahir",
       "title": "Barahir, seigneur de Ladros",
       "welcome": "Vous défendez l’honneur, hardi seigneur mortel qui portez l’amitié par-delà les ténèbres.",
-      "description": "Vaillant chef des Hommes, il défendit son peuple au cœur du désastre. Dans la nuit du Nord, son cœur loyal défia la colère de Morgoth. Il portait un anneau, gage d’une amitié éternelle entre les mortels et les Elfes. Son courage inflexible préserva l’espoir jusque dans le désespoir. Ses actes annonçaient la gloire cachée d’une lignée de héros. Il affronta noblement la mort et sa mémoire survécut aux flammes et aux larmes, lumière d’honneur dans la tempête sans fin de la nuit.",
+      "description": "Vaillant chef des Hommes, il défendit son peuple au cœur du désastre. Dans la nuit du Nord, son cœur loyal défia la colère de Morgoth. Il portait un anneau, gage d’une amitié éternelle entre les mortels et les Elfes. Son courage inflexible préserva l’espoir jusque dans le désespoir. Ses actes annonçaient la gloire cachée d’une lignée de héros. Il affronta noblement la mort et sa mémoire survécut aux flammes et aux larmes, flambeau de l’honneur dans la nuit sans fin battue par l’orage.",
       "emberfall": {
         "name": "Havren",
         "genitive": "de Havren",
         "title": "Havren, seigneur d’Yssleshesh",
-        "welcome": "Vous revenez sous les traits de Havren. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Havren, capitaine de milice, avait uni les villages dispersés pour organiser une défense efficace. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Havren, vous reprenez du service. La chambre de rappel n’a pu combler tous les vides de votre mémoire, mais vos mains ont encore les gestes du commandement.",
+        "description": "Les villages étaient trop dispersés pour se défendre seuls. Havren, capitaine de milice, sut les rassembler et organiser leur défense. Dans le Caveau de Karth, ce talent pourrait vous servir à retrouver les graines d’aube. La conduite de l’expédition vous revient."
       }
     },
     "25": {
@@ -355,41 +355,41 @@
       "genitive": "d’Eärendil",
       "title": "Eärendil le Semi-Elfe",
       "welcome": "Vous prenez la mer sans crainte, marin dont le voyage porte l’espoir au-delà de la nuit du monde.",
-      "description": "La prophétie annonçait un marin né du sang mêlé des Eldar et des mortels, destiné à parcourir des océans inconnus en portant l’espoir dans la nuit sans fin. Guidé par les étoiles, son navire défiera les ténèbres au-delà des mers de l’Ouest. Le destin le lie à la flamme radieuse d’un Silmaril, qui percera pour lui les ombres éternelles. Sa quête promet la délivrance et annonce la fin du règne de Morgoth. Il sillonnera le ciel à jamais, étoile immortelle au-dessus du deuil du monde. Eärendil, le plus vif espoir, dont le voyage décidera du sort d’Arda.",
+      "description": "La prophétie annonçait un marin né du sang mêlé des Eldar et des mortels, destiné à parcourir des océans inconnus en portant l’espoir dans la nuit sans fin. À la clarté des étoiles, il mènera son navire défier les ténèbres au-delà des mers de l’Ouest. Le destin le lie à la flamme radieuse d’un Silmaril, qui percera pour lui les ombres éternelles. Sa quête promet la délivrance et annonce la fin du règne de Morgoth. Il sillonnera le ciel à jamais, étoile immortelle au-dessus du deuil du monde. Eärendil, le plus vif espoir, dont le voyage décidera du sort d’Arda.",
       "emberfall": {
         "name": "Teralis",
         "genitive": "de Teralis",
         "title": "Teralis le Semi-Elfe",
-        "welcome": "Vous revenez sous les traits de Teralis. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Teralis était un pilote qui avait cherché les Gardiens au-delà des chenaux de service inondés. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici aux commandes, Teralis. La chambre de rappel vous a rendu des souvenirs épars, mais vos mains savent toujours piloter.",
+        "description": "Pour trouver les Gardiens, le pilote Teralis s’aventura au-delà des chenaux de service inondés. Son art de la navigation pourrait vous mener aux graines d’aube dans le Caveau de Karth. Vous choisirez le cap."
       }
     },
     "26": {
       "name": "Haleth",
       "genitive": "de Haleth",
       "title": "Haleth, dame des Haladin",
-      "welcome": "Vous menez les vôtres avec fougue, guerrière au bouclier des Haladin. Votre âme n’a pas plié devant l’ombre.",
-      "description": "Fière guerrière, elle prit son bouclier et mena le peuple des bois contre les ténèbres. Son courage ne faiblit pas tandis qu’elle guidait les siens parmi les périls et les pertes. Le chagrin ne put la briser et sa force annonçait celle des jours de détresse. Sa volonté façonna le destin d’un peuple farouchement attaché à son indépendance. Son souvenir brûle comme une flamme inaltérable qui donne la force de tenir au milieu des ruines. Le nom de Haleth retentit fièrement dans les récits où les mortels tiennent tête au sort.",
+      "welcome": "Le bouclier au bras, vous menez les Haladin avec fougue. L’ombre n’a pu faire plier votre âme.",
+      "description": "Fière guerrière, elle prit son bouclier et mena le peuple des bois contre les ténèbres. Ni les périls ni les deuils n’entamèrent le courage avec lequel elle guidait les siens. Cette âme que le chagrin ne pouvait briser serait leur force aux jours de détresse. Sa volonté façonna le destin d’un peuple farouchement attaché à son indépendance. Son souvenir brûle comme une flamme inaltérable qui donne la force de tenir au milieu des ruines. Le nom de Haleth retentit fièrement dans les récits où les mortels tiennent tête au sort.",
       "emberfall": {
         "name": "Jorva",
         "genitive": "de Jorva",
         "title": "Jorva, dame du peuple des digues",
-        "welcome": "Vous revenez sous les traits de Jorva. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Jorva construisait des digues et avait refusé d’abandonner une communauté coupée du monde. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revenez, Jorva. La chambre de rappel a laissé quelques brèches dans votre mémoire. Vos mains savent toujours bâtir une digue.",
+        "description": "Un village s’était retrouvé coupé du monde. Jorva, qui bâtissait des digues, refusa de l’abandonner. Son savoir-faire pourrait vous être précieux dans le Caveau de Karth pour retrouver les graines d’aube. Vous déciderez vous-même de la suite."
       }
     },
     "27": {
       "name": "Hador",
       "genitive": "de Hador",
       "title": "Hador aux Cheveux d’or",
-      "welcome": "Vous chargez noblement, seigneur aux cheveux d’or dont la vaillance façonna l’héritage des mortels.",
+      "welcome": "Vous menez la charge, noble seigneur aux cheveux d’or. Les mortels ont hérité de votre vaillance.",
       "description": "Les plus vaillantes maisons des Edain aimaient ce noble seigneur aux cheveux d’or. Sa bannière brillait sur le champ de bataille comme son courage dans la nuit. Généreux et ardent, il était lié aux seigneurs des Eldar par l’honneur et l’amitié. Il devait tomber au combat et laisser à une lignée de héros sa bravoure en héritage. Pour eux, la douleur se mêlerait à la gloire. Dans leurs salles, Hommes et Elfes chérissent sa mémoire. Symbole du courage des mortels, il défie l’ombre et son sang façonnera le destin secret d’Arda.",
       "emberfall": {
         "name": "Garven",
         "genitive": "de Garven",
         "title": "Garven aux Cheveux d’or",
-        "welcome": "Vous revenez sous les traits de Garven. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Garven, commandant du port, avait tenu une étroite chaussée surélevée pendant toute l’évacuation. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Garven. La chambre de rappel n’a gardé que des fragments de l’évacuation. Vos mains sont prêtes à reprendre le commandement.",
+        "description": "Pendant toute l’évacuation, Garven, commandant du port, tint bon sur l’étroite chaussée qui dominait les eaux. Sa ténacité sera peut-être votre meilleur atout dans le Caveau de Karth, quand vous y chercherez les graines d’aube. Vous choisirez le terrain."
       }
     },
     "28": {
@@ -397,55 +397,55 @@
       "genitive": "de Túrin Turambar",
       "title": "Túrin Turambar, maître du destin",
       "welcome": "Vous luttez avec acharnement, héros tragique dont la lame noire tranche le destin et la douleur.",
-      "description": "Guerrier aux cheveux noirs, héros mortel que hante le malheur, il fend de sa lame noire et luisante les fils du destin au milieu d’un chagrin sans répit. L’orgueil et le deuil le poussent à défier la malédiction de Morgoth, dont il reste prisonnier. Amis et ennemis se trouvent pris dans le drame de ses actes. Les ombres s’épaississent et le désespoir l’attend. Son destin inéluctable ternit son héroïsme, mais son courage ne fléchit pas. Il est destiné à terrasser le dragon et les ténèbres. Gloire et douleur se mêleront à jamais dans la mémoire de Túrin Turambar, maître du destin.",
+      "description": "Guerrier aux cheveux noirs, héros mortel que hante le malheur, il fend de sa lame noire et luisante les fils du destin au milieu d’un chagrin sans répit. L’orgueil et le deuil le poussent à défier la malédiction de Morgoth, dont il reste prisonnier. Ses actes entraînent amis et ennemis dans un même malheur. Les ombres s’épaississent et le désespoir l’attend. La fatalité ternit son héroïsme sans entamer son courage. Il terrassera le dragon et les ténèbres. Gloire et douleur se mêleront à jamais dans le souvenir qu’on gardera de Túrin Turambar, maître du destin.",
       "emberfall": {
         "name": "Drennar",
         "genitive": "de Drennar",
         "title": "Drennar, maître du destin",
-        "welcome": "Vous revenez sous les traits de Drennar. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Drennar était un vétéran que ses choix durant la guerre des fourneaux avaient couvert de dettes encore impayées. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Drennar. La chambre de rappel ne vous a pas rendu tous vos souvenirs de guerre. Les réflexes du vétéran vous restent.",
+        "description": "Des choix qu’il fit pendant la guerre des fourneaux, le vétéran Drennar garda bien des dettes en souffrance. Ce qu’il apprit au combat pourrait encore servir dans le Caveau de Karth. Pour retrouver les graines d’aube, vous aurez à faire vos propres choix."
       }
     },
     "29": {
       "name": "Tuor",
       "genitive": "de Tuor",
       "title": "Tuor, messager d’Ulmo",
-      "welcome": "Vous apportez des nouvelles, messager d’Ulmo qui portez à Gondolin son destin.",
-      "description": "Ulmo choisit un messager mortel et le guida par les vagues et les rêves murmurés. Il apporta à Gondolin un espoir secret et ranima les courages défaillants. Son amour pour une princesse des Eldar unirait deux mondes dans sa descendance. Son destin, lié aux derniers jours des Eldar, promettait un renouveau après la ruine. Il défendit bravement Gondolin dans ses dernières flammes et échappa à l’ombre. Son fils serait le marin dont l’étoile annonce à la fois la fin et la délivrance. L’héritage du mortel Tuor façonnera le destin bien au-delà de ces jours de deuil.",
+      "welcome": "Messager d’Ulmo, vous tenez dans les nouvelles que vous portez tout le destin de Gondolin.",
+      "description": "Guidé par les vagues et le murmure des songes, le messager mortel qu’Ulmo avait choisi apporta à Gondolin un espoir secret et ranima les courages défaillants. Son amour pour une princesse des Eldar unirait deux mondes dans sa descendance. Son destin, lié aux derniers jours des Eldar, promettait un renouveau après la ruine. Il défendit bravement Gondolin dans ses dernières flammes et échappa à l’ombre. Son fils serait le marin dont l’étoile annonce à la fois la fin et la délivrance. L’héritage du mortel Tuor façonnera le destin bien au-delà de ces jours de deuil.",
       "emberfall": {
         "name": "Orren",
         "genitive": "d’Orren",
         "title": "Orren, messager d’Ossan",
-        "welcome": "Vous revenez sous les traits d’Orren. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Orren, estafette des portes, avait porté l’alerte depuis un quartier bouclé. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Orren, vous voilà de retour. La chambre de rappel a laissé des lacunes dans votre mémoire, mais vous avez toujours les gestes vifs de l’estafette.",
+        "description": "L’alerte vint d’un quartier pourtant bouclé. C’est Orren, l’estafette des portes, qui la transmit. Son adresse pourrait vous aider à retrouver les graines d’aube au fond du Caveau de Karth. Pour la suite, vous n’aurez d’ordres à prendre de personne."
       }
     },
     "30": {
       "name": "Húrin",
       "genitive": "de Húrin",
       "title": "Húrin l’Inébranlable",
-      "welcome": "Vous tenez bon, vous le plus puissant des guerriers mortels. Les ténèbres n’ont pas brisé votre âme.",
-      "description": "Le plus puissant guerrier des mortels défia les ténèbres de Morgoth. Sur la plaine d’Anfauglith, sa vaillance retentit au-delà de tout désespoir humain. Un sort cruel le força à voir la ruine des siens et de son royaume. Sa douleur fut sans égale, mais les tourments incessants ne brisèrent pas son esprit. De l’amertume et du chagrin changé en colère naîtraient des actes tragiques. Fier jusque dans le malheur, Húrin resta une flamme inébranlable face à la nuit, jusqu’à la fin la plus amère.",
+      "welcome": "Vous tenez bon, ô le plus puissant des guerriers mortels. Les ténèbres n’ont pu briser votre âme.",
+      "description": "Le plus puissant guerrier des mortels défia les ténèbres de Morgoth. Sur la plaine d’Anfauglith, sa vaillance éclata là où tout mortel eût désespéré. Un sort cruel le força à voir la ruine des siens et de son royaume. Sa douleur fut sans égale, mais les tourments incessants ne brisèrent pas son esprit. De l’amertume et du chagrin changé en colère naîtraient des actes tragiques. Fier jusque dans le malheur, Húrin resta une flamme inébranlable face à la nuit, jusqu’à la fin la plus amère.",
       "emberfall": {
         "name": "Vardek",
         "genitive": "de Vardek",
         "title": "Vardek l’Inébranlable",
-        "welcome": "Vous revenez sous les traits de Vardek. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Vardek était un défenseur obstiné qui avait passé des années en captivité près des marégraphes. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Les années de captivité n’ont pas émoussé vos réflexes, Vardek. La chambre de rappel vous rend à la vie, la mémoire encore trouée.",
+        "description": "Vardek avait défendu sa position avec obstination. Des années durant, on le tint prisonnier près des marégraphes. Dans le Caveau de Karth, il faudra peut-être autant de ténacité pour retrouver les graines d’aube. Vous êtes libre de vos choix."
       }
     },
     "31": {
       "name": "Idril",
       "genitive": "d’Idril",
       "title": "Idril Celebrindal de Gondolin",
-      "welcome": "Vous veillez avec soin, princesse dont la clairvoyance préserve l’espoir au milieu des ruines.",
-      "description": "La beauté de la princesse aux pieds d’argent de Gondolin brillait au milieu des ruines. Sa sagesse et sa prescience lui révélèrent des sentiers cachés à travers l’ombre. L’amour unit un cœur mortel à un cœur immortel et leur ouvrit un destin imprévu. Au-delà des flammes se dessinait une chance de survie, un espoir au milieu du désespoir. Mère du marin qui devait sillonner le ciel en portant un feu secret, elle garda son courage dans les ténèbres et prépara en silence la lumière à venir. Idril, étoile brillante qui guide le monde vers le renouveau après le deuil.",
+      "welcome": "Vous montez bonne garde, princesse dont la clairvoyance préserve l’espoir au milieu des ruines.",
+      "description": "Au milieu des ruines de Gondolin resplendissait encore la beauté de la princesse aux pieds d’argent. Sa sagesse et sa prescience lui révélèrent des sentiers cachés à travers l’ombre. L’amour unit un cœur mortel à un cœur immortel et leur ouvrit un destin imprévu. Au-delà des flammes se dessinait une chance de survie, un espoir au milieu du désespoir. Mère du marin qui devait sillonner le ciel en portant un feu secret, elle garda son courage dans les ténèbres et prépara en silence la lumière à venir. Idril, étoile brillante qui guide le monde vers le renouveau après le deuil.",
       "emberfall": {
         "name": "Sereth",
         "genitive": "de Sereth",
         "title": "Sereth du quai d’Aster",
-        "welcome": "Vous revenez sous les traits de Sereth. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Sereth organisait les secours et avait prévu des voies de fuite avant même que le conseil ne croie au danger. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Sereth, vous revoici. La chambre de rappel n’a pu vous rendre tous vos souvenirs. Votre main retrouve d’emblée le tracé des issues de secours.",
+        "description": "Alors que le conseil doutait encore du danger, Sereth, chargée des secours, préparait déjà les voies de fuite. Sa prévoyance pourrait vous aider à retrouver les graines d’aube dans le Caveau de Karth. À vous de choisir la voie à emprunter."
       }
     },
     "32": {
@@ -453,13 +453,13 @@
       "genitive": "de Gil-galad",
       "title": "Gil-galad, Étoile radieuse",
       "welcome": "Vous régnez d’une main sûre, roi brillant comme une étoile. Votre courage resplendit à l’heure la plus sombre.",
-      "description": "Rayonnant comme une étoile, cet héritier des rois était issu d’une noble lignée des Eldar vouée au malheur. Il recevrait la couronne parmi les ruines de la fin du Premier Âge. Avec sagesse et courage, il guida les survivants vers des rivages lointains. Il y régnerait sous des astres pâlissants, lui-même encore épargné par le feu. Né dans la tourmente et le deuil, il garda son courage dans la nuit. Sa mémoire brillera longtemps après la ruine. Au crépuscule des Elfes, on murmure le nom de Gil-galad avec espoir.",
+      "description": "Rayonnant comme une étoile, cet héritier des rois était issu d’une noble lignée des Eldar vouée au malheur. Il devait ceindre la couronne parmi les ruines, au déclin du Premier Âge. Avec sagesse et courage, il guida les survivants vers des rivages lointains. Il y régnerait sous des astres pâlissants, lui-même encore épargné par le feu. Né dans la tourmente et le deuil, il garda son courage dans la nuit. Sa mémoire brillera longtemps après la ruine. Au crépuscule des Elfes, on murmure le nom de Gil-galad avec espoir.",
       "emberfall": {
         "name": "Zereth",
         "genitive": "de Zereth",
         "title": "Zereth, Étoile radieuse",
-        "welcome": "Vous revenez sous les traits de Zereth. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Zereth était un jeune commandant qui avait hérité d’une flottille de bacs endommagés. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Zereth, vous reprenez le commandement. La chambre de rappel ne vous a pas rendu toute votre mémoire, mais vous avez toujours la main sûre à la barre.",
+        "description": "Pour toute flotte, le jeune commandant Zereth hérita d’une poignée de bacs en piteux état. Son expérience pourrait vous servir dans le Caveau de Karth. Pour y retrouver les graines d’aube, vous déciderez comment tirer parti des moyens du bord."
       }
     },
     "33": {
@@ -467,27 +467,27 @@
       "genitive": "de Celeborn",
       "title": "Celeborn, prince de Doriath",
       "welcome": "Vous veillez en silence, sage prince dont la force survit au chagrin.",
-      "description": "Noble prince des bois du crépuscule, ce sage seigneur porte au cœur une douleur secrète. Il devra protéger des royaumes déclinants contre des ombres encore invisibles. L’amour le lie à une Dame dont la sagesse façonnera le destin de terres inconnues. L’exil et le deuil les attendent, mais leur force demeurera. En silence, il guide son peuple à travers la nuit et veille sur les restes de sa splendeur. Celeborn survivra à la ruine et verra pâlir les étoiles, gardien dont le cœur résiste aux plus cruelles pertes.",
+      "description": "Noble prince des bois du crépuscule, ce sage seigneur porte au cœur une douleur secrète. Il devra protéger des royaumes déclinants contre des ombres encore invisibles. L’amour le lie à une Dame dont la sagesse façonnera le destin de terres inconnues. L’exil et le deuil les attendent, mais leur force demeurera. En silence, il guide son peuple à travers la nuit et veille sur les restes de sa splendeur. Celeborn, le veilleur silencieux, survivra à la ruine et verra pâlir les étoiles. Les deuils les plus cruels n’auront pas raison de son cœur.",
       "emberfall": {
         "name": "Talvek",
         "genitive": "de Talvek",
         "title": "Talvek, prince de l’Enclos des Roseaux",
-        "welcome": "Vous revenez sous les traits de Talvek. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Talvek gardait les réserves du verger et rationnait les dernières graines encore viables. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Talvek. La chambre de rappel ne vous a rendu qu’une part de vos souvenirs. Vos doigts savent encore trier les graines.",
+        "description": "Talvek avait la garde des réserves du verger. Quand il ne resta plus qu’une poignée de graines capables de germer, il en rationna la distribution. Ce savoir pourrait vous servir pour retrouver les graines d’aube dans le Caveau de Karth. Vous déciderez de la suite."
       }
     },
     "34": {
       "name": "Daeron",
       "genitive": "de Daeron",
       "title": "Daeron le Ménestrel",
-      "welcome": "Vous chantez avec tristesse, ménestrel dont la plainte résonne dans le crépuscule.",
-      "description": "Les mélodies du plus grand ménestrel du royaume du crépuscule hantaient les bois. Un amour secret emplissait son cœur de désir et inspirait ses chants. Sa plainte traverse les âges, sa voix tisse un destin mélancolique. Le chagrin le poussa à l’errance, mais les Eldar au cœur brisé gardèrent sa mémoire. L’exil et la solitude l’attendaient. Son art naquit d’une douleur sans fin et l’ombre enlace toujours ses mélodies. Leur beauté survit à toute perte. La musique plaintive de Daeron durera plus que les royaumes et le temps lui-même.",
+      "welcome": "Vous élevez votre chant de deuil, ménestrel dont la plainte emplit le crépuscule.",
+      "description": "Les mélodies du plus grand ménestrel du royaume du crépuscule hantaient les bois. Un amour secret emplissait son cœur de désir et inspirait ses chants. Sa plainte traverse les âges, sa voix tisse un destin mélancolique. Le chagrin le poussa à l’errance, mais les Eldar au cœur brisé gardèrent sa mémoire. On entendait déjà dans ses chants l’exil et la solitude qui l’attendaient. Nées d’une douleur sans fin, ses mélodies resteront à jamais mêlées d’ombre. Quand tout est perdu, leur beauté demeure. La musique plaintive de Daeron durera plus que les royaumes et le temps lui-même.",
       "emberfall": {
         "name": "Lysven",
         "genitive": "de Lysven",
         "title": "Lysven le Ménestrel",
-        "welcome": "Vous revenez sous les traits de Lysven. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Lysven était l’archiviste qui avait préservé les chants d’étalonnage. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "La chambre de rappel n’a pu vous rendre tous vos souvenirs, Lysven. Pourtant vos doigts retrouvent la cadence des chants d’étalonnage.",
+        "description": "Si les chants d’étalonnage nous sont parvenus, c’est à l’archiviste Lysven qu’on le doit. Peut-être l’un de ces airs vous guidera-t-il vers les graines d’aube dans le Caveau de Karth. Les airs vous viennent de Lysven, les choix vous appartiennent."
       }
     },
     "35": {
@@ -495,13 +495,13 @@
       "genitive": "de Melian Maia",
       "title": "Melian Maia, reine de Doriath",
       "welcome": "Vous tissez un enchantement, reine tutélaire dont le pouvoir fait rempart contre l’ombre.",
-      "description": "Maia de grâce divine sous les traits d’une mortelle, elle veillait sur les bois du crépuscule. Ses enchantements protégeaient des royaumes entiers de l’ombre de Morgoth et du désespoir. L’amour lia son cœur à celui du seigneur elfe Thingol et mêla tragiquement leurs destins. Sa sagesse voyait venir la douleur sans pouvoir en détourner le cours. Elle savait que sa protection céderait un jour. À l’approche du désastre, ses sortilèges se dénouèrent et son chagrin grandit sans que sa beauté en fût ternie. Puissante et affligée, Melian infléchit subtilement le destin.",
+      "description": "Maia de grâce divine sous les traits d’une mortelle, elle veillait sur les bois du crépuscule. Ses enchantements protégeaient des royaumes entiers de l’ombre de Morgoth et du désespoir. L’amour lia son cœur à celui du seigneur elfe Thingol et mêla tragiquement leurs destins. Toute sa sagesse lui permettait de prévoir le malheur sans lui donner le pouvoir de l’écarter. Elle savait que sa protection céderait un jour. À l’approche du désastre, ses sortilèges se dénouèrent et son chagrin grandit sans que sa beauté en fût ternie. Puissante et affligée, Melian infléchit subtilement le destin.",
       "emberfall": {
         "name": "Meyra",
         "genitive": "de Meyra",
         "title": "Meyra, reine de l’Enclos des Roseaux",
-        "welcome": "Vous revenez sous les traits de Meyra. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Meyra, spécialiste du camouflage, avait dissimulé toute une colonie derrière les interférences de la machine. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous voilà de retour, Meyra. La chambre de rappel vous a laissé des souvenirs brouillés. Vos mains ont gardé leurs habitudes.",
+        "description": "Meyra maîtrisait si bien l’art du camouflage qu’elle dissimula toute une colonie à la faveur des parasites produits par la machine. En quête des graines d’aube dans le Caveau de Karth, vous aurez peut-être besoin de passer inaperçu. Vous déciderez quand vous montrer."
       }
     },
     "36": {
@@ -509,55 +509,55 @@
       "genitive": "de Celegorm",
       "title": "Celegorm le Chasseur",
       "welcome": "Vous chassez sans relâche, prince ardent que l’orgueil mène à la trahison.",
-      "description": "Troisième fils de Fëanor, ce prince impétueux chassait dans les forêts sauvages. Sa noble beauté dissimulait l’ambition et la ruse. Son chien montrait plus de loyauté que son maître, dont l’honneur s’assombrissait déjà. La soif des joyaux et de la gloire le mènerait à la trahison. Sa poursuite impitoyable dressa les siens les uns contre les autres et le fit trahir les liens sacrés de l’amour et de l’amitié. Ce désir funeste obscurcit encore la mémoire de Celegorm, le fier chasseur déchu.",
+      "description": "Troisième fils de Fëanor, ce prince impétueux chassait dans les forêts sauvages. Sa noble beauté dissimulait l’ambition et la ruse. Son chien montrait plus de loyauté que son maître, dont l’honneur s’assombrissait déjà. Pour les joyaux et la gloire, il se lança dans une chasse sans merci. Il dressa les siens les uns contre les autres et trahit les liens sacrés de l’amour et de l’amitié. Ce désir funeste obscurcit encore la mémoire de Celegorm, le fier chasseur déchu.",
       "emberfall": {
         "name": "Casken",
         "genitive": "de Casken",
         "title": "Casken le Chasseur",
-        "welcome": "Vous revenez sous les traits de Casken. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Casken, chasseur des carrières, pouvait suivre une empreinte sous une pluie de cendres. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous reprenez la piste, Casken. Si la chambre de rappel n’a pas tout sauvé de vos souvenirs, vos doigts savent encore dégager une empreinte sous la cendre.",
+        "description": "Même sous une pluie de cendres, Casken, le chasseur des carrières, pouvait suivre une piste. Son adresse pourrait vous mener aux graines d’aube dans le Caveau de Karth. Vous choisirez quelles traces suivre."
       }
     },
     "37": {
       "name": "Eöl",
       "genitive": "d’Eöl",
       "title": "Eöl l’Elfe sombre",
-      "welcome": "Vous forgez dans l’ombre, sombre forgeron de Nan Elmoth dont l’orgueil lie l’amour à la ruine.",
+      "welcome": "À l’abri des regards vous battez le fer, sombre forgeron de Nan Elmoth. Votre orgueil voue l’amour à la ruine.",
       "description": "Au fond d’une forêt obscure vivait un forgeron au cœur sombre. Il tirait du fer tombé des étoiles des lames dangereuses, chargées de subtils enchantements. Secret, fier et jaloux, il cachait ses désirs dans l’ombre. Sa destinée se noua tragiquement à celle d’Aredhel, présage de deuil et de ruine. Leur fils partagerait son sombre destin et tramerait le malheur dans des salles cachées. Au crépuscule, les bois murmurent encore d’amers récits sur Eöl, l’Elfe dont l’orgueil forgea la tragédie sous les feuilles de Nan Elmoth.",
       "emberfall": {
         "name": "Zavrek",
         "genitive": "de Zavrek",
         "title": "Zavrek l’Elfe sombre",
-        "welcome": "Vous revenez sous les traits de Zavrek. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Zavrek, métallurgiste solitaire, avait inventé l’acier du crépuscule et en gardait jalousement le secret de fabrication. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Zavrek. La chambre de rappel n’a pu ranimer tous vos souvenirs. Vos mains connaissent encore le secret de l’acier du crépuscule.",
+        "description": "Zavrek travaillait le métal en solitaire. Il inventa l’acier du crépuscule et en garda jalousement le secret. Vous héritez d’un savoir qui pourrait vous être précieux dans le Caveau de Karth. Comment l’employer pour retrouver les graines d’aube ? À vous d’en décider."
       }
     },
     "38": {
       "name": "Amrod",
       "genitive": "d’Amrod",
-      "title": "Amrod, le jumeau chasseur du Sud",
+      "title": "Amrod le Jumeau, chasseur du Sud",
       "welcome": "Vous avancez à pas légers, chasseur roux lié par le Serment, vif sous les branches de la forêt.",
-      "description": "Amrod et son jumeau, les deux derniers fils de l’ardent Fëanor, chassaient sous le couvert des arbres. Unis de cœur et de destin, ils suivirent leurs frères sur le chemin de la ruine. L’implacable serment de leur père les liait et marquait de deuil chacun de leurs actes. Leurs cheveux roux rappelaient le feu qui dévorait leur maison. Un désir maudit devait allumer les flammes de leur fin. Ils périraient dans une vaine poursuite tandis que la trahison déchirait leur famille. Leur souvenir s’éteint comme la braise et leurs noms se murmurent tristement sous les étoiles.",
+      "description": "Amrod et son jumeau, les deux derniers fils de l’ardent Fëanor, chassaient sous le couvert des arbres. Unis de cœur et de destin, ils suivirent leurs frères sur le chemin de la ruine. L’implacable serment de leur père les liait et marquait de deuil chacun de leurs actes. Leurs cheveux roux rappelaient le feu qui dévorait leur maison. Un désir maudit devait les jeter dans une vaine poursuite. Ils périraient dans les flammes qu’il avait allumées, les liens du sang rompus par la trahison. Leur souvenir s’éteint comme la braise et leurs noms se murmurent tristement sous les étoiles.",
       "emberfall": {
         "name": "Kethren",
         "genitive": "de Kethren",
-        "title": "Kethren, le jumeau chasseur du Sud",
-        "welcome": "Vous revenez sous les traits de Kethren. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Kethren était un chasseur des marais habitué à combattre aux côtés d’un compagnon de confiance. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "title": "Kethren le Jumeau, chasseur du Sud",
+        "welcome": "La chambre de rappel vous ramène, Kethren. Vous ne vous souvenez plus de toutes vos chasses, mais vos mains savent encore parer un coup pour deux.",
+        "description": "Dans les marais, Kethren combattait aux côtés d’un compagnon de confiance. Son instinct de chasseur vous servira peut-être au cœur du Caveau de Karth, sur la piste des graines d’aube. À vous de choisir à qui vous fier."
       }
     },
     "39": {
       "name": "Amras",
       "genitive": "d’Amras",
-      "title": "Amras, le jumeau chasseur de l’Est",
-      "welcome": "Vous vous glissez sur les sentiers à l’ombre des feuillages, jumeau chasseur lié par le Serment et le deuil.",
-      "description": "Jumeau d’Amrod, pisteur à l’œil vif et chasseur, il partageait avec son frère un seul cœur et un même destin. Sa fidélité le liait à son jumeau autant qu’au serment inéluctable prêté dans l’orgueil et l’ombre. Leurs pertes devaient se répondre et il suivait la trace du chagrin à travers les terres sauvages. Sa chasse s’acheva sans gloire, dans le tragique accomplissement de la malédiction. Le destin des Noldor éteignit sa vie.",
+      "title": "Amras le Jumeau, chasseur de l’Est",
+      "welcome": "Sous le couvert des arbres, vous suivez la piste à pas feutrés, chasseur lié à votre jumeau par le Serment et le deuil.",
+      "description": "Jumeau d’Amrod, pisteur à l’œil vif et chasseur, il partageait avec son frère un seul cœur et un même destin. Sa fidélité le liait à son jumeau autant qu’au serment inéluctable prêté dans l’orgueil et l’ombre. Dans les terres sauvages, il suivait la piste du chagrin. Les mêmes deuils attendaient les deux frères. Sa chasse s’acheva sans gloire, dans le tragique accomplissement de la malédiction. Le destin des Noldor éteignit sa vie.",
       "emberfall": {
         "name": "Kethra",
         "genitive": "de Kethra",
-        "title": "Kethra, le jumeau chasseur de l’Est",
-        "welcome": "Vous revenez sous les traits de Kethra. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Kethra était l’autre chasseur des marais, toujours prêt à agir au moment précis où son compagnon en avait besoin. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "title": "Kethra le Jumeau, chasseur de l’Est",
+        "welcome": "Vous revenez, Kethra. La chambre de rappel n’a pu vous rendre tous vos souvenirs de chasse. Vos mains, elles, savent toujours agir à l’instant juste.",
+        "description": "Kethra était l’autre chasseur des marais. Il accordait si bien ses gestes à ceux de son compagnon qu’ils semblaient ne faire qu’un. Au fond du Caveau de Karth, retrouver les graines d’aube exigera peut-être le même sens du rythme. À vous de saisir le moment propice."
       }
     },
     "40": {
@@ -565,13 +565,13 @@
       "genitive": "de Maglor",
       "title": "Maglor le Ménestrel",
       "welcome": "Vous accordez votre harpe, fils de roi dont les chants pleurent le sang versé et les rivages en flammes.",
-      "description": "De sa voix mélodieuse, le deuxième fils de Fëanor tissait le chagrin dans ses chants. Prince et barde lié par serment, il avait le cœur plus tendre que ses fiers frères. Parmi les ruines, sa harpe pleurait le sang versé entre parents et annonçait son errance solitaire sur des grèves agitées, sous les étoiles reflétées par les flots. Ses mains saisiraient un Silmaril et la faute brûlerait son cœur las. Toujours plus tristes, les chants de Maglor hanteront les vagues jusqu’à la fin du monde, le liant à jamais au souvenir et à l’amer regret.",
+      "description": "Le deuxième fils de Fëanor avait le don de faire du chagrin un chant. Prince et barde, lié par le Serment, il avait le cœur plus tendre que ses fiers frères. Parmi les ruines, sa harpe pleurait le sang versé entre parents et annonçait son errance solitaire sur les grèves où les vagues jouaient sans fin avec le reflet des étoiles. Ses mains saisiraient un Silmaril et la faute brûlerait son cœur las. Toujours plus tristes, les chants de Maglor hanteront les vagues jusqu’à la fin du monde, le liant à jamais au souvenir et à l’amer regret.",
       "emberfall": {
         "name": "Sivren",
         "genitive": "de Sivren",
         "title": "Sivren le Ménestrel",
-        "welcome": "Vous revenez sous les traits de Sivren. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Sivren chantait des complaintes pour que les noms des équipages disparus ne tombent pas dans l’oubli. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revenez, Sivren. La chambre de rappel n’a pas tout gardé de vos souvenirs, mais vos mains savent encore battre la mesure de la complainte.",
+        "description": "Tant que Sivren chantait ses complaintes, les noms des équipages disparus demeuraient vivants. Sa mémoire des disparus éclairera peut-être votre quête des graines d’aube dans le Caveau de Karth. À vous d’écrire la suite."
       }
     },
     "41": {
@@ -579,13 +579,13 @@
       "genitive": "de Caranthir",
       "title": "Caranthir le Sombre",
       "welcome": "Vous commandez durement, prince sévère dont les colères sèment la discorde et la peur.",
-      "description": "Le quatrième fils de Fëanor, d’humeur sombre, régnait sur de vastes terres à l’est. Ses yeux fiers brûlaient sous ses sourcils froncés. Il gouvernait les richesses et le commerce, mais son orgueil le brouilla avec ses alliés et les siens. D’âpres querelles et des actes de colère l’attendaient dans une guerre dévastatrice. Il devait mourir en combattant avec un courage tragique. Son esprit inquiet reste lié au serment inaccompli de son père. La colère de Caranthir, seigneur orgueilleux, résonne encore sous le ciel assombri par les flammes.",
+      "description": "Le quatrième fils de Fëanor, d’humeur sombre, régnait sur de vastes terres à l’est. Ses yeux fiers brûlaient sous ses sourcils froncés. Il avait la haute main sur les richesses et le commerce, mais son orgueil le brouilla avec ses alliés et les siens. Ces querelles annonçaient les violences que lui dicterait la colère au cours d’une guerre dévastatrice. Il devait y trouver une mort héroïque et tragique. Son esprit inquiet reste lié au serment inaccompli de son père. La colère de Caranthir, seigneur orgueilleux, résonne encore sous le ciel assombri par les flammes.",
       "emberfall": {
         "name": "Vordek",
         "genitive": "de Vordek",
         "title": "Vordek le Sombre",
-        "welcome": "Vous revenez sous les traits de Vordek. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Vordek était un intendant qui dissimulait des réserves personnelles sous des dehors généreux. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Vordek. Quelques souvenirs manquent à l’inventaire de la chambre de rappel. Vos mains ont gardé leur habileté.",
+        "description": "L’intendant Vordek faisait grand étalage de sa générosité. Il se gardait bien de montrer ses réserves personnelles. Dans le Caveau de Karth, ce talent pour les réserves cachées vous mettra peut-être sur la piste des graines d’aube. Vous déciderez de ce que vous garderez pour vous."
       }
     },
     "42": {
@@ -593,41 +593,41 @@
       "genitive": "de Gwindor",
       "title": "Gwindor de Nargothrond",
       "welcome": "Vous revenez couvert de cicatrices, vaillant prince meurtri par l’ombre d’Angband, mais toujours indompté.",
-      "description": "Noble prince de Nargothrond, vaillant guerrier accablé par la captivité et le deuil, il vit pâlir son courage autrefois éclatant dans les profondeurs d’Angband. Marqué par la souffrance, il revint à la cité des cavernes secrètes. La ruine approchait et un désespoir muet voilait son amour. Compagnon fidèle malgré le sort qui l’attendait, il guida sans le savoir Túrin vers le malheur. Une complainte célèbre sa bravoure dans l’ombre de la défaite. Le noble esprit de Gwindor endura la nuit et son souvenir survécut à la chute de la cité.",
+      "description": "Noble prince de Nargothrond, vaillant guerrier accablé par la captivité et le deuil, il vit pâlir dans les profondeurs d’Angband l’éclat de son courage. Marqué par la souffrance, il revint à la cité des cavernes secrètes. La ruine approchait et un désespoir muet voilait son amour. Compagnon fidèle malgré le sort qui l’attendait, il guida sans le savoir Túrin vers le malheur. Une complainte célèbre sa bravoure dans l’ombre de la défaite. Le noble esprit de Gwindor endura la nuit et son souvenir survécut à la chute de la cité.",
       "emberfall": {
         "name": "Elvren",
         "genitive": "d’Elvren",
         "title": "Elvren du bassin de Vell",
-        "welcome": "Vous revenez sous les traits d’Elvren. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Elvren revenait de captivité avec un souvenir bien trop vif des tunnels occupés. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "La chambre de rappel vous ramène, Elvren. Si vos souvenirs de captivité sont incomplets, vos mains ont gardé les réflexes d’autrefois.",
+        "description": "À son retour de captivité, Elvren ne se souvenait que trop bien des tunnels occupés. Ce qu’il y avait appris pourrait vous aider à retrouver les graines d’aube dans le Caveau de Karth. Il vous revient de choisir votre chemin."
       }
     },
     "43": {
       "name": "Aredhel",
       "genitive": "d’Aredhel",
       "title": "Aredhel, la Dame blanche de Gondolin",
-      "welcome": "Vous repartez à cheval sans trouver de repos, voyageuse vêtue de blanc en quête de chemins au-delà des murs.",
+      "welcome": "De nouveau vous voici en selle, infatigable voyageuse vêtue de blanc. Au-delà des murs, les chemins vous appellent.",
       "description": "La fière dame vêtue de blanc, sœur de Turgon, ne trouvait pas le repos sous les tours de Gondolin. Avide d’aventure et de liberté, elle chevauchait sur des chemins périlleux. Les voies qu’elle choisit la menèrent dans une nuit insoupçonnée. Sous les bois du crépuscule, son destin se lia tragiquement à celui d’un sombre seigneur elfe. Pourtant son fils était appelé à défier le mal. La cité cachée la pleure et son histoire met en garde contre l’orgueil. Le courage inquiet d’Aredhel la mena au deuil et à un héroïsme secret.",
       "emberfall": {
         "name": "Perya",
         "genitive": "de Perya",
         "title": "Perya, la Dame blanche du quai d’Aster",
-        "welcome": "Vous revenez sous les traits de Perya. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Perya parcourait les sentiers à cheval et préférait la liberté des berges à la sécurité de l’enclos. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Perya. La chambre de rappel n’a pu vous rendre tous vos souvenirs de chevauchée, mais vos mains savent encore tenir les rênes.",
+        "description": "À la sûreté de l’enclos, Perya préférait la liberté des berges qu’elle parcourait à cheval. Son habitude des sentiers pourrait vous guider vers les graines d’aube dans le Caveau de Karth. À vous de choisir où porter vos pas."
       }
     },
     "44": {
       "name": "Andreth",
       "genitive": "d’Andreth",
       "title": "Andreth la Sage",
-      "welcome": "Vous méditez longuement, mortelle gardienne du savoir dont les questions percent les ténèbres.",
-      "description": "Parmi les Edain, cette sage veillait sur le savoir ancien. Sa sagesse était profonde et secrète. Un amour secret unissait dans son cœur la peine d’un Elfe à celle d’une mortelle. Son sort de mortelle assombrissait son espoir, mais elle interrogeait le destin par-delà le chagrin. Elle pressentait les mystères des Hommes, où l’espoir se mêle à la mort même. Elle conseillait avec douceur et disait la vérité aux oreilles immortelles. Les Eldar se souviennent d’elle avec tendresse. Ses questions résonnent encore sans réponse. Andreth, voix mortelle du deuil et de l’espoir dans des récits sans fin.",
+      "welcome": "Vous méditez, gardienne du savoir des mortels. Vos questions percent les ténèbres.",
+      "description": "Parmi les Edain, elle veillait sur le savoir ancien avec une sagesse aussi discrète que profonde. Dans le secret de son cœur, l’amour unissait le chagrin d’un Elfe à celui d’une mortelle. La brièveté de sa vie assombrissait son espoir, mais elle interrogeait le destin par-delà le chagrin. Elle pressentait les mystères des Hommes, où l’espoir se mêle à la mort même. Elle conseillait avec douceur et disait la vérité aux oreilles immortelles. Les Eldar se souviennent d’elle avec tendresse. Ses questions résonnent encore sans réponse. Andreth, voix mortelle du deuil et de l’espoir dans des récits sans fin.",
       "emberfall": {
         "name": "Sevra",
         "genitive": "de Sevra",
         "title": "Sevra la Sage",
-        "welcome": "Vous revenez sous les traits de Sevra. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Sevra, savante spécialiste des marées, étudiait le prix à payer pour une vie prolongée par la machine de rappel. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Sevra. La chambre de rappel n’a pu vous rendre tous vos souvenirs. Vos mains ont gardé la précision de la savante.",
+        "description": "Sevra étudiait les marées. Une autre question occupait aussi la savante. Quel prix payait-on pour les années de vie gagnées grâce à la machine de rappel ? Ses recherches vous donneront peut-être une piste à suivre pour retrouver les graines d’aube dans le Caveau de Karth. Vous déciderez de la suite."
       }
     },
     "45": {
@@ -635,27 +635,27 @@
       "genitive": "de Morwen",
       "title": "Morwen Eledhwen",
       "welcome": "Vous résistez comme le granit, fière dame dont le regard ne s’abaisse pas devant la nuit.",
-      "description": "La fière dame de Dor-lómin ne plia pas devant le désespoir. Mère farouche et silencieuse, elle vit le malheur s’abattre sur les siens et sur sa terre natale. Le chagrin cachait une force qui ne céda pas dans la nuit. Cette force annonçait un courage tragique, tandis que sa lignée était promise à l’ombre et aux flammes. Son orgueil et sa peine façonnèrent discrètement le destin d’un héros maudit. Les récits où s’entremêlent la bravoure et le deuil au-delà des limites de la vie mortelle garderont la mémoire de Morwen, dont le cœur résista à la perte et dont la peine inavouée voilait le courage.",
+      "description": "La fière dame de Dor-lómin ne plia pas devant le désespoir. Mère farouche et silencieuse, elle vit le malheur s’abattre sur les siens et sur sa terre natale. Le chagrin cachait une force qui ne céda pas dans la nuit. Cette force annonçait un courage tragique, tandis que sa lignée était promise à l’ombre et aux flammes. Son orgueil et sa peine façonnèrent discrètement le destin d’un héros maudit. Bien après la mort des Hommes, les récits où la bravoure se mêle au deuil garderont la mémoire de Morwen. Sous le voile d’une peine qu’elle taisait, son fier courage survécut à toutes les pertes.",
       "emberfall": {
         "name": "Mardis",
         "genitive": "de Mardis",
         "title": "Mardis Drasukun",
-        "welcome": "Vous revenez sous les traits de Mardis. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Mardis tenait un refuge et avait organisé le ravitaillement en eau et en vivres pendant le siège. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Mardis. La chambre de rappel vous a rendu des bribes du siège, et vos mains savent encore mesurer la part de chacun.",
+        "description": "Pendant le siège, Mardis avait la garde d’un refuge. C’est elle qui organisa le ravitaillement en eau et en vivres. En quête des graines d’aube dans le Caveau de Karth, vous aurez peut-être besoin de son sens des priorités. Vous trancherez le moment venu."
       }
     },
     "46": {
       "name": "Celebrimbor",
       "genitive": "de Celebrimbor",
       "title": "Celebrimbor, héritier du Marteau",
-      "welcome": "Vous reprenez vos outils, brillant forgeron à la main sûre, sur vos gardes face à l’ombre de l’orgueil.",
-      "description": "Petit-fils de Fëanor, forgeron de génie au cœur moins meurtri par l’orgueil, il façonnera dans l’or et l’argent des destins encore cachés. Il vit dans l’innocence de la jeunesse, mais le sort assombrit chaque coup de son marteau. Les anneaux de pouvoir qu’il forgera annoncent à la fois la gloire et le péril. Plus noble de cœur que ses aïeux, il retrouvera pourtant leur amer héritage. Son œuvre façonnera des destins bien au-delà d’une vie mortelle et la trahison en ternira la beauté. On le dira le plus grand forgeron après Fëanor, héritier tragique de son art.",
+      "welcome": "Reprenez vos outils, brillant forgeron à la main sûre, et gardez-vous de l’ombre de l’orgueil.",
+      "description": "Petit-fils de Fëanor, forgeron de génie au cœur moins meurtri par l’orgueil, il façonnera dans l’or et l’argent des destins encore cachés. Il vit dans l’innocence de la jeunesse, mais le sort assombrit chaque coup de son marteau. Déjà s’y mêlent la gloire et le péril des Anneaux de Pouvoir qu’il forgera. Plus noble de cœur que ses aïeux, il retrouvera pourtant leur amer héritage. Son œuvre façonnera des destins bien au-delà d’une vie mortelle et la trahison en ternira la beauté. On le dira le plus grand forgeron après Fëanor, héritier tragique de son art.",
       "emberfall": {
         "name": "Ferrik",
         "genitive": "de Ferrik",
         "title": "Ferrik, héritier du Marteau",
-        "welcome": "Vous revenez sous les traits de Ferrik. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Ferrik était un jeune chef d’atelier qui reconstituait des outils à partir de débris. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous voilà de retour, Ferrik. La chambre de rappel n’a pu recoller tous les morceaux de votre passé. Vos mains, elles, savent toujours quoi faire des débris.",
+        "description": "Le jeune chef d’atelier Ferrik savait tirer des décombres de quoi refaire ses outils. Cette ingéniosité pourrait vous servir dans le Caveau de Karth pour retrouver les graines d’aube. Vous choisirez ce qui vaut la peine d’être sauvé."
       }
     },
     "47": {
@@ -663,13 +663,13 @@
       "genitive": "d’Aegnor",
       "title": "Aegnor aux Yeux de feu",
       "welcome": "Prince aux yeux de feu, vous avez brûlé d’amour et d’ardeur guerrière sur les hauteurs du Dorthonion. Brûlez encore.",
-      "description": "L’esprit du quatrième fils de Finarfin, le prince aux yeux de feu, brûlait comme les feux du Nord qu’il gardait avec son frère Angrod sur les hauteurs couvertes de pins du Dorthonion. Il portait une blessure secrète. Il aimait Andreth la Sage, une mortelle, mais le malheur qu’il pressentait le retint de l’épouser. Quand la Bragollach déversa ses fleuves de feu, il tint bon sur les pentes embrasées jusqu’à ce que les flammes consument sa chair et sa vaillance. L’éclat farouche d’Aegnor s’éteignit trop tôt. Une braise luit encore dans les tristes chants du soir.",
+      "description": "Sur les hauteurs du Dorthonion, parmi les pins, le quatrième fils de Finarfin montait la garde avec son frère Angrod. L’ardeur du prince aux yeux de feu égalait celle des brasiers du Nord. Il portait une blessure secrète. Il aimait Andreth la Sage, une mortelle, mais le malheur qu’il pressentait le retint de l’épouser. Quand la Bragollach déversa ses fleuves de feu, il tint bon sur les pentes embrasées jusqu’à ce que les flammes consument sa chair et sa vaillance. L’éclat farouche d’Aegnor s’éteignit trop tôt. Une braise luit encore dans les tristes chants du soir.",
       "emberfall": {
         "name": "Tavrek",
         "genitive": "de Tavrek",
         "title": "Tavrek aux Yeux de feu",
-        "welcome": "Vous revenez sous les traits de Tavrek. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Tavrek, sentinelle des hautes terres, surveillait les abords des fourneaux. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous reprenez votre veille, Tavrek. La chambre de rappel n’a pu vous rendre tous vos souvenirs. Il vous reste les gestes précis de la sentinelle.",
+        "description": "Depuis les hautes terres, Tavrek montait la garde aux abords des fourneaux. Un œil exercé par tant de veilles repérera peut-être ce qui mène aux graines d’aube dans le Caveau de Karth. Vous déciderez vous-même de la conduite à tenir."
       }
     },
     "48": {
@@ -677,13 +677,13 @@
       "genitive": "d’Angrod",
       "title": "Angrod, messager du Nord",
       "welcome": "Gardien des marches du Nord, vous avez porté de dures nouvelles et connu des veilles plus dures encore. Tout cela vous servira dans les profondeurs.",
-      "description": "Troisième fils de Finarfin, fidèle gardien des marches du Nord au regard perçant, il rapprocha par ses conseils les maisons divisées des Noldor et des Sindar. Il annonça l’arrivée des exilés dans les salles bien gardées de Thingol et nomma sans détour le massacre des siens, là où d’autres l’auraient tu. Avec Aegnor, il tint le Dorthonion durant les longues années du siège. Lorsque le feu de la Bragollach déferla sur les pins, il tomba aux côtés de son frère. Angrod, fidèle en paroles comme à l’épée, acheva sa veille dans les flammes et le deuil.",
+      "description": "Troisième fils de Finarfin, fidèle gardien des marches du Nord au regard perçant, il rapprocha par ses conseils les maisons divisées des Noldor et des Sindar. Il annonça l’arrivée des exilés dans les salles bien gardées de Thingol et parla sans détour du massacre fratricide, là où d’autres auraient jeté un voile sur le crime. Avec Aegnor, il tint le Dorthonion durant les longues années du siège. Lorsque le feu de la Bragollach déferla sur les pins, il tomba aux côtés de son frère. Angrod, fidèle en paroles comme à l’épée, acheva sa veille dans les flammes et le deuil.",
       "emberfall": {
         "name": "Tavrik",
         "genitive": "de Tavrik",
         "title": "Tavrik, messager du Nord",
-        "welcome": "Vous revenez sous les traits de Tavrik. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Tavrik était l’autre sentinelle et entretenait les feux d’alerte. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "La chambre de rappel vous rend à la vie, Tavrik. Tout ne vous revient pas, mais vos mains sauraient encore rallumer les feux d’alerte.",
+        "description": "Tavrik était la seconde sentinelle. Il lui revenait d’entretenir les feux d’alerte. Dans le Caveau de Karth, son savoir-faire pourrait vous être utile pour retrouver les graines d’aube. La suite est entre vos mains."
       }
     },
     "49": {
@@ -691,27 +691,27 @@
       "genitive": "d’Orodreth",
       "title": "Orodreth, roi de Nargothrond",
       "welcome": "Roi prudent de Nargothrond, votre sagesse a longtemps protégé vos murs. Elle doit maintenant vous suivre au-dehors.",
-      "description": "Prudent seigneur de la lignée de Finarfin, il prit la couronne de Nargothrond quand Finrod périt dans la fosse de Sauron, fidèle à un ami mortel. Il rassembla ses forces en secret et évita la guerre ouverte, gardant les salles creusées sous les eaux murmurantes du Narog. Mais l’orgueil de Túrin et la ruse de Glaurung déchirèrent le voile du secret. Il tomba sur le champ sanglant de Tumhalad. Ses salles furent renversées, Finduilas entraînée dans la nuit et le fleuve coula rouge sous le dragon. Même les murailles d’Orodreth, le gardien prudent, ne purent arrêter le désastre.",
+      "description": "Prudent seigneur de la lignée de Finarfin, il prit la couronne de Nargothrond quand Finrod périt dans la fosse de Sauron, fidèle à un ami mortel. Il rassembla ses forces en secret et évita la guerre ouverte, gardant les salles creusées sous les eaux murmurantes du Narog. Mais l’orgueil de Túrin et la ruse de Glaurung déchirèrent le voile du secret. Il tomba sur le champ sanglant de Tumhalad. Ses salles s’effondrèrent. On entraîna Finduilas dans la nuit, et sous le dragon le fleuve roulait des eaux rouges. Même les murailles d’Orodreth, le gardien prudent, ne purent arrêter le désastre.",
       "emberfall": {
         "name": "Orsel",
         "genitive": "d’Orsel",
         "title": "Orsel, roi du bassin de Vell",
-        "welcome": "Vous revenez sous les traits d’Orsel. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Orsel était un administrateur prudent chargé d’assurer la survie du bassin inférieur. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revenez, Orsel. La chambre de rappel ne vous a rendu qu’une partie de vos souvenirs. Vos mains retrouvent sans hésiter les gestes d’autrefois.",
+        "description": "La survie du bassin inférieur reposait sur la prudence de son administrateur, Orsel. Cette prudence vous servira peut-être dans le Caveau de Karth, à la recherche des graines d’aube. Vous seul déciderez des risques à courir."
       }
     },
     "50": {
       "name": "Durin",
       "genitive": "de Durin",
       "title": "Durin l’Immortel",
-      "welcome": "Immortel, premier à vous éveiller, les sept étoiles vous attendent dans le Lac du Miroir. La pierre se souvient de son roi.",
-      "description": "Aîné des Sept Pères, façonné en secret par Aulë avant le premier souffle des Elfes et des Hommes, il dormit sous la pierre jusqu’à ce qu’Ilúvatar lui accorde l’éveil. Premier Nain à ouvrir les yeux sous les étoiles du Gundabad, il parcourut des terres vierges de tout pas. Sur les eaux profondes de Kheled-zâram, il vit une couronne de sept étoiles, promesse des salles qu’il taillerait dans le roc. Il y fonda Khazad-dûm, aux piliers enfoncés jusqu’aux racines des montagnes et aux forges étincelantes. On le nomma l’Immortel, car il renaissait dans sa lignée d’âge en âge. De la vision qu’eut Durin, père du peuple de la pierre, au Lac du Miroir naquit un royaume qui survécut à l’engloutissement du Beleriand.",
+      "welcome": "Ô Immortel, vous qui le premier ouvrîtes les yeux, sept étoiles vous attendent dans le Lac du Miroir. La pierre se souvient de son roi.",
+      "description": "Aîné des Sept Pères, façonné en secret par Aulë avant le premier souffle des Elfes et des Hommes, il dormit sous la pierre jusqu’à ce qu’Ilúvatar lui accorde l’éveil. Premier Nain à ouvrir les yeux sous les étoiles du Gundabad, il parcourut des terres que nul pied n’avait foulées. Sur les eaux profondes de Kheled-zâram, il vit une couronne de sept étoiles, promesse des salles qu’il taillerait dans le roc. Il y fonda Khazad-dûm, aux piliers enfoncés jusqu’aux racines des montagnes et aux forges étincelantes. On le nomma l’Immortel, car il renaissait dans sa lignée d’âge en âge. De la vision qu’eut Durin, père du peuple de la pierre, au Lac du Miroir naquit un royaume qui survécut à l’engloutissement du Beleriand.",
       "emberfall": {
         "name": "Dravik",
         "genitive": "de Dravik",
         "title": "Dravik l’Immortel",
-        "welcome": "Vous revenez sous les traits de Dravik. La chambre de rappel ne peut vous rendre tous vos souvenirs, mais vos mains expertes sont prêtes.",
-        "description": "Dravik était un maçon des profondeurs dont les marques d’atelier étaient devenues la charte d’une cité qui allait traverser les siècles. Dans le Caveau de Karth, le savoir-faire de cette vie passée peut vous aider à retrouver les graines d’aube. Les choix en chemin vous appartiennent."
+        "welcome": "Vous revoici, Dravik. Tout n’est pas revenu dans la chambre de rappel. Vos mains savent encore graver dans la pierre les marques de l’atelier.",
+        "description": "Les marques d’atelier de Dravik, maçon des profondeurs, devinrent la charte d’une cité qui devait traverser les siècles. Son art pourrait vous guider vers les graines d’aube dans le Caveau de Karth. À vous de décider quelle trace y laisser."
       }
     }
   }
